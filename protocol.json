@@ -1,0 +1,98 @@
+{
+  "schema_version": "seaquest-counterexample-distillation-v1",
+  "environment": {
+    "id": "ALE/Seaquest-v5",
+    "frameskip": 4,
+    "repeat_action_probability": 0.25,
+    "sticky_sampling": "per_emulated_frame",
+    "full_action_space": true
+  },
+  "grounding": {
+    "contract": "ocatari-seaquest-ram-objects-v1",
+    "mode": "ocatari_ram_objects",
+    "raw_ram_visible_to_policy": false,
+    "rgb_visible_to_policy": false,
+    "object_fields": [
+      "category",
+      "x",
+      "y",
+      "width",
+      "height",
+      "hud",
+      "orientation",
+      "value"
+    ]
+  },
+  "artifact": {
+    "clone_restore": false,
+    "raw_ram": false,
+    "emulator_rng": false,
+    "seed_input": false,
+    "own_history_and_memory": true,
+    "learned_parameters_and_models": true
+  },
+  "search": {
+    "clone_restore": true,
+    "opaque_snapshots": true,
+    "snapshot_introspection": false,
+    "diagnostic_repair_arm": true,
+    "online_teacher_dagger_arm": true
+  },
+  "reporting": {
+    "required_regime_fields": [
+      "clone_mode",
+      "seed_role",
+      "seeds",
+      "n",
+      "frameskip",
+      "repeat_action_probability",
+      "grounding",
+      "artifact_eligible"
+    ],
+    "primary_performance": "complete clone-free held-out episodes",
+    "catastrophe_definition": "zero completed diver deliveries",
+    "distribution_metrics": ["median", "iqm", "q10", "catastrophe_rate"],
+    "diagnostics": [
+      "return",
+      "reward_rate",
+      "survival_adjusted_reward_rate",
+      "diver_pickups",
+      "full_groups_ready",
+      "diver_deliveries",
+      "life_losses",
+      "outcome"
+    ]
+  },
+  "promotion": {
+    "same_seed_incumbent_required": true,
+    "held_out_seeds_unavailable_during_search": true,
+    "artifact_must_be_clone_free": true,
+    "local_attempts_before_structural_escalation": 3
+  },
+  "seed_panels": {
+    "diagnostic": [0, 1, 2, 3, 4],
+    "search": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+    "held_out": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ]
+  }
+}
