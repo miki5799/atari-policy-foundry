@@ -1,26 +1,28 @@
-# Journal: <game>
+# Journal: kangaroo
 
-**Session-scoped and disposable.** Terse: git already records what changed.
-Durable facts belong in `MECHANICS.md`.
+**Session-scoped and disposable.** Durable facts belong in `MECHANICS.md`.
 
-- env / date / model: <env> / <date> / <model>
-- base commit: <`git rev-parse HEAD` at run start; two runs a month apart
-  met different substrates>
-- incumbent: `policies/<name>.py` — <IQM / median / deaths> on <seeds>
-- frozen as: <name or "not frozen">
-- held-out: <untouched | burnt by X on DATE>
+- env / date / model: kangaroo / 2026-08-30 / imported by Codex
+- base commit: historical reference imported onto `main`
+- incumbent: none eligible; `policies/example_reflex.py` is interface-only
+- historical frontier: reference-only `expert_v4`, fresh-cohort mean 2,120 and 6/20 Screen-1 completions
+- frozen as: not frozen in this repository
+- held-out: untouched
 
 ## Counterexamples
 
 | # | Failure | Mechanism | Repair | Effect |
 |---|---|---|---|---|
+| import-1 | old expert requires privileged screen and motion fields | representation crosses artifact boundary | retain mechanics, require public layout/motion belief | eligible reproduction still needed |
 
 ## Rejected
 
 | Hypothesis | Result |
 |---|---|
+| fixed 48-step Screen-1 entry wait | improved tiny panels, then regressed to 2/20 versus 6/20 completions |
 
 ## Next step (a hypothesis, not an instruction)
 
-<what you would try, and the framing it assumes — worth checking that framing
-before executing it>
+Establish the simplest public layout and motion belief that can reproduce the
+historical first-screen capability. This assumes representation transfer is a
+better initial investment than starting from a wholly unrelated policy.
