@@ -18,6 +18,10 @@ Mechanics established by diagnostic probes and complete traces (see MEMORY.md):
 * a SurfaceSubmarine patrols y = 45 after the second delivery; its reported
   box is 8x11 but clone probes put its lethal rows at player y <= 51, so the
   planner models it as 6 tall;
+* the sub is immobile for the whole delivery sequence (oxygen conversion at
+  two units per step, then four steps per diver, then a 32-step refill), so a
+  delivery column must stay clear of the patrol for roughly oxygen/2 + 60
+  decisions;
 * oxygen does not drain while surfaced.
 """
 
@@ -64,6 +68,8 @@ CARGO_FULL = 6
 FULL_OXYGEN = 64.0
 WALL_MARGIN = 12.0
 WALL_PENALTY = 8.0
+PATROL_RESPAWN_X = 160.0
+PATROL_SPEED = 1.0
 
 
 def _clampx(x):
@@ -119,6 +125,24 @@ class LanePlanner:
             if lo_y <= max(ey0, ey1) + e.h + pad and min(ey0, ey1) - pad <= hi_y:
                 return True
         return False
+
+    @staticmethod
+    def _patrol_gap(x, patrol):
+        """Decisions until the surface patrol's column overlaps this one."""
+        speed = abs(patrol.vx) if abs(patrol.vx) > 0.2 else PATROL_SPEED
+        left = x
+        right = x + PLAYER_W
+        if patrol.vx > 0.2:
+            if patrol.x + patrol.w < left:
+                return (left - patrol.x - patrol.w) / speed
+            if patrol.x > right:
+                return ((PATROL_RESPAWN_X - patrol.x) + left) / speed
+            return 0.0
+        if patrol.x > right:
+            return (patrol.x - right) / speed
+        if patrol.x + patrol.w < left:
+            return (patrol.x + (PATROL_RESPAWN_X - right)) / speed
+        return 0.0
 
     def _clearance(self, px, py, dx, dy, enemies, horizon):
         """Smallest box separation while holding this move; a soft fallback.
@@ -250,10 +274,31 @@ class LanePlanner:
         elif cargo >= 1 and oxygen <= REFILL_OXYGEN:
             want_surface = True
 
+        patrol = None
+        for e in enemies:
+            if e.cat == "SurfaceSubmarine":
+                patrol = e
+                break
+
         goal_x, goal_y = px, py
         target = None
         if want_surface:
             goal_y = SURFACE_Y
+            if patrol is not None and cargo >= CARGO_FULL:
+                # The delivery freezes the sub in place for roughly
+                # oxygen/2 + 60 decisions, so surface in the column with the
+                # longest clear patrol window.  Waiting below the patrol band
+                # for a longer window was tried and lost more than it saved.
+                best_x, best_gap = px, self._patrol_gap(px, patrol)
+                candidate = MIN_X
+                while candidate <= MAX_X:
+                    gap = self._patrol_gap(candidate, patrol)
+                    if gap > best_gap or (
+                        gap == best_gap and abs(candidate - px) < abs(best_x - px)
+                    ):
+                        best_x, best_gap = candidate, gap
+                    candidate += 8.0
+                goal_x = best_x
         elif divers:
             best = None
             for d in divers:
