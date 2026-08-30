@@ -15,6 +15,7 @@ Read `AGENT_START.md`.
 
 ```
 AGENT_START.md          global instructions — what a session reads first
+RUN_PROMPT.md           the prompt that starts a session
 LESSONS.md              cross-environment mechanism classes. capped at 25 lines
 arcade/                 substrate. environment-agnostic, shared by every env
   contracts.py            observation / policy / regime types
