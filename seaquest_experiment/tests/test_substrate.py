@@ -17,6 +17,7 @@ from seaquest_experiment.counterexamples import (
 from seaquest_experiment.metrics import (
     EpisodeMetrics,
     distillation_retention,
+    qualify_teacher,
     summarize,
 )
 from seaquest_experiment.object_env import (
@@ -93,6 +94,73 @@ def test_retention_reports_absolute_and_relative_gap() -> None:
     assert result["retained_fraction"] == 0.25
 
 
+def result_panel(
+    *,
+    clone_mode: str,
+    returns: tuple[float, float],
+    deliveries: int,
+    catastrophe_rate: float,
+    outcomes: dict[str, int] | None = None,
+) -> dict:
+    return {
+        "regime": {
+            "clone_mode": clone_mode,
+            "seed_role": "search",
+            "seeds": [10, 11],
+        },
+        "return": {"iqm": sum(returns) / len(returns)},
+        "goal_counts": {"task_goal": deliveries},
+        "catastrophe_rate": catastrophe_rate,
+        "outcomes": outcomes or {"terminated": 2},
+    }
+
+
+def test_teacher_qualification_requires_gain_and_capability() -> None:
+    parent = result_panel(
+        clone_mode="none",
+        returns=(100, 120),
+        deliveries=2,
+        catastrophe_rate=0.5,
+    )
+    weak_teacher = result_panel(
+        clone_mode="online_teacher",
+        returns=(80, 100),
+        deliveries=1,
+        catastrophe_rate=0.75,
+    )
+    strong_teacher = result_panel(
+        clone_mode="online_teacher",
+        returns=(300, 400),
+        deliveries=5,
+        catastrophe_rate=0.0,
+    )
+    assert not qualify_teacher(parent, weak_teacher)["qualified"]
+    assert qualify_teacher(
+        parent,
+        strong_teacher,
+        minimum_primary_gain=100,
+    )["qualified"]
+
+
+def test_teacher_qualification_rejects_censored_panel() -> None:
+    parent = result_panel(
+        clone_mode="none",
+        returns=(100, 120),
+        deliveries=2,
+        catastrophe_rate=0.5,
+    )
+    censored_teacher = result_panel(
+        clone_mode="online_teacher",
+        returns=(300, 400),
+        deliveries=5,
+        catastrophe_rate=0.0,
+        outcomes={"guard": 2},
+    )
+    qualification = qualify_teacher(parent, censored_teacher)
+    assert not qualification["qualified"]
+    assert qualification["unexpected_outcomes"] == ["guard"]
+
+
 def test_counterexample_escalation_after_three_attempts(tmp_path: Path) -> None:
     with CounterexampleStore(tmp_path / "evidence.sqlite3") as store:
         store.add(Counterexample("episode", 10, "stall", "post_goal_stall", "r0", {}))
@@ -121,5 +189,8 @@ def test_artifact_audit_detects_forbidden_capability(tmp_path: Path) -> None:
 def test_seed_roles_are_frozen() -> None:
     validate_seed_subset("search", (10, 12))
     assert not is_complete_panel("held_out", (100,))
+    assert is_complete_panel("held_out", tuple(range(1000, 1020)))
     with pytest.raises(ValueError):
         validate_seed_subset("search", (100,))
+    with pytest.raises(ValueError):
+        validate_seed_subset("held_out", (100,))

@@ -13,6 +13,12 @@ Run one experiment with two complementary uses of the same clone capability:
 2. an online planner/teacher whose decisions are distilled into a clone-free
    student, including data from states visited by that student.
 
+Qualify the teacher before committing to distillation. If it does not robustly
+beat the strongest clone-free parent on the same complete search episodes while
+showing additional task capability, repair the teacher first. A weak teacher is
+a counterexample to the planner, objective, representation, or policy class; it
+is not useful merely because clone/restore was invoked.
+
 The two arms are repair operators inside one counterexample-guided outer loop;
 neither replaces that loop. Report the clone teacher separately and evaluate
 only clone-free artifacts as final policies. Measure the teacher-to-artifact
@@ -28,4 +34,8 @@ autonomously while a safe, decision-relevant next step remains.
 
 Maintain `MEMORY.md` as compact persistent memory: commands, seeds, parent
 artifact, hypothesis, predicted change, headline result, important failures,
-and next step.
+and next step. Before ending a run, identify any generally reusable protocol or
+substrate correction exposed by the evidence and implement it in this workspace,
+with a focused check. Do not retroactively change frozen results, and do not add
+game-specific controller knowledge beyond what the supplied game description
+and interaction make available.

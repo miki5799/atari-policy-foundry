@@ -17,6 +17,7 @@ the scientific variables a coding agent should infer and revise from behavior.
 - a minimal replaceable temporal tracker and action-effect belief;
 - regime labels required by metric aggregation;
 - complete-episode distribution, goal, catastrophe, and retention metrics;
+- an executable teacher-qualification check that blocks meaningless transfer;
 - sparse counterexample/repair memory with a three-attempt escalation rule;
 - representation-neutral DAgger collection on student-induced states;
 - a static artifact capability audit;
@@ -33,3 +34,7 @@ MPLCONFIGDIR=/private/tmp/seaquest-distillation-mpl \
 
 The smoke performs only a few environment decisions and a clone continuation
 check. It is not a policy result.
+
+Distillation begins only after the teacher qualifies on the same complete
+search panel as the strongest clone-free parent. Guarded episodes are censored,
+and a held-out panel is rotated after its results inform any later revision.

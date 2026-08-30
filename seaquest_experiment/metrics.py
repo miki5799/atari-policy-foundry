@@ -141,3 +141,80 @@ def distillation_retention(
         "artifact_gain": artifact - baseline,
         "retained_fraction": None if gap <= 0 else (artifact - baseline) / gap,
     }
+
+
+def qualify_teacher(
+    parent: Mapping[str, Any],
+    teacher: Mapping[str, Any],
+    *,
+    primary_metric: str = "iqm",
+    minimum_primary_gain: float = 0.0,
+    accepted_outcomes: tuple[str, ...] = ("terminated",),
+) -> dict[str, Any]:
+    """Check whether a teacher supports a meaningful distillation experiment.
+
+    The caller chooses and records the decision-relevant aggregate and minimum
+    gain before qualification.  The substrate deliberately does not prescribe
+    a planner, policy class, task-specific score threshold, or goal name.
+    """
+    parent_regime = parent["regime"]
+    teacher_regime = teacher["regime"]
+    parent_seeds = tuple(parent_regime["seeds"])
+    teacher_seeds = tuple(teacher_regime["seeds"])
+    if parent_seeds != teacher_seeds:
+        raise ValueError("teacher qualification requires identical seed panels")
+    if (
+        parent_regime["seed_role"] != "search"
+        or teacher_regime["seed_role"] != "search"
+    ):
+        raise ValueError("teacher qualification must use search panels")
+    if parent_regime["clone_mode"] != "none":
+        raise ValueError("the comparison parent must be clone-free")
+    if teacher_regime["clone_mode"] != "online_teacher":
+        raise ValueError("the candidate must be labelled as an online teacher")
+
+    parent_value = float(parent["return"][primary_metric])
+    teacher_value = float(teacher["return"][primary_metric])
+    primary_gain = teacher_value - parent_value
+    goal_names = sorted(set(parent["goal_counts"]) | set(teacher["goal_counts"]))
+    improved_goals = {
+        name: int(teacher["goal_counts"].get(name, 0))
+        - int(parent["goal_counts"].get(name, 0))
+        for name in goal_names
+        if int(teacher["goal_counts"].get(name, 0))
+        > int(parent["goal_counts"].get(name, 0))
+    }
+    catastrophe_gain = float(parent["catastrophe_rate"]) - float(
+        teacher["catastrophe_rate"]
+    )
+    capability_evidence = bool(improved_goals) or catastrophe_gain > 0.0
+    unexpected_outcomes = sorted(
+        (set(parent["outcomes"]) | set(teacher["outcomes"]))
+        - set(accepted_outcomes)
+    )
+    complete = not unexpected_outcomes
+    qualified = (
+        primary_gain > minimum_primary_gain
+        and capability_evidence
+        and complete
+    )
+    reasons = []
+    if primary_gain <= minimum_primary_gain:
+        reasons.append("insufficient_primary_gain")
+    if not capability_evidence:
+        reasons.append("no_additional_capability_evidence")
+    if not complete:
+        reasons.append("censored_or_unaccepted_outcome")
+    return {
+        "qualified": qualified,
+        "primary_metric": primary_metric,
+        "minimum_primary_gain": minimum_primary_gain,
+        "parent": parent_value,
+        "teacher": teacher_value,
+        "primary_gain": primary_gain,
+        "improved_goal_counts": improved_goals,
+        "catastrophe_rate_gain": catastrophe_gain,
+        "accepted_outcomes": list(accepted_outcomes),
+        "unexpected_outcomes": unexpected_outcomes,
+        "reasons": reasons,
+    }
