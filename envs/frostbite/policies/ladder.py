@@ -31,23 +31,35 @@ LANDING_MARGIN = 3.0    # px of window given up at each end when committing
 HAZARDS = ("Bird", "Crab", "Clam")
 HAZARD_CLEARANCE = 14.0
 
-IGLOO_X = 124.0         # where to stand on the shore to enter a finished igloo
+# The finished igloo is entered by pressing UP while standing under its door.
+# Walking right simply passes underneath it, and DOWN from the shore is a jump
+# into the sea: both cost a life at the moment the level is already won.
+DOOR_OFFSET = -1.0      # player.x - Door.x that enters
+DOOR_TOLERANCE = 3.0
+
+
+VELOCITY_WINDOW = 9     # decisions of phase history used to estimate row speed
+
+
+def _spacing(width: float) -> float:
+    """Plates in a row repeat every `spacing` pixels; the width fixes which."""
+    return 32.0 if width > 20.0 else 16.0
+
+
+def _wrap(d: float, period: float) -> float:
+    d %= period
+    return d - period if d > period / 2 else d
 
 
 def _wrapped_delta(new: float, old: float) -> float:
-    d = new - old
-    while d > SCREEN_W / 2:
-        d -= SCREEN_W
-    while d < -SCREEN_W / 2:
-        d += SCREEN_W
-    return d
+    return _wrap(new - old, SCREEN_W)
 
 
 class LadderPolicy:
     def reset(self) -> None:
         self.step = 0
         self.descending = True
-        self.prev_plates: dict[float, list[float]] = {}
+        self.phase_history: dict[float, list[float]] = {}
         self.row_velocity: dict[float, float] = {}
         self.prev_hazards: dict[str, float] = {}
         self.hazard_velocity: dict[str, float] = {}
@@ -57,19 +69,26 @@ class LadderPolicy:
 
     # ------------------------------------------------------------ tracking
     def _track(self, observation) -> None:
-        plates: dict[float, list[float]] = {}
+        # Every plate in a row sits at base + k*spacing, so the row's position
+        # is one number: x mod spacing.  Differencing that is exact where
+        # differencing individual plates is not, because plates wrap at the
+        # screen edge and swap places in any sorted order.
+        rows: dict[float, list] = {}
         for o in observation.of("FloatingBlock"):
-            plates.setdefault(o.y, []).append(o.x)
-        for y, xs in plates.items():
-            xs.sort()
-            old = self.prev_plates.get(y)
-            if old and len(old) == len(xs):
-                deltas = sorted(_wrapped_delta(n, o) for n, o in zip(xs, old))
-                v = deltas[len(deltas) // 2]
-                if abs(v) <= 4.0:
-                    prior = self.row_velocity.get(y)
-                    self.row_velocity[y] = v if prior is None else 0.5 * prior + 0.5 * v
-        self.prev_plates = plates
+            rows.setdefault(o.y, []).append(o)
+        for y, plates in rows.items():
+            spacing = _spacing(plates[0].width)
+            phase = min(p.x for p in plates) % spacing
+            track = self.phase_history.setdefault(y, [])
+            if track and abs(_wrap(phase - track[-1], spacing)) > spacing / 2 - 1:
+                track.clear()
+            track.append(phase)
+            del track[:-VELOCITY_WINDOW]
+            if len(track) >= 3:
+                total = 0.0
+                for older, newer in zip(track, track[1:]):
+                    total += _wrap(newer - older, spacing)
+                self.row_velocity[y] = total / (len(track) - 1)
 
         hazards: dict[str, float] = {}
         for o in observation.objects:
@@ -86,6 +105,9 @@ class LadderPolicy:
 
     def _velocity(self, y: float) -> float:
         return self.row_velocity.get(y, 0.0)
+
+    def _known(self, y: float) -> bool:
+        return y in self.row_velocity
 
     # ------------------------------------------------------------- geometry
     def _plates(self, observation, row: int):
@@ -164,14 +186,20 @@ class LadderPolicy:
         best = None
         for plate in self._plates(observation, target):
             lo, hi = self._window(plate, ahead, LANDING_MARGIN)
-            aim = min(max(px, lo), hi)
-            reach = abs(aim - px)
-            if reach > ahead * AIR_SPEED + 1.0:
+            centre = (lo + hi) / 2.0
+            # Reachable slice of this plate's landing window, then the point in
+            # it closest to the centre: aiming at the edge we can just reach is
+            # how a jump ends up half a body off the ice.
+            a = max(lo, px - ahead * AIR_SPEED)
+            b = min(hi, px + ahead * AIR_SPEED)
+            if a > b:
                 continue
+            aim = min(max(centre, a), b)
             if not self._landing_ok(observation, target, aim):
                 continue
-            if best is None or reach < best[0]:
-                best = (reach, aim)
+            cost = abs(aim - centre)
+            if best is None or cost < best[0]:
+                best = (cost, aim)
         if best is None:
             return "NOOP"
         aim = best[1]
@@ -184,13 +212,15 @@ class LadderPolicy:
     # ------------------------------------------------------------- on shore
     def _on_shore(self, observation, px: float) -> str:
         self.descending = True
-        if observation.first("Door") is not None:
+        door = observation.first("Door")
+        if door is not None:
             self.mode = "enter"
-            if px < IGLOO_X - 2:
+            want = door.x + DOOR_OFFSET
+            if px < want - DOOR_TOLERANCE:
                 return "RIGHT"
-            if px > IGLOO_X + 2:
+            if px > want + DOOR_TOLERANCE:
                 return "LEFT"
-            return "DOWN"
+            return "UP"
         self.mode = "launch"
         return self._jump_or_shuffle(observation, 0, px, 1)
 
@@ -223,14 +253,17 @@ class LadderPolicy:
         reach_lo, reach_hi = px - 6.0, px + 7.0
         best = None
         for plate in self._plates(observation, target):
+            if not self._known(plate.y):
+                continue
             lo, hi = self._window(plate, JUMP_STEPS, LANDING_MARGIN)
+            centre = (lo + hi) / 2.0
             a, b = max(lo, reach_lo), min(hi, reach_hi)
             if a > b:
                 continue
-            aim = min(max((lo + hi) / 2.0, a), b)
+            aim = min(max(centre, a), b)
             if not self._landing_ok(observation, target, aim):
                 continue
-            cost = abs(aim - px)
+            cost = abs(aim - centre)
             if best is None or cost < best[0]:
                 best = (cost, aim)
         if best is not None:
