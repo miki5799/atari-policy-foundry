@@ -1,0 +1,127 @@
+[
+ {
+  "overrides": {},
+  "episodes": [
+   {
+    "seed": 0,
+    "return": 8020.0,
+    "steps": 2579,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 1,
+    "return": 21560.0,
+    "steps": 4240,
+    "outcome": "terminated",
+    "deaths": 8,
+    "counters": {}
+   },
+   {
+    "seed": 2,
+    "return": 6840.0,
+    "steps": 3662,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 3,
+    "return": 7550.0,
+    "steps": 27000,
+    "outcome": "truncated",
+    "deaths": 4,
+    "counters": {}
+   },
+   {
+    "seed": 4,
+    "return": 7690.0,
+    "steps": 2997,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 10,
+    "return": 6130.0,
+    "steps": 3448,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 11,
+    "return": 7970.0,
+    "steps": 3317,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 12,
+    "return": 5850.0,
+    "steps": 2846,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 13,
+    "return": 7170.0,
+    "steps": 3358,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 14,
+    "return": 7240.0,
+    "steps": 3034,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 15,
+    "return": 5530.0,
+    "steps": 3651,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 16,
+    "return": 7650.0,
+    "steps": 2518,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 17,
+    "return": 7210.0,
+    "steps": 3247,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 18,
+    "return": 7630.0,
+    "steps": 2810,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   },
+   {
+    "seed": 19,
+    "return": 7760.0,
+    "steps": 3052,
+    "outcome": "terminated",
+    "deaths": 5,
+    "counters": {}
+   }
+  ]
+ }
+]
