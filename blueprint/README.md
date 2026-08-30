@@ -8,6 +8,10 @@ representation.** So this workspace supplies instruments for falsifying a world
 model, and deliberately supplies no policy scaffolding, no planner, no learner
 and no transfer pipeline. Those are the scientific variables.
 
+The world model is built *just in time*: a three-question bootstrap, then one
+rule per counterexample. Surveying the game before a policy exists is the same
+mistake in a different costume.
+
 Read `AGENT_START.md` first.
 
 ## Layout, and what survives a session
@@ -27,7 +31,9 @@ arcade/                 substrate. game-agnostic, stable, not yours to tune
   mechanics.py            linter for MECHANICS.md
 games/<game>.json       PERSISTS. env id, protocol constants, frozen panels
 knowledge/<game>/
-  MECHANICS.md          PERSISTS. the world model; the main inheritance
+  MECHANICS.md          PERSISTS. the world model; the main inheritance.
+                        Grows with the loop; rules carry scope, exceptions and
+                        anomalies, and are superseded rather than deleted
   JOURNAL.md            session-scoped. terse; git holds the detail
 policies/<name>.py      PERSISTS. artifacts; must pass `arcade.audit`
 frozen/                 PERSISTS. freeze records and burnt-panel state
@@ -60,8 +66,9 @@ extractor works; `arcade` contains no game-specific code. Then create
 
 ## What the substrate refuses to let you do
 
-- `ArtifactEnvironment` has no clone/restore, and `arcade.audit` rejects an
-  artifact that imports the probe layer or touches `telemetry()`.
+- `ArtifactEnvironment` has no clone/restore and no `ram()`, and `arcade.audit`
+  rejects an artifact that imports the probe layer or touches `telemetry()`.
+  RAM is reachable only from `ProbeEnvironment`, for validating instruments.
 - `arcade.compare` refuses held-out seeds.
 - `arcade.promote validate` refuses an artifact that is not frozen byte-for-byte,
   and refuses a panel that has already been burnt.

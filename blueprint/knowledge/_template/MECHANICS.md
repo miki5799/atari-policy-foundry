@@ -1,59 +1,67 @@
 # Mechanics: <game>
 
-The world model. **This file persists across sessions and is the main thing a
-later session inherits.** It accumulates; it should rarely need rewriting.
+The world model. **Persists across sessions; the main thing a later session
+inherits.** It grows as counterexamples force it -- a young file is short by
+design, and an `assumed` rule is a queue entry, not a debt.
 
-Every rule carries an evidence tag and a confidence. `python -m arcade.mechanics
-knowledge/<game>/MECHANICS.md` checks the format. Rules still marked `assumed`
-or `low` are where the next counterexample usually lives.
+Do not try to map the game exhaustively. Establish the bootstrap below, write a
+policy, and let its failures tell you which rule to chase next.
 
-Evidence: `probe` (clone experiment) | `trace` (read from complete frames) |
-`statistical` (bounded from many frames) | `manual` (stated in the game text,
-not yet verified) | `assumed` (guessed; owed a probe).
+`python -m arcade.mechanics knowledge/<game>/MECHANICS.md` checks the format and
+prints the open queue. Every rule needs `evidence` and `confidence`; add `scope`
+and `exceptions` the moment a rule turns out to hold only in some mode, and
+`anomaly` for an observation that contradicts it and you cannot yet explain.
+Correct a rule by marking it `status: superseded` with `superseded-by`, not by
+deleting it -- what you used to believe is useful.
 
-## Geometry
+Evidence: `probe` | `trace` | `statistical` | `manual` (from the game text,
+unverified) | `ram` (privileged; instrument validation -- see below) |
+`assumed`.
 
-- **rule**: <the player box is WxH and moves N px per decision on axis A>
+## Bootstrap
+
+Three questions before the first policy. Nothing else up front.
+
+- **rule**: <what my actions do -- the movement grid, from `wait_for_control` then `action_effects(repeat=8)`, read as `vs_noop`>
+  - id: control.grid
   - evidence: probe
   - confidence: high
-  - source: `Probe.action_effects` at seed 0
+  - source: `Probe.action_effects`
 
-## Collision
-
-- **rule**: <what contact is fatal, and with which box>
+- **rule**: <what kills me>
+  - id: death.cause
   - evidence: probe
-  - confidence: high
-  - source: `Probe.hitbox_scan` / `collision_envelope`
-
-## Scoring
-
-- **rule**: <what actually pays, and how much relative to everything else>
-  - evidence: trace
-  - confidence: high
-  - source: <trace window>
-
-## Resources and state machine
-
-- **rule**: <timers, fuel, cargo, level transitions, immobile phases>
-  - evidence: probe
-  - confidence: high
-  - source: <probe>
-
-## Difficulty ramp
-
-- **rule**: <what changes as the game progresses, measured>
-  - evidence: statistical
   - confidence: medium
-  - source: <measurement>
+  - source: `forensics.classify` over a few episodes
 
-## Object-extraction caveats
+- **rule**: <what pays, and how much relative to everything else>
+  - id: score.dominant
+  - evidence: trace
+  - confidence: medium
+  - source: <reward attribution over one complete episode>
 
-- **rule**: <categories whose reported box is not the collision box, sentinel
-  coordinates, tracks that churn>
-  - evidence: probe
-  - confidence: high
-  - source: <probe>
+## Discovered under counterexample
+
+<Everything else lands here, one rule per failure that forced it. Group it
+however the game wants: geometry, collision, resources, state machine,
+difficulty ramp, extraction caveats.>
+
+## Extraction caveats
+
+<Categories whose reported box is not the collision box, sentinel coordinates,
+tracks that churn, HUD counters that stop being drawn. These bite hard and are
+cheap to record.>
+
+## Privileged evidence
+
+RAM is available on `ProbeEnvironment.ram()` and nowhere else. Use it to check
+that a *general instrument* is honest -- that a life detector fires on the right
+decision, that a tracker has not swapped two objects. Prefer not to use it to
+source a rule: a fact known only from RAM may describe state the policy cannot
+see, and a controller built on it will not survive the artifact boundary. If you
+do, tag it `evidence: ram` and record the public-observation counterpart before
+relying on it.
 
 ## Open questions
 
-- <rule you need but have not established, and the probe that would settle it>
+<A rule you need but have not established, and the probe that would settle it.>

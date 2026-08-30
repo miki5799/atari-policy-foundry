@@ -134,7 +134,25 @@ class ArtifactEnvironment(_ObjectEnvironmentBase):
 
 
 class ProbeEnvironment(_ObjectEnvironmentBase):
-    """Diagnosis surface: identical observations plus opaque counterfactuals."""
+    """Diagnosis surface: identical observations, opaque counterfactuals, RAM."""
+
+    def ram(self) -> tuple[int, ...]:
+        """Privileged RAM, for checking that an *instrument* is honest.
+
+        Legitimate uses: confirming a death detector fires on the right
+        decision, that a tracker has not swapped two objects, that a HUD value
+        means what it appears to mean.
+
+        Not a shortcut to the world model.  A fact known only from RAM may
+        describe state that never appears in the object stream, and a
+        controller shaped around it cannot survive the artifact boundary --
+        `ArtifactEnvironment` has no `ram()` and `arcade.audit` rejects any
+        artifact that reaches for one.  If a rule ends up sourced here, tag it
+        `evidence: ram` in MECHANICS.md and find its public counterpart before
+        a policy leans on it.
+        """
+        backend = self._ObjectEnvironmentBase__backend
+        return tuple(int(v) for v in backend.observe().ram)
 
     def clone_state(self, label: str = "") -> OpaqueSnapshot:
         backend = self._ObjectEnvironmentBase__backend

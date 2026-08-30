@@ -1,50 +1,78 @@
 # Mechanics: seaquest
 
-Seeded from a completed run. Kept as the worked example of the required format
-and depth. Everything here was established by probe or complete trace, not read
-off the manual.
+Seeded from a completed run, kept as the worked example. Note the shape of how
+it was actually acquired: four rules were probed before the first policy
+existed, and the other sixteen were forced out one at a time by a failure the
+policy was having. That is the intended pattern -- not an up-front survey.
 
-## Geometry
+## Bootstrap
 
 - **rule**: the player box is 16x11 and moves exactly 4px per decision in x, in y, or both on a diagonal
+  - id: control.grid
   - evidence: probe
   - confidence: high
   - source: `Probe.action_effects`, seed 10
+- **rule**: contact with any non-diver object is fatal
+  - id: death.cause
+  - evidence: probe
+  - confidence: high
+  - scope: Shark, Submarine, EnemyMissile, SurfaceSubmarine
+  - source: `forensics.classify` over five episodes
+- **rule**: delivering six divers converts every remaining oxygen unit to points, then hands off six divers; this dominates the score
+  - id: score.dominant
+  - evidence: trace
+  - confidence: high
+  - source: delivery window, complete trace
+
+## Geometry
+
 - **rule**: player x is clamped to [21, 134]; y lies on the grid 46 + 4k with 46 the surface and 141 the floor
+  - id: geometry.limits
   - evidence: probe
   - confidence: high
   - source: sustained-motion probe against both limits
 - **rule**: hostiles and divers occupy four lanes at y = 69, 93, 117, 141
+  - id: geometry.lanes
   - evidence: trace
   - confidence: high
   - source: y-histogram over a complete episode
+- **rule**: a torpedo is emitted at y = player_y + 7, travels ~20px per decision, and only one may be in flight
+  - id: geometry.torpedo
+  - evidence: probe
+  - confidence: high
+  - source: fire probe across every player row
 
 ## Collision
 
-- **rule**: contact is an inclusive AABB overlap of the reported boxes and is always fatal
+- **rule**: contact is an inclusive AABB overlap of the two reported boxes
+  - id: collision.aabb
   - evidence: trace
   - confidence: medium
+  - scope: Shark, Submarine, EnemyMissile
+  - exceptions: collision.patrol-box
+  - anomaly: six frames survived a full reported-box overlap with Shark and were written off as noise; a `hitbox_scan` on Shark would settle whether its box is also smaller than reported
   - source: death frames where the player's top edge equalled a torpedo's bottom edge exactly
 - **rule**: the SurfaceSubmarine's reported 8x11 box overstates its lethal rows; only player y <= 51 dies
+  - id: collision.patrol-box
   - evidence: probe
   - confidence: medium
-  - source: `Probe.hitbox_scan` holding each row while the patrol swept past, single seed
-- **rule**: after a fatal contact the world freezes for 8-14 decisions and the player sprite is still drawn
+  - scope: SurfaceSubmarine
+  - source: `Probe.hitbox_scan` holding each row while the patrol swept past -- single seed, worth repeating
+- **rule**: after a fatal contact the player sprite freezes in place for ~8 decisions, then stops being drawn for ~14 more, while the rest of the world keeps moving
+  - id: death.animation
   - evidence: probe
   - confidence: high
-  - source: rollout survival tests inverted when the horizon was shorter than the freeze
+  - source: player position and life counter logged together across a death
 
 ## Scoring
 
-- **rule**: delivering six divers converts every remaining oxygen unit to points, then hands off six divers; this dominates the score
-  - evidence: trace
-  - confidence: high
-  - source: delivery window, complete trace
 - **rule**: oxygen pays 20 points/unit on the first delivery and +10 per later delivery; divers pay 50 each and +50 per later delivery
+  - id: score.rates
   - evidence: trace
   - confidence: high
   - source: per-step reward during two consecutive deliveries
-- **rule**: a kill pays 20-90, which is negligible against a 1500-6000 point delivery; combat is for path clearing, not score
+- **rule**: a kill pays 20-90, negligible against a 1500-6000 point delivery; combat is for path clearing, not score
+  - id: score.combat
   - evidence: trace
   - confidence: high
   - source: reward attribution over complete episodes
@@ -52,18 +80,22 @@ off the manual.
 ## Resources and state machine
 
 - **rule**: oxygen holds 64 units and drains one per 8 decisions underwater; it does not drain at y = 46
+  - id: oxygen.drain
   - evidence: probe
   - confidence: high
   - source: oxygen trace while parked at the surface
 - **rule**: touching y = 46 is always a restock: it refills oxygen and charges one carried diver, is fatal with an empty hold unless the tank is already full, and freezes the sub for the whole refill
+  - id: surface.restock
   - evidence: probe
   - confidence: high
   - source: surfacing probes at cargo 0/1/3 and at full vs partial oxygen
 - **rule**: the restock freeze runs at 2 oxygen units per step; a six-diver delivery additionally spends 4 steps per diver
+  - id: surface.freeze-length
   - evidence: trace
   - confidence: high
   - source: delivery window
 - **rule**: a sticky repeat of an upward request can carry the sub onto the surface on its own, triggering an unwanted restock or death
+  - id: sticky.ascent
   - evidence: trace
   - confidence: high
   - source: two shallow-death windows; the two largest repairs of the run
@@ -71,41 +103,49 @@ off the manual.
 ## Difficulty ramp
 
 - **rule**: each completed delivery speeds the wave up: sharks and submarines run 2px/decision in wave one and 6px by the fifth; torpedoes reach 9px
+  - id: ramp.speed
   - evidence: statistical
   - confidence: high
   - source: peak observed speed bucketed by delivery count
 - **rule**: a SurfaceSubmarine begins patrolling y = 45 after the second delivery, moving right-to-left at ~1px/decision and wrapping near x = 160
+  - id: ramp.patrol
   - evidence: trace
   - confidence: high
   - source: complete trace after the second delivery
 
-## Object-extraction caveats
+## Extraction caveats
 
 - **rule**: the HUD `Lives` object stops being drawn at zero, undercounting deaths 2 to 4; use the emulator life counter via `env.telemetry()`
+  - id: extract.hud-lives
   - evidence: probe
   - confidence: high
   - source: `ale.lives()` compared against the HUD object across an episode
-- **rule**: the emulator life counter drops on the decision of the fatal contact itself; the explosion freeze follows it, so no walk-back is needed to attribute a death
+- **rule**: the emulator life counter drops on the decision of the fatal contact itself, so no walk-back is needed to attribute a death
+  - id: extract.lives-timing-v1
+  - evidence: probe
+  - confidence: medium
+  - status: superseded
+  - superseded-by: extract.lives-timing
+  - source: world-motion log at the drop -- the error was reading *any* object's motion as proof the player was still alive, when only the player freezes
+- **rule**: the life counter drops ~23 decisions after the fatal contact, once the freeze and the sprite-absent run are both over; attribution must walk back over both
+  - id: extract.lives-timing
   - evidence: probe
   - confidence: high
-  - source: lives and world-motion logged together across a death, seed 0
-- **rule**: ordinary play contains isolated single decisions on which no object moves, so a naive "walk back to the last moving frame" can misattribute a death by several steps
-  - evidence: probe
-  - confidence: high
-  - source: world-motion log, ~1 stalled frame in 8
+  - source: player position and life counter logged together, seed 10
 - **rule**: SurfaceSubmarine x reads 0 during the death freeze, which is a sentinel and not a position
+  - id: extract.patrol-sentinel
   - evidence: trace
   - confidence: high
   - source: death-window frames
 - **rule**: the supplied exponential velocity filter lags a freshly spawned track by up to 10px over 4 decisions and reports spurious vertical drift for lane-locked objects; a one-step difference with per-category caps is better
+  - id: extract.velocity
   - evidence: statistical
   - confidence: high
   - source: 4-step prediction error, ~50k observations
 
 ## Open questions
 
-- Six full-overlap survivals against `Shark` remain unexplained by the AABB rule
-  and were written off as noise; a `hitbox_scan` on `Shark` would settle whether
-  its collision box is also smaller than reported.
 - The residual empty-hold surface deaths after the ascent guard were never
   attributed to a mechanism.
+- Whether `collision.aabb` also needs a scope exception for Shark; see its
+  recorded anomaly.

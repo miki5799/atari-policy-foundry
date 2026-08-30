@@ -159,6 +159,15 @@ def test_audit_rejects_privileged_capabilities(tmp_path):
         assert audit(bad), f"audit missed: {source!r}"
 
 
+def test_ram_is_privileged_to_the_probe_surface():
+    with ProbeEnvironment(GAME, seed=0) as probe:
+        probe.reset(seed=0)
+        assert len(probe.ram()) == 128
+    with ArtifactEnvironment(GAME, seed=0) as env:
+        env.reset(seed=0)
+        assert not hasattr(env, "ram")
+
+
 def test_death_animation_slack_is_documented_and_generous():
     assert DEATH_ANIMATION_SLACK >= 18
 
