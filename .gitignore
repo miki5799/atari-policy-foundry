@@ -5,3 +5,5 @@ __pycache__/
 out/
 scratch/
 artifacts/
+blueprint/.pytest_cache/
+blueprint/out/
