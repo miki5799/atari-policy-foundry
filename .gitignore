@@ -2,8 +2,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-out/
 scratch/
-artifacts/
-blueprint/.pytest_cache/
-blueprint/out/
+
+# Results: track curated summaries under envs/<env>/out/, ignore bulk traces.
+envs/*/out/**
+!envs/*/out/*.summary.json
