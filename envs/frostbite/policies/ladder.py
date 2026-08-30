@@ -27,6 +27,13 @@ PLAYER_W = 8.0
 SUPPORT_SLACK = 5.0
 SUPPORT_BITE = 3.0
 LANDING_MARGIN = 3.0    # px of window given up at each end when committing
+# While waiting for an alignment the player walks along the plate he is
+# standing on.  Walking to the literal edge of its support window is what
+# drowns him: the walk is 2px a decision and the plate slides half a pixel
+# under him, so the last safe-looking step lands him half off.
+EDGE_MARGIN = 6.0
+DRIFT_LOOKAHEAD = 3     # decisions of plate motion the margin must survive
+DEADBAND = 2.0          # px within which shuffling is not worth the risk
 
 HAZARDS = ("Bird", "Crab", "Clam")
 HAZARD_CLEARANCE = 14.0
@@ -282,6 +289,18 @@ class LadderPolicy:
     def _safe_to_leave(self, observation, row: int, px: float) -> bool:
         return True
 
+    def _footing(self, observation, row: int, px: float):
+        """The plate we are standing on, and how far we may walk along it."""
+        for plate in self._plates(observation, row):
+            lo, hi = self._window(plate, 0, 0.0)
+            if lo <= px <= hi:
+                drift = self._window(plate, DRIFT_LOOKAHEAD, 0.0)
+                return (
+                    max(lo, drift[0]) + EDGE_MARGIN,
+                    min(hi, drift[1]) - EDGE_MARGIN,
+                )
+        return None
+
     def _shuffle(self, observation, row: int, px: float, target: int) -> str:
         """No plate reachable yet: reposition without walking into the sea."""
         want = None
@@ -295,11 +314,20 @@ class LadderPolicy:
         if want is None:
             return "NOOP"
 
-        direction = "RIGHT" if want > px else "LEFT"
-        step = 2.0 if direction == "RIGHT" else -2.0
-        if row == 0 or self._supported(observation, row, px + step):
-            return direction
-        return "NOOP"
+        if row == 0:
+            safe_lo, safe_hi = 4.0, 148.0
+        else:
+            footing = self._footing(observation, row, px)
+            if footing is None:              # already off the ice; nothing to do
+                return "NOOP"
+            safe_lo, safe_hi = footing
+        if safe_lo > safe_hi:                # the plate is too narrow to wander
+            return "NOOP"
+
+        goal = min(max(want, safe_lo), safe_hi)
+        if abs(goal - px) < DEADBAND:
+            return "NOOP"
+        return "RIGHT" if goal > px else "LEFT"
 
     def explain(self) -> dict:
         return {"mode": self.mode, "descending": self.descending}
