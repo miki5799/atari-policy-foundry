@@ -34,8 +34,12 @@ HAZARD_CLEARANCE = 14.0
 # The finished igloo is entered by pressing UP while standing under its door.
 # Walking right simply passes underneath it, and DOWN from the shore is a jump
 # into the sea: both cost a life at the moment the level is already won.
-DOOR_OFFSET = -1.0      # player.x - Door.x that enters
-DOOR_TOLERANCE = 3.0
+# Measured: UP enters for player.x in [Door.x - 3, Door.x + 4] and is a no-op
+# everywhere else on the shore.  The band is 8px wide and a walk step is 2px,
+# so stepping toward it can never straddle it -- an earlier ±3 tolerance around
+# a single point did, and stalled for the rest of the episode on x = want - 3.
+DOOR_LO = -3.0
+DOOR_HI = 4.0
 
 
 VELOCITY_WINDOW = 9     # decisions of phase history used to estimate row speed
@@ -215,10 +219,9 @@ class LadderPolicy:
         door = observation.first("Door")
         if door is not None:
             self.mode = "enter"
-            want = door.x + DOOR_OFFSET
-            if px < want - DOOR_TOLERANCE:
+            if px < door.x + DOOR_LO:
                 return "RIGHT"
-            if px > want + DOOR_TOLERANCE:
+            if px > door.x + DOOR_HI:
                 return "LEFT"
             return "UP"
         self.mode = "launch"
