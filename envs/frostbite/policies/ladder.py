@@ -303,6 +303,12 @@ class LadderPolicy:
             self.descending = False
         elif row == 4:
             self.descending = False
+        elif row == 1 and not self.descending:
+            # Turn around at row 1, not on the shore.  All four rows turn white
+            # again only once all four are blue, so a sweep is worth four
+            # blocks however it is walked -- and the two jumps to the shore and
+            # back are the only ones in the cycle that can never be worth one.
+            self.descending = True
         preferred = row + 1 if self.descending else row - 1
         other = row - 1 if self.descending else row + 1
         self.mode = f"row{row}{'d' if self.descending else 'u'}"
