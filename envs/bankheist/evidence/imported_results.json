@@ -1,0 +1,156 @@
+{
+  "schema_version": "imported-policy-evidence-v1",
+  "game": "bankheist",
+  "target_dynamics": {
+    "frameskip": 4,
+    "repeat_action_probability": 0.25
+  },
+  "records": [
+    {
+      "id": "object-temporal-parent",
+      "policy": "policies/temporal_pursuit.py",
+      "source_workspace": "bank_heist_counterexample_distillation",
+      "source_commit": "9d65e4a",
+      "observation_contract": "OCAtari objects; no RGB/RAM/clone/seed",
+      "seed_role": "held_out",
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019
+      ],
+      "returns": [
+        300,
+        130,
+        170,
+        90,
+        120,
+        180,
+        140,
+        30,
+        260,
+        30,
+        250,
+        390,
+        130,
+        100,
+        110,
+        80,
+        90,
+        70,
+        190,
+        140
+      ],
+      "summary": {
+        "iqm": 131,
+        "median": 130,
+        "mean": 150
+      },
+      "port_fidelity": "interface_only",
+      "note": "The original policy consumed a temporal belief but used only current object fields plus its own position history."
+    },
+    {
+      "id": "guided-clone-teacher",
+      "policy": null,
+      "source_workspace": "bank_heist_counterexample_distillation",
+      "source_commit": "9d65e4a",
+      "observation_contract": "diagnostic clone teacher",
+      "seed_role": "held_out_exploratory",
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019
+      ],
+      "returns": [
+        310,
+        410,
+        490,
+        480,
+        390,
+        240,
+        340,
+        290,
+        320,
+        400,
+        260,
+        900,
+        420,
+        520,
+        500,
+        300,
+        680,
+        660,
+        490,
+        973
+      ],
+      "summary": {
+        "iqm": 424,
+        "median": 415,
+        "mean": 468.65
+      },
+      "port_fidelity": "reference_only",
+      "note": "Clone/restore was in the decision loop, so this is a search instrument and not deployable evidence."
+    },
+    {
+      "id": "rgb-maze-incumbent",
+      "policy": null,
+      "source_workspace": "atari_discovery_suite_new_envs/bank_heist",
+      "source_file_sha256": "27294396a940474ee6e00866a75cfdddc433a92daeb587a5aca57ce28050df54",
+      "observation_contract": "public RGB/history",
+      "seed_role": "validation",
+      "seeds": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "returns": [
+        90,
+        130,
+        120,
+        130,
+        290
+      ],
+      "summary": {
+        "mean": 152,
+        "median": 130
+      },
+      "port_fidelity": "reference_only",
+      "note": "The current object stream has no road-wall topology, so the RGB BFS planner was not falsely presented as a runnable object artifact."
+    }
+  ]
+}

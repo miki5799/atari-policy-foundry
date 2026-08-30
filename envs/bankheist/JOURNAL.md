@@ -1,19 +1,19 @@
-# Journal: <game>
+# Journal: bankheist
 
 **Session-scoped and disposable.** Terse: git already records what changed.
 Durable facts belong in `MECHANICS.md`.
 
-- env / date / model: <env> / <date> / <model>
-- base commit: <`git rev-parse HEAD` at run start; two runs a month apart
-  met different substrates>
-- incumbent: `policies/<name>.py` — <IQM / median / deaths> on <seeds>
-- frozen as: <name or "not frozen">
-- held-out: <untouched | burnt by X on DATE>
+- env / date / model: bankheist / 2026-08-30 / imported by Codex
+- base commit: `4938aa4`
+- incumbent: `policies/temporal_pursuit.py` — historical held-out IQM 131; port unmeasured here
+- frozen as: not frozen in this repository
+- held-out: untouched (historical evidence used a different run)
 
 ## Counterexamples
 
 | # | Failure | Mechanism | Repair | Effect |
 |---|---|---|---|---|
+| import-1 | single snapshot scores zero | action/history state matters | temporal pursuit and stall memory | historical diagnostic IQM 153 |
 
 ## Rejected
 
@@ -22,5 +22,5 @@ Durable facts belong in `MECHANICS.md`.
 
 ## Next step (a hypothesis, not an instruction)
 
-<what you would try, and the framing it assumes — worth checking that framing
-before executing it>
+Re-establish the object policy, then use clone branches as a mechanics/safety
+instrument. The old teacher was strong but state-action imitation lost all gain.

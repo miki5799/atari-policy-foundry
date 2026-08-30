@@ -1,0 +1,107 @@
+{
+  "schema_version": "imported-policy-evidence-v1",
+  "game": "pitfall",
+  "target_dynamics": {
+    "frameskip": 4,
+    "repeat_action_probability": 0.25
+  },
+  "records": [
+    {
+      "id": "period8-survival",
+      "policy": "policies/pulse_left.py",
+      "source_workspace": "atari_discovery_suite_new_envs/pitfall",
+      "source_file_sha256": "aa1501b81af952fa7c29ae998fd14b782169998c2ef659585c3eb4da1b92da9c",
+      "observation_contract": "public RGB/history, but controller uses only its action clock",
+      "seed_role": "search",
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "returns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayed_scores": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "summary": {
+        "return_mean": 0,
+        "displayed_score_median": 2000,
+        "catastrophe_rate": 0
+      },
+      "port_fidelity": "exact",
+      "note": "All episodes reached native time truncation; this is survival collapse, not task capability."
+    },
+    {
+      "id": "vision-route-frontier",
+      "policy": "policies/grounded/vision_route.py",
+      "source_workspace": "atari_discovery_suite_new_envs/pitfall",
+      "source_file_sha256": "aa1501b81af952fa7c29ae998fd14b782169998c2ef659585c3eb4da1b92da9c",
+      "observation_contract": "original public RGB/history",
+      "seed_role": "search",
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "displayed_scores": [
+        10460,
+        8526,
+        10486,
+        8672
+      ],
+      "summary": {
+        "mean": 9536,
+        "median": 9566
+      },
+      "port_fidelity": "mechanical_object_port",
+      "note": "The port maps OCAtari Player/Stair/Rope/pit/hazard/treasure boxes into the original visual predicates. It has not reproduced the score yet."
+    },
+    {
+      "id": "object-clone-teacher-negative",
+      "policy": null,
+      "source_workspace": "pitfall_counterexample_distillation",
+      "source_commit": "af690fc",
+      "observation_contract": "diagnostic clone teacher",
+      "seed_role": "search",
+      "seeds": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "returns": [
+        -106,
+        -250,
+        -103,
+        -105,
+        -232,
+        -149,
+        -232,
+        -132,
+        -241,
+        -240
+      ],
+      "summary": {
+        "iqm": -181.8333333333,
+        "median": -190.5
+      },
+      "port_fidelity": "reference_only",
+      "note": "Teacher failed qualification; no DAgger or student was retained."
+    }
+  ]
+}

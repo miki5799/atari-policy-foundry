@@ -1,0 +1,40 @@
+{
+  "schema_version": "imported-policy-evidence-v1",
+  "game": "montezumarevenge",
+  "target_dynamics": {
+    "frameskip": 4,
+    "repeat_action_probability": 0.25
+  },
+  "records": [
+    {
+      "id": "first-skull-skill-graph",
+      "policy": "policies/grounded/first_skull_skill.py",
+      "source_workspace": "montezuma_counterexample_learning",
+      "source_commit": "b3d6830",
+      "observation_contract": "OCAtari objects and policy-owned requested-action history",
+      "seed_role": "held_out",
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "returns": [
+        2500,
+        2500,
+        2500,
+        2500,
+        2500
+      ],
+      "summary": {
+        "mean": 2500,
+        "median": 2500,
+        "min": 2500,
+        "new_room_arrivals": 5
+      },
+      "port_fidelity": "exact",
+      "note": "Clone was used only in bounded search; the artifact reaches the three-ladder frontier without clone/RAM/seed input."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "imported-policy-evidence-v1",
+  "game": "hero",
+  "target_dynamics": {
+    "frameskip": 4,
+    "repeat_action_probability": 0.25
+  },
+  "records": [
+    {
+      "id": "object-gap-planner",
+      "policy": "policies/object_gap_planner.py",
+      "source_workspace": "hero_counterexample_learning",
+      "source_commit": "5bd945e",
+      "observation_contract": "OCAtari objects and policy-owned memory",
+      "seed_role": "held_out",
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "returns": [
+        11460,
+        11460,
+        11400,
+        11400,
+        11460,
+        11840,
+        11460,
+        11460,
+        11400,
+        11460
+      ],
+      "summary": {
+        "mean": 11480,
+        "median": 11460,
+        "min": 11400,
+        "rescues": 30
+      },
+      "port_fidelity": "interface_only"
+    },
+    {
+      "id": "reward-synchronized-macro",
+      "policy": "policies/grounded/reward_macro.py",
+      "source_workspace": "atari_discovery_suite_new_envs/hero",
+      "source_file_sha256": "a4249467c7135ab7a4a648c8e7cf16c649b618a24a1afa7e013637a751b0654d",
+      "observation_contract": "original public RGB plus prior reward; pixels unused",
+      "seed_role": "validation",
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "returns": [
+        14810,
+        14810,
+        14810,
+        14810,
+        14810
+      ],
+      "summary": {
+        "mean": 14810,
+        "median": 14810
+      },
+      "port_fidelity": "mechanical_object_port",
+      "note": "The port derives the rescue transition from the public Score object because the monorepo policy API does not pass reward."
+    }
+  ]
+}

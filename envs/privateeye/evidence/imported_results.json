@@ -1,0 +1,36 @@
+{
+  "schema_version": "imported-policy-evidence-v1",
+  "game": "privateeye",
+  "target_dynamics": {
+    "frameskip": 4,
+    "repeat_action_probability": 0.25
+  },
+  "records": [
+    {
+      "id": "case-one-skill-program",
+      "policy": "policies/grounded/case_one_skill.py",
+      "source_workspace": "private_eye_counterexample_learning",
+      "source_commit": "2ce2acc",
+      "observation_contract": "OCAtari objects and policy-owned memory",
+      "seed_role": "held_out",
+      "seeds": [
+        101,
+        131,
+        173
+      ],
+      "returns": [
+        72042,
+        73072,
+        72694
+      ],
+      "summary": {
+        "mean": 72602.6666666667,
+        "median": 72694,
+        "min": 72042,
+        "major_transitions_per_episode": 5
+      },
+      "port_fidelity": "exact",
+      "note": "No seed, coordinate map, RGB, RAM, clone or realized-action input. Police return/case closure remained unsolved."
+    }
+  ]
+}

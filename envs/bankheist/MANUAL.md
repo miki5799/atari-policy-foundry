@@ -1,9 +1,14 @@
 # bankheist: manual
 
-<The game's own text, pasted by hand. This is the only environment-specific
-input a session starts with; goals, scoring and mechanics are inferred from
-here plus observation.
+Drive through a sequence of towns, rob every bank, evade police cars and use
+dynamite to destroy pursuers. Driving over a bank robs it and brings another
+police car into pursuit. Dynamite is left behind the getaway car and also
+consumes fuel.
 
-Manuals are approximate about geometry and timing and often silent about
-scoring weights. A rule taken from one is `evidence: manual` until something
-confirms it.>
+After all banks in a town have been robbed, leave through the town exit. Nine
+banks robbed in one town awards a bonus car; completing a town refills fuel.
+Later towns and levels increase pursuit pressure. Points are awarded for banks,
+police cars and bonus objectives.
+
+This is a concise paraphrase of the game instructions. Geometry, timing,
+collision behavior and exact score values remain hypotheses until observed.

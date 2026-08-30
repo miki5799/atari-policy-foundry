@@ -3,6 +3,11 @@
 One repository, one substrate, one directory per Atari environment. Learning
 happens here for every supported environment; a run is a git branch.
 
+This mirror also contains carefully imported capability frontiers from earlier
+workspaces. Read `PORTING.md` before comparing an imported result with a
+policy in this repository: original evidence and the fidelity of a port are
+recorded separately.
+
 Built around one finding from a completed Seaquest run: **progress is
 bottlenecked on acquiring the game's rules, not on policy search or policy
 representation.** So `arcade/` supplies instruments for falsifying a world model
