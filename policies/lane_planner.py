@@ -18,10 +18,10 @@ Mechanics established by diagnostic probes and complete traces (see MEMORY.md):
 * a SurfaceSubmarine patrols y = 45 after the second delivery; its reported
   box is 8x11 but clone probes put its lethal rows at player y <= 51, so the
   planner models it as 6 tall;
-* the sub is immobile for the whole delivery sequence (oxygen conversion at
-  two units per step, then four steps per diver, then a 32-step refill), so a
-  delivery column must stay clear of the patrol for roughly oxygen/2 + 60
-  decisions;
+* the sub is immobile for the whole restock: a plain restock refills oxygen at
+  two units per step, and a delivery first converts oxygen at two units per
+  step, then spends four steps per diver, then refills; either way the column
+  it surfaces in must stay clear of the patrol for that long;
 * oxygen does not drain while surfaced.
 """
 
@@ -85,6 +85,10 @@ SURFACE_FLOOR = 46.0
 STICKY_UP_GUARD = 62.0
 PATROL_RESPAWN_X = 160.0
 PATROL_SPEED = 1.0
+DELIVERY_HANDOFF = 24.0
+REFILL_RATE = 2.0
+PATROL_BLOCK = True
+GUARD_ACCIDENTAL_SURFACE = True
 
 
 def _clampx(x):
@@ -347,13 +351,18 @@ class LanePlanner:
 
         goal_x, goal_y = px, py
         target = None
+        block_surface = False
         if want_surface:
             goal_y = SURFACE_Y
-            if patrol is not None and cargo >= CARGO_FULL:
-                # The delivery freezes the sub in place for roughly
-                # oxygen/2 + 60 decisions, so surface in the column with the
-                # longest clear patrol window.  Waiting below the patrol band
-                # for a longer window was tried and lost more than it saved.
+            if patrol is not None:
+                # Surfacing locks the sub in place for the whole restock, and
+                # complete traces show the patrol simply driving over it.  Pick
+                # the column whose patrol window outlasts the restock.
+                if cargo >= CARGO_FULL:
+                    lock = oxygen / REFILL_RATE + DELIVERY_HANDOFF + (
+                        FULL_OXYGEN / REFILL_RATE)
+                else:
+                    lock = (FULL_OXYGEN - oxygen) / REFILL_RATE
                 best_x, best_gap = px, self._patrol_gap(px, patrol)
                 candidate = MIN_X
                 while candidate <= MAX_X:
@@ -364,6 +373,13 @@ class LanePlanner:
                         best_x, best_gap = candidate, gap
                     candidate += 8.0
                 goal_x = best_x
+                if (
+                    PATROL_BLOCK
+                    and py > SURFACE_Y
+                    and oxygen > PANIC_OXYGEN
+                    and self._patrol_gap(px, patrol) < lock
+                ):
+                    block_surface = True
         elif divers:
             best = None
             for d in divers:
@@ -418,6 +434,19 @@ class LanePlanner:
                     continue
                 if dy < 0.0 and py <= STICKY_UP_GUARD:
                     continue
+            elif ny <= SURFACE_Y < py and (
+                block_surface
+                or (
+                    GUARD_ACCIDENTAL_SURFACE
+                    and not want_surface
+                    and oxygen < FULL_OXYGEN
+                )
+            ):
+                # Touching the surface always spends the restock: with a
+                # partial hold it silently costs a diver and freezes the sub
+                # in the patrol's path, which complete traces showed happening
+                # while the planner was only trying to dodge upwards.
+                continue
             wall = 0.0
             if nx <= MIN_X + WALL_MARGIN or nx >= MAX_X - WALL_MARGIN:
                 wall = WALL_PENALTY
