@@ -41,6 +41,10 @@ EDGE_MARGIN = 6.0
 DRIFT_LOOKAHEAD = 3
 DEADBAND = 2.0
 WAIT_HORIZON = 22       # decisions ahead the shuffle looks for an alignment
+# A fish is 200 points -- twenty iceblocks at level 1 -- and the policy spends
+# about five decisions a rung standing still anyway, so one within a short walk
+# is nearly free.  Only chased while nothing hostile is closing.
+FISH_REACH = 40.0
 
 VELOCITY_WINDOW = 9     # decisions of phase history behind a speed estimate
 
@@ -180,6 +184,37 @@ class LadderPolicy:
             if o.category in HAZARDS and abs(o.y - y) < 6
         ]
 
+    def _fish(self, observation, row: int, px: float):
+        """A GreenFish on this row we can walk onto without leaving the plate.
+
+        The walk is judged where it ends, and both ends move: the fish drifts
+        at its own speed and the plate we are standing on carries the safe band
+        along with it.  Comparing a meeting point against today's band rejects
+        every chase worth making -- a plate is only 24px wide but it travels.
+        """
+        lo, hi = self._safe_band(observation, row, px)
+        if lo is None:
+            return None
+        plate_v = self.plates.of(PLATE_Y[row]) if PLATE_Y[row] is not None else 0.0
+        best = None
+        for o in observation.objects:
+            if o.category != "GreenFish" or abs(o.y - ROW_Y[row]) >= 6:
+                continue
+            v = self.hostiles.of((o.category, o.y))
+            gap = o.x - px
+            if abs(gap) > FISH_REACH or abs(gap) < DEADBAND:
+                continue
+            closing = WALK_SPEED - (v if gap > 0 else -v)
+            if closing <= 0.2:                # it outruns us; not worth the walk
+                continue
+            when = abs(gap) / closing
+            meet = o.x + v * when
+            if not lo + plate_v * when <= meet <= hi + plate_v * when:
+                continue
+            if best is None or abs(gap) < abs(best - px):
+                best = meet
+        return best
+
     def _landing_ok(self, observation, row: int, px: float,
                     clearance: float, ahead: float) -> bool:
         for x, v in self._threats(observation, row):
@@ -312,6 +347,11 @@ class LadderPolicy:
         preferred = row + 1 if self.descending else row - 1
         other = row - 1 if self.descending else row + 1
         self.mode = f"row{row}{'d' if self.descending else 'u'}"
+
+        fish = self._fish(observation, row, px)
+        if fish is not None and self._threat_in(observation, row, px) > REACT_WITHIN:
+            self.mode += "f"
+            return "RIGHT" if fish > px else "LEFT"
 
         # Standing on ice the model cannot see.  Only three plates per row are
         # reported, computed modulo the screen width, so a plate drifting off
