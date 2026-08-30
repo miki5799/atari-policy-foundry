@@ -12,8 +12,9 @@ Mechanics established by diagnostic probes and complete traces (see MEMORY.md):
 * reaching y = 46 with 6 carried divers converts every remaining oxygen unit
   into points and then delivers all six -- this dominates the score;
 * reaching y = 46 with 1..5 carried divers refills oxygen and costs one diver;
-* reaching y = 46 with 0 carried divers is fatal, but only after the sub
-  has been deeper than y = 62; bobbing inside 46..62 is free and refills;
+* surfacing is a restock: it refills oxygen and charges one carried diver,
+  so reaching y = 46 with an empty hold is fatal exactly when oxygen is below
+  its 64-unit maximum, and free when the tank is already full;
 * a SurfaceSubmarine patrols y = 45 after the second delivery;
 * oxygen does not drain while surfaced.
 """
@@ -54,7 +55,7 @@ TORPEDO_RANGE = 130.0
 REFILL_OXYGEN = 21.0
 PANIC_OXYGEN = 9.0
 CARGO_FULL = 6
-SHALLOW_Y = 62.0
+FULL_OXYGEN = 64.0
 WALL_MARGIN = 12.0
 
 
@@ -88,7 +89,6 @@ class LanePlanner:
         self.facing = 1
         self.target_id = None
         self.surfaced_steps = 0
-        self.deep = False
 
     # ---------------------------------------------------------------- helpers
     @staticmethod
@@ -167,10 +167,9 @@ class LanePlanner:
             elif cat in HOSTILE and not t["hud"]:
                 enemies.append(_Enemy(t))
 
-        if py > SHALLOW_Y:
-            self.deep = True
-        elif py <= SURFACE_Y:
-            self.deep = False
+        # Surfacing restocks oxygen at the price of one diver; with an empty
+        # hold that price can only be paid with a life.
+        may_surface = cargo >= 1 or oxygen >= FULL_OXYGEN
 
         # ------------------------------------------------------------ goal
         # Ascending with an empty hold is fatal, so a surface goal always
@@ -202,7 +201,13 @@ class LanePlanner:
             # No diver in sight: hold a shallow station where the wave is thin
             # and the ascent is short.  Oxygen is frozen at the surface, so a
             # loaded hold waits at 46 for free.
-            goal_y = SURFACE_Y + STEP if (cargo >= 1 and self.deep) else SURFACE_Y
+            # Free parking only exists with an empty hold and a full tank;
+            # otherwise hold one row down rather than spend a diver on a
+            # restock we do not need yet.
+            if cargo == 0 and oxygen >= FULL_OXYGEN:
+                goal_y = SURFACE_Y
+            else:
+                goal_y = SURFACE_Y + STEP
             goal_x = min(max(px, MIN_X + 30.0), MAX_X - 30.0)
 
         goal_y = _clampy(goal_y)
@@ -222,7 +227,7 @@ class LanePlanner:
             nx = _clampx(px + dx * STEP)
             ny = _clampy(py + dy * STEP)
             # surfacing with an empty hold is fatal
-            if ny <= SURFACE_Y and cargo == 0 and self.deep:
+            if ny <= SURFACE_Y < py and not may_surface:
                 continue
             wall = 0.0
             if nx <= MIN_X + WALL_MARGIN or nx >= MAX_X - WALL_MARGIN:
