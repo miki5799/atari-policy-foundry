@@ -15,7 +15,9 @@ Mechanics established by diagnostic probes and complete traces (see MEMORY.md):
 * surfacing is a restock: it refills oxygen and charges one carried diver,
   so reaching y = 46 with an empty hold is fatal exactly when oxygen is below
   its 64-unit maximum, and free when the tank is already full;
-* a SurfaceSubmarine patrols y = 45 after the second delivery;
+* a SurfaceSubmarine patrols y = 45 after the second delivery; its reported
+  box is 8x11 but clone probes put its lethal rows at player y <= 51, so the
+  planner models it as 6 tall;
 * oxygen does not drain while surfaced.
 """
 
@@ -34,6 +36,8 @@ TORPEDO_DY = 7.0
 LANES = (69.0, 93.0, 117.0, 141.0)
 
 HOSTILE = ("Shark", "Submarine", "EnemyMissile", "SurfaceSubmarine")
+# Reported height minus the rows that clone probes showed to be harmless.
+HEIGHT_OVERRIDE = {"SurfaceSubmarine": 6.0}
 
 MOVES = (
     ("NOOP", 0.0, 0.0),
@@ -51,6 +55,8 @@ HORIZON = 5
 MARGIN_X = 2.0
 MARGIN_Y = 2.0
 SHARK_PAD = 2.0
+CLEARANCE_CAP = 20.0
+CLEARANCE_WEIGHT = 45.0
 TORPEDO_RANGE = 130.0
 REFILL_OXYGEN = 21.0
 PANIC_OXYGEN = 9.0
@@ -74,7 +80,7 @@ class _Enemy:
         self.x = t["x"]
         self.y = t["y"]
         self.w = t["width"]
-        self.h = t["height"]
+        self.h = HEIGHT_OVERRIDE.get(t["category"], t["height"])
         self.vx = t["vx"]
         self.vy = t["vy"]
         self.cat = t["category"]
@@ -112,6 +118,39 @@ class LanePlanner:
             if lo_y <= max(ey0, ey1) + e.h + pad and min(ey0, ey1) - pad <= hi_y:
                 return True
         return False
+
+    def _clearance(self, px, py, dx, dy, enemies, horizon):
+        """Smallest box separation while holding this move; a soft fallback.
+
+        When no primitive keeps a clear route the depth score is uninformative,
+        and complete traces showed the goal term then steering straight into
+        the nearest enemy.  Ranking the doomed set by separation keeps the
+        least-committed option.
+        """
+        worst = CLEARANCE_CAP
+        cx, cy = px, py
+        for step in range(1, horizon + 1):
+            nx = _clampx(cx + dx * STEP)
+            ny = _clampy(cy + dy * STEP)
+            lo_x = min(cx, nx)
+            hi_x = max(cx, nx) + PLAYER_W
+            lo_y = min(cy, ny)
+            hi_y = max(cy, ny) + PLAYER_H
+            for e in enemies:
+                pad = SHARK_PAD if e.cat == "Shark" else 0.0
+                ex0 = e.x + e.vx * (step - 1)
+                ex1 = e.x + e.vx * step
+                ey0 = e.y + e.vy * (step - 1)
+                ey1 = e.y + e.vy * step
+                gap_x = max(min(ex0, ex1) - hi_x, lo_x - (max(ex0, ex1) + e.w))
+                gap_y = max(min(ey0, ey1) - pad - hi_y, lo_y - (max(ey0, ey1) + e.h + pad))
+                gap = max(gap_x, gap_y)
+                if gap < worst:
+                    worst = gap
+                    if worst <= -CLEARANCE_CAP:
+                        return -CLEARANCE_CAP
+            cx, cy = nx, ny
+        return worst
 
     def _survivable_depths(self, px, py, enemies, depth):
         """For every primitive move, how many steps a clear path can be kept.
@@ -265,6 +304,9 @@ class LanePlanner:
                 wall = 8.0
             progress = -(abs(nx - goal_x) + 1.4 * abs(ny - goal_y)) - wall
             score = 1000.0 * depths[index] + progress
+            if depths[index] < HORIZON:
+                score += CLEARANCE_WEIGHT * self._clearance(
+                    px, py, dx, dy, near, HORIZON)
             if dx == 0.0 and dy == 0.0:
                 score -= 6.0
             if dx * self.prev_dx < 0 or dy * self.prev_dy < 0:

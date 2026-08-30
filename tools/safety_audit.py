@@ -74,9 +74,9 @@ def audit(env, pol, mod, ring, rollout):
                    if t["category"] in mod.HOSTILE and not t["hud"]]
         near = [e for e in enemies if abs(e.x - p["x"]) < 110 and abs(e.y - p["y"]) < 60]
         survive = []
-        pred = {}
+        depths = pol._survivable_depths(p["x"], p["y"], near, mod.HORIZON)
+        pred = {mod.MOVES[i][0]: depths[i] for i in range(len(mod.MOVES))}
         for name, dx, dy in mod.MOVES:
-            pred[name] = pol._first_hit(p["x"], p["y"], dx, dy, near, mod.HORIZON)
             env.restore_state(snap)
             ok = True
             for _ in range(rollout):
@@ -90,10 +90,10 @@ def audit(env, pol, mod, ring, rollout):
                 survive.append(name)
         env.restore_state(snap)
         false_safe = [n for n in MOVE_NAMES
-                      if pred[n] > mod.HORIZON and n not in survive]
+                      if pred[n] >= mod.HORIZON and n not in survive]
         print(f" step {step} P=({p['x']:.0f},{p['y']:.0f}) act={act} "
               f"| truly safe: {','.join(survive) if survive else 'NONE'} "
-              f"| model-safe: {','.join(n for n in MOVE_NAMES if pred[n] > mod.HORIZON)} "
+              f"| model-safe: {','.join(n for n in MOVE_NAMES if pred[n] >= mod.HORIZON)} "
               f"| FALSE-SAFE: {','.join(false_safe)}")
         if step == ring[-1][0]:
             ent = sorted(((e.cat, round(e.x - p["x"]), round(e.y - p["y"]), round(e.vx,1), round(e.vy,1))
