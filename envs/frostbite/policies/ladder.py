@@ -50,6 +50,7 @@ HAZARD_CLEARANCE = 14.0
 DANGER_RADIUS = 12.0
 THREAT_HORIZON = 14
 REACT_WITHIN = 10
+WALK_MARGIN_STEPS = 4   # decisions of slack at the end of a planned walk
 
 # Measured: UP enters the finished igloo for player.x in [Door.x-3, Door.x+4]
 # and is a no-op everywhere else on the shore.  The band is 8px wide and a walk
@@ -185,6 +186,26 @@ class LadderPolicy:
                 return False
         return True
 
+    def _walk_safe(self, observation, row: int, px: float, goal: float) -> bool:
+        """Could we walk from px to goal without a hostile meeting us there?
+
+        The bear crosses the shore right to left at 1.5px a decision while the
+        player walks at 2, so whether the run to the door is survivable is
+        decided entirely by which side of us the bear is on when we start.
+        """
+        threats = self._threats(observation, row)
+        if not threats:
+            return True
+        direction = WALK_SPEED if goal > px else -WALK_SPEED
+        steps = int(abs(goal - px) / WALK_SPEED) + WALK_MARGIN_STEPS
+        for t in range(steps + 1):
+            x = px + direction * t
+            x = min(x, goal) if direction > 0 else max(x, goal)
+            for hx, hv in threats:
+                if abs((hx + hv * t) - x) < HAZARD_CLEARANCE:
+                    return False
+        return True
+
     def _threat_in(self, observation, row: int, px: float) -> int:
         """Decisions until a hostile on this row is on top of us, standing."""
         threats = self._threats(observation, row)
@@ -246,10 +267,17 @@ class LadderPolicy:
             self.mode = "enter"
             if door.x + DOOR_LO <= px <= door.x + DOOR_HI:
                 return "UP"
-            if self._threat_in(observation, 0, px) <= REACT_WITHIN:
-                self.mode = "enter?"
-                return self._retreat(observation, px)
-            return "RIGHT" if px < door.x + DOOR_LO else "LEFT"
+            goal = door.x + (DOOR_LO + DOOR_HI) / 2.0
+            if self._walk_safe(observation, 0, px, goal):
+                return "RIGHT" if goal > px else "LEFT"
+            # The bear is in the way.  The ice is out of its reach, so drop off
+            # the shore and come back up once it has walked past.
+            self.mode = "enter^"
+            jump = self._plan(observation, 0, px, 1, HAZARD_CLEARANCE)
+            if jump is not None:
+                return self._commit(0, 1, px, jump)
+            self.mode = "enter?"
+            return self._retreat(observation, px)
 
         self.mode = "launch"
         jump = self._plan(observation, 0, px, 1, HAZARD_CLEARANCE)
@@ -296,6 +324,10 @@ class LadderPolicy:
         band = None
 
         jump = self._plan(observation, row, px, preferred, HAZARD_CLEARANCE, band)
+        if jump is not None and door is not None and preferred == 0:
+            goal = door.x + (DOOR_LO + DOOR_HI) / 2.0
+            if not self._walk_safe(observation, 0, jump[0], goal):
+                jump = None                   # wait on the ice for the bear
         if jump is not None:
             return self._commit(row, preferred, px, jump)
 
