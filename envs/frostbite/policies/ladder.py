@@ -278,6 +278,19 @@ class LadderPolicy:
         other = row - 1 if self.descending else row + 1
         self.mode = f"row{row}{'d' if self.descending else 'u'}"
 
+        # Standing on ice the model cannot see.  Only three plates per row are
+        # reported, computed modulo the screen width, so a plate drifting off
+        # the left edge leaves the object stream while the player is still on
+        # it -- and it is about to be gone for real.  Idling here is fatal;
+        # any jump beats it.
+        if self._footing(observation, row, px) is None:
+            for clearance in (HAZARD_CLEARANCE, 0.0):
+                for target in (preferred, other):
+                    jump = self._plan(observation, row, px, target, clearance)
+                    if jump is not None:
+                        self.mode += "^"
+                        return self._commit(row, target, px, jump)
+
         # Climbing out at an arbitrary x means walking the length of the shore
         # past a bear that is faster to reach us than we are to reach the door.
         band = None
