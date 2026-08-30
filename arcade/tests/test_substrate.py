@@ -106,6 +106,13 @@ def test_impact_walks_back_over_freeze_then_absence():
     idle = [(i, _frame(0.0)) for i in range(MAX_FREEZE + 20)]
     assert not locate_impact(idle, len(idle) - 1).trustworthy
 
+    # Frostbite's last life: the episode ends before the sprite is removed,
+    # so there is no animation to cross and the index is only the decision
+    # the counter dropped on -- measured 7 decisions after the real cause.
+    bare = [(i, _frame(float(i))) for i in range(12)]
+    impact = locate_impact(bare, len(bare) - 1)
+    assert not impact.animated and not impact.trustworthy
+
 
 def test_paired_compare_flags_the_noise_floor():
     """The shape of a real ALE panel: huge spread, tiny inconsistent effect."""

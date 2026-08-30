@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from arcade.games import ENVS_DIR, available_games, env_dir, load_game
+from arcade.life import DEATH_ANIMATION_SLACK, DeathWatch, locate_impact
 from arcade.object_env import ProbeEnvironment
 
 TEMPLATE = ENVS_DIR / "_template"
@@ -84,6 +85,11 @@ def check(name: str, steps: int = 400) -> None:
         print(f"  ran {step} random steps, return {reward}")
         print(f"  categories: {', '.join(sorted(categories))}")
 
+        measure_death_lag(name, config)
+
+        env.reset(seed=0)
+        for _ in range(60):
+            env.step(rng.choice(actions))
         snapshot = env.clone_state()
         script = [rng.choice(actions) for _ in range(12)]
 
@@ -104,6 +110,55 @@ def check(name: str, steps: int = 400) -> None:
     if not manual.exists() or "<Paste" in manual.read_text():
         print(f"  NOTE: {manual} is still a placeholder")
     print("  ok")
+
+
+def measure_death_lag(name: str, config, *, episodes: int = 3) -> None:
+    """How late is the life counter, and does the configured slack cover it?
+
+    Every survival test in `arcade.life` runs on past the requested horizon by
+    this margin.  Too small and a fatal contact hides behind the animation and
+    the branch is reported as survivable -- the single most expensive way to be
+    wrong about a game.
+    """
+    from arcade.object_env import ArtifactEnvironment
+
+    lags: list[int] = []
+    unanimated = 0
+    for seed in range(episodes):
+        history = []
+        with ArtifactEnvironment(name, seed=seed) as env:
+            observation = env.reset(seed=seed)
+            watch = DeathWatch()
+            watch.reset(env.telemetry())
+            rng = random.Random(seed)
+            actions = env.action_meanings
+            for _ in range(4000):
+                history.append((len(history), observation))
+                transition = env.step(rng.choice(actions))
+                if watch.update(env.telemetry()):
+                    impact = locate_impact(history, len(history) - 1)
+                    lags.append(impact.absent_frames + impact.frozen_frames)
+                    unanimated += not impact.animated
+                observation = transition.observation
+                if transition.done:
+                    break
+    if not lags:
+        print("  death lag: no deaths seen under random play")
+        return
+    slack = config.death_animation_slack or DEATH_ANIMATION_SLACK
+    worst = max(lags)
+    source = "game.json" if config.death_animation_slack else "default"
+    print(f"  death lag: {len(lags)} deaths, animation up to {worst} decisions; "
+          f"slack {slack} ({source})")
+    if unanimated:
+        print(f"  NOTE: {unanimated} death(s) had no animation to walk back over; "
+              "those attributions are flagged untrustworthy")
+    if worst >= slack:
+        raise SystemExit(
+            f"  FAIL: death_animation_slack {slack} does not clear an observed "
+            f"{worst}-decision animation. Survival tests would report dead "
+            f"branches as alive. Set death_animation_slack in {name}/game.json."
+        )
 
 
 def main() -> None:

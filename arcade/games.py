@@ -28,6 +28,7 @@ class GameConfig:
     repeat_action_probability: float
     grounding: str
     seed_panels: dict[str, tuple[int, ...]]
+    death_animation_slack: int | None = None
     notes: str = ""
 
     @property
@@ -59,6 +60,7 @@ def load_game(name: str) -> GameConfig:
         repeat_action_probability=raw["repeat_action_probability"],
         grounding=raw["grounding"],
         seed_panels={k: tuple(v) for k, v in raw["seed_panels"].items()},
+        death_animation_slack=raw.get("death_animation_slack"),
         notes=raw.get("notes", ""),
     )
 

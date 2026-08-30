@@ -293,10 +293,11 @@ class Probe:
     ) -> int | None:
         """Advance until the avatar actually responds to input; return the step.
 
-        Every game measured here ignores the joystick through an opening
-        animation -- 41 decisions in Kangaroo, 33 in Seaquest while the tank
-        fills.  Probing inside that window reports a world with no controls,
-        which is a very convincing way to start with a wrong model.
+        Most games ignore the joystick through an opening animation -- 35
+        decisions in Kangaroo, 26 in Seaquest while the tank fills, 11 in
+        Frostbite, none in Bank Heist.  Probing inside that window reports a
+        world with no controls, which is a convincing way to start with a
+        wrong model.
         """
         for step in range(0, max_steps, stride):
             snapshot = self.mark("_control")

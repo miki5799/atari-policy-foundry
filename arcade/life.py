@@ -6,11 +6,13 @@ clone-derived measurement built on top of them:
 1. HUD life counters stop being drawn at zero in several games, so counting
    them undercounts deaths.  This module reads the emulator's own life counter
    through `env.telemetry()` instead.
-2. After a fatal contact the world freezes for an explosion animation and the
-   player sprite keeps being drawn for roughly 8-14 decisions.  A rollout that
-   asks "is the player still on screen" therefore reports a dead branch as
-   alive.  `DEATH_ANIMATION_SLACK` is the margin every survival test must
-   clear.
+2. After a fatal contact the life counter does not drop for many decisions,
+   while the player sprite freezes, vanishes, or simply carries on being
+   drawn.  A rollout shorter than that lag reports a dead branch as alive.
+   `DEATH_ANIMATION_SLACK` is the margin every survival test must clear, and
+   it is game-specific: 23 decisions in Seaquest, 30 in Frostbite.  An
+   environment can narrow it with `death_animation_slack` in its `game.json`;
+   `arcade.newenv --check` measures what the game actually does.
 
 Measured on Seaquest, a death runs: fatal contact -> the player sprite freezes
 in place for ~8 decisions -> the sprite stops being drawn for ~14 more -> only
@@ -22,6 +24,14 @@ which lands on the decision that actually caused the death.  Attributing a
 death to the counter's own step would name a state ~23 decisions stale, with
 every other object long since moved on -- which is how a quarter of deaths in
 the reference run ended up unattributable.
+
+The walk-back only works when there is an animation to walk back over.  In
+Frostbite the last life is the exception: the episode ends before the sprite is
+removed, so nothing freezes and nothing vanishes, and the walk-back lands on the
+counter's own step -- measured at 7 decisions after the point of no return.
+`Impact.animated` reports whether the walk-back crossed anything at all, and an
+unanimated attribution is not trustworthy: it is the counter's step, not a
+located impact.
 """
 
 from __future__ import annotations
@@ -32,7 +42,9 @@ from typing import Any, Callable, Sequence
 from .contracts import PolicyObservation
 
 
-DEATH_ANIMATION_SLACK = 20
+# Safe for every environment measured so far (Frostbite is the longest, at
+# 30).  An environment may narrow it in its `game.json`.
+DEATH_ANIMATION_SLACK = 40
 
 
 def world_signature(observation: PolicyObservation) -> tuple:
@@ -79,9 +91,19 @@ class Impact:
     capped: bool
 
     @property
+    def animated(self) -> bool:
+        """Did the walk-back cross a freeze or an absence at all?"""
+        return self.absent_frames + self.frozen_frames > 0
+
+    @property
     def trustworthy(self) -> bool:
-        """False when the walk-back may have run into ordinary idling."""
-        return not self.capped
+        """False when the walk-back had nothing to go on, or may be idling.
+
+        Without an animation to cross, `index` is just the decision the life
+        counter dropped on, which in every game measured here is several
+        decisions after the cause.
+        """
+        return not self.capped and self.animated
 
 
 def locate_impact(
@@ -139,12 +161,12 @@ def survives(
     """Does this action sequence keep the player alive, freeze included?
 
     Restores `snapshot`, plays `actions` (padded with `filler`), and runs on for
-    `DEATH_ANIMATION_SLACK` further decisions so a fatal contact inside the
-    sequence cannot hide behind the explosion animation.
+    the environment's death-animation slack so a fatal contact inside the
+    sequence cannot hide behind the animation.
     """
     env.restore_state(snapshot)
     lives_before = env.telemetry().lives
-    total = (horizon or len(actions)) + DEATH_ANIMATION_SLACK
+    total = (horizon or len(actions)) + _slack(env)
     for index in range(total):
         action = actions[index] if index < len(actions) else filler
         transition = env.step(action)
@@ -153,6 +175,12 @@ def survives(
         if transition.terminated or transition.truncated:
             return False
     return True
+
+
+def _slack(env) -> int:
+    """The environment's death-animation slack, or the safe default."""
+    config = getattr(env, "config", None)
+    return getattr(config, "death_animation_slack", None) or DEATH_ANIMATION_SLACK
 
 
 def survival_horizon(

@@ -8,20 +8,25 @@ environment's `MECHANICS.md`.
 is read at the start of every run, and the cost of a stale or merely-plausible
 line is paid by every future session.
 
-- Death is not where it looks: after a fatal contact the player sprite is often
-  drawn, frozen, for many decisions while the rest of the world keeps moving.
-  Survival tests shorter than the freeze report dead branches as alive.
-  (seaquest; `arcade.life` exists for this)
-- HUD counters can stop being drawn at their extreme value rather than showing
-  it. Prefer the emulator's own counter for ground truth. (seaquest)
+- Death is not where it looks: the life counter lags the fatal contact by
+  14-30 decisions while the sprite freezes, vanishes, or just carries on being
+  drawn. Survival tests shorter than that lag report dead branches as alive.
+  Measured: bankheist 14, kangaroo 16, seaquest 23, frostbite 30.
+  (all four; `arcade.life`, and `arcade.newenv --check` measures it)
+- The walk-back only works when there is an animation to cross. Frostbite's last
+  life ends before the sprite is removed, and the attribution then lands on the
+  counter's own step, 7 decisions late. (frostbite; `Impact.animated`)
+- HUD counters can stop being drawn rather than show their extreme value, and
+  may carry no value at all. Prefer the emulator's own counter.
+  (seaquest, frostbite)
 - Reported object boxes are not always collision boxes, and the error can be
   large and category-specific. (seaquest)
-- Games ignore input during an opening animation — 30 decisions in Seaquest, 35
-  in Kangaroo. Probes that start at reset measure the animation.
-  (seaquest, kangaroo; `Probe.wait_for_control`)
+- Games ignore input during an opening animation: kangaroo 35, seaquest 26,
+  frostbite 11, bankheist 0. Probes that start at reset measure the animation.
+  (all four; `Probe.wait_for_control`)
 - A single decision may move nothing; hold an action to see what it does, and
   read the effect against NOOP rather than absolutely, because gravity moves the
-  player under NOOP too. (seaquest, kangaroo; `action_effects(repeat=...)`)
+  player under NOOP too. (seaquest, kangaroo, frostbite; `action_effects(repeat=)`)
 - Sticky actions are a mechanism, not just noise: a repeated request carries the
   agent into states it never chose, and that matters most next to an
   irreversible transition. (seaquest)
