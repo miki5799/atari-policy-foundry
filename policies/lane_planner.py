@@ -87,7 +87,7 @@ FULL_OXYGEN = 64.0
 WALL_MARGIN = 12.0
 WALL_PENALTY = 8.0
 SURFACE_FLOOR = 46.0
-STICKY_UP_GUARD = 62.0
+STICKY_UP_GUARD = 50.0
 PATROL_RESPAWN_X = 160.0
 PATROL_SPEED = 1.0
 DELIVERY_HANDOFF = 24.0
@@ -393,6 +393,7 @@ class LanePlanner:
                     and self._patrol_gap(px, patrol) < lock
                 ):
                     block_surface = True
+                    goal_y = STICKY_UP_GUARD + STEP
         elif divers:
             best = None
             for d in divers:
@@ -413,10 +414,8 @@ class LanePlanner:
             # Free parking only exists with an empty hold and a full tank;
             # otherwise hold one row down rather than spend a diver on a
             # restock we do not need yet.
-            if cargo == 0 and oxygen >= FULL_OXYGEN:
+            if oxygen >= FULL_OXYGEN:
                 goal_y = SURFACE_Y
-            elif may_surface:
-                goal_y = SURFACE_Y + STEP
             else:
                 goal_y = STICKY_UP_GUARD + STEP
             goal_x = min(max(px, MIN_X + 30.0), MAX_X - 30.0)
@@ -442,24 +441,19 @@ class LanePlanner:
             # and a sticky repeat of an upward request can carry the sub onto
             # the surface on its own: complete traces showed the planner idling
             # at y=48/52 with an empty hold and dying to a repeated UP.
-            if not may_surface:
+            # Touching the surface always spends the restock: it costs a
+            # carried diver, or a life with an empty hold, and freezes the sub
+            # in the patrol's path for the whole refill.  Complete traces
+            # showed both an unwanted restock and an empty-hold death arriving
+            # through a sticky repeat of an upward request, so an unwanted
+            # ascent is kept a full step away rather than one pixel.
+            if GUARD_ACCIDENTAL_SURFACE and not (
+                (want_surface and not block_surface) or oxygen >= FULL_OXYGEN
+            ):
                 if ny <= SURFACE_FLOOR:
                     continue
                 if dy < 0.0 and py <= STICKY_UP_GUARD:
                     continue
-            elif ny <= SURFACE_Y < py and (
-                block_surface
-                or (
-                    GUARD_ACCIDENTAL_SURFACE
-                    and not want_surface
-                    and oxygen < FULL_OXYGEN
-                )
-            ):
-                # Touching the surface always spends the restock: with a
-                # partial hold it silently costs a diver and freezes the sub
-                # in the patrol's path, which complete traces showed happening
-                # while the planner was only trying to dodge upwards.
-                continue
             wall = 0.0
             if nx <= MIN_X + WALL_MARGIN or nx >= MAX_X - WALL_MARGIN:
                 wall = WALL_PENALTY
