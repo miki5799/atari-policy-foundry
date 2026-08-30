@@ -1,59 +1,67 @@
 """Frostbite ladder controller.
 
-Rows are a ladder: shore at the top, four ice rows below.  A traversal of the
-ladder is worth one iceblock per row whose ice is still white, so the policy
-shuttles down and up, jumping only when a plate on the destination row will be
-under the player at landing time.
+The screen is a five-rung ladder: the shore on top, then four rows of drifting
+ice.  Landing on a row whose ice is still white adds a block to the igloo, all
+four rows turn white again once all four are blue, and a finished igloo is
+entered from the shore.  So the policy shuttles down and up the ladder, and
+almost all of its work is deciding *when* a jump is safe: a jump takes seven
+decisions, the destination plate keeps drifting throughout, and standing still
+next to a hostile is the one thing that is reliably fatal.
 """
 
 from __future__ import annotations
 
 POLICY_MANIFEST = {
-    "notes": "row ladder with predicted landing windows",
+    "notes": "row ladder; predicted landing windows, committed jumps, threat escape",
 }
 
+# --------------------------------------------------------------------- world
 # Player standing y, top to bottom: shore, then the four ice rows.
 ROW_Y = (56.0, 82.0, 108.0, 134.0, 160.0)
 # The FloatingBlock y that belongs to each ice row.
 PLATE_Y = (None, 96.0, 122.0, 148.0, 174.0)
+SCREEN_W = 160.0
 
 JUMP_STEPS = 7          # decisions from pressing a jump to standing again
 AIR_SPEED = 1.0         # px per decision of lateral steering while airborne
-SCREEN_W = 160.0
-PLAYER_W = 8.0
+WALK_SPEED = 2.0        # px per decision of walking, relative to the plate
+REACH_BACK = 6.0        # measured lateral range of one jump, left and right
+REACH_FORWARD = 7.0
 
 # A plate supports the player while player.x lies in
-# [plate.x - SUPPORT_SLACK, plate.x + plate.width - SUPPORT_BITE].
+# [plate.x - SUPPORT_SLACK, plate.x + plate.width - SUPPORT_BITE].  Measured by
+# walking off both ends of a 24px plate: standing at -4 and +20, gone at -6
+# and +22.
 SUPPORT_SLACK = 5.0
 SUPPORT_BITE = 3.0
 LANDING_MARGIN = 3.0    # px of window given up at each end when committing
-# While waiting for an alignment the player walks along the plate he is
-# standing on.  Walking to the literal edge of its support window is what
-# drowns him: the walk is 2px a decision and the plate slides half a pixel
-# under him, so the last safe-looking step lands him half off.
+# Walking to the literal edge of the support window is what drowns the player:
+# the walk is 2px a decision and the plate slides under him meanwhile.
 EDGE_MARGIN = 6.0
-DRIFT_LOOKAHEAD = 3     # decisions of plate motion the margin must survive
-DEADBAND = 2.0          # px within which shuffling is not worth the risk
+DRIFT_LOOKAHEAD = 3
+DEADBAND = 2.0
 
-HAZARDS = ("Bird", "Crab", "Clam")
+VELOCITY_WINDOW = 9     # decisions of phase history behind a speed estimate
+
+# Player and hostile are both 8px wide; every fatal contact observed sat at
+# |dx| <= 7 with the player standing on the row.
+HAZARDS = ("Bird", "Crab", "Clam", "Bear")
 HAZARD_CLEARANCE = 14.0
+DANGER_RADIUS = 12.0
+THREAT_HORIZON = 14
+REACT_WITHIN = 10
 
-# The finished igloo is entered by pressing UP while standing under its door.
-# Walking right simply passes underneath it, and DOWN from the shore is a jump
-# into the sea: both cost a life at the moment the level is already won.
-# Measured: UP enters for player.x in [Door.x - 3, Door.x + 4] and is a no-op
-# everywhere else on the shore.  The band is 8px wide and a walk step is 2px,
-# so stepping toward it can never straddle it -- an earlier ±3 tolerance around
-# a single point did, and stalled for the rest of the episode on x = want - 3.
+# Measured: UP enters the finished igloo for player.x in [Door.x-3, Door.x+4]
+# and is a no-op everywhere else on the shore.  The band is 8px wide and a walk
+# step is 2px, so stepping toward it cannot straddle it.
 DOOR_LO = -3.0
 DOOR_HI = 4.0
 
-
-VELOCITY_WINDOW = 9     # decisions of phase history used to estimate row speed
+SHORE_LO, SHORE_HI = 4.0, 148.0
 
 
 def _spacing(width: float) -> float:
-    """Plates in a row repeat every `spacing` pixels; the width fixes which."""
+    """Plates in a row repeat every `spacing` px; the width fixes which."""
     return 32.0 if width > 20.0 else 16.0
 
 
@@ -62,83 +70,82 @@ def _wrap(d: float, period: float) -> float:
     return d - period if d > period / 2 else d
 
 
-def _wrapped_delta(new: float, old: float) -> float:
-    return _wrap(new - old, SCREEN_W)
+class _Drift:
+    """One horizontal speed per track, estimated from its repeating phase.
+
+    Everything that drifts in Frostbite comes in evenly spaced copies that
+    share a speed -- plates at base + k*spacing, hostiles at base and base+32 --
+    so a track's position is one number, `x mod spacing`, and differencing that
+    survives both the screen wrap and copies appearing and disappearing.
+    Differencing individual objects survives neither.
+    """
+
+    def __init__(self) -> None:
+        self.history: dict[object, list[float]] = {}
+        self.speed: dict[object, float] = {}
+
+    def update(self, key, xs, period: float) -> None:
+        phase = min(xs) % period
+        track = self.history.setdefault(key, [])
+        if track and abs(_wrap(phase - track[-1], period)) > period / 2 - 1:
+            track.clear()                     # ambiguous: half a period at once
+        track.append(phase)
+        del track[:-VELOCITY_WINDOW]
+        if len(track) >= 3:
+            total = sum(_wrap(b - a, period) for a, b in zip(track, track[1:]))
+            self.speed[key] = total / (len(track) - 1)
+
+    def known(self, key) -> bool:
+        return key in self.speed
+
+    def of(self, key) -> float:
+        return self.speed.get(key, 0.0)
 
 
 class LadderPolicy:
+    # ------------------------------------------------------------- lifecycle
     def reset(self) -> None:
         self.step = 0
         self.descending = True
-        self.phase_history: dict[float, list[float]] = {}
-        self.row_velocity: dict[float, float] = {}
-        self.prev_hazards: dict[str, float] = {}
-        self.hazard_velocity: dict[str, float] = {}
+        self.plates = _Drift()
+        self.hostiles = _Drift()
         self.mode = "start"
         self.target_row: int | None = None
+        self.target_landing = 0.0    # predicted plate x at the moment of landing
+        self.target_offset = 0.0     # where on that plate we mean to come down
         self.jump_step = -99
 
-    # ------------------------------------------------------------ tracking
+    def explain(self) -> dict:
+        return {"mode": self.mode, "descending": self.descending}
+
+    # -------------------------------------------------------------- tracking
     def _track(self, observation) -> None:
-        # Every plate in a row sits at base + k*spacing, so the row's position
-        # is one number: x mod spacing.  Differencing that is exact where
-        # differencing individual plates is not, because plates wrap at the
-        # screen edge and swap places in any sorted order.
         rows: dict[float, list] = {}
         for o in observation.of("FloatingBlock"):
             rows.setdefault(o.y, []).append(o)
         for y, plates in rows.items():
-            spacing = _spacing(plates[0].width)
-            phase = min(p.x for p in plates) % spacing
-            track = self.phase_history.setdefault(y, [])
-            if track and abs(_wrap(phase - track[-1], spacing)) > spacing / 2 - 1:
-                track.clear()
-            track.append(phase)
-            del track[:-VELOCITY_WINDOW]
-            if len(track) >= 3:
-                total = 0.0
-                for older, newer in zip(track, track[1:]):
-                    total += _wrap(newer - older, spacing)
-                self.row_velocity[y] = total / (len(track) - 1)
+            self.plates.update(y, [p.x for p in plates], _spacing(plates[0].width))
 
-        hazards: dict[str, float] = {}
+        hostiles: dict[tuple, list[float]] = {}
         for o in observation.objects:
             if o.category in HAZARDS or o.category == "GreenFish":
-                key = f"{o.category}:{o.y}:{round(o.x / 32)}"
-                hazards[key] = o.x
-        for key, x in hazards.items():
-            if key in self.prev_hazards:
-                v = _wrapped_delta(x, self.prev_hazards[key])
-                if abs(v) <= 4.0:
-                    prior = self.hazard_velocity.get(key)
-                    self.hazard_velocity[key] = v if prior is None else 0.5 * prior + 0.5 * v
-        self.prev_hazards = hazards
+                hostiles.setdefault((o.category, o.y), []).append(o.x)
+        for key, xs in hostiles.items():
+            self.hostiles.update(key, xs, 32.0)
 
-    def _velocity(self, y: float) -> float:
-        return self.row_velocity.get(y, 0.0)
-
-    def _known(self, y: float) -> bool:
-        return y in self.row_velocity
-
-    # ------------------------------------------------------------- geometry
-    def _plates(self, observation, row: int):
+    # -------------------------------------------------------------- geometry
+    def _row_plates(self, observation, row: int):
         y = PLATE_Y[row]
         if y is None:
             return []
         return [o for o in observation.of("FloatingBlock") if o.y == y]
 
-    def _window(self, plate, ahead: int, margin: float):
-        """Where the player may stand on `plate` `ahead` decisions from now."""
-        v = self._velocity(plate.y)
-        x = plate.x + v * ahead
-        return (x - SUPPORT_SLACK + margin, x + plate.width - SUPPORT_BITE - margin)
+    def _window(self, plate_x: float, width: float, margin: float):
+        return (plate_x - SUPPORT_SLACK + margin,
+                plate_x + width - SUPPORT_BITE - margin)
 
-    def _supported(self, observation, row: int, px: float) -> bool:
-        for plate in self._plates(observation, row):
-            lo, hi = self._window(plate, 0, 0.0)
-            if lo <= px <= hi:
-                return True
-        return False
+    def _future(self, plate, ahead: float) -> float:
+        return plate.x + self.plates.of(plate.y) * ahead
 
     def _row_of(self, y: float) -> int | None:
         for index, row_y in enumerate(ROW_Y):
@@ -146,28 +153,42 @@ class LadderPolicy:
                 return index
         return None
 
-    def _threats(self, observation, row: int):
-        y = ROW_Y[row]
-        out = []
-        for o in observation.objects:
-            if o.category in HAZARDS and abs(o.y - y) < 6:
-                key = f"{o.category}:{o.y}:{round(o.x / 32)}"
-                out.append((o.x, self.hazard_velocity.get(key, 0.0)))
-        return out
-
-    def _fish(self, observation, row: int):
-        y = ROW_Y[row]
-        for o in observation.objects:
-            if o.category == "GreenFish" and abs(o.y - y) < 6:
-                key = f"GreenFish:{o.y}:{round(o.x / 32)}"
-                return (o.x, self.hazard_velocity.get(key, 0.0))
+    def _footing(self, observation, row: int, px: float):
+        """The plate we stand on, and how far along it we may safely walk."""
+        for plate in self._row_plates(observation, row):
+            lo, hi = self._window(plate.x, plate.width, 0.0)
+            if lo <= px <= hi:
+                drift = self._window(
+                    self._future(plate, DRIFT_LOOKAHEAD), plate.width, 0.0
+                )
+                return (max(lo, drift[0]) + EDGE_MARGIN,
+                        min(hi, drift[1]) - EDGE_MARGIN)
         return None
 
-    def _landing_ok(self, observation, row: int, px: float) -> bool:
+    # --------------------------------------------------------------- threats
+    def _threats(self, observation, row: int):
+        y = ROW_Y[row]
+        return [
+            (o.x, self.hostiles.of((o.category, o.y)))
+            for o in observation.objects
+            if o.category in HAZARDS and abs(o.y - y) < 6
+        ]
+
+    def _landing_ok(self, observation, row: int, px: float,
+                    clearance: float, ahead: float) -> bool:
         for x, v in self._threats(observation, row):
-            if abs((x + v * JUMP_STEPS) - px) < HAZARD_CLEARANCE:
+            if abs((x + v * ahead) - px) < clearance:
                 return False
         return True
+
+    def _threat_in(self, observation, row: int, px: float) -> int:
+        """Decisions until a hostile on this row is on top of us, standing."""
+        threats = self._threats(observation, row)
+        for t in range(THREAT_HORIZON + 1):
+            for x, v in threats:
+                if abs((x + v * t) - px) < DANGER_RADIUS:
+                    return t
+        return THREAT_HORIZON + 1
 
     # ---------------------------------------------------------------- policy
     def act(self, observation) -> str:
@@ -179,158 +200,187 @@ class LadderPolicy:
             return "NOOP"
         px = player.x
         row = self._row_of(player.y)
-
-        if row is None:                       # airborne
+        if row is None:
             self.mode = "air"
             return self._steer_air(observation, px)
-
         if row == 0:
             return self._on_shore(observation, px)
         return self._on_ice(observation, row, px)
 
+    # ------------------------------------------------------------- airborne
     def _steer_air(self, observation, px: float) -> str:
-        """Fall onto the plate we launched at; re-aim every decision."""
+        """Ride the jump we committed to; re-aim only at the plate we chose.
+
+        Re-picking the destination every decision looks harmless and is not:
+        with the aim free to move, the fall settles onto whichever plate is
+        nearest right now, which is how a jump vetted as clear of a Clam ends
+        on top of one.
+        """
         target = self.target_row
         if target is None or target == 0:
             return "NOOP"
         ahead = max(0, JUMP_STEPS - (self.step - self.jump_step))
-        best = None
-        for plate in self._plates(observation, target):
-            lo, hi = self._window(plate, ahead, LANDING_MARGIN)
-            centre = (lo + hi) / 2.0
-            # Reachable slice of this plate's landing window, then the point in
-            # it closest to the centre: aiming at the edge we can just reach is
-            # how a jump ends up half a body off the ice.
-            a = max(lo, px - ahead * AIR_SPEED)
-            b = min(hi, px + ahead * AIR_SPEED)
-            if a > b:
-                continue
-            aim = min(max(centre, a), b)
-            if not self._landing_ok(observation, target, aim):
-                continue
-            cost = abs(aim - centre)
-            if best is None or cost < best[0]:
-                best = (cost, aim)
-        if best is None:
+        plates = self._row_plates(observation, target)
+        if not plates:
             return "NOOP"
-        aim = best[1]
+        chosen = min(plates, key=lambda p: abs(self._future(p, ahead) - self.target_landing))
+        landing = self._future(chosen, ahead)
+        lo, hi = self._window(landing, chosen.width, LANDING_MARGIN)
+        aim = min(max(landing + self.target_offset, lo), hi)
+        aim = min(max(aim, px - ahead * AIR_SPEED), px + ahead * AIR_SPEED)
         if aim > px + 0.5:
             return "RIGHT"
         if aim < px - 0.5:
             return "LEFT"
         return "NOOP"
 
-    # ------------------------------------------------------------- on shore
+    # --------------------------------------------------------------- on shore
     def _on_shore(self, observation, px: float) -> str:
         self.descending = True
         door = observation.first("Door")
         if door is not None:
             self.mode = "enter"
+            if self._threat_in(observation, 0, px) <= 3:
+                self.mode = "enter?"
+                return self._flee(observation, 0, px)
             if px < door.x + DOOR_LO:
                 return "RIGHT"
             if px > door.x + DOOR_HI:
                 return "LEFT"
             return "UP"
-        self.mode = "launch"
-        return self._jump_or_shuffle(observation, 0, px, 1)
 
-    # --------------------------------------------------------------- on ice
+        self.mode = "launch"
+        jump = self._plan(observation, 0, px, 1, HAZARD_CLEARANCE)
+        if jump is not None:
+            return self._commit(0, 1, px, jump)
+        if self._threat_in(observation, 0, px) <= 4:
+            jump = self._plan(observation, 0, px, 1, 0.0)
+            if jump is not None:
+                self.mode = "launch!!"
+                return self._commit(0, 1, px, jump)
+            self.mode = "launch?"
+            return self._flee(observation, 0, px)
+        return self._shuffle(observation, 0, px, 1)
+
+    # ----------------------------------------------------------------- on ice
     def _on_ice(self, observation, row: int, px: float) -> str:
         if row == 4:
             self.descending = False
-        if row == 1 and not self.descending:
-            target = 0
-        else:
-            target = row + 1 if self.descending else row - 1
-
-        # A hazard about to reach us: leaving is the dodge.
+        preferred = row + 1 if self.descending else row - 1
+        other = row - 1 if self.descending else row + 1
         self.mode = f"row{row}{'d' if self.descending else 'u'}"
-        return self._jump_or_shuffle(observation, row, px, target)
 
-    # --------------------------------------------------------- the decision
-    def _jump_or_shuffle(self, observation, row: int, px: float, target: int) -> str:
-        down = target > row
-        jump = "DOWN" if down else "UP"
+        jump = self._plan(observation, row, px, preferred, HAZARD_CLEARANCE)
+        if jump is not None:
+            return self._commit(row, preferred, px, jump)
 
-        def commit(action: str) -> str:
-            self.target_row = target
-            self.jump_step = self.step
-            return action
+        threat = self._threat_in(observation, row, px)
+        if threat <= REACT_WITHIN and 0 <= other <= 4:
+            # Waiting beside a closing hostile is the one certainly fatal
+            # option, so the wrong rung beats the right one here.
+            jump = self._plan(observation, row, px, other, HAZARD_CLEARANCE)
+            if jump is not None:
+                self.mode += "!"
+                return self._commit(row, other, px, jump)
+        if threat <= 4:
+            for target in (preferred, other):
+                if not 0 <= target <= 4:
+                    continue
+                jump = self._plan(observation, row, px, target, 0.0)
+                if jump is not None:
+                    self.mode += "!!"
+                    return self._commit(row, target, px, jump)
+            self.mode += "?"
+            return self._flee(observation, row, px)
 
-        if target == 0:                       # the shore always supports
-            return commit(jump)
+        return self._shuffle(observation, row, px, preferred)
 
-        reach_lo, reach_hi = px - 6.0, px + 7.0
+    # -------------------------------------------------------- jump machinery
+    def _plan(self, observation, row: int, px: float, target: int,
+              clearance: float):
+        """(aim, landing_x, offset) for the best jump to `target`, or None."""
+        if not 0 <= target <= 4:
+            return None
+        if target == 0:                       # the shore supports everywhere
+            if not self._landing_ok(observation, 0, px, clearance, JUMP_STEPS):
+                return None
+            return (px, px, 0.0)
+        reach_lo, reach_hi = px - REACH_BACK, px + REACH_FORWARD
         best = None
-        for plate in self._plates(observation, target):
-            if not self._known(plate.y):
+        for plate in self._row_plates(observation, target):
+            if not self.plates.known(plate.y):
                 continue
-            lo, hi = self._window(plate, JUMP_STEPS, LANDING_MARGIN)
+            landing = self._future(plate, JUMP_STEPS)
+            lo, hi = self._window(landing, plate.width, LANDING_MARGIN)
             centre = (lo + hi) / 2.0
             a, b = max(lo, reach_lo), min(hi, reach_hi)
             if a > b:
                 continue
             aim = min(max(centre, a), b)
-            if not self._landing_ok(observation, target, aim):
+            if not self._landing_ok(observation, target, aim, clearance, JUMP_STEPS):
                 continue
             cost = abs(aim - centre)
             if best is None or cost < best[0]:
-                best = (cost, aim)
-        if best is not None:
-            aim = best[1]
-            if aim > px + 0.5:
-                return commit("DOWNRIGHT" if down else "UPRIGHT")
-            if aim < px - 0.5:
-                return commit("DOWNLEFT" if down else "UPLEFT")
-            return commit(jump)
+                best = (cost, aim, landing)
+        if best is None:
+            return None
+        return (best[1], best[2], best[1] - best[2])
 
-        return self._shuffle(observation, row, px, target)
+    def _commit(self, row: int, target: int, px: float, jump) -> str:
+        aim, landing, offset = jump
+        self.target_row = target
+        self.target_landing = landing
+        self.target_offset = offset
+        self.jump_step = self.step
+        down = target > row
+        if aim > px + 0.5:
+            return "DOWNRIGHT" if down else "UPRIGHT"
+        if aim < px - 0.5:
+            return "DOWNLEFT" if down else "UPLEFT"
+        return "DOWN" if down else "UP"
 
-    def _safe_to_leave(self, observation, row: int, px: float) -> bool:
-        return True
+    # ------------------------------------------------------------- shuffling
+    def _flee(self, observation, row: int, px: float) -> str:
+        threats = self._threats(observation, row)
+        if not threats:
+            return "NOOP"
+        nearest = min(threats, key=lambda t: abs(t[0] - px))
+        away = -WALK_SPEED if nearest[0] > px else WALK_SPEED
+        lo, hi = self._safe_band(observation, row, px)
+        if lo is None:
+            return "NOOP"
+        if lo <= px + away <= hi:
+            return "RIGHT" if away > 0 else "LEFT"
+        return "NOOP"
 
-    def _footing(self, observation, row: int, px: float):
-        """The plate we are standing on, and how far we may walk along it."""
-        for plate in self._plates(observation, row):
-            lo, hi = self._window(plate, 0, 0.0)
-            if lo <= px <= hi:
-                drift = self._window(plate, DRIFT_LOOKAHEAD, 0.0)
-                return (
-                    max(lo, drift[0]) + EDGE_MARGIN,
-                    min(hi, drift[1]) - EDGE_MARGIN,
-                )
-        return None
+    def _safe_band(self, observation, row: int, px: float):
+        if row == 0:
+            return SHORE_LO, SHORE_HI
+        footing = self._footing(observation, row, px)
+        if footing is None or footing[0] > footing[1]:
+            return None, None
+        return footing
 
     def _shuffle(self, observation, row: int, px: float, target: int) -> str:
         """No plate reachable yet: reposition without walking into the sea."""
         want = None
         best = None
-        for plate in self._plates(observation, target):
-            lo, hi = self._window(plate, JUMP_STEPS, LANDING_MARGIN)
+        for plate in self._row_plates(observation, target):
+            landing = self._future(plate, JUMP_STEPS)
+            lo, hi = self._window(landing, plate.width, LANDING_MARGIN)
             centre = (lo + hi) / 2.0
             d = abs(centre - px)
             if best is None or d < best:
                 best, want = d, centre
         if want is None:
             return "NOOP"
-
-        if row == 0:
-            safe_lo, safe_hi = 4.0, 148.0
-        else:
-            footing = self._footing(observation, row, px)
-            if footing is None:              # already off the ice; nothing to do
-                return "NOOP"
-            safe_lo, safe_hi = footing
-        if safe_lo > safe_hi:                # the plate is too narrow to wander
+        lo, hi = self._safe_band(observation, row, px)
+        if lo is None:
             return "NOOP"
-
-        goal = min(max(want, safe_lo), safe_hi)
+        goal = min(max(want, lo), hi)
         if abs(goal - px) < DEADBAND:
             return "NOOP"
         return "RIGHT" if goal > px else "LEFT"
-
-    def explain(self) -> dict:
-        return {"mode": self.mode, "descending": self.descending}
 
 
 def make_policy() -> LadderPolicy:
