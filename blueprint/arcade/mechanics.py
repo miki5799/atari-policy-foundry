@@ -1,35 +1,19 @@
 """Lint MECHANICS.md, the world model the agent accumulates as it works.
 
-This is not a completeness check.  A rule is written when a counterexample
-forces it, so a young file is short by design and `assumed` entries are a
-working queue rather than a debt.  What the linter does insist on is that each
-rule says *how it is known* and *where it holds*, because the expensive failure
-is a rule that is true in general and quietly false in one mode.
+Not a completeness check. A rule is written when a counterexample forces it, so
+a young file is short by design and `assumed` entries are a working queue. What
+the linter insists on is that each rule says *how it is known* and *where it
+holds*, because the expensive failure is a rule true in general and quietly
+false in one mode.
 
-Fields
-------
-`rule` (required)     the claim, in one line
-`evidence` (required) how it is known; see EVIDENCE
-`confidence` (req.)   high | medium | low
-`id`                  short dotted name so other rules can refer to it
-`scope`               where it holds: categories, phases, levels
-`exceptions`          rule ids that override it in some mode
-`anomaly`             an observation that contradicts it and is unexplained
-`status`              active (default) | superseded | retracted
-`superseded-by`       required once status is not active
-`source`              the probe, trace window, or measurement behind it
+Fields: `rule`, `evidence` and `confidence` are required; `id`, `scope`,
+`exceptions`, `anomaly`, `status` (active | superseded | retracted),
+`superseded-by` and `source` are optional.
 
-Evidence values
----------------
-`probe`       a clone experiment
-`trace`       read directly from complete frames
-`statistical` bounded from many frames
-`manual`      stated in the supplied game text, not yet verified
-`ram`         established from privileged RAM. Legitimate for validating an
-              instrument, but a rule known only this way may describe state the
-              policy cannot observe, so it needs a public-observation
-              counterpart before a controller may lean on it.
-`assumed`     guessed; owed a probe
+Evidence: `probe` (a clone experiment) | `trace` (read from frames) |
+`statistical` | `manual` (stated in the game text, unverified) | `ram`
+(privileged -- fine for validating an instrument, but a rule known only this way
+may describe state the policy cannot see) | `assumed` (owed a probe).
 """
 
 from __future__ import annotations

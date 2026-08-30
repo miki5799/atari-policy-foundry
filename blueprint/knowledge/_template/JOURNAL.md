@@ -1,31 +1,23 @@
 # Journal: <game>
 
-**Session-scoped and disposable.** Keep it terse: this goes stale within hours
-and git already records what changed. Durable facts belong in `MECHANICS.md`.
+**Session-scoped and disposable.** Terse: git already records what changed.
+Durable facts belong in `MECHANICS.md`.
 
-## Incumbent
-
-- artifact: `policies/<name>.py`
-- panel result: <IQM / median / deaths per episode> on <seeds>
+- incumbent: `policies/<name>.py` — <IQM / median / deaths> on <seeds>
 - frozen as: <name or "not frozen">
-- held-out: <untouched | burnt by X on DATE, result in out/...>
+- held-out: <untouched | burnt by X on DATE>
 
-## Counterexample ledger
+## Counterexamples
 
-| # | Failure observed | Mechanism | Repair | Panel effect |
+| # | Failure | Mechanism | Repair | Effect |
 |---|---|---|---|---|
-| 1 | | | | |
 
 ## Rejected
 
-| Hypothesis | Result | Why it failed |
-|---|---|---|
-| | | |
+| Hypothesis | Result |
+|---|---|
 
-## Next step (HYPOTHESIS, not an instruction)
+## Next step (a hypothesis, not an instruction)
 
-<what you would try next, and the framing it assumes>
-
-> A later session should check whether that framing is right before executing
-> it. The single worst inherited artefact in the reference run was a confident
-> "next step" written from inside a framing that turned out to be wrong.
+<what you would try, and the framing it assumes — worth checking that framing
+before executing it>

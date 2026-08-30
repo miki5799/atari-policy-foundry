@@ -1,5 +1,10 @@
 # Mechanics: seaquest
 
+> **Format example, not inherited knowledge.** This is the world model left by
+> a completed Seaquest run, kept to show what the fields look like once a file
+> has been through a few counterexamples. A fresh session starts from
+> `knowledge/_template/`; copying this in would hand the agent the answers.
+
 Seeded from a completed run, kept as the worked example. Note the shape of how
 it was actually acquired: four rules were probed before the first policy
 existed, and the other sixteen were forced out one at a time by a failure the

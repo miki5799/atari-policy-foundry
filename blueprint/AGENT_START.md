@@ -1,69 +1,65 @@
 # Start here
 
-Your goal is the strongest runnable policy you can find for one ALE game, using
-only the public object observations and the policy's own memory.
+**Goal: the strongest policy you can find for one ALE game.** Strongest means
+episode return over complete episodes, measured on the held-out seed panel.
 
-## The one thing to internalise first
+You get a game manual, an object-level environment, and a box of instruments.
+How you get from here to there is yours to decide.
 
-Progress in this setting is bottlenecked on **learning the game's rules**, not
-on policy search or policy representation. In the run this workspace was
-distilled from, a full teacher/DAgger/decision-tree pipeline reached median 260
-while a hand-written program with no learning at all reached median 88,045. The
-difference was not algorithmic. One spent its budget on transfer machinery; the
-other spent the first hour probing mechanics.
+## The rules
 
-So: **when the policy is failing, suspect your world model before your
-controller.** Almost every large gain will be "I learned a rule I did not know".
+1. The artifact sees `PolicyObservation` and its own memory. No clone/restore,
+   no RAM, no `telemetry()`. `python -m arcade.audit <policy>` checks it.
+2. Clone/restore and `ram()` live on `ProbeEnvironment`, for use while learning.
+   Use them however you like there.
+3. Sticky actions stay on, during search and during evaluation.
+4. Held-out seeds sit behind `arcade.promote`: freeze an artifact, then
+   validate it. The panel burns on use. `arcade.compare` refuses to touch it.
+5. Leave a `knowledge/<game>/MECHANICS.md` behind. A later session inherits it.
 
-## How to work
+That is the whole contract. Everything below is a note from a previous run on a
+different game — offered because it was expensive to learn, not because you have
+to agree with it.
 
-One loop, not three phases. Establish a small bootstrap, write a policy, and let
-its failures tell you which rule to chase next. In the run this workspace came
-from, four rules were probed before the first policy existed and the other
-sixteen were each forced out by a specific failure. **Do not survey the game.**
-Exhaustively mapping every collision box before a policy exists is the same
-mistake as building a transfer pipeline before a world model - budget spent on
-scaffolding instead of on the loop.
+## Notes from that run
 
-**Bootstrap - three questions, then stop probing.**
+**The bottleneck was the world model, not the policy.** A teacher/DAgger/
+decision-tree pipeline reached median 260. A hand-written program with no
+learning in it at all reached median 88,045. The difference was that one spent
+its budget on transfer machinery and the other spent the first hour finding out
+how the game worked. When the policy fails, it is usually worth suspecting the
+world model before the controller.
 
-```python
-from arcade.probes import Probe
-with Probe("<game>", seed=0, sticky=0.0) as p:   # sticky=0 isolates dynamics
-    p.wait_for_control()                          # games ignore input during intros
-    for e in p.action_effects(repeat=8):          # hold: one step moves nothing
-        if e.controls: print(e)                   # read vs_noop, not the raw delta
-```
+**Rules arrived one counterexample at a time.** Four were probed before the
+first policy existed; the other sixteen were each dragged out by a specific
+failure. Surveying the game up front mostly produced facts that never mattered.
+A cheap start: what do my actions do, what kills me, what pays — then write
+something that plays and let it fail informatively.
 
-1. What do my actions do? (`action_effects`)
-2. What kills me? (`forensics.classify` over a few episodes)
-3. What pays, and how much relative to everything else? (reward attribution on
-   one complete trace)
+**Four things that cost real time there:**
 
-That is enough to write something that plays. Anything more up front is
-speculation about which rules will matter.
+- *Death is not where it looks.* After a fatal contact the world freezes and the
+  player sprite keeps being drawn for 8-14 decisions. Short survival rollouts
+  reported dead branches as alive. HUD life counters stopped being drawn at zero
+  and undercounted deaths. `arcade.life` exists because of this.
+- *Reported boxes are not always collision boxes.* One category's reported
+  height overstated its lethal rows by nearly half, and quietly blocked a
+  planner out of a whole band of the screen.
+- *The noise floor is high.* The ALE game is deterministic; across seeds only
+  the sticky RNG differs, so panels are strongly correlated and still spread
+  67k-131k in return. Most scalar sweeps resolved nothing. Pairing by seed and
+  scoring a repair on a counter targeted at the failure worked better than
+  scoring it on return.
+- *Sticky actions are a mechanism.* The two largest repairs were both sticky
+  artefacts — a repeated request carrying the agent into a state it never chose,
+  near an irreversible transition.
 
-**Then loop.** Run complete episodes, find the costliest recurring failure, read
-raw frames around it, identify the *mechanism*. If the mechanism turns on a rule
-you do not have, probe for it now - a probe is cheapest when a concrete failure
-tells you exactly what to ask. Repair, measure, keep or revert, and record the
-new rule in `knowledge/<game>/MECHANICS.md`.
+**That run made ten improvement commits and zero held-out runs, and finished
+with no primary result.** Freezing early costs one command.
 
-**MECHANICS.md grows with the loop.** It is a required deliverable but not a
-required *survey*: a young file is short by design, and `assumed` entries are a
-queue to draw from when one blocks progress, not a debt to clear before
-proceeding. Rules carry `scope` and `exceptions` because the expensive failure
-is a rule true in general and quietly false in one mode - the reference run lost
-a whole band of the screen to a collision box that was right for three
-categories and wrong for the fourth. Record an `anomaly` you cannot explain
-rather than dropping it. Correct a rule with `status: superseded` and
-`superseded-by`, never by deleting it. `python -m arcade.mechanics
-knowledge/<game>/MECHANICS.md` checks the format and prints the open queue.
-
-**Your policy** may be any Python. It sees `PolicyObservation` and its own
-history; nothing else. Export `make_policy()`. Implementing `explain()` is
-optional and pays for itself: forensics groups failures by your policy's own
-modes.
+**The manual is a hypothesis.** Game text is often approximate about geometry,
+timing and scoring weights. `evidence: manual` exists to mark a rule you have
+read but not yet seen.
 
 ## Instruments
 
@@ -74,60 +70,26 @@ modes.
 | Which primitive survives from this state? | `Probe.primitive_survival` |
 | Was this death avoidable, and from how far back? | `Probe.escapability` |
 | What killed me? | `forensics.collect_deaths`, `forensics.classify` |
-| What actually happened? | `frames.window` - print twelve frames and read them |
+| What actually happened? | `frames.window` — print twelve frames and read them |
 | Did my change help? | `arcade.compare`, `measure.paired_compare` |
+| Is my instrument honest? | `ProbeEnvironment.ram()` |
 
-Clone/restore lives on `ProbeEnvironment` and is for **diagnosis**. Its highest
-value is falsifying your world model, not searching for actions.
-
-`ProbeEnvironment.ram()` is privileged and deliberately awkward to reach. Use it
-to check that an *instrument* is honest - that a death detector fires on the
-right decision, that a tracker has not swapped two objects. Avoid sourcing a
-world-model rule from it: a fact visible only in RAM may describe state that
-never reaches the object stream, and a controller shaped around it cannot cross
-the artifact boundary. If one does come from there, tag it `evidence: ram` and
-find its public counterpart before relying on it.
-
-## Four traps that have already cost a run
-
-1. **Death detection.** After a fatal contact the world freezes and the player
-   sprite keeps being drawn for 8-14 decisions. Any survival test shorter than
-   that reports dead branches as alive. Use `arcade.life`; never count HUD life
-   objects, which stop being drawn at zero.
-2. **Reported boxes are not always collision boxes.** One category's reported
-   height overstated its lethal rows by nearly half and silently blocked a
-   planner out of a whole band of the screen. Scan before trusting.
-3. **The noise floor.** The ALE game is deterministic; across seeds only the
-   sticky-action RNG differs. Panels are therefore highly correlated *and* very
-   high variance in outcome - per-seed returns spanned 67k-131k. Most scalar
-   sweeps resolve nothing. Pair by seed, read the `noise` line, and accept local
-   repairs on a **targeted counter** for the failure you are repairing, not on
-   return.
-4. **Sticky actions are a mechanism, not just noise.** The two largest repairs
-   of the reference run were both sticky artefacts: a repeated request carrying
-   the agent into a state it never chose. Ask what a repeat of your last action
-   would do, especially near irreversible transitions.
-
-## Held-out discipline
-
-`arcade.compare` refuses held-out seeds. Held-out evaluation is gated:
-
-```
-python -m arcade.promote freeze   --game G --policy P --name v1
-python -m arcade.promote validate --game G --policy P
+```python
+from arcade.probes import Probe
+with Probe("<game>", seed=0, sticky=0.0) as p:   # sticky=0 isolates dynamics
+    p.wait_for_control()                          # games ignore input during intros
+    for e in p.action_effects(repeat=8):          # one step may move nothing
+        if e.controls: print(e)                   # vs_noop, not the raw delta
 ```
 
-`validate` requires the artifact to match its freeze byte-for-byte and burns the
-panel afterwards. **Freeze and validate early and again at the end.** The loop is
-seductive: the reference run made ten improvement commits and zero held-out runs
-and finished with no primary result.
+Nothing here is required. If an instrument is in your way, ignore it or write a
+better one — `arcade/` is game-agnostic, but it is not sacred.
 
 ## Memory
 
-- `knowledge/<game>/MECHANICS.md` - **persists.** Accumulates, rarely wrong,
-  the main thing a later session inherits.
-- `knowledge/<game>/JOURNAL.md` - **session-scoped.** Terse; git records detail.
-
-If you inherit a JOURNAL with a "next step", treat it as a *hypothesis from
-inside a prior framing*, not an instruction. The worst inherited artefact in the
-reference run was a confident next step that presupposed the wrong problem.
+`knowledge/<game>/MECHANICS.md` persists and is the main thing a later session
+inherits; `python -m arcade.mechanics <path>` checks the format and prints what
+is still open. `JOURNAL.md` is session-scoped and disposable. If you inherit a
+journal with a "next step", it is a hypothesis from inside a prior framing — the
+worst thing the reference run handed forward was a confident next step that
+presupposed the wrong problem.
