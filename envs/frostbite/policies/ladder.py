@@ -57,7 +57,11 @@ REACT_WITHIN = 10
 DOOR_LO = -3.0
 DOOR_HI = 4.0
 
-SHORE_LO, SHORE_HI = 4.0, 148.0
+SHORE_LO, SHORE_HI = 0.0, 148.0
+# Steve Cartwright's tip, and it holds: parked at x = 0 the player survives
+# indefinitely with the bear 18px away, while x = 4 dies on the next decision.
+# The bear's own leftmost reach stops just short of the screen edge.
+HIDEOUT_X = 0.0
 
 
 def _spacing(width: float) -> float:
@@ -240,14 +244,12 @@ class LadderPolicy:
         door = observation.first("Door")
         if door is not None:
             self.mode = "enter"
-            if self._threat_in(observation, 0, px) <= 3:
+            if door.x + DOOR_LO <= px <= door.x + DOOR_HI:
+                return "UP"
+            if self._threat_in(observation, 0, px) <= REACT_WITHIN:
                 self.mode = "enter?"
-                return self._flee(observation, 0, px)
-            if px < door.x + DOOR_LO:
-                return "RIGHT"
-            if px > door.x + DOOR_HI:
-                return "LEFT"
-            return "UP"
+                return self._retreat(observation, px)
+            return "RIGHT" if px < door.x + DOOR_LO else "LEFT"
 
         self.mode = "launch"
         jump = self._plan(observation, 0, px, 1, HAZARD_CLEARANCE)
@@ -259,18 +261,28 @@ class LadderPolicy:
                 self.mode = "launch!!"
                 return self._commit(0, 1, px, jump)
             self.mode = "launch?"
-            return self._flee(observation, 0, px)
+            return self._retreat(observation, px)
+        if self._threat_in(observation, 0, px) <= REACT_WITHIN:
+            self.mode = "launch~"
+            return self._retreat(observation, px)
         return self._shuffle(observation, 0, px, 1)
 
     # ----------------------------------------------------------------- on ice
     def _on_ice(self, observation, row: int, px: float) -> str:
-        if row == 4:
+        door = observation.first("Door")
+        if door is not None:
+            self.descending = False
+        elif row == 4:
             self.descending = False
         preferred = row + 1 if self.descending else row - 1
         other = row - 1 if self.descending else row + 1
         self.mode = f"row{row}{'d' if self.descending else 'u'}"
 
-        jump = self._plan(observation, row, px, preferred, HAZARD_CLEARANCE)
+        # Climbing out at an arbitrary x means walking the length of the shore
+        # past a bear that is faster to reach us than we are to reach the door.
+        band = None
+
+        jump = self._plan(observation, row, px, preferred, HAZARD_CLEARANCE, band)
         if jump is not None:
             return self._commit(row, preferred, px, jump)
 
@@ -297,14 +309,20 @@ class LadderPolicy:
 
     # -------------------------------------------------------- jump machinery
     def _plan(self, observation, row: int, px: float, target: int,
-              clearance: float):
+              clearance: float, band=None):
         """(aim, landing_x, offset) for the best jump to `target`, or None."""
         if not 0 <= target <= 4:
             return None
         if target == 0:                       # the shore supports everywhere
-            if not self._landing_ok(observation, 0, px, clearance, JUMP_STEPS):
+            aim = px
+            if band is not None:
+                aim = min(max(px, band[0]), band[1])
+                aim = min(max(aim, px - REACH_BACK), px + REACH_FORWARD)
+                if not band[0] <= aim <= band[1]:
+                    return None
+            if not self._landing_ok(observation, 0, aim, clearance, JUMP_STEPS):
                 return None
-            return (px, px, 0.0)
+            return (aim, aim, 0.0)
         reach_lo, reach_hi = px - REACH_BACK, px + REACH_FORWARD
         best = None
         for plate in self._row_plates(observation, target):
@@ -340,6 +358,18 @@ class LadderPolicy:
         return "DOWN" if down else "UP"
 
     # ------------------------------------------------------------- shuffling
+    def _retreat(self, observation, px: float) -> str:
+        """Get away from the bear on the shore, ideally into the hideout."""
+        threats = self._threats(observation, 0)
+        if not threats:
+            return "NOOP"
+        nearest = min(threats, key=lambda t: abs(t[0] - px))[0]
+        if px <= HIDEOUT_X + 1.0:
+            return "NOOP"                     # already in it; the bear cannot reach
+        if nearest > px:
+            return "LEFT"                     # the hideout is on our side
+        return "RIGHT"
+
     def _flee(self, observation, row: int, px: float) -> str:
         threats = self._threats(observation, row)
         if not threats:
@@ -360,6 +390,15 @@ class LadderPolicy:
         if footing is None or footing[0] > footing[1]:
             return None, None
         return footing
+
+    def _walk_toward(self, observation, row: int, px: float, goal: float) -> str:
+        lo, hi = self._safe_band(observation, row, px)
+        if lo is None:
+            return "NOOP"
+        goal = min(max(goal, lo), hi)
+        if abs(goal - px) < DEADBAND:
+            return "NOOP"
+        return "RIGHT" if goal > px else "LEFT"
 
     def _shuffle(self, observation, row: int, px: float, target: int) -> str:
         """No plate reachable yet: reposition without walking into the sea."""
