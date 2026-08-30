@@ -51,7 +51,7 @@ MOVES = (
     ("DOWNRIGHT", 1.0, 1.0),
 )
 
-HORIZON = 5
+HORIZON = 7
 MARGIN_X = 2.0
 MARGIN_Y = 2.0
 SHARK_PAD = 2.0
@@ -63,6 +63,7 @@ PANIC_OXYGEN = 9.0
 CARGO_FULL = 6
 FULL_OXYGEN = 64.0
 WALL_MARGIN = 12.0
+WALL_PENALTY = 8.0
 
 
 def _clampx(x):
@@ -301,7 +302,7 @@ class LanePlanner:
                 continue
             wall = 0.0
             if nx <= MIN_X + WALL_MARGIN or nx >= MAX_X - WALL_MARGIN:
-                wall = 8.0
+                wall = WALL_PENALTY
             progress = -(abs(nx - goal_x) + 1.4 * abs(ny - goal_y)) - wall
             score = 1000.0 * depths[index] + progress
             if depths[index] < HORIZON:
