@@ -20,7 +20,9 @@ line is paid by every future session.
   may carry no value at all. Prefer the emulator's own counter.
   (seaquest, frostbite)
 - Reported object boxes are not always collision boxes, and the error can be
-  large and category-specific. (seaquest)
+  large and category-specific -- in either direction. Seaquest's overstated a
+  lethal height; Frostbite's ice sprite sits 8px right of its reported box and
+  the footing it gives is wider than both. (seaquest, frostbite)
 - Games ignore input during an opening animation: kangaroo 35, seaquest 26,
   frostbite 11, bankheist 0. Probes that start at reset measure the animation.
   (all four; `Probe.wait_for_control`)

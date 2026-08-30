@@ -1,0 +1,8 @@
+{
+  "name": "ladder-v1",
+  "game": "frostbite",
+  "policy": "envs/frostbite/policies/ladder.py",
+  "sha256": "dbd926782bdbb20559f1983a25f6f9213445085797cc1d8010c226767abd2ff4",
+  "git_commit": "ba02bd4e0b3f31e60a5bbffc13856073ebd2c509",
+  "frozen_at": "2026-08-30T22:21:20"
+}

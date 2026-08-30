@@ -1,0 +1,248 @@
+{
+  "regime": {
+    "game": "frostbite",
+    "clone_mode": "none",
+    "seed_role": "held_out",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "frameskip": 4,
+    "repeat_action_probability": 0.25,
+    "grounding": "ocatari-ram-objects-v1",
+    "artifact_eligible": true,
+    "notes": "clone-free; only the complete frozen held-out panel is eligible",
+    "n": 20
+  },
+  "return": {
+    "values": [
+      7550.0,
+      6900.0,
+      4790.0,
+      7620.0,
+      7360.0,
+      7890.0,
+      7150.0,
+      5450.0,
+      7580.0,
+      7680.0,
+      8240.0,
+      7920.0,
+      6820.0,
+      7100.0,
+      8090.0,
+      7480.0,
+      5490.0,
+      7310.0,
+      4980.0,
+      7420.0
+    ],
+    "median": 7390.0,
+    "iqm": 7347.0,
+    "mean": 7041.0,
+    "q10": 5403.0,
+    "min": 4790.0,
+    "max": 8240.0
+  },
+  "deaths_per_episode": 4.8,
+  "counters": {},
+  "outcomes": {
+    "terminated": 18,
+    "truncated": 2
+  },
+  "noise": {
+    "n": 20,
+    "stdev": 1030.3494552820416,
+    "standard_error": 230.39314225905247,
+    "detectable_effect": 460.78628451810494,
+    "note": "Unpaired differences below detectable_effect are not evidence. Pair by seed, and prefer a targeted counter over return for accepting a local repair."
+  },
+  "episodes": [
+    {
+      "seed": 1000,
+      "return": 7550.0,
+      "steps": 3308,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1001,
+      "return": 6900.0,
+      "steps": 3235,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1002,
+      "return": 4790.0,
+      "steps": 1712,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1003,
+      "return": 7620.0,
+      "steps": 3061,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1004,
+      "return": 7360.0,
+      "steps": 2878,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1005,
+      "return": 7890.0,
+      "steps": 3368,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1006,
+      "return": 7150.0,
+      "steps": 2640,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1007,
+      "return": 5450.0,
+      "steps": 2991,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1008,
+      "return": 7580.0,
+      "steps": 27000,
+      "outcome": "truncated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1009,
+      "return": 7680.0,
+      "steps": 2403,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1010,
+      "return": 8240.0,
+      "steps": 3368,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1011,
+      "return": 7920.0,
+      "steps": 3427,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1012,
+      "return": 6820.0,
+      "steps": 3485,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1013,
+      "return": 7100.0,
+      "steps": 4042,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1014,
+      "return": 8090.0,
+      "steps": 2775,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1015,
+      "return": 7480.0,
+      "steps": 2612,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1016,
+      "return": 5490.0,
+      "steps": 27000,
+      "outcome": "truncated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1017,
+      "return": 7310.0,
+      "steps": 3621,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    },
+    {
+      "seed": 1018,
+      "return": 4980.0,
+      "steps": 2181,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1019,
+      "return": 7420.0,
+      "steps": 2536,
+      "outcome": "terminated",
+      "deaths": 5,
+      "counters": {}
+    }
+  ],
+  "artifact": {
+    "name": "ladder-v1",
+    "game": "frostbite",
+    "policy": "envs/frostbite/policies/ladder.py",
+    "sha256": "dbd926782bdbb20559f1983a25f6f9213445085797cc1d8010c226767abd2ff4",
+    "git_commit": "ba02bd4e0b3f31e60a5bbffc13856073ebd2c509",
+    "frozen_at": "2026-08-30T22:21:20"
+  }
+}

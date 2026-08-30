@@ -146,6 +146,12 @@ one of those confirmed them.
   - evidence: trace
   - confidence: high
 
+- **rule**: The ALE episode does not end at game over. The score RAM freezes, lives resets to 4 and play continues for the rest of the 27000-decision budget, earning nothing. Return is unaffected, but `outcome: truncated` on a Frostbite panel means "died out and kept walking", not "ran out of time".
+  - id: extraction.demo_mode
+  - evidence: ram
+  - confidence: high
+  - source: seed 2 ran 23000 decisions past its last point with lives = 4
+
 ## Open questions
 
 - Is `hostiles.airborne` actually true? A `primitive_survival` comparison from a
@@ -155,6 +161,11 @@ one of those confirmed them.
   past them. What does a fish actually cost in temperature?
 - What does FIRE do to a row's colour and to the igloo, exactly? A block is
   expensive but reversing a row could remove most of the waiting.
+- Refusing to land on a plate that is about to leave the reported set cuts
+  drownings from 20 to 5 and costs 2600 points a seed -- the jumps it removes
+  are needed more than the drownings cost. Something about that trade is not
+  understood; the escape rule ("no footing, jump now") apparently already
+  covers the cases that matter.
 - The temperature is only visible to a policy as the Temperature HUD box
   switching from 18px wide to 10px wide at 9 degrees. Is that enough to be
   worth acting on?
