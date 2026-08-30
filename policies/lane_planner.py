@@ -47,10 +47,10 @@ MOVES = (
     ("DOWNRIGHT", 1.0, 1.0),
 )
 
-HORIZON = 6
-MARGIN_X = 3.0
-MARGIN_Y = 3.0
-SHARK_PAD = 4.0
+HORIZON = 5
+MARGIN_X = 2.0
+MARGIN_Y = 2.0
+SHARK_PAD = 2.0
 TORPEDO_RANGE = 130.0
 REFILL_OXYGEN = 21.0
 PANIC_OXYGEN = 9.0
@@ -95,31 +95,61 @@ class LanePlanner:
     def _overlap(ax, ay, aw, ah, bx, by, bw, bh):
         return ax <= bx + bw and bx <= ax + aw and ay <= by + bh and by <= ay + ah
 
-    def _first_hit(self, px, py, dx, dy, enemies, horizon):
-        """Earliest step index in 1..horizon at which the swept boxes overlap."""
-        cx, cy = px, py
-        for step in range(1, horizon + 1):
-            nx = _clampx(cx + dx * STEP)
-            ny = _clampy(cy + dy * STEP)
-            # swept player box over this step, padded for sticky-action slip
-            lo_x = min(cx, nx) - MARGIN_X
-            hi_x = max(cx, nx) + PLAYER_W + MARGIN_X
-            lo_y = min(cy, ny) - MARGIN_Y
-            hi_y = max(cy, ny) + PLAYER_H + MARGIN_Y
-            for e in enemies:
-                ex0 = e.x + e.vx * (step - 1)
-                ex1 = e.x + e.vx * step
-                ey0 = e.y + e.vy * (step - 1)
-                ey1 = e.y + e.vy * step
-                pad = SHARK_PAD if e.cat == "Shark" else 0.0
-                elo_x = min(ex0, ex1)
-                ehi_x = max(ex0, ex1) + e.w
-                elo_y = min(ey0, ey1) - pad
-                ehi_y = max(ey0, ey1) + e.h + pad
-                if lo_x <= ehi_x and elo_x <= hi_x and lo_y <= ehi_y and elo_y <= hi_y:
-                    return step
-            cx, cy = nx, ny
-        return horizon + 1
+    def _cell_blocked(self, t, x, y, enemies):
+        """Would the player box at this grid cell touch an enemy during step t?"""
+        lo_x = x - MARGIN_X
+        hi_x = x + PLAYER_W + MARGIN_X
+        lo_y = y - MARGIN_Y
+        hi_y = y + PLAYER_H + MARGIN_Y
+        for e in enemies:
+            ex0 = e.x + e.vx * (t - 1)
+            ex1 = e.x + e.vx * t
+            if lo_x > max(ex0, ex1) + e.w or min(ex0, ex1) > hi_x:
+                continue
+            pad = SHARK_PAD if e.cat == "Shark" else 0.0
+            ey0 = e.y + e.vy * (t - 1)
+            ey1 = e.y + e.vy * t
+            if lo_y <= max(ey0, ey1) + e.h + pad and min(ey0, ey1) - pad <= hi_y:
+                return True
+        return False
+
+    def _survivable_depths(self, px, py, enemies, depth):
+        """For every primitive move, how many steps a clear path can be kept.
+
+        This is a breadth-first reachability search over the 4px movement
+        grid.  It answers "does an escape route exist" rather than "does
+        holding this direction work", which complete traces showed was the
+        distinction that mattered inside dense shark waves.
+        """
+        cache = {}
+        best = [0] * len(MOVES)
+        frontier = {(px, py): 0}
+        for t in range(1, depth + 1):
+            nxt = {}
+            for (x, y), mask in frontier.items():
+                for index in range(len(MOVES)):
+                    _name, dx, dy = MOVES[index]
+                    nx = _clampx(x + dx * STEP)
+                    ny = _clampy(y + dy * STEP)
+                    key = (t, nx, ny)
+                    hit = cache.get(key)
+                    if hit is None:
+                        hit = self._cell_blocked(t, nx, ny, enemies)
+                        cache[key] = hit
+                    if hit:
+                        continue
+                    bit = (1 << index) if t == 1 else mask
+                    nxt[(nx, ny)] = nxt.get((nx, ny), 0) | bit
+            if not nxt:
+                break
+            frontier = nxt
+            reached = 0
+            for mask in frontier.values():
+                reached |= mask
+            for index in range(len(MOVES)):
+                if reached & (1 << index):
+                    best[index] = t
+        return best
 
     def _can_shoot(self, px, py, facing, enemies):
         line = py + TORPEDO_DY
@@ -220,27 +250,30 @@ class LanePlanner:
         ]
         best_action = None
         best_score = None
-        for name, dx, dy in MOVES:
+        depths = self._survivable_depths(px, py, near, HORIZON)
+        for index in range(len(MOVES)):
+            name, dx, dy = MOVES[index]
             if py <= SURFACE_Y and dy < 0:
                 dy = 0.0
-            hit = self._first_hit(px, py, dx, dy, near, HORIZON)
             nx = _clampx(px + dx * STEP)
             ny = _clampy(py + dy * STEP)
-            # surfacing with an empty hold is fatal
+            # surfacing without the diver that pays for the restock is fatal
             if ny <= SURFACE_Y < py and not may_surface:
                 continue
             wall = 0.0
             if nx <= MIN_X + WALL_MARGIN or nx >= MAX_X - WALL_MARGIN:
                 wall = 8.0
             progress = -(abs(nx - goal_x) + 1.4 * abs(ny - goal_y)) - wall
-            score = 1000.0 * min(hit, HORIZON + 1) + progress
+            score = 1000.0 * depths[index] + progress
             if dx == 0.0 and dy == 0.0:
                 score -= 6.0
             if dx * self.prev_dx < 0 or dy * self.prev_dy < 0:
                 score -= 2.0
             if best_score is None or score > best_score:
                 best_score = score
-                best_action = (name, dx, dy)
+                best_action = MOVES[index]
+        if best_action is None:
+            best_action = MOVES[0]
 
         name, dx, dy = best_action
         self.prev_dx, self.prev_dy = dx, dy
