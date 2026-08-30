@@ -15,6 +15,9 @@ Mechanics established by diagnostic probes and complete traces (see MEMORY.md):
 * surfacing is a restock: it refills oxygen and charges one carried diver,
   so reaching y = 46 with an empty hold is fatal exactly when oxygen is below
   its 64-unit maximum, and free when the tank is already full;
+* every completed delivery speeds the wave up: sharks and submarines run at
+  2px per decision at the start and 6px by the fifth delivery, which is faster
+  than the player, so late evasion has to be vertical;
 * a SurfaceSubmarine patrols y = 45 after the second delivery; its reported
   box is 8x11 but clone probes put its lethal rows at player y <= 51, so the
   planner models it as 6 tall;
@@ -61,11 +64,13 @@ MARGIN_Y = 2.0
 SHARK_PAD = 2.0
 SHARK_SWING = 4.0
 SPEED_CAP = {
-    "Shark": 5.0,
-    "Submarine": 5.0,
-    "EnemyMissile": 9.0,
-    "SurfaceSubmarine": 3.0,
+    "Shark": 8.0,
+    "Submarine": 8.0,
+    "EnemyMissile": 12.0,
+    "SurfaceSubmarine": 4.0,
 }
+SPEED_PRIOR_DECAY = 0.99
+ADAPT_SPEED_PRIOR = True
 DEFAULT_SPEED = {
     "Shark": 3.0,
     "Submarine": 3.0,
@@ -146,6 +151,7 @@ class LanePlanner:
     def reset(self):
         self.history = {}
         self.pending = {}
+        self.speed_prior = dict(DEFAULT_SPEED)
         self.prev_dx = 0.0
         self.prev_dy = 0.0
         self.facing = 1
@@ -187,12 +193,19 @@ class LanePlanner:
             )
         else:
             # A hostile is only visible from the moment it enters; assume the
-            # nominal speed of its class, aimed the way it must be travelling.
-            speed = DEFAULT_SPEED.get(cat, 3.0)
+            # fastest speed its class has recently shown, aimed the way it
+            # must be travelling.  Every delivery speeds the wave up, so a
+            # fixed prior under-predicts exactly in the late waves.
+            speed = self.speed_prior.get(cat, 3.0)
             if cat == "EnemyMissile":
                 velocity = speed if player_x >= track["x"] else -speed
             else:
                 velocity = speed if track["x"] < 80.0 else -speed
+        if ADAPT_SPEED_PRIOR:
+            prior = self.speed_prior.get(cat, 3.0) * SPEED_PRIOR_DECAY
+            self.speed_prior[cat] = max(
+                prior, abs(velocity), DEFAULT_SPEED.get(cat, 3.0)
+            )
         self.pending[track["track_id"]] = (cat, track["x"], velocity)
         return velocity
 
