@@ -40,6 +40,7 @@ LANDING_MARGIN = 3.0    # px of window given up at each end when committing
 EDGE_MARGIN = 6.0
 DRIFT_LOOKAHEAD = 3
 DEADBAND = 2.0
+WAIT_HORIZON = 22       # decisions ahead the shuffle looks for an alignment
 
 VELOCITY_WINDOW = 9     # decisions of phase history behind a speed estimate
 
@@ -446,22 +447,45 @@ class LadderPolicy:
         return "RIGHT" if goal > px else "LEFT"
 
     def _shuffle(self, observation, row: int, px: float, target: int) -> str:
-        """No plate reachable yet: reposition without walking into the sea."""
-        want = None
-        best = None
-        for plate in self._row_plates(observation, target):
-            landing = self._future(plate, JUMP_STEPS)
-            lo, hi = self._window(landing, plate.width, LANDING_MARGIN)
-            centre = (lo + hi) / 2.0
-            d = abs(centre - px)
-            if best is None or d < best:
-                best, want = d, centre
-        if want is None:
+        """No plate reachable yet: walk to meet one as early as we can.
+
+        Walking toward wherever the nearest plate will be in seven decisions is
+        a chase: the plate keeps moving while we walk.  Searching over the wait
+        instead -- for each number of decisions we might wait, where could we
+        be standing and where will each plate be -- picks the earliest jump
+        that exists, which is also the one that spends the least temperature.
+        """
+        plates = self._row_plates(observation, target)
+        if not plates:
             return "NOOP"
         lo, hi = self._safe_band(observation, row, px)
         if lo is None:
             return "NOOP"
-        goal = min(max(want, lo), hi)
+
+        best = None
+        for wait in range(1, WAIT_HORIZON + 1):
+            span_lo = max(lo, px - WALK_SPEED * wait)
+            span_hi = min(hi, px + WALK_SPEED * wait)
+            for plate in plates:
+                landing = self._future(plate, wait + JUMP_STEPS)
+                a, b = self._window(landing, plate.width, LANDING_MARGIN)
+                # Where we must stand at `wait` for that window to be in reach.
+                need_lo = max(span_lo, a - REACH_FORWARD)
+                need_hi = min(span_hi, b + REACH_BACK)
+                if need_lo > need_hi:
+                    continue
+                stand = min(max(px, need_lo), need_hi)
+                if not self._landing_ok(observation, target, stand,
+                                        HAZARD_CLEARANCE, wait + JUMP_STEPS):
+                    continue
+                cost = (wait, abs(stand - px))
+                if best is None or cost < best[0]:
+                    best = (cost, stand)
+            if best is not None:
+                break
+        if best is None:
+            return "NOOP"
+        goal = best[1]
         if abs(goal - px) < DEADBAND:
             return "NOOP"
         return "RIGHT" if goal > px else "LEFT"
