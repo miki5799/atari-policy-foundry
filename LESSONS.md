@@ -9,28 +9,27 @@ is read at the start of every run, and the cost of a stale or merely-plausible
 line is paid by every future session.
 
 - Death is not where it looks: the life counter lags the fatal contact by
-  14-40 decisions while the sprite freezes, vanishes, or just carries on being
-  drawn. Survival tests shorter than that lag report dead branches as alive.
-  Measured: bankheist 14, kangaroo 16, seaquest 23, frostbite 30,
-  venture 40+.
-  (all five; `arcade.life`, and `arcade.newenv --check` measures it)
-- The walk-back only works when there is an animation to cross. Frostbite's last
-  life ends before the sprite is removed, and the attribution then lands on the
-  counter's own step, 7 decisions late. (frostbite; `Impact.animated`)
-- HUD counters can stop being drawn rather than show their extreme value, and
-  may carry no value at all. Prefer the emulator's own counter.
+  14-87 decisions. Shorter survival tests call dead branches alive. Maxima
+  under real play: bankheist 14, kangaroo 16, frostbite 50, seaquest 64,
+  venture 87. Random play under-measures badly (Venture: 24 vs 87), so measure
+  with the policy you run. (`arcade.life`; `newenv --check --policy`)
+- Several games report no terrain at all — no walls, no floors, nothing you
+  stand on or are blocked by. Flood-fill the map offline with clone/restore and
+  carry it as a constant; learning it online by bumping is too slow to survive.
+  But a carried map is one level's or one town's, and both runs that built one
+  ended not knowing whether instance 2 differs. (venture, bankheist)
+- The manual usually holds the largest single lever, and runs reach it late:
+  Venture's punch (IQM 200 → 711) came ninth of ten counterexamples,
+  Frostbite's hideout sixth of eight. Re-read it at a plateau. (venture, frostbite)
+- HUD counters may stop being drawn rather than show an extreme value, and may
+  carry no value at all. Prefer the emulator's counter. (seaquest, frostbite)
+- Reported boxes are not collision boxes and err in either direction: Seaquest
+  overstated a lethal height, Frostbite's ice sits 8px right of its box.
   (seaquest, frostbite)
-- Reported object boxes are not always collision boxes, and the error can be
-  large and category-specific -- in either direction. Seaquest's overstated a
-  lethal height; Frostbite's ice sprite sits 8px right of its reported box and
-  the footing it gives is wider than both. (seaquest, frostbite)
-- Games ignore input during an opening animation: kangaroo 35, seaquest 26,
-  venture 15 (and 13 more on entering a room), frostbite 11, bankheist 0.
-  Probes that start at reset measure the animation.
-  (all five; `Probe.wait_for_control`)
-- A single decision may move nothing; hold an action to see what it does, and
-  read the effect against NOOP rather than absolutely, because gravity moves the
-  player under NOOP too. (seaquest, kangaroo, frostbite, venture; `action_effects(repeat=)`)
-- Sticky actions are a mechanism, not just noise: a repeated request carries the
-  agent into states it never chose, and that matters most next to an
-  irreversible transition. (seaquest)
+- Opening animations ignore input: kangaroo 35, seaquest 26, venture 15 (+13
+  again on entering a room), frostbite 11, bankheist 0. (`Probe.wait_for_control`)
+- One decision may move nothing; hold the action and read it against NOOP,
+  because gravity moves the player under NOOP too. (seaquest, kangaroo,
+  frostbite, venture; `action_effects(repeat=)`)
+- Sticky actions are a mechanism: a repeated request carries you into states you
+  never chose, worst next to an irreversible transition. (seaquest)

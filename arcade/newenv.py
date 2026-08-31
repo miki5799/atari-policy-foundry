@@ -1,7 +1,7 @@
 """Scaffold a new environment and check that the substrate can actually run it.
 
     python -m arcade.newenv <name> --ocatari <OCAtariName> [--env-id ALE/X-v5]
-    python -m arcade.newenv <name> --check
+    python -m arcade.newenv <name> --check [--policy envs/<name>/policies/p.py]
 
 The scaffold is three files: `game.json`, `MANUAL.md` (written by hand) and a
 `MECHANICS.md` from the template.  The check is the part worth having -- an
@@ -57,7 +57,7 @@ def scaffold(name: str, ocatari: str, environment_id: str) -> Path:
     return target
 
 
-def check(name: str, steps: int = 400) -> None:
+def check(name: str, steps: int = 400, policy: str | None = None) -> None:
     """Everything that must hold before an environment is worth working in."""
     config = load_game(name)
     print(f"{config.name}: {config.environment_id} via OCAtari {config.ocatari_name}")
@@ -85,7 +85,7 @@ def check(name: str, steps: int = 400) -> None:
         print(f"  ran {step} random steps, return {reward}")
         print(f"  categories: {', '.join(sorted(categories))}")
 
-        measure_death_lag(name, config)
+        measure_death_lag(name, config, policy=policy)
 
         env.reset(seed=0)
         for _ in range(60):
@@ -112,18 +112,30 @@ def check(name: str, steps: int = 400) -> None:
     print("  ok")
 
 
-def measure_death_lag(name: str, config, *, episodes: int = 3) -> None:
+def measure_death_lag(
+    name: str, config, *, episodes: int = 3, policy: str | None = None
+) -> None:
     """How late is the life counter, and does the configured slack cover it?
 
-    Every survival test in `arcade.life` runs on past the requested horizon by
-    this margin.  Too small and a fatal contact hides behind the animation and
-    the branch is reported as survivable -- the single most expensive way to be
-    wrong about a game.
+    Every survival test in `arcade.life` runs past the requested horizon by this
+    margin.  Too small and a fatal contact hides behind the animation and the
+    branch is reported as survivable -- the most expensive way to be wrong about
+    a game.
+
+    Random play is only a lower bound, and a weak one: it measured 24 decisions
+    on Venture where the real answer under a playing policy is 87.  Pass
+    `--policy` once an artifact exists, and re-measure when it changes.
     """
+    from arcade.measure import load_policy
     from arcade.object_env import ArtifactEnvironment
 
+    driver = None
+    if policy:
+        _, factory = load_policy(policy)
+        driver = factory
     lags: list[int] = []
     unanimated = 0
+    untrustworthy = 0
     for seed in range(episodes):
         history = []
         with ArtifactEnvironment(name, seed=seed) as env:
@@ -132,27 +144,36 @@ def measure_death_lag(name: str, config, *, episodes: int = 3) -> None:
             watch.reset(env.telemetry())
             rng = random.Random(seed)
             actions = env.action_meanings
-            for _ in range(4000):
+            agent = driver() if driver else None
+            if agent is not None:
+                agent.reset()
+            for _ in range(20_000):
                 history.append((len(history), observation))
-                transition = env.step(rng.choice(actions))
+                action = agent.act(observation) if agent else rng.choice(actions)
+                transition = env.step(action)
                 if watch.update(env.telemetry()):
                     impact = locate_impact(history, len(history) - 1)
                     lags.append(impact.absent_frames + impact.frozen_frames)
                     unanimated += not impact.animated
+                    untrustworthy += not impact.trustworthy
                 observation = transition.observation
                 if transition.done:
                     break
+    how = f"policy {Path(policy).name}" if policy else "random play"
     if not lags:
-        print("  death lag: no deaths seen under random play")
+        print(f"  death lag: no deaths seen under {how}")
         return
     slack = config.death_animation_slack or DEATH_ANIMATION_SLACK
     worst = max(lags)
     source = "game.json" if config.death_animation_slack else "default"
-    print(f"  death lag: {len(lags)} deaths, animation up to {worst} decisions; "
-          f"slack {slack} ({source})")
-    if unanimated:
-        print(f"  NOTE: {unanimated} death(s) had no animation to walk back over; "
-              "those attributions are flagged untrustworthy")
+    print(f"  death lag: {len(lags)} deaths under {how}, animation up to {worst} "
+          f"decisions; slack {slack} ({source})")
+    if not policy:
+        print("  NOTE: random play is a lower bound -- re-run with --policy "
+              "once an artifact exists")
+    if unanimated or untrustworthy:
+        print(f"  NOTE: {unanimated} death(s) with no animation to walk back "
+              f"over, {untrustworthy} attribution(s) flagged untrustworthy")
     if worst >= slack:
         raise SystemExit(
             f"  FAIL: death_animation_slack {slack} does not clear an observed "
@@ -169,6 +190,7 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="check without scaffolding")
     parser.add_argument("--all", action="store_true", help="check every environment")
     parser.add_argument("--steps", type=int, default=400)
+    parser.add_argument("--policy", help="measure the death lag with this artifact")
     args = parser.parse_args()
 
     if args.all:
@@ -184,7 +206,7 @@ def main() -> None:
             args.name, args.ocatari, args.env_id or f"ALE/{args.ocatari}-v5"
         )
         print(f"scaffolded {target}; write its MANUAL.md, then re-run with --check")
-    check(args.name, args.steps)
+    check(args.name, args.steps, args.policy)
 
 
 if __name__ == "__main__":

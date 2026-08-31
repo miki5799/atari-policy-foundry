@@ -48,5 +48,6 @@
       1019
     ]
   },
-  "notes": "Panels are frozen. Rotate held_out with `arcade.promote rotate`."
+  "notes": "Panels are frozen. Rotate held_out with `arcade.promote rotate`.",
+  "death_animation_slack": 110
 }

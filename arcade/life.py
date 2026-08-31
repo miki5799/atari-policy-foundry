@@ -10,9 +10,10 @@ clone-derived measurement built on top of them:
    while the player sprite freezes, vanishes, or simply carries on being
    drawn.  A rollout shorter than that lag reports a dead branch as alive.
    `DEATH_ANIMATION_SLACK` is the margin every survival test must clear, and
-   it is game-specific: 23 decisions in Seaquest, 30 in Frostbite.  An
-   environment can narrow it with `death_animation_slack` in its `game.json`;
-   `arcade.newenv --check` measures what the game actually does.
+   it is game-specific.  Measured maxima under real play: bankheist 14,
+   kangaroo 16, frostbite 50, seaquest 64, venture 87.  An environment
+   narrows it with `death_animation_slack` in its `game.json`;
+   `arcade.newenv --check --policy <artifact>` measures it.
 
 Measured on Seaquest, a death runs: fatal contact -> the player sprite freezes
 in place for ~8 decisions -> the sprite stops being drawn for ~14 more -> only
@@ -42,15 +43,26 @@ from typing import Any, Callable, Sequence
 from .contracts import PolicyObservation
 
 
-# Safe for every environment measured so far (Frostbite is the longest, at
-# 30).  An environment may narrow it in its `game.json`.
-DEATH_ANIMATION_SLACK = 40
+# Above every maximum measured so far (Venture, at 87).  Measured with the
+# policy actually being run: random play badly under-reports, because it
+# never reaches the situations with the longest animations.  An environment
+# narrows this in its `game.json` once it has measured its own.
+DEATH_ANIMATION_SLACK = 96
 
 
 def world_signature(observation: PolicyObservation) -> tuple:
     """Everything that moves, ignoring HUD counters that tick during a freeze."""
     return tuple(
         (o.category, o.x, o.y) for o in observation.objects if not o.hud
+    )
+
+
+def _others(observation: PolicyObservation, player: str) -> tuple:
+    """The moving world, excluding the player and the HUD."""
+    return tuple(
+        (o.category, o.x, o.y)
+        for o in observation.objects
+        if not o.hud and o.category != player
     )
 
 
@@ -118,10 +130,16 @@ def locate_impact(
     Two runs separate them: frames where the player sprite is no longer drawn,
     and before that frames where it is drawn but frozen.  Both are skipped.
 
-    The frozen run is capped, because a policy that legitimately holds still --
-    idling, or pinned against a wall -- looks identical to a freeze from
-    positions alone.  When the cap bites, `Impact.trustworthy` is False and the
-    attribution should not be believed without reading the frames.
+    A frozen *player* is ambiguous -- a policy that legitimately holds still,
+    idling or pinned against a wall, looks identical from positions alone -- so
+    that run is capped, and when the cap bites `Impact.trustworthy` is False.
+
+    A frozen *world* usually is not ambiguous.  Venture stops everything on a
+    death, player and hostiles alike, for far longer than the cap; charging
+    those frames flagged all twenty deaths of a complete run untrustworthy and
+    located none of them.  So a frame where nothing but the player is still
+    costs nothing -- unless the scene has no moving parts at all, in which case
+    stillness is no evidence of anything and the cap applies again.
     """
     index = min(death_index, len(history) - 1)
     absent = 0
@@ -129,16 +147,34 @@ def locate_impact(
         absent += 1
         index -= 1
     frozen = 0
-    while index > 0 and frozen < max_freeze:
+    idling = 0
+    while index > 0:
         current = history[index][1].first(player)
         previous = history[index - 1][1].first(player)
         if current is None or previous is None:
             break
         if (current.x, current.y) != (previous.x, previous.y):
             break
+        if _others(history[index][1], player) != _others(
+            history[index - 1][1], player
+        ):
+            # The player alone is still: idling and a freeze look the same.
+            if idling >= max_freeze:
+                break
+            idling += 1
         frozen += 1
         index -= 1
-    return Impact(index, absent, frozen, capped=frozen >= max_freeze)
+    world_moves = idling > 0 or (
+        index >= 1
+        and _others(history[index][1], player)
+        != _others(history[index - 1][1], player)
+    )
+    return Impact(
+        index,
+        absent,
+        frozen,
+        capped=idling >= max_freeze or (frozen >= max_freeze and not world_moves),
+    )
 
 
 def impact_step(

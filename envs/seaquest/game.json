@@ -48,5 +48,6 @@
       1019
     ]
   },
-  "notes": "Panels are frozen. Only stochasticity across seeds is the sticky-action RNG: the ALE game itself is deterministic. Rotate held_out with 'python -m arcade.promote rotate' once its results have informed a revision."
+  "notes": "Panels are frozen. Only stochasticity across seeds is the sticky-action RNG: the ALE game itself is deterministic. Rotate held_out with 'python -m arcade.promote rotate' once its results have informed a revision.",
+  "death_animation_slack": 80
 }
