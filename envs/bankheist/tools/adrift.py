@@ -15,7 +15,7 @@ for seed in (0, 3):
             if ex["mode"] in ("adrift", "hunt"):
                 car = obs.first("Player")
                 cell = mod.cell_of(car.x, car.y)
-                key = (ex["mode"], len(obs.of("Bank")), cell in mod.TOWN)
+                key = (ex["mode"], len(obs.of("Bank")), cell in mod.TOWN, cell in mod.OPEN)
                 counts[key] += 1
                 if len(samples) < 12 and counts[key] < 3:
                     samples.append((seed, step, cell, [(b.x, b.y) for b in obs.of("Bank")],
@@ -25,6 +25,6 @@ for seed in (0, 3):
             if t.terminated or t.truncated:
                 break
 for k, v in counts.most_common():
-    print(f"  {v:5d}  mode={k[0]} banks={k[1]} car_on_map={k[2]}")
+    print(f"  {v:5d}  mode={k[0]} banks={k[1]} in_TOWN={k[2]} in_OPEN={k[3]}")
 for s in samples:
     print("   ", s)

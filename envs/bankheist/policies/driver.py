@@ -27,6 +27,10 @@ FUSE = 22               # a cop this close behind is worth a stick of dynamite
 FORGET = 900            # a retired edge is retried after this long
 NODES = 2500            # cap on one search, so a bad map cannot cost the frame
 DILATE = 1              # treat cells touching the mapped town as open too
+HUNT = 1                # with no bank on screen, go and blow up a cop
+ADRIFT_BEARING = 0      # with no route at all, steer by bearing rather than flee
+TOUCH = 10              # clearance kept from the cops that are not the target
+RING_IN, RING_OUT = 12, 22   # the band around a cop worth waiting in to bomb it
 
 # Town 1, flood-filled with clone/restore over three seeds and quantised to a
 # 2px lattice.  One row of 80 bits per y from 46 to 166, low bit = x 0.
@@ -130,13 +134,14 @@ class Driver:
                 queue.append(nxt)
         return None
 
-    def _danger(self, cops):
+    def _danger(self, cops, radius=None):
+        radius = COP_NEAR if radius is None else radius
         out = set()
         for cop in cops:
             cx, cy = cell_of(cop.x, cop.y)
-            for dx in range(-COP_NEAR, COP_NEAR + 1, 2):
-                for dy in range(-COP_NEAR, COP_NEAR + 1, 2):
-                    if abs(dx) + abs(dy) <= COP_NEAR:
+            for dx in range(-radius, radius + 1, 2):
+                for dy in range(-radius, radius + 1, 2):
+                    if abs(dx) + abs(dy) <= radius:
                         out.add(((cx + dx) % WIDTH, cy + dy))
         return out
 
@@ -171,22 +176,70 @@ class Driver:
         bombs = [o for o in observation.objects if o.category == "Dynamite"]
 
         cell = cell_of(car.x, car.y)
-        goals = {cell_of(b.x, b.y) for b in banks}
-        danger = self._danger(cops)
-        action = self._route(cell, goals, danger)
-        if action is None:
-            action = self._route(cell, goals, set())
-            self.mode = "bank:through-cops" if action else "adrift"
+        if banks:
+            goals = {cell_of(b.x, b.y) for b in banks}
+            action = self._route(cell, goals, self._danger(cops))
+            if action is None:
+                action = self._route(cell, goals, set())
+                self.mode = "bank:through-cops" if action else "adrift"
+            else:
+                self.mode = "bank"
+        elif HUNT and cops:
+            # Every robbery puts another cop in the town and takes its bank
+            # away, and the banks only come back when a cop is destroyed.  With
+            # no bank on the screen there is nothing to drive at but a cop, and
+            # driving away from them until the tank is empty was ending every
+            # episode on the panel.
+            #
+            # The target is a ring around the cop rather than the cop itself:
+            # a clearance that keeps the car off it also fences off every cell
+            # the search would have to pass through to get near it, so the
+            # route came back empty every time.
+            target = min(cops, key=lambda c: abs(_wrap(c.x - car.x)) + abs(c.y - car.y))
+            centre = cell_of(target.x, target.y)
+            ring = {c for c in OPEN
+                    if RING_IN <= abs(_wrap(c[0] - centre[0])) + abs(c[1] - centre[1]) <= RING_OUT}
+            others = [c for c in cops if c is not target]
+            action = self._route(cell, ring, self._danger(others, TOUCH))
+            self.mode = "hunt" if action else "adrift"
         else:
-            self.mode = "bank"
+            action = None
+            self.mode = "adrift"
         if action is None:
-            action = self._flee(cell, cops)
+            action = (self._bearing(car, banks, cops) if ADRIFT_BEARING
+                      else self._flee(cell, cops))
         self.request = action
 
         if self._should_bomb(car, cops, bombs):
             self.mode = "bomb:" + self.mode
             return action + "FIRE"
         return action
+
+    def _bearing(self, car, banks, cops):
+        """No route on the carried map: steer by the bearing to the nearest
+        bank and let the edge retirement deal with the walls.  Wandering away
+        from the cops instead is how the tank ends up empty."""
+        targets = list(banks) or list(cops)
+        order = []
+        if targets:
+            aim = min(targets,
+                      key=lambda o: abs(_wrap(o.x - car.x)) + abs(o.y - car.y))
+            dx, dy = _wrap(aim.x - car.x), aim.y - car.y
+            axes = []
+            if abs(dx) > 2:
+                axes.append(("RIGHT" if dx > 0 else "LEFT", abs(dx)))
+            if abs(dy) > 2:
+                axes.append(("DOWN" if dy > 0 else "UP", abs(dy)))
+            axes.sort(key=lambda a: -a[1])
+            order = [a for a, _ in axes]
+        for action in ("UP", "RIGHT", "DOWN", "LEFT"):
+            if action not in order:
+                order.append(action)
+        cell = cell_of(car.x, car.y)
+        for action in order:
+            if self.blocked.get((cell, action), -FORGET) <= self.step - FORGET:
+                return action
+        return order[0]
 
     def _flee(self, cell, cops):
         """No route anywhere: take the passable step that is furthest from the
