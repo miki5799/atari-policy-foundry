@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
 from .contracts import PolicyObservation
+from .games import load_game
 from .life import DeathWatch, locate_impact
 from .object_env import ArtifactEnvironment
 
@@ -74,6 +75,7 @@ def collect_deaths(
     actions: list[Any] = []
     explanations: list[Mapping[str, Any]] = []
     watch = DeathWatch()
+    control_speed = load_game(game).control_speed
     deaths: list[Death] = []
     episode_return = 0.0
     outcome = "guard"
@@ -91,7 +93,10 @@ def collect_deaths(
             transition = env.step(action)
             episode_return += transition.reward
             if watch.update(env.telemetry()):
-                impact = locate_impact(history, len(history) - 1, player=player)
+                impact = locate_impact(
+                    history, len(history) - 1, player=player,
+                    control_speed=control_speed,
+                )
                 index = impact.index
                 low = max(0, index - keep_frames)
                 deaths.append(
@@ -105,7 +110,10 @@ def collect_deaths(
                         explanation=explanations[index],
                         nearest=_nearest(history[index][1], player, hostiles),
                         trustworthy=impact.trustworthy,
-                        animation_frames=impact.absent_frames + impact.frozen_frames,
+                        animation_frames=(
+                            impact.absent_frames + impact.frozen_frames
+                            + impact.fast_frames
+                        ),
                         frames=list(history[low : index + 2]),
                     )
                 )

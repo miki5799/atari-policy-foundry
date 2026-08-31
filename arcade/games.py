@@ -29,6 +29,7 @@ class GameConfig:
     grounding: str
     seed_panels: dict[str, tuple[int, ...]]
     death_animation_slack: int | None = None
+    control_speed: float | None = None
     notes: str = ""
 
     @property
@@ -61,6 +62,7 @@ def load_game(name: str) -> GameConfig:
         grounding=raw["grounding"],
         seed_panels={k: tuple(v) for k, v in raw["seed_panels"].items()},
         death_animation_slack=raw.get("death_animation_slack"),
+        control_speed=raw.get("control_speed"),
         notes=raw.get("notes", ""),
     )
 

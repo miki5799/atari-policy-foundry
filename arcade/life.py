@@ -101,11 +101,12 @@ class Impact:
     absent_frames: int
     frozen_frames: int
     capped: bool
+    fast_frames: int = 0
 
     @property
     def animated(self) -> bool:
         """Did the walk-back cross a freeze or an absence at all?"""
-        return self.absent_frames + self.frozen_frames > 0
+        return self.absent_frames + self.frozen_frames + self.fast_frames > 0
 
     @property
     def trustworthy(self) -> bool:
@@ -124,6 +125,7 @@ def locate_impact(
     *,
     player: str = "Player",
     max_freeze: int = MAX_FREEZE,
+    control_speed: float | None = None,
 ) -> Impact:
     """Walk back from the life-counter drop to the causal decision.
 
@@ -143,11 +145,68 @@ def locate_impact(
     """
     index = min(death_index, len(history) - 1)
     absent = 0
-    while index > 0 and history[index][1].first(player) is None:
-        absent += 1
-        index -= 1
     frozen = 0
+    fast = 0
     idling = 0
+    while True:
+        start = index
+        while index > 0 and history[index][1].first(player) is None:
+            absent += 1
+            index -= 1
+        index, frozen, idling = _skip_frozen(
+            history, index, player, max_freeze, frozen, idling
+        )
+        index, fast = _skip_uncontrolled(
+            history, index, player, control_speed, fast
+        )
+        if index == start:
+            break
+    world_moves = idling > 0 or (
+        index >= 1
+        and _others(history[index][1], player)
+        != _others(history[index - 1][1], player)
+    )
+    return Impact(
+        index,
+        absent,
+        frozen,
+        capped=idling >= max_freeze or (frozen >= max_freeze and not world_moves),
+        fast_frames=fast,
+    )
+
+
+def _skip_uncontrolled(history, index, player, control_speed, fast):
+    """Walk back over a death animation that *moves* the sprite.
+
+    Kangaroo drops the player to the screen floor at 8px per decision before
+    the counter falls, so the sprite neither freezes nor vanishes and the
+    walk-back stops at the bottom of the fall -- 90px and ten decisions from
+    the monkey that caused it, which made every attribution of a completed run
+    useless while still reporting itself trustworthy.
+
+    Instantaneous speed cannot separate that from a controlled jump, which also
+    steps 8px.  Sustained speed can: the jump alternates 8 and 0, so it averages
+    half of what the fall holds.  `control_speed` is the fastest a *controlled*
+    player sustains, measured with `action_effects`, and is opt-in per game.
+    """
+    if not control_speed:
+        return index, fast
+    window = 4
+    while index > window:
+        here = history[index][1].first(player)
+        back = history[index - window][1].first(player)
+        if here is None or back is None:
+            break
+        travelled = abs(here.x - back.x) + abs(here.y - back.y)
+        if travelled / window <= control_speed:
+            break
+        fast += 1
+        index -= 1
+    return index, fast
+
+
+def _skip_frozen(history, index, player, max_freeze, frozen, idling):
+    """Walk back over a stationary player, charging only the ambiguous frames."""
     while index > 0:
         current = history[index][1].first(player)
         previous = history[index - 1][1].first(player)
@@ -164,17 +223,7 @@ def locate_impact(
             idling += 1
         frozen += 1
         index -= 1
-    world_moves = idling > 0 or (
-        index >= 1
-        and _others(history[index][1], player)
-        != _others(history[index - 1][1], player)
-    )
-    return Impact(
-        index,
-        absent,
-        frozen,
-        capped=idling >= max_freeze or (frozen >= max_freeze and not world_moves),
-    )
+    return index, frozen, idling
 
 
 def impact_step(
