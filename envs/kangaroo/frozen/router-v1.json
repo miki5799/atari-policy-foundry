@@ -1,0 +1,8 @@
+{
+  "name": "router-v1",
+  "game": "kangaroo",
+  "policy": "envs/kangaroo/policies/router.py",
+  "sha256": "19ce99093bd0cdd09164c7aab09cc5310264d56d364dfc3d9713b154e185d930",
+  "git_commit": "0b08f99d21bf9f53bc3434bcb1f9a0f1c9ad6848",
+  "frozen_at": "2026-08-31T15:44:39"
+}

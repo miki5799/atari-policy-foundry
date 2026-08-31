@@ -10,7 +10,10 @@ line is paid by every future session.
 
 - Death is not where it looks: the life counter lags the fatal contact by 14-87
   decisions, so shorter survival tests call dead branches alive. Random play
-  under-measures it (Venture: 24 vs a true 87). (`newenv --check --policy`)
+  under-measures it (Venture: 24 vs a true 87). Worse where the death animation
+  *moves* the sprite -- Kangaroo falls it to the screen floor, so the
+  freeze-based impact locator blamed the animation's end and returned 15/15
+  unattributed. (`newenv --check --policy`)
 - Several games report no terrain at all. Flood-fill it offline with
   clone/restore and carry it; record every cell passed through, not endpoints —
   the avatar slides past junctions, and the holed graph that produced took
