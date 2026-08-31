@@ -28,7 +28,11 @@ from collections import deque
 PLAYER_H = 24.0
 
 LADDER_TOL = 3.0
-PUNCH_X = 12.0
+PUNCH_NEAR = 7.0
+PUNCH_FAR = 12.0
+# decisions the fist is out, then decisions before the next throw
+PULSE = 3
+REFRACTORY = 10
 ROW_TOL = 7.0
 DODGE_X = 10.0
 DODGE_Y = 72.0
@@ -155,6 +159,7 @@ class RouterPolicy:
         self.hits = 0
         self.launch_y = None
         self.cooldown = 0
+        self.punch = 0
         self.yhist = []
 
     def _landed(self, observation, player):
@@ -248,16 +253,19 @@ class RouterPolicy:
         return abs((obj.y + obj.height) - (player.y + PLAYER_H)) <= ROW_TOL
 
     def _punchable(self, observation, player):
-        cx = player.x + player.width / 2
+        """The punch has a reach and a wind-up, so it has a *band*, not a
+        threshold.  Measured against a monkey walking in along the row:
+        throwing at 10-14px away kills it and the next one behind it; holding
+        FIRE from 16-20px away, or waiting until 4-6px, is a death."""
         for m in observation.of("Monkey"):
             if m.x >= PEN_X:
                 continue
-            if self._same_row(m, player) and abs(m.x + m.width / 2 - cx) <= PUNCH_X:
+            if self._same_row(m, player) and PUNCH_NEAR <= abs(m.x - player.x) <= PUNCH_FAR:
                 return m
         for c in observation.of("ThrownCoconut"):
             if c.x >= PEN_X:
                 continue
-            if self._same_row(c, player) and abs(c.x - cx) <= PUNCH_X:
+            if self._same_row(c, player) and abs(c.x - player.x) <= PUNCH_FAR:
                 return c
         return None
 
@@ -337,8 +345,13 @@ class RouterPolicy:
             self.mode = "dodge"
             return self._escape(observation, player, segs[here], threat)
 
+        if self.punch > 0:
+            self.punch -= 1
+            self.mode = "punching"
+            return "FIRE" if self.punch >= REFRACTORY else "NOOP"
         if self._punchable(observation, player) is not None:
             self.mode = "punch"
+            self.punch = PULSE + REFRACTORY - 1
             return "FIRE"
 
         goal = self._goal(segs, observation.first("Child"))
