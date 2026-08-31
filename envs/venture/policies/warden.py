@@ -29,6 +29,13 @@ RESPONSIVE = 14         # a wall is only learned while the game is still moving 
 UNSTICK = 60            # standing still this long means the learned map is wrong
 SHUT_AFTER = 35         # pressing into a door this long means it is shut
 HUNT = 120              # decisions spent looking for a treasure that is not reported
+# The Wall Room's treasure is never in the object stream and its four
+# electrified walls are, and every visit so far has cost a life for nothing.
+SKIP_ROOMS = ("wall",)
+# A hostile shot after the treasure pays 100, measured; three of them is worth
+# more than the next chamber has ever been worth.
+SHOOT_WINDOW = 100000   # decisions spent hunting hostiles once the treasure is in
+ALIGN = 8               # rows count as lined up within this many pixels
 HALL_PAD = 7            # clearance kept from a hallmonster box
 ROOM_PAD = 5            # clearance kept from a chamber hostile
 LOOKAHEAD = 4           # decisions of hostile drift folded into the danger box
@@ -134,6 +141,7 @@ class Warden:
         self.previous = ()
         self.score = 0.0
         self.score_at_entry = 0.0
+        self.hunting_until = 0
         self.mode = "start"
         self.pressing = None
         self.pressed = 0
@@ -263,6 +271,7 @@ class Warden:
             self.have_treasure = False
             self.entry_cell = cell
             self.score_at_entry = self.score
+            self.hunting_until = 0
 
     def _learn(self, cell, action, moved):
         if moved:
@@ -318,7 +327,9 @@ class Warden:
         boxes = _danger(tracked, HALL_PAD, LOOKAHEAD)
         self.previous = tuple((o.category, o.x, o.y) for o in monsters)
 
-        open_doors = [d for d in DOORS if d[4] not in self.looted and d[4] not in self.shut]
+        open_doors = [d for d in DOORS
+                      if d[4] not in self.looted and d[4] not in self.shut
+                      and d[4] not in SKIP_ROOMS]
         if not open_doors:
             self.shut = set()
             open_doors = [d for d in DOORS if d[4] not in self.looted] or list(DOORS)
@@ -361,6 +372,8 @@ class Warden:
         # The HUD score is the only honest signal that a treasure was taken:
         # a collectable is reported only while it sits at its resting row, so
         # its absence from the stream means nothing on its own.
+        if self.score > self.score_at_entry and not self.have_treasure:
+            self.hunting_until = self.since_view + SHOOT_WINDOW
         self.have_treasure = self.score > self.score_at_entry
         treasure = [o for o in observation.objects if o.category in TREASURES]
         if treasure and not self.have_treasure:
@@ -379,6 +392,8 @@ class Warden:
             goal = (cell[0] - 6 if cell[0] > 20 else cell[0] + 6, cell[1])
             action = self._plan(cell, {goal}, boxes, w, h)
             return self._safe_step(action, fine, w, h, tracked, ROOM_SPEED, VETO_PAD)
+        if self.have_treasure and self.since_view < self.hunting_until:
+            return self._shoot(observation, cell, player, tracked, boxes)
         self.mode = "chamber:leave" if self.have_treasure else "chamber:give-up"
         if self.entry_cell is None:
             return "NOOP"
@@ -386,6 +401,29 @@ class Warden:
             return REVERSE.get(self.entry_action or "LEFT", "RIGHT")
         action = self._plan(cell, {self.entry_cell}, boxes, w, h)
         return self._safe_step(action, fine, w, h, tracked, ROOM_SPEED, VETO_PAD)
+
+    def _shoot(self, observation, cell, player, tracked, boxes):
+        """Line up on a hostile and fire.  Only pays once the treasure is in."""
+        hostiles = [o for o in observation.objects if o.category in CHAMBER_HOSTILES]
+        if not hostiles:
+            self.mode = "chamber:no-target"
+            return "NOOP"
+        px, py = player.x + player.width / 2, player.y + player.height / 2
+        target = min(hostiles, key=lambda o: abs(o.x + o.width / 2 - px)
+                     + abs(o.y + o.height / 2 - py))
+        dx = target.x + target.width / 2 - px
+        dy = target.y + target.height / 2 - py
+        if abs(dy) <= ALIGN:
+            aim = "RIGHT" if dx > 0 else "LEFT"
+        elif abs(dx) <= ALIGN:
+            aim = "DOWN" if dy > 0 else "UP"
+        else:
+            aim = "DOWN" if dy > 0 else "UP"      # line the rows up first
+        self.mode = "chamber:shoot"
+        fine = (player.x, player.y)
+        step = self._safe_step(aim, fine, player.width, player.height,
+                               tracked, ROOM_SPEED, VETO_PAD)
+        return step + "FIRE" if step in MOVES else "FIRE"
 
     def explain(self) -> dict:
         return {"mode": self.mode, "view": self.view, "looted": len(self.looted)}
