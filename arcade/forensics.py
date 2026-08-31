@@ -138,9 +138,12 @@ def classify(
     by_category: MultiSet[str] = MultiSet()
     by_band: MultiSet[int] = MultiSet()
     by_mode: MultiSet[str] = MultiSet()
+    distances: list[int] = []
     unattributed = 0
     untrustworthy = 0
     for death in deaths:
+        if death.nearest:
+            distances.append(abs(death.nearest[0][1]) + abs(death.nearest[0][2]))
         untrustworthy += not death.trustworthy
         if death.nearest and abs(death.nearest[0][1]) + abs(death.nearest[0][2]) <= contact_radius:
             by_category[death.nearest[0][0]] += 1
@@ -156,6 +159,11 @@ def classify(
         "by_policy_mode": dict(by_mode),
         "unattributed": unattributed,
         "untrustworthy_attributions": untrustworthy,
+        # How far the nearest object was. 40px over the radius is a motion
+        # model or a box; 200px means whatever killed you is not an object.
+        "nearest_distance_median": (
+            sorted(distances)[len(distances) // 2] if distances else None
+        ),
         "note": (
             "A large `unattributed` share means the nearest object was far at "
             "the impact decision: usually a motion-model error, a wrong "
