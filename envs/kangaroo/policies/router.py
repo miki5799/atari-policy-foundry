@@ -35,6 +35,7 @@ PULSE = 3
 REFRACTORY = 10
 ROW_TOL = 7.0
 DODGE_X = 10.0
+DODGE_HYST = 6.0
 DODGE_Y = 72.0
 # how far apart two segments may be in x and still be one Super Leap
 LEAP_GAP = 12.0
@@ -292,10 +293,14 @@ class RouterPolicy:
             return option
         return "FIRE"
 
-    def _falling(self, observation, player):
+    def _falling(self, observation, player, already):
+        """Hysteresis: once we are running from a column, keep running until
+        clear of it.  Flip-flopping on the boundary burned the decisions the
+        punch timing needs."""
+        width = DODGE_X + (DODGE_HYST if already else 0.0)
         cx = player.x + player.width / 2
         for c in observation.of("FallingCoconut"):
-            if abs(c.x - cx) <= DODGE_X and player.y - DODGE_Y <= c.y <= player.y + 8:
+            if abs(c.x - cx) <= width and player.y - DODGE_Y <= c.y <= player.y + 8:
                 return c
         return None
 
@@ -340,7 +345,7 @@ class RouterPolicy:
         # Dodging outranks punching.  A falling coconut aims at the column the
         # player is standing in, so a farmer that answers the monkey in front
         # of it instead of the coconut above it dies on schedule.
-        threat = self._falling(observation, player)
+        threat = self._falling(observation, player, self.mode == "dodge")
         if threat is not None:
             self.mode = "dodge"
             return self._escape(observation, player, segs[here], threat)
@@ -349,7 +354,15 @@ class RouterPolicy:
             self.punch -= 1
             self.mode = "punching"
             return "FIRE" if self.punch >= REFRACTORY else "NOOP"
-        if self._punchable(observation, player) is not None:
+        target = self._punchable(observation, player)
+        if target is not None:
+            # A punch goes where she is facing.  Coming out of a sidestep she
+            # is facing the wrong way, and the throw misses the monkey that is
+            # about to walk into her.
+            facing = "E" if target.x >= player.x else "W"
+            if player.orientation in ("E", "W") and player.orientation != facing:
+                self.mode = "turn"
+                return "RIGHT" if facing == "E" else "LEFT"
             self.mode = "punch"
             self.punch = PULSE + REFRACTORY - 1
             return "FIRE"
