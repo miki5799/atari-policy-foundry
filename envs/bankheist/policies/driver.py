@@ -22,7 +22,7 @@ OPPOSITE = {"UP": "DOWN", "DOWN": "UP", "LEFT": "RIGHT", "RIGHT": "LEFT"}
 
 WIDTH = 160             # the town wraps on x, so distances are cyclic
 STALL = 6               # decisions of a standing request that moves nothing
-COP_NEAR = 24           # cells this close to a cop are refused by the planner
+COP_NEAR = 12           # cells this close to a cop are refused by the planner
 FUSE = 22               # a cop this close behind is worth a stick of dynamite
 FORGET = 900            # a retired edge is retried after this long
 NODES = 2500            # cap on one search, so a bad map cannot cost the frame
