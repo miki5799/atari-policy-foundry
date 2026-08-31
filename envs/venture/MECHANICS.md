@@ -27,11 +27,16 @@ electrified walls of the Wall Room, so the map has to be probed or learned.
   - evidence: probe
   - confidence: high
   - source: `tools/probe4.py`, the flood-fill's rewarded moves
-- **rule**: a monster shot after the treasure is taken pays 100 and up
+- **rule**: a hostile shot after the treasure is taken pays 100; before the treasure it pays nothing
   - id: score.monster
-  - evidence: manual
-  - confidence: low
-  - source: the instruction booklet; nothing in this run has fired an arrow
+  - evidence: probe
+  - confidence: high
+  - source: `tools/probe10.py` -- branch on shooting scripts from the moment the artifact has a treasure; even standing still and holding FIRE collects one inside 120 decisions
+- **rule**: an arrow travels 4px per decision, flies about 60px, and goes in the direction Winky last moved; every directional FIRE also moves him
+  - id: control.arrow
+  - evidence: probe
+  - confidence: high
+  - source: `tools/probe9.py`
 
 ## Control
 
@@ -88,6 +93,11 @@ electrified walls of the Wall Room, so the map has to be probed or learned.
   - evidence: probe
   - confidence: medium
   - source: `tools/probe6.py`; the manual's Hallmonster-comes-in-after-you is the obvious candidate and it is not in the object stream inside a chamber
+- **rule**: a wall and a death freeze are the same observation from the player alone; the rest of the screen separates them, because hostiles keep moving against a wall and stop dead in a freeze
+  - id: death.vs-wall
+  - evidence: trace
+  - confidence: high
+  - source: the controller shut its own spawn cell learning walls during the opening animation, and later stood pressing into a chamber wall for 300 decisions when that guard was made too strict
 - **rule**: a chamber's hostiles only chase once the treasure is taken
   - id: room.chase
   - evidence: manual
@@ -108,9 +118,8 @@ electrified walls of the Wall Room, so the map has to be probed or learned.
 
 ## Open questions
 
-- What does FIRE actually do, and is a shot monster worth 100? Nothing in this
-  run has fired. `score.monster` is manual-only.
-- Is `room.dwell` a timer, a Hallmonster walking in, or both? A probe that
+- `room.dwell` is real and acting on it is not: a controller that abandons the
+  treasure at 60 or 90 decisions scores zero. Is `room.dwell` a timer, a Hallmonster walking in, or both? A probe that
   varies where in the chamber the player waits would separate them.
 - The Wall Room's four electrified walls are the only reported geometry in the
   game, and one of the four is the tuple bug. Its treasure has never been taken.

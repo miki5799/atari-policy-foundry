@@ -1,0 +1,247 @@
+{
+  "regime": {
+    "game": "venture",
+    "clone_mode": "none",
+    "seed_role": "held_out",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "frameskip": 4,
+    "repeat_action_probability": 0.25,
+    "grounding": "ocatari-ram-objects-v1",
+    "artifact_eligible": true,
+    "notes": "clone-free; only the complete frozen held-out panel is eligible",
+    "n": 20
+  },
+  "return": {
+    "values": [
+      1200.0,
+      1100.0,
+      1000.0,
+      900.0,
+      800.0,
+      700.0,
+      1100.0,
+      800.0,
+      900.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      1100.0,
+      800.0,
+      700.0,
+      800.0,
+      600.0,
+      800.0,
+      1100.0,
+      1100.0
+    ],
+    "median": 950.0,
+    "iqm": 960.0,
+    "mean": 940.0,
+    "q10": 700.0,
+    "min": 600.0,
+    "max": 1200.0
+  },
+  "deaths_per_episode": 4.0,
+  "counters": {},
+  "outcomes": {
+    "terminated": 20
+  },
+  "noise": {
+    "n": 20,
+    "stdev": 178.88543819998318,
+    "standard_error": 40.0,
+    "detectable_effect": 80.0,
+    "note": "Unpaired differences below detectable_effect are not evidence. Pair by seed, and prefer a targeted counter over return for accepting a local repair."
+  },
+  "episodes": [
+    {
+      "seed": 1000,
+      "return": 1200.0,
+      "steps": 2800,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1001,
+      "return": 1100.0,
+      "steps": 3967,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1002,
+      "return": 1000.0,
+      "steps": 3496,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1003,
+      "return": 900.0,
+      "steps": 2617,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1004,
+      "return": 800.0,
+      "steps": 1875,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1005,
+      "return": 700.0,
+      "steps": 2675,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1006,
+      "return": 1100.0,
+      "steps": 3967,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1007,
+      "return": 800.0,
+      "steps": 2283,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1008,
+      "return": 900.0,
+      "steps": 5444,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1009,
+      "return": 1100.0,
+      "steps": 4283,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1010,
+      "return": 1100.0,
+      "steps": 3036,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1011,
+      "return": 1100.0,
+      "steps": 4245,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1012,
+      "return": 1100.0,
+      "steps": 5625,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1013,
+      "return": 800.0,
+      "steps": 1875,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1014,
+      "return": 700.0,
+      "steps": 2675,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1015,
+      "return": 800.0,
+      "steps": 10593,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1016,
+      "return": 600.0,
+      "steps": 3283,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1017,
+      "return": 800.0,
+      "steps": 1875,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1018,
+      "return": 1100.0,
+      "steps": 9481,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    },
+    {
+      "seed": 1019,
+      "return": 1100.0,
+      "steps": 3590,
+      "outcome": "terminated",
+      "deaths": 4,
+      "counters": {}
+    }
+  ],
+  "artifact": {
+    "name": "warden-v1",
+    "game": "venture",
+    "policy": "envs/venture/policies/warden.py",
+    "sha256": "1886ce70d9d23b73b3d956b0344672b9a8a4defe51d3848a87eeeac4f1b64fb1",
+    "git_commit": "6ca181e89bd98e49699a155cd3c239eae9f71f75",
+    "frozen_at": "2026-08-31T04:20:12"
+  }
+}
