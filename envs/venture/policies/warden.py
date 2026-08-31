@@ -28,9 +28,13 @@ STUCK = 5               # repeats of one request before the edge is called a wal
 RESPONSIVE = 14         # a wall is only learned while the game is still moving us
 UNSTICK = 60            # standing still this long means the learned map is wrong
 SHUT_AFTER = 35         # pressing into a door this long means it is shut
+HUNT = 120              # decisions spent looking for a treasure that is not reported
 HALL_PAD = 7            # clearance kept from a hallmonster box
 ROOM_PAD = 5            # clearance kept from a chamber hostile
 LOOKAHEAD = 4           # decisions of hostile drift folded into the danger box
+VETO_PAD = 2            # clearance the per-decision veto insists on
+HALL_SPEED = (1.0, 2.0)     # measured player travel per decision, hall
+ROOM_SPEED = (1.35, 2.7)    # ... and chamber, where the player is faster
 X_MAX, Y_MIN, Y_MAX = 159, 24, 182
 
 CHAMBER_HOSTILES = {
@@ -82,9 +86,9 @@ def _door_targets():
 DOORS = _door_targets()
 
 
-def _danger(objects, previous, pad, drift):
-    """Hostile boxes, inflated by `pad` and by `drift` decisions of travel."""
-    boxes = []
+def _track(objects, previous):
+    """Each hostile with the velocity implied by the previous frame."""
+    out = []
     for o in objects:
         vx = vy = 0.0
         best = 1e9
@@ -96,11 +100,24 @@ def _danger(objects, previous, pad, drift):
                 best, vx, vy = d, o.x - px, o.y - py
         if best > 12:
             vx = vy = 0.0
+        out.append((o, vx, vy))
+    return out
+
+
+def _danger(tracked, pad, drift):
+    """Hostile boxes, inflated by `pad` and by `drift` decisions of travel."""
+    boxes = []
+    for o, vx, vy in tracked:
         x0, y0 = o.x - pad, o.y - pad
         x1, y1 = o.x + o.width + pad, o.y + o.height + pad
         boxes.append((min(x0, x0 + vx * drift), min(y0, y0 + vy * drift),
                       max(x1, x1 + vx * drift), max(y1, y1 + vy * drift)))
     return boxes
+
+
+def _overlap(ax, ay, aw, ah, bx, by, bw, bh, pad):
+    return (bx - pad <= ax + aw and ax <= bx + bw + pad
+            and by - pad <= ay + ah and ay <= by + bh + pad)
 
 
 class Warden:
@@ -115,6 +132,8 @@ class Warden:
         self.room = None
         self.have_treasure = False
         self.previous = ()
+        self.score = 0.0
+        self.score_at_entry = 0.0
         self.mode = "start"
         self.pressing = None
         self.pressed = 0
@@ -192,6 +211,9 @@ class Warden:
             return "NOOP"
         fine = (player.x, player.y)
         cell = cell_of(*fine)
+        score = observation.first("Score")
+        if score is not None and score.value is not None:
+            self.score = float(score.value)
 
         view = self._view(observation)
         if view != self.view:
@@ -240,6 +262,7 @@ class Warden:
             self.room = ROOM_OF.get(view, view.lower())
             self.have_treasure = False
             self.entry_cell = cell
+            self.score_at_entry = self.score
 
     def _learn(self, cell, action, moved):
         if moved:
@@ -258,9 +281,41 @@ class Warden:
             self.attempts = 1
 
     # ----------------------------------------------------------------- modes
+    def _safe_step(self, preferred, fine, w, h, tracked, speed, pad, horizon=3):
+        """Veto a step that walks into a hostile within `horizon` decisions.
+
+        The planner works on a 4px lattice and a whole lattice cell is a long
+        way when the hostiles move faster than the player does; the veto is
+        what actually keeps the controller alive.
+        """
+        best, best_clear = None, -1e9
+        for action in (preferred, "UP", "DOWN", "LEFT", "RIGHT", "NOOP"):
+            if action is None:
+                continue
+            dx, dy = MOVES.get(action, (0, 0))
+            hit = False
+            clear = 1e9
+            for step in range(1, horizon + 1):
+                px = fine[0] + dx * speed[0] * step
+                py = fine[1] + dy * speed[1] * step
+                for o, vx, vy in tracked:
+                    hx, hy = o.x + vx * step, o.y + vy * step
+                    if _overlap(px, py, w, h, hx, hy, o.width, o.height, pad):
+                        hit = True
+                    clear = min(clear, max(abs(px - hx), abs(py - hy)))
+            if not hit:
+                if action == preferred:
+                    return action
+                if clear > best_clear:
+                    best, best_clear = action, clear
+            elif best is None and clear > best_clear:
+                best, best_clear = action, clear - 1000
+        return best or "NOOP"
+
     def _hall(self, observation, cell, fine):
         monsters = [o for o in observation.objects if o.category == "Hallmonsters"]
-        boxes = _danger(monsters, self.previous, HALL_PAD, LOOKAHEAD)
+        tracked = _track(monsters, self.previous)
+        boxes = _danger(tracked, HALL_PAD, LOOKAHEAD)
         self.previous = tuple((o.category, o.x, o.y) for o in monsters)
 
         open_doors = [d for d in DOORS if d[4] not in self.looted and d[4] not in self.shut]
@@ -268,8 +323,14 @@ class Warden:
             self.shut = set()
             open_doors = [d for d in DOORS if d[4] not in self.looted] or list(DOORS)
         for goal, at, (x0, x1, y0, y1), action, room in open_doors:
-            in_band = x0 - 1 <= fine[0] <= x1 + 1 and y0 - 1 <= fine[1] <= y1 + 1
-            if in_band or cell in at:
+            dx, dy = MOVES[action]
+            # Pressing into a door only works from the band's own lane.  A
+            # tolerance around the band puts the controller one pixel outside
+            # it, pressing into the wall beside the door and being pulled back
+            # by the planner on the next decision, forever.
+            lane = y0 <= fine[1] <= y1 if dx else x0 <= fine[0] <= x1
+            in_band = x0 <= fine[0] <= x1 and y0 <= fine[1] <= y1
+            if in_band or (cell in at and lane):
                 # A chamber whose treasure is gone cannot be re-entered, and
                 # pressing into its shut door looks exactly like pressing into
                 # a wall.  Give up on a door that does not open.
@@ -282,36 +343,49 @@ class Warden:
                 else:
                     self.pressing, self.pressed = room, 1
                 self.mode = f"enter:{room}"
+                self.entry_action = action
                 return action
         goals = {d[0] for d in open_doors}
         action = self._plan(cell, goals, boxes, 1, 2)
-        if action is None:
-            self.mode = "hall:stuck"
-            return "NOOP"
-        self.mode = "hall:run"
-        return action
+        self.mode = "hall:run" if action else "hall:stuck"
+        return self._safe_step(action, fine, 1, 2, tracked, HALL_SPEED, VETO_PAD)
 
     def _chamber(self, observation, cell, player):
         hostiles = [o for o in observation.objects if o.category in CHAMBER_HOSTILES]
-        boxes = _danger(hostiles, self.previous, ROOM_PAD, LOOKAHEAD)
+        tracked = _track(hostiles, self.previous)
+        boxes = _danger(tracked, ROOM_PAD, LOOKAHEAD)
         self.previous = tuple((o.category, o.x, o.y) for o in hostiles)
         w, h = player.width, player.height
+        fine = (player.x, player.y)
 
+        # The HUD score is the only honest signal that a treasure was taken:
+        # a collectable is reported only while it sits at its resting row, so
+        # its absence from the stream means nothing on its own.
+        self.have_treasure = self.score > self.score_at_entry
         treasure = [o for o in observation.objects if o.category in TREASURES]
         if treasure and not self.have_treasure:
             t = treasure[0]
             centre = (t.x + t.width / 2 - w / 2, t.y + t.height / 2 - h / 2)
             goals = {cell_of(t.x + t.width / 2, t.y + t.height / 2)}
             self.mode = "chamber:treasure"
-            return self._plan(cell, goals, boxes, w, h, (player.x, player.y), centre)
+            action = self._plan(cell, goals, boxes, w, h, fine, centre)
+            return self._safe_step(action, fine, w, h, tracked, ROOM_SPEED, VETO_PAD)
 
-        self.have_treasure = True
-        self.mode = "chamber:leave"
+        if not self.have_treasure and self.since_view < HUNT:
+            # No treasure in the stream and none taken: it is somewhere in the
+            # room and not at its resting row.  Walk away from the doorway and
+            # look rather than turning straight round.
+            self.mode = "chamber:hunt"
+            goal = (cell[0] - 6 if cell[0] > 20 else cell[0] + 6, cell[1])
+            action = self._plan(cell, {goal}, boxes, w, h)
+            return self._safe_step(action, fine, w, h, tracked, ROOM_SPEED, VETO_PAD)
+        self.mode = "chamber:leave" if self.have_treasure else "chamber:give-up"
         if self.entry_cell is None:
             return "NOOP"
         if cell == self.entry_cell:
             return REVERSE.get(self.entry_action or "LEFT", "RIGHT")
-        return self._plan(cell, {self.entry_cell}, boxes, w, h) or "NOOP"
+        action = self._plan(cell, {self.entry_cell}, boxes, w, h)
+        return self._safe_step(action, fine, w, h, tracked, ROOM_SPEED, VETO_PAD)
 
     def explain(self) -> dict:
         return {"mode": self.mode, "view": self.view, "looted": len(self.looted)}
