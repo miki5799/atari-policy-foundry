@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import tempfile
+
 import statistics
 import sys
 import time
@@ -36,6 +38,22 @@ def _one(job):
     return run_episode(game, factory(), seed, max_steps=max_steps).to_dict()
 
 
+def _pinned(policy_path: str):
+    """A private copy of the artifact, so editing it mid-run cannot corrupt it.
+
+    Workers load the file when they start, not when the panel does, so a panel
+    running against a file being edited silently mixes two artifacts.  A run
+    lost a sweep to this.
+    """
+    source = Path(policy_path)
+    handle = tempfile.NamedTemporaryFile(
+        "w", suffix=f"_{source.name}", delete=False, encoding="utf-8"
+    )
+    with handle:
+        handle.write(source.read_text())
+    return handle.name
+
+
 def run_panel(
     game: str,
     policy_path: str,
@@ -45,9 +63,13 @@ def run_panel(
     workers: int = 8,
     max_steps: int = 200_000,
 ) -> list[EpisodeResult]:
-    jobs = [(game, policy_path, overrides, seed, max_steps) for seed in seeds]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        rows = list(pool.map(_one, jobs))
+    pinned = _pinned(policy_path)
+    try:
+        jobs = [(game, pinned, overrides, seed, max_steps) for seed in seeds]
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(_one, jobs))
+    finally:
+        Path(pinned).unlink(missing_ok=True)
     return [
         EpisodeResult(
             seed=r["seed"], episode_return=r["return"], steps=r["steps"],

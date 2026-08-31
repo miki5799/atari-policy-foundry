@@ -26,6 +26,7 @@ arcade/                 substrate. environment-agnostic, shared by every env
   forensics.py            death collection and classification
   measure.py              episodes, counters, paired comparison, noise floor
   compare.py              panel and ablation runner
+  timeline.py             spans by policy mode; flags where it is stuck
   promote.py              freeze / validate / rotate gate for held-out results
   audit.py                static capability audit for reported artifacts
   mechanics.py            linter for MECHANICS.md

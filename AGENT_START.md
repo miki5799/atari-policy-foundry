@@ -45,6 +45,29 @@ its budget on transfer machinery and the other spent the first hour finding out
 how the game worked. When the policy fails, it is usually worth suspecting the
 world model before the controller.
 
+**Find what pays before building anything that moves.** Three runs now have
+made the same mistake: optimising the thing already in front of them instead of
+the thing that scores. Venture's manual says to shoot the monsters after taking
+the treasure; that run read it, wrote it down, then spent hours on navigation
+with the score pinned at exactly 200 on every seed before ever pressing FIRE.
+Establishing it took fifteen minutes and moved IQM 200 → 711 on 15/15 seeds.
+A cheap habit: take the manual's scoring table and probe each line — what does
+this pay, and under what precondition — before a controller exists. Write the
+policy against the largest number, not the most obvious verb.
+
+**Scalar sweeps before the structure settles are usually waste, and sometimes
+worse.** Venture swept four safety constants over seven cells while the policy
+scored a flat 200; every cell was inside the noise, and the apparent winner was
+decisively the worst once shooting existed. Seaquest and Bank Heist each lost a
+sweep the same way. Sweep what a counterexample points at, after it stops
+moving the number structurally.
+
+**A real mechanism is not automatically an actionable one.** Venture
+established a genuine chamber dwell timer, built a probe and a policy branch
+for it, and found that acting on it scored zero — leaving without the treasure
+is strictly worse than dying with it. Worth separating "this is true" from
+"this should change what I do".
+
 **Rules arrived one counterexample at a time.** Four were probed before the
 first policy existed; the other sixteen were each dragged out by a specific
 failure. Surveying the game up front mostly produced facts that never mattered.
@@ -86,6 +109,7 @@ read but not yet seen.
 | Was this death avoidable, and from how far back? | `Probe.escapability` |
 | What killed me? | `forensics.collect_deaths`, `forensics.classify` |
 | What actually happened? | `frames.window` — print twelve frames and read them |
+| Where is the policy stuck? | `arcade.timeline` — spans by mode, flags going nowhere |
 | Did my change help? | `arcade.compare`, `measure.paired_compare` |
 | Is my instrument honest? | `ProbeEnvironment.ram()` |
 
