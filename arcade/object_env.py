@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ocatari.ram.extract_ram_info import detect_objects_ram, init_objects
+from ocatari.ram.game_objects import NoObject
 
 from .contracts import ObjectObservation, PolicyObservation, StepTransition, Telemetry
 from .games import GameConfig, load_game
@@ -98,12 +99,18 @@ class _ObjectEnvironmentBase:
 
     # ----------------------------------------------------------------- detail
     def _public(self, raw) -> PolicyObservation:
+        for index, obj in enumerate(self._detector_objects):
+            # An extractor may write a raw tuple into its own object list --
+            # OCAtari's Venture does, for the fourth Wall of room 3 -- and the
+            # entry then breaks every later detection, not just its own frame.
+            if not hasattr(obj, "_save_prev"):
+                self._detector_objects[index] = NoObject()
         detect_objects_ram(
             self._detector_objects, raw.ram, self.config.ocatari_name, True
         )
         objects = []
         for obj in self._detector_objects:
-            if not obj:
+            if not obj or not hasattr(obj, "category"):
                 continue
             orientation = getattr(obj, "orientation", None)
             if hasattr(orientation, "name"):

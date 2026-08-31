@@ -9,10 +9,11 @@ is read at the start of every run, and the cost of a stale or merely-plausible
 line is paid by every future session.
 
 - Death is not where it looks: the life counter lags the fatal contact by
-  14-30 decisions while the sprite freezes, vanishes, or just carries on being
+  14-40 decisions while the sprite freezes, vanishes, or just carries on being
   drawn. Survival tests shorter than that lag report dead branches as alive.
-  Measured: bankheist 14, kangaroo 16, seaquest 23, frostbite 30.
-  (all four; `arcade.life`, and `arcade.newenv --check` measures it)
+  Measured: bankheist 14, kangaroo 16, seaquest 23, frostbite 30,
+  venture 40+.
+  (all five; `arcade.life`, and `arcade.newenv --check` measures it)
 - The walk-back only works when there is an animation to cross. Frostbite's last
   life ends before the sprite is removed, and the attribution then lands on the
   counter's own step, 7 decisions late. (frostbite; `Impact.animated`)
@@ -24,11 +25,12 @@ line is paid by every future session.
   lethal height; Frostbite's ice sprite sits 8px right of its reported box and
   the footing it gives is wider than both. (seaquest, frostbite)
 - Games ignore input during an opening animation: kangaroo 35, seaquest 26,
-  frostbite 11, bankheist 0. Probes that start at reset measure the animation.
-  (all four; `Probe.wait_for_control`)
+  venture 15 (and 13 more on entering a room), frostbite 11, bankheist 0.
+  Probes that start at reset measure the animation.
+  (all five; `Probe.wait_for_control`)
 - A single decision may move nothing; hold an action to see what it does, and
   read the effect against NOOP rather than absolutely, because gravity moves the
-  player under NOOP too. (seaquest, kangaroo, frostbite; `action_effects(repeat=)`)
+  player under NOOP too. (seaquest, kangaroo, frostbite, venture; `action_effects(repeat=)`)
 - Sticky actions are a mechanism, not just noise: a repeated request carries the
   agent into states it never chose, and that matters most next to an
   irreversible transition. (seaquest)

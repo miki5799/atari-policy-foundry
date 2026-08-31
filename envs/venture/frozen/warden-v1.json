@@ -1,0 +1,8 @@
+{
+  "name": "warden-v1",
+  "game": "venture",
+  "policy": "envs/venture/policies/warden.py",
+  "sha256": "1886ce70d9d23b73b3d956b0344672b9a8a4defe51d3848a87eeeac4f1b64fb1",
+  "git_commit": "6ca181e89bd98e49699a155cd3c239eae9f71f75",
+  "frozen_at": "2026-08-31T04:20:12"
+}
