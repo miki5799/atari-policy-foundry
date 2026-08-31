@@ -1,0 +1,8 @@
+{
+  "name": "driver-v1",
+  "game": "bankheist",
+  "policy": "envs/bankheist/policies/driver.py",
+  "sha256": "af98bed32af495b8d2fa08ae1ce85c1c896e7cf78bd62d4d4e0c0458e6d74548",
+  "git_commit": "c0ececbaa60f8edfb063c458ab30c68f79eca784",
+  "frozen_at": "2026-08-31T09:45:01"
+}
