@@ -31,7 +31,7 @@ LADDER_TOL = 3.0
 PUNCH_NEAR = 7.0
 PUNCH_FAR = 12.0
 # decisions the fist is out, then decisions before the next throw
-PULSE = 3
+PULSE = 2
 REFRACTORY = 10
 ROW_TOL = 7.0
 DODGE_X = 10.0
