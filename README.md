@@ -36,7 +36,9 @@ envs/
   _template/            copied by `arcade.newenv`
   <env>/
     game.json             env id, frameskip, sticky, frozen seed panels
-    MANUAL.md             the game's own text. the only env-specific input
+    MANUAL.md             the game's own text
+    BRIEFING.md           optional. method and plumbing from a meta-agent;
+                          never strategy, and recorded in the journal
     MECHANICS.md          the world model. persists across runs
     JOURNAL.md            one run. header pins the base commit
     policies/             artifacts. must pass `arcade.audit`
