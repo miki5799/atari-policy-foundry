@@ -36,6 +36,7 @@ SKIP_ROOMS = ("wall",)
 # more than the next chamber has ever been worth.
 SHOOT_WINDOW = 100000   # decisions spent hunting hostiles once the treasure is in
 ALIGN = 8               # rows count as lined up within this many pixels
+RANGE = 70              # an arrow travels about this far before it is spent
 HALL_PAD = 7            # clearance kept from a hallmonster box
 ROOM_PAD = 5            # clearance kept from a chamber hostile
 LOOKAHEAD = 4           # decisions of hostile drift folded into the danger box
@@ -205,6 +206,7 @@ class Warden:
         self.hunting_until = 0
         self.mode = "start"
         self.world_moving = False
+        self.facing = None
         self.pressing = None
         self.pressed = 0
         self.shut = set()
@@ -336,6 +338,8 @@ class Warden:
         else:
             action = self._chamber(observation, cell, player)
 
+        if moved and self.last_action is not None:
+            self.facing = self.last_action
         self.last_fine = fine
         self.last_cell = cell
         self.last_action = action if action in MOVES else None
@@ -523,6 +527,8 @@ class Warden:
         else:
             aim = "DOWN" if dy > 0 else "UP"      # line the rows up first
         self.mode = "chamber:shoot"
+        if self.facing == aim and abs(dx) + abs(dy) < RANGE:
+            return "FIRE"       # already pointing at it: shoot without closing
         fine = (player.x, player.y)
         step = self._safe_step(aim, fine, player.width, player.height,
                                tracked, ROOM_SPEED, VETO_PAD)
