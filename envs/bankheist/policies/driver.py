@@ -25,6 +25,8 @@ STALL = 6               # decisions of a standing request that moves nothing
 COP_NEAR = 24           # cells this close to a cop are refused by the planner
 FUSE = 22               # a cop this close behind is worth a stick of dynamite
 FORGET = 900            # a retired edge is retried after this long
+NODES = 2500            # cap on one search, so a bad map cannot cost the frame
+DILATE = 1              # treat cells touching the mapped town as open too
 
 # Town 1, flood-filled with clone/restore over three seeds and quantised to a
 # 2px lattice.  One row of 80 bits per y from 46 to 166, low bit = x 0.
@@ -61,6 +63,22 @@ def _town_cells():
 TOWN = _town_cells()
 
 
+def _dilate(cells):
+    """The flood fill leaves single-cell gaps, and a one-cell gap in a maze of
+    one-cell corridors disconnects the graph: the car is then stranded in a
+    component with no bank in it, wanders, and the tank runs out.  Cells
+    touching the map are treated as open and retired if they turn out not to
+    be."""
+    out = set(cells)
+    for x, y in cells:
+        for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            out.add(((x + dx) % WIDTH, y + dy))
+    return frozenset(out)
+
+
+OPEN = _dilate(TOWN)
+
+
 def cell_of(x, y):
     return (int(x) // 2 * 2 % WIDTH, int(y) // 2 * 2)
 
@@ -86,14 +104,16 @@ class Driver:
 
     # ------------------------------------------------------------ navigation
     def _passable(self, cell, danger):
-        return cell in TOWN and cell not in danger
+        return cell in (OPEN if DILATE else TOWN) and cell not in danger
 
     def _route(self, start, goals, danger):
         if not goals:
             return None
         prev = {start: None}
         queue = deque([start])
-        while queue:
+        budget = NODES
+        while queue and budget > 0:
+            budget -= 1
             cell = queue.popleft()
             for action, (dx, dy) in MOVES.items():
                 nxt = ((cell[0] + dx) % WIDTH, cell[1] + dy)
