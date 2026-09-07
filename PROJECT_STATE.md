@@ -24,7 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
-| JAXAtari installation diagnostic | `jaxatari` | `research/jaxatari/installation_2026-09-07/`; CPU smoke `37d227a`; upstream `c805a3d` |
+| JAXAtari runtime diagnostics | `jaxatari` | `research/jaxatari/{installation,metal}_2026-09-07/`; CPU smoke `37d227a`; Metal result `3918180` (step fails) |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
@@ -64,8 +64,12 @@ carry the selected session instructions when entering them.
   fixed-action steps, object observations, RGB rendering, exact 16-step state
   replay and four-way vectorization passed. Replacement sprites, frame skip 1,
   no sticky actions or learned policy: this is installation evidence, not a
-  reproduction of the ALE result. Metal installation and compatibility trial is in progress; see
-  `research/jaxatari/metal_2026-09-07/` on that branch. Diagnostic seed
+  reproduction of the ALE result. Metal is installed separately: plugin 0.1.1 with JAX 0.4.34 and 0.4.38
+  recognizes `METAL:0` and runs JIT arithmetic/reset, but the first Seaquest
+  step fails with `Unable to serialize MPS module` on both. Version 0.4.34
+  also passes initial rendering and four-way reset; initial RGB matches CPU
+  exactly. This does not validate Metal trajectories or gameplay throughput.
+  See `research/jaxatari/metal_2026-09-07/RESULT.md`. Diagnostic seed
   `20260907` is recorded in a separate JAXAtari namespace and reusable only
   as development evidence; see the branch result and `research/jaxatari/METAL.md`.
 - **Seaquest:** unchanged object planner, frozen evaluation on seeds 1000–1019;

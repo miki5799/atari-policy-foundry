@@ -1571,6 +1571,36 @@
       "reservation_path": "research/jaxatari/metal_2026-09-07/reservation.json",
       "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
       "scope": "Metal compatibility extension of reusable installation diagnostic. At most three version sets plus CPU controls, at most 512 native transitions per process and 180-second process timeout; no learned policy, no held-out evaluation. Record initialization failures as well as any game executions."
+    },
+    {
+      "namespace": "jaxatari/seaquest/installation-diagnostic",
+      "game": "seaquest",
+      "seeds": [
+        20260907
+      ],
+      "status": "completed-compatibility-diagnostic-with-metal-failures",
+      "recorded_at": "2026-09-07T11:15:32.970238+00:00",
+      "branch": "jaxatari",
+      "result_path": "research/jaxatari/metal_2026-09-07/RESULT.md",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "metal_versions": {
+        "jax-metal": "0.1.1",
+        "jax_and_jaxlib": [
+          "0.4.34",
+          "0.4.38"
+        ]
+      },
+      "failure": "First compiled Seaquest transition fails: INTERNAL: Unable to serialize MPS module. Both tested Metal versions complete zero gameplay transitions.",
+      "evidence_sha256": {
+        "research/jaxatari/metal_2026-09-07/attempt-03-metal-host/checks/result.json": "b45ea7d26bfa3d7d644d5ff2d922d76dd7aec44725a271707079e9ce63ae2ed5",
+        "research/jaxatari/metal_2026-09-07/attempt-07-metal-jax0438/checks/result.json": "7b3e896e274fe1eda281dc56381aa3299a815aefa83d850359ae8906255384f3"
+      },
+      "working_subset": "Actual M1 METAL:0 detected; JIT scalar and reset succeed. JAX0.4.34 initial RGB and vmap4 reset succeed, initial RGB exactly matches CPU. Same-version CPU controls are retained.",
+      "limitations": "Reusable diagnostic, not fresh evaluation. Native frame skip1, no sticky actions/mods, replacement sprites, no policy. No Metal trajectory equivalence, replay or gameplay throughput established. Original JAX0.11.1 CPU environment preserved.",
+      "result_commit": "3918180",
+      "summary_path": "research/jaxatari/metal_2026-09-07/result.json",
+      "summary_sha256": "f05926ef0c31b3973e25dfbbf97b71a1078a0fd8befd8aece115f8a59d949d5f",
+      "finished_at": "2026-09-07T11:15:55.339083+00:00"
     }
   ]
 }
