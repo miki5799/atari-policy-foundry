@@ -2594,7 +2594,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -3169,6 +3169,27 @@
       "native_frames": 98432,
       "model_calls": 0,
       "limitations": "Two workers maximum; no hard aggregate RSS ceiling; Frostbite two-worker mode slower than new single-worker mode in short benchmark. Old long synchronous calls delay async history servicing. No full learner evaluation."
+    },
+    {
+      "at": "2026-09-07T21:32:33.760880+00:00",
+      "game": "montezumarevenge",
+      "branch": "montezuma-v3.0.1",
+      "commit": "dac23e395b86d54920e3fbbccb0a12f350624dc0",
+      "scaffold_base_commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+      "status": "prepared-not-launched",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "new_worktrees": 0,
+      "native_frames": 0,
+      "model_calls": 0,
+      "new_panels": 0,
+      "learning_seconds_default": 7200,
+      "native_frame_budget_default": 1000000,
+      "model": null,
+      "reasoning_effort": null,
+      "evaluation_seeds": null,
+      "checks": "Seven-file capsule and exact Python/source-denial profile passed; async API with selectable workers imports. Runtime/manual/prompt/sensor unchanged.",
+      "record_path": "research/jaxatari/preparations/montezuma_v3_0_1/RESULT.md",
+      "limitations": "No new native Montezuma trajectory or throughput measurement; existing missing fixed background geometry/lasers and retained short manual remain. Preparation is not authorization to launch."
     }
   ],
   "run_metadata_events": [
