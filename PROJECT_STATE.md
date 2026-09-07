@@ -24,7 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
-| JAXAtari installation diagnostic | `jaxatari` | `research/jaxatari/installation_2026-09-07/`; upstream `c805a3d`; in progress |
+| JAXAtari installation diagnostic | `jaxatari` | `research/jaxatari/installation_2026-09-07/`; CPU smoke `37d227a`; upstream `c805a3d` |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
@@ -59,6 +59,14 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **JAXAtari installation:** branch `jaxatari` runs Seaquest on this M1 host
+  in an isolated Python 3.12.13 / JAX 0.11.1 CPU environment. Reset, 256 native
+  fixed-action steps, object observations, RGB rendering, exact 16-step state
+  replay and four-way vectorization passed. Replacement sprites, frame skip 1,
+  no sticky actions or learned policy: this is installation evidence, not a
+  reproduction of the ALE result. Metal remains untested. Diagnostic seed
+  `20260907` is recorded in a separate JAXAtari namespace and reusable only
+  as development evidence; see the branch result and `research/jaxatari/METAL.md`.
 - **Seaquest:** unchanged object planner, frozen evaluation on seeds 1000–1019;
   all 20 naturally terminated, median 96,560, IQM 96,623, mean 98,845.5.
   Seven substrate tests passed and all 2,886 pinned files matched before/after.

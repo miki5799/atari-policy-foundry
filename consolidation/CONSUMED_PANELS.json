@@ -1530,6 +1530,33 @@
       "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
       "reservation_path": "research/jaxatari/installation_2026-09-07/reservation.json",
       "scope": "Reset, up to 512 fixed-action steps, short replay and small vectorized diagnostic. Reusable installation diagnostic, not policy validation or a fresh evaluation panel. Separate JAXAtari namespace from ALE."
+    },
+    {
+      "namespace": "jaxatari/seaquest/installation-diagnostic",
+      "game": "seaquest",
+      "seeds": [
+        20260907
+      ],
+      "status": "completed-reusable-diagnostic",
+      "finished_at": "2026-09-07T10:59:12.064578+00:00",
+      "branch": "jaxatari",
+      "result_path": "research/jaxatari/installation_2026-09-07/attempt-01/result.json",
+      "result_sha256": "44a37e9a6118bf99551563eb5acfef33cba23313e187df1c3c60a668a9b7a660",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "backend": "cpu",
+      "checks": {
+        "sequential_steps": 256,
+        "exact_16_step_replay": true,
+        "snapshot_unchanged": true,
+        "four_environment_vmap": true,
+        "rgb_shape": [
+          210,
+          160,
+          3
+        ]
+      },
+      "limitations": "Installation smoke, no learned policy. Native frame skip 1, no sticky actions or mods, replacement sprites. Not prior ALE evaluation regime, performance reproduction, Metal validation or a fresh held-out panel. Package versions recorded; installed dependency contents not exhaustively hashed.",
+      "result_commit": "37d227a"
     }
   ]
 }
