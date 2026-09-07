@@ -337,3 +337,15 @@ learner/final panel. [Report](research/jaxatari/scaffold_v3_0_1_2026-09-07/REPOR
 ## Montezuma v3.0.1 preparation
 
 `montezuma-v3.0.1@dac23e3` is checked out in the existing root worktree, directly based on `jaxatari-scaffold-v3.0.1@c3175ad`. No additional worktree created; previous jaxatari branch preserved. Game binding/configuration and coordinator documents only; manual, generic prompt, sensor, parallel engine and supervisor unchanged. Fresh seven-file preview with empty memory/no policy; actual Python/python3 sandbox checks passed, four source/private reads denied per interpreter and public asynchronous API imports verified. Zero native frames and model calls, no learner/final panel. Defaults 7200s/1M frames, model/reasoning/panel unassigned. Worker count remains selectable with no Montezuma throughput measurement. Existing static-background/laser sensor omissions and short historical manual limitations remain explicit. Entrypoint JAXATARI.md; evidence `research/jaxatari/preparations/montezuma_v3_0_1/RESULT.md` on that branch.
+
+Montezuma preparation follow-up: `montezuma-v3.0.1@da07803` replaces the short
+summary with the complete user-supplied HTML manual (punctuation repaired),
+visually compared with the original five-page Parker Brothers scan. A separate
+manual-derived goal briefing and generic partial-observation/own-memory hint
+were added; original torch-reward contradiction retained. Sensor/runtime/API
+unchanged. Reserved short CPU check on dac23e3 passed with 1,200 native frames:
+exact clone replay, serial/parallel public traces, accounting and isolated final
+path; 4,200 pinned files unchanged. No learner/held-out panel. Seven-file preview
+at `.local/jaxatari/prepared/montezuma-v301-manual/capsule` in root checkout.
+Evidence: `research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md` on
+that branch. This supersedes only the manual/prompt status in the prior entry.

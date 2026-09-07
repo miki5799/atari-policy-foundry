@@ -1870,6 +1870,28 @@
       "native_frame_limit": 4096,
       "check_sha256": "e06113b1be8cac142d29669d5871ac52dd08dc3f07b707f49c740295488f58e2",
       "scope": "Short clone replay, serial/parallel public trace equality and isolated final-path smoke check; no learner or held-out"
+    },
+    {
+      "at": "2026-09-07T21:59:19.009077+00:00",
+      "namespace": "jaxatari/montezuma-v3.0.1/short-runtime",
+      "status": "passed",
+      "branch": "montezuma-v3.0.1",
+      "source_commit": "dac23e3",
+      "result_commit": "da07803",
+      "reservation_commit": "3eca2d6",
+      "game": "montezumarevenge",
+      "seeds": [
+        0,
+        1
+      ],
+      "seed_role": "reused public development seeds; no held-out",
+      "native_frames": 1200,
+      "learning_path_frames": 1168,
+      "final_path_diagnostic_frames": 32,
+      "native_frame_limit": 4096,
+      "pinned_files_unchanged": 4200,
+      "result_path": "research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md",
+      "scope": "Short CPU clone replay, serial/parallel trace and isolated final-path check; no learner, no navigation/throughput claim"
     }
   ],
   "new_learning_events": [
@@ -3206,6 +3228,24 @@
       "checks": "Seven-file capsule and exact Python/source-denial profile passed; async API with selectable workers imports. Runtime/manual/prompt/sensor unchanged.",
       "record_path": "research/jaxatari/preparations/montezuma_v3_0_1/RESULT.md",
       "limitations": "No new native Montezuma trajectory or throughput measurement; existing missing fixed background geometry/lasers and retained short manual remain. Preparation is not authorization to launch."
+    },
+    {
+      "at": "2026-09-07T21:59:19.009077+00:00",
+      "branch": "montezuma-v3.0.1",
+      "commit": "da07803",
+      "base_commit": "dac23e3",
+      "game": "montezumarevenge",
+      "status": "manual-and-runtime-ready-not-launched",
+      "path": "JAXATARI.md",
+      "result_path": "research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md",
+      "changes": [
+        "complete user-provided HTML manual; punctuation normalization only; checked against five-page original scan",
+        "separate manual-derived goal briefing; torch reward contradiction retained",
+        "generic partial-observation/own-state-estimation hint; no sensor/API/runtime changes"
+      ],
+      "native_frames": 1200,
+      "model_calls": 0,
+      "limitations": "Sensor gaps remain; learner can infer from public histories but cannot edit trusted sensor. Model/reasoning/final panel unassigned. Short check is not evidence of strong policy learning."
     }
   ],
   "run_metadata_events": [
