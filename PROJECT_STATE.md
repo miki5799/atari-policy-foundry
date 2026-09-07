@@ -24,7 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
-| JAXAtari Frostbite v2 conservative learning | `jaxatari-v2-frostbite` | Source `2c97df3`; Sol/high, 30min/500K, former Kangaroo worktree (`jaxatari-pong` directory); launched 16:29:32 UTC, deadline 16:59:32 UTC, final seeds 860000–860019 reserved |
+| JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
@@ -67,19 +67,24 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
-- **Frostbite v2 conservative run launched 16:29:32 UTC:** `2c97df3` on
-  `jaxatari-v2-frostbite`, based on `0a4315b`. Sol/high, 1,800 learning seconds
-  and 500,000 charged frames, shared CPU venv. Supervisor now checks the selected
-  versioned game profile instead of a hardcoded 2h/1M pair. Same v2 manual,
-  sensor, broker, clone semantics and generic prompts; no prior findings or
-  new redesign. Two focused tests and copied-capsule Python/source-denial proof
-  passed during preparation with zero native frames/model calls; actual startup
-  Python/source-denial proof passed again before the 30-minute learning clock. Capsule:
-  `.local/jaxatari/runs/jaxatari-v2-frostbite-sol-high-20260907-01/` in the
-  former Kangaroo worktree (directory `jaxatari-pong`). Final seeds
-  860000–860019 reserved, not consumed; final evaluation remains separate from
-  learning limits. Kangaroo branch `6f0e005` preserved, plus coordinator copy
-  `sol_pair_2026-09-07/kangaroo-completed/` on `jaxatari`. Asterix unchanged.
+- **Frostbite v2 conservative run completed at 16:58:26 UTC:** `037011b` on
+  `jaxatari-v2-frostbite`, source `2c97df3`, scaffold-v2 base `0a4315b`.
+  Final seeds 860000–860019 consumed: mean **3,173**, median **3,000**,
+  IQM **3,023**, range 2,450–5,480; all 20 naturally ended, no guard censors.
+  Sol/high learner ended itself after 26m16s with 126,313 charged/executed
+  frames, 47 development episodes, six clone probes; neither 30min nor 500K
+  limit exhausted. One unknown-checkpoint request retained, no interventions.
+  All 4,258 pinned files, policy, panel rows and statistics verified unchanged.
+  Input tokens 7,360,987 (cached subset 7,203,968); output 39,420 (reasoning
+  subset 17,146); complete CLI counter. Fresh manual-only context, same v2
+  Frostbite sensor/broker/prompts, no inherited findings or proposed redesign.
+  Original JAX median 2,800 versus v2 3,000; OCAtari median 7,390. Different
+  budgets, original interruption, engine/model/prior differences and one
+  discovery per condition prevent causal scaffold attribution.
+  Archive: `research/jaxatari/runs/jaxatari-v2-frostbite-sol-high-20260907-01/RESULT.md`;
+  coordinator copy `sol_pair_2026-09-07/frostbite-v2-completed/` on `jaxatari`.
+  Former Kangaroo worktree retains directory name `jaxatari-pong`; old Kangaroo
+  result remains preserved on branch `jaxatari-kangaroo-sol-high` at `6f0e005`.
 - **JAXAtari Kangaroo Sol/high:** completed `6f0e005`; 20 reserved seeds
   840000–840019 consumed, all naturally ended. Mean **10,640**, median **11,300**,
   IQM **10,900**. 810,220 charged/executed frames, 102 development episodes and
@@ -232,11 +237,11 @@ Sol Frostbite/Kangaroo runs finished without further interventions after the use
 
 Coordinator-only review of the OCAtari history and proposed scaffold is archived on `jaxatari` at `26f0f44`, `research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md`. It distinguishes observed policy improvements from unproven scaffold effects, learning privileges from actor access, and cumulative memory from independent discovery. No simulation, learner message or scaffold change resulted from this review.
 
-Asterix and Frostbite v2 share the active thread heartbeat
+Asterix and Frostbite v2 both completed and were independently verified/archived.
+Their thread heartbeat
 `asterix-sol-high-beobachten` (display name "Asterix und Frostbite v2 beobachten"),
-every five minutes: read-only progress, then final verification/archive/token
-collection and ledger update, with no learner interventions or replacement runs.
-Pause only after both terminal outcomes have been documented. Coordinator record: `jaxatari`,
+is being paused after final verification/archive/token collection and ledger
+updates; no learner interventions or replacement runs occurred. Coordinator record: `jaxatari`,
 `research/jaxatari/sol_pair_2026-09-07/ASTERIX_MONITOR.json`. The completed
 Pong/Frostbite/Kangaroo comparison and token coverage are archived at `9c86ca1`,
 `research/jaxatari/sol_pair_2026-09-07/RESULTS.md` on `jaxatari`.
