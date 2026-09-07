@@ -22,6 +22,11 @@ preserving under the intended contract.
 
 ## Where to work
 
+All ten JAXAtari branch tips were cleaned on 7 September: base 379→79 files,
+v3 549→73; executable code, inputs and canonical final policies/results retained.
+Original measurement commits remain authoritative; raw artifacts are retrieved
+through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/cleanup_2026-09-07/REPORT.md).
+
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |

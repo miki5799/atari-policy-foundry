@@ -2779,5 +2779,68 @@
       "result_commit": "6629c1e",
       "note": "No new run, no evaluation, no newly consumed panel. Historical reservations/configs/paths remain unchanged."
     }
+  ],
+  "maintenance_events": [
+    {
+      "at": "2026-09-07T18:12:26.507678+00:00",
+      "type": "jaxatari-branch-tree-cleanup",
+      "record_path": "research/jaxatari/cleanup_2026-09-07/record.json",
+      "report_path": "research/jaxatari/cleanup_2026-09-07/REPORT.md",
+      "branches": [
+        {
+          "branch": "jaxatari",
+          "before": "e12d4b9ec06344d92a164ba27efdace1c137e449",
+          "after": "3dafdf29faf9d0346fd16967f983ce2cfdd749a2"
+        },
+        {
+          "branch": "jaxatari-asterix-v2",
+          "before": "d5d9f6ca3707ec30acc38f4242889e28f91a82e0",
+          "after": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a"
+        },
+        {
+          "branch": "jaxatari-frostbite",
+          "before": "964df038409312988c109e1d1c3d04f06ff7cedf",
+          "after": "b8dffdc2aeee7d822466dc666f1a44902d07446b"
+        },
+        {
+          "branch": "jaxatari-kangaroo",
+          "before": "525e5f3cda6a14014e283c2f54f8049f2ae64d21",
+          "after": "c801c95e471881bc454970377ccbd83531233ab3"
+        },
+        {
+          "branch": "jaxatari-kangaroo-sol-high",
+          "before": "6f0e0053dfb65de8ecf0f5d129efdcfab5852a3a",
+          "after": "30a0a76d2e810c9103890681a3c15978737507d9"
+        },
+        {
+          "branch": "jaxatari-montezumarevenge",
+          "before": "04bedae41171ef0ba480f745ac94915467df64fd",
+          "after": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd"
+        },
+        {
+          "branch": "jaxatari-pong",
+          "before": "290a8b036fb9782ce42bd764d5c455f46e665e32",
+          "after": "c53d56b46855921eaa8ae57041f15319f7ac87ed"
+        },
+        {
+          "branch": "jaxatari-scaffold-v2",
+          "before": "0a4315b26954bfa3221be5556effc583db52976c",
+          "after": "1e3c11a92be2a4549a75cb4f979f91879902070d"
+        },
+        {
+          "branch": "jaxatari-scaffold-v3",
+          "before": "d5c586adda7688c8f1666330191f1f42d57c2520",
+          "after": "6f72207fb4472ac50be0370f3741563fa7a25e7c"
+        },
+        {
+          "branch": "jaxatari-v2-frostbite",
+          "before": "037011be61b5e86009faeb64973fe03a2d598f33",
+          "after": "2b5c7a269fc05bce935b65221b01bf23924c1c5b"
+        }
+      ],
+      "native_frames": 0,
+      "new_panels": 0,
+      "note": "User-authorized removal from current trees only. Original consumed panels and result/source commits remain unchanged and reachable; raw evidence stays in pre-cleanup Git history."
+    }
   ]
 }

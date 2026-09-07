@@ -1,0 +1,123 @@
+{
+  "at": "2026-09-07T18:12:26.507678+00:00",
+  "scope": "User-authorized cleanup of all ten JAXAtari branches; no source integration, learner or evaluation",
+  "branches": [
+    {
+      "branch": "jaxatari",
+      "before": "e12d4b9ec06344d92a164ba27efdace1c137e449",
+      "after": "3dafdf29faf9d0346fd16967f983ce2cfdd749a2",
+      "before_count": 379,
+      "after_count": 79,
+      "removed_count": 301,
+      "reduction_percent": 79.2
+    },
+    {
+      "branch": "jaxatari-asterix-v2",
+      "before": "d5d9f6ca3707ec30acc38f4242889e28f91a82e0",
+      "before_count": 429,
+      "after_count": 81,
+      "after": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a",
+      "removed_count": 349,
+      "reduction_percent": 81.1
+    },
+    {
+      "branch": "jaxatari-frostbite",
+      "before": "964df038409312988c109e1d1c3d04f06ff7cedf",
+      "before_count": 346,
+      "after_count": 71,
+      "after": "b8dffdc2aeee7d822466dc666f1a44902d07446b",
+      "removed_count": 276,
+      "reduction_percent": 79.5
+    },
+    {
+      "branch": "jaxatari-kangaroo",
+      "before": "525e5f3cda6a14014e283c2f54f8049f2ae64d21",
+      "before_count": 322,
+      "after_count": 61,
+      "after": "c801c95e471881bc454970377ccbd83531233ab3",
+      "removed_count": 262,
+      "reduction_percent": 81.1
+    },
+    {
+      "branch": "jaxatari-kangaroo-sol-high",
+      "before": "6f0e0053dfb65de8ecf0f5d129efdcfab5852a3a",
+      "before_count": 347,
+      "after_count": 72,
+      "after": "30a0a76d2e810c9103890681a3c15978737507d9",
+      "removed_count": 276,
+      "reduction_percent": 79.3
+    },
+    {
+      "branch": "jaxatari-montezumarevenge",
+      "before": "04bedae41171ef0ba480f745ac94915467df64fd",
+      "before_count": 322,
+      "after_count": 61,
+      "after": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd",
+      "removed_count": 262,
+      "reduction_percent": 81.1
+    },
+    {
+      "branch": "jaxatari-pong",
+      "before": "290a8b036fb9782ce42bd764d5c455f46e665e32",
+      "before_count": 338,
+      "after_count": 71,
+      "after": "c53d56b46855921eaa8ae57041f15319f7ac87ed",
+      "removed_count": 268,
+      "reduction_percent": 79.0
+    },
+    {
+      "branch": "jaxatari-scaffold-v2",
+      "before": "0a4315b26954bfa3221be5556effc583db52976c",
+      "before_count": 398,
+      "after_count": 64,
+      "after": "1e3c11a92be2a4549a75cb4f979f91879902070d",
+      "removed_count": 335,
+      "reduction_percent": 83.9
+    },
+    {
+      "branch": "jaxatari-scaffold-v3",
+      "before": "d5c586adda7688c8f1666330191f1f42d57c2520",
+      "before_count": 549,
+      "after_count": 73,
+      "after": "6f72207fb4472ac50be0370f3741563fa7a25e7c",
+      "removed_count": 477,
+      "reduction_percent": 86.7
+    },
+    {
+      "branch": "jaxatari-v2-frostbite",
+      "before": "037011be61b5e86009faeb64973fe03a2d598f33",
+      "before_count": 429,
+      "after_count": 77,
+      "after": "2b5c7a269fc05bce935b65221b01bf23924c1c5b",
+      "removed_count": 353,
+      "reduction_percent": 82.1
+    }
+  ],
+  "validation": {
+    "retained_python_json_txt_unchanged": true,
+    "retained_game_inputs_unchanged": true,
+    "python_static_parse": "passed",
+    "export_checks": [
+      {
+        "branch": "jaxatari",
+        "export": "passed"
+      },
+      {
+        "branch": "jaxatari-scaffold-v2",
+        "export": "passed"
+      },
+      {
+        "branch": "jaxatari-scaffold-v3",
+        "export": "passed"
+      }
+    ],
+    "native_frames": 0,
+    "model_calls": 0
+  },
+  "untracked_directories_preserved": [
+    "metal_conditional_patch_2026-09-07",
+    "metal_crossgame_2026-09-07",
+    "metal_isolation_2026-09-07",
+    "pong_throughput_2026-09-07"
+  ]
+}
