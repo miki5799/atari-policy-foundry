@@ -24,6 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
+| JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Resumed after disk-full interruption at 366,050 frames; own-history continuation, original budget/deadline, final panel still reserved. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/interruption/` |
@@ -86,8 +87,8 @@ carry the selected session instructions when entering them.
   All four final substrate checks passed, including exact replay, accounting,
   policy reset, denied source reads and clone-free final execution. Total
   diagnostic work 1,488 native frames including one retained nested-sandbox
-  failure; no learned policy, final panel or long-episode claim. Model/effort
-  and held-out seeds remain unassigned; budget defaults are two hours/1M frames.
+  failure; no learned policy, final panel or long-episode claim. At that preparation snapshot, model/effort
+  and held-out seeds were unassigned; subsequent launches are listed above. Budget defaults are two hours/1M frames.
   The supervisor refuses unreserved preparation configs. Sensor v1 adds current
   render-related semantics, not pixel-exact OCAtari parity: Montezuma still lacks
   static background floors/walls and lasers. See SENSOR.md for all limits.
@@ -115,7 +116,7 @@ carry the selected session instructions when entering them.
   tools, fixed observation/budget/evaluation boundary, explicit distinction
   between public learning and privileged state diagnosis. Prompt draft only;
   the review itself changed no runtime or learning run. Its minimal design is now
-  implemented in the four prepared branches above; no learner started. Historical evidence is
+  implemented in the four initial prepared branches; subsequent launches are listed above. Historical evidence is
   coordinator-only and must not enter fresh capsules.
 - **JAXAtari installation:** branch `jaxatari` runs Seaquest on this M1 host
   in an isolated Python 3.12.13 / JAX 0.11.1 CPU environment. Reset, 256 native

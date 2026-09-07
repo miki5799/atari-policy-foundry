@@ -2202,6 +2202,31 @@
       "model": null,
       "entrypoint": "JAXATARI.md",
       "note": "No new learning or held-out consumption. Preview capsules are not active runs. Fresh launch must reserve an unused panel and pin model/config/runtime."
+    },
+    {
+      "at": "2026-09-07T15:09:55.369167+00:00",
+      "branch": "jaxatari-scaffold-v2",
+      "commit": "0a4315b",
+      "implementation_commit": "1bab2c6",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "status": "prepared-for-next-runs-only",
+      "path": "research/jaxatari/scaffolds/revision_v2_checks/RESULT.md",
+      "changes": [
+        "bounded stdout by default, explicit verbose, complete compact JSON artifacts",
+        "selected shared Python3.12 tested under generated learner CLI sandbox before clock starts",
+        "isolated policy load/interface/reset validation before frame reservation",
+        "previously approved optional dense checkpoints and latest-event retention"
+      ],
+      "validation": "22 tests plus selected-game-source focused regression; all4 exported capsule profiles proved python/python3, lab usage/local imports and denied source reads. Failed preliminary checks retained.",
+      "native_frames": 0,
+      "model_calls": 0,
+      "evaluation_seeds": null,
+      "limitations": "Host/CLI-specific proof reruns before each future launch. No active learner upgraded. Policy preflight cannot guarantee future actions. Compacted reports are not a disk quota. RUN prompt/runtime projection/observation/RNG unchanged."
     }
   ]
 }
