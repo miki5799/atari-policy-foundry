@@ -64,7 +64,8 @@ carry the selected session instructions when entering them.
   fixed-action steps, object observations, RGB rendering, exact 16-step state
   replay and four-way vectorization passed. Replacement sprites, frame skip 1,
   no sticky actions or learned policy: this is installation evidence, not a
-  reproduction of the ALE result. Metal remains untested. Diagnostic seed
+  reproduction of the ALE result. Metal installation and compatibility trial is in progress; see
+  `research/jaxatari/metal_2026-09-07/` on that branch. Diagnostic seed
   `20260907` is recorded in a separate JAXAtari namespace and reusable only
   as development evidence; see the branch result and `research/jaxatari/METAL.md`.
 - **Seaquest:** unchanged object planner, frozen evaluation on seeds 1000–1019;

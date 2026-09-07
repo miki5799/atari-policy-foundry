@@ -1557,6 +1557,20 @@
       },
       "limitations": "Installation smoke, no learned policy. Native frame skip 1, no sticky actions or mods, replacement sprites. Not prior ALE evaluation regime, performance reproduction, Metal validation or a fresh held-out panel. Package versions recorded; installed dependency contents not exhaustively hashed.",
       "result_commit": "37d227a"
+    },
+    {
+      "namespace": "jaxatari/seaquest/installation-diagnostic",
+      "game": "seaquest",
+      "seeds": [
+        20260907
+      ],
+      "status": "reserved-before-execution",
+      "reserved_at": "2026-09-07T11:06:03.520550+00:00",
+      "canonical_recorded_at": "2026-09-07T11:06:30.834003+00:00",
+      "branch": "jaxatari",
+      "reservation_path": "research/jaxatari/metal_2026-09-07/reservation.json",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "scope": "Metal compatibility extension of reusable installation diagnostic. At most three version sets plus CPU controls, at most 512 native transitions per process and 180-second process timeout; no learned policy, no held-out evaluation. Record initialization failures as well as any game executions."
     }
   ]
 }
