@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-09-07",
+  "as_of": "2026-09-08",
   "scope": "All reachable commits from source and mirror heads/tags at import; distinct historical ledger blobs and tracked envs/*/out/*.json episode records. Supplementary manually documented panels are listed separately. Absence is not proof of no unrecorded use. Supplementary entries include manually inspected other local roots (RGB discovery and NUDGE); all external use cannot be proven.",
   "refs": {
     "refs/heads/main": "b6b57fbbd0b8f61cc419c7775231a4a5614820dc",
@@ -3054,6 +3054,59 @@
       "result_path": "research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation/RESULT.md",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite-v3/.local/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation",
       "limitations": "Cumulative continuation; user cancelled before freeze/final evaluation. Current policy archived with matching development evidence only, not held-out validation. Last supervisor budget snapshot; buffered history may be incomplete. No game hints or candidate reselection."
+    },
+    {
+      "at": "2026-09-07T22:20:27+00:00",
+      "run_id": "ocatari-kangaroo-sol-high-20260907-01",
+      "game": "kangaroo",
+      "namespace": "ocatari/kangaroo/ram-objects-v1/sol-high-fresh",
+      "status": "cancelled-without-freeze-or-final-evaluation-panel-unused",
+      "branch": "run/kangaroo/2026-09-07-object-policy",
+      "base_commit": "f36674562dde985f6128214d0d0eca591020bc46",
+      "scaffold_fix_commit": "ff5439d",
+      "policy_commit": "b7dcf64",
+      "record_commit": "aeddc98935fb3e24609167512832fd5e3df22dab",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "learner_thread_id": "01a07da0-14c7-7ba0-bc10-c8c8f9b4a0e6",
+      "probe_seeds_used": [
+        20000
+      ],
+      "seeds": [
+        21000,
+        21001,
+        21002,
+        21003,
+        21004,
+        21005,
+        21006,
+        21007,
+        21008,
+        21009,
+        21010,
+        21011,
+        21012,
+        21013,
+        21014,
+        21015,
+        21016,
+        21017,
+        21018,
+        21019
+      ],
+      "final_panel_consumed": false,
+      "final_episode_count": 0,
+      "development_panel_consumed": false,
+      "reservation_disposition": "cancelled-unused; retain reservation history, no automatic reuse authorization",
+      "last_recorded_approx_emulated_frames": 29204,
+      "best_probe_return": 2000,
+      "best_probe_seed": 20000,
+      "best_policy_path": "envs/kangaroo/policies/ladder_route_v4.py",
+      "capability": "reached level 3; top level not reached",
+      "tokens": null,
+      "token_coverage": "Unavailable; user-requested interrupt ended the CLI turn before usage emission.",
+      "worktree_reuse": "Reused the former Frostbite worktree on a new Kangaroo branch created from the empty OCAtari scaffold; no Frostbite policy or learning record was inherited.",
+      "limitations": "User stopped learning before freeze, development-fold evaluation and held-out evaluation. Return 2000 is adaptive evidence from one probe seed, not a generalization estimate. Frame total is approximate decisions times frameskip four. No protected panel result exists."
     }
   ],
   "new_scaffold_preparations": [

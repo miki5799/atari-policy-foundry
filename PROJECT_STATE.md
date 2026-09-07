@@ -1,6 +1,6 @@
 # Current research state
 
-Updated 7 September 2026. This is the coordinator's overview, not input for an
+Updated 8 September 2026. This is the coordinator's overview, not input for an
 independent discovery agent. `main` is the canonical coordination branch in
 `atari_policy_foundry_mirror`. Implementations and experiments remain separate.
 
@@ -53,6 +53,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
+| OCAtari Kangaroo Sol/high stopped during learning | `run/kangaroo/2026-09-07-object-policy` | `aeddc98` (policies `b7dcf64`, generic timing fix `ff5439d`); about 29,204 probe frames, best single-seed return 2,000, level 3 reached. No freeze, development fold or held-out episode; seeds 21000–21019 cancelled-unused. |
 | JAXAtari Asterix Sol/high completed | `jaxatari-asterix-v2` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
@@ -91,6 +92,17 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **OCAtari Kangaroo Sol/high stopped during learning:** branch
+  `run/kangaroo/2026-09-07-object-policy`, commits `b7dcf64` and `aeddc98`,
+  from empty scaffold `f366745` plus generic evaluation-timing fix `ff5439d`.
+  The fresh agent used public OCAtari RAM objects and probe seed 20000. About
+  29,204 emulated frames produced seven policy iterations; `ladder_route_v4.py`
+  was the single-seed incumbent at **2,000** and reached level 3. The user
+  stopped the run after v6 regressed to 800. Nothing was frozen, no development
+  fold was run, and no held-out episode was started. Seeds 21000–21019 remain
+  recorded as cancelled-unused without automatic reuse authorization. Token
+  usage is unavailable because the CLI turn was interrupted. These adaptive
+  probe returns are learning evidence, not a validated performance estimate.
 - **Scaffold v3 simplified:** `jaxatari-scaffold-v3@d5c586a`, source `ff3890d`, on original v3 `093297b` and v2 `0a4315b`. One learning engine/checkpoint registry, indexed batched histories, compact logs and lossless archives; manuals, balanced briefing and public/final isolation retained. 42 tests, four actual capsule profiles, four CPU games passed (672 newly reserved diagnostic frames; 4,200 pinned files unchanged). No learner or held-out panel. Ten production files remain, 55 fewer lines; no throughput/learning-score claim. Original v2/v3 checks remain historical evidence. [Combined report](research/jaxatari/scaffold_v3_2026-09-07/REPORT.md). Existing runs unchanged.
 - **Frostbite v2 conservative run completed at 16:58:26 UTC:** `037011b` on
   `jaxatari-v2-frostbite`, source `2c97df3`, scaffold-v2 base `0a4315b`.
