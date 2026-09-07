@@ -107,3 +107,30 @@ base-tree-specific follow-up. Shared Metal environments were intentionally remov
 
 Old Seaquest code and results can be read through the archival commits. This is
 retirement of that launcher, not a Seaquest migration into the multi-game scaffold.
+
+## Nachtrag: auf alle übrigen JAXAtari-Checkouts übertragen
+
+Auf ausdrücklichen Wunsch gilt dieselbe letzte Bereinigung jetzt auch auf den
+neun anderen JAXAtari-Branches. Branchspezifische Programme, Spieleingaben und
+finale Policies/Ergebnisdaten unter runs/ sind bytegenau unverändert. Designanalyse
+und revisionsspezifische Scaffold-Prüfberichte bleiben bestehen.
+
+| Branch | Dateien vorher → nachher | Commit |
+|---|---:|---|
+| `jaxatari-asterix-v2` | 79 → 62 | `98059e7` |
+| `jaxatari-frostbite` | 69 → 52 | `f4839e2` |
+| `jaxatari-kangaroo` | 59 → 42 | `f03edca` |
+| `jaxatari-kangaroo-sol-high` | 70 → 53 | `ddcadd3` |
+| `jaxatari-montezumarevenge` | 59 → 42 | `cd0df0e` |
+| `jaxatari-pong` | 69 → 52 | `992c9f2` |
+| `jaxatari-scaffold-v2` | 62 → 45 | `fd157da` |
+| `jaxatari-scaffold-v3` | 71 → 54 | `3d6c1ba` |
+| `jaxatari-v2-frostbite` | 75 → 58 | `b953377` |
+
+Alle 37 Kapselexporte bestanden (vier Spiele je Branch, zusätzlich Asterix auf
+dessen Branch). Abhängigkeiten und Python-Syntax geprüft; keine native Simulation
+und keine Modelle gestartet. Vier lokale Vorschau-/Cache-Verzeichnisse wurden
+zusätzlich entfernt. Temporäre Checkouts und Exporte wurden wieder entfernt.
+Jeder Branch dokumentiert seinen Vorher-Commit in ARCHIVE.md. Die frühere Aussage,
+dass die letzte Entfernung ausschließlich den Basisbranch betrifft, ist damit
+überholt. Basisbranch bleibt `8f3d70f` mit 59 Dateien.

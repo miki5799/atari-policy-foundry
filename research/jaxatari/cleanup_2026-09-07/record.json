@@ -302,5 +302,156 @@
     "four_game_exports": "passed",
     "native_frames": 0,
     "at": "2026-09-07T18:34:25.824076+00:00"
+  },
+  "matching_retirement_other_checkouts": {
+    "at": "2026-09-07T19:27:11.879028+00:00",
+    "branches": [
+      {
+        "branch": "jaxatari-asterix-v2",
+        "before": "a6d97cbc287c5c717a8b1625824e59c35a06a94d",
+        "after": "98059e74c84bf253352a4858da6ce8691debac00",
+        "before_files": 79,
+        "after_files": 62,
+        "local_removed": [
+          ".local/jaxatari/prepared"
+        ],
+        "exports_passed": [
+          "asterix",
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-frostbite",
+        "before": "ed2f998be120a5d2d59dfa525fc3ae32b12d7848",
+        "after": "f4839e27dd542a5e5d82025ec891aedcd388f9d4",
+        "before_files": 69,
+        "after_files": 52,
+        "local_removed": [],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-kangaroo",
+        "before": "637a641ff369ec5b8ba80f2119bb333d71e256f1",
+        "after": "f03edca1b5704ef54bd3819321115a56d4f999f7",
+        "before_files": 59,
+        "after_files": 42,
+        "local_removed": [
+          ".local/jaxatari/prepared"
+        ],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-kangaroo-sol-high",
+        "before": "fa9e79dcc167294b14a8d112f1494cf5c602c1ad",
+        "after": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
+        "before_files": 70,
+        "after_files": 53,
+        "local_removed": [],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-montezumarevenge",
+        "before": "c9244e67b5e8a9b2ee45e38a1fff566cbade7082",
+        "after": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8",
+        "before_files": 59,
+        "after_files": 42,
+        "local_removed": [
+          ".local/jaxatari/prepared"
+        ],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-pong",
+        "before": "bd6472b07c199ecc53b997f4f23788fe572fb445",
+        "after": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc",
+        "before_files": 69,
+        "after_files": 52,
+        "local_removed": [],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-scaffold-v2",
+        "before": "cafa92e314eafc72cf0cfedacd5d50f6d264bd5f",
+        "after": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+        "before_files": 62,
+        "after_files": 45,
+        "local_removed": [],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-scaffold-v3",
+        "before": "d2bdb902364bfe61a45f4fab7d22c86219eba14f",
+        "after": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
+        "before_files": 71,
+        "after_files": 54,
+        "local_removed": [],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      },
+      {
+        "branch": "jaxatari-v2-frostbite",
+        "before": "a372b40e73a4afc11feea9d304203d99a59244dc",
+        "after": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb",
+        "before_files": 75,
+        "after_files": 58,
+        "local_removed": [
+          ".local/jaxatari/prepared"
+        ],
+        "exports_passed": [
+          "frostbite",
+          "kangaroo",
+          "montezumarevenge",
+          "pong"
+        ],
+        "retained_source_inputs_and_results_unchanged": true
+      }
+    ],
+    "exports_passed": 37,
+    "native_frames": 0
   }
 }

@@ -26,6 +26,11 @@ preserving under the intended contract.
 
 ## Where to work
 
+The selected Seaquest/artifact retirement now applies to all ten JAXAtari branches.
+Current source trees: base 59 files, scaffold-v2 45, scaffold-v3 54; exact heads
+in the cleanup report. Branch-specific code, inputs and final results remain
+unchanged; 37 additional capsule exports passed without game execution.
+
 Base `jaxatari@8f3d70f` now has 59 tracked files: the bespoke Seaquest launcher,
 selected historical summaries, local benchmark artifacts and Metal environments
 were explicitly retired. Seaquest results remain historical at `f8a98e1` /
