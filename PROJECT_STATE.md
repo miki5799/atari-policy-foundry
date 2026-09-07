@@ -28,7 +28,8 @@ preserving under the intended contract.
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
-| JAXAtari Kangaroo Sol/high learning | `jaxatari-kangaroo-sol-high` | Active `research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/`; source `78be59d`, former Pong worktree, approved diagnosis options, 20 final seeds reserved |
+| JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
+| JAXAtari Asterix Sol/high learning | `jaxatari-asterix` | Source `982d85e`, scaffold-v2 base `0a4315b`, former Frostbite worktree; `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/`; local action-decoding correction, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
@@ -65,6 +66,25 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **JAXAtari Kangaroo Sol/high:** completed `6f0e005`; 20 reserved seeds
+  840000–840019 consumed, all naturally ended. Mean **10,640**, median **11,300**,
+  IQM **10,900**. 810,220 charged/executed frames, 102 development episodes and
+  16 probes; 74m49s learning. All 4,209 pinned files and frozen policy verified.
+  The frozen policy shows repeated three-layout cycles in public development
+  traces; the final panel does not independently count rescues. Historical
+  OCAtari router mean/median 30,600 farmed monkeys without solving screen 2;
+  separate navigation policy mean 2,250. Different engines/models/priors prevent
+  causal ranking. Tokens: input 28,478,318 (cached 28,235,136), output 89,855.
+- **JAXAtari Asterix Sol/high:** active fresh capsule on `jaxatari-asterix`,
+  scaffold-v2 `0a4315b` plus game binding only; no newly discussed redesign.
+  User-requested reuse of finished Frostbite worktree; Frostbite branch/result
+  `964df03` preserved, with coordinator copy at `sol_pair_2026-09-07/frostbite-completed/`
+  on `jaxatari`. Asterix source `982d85e`, shared CPU venv, two hours/1M frames,
+  held-out seeds 850000–850019 reserved. A local instance-only correction fixes
+  upstream compact action decoding; shared source/assets unchanged. 203 diagnostic
+  frames verified directions, replay, accounting, observation exclusions and
+  isolation. Actual v2 Python preflight passed before learning; no old Asterix
+  policy, mechanics or results in the fresh capsule.
 - **JAXAtari Frostbite Sol/high:** completed at 15:34:55 UTC, result commit
   `964df03` on `jaxatari-frostbite`. Final reserved seeds 830000–830019 consumed:
   mean **2,591**, median **2,800**, IQM **2,750**, range 1,080–3,470; all 20
@@ -189,7 +209,7 @@ The original `/Users/mikaelhailu/dev/seaquest_counterexample_distillation`
 checkout remains available for Claude Code sessions. Source imports into the
 mirror are snapshots; inspect and import subsequent source commits deliberately.
 
-Current Sol Frostbite/Kangaroo runs are **observation-only by user instruction**: no further interventions, including technical recovery. Their existing supervisors retain the authorized learning/freeze/evaluation lifecycle. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
+Sol Frostbite/Kangaroo runs finished without further interventions after the user's observation-only instruction. Asterix is likewise monitored without tactical coaching; its fixed supervisor owns learning/freeze/evaluation. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
 
 Coordinator-only review of the OCAtari history and proposed scaffold is archived on `jaxatari` at `26f0f44`, `research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md`. It distinguishes observed policy improvements from unproven scaffold effects, learning privileges from actor access, and cumulative memory from independent discovery. No simulation, learner message or scaffold change resulted from this review.
 
