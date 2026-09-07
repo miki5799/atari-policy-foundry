@@ -2765,6 +2765,29 @@
       "native_frames": 672,
       "model_calls": 0,
       "limitations": "Ten production files remain; 55 fewer source lines. No full learner, held-out panel or throughput claim. Hard kill can lose pending history batch; no broker restart. Transcript can grow before compression. Old CLI diagnostic flags removed only for new exports."
+    },
+    {
+      "at": "2026-09-07T19:34:10.092983+00:00",
+      "game": "frostbite",
+      "branch": "jaxatari-frostbite-v3",
+      "commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
+      "base_commit": "3d6c1ba",
+      "status": "prepared-not-launched",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite-v3",
+      "record_path": "JAXATARI.md",
+      "capsule_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite-v3/.local/jaxatari/prepared/frostbite-v3/capsule",
+      "capsule_manifest_sha256": "1ae50be0e1bfbb08bb1f0716c493af678b40e98651f0e32006deb058d0690c96",
+      "manual_source": "Activision 1983 Arctic Architect Handbook gameplay transcription retained from OCAtari; compared with https://www.atariage.com/2600/manuals_old/frostbite.html",
+      "manual_limit": "Abridged transcription, not facsimile. Electronic-reproduction directional correction removed; JAX applicability unverified. Scan not visually accessible.",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "model": null,
+      "reasoning_effort": null,
+      "evaluation_seeds": null,
+      "reservation_path": null,
+      "native_frames": 0,
+      "model_calls": 0,
+      "validation": "Seven-file export, empty memory/no policy, manual hash/provenance, rendered schema/prompt, unchanged generic runtime/templates, actual CLI profile with python/python3 source-read denial and public imports passed. First fixture under denied /private/tmp corrected to checkout-local location; recorded in JAXATARI.md."
     }
   ],
   "run_metadata_events": [

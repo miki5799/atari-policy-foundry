@@ -43,6 +43,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
+| Frostbite v3 prepared, not launched | `jaxatari-frostbite-v3` | `e098616`; cleaned v3 base `3d6c1ba`, original gameplay-manual transcription, unchanged generic v3 briefing/API. See branch `JAXATARI.md`; seven-file capsule and actual learner profile verified; zero native frames |
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `d5c586a`, source `ff3890d`; simplified shared experiment engine, indexed histories, compact retention; 42 tests, four capsule profiles, 672 new diagnostic frames. Combined v2/v3 report: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
