@@ -263,7 +263,7 @@ result paths and hashes remain unchanged. This is not a new learning run or
 panel consumption. Median/mean figures, exact values and limitations are on
 `jaxatari` at `research/jaxatari/results_comparison_2026-09-07/README.md`.
 No new evaluation was performed; different game scales and Asterix horizons
-are explicit, with no HNS or controlled scaffold-effect claim.
+are explicit, with no HNS or controlled scaffold-effect claim. English interactive views add hover/focus/click statistics, including sample variance from retained episode returns (`interactive-data.json`); missing Pong reference statistics remain unknown.
 
 ## Next work and validation discipline
 
