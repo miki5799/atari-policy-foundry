@@ -308,3 +308,5 @@ freshness. Preserve observation/clone permissions and horizon/censoring labels
 when comparing results.
 
 Frostbite v3 run `jaxatari-frostbite-v3-sol-high-20260907-01` is active under the fixed supervisor in `.local/jaxatari/worktrees/jaxatari-frostbite-v3`. No game-specific interventions. Main-checkout `.local/jaxatari/frostbite-v3-coordination/monitor.py --report` reports new approximately 10K-frame milestones; `progress.log` retains simple rows. Interim CLI token usage is unavailable until turn.completed; never infer zero. Large artifacts stay ignored outside versioned sources.
+
+Active thread heartbeat `frostbite-v3-live-beobachten` checks the existing v3 run each minute and reports newly logged 10K-frame milestones only. It verifies/archives the terminal outcome and pauses after canonical result/ledger updates. This does not authorize another run.
