@@ -1698,6 +1698,17 @@
       "commit": "26f0f44",
       "path": "research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md",
       "scope": "Requested critical review of user-provided historical reflections and design; inspected retained evidence only, no new simulation, learner input or scaffold mutation."
+    },
+    {
+      "at": "2026-09-07T15:45:10.786366+00:00",
+      "game": "asterix",
+      "namespace": "jaxatari/asterix/diagnostic",
+      "seed": 20260907,
+      "status": "reserved-before-execution",
+      "native_frame_limit": 1000,
+      "branch": "jaxatari-asterix",
+      "base_commit": "0a4315b",
+      "scope": "Fixed-action substrate and action mapping checks only; no learner or held-out scores. Preserve all attempts."
     }
   ],
   "new_learning_events": [
