@@ -24,12 +24,13 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
+| JAXAtari Frostbite v2 conservative preparation | `jaxatari-v2-frostbite` | `2c97df3`; Sol/high, 30min/500K, former Kangaroo worktree (`jaxatari-pong` directory); clean capsule and seeds 860000–860019 reserved, **not launched** |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
-| JAXAtari Asterix Sol/high learning | `jaxatari-asterix` | Source `982d85e`, scaffold-v2 base `0a4315b`, former Frostbite worktree; `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/`; local action-decoding correction, 20 final seeds reserved |
+| JAXAtari Asterix Sol/high evaluating | `jaxatari-asterix` | Source `982d85e`, scaffold-v2 base `0a4315b`, former Frostbite worktree; `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/`; local action-decoding correction, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
@@ -66,6 +67,18 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **Frostbite v2 conservative run prepared, not launched:** `2c97df3` on
+  `jaxatari-v2-frostbite`, based on `0a4315b`. Sol/high, 1,800 learning seconds
+  and 500,000 charged frames, shared CPU venv. Supervisor now checks the selected
+  versioned game profile instead of a hardcoded 2h/1M pair. Same v2 manual,
+  sensor, broker, clone semantics and generic prompts; no prior findings or
+  new redesign. Two focused tests and copied-capsule Python/source-denial proof
+  passed; zero native frames/model calls. Clean actual capsule:
+  `.local/jaxatari/runs/jaxatari-v2-frostbite-sol-high-20260907-01/` in the
+  former Kangaroo worktree (directory `jaxatari-pong`). Final seeds
+  860000–860019 reserved, not consumed; final evaluation remains separate from
+  learning limits. Kangaroo branch `6f0e005` preserved, plus coordinator copy
+  `sol_pair_2026-09-07/kangaroo-completed/` on `jaxatari`. Asterix unchanged.
 - **JAXAtari Kangaroo Sol/high:** completed `6f0e005`; 20 reserved seeds
   840000–840019 consumed, all naturally ended. Mean **10,640**, median **11,300**,
   IQM **10,900**. 810,220 charged/executed frames, 102 development episodes and
