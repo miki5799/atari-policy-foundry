@@ -2702,5 +2702,18 @@
       "model_calls": 0,
       "limitations": "One-file final actor; instance copies not whole-process snapshots; no arbitrary broker restart recovery; no throughput or learning-performance claim; legacy CLI retains original auto-handle limits; new API lifts experiment restrictions."
     }
+  ],
+  "run_metadata_events": [
+    {
+      "at": "2026-09-07T17:51:08.585168+00:00",
+      "type": "user-requested-branch-and-display-rename",
+      "run_id": "jaxatari-asterix-sol-high-20260907-01",
+      "previous_branch": "jaxatari-asterix",
+      "branch": "jaxatari-asterix-v2",
+      "display_name": "jaxatari-asterix-v2",
+      "metadata_commit": "d5d9f6c",
+      "result_commit": "6629c1e",
+      "note": "No new run, no evaluation, no newly consumed panel. Historical reservations/configs/paths remain unchanged."
+    }
   ]
 }

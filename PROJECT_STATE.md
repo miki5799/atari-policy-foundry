@@ -31,7 +31,7 @@ preserving under the intended contract.
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
-| JAXAtari Asterix Sol/high completed | `jaxatari-asterix` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
+| JAXAtari Asterix Sol/high completed | `jaxatari-asterix-v2` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
@@ -97,7 +97,7 @@ carry the selected session instructions when entering them.
   separate navigation policy mean 2,250. Different engines/models/priors prevent
   causal ranking. Tokens: input 28,478,318 (cached 28,235,136), output 89,855.
 - **JAXAtari Asterix Sol/high:** completed at 16:48:07 UTC, archive `6629c1e`
-  on `jaxatari-asterix`. Reserved seeds 850000–850019 consumed: mean
+  on `jaxatari-asterix-v2`. Reserved seeds 850000–850019 consumed: mean
   **4,126,085**, median **4,493,300**, IQM **4,493,620**. Two natural endings;
   **18 episodes censored at 200,000 decisions**. These aggregates include
   censored returns, not complete natural-game returns. 970,039 charged/executed
@@ -247,6 +247,23 @@ updates; no learner interventions or replacement runs occurred. Coordinator reco
 `research/jaxatari/sol_pair_2026-09-07/ASTERIX_MONITOR.json`. The completed
 Pong/Frostbite/Kangaroo comparison and token coverage are archived at `9c86ca1`,
 `research/jaxatari/sol_pair_2026-09-07/RESULTS.md` on `jaxatari`.
+
+## Result comparison and run names
+
+The six completed JAX runs are displayed as `seaquest-v1`, `pong-v1`,
+`frostbite-v1`, `frostbite-v2`, `kangaroo-v1`, and `asterix-v2`, with a
+`jaxatari-` prefix in plots. v1/v2 labels distinguish the initial versus
+scaffold-v2 series, not successive policy edits. Seaquest-v1 used the earlier
+bespoke scaffold and Astra/high. Historical Atari references are explicitly
+labeled, including Asterix RGB and both Kangaroo policies.
+
+At the user's request, branch `jaxatari-asterix` was renamed to
+`jaxatari-asterix-v2` (metadata `d5d9f6c`). Historical run ID, frozen configs,
+result paths and hashes remain unchanged. This is not a new learning run or
+panel consumption. Median/mean figures, exact values and limitations are on
+`jaxatari` at `research/jaxatari/results_comparison_2026-09-07/README.md`.
+No new evaluation was performed; different game scales and Asterix horizons
+are explicit, with no HNS or controlled scaffold-effect claim.
 
 ## Next work and validation discipline
 
