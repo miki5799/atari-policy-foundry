@@ -1601,6 +1601,19 @@
       "summary_path": "research/jaxatari/metal_2026-09-07/result.json",
       "summary_sha256": "f05926ef0c31b3973e25dfbbf97b71a1078a0fd8befd8aece115f8a59d949d5f",
       "finished_at": "2026-09-07T11:15:55.339083+00:00"
+    },
+    {
+      "namespace": "jaxatari/seaquest/installation-diagnostic",
+      "game": "seaquest",
+      "seeds": [
+        20260907
+      ],
+      "status": "reserved-before-execution",
+      "reserved_at": "2026-09-07T11:20:04.680037+00:00",
+      "branch": "jaxatari",
+      "scope": "Learning infrastructure preflight only: public object mapping, frameskip4 per-frame sticky0.25, clone replay, isolated-policy protocol, bounded up to 4096 native frames total. No historical policy adaptation or final evaluation. Reuse existing diagnostic seed, record errors.",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "reservation_path": "research/jaxatari/learning_2026-09-07/infrastructure-reservation.json"
     }
   ]
 }
