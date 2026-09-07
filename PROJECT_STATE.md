@@ -178,6 +178,8 @@ The original `/Users/mikaelhailu/dev/seaquest_counterexample_distillation`
 checkout remains available for Claude Code sessions. Source imports into the
 mirror are snapshots; inspect and import subsequent source commits deliberately.
 
+Current Sol Frostbite/Kangaroo runs are **observation-only by user instruction**: no further interventions, including technical recovery. Their existing supervisors retain the authorized learning/freeze/evaluation lifecycle. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
+
 ## Next work and validation discipline
 
 1. Select the discovery batch budget and pin the shared inputs/runtime. Review

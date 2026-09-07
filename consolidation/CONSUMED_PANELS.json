@@ -2173,6 +2173,26 @@
       "source_commit": "bdfdf8d",
       "record_path": "research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/interruption",
       "limitation": "Original fresh session interrupted by full disk. New continuation context receives only own prior work/history, no tactical coaching. Original deadline/framebudget/heldoutpanel and runtime identity preserved. Old checkpoints expired. Original interrupted CLI turn has no final token usage counter located."
+    },
+    {
+      "at": "2026-09-07T15:16:07.874571+00:00",
+      "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+      "game": "frostbite",
+      "namespace": "jaxatari/frostbite/semantic-objects-v1/sol-high-fresh",
+      "status": "user-directed-observation-only",
+      "scope": "User explicitly forbids further interventions. Continue read-only monitoring/analysis and existing supervised lifecycle. No further coaching, runtime edits or recovery restarts. Preserve/report future failures.",
+      "coordinator_record_branch": "jaxatari",
+      "coordinator_record": "research/jaxatari/sol_pair_2026-09-07/MONITOR_ONLY.json"
+    },
+    {
+      "at": "2026-09-07T15:16:07.874950+00:00",
+      "run_id": "jaxatari-kangaroo-sol-high-20260907-01",
+      "game": "kangaroo",
+      "namespace": "jaxatari/kangaroo/semantic-objects-v1/sol-high-fresh",
+      "status": "user-directed-observation-only",
+      "scope": "User explicitly forbids further interventions. Continue read-only monitoring/analysis and existing supervised lifecycle. No further coaching, runtime edits or recovery restarts. Preserve/report future failures.",
+      "coordinator_record_branch": "jaxatari",
+      "coordinator_record": "research/jaxatari/sol_pair_2026-09-07/MONITOR_ONLY.json"
     }
   ],
   "new_scaffold_preparations": [
