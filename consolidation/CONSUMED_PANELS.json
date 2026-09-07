@@ -1627,6 +1627,23 @@
       "result_path": "research/jaxatari/learning_2026-09-07/infrastructure-diagnostic/",
       "checks": "392 runtime frames,224 broker frames; frame/sticky, exactclone, publicschema, isolatedpolicy, clone-freefinalpath; actual fresh CLI command denies repo/history/privateconfig/tempcoord/network/outsidewrite. Failed attempts preserved.",
       "limitations": "Diagnostic only, no learned policy, formal OS security proof or ALE equivalence."
+    },
+    {
+      "namespace": "jaxatari/multigame/scaffold-diagnostic-v1",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "seeds": [
+        20260907
+      ],
+      "status": "reserved-before-execution",
+      "at": "2026-09-07T13:28:38.949303+00:00",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "scope": "Reusable fixed-action substrate checks, at most 4096 native frames per game across attempts; no learner or held-out panel. CPU, frameskip4/sticky0.25, projection, clone replay, accounting and isolated policy/broker checks. Preserve failed attempts.",
+      "reservation_path": "research/jaxatari/scaffolds/checks/reservation.json"
     }
   ],
   "new_learning_events": [
