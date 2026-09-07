@@ -1741,6 +1741,29 @@
       "source_commit": "fa4b132",
       "scope": "Fixed-action CPU API replay, sessions, history, accounting and four-step isolated final-path checks. No learner, held-out panel or policy performance claim.",
       "path": "research/jaxatari/scaffolds/revision_v3_checks/"
+    },
+    {
+      "at": "2026-09-07T17:20:45.865291+00:00",
+      "namespace": "jaxatari/scaffold-v3/public-api-substrate",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "seeds": [
+        0
+      ],
+      "status": "passed",
+      "native_frames": 480,
+      "native_frames_per_game": 120,
+      "branch": "jaxatari-scaffold-v3",
+      "source_commit": "fa4b132",
+      "result_commit": "093297b",
+      "reservation_commit": "223e69c",
+      "path": "research/jaxatari/scaffolds/revision_v3_checks/RESULT.md",
+      "pinned_files_unchanged": 4214,
+      "scope": "Short fixed-action CPU substrate and isolated final-path checks only; reused public development seed; no learner/held-out result."
     }
   ],
   "new_learning_events": [
@@ -2650,6 +2673,34 @@
       "real_python_profile": "passed on separate copied capsule",
       "record_path": "research/jaxatari/frostbite_v2_preparation_2026-09-07/RESULT.md",
       "limitations": "Budget and interpreter preparation only; no new gameplay/learning/final evaluation. Other v2 components unchanged."
+    },
+    {
+      "at": "2026-09-07T17:20:45.865291+00:00",
+      "branch": "jaxatari-scaffold-v3",
+      "commit": "093297b",
+      "implementation_commit": "fa4b132",
+      "base_commit": "0a4315b",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "status": "prepared-for-new-exports",
+      "path": "research/jaxatari/scaffolds/V3.md",
+      "main_report": "research/jaxatari/scaffold_v3_2026-09-07/REPORT.md",
+      "changes": [
+        "full retained manuals with unverified-JAX applicability; explicit Pong provenance exception",
+        "balanced short briefing with return primary and progress separately reported",
+        "programmable public sessions, persistent checkpoints and complete branched histories",
+        "instance-local policy memory copying and explicit observation-prefix conditioning",
+        "optional future sticky stream variation; no native state access",
+        "no generic diagnosis toolkit; v2 preflight and isolation retained"
+      ],
+      "validation": "32 tests, four actual exported sandbox profiles, four native CPU substrate checks; 480 diagnostic frames and 4214 files unchanged",
+      "native_frames": 480,
+      "model_calls": 0,
+      "limitations": "One-file final actor; instance copies not whole-process snapshots; no arbitrary broker restart recovery; no throughput or learning-performance claim; legacy CLI retains original auto-handle limits; new API lifts experiment restrictions."
     }
   ]
 }

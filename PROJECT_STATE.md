@@ -25,6 +25,7 @@ preserving under the intended contract.
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
+| JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `093297b`; full retained manuals, balanced briefing, programmable public sessions/checkpoints/history; 32 tests, four capsule profiles, 480 diagnostic frames. Includes v2 changes: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
@@ -67,6 +68,7 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **Scaffold v3 prepared:** `jaxatari-scaffold-v3@093297b`, built on v2 `0a4315b`. Public programmable experiments, persistent within-run checkpoints, complete branched histories and own policy memory; no supplied diagnosis toolkit or privileged state inspection. Retained OCAtari manuals are marked unverified for JAX; Pong lacks a matched historical manual. All 32 contract tests and four capsule profiles passed; four CPU substrate checks used 480 reserved diagnostic frames, no learner or held-out panel. [Combined v2/v3 report](research/jaxatari/scaffold_v3_2026-09-07/REPORT.md). Existing runs unchanged.
 - **Frostbite v2 conservative run completed at 16:58:26 UTC:** `037011b` on
   `jaxatari-v2-frostbite`, source `2c97df3`, scaffold-v2 base `0a4315b`.
   Final seeds 860000–860019 consumed: mean **3,173**, median **3,000**,
