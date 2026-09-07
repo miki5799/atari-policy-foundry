@@ -24,7 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
-| JAXAtari Seaquest learning + diagnostics | `jaxatari` | Fresh CPU learner launched; contract and launch in `research/jaxatari/learning_2026-09-07/`; runtime `e110c9b`; Metal `3918180` (step fails) |
+| JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
@@ -59,25 +59,28 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
-- **JAXAtari fresh Seaquest learning:** launched 7 September 2026 at
-  13:46 CEST, with a deadline of 15:46 CEST (two hours maximum, one million
-  native development frames). Fresh GPT-6 Astra/high context, no inherited
-  policy; CPU with public JAX object/HUD observations and learning-only opaque
-  clone probes. Automatic source freeze then 20 coordinator-held seeds
-  810000–810019, two CPU evaluation workers, 200,000-decision guard and
-  7,200-second operational timeout per episode. Evaluation can outlast learning.
-  This entry records a launch, not successful learning or reproduced ALE scores.
-  Runtime/source commit `e110c9b`; see the branch's
-  `research/jaxatari/learning_2026-09-07/{CONTRACT.md,launch.json}`. Live local
-  state: `.local/jaxatari/learning/seaquest-fresh-01/status.json` in the original
-  mirror checkout; final artifacts under `frozen/`, `evaluation/`, `result.json`.
-  Supervisor PID at launch: 60183. Run continues independently of this chat;
-  do not edit the pinned runtime Python files while it is active. Infrastructure
-  used 616 frames on reusable diagnostic seed 20260907; all boundary/replay tests
-  passed, failed setup attempts remain recorded. Capsule exposes JAX-specific
-  public scalars and synthetic HUD geometry; OCAtari sensor equivalence remains
-  unverified. After completion, archive curated outputs and reconcile this entry
-  and the panel ledger; the supervisor does not commit results automatically.
+- **JAXAtari fresh Seaquest learning:** completed 7 September 2026. Fresh
+  GPT-6 Astra/high context, CPU, no inherited policy, public JAX objects and
+  learning-only opaque clone probes. Learning took about 48 minutes and used
+  999,655 charged native frames (997,655 executed). Frozen V14 completed all
+  20 reserved held-out seeds 810000–810019 naturally: mean **152,897.5**,
+  median **161,695**, IQM **158,394**, range 70,150–223,970, no guard censoring.
+  Policy and pinned file hashes were independently rechecked. Result/archive
+  commit `f8a98e1`, `research/jaxatari/learning_2026-09-07/completed/` on
+  `jaxatari`; runtime source `e110c9b`. Panel consumed. V14 had only one
+  guard-limited development episode before freeze; the full final evaluation
+  supplies the completed-episode evidence. This is one JAX capability result,
+  not an ALE-equivalent sensor or a controlled scaffold comparison.
+- **Minimal scaffold design review:** historical Montezuma/Kangaroo startup and
+  tools reconstructed in `research/jaxatari/scaffold_design_2026-09-07/`
+  (`jaxatari`, `f8a98e1`). Montezuma branch began with an imported 2,500-point
+  policy and mechanics; strongest Kangaroo arm received a substantive briefing.
+  Neither is a clean manual-only prompt ablation. Proposed next-run design:
+  minimal generic principles + game manual, empty run memory, extensible agent
+  tools, fixed observation/budget/evaluation boundary, explicit distinction
+  between public learning and privileged state diagnosis. Prompt draft only;
+  no runtime or new learning run changed/started. Historical evidence is
+  coordinator-only and must not enter fresh capsules.
 - **JAXAtari installation:** branch `jaxatari` runs Seaquest on this M1 host
   in an isolated Python 3.12.13 / JAX 0.11.1 CPU environment. Reset, 256 native
   fixed-action steps, object observations, RGB rendering, exact 16-step state
