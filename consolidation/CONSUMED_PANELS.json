@@ -1721,6 +1721,26 @@
       "source_commit": "669cbd33ee6c3f4ae524b75b3f17be09bcceb227",
       "path": "research/jaxatari/asterix_preparation_2026-09-07/RESULT.md",
       "scope": "Original action bug reproduced (9 frames), corrected public action mapping tested (18), full substrate replay/isolation/accounting/final-path check (176); no learned policy or final-panel use."
+    },
+    {
+      "at": "2026-09-07T17:15:05.755223+00:00",
+      "namespace": "jaxatari/scaffold-v3/public-api-substrate",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "seeds": [
+        0
+      ],
+      "seed_role": "reused public development seed; diagnostic only",
+      "status": "reserved-before-execution",
+      "native_frame_limit": 1024,
+      "branch": "jaxatari-scaffold-v3",
+      "source_commit": "fa4b132",
+      "scope": "Fixed-action CPU API replay, sessions, history, accounting and four-step isolated final-path checks. No learner, held-out panel or policy performance claim.",
+      "path": "research/jaxatari/scaffolds/revision_v3_checks/"
     }
   ],
   "new_learning_events": [
