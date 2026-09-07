@@ -1829,6 +1829,31 @@
       "native_frame_limit": 120000,
       "scope": "Fixed synthetic memoryful controller: serial/parallel trajectory parity and CPU throughput including sandboxed policy IPC and history recording; no learner",
       "path": "research/jaxatari/scaffolds/revision_v3_0_1_checks/RESULT.md"
+    },
+    {
+      "at": "2026-09-07T21:25:32.055999+00:00",
+      "namespace": "jaxatari/scaffold-v3.0.1/parallel-throughput",
+      "status": "passed-after-zero-frame-sandbox-start-failure",
+      "branch": "jaxatari-scaffold-v3.0.1",
+      "source_commit": "9f7e7fd",
+      "result_commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+      "reservation_commit": "27dc7a9",
+      "games": [
+        "pong",
+        "frostbite"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed_role": "reused public development",
+      "native_frames": 98432,
+      "native_frame_limit": 120000,
+      "pinned_files_unchanged": 4200,
+      "path": "research/jaxatari/scaffolds/revision_v3_0_1_checks/RESULT.md",
+      "scope": "CPU parity/throughput; first attempt 0 frames, second attempt passed; no learner/held-out panel"
     }
   ],
   "new_learning_events": [
@@ -3131,6 +3156,19 @@
       "native_frames": 0,
       "model_calls": 0,
       "validation": "Seven-file export, empty memory/no policy, manual hash/provenance, rendered schema/prompt, unchanged generic runtime/templates, actual CLI profile with python/python3 source-read denial and public imports passed. First fixture under denied /private/tmp corrected to checkout-local location; recorded in JAXATARI.md."
+    },
+    {
+      "at": "2026-09-07T21:25:32.055999+00:00",
+      "branch": "jaxatari-scaffold-v3.0.1",
+      "commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+      "implementation_commit": "9f7e7fd",
+      "base_commit": "3d6c1ba",
+      "status": "ready-for-new-exports",
+      "main_report": "research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md",
+      "validation": "47 synthetic tests passed, five existing opt-in skips; ten relevant tests rerun after terminal-status fix; four exports; two-game native parity and throughput",
+      "native_frames": 98432,
+      "model_calls": 0,
+      "limitations": "Two workers maximum; no hard aggregate RSS ceiling; Frostbite two-worker mode slower than new single-worker mode in short benchmark. Old long synchronous calls delay async history servicing. No full learner evaluation."
     }
   ],
   "run_metadata_events": [

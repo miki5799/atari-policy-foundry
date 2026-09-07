@@ -318,3 +318,17 @@ Frostbite continuation `jaxatari-frostbite-v3-sol-high-20260907-02-continuation`
 Continuation jaxatari-frostbite-v3-sol-high-20260907-02-continuation launched 2026-09-07T20:49:17.810464+00:00 with deadline 2026-09-07T21:19:17.810464+00:00. Actual Python/source-denial preflight passed. Learner thread `01a07da1-f67f-7a40-950f-6d15796948b1`; supervisor 14442. Coordinator-only `.local/jaxatari/frostbite-v3-continuation-coordination/monitor.py --report` and active heartbeat `frostbite-v3-live-beobachten` report new ~10K-frame milestones and archive the final result. No hints or replacement runs. Interim tokens remain unknown until CLI turn completion.
 
 Frostbite continuation `jaxatari-frostbite-v3-sol-high-20260907-02-continuation` was stopped at the user’s request before final evaluation at 2026-09-07T21:11:52Z. Learner, supervisor and observer stopped. Archived at `391158b` on `jaxatari-frostbite-v3-sol-high-20260907-01`, `research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation/RESULT.md`. The current policy reproduces development mean 3,645 / median 3,040 across eight natural episodes; these are not held-out results. Last recorded native frame budget: 344,466 charged/executed; elapsed 22m34.88s versus caps 1800s/500K. Eleven request errors and unavailable interrupted-turn token totals retained. All 4,199 pinned files unchanged, inherited policy unchanged. No final episode or evaluation reservation file was created; seeds 880000–880019 are cancelled-unused, historical reservation retained, no automatic reuse authorization. Raw artifacts remain ignored in the existing worktree. No branch reset, new worktree, replacement run or extra evaluation. Heartbeat is paused after canonical archival.
+
+## Scaffold v3.0.1 parallel evaluations
+
+`jaxatari-scaffold-v3.0.1@c3175ad` adds bounded asynchronous public policy
+evaluations (two global episode workers, shared CPU JIT, independent states,
+isolated policy processes, central accounting/history). Existing v3/manuals/
+learning prompt and active/historical run implementations are unchanged.
+Synthetic tests: 47 passed, five existing opt-in skips; ten targeted tests
+passed after a terminal-status fix. Four clean exports. Real CPU check:
+98,432 diagnostic frames, exact serial/parallel public trajectories, 4,200
+pinned files unchanged. Pong 1.32x throughput and Frostbite 1.09x versus the
+old synchronous call; Frostbite two-worker throughput was 7% below the new
+single-worker route. Selectable workers=1; no universal speedup claim, no
+learner/final panel. [Report](research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md).
