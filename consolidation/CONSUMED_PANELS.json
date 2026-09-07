@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-09-07: historical union plus completed Seaquest primary validation",
+  "as_of": "2026-09-07",
   "scope": "All reachable commits from source and mirror heads/tags at import; distinct historical ledger blobs and tracked envs/*/out/*.json episode records. Supplementary manually documented panels are listed separately. Absence is not proof of no unrecorded use. Supplementary entries include manually inspected other local roots (RGB discovery and NUDGE); all external use cannot be proven.",
   "refs": {
     "refs/heads/main": "b6b57fbbd0b8f61cc419c7775231a4a5614820dc",
@@ -2548,7 +2548,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -2751,6 +2751,61 @@
       ],
       "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite-v3/.local/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-01/private/status.json",
       "limitations": "Unchanged prepared v3 scaffold/sensor/generic prompt/manual; new capsule only. Python/source-denial preflight passed before clock. Read-only observation; interim token counts unknown until CLI turn completes."
+    },
+    {
+      "at": "2026-09-07T20:42:00.156438+00:00",
+      "run_id": "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "game": "frostbite",
+      "branch": "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "result_commit": "bf0aabb8502bb02ab1cd8daef48dbaa4dfcc177a",
+      "source_commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
+      "namespace": "jaxatari/frostbite/semantic-objects-v1/sol-high-v3-original-manual",
+      "status": "completed-panel-consumed-user-ended-learning",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "seeds": [
+        870000,
+        870001,
+        870002,
+        870003,
+        870004,
+        870005,
+        870006,
+        870007,
+        870008,
+        870009,
+        870010,
+        870011,
+        870012,
+        870013,
+        870014,
+        870015,
+        870016,
+        870017,
+        870018,
+        870019
+      ],
+      "mean": 2884.5,
+      "median": 2835.0,
+      "iqm": 2864.0,
+      "natural_episodes": 20,
+      "guard_censored": 0,
+      "charged_native_frames": 444627,
+      "completed_native_frames": 444627,
+      "learning_seconds_actual": 2107.477963,
+      "learning_seconds_cap": 7200,
+      "native_frame_cap": 1000000,
+      "learner_exit_code": -15,
+      "policy_sha256": "6b49a89f013f830837265ca37071b3cf519cb2e275ead6302d9161fcebb273ce",
+      "tokens": null,
+      "token_coverage": "Unavailable; user-requested SIGTERM ended the sole ephemeral CLI turn before usage emission.",
+      "learning_request_errors": 4,
+      "pinned_files_verified_unchanged": 4199,
+      "result_path": "research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-01/RESULT.md",
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/archives/jaxatari-frostbite-v3-sol-high-20260907-01",
+      "fresh_branch": "jaxatari-frostbite-v3",
+      "fresh_branch_commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
+      "limitations": "User explicitly ended learning early. Fixed supervisor froze last saved policy, no coordinator best-candidate reselection or game hints. Four mailbox FileNotFoundError requests; no final evaluation errors. One independent run; no controlled scaffold or ALE equivalence claim. Archive branch renamed, fresh original-name branch prepared only; no replacement run."
     }
   ],
   "new_scaffold_preparations": [
