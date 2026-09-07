@@ -240,7 +240,7 @@ Coordinator-only review of the OCAtari history and proposed scaffold is archived
 Asterix and Frostbite v2 both completed and were independently verified/archived.
 Their thread heartbeat
 `asterix-sol-high-beobachten` (display name "Asterix und Frostbite v2 beobachten"),
-is being paused after final verification/archive/token collection and ledger
+was paused after final verification/archive/token collection and ledger
 updates; no learner interventions or replacement runs occurred. Coordinator record: `jaxatari`,
 `research/jaxatari/sol_pair_2026-09-07/ASTERIX_MONITOR.json`. The completed
 Pong/Frostbite/Kangaroo comparison and token coverage are archived at `9c86ca1`,
