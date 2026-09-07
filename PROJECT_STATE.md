@@ -213,6 +213,14 @@ Sol Frostbite/Kangaroo runs finished without further interventions after the use
 
 Coordinator-only review of the OCAtari history and proposed scaffold is archived on `jaxatari` at `26f0f44`, `research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md`. It distinguishes observed policy improvements from unproven scaffold effects, learning privileges from actor access, and cumulative memory from independent discovery. No simulation, learner message or scaffold change resulted from this review.
 
+Asterix has an active thread heartbeat, `asterix-sol-high-beobachten`, every five
+minutes: read-only progress, then final verification/archive/token collection and
+ledger update, with no learner interventions or replacement run. Pause after the
+terminal outcome. Coordinator record: `jaxatari`,
+`research/jaxatari/sol_pair_2026-09-07/ASTERIX_MONITOR.json`. The completed
+Pong/Frostbite/Kangaroo comparison and token coverage are archived at `9c86ca1`,
+`research/jaxatari/sol_pair_2026-09-07/RESULTS.md` on `jaxatari`.
+
 ## Next work and validation discipline
 
 1. Select the discovery batch budget and pin the shared inputs/runtime. Review
