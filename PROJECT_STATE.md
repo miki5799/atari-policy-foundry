@@ -265,6 +265,8 @@ panel consumption. Median/mean figures, exact values and limitations are on
 No new evaluation was performed; different game scales and Asterix horizons
 are explicit, with no HNS or controlled scaffold-effect claim. English interactive views add hover/focus/click statistics, including sample variance from retained episode returns (`interactive-data.json`); missing Pong reference statistics remain unknown.
 
+The subsequent user-requested single grouped chart uses median-based HNS against published DQN Zoo ALE baselines (`hns-data.json`). This is an explicitly labeled ALE-reference normalization, not a measured JAX-native human benchmark; Asterix horizon differences remain. Hover retains mean, IQM and sample variance.
+
 ## Next work and validation discipline
 
 1. Select the discovery batch budget and pin the shared inputs/runtime. Review
