@@ -25,7 +25,7 @@ preserving under the intended contract.
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
-| JAXAtari Pong Sol/high learning | `jaxatari-pong` | Active `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
+| JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Active `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
@@ -63,6 +63,15 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **JAXAtari Pong Sol/high:** completed fresh learning/evaluation, result commit
+  `290a8b0` on `jaxatari-pong`. About 17 minutes, 999,604 native learning frames,
+  36 development episodes and one clone-probe request; no meta intervention.
+  Held-out seeds 820000–820019 all ended naturally and all were wins: mean 18.6,
+  median 18.5, IQM 18.6, range 15–21. Longest episode 21,182 decisions. Policy
+  and 4,208 pinned files independently rechecked unchanged. Panel consumed.
+  User-reported OCAtari reference median 13.5 (~96% HNS) has no located raw
+  artifact: median difference +5 is descriptive, not a controlled replication
+  or a measured JAX human-normalized score. Frostbite Sol/high remains active.
 - **Four minimal JAXAtari scaffolds prepared:** shared source `9e865ac` on
   `jaxatari`; selected game branches `jaxatari-pong` (`4927c72`),
   `jaxatari-frostbite` (`349742a`), `jaxatari-kangaroo` (`e7528ca`) and
