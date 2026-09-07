@@ -1676,6 +1676,17 @@
       },
       "checks": "All final CPU/replay/accounting/isolated-policy/broker/final-path checks passed; capsule and launch gates checked; 365 pinned files unchanged.",
       "limitations": "Fixed actions, reusable diagnostic, no learning or held-out panel. First Pong sandbox initialization failure retained. Selected source/asset hashes and package metadata, not full system freeze. Semantic sensor, incomplete OCAtari parity (especially Montezuma static geometry and lasers)."
+    },
+    {
+      "at": "2026-09-07T14:27:12.479484+00:00",
+      "game": "kangaroo",
+      "namespace": "jaxatari/kangaroo/diagnostic",
+      "seed": 20260907,
+      "status": "passed",
+      "native_frames": 712,
+      "branch": "jaxatari-kangaroo-sol-high",
+      "path": "research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/preflight",
+      "scope": "Approved dense checkpoint and latest-event update; five synthetic tests plus exact native replay, accounting, policy isolation and clone-free final path. Fixed-action diagnostic only."
     }
   ],
   "new_learning_events": [
@@ -2115,6 +2126,21 @@
       "freshness_review": "Canonical main ledger, relevant JAX branch reservations/results, both historical Kangaroo branches and retained source summary checked. No recorded prior use of 840000..840019 in Kangaroo JAX namespace found. No assertion about unrecorded external runs or ALE seed pairing.",
       "scaffold_change": "User approved optional checkpoint stride and late event retention before launch; source and tests will be committed before runtime freeze.",
       "worktree_reuse": "Former Pong worktree; completed Pong branch 290a8b0 preserved. New branch based on prepared Kangaroo 525e5f3, not inherited Pong policy."
+    },
+    {
+      "run_id": "jaxatari-kangaroo-sol-high-20260907-01",
+      "game": "kangaroo",
+      "namespace": "jaxatari/kangaroo/semantic-objects-v1/sol-high-fresh",
+      "status": "learning-launched-final-panel-reserved",
+      "branch": "jaxatari-kangaroo-sol-high",
+      "started_at": "2026-09-07T14:27:38.791887+00:00",
+      "learning_deadline": "2026-09-07T16:27:38.791887+00:00",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/private/status.json",
+      "launch_path": "research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/launch.json",
+      "source_commit": "78be59db8db22979d08be6f769d198878b059154",
+      "limitations": "User-approved selectable dense checkpoint/late event tools. Fresh public manual-only learner; comparison with original Pong/Frostbite toolkit is not an identical scaffold replicate."
     }
   ],
   "new_scaffold_preparations": [
