@@ -1,0 +1,34 @@
+{
+  "shared_source_commit": "9e865ac",
+  "worktrees": {
+    "pong": {
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong",
+      "inferred_game": "pong",
+      "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
+      "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/prepared/branch-preview-pong/capsule",
+      "no_learning_started": true
+    },
+    "frostbite": {
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite",
+      "inferred_game": "frostbite",
+      "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
+      "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/prepared/branch-preview-frostbite/capsule",
+      "no_learning_started": true
+    },
+    "kangaroo": {
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-kangaroo",
+      "inferred_game": "kangaroo",
+      "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
+      "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-kangaroo/.local/jaxatari/prepared/branch-preview-kangaroo/capsule",
+      "no_learning_started": true
+    },
+    "montezumarevenge": {
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-montezumarevenge",
+      "inferred_game": "montezumarevenge",
+      "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
+      "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-montezumarevenge/.local/jaxatari/prepared/branch-preview-montezumarevenge/capsule",
+      "no_learning_started": true
+    }
+  },
+  "note": "Local worktree/export verification; coordinator-only. No learning launched."
+}

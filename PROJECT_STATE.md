@@ -25,6 +25,10 @@ preserving under the intended contract.
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
+| JAXAtari Pong fresh scaffold | `jaxatari-pong` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
+| JAXAtari Frostbite fresh scaffold | `jaxatari-frostbite` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
+| JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
+| JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
@@ -59,6 +63,27 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **Four minimal JAXAtari scaffolds prepared:** shared source `9e865ac` on
+  `jaxatari`; selected game branches `jaxatari-pong` (`4927c72`),
+  `jaxatari-frostbite` (`349742a`), `jaxatari-kangaroo` (`e7528ca`) and
+  `jaxatari-montezumarevenge` (`923f376`). Entrypoint `JAXATARI.md`; shared
+  contract/exporter/evidence under `research/jaxatari/scaffolds/`. Fresh exports
+  contain only six public files: minimal generic prompt, adapted manual,
+  interface/access help, client and empty memory; no inherited policy/findings.
+  CPU, frameskip4/sticky0.25, semantic objects, learning-only opaque clones;
+  raw native diagnosis disabled. Own learning tools are extensible; final
+  policy transport currently requires one standard-library Python file.
+  All four final substrate checks passed, including exact replay, accounting,
+  policy reset, denied source reads and clone-free final execution. Total
+  diagnostic work 1,488 native frames including one retained nested-sandbox
+  failure; no learned policy, final panel or long-episode claim. Model/effort
+  and held-out seeds remain unassigned; budget defaults are two hours/1M frames.
+  The supervisor refuses unreserved preparation configs. Sensor v1 adds current
+  render-related semantics, not pixel-exact OCAtari parity: Montezuma still lacks
+  static background floors/walls and lasers. See SENSOR.md for all limits.
+  Worktrees are under the original checkout's ignored
+  `.local/jaxatari/worktrees/jaxatari-<game>/`, sharing its pinned installation.
+  Never use a worktree's full history as an independent learner capsule.
 - **JAXAtari fresh Seaquest learning:** completed 7 September 2026. Fresh
   GPT-6 Astra/high context, CPU, no inherited policy, public JAX objects and
   learning-only opaque clone probes. Learning took about 48 minutes and used
@@ -79,7 +104,8 @@ carry the selected session instructions when entering them.
   minimal generic principles + game manual, empty run memory, extensible agent
   tools, fixed observation/budget/evaluation boundary, explicit distinction
   between public learning and privileged state diagnosis. Prompt draft only;
-  no runtime or new learning run changed/started. Historical evidence is
+  the review itself changed no runtime or learning run. Its minimal design is now
+  implemented in the four prepared branches above; no learner started. Historical evidence is
   coordinator-only and must not enter fresh capsules.
 - **JAXAtari installation:** branch `jaxatari` runs Seaquest on this M1 host
   in an isolated Python 3.12.13 / JAX 0.11.1 CPU environment. Reset, 256 native

@@ -1644,6 +1644,38 @@
       "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
       "scope": "Reusable fixed-action substrate checks, at most 4096 native frames per game across attempts; no learner or held-out panel. CPU, frameskip4/sticky0.25, projection, clone replay, accounting and isolated policy/broker checks. Preserve failed attempts.",
       "reservation_path": "research/jaxatari/scaffolds/checks/reservation.json"
+    },
+    {
+      "namespace": "jaxatari/multigame/scaffold-diagnostic-v1",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "seeds": [
+        20260907
+      ],
+      "status": "completed-reusable-scaffold-diagnostic",
+      "at": "2026-09-07T13:43:35.865090+00:00",
+      "source_commit": "9e865ac",
+      "branches": [
+        "jaxatari-pong",
+        "jaxatari-frostbite",
+        "jaxatari-kangaroo",
+        "jaxatari-montezumarevenge"
+      ],
+      "result_path": "research/jaxatari/scaffolds/checks/RESULT.md",
+      "verification_path": "research/jaxatari/scaffolds/checks/verification.json",
+      "total_native_frames": 1488,
+      "frames_by_game": {
+        "pong": 432,
+        "frostbite": 352,
+        "kangaroo": 352,
+        "montezumarevenge": 352
+      },
+      "checks": "All final CPU/replay/accounting/isolated-policy/broker/final-path checks passed; capsule and launch gates checked; 365 pinned files unchanged.",
+      "limitations": "Fixed actions, reusable diagnostic, no learning or held-out panel. First Pong sandbox initialization failure retained. Selected source/asset hashes and package metadata, not full system freeze. Semantic sensor, incomplete OCAtari parity (especially Montezuma static geometry and lasers)."
     }
   ],
   "new_learning_events": [
@@ -1782,6 +1814,35 @@
       "charged_development_frames": 999655,
       "executed_development_frames": 997655,
       "limitations": "Single fresh-context JAX run. Different game implementation/sensor from OCAtari, no causal scaffold comparison. Final V14 only had one guard-limited development run before freeze. All final episodes natural; file and policy hashes independently rechecked. Panel consumed."
+    }
+  ],
+  "new_scaffold_preparations": [
+    {
+      "at": "2026-09-07T13:43:35.865650+00:00",
+      "shared_source_commit": "9e865ac",
+      "games": {
+        "pong": {
+          "branch": "jaxatari-pong",
+          "selection_commit": "4927c72"
+        },
+        "frostbite": {
+          "branch": "jaxatari-frostbite",
+          "selection_commit": "349742a"
+        },
+        "kangaroo": {
+          "branch": "jaxatari-kangaroo",
+          "selection_commit": "e7528ca"
+        },
+        "montezumarevenge": {
+          "branch": "jaxatari-montezumarevenge",
+          "selection_commit": "923f376"
+        }
+      },
+      "status": "prepared-not-launched",
+      "evaluation_seeds": null,
+      "model": null,
+      "entrypoint": "JAXATARI.md",
+      "note": "No new learning or held-out consumption. Preview capsules are not active runs. Fresh launch must reserve an unused panel and pin model/config/runtime."
     }
   ]
 }
