@@ -30,7 +30,7 @@ preserving under the intended contract.
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
-| JAXAtari Asterix Sol/high evaluating | `jaxatari-asterix` | Source `982d85e`, scaffold-v2 base `0a4315b`, former Frostbite worktree; `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/`; local action-decoding correction, 20 final seeds reserved |
+| JAXAtari Asterix Sol/high completed | `jaxatari-asterix` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
@@ -89,16 +89,21 @@ carry the selected session instructions when entering them.
   OCAtari router mean/median 30,600 farmed monkeys without solving screen 2;
   separate navigation policy mean 2,250. Different engines/models/priors prevent
   causal ranking. Tokens: input 28,478,318 (cached 28,235,136), output 89,855.
-- **JAXAtari Asterix Sol/high:** active fresh capsule on `jaxatari-asterix`,
-  scaffold-v2 `0a4315b` plus game binding only; no newly discussed redesign.
-  User-requested reuse of finished Frostbite worktree; Frostbite branch/result
-  `964df03` preserved, with coordinator copy at `sol_pair_2026-09-07/frostbite-completed/`
-  on `jaxatari`. Asterix source `982d85e`, shared CPU venv, two hours/1M frames,
-  held-out seeds 850000–850019 reserved. A local instance-only correction fixes
-  upstream compact action decoding; shared source/assets unchanged. 203 diagnostic
-  frames verified directions, replay, accounting, observation exclusions and
-  isolation. Actual v2 Python preflight passed before learning; no old Asterix
-  policy, mechanics or results in the fresh capsule.
+- **JAXAtari Asterix Sol/high:** completed at 16:48:07 UTC, archive `6629c1e`
+  on `jaxatari-asterix`. Reserved seeds 850000–850019 consumed: mean
+  **4,126,085**, median **4,493,300**, IQM **4,493,620**. Two natural endings;
+  **18 episodes censored at 200,000 decisions**. These aggregates include
+  censored returns, not complete natural-game returns. 970,039 charged/executed
+  learning frames, 26 development episodes, zero clone probes or interventions;
+  about 18m45s learning. All 4,261 pinned files, frozen policy, episode records
+  and summary statistics independently verified. Tokens: input 2,167,316
+  (cached 2,026,752), output 22,165 (reasoning subset 8,601); complete CLI counter.
+  Fresh manual-only scaffold-v2 plus Asterix binding and documented instance-local
+  action decoder correction; shared upstream unchanged. No new redesign or
+  inherited Asterix findings. Historical RGB Asterix used five episodes at
+  27,000 decisions with a different engine/sensor: no direct score ratio or HNS.
+  Result: `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/RESULT.md`;
+  coordinator copy `sol_pair_2026-09-07/asterix-completed/` on `jaxatari`.
 - **JAXAtari Frostbite Sol/high:** completed at 15:34:55 UTC, result commit
   `964df03` on `jaxatari-frostbite`. Final reserved seeds 830000–830019 consumed:
   mean **2,591**, median **2,800**, IQM **2,750**, range 1,080–3,470; all 20
