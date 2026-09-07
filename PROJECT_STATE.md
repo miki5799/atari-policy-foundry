@@ -1,0 +1,126 @@
+# Current research state
+
+Updated 7 September 2026. This is the coordinator's overview, not input for an
+independent discovery agent. `main` is the canonical coordination branch in
+`atari_policy_foundry_mirror`. Implementations and experiments remain separate.
+
+## Research direction
+
+Build a small repeatable loop that inspects failures and missed opportunities,
+revises perception, temporal state, dynamics and policy code, tests candidates
+cheaply, retains cumulative improvements, and validates the final policy
+end-to-end. Structural repairs are in scope; policy-parameter tuning alone is
+insufficient. Compare independent discovery runs under a common budget before
+investing in another general framework.
+
+Independent runs begin from identical sanitized inputs in fresh contexts.
+Cumulative successors inherit prior work and record that ancestry; they are a
+different measurement. Keep Montezuma and Kangaroo as focused capability
+experiments. Student/teacher runs have no active priority; resume compression
+or distillation only after a qualified teacher demonstrates behavior worth
+preserving under the intended contract.
+
+## Where to work
+
+| Purpose | Branch | Evidence or entrypoint on that branch |
+|---|---|---|
+| Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
+| Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
+| Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
+| Other foundry's cumulative implementation | `source/seaquest-framework/main` | Preserved source tip `0d95aaf` |
+| Mirror Bank Heist continuation | `run/bankheist/2026-08-30` | `envs/bankheist/JOURNAL.md`; `567bb8d` |
+| Montezuma capability | `run/montezumarevenge/2026-08-30` | Its journal and freezes; `793a94c` |
+| Kangaroo capability | `run/kangaroo/2026-08-30` | Its journal and evidence; `7e17952` |
+| Private Eye capability | `run/privateeye/2026-08-30` | Its journal and evidence; `d1142b3` |
+| Original Asterix RGB discovery | `source/asterix/pixels-only-discovery` | `MEMORY.md`; `d9bd756` |
+| Original Asterix privileged alternative | `source/asterix/privileged-oracle` | `MEMORY.md`; `f541d66` |
+
+The [complete branch map](consolidation/README.md) also identifies the other
+foundry's completed Bank Heist, Frostbite, Kangaroo and Venture runs. Its
+[ref mapping](consolidation/IMPORTED_REFS.json) preserves exact import provenance.
+`consolidation/canonical-foundry-2026-09-07` retains the earlier coordination
+snapshot; update current coordination on `main` going forward.
+
+Use `git worktree list` before creating or switching checkouts. Coordinators
+can inspect another branch without switching, for example:
+
+```sh
+git show validate/seaquest-planner-2026-09-07:envs/seaquest/validation_2026-09-07/RESULT.md
+git show research/reproducible-discovery-2026-09-07:research/discovery/OPERATIONS.md
+```
+
+On the current host, implementation worktrees are under
+`/Users/mikaelhailu/dev/_atari_foundry_worktrees/{discovery,seaquest-validation}`.
+The `canonical` sibling is the older coordination snapshot. Branch names and
+Git-relative paths above remain usable if these local directories move.
+Older experiment branches do not automatically gain main's onboarding files;
+carry the selected session instructions when entering them.
+
+## Established results and limits
+
+- **Seaquest:** unchanged object planner, frozen evaluation on seeds 1000–1019;
+  all 20 naturally terminated, median 96,560, IQM 96,623, mean 98,845.5.
+  Seven substrate tests passed and all 2,886 pinned files matched before/after.
+  This is a warm capability result, not independent RGB discovery. The panel
+  is consumed. External runtime files were hashed in place, not bundled.
+- **Discovery comparison:** a clean pre-solution Asterix capsule and neutral
+  evaluator/coordinator are prepared and checked. No independent comparison has
+  been launched. Profiles are two 30-minute feasibility runs or three two-hour
+  runs, with a separate 20-seed final panel. Budget enforcement is supervised;
+  unavailable CPU/token telemetry must remain unknown.
+- **Historical Asterix RGB:** reported fresh five-seed mean 763,900 at the native
+  27,000-decision horizon. Useful capability evidence, not a controlled new
+  comparison. Do not pass historical findings or scores to new replicates.
+- **Montezuma:** reusable-panel median 34,300 versus held-out 9,100, with half
+  the held-out episodes guard-censored. The later dependency freeze added no
+  new held-out result; robust generalization is unresolved.
+- **Kangaroo:** the other foundry's 30,600 result emphasizes scoring through
+  monkey punching and timer-limited lives; screen progression is a separate
+  capability. Preserve both implementations and their differing contracts.
+
+## Wider work and recovery
+
+The prior archive is indexed at
+[/Users/mikaelhailu/dev/_atari_archive_2026-09-07/README.md](/Users/mikaelhailu/dev/_atari_archive_2026-09-07/README.md),
+with `RUNS.json` cataloguing 25 named references. It preserves Git history,
+working-state archives, compact evidence, manifests and recovery instructions.
+It is a local archive, not an off-device backup. Its contents and historical
+verification records are snapshots; do not rewrite them to describe new work.
+
+- `atari_discovery_suite` and its donor preserve six RGB game runs plus two
+  distinct Seaquest visual implementations, including previously uncommitted work.
+- `atari_object_counterexample_suite` is the home for integrated Gravitar/Solaris
+  grounding and learning; three unique learning commits were integrated and 40
+  existing tests passed. Four separate source clones were archived and retired.
+- Road Runner's committed route controller and clone-assisted planner remain
+  distinct. The planner's verified seeds 6–14 mean is 41,200; seed 5 remains
+  separately reported without a located raw artifact.
+- Seaquest/Frostbite distillation arms remain historical snapshots. Original
+  Seaquest raw `out/final_report.json` was not found; preserve that limitation.
+- NUDGE retains separate legacy research and repair directions. Two detached
+  variants were tagged and their worktrees removed; master and archive history
+  remain. Its shared Python environment is still used by several repositories.
+
+The original `/Users/mikaelhailu/dev/seaquest_counterexample_distillation`
+checkout remains available for Claude Code sessions. Source imports into the
+mirror are snapshots; inspect and import subsequent source commits deliberately.
+
+## Next work and validation discipline
+
+1. Select the discovery batch budget and pin the shared inputs/runtime. Review
+   the Asterix-specific consumed-seed union; the kit's schema example is not a
+   completed inventory. Export capsules and use fresh agent contexts.
+2. Run the independent comparison, freeze every candidate before revealing
+   validation outcomes, report every replicate, then consider cumulative
+   successors. No budget profile has been selected in the recorded preparation.
+3. Reconcile shared runtime code only as a separately scoped integration. The
+   two foundries' history/branch consolidation is complete; their nine differing
+   shared-runtime paths have not been merged. Main retains the older runtime.
+
+Before any evaluation, consult the [canonical panel ledger](consolidation/CONSUMED_PANELS.json)
+and newer branch/source records. Reserve before execution and record partial,
+failed and censored attempts. Main's legacy promotion command hashes only the
+entrypoint and burns after evaluation; it is not the upgraded global gate.
+Copying a policy, resetting a branch or importing history does not restore seed
+freshness. Preserve observation/clone permissions and horizon/censoring labels
+when comparing results.

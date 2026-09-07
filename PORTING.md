@@ -1,9 +1,9 @@
 # Imported policy state
 
-This repository is a capability-discovery mirror of the Claude-designed
-monorepo. The substrate and environment layout are unchanged. Six additional
-environments inherit useful policies, mechanics and compact evidence from
-earlier workspaces.
+This document describes the historical initial import into the mirror, not
+the latest best result in each game. See [PROJECT_STATE.md](PROJECT_STATE.md)
+for current branches and validation. The original import added six environments
+with policies, mechanics and compact evidence from earlier workspaces.
 
 Imported scores describe the original frozen artifact and its original
 observation contract. A mechanically adapted policy is not assigned that score
@@ -25,8 +25,9 @@ not a quality judgment.
 
 No imported deployable policy reads an environment seed, raw RAM, emulator RNG,
 realized sticky actions, telemetry, or clone state. Clone teachers remain
-historical/search evidence only. Future reported results must use the normal
-`arcade.audit`, freeze and validation path.
+historical/search evidence only. Future reported results need an artifact audit, dependency-complete freeze,
+pre-execution panel reservation and the appropriate verified evaluator.
+Main's legacy `arcade.promote` alone does not provide these guarantees.
 
 ## Environments imported
 
@@ -40,5 +41,7 @@ historical/search evidence only. Future reported results must use the normal
 | Montezuma's Revenge | object 2,500 on both panels | exact |
 
 The environment-local evidence files contain panels, returns, source commits
-and caveats. Imported historical panels do not consume this repository's
-frozen seed panels.
+and caveats. Consumed seeds remain consumed when a policy or history moves repositories.
+Consult main's [canonical ledger](consolidation/CONSUMED_PANELS.json) plus later
+reservations and source records; an import or empty branch-local ledger cannot
+make a previously inspected panel fresh.

@@ -1,17 +1,29 @@
-# Run prompt
+# Session prompts
 
-The prompt that starts a learning session. Substitute `<env>` and the date; the
-whole contract lives in `AGENT_START.md`, so this stays short deliberately.
+## Coordination or maintenance
 
----
+Work in the canonical foundry mirror. Read AGENTS.md and PROJECT_STATE.md.
+Inspect the current checkout before changing it. Address the user's requested
+scope using the relevant branches and evidence. Keep distinct implementations
+on their branches; update main's overview and ledger when new work changes them.
 
-Work in `<repo path>`. Read `AGENT_START.md` first.
+## Policy continuation
 
-Your environment is **`<env>`**. Its manual is `envs/<env>/MANUAL.md`; the rest
-of `envs/<env>/` is empty scaffolding for you to fill. `LESSONS.md` holds what
-held in more than one environment.
+Read AGENTS.md and PROJECT_STATE.md. Continue `<game>` from `<implementation-ref>`
+in an appropriate worktree. Pin the resolved base commit and record inherited
+policies, mechanics, evidence, consumed panels and incremental budget. Follow the
+explicit observation/clone contract for that branch. Investigate failures and
+missed opportunities; structural perception, temporal state, dynamics and policy
+repairs are allowed. Preserve accepted commits and rejected hypotheses. Use
+reusable development panels for iteration and a reserved frozen end-to-end
+validation for the final claim. Do not assume a fresh panel from local status.
 
-Branch `run/<env>/<date>` off `main` and work there. Put the base commit in
-`envs/<env>/JOURNAL.md`. Commit as you go.
+## Independent discovery batch (coordinator only)
 
-Find the strongest policy you can. Freeze and validate before you finish.
+Use branch `research/reproducible-discovery-2026-09-07` and read
+`research/discovery/OPERATIONS.md`. Choose a common budget profile, review the
+game-specific consumption union, export clean capsules, and fill
+`EXECUTION_PROMPT.md` for each run. Dispatch fresh contexts with only those
+capsules and prompts. Do not forward this repository overview, past results or
+conversation history. Freeze every candidate before disclosing any final panel
+outcomes; report all replicates, including failures and censored episodes.

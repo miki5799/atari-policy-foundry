@@ -1,0 +1,35 @@
+# Repository onboarding
+
+This repository's `main` is the canonical coordination entry point. Start a
+normal session by reading [PROJECT_STATE.md](PROJECT_STATE.md), then only the
+branch records and evidence relevant to the user's task. [AGENT_START.md](AGENT_START.md)
+explains how to choose a run contract. These instructions also apply when the
+user asks for repository maintenance rather than a game experiment.
+
+- Inspect the current branch, working-tree status and registered worktrees
+  before changing checkouts. Preserve unrelated work.
+- Coordinators may inspect branches, source histories, archives and results.
+  There is no repository-wide ban on cross-branch reads. Preserve the two
+  foundry implementations on separate branches until explicitly integrating them.
+- `main` contains coordination documents and an older runtime snapshot; it is
+  not automatically the right implementation base. Choose and pin the matching
+  branch before a continuation. Do not port or merge a policy merely to start it.
+- Keep the original Seaquest repository available for Claude Code sessions.
+  Imports are snapshots, not automatic synchronization.
+- Before evaluating, consult the canonical consumed-panel ledger on `main` AND
+  newer reservations/results on relevant branches and in retained source repos.
+  Branch-local empty state does not prove freshness. Reserve before execution,
+  freeze code, data, evaluator and runtime identity, and preserve failures.
+- Independent discovery agents must start in fresh contexts with only exported
+  sanitized capsules and their assigned budgets. This coordination context is
+  not an independent discovery run. Never pass historical policies, findings,
+  this overview or conversation history into those agents.
+- After substantive work, commit results on the appropriate branch and update
+  main's PROJECT_STATE.md and consumption ledger with pointers and limitations.
+  Keep historical verification snapshots labeled with their original scope.
+
+Current research priorities and result status live in PROJECT_STATE.md, not in
+this instruction file. Older branch-local journals and prompts are historical
+context; they do not override the user's current scope or a newly declared run
+contract. Carry this onboarding routing explicitly when starting work on an
+older branch that predates these files.
