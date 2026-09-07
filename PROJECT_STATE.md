@@ -26,7 +26,7 @@ preserving under the intended contract.
 |---|---|---|
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
-| JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Active `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
+| JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Resumed after disk-full interruption at 366,050 frames; own-history continuation, original budget/deadline, final panel still reserved. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/interruption/` |
 | JAXAtari Kangaroo Sol/high learning | `jaxatari-kangaroo-sol-high` | Active `research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/`; source `78be59d`, former Pong worktree, approved diagnosis options, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |

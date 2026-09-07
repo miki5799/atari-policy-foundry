@@ -2141,6 +2141,38 @@
       "launch_path": "research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/launch.json",
       "source_commit": "78be59db8db22979d08be6f769d198878b059154",
       "limitations": "User-approved selectable dense checkpoint/late event tools. Fresh public manual-only learner; comparison with original Pong/Frostbite toolkit is not an identical scaffold replicate."
+    },
+    {
+      "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+      "game": "frostbite",
+      "namespace": "jaxatari/frostbite/semantic-objects-v1/sol-high-fresh",
+      "status": "interrupted-before-final-evaluation",
+      "branch": "jaxatari-frostbite",
+      "at": "2026-09-07T14:36:51.374682+00:00",
+      "type": "critical-infrastructure-intervention",
+      "cause": "Host filesystem full; broker completed simulation but failed delivering JSON response.",
+      "original_failure_at": "2026-09-07T14:31:40.462226+00:00",
+      "charged_native_frames": 366050,
+      "completed_native_frames": 366050,
+      "remaining_native_frames": 633950,
+      "original_deadline": "2026-09-07T15:47:29.281739+00:00",
+      "action": "Stopped Frostbite capsule JSON losslessly archived as gzip and whitespace-compacted at original paths. No observations, policies or trusted sources altered. Preparing explicitly labeled continuation; old opaque checkpoints lost. No held-out execution.",
+      "storage_manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/private/storage-recovery/manifest.json",
+      "note": "Last periodic status (360368) was stale; final evaluation_completed event establishes366050."
+    },
+    {
+      "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+      "game": "frostbite",
+      "namespace": "jaxatari/frostbite/semantic-objects-v1/sol-high-fresh",
+      "status": "learning-resumed-interrupted-continuation",
+      "branch": "jaxatari-frostbite",
+      "resumed_at": "2026-09-07T14:42:06.700432+00:00",
+      "restored_charged_frames": 366050,
+      "original_deadline": "2026-09-07T15:47:29.281739+00:00",
+      "recovery_driver_sha256": "7a9b67418d0ac331174a6ba6b728c5e3540c8d2232741374effaeb7b679ee5a4",
+      "source_commit": "bdfdf8d",
+      "record_path": "research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/interruption",
+      "limitation": "Original fresh session interrupted by full disk. New continuation context receives only own prior work/history, no tactical coaching. Original deadline/framebudget/heldoutpanel and runtime identity preserved. Old checkpoints expired. Original interrupted CLI turn has no final token usage counter located."
     }
   ],
   "new_scaffold_preparations": [
