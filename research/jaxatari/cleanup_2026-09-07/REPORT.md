@@ -70,3 +70,18 @@ Neue Ignore-Regeln halten generierte Testkapseln und bekannte rohe Logs aus dem
 versionierten Baum. Knappe RESULT.md bleiben sichtbar. Eine Reduktion um 90 %
 wurde nicht erzwungen: 79–87 % entfernen den Altbestand, ohne benötigten Code
 und kompakte Forschungsergebnisse ebenfalls auszulagern.
+
+## Nachtrag: Metal verworfen
+
+Auf ausdrücklichen Nutzerwunsch wurden anschließend 348 lokale Metal-Diagnose-
+und Patchdateien gelöscht: die drei zuvor unversionierten Metal-Verzeichnisse,
+die Metal-Ausgaben des Pong-Durchsatzvergleichs und der separate lokale
+Conditional-Patch. Keine zusätzliche Archivkopie angelegt.
+
+Auf allen zehn JAXAtari-Branches wurden außerdem METAL.md und der historische
+Metal-Versuchsbericht entfernt und die CPU-Entscheidung dokumentiert. Alle zehn
+Änderungen sind committed; Hashes stehen in record.json unter metal_retirement.
+Die vorherige Aussage über drei unangetastete unversionierte Metal-Ordner ist
+damit überholt. CPU/OCAtari-Vergleichsdaten, CPU-Programme, Policies und installierte
+Umgebungen bleiben unverändert. Keine Tests oder neuen Spiele erforderlich: Es
+wurden Diagnoseartefakte und Dokumentation entfernt, kein Laufzeitcode geändert.

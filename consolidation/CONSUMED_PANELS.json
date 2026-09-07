@@ -2841,6 +2841,77 @@
       "native_frames": 0,
       "new_panels": 0,
       "note": "User-authorized removal from current trees only. Original consumed panels and result/source commits remain unchanged and reachable; raw evidence stays in pre-cleanup Git history."
+    },
+    {
+      "at": "2026-09-07T18:21:57.651009+00:00",
+      "type": "metal-retired-cpu-only",
+      "local_files_deleted": 348,
+      "branches": [
+        {
+          "branch": "jaxatari",
+          "before": "3dafdf29faf9d0346fd16967f983ce2cfdd749a2",
+          "after": "02e8040f1e9ce8ac43fbc2bc67d48a7ce2080404",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-asterix-v2",
+          "before": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a",
+          "after": "a6d97cbc287c5c717a8b1625824e59c35a06a94d",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-frostbite",
+          "before": "b8dffdc2aeee7d822466dc666f1a44902d07446b",
+          "after": "ed2f998be120a5d2d59dfa525fc3ae32b12d7848",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-kangaroo",
+          "before": "c801c95e471881bc454970377ccbd83531233ab3",
+          "after": "637a641ff369ec5b8ba80f2119bb333d71e256f1",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-kangaroo-sol-high",
+          "before": "30a0a76d2e810c9103890681a3c15978737507d9",
+          "after": "fa9e79dcc167294b14a8d112f1494cf5c602c1ad",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-montezumarevenge",
+          "before": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd",
+          "after": "c9244e67b5e8a9b2ee45e38a1fff566cbade7082",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-pong",
+          "before": "c53d56b46855921eaa8ae57041f15319f7ac87ed",
+          "after": "bd6472b07c199ecc53b997f4f23788fe572fb445",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-scaffold-v2",
+          "before": "1e3c11a92be2a4549a75cb4f979f91879902070d",
+          "after": "cafa92e314eafc72cf0cfedacd5d50f6d264bd5f",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-scaffold-v3",
+          "before": "6f72207fb4472ac50be0370f3741563fa7a25e7c",
+          "after": "d2bdb902364bfe61a45f4fab7d22c86219eba14f",
+          "removed_tracked_files": 2
+        },
+        {
+          "branch": "jaxatari-v2-frostbite",
+          "before": "2b5c7a269fc05bce935b65221b01bf23924c1c5b",
+          "after": "a372b40e73a4afc11feea9d304203d99a59244dc",
+          "removed_tracked_files": 2
+        }
+      ],
+      "record_path": "research/jaxatari/cleanup_2026-09-07/record.json",
+      "native_frames": 0,
+      "new_panels": 0,
+      "note": "Explicit user authorization to discard Metal logs/artifacts. CPU code/results unchanged; existing consumed-panel history remains authoritative."
     }
   ]
 }

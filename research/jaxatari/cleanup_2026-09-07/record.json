@@ -115,9 +115,106 @@
     "model_calls": 0
   },
   "untracked_directories_preserved": [
-    "metal_conditional_patch_2026-09-07",
-    "metal_crossgame_2026-09-07",
-    "metal_isolation_2026-09-07",
-    "pong_throughput_2026-09-07"
-  ]
+    "pong_throughput_2026-09-07 (CPU/OCAtari portions only; Metal subdirectories/logs deleted)"
+  ],
+  "metal_retirement": {
+    "local_deleted": [
+      {
+        "path": "research/jaxatari/metal_conditional_patch_2026-09-07",
+        "files": 63
+      },
+      {
+        "path": "research/jaxatari/metal_crossgame_2026-09-07",
+        "files": 23
+      },
+      {
+        "path": "research/jaxatari/metal_isolation_2026-09-07",
+        "files": 83
+      },
+      {
+        "path": "research/jaxatari/pong_throughput_2026-09-07/sustained-metal",
+        "files": 4
+      },
+      {
+        "path": "research/jaxatari/pong_throughput_2026-09-07/jax-patched-metal.log",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/pong_throughput_2026-09-07/jax-patched-metal",
+        "files": 4
+      },
+      {
+        "path": "research/jaxatari/pong_throughput_2026-09-07/sustained-metal.log",
+        "files": 1
+      },
+      {
+        "path": ".local/jaxatari/metal-conditional-patch",
+        "files": 169
+      }
+    ],
+    "total_local_files": 348,
+    "branches": [
+      {
+        "branch": "jaxatari",
+        "before": "3dafdf29faf9d0346fd16967f983ce2cfdd749a2",
+        "after": "02e8040f1e9ce8ac43fbc2bc67d48a7ce2080404",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-asterix-v2",
+        "before": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a",
+        "after": "a6d97cbc287c5c717a8b1625824e59c35a06a94d",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-frostbite",
+        "before": "b8dffdc2aeee7d822466dc666f1a44902d07446b",
+        "after": "ed2f998be120a5d2d59dfa525fc3ae32b12d7848",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-kangaroo",
+        "before": "c801c95e471881bc454970377ccbd83531233ab3",
+        "after": "637a641ff369ec5b8ba80f2119bb333d71e256f1",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-kangaroo-sol-high",
+        "before": "30a0a76d2e810c9103890681a3c15978737507d9",
+        "after": "fa9e79dcc167294b14a8d112f1494cf5c602c1ad",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-montezumarevenge",
+        "before": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd",
+        "after": "c9244e67b5e8a9b2ee45e38a1fff566cbade7082",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-pong",
+        "before": "c53d56b46855921eaa8ae57041f15319f7ac87ed",
+        "after": "bd6472b07c199ecc53b997f4f23788fe572fb445",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-scaffold-v2",
+        "before": "1e3c11a92be2a4549a75cb4f979f91879902070d",
+        "after": "cafa92e314eafc72cf0cfedacd5d50f6d264bd5f",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-scaffold-v3",
+        "before": "6f72207fb4472ac50be0370f3741563fa7a25e7c",
+        "after": "d2bdb902364bfe61a45f4fab7d22c86219eba14f",
+        "removed_tracked_files": 2
+      },
+      {
+        "branch": "jaxatari-v2-frostbite",
+        "before": "2b5c7a269fc05bce935b65221b01bf23924c1c5b",
+        "after": "a372b40e73a4afc11feea9d304203d99a59244dc",
+        "removed_tracked_files": 2
+      }
+    ],
+    "at": "2026-09-07T18:21:57.651009+00:00"
+  }
 }

@@ -6,6 +6,10 @@ independent discovery agent. `main` is the canonical coordination branch in
 
 ## Research direction
 
+JAXAtari backend decision: continue on **CPU**. Metal experimentation has been
+retired at the user’s request; local Metal diagnostics/patch artifacts and Metal
+notes at all JAXAtari branch tips have been removed. See the cleanup report.
+
 Build a small repeatable loop that inspects failures and missed opportunities,
 revises perception, temporal state, dynamics and policy code, tests candidates
 cheaply, retains cumulative improvements, and validates the final policy
