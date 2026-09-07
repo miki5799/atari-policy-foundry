@@ -43,7 +43,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
-| Frostbite v3 prepared, not launched | `jaxatari-frostbite-v3` | `e098616`; cleaned v3 base `3d6c1ba`, original gameplay-manual transcription, unchanged generic v3 briefing/API. See branch `JAXATARI.md`; seven-file capsule and actual learner profile verified; zero native frames |
+| Frostbite v3 Sol/high learning | `jaxatari-frostbite-v3` | Source `e098616`; CPU, 7200s/1M frames, original manual and unchanged v3 inputs. Started 2026-09-07T20:02:19.950176+00:00; final seeds 870000–870019 reserved. See branch JAXATARI.md |
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `d5c586a`, source `ff3890d`; simplified shared experiment engine, indexed histories, compact retention; 42 tests, four capsule profiles, 672 new diagnostic frames. Combined v2/v3 report: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
@@ -306,3 +306,5 @@ entrypoint and burns after evaluation; it is not the upgraded global gate.
 Copying a policy, resetting a branch or importing history does not restore seed
 freshness. Preserve observation/clone permissions and horizon/censoring labels
 when comparing results.
+
+Frostbite v3 run `jaxatari-frostbite-v3-sol-high-20260907-01` is active under the fixed supervisor in `.local/jaxatari/worktrees/jaxatari-frostbite-v3`. No game-specific interventions. Main-checkout `.local/jaxatari/frostbite-v3-coordination/monitor.py --report` reports new approximately 10K-frame milestones; `progress.log` retains simple rows. Interim CLI token usage is unavailable until turn.completed; never infer zero. Large artifacts stay ignored outside versioned sources.
