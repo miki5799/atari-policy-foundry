@@ -26,6 +26,11 @@ preserving under the intended contract.
 
 ## Where to work
 
+Base `jaxatari@8f3d70f` now has 59 tracked files: the bespoke Seaquest launcher,
+selected historical summaries, local benchmark artifacts and Metal environments
+were explicitly retired. Seaquest results remain historical at `f8a98e1` /
+pre-removal `02e8040`; the current multi-game scaffold is not a Seaquest replacement.
+
 All ten JAXAtari branch tips were cleaned on 7 September: base 379→79 files,
 v3 549→73; executable code, inputs and canonical final policies/results retained.
 Original measurement commits remain authoritative; raw artifacts are retrieved
@@ -36,7 +41,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `d5c586a`, source `ff3890d`; simplified shared experiment engine, indexed histories, compact retention; 42 tests, four capsule profiles, 672 new diagnostic frames. Combined v2/v3 report: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
-| JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
+| Historical JAXAtari Seaquest learning | `jaxatari` history | Read `f8a98e1:research/jaxatari/learning_2026-09-07/completed/` via Git; old launcher/results removed from current tip at user request. Design review remains in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |

@@ -85,3 +85,25 @@ Die vorherige Aussage über drei unangetastete unversionierte Metal-Ordner ist
 damit überholt. CPU/OCAtari-Vergleichsdaten, CPU-Programme, Policies und installierte
 Umgebungen bleiben unverändert. Keine Tests oder neuen Spiele erforderlich: Es
 wurden Diagnoseartefakte und Dokumentation entfernt, kein Laufzeitcode geändert.
+
+## Nachtrag: einzeln freigegebene Altbestände im Basisbranch
+
+`jaxatari@8f3d70f` entfernt die explizit ausgewählten historischen Lern-/Installations-
+und Prüfberichte, den gesamten unversionierten Pong-Durchsatzordner, den Frostbite-
+Policyreview und sieben alte Seaquest-Lern-/Diagnosemodule. Deren ausschließlich
+zugehörige capsule_template-Vorlage entfällt ebenfalls. Die generische Vorlage
+scaffolds/template bleibt. Die unkommentiert markierte Designanalyse bleibt erhalten.
+
+Die beiden Metal-Venvs, alle alten Scaffold-Vorschauen, die lokale Preflight-Kapsel
+und die reinen arcade/envs-Bytecode-Reste wurden gelöscht. Die frühere Angabe eines
+erhaltenen unversionierten Pong-Ordners ist damit überholt. Nicht ausgewählt waren
+die private Seaquest-Laufablage und dessen Arbeitskapsel; diese bleiben lokal.
+
+Basisbranch: 77 → 59 versionierte Dateien. Pre-removal commit: `02e8040`. CPU-Venv,
+Upstream und Assets sowie benötigte gemeinsame Isolation/Installer bleiben erhalten.
+Retained Python/config/template blobs checked unchanged; four fresh game exports
+passed; no Atari frames executed. Other JAXAtari branches were not changed by this
+base-tree-specific follow-up. Shared Metal environments were intentionally removed.
+
+Old Seaquest code and results can be read through the archival commits. This is
+retirement of that launcher, not a Seaquest migration into the multi-game scaffold.

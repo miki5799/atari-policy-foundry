@@ -2912,6 +2912,17 @@
       "native_frames": 0,
       "new_panels": 0,
       "note": "Explicit user authorization to discard Metal logs/artifacts. CPU code/results unchanged; existing consumed-panel history remains authoritative."
+    },
+    {
+      "at": "2026-09-07T18:34:25.824076+00:00",
+      "type": "explicit-base-jaxatari-retirement",
+      "branch": "jaxatari",
+      "before": "02e8040f1e9ce8ac43fbc2bc67d48a7ce2080404",
+      "after": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+      "record_path": "research/jaxatari/cleanup_2026-09-07/record.json",
+      "native_frames": 0,
+      "new_panels": 0,
+      "note": "User-selected old Seaquest modules/template/results and local benchmark/Metal environments removed. Historical consumed panels and Git results unchanged. Four generic game exports passed."
     }
   ]
 }

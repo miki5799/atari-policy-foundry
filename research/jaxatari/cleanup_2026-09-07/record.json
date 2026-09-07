@@ -114,9 +114,7 @@
     "native_frames": 0,
     "model_calls": 0
   },
-  "untracked_directories_preserved": [
-    "pong_throughput_2026-09-07 (CPU/OCAtari portions only; Metal subdirectories/logs deleted)"
-  ],
+  "untracked_directories_preserved": [],
   "metal_retirement": {
     "local_deleted": [
       {
@@ -216,5 +214,93 @@
       }
     ],
     "at": "2026-09-07T18:21:57.651009+00:00"
+  },
+  "explicit_base_followup": {
+    "before": "02e8040f1e9ce8ac43fbc2bc67d48a7ce2080404",
+    "after": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+    "removed": [
+      {
+        "path": "research/jaxatari/learning_2026-09-07",
+        "files": 5
+      },
+      {
+        "path": "research/jaxatari/installation_2026-09-07",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/scaffolds/checks",
+        "files": 5
+      },
+      {
+        "path": "research/jaxatari/pong_throughput_2026-09-07",
+        "files": 32
+      },
+      {
+        "path": "research/jaxatari/sol_pair_2026-09-07/frostbite_policy_review",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/capsule_template",
+        "files": 3
+      },
+      {
+        "path": ".local/jaxatari/venv-metal",
+        "files": 8836
+      },
+      {
+        "path": ".local/jaxatari/venv-metal-0438",
+        "files": 8848
+      },
+      {
+        "path": ".local/jaxatari/prepared",
+        "files": 32
+      },
+      {
+        "path": ".local/jaxatari/capsules/preflight",
+        "files": 4
+      },
+      {
+        "path": "arcade",
+        "files": 39
+      },
+      {
+        "path": "envs",
+        "files": 44
+      },
+      {
+        "path": "research/jaxatari/learning_broker.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/learning_runtime.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/learning_supervisor.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/test_learning_runtime.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/run_backend_probe.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/seaquest_backend_probe.py",
+        "files": 1
+      },
+      {
+        "path": "research/jaxatari/seaquest_smoke.py",
+        "files": 1
+      }
+    ],
+    "tracked_files_before": 77,
+    "tracked_files_after": 59,
+    "retained_source_and_inputs_unchanged": true,
+    "four_game_exports": "passed",
+    "native_frames": 0,
+    "at": "2026-09-07T18:34:25.824076+00:00"
   }
 }
