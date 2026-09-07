@@ -27,6 +27,7 @@ preserving under the intended contract.
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
 | JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Active `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
+| JAXAtari Kangaroo Sol/high learning | `jaxatari-kangaroo-sol-high` | Reserved `research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/`; former Pong worktree, approved diagnosis update pending preflight |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
