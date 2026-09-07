@@ -27,7 +27,7 @@ preserving under the intended contract.
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
-| JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Resumed after disk-full interruption at 366,050 frames; own-history continuation, original budget/deadline, final panel still reserved. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/interruption/` |
+| JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high learning | `jaxatari-kangaroo-sol-high` | Active `research/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/`; source `78be59d`, former Pong worktree, approved diagnosis options, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
@@ -65,6 +65,17 @@ carry the selected session instructions when entering them.
 
 ## Established results and limits
 
+- **JAXAtari Frostbite Sol/high:** completed at 15:34:55 UTC, result commit
+  `964df03` on `jaxatari-frostbite`. Final reserved seeds 830000–830019 consumed:
+  mean **2,591**, median **2,800**, IQM **2,750**, range 1,080–3,470; all 20
+  naturally terminated, no guard censors. 890,428 charged/executed learning
+  frames, 304 development episodes, seven probe requests. All 4,208 pinned files,
+  supplemental recovery driver and frozen policy verified unchanged. Original
+  fresh context was interrupted by full disk at 366,050 frames and continued
+  with its own history under the original budget/deadline. First segment token
+  usage is unavailable; continuation reports input 13,628,858 (cached 13,442,816),
+  output 54,773. Below OCAtari median 7,390/IQM 7,347, but engine, model, prior
+  knowledge and interruption differ; no controlled scaffold attribution.
 - **JAXAtari Pong Sol/high:** completed fresh learning/evaluation, result commit
   `290a8b0` on `jaxatari-pong`. About 17 minutes, 999,604 native learning frames,
   36 development episodes and one clone-probe request; no meta intervention.
@@ -73,7 +84,7 @@ carry the selected session instructions when entering them.
   and 4,208 pinned files independently rechecked unchanged. Panel consumed.
   User-reported OCAtari reference median 13.5 (~96% HNS) has no located raw
   artifact: median difference +5 is descriptive, not a controlled replication
-  or a measured JAX human-normalized score. Frostbite Sol/high remains active.
+  or a measured JAX human-normalized score.
 - **Four minimal JAXAtari scaffolds prepared:** shared source `9e865ac` on
   `jaxatari`; selected game branches `jaxatari-pong` (`4927c72`),
   `jaxatari-frostbite` (`349742a`), `jaxatari-kangaroo` (`e7528ca`) and
