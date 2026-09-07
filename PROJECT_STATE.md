@@ -57,7 +57,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Asterix Sol/high completed | `jaxatari-asterix-v2` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
-| Montezuma v3.0.1 Sol/xhigh learning | `montezuma-v3.0.1` | Source `da07803`, launch `cdfeebb`; fresh seven-file manual-only capsule, empty memory. GPT-5.6-Sol/xhigh, CPU, 7200s/1M frames; final seeds 890000–890019 reserved. Started 2026-09-07T22:37:15Z. |
+| Montezuma v3.0.1 Sol/xhigh interrupted | `montezuma-v3.0.1` | Result `d9b8c80`; fresh seven-file manual-only capsule. Learning ended normally at 520,228 frames / about 39m15s with best development return 0. User stopped final evaluation: four complete zero-return guards plus two partial zero-return episodes; no valid aggregate. Six seeds exposed/consumed. Post-stop diagnosis found an impassable start-room collision boundary in the pinned runtime. |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
@@ -91,6 +91,25 @@ Older experiment branches do not automatically gain main's onboarding files;
 carry the selected session instructions when entering them.
 
 ## Established results and limits
+
+- **JAXAtari Montezuma v3.0.1 Sol/xhigh interrupted:** result `d9b8c80` on
+  `montezuma-v3.0.1`, source `da07803`, unchanged scaffold/runtime commit
+  `c805a3d`. The fresh manual-only learner ended normally after 520,228
+  charged/executed native frames and about 39m15s with best development return
+  0; all eight 500-decision development checks returned 0. The user explicitly
+  stopped the zero-return final evaluation. Seeds 890000–890003 completed at
+  the 200,000-decision guard with return 0; 890004–890005 were interrupted at
+  47,000 decisions with return 0. Six exposed seeds are consumed; fourteen
+  unstarted seeds retain cancelled reservation history without automatic reuse
+  authorization. No complete-panel aggregate exists. Post-stop coordinator
+  diagnosis on development seed 0 found the pinned start-room collision map
+  makes the center-ladder/conveyor exit laterally impassable, so positive reward
+  is unreachable in this build under the supplied action interface. Learner
+  tokens: 7,082,387 input (6,921,216 cached), 47,527 output (28,136 reasoning).
+  Prepared manual, prompt, sensor and scaffold were unchanged. Any repair and
+  replacement run needs a new versioned contract and fresh final panel.
+  Result: `research/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/RESULT.md`
+  on the result branch.
 
 - **OCAtari Kangaroo Sol/high stopped during learning:** branch
   `run/kangaroo/2026-09-07-object-policy`, commits `b7dcf64` and `aeddc98`,
