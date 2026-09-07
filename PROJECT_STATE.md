@@ -57,7 +57,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Asterix Sol/high completed | `jaxatari-asterix-v2` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
-| Montezuma v3.0.1 Sol/xhigh reserved | `montezuma-v3.0.1` | Source `da07803`, direct base c3175ad; fresh seven-file manual-only capsule, empty memory. GPT-5.6-Sol/xhigh, CPU, 7200s/1M frames; final seeds 890000–890019 reserved before launch. |
+| Montezuma v3.0.1 Sol/xhigh learning | `montezuma-v3.0.1` | Source `da07803`, launch `cdfeebb`; fresh seven-file manual-only capsule, empty memory. GPT-5.6-Sol/xhigh, CPU, 7200s/1M frames; final seeds 890000–890019 reserved. Started 2026-09-07T22:37:15Z. |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
