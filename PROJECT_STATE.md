@@ -25,8 +25,8 @@ preserving under the intended contract.
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
 | JAXAtari Seaquest learning + diagnostics | `jaxatari` | Completed fresh CPU learning/evaluation `f8a98e1`; `research/jaxatari/learning_2026-09-07/completed/`; design review in `scaffold_design_2026-09-07/` |
-| JAXAtari Pong fresh scaffold | `jaxatari-pong` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
-| JAXAtari Frostbite fresh scaffold | `jaxatari-frostbite` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
+| JAXAtari Pong Sol/high learning | `jaxatari-pong` | Active `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
+| JAXAtari Frostbite Sol/high learning | `jaxatari-frostbite` | Active `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/`; fresh CPU learning, 20 final seeds reserved |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |

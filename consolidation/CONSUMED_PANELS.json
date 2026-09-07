@@ -1966,6 +1966,36 @@
       "venv": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv",
       "scope": "User-requested fresh independent context, minimal manual-only capsule, no inherited findings, public semantic objects and own memory, learning-only opaque clones; CPU frameskip4/sticky0.25. Meta-agent may intervene only for critical technical/protocol issues, with explicit provenance. No tactical coaching or held-out feedback.",
       "freshness_review": "Canonical main ledger, relevant JAX branch reservations/results and retained Frostbite source checked. No matching prior use found in separate JAX namespaces; no proof about all unrecorded external use. No ALE seed pairing assumed."
+    },
+    {
+      "run_id": "jaxatari-pong-sol-high-20260907-01",
+      "game": "pong",
+      "namespace": "jaxatari/pong/semantic-objects-v1/sol-high-fresh",
+      "status": "learning-launched-final-panel-reserved",
+      "branch": "jaxatari-pong",
+      "started_at": "2026-09-07T13:47:29.280896+00:00",
+      "learning_deadline": "2026-09-07T15:47:29.280896+00:00",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/private/status.json",
+      "launch_path": "research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/launch.json",
+      "source_commit": "819a6daeb01517b120a337eccde0623df44d9439",
+      "limitations": "Active fresh-context learning; no final result yet. Meta-agent observes and may intervene only for critical issues, with an explicit intervention ledger."
+    },
+    {
+      "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+      "game": "frostbite",
+      "namespace": "jaxatari/frostbite/semantic-objects-v1/sol-high-fresh",
+      "status": "learning-launched-final-panel-reserved",
+      "branch": "jaxatari-frostbite",
+      "started_at": "2026-09-07T13:47:29.281739+00:00",
+      "learning_deadline": "2026-09-07T15:47:29.281739+00:00",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/private/status.json",
+      "launch_path": "research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/launch.json",
+      "source_commit": "8f6b816ea46b62a6fd6dce08ebaa8ba93a0b66af",
+      "limitations": "Active fresh-context learning; no final result yet. Meta-agent observes and may intervene only for critical issues, with an explicit intervention ledger."
     }
   ],
   "new_scaffold_preparations": [
