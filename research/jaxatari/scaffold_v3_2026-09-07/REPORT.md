@@ -1,15 +1,78 @@
 # JAXAtari Scaffold v2 und v3
 
 Abgeschlossen am 7. September 2026. Implementierung auf **`jaxatari-scaffold-v3`**,
-Commit **`093297b`**; funktionaler Implementierungsstand **`fa4b132`**, aufbauend
+Commit **`d5c586a`**; vereinfachte Implementierung **`ff3890d`**, aufbauend
 auf **`jaxatari-scaffold-v2@0a4315b`**. Main enthält ausschließlich diesen Bericht,
 Koordinationsverweise und die Diagnoseabrechnung; die Implementierung bleibt auf
 ihrem eigenen Branch. Bestehende Lernläufe und Spielworktrees wurden nicht verändert.
+
+Ursprünglicher v3-Abschluss: `093297b` / Implementierung `fa4b132`; die folgende
+Vereinfachung ersetzt dessen doppelte Experimentierwege. Originale v2- und v3-
+Prüfberichte bleiben erhalten.
 
 **Ergebnis:** umfangreichere Manuals, ein kurzes ausgewogenes Briefing und ein
 programmierbarer öffentlicher Experimentierzugang. Keine vorgefertigten
 Diagnoseverfahren, historischen Policies, gelernten Mechaniknotizen oder
 privilegierten Zustandszugriffe wurden hinzugefügt. Kein Learner wurde gestartet.
+
+## 0. Vereinfachung nach dem Architekturreview
+
+**Ein Experimentierweg und eine Checkpoint-Verwaltung.** `lab.py evaluate/probe`
+verwenden jetzt dieselben Sitzungen, Schritte, Historien und Checkpoints wie
+`Environment`. Entfernt wurden die parallele native Handle-Verwaltung, automatische
+Checkpoint-Verfallsregeln und fest ausgewählte Todes-/Belohnungsfenster. Der Learner
+setzt Checkpoints und definiert Ereignisse selbst. Die isolierte Prüfung einer
+final geeigneten Policy bleibt erhalten.
+
+**Weniger Verwaltung, besserer Historienzugriff.** Historien haben einen Index nach
+Zweig und Schritt. Verzweigungen teilen ihre Vorgeschichte; jede Checkpointhistorie
+hat einen unveränderlichen Endpunkt. Die separate Verwaltung von Historienansichten
+und ihr 16.384-Limit entfallen. Beim Lesen wird nicht wiederholt vom Episodenende
+zurückgelaufen. SQLite bündelt 256 Zeilen pro Transaktion; Verzweigungsdaten und
+Zeilen werden gemeinsam gespeichert. Das ist weiterhin eine einfache lokale
+Datenbank, kein zusätzlicher Dienst.
+
+**Kleinere dauerhafte Logs.** Keine Reservierungs- oder Abschlussmeldung pro
+Einzelschritt, keine aufbewahrten erfolgreichen RPC-Hüllen. Erhalten bleiben:
+Laufkonfiguration, Eingabe-/Quellhashes, einmalig gespeicherte geprüfte Policy-
+Versionen, knappe Versuchsergebnisse, Fehler, Budget, finale Policy/MEMORY/Bericht
+sowie Evaluationsdaten. Der vollständige Learnerverlauf und die öffentlichen
+Historien werden beim Abschluss verlustfrei komprimiert. Ein Freeze verweist per
+Hash auf genau ein vollständiges Laufzeitmanifest. Historische Prüfkopien und
+fremde Forschungsskripte werden nicht mehr in dieses Manifest aufgenommen.
+Bestehende historische Logs wurden nicht gelöscht.
+
+**Die verbleibenden Dateien haben konkrete Aufgaben:**
+
+| Baustein | Dateien | Zweck |
+|---|---|---|
+| Öffentlicher Zugang | `environment.py`, `lab.py` | Eigene Experimente/Controller im Learner; Transport und kleine CLI |
+| Laufsteuerung | `supervisor.py`, `broker.py`, `experiments.py` | Learner-Lebenszyklus, ein Ausführungspfad, Budget, Checkpoints/Historie, Freeze/Evaluation |
+| Umgebung | `runtime.py`, `projection.py` | JAX, feste Wrapperregeln, öffentliche Beobachtung |
+| Isolation | `learner_runtime.py`, `policy_process.py`, `policy_worker.py` | Getestete Trennung von Learner, Policy und privaten Simulatordaten |
+
+Es bleibt bei **zehn Produktionsdateien**, mit **1.691 statt 1.746 Zeilen** gegenüber
+`093297b`. Das ist keine Halbierung des Codes: Die doppelte Logik wurde entfernt,
+aber indizierte Historien und verlässliche Archivierung benötigen ebenfalls Code.
+Die getrennten, geprüften Isolationsmodule wurden bewusst nicht zusammengezogen.
+Es wurde keine Diagnosebibliothek oder zusätzliche Controllerarchitektur ergänzt.
+
+**Prüfung:** 42 unterschiedliche Tests bestanden, einschließlich echter isolierter
+Policyprozesse und synthetischer Supervisor-Abschlüsse im Erfolgs- und Fehlerfall.
+Vier neu exportierte Kapseln bestehen das reale CLI-Profil. Native Regressionen
+in Pong, Frostbite, Kangaroo und Montezuma bestanden mit **672 Frames**, je 168,
+und **4.200 unveränderten erfassten Dateien**. Quelle `ff3890d`, Reservierung vor
+Ausführung auf main `a18d096`, Ergebnisse `d5c586a`. Keine Modellaufrufe, kein Learner,
+kein neues Held-out-Panel. [Prüfnachweise und Grenzen](SIMPLIFICATION_RESULT.md).
+
+Der synthetische 20.000-Schritt-Verlauf wird vollständig mit 157 indizierten
+Seitenabfragen gelesen. 600 einzelne Schritte erzeugen zwei periodische Commits
+und einen abschließenden Flush. Daraus folgt noch kein gemessener JAX-/Learner-
+Geschwindigkeitsgewinn. Tiefe Verzweigungen kosten weiterhin Abstammungsabfragen.
+Ein harter Prozess-/Hostabbruch kann die letzte uncommittete Historientransaktion
+verlieren; ein Wiederstart des Brokers ist nicht vorgesehen. Das vollständige
+Transkript kann vor der Abschlusskompression groß werden, eigene Learnerartefakte
+haben weiterhin keine harte Gesamtgrößengrenze.
 
 ## 1. Was bereits v2 änderte
 
@@ -70,7 +133,8 @@ Suchalgorithmus oder spielbezogener Lösungsweg wird vorgegeben.
 Die Exportkapsel enthält jetzt sieben Dateien, neu `environment.py`. Die Bibliothek
 ist les- und veränderbarer Transport-/Lebenszykluscode. Der Broker bleibt Eigentümer
 von Simulator, privaten Zuständen, Sensorvertrag und Budget. Eingereichte Python-
-Callbacks laufen ausschließlich in der Learner-Kapsel, niemals im Broker.
+Callbacks laufen in der Learner-Kapsel beziehungsweise im isolierten Policyprozess,
+niemals direkt im Broker.
 
 | Fähigkeit | Umsetzung |
 |---|---|
@@ -91,21 +155,26 @@ sonstige generische Diagnosebibliothek wird ausgeliefert. Diese Verfahren kann
 jeder Learner selbst schreiben; vorgefertigte Werkzeuge bleiben eine spätere
 Versuchsvariation.
 
-Die bisherigen CLI-Befehle `lab.py evaluate/probe` bleiben für v2-Kompatibilität
-mit ihren ursprünglichen automatischen Handle-/Berichtsgrenzen bestehen.
-**Der neue Environment-Zugang hebt die Experimentierbeschränkungen auf.** Seine
-expliziten Checkpoints werden von alten CLI-Evaluationen nicht verworfen.
-`lab.py evaluate` bleibt außerdem eine Prüfung im isolierten finalen Policyprozess.
+`lab.py evaluate/probe` sind jetzt schmale Adapter derselben Engine. Evaluate
+liefert kompakte Episodenresultate und vollständige Historienreferenzen; es legt
+keine automatischen Checkpoints an. Frühere Trace-/Checkpoint-Strides und die
+Event-Retention-Option werden explizit abgelehnt. Ausgewählte Ereignisse und
+Snapshots bestimmt der Learner über Python. Bis zu acht Entwicklungsseeds und
+das gemeinsame Framebudget ersetzen die separaten Zwei-Seed-/27.000-Schritt-Limits.
+`lab.py evaluate` prüft weiterhin im isolierten finalen Policyprozess. Alle Wege
+reservieren in Stücken von höchstens 256 Entscheidungen; bereits abgeschlossene
+Stücke zählen auch bei späteren Fehlern. Keine Rückzahlung durch Restore.
 
 ## 4. Speicher, Gedächtnis und Isolation
 
 - 256 explizite Checkpoints ohne stilles Verwerfen; Freigabe erfolgt ausdrücklich.
-  Höchstens 16.384 Historienansichten und 256 MiB komprimierte Historiennutzlast.
+  256 MiB komprimierte Historiennutzlast einschließlich pauschal berechneter
+  Zweigmetadaten; keine separate Historienansichten-Quote.
   SQLite, fehlgeschlagene Mailboxanfragen und eigene Artefakte benötigen zusätzlichen
   Speicher. Das ist keine harte Obergrenze für alle Dateien eines Lernlaufs.
 - Transportstücke: 256 Aktionen beziehungsweise 128 Historienzeilen. Die Bibliothek
   streamt größere Experimente. Für adaptive Stopps wird einzeln geschritten.
-- Erfolgreiche v3-Mailboxhüllen werden nach Empfang entfernt, damit nicht zwei
+- Erfolgreiche Mailboxhüllen werden nach Empfang entfernt, damit nicht zwei
   dauerhafte Dateien je Entscheidung entstehen. Historien bleiben gespeichert;
   fehlgeschlagene und unfertige Anfragen bleiben erhalten.
 - Policykopien verwenden `deepcopy` der Instanz im Learner. Instanzeigene RNGs können
@@ -129,7 +198,10 @@ keinen Durchsatznachweis oder vektorisierten Learner. Die unveränderten Grenzen
 des semantischen Sensors, insbesondere Montezumas fehlende Hintergrundgeometrie,
 bleiben bestehen.
 
-## 5. Prüfung und Einordnung
+## 5. Historische Prüfung der ursprünglichen v3-Implementierung
+
+Die folgenden Zahlen beziehen sich auf `fa4b132` / `093297b`. Für die vereinfachte
+aktuelle Implementierung gelten die zusätzlichen Prüfungen in Abschnitt 0.
 
 **32 Vertragstests ohne Fehler oder Skips**, einschließlich echter isolierter
 Policyworker. **Vier frische Exportkapseln** bestehen die tatsächlichen
@@ -152,7 +224,7 @@ nachvollziehbar im [v3-Prüfbericht](V3_RESULT.md).
 
 ## 6. Verwendung
 
-Neue Kapseln auf `jaxatari-scaffold-v3@093297b` mit
+Neue Kapseln auf `jaxatari-scaffold-v3@d5c586a` mit
 `research/jaxatari/scaffolds/prepare.py --game <game> --run-id <id> --output <neu>`
 exportieren. Die Vorbereitung startet nichts. Modell, Budgetvertrag und frisches
 finales Panel müssen wie bisher vor einem Lernlauf koordiniert und reserviert werden.

@@ -1784,6 +1784,30 @@
       "source_commit": "ff3890d",
       "scope": "Fixed short CPU replay/session/history checks, isolated learning CLI and action probe through one engine, isolated four-decision final-path smoke test. No learner or policy-performance experiment.",
       "path": "research/jaxatari/scaffolds/simplification_checks/"
+    },
+    {
+      "at": "2026-09-07T18:00:05.947000+00:00",
+      "namespace": "jaxatari/scaffold-v3/simplification-substrate",
+      "games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge"
+      ],
+      "seeds": [
+        0
+      ],
+      "seed_role": "reused public development seed",
+      "status": "passed",
+      "native_frames": 672,
+      "native_frames_per_game": 168,
+      "branch": "jaxatari-scaffold-v3",
+      "source_commit": "ff3890d",
+      "result_commit": "d5c586a",
+      "reservation_commit": "a18d096",
+      "path": "research/jaxatari/scaffolds/simplification_checks/RESULT.md",
+      "pinned_files_unchanged": 4200,
+      "scope": "Bounded shared-engine regression; no learner or held-out performance result."
     }
   ],
   "new_learning_events": [
@@ -2721,6 +2745,26 @@
       "native_frames": 480,
       "model_calls": 0,
       "limitations": "One-file final actor; instance copies not whole-process snapshots; no arbitrary broker restart recovery; no throughput or learning-performance claim; legacy CLI retains original auto-handle limits; new API lifts experiment restrictions."
+    },
+    {
+      "at": "2026-09-07T18:00:05.947000+00:00",
+      "branch": "jaxatari-scaffold-v3",
+      "commit": "d5c586a",
+      "implementation_commit": "ff3890d",
+      "base_commit": "093297b",
+      "status": "simplified-for-new-exports",
+      "path": "research/jaxatari/scaffolds/V3.md",
+      "main_report": "research/jaxatari/scaffold_v3_2026-09-07/REPORT.md",
+      "changes": [
+        "one shared learning engine and checkpoint registry; removed automatic event windows and native handle pool",
+        "indexed branch histories with batched durable writes; removed separate history views",
+        "compact candidate/results/errors; lossless transcript and history compression; one scoped runtime manifest",
+        "manuals, balanced briefing, public sensor and isolated final policy unchanged"
+      ],
+      "validation": "42 tests, four actual capsule profiles, four native CPU games; 672 diagnostic frames and 4200 pinned files unchanged",
+      "native_frames": 672,
+      "model_calls": 0,
+      "limitations": "Ten production files remain; 55 fewer source lines. No full learner, held-out panel or throughput claim. Hard kill can lose pending history batch; no broker restart. Transcript can grow before compression. Old CLI diagnostic flags removed only for new exports."
     }
   ],
   "run_metadata_events": [
