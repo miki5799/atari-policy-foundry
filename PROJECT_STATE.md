@@ -180,6 +180,8 @@ mirror are snapshots; inspect and import subsequent source commits deliberately.
 
 Current Sol Frostbite/Kangaroo runs are **observation-only by user instruction**: no further interventions, including technical recovery. Their existing supervisors retain the authorized learning/freeze/evaluation lifecycle. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
 
+Coordinator-only review of the OCAtari history and proposed scaffold is archived on `jaxatari` at `26f0f44`, `research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md`. It distinguishes observed policy improvements from unproven scaffold effects, learning privileges from actor access, and cumulative memory from independent discovery. No simulation, learner message or scaffold change resulted from this review.
+
 ## Next work and validation discipline
 
 1. Select the discovery batch budget and pin the shared inputs/runtime. Review
