@@ -24,6 +24,7 @@ preserving under the intended contract.
 
 | Purpose | Branch | Evidence or entrypoint on that branch |
 |---|---|---|
+| JAXAtari installation diagnostic | `jaxatari` | `research/jaxatari/installation_2026-09-07/`; upstream `c805a3d`; in progress |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
