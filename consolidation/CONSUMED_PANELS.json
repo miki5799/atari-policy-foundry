@@ -1614,6 +1614,19 @@
       "scope": "Learning infrastructure preflight only: public object mapping, frameskip4 per-frame sticky0.25, clone replay, isolated-policy protocol, bounded up to 4096 native frames total. No historical policy adaptation or final evaluation. Reuse existing diagnostic seed, record errors.",
       "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
       "reservation_path": "research/jaxatari/learning_2026-09-07/infrastructure-reservation.json"
+    },
+    {
+      "namespace": "jaxatari/seaquest/installation-diagnostic",
+      "game": "seaquest",
+      "seeds": [
+        20260907
+      ],
+      "status": "completed-reusable-infrastructure-diagnostic",
+      "native_frames": 616,
+      "result_commit": "e110c9b",
+      "result_path": "research/jaxatari/learning_2026-09-07/infrastructure-diagnostic/",
+      "checks": "392 runtime frames,224 broker frames; frame/sticky, exactclone, publicschema, isolatedpolicy, clone-freefinalpath; actual fresh CLI command denies repo/history/privateconfig/tempcoord/network/outsidewrite. Failed attempts preserved.",
+      "limitations": "Diagnostic only, no learned policy, formal OS security proof or ALE equivalence."
     }
   ],
   "new_learning_events": [
@@ -1665,6 +1678,50 @@
       "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/learning/seaquest-fresh-01/status.json",
       "scope": "Single fresh-context coding run without inherited policy. Development seeds reusable; final seeds hidden until frozen evaluation, two CPU lanes. Public JAX object+HUD projection and own memory, frameskip4/sticky0.25 per native frame, learning-only opaque clones. Guard and operational timeout reported as censoring; no ALE trajectory/sensor equivalence claim.",
       "freshness_review": "Main ledger and newer JAX branch records inspected; retained Seaquest source searched. No prior use found in this new JAX namespace. Does not establish absence of all external/unrecorded use or seed pairing with ALE."
+    },
+    {
+      "namespace": "jaxatari/seaquest/public-objects-fresh-learning-v1",
+      "game": "seaquest",
+      "run_id": "jaxatari-seaquest-fresh-20260907-01",
+      "status": "learning-launched-final-panel-reserved",
+      "training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "seeds": [
+        810000,
+        810001,
+        810002,
+        810003,
+        810004,
+        810005,
+        810006,
+        810007,
+        810008,
+        810009,
+        810010,
+        810011,
+        810012,
+        810013,
+        810014,
+        810015,
+        810016,
+        810017,
+        810018,
+        810019
+      ],
+      "learning_started_at": "2026-09-07T11:46:21.671849+00:00",
+      "learning_deadline": "2026-09-07T13:46:21.671849+00:00",
+      "source_commit": "e110c9b2191ed0761030cf7423474b5d077e8ae5",
+      "launch_path": "research/jaxatari/learning_2026-09-07/launch.json",
+      "private_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/learning/seaquest-fresh-01/status.json",
+      "limitations": "Learning launched, no final result claimed. Do not reuse reserved panel while process is active; reconcile every failure and timeout after completion."
     }
   ]
 }
