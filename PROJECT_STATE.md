@@ -547,3 +547,12 @@ natural game-over episodes enter raw-return/HNS aggregates; guards and timeouts
 are censors. Semantic perception noise and random frame skipping are documented
 as later, separate ablations. The 65-test synthetic suite and one clean export
 passed with zero Atari frames and no learner or held-out panel.
+
+## Montezuma and Kangaroo v5 runs reserved — 8 September 2026
+
+Fresh independent English capsules are reserved on `montezuma-v5@b46799b` and
+`kangaroo-v5@981cf67`, both with `gpt-5.6-sol` at `xhigh`, 45 minutes and
+500,000 learning frames. They use the v5 natural-control track and disjoint
+100-seed final panels 960000..960099 and 970000..970099. Montezuma uses the
+newly installed original-like shared assets directly; the supervisor freezes
+the complete runtime and asset identity before learning.
