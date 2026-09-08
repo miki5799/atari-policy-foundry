@@ -1907,6 +1907,26 @@
       "native_frame_limit": 4096,
       "scope": "Fixed-action CPU movement/reward smoke, exact opaque clone replay, serial/parallel parity and isolated policy evaluation; no learner, no final panel, no upstream/asset mutation.",
       "result_path": "research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md"
+    },
+    {
+      "at": "2026-09-08T01:02:35.206556+00:00",
+      "namespace": "jaxatari/mspacman-v3.0.1/preparation",
+      "game": "mspacman",
+      "branch": "mspacman-v3.0.1",
+      "status": "amended-before-execution",
+      "seeds": [
+        0,
+        1
+      ],
+      "seed_role": "public development seeds required by existing broker; no held-out",
+      "native_frame_limit": 4096,
+      "scope": "Fixed-action CPU movement/reward smoke, exact opaque clone replay, serial/parallel parity and isolated policy evaluation; no learner, no final panel, no upstream/asset mutation.",
+      "result_path": "research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md",
+      "previous_attempt": {
+        "native_frames": 0,
+        "error": "Broker rejects diagnostic seeds outside development range 0..7; first attempt retained, no runtime change"
+      },
+      "supersedes_commit": "b5541d8"
     }
   ],
   "new_learning_events": [
