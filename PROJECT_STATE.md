@@ -24,6 +24,12 @@ experiments. Student/teacher runs have no active priority; resume compression
 or distillation only after a qualified teacher demonstrates behavior worth
 preserving under the intended contract.
 
+The next scaffold arm is system-identification v4 at
+`jaxatari-scaffold-v4@9857797`. It keeps v3.0.2 sensor/dynamics/budgets but adds
+public multi-horizon prediction scoring, one-way model-validation/promotion,
+explicit model/capability artifacts and justified early stopping. It is an
+implemented, tested contract only: no learner, Atari frames or panel result yet.
+
 ## Where to work
 
 The selected Seaquest/artifact retirement now applies to all ten JAXAtari branches.
@@ -48,6 +54,7 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | Frostbite v3 continuation archived, final evaluation cancelled | `jaxatari-frostbite-v3-sol-high-20260907-01` | `391158b`; 344,466 recorded frames / 22m35s. Development mean 3,645 / median 3,040, n=8 natural. No continuation held-out result; panel 880000–880019 cancelled-unused. |
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `d5c586a`, source `ff3890d`; simplified shared experiment engine, indexed histories, compact retention; 42 tests, four capsule profiles, 672 new diagnostic frames. Combined v2/v3 report: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
+| JAXAtari system-identification scaffold v4 | `jaxatari-scaffold-v4` | `9857797`, based on v3.0.2 production source `dfdeb05`; prediction scoring, structured model/frontiers, one-way development folds and stop certificate. 62 tests including real Seatbelt isolation and five clean exports; no learner/game frames/panel. `research/jaxatari/scaffolds/V4.md` on that branch. |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | Historical JAXAtari Seaquest learning | `jaxatari` history | Read `f8a98e1:research/jaxatari/learning_2026-09-07/completed/` via Git; old launcher/results removed from current tip at user request. Design review remains in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
