@@ -4572,6 +4572,28 @@
       "capsule_manifest_sha256": "4793e1826f4cdd0eb57b5053a24113e6eb8035ddd5f062aa4e348c8c31449d09",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1.2/.local/jaxatari/runs/jaxatari-mspacman-v512-sol-high-20260908-01",
       "scope": "Fresh independent English v5.1.2 capsule retaining the v5.1 system-identification contract while reducing routine candidate and robustness evaluation overhead; CPU natural-control track; final evaluation separate from learning caps."
+    },
+    {
+      "at": "2026-09-08T21:10:22Z",
+      "namespace": "jaxatari/mspacman/semantic-objects-v1/v5.1/sol-xhigh",
+      "status": "reserved-before-execution",
+      "branch": "mspacman-v5.1",
+      "source_commit": "1802ce503b5f4276e2e26ffd0e0dddfcdd8bb077",
+      "reservation_commit": "b781073",
+      "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+      "game": "mspacman",
+      "run_kind": "independent",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "prompt_language": "English",
+      "learning_seconds": 2700,
+      "native_frame_budget": 500000,
+      "development_folds": {"exploration": [0, 1, 2, 3, 4, 5, 6, 7], "model-validation": [[8, 9, 10, 11], [12, 13, 14, 15]], "promotion": [[16, 17, 18, 19], [20, 21, 22, 23]]},
+      "evaluation_seeds": [1030000, 1030001, 1030002, 1030003, 1030004, 1030005, 1030006, 1030007, 1030008, 1030009, 1030010, 1030011, 1030012, 1030013, 1030014, 1030015, 1030016, 1030017, 1030018, 1030019, 1030020, 1030021, 1030022, 1030023, 1030024, 1030025, 1030026, 1030027, 1030028, 1030029, 1030030, 1030031, 1030032, 1030033, 1030034, 1030035, 1030036, 1030037, 1030038, 1030039, 1030040, 1030041, 1030042, 1030043, 1030044, 1030045, 1030046, 1030047, 1030048, 1030049, 1030050, 1030051, 1030052, 1030053, 1030054, 1030055, 1030056, 1030057, 1030058, 1030059, 1030060, 1030061, 1030062, 1030063, 1030064, 1030065, 1030066, 1030067, 1030068, 1030069, 1030070, 1030071, 1030072, 1030073, 1030074, 1030075, 1030076, 1030077, 1030078, 1030079, 1030080, 1030081, 1030082, 1030083, 1030084, 1030085, 1030086, 1030087, 1030088, 1030089, 1030090, 1030091, 1030092, 1030093, 1030094, 1030095, 1030096, 1030097, 1030098, 1030099],
+      "capsule_manifest_sha256": "37f8f63f7200869167facd683c3279a3b894eecb0138e7f32ec2fab71e0fbf67",
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+      "freshness_review": "Canonical main ledger, reachable refs, registered worktrees and retained local JAXAtari records reviewed; no recorded overlap. No claim about unrecorded external use.",
+      "scope": "Fresh independent English v5.1 natural-control run; no inherited policy or findings; CPU; final evaluation separate from learning caps."
     }
   ]
 }
