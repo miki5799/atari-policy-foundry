@@ -526,3 +526,13 @@ The failure is a v4 scaffold-interface defect, not a policy failure. Before any
 new run, publish the exact STOP schema and add a learner-callable validation
 preflight. Do not manually repair either retained certificate and retroactively
 open its final panel; that would erase the recorded independent failure.
+
+## Scaffold v4.1 prepared — 8 September 2026
+
+`jaxatari-scaffold-v4.1@f9a970f` repairs the v4 STOP interface before any new
+run. English `RUN.md` and `TOOLS.md` publish the exact schema; exported learners
+can run `python lab.py validate-stop` locally with zero frames, and tests lock
+the public and trusted field sets together. New exports default to 2,700 seconds
+and 500,000 native learning frames. All 65 scaffold tests, including five real
+Seatbelt tests, and five fresh ten-file exports passed. No learner, game frame
+or panel was used. Montezuma v4 preparation remains stopped and was not created.

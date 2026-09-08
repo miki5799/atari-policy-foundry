@@ -4400,6 +4400,24 @@
       "result_path": "research/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/RESULT.md",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01",
       "note": "Learning and protected-development evidence preserved. No freeze, runtime verification or final-panel result; learner final message is superseded by supervisor failed status."
+    },
+    {
+      "at": "2026-09-08T13:23:54+00:00",
+      "namespace": "jaxatari/scaffold-v4.1/preparation",
+      "status": "prepared-not-launched",
+      "branch": "jaxatari-scaffold-v4.1",
+      "source_commit": "f9a970f",
+      "games": ["pong", "frostbite", "kangaroo", "montezumarevenge", "mspacman"],
+      "scaffold_version": "4.1.0",
+      "learning_seconds": 2700,
+      "native_frame_budget": 500000,
+      "native_frames": 0,
+      "learner_started": false,
+      "final_evaluation_attempted": false,
+      "evaluation_seeds": [],
+      "verification": "65 scaffold tests including five macOS Seatbelt tests; five fresh ten-file exports",
+      "change": "English system-identification prompt, exact published STOP schema, learner-callable zero-frame STOP preflight and synchronized trusted/public validation.",
+      "note": "No game-specific branch or Montezuma capsule was created; this is a common scaffold preparation only."
     }
   ]
 }
