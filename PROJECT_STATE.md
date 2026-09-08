@@ -24,6 +24,16 @@ experiments. Student/teacher runs have no active priority; resume compression
 or distillation only after a qualified teacher demonstrates behavior worth
 preserving under the intended contract.
 
+The prepared general successor is `jaxatari-scaffold-v5.2@6b16431`. It keeps
+v5 natural control and the 45-minute / 500,000-frame fresh budget, but makes
+capability search primary: 16 reusable discovery seeds, one optional protected
+eight-seed promotion panel and 20 reserved final seeds. MODEL/FRONTIERS/STOP
+are no longer exported or required; compact predictive representations remain
+learner-chosen tools. Supervisor termination now reaches all separately
+sessioned children. No learner, Atari frame or held-out seed was used while
+preparing or testing v5.2. Details are in `research/jaxatari/scaffolds/V5_2.md`
+on that branch.
+
 The next scaffold arm is system-identification v4 at
 `jaxatari-scaffold-v4@9857797`. It keeps v3.0.2 sensor/dynamics/budgets but adds
 public multi-horizon prediction scoring, one-way model-validation/promotion,
