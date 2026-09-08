@@ -4418,6 +4418,24 @@
       "verification": "65 scaffold tests including five macOS Seatbelt tests; five fresh ten-file exports",
       "change": "English system-identification prompt, exact published STOP schema, learner-callable zero-frame STOP preflight and synchronized trusted/public validation.",
       "note": "No game-specific branch or Montezuma capsule was created; this is a common scaffold preparation only."
+    },
+    {
+      "at": "2026-09-08T13:45:00+00:00",
+      "namespace": "jaxatari/scaffold-v5/preparation",
+      "status": "prepared-not-launched",
+      "branch": "jaxatari-scaffold-v5",
+      "source_commit": "7e3d819",
+      "games": ["pong", "frostbite", "kangaroo", "montezumarevenge", "mspacman"],
+      "scaffold_version": "5.0.0",
+      "learning_seconds": 2700,
+      "native_frame_budget": 500000,
+      "native_frames": 0,
+      "learner_started": false,
+      "final_evaluation_attempted": false,
+      "evaluation_seeds": [],
+      "evaluation_protocol": {"sticky_probability": 0, "action_repeat": 4, "random_noop_start": {"min": 0, "max": 30, "distribution": "uniform"}, "required_held_out_native_seeds": 100, "primary_aggregate": "natural-game-over-only raw return and HNS"},
+      "verification": "65-test synthetic scaffold suite; one fresh ten-file Pong export; no Atari frames",
+      "note": "Perception noise and random frame skipping remain separate future ablations. No game-specific learning branch or run was created."
     }
   ]
 }

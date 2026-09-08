@@ -536,3 +536,14 @@ the public and trusted field sets together. New exports default to 2,700 seconds
 and 500,000 native learning frames. All 65 scaffold tests, including five real
 Seatbelt tests, and five fresh ten-file exports passed. No learner, game frame
 or panel was used. Montezuma v4 preparation remains stopped and was not created.
+
+## Natural-control scaffold v5 prepared — 8 September 2026
+
+`jaxatari-scaffold-v5@7e3d819` builds directly on v4.1. Sticky probability is
+zero; requested actions execute unchanged with action repeat four. Each native
+seed receives a separately derived uniform 0..30 NOOP start whose frames are
+charged and reported. Final evaluation requires 100 untouched seeds and only
+natural game-over episodes enter raw-return/HNS aggregates; guards and timeouts
+are censors. Semantic perception noise and random frame skipping are documented
+as later, separate ablations. The 65-test synthetic suite and one clean export
+passed with zero Atari frames and no learner or held-out panel.
