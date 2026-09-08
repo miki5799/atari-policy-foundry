@@ -30,16 +30,18 @@ public multi-horizon prediction scoring, one-way model-validation/promotion,
 explicit model/capability artifacts and justified early stopping. It is an
 implemented, tested contract only: no learner, Atari frames or panel result yet.
 
-Fresh English game-selected v4 sources are `mspacman-v4@93f07da` and
-`frostbite-v4@ccd77a0`; reservations are committed at `7dd556d` and `58d0f4c`.
+Fresh English game-selected v4 runs are recorded at `mspacman-v4@0c7027d` and
+`frostbite-v4@874e67d`; production sources remain `93f07da` and `ccd77a0`.
 Both export a ten-file capsule with empty memory, clean model/frontier registers
 and no policy. Ms. Pac-Man retains its qualified v3.0.1 manual and sensor inputs
 byte-for-byte. Frostbite restores the qualified v3 manual prompt and provenance,
 excluding an older electronic editorial correction that had reappeared through
 the v4 base ancestry. Static exports and 62-test suites passed on both branches
 (five unchanged real-Seatbelt tests skipped in these branch-local reruns; they
-passed on the common v4 base). Fresh final panels 930000..930019 and
-940000..940019 are reserved; no learner, game frame or panel episode has started.
+passed on the common v4 base). Both isolated learners started after real
+zero-frame interpreter/source-denial preflights. Ms. Pac-Man deadline is 13:28:03
+UTC and Frostbite 13:28:17 UTC. Fresh final panels 930000..930019 and
+940000..940019 remain hidden until freeze.
 
 ## Where to work
 
@@ -66,8 +68,8 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Frostbite v2 conservative run completed | `jaxatari-v2-frostbite` | `037011b`; Sol/high, 30min/500K caps, actual 26m16s/126,313 frames; mean 3,173 / median 3,000 / IQM 3,023, 20 natural final episodes |
 | JAXAtari programmable public scaffold v3 | `jaxatari-scaffold-v3` | `d5c586a`, source `ff3890d`; simplified shared experiment engine, indexed histories, compact retention; 42 tests, four capsule profiles, 672 new diagnostic frames. Combined v2/v3 report: `research/jaxatari/scaffold_v3_2026-09-07/REPORT.md` on main |
 | JAXAtari system-identification scaffold v4 | `jaxatari-scaffold-v4` | `9857797`, based on v3.0.2 production source `dfdeb05`; prediction scoring, structured model/frontiers, one-way development folds and stop certificate. 62 tests including real Seatbelt isolation and five clean exports; no learner/game frames/panel. `research/jaxatari/scaffolds/V4.md` on that branch. |
-| Fresh Ms. Pac-Man v4 preparation | `mspacman-v4` | `7dd556d`, production source `93f07da`; English selected v4 capsule, byte-identical qualified manual/sensor prompt, no policy or prior findings. Final seeds 930000–930019 reserved; learner not started. |
-| Fresh Frostbite v4 preparation | `frostbite-v4` | `58d0f4c`, production source `ccd77a0`; English selected v4 capsule, qualified v3 manual/provenance restored, no policy or prior findings. Final seeds 940000–940019 reserved; learner not started. |
+| Active Ms. Pac-Man v4 run | `mspacman-v4` | `0c7027d`, production source `93f07da`; GPT-5.6-Sol/xhigh English fresh run started 11:28:03 UTC, deadline 13:28:03. Final seeds 930000–930019 reserved and hidden. |
+| Active Frostbite v4 run | `frostbite-v4` | `874e67d`, production source `ccd77a0`; GPT-5.6-Sol/high English fresh run started 11:28:17 UTC, deadline 13:28:17. Final seeds 940000–940019 reserved and hidden. |
 | JAXAtari next-run scaffold fixes | `jaxatari-scaffold-v2` | `0a4315b`; bounded output, tested learner Python, zero-frame policy preflight. 22 tests + focused regression, four capsule profiles; no learner started |
 | Historical JAXAtari Seaquest learning | `jaxatari` history | Read `f8a98e1:research/jaxatari/learning_2026-09-07/completed/` via Git; old launcher/results removed from current tip at user request. Design review remains in `scaffold_design_2026-09-07/` |
 | JAXAtari Pong Sol/high completed | `jaxatari-pong` | `290a8b0`; `research/jaxatari/runs/jaxatari-pong-sol-high-20260907-01/RESULT.md`; median 18.5, 20 natural wins |
