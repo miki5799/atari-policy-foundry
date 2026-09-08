@@ -492,3 +492,37 @@ second installation, policy changes or Python-package changes. Existing result
 identities remain historical. New processes across default JAXAtari worktrees
 use these assets; OCAtari is unaffected. See
 [installation record](research/jaxatari/assets_original_2026-09-08/REPORT.md).
+
+## System-identification v4 learning runs — 8 September 2026
+
+Fresh English v4 runs completed learning on `mspacman-v4` and `frostbite-v4`
+without coordinator gameplay intervention, but both supervisors rejected the
+voluntary-stop certificate before freeze. RUN.md/TOOLS.md require experiment
+cost, expected information and reason-not-run semantically, while the validator
+requires the unpublished exact keys `experiment`, `estimated_native_frames`,
+`expected_information` and `reason_not_run`. Both learners independently
+used the plausible key `estimated_native_frame_cost`; Frostbite also used
+`name`. No final seed was revealed or executed.
+
+Ms. Pac-Man used 753,569 learning frames and all four one-way protected
+development folds. Learner-selected policy `5c6422…8272c` scored exploration
+mean 9,745 and protected-fold mean 6,539.375; every protected fold used that
+same hash. This is approximately 142.04% / 93.80% on the descriptive
+original-Atari HNS reference, not a final result. Compact failure archive:
+`mspacman-v4@4aabb21`,
+`research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01/RESULT.md`.
+Final seeds 930000..930019 remain reserved-unused with no automatic reuse.
+
+Frostbite used 593,785 learning frames and one model-validation plus one
+promotion fold. Learner-selected policy `c6da01…c5ed` scored exploration mean
+4,906.25 and protected-fold mean 3,788.75; both protected folds used that same
+hash. This is approximately 113.39% / 87.21% on the descriptive conventional
+original-Atari HNS reference, not a final result. Compact failure archive:
+`frostbite-v4@3dca105`,
+`research/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/RESULT.md`.
+Final seeds 940000..940019 remain reserved-unused with no automatic reuse.
+
+The failure is a v4 scaffold-interface defect, not a policy failure. Before any
+new run, publish the exact STOP schema and add a learner-callable validation
+preflight. Do not manually repair either retained certificate and retroactively
+open its final panel; that would erase the recorded independent failure.
