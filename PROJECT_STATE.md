@@ -394,3 +394,17 @@ on public seeds 0/1, no held-out panel or learner. Defaults 7200s/1M frames;
 model/reasoning remain unset. No original Atari fidelity, strong policy, full
 episode outcome or throughput gain is claimed. Reserve a fresh panel and export
 a new capsule before any learning launch.
+
+## Active Ms. Pac-Man run — 2026-09-08
+
+`jaxatari-mspacman-v301-sol-xhigh-20260908-01` started at 2026-09-08T01:09:35.948272+00:00 on `mspacman-v3.0.1`,
+prepared source 585c3d6. CPU, GPT-5.6-Sol/xhigh, 7200 seconds / 1M learning
+frames. Deadline 2026-09-08T03:09:35.948272+00:00. Actual Python/source-isolation
+preflight passed. Fresh capsule exactly matched prepared preview before date
+injection; empty memory and no policy. Final seeds 910000–910019 reserved on
+main at 5f0f9a0; final evaluation is separate from learning caps.
+Learner 01a07e90-45bc-7e21-85df-2b6a1fa9fdc9, supervisor PID 36523.
+Compact records: research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/.
+Raw run/status: .local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/.
+Supervisor runs independently of this chat and owns freeze/final evaluation.
+Do not change the pinned runtime or inject game-specific guidance.
