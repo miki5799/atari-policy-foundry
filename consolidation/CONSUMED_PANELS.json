@@ -1892,6 +1892,21 @@
       "pinned_files_unchanged": 4200,
       "result_path": "research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md",
       "scope": "Short CPU clone replay, serial/parallel trace and isolated final-path check; no learner, no navigation/throughput claim"
+    },
+    {
+      "at": "2026-09-08T01:00:36.675585+00:00",
+      "namespace": "jaxatari/mspacman-v3.0.1/preparation",
+      "game": "mspacman",
+      "branch": "mspacman-v3.0.1",
+      "status": "reserved-before-execution",
+      "seeds": [
+        20260908,
+        20260909
+      ],
+      "seed_role": "coordinator diagnostic only; exclude from future final panels",
+      "native_frame_limit": 4096,
+      "scope": "Fixed-action CPU movement/reward smoke, exact opaque clone replay, serial/parallel parity and isolated policy evaluation; no learner, no final panel, no upstream/asset mutation.",
+      "result_path": "research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md"
     }
   ],
   "new_learning_events": [
@@ -3233,8 +3248,26 @@
       "charged_native_frames": 520228,
       "completed_native_frames": 520228,
       "best_development_return": 0,
-      "development_validation_seeds": [0, 1, 2, 3, 4, 5, 6, 7],
-      "development_validation_returns": [0, 0, 0, 0, 0, 0, 0, 0],
+      "development_validation_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "development_validation_returns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "policy_sha256": "1cdbfca83429f542a4129c927d814e5ee26743032a5116c15d7b88cf8f672647",
       "runtime_manifest_sha256": "19ed5fbcbc7beff40f894a2dd4e0f1e5f2921d877b8bc1a7d71a7aa091f957fe",
       "runtime_identity_unchanged": true,
@@ -3260,9 +3293,24 @@
         890018,
         890019
       ],
-      "completed_episode_seeds": [890000, 890001, 890002, 890003],
-      "partial_episode_seeds": [890004, 890005],
-      "consumed_exposed_seeds": [890000, 890001, 890002, 890003, 890004, 890005],
+      "completed_episode_seeds": [
+        890000,
+        890001,
+        890002,
+        890003
+      ],
+      "partial_episode_seeds": [
+        890004,
+        890005
+      ],
+      "consumed_exposed_seeds": [
+        890000,
+        890001,
+        890002,
+        890003,
+        890004,
+        890005
+      ],
       "unstarted_reserved_seeds": [
         890006,
         890007,
@@ -3279,8 +3327,16 @@
         890018,
         890019
       ],
-      "completed_returns": [0, 0, 0, 0],
-      "partial_returns_at_interruption": [0, 0],
+      "completed_returns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "partial_returns_at_interruption": [
+        0,
+        0
+      ],
       "completed_episode_count": 4,
       "partial_episode_count": 2,
       "final_evaluation_native_frames": 3576000,
