@@ -1927,6 +1927,30 @@
         "error": "Broker rejects diagnostic seeds outside development range 0..7; first attempt retained, no runtime change"
       },
       "supersedes_commit": "b5541d8"
+    },
+    {
+      "at": "2026-09-08T01:06:04.507476+00:00",
+      "namespace": "jaxatari/mspacman-v3.0.1/preparation",
+      "game": "mspacman",
+      "branch": "mspacman-v3.0.1",
+      "commit": "585c3d6f3d26ab780cfc9f5ec83d8f19328bc0c5",
+      "status": "completed-diagnostic-only",
+      "seeds": [
+        0,
+        1
+      ],
+      "seed_role": "public development seeds; no held-out",
+      "native_frame_limit": 4096,
+      "native_frames": 2224,
+      "broker_frames": 2192,
+      "isolated_final_path_diagnostic_frames": 32,
+      "model_calls": 0,
+      "result_path": "research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md",
+      "validation": "Fixed-action return 200; clone replay and serial/parallel public parity; sensor and actual Python/source isolation checks.",
+      "failures": [
+        "Initial seed choice rejected before first frame; amended reservation ff56c0a.",
+        "Zero-frame test fixture NamedTuple mutation syntax corrected."
+      ]
     }
   ],
   "new_learning_events": [
@@ -3565,6 +3589,24 @@
       "native_frames": 1200,
       "model_calls": 0,
       "limitations": "Sensor gaps remain; learner can infer from public histories but cannot edit trusted sensor. Model/reasoning/final panel unassigned. Short check is not evidence of strong policy learning."
+    },
+    {
+      "at": "2026-09-08T01:06:04.507476+00:00",
+      "branch": "mspacman-v3.0.1",
+      "commit": "585c3d6f3d26ab780cfc9f5ec83d8f19328bc0c5",
+      "game": "mspacman",
+      "status": "prepared-not-launched",
+      "base_commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+      "parent_commit": "d9b8c807709cad28bf4681fcf32b51d2105f234b",
+      "path": "JAXATARI.md",
+      "result_path": "research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md",
+      "native_frames": 2224,
+      "model_calls": 0,
+      "learning_seconds_default": 7200,
+      "native_frame_budget_default": 1000000,
+      "model": null,
+      "reasoning_effort": null,
+      "limitations": "Semantic sprite envelopes/current background, not pixel-exact perception or original Atari fidelity. Short diagnostic checks only; no learning or full-episode final results."
     }
   ],
   "run_metadata_events": [

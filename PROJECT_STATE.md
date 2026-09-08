@@ -380,3 +380,17 @@ path; 4,200 pinned files unchanged. No learner/held-out panel. Seven-file previe
 at `.local/jaxatari/prepared/montezuma-v301-manual/capsule` in root checkout.
 Evidence: `research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md` on
 that branch. This supersedes only the manual/prompt status in the prior entry.
+
+## Ms. Pac-Man v3.0.1 preparation — 2026-09-08
+
+`mspacman-v3.0.1@585c3d6` is prepared in the existing main-directory worktree,
+from `montezuma-v3.0.1@d9b8c80`, scaffold base `c3175ad`. Entry JAXATARI.md;
+evidence research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md on that branch.
+User's manual preserved verbatim; fresh empty-memory capsule, unchanged generic
+prompt, new game binding and current-screen object sensor with rendered maze
+walls. CPU smoke earned 200 points using fixed actions; exact clone replay,
+serial/parallel parity and actual sandbox checks passed. 2224 diagnostic frames
+on public seeds 0/1, no held-out panel or learner. Defaults 7200s/1M frames;
+model/reasoning remain unset. No original Atari fidelity, strong policy, full
+episode outcome or throughput gain is claimed. Reserve a fresh panel and export
+a new capsule before any learning launch.
