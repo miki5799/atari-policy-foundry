@@ -441,3 +441,21 @@ Learning started at 2026-09-08T07:59:59.454877+00:00, deadline 09:59:59 UTC.
 Actual selected-Python and protected-source denial preflight passed with zero
 frames. Learner context `01a08007-fbdb-79c2-872b-7a974302721c`, supervisor PID
 43715. Supervisor owns freeze/final evaluation and runs independently.
+
+## Ms. Pac-Man cumulative continuation completed — 2026-09-08
+
+`jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02` completed normally at
+09:38:31 UTC on `mspacman-v3.0.1@2d92b6d`. Final seeds 920000–920019 are
+consumed: all 20 episodes ended naturally, no censors, mean 3233.5, median 2815,
+IQM 3026. Against the parent's different fresh panel this is a descriptive
+31.0% / 14.0% / 24.1% increase; it is not a paired comparison.
+
+The narrow public respawn-memory repair reproduced development mean 4237.5
+versus exact parent baseline 4013.75; 32 matched post-death branches yielded
+7 wins, 25 ties, 0 losses. Learning used 376699 new frames in 5729.12
+wall-clock seconds; final evaluation used 74604 separate frames. User-reported
+laptop sleep/offline time counted against the deadline but the process resumed
+without corruption. History used 139373628 of 536870912 accounted bytes and
+passed integrity checks. Learner exit 0; all 4204 runtime files and frozen policy
+verified unchanged. Compact result:
+`research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/RESULT.md`.
