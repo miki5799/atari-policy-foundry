@@ -571,6 +571,6 @@ started on `kangaroo-v5.1@17e1e95` with GPT-5.6-Sol/xhigh and fresh final
 seeds 980000..980099. It inherits parent run
 `jaxatari-kangaroo-v5-sol-xhigh-20260908-01` at its verified pre-evaluation
 freeze; its learning deadline is 16:09:54 UTC. Montezuma's matching continuation
-`jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation` is reserved on
+`jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation` started on
 `montezuma-v5.1@a11b776` with fresh final seeds 990000..990099 after its parent
-freeze became available.
+freeze became available; its learning deadline is 16:13:13 UTC.
