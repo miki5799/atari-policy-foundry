@@ -408,3 +408,18 @@ Compact records: research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-2026090
 Raw run/status: .local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/.
 Supervisor runs independently of this chat and owns freeze/final evaluation.
 Do not change the pinned runtime or inject game-specific guidance.
+
+## Ms. Pac-Man run completed — 2026-09-08
+
+`jaxatari-mspacman-v301-sol-xhigh-20260908-01` completed at 02:06:43 UTC.
+Final 20 reserved seeds 910000–910019 consumed, all natural endings: mean
+2468.5, median 2470, IQM 2438 (original-Atari HNS 32.53%, 32.55%, 32.07%).
+Learning ended normally after 54m22.56s because the 256-MiB public-history quota
+blocked the next experiment: 712585 charged / 711333 completed learning frames,
+below the 7200s/1M caps. Final evaluation used 66526 additional native frames.
+Selected development mean 4013.75 did not transfer to the final panel.
+CLI usage: 10989862 input (10795008 cached) + 45166 output tokens. No game-specific
+intervention; 4204 runtime files and final policy verified unchanged. Compact
+policy/results/usage: research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/.
+This completion supersedes the preceding active-run status; see RESULT.md for
+quota, generalization and sensor-comparison limitations. No new evaluation run.

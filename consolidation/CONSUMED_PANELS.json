@@ -1514,6 +1514,57 @@
       "dependencies_unchanged": true,
       "note": "All twenty episodes terminated naturally. No tuning or candidate selection during this panel. Panel now consumed for any later adaptation.",
       "result_commit": "3dca87812d963ea6376bd16daa5a3e1fa652e483"
+    },
+    {
+      "at": "2026-09-08T07:33:40.694641+00:00",
+      "game": "mspacman",
+      "namespace": "jaxatari/mspacman/semantic-objects-v1/sol-xhigh-v301",
+      "seeds": [
+        910000,
+        910001,
+        910002,
+        910003,
+        910004,
+        910005,
+        910006,
+        910007,
+        910008,
+        910009,
+        910010,
+        910011,
+        910012,
+        910013,
+        910014,
+        910015,
+        910016,
+        910017,
+        910018,
+        910019
+      ],
+      "status": "completed-consumed",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "branch": "mspacman-v3.0.1",
+      "result_commit": "b06e0a5a3c93a49b9c0c75ff04e95adb693fc50b",
+      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/final-evaluation.json",
+      "policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981",
+      "native_frames": 66526,
+      "outcomes": {
+        "game_over": 20
+      },
+      "returns": {
+        "mean": 2468.5,
+        "median": 2470.0,
+        "iqm": 2438.0,
+        "min": 880.0,
+        "max": 3820.0
+      },
+      "limitations": [
+        "Single independent learning session, not repeated-run uncertainty.",
+        "Selected on eight repeatedly used development seeds; held-out performance substantially lower.",
+        "JAXAtari semantic observation and dynamics; original Atari HNS is a reference scale, not equivalent environment validation.",
+        "Public-history quota introduced a third binding resource limit.",
+        "Maze progression is learner-reported development evidence, not an audited final-panel progress metric."
+      ]
     }
   ],
   "new_diagnostic_events": [
@@ -3505,6 +3556,63 @@
       "result_path": "research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01",
       "validation": "Fresh exact preview export, actual isolation preflight passed; learner started. No result yet."
+    },
+    {
+      "at": "2026-09-08T07:33:40.694641+00:00",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "game": "mspacman",
+      "branch": "mspacman-v3.0.1",
+      "result_commit": "b06e0a5a3c93a49b9c0c75ff04e95adb693fc50b",
+      "status": "completed-history-quota-limited-learning",
+      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/RESULT.md",
+      "policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds_used": 3262.560975,
+      "learning_seconds_budget": 7200,
+      "charged_native_frames": 712585,
+      "completed_native_frames": 711333,
+      "native_frame_budget": 1000000,
+      "learning_stop_reason": "Learner ended normally after public history quota prevented next experiment; time/frame caps not exhausted",
+      "usage": {
+        "input_tokens": 10989862,
+        "cached_input_tokens": 10795008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45166,
+        "reasoning_output_tokens": 20851,
+        "uncached_input_tokens": 194854,
+        "input_plus_output_tokens": 11035028,
+        "source": "single turn.completed usage event in retained learner-events.jsonl.gz; cached inputs are a subset of input_tokens"
+      },
+      "final_native_frames": 66526,
+      "mean": 2468.5,
+      "median": 2470.0,
+      "iqm": 2438.0,
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "seeds": [
+        910000,
+        910001,
+        910002,
+        910003,
+        910004,
+        910005,
+        910006,
+        910007,
+        910008,
+        910009,
+        910010,
+        910011,
+        910012,
+        910013,
+        910014,
+        910015,
+        910016,
+        910017,
+        910018,
+        910019
+      ],
+      "raw_artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01"
     }
   ],
   "new_scaffold_preparations": [
