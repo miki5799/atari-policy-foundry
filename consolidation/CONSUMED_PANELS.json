@@ -4478,6 +4478,31 @@
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/kangaroo-v5/.local/jaxatari/runs/jaxatari-kangaroo-v5-sol-xhigh-20260908-01",
       "freshness_review": "Canonical ledger, reachable refs, registered worktrees and retained local JAXAtari records searched; no recorded overlap.",
       "scope": "Fresh English v5 natural-control run against the newly installed original-like shared assets; runtime and asset hashes freeze before learning. Final evaluation is outside learning caps."
+    },
+    {
+      "at": "2026-09-08T14:51:02Z",
+      "run_id": "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
+      "game": "kangaroo",
+      "branch": "kangaroo-v5.1",
+      "source_commit": "2dcf52cac635954ee63be0db47d4196de774d375",
+      "reservation_commit": "8cc0a62",
+      "status": "reserved-before-execution",
+      "run_kind": "cumulative-continuation",
+      "parent_run_id": "jaxatari-kangaroo-v5-sol-xhigh-20260908-01",
+      "parent_policy_sha256": "19b825d044e75231aa67daee5afc6e90393a7ad17288c922f687e0a5104d7811",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "prompt_language": "English",
+      "learning_seconds": 4500,
+      "native_frame_budget": 500000,
+      "cumulative_learning_seconds_cap": 7200,
+      "cumulative_native_frame_budget": 1000000,
+      "development_folds": {"exploration": [0, 1, 2, 3, 4, 5, 6, 7], "model-validation": [[8, 9, 10, 11], [12, 13, 14, 15]], "promotion": [[16, 17, 18, 19], [20, 21, 22, 23]]},
+      "evaluation_seeds": [980000, 980001, 980002, 980003, 980004, 980005, 980006, 980007, 980008, 980009, 980010, 980011, 980012, 980013, 980014, 980015, 980016, 980017, 980018, 980019, 980020, 980021, 980022, 980023, 980024, 980025, 980026, 980027, 980028, 980029, 980030, 980031, 980032, 980033, 980034, 980035, 980036, 980037, 980038, 980039, 980040, 980041, 980042, 980043, 980044, 980045, 980046, 980047, 980048, 980049, 980050, 980051, 980052, 980053, 980054, 980055, 980056, 980057, 980058, 980059, 980060, 980061, 980062, 980063, 980064, 980065, 980066, 980067, 980068, 980069, 980070, 980071, 980072, 980073, 980074, 980075, 980076, 980077, 980078, 980079, 980080, 980081, 980082, 980083, 980084, 980085, 980086, 980087, 980088, 980089, 980090, 980091, 980092, 980093, 980094, 980095, 980096, 980097, 980098, 980099],
+      "capsule_manifest_sha256": "49bda134986dd6c3db0600c44e423aacea551f52a1fc0054254aebfec9aba0e2",
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/kangaroo-v5.1/.local/jaxatari/runs/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
+      "freshness_review": "Canonical main ledger, all reachable refs, registered worktrees and retained local JAXAtari records searched; no recorded overlap. No claim about unrecorded external use.",
+      "scope": "Inherits only the verified parent pre-evaluation policy and public learning artifacts. Parent final evaluation, opaque checkpoints and private history excluded. Fresh 100-seed final panel."
     }
   ]
 }

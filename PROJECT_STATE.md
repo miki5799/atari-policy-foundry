@@ -556,3 +556,20 @@ Fresh independent English capsules are reserved on `montezuma-v5@b46799b` and
 100-seed final panels 960000..960099 and 970000..970099. Montezuma uses the
 newly installed original-like shared assets directly; the supervisor freezes
 the complete runtime and asset identity before learning.
+
+## V5.1 cumulative continuations — 8 September 2026
+
+`jaxatari-scaffold-v5.1@c98f62d` leaves fresh v5 defaults unchanged and adds
+an audited cumulative continuation: a parent 45-minute/500,000-frame allowance
+plus 75 new minutes/500,000 new frames totals two hours and one million frames.
+Only the parent's pre-evaluation frozen policy and public learning artifacts
+transfer; final-panel data, opaque checkpoints and private broker history do
+not. Two targeted zero-frame tests passed.
+
+Kangaroo continuation `jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation`
+is reserved on `kangaroo-v5.1@8cc0a62` with GPT-5.6-Sol/xhigh and fresh final
+seeds 980000..980099. It inherits parent run
+`jaxatari-kangaroo-v5-sol-xhigh-20260908-01` at its verified pre-evaluation
+freeze. Montezuma's matching continuation branch is prepared at
+`montezuma-v5.1@742b80b` and awaits the parent freeze before capsule export and
+panel reservation.
