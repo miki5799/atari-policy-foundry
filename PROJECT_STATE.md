@@ -437,3 +437,7 @@ sensor, actions, randomness and row semantics are unchanged, and 53/53 tests
 passed without game frames. Final seeds 920000–920019 are reserved here before
 execution and remain inaccessible to the learner. Compact pre-run records are at
 `research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/`.
+Learning started at 2026-09-08T07:59:59.454877+00:00, deadline 09:59:59 UTC.
+Actual selected-Python and protected-source denial preflight passed with zero
+frames. Learner context `01a08007-fbdb-79c2-872b-7a974302721c`, supervisor PID
+43715. Supervisor owns freeze/final evaluation and runs independently.
