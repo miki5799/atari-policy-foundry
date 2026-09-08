@@ -459,3 +459,14 @@ without corruption. History used 139373628 of 536870912 accounted bytes and
 passed integrity checks. Learner exit 0; all 4204 runtime files and frozen policy
 verified unchanged. Compact result:
 `research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/RESULT.md`.
+
+## Shared original-like JAXAtari assets installed — 8 September 2026
+
+At the user's request and after the official ownership/non-distribution
+confirmation, the shared asset package was replaced in place. 3,881 sprite
+files and 69 state files; 3,353 sprites changed and 36 added versus the old
+freeze. Original mode is active. No policy tests or game frames were run; no
+second installation, policy changes or Python-package changes. Existing result
+identities remain historical. New processes across default JAXAtari worktrees
+use these assets; OCAtari is unaffected. See
+[installation record](research/jaxatari/assets_original_2026-09-08/REPORT.md).

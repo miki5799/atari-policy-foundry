@@ -4215,6 +4215,15 @@
       "result_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/RESULT.md",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
       "note": "Fresh final panel consumed only after freeze. Parent-panel comparison is descriptive because panels differ. User-reported laptop sleep/offline time consumed fixed wall clock but the run resumed; recoverable errors are retained. No coordinator gameplay intervention or extra evaluation."
+    },
+    {
+      "at": "2026-09-08T09:57:47.324634+00:00",
+      "kind": "shared-jaxatari-asset-replacement",
+      "status": "completed",
+      "scope": "User-confirmed original-like package replaces shared alternatives; no second install, policy tests or native frames.",
+      "record_path": "research/jaxatari/assets_original_2026-09-08/REPORT.md",
+      "asset_tree_sha256": "62841cc430a24434c901bd5a6d922ec932529cd42e586fa60c6d023516c3d7b6",
+      "native_frames": 0
     }
   ]
 }
