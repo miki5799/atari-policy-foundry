@@ -567,9 +567,10 @@ transfer; final-panel data, opaque checkpoints and private broker history do
 not. Two targeted zero-frame tests passed.
 
 Kangaroo continuation `jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation`
-is reserved on `kangaroo-v5.1@8cc0a62` with GPT-5.6-Sol/xhigh and fresh final
+started on `kangaroo-v5.1@17e1e95` with GPT-5.6-Sol/xhigh and fresh final
 seeds 980000..980099. It inherits parent run
 `jaxatari-kangaroo-v5-sol-xhigh-20260908-01` at its verified pre-evaluation
-freeze. Montezuma's matching continuation branch is prepared at
-`montezuma-v5.1@742b80b` and awaits the parent freeze before capsule export and
-panel reservation.
+freeze; its learning deadline is 16:09:54 UTC. Montezuma's matching continuation
+`jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation` is reserved on
+`montezuma-v5.1@a11b776` with fresh final seeds 990000..990099 after its parent
+freeze became available.
