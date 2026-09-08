@@ -423,3 +423,17 @@ intervention; 4204 runtime files and final policy verified unchanged. Compact
 policy/results/usage: research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/.
 This completion supersedes the preceding active-run status; see RESULT.md for
 quota, generalization and sensor-comparison limitations. No new evaluation run.
+
+## Ms. Pac-Man cumulative continuation reserved — 2026-09-08
+
+`jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02` is reserved on
+`mspacman-v3.0.1@dfdeb05`. Fresh isolated GPT-5.6-Sol/xhigh context, CPU,
+7200 seconds and 1M **new** native learning frames. It cumulatively inherits only
+the exact parent policy `50a8dd…591981`, unchanged manual/interface rules and a
+sanitized public-development handoff; parent final-evaluation data, private/native
+data and opaque history handles are excluded. Scaffold v3.0.2 raises the lossless
+public-history payload limit to 512 MiB after the parent's measured quota failure;
+sensor, actions, randomness and row semantics are unchanged, and 53/53 tests
+passed without game frames. Final seeds 920000–920019 are reserved here before
+execution and remain inaccessible to the learner. Compact pre-run records are at
+`research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/`.
