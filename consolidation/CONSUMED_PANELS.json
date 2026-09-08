@@ -4552,6 +4552,26 @@
       "capsule_manifest_sha256": "f8c4040f7a50dbfbd2f8cab69ba8620a0b997968a2f74a25da38a159fc50f5f1",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01",
       "scope": "Fresh independent English seven-file v5.2 capsule; no inherited policy or findings; CPU natural-control track; final evaluation separate from learning caps."
+    },
+    {
+      "at": "2026-09-08T20:18:27Z",
+      "namespace": "jaxatari/mspacman/semantic-objects-v1/v5.1.2/sol-high",
+      "status": "reserved-before-execution",
+      "branch": "mspacman-v5.1.2",
+      "source_commit": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
+      "reservation_commit": "7fd075c",
+      "run_id": "jaxatari-mspacman-v512-sol-high-20260908-01",
+      "game": "mspacman",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "prompt_language": "English",
+      "learning_seconds": 2700,
+      "native_frame_budget": 500000,
+      "development_folds": {"exploration": [0, 1, 2, 3, 4, 5, 6, 7], "model-validation": [[8, 9, 10, 11]], "promotion": [[12, 13, 14, 15]]},
+      "evaluation_seeds": [1020000, 1020001, 1020002, 1020003, 1020004, 1020005, 1020006, 1020007, 1020008, 1020009, 1020010, 1020011, 1020012, 1020013, 1020014, 1020015, 1020016, 1020017, 1020018, 1020019],
+      "capsule_manifest_sha256": "4793e1826f4cdd0eb57b5053a24113e6eb8035ddd5f062aa4e348c8c31449d09",
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1.2/.local/jaxatari/runs/jaxatari-mspacman-v512-sol-high-20260908-01",
+      "scope": "Fresh independent English v5.1.2 capsule retaining the v5.1 system-identification contract while reducing routine candidate and robustness evaluation overhead; CPU natural-control track; final evaluation separate from learning caps."
     }
   ]
 }
