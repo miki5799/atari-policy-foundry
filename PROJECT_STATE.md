@@ -1,5 +1,24 @@
 # Current research state
 
+## Ms. Pac-Man v5.1 comparison — 9 September 2026
+
+Coordinator analysis on `mspacman-v5.1@8856d86` confirms the independent run
+completed 100 natural final episodes on 8 September at 22:07:28 UTC: mean
+1394.9, median 1160, IQM 1167.2, no censors. Seeds 1030000–1030099 are consumed.
+Learning used 138815 frames in about 39 minutes (45min/500K allowance).
+The user-authorized post-hoc v4 final at `mspacman-v4@889495c` consumed seeds
+930000–930019: mean 6565.5, median 4940, IQM 5496, 20 natural episodes.
+This supersedes older reserved-unused statements only for those completed panels;
+the historical v4 supervisor/schema failure remains preserved.
+
+v5.1 learned local routing/avoidance but did not demonstrate v4's maze progression,
+risk-weighted corridor routing or reliable high-value ghost chains. Different
+policies, budgets, seeds and new 0–30 repeated NOOP starts (up to 120 native
+frames) prevent causal attribution to sticky-action removal. Analysis used no
+new game frames or panel seeds. Report on the result branch:
+`research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md`.
+
+
 Updated 8 September 2026. This is the coordinator's overview, not input for an
 independent discovery agent. `main` is the canonical coordination branch in
 `atari_policy_foundry_mirror`. Implementations and experiments remain separate.
