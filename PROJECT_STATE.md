@@ -1,5 +1,18 @@
 # Current research state
 
+## Ms. Pac-Man v4.2 reserved — 10 September 2026
+
+Fresh independent run `jaxatari-mspacman-v42-sol-xhigh-20260910-01` is reserved
+on `mspacman-v4.2@ab0791b`, production source `141bfcd`, scaffold `179d639`.
+English original-v4 prompt adapted only for exact continuations and STOP
+preflight; GPT-5.6-Sol/xhigh, CPU, 7200s/1M frames, zero sticky probability,
+no NOOP startup, original v4 native seed mapping. Final seeds 1100000–1100019
+reserved after canonical/ref/retained-source review; hidden until freeze.
+Fresh ten-file capsule, empty memory/no policy. Supervisor will own preflight,
+learning, freeze and final evaluation. No diagnostic frames used. Evidence:
+`research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/` on that branch.
+
+
 ## Original-v4 control ablation prepared — 10 September 2026
 
 `jaxatari-scaffold-v4.2@179d639` is the user-requested alternative built directly
