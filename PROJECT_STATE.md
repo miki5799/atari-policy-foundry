@@ -1,5 +1,19 @@
 # Current research state
 
+## Ms. Pac-Man v4.2 learning — 10 September 2026
+
+`jaxatari-mspacman-v42-sol-xhigh-20260910-01` started 02:14:35 UTC; deadline
+04:14:35 UTC. Run branch `mspacman-v4.2@4285202`, production source `141bfcd`.
+Actual Python 3.12/source-denial preflight passed before the clock. Independent
+English Sol/xhigh, CPU, 7200s/1M frames, no sticky actions or NOOP startup.
+Supervisor PID 47372, learner PID 47390, isolated context
+`01a08918-7fcd-79e0-b092-f5faf37f5c5e`. The supervisor owns freeze and final
+panel 1100000–1100019; no game-specific intervention. Chat heartbeat
+`ms-pac-man-v4-2-beobachten` checks every five minutes for meaningful results
+and terminal archival. Raw artifacts and compact launch/monitor instructions
+are recorded in the run branch's `research/jaxatari/runs/` directory.
+
+
 ## Ms. Pac-Man v4.2 reserved — 10 September 2026
 
 Fresh independent run `jaxatari-mspacman-v42-sol-xhigh-20260910-01` is reserved

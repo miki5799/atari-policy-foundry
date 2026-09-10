@@ -2006,6 +2006,77 @@
   ],
   "new_learning_events": [
     {
+      "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+      "started_at": "2026-09-10T02:14:35.116115+00:00",
+      "learning_deadline": "2026-09-10T04:14:35.116115+00:00",
+      "supervisor_pid": 47372,
+      "learner_pid": 47390,
+      "learner_thread_id": "01a08918-7fcd-79e0-b092-f5faf37f5c5e",
+      "source_commit": "141bfcd",
+      "reservation_commit": "ab0791b",
+      "main_reservation_commit": "ab7954b",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "run_kind": "independent",
+      "preflight_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "preflight_native_frames": 0,
+      "runtime_before_sha256": "e0940aed2666ddfb2dc06e6cd3d041825b274e805c88793ed1609d8d0c4ef732",
+      "capsule_inputs_sha256": "bce9944f955e5bd8a35dc5a9752ae9c30d5f519d6cc107bdbff709614afcedd9",
+      "observer_automation_id": "ms-pac-man-v4-2-beobachten",
+      "observer_interval_minutes": 5,
+      "at": "2026-09-10T02:14:35.116115+00:00",
+      "status": "learning",
+      "branch": "mspacman-v4.2",
+      "game": "mspacman",
+      "launch_commit": "4285202",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "evaluation_seeds": [
+        1100000,
+        1100001,
+        1100002,
+        1100003,
+        1100004,
+        1100005,
+        1100006,
+        1100007,
+        1100008,
+        1100009,
+        1100010,
+        1100011,
+        1100012,
+        1100013,
+        1100014,
+        1100015,
+        1100016,
+        1100017,
+        1100018,
+        1100019
+      ],
+      "scope": "Supervisor controls freeze/evaluation. Chat heartbeat observes every five minutes; no gameplay intervention."
+    },
+    {
       "game": "mspacman",
       "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
       "branch": "mspacman-v4.2",
