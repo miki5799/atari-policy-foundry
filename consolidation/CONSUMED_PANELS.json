@@ -3617,6 +3617,37 @@
   ],
   "new_scaffold_preparations": [
     {
+      "at": "2026-09-10",
+      "status": "prepared-tested-no-execution",
+      "branch": "jaxatari-scaffold-v4.2",
+      "commit": "179d639",
+      "production_change_commit": "52c6c6d",
+      "base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+      "scaffold_version": "4.2.0",
+      "purpose": "Preserve original v4 architecture and budgets while removing sticky actions; documented STOP preflight repair.",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "action_repeat": 4,
+      "sticky_probability": 0,
+      "random_noop_start": null,
+      "native_seed_mapping": "v4-split-first",
+      "final_panel_size": 20,
+      "evaluation_seeds": null,
+      "native_game_frames": 0,
+      "learner_calls": 0,
+      "held_out_seeds_consumed": [],
+      "verification": {
+        "tests_passed": 67,
+        "tests_skipped": 0,
+        "real_seatbelt_tests": 5,
+        "clean_ten_file_exports": 5,
+        "unchanged_v4_files_verified": 23
+      },
+      "report": "research/jaxatari/scaffolds/V4_2.md",
+      "evidence": "research/jaxatari/scaffolds/revision_v4_2_checks/evidence.json",
+      "limitation": "Synthetic control/protocol verification only; no gameplay improvement or native-game equivalence claim. Historical run contracts/results unchanged."
+    },
+    {
       "at": "2026-09-07T13:43:35.865650+00:00",
       "shared_source_commit": "9e865ac",
       "games": {

@@ -1,5 +1,24 @@
 # Current research state
 
+## Original-v4 control ablation prepared — 10 September 2026
+
+`jaxatari-scaffold-v4.2@179d639` is the user-requested alternative built directly
+from original v4 `9857797`, preserving its architecture, 7200-second / 1M-frame
+allowance, MODEL/FRONTIERS workflow, development folds and 20-seed final evaluator.
+Sticky actions are removed; reset performs no NOOP startup. The native seed
+mapping is exactly v4's first split key, rather than v5's direct-key mapping.
+Native game randomness, manuals, sensors and isolation remain unchanged. The
+known STOP-schema issue has a documented local preflight, without v4.1's budget
+reduction. No v5 capability-search redesign or learned policy is imported.
+
+All 67 tests passed, including five real Seatbelt checks and synthetic CPU-JAX
+control tests. Five clean ten-file game exports passed; no learner, Atari frames
+or held-out seeds were used. The root profile defaults to Ms. Pac-Man but remains
+disabled/unreserved. This is scaffold readiness, not a performance result.
+Entry on that branch: `research/jaxatari/scaffolds/V4_2.md`; reproducible audit and
+manifests: `research/jaxatari/scaffolds/revision_v4_2_checks/`.
+
+
 ## Ms. Pac-Man v5.1 comparison — 9 September 2026
 
 Coordinator analysis on `mspacman-v5.1@8856d86` confirms the independent run
