@@ -1,6 +1,28 @@
 # Current research state
 
-## Ms. Pac-Man v4.2 learning — 10 September 2026
+## Ms. Pac-Man v4.2 completed — 10 September 2026
+
+`mspacman-v4.2@296473f` archives independent run
+`jaxatari-mspacman-v42-sol-xhigh-20260910-01`, completed at 03:38:23 UTC.
+All 20 reserved seeds 1100000–1100019 are consumed: mean 1850.5, median 1670,
+IQM 1601; 20 natural game overs, zero censors/failures. Learning used 901601
+frames in 4910.67 seconds (81m50.67s), exit 0, both protected stages exhausted.
+Actual usage: 26230620 input (25722112 cached), 87345 output tokens.
+Policy `53e71a1d…e75a486`, 4244 selected runtime files, interpreter and package
+metadata verified unchanged. Original-v4 architecture/allowance/native seed
+mapping, no sticky actions and no NOOP startup. The STOP certificate was not
+required because fewer than 10% of frames remained; this was not a rejection.
+
+Final mean is 71.8% below v4 (6565.5) on a different panel. Development learned
+useful power cycles and local routing but never demonstrated a maze clear or
+bonus life; no causal sticky-action effect can be inferred from independent
+policies/runs. Report/policy/usage/audit on the result branch:
+`research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/RESULT.md`.
+No extra game execution or learner intervention. This completion supersedes
+active/reserved wording below for this run only; historical snapshots retain
+their original scope. Chat monitoring is being closed after archival.
+
+## Historical Ms. Pac-Man v4.2 launch — 10 September 2026
 
 `jaxatari-mspacman-v42-sol-xhigh-20260910-01` started 02:14:35 UTC; deadline
 04:14:35 UTC. Run branch `mspacman-v4.2@4285202`, production source `141bfcd`.

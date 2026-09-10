@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-09-08",
+  "as_of": "2026-09-10",
   "scope": "All reachable commits from source and mirror heads/tags at import; distinct historical ledger blobs and tracked envs/*/out/*.json episode records. Supplementary manually documented panels are listed separately. Absence is not proof of no unrecorded use. Supplementary entries include manually inspected other local roots (RGB discovery and NUDGE); all external use cannot be proven.",
   "refs": {
     "refs/heads/main": "b6b57fbbd0b8f61cc419c7775231a4a5614820dc",
@@ -1435,6 +1435,60 @@
     }
   ],
   "new_validation_events": [
+    {
+      "at": "2026-09-10T03:38:23.915135+00:00",
+      "status": "completed",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+      "branch": "mspacman-v4.2",
+      "result_commit": "296473f",
+      "source_commit": "141bfcd",
+      "scaffold_commit": "179d639",
+      "run_kind": "independent",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "main_reservation_commit": "ab7954b",
+      "evaluation_seeds": [
+        1100000,
+        1100001,
+        1100002,
+        1100003,
+        1100004,
+        1100005,
+        1100006,
+        1100007,
+        1100008,
+        1100009,
+        1100010,
+        1100011,
+        1100012,
+        1100013,
+        1100014,
+        1100015,
+        1100016,
+        1100017,
+        1100018,
+        1100019
+      ],
+      "final_panel_consumed": true,
+      "final_native_frames": 47893,
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "failed_episodes": 0,
+      "mean": 1850.5,
+      "median": 1670,
+      "iqm": 1601,
+      "learning_native_frames": 901601,
+      "learning_seconds": 4910.667234,
+      "development_folds_consumed": {
+        "model-validation": 2,
+        "promotion": 2
+      },
+      "policy_sha256": "53e71a1d5626c359623afdfb3c88fb1e81bccf9d2a8f001f28a551dd1e75a486",
+      "runtime_files_verified": 4244,
+      "artifact": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/RESULT.md",
+      "limitations": "Different final panel/policy from v4; one independent coding run, no causal sticky-action estimate. STOP certificate not required below 10% remaining frames. Runtime audit covers selected files and package metadata, not full OS/dependency closure. Historical reservation/launch events remain as dated records."
+    },
     {
       "game": "seaquest",
       "seeds": [
