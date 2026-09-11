@@ -1776,6 +1776,122 @@
       "freeze_sha256": "4f82b712073e264010e7d061fbbcb6951e1698c28cfdf3dc2831f77eee5b3c6e",
       "scope": "Both frozen policies, both conditions, same 20 fresh seeds; predeclared full factorial with no adaptation or reruns; only natural game-over returns aggregated; failures/censors retained. The paired sticky condition is the control for the requested no-sticky evaluation.",
       "freshness_review": "Canonical main and 56 reachable heads/remotes plus 302 retained records reviewed; no recorded match. Full report on evaluation branch; no claim about unrecorded use."
+    },
+    {
+      "at": "2026-09-11T14:05:00.993815+00:00",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-v4-sticky-ablation-20260911",
+      "branch": "mspacman-v4-sticky-ablation-20260911",
+      "status": "completed-consumed",
+      "result_commit": "94313d0",
+      "seeds": [
+        1300000,
+        1300001,
+        1300002,
+        1300003,
+        1300004,
+        1300005,
+        1300006,
+        1300007,
+        1300008,
+        1300009,
+        1300010,
+        1300011,
+        1300012,
+        1300013,
+        1300014,
+        1300015,
+        1300016,
+        1300017,
+        1300018,
+        1300019
+      ],
+      "policy_sha256": {
+        "v4-first": "5c6422f58e754217777166a1db3cbac066ccd0cb34f86249192618de9188272c",
+        "v4-replicate": "3f0e52f626ae378ea8d4cbba50b5c253acd46abe4933c61e11b1f6fa24c59d53"
+      },
+      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sticky-ablation-20260911/RESULT.md",
+      "result_sha256": "c691fc368699a147e8ff47f3754ed11e208be5915d14d522401f80c274464d4d",
+      "groups": {
+        "v4-first--no-sticky": {
+          "n": 20,
+          "natural": 20,
+          "failures": 0,
+          "censored": 0,
+          "mean": 4901.0,
+          "median": 4725.0,
+          "iqm": 4847.0,
+          "min": 1440.0,
+          "max": 8050.0,
+          "native_frames": 81773
+        },
+        "v4-first--sticky-025": {
+          "n": 20,
+          "natural": 20,
+          "failures": 0,
+          "censored": 0,
+          "mean": 5389.0,
+          "median": 5730.0,
+          "iqm": 5342.0,
+          "min": 2500.0,
+          "max": 8730.0,
+          "native_frames": 91329
+        },
+        "v4-replicate--no-sticky": {
+          "n": 20,
+          "natural": 20,
+          "failures": 0,
+          "censored": 0,
+          "mean": 5523.0,
+          "median": 5840.0,
+          "iqm": 5598.0,
+          "min": 3080.0,
+          "max": 8850.0,
+          "native_frames": 67286
+        },
+        "v4-replicate--sticky-025": {
+          "n": 20,
+          "natural": 20,
+          "failures": 0,
+          "censored": 0,
+          "mean": 5560.5,
+          "median": 5770.0,
+          "iqm": 5639.0,
+          "min": 3070.0,
+          "max": 8200.0,
+          "native_frames": 73006
+        }
+      },
+      "paired_effects": {
+        "v4-first": {
+          "n": 20,
+          "mean_difference": -488.0,
+          "median_difference": -200.0,
+          "mean_percent_change": -9.055483392095008,
+          "wins": 9,
+          "ties": 0,
+          "losses": 11
+        },
+        "v4-replicate": {
+          "n": 20,
+          "mean_difference": -37.5,
+          "median_difference": 120.0,
+          "mean_percent_change": -0.674399784192069,
+          "wins": 12,
+          "ties": 0,
+          "losses": 8
+        }
+      },
+      "native_frames": 313394,
+      "all_80_natural": true,
+      "runtime_and_policies_unchanged": true,
+      "scope": "User-requested evaluation of both frozen original-v4 policies without sticky actions, with predeclared paired sticky controls. No learning or policy edits.",
+      "limitations": [
+        "Two fixed policies, 20 shared seeds; no causal discovery comparison.",
+        "One sticky stream per native seed; only initial native RNG matches, trajectories diverge.",
+        "Both descriptive paired bootstrap 95% intervals include zero; no established advantage or equivalence.",
+        "JAX-specific public observation; no ALE equivalence."
+      ]
     }
   ],
   "new_diagnostic_events": [

@@ -1,6 +1,30 @@
 # Current research state
 
-## Fixed v4 policies: sticky-action ablation reserved — 11 September 2026
+## Fixed v4 policies remain strong without sticky actions — 11 September 2026
+
+User-requested paired evaluation completed at 14:02:11 UTC and is archived on
+`mspacman-v4-sticky-ablation-20260911@94313d0`. Both exact frozen v4 policies
+were tested with zero and 0.25 sticky probability on shared fresh seeds
+1300000–1300019: all 80 episodes natural, no failures/censors/retries, 313394
+native frames in 337.84 seconds. No learning or policy modifications.
+
+First v4: mean 4901 without sticky versus 5389 with sticky (-9.1%); no-sticky
+median 4725, IQM 4847. New v4: 5523 versus 5560.5 (-0.7%); no-sticky median
+5840, IQM 5598. Paired wins/losses without sticky are 9/11 and 12/8.
+Both descriptive paired bootstrap 95% mean-difference intervals include zero
+([-1368.5,369.0] and [-936.5,794.5]); no established advantage or equivalence.
+
+4244 selected runtime files per condition, 55 packages and both policy hashes
+verified unchanged; all individual scores/aggregates independently checked.
+Same game source/native seed mapping, sensor, four-frame repeat and no NOOPs.
+This demonstrates strong no-sticky execution of both learned v4 policies and
+weakens a necessary-sticky-timing explanation for v4.2's weak scores. Why
+independent discovery diverges remains unresolved; training-time stochasticity
+could still matter. v4.2's earlier panels are unpaired reference values only.
+No further episodes or learner restarts authorized by this completed evaluation.
+Report: research/jaxatari/runs/jaxatari-mspacman-v4-sticky-ablation-20260911/RESULT.md.
+
+## Historical reservation: fixed v4 policies sticky-action ablation — 11 September 2026
 
 User requested testing both learned v4 policies without sticky actions.
 Branch `mspacman-v4-sticky-ablation-20260911@e288e54` freezes exact policies
