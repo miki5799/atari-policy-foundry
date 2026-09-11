@@ -1,5 +1,18 @@
 # Current research state
 
+## Both Ms. Pac-Man learners active — 11 September 2026
+
+Both starts passed actual Python/source-denial isolation and entered learning at
+11:33:31 UTC; deadlines 13:33:31 UTC (15:33 CEST). v4.2 continuation supervisor
+77678 / learner 77703, context 01a0903e-9478-7d11-b287-9f559478a13e;
+original-v4 replicate supervisor 77679 / learner 77704, context
+01a0903e-9559-7d93-922d-81b9a9812823. Actual start records and preflight proofs
+are committed on each run branch under its research/jaxatari/runs directory.
+Heartbeat ms-pac-man-v4-2-beobachten was reactivated for both arms, every five
+minutes, quiet unless results/progress/failure are meaningful. No changes or
+hints to either learner. After each terminal result, archive on its branch and
+update main's consumption ledger; pause observation after both are archived.
+
 ## Ms. Pac-Man continuation and original-v4 replicate reserved — 11 September 2026
 
 User requested continued v4.2 learning and a completely new original-v4 run.
