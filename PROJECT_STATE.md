@@ -1,6 +1,27 @@
 # Current research state
 
-## Both Ms. Pac-Man learners active — 11 September 2026
+## v4.2 continuation completed; original-v4 replicate still learning — 11 September 2026
+
+`mspacman-v42-cont-20260911@f0928a8` archives
+`jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont`, completed 12:26:02 UTC.
+All final seeds 1200000–1200019 consumed: 20 natural endings, no final censors
+or failures; mean 2378, median 2125, IQM 2239. This is +28.5% mean versus the
+parent's different panel, not a paired causal estimate. New learning used
+570771 charged / 570575 completed frames in 3024.57s. Parent plus continuation:
+1472372 charged frames / 7935.24 actual seconds from 2M-frame / 14400s allowances.
+Voluntary stop with required valid STOP; all protected folds exhausted. No maze
+clear or bonus life demonstrated; one recovered PolicyError remains recorded.
+Policy 0e478b14…5c1926, inherited baseline and 4244 runtime files verified.
+Report/policy/usage/audit: research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/RESULT.md.
+
+Do not reopen or rearchive this completed arm automatically. Original-v4 run
+`jaxatari-mspacman-v4-sol-xhigh-20260911-02` remains learning at the 12:31 UTC
+snapshot (586183 frames, best eight-seed explore mean 7917.5; no final result).
+Heartbeat ms-pac-man-v4-2-beobachten continues for that remaining arm only;
+pause it after the v4 final result/failure has also been archived and reported.
+Historical reservations/launches below retain their original scope.
+
+## Historical launch of both Ms. Pac-Man learners — 11 September 2026
 
 Both starts passed actual Python/source-denial isolation and entered learning at
 11:33:31 UTC; deadlines 13:33:31 UTC (15:33 CEST). v4.2 continuation supervisor
