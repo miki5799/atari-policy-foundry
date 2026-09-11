@@ -2,9 +2,11 @@
 
 ## Seaquest v4.2 completed; Frostbite remains learning — 11 September 2026
 
-`seaquest-v4.2@1863dbb3d155061d0859727ea7ebdcbc0d40f6b3` archives `jaxatari-seaquest-v42-sol-xhigh-20260911-01`, completed
+`seaquest-v4.2@b665953f5edd20942328d25766b0b35c9fbbfe98` archives `jaxatari-seaquest-v42-sol-xhigh-20260911-01`, completed
 16:08:25 UTC. Final seeds 1410000–1410019 consumed: all 20 natural, zero
-censors/failures; mean 24886.5, median 19280, IQM 22166, range 5210–56810.
+censors/failures; mean 24886.5 (HNS 59.11%), median 19280 (45.76%),
+IQM 22166 (52.63%), range 5210–56810. HNS uses the descriptive original-Atari
+reference random 68.4 / human 42054.7; no equal-condition claim.
 Learning used 974126 frames / 1828.785932s, exit 0; one model-validation and
 one promotion fold consumed. Exact selected policy ceaa5c79…e69b39 tested in
 both folds; promotion had three natural episodes (mean 7353.33) plus one

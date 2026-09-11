@@ -1963,7 +1963,7 @@
       "game": "seaquest",
       "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
       "branch": "seaquest-v4.2",
-      "archive_commit": "1863dbb3d155061d0859727ea7ebdcbc0d40f6b3",
+      "archive_commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
       "seeds": [
         1410000,
         1410001,
@@ -2010,7 +2010,12 @@
         "Promotion natural mean 7353.33 excludes the separate 23170 guard censor.",
         "STOP not required below 10% remaining frames; original outcome preserved.",
         "No new game execution during archival."
-      ]
+      ],
+      "hns_percent": {
+        "mean": 59.1099954032625,
+        "median": 45.75683020413801,
+        "iqm": 52.63050090148454
+      }
     }
   ],
   "new_diagnostic_events": [

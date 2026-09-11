@@ -39,3 +39,11 @@ Do not commit from an outdated new-task checkout onto main. No additional game
 frames or discovery calls for archival. If genuinely blocked, report what remains.
 Pause this heartbeat after BOTH runs have been archived (or terminal failures
 preserved). Final results and report links go only to this new observation task.
+
+User reporting preference, 11 September 2026: accompany every reported score with
+HNS percent = 100 * (score - random)/(human - random). Frostbite: random 65.2,
+human 4334.7; Seaquest: random 68.4, human 42054.7. Source: Google DeepMind
+https://github.com/google-deepmind/dqn_zoo/blob/master/dqn_zoo/atari_data.py .
+This is an original-Atari reference scale, not equal JAX/ALE conditions. Keep
+censored scores/HNS separate. Seaquest is archived at b665953f5edd20942328d25766b0b35c9fbbfe98;
+continue observation and terminal archival for Frostbite only.
