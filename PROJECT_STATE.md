@@ -19,7 +19,7 @@ mean 24886.5 / HNS 59.11%, median 19280 / 45.76%, IQM 22166 / 52.63%.
 Both final panels are consumed. No new game execution or learner intervention
 during archival. HNS is a descriptive original-Atari reference scale, not equal
 JAX/ALE conditions; one independent run per game, no causal cross-run claim.
-Both arms are terminal and archived: pause the existing observation heartbeat.
+Both arms are terminal and archived; the existing observation heartbeat is PAUSED.
 No automatic restart, extra evaluations or return messages to the original task.
 Historical snapshots below retain their timestamped scope.
 

@@ -52,3 +52,6 @@ Terminal update: both runs are archived. Frostbite 2f9aa025ce638a9378c774a3ac1be
 Seaquest b665953f5edd20942328d25766b0b35c9fbbfe98. Both 20-seed final panels
 were consumed with all episodes natural and zero final errors/censors.
 Pause the existing heartbeat; no automatic restart or further game execution.
+
+Closure verified: existing heartbeat ms-pac-man-v4-2-beobachten is PAUSED.
+Live registry marks both runs archived. No further scheduled observation required.
