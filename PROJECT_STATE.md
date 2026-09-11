@@ -1,5 +1,17 @@
 # Current research state
 
+## Frostbite and Seaquest v4.2 ready to launch — 11 September 2026
+
+Prepared/frozen capsules: frostbite-v4.2@793e2eb (production 84ac7a9) and
+seaquest-v4.2@e62f59b (production 8f71c96). Both have ten fresh files, empty
+memory and no policy. 67/69 tests passed (five opt-in platform tests skipped);
+actual policy isolation, all 18 actions and exact native replay passed in
+176 diagnostic frames each. Seaquest's public dictionaries matched the legacy
+Seaquest sensor exactly at the checked native arrival. Runtime identities
+4244/4247 files remained unchanged. Supervisor source-denial checks run at launch.
+New observation task requested; pending app task creation must be resolved before
+activating its heartbeat. Original task must receive no scheduled reports.
+
 ## Frostbite and Seaquest v4.2 requested and reserved — 11 September 2026
 
 Two fresh independent English Sol/xhigh runs are being prepared on separate
