@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-09-10",
+  "as_of": "2026-09-11",
   "scope": "All reachable commits from source and mirror heads/tags at import; distinct historical ledger blobs and tracked envs/*/out/*.json episode records. Supplementary manually documented panels are listed separately. Absence is not proof of no unrecorded use. Supplementary entries include manually inspected other local roots (RGB discovery and NUDGE); all external use cannot be proven.",
   "refs": {
     "refs/heads/main": "b6b57fbbd0b8f61cc419c7775231a4a5614820dc",
@@ -2059,6 +2059,186 @@
     }
   ],
   "new_learning_events": [
+    {
+      "at": "2026-09-11T11:31:05.880893+00:00",
+      "status": "reserved-before-execution",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
+      "branch": "mspacman-v42-cont-20260911",
+      "source_commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
+      "run_kind": "cumulative-continuation",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            1220000,
+            1220001,
+            1220002,
+            1220003
+          ],
+          [
+            1220004,
+            1220005,
+            1220006,
+            1220007
+          ]
+        ],
+        "promotion": [
+          [
+            1220008,
+            1220009,
+            1220010,
+            1220011
+          ],
+          [
+            1220012,
+            1220013,
+            1220014,
+            1220015
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        1200000,
+        1200001,
+        1200002,
+        1200003,
+        1200004,
+        1200005,
+        1200006,
+        1200007,
+        1200008,
+        1200009,
+        1200010,
+        1200011,
+        1200012,
+        1200013,
+        1200014,
+        1200015,
+        1200016,
+        1200017,
+        1200018,
+        1200019
+      ],
+      "scaffold_version": "4.2.0",
+      "action_repeat": 4,
+      "sticky_probability": 0,
+      "random_noop_start": null,
+      "native_seed_mapping": "v4-split-first",
+      "scope": "User-authorized fresh continuation",
+      "capsule_manifest_sha256": "e5226053ec7e4042eda32410a2c8f751a1f7913a3093c6acce0533e1e4edee6c",
+      "reservation_commit": "2b463aa",
+      "artifact": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/PREPARATION.md",
+      "continuation": {
+        "parent_run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+        "parent_policy_sha256": "53e71a1d5626c359623afdfb3c88fb1e81bccf9d2a8f001f28a551dd1e75a486",
+        "inherited_policy_file": "policy.py",
+        "baseline_policy_file": "baseline_policy.py",
+        "handoff_file": "HANDOFF.md",
+        "handoff_sha256": "026712c0e2af68823197b5724d62611884ad5278156c1f6d112142c777dfae0f",
+        "parent_final_evaluation_excluded": true,
+        "opaque_parent_history_imported": false
+      },
+      "freshness_review": "Canonical main and 56 branch/remote tips plus 278 retained JSON records reviewed before preparing these reservations; no matching seeds. No claim about unrecorded external use."
+    },
+    {
+      "at": "2026-09-11T11:31:05.980792+00:00",
+      "status": "reserved-before-execution",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+      "branch": "mspacman-v4-replicate-20260911",
+      "source_commit": "93f07da968676beb4135bbf48f516796bb200ec7",
+      "run_kind": "independent",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        1210000,
+        1210001,
+        1210002,
+        1210003,
+        1210004,
+        1210005,
+        1210006,
+        1210007,
+        1210008,
+        1210009,
+        1210010,
+        1210011,
+        1210012,
+        1210013,
+        1210014,
+        1210015,
+        1210016,
+        1210017,
+        1210018,
+        1210019
+      ],
+      "scaffold_version": "4.0.0",
+      "action_repeat": 4,
+      "sticky_probability": 0.25,
+      "random_noop_start": null,
+      "native_seed_mapping": "v4-split-first",
+      "scope": "User-authorized independent original-v4 replicate; no inherited learning findings",
+      "capsule_manifest_sha256": "16423365468814b46a7833a6aa818b3b41a4adc83b2ca77d3ab09a6f3657c36e",
+      "reservation_commit": "ebba692",
+      "artifact": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/PREPARATION.md",
+      "freshness_review": "Canonical main and 56 branch/remote tips plus 278 retained JSON records reviewed before preparing these reservations; no matching seeds. No claim about unrecorded external use."
+    },
     {
       "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
       "started_at": "2026-09-10T02:14:35.116115+00:00",

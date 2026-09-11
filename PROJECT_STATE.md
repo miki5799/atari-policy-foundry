@@ -1,5 +1,27 @@
 # Current research state
 
+## Ms. Pac-Man continuation and original-v4 replicate reserved — 11 September 2026
+
+User requested continued v4.2 learning and a completely new original-v4 run.
+Both use fresh isolated Sol/xhigh contexts, CPU, 7200 seconds / 1M NEW frames.
+`mspacman-v42-cont-20260911@2b463aa` inherits only the pre-evaluation policy
+53e71a1d…e75a486 and sanitized public learning notes from the completed v4.2
+parent. Parent final scores/private histories/opaque handles are excluded.
+Fresh protected development seeds 1220000–1220015; final 1200000–1200019.
+`mspacman-v4-replicate-20260911@ebba692` starts from original source 93f07da,
+with sticky probability 0.25 and original 0..23 development folds. Fresh final
+1210000–1210019, empty memory/no policy or findings. Only the existing exact
+STOP schema is disclosed in exported RUN.md; all original production code and
+other nine capsule inputs are unchanged. Neither arm adds automatic NOOP starts.
+
+Both final panels and the continuation's new protected folds were checked against
+canonical/reachable/retained records before reservation. Suites passed: 67 and
+62 tests respectively, each skipping five unchanged real Seatbelt checks; actual
+supervisor preflights must pass before learning. 4244 parent runtime files still
+match. Supervisors own freeze/evaluation; coordinator must not inject gameplay
+hints. Concurrent CPU runs can reduce wall-time throughput. These arms differ in
+ancestry and control, and are not a paired causal comparison.
+
 ## Ms. Pac-Man v4.2 completed — 10 September 2026
 
 `mspacman-v4.2@296473f` archives independent run
