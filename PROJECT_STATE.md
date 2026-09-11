@@ -1,5 +1,21 @@
 # Current research state
 
+## Three weak Ms. Pac-Man v5.x discoveries identified — 11 September 2026
+
+Read-only coordinator comparison identifies completed independent v5.1/xhigh,
+v5.1.2/high and v5.2/high runs (all 8 September), final means 1394.9 / 1744.5 /
+1517.5, all 100 / 20 / 20 final episodes natural. Plain v5 was preparation only.
+All used 45min/500K allowances and no-sticky 0–120-native-frame NOOP starts;
+actual learning was 39m05.5s / 33m53.9s / 26m24.6s. None exhausted frames.
+The selected policies share fragile wall-derived pixel routing with local danger
+and stall heuristics; isolated high ghost chains did not become reliable maze
+progression. v5.1.2 selected its final recovery fix after protected folds tested
+a precursor. v5.2's reduced documentation burden did not yield a strong policy.
+All 140 individual final records and aggregates plus frozen policy hashes were
+checked, without new game frames or a repeat full runtime audit. Archived source,
+frozen notes, results and report: research/jaxatari/analyses/mspacman-v5x-20260911/.
+These coordinator findings are never independent-discovery capsule inputs.
+
 ## Fixed v4 policies remain strong without sticky actions — 11 September 2026
 
 User-requested paired evaluation completed at 14:02:11 UTC and is archived on
