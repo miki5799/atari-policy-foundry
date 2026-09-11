@@ -1,5 +1,22 @@
 # Current research state
 
+## Frostbite and Seaquest v4.2 requested and reserved — 11 September 2026
+
+Two fresh independent English Sol/xhigh runs are being prepared on separate
+frostbite-v4.2 and seaquest-v4.2 branches from scaffold 179d639. Each receives
+7200 seconds / 1M learning frames, no sticky actions or NOOP starts, repeat four,
+v4 native seed mapping, original development folds and 20 fresh final seeds.
+Frostbite final 1400000–1400019; Seaquest final 1410000–1410019. Diagnostic-only
+seeds 1420000 / 1420001 are reserved with 2048-frame caps each before execution.
+Seaquest requires a binding of the retained public-only Seaquest observation;
+no historical policy/findings transfer. Frostbite keeps its qualified v4 manual.
+
+The user requests scheduled observations in a NEW task. This original task
+will receive no further scheduled progress; the user will transfer final results.
+Handoff: research/jaxatari/coordination/frostbite-seaquest-v42-20260911/MONITOR.md.
+Live external registry is specified there. Launch coordinator owns preparation;
+new task owns observation and eventual terminal archival after confirmed launch.
+
 ## Three weak Ms. Pac-Man v5.x discoveries identified — 11 September 2026
 
 Read-only coordinator comparison identifies completed independent v5.1/xhigh,

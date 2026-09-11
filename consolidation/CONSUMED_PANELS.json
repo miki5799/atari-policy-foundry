@@ -1892,6 +1892,70 @@
         "Both descriptive paired bootstrap 95% intervals include zero; no established advantage or equivalence.",
         "JAX-specific public observation; no ALE equivalence."
       ]
+    },
+    {
+      "at": "2026-09-11T15:32:15.391262+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "game": "frostbite",
+      "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+      "branch": "frostbite-v4.2",
+      "scaffold_base": "179d639",
+      "seeds": [
+        1400000,
+        1400001,
+        1400002,
+        1400003,
+        1400004,
+        1400005,
+        1400006,
+        1400007,
+        1400008,
+        1400009,
+        1400010,
+        1400011,
+        1400012,
+        1400013,
+        1400014,
+        1400015,
+        1400016,
+        1400017,
+        1400018,
+        1400019
+      ],
+      "kind": "fresh independent v4.2 discovery final; not yet executed",
+      "scope": "Freeze prepared source, evaluator, runtime and capsule before learner launch; no inheritance."
+    },
+    {
+      "at": "2026-09-11T15:32:15.391262+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "game": "seaquest",
+      "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+      "branch": "seaquest-v4.2",
+      "scaffold_base": "179d639",
+      "seeds": [
+        1410000,
+        1410001,
+        1410002,
+        1410003,
+        1410004,
+        1410005,
+        1410006,
+        1410007,
+        1410008,
+        1410009,
+        1410010,
+        1410011,
+        1410012,
+        1410013,
+        1410014,
+        1410015,
+        1410016,
+        1410017,
+        1410018,
+        1410019
+      ],
+      "kind": "fresh independent v4.2 discovery final; not yet executed",
+      "scope": "Freeze prepared source, evaluator, runtime and capsule before learner launch; no inheritance."
     }
   ],
   "new_diagnostic_events": [
@@ -2329,6 +2393,30 @@
         "Initial seed choice rejected before first frame; amended reservation ff56c0a.",
         "Zero-frame test fixture NamedTuple mutation syntax corrected."
       ]
+    },
+    {
+      "at": "2026-09-11T15:32:15.391262+00:00",
+      "status": "reserved-before-execution",
+      "game": "frostbite",
+      "branch": "frostbite-v4.2",
+      "seeds": [
+        1420000
+      ],
+      "native_frame_limit": 2048,
+      "kind": "fixed-action CPU binding / exact replay / policy-isolation preflight; no learned policy",
+      "evidence_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/preflight"
+    },
+    {
+      "at": "2026-09-11T15:32:15.391262+00:00",
+      "status": "reserved-before-execution",
+      "game": "seaquest",
+      "branch": "seaquest-v4.2",
+      "seeds": [
+        1420001
+      ],
+      "native_frame_limit": 2048,
+      "kind": "fixed-action CPU binding / exact replay / policy-isolation preflight; no learned policy",
+      "evidence_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.2/research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/preflight"
     }
   ],
   "new_learning_events": [
