@@ -1,6 +1,28 @@
 # Current research state
 
-## v4.2 continuation completed; original-v4 replicate still learning — 11 September 2026
+## Both requested Ms. Pac-Man runs completed — 11 September 2026
+
+Original-v4 replicate `mspacman-v4-replicate-20260911@7c0d394`, run
+`jaxatari-mspacman-v4-sol-xhigh-20260911-02`, completed 12:36:09 UTC.
+All final seeds 1210000–1210019 consumed: 20 natural endings, zero censors or
+failures; mean 6062, median 6025, IQM 5887, range 3220–9800. Learning used
+586183 native frames in 3633.65s (60m33.65s), exit 0, required STOP validated.
+Final policy 3f0e52f6…4c59d53 and 4244 selected runtime files verified unchanged.
+Actual CLI usage: 21543404 input (21285504 cached), 99280 output tokens.
+Protected folds tested ancestors; exact final selection occurred afterwards.
+Against first v4's different panel: mean -7.7%, median +22.0%, IQM +7.1%.
+No causal sticky-action conclusion. Original production source 93f07da unchanged;
+only exact STOP schema disclosed in RUN.md before launch. Report and full compact
+evidence on that branch: research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/RESULT.md.
+
+The v4.2 continuation is already archived at mspacman-v42-cont-20260911@f0928a8
+(final mean 2378, median 2125, IQM 2239; seeds 1200000–1200019 consumed).
+Both user-requested arms are terminal and archived. No additional games, source
+changes or coordinator gameplay hints. Pause heartbeat ms-pac-man-v4-2-beobachten
+after reporting this completion; no automatic restart. Historical snapshots
+below retain their timestamped original scope.
+
+## Historical 12:34 UTC snapshot: continuation completed, replicate learning — 11 September 2026
 
 `mspacman-v42-cont-20260911@f0928a8` archives
 `jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont`, completed 12:26:02 UTC.
