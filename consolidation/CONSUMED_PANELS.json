@@ -1956,6 +1956,61 @@
       ],
       "kind": "fresh independent v4.2 discovery final; not yet executed",
       "scope": "Freeze prepared source, evaluator, runtime and capsule before learner launch; no inheritance."
+    },
+    {
+      "at": "2026-09-11T16:17:26.025537+00:00",
+      "status": "completed-consumed-audited",
+      "game": "seaquest",
+      "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+      "branch": "seaquest-v4.2",
+      "archive_commit": "1863dbb3d155061d0859727ea7ebdcbc0d40f6b3",
+      "seeds": [
+        1410000,
+        1410001,
+        1410002,
+        1410003,
+        1410004,
+        1410005,
+        1410006,
+        1410007,
+        1410008,
+        1410009,
+        1410010,
+        1410011,
+        1410012,
+        1410013,
+        1410014,
+        1410015,
+        1410016,
+        1410017,
+        1410018,
+        1410019
+      ],
+      "natural": 20,
+      "guard_censored": 0,
+      "failed": 0,
+      "metrics": {
+        "mean": 24886.5,
+        "median": 19280.0,
+        "iqm": 22166.0
+      },
+      "evaluation_native_frames": 701409,
+      "policy_sha256": "ceaa5c797ba00e1ced3ca3796f27c7734c010702d89e58662007caefb3e69b39",
+      "runtime_files_verified": 4247,
+      "learning_seconds": 1828.785932,
+      "learning_native_frames": 974126,
+      "protected_folds_consumed": {
+        "model-validation": 1,
+        "promotion": 1
+      },
+      "development_guard_censored": 1,
+      "result_path": "research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/RESULT.md",
+      "limitations": [
+        "Single independent JAX-specific discovery; no ALE equivalence.",
+        "Promotion natural mean 7353.33 excludes the separate 23170 guard censor.",
+        "STOP not required below 10% remaining frames; original outcome preserved.",
+        "No new game execution during archival."
+      ]
     }
   ],
   "new_diagnostic_events": [

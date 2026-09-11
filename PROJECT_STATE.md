@@ -1,5 +1,27 @@
 # Current research state
 
+## Seaquest v4.2 completed; Frostbite remains learning — 11 September 2026
+
+`seaquest-v4.2@1863dbb3d155061d0859727ea7ebdcbc0d40f6b3` archives `jaxatari-seaquest-v42-sol-xhigh-20260911-01`, completed
+16:08:25 UTC. Final seeds 1410000–1410019 consumed: all 20 natural, zero
+censors/failures; mean 24886.5, median 19280, IQM 22166, range 5210–56810.
+Learning used 974126 frames / 1828.785932s, exit 0; one model-validation and
+one promotion fold consumed. Exact selected policy ceaa5c79…e69b39 tested in
+both folds; promotion had three natural episodes (mean 7353.33) plus one
+23170-point guard censor, which must not enter a natural-episode mean.
+All 4247 selected runtime files, 55 packages, Python and policy freeze verified.
+STOP not required below 10% remaining frames; original false-valid flag is
+not a rejection. Actual CLI: 10754273 input (10541568 cached), 63401 output.
+Report: research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/RESULT.md
+on seaquest-v4.2. Single JAX-specific independent discovery; no ALE equivalence
+or causal comparison. No new game execution during audit/archival.
+
+Frostbite remains learning at the 16:14 UTC observation (412065 frames;
+latest eight-seed exploration mean 7527.5, all natural; no protected folds yet).
+Continue only Frostbite observation and terminal archival; Seaquest is archived
+and must not be rerun. Existing heartbeat remains active until both are archived.
+
+
 ## Frostbite and Seaquest v4.2 learning — 11 September 2026
 
 Verified launch records: frostbite-v4.2@f563645 and seaquest-v4.2@4442e02.
