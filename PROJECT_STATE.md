@@ -1,5 +1,29 @@
 # Current research state
 
+## Both v4.2 runs completed and archived — 11 September 2026
+
+Frostbite `jaxatari-frostbite-v42-sol-xhigh-20260911-01` completed 16:49:03 UTC and is archived
+on `frostbite-v4.2@2f9aa025ce638a9378c774a3ac1be6ae4595d5ed`. Final seeds 1400000–1400019 consumed:
+20 natural game overs, zero final censors/failures. Mean 5406.5 / HNS 125.10%,
+median 5450 / 126.12%, IQM 5075 / 117.34%. Learning: 702911 frames,
+4274.475568 seconds, exit 0, required original STOP accepted. One model-validation
+and one promotion fold used the exact final policy e3fec688…49a23a; both all-natural.
+All 4244 selected runtime files, 55 packages, Python and policy freeze verified.
+Three learning Mailbox FileNotFoundErrors and four development guard censors remain
+preserved, separate from the natural-only final result. Actual CLI usage:
+23671718 input (23020288 cached), 121070 output tokens. Report on that branch:
+research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/RESULT.md.
+
+Seaquest remains archived at `seaquest-v4.2@b665953`: 20 natural final episodes,
+mean 24886.5 / HNS 59.11%, median 19280 / 45.76%, IQM 22166 / 52.63%.
+Both final panels are consumed. No new game execution or learner intervention
+during archival. HNS is a descriptive original-Atari reference scale, not equal
+JAX/ALE conditions; one independent run per game, no causal cross-run claim.
+Both arms are terminal and archived: pause the existing observation heartbeat.
+No automatic restart, extra evaluations or return messages to the original task.
+Historical snapshots below retain their timestamped scope.
+
+
 ## Seaquest v4.2 completed; Frostbite remains learning — 11 September 2026
 
 `seaquest-v4.2@b665953f5edd20942328d25766b0b35c9fbbfe98` archives `jaxatari-seaquest-v42-sol-xhigh-20260911-01`, completed

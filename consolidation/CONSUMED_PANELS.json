@@ -2016,6 +2016,69 @@
         "median": 45.75683020413801,
         "iqm": 52.63050090148454
       }
+    },
+    {
+      "at": "2026-09-11T16:56:52.731016+00:00",
+      "status": "completed-consumed-audited",
+      "game": "frostbite",
+      "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+      "branch": "frostbite-v4.2",
+      "archive_commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+      "seeds": [
+        1400000,
+        1400001,
+        1400002,
+        1400003,
+        1400004,
+        1400005,
+        1400006,
+        1400007,
+        1400008,
+        1400009,
+        1400010,
+        1400011,
+        1400012,
+        1400013,
+        1400014,
+        1400015,
+        1400016,
+        1400017,
+        1400018,
+        1400019
+      ],
+      "natural": 20,
+      "guard_censored": 0,
+      "failed": 0,
+      "metrics": {
+        "mean": 5406.5,
+        "median": 5450.0,
+        "iqm": 5075.0
+      },
+      "hns_percent": {
+        "mean": 125.10364211265956,
+        "median": 126.12249677948238,
+        "iqm": 117.33926689307881
+      },
+      "policy_sha256": "e3fec68875395e693d3f1053fcae83b3927ffb30ad14152b6504485e0049a23a",
+      "runtime_files_verified": 4244,
+      "evaluation_native_frames": 80160,
+      "learning_native_frames": 702911,
+      "learning_seconds": 4274.475568,
+      "protected_folds_consumed": {
+        "model-validation": 1,
+        "promotion": 1
+      },
+      "development_guard_censored": 4,
+      "logged_training_errors": 3,
+      "stop_certificate_required": true,
+      "stop_certificate_valid": true,
+      "result_path": "research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/RESULT.md",
+      "limitations": [
+        "One independent JAX-specific run; no ALE equivalence.",
+        "Three learning mailbox errors and four development guard censors preserved.",
+        "Original STOP required and accepted.",
+        "No new game execution during archival."
+      ]
     }
   ],
   "new_diagnostic_events": [

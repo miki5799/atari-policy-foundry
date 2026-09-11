@@ -47,3 +47,8 @@ https://github.com/google-deepmind/dqn_zoo/blob/master/dqn_zoo/atari_data.py .
 This is an original-Atari reference scale, not equal JAX/ALE conditions. Keep
 censored scores/HNS separate. Seaquest is archived at b665953f5edd20942328d25766b0b35c9fbbfe98;
 continue observation and terminal archival for Frostbite only.
+
+Terminal update: both runs are archived. Frostbite 2f9aa025ce638a9378c774a3ac1be6ae4595d5ed;
+Seaquest b665953f5edd20942328d25766b0b35c9fbbfe98. Both 20-seed final panels
+were consumed with all episodes natural and zero final errors/censors.
+Pause the existing heartbeat; no automatic restart or further game execution.
