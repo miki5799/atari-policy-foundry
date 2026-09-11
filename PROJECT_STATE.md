@@ -1,5 +1,19 @@
 # Current research state
 
+## Fixed v4 policies: sticky-action ablation reserved — 11 September 2026
+
+User requested testing both learned v4 policies without sticky actions.
+Branch `mspacman-v4-sticky-ablation-20260911@e288e54` freezes exact policies
+5c6422f5…8272c and 3f0e52f6…4c59d53. Fresh shared seeds 1300000–1300019
+are reserved for both policies in both no-sticky and original 0.25-sticky
+conditions (80 predeclared episodes). No learning, policy edits, retries or
+adaptive selection. Same native seed mapping, game source, sensor, four-frame
+repeat, zero startup NOOPs and unchanged clone-free sandboxed final evaluator.
+Actual policy sandbox load/reset and runtime freeze passed without game frames.
+Report/contract: research/jaxatari/runs/jaxatari-mspacman-v4-sticky-ablation-20260911/.
+This user-requested fixed-policy evaluation is separate from the two completed
+learning runs below. It tests execution-time control effects, not discovery.
+
 ## Both requested Ms. Pac-Man runs completed — 11 September 2026
 
 Original-v4 replicate `mspacman-v4-replicate-20260911@7c0d394`, run
