@@ -1,5 +1,22 @@
 # Current research state
 
+## User paused all active OpenCode runs — 13 September 2026
+
+At 22:17:16 UTC (00:17 MESZ), both remaining Sol learners and their supervisor
+process trees were suspended with SIGSTOP: six processes verified T/Ts, none
+executing. Terra and Luna were already completed. Automation
+`opencode-ablationen-auswerten-und-zweite-welle-starten` is PAUSED; wave2 is
+suspended, and the coordinator launcher now refuses launch while pause.json
+is set. This user instruction supersedes earlier scheduled-run authorization.
+No automatic resume or new evaluations. Artifacts and process memory retained.
+Absolute deadlines and provider-side in-flight requests are not frozen; no
+budget-preserving resume is promised. A future continuation needs a new decision.
+Evidence on `opencode-scaffold-optimization-20260912`:
+`research/jaxatari/optimization-20260912/PAUSED.json`.
+Terra had completed its 20 reserved natural finals (reported mean 925); Luna's
+20 finals were already recorded. Sol final applications and all wave2
+applications remain unused; completed-policy final applications remain consumed.
+
 ## OpenCode interim: Luna first replicate completed — 13 September 2026
 
 At 22:04:10 UTC (00:04 MESZ), Luna/compact r1 completed all 20 natural final

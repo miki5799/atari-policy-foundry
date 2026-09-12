@@ -5899,6 +5899,39 @@
       "final_seeds_status": "Luna r1 application consumed; three other uses within the predeclared paired wave remain assigned to their original runs. No general reuse.",
       "evidence": "research/jaxatari/optimization-20260912/interim-20260913-0005.json on opencode-scaffold-optimization-20260912",
       "scope": "Read-only status/result arithmetic, frozen policy and selected runtime hash audit; full raw archival and complete trace review still pending."
+    },
+    {
+      "at": "2026-09-12T22:17:16.195924+00:00",
+      "status": "completed-before-user-pause",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+      "branch": "opencode-scaffold-optimization-20260912",
+      "final_mean": 925.0,
+      "natural_episodes": 20,
+      "evaluation_seeds": [
+        1600000,
+        1600001,
+        1600002,
+        1600003,
+        1600004,
+        1600005,
+        1600006,
+        1600007,
+        1600008,
+        1600009,
+        1600010,
+        1600011,
+        1600012,
+        1600013,
+        1600014,
+        1600015,
+        1600016,
+        1600017,
+        1600018,
+        1600019
+      ],
+      "final_seeds_status": "Terra r1 application consumed; Luna application also consumed; Sol applications suspended-unused under the predeclared paired contract.",
+      "scope": "Read existing result at pause; comprehensive completion archival remains pending."
     }
   ],
   "new_scaffold_preparations": [
@@ -6705,6 +6738,21 @@
       "not_before": "2026-09-13T00:52:02.167098+00:00",
       "condition": "All wave1 runs terminal; frozen second wave only, at most four additional predeclared runs.",
       "evidence": "research/jaxatari/coordination/opencode-optimization-20260912/launches-wave1.json"
+    },
+    {
+      "at": "2026-09-12T22:17:16.195924+00:00",
+      "status": "user-paused-study",
+      "study": "opencode-optimization-20260912",
+      "paused_runs": [
+        "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+        "jaxatari-mspacman-ocopt-sol-full-20260912-r1"
+      ],
+      "paused_processes": 6,
+      "automation_status": "PAUSED",
+      "wave2_status": "suspended-unused",
+      "native_game_frames_added_by_pause_action": 0,
+      "evidence": "research/jaxatari/optimization-20260912/PAUSED.json on opencode-scaffold-optimization-20260912",
+      "scope": "SIGSTOP preserves in-memory state but absolute wall deadlines and remote requests are not paused. No automatic resume and no new model/game calls. Current frozen runtime unchanged."
     }
   ],
   "maintenance_events": [
