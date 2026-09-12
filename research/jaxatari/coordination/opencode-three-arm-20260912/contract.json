@@ -90,7 +90,8 @@
         1500019
       ],
       "diagnostic_seed": 1530000,
-      "diagnostic_frame_cap": 2048
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Original v4 documents and folds; exact STOP schema disclosed. Invalid required artifacts or unmet protected-fold gate prevent final evaluation under original v4 supervisor."
     },
     {
       "arm": 2,
@@ -120,7 +121,8 @@
         1510019
       ],
       "diagnostic_seed": 1530001,
-      "diagnostic_frame_cap": 2048
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Same v4 substantive gates as arm1; native public tools, compact public context projection and learner-callable zero-frame formal submission preflight. Final answer still ends learning; supervisor validates independently."
     },
     {
       "arm": 3,
@@ -150,7 +152,8 @@
         1520019
       ],
       "diagnostic_seed": 1530002,
-      "diagnostic_frame_cap": 2048
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Replace MODEL/FRONTIERS/STOP paperwork with trusted structured hypothesis/prediction/test/result/revision ledger. Accepted submission requires at least one resolved predeclared experiment and completed model-validation plus promotion evidence for exact submitted source hash. Acceptance durably snapshots source then ends learning. At budget/exit without acceptance, an eligible last saved policy may consume its reserved final panel once as descriptive_contract_failure, explicitly not accepted completion. Missing/invalid policy yields failure; no coordinator repair."
     }
   ],
   "preflight_model_budget": {
