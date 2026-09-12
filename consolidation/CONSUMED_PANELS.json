@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -6174,6 +6174,14 @@
       "diagnostic_seeds_status": "1530000/1530001/1530002 remain reserved-unused; no game diagnostic needed",
       "evidence": "research/jaxatari/coordination/opencode-three-arm-20260912/provider-preflights.json",
       "scope": "Two actual OAuth HTTP dispatches per discarded diagnostic session; separate from learning contexts/budgets; no credential headers recorded."
+    },
+    {
+      "at": "2026-09-12T20:56:44.242858+00:00",
+      "status": "opencode-three-arm-read-only-interpretation",
+      "model_requests": 0,
+      "game_frames": 0,
+      "evidence": "research/jaxatari/coordination/opencode-three-arm-20260912/INTERPRETATION.md",
+      "scope": "Post-hoc frozen policy, journal and recorded exploration comparison; no panel reuse, learner intervention or runtime changes. Adaptive one-line cutoff comparison does not identify causal scaffold superiority."
     }
   ],
   "maintenance_events": [

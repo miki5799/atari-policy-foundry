@@ -2,6 +2,13 @@
 
 ## All three OpenCode experiments completed — 12 September 2026
 
+[Post-hoc policy and method comparison](research/jaxatari/coordination/opencode-three-arm-20260912/INTERPRETATION.md) links the arm 3 gain to a
+successfully tuned, observation-timed ghost pursuit policy and documents 15
+structured hypothesis/result cycles. One-line cutoff variants on reused
+exploration seeds support a local policy effect, not causal harness superiority.
+Arms 1/2 also tested their exact final policies on both protected fold types.
+Read-only analysis; no additional game/model calls or panel consumption.
+
 Read-only status check at approximately20:13UTC found all three runs completed.
 All60 final episodes ended naturally: zero final failures/censors. Their three
 reserved final panels1500000–1500019 /1510000–1510019 /1520000–1520019 are consumed.

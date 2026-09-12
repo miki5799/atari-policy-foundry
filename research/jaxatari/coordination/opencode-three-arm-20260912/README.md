@@ -10,6 +10,8 @@ Mittelwert / Median / IQM: Arm1 **2780 /2300 /2442**, Arm2 **2606 /2680 /2570**,
 Arm3 **5708,5 /4275 /4418**. Alle drei stoppten vor Erschöpfung der Limits; Arm3
 hat seinen strukturierten Abgabevertrag erfüllt.
 [Geprüfte Abschlussdaten und Umfang der Prüfung](completion-status.json).
+[Vergleich der Policies, Suchverläufe und Methodik](INTERPRETATION.md) erklärt
+die konkreten Unterschiede und trennt lokale Evidenz von kausalen Hypothesen.
 
 Die folgende Startdokumentation behält ihren historischen Zeitpunkt:
 Stand der [unabhängigen Startprüfung](startup-verification.json): alle drei

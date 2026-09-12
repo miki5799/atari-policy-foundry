@@ -1,0 +1,5 @@
+--- chase50_v2.py
++++ chase76_v2.py
+@@ -142 +142 @@
+-        if self.blue_age is not None and self.blue_age < 50:
++        if self.blue_age is not None and self.blue_age < 76:
