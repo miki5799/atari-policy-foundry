@@ -2079,6 +2079,231 @@
         "Original STOP required and accepted.",
         "No new game execution during archival."
       ]
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-v4-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "seeds": [
+        1500000,
+        1500001,
+        1500002,
+        1500003,
+        1500004,
+        1500005,
+        1500006,
+        1500007,
+        1500008,
+        1500009,
+        1500010,
+        1500011,
+        1500012,
+        1500013,
+        1500014,
+        1500015,
+        1500016,
+        1500017,
+        1500018,
+        1500019
+      ],
+      "kind": "separate post-freeze final; not executed"
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-integrated-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "seeds": [
+        1510000,
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006,
+        1510007,
+        1510008,
+        1510009,
+        1510010,
+        1510011,
+        1510012,
+        1510013,
+        1510014,
+        1510015,
+        1510016,
+        1510017,
+        1510018,
+        1510019
+      ],
+      "kind": "separate post-freeze final; not executed"
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-reimagined-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "seeds": [
+        1520000,
+        1520001,
+        1520002,
+        1520003,
+        1520004,
+        1520005,
+        1520006,
+        1520007,
+        1520008,
+        1520009,
+        1520010,
+        1520011,
+        1520012,
+        1520013,
+        1520014,
+        1520015,
+        1520016,
+        1520017,
+        1520018,
+        1520019
+      ],
+      "kind": "separate post-freeze final; not executed"
     }
   ],
   "new_diagnostic_events": [
@@ -2593,6 +2818,42 @@
       },
       "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.2/research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/preflight/result.json",
       "scope": "Fixed actions and isolated guard; not performance evaluation. No findings exported to learner."
+    },
+    {
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-unused",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-v4-20260912",
+      "seeds": [
+        1530000
+      ],
+      "native_frame_cap": 2048,
+      "scope": "bounded public fixed-action integration test only, no learner or final panel"
+    },
+    {
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-unused",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-integrated-20260912",
+      "seeds": [
+        1530001
+      ],
+      "native_frame_cap": 2048,
+      "scope": "bounded public fixed-action integration test only, no learner or final panel"
+    },
+    {
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-unused",
+      "game": "mspacman",
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-reimagined-20260912",
+      "seeds": [
+        1530002
+      ],
+      "native_frame_cap": 2048,
+      "scope": "bounded public fixed-action integration test only, no learner or final panel"
     }
   ],
   "new_learning_events": [
@@ -3718,7 +3979,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -4715,6 +4976,168 @@
       "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.2/research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/launch.json",
       "scope": "Launch snapshot only; final panel remains reserved, not yet consumed. Observer will audit and archive terminal results.",
       "launch_commit": "4442e026feb942cfdd6716cf6388ea09395c2d0a"
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-v4-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "kind": "fresh-independent-opencode-discovery",
+      "arm": 1
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-integrated-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "kind": "fresh-independent-opencode-discovery",
+      "arm": 2
+    },
+    {
+      "game": "mspacman",
+      "model": "openai/gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "development_folds": {
+        "exploration": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "model-validation": [
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "promotion": [
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            20,
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "at": "2026-09-12T18:08:47.312470+00:00",
+      "status": "reserved-before-preparation-and-execution",
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-reimagined-20260912",
+      "contract": "research/jaxatari/coordination/opencode-three-arm-20260912/contract.json",
+      "kind": "fresh-independent-opencode-discovery",
+      "arm": 3
     }
   ],
   "new_scaffold_preparations": [

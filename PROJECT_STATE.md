@@ -1,5 +1,29 @@
 # Current research state
 
+## Three OpenCode Ms. Pac-Man experiments reserved — 12 September 2026
+
+User authorized preparation and launch of three independent arms: faithful v4
+translation, native integration, and a methodological reinterpretation. Each
+receives Sol/xhigh via OpenAI OAuth, 7200 seconds / 1M learning frames, original
+v4 sticky .25, repeat four, no startup NOOPs, same sensor/broker/folds/evaluator.
+Separate implementation branches start from original prepared v4 `93f07da`.
+
+Final panels reserved: v4 translation 1500000–1500019; integrated 1510000–1510019;
+reimagined 1520000–1520019. Diagnostic-only seeds 1530000/1/2, each capped at
+2048 native frames. A read-only audit checked 297 local records and reachable
+mirror/two retained source histories, with no recorded matches. All panels are
+currently reserved-unused. OpenCode 1.18.30 is installed; OAuth and Sol catalog
+entry are present, but inference and isolation acceptance are still pending.
+
+Contract, preflight limits and three-arm status:
+[research/jaxatari/coordination/opencode-three-arm-20260912/contract.json](research/jaxatari/coordination/opencode-three-arm-20260912/contract.json).
+Fresh learners receive only sanitized English capsules, never this coordination
+context or historical policies. One discovery per arm is an exploratory comparison;
+method/context and shared-host/provider effects remain explicit. No run has started
+at this reservation. Implementation subagents own separate branches; coordinator
+owns this ledger.
+
+
 ## Codex/OpenCode harness source audit — 12 September 2026
 
 User-requested critical source analysis with three subagents is at
