@@ -1,5 +1,27 @@
 # Current research state
 
+## OpenCode optimization wave 1 started; wave 2 scheduled — 12 September 2026
+
+Four fresh learners started at 21:52:11 UTC: Sol/full, Sol/compact, Terra/compact,
+Luna/compact, all xhigh and 7200 seconds / 1M frames. Implementation b420e2b,
+prepared capsules/runtime a45498c on `opencode-scaffold-optimization-20260912`.
+Effective model/tool calls and positive game-frame consumption verified in all
+four; 4261 selected runtime files and adapter manifests unchanged. Initial
+charged frames: 628 / 3469 / 3409 / 4557, timestamped in the startup audit.
+No final policy scores yet; both jointly reserved final panels remain unused.
+
+The four unchanged repeats are prepared for not before 2026-09-13 00:52:02 UTC,
+waiting for all wave1 learners/evaluators to finish. Active 30-minute heartbeat
+`opencode-ablationen-auswerten-und-zweite-welle-starten` owns follow-up, bounded
+wave2 dispatch, verification and result archival; no automatic replacement runs.
+[Study overview and evidence](research/jaxatari/coordination/opencode-optimization-20260912/README.md).
+
+Technical diagnosis already measured: changing system context destroyed prefix
+reuse in the synthetic control; stable instructions restored cache hits in Sol,
+Terra and Luna. Sol uncached input 29826 ->15948(full) ->11917(compact) across
+five-request fixtures; no gameplay or general latency/cost claim. 25 diagnostic
+OAuth requests, zero diagnostic game frames. Original experiments stay unchanged.
+
 ## OpenCode optimization and model ablations reserved — 12 September 2026
 
 User authorizes autonomous improvements, runs and a later scheduled wave.
