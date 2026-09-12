@@ -1,0 +1,365 @@
+{
+  "observed_at": "2026-09-12T18:35:13.812592+00:00",
+  "read_only": true,
+  "arms": [
+    {
+      "arm": 1,
+      "name": "v4",
+      "branch": "mspacman-opencode-v4-20260912",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "evaluation_seeds": [
+        1500000,
+        1500001,
+        1500002,
+        1500003,
+        1500004,
+        1500005,
+        1500006,
+        1500007,
+        1500008,
+        1500009,
+        1500010,
+        1500011,
+        1500012,
+        1500013,
+        1500014,
+        1500015,
+        1500016,
+        1500017,
+        1500018,
+        1500019
+      ],
+      "diagnostic_seed": 1530000,
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Original v4 documents and folds; exact STOP schema disclosed. Invalid required artifacts or unmet protected-fold gate prevent final evaluation under original v4 supervisor.",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-v4-20260912/research/jaxatari/opencode_v4_20260912/launch.json",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-v4-20260912",
+      "status": {
+        "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-09-12T18:26:39.925034+00:00",
+        "learning_deadline": "2026-09-12T20:26:39.925034+00:00",
+        "pid": 15031,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/capsule",
+        "learner_pid": 15052,
+        "budget": {
+          "seconds_remaining": 6686.965419054031,
+          "charged_native_frames": 1878,
+          "completed_native_frames": 1878,
+          "native_frame_budget": 1000000,
+          "development_folds": {
+            "exploration": {
+              "seeds": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "reusable": true
+            },
+            "model-validation": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            },
+            "promotion": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            }
+          }
+        },
+        "updated_at": "2026-09-12T18:35:12.959653+00:00"
+      },
+      "launch": {
+        "supervisor_pid": 15031,
+        "caffeinate_pid": 15032,
+        "launched_at": "2026-09-12T18:26:32.244862+00:00",
+        "source_commit": "984fd9a04befb8cafcd3c35012bf2b8c51eee6b1",
+        "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+        "config": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/config.json",
+        "environment_keys": [
+          "PATH",
+          "HOME",
+          "TMPDIR",
+          "LANG",
+          "JAX_PLATFORMS",
+          "PYTHONNOUSERSITE"
+        ],
+        "status": "learning",
+        "learner_pid": 15052,
+        "learning_started_at": "2026-09-12T18:26:39.925034+00:00",
+        "learning_deadline": "2026-09-12T20:26:39.925034+00:00",
+        "first_model_step_verified": true,
+        "first_sandbox_tool_completed": true,
+        "effective_request_model": "gpt-5.6-sol",
+        "effective_reasoning_effort": "xhigh",
+        "effective_tools": [
+          "capsule_shell"
+        ]
+      }
+    },
+    {
+      "arm": 2,
+      "name": "integrated",
+      "branch": "mspacman-opencode-integrated-20260912",
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "evaluation_seeds": [
+        1510000,
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006,
+        1510007,
+        1510008,
+        1510009,
+        1510010,
+        1510011,
+        1510012,
+        1510013,
+        1510014,
+        1510015,
+        1510016,
+        1510017,
+        1510018,
+        1510019
+      ],
+      "diagnostic_seed": 1530001,
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Same v4 substantive gates as arm1; native public tools, compact public context projection and learner-callable zero-frame formal submission preflight. Final answer still ends learning; supervisor validates independently.",
+      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/research/jaxatari/coordination/opencode-integrated-20260912/launch.json",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "status": {
+        "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-09-12T18:31:26.984722+00:00",
+        "learning_deadline": "2026-09-12T20:31:26.984722+00:00",
+        "pid": 16770,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/capsule",
+        "learner_pid": 16846,
+        "budget": {
+          "seconds_remaining": 6976.657574892044,
+          "charged_native_frames": 796,
+          "completed_native_frames": 796,
+          "native_frame_budget": 1000000,
+          "development_folds": {
+            "exploration": {
+              "seeds": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "reusable": true
+            },
+            "model-validation": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            },
+            "promotion": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            }
+          }
+        },
+        "updated_at": "2026-09-12T18:35:10.327246+00:00"
+      },
+      "launch": {
+        "supervisor_pid": 16770,
+        "spawned_at_epoch": 1789237877.976942,
+        "source_commit": "055f307706f086f010b830e03284ee2b72c5eb8a",
+        "config_sha256": "02002de6f7c2389a6a9370ed493c3fee27d6b20fc1a72ac74d4ae78964f39f3d",
+        "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+        "config": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/config.json",
+        "log": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/supervisor.log",
+        "state": "learning",
+        "started_at": "2026-09-12T18:31:26.984722+00:00",
+        "learning_deadline": "2026-09-12T20:31:26.984722+00:00",
+        "learner_pid": 16846,
+        "first_request": {
+          "id": "41a40f23-cb2b-4512-995e-89cedcd0d5f2",
+          "at": "2026-09-12T18:31:34.244Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "body_sha256": "1e85caaa973e379ab6977c4efd1529e54907fcf00b0c3b266d34a49216a73044",
+          "model": "gpt-5.6-sol",
+          "tool_names": [
+            "capsule_shell",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status",
+            "research_validate_submission",
+            "research_write_stop"
+          ],
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "full_catalog": true,
+          "note": "Effective outbound tool catalog",
+          "scope": "Actual JSON body at global fetch after provider/OAuth transforms; no request headers or credentials"
+        },
+        "first_completed_tools": [
+          "capsule_shell",
+          "capsule_shell",
+          "capsule_shell",
+          "capsule_shell",
+          "capsule_shell",
+          "research_status",
+          "capsule_shell",
+          "capsule_shell"
+        ],
+        "scope": "Report-only launch snapshot; not a result and no final evaluation yet. Runtime source remains source_commit."
+      }
+    },
+    {
+      "arm": 3,
+      "name": "reimagined",
+      "branch": "mspacman-opencode-reimagined-20260912",
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "evaluation_seeds": [
+        1520000,
+        1520001,
+        1520002,
+        1520003,
+        1520004,
+        1520005,
+        1520006,
+        1520007,
+        1520008,
+        1520009,
+        1520010,
+        1520011,
+        1520012,
+        1520013,
+        1520014,
+        1520015,
+        1520016,
+        1520017,
+        1520018,
+        1520019
+      ],
+      "diagnostic_seed": 1530002,
+      "diagnostic_frame_cap": 2048,
+      "method_contract": "Replace MODEL/FRONTIERS/STOP paperwork with trusted structured hypothesis/prediction/test/result/revision ledger. Accepted submission requires at least one resolved predeclared experiment and completed model-validation plus promotion evidence for exact submitted source hash. Acceptance durably snapshots source then ends learning. At budget/exit without acceptance, an eligible last saved policy may consume its reserved final panel once as descriptive_contract_failure, explicitly not accepted completion. Missing/invalid policy yields failure; no coordinator repair.",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "status": {
+        "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-09-12T18:27:56.588892+00:00",
+        "learning_deadline": "2026-09-12T20:27:56.588892+00:00",
+        "pid": 15570,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/capsule",
+        "learner_pid": 15609,
+        "budget": {
+          "seconds_remaining": 6764.924325942993,
+          "charged_native_frames": 3851,
+          "completed_native_frames": 3851,
+          "native_frame_budget": 1000000,
+          "development_folds": {
+            "exploration": {
+              "seeds": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "reusable": true
+            },
+            "model-validation": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            },
+            "promotion": {
+              "folds_total": 2,
+              "folds_consumed": 0,
+              "folds_remaining": 2
+            }
+          }
+        },
+        "updated_at": "2026-09-12T18:35:11.664660+00:00"
+      },
+      "launch": {
+        "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+        "state": "learning",
+        "operator_started_at": "2026-09-12T18:27:54.047634+00:00",
+        "launcher_pid": 15570,
+        "command": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-m",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/research/jaxatari/scaffolds/common/supervisor.py",
+          "--config",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/config.json"
+        ],
+        "prepared_source_commit": "642b2ad030259b957997273aaed8ccaf7426b671",
+        "config_sha256": "1bba85f83d2a0074178ea160c1ce3d9b1f5583ae93625b6934a1f13426c5f984",
+        "capsule_manifest_sha256": "7b29ba6335b945512af0af7c814c4586883f8f3a96bfe706d47feccb3a111340",
+        "adapter_manifest_sha256": "7083ff1b34f17019f5497331241cd1e243e1515a5efb6a9605eeb0c26f82fb85",
+        "prepared_runtime_sha256": "8a1f8de3ebb84ada473db892bd4d393e4c60db9fd33a744589e75496c2f6e3bc",
+        "reservation_sha256": "226de656925daf3d337ba4ed41538d2ca127092847587cf14cd9e2d3d5f046bf",
+        "canonical_reservation_commit": "fd6a792",
+        "canonical_contract_clarification": "1c96e38",
+        "started_at": "2026-09-12T18:27:56.588892+00:00",
+        "learning_deadline": "2026-09-12T20:27:56.588892+00:00",
+        "supervisor_pid": 15570,
+        "learner_pid": 15609,
+        "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+        "first_request": {
+          "at": "2026-09-12T18:28:02.459Z",
+          "model": "gpt-5.6-sol",
+          "tool_names": [
+            "capsule_shell",
+            "research",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status"
+          ],
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "full_catalog": true,
+          "body_sha256": "8563992de41ef83078620de54d92d27a71a67f1d593f674076dbd63b1cf084a5"
+        },
+        "first_tool": {
+          "timestamp": 1789237689724,
+          "session_id": "ses_f691fa612ffeczLf206wTfq6ce",
+          "tool": "capsule_shell",
+          "status": "completed"
+        },
+        "recorded_at": "2026-09-12T18:29:35.840526+00:00",
+        "frozen_bridge_limitation": "Arm3 uses python3 from capsule PATH for the native bridge. Arm2 added absolute Python -I -S -B before its later freeze. No retrofit: all arm3 tool execution remains OS-isolated; broker-owned evidence and exact private source snapshot remain authoritative. No shadowing failure observed.",
+        "no_new_game_diagnostic": true,
+        "diagnostic_seed_reserved_not_used": 1530002
+      }
+    }
+  ]
+}

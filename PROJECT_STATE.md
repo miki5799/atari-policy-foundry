@@ -1,5 +1,42 @@
 # Current research state
 
+## All three OpenCode Ms. Pac-Man learners started — 12 September 2026
+
+All three requested arms are now verified learning in fresh isolated sessions,
+using OpenCode 1.18.30 / OpenAI OAuth / `gpt-5.6-sol` with xhigh. Each has
+7200 seconds / 1M learning frames, original v4 sticky .25 / repeat four / no NOOPs,
+unchanged public game rights and separately reserved 20-seed final panels.
+
+| Arm | Runtime freeze | Launch record | Learning UTC | Supervisor / learner |
+|---|---|---|---|---|
+| v4 translation | `984fd9a` | `5d9ba0d` | 18:26:39–20:26:39 | 15031 / 15052 |
+| native integration | `055f307` | `9f7292a` | 18:31:26–20:31:26 | 16770 / 16846 |
+| reimagined method | `642b2ad` | `73f2f88` | 18:27:56–20:27:56 | 15570 / 15609 |
+
+[Central contract, evidence and read-only status scripts](research/jaxatari/coordination/opencode-three-arm-20260912/README.md).
+Actual production requests and completed tools verified for all three; exact
+model, xhigh and declared tool catalogs (1 / 8 / 7) observed at the OAuth endpoint.
+An independent coordinator startup audit rehashed every selected runtime file
+and all adapter manifests, with no changes. These are startup checks, not final
+results. Six separately budgeted game-free diagnostic model requests completed;
+no diagnostic game frames. Diagnostic seeds remain reserved-unused.
+
+Supervisors own hard budgets, freeze and final evaluation under each declared
+completion gate. No learner feedback or post-start runtime changes. Idle-sleep
+prevention is tied to running supervisors. Arm1 raw run is under the shared root
+`.local/jaxatari/runs`; arms2/3 under their own worktree `.local/jaxatari/runs`.
+Exact paths and sessions are in the central records; do not move live artifacts.
+
+Arm3 replaces document gates with structured evidence and exact-candidate
+protected-fold acceptance; eligible nonaccepted artifacts may receive a labeled
+descriptive final evaluation. Arm2 also pins its native Python invocation with
+-I/-S/-B; arm3 had already started with the earlier still-OS-isolated invocation
+and was retained unchanged. This additional implementation difference is recorded.
+One independent discovery per arm and shared CPU/subscription effects limit causal
+claims. Final panels 1500000–1500019 / 1510000–1510019 / 1520000–1520019 remain
+reserved-unused at startup, inaccessible to learners. No automatic replacement run.
+
+
 ## Three OpenCode Ms. Pac-Man experiments reserved — 12 September 2026
 
 User authorized preparation and launch of three independent arms: faithful v4

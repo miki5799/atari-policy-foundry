@@ -3,13 +3,28 @@
 Am 12. September 2026 vom Nutzer beauftragt: drei Varianten vorbereiten und
 starten. Dies ist Koordinatorwissen und darf keine Lernkapsel erreichen.
 
+**Alle drei Läufe sind gestartet und durch echte Modell-/Toolschritte bestätigt.**
+Stand der [unabhängigen Startprüfung](startup-verification.json): alle drei
+Supervisoren im Zustand `learning`, erste Spielframes verarbeitet, keine
+veränderten Runtime- oder Adapterdateien. Noch keine finalen Ergebnisse.
+
+| Arm | Start MESZ | Lernfrist MESZ | Eingefrorene Quelle | Startnachweis |
+|---|---|---|---|---|
+| 1 | 20:26:39 | 22:26:39 | `984fd9a` | [Launch](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-v4-20260912/research/jaxatari/opencode_v4_20260912/launch.json) |
+| 2 | 20:31:26 | 22:31:26 | `055f307` | [Launch](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/research/jaxatari/coordination/opencode-integrated-20260912/launch.json) |
+| 3 | 20:27:56 | 22:27:56 | `642b2ad` | [Launch](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/research/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/launch.json) |
+
+Die Lernfrist ist ein Höchstlimit; die jeweilige Methode kann früher abschließen.
+Eine finale Auswertung erfolgt getrennt nach dem vorab erklärten Abschlussvertrag.
+Die Supervisoren laufen unabhängig von dieser Unterhaltung weiter.
+
 | Arm | Veränderung | Branch |
 |---|---|---|
 | 1 — Übersetzung | v4-Anweisungen und öffentliche Python-Schnittstelle; OpenCode mit isoliertem Shellwerkzeug | `mspacman-opencode-v4-20260912` |
 | 2 — Integration | v4-Methodik mit nativen, typisierten Werkzeugen, expliziter Kontextprojektion und formaler Abgabeprüfung | `mspacman-opencode-integrated-20260912` |
 | 3 — Neuinterpretation | Strukturierter Forschungszustand für Hypothesen, Vorhersagen, Versuche, Evidenz und Revision; explizite Kandidatenabgabe | `mspacman-opencode-reimagined-20260912` |
 
-Die konkreten Implementierungen und ihre Abweichungen werden auf den jeweiligen
+Die konkreten Implementierungen und ihre Abweichungen wurden auf den jeweiligen
 Branches vor dem Lernstart festgehalten. Alle gehen von der vorbereiteten
 originalen v4-Implementierung `93f07da` aus; historische Policies werden nicht
 übernommen. Die genaue STOP-Schnittstelle wird offengelegt, damit der bekannte
@@ -77,4 +92,20 @@ Es gibt keine Hinweise an Learner, startet keine Spiele und wiederholt keinen
 abgebrochenen Lauf. Nach bestätigtem Start bleiben die jeweiligen Supervisoren
 für Abschluss und finale Auswertung verantwortlich.
 
-Start-/Abnahmebelege werden hier nach den Implementierungsprüfungen verlinkt.
+
+Die [Verbindungstests](provider-preflights.json) umfassen insgesamt sechs echte
+OAuth-Anfragen, zwei pro verworfener Diagnosesitzung, ohne Spielframes. Modell,
+Reasoning und vollständige Toolkataloge wurden nach den Providerumformungen
+beobachtet. Die Koordinatorprüfung hat 4247 / 4247 / 4257 ausgewählte Runtime-Dateien
+erneut gehasht; alle stimmten. Diese Prüfung gilt für ihren Startzeitpunkt.
+[status-at-launch.json](status-at-launch.json) bewahrt den damaligen Zustand;
+`status.py` liest den aktuellen. `check_launches.py` prüft zusätzlich Adapterhashes
+und Modell-/Toolereignisse, ohne Modellinputs oder Zugangsdaten auszugeben.
+
+Ein zusätzlicher Implementierungsunterschied bleibt ausdrücklich erhalten:
+Arm 2 führt seine native Python-Brücke über einen absoluten Interpreterpfad mit
+`-I -S -B` aus. Arm 3 war beim Eintreffen dieser zusätzlichen Absicherung bereits
+eingefroren und gestartet und verwendet den früheren `python3`-Aufruf innerhalb
+derselben OS-Grenze. Keine Änderung oder Wiederholung des begonnenen Lernlaufs;
+kein beobachteter Vorfall durch Python-Modulüberschattung. Die private Broker-
+Abrechnung und die akzeptierte Kandidatenkopie bleiben maßgeblich.

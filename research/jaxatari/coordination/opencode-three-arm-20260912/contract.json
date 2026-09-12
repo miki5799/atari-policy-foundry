@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reserved_at": "2026-09-12T18:08:47.312470+00:00",
-  "status": "reserved-preparing-not-started",
+  "status": "all-three-started-verified",
   "user_authorization": "Prepare and start three OpenCode experiments: simple v4 translation, integrated configuration, full reinterpretation.",
   "game": "mspacman",
   "base_commit": "93f07da968676beb4135bbf48f516796bb200ec7",
@@ -91,7 +91,9 @@
       ],
       "diagnostic_seed": 1530000,
       "diagnostic_frame_cap": 2048,
-      "method_contract": "Original v4 documents and folds; exact STOP schema disclosed. Invalid required artifacts or unmet protected-fold gate prevent final evaluation under original v4 supervisor."
+      "method_contract": "Original v4 documents and folds; exact STOP schema disclosed. Invalid required artifacts or unmet protected-fold gate prevent final evaluation under original v4 supervisor.",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-v4-20260912/research/jaxatari/opencode_v4_20260912/launch.json"
     },
     {
       "arm": 2,
@@ -122,7 +124,8 @@
       ],
       "diagnostic_seed": 1530001,
       "diagnostic_frame_cap": 2048,
-      "method_contract": "Same v4 substantive gates as arm1; native public tools, compact public context projection and learner-callable zero-frame formal submission preflight. Final answer still ends learning; supervisor validates independently."
+      "method_contract": "Same v4 substantive gates as arm1; native public tools, compact public context projection and learner-callable zero-frame formal submission preflight. Final answer still ends learning; supervisor validates independently.",
+      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/research/jaxatari/coordination/opencode-integrated-20260912/launch.json"
     },
     {
       "arm": 3,
@@ -177,5 +180,6 @@
     "Concurrent shared CPU and subscription quotas may affect walltime; actual starts/resource contention recorded.",
     "Disjoint final panels, not a paired episode comparison.",
     "No coordinator historical policy or gameplay findings may enter learner capsules."
-  ]
+  ],
+  "implementation_difference": "Arm2 native bridge uses pinned absolute Python with -I -S -B; arm3 was frozen/started before that additional hardening and retains python3 through capsule PATH, still inside the same Seatbelt boundary. No demonstrated shadowing incident; no post-start patch/restart. The broker remains authoritative."
 }

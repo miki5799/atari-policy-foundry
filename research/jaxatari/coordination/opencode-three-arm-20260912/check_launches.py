@@ -46,6 +46,23 @@ def audit():
         item['successful_full_catalog_request'] = any(row['http_status'] == 200 and row['full_catalog']
                                                      for row in requests)
         item['tool_trace_count'] = len(list((Path(manifest['host'])/'tool-traces').glob('*.json')))
+        events_path = run / 'private/learner-events.jsonl'
+        if events_path.exists():
+            completed = {}
+            session_ids = set()
+            for line in events_path.read_text().splitlines():
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    continue  # a concurrently appended last line may be partial
+                if event.get('sessionID'):
+                    session_ids.add(event['sessionID'])
+                part = event.get('part', {})
+                if event.get('type') == 'tool_use' and part.get('state', {}).get('status') == 'completed':
+                    name = part.get('tool', 'unknown')
+                    completed[name] = completed.get(name, 0) + 1
+            item['completed_learner_tools'] = completed
+            item['learner_session_ids'] = sorted(session_ids)
         result.append(item)
     return {'observed_at': state['observed_at'], 'arms': result,
             'scope': 'Static manifests and outbound HTTP/tool records; HTTP 200 alone does not prove complete inference or successful learning.'}

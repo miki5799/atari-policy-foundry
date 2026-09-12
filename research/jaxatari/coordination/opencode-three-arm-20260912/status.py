@@ -21,12 +21,13 @@ def snapshot():
     arms = []
     for arm in contract['arms']:
         worktree = BASE / arm['branch']
-        run = worktree / '.local/jaxatari/runs' / arm['run_id']
+        run = Path(arm['run_directory']) if arm.get('run_directory') else worktree / '.local/jaxatari/runs' / arm['run_id']
         status = read(run / 'private/status.json')
         result = read(run / 'private/result.json')
         item = {**arm, 'worktree': str(worktree), 'run_directory': str(run),
                 'status': status or {'state': 'no-supervisor-status'},
-                'launch': read(worktree / 'research/jaxatari/runs' / arm['run_id'] / 'launch.json')}
+                'launch': read(Path(arm['launch_record']) if arm.get('launch_record') else
+                               worktree / 'research/jaxatari/runs' / arm['run_id'] / 'launch.json')}
         if result:
             item['result_summary'] = {k: v for k, v in result.items() if k != 'episodes'}
             item['episode_count'] = len(result.get('episodes', []))
