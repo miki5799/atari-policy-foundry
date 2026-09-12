@@ -3,7 +3,15 @@
 Am 12. September 2026 vom Nutzer beauftragt: drei Varianten vorbereiten und
 starten. Dies ist Koordinatorwissen und darf keine Lernkapsel erreichen.
 
-**Alle drei Läufe sind gestartet und durch echte Modell-/Toolschritte bestätigt.**
+**Alle drei Läufe sind abgeschlossen (Statusprüfung am 12. September, ca. 22:13 MESZ).**
+
+Je 20 natürliche finale Episoden, keine finalen Fehler oder Zensierungen.
+Mittelwert / Median / IQM: Arm1 **2780 /2300 /2442**, Arm2 **2606 /2680 /2570**,
+Arm3 **5708,5 /4275 /4418**. Alle drei stoppten vor Erschöpfung der Limits; Arm3
+hat seinen strukturierten Abgabevertrag erfüllt.
+[Geprüfte Abschlussdaten und Umfang der Prüfung](completion-status.json).
+
+Die folgende Startdokumentation behält ihren historischen Zeitpunkt:
 Stand der [unabhängigen Startprüfung](startup-verification.json): alle drei
 Supervisoren im Zustand `learning`, erste Spielframes verarbeitet, keine
 veränderten Runtime- oder Adapterdateien. Noch keine finalen Ergebnisse.
@@ -16,7 +24,7 @@ veränderten Runtime- oder Adapterdateien. Noch keine finalen Ergebnisse.
 
 Die Lernfrist ist ein Höchstlimit; die jeweilige Methode kann früher abschließen.
 Eine finale Auswertung erfolgt getrennt nach dem vorab erklärten Abschlussvertrag.
-Die Supervisoren laufen unabhängig von dieser Unterhaltung weiter.
+Die Supervisoren haben die Läufe inzwischen abgeschlossen.
 
 | Arm | Veränderung | Branch |
 |---|---|---|

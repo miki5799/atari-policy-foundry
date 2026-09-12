@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reserved_at": "2026-09-12T18:08:47.312470+00:00",
-  "status": "all-three-started-verified",
+  "status": "all-three-completed-status-checked",
   "user_authorization": "Prepare and start three OpenCode experiments: simple v4 translation, integrated configuration, full reinterpretation.",
   "game": "mspacman",
   "base_commit": "93f07da968676beb4135bbf48f516796bb200ec7",

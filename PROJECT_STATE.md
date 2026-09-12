@@ -1,5 +1,36 @@
 # Current research state
 
+## All three OpenCode experiments completed — 12 September 2026
+
+Read-only status check at approximately20:13UTC found all three runs completed.
+All60 final episodes ended naturally: zero final failures/censors. Their three
+reserved final panels1500000–1500019 /1510000–1510019 /1520000–1520019 are consumed.
+
+| Arm | Final mean | Median | IQM | Charged learning frames | Learning time |
+|---|---:|---:|---:|---:|---|
+| v4 translation |2780|2300|2442|432780|79m35s|
+| native integration |2606|2680|2570|244383|78m10s|
+| reimagined method |5708.5|4275|4418|580530|60m33s|
+
+Arms1/2 ended voluntarily with valid required STOP certificates. Arm3's explicit
+submission was accepted; learner SIGTERM(-15) was the declared supervisor action
+after acceptance, not an unexplained infrastructure crash. None exhausted its
+7200s/1M allowance. Arm2 completed244327 of244383 charged learning frames; the
+56-frame difference is retained. Final completions:19:48:32 /19:52:10 /19:31:48UTC.
+
+[Completion snapshot](research/jaxatari/coordination/opencode-three-arm-20260912/completion-status.json)
+checks all60 individual final episode files, seed identities, mean/median/IQM
+and frozen policy hashes. Runtime unchanged is also reported by each supervisor;
+this status check did not repeat a full runtime/dependency or complete trace audit.
+Raw artifacts remain at their recorded locations; full branch archival is not
+claimed here. No new game/model calls, restarts, policy repairs or learner feedback.
+
+Arm3 is descriptively strongest in this pilot, with three final returns above
+10000; arm2 does not improve the mean over arm1. One discovery per arm, disjoint
+final panels and methodological/integration differences do not establish general
+causal superiority. No automatic replacement run or further evaluations.
+
+
 ## All three OpenCode Ms. Pac-Man learners started — 12 September 2026
 
 All three requested arms are now verified learning in fresh isolated sessions,
