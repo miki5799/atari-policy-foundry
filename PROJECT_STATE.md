@@ -1,5 +1,21 @@
 # Current research state
 
+## OpenCode interim: Luna first replicate completed — 13 September 2026
+
+At 22:04:10 UTC (00:04 MESZ), Luna/compact r1 completed all 20 natural final
+episodes: mean 457, median 420, IQM 427; no final errors or censors. Accepted
+submission after 10m24s and 40984 charged / 40472 completed learning frames,
+with about 109m36s and 959016 frames left. Supervisor SIGTERM after acceptance
+is intentional. This weak early-stop result is not evidence of general model
+inferiority from one discovery; the stopping rule deserves separate analysis.
+Both Sol variants and Terra still learn; no final comparisons yet.
+Luna's reserved application of panel 1600000–1600019 is consumed. The other
+three predeclared applications remain available solely to their frozen runs.
+Wave2 remains scheduled no earlier than 00:52:02 UTC after wave1 termination.
+Interim audit on `opencode-scaffold-optimization-20260912`:
+`research/jaxatari/optimization-20260912/interim-20260913-0005.json`.
+No learner feedback, policy repair or extra execution in this status check.
+
 ## OpenCode optimization wave 1 started; wave 2 scheduled — 12 September 2026
 
 Four fresh learners started at 21:52:11 UTC: Sol/full, Sol/compact, Terra/compact,
