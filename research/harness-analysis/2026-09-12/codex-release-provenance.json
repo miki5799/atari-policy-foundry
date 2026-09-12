@@ -1,0 +1,40 @@
+{
+  "retrieved_at_date": "2026-09-12",
+  "source": "https://api.github.com/repos/openai/codex/releases",
+  "releases": [
+    {
+      "tag_name": "rust-v0.155.0-alpha.3.10",
+      "published_at": "2026-09-11T15:52:58Z",
+      "prerelease": true,
+      "html_url": "https://github.com/openai/codex/releases/tag/rust-v0.155.0-alpha.3.10",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "rust-v0.154.0",
+      "published_at": "2026-09-09T22:35:38Z",
+      "prerelease": false,
+      "html_url": "https://github.com/openai/codex/releases/tag/rust-v0.154.0",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "rust-v0.153.4",
+      "published_at": "2026-09-04T23:25:48Z",
+      "prerelease": false,
+      "html_url": "https://github.com/openai/codex/releases/tag/rust-v0.153.4",
+      "target_commitish": "main"
+    },
+    {
+      "tag_name": "rust-v0.144.3",
+      "published_at": "2026-07-13T06:12:19Z",
+      "prerelease": false,
+      "html_url": "https://github.com/openai/codex/releases/tag/rust-v0.144.3",
+      "target_commitish": "main"
+    }
+  ],
+  "commits": {
+    "rust-v0.144.3": "78ad6e6bfd1d3b6a209acd3ef82172a96b25179c",
+    "rust-v0.153.4": "3d2ee51ca2d5db578f328aa75e20aa22c0197c9a",
+    "rust-v0.154.0": "6b9826e3aa83b1a5947db50f4332cb9c65f1b340",
+    "rust-v0.155.0-alpha.3.10": "f5e8906cd6ccfdd6e6f61c8ce44ea6b1ef1912c0"
+  }
+}

@@ -1,5 +1,33 @@
 # Current research state
 
+## Codex/OpenCode harness source audit — 12 September 2026
+
+User-requested critical source analysis with three subagents is at
+[research/harness-analysis/2026-09-12/README.md](research/harness-analysis/2026-09-12/README.md).
+It covers Codex 0.144.3, stable 0.154.0, the practical 0.153.4 residual delta,
+separately labeled alpha 0.155.0-alpha.3.10, OpenCode 1.18.30, four scaffold
+source snapshots and an implementation/experimental design. No new game/model
+runs, runtime upgrades, seed reservations or production-scaffold changes.
+
+Important provenance correction: PATH Codex is standalone 0.144.3, but all 24
+located historical learner-launch records explicitly use the desktop app binary.
+Nineteen September 7–8 starts record SHA a30ec314…7629 (version unresolved);
+five September 10–11 starts record c147aa90…edd9, exactly matching the current
+app binary that reports 0.153.4. Do not describe all historical runs as using
+the standalone 0.144.3 build. Full paths/hashes are in binary-provenance.json.
+Different builds/signatures can share a semantic version; unmatched hashes alone
+do not identify older version numbers. Strong and weak results exist within each
+hash group, so this is not a causal explanation of policy performance.
+
+The current ignore-config/rules/ephemeral flags do not by themselves pin effective
+model instructions, catalog, tools or host-loaded skill metadata. This is a source-
+supported exposure/reproducibility limitation, not demonstrated contamination.
+Recommended next work is instrumentation and a broker-preserving native-tool
+adapter, then separately controlled context/method changes. OpenCode permissions
+are not a substitute for the existing OS isolation. All implementation steps and
+future comparisons are proposals, not launched studies or adopted run contracts.
+Coordinator findings must not be exported to independent discovery capsules.
+
 ## German research synthesis — 12 September 2026
 
 The user-requested illustrated scientific overview is at

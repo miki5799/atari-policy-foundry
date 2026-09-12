@@ -1,0 +1,169 @@
+{
+  "repository": "https://github.com/openai/codex",
+  "tag": "rust-v0.144.3",
+  "commit": "78ad6e6bfd1d3b6a209acd3ef82172a96b25179c",
+  "annotated_tag_object": "13307a9036baccd2c51b685d1457a4b89b5b2f3b",
+  "mode": "source-only; no build/model/game execution",
+  "files": [
+    {
+      "path": "codex-rs/app-server/README.md",
+      "sha256": "5eef644bb96cc1e07b142e3523036456f880700c703f5633414ad1c1b1dac336",
+      "bytes": 138996
+    },
+    {
+      "path": "codex-rs/code-mode/src/runtime/mod.rs",
+      "sha256": "a1ce847f7bf5aacb8019f136dcec828cb1b5b22dceb3d89cbddc8deb69b46935",
+      "bytes": 15736
+    },
+    {
+      "path": "codex-rs/config/src/config_toml.rs",
+      "sha256": "ce35d1e68a92c9a5238d50fa86552139bac3056fddaa88000dcb9aecaf558085",
+      "bytes": 38551
+    },
+    {
+      "path": "codex-rs/config/src/loader/mod.rs",
+      "sha256": "57a1655aa67c604fe9c62defe97ab390ea2fd18050a4608faf3705a901ef2a46",
+      "bytes": 58037
+    },
+    {
+      "path": "codex-rs/core-skills/src/loader.rs",
+      "sha256": "acc354079afe6adddf60a96f848f9e923af889822b8958456b58f7ba9c8a69e2",
+      "bytes": 41475
+    },
+    {
+      "path": "codex-rs/core/src/agents_md.rs",
+      "sha256": "a5a8f6be4c15208621907a61113b0720bb7b998e7dd1b192aacd340a7242189b",
+      "bytes": 16143
+    },
+    {
+      "path": "codex-rs/core/src/client.rs",
+      "sha256": "e3788e78e4c702d31ebb31b1e96ce5dfec5eb19d96920e8bba58f64073cdd43e",
+      "bytes": 96746
+    },
+    {
+      "path": "codex-rs/core/src/compact.rs",
+      "sha256": "232caf15a419a4dfd5815dee7bcc27b0f1f2dea5bb845fcceaea59492ff4e2fd",
+      "bytes": 26039
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2.rs",
+      "sha256": "339cddba356c72d76cfb1d18942435591c927d6fb7c6fd24bbba490280101a7b",
+      "bytes": 29811
+    },
+    {
+      "path": "codex-rs/core/src/config/mod.rs",
+      "sha256": "538e507c7541e29f743775cea0c322e4878a597f192b72663ee573fdf6ef1a57",
+      "bytes": 176214
+    },
+    {
+      "path": "codex-rs/core/src/context_manager/history.rs",
+      "sha256": "679e99b925257cdc6273fc993e74be0f4a40cad4d6a8b4ae8048ce084be3e2ab",
+      "bytes": 31172
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy.rs",
+      "sha256": "cae7d4e95e33c3b28fa65cfd6efcf111f5eb9a5d7d8743f279015fa51af53ab5",
+      "bytes": 37041
+    },
+    {
+      "path": "codex-rs/core/src/session/config_lock.rs",
+      "sha256": "2aa7c9e9df633e4ca5f72a2cfc97463af4d2cef774ec779fb52c6e95977e0937",
+      "bytes": 20226
+    },
+    {
+      "path": "codex-rs/core/src/session/mod.rs",
+      "sha256": "0a1045a7c54655df6743f2bab9275001e772c5b3e695dc8e07d63d1fd9d39a14",
+      "bytes": 159454
+    },
+    {
+      "path": "codex-rs/core/src/session/turn.rs",
+      "sha256": "4dc18904fea9c2fd25881fdfd5937f7a6155d7641fdfcb7f93c3603eb97eb91f",
+      "bytes": 98035
+    },
+    {
+      "path": "codex-rs/core/src/tools/mod.rs",
+      "sha256": "3973b90ada79b406d78a27e98e80a9e1a9ca3d50db0770d873efabb665a93199",
+      "bytes": 4513
+    },
+    {
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "sha256": "25d4963e7e5bdbfeb0f4283aa45f8d545d5a7d7af51fe76ffa55d7d05b509020",
+      "bytes": 27246
+    },
+    {
+      "path": "codex-rs/core/src/tools/parallel.rs",
+      "sha256": "fc71a35e5056c51380c81679367eea21b9df75d86d8189922ae35a05f9b9a806",
+      "bytes": 32099
+    },
+    {
+      "path": "codex-rs/core/src/tools/spec_plan.rs",
+      "sha256": "34e703396d8e495175f4fda2c53c61e67fab17e40b9b3d623ba93fc504a26a34",
+      "bytes": 41160
+    },
+    {
+      "path": "codex-rs/exec/src/cli.rs",
+      "sha256": "e60d93d09929b1e03f62ecc04db363faa9e791f87b2ddf030d2102a3400c6566",
+      "bytes": 9478
+    },
+    {
+      "path": "codex-rs/exec/src/event_processor_with_jsonl_output.rs",
+      "sha256": "5181d2a5d40d20fdeb41d4fa4eeca751848b572eba82af2391529f9b1baf0cd4",
+      "bytes": 26352
+    },
+    {
+      "path": "codex-rs/exec/src/exec_events.rs",
+      "sha256": "fa46724c54076701d04d29415f22398eb1e8c45abc60b54abd95fad0ecbfe201",
+      "bytes": 10381
+    },
+    {
+      "path": "codex-rs/exec/src/lib.rs",
+      "sha256": "bb5b8d78b22fddfdb71f5ea3c7ebc73592e7cdc4b881b32163999cd0a4cee8e6",
+      "bytes": 71895
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors.rs",
+      "sha256": "640912d0e92f3b21e7521958b10c791c6884224d4824d57ec8aabefbbab5a307",
+      "bytes": 11056
+    },
+    {
+      "path": "codex-rs/ext/memories/src/extension.rs",
+      "sha256": "7a0b3c14a864b16eea8a8035f08f64faaea4b6b2ee35d7c134b4f1e1511ef557",
+      "bytes": 4057
+    },
+    {
+      "path": "codex-rs/features/src/lib.rs",
+      "sha256": "67438e073ef25f02ed2b526e79e4034092345d323dc13bd1dec0100ae47a628b",
+      "bytes": 46994
+    },
+    {
+      "path": "codex-rs/model-provider-info/src/lib.rs",
+      "sha256": "ad43ba5bac3d8bce06dd2ef4a1808c97b27c3d43ca6fc42bc97a809cab8e0a5b",
+      "bytes": 21142
+    },
+    {
+      "path": "codex-rs/models-manager/models.json",
+      "sha256": "dcab00231a5178a9c84b7aef4cc06a1e1359e37ee0dd7e69d5822c4b1de723b1",
+      "bytes": 297884
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "sha256": "5b470bf65e881d3b8959f4ca7958afb37fc35e89b580c21788a1c99cfddcb01e",
+      "bytes": 21734
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info.rs",
+      "sha256": "6ff370b28968ba19134ba0d36e50037747787d3404833959a61e44ac949f98e6",
+      "bytes": 5821
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/inference.rs",
+      "sha256": "c68e1e5caab09b441a7e6a80f0892354d9775e34795e63b9ad9d07b5831bf2b9",
+      "bytes": 17773
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/thread.rs",
+      "sha256": "29e6afa233da57139af71698692a2cee67ce109dccf1347ee3a426a39b1d0c45",
+      "bytes": 19684
+    }
+  ]
+}

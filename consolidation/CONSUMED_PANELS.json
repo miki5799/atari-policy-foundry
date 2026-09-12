@@ -5443,6 +5443,38 @@
         "Different discovery budgets and panels; no causal scaffold ranking.",
         "No seed consumption reset or reuse authorization."
       ]
+    },
+    {
+      "at": "2026-09-12T17:59:17.058606+00:00",
+      "status": "read-only-harness-source-audit",
+      "report": "research/harness-analysis/2026-09-12/README.md",
+      "binary_provenance": "research/harness-analysis/2026-09-12/binary-provenance.json",
+      "new_game_frames": 0,
+      "new_evaluations": 0,
+      "new_reservations": 0,
+      "located_launch_records": 24,
+      "historical_cli_hash_groups": [
+        {
+          "sha256": "a30ec314bbd0e3721632234d07db7c99855db3b9f1e32dbe8c791947f07e7629",
+          "launches": 19,
+          "reported_version": null,
+          "date_range": "2026-09-07/2026-09-08"
+        },
+        {
+          "sha256": "c147aa90d34139599711fb568102ceefc6319ca1ac5cb6f4056ca46a1834edd9",
+          "launches": 5,
+          "reported_version": "0.153.4",
+          "proof": "Current app binary exact SHA match and --version output",
+          "date_range": "2026-09-10/2026-09-11"
+        }
+      ],
+      "limitations": [
+        "Located historical launches, not exhaustive all-history provenance.",
+        "0.144.3 standalone PATH binary not the explicit app path used by located runs.",
+        "No inference of old semantic version solely from unmatched hash.",
+        "No demonstrated historical skill contamination, backend reconstruction or causal harness score effect.",
+        "No seed consumption changes or reuse authorization."
+      ]
     }
   ],
   "maintenance_events": [
