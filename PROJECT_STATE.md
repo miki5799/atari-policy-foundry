@@ -1,5 +1,20 @@
 # Current research state
 
+## OpenCode optimization and model ablations reserved — 12 September 2026
+
+User authorizes autonomous improvements, runs and a later scheduled wave.
+Eight fresh learners: Sol full/compact, Terra compact and Luna compact, twice.
+Each has xhigh, 7200 seconds / 1M learning frames; same v4 game contract.
+Two jointly reserved 20-seed panels: 1600000–1600019 for all four wave1 policies,
+1610000–1610019 for all four wave2 policies. This predeclared paired use is
+intentional; no results or policies enter independent capsules. All unused.
+[Contract](research/jaxatari/coordination/opencode-optimization-20260912/contract.json).
+339 metadata records and retained source/mirror histories checked before reservation.
+Up to 30 separately bounded game-free diagnostic requests; no game diagnostics.
+Preparation is ongoing; no new learner started. Wave2 follows about three hours
+after wave1 dispatch and waits for wave1 termination. Two replicates per condition
+remain exploratory; no automatic replacement or adaptive cross-wave changes.
+
 ## All three OpenCode experiments completed — 12 September 2026
 
 [Post-hoc policy and method comparison](research/jaxatari/coordination/opencode-three-arm-20260912/INTERPRETATION.md) links the arm 3 gain to a
