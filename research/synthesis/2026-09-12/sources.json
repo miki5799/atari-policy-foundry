@@ -1,0 +1,190 @@
+[
+  {
+    "file": "sources/project-state.md",
+    "ref": "main",
+    "commit": "e216042a2c981090a3de789b4dbb63597e326fa7",
+    "source_path": "PROJECT_STATE.md",
+    "sha256": "4e1f6ad21b8fb629ceb6458ffe5a696820808e595aca153e66d81add540d2d84"
+  },
+  {
+    "file": "sources/v4-contract.md",
+    "ref": "jaxatari-scaffold-v4",
+    "commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "source_path": "research/jaxatari/scaffolds/V4.md",
+    "sha256": "215aded72de90643ffcbb96291b100db6aaaf3d46916f4062744d71164c5d943"
+  },
+  {
+    "file": "sources/discovery-protocol.md",
+    "ref": "research/reproducible-discovery-2026-09-07",
+    "commit": "e31bc53ce5534cbb0cda8afbba1c2bfcc1de8b60",
+    "source_path": "research/discovery/PROTOCOL.md",
+    "sha256": "602a49f7d3d2b2858d5a2a6d5ffbcfec33cab5814b372a3a66f2e9e0038a0a6c"
+  },
+  {
+    "file": "sources/v5x-analysis.md",
+    "ref": "main",
+    "commit": "e216042a2c981090a3de789b4dbb63597e326fa7",
+    "source_path": "research/jaxatari/analyses/mspacman-v5x-20260911/REPORT.md",
+    "sha256": "3353064a7bebedabc77adf2cefe0b20d1703b7f92a41b9c90576d5109dbeb008"
+  },
+  {
+    "file": "sources/seaquest-ale.md",
+    "ref": "validate/seaquest-planner-2026-09-07",
+    "commit": "3dca87812d963ea6376bd16daa5a3e1fa652e483",
+    "source_path": "envs/seaquest/validation_2026-09-07/RESULT.md",
+    "sha256": "a7cb3c2a938eec67c9165b2521354287876a3c97a1eeb6d237dbfdbddad39411"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.md",
+    "ref": "mspacman-v3.0.1",
+    "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/RESULT.md",
+    "sha256": "7175d8700af321f443e70113e8c706492ee125e51e6e9e7325a48a844937cb07"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.json",
+    "ref": "mspacman-v3.0.1",
+    "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/final-evaluation.json",
+    "sha256": "d5cf4375bdfad400208cdb29560a9a9685bf3e2a23fe1b87b282da637a728704"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02.md",
+    "ref": "mspacman-v3.0.1",
+    "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/RESULT.md",
+    "sha256": "4c6423c0b03e6271fd4f961e4c0909932c279abbdc60c4acaf311b200a082ce9"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02.json",
+    "ref": "mspacman-v3.0.1",
+    "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/final-evaluation.json",
+    "sha256": "bd99a53e52a767c3549a43e51e9f864a81291949598053603e9e8547929e15d9"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v4-sol-xhigh-20260908-01.md",
+    "ref": "mspacman-v4",
+    "commit": "889495c3fd1601784dd281148f4fdc937309f52e",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01/RESULT.md",
+    "sha256": "efada196597cd50db9b01a042101b201a8820ddf162b28c027850090f1101cf2"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v4-sol-xhigh-20260908-01.json",
+    "ref": "mspacman-v4",
+    "commit": "889495c3fd1601784dd281148f4fdc937309f52e",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01/posthoc-final-evaluation.json",
+    "sha256": "286620f75c3fc838db96cbb1dcb17496945b3fe751fd0dfd8b78a9371a8f4fdc"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v4-sol-xhigh-20260911-02.md",
+    "ref": "mspacman-v4-replicate-20260911",
+    "commit": "7c0d394b0ef92a522b3de34bf70d1fd939b44961",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/RESULT.md",
+    "sha256": "63cba20f261cb16ca94da00655ae9d2a9dfe0743b08c718c6fc7ab7a03cf7bad"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v4-sol-xhigh-20260911-02.json",
+    "ref": "mspacman-v4-replicate-20260911",
+    "commit": "7c0d394b0ef92a522b3de34bf70d1fd939b44961",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/result.json",
+    "sha256": "e3e604d9fd7f3e954060bdc8a229c5d8c3b86b88b7802a475c33544a94f8e43a"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.md",
+    "ref": "mspacman-v4.2",
+    "commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/RESULT.md",
+    "sha256": "daa54ead50209410eb02ec0a0a6dc7334e92864071a5e723de2298a42ca008b9"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.json",
+    "ref": "mspacman-v4.2",
+    "commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/result.json",
+    "sha256": "0c5e2020770180217e376290d5f6bb43478fe786057bd0910b21c6acf5d70c8c"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.md",
+    "ref": "mspacman-v42-cont-20260911",
+    "commit": "f0928a832a78321b1cb4b2c5824e7d6b06336517",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/RESULT.md",
+    "sha256": "2c18636e2ab648e3fabf733cded1a42bb3bbd584d1d3cdc7b31c4ece1829130c"
+  },
+  {
+    "file": "sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.json",
+    "ref": "mspacman-v42-cont-20260911",
+    "commit": "f0928a832a78321b1cb4b2c5824e7d6b06336517",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/result.json",
+    "sha256": "68d98a0232677f1a04e2f3d59d44f7974ba222b6da9f1053881d5e0fc5cbd036"
+  },
+  {
+    "file": "sources/mspacman-v5.1.json",
+    "ref": "main",
+    "commit": "e216042a2c981090a3de789b4dbb63597e326fa7",
+    "source_path": "research/jaxatari/analyses/mspacman-v5x-20260911/mspacman-v5.1/result.json",
+    "sha256": "7a1dae74cb810fef741865c2faad4b5a334d33de1f96f40018c5a1b2b46c39b9"
+  },
+  {
+    "file": "sources/mspacman-v5.1.2.json",
+    "ref": "main",
+    "commit": "e216042a2c981090a3de789b4dbb63597e326fa7",
+    "source_path": "research/jaxatari/analyses/mspacman-v5x-20260911/mspacman-v5.1.2/result.json",
+    "sha256": "0e964dae93776d8a5b190b2e45781cd664cbd00843a4e218d74bc93495d5afca"
+  },
+  {
+    "file": "sources/mspacman-v5.2.json",
+    "ref": "main",
+    "commit": "e216042a2c981090a3de789b4dbb63597e326fa7",
+    "source_path": "research/jaxatari/analyses/mspacman-v5x-20260911/mspacman-v5.2/result.json",
+    "sha256": "98ba97054c3b169101d5816d5c76cac474c607a7ea771704ef0664c3db29e733"
+  },
+  {
+    "file": "sources/seaquest-v42.md",
+    "ref": "seaquest-v4.2",
+    "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
+    "source_path": "research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/RESULT.md",
+    "sha256": "968cf36160792721e9e91d0e3e04ace8c4e9e71e8a66f5d54c06a0cf12cdf359"
+  },
+  {
+    "file": "sources/seaquest-v42.json",
+    "ref": "seaquest-v4.2",
+    "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
+    "source_path": "research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/result.json",
+    "sha256": "7cc262e83a82fc8caed63bdba77f569977b1b3270a09b9b69db0959de121b734"
+  },
+  {
+    "file": "sources/frostbite-v42.md",
+    "ref": "frostbite-v4.2",
+    "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+    "source_path": "research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/RESULT.md",
+    "sha256": "38c1cf56ecc630b5da7e84874fc46cae59db0b0bc36c0fe8a0506d10cf5010c3"
+  },
+  {
+    "file": "sources/frostbite-v42.json",
+    "ref": "frostbite-v4.2",
+    "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+    "source_path": "research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/result.json",
+    "sha256": "5a7a9f664e2d846396d3e5751494a2fd43487966da924de27a0e8416f1e97c0e"
+  },
+  {
+    "file": "sources/sticky-ablation.md",
+    "ref": "mspacman-v4-sticky-ablation-20260911",
+    "commit": "94313d0a3baabf722baf9d8884378e3ecb8e23c2",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sticky-ablation-20260911/RESULT.md",
+    "sha256": "79446cfa2affa6aaf47f20bda7cab7bfc3e9470ebec0cec19953b09563c945e7"
+  },
+  {
+    "file": "sources/sticky-analysis.json",
+    "ref": "mspacman-v4-sticky-ablation-20260911",
+    "commit": "94313d0a3baabf722baf9d8884378e3ecb8e23c2",
+    "source_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sticky-ablation-20260911/analysis.json",
+    "sha256": "45d884dbe62bcac150351bf9e6b7d34c4ecefa4db8f498f59364ade77abb9470"
+  },
+  {
+    "file": "sources/montezuma-v5-local-result.json",
+    "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/montezuma-v5/.local/jaxatari/runs/jaxatari-montezuma-v5-sol-xhigh-20260908-01/private/result.json",
+    "sha256": "73b12bdccfb3c70f5c561ee3437c9234df9945d4cf9bae626ba06e5c47c68604",
+    "scope": "Local result rows checked; no new runtime/policy audit."
+  }
+]

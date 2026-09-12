@@ -1,5 +1,25 @@
 # Current research state
 
+## German research synthesis — 12 September 2026
+
+The user-requested illustrated scientific overview is at
+[research/synthesis/2026-09-12/BERICHT.md](research/synthesis/2026-09-12/BERICHT.md),
+with two PNG/SVG figures, reproducible read-only aggregation, metrics and 27
+hash-addressed source copies. It separates capabilities, independent discovery,
+cumulative continuation and controlled execution effects; historical defects,
+censors, post-hoc v4 finalization and unequal contracts remain explicit.
+260 retained Ms. Pac-Man final episodes were reaggregated; 40 Frostbite/Seaquest
+v4.2 rows and 100 local Montezuma-v5 rows were additionally checked. No new games,
+learners, evaluations or reservations; no full runtime audit repeated.
+
+The local Montezuma-v5 result, previously absent from the compact branch archive,
+records 100 natural final episodes on 960000–960099, all return 100. The source
+file is copied and hashed in the synthesis; this is a result-record observation,
+not a new complete runtime/policy audit. It does not supersede the different
+v3.0.1 build's collision diagnosis. Local September 8 intermediate statuses for
+Kangaroo v5/v5.1 and Montezuma v5.1 are not presented as live or complete runs.
+These coordinator findings must not enter independent learner capsules.
+
 ## Both v4.2 runs completed and archived — 11 September 2026
 
 Frostbite `jaxatari-frostbite-v42-sol-xhigh-20260911-01` completed 16:49:03 UTC and is archived
