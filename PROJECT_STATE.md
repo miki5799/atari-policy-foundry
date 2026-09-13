@@ -1,5 +1,18 @@
 # Current research state
 
+## Two Sol recovery continuations reserved — 13 September 2026
+
+User authorized reconstruction from saved learning artifacts with remaining budgets.
+Sol/full: 5694 seconds, 921091 frames; Sol/compact: 5694 seconds, 900826 frames.
+Consumed protected folds and pre-pause journal provenance carry forward; no parent
+finals, opaque checkpoints or broker history database enter the new capsules.
+Fresh paired final panel 1620000–1620019 reserved once per continued policy, after
+378 retained metadata files and mirror/source reachable histories checked clear.
+Implementation branch opencode-sol-recovery-20260913; preparation ongoing.
+These are reconstructed fresh-context continuations, not independent replicates.
+Original runs and wave2 remain unchanged; wave2 remains paused.
+Contract: research/jaxatari/coordination/opencode-sol-recovery-20260913/contract.json.
+
 ## Wave1 complete; pause/resume budget handling was incorrect — 13 September 2026
 
 User clarified that pausing must preserve remaining learning time. The coordinator
