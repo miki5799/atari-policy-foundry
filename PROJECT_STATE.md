@@ -1,5 +1,23 @@
 # Current research state
 
+## Existing OpenCode processes resumed — 13 September 2026
+
+At 16:04:11 UTC (18:04 MESZ), user-authorized SIGCONT resumed the two Sol r1
+supervisors. Original deadlines expired during 64015.6 seconds of suspension;
+learners stopped under the unchanged contract and supervisors now evaluate the
+last saved candidates descriptively, without accepted research submissions.
+Label these discoveries externally interrupted; do not report elapsed suspension
+as active learning or pool them as uninterrupted full-budget runs. Runtime and
+adapter hashes passed the pre-resume audit (4261 selected files).
+The two original Sol applications of panel 1600000–1600019 are now reserved
+as consumed before evaluation; no new panel or learner was created.
+Wave2 launch gate and automation remain PAUSED. Automatic approval review
+allowed existing-process resume but rejected additional wave2 activation as
+not clearly authorized; explicit user clarification is pending for that action.
+Evidence on opencode-scaffold-optimization-20260912:
+research/jaxatari/optimization-20260912/RESUMED.json and pre-resume-audit.json.
+This supersedes only the existing-process suspension in the older entry.
+
 ## User paused all active OpenCode runs — 13 September 2026
 
 At 22:17:16 UTC (00:17 MESZ), both remaining Sol learners and their supervisor

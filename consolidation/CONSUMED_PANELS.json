@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -5932,6 +5932,68 @@
       ],
       "final_seeds_status": "Terra r1 application consumed; Luna application also consumed; Sol applications suspended-unused under the predeclared paired contract.",
       "scope": "Read existing result at pause; comprehensive completion archival remains pending."
+    },
+    {
+      "at": "2026-09-13T16:05:15.026871+00:00",
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+      "status": "evaluating-interrupted-artifact",
+      "game": "mspacman",
+      "evaluation_seeds": [
+        1600000,
+        1600001,
+        1600002,
+        1600003,
+        1600004,
+        1600005,
+        1600006,
+        1600007,
+        1600008,
+        1600009,
+        1600010,
+        1600011,
+        1600012,
+        1600013,
+        1600014,
+        1600015,
+        1600016,
+        1600017,
+        1600018,
+        1600019
+      ],
+      "final_seeds_status": "Original paired Sol r1 application consumed-before-first-episode; no new panel or general reuse.",
+      "research_contract_status": "not_accepted",
+      "scope": "Both Sol r1 runs are externally interrupted; do not pool as uninterrupted 7200-second discoveries. Wall duration includes suspension and must be separated from active learning."
+    },
+    {
+      "at": "2026-09-13T16:05:15.026871+00:00",
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+      "status": "evaluating-interrupted-artifact",
+      "game": "mspacman",
+      "evaluation_seeds": [
+        1600000,
+        1600001,
+        1600002,
+        1600003,
+        1600004,
+        1600005,
+        1600006,
+        1600007,
+        1600008,
+        1600009,
+        1600010,
+        1600011,
+        1600012,
+        1600013,
+        1600014,
+        1600015,
+        1600016,
+        1600017,
+        1600018,
+        1600019
+      ],
+      "final_seeds_status": "Original paired Sol r1 application consumed-before-first-episode; no new panel or general reuse.",
+      "research_contract_status": "not_accepted",
+      "scope": "Both Sol r1 runs are externally interrupted; do not pool as uninterrupted 7200-second discoveries. Wall duration includes suspension and must be separated from active learning."
     }
   ],
   "new_scaffold_preparations": [
@@ -6753,6 +6815,16 @@
       "native_game_frames_added_by_pause_action": 0,
       "evidence": "research/jaxatari/optimization-20260912/PAUSED.json on opencode-scaffold-optimization-20260912",
       "scope": "SIGSTOP preserves in-memory state but absolute wall deadlines and remote requests are not paused. No automatic resume and no new model/game calls. Current frozen runtime unchanged."
+    },
+    {
+      "at": "2026-09-13T16:04:11.754976+00:00",
+      "status": "existing-processes-resumed-after-expired-deadline",
+      "study": "opencode-optimization-20260912",
+      "pause_seconds": 64015.559052,
+      "wave2_status": "suspended-unused",
+      "automation_status": "PAUSED",
+      "evidence": "research/jaxatari/optimization-20260912/RESUMED.json on opencode-scaffold-optimization-20260912",
+      "scope": "Both Sol r1 runs are externally interrupted; do not pool as uninterrupted 7200-second discoveries. Wall duration includes suspension and must be separated from active learning."
     }
   ],
   "maintenance_events": [
