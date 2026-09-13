@@ -1,5 +1,20 @@
 # Current research state
 
+## Both reconstructed Sol continuations started — 13 September 2026
+
+Both started at 16:23:47 UTC (18:23 MESZ), learning deadlines 17:58:41 UTC
+(19:58 MESZ), with exactly 5694 new seconds and 921091/full or 900826/compact
+remaining frames. Effective Sol/xhigh model requests and native tool calls verified.
+Live broker budgets, inherited protected-fold counts, and exact inherited journal
+prefix verified. The pinned 4262-file runtime and both adapter manifests match.
+Implementation freeze: opencode-sol-recovery-20260913@2bd9e89.
+Supervisors 89356/89359 own learning, freeze and reserved final evaluation.
+No hidden model state/old conversation or opaque history is restored; these are
+reconstructed continuations, not uninterrupted or independent runs.
+Wave2 and its automation remain paused. No new recovery automation created.
+Evidence: research/jaxatari/recovery-20260913/{launches.json,startup-audit.json,
+restoration-verification.json,README.md} on the recovery branch.
+
 ## Two Sol recovery continuations reserved — 13 September 2026
 
 User authorized reconstruction from saved learning artifacts with remaining budgets.
