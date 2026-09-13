@@ -1,5 +1,20 @@
 # Current research state
 
+## Wave1 complete; pause/resume budget handling was incorrect — 13 September 2026
+
+User clarified that pausing must preserve remaining learning time. The coordinator
+incorrectly resumed absolute-deadline supervisors after expiry, causing premature
+Sol termination instead of restoring roughly 94m55s per learner. Both Sol processes
+are now gone; editing timestamps cannot restore them. This is an operator error,
+not voluntary model stopping. No reconstruction or new learner launched.
+All 80 wave1 final episodes completed naturally: Sol/full mean 1355.5 (median 1340),
+Sol/compact 708.5 (610), Terra/compact 925 (855), Luna/compact 457 (420).
+Sol artifacts are unaccepted, interrupted intermediate policies; no fair completed
+scaffold ranking follows. All four original paired applications are consumed.
+Runtime/policy/arithmetic audit passed; wave2 and automation remain paused.
+Evidence on opencode-scaffold-optimization-20260912:
+research/jaxatari/optimization-20260912/WAVE1_RESULT.md and wave1-completion-audit.json.
+
 ## Existing OpenCode processes resumed — 13 September 2026
 
 At 16:04:11 UTC (18:04 MESZ), user-authorized SIGCONT resumed the two Sol r1
