@@ -8978,6 +8978,16 @@
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01",
       "freshness_review": "Canonical main ledger, reachable refs, registered worktrees and retained local JAXAtari records reviewed; no recorded overlap. No claim about unrecorded external use.",
       "scope": "Fresh independent English v5.1 natural-control run; no inherited policy or findings; CPU; final evaluation separate from learning caps."
+    },
+    {
+      "at": "2026-09-13T17:09:08.055639+00:00",
+      "action": "pi-harness-static-source-comparison",
+      "pi_release": "v0.85.1",
+      "model_calls": 0,
+      "native_frames": 0,
+      "panel_consumption": false,
+      "existing_runs_changed": false,
+      "evidence": "research/jaxatari/coordination/pi-review-20260913/ASSESSMENT.md"
     }
   ]
 }

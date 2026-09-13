@@ -1,5 +1,17 @@
 # Current research state
 
+## Pi harness source review — 13 September 2026
+
+Reviewed Pi v0.85.1 (d981de1) and distinguished newer main from the supported
+release. Pi is a promising directly embeddable backend for explicit research
+state/context/tool control; no score, token or reliability advantage is measured.
+OpenCode also has SDK/plugins/session controls. The pause-budget defect belongs
+to our supervisor/broker and would not be cured automatically by migration.
+Recommendation: pinned Pi SDK adapter against the same broker/tools before any
+separate methodological redesign; retain OpenCode reference. No installation,
+Pi requests, game frames, run changes or new run authorization.
+[Assessment](research/jaxatari/coordination/pi-review-20260913/ASSESSMENT.md).
+
 ## Both reconstructed Sol continuations started — 13 September 2026
 
 Both started at 16:23:47 UTC (18:23 MESZ), learning deadlines 17:58:41 UTC
