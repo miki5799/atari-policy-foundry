@@ -1,0 +1,86 @@
+{
+  "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "runs": [
+    {
+      "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+      "version": "4.1",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1",
+      "expected_commit": "304e9bcc9a168cd23ea536944e70bf390a8494e2",
+      "source_commit": "ed6274c44daab295fc72c5bcc6c5297dbb16e32e",
+      "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/.local/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+      "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/research/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+      "config_sha256": "9552b80e43676b757b960700698afd3afa87f9c440e3887949f0602c2e0170ff",
+      "capsule_manifest": {
+        "AGENTS.md": "676ba5446ad5384100bdf9c89bd72bbe34b92f4f3ce4d349ada3cceff112e5e9",
+        "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+        "GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+        "INSTRUMENTS.md": "afc6f2b6c8e645ae1a955f52c65fbbc0fa2dd45940129ddaaa43e39066aa3227",
+        "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+        "RUN.md": "c5c7d2309d461e45ab65416fe7213c7bb6c697f644ac893bc6c0409349e5e25b",
+        "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+        "TOOLS.md": "779425bc5cc8259dea5387152a7cad46f0dd4da37e4be945ad5549d4c8cc00c4",
+        "environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+        "instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+        "lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
+        "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a"
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-01",
+      "version": "4.1.2",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.2",
+      "expected_commit": "1554540064f964d33ac6186549d9b7ebe3124f87",
+      "source_commit": "a4b2f6726483f879be20fe35b23f744882a41143",
+      "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.2/.local/jaxatari/runs/jaxatari-seaquest-v412-sol-xhigh-20260915-01",
+      "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.2/research/jaxatari/runs/jaxatari-seaquest-v412-sol-xhigh-20260915-01",
+      "config_sha256": "5984a556379c1039e4c7bb94e699c7546011964a861d56b6fff44b2f9d21f47e",
+      "capsule_manifest": {
+        "AGENTS.md": "c11542c6069cff5dc02fe0df16c46d1cb3812b4cbccfb4569c3676dde9a89a42",
+        "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+        "GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+        "INSTRUMENTS.md": "0cf8a93cdd96feeb161ae8b4f62b620c8c8545aa4528ae56888edd31faf2150a",
+        "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+        "REPAIR.md": "af7afcda36c4eb60bdf1edc123c3bfb97dfc6f312d517327369f152f2b853747",
+        "RUN.md": "071c595443cb984704da8dd4e733653c56d0f3e38befb4a98e094ec4424b760a",
+        "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+        "TOOLS.md": "81040dced379a72d0fee3750f9776029599473e17cc87ed022b12b5a845d92a8",
+        "environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+        "instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+        "lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
+        "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+        "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-01",
+      "version": "4.1.3",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.3",
+      "expected_commit": "6eab77ed87ffc5c0bca1a30badbb1cda78639410",
+      "source_commit": "1b7075d1479cd4c1435f21ae330b658478c4bba2",
+      "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.3/.local/jaxatari/runs/jaxatari-seaquest-v413-sol-xhigh-20260915-01",
+      "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.3/research/jaxatari/runs/jaxatari-seaquest-v413-sol-xhigh-20260915-01",
+      "config_sha256": "5b5d7526d457c15c607739a995210ed92fd32d93963df4eaf5fcb97a1dd4f0c4",
+      "capsule_manifest": {
+        "AGENTS.md": "f671633b8b78d2ba6d961bc1e9239c0cc0e339cf3b9ab24ef5a4240c6ea201ff",
+        "DISCOVERY.md": "6bfe5e6f08b831757bc0cca1765ca944f64c9d4802ce99d26cb43034fa726cd1",
+        "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+        "GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+        "INSTRUMENTS.md": "84e5b1657ebf99e41dfd51e1d50f0e987027495377c8011d6606e3549fbac871",
+        "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+        "REPAIR.md": "5704eee526220c1956f07045352ab0e26b3b00aef9870cd36960438a3c49a538",
+        "RUN.md": "aad0d087ea5ecc900fda5e5a40994cafe3eed7bd01de89ab152e3f7f7106806e",
+        "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+        "TOOLS.md": "39ce7212af072d7a1499185c22ceb17937d78bc8344bfdf7498c43f48b77f66a",
+        "discovery.py": "b9d8d1f49715f7691e8376eb02d000275e82bd660b2a8afacc060d217fa13bca",
+        "environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+        "instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+        "lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
+        "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+        "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+      }
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # Current research state
 
+## Seaquest v4.1 family reserved — 15 September 2026
+
+User requests Seaquest v4.1 now and v4.1.2/v4.1.3 at 03:00 Berlin.
+Public binding/projection/manual from seaquest-v4.2 ported without policies or
+findings; scaffold tools remain version-specific. Fresh Sol/xhigh, 7200s/1M
+frames each. Final panels 2600000–2600019, 2610000–2610019, 2620000–2620019
+reserved before execution. Fixed-action diagnostic seed 2630000, max 256 frames.
+No learner started yet. Family identities/preparation:
+research/jaxatari/coordination/seaquest-v41-family-20260915/family.json.
+
 ## Frostbite v4.1.2 and v4.1.3 started immediately — 15 September 2026
 
 User superseded the 03:00 plan. Both independent Sol/xhigh learners started
