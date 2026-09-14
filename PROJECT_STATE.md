@@ -1,5 +1,13 @@
 # Current research state
 
+## Frostbite JAXAtari v4.1 reserved — 14 September 2026
+
+`jaxatari-frostbite-v41-sol-xhigh-20260914-01` is reserved on `frostbite-v4.1@0fce6f4` from consolidated
+scaffold `32e89a9`. Fresh Sol/xhigh, CPU, 7200s/1M learning frames; final
+seeds 2400000–2400019 reserved, not consumed. No policy/findings inheritance.
+Supervisor owns isolated launch, freeze and final evaluation.
+Pointers: research/jaxatari/coordination/frostbite-v41-20260914/README.md.
+
 ## Balanced JAXAtari v4.1 consolidation — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@32e89a9` unifies default configuration,

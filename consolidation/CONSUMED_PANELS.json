@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -6364,6 +6364,45 @@
       ],
       "final_seeds_status": "reserved-unused, jointly reserved once for each of the two continued policies",
       "scope": "Restored remaining budgets and inherited evidence; context reconstruction remains a limitation. No learner feedback."
+    },
+    {
+      "at": "2026-09-14T21:00:11.542591+00:00",
+      "run_id": "jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+      "game": "frostbite",
+      "status": "reserved-before-execution",
+      "branch": "frostbite-v4.1",
+      "source_commit": "32e89a9c47de57949afe8f13e614b8b46c7b0e04",
+      "prepared_commit": "0fce6f43f1a65cd385c0d0c85e2773b7a989b26a",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 1000000,
+      "evaluation_seeds": [
+        2400000,
+        2400001,
+        2400002,
+        2400003,
+        2400004,
+        2400005,
+        2400006,
+        2400007,
+        2400008,
+        2400009,
+        2400010,
+        2400011,
+        2400012,
+        2400013,
+        2400014,
+        2400015,
+        2400016,
+        2400017,
+        2400018,
+        2400019
+      ],
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1/.local/jaxatari/runs/jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+      "result_path": "research/jaxatari/runs/jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+      "scope": "Fresh isolated 13-file capsule; no inherited policies/findings. Final panel separate from learning. Git/config development freeze; zero frames and learner calls at reservation.",
+      "freshness_review": "No recorded overlap in 66 current refs and retained JSON/Markdown. Initial substring matches were unrelated floating-point/longer numbers; bounded seed-token scan has no matches. No proof about unrecorded external use."
     }
   ],
   "new_scaffold_preparations": [
