@@ -1,6 +1,6 @@
 # Current research state
 
-## Frostbite v4.1.2 and v4.1.3 prepared for 03:00 — 14 September 2026
+## Frostbite v4.1.2 and v4.1.3 scheduled for 03:00 — 14 September 2026
 
 v4.1.2 `59f55b6` implements I-02 executable case regression and I-05 model
 alternative ranking. v4.1.3 `06540db` builds on it with I-01 transparent
@@ -14,6 +14,9 @@ Fresh Frostbite run branches `frostbite-v4.1.2@af84b4c` and
 The existing v4.1 learner is unchanged. Pair shares CPU; not a per-idea causal
 study. Prepared launch plan and duplicate-safe dispatcher:
 research/jaxatari/coordination/frostbite-v412-v413-20260915/README.md.
+Active one-shot heartbeat `frostbite-v4-1-2-und-v4-1-3-um-03-uhr-starten`
+confirmed; dispatch --check passes. Host/app must remain running.
+Neither new learner has started; no final panel consumed.
 
 ## OCAtari adoption and open repair ideas rechecked — 14 September 2026
 

@@ -35,3 +35,7 @@ benefit or context reduction was inferred from the synthetic tests.
 Implementation checks: 33/33 and 35/35 tests, five actual sandbox exports per
 variant, zero preparation game frames. New production modules: 132 + 118 lines;
 two targeted test methods per variant. No broker endpoint/database/executor added.
+
+Scheduling confirmed: active one-shot thread automation
+`frostbite-v4-1-2-und-v4-1-3-um-03-uhr-starten`; see schedule.json.
+Dispatcher --check and both source-hash checks passed; neither learner started.
