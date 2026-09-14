@@ -1,5 +1,19 @@
 # Current research state
 
+## Seaquest v4.1 active; v4.1.2/v4.1.3 scheduled — 15 September 2026
+
+Fresh Seaquest v4.1 Sol/xhigh learner started at 00:17:12 Berlin; deadline
+02:17:12. Supervisor PID 22008, learner context
+01a0a1fe-f285-7031-b18d-f6d46e628468. Actual sandbox and broker calls verified.
+33 tests and shared binding smoke passed (112 reserved diagnostic frames);
+no prior policy/findings transferred. Final panel 2600000–2600019 unused.
+Seaquest v4.1.2/v4.1.3 have fresh 15/17-file capsules, source-denial checks
+and disjoint final panels. Active one-shot heartbeat
+`seaquest-v4-1-2-und-v4-1-3-um-03-uhr-starten` starts both at 03:00 Berlin
+on 15 September. Each Sol/xhigh, 7200s/1M frames. Host/app must stay on;
+CPU contention limits comparisons. Frostbite runs remain unchanged.
+Records: research/jaxatari/coordination/seaquest-v41-family-20260915/.
+
 ## Seaquest v4.1 family reserved — 15 September 2026
 
 User requests Seaquest v4.1 now and v4.1.2/v4.1.3 at 03:00 Berlin.

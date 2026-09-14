@@ -31,3 +31,6 @@ failures and stderr. No coordinator findings or tactical messages to learners.
 Supervisors own freeze and final evaluation independently of this chat.
 Report every game score with descriptive HNS (random 68.4, human 42054.7) and
 keep censoring explicit. Host/app must remain on for local scheduled execution.
+
+Verified v4.1 start: 00:17:12 Berlin, learning deadline 02:17:12.
+Active one-shot 03:00 automation for v4.1.2/v4.1.3: see schedule.json.
