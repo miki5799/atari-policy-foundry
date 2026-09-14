@@ -7280,6 +7280,27 @@
       "panels_consumed": [],
       "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
       "limitations": "Source/doc review only; no measured context savings, performance or cross-domain transfer; prior verification retains its original scope."
+    },
+    {
+      "date": "2026-09-14",
+      "type": "minimality-refactor",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "8fb4f0b597c3774fdd9e1df22391bfdd4ef4c341",
+      "scaffold_version": "4.1-ocatari.2",
+      "instrument_lines": {
+        "before": 441,
+        "after": 211
+      },
+      "verification": {
+        "passed": 84,
+        "focused_instrument_tests": 8,
+        "actual_sandbox_capsules": 5
+      },
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "limitations": "Unused .1 convenience API replaced without compatibility shims; no gameplay or token-saving measurement. Existing isolation/accounting tests retained."
     }
   ],
   "maintenance_events": [

@@ -1,177 +1,101 @@
-# Public experiment instruments — v4.1-ocatari.1
+# Public instruments — v4.1-ocatari.2
 
-Read this reference when needed. `instruments.py` is readable, editable client
-code over `Environment`. It provides methods, not game mechanics or a controller.
-All observations, event predicates and measurements use the existing public
-contract. Callbacks execute in your capsule. Every branch/setup step uses the
-same global frame/time budget. Restore does not refund work. Exact replay is a
-deliberately available experimental capability; it is not a new independent sample.
+Import functions from `instruments`. They use the existing public Environment;
+all executed steps cost the same budget. Restore is deliberately supplied for
+matched simulation experiments. No game rules, controller or death oracle is added.
 
-## Small outputs, complete evidence
+## Search and local tests
 
-Reports print short summaries. `report.data` explicitly exposes all report data;
-`report.page(section="trials", start=0, limit=8)` retrieves details. Use section
-`paired`, `arrivals` or `horizons` where appropriate. No report includes the full
-trajectory by default: public `history` references identify the supporting rows.
-`report.save("out/trial.json")` preserves exact report JSON and returns its hash;
-`Report.load("out/trial.json")` reloads it in another Python command.
+`find_state(env, predicate, driver=policy, max_steps=N)` plays until the public
+observation satisfies your predicate. It checks the initial and last allowed
+observation. The result dict contains `status`, `steps`, `history`, `checkpoint`.
+Statuses: found, not_found_within_budget, terminated, truncated. Not found does
+not imply impossible. The driver advances in place; a policy's instance memory
+is copied into a found checkpoint. Arbitrary callable closure state is not copied.
 
-`env.history_page(history=token, start=0, stop=None, fields=None, limit=16,
-max_bytes=8192)` returns a bounded JSON page. History indices include reset at 0;
-`stop` is exclusive. `next_start` resumes without skipping a record. `complete`
-means this requested view ended, not that an episode or test succeeded.
-For an oversized individual row, `blocked_index` and `required_record_bytes`
-explain why it was not returned. Select fewer fields, increase the output budget
-or process the row in Python. Do not repeatedly request the same blocked page.
-Limits: 1..128 rows and 1024..262144 UTF-8 bytes per page, including metadata.
-These byte bounds are not exact tokenizer counts. Full histories remain available
-through `env.history`; printing all of them bypasses these convenience bounds.
-
-Saved reports/indices contain public references, not live simulator state.
-Histories/checkpoints last only for this learning broker. Save selected public
-evidence in capsule files for longer retention. A history reference is a fixed
-view: it does not acquire later rows when the session continues.
-
-## State search
+Define a local contract with ordinary keyword arguments:
 
 ```python
-found = env.find_state(my_observable_condition, driver=policy,
-                       max_steps=200, label="my-boundary")
-print(found)
-if found.status == "found":
-    cp = found.checkpoint
-    restored_policy = cp.policy_copy()
+from instruments import run_contract, compare_policies
+contract = dict(success=lambda c: my_goal(c["observation"]), horizon=100,
+                violation=my_public_violation, handoff_steps=20)
+trial = run_contract(env, policy, **contract)
+report = compare_policies(env, cp, {"baseline": old_at_cp, "candidate": new_at_cp},
+    memory_provenance={"baseline": "copied at arrival", "candidate": "prefix-conditioned"},
+    **contract)
+print(report)  # compact summary; report["trials"] contains the results
 ```
 
-The predicate receives a copy of the current observation and may keep its own
-history. Initial and final observations are checked, including a condition reached
-on the last permitted step. The driver is required; there is no default NOOP or
-navigation heuristic. A policy with `act()` or a callable is accepted. The driver
-advances in place and is never automatically reset. Policy instances are copied
-into the checkpoint; arbitrary callable/closure state is not snapshotted.
+Callbacks receive a dict: observation, previous_observation, transition, step,
+cumulative_reward. Initially step=0 and transition=None. They should be pure;
+separate input copies prevent callback mutations from changing public evidence.
 
-Statuses: `found`, `not_found_within_budget`, `terminated`, `truncated`.
-Not found is not a proof of unreachability. Exceptions propagate; executed work
-and public history remain charged/retained. No hidden state is searched or edited.
-The caller owns checkpoint release. Search selects occurrences of your condition;
-it does not select scientifically important cases for you.
+A test **passes** when success and the requested handoff complete. It **fails**
+on an observed violation, or natural termination before its declared goal.
+Guard, horizon exhaustion and termination before completing a handoff are
+**unknown**. Success on the last horizon step still receives its full handoff.
+Violation takes precedence. These are local tests, not universal survival rules.
+Results include outcome/reason, success_step, steps, native_frames, return_value
+and start/final history references. Errors propagate; executed history remains.
 
-## Local contracts and matched policy comparisons
+Comparison deep-copies all policies before restoring the same checkpoint for
+each branch. Supply compatible memory and describe its origin. No implicit reset,
+source verification or policy promotion occurs. Globals/RNGs outside the policy
+instance are not copied. Prefix conditioning does not prove natural reachability.
+Local returns may cover different durations; validate whole episodes as well.
+
+Multiple natural arrivals need no separate API. Repeat the same comparison:
 
 ```python
-from instruments import SkillContract, compare_policies, run_contract
-
-contract = SkillContract("my-test", success=my_success,
-                         violation=my_violation, horizon=100, handoff_steps=20,
-                         hypothesis="My declared, falsifiable expectation")
-report = compare_policies(env, cp,
-    {"incumbent": incumbent_at_cp, "candidate": candidate_at_cp}, contract,
-    memory_provenance={"incumbent": "copied at actual arrival",
-                       "candidate": "conditioned on recorded observation prefix"})
-print(report)
-print(report.page(section="paired"))
-report.save("out/comparison.json")
+for arrival in my_natural_arrivals:
+    cp, policies, provenance = prepare_arrival(env, arrival)
+    try:
+        report = compare_policies(env, cp, policies, memory_provenance=provenance, **contract)
+        save_result(arrival, report)
+    finally:
+        cp.release()
 ```
 
-Success and optional violation callbacks receive `TrialContext`: `observation`,
-`previous_observation`, `transition`, local `step`, and `cumulative_reward`.
-The initial check has step 0 and transition None. They must define public
-properties, not consult native data. Violation takes precedence over success.
-Callbacks should be deterministic and side-effect-free; their globals/closures
-are not copied. Callback/step errors propagate, not turn into failed hypotheses.
+`compare_actions(env, cp, {name: actions, ...}, reference=name, measure=callback)`
+compares finite equal-length sequences. Choose the reference; NOOP is not presumed
+neutral. Optional `measure(initial, rows)` returns your JSON-compatible public
+measurements. Short branches/comparisons are unknown; inspect lengths and flags.
+Use existing `env.test_predictions` for declared multi-horizon predictions:
+unreached horizons are unknown, with no scoring/custom callback on shorter prefixes.
 
-- **pass**: success occurred, and the requested handoff completed without violation.
-- **fail**: a violation was observed, or the episode ended naturally before success.
-- **unknown**: the search horizon expired without success, a guard interrupted the
-  test, or natural termination prevented completion of the requested handoff.
-
-Success may occur at the last horizon step, followed by the full handoff. Horizon
-exhaustion is unknown, not a proof that success is impossible. Termination alone
-does not mean failure universally; here failure refers to this declared reach-goal
-contract. A pure survival test needs an explicit finite-horizon success predicate.
-Local returns may cover different durations and never automatically choose the
-global incumbent. Complete episodes and fresh arrivals remain necessary.
-
-`run_contract` acts on the current environment and supplied policy memory without
-reset. `compare_policies` accepts 2..16 named instances; it deep-copies them before
-any branch, then restores the same checkpoint for each. Supply a nonempty
-`memory_provenance` description for every candidate. These descriptions and tags
-are declarations, not verified source hashes. Archive your candidate source/hash.
-Policy globals and global RNGs are not copied; keep all memory/RNG on the instance.
-
-Changed policies require compatible memory. `env.replay_memory` is observation-
-prefix conditioning, not proof that a candidate would reach this state itself.
-The comparer does not silently manufacture compatible memory. Exact starting RNG
-state does not guarantee identical later external events if actions alter RNG use.
-The environment remains at the last branch; originals/checkpoint stay intact.
-
-`compare_arrivals(env, arrivals, contract, max_arrivals=N)` processes a generator
-sequentially. Each arrival is a dict with `label`, `checkpoint`, `policies` and
-`memory_provenance` as above. The caller creates natural arrivals and releases
-their checkpoints, for example with try/finally around each generator yield.
-Close a generator explicitly when stopping at the arrival limit so its final
-pending checkpoint is released.
-At most N arrivals are consumed (N <=256); `limit_reached` does not mean the input
-was exhausted. Reports retain only results/references. No RNG resampling is added.
-
-## Action effects and predictions
-
-`compare_actions(env, cp, sequences, reference=..., measure=...)` compares 2..16
-named finite action lists with equal requested length (1..4096 decisions).
-Choose the reference yourself: NOOP is not assumed neutral. Built-in measurements
-are local return, termination and truncation. `measure(initial, rows)` can add
-public measurements. It receives all completed rows, even for an interrupted
-branch; inspect `status`/length before interpreting them. Short branches are
-marked unknown. No geometric controller, collision mask or death oracle is supplied.
-
-`from instruments import test_predictions` gives a compact Report around
-`env.test_predictions(cp, actions, predictions, measure=..., label=...)`.
-Declare predictions at positive horizons before execution; details are in TOOLS.md.
-`report.page(section="horizons")` gives measured values/errors. Unreached horizons
-are unknown and are not scored on a shorter prefix. Their `observed_prefix`
-contains only partial built-in evidence, and custom measurement callbacks are
-not invoked for those horizons. Probability errors are scores, not a truth proof.
-The test does not decide which model, target or experiment matters for gameplay.
-
-## Event windows
+## Events and bounded evidence
 
 ```python
-events = env.index_events(before=8, after=8, history=completed_history,
-                          policy_tag="candidate-source-tag", max_rows=10000)
-print(events)                  # counts, scope and continuation cursor only
-print(events.page(limit=8))    # index entries, no observations
-events.save("out/events.json")
-# In this command or a later one, while the learning broker is still alive:
-from instruments import EventIndex
-events = EventIndex.load("out/events.json")
-print(events.window(env, 0, fields=["action", "reward", "next_observation"],
-                    limit=8, max_bytes=8192))
+from instruments import index_events, page, history_page
+index = index_events(env, before=8, after=8, history=completed_history)
+print(index)                     # counts and scan status
+print(page(index["windows"]))   # bounded index page
+w = index["windows"][0]
+print(history_page(env, history=index["history"], start=w["start"], stop=w["stop"]))
 ```
 
-Index a completed/fixed history or the current public history. Built-in triggers:
-nonzero reward, natural termination and truncation. They are events, not automatic
-success/failure/counterexample labels. Optional `predicates={"my-event": callback}`
-receive copied public history rows, including reset (`initial_observation`, with
-no action/reward). Step rows have `observation` and `next_observation`.
-For custom predicates supply an explicit `detector_version` and retain their code.
-No life counter, hidden phase, sprite-freeze or nearest-enemy diagnosis is included.
+Built-in events are reward, terminated and truncated; these do not identify causes.
+Custom `predicates={name: callback}` receive public history rows and require your
+`detector_version`. Reset rows use initial_observation; steps use observation and
+next_observation. Retain predicate code. Windows merge, with tag counts and explicit
+pre/post coverage. The index keeps references, not copies of raw trajectories.
 
-Select `before`/`after` explicitly; there is no Atari death-animation constant.
-Overlapping/adjacent windows merge. Entries contain first/last event, counts by
-tag, requested range, observed scan coverage and pre/post completeness. Individual
-occurrences can be recovered by applying the retained predicates to their raw
-rows; the index itself stores counts, not every trigger row. No raw trajectory
-is removed or duplicated. A long merged window must still be paged in bounded views.
+Scan bounds: start, exclusive stop, max_rows=10000, max_windows=512. A limited scan
+returns scan_complete=False and the first unprocessed next_start. Resume against
+its same history; separately saved chunks can have overlapping boundary windows.
+post_complete describes scanned coverage, not inferred future events. A fixed
+history reference never acquires later transitions. Quiet intervals remain readable.
 
-`start`/exclusive `stop`, `max_rows` (default 10000) and `max_windows` (default 512,
-at most 4096) bound a scan. When limited, `scan_complete=False` and `next_start`
-identify the first unprocessed row. Resume against the same history and save the
-next index separately; windows at a chunk boundary may overlap across indices.
-An index's completion applies only to its selected range, not the whole episode.
-`post_complete=False` means the requested following context was not covered by
-the scan; a window read may access additional rows already in the fixed history.
-Use the index coverage plus the requested view when assessing evidence sufficiency.
+`page(records, start=0, limit=8, max_bytes=8192)` and
+`history_page(env, history=..., start=0, stop=None, fields=None, limit=16, max_bytes=8192)`
+bound complete JSON output by UTF-8 bytes. Follow next_start; complete describes
+this view, not test success. An oversized row remains at blocked_index/next_start:
+select fields or raise max_bytes. No records are silently skipped. Direct full
+history printing bypasses these helpers; byte limits are not measured token savings.
 
-All ordinary history windows, including quiet/successful intervals, remain
-accessible. No ranking of scientific importance, automatic counterexample corpus,
-regression scheduler or strategy discovery is provided by these instruments.
+Reports are ordinary JSON-compatible dicts with compact printing. Save/load with
+`json.dumps(report)` / `json.loads(text)` and standard file operations; use
+`Report(loaded_dict)` if you want compact printing after reload. Search checkpoints
+are live handles, not JSON data. Histories/checkpoints expire with the learning
+broker: save selected public rows for durable evidence. Automatic scientific case
+ranking, regression and strategy discovery remain outside these instruments.

@@ -1,5 +1,16 @@
 # Current research state
 
+## v4.1 simplified after minimality review — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@8fb4f0b` (4.1-ocatari.2) retains the public tools
+with instruments.py reduced 441→211 lines, tests 283→145 lines/21→8 methods and
+reference 177→101 lines. Four dataclasses, EventIndex inheritance and duplicate
+storage/API/orchestration wrappers removed; ordinary dicts and shared functions.
+All 84 tests and five actual sandboxed capsule checks pass. Restore, observation,
+budgets and isolation unchanged; no games, learners or panel consumption.
+Current pointer: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
+
+
 ## Public experiment instruments implemented in v4.1 — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@f82ed4b` (4.1-ocatari.1) implements the adopted

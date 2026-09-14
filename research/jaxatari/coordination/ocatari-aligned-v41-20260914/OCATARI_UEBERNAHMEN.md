@@ -3,7 +3,7 @@
 Stand: 14. September 2026. Koordinator-Dokument, kein Capsule-Inhalt.
 Geprüfte Quellen: JAX `jaxatari-scaffold-v4.1-ocatari@b08e9d3`,
 OCAtari `ocatari-scaffold-vo-empty@f366745`.
-Umsetzung: v4.1-ocatari.1 ergänzt die öffentlichen Instrumente und den Lernprompt.
+Umsetzung: v4.1-ocatari.2 verschlankt die öffentlichen Instrumente und den Lernprompt.
 Keine Runs gestartet; siehe V4_1_OCATARI.md und verification.json.
 Privilegierte Diagnose bleibt gemäß Nutzerentscheidung außerhalb des Vorhabens.
 
@@ -11,6 +11,8 @@ Privilegierte Diagnose bleibt gemäß Nutzerentscheidung außerhalb des Vorhaben
 
 **Die empfohlenen öffentlichen Instrumente sind in v4.1-ocatari.1 implementiert:**
 Zustandssuche, lokale Verträge, Vergleiche, Ereignisfenster und kompakte Belegansichten.
+Die .2-Revision behält diese Funktionen mit Dictionaries und gemeinsamer
+Seitenausgabe bei; Klassenhierarchie und eigene Speicher-Wrapper entfallen.
 Der folgende Bewertungstext begründet die Auswahl. Neue Forschungsansätze stehen im
 [Ideenkatalog](IDEENKATALOG.md).
 

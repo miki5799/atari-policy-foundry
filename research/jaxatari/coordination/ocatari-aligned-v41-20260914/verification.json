@@ -1,92 +1,82 @@
 {
   "date": "2026-09-14",
   "branch": "jaxatari-scaffold-v4.1-ocatari",
-  "scaffold_version": "4.1-ocatari.1",
-  "base_commit": "179d6390cfb015c1c901e3d86d5a0e37c27befa5",
-  "implementation_parent_commit": "1d31ac366f1f2693118d610b0bf445d9d47459ef",
-  "scope": "Public instruments tested through real broker/history serialization with toy dynamics, real isolated policy workers, and actual CLI learner-sandbox imports/source denial; no Atari games or learners",
+  "scaffold_version": "4.1-ocatari.2",
+  "parent_commit": "f82ed4b2b7ce7c15621fda5f6f237f7012b9517d",
+  "scope": "Minimality refactor of public instruments, preserving adopted functions and scientific invariants; no Atari games or learners",
   "final_suite": {
-    "tests": 97,
-    "passed": 97,
+    "tests": 84,
+    "passed": 84,
     "skipped": 0,
-    "log": "revision_v41_instruments_checks/seatbelt-suite.log"
+    "new_instrument_tests": 8,
+    "existing_tests": 76,
+    "log": "revision_v41_minimal_checks/suite.log"
   },
-  "new_instrument_tests": 21,
-  "regular_suite": {
-    "tests": 97,
-    "passed": 90,
-    "skipped": 7,
-    "log": "revision_v41_instruments_checks/synthetic-suite.log"
+  "test_rationale": "Keep focused invariants for search, contracts/handoff, memory/accounting, action comparison, incomplete predictions, event evidence, scan cursors and output bounds. Remove wrapper/serialization cosmetics and duplicate fixtures. Existing protocol, budget, isolation, fold and freeze checks remain.",
+  "line_counts": {
+    "template/instruments.py": {
+      "before": 441,
+      "after": 211
+    },
+    "common/test_instruments.py": {
+      "before": 283,
+      "after": 145
+    },
+    "template/INSTRUMENTS.md": {
+      "before": 177,
+      "after": 101
+    }
   },
+  "removed": [
+    "four new dataclasses",
+    "EventIndex inheritance",
+    "custom report save/load/hash methods",
+    "duplicate Environment entrypoints",
+    "prediction wrapper",
+    "arrival orchestration wrapper"
+  ],
+  "retained": "One four-line dict-based Report with compact repr; shared paging; ordinary dict contracts/context, JSON persistence and loops for arrivals. Policy source collector remains 140 lines with freeze/sandbox safeguards.",
   "public_capsules": {
-    "games": [
-      "frostbite",
-      "kangaroo",
-      "montezumarevenge",
-      "mspacman",
-      "pong"
-    ],
     "count": 5,
-    "initial_public_files_each": 13,
+    "public_files_each": 13,
     "interpreters_each": [
       "python3",
       "python"
     ],
     "denied_source_reads_per_interpreter": 4,
-    "instruments_imported": true,
-    "proof": "revision_v41_instruments_checks/public-capsules.json"
+    "proof": "revision_v41_minimal_checks/public-capsules.json.gz",
+    "raw_sha256": "b01033b766eb227595f4abc3fcc387826288d118ddf2f50c39a904c1c1e74ca8",
+    "archive_sha256": "05fff9434fb891935d721b6657928796e0dcbe670b4e55137bf5e793bedebfdb"
   },
   "native_game_frames": 0,
   "learner_calls": 0,
-  "new_evaluation_seeds": [],
-  "prior_verification": "revision_v41_ocatari_checks/verification-core.json",
-  "scope_decision": "Restore deliberately abstracts branching through simulated world models and remains supplied in the study; no-restore proof is not required. Privileged diagnosis remains excluded.",
-  "retained_failures": [
-    {
-      "log": "revision_v41_instruments_checks/initial-instrument-tests.log",
-      "resolution": "One test fixture assumed reset rows used observation rather than initial_observation; fixture corrected to the actual public schema."
-    },
-    {
-      "log": "revision_v41_instruments_checks/excluded-temp-preflight.log",
-      "result": "revision_v41_instruments_checks/excluded-temp-preflight.json",
-      "resolution": "First capsule path was under explicitly denied /private/tmp. Fresh capsules at the intended workspace path passed unchanged runtime checks; no permission relaxation."
-    }
-  ],
-  "unchanged": [
-    "native simulator/control",
-    "semantic observations",
-    "manuals",
-    "learning budgets",
-    "development/final panels",
-    "final policy sandbox",
-    "STOP contract",
-    "historical policies"
-  ],
+  "panels_consumed": [],
+  "prior_verification": "f82ed4b:research/jaxatari/scaffolds/verification.json (97-test v4.1-ocatari.1, original scope)",
+  "scope_decision": "Restore remains a deliberately supplied capability for experiments through simulated world models; privileged diagnosis excluded.",
   "limitations": [
-    "No gameplay benefit or measured LLM token savings established",
-    "Public event indexing is not automatic scientific case selection or a regression service",
-    "Local policy tags/memory provenance are caller declarations, not verified hashes",
-    "History/checkpoint references expire with the learning broker; save selected raw evidence for durable use",
-    "Seaquest binding and later OpenCode/storage changes not ported"
+    "The unused .1 convenience API changed; current examples document .2, without compatibility shims",
+    "Byte limits are not measured token savings",
+    "No gameplay benefit demonstrated; native controls, budgets, observation rights and final isolation unchanged",
+    "No automatic case ranking/regression or later Seaquest/OpenCode/storage port"
   ],
   "source_sha256": {
-    "JAXATARI_EXPERIMENT.json": "eefcc5a730bc2457c1fdc25879ff73b688c8013d59e8f45ac2f77c6d3d69b68e",
-    "research/jaxatari/scaffolds/common/check_public_python.py": "a42f97ffd2f730d37a89d7524260b9dc361ded45139e316b277f35d5475dbb6c",
-    "research/jaxatari/scaffolds/common/supervisor.py": "442a282d7865d6236a9e4ae6cfa19763bb45f4a24ffe84154980a830078344e2",
-    "research/jaxatari/scaffolds/common/test_instruments.py": "ab46d6a00caec0f93007abd3b4bd79bebc11be6f9847a0f2786ddfcc9da0a854",
-    "research/jaxatari/scaffolds/common/test_revision.py": "85c16e3565b9730d925dc58d5183422f664d4a9895d1192a28bc0d272cc90f52",
-    "research/jaxatari/scaffolds/common/test_simplification.py": "9354bfdf7cbcb54c6444857f6ae7dfb4f3abf3872dad4d52a7ac1c9200dc06fc",
-    "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json": "124fe621ab6cb7ec31e79213815b6b2c9c97ebcae4e48c56a83879dc8fb2b5db",
-    "research/jaxatari/scaffolds/games/kangaroo/EXPERIMENT.json": "8793f308877c514d9d965e440be2b2b072f8859191f43cb09ce8d7046cc7fe82",
-    "research/jaxatari/scaffolds/games/montezumarevenge/EXPERIMENT.json": "72ca1f35f1e34e665b1d58489a3a0bf8d4bedf7fac9fce48660757322b538af9",
-    "research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json": "eefcc5a730bc2457c1fdc25879ff73b688c8013d59e8f45ac2f77c6d3d69b68e",
-    "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "c2a5bb5558edd34744c1674b022c303eda440367f467d96e12164505b8b72da2",
+    "JAXATARI_EXPERIMENT.json": "9916e3e3d5b6c71848e9b1a8fea7bfb3dd70533eda8fc92cbdfc4d857e442665",
+    "research/jaxatari/scaffolds/common/check_public_python.py": "af4bf8ddb1639be575db678f188dc25f42ef481b2c4099419b91944899b0ba64",
+    "research/jaxatari/scaffolds/common/supervisor.py": "c93e38717aa8c87679f841ee0c8d42390e4aef9b04d8a68c8ff94620757ef6a1",
+    "research/jaxatari/scaffolds/common/test_instruments.py": "c7170ed8cb3a652cb8573f28e4b62a6a99ae60877108b1a5ac574264481c6a58",
+    "research/jaxatari/scaffolds/common/test_revision.py": "9ff7435ca0aea2ddf34311afa7cb1509683688d19463c60431a980bb2b2c4b47",
+    "research/jaxatari/scaffolds/common/test_simplification.py": "b0bbfb862fc1261428d148e4b296ac89af4a2ba2bdb61f95dba71b17493b4dae",
+    "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json": "b954ea9d749c1aaff54651e5c27754365280a8e7ac32618fb34bcbac4144c9c4",
+    "research/jaxatari/scaffolds/games/kangaroo/EXPERIMENT.json": "2ae0d15a8fb735ecc695c0422edc266fe8d4c458ac87183970b03c51bc918e3f",
+    "research/jaxatari/scaffolds/games/montezumarevenge/EXPERIMENT.json": "f96677bfea6799d3575913506f53812593861b1fc472ed78217e8bc62c7033d3",
+    "research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json": "9916e3e3d5b6c71848e9b1a8fea7bfb3dd70533eda8fc92cbdfc4d857e442665",
+    "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "0b4e5228f081fdecae7d3e51fcff8bf1571a43415c72550720c76be430931dc5",
     "research/jaxatari/scaffolds/prepare.py": "facbfd7ee14931cbb29fa7662aa0f3f2809516b88b0b5e9fa5c9aed815609429",
     "research/jaxatari/scaffolds/template/AGENTS.md": "676ba5446ad5384100bdf9c89bd72bbe34b92f4f3ce4d349ada3cceff112e5e9",
-    "research/jaxatari/scaffolds/template/INSTRUMENTS.md": "0f00bff9eff4f0e3d9d321836dcec4ca8ada4d2b6096493c01116b5b0b7dacf2",
+    "research/jaxatari/scaffolds/template/INSTRUMENTS.md": "9f8835c1310235275382273de96367aae1f18e14fec94ac320e0fd0789fb6dca",
     "research/jaxatari/scaffolds/template/RUN.md": "d140d6d5b70d2e64f085d7be0887a373f75737b04cd9d08e9925bd29ed8ed486",
-    "research/jaxatari/scaffolds/template/TOOLS.md": "95ac128a68f1788ff0c39beb8a0798c73d89dec04a2af6d0305e47dd041b2dbd",
-    "research/jaxatari/scaffolds/template/environment.py": "58e8872579e59f79a96791391bc30e559f4c213bc0aca2fd727bc8526b80b77a",
-    "research/jaxatari/scaffolds/template/instruments.py": "6055e861273b1fd170c1e713202873d1b4486f586211d12a51b6847d025607b8"
+    "research/jaxatari/scaffolds/template/TOOLS.md": "9f23645a81f35a60f4a82719de4b33d7da63bb01da6d987dcac4e1e19c016970",
+    "research/jaxatari/scaffolds/template/environment.py": "d72040b9c827bcbcdb8b5d36b5f358aba3dc5481246fcf7d2765702edd555221",
+    "research/jaxatari/scaffolds/template/instruments.py": "faa26be94feca9686d5a279fdbb479001b8a83e7b6b23dc81f15bd9a5c576474"
   }
 }
