@@ -7301,6 +7301,18 @@
       "panels_consumed": [],
       "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
       "limitations": "Unused .1 convenience API replaced without compatibility shims; no gameplay or token-saving measurement. Existing isolation/accounting tests retained."
+    },
+    {
+      "date": "2026-09-14",
+      "type": "static-scaffold-design-audit",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "c3e4bb070a75f9935f0f91bf18daeb088e75c0e3",
+      "inspected_implementation": "8fb4f0b597c3774fdd9e1df22391bfdd4ef4c341",
+      "report": "research/jaxatari/scaffolds/DESIGN_AUDIT.md",
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "limitations": "Recommendations only; no runtime or prompt changes, new tests, token measurements or throughput benchmarks."
     }
   ],
   "maintenance_events": [

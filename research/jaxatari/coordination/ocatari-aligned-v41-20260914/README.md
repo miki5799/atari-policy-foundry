@@ -22,3 +22,7 @@ research/jaxatari/scaffolds. The 97-test .1 snapshot remains at f82ed4b; origina
 76-test core evidence remains in verification-core.json. Historical evidence keeps
 its original scope. No automatic case ranking/regression, Seaquest binding or
 later OpenCode/storage integration was added.
+
+Static design audit: `jaxatari-scaffold-v4.1-ocatari@c3e4bb070a75f9935f0f91bf18daeb088e75c0e3`,
+`research/jaxatari/scaffolds/DESIGN_AUDIT.md` on the implementation branch. Recommendations only;
+runtime remains the verified 8fb4f0b implementation. No new execution/consumption.

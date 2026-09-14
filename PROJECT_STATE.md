@@ -1,5 +1,14 @@
 # Current research state
 
+## Remaining v4.1 design audited — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@c3e4bb0` records a static review of .2 at
+8fb4f0b. Main candidates: duplicate evaluation/probe paths, compulsory reference
+context and STOP/fold ceremony. Restore, isolation and evidence/accounting remain
+justified. Report on that branch: research/jaxatari/scaffolds/DESIGN_AUDIT.md.
+Recommendations only; runtime/prompts unchanged, no new tests, learners or panels.
+
+
 ## v4.1 simplified after minimality review — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@8fb4f0b` (4.1-ocatari.2) retains the public tools
