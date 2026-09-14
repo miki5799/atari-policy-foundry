@@ -1,7 +1,7 @@
 {
   "automation_id": "frostbite-v4-1-2-und-v4-1-3-um-03-uhr-starten",
   "kind": "heartbeat",
-  "status": "ACTIVE",
+  "status": "PAUSED",
   "scheduled_local": "2026-09-15T03:00:00+02:00",
   "scheduled_utc": "2026-09-15T01:00:00+00:00",
   "target_thread_id": "01a09119-2b35-7543-93b9-a274f56f3b97",
@@ -11,5 +11,7 @@
   "learner_calls": 0,
   "native_frames": 0,
   "panels_consumed": [],
-  "limitation": "Local automation requires host powered on and app running; two simultaneous runs share CPU; start window ends 03:30 Berlin."
+  "limitation": "Local automation requires host powered on and app running; two simultaneous runs share CPU; start window ends 03:30 Berlin.",
+  "superseded_by": "explicit user request: starte beide jetzt",
+  "override_at": "2026-09-14T22:09:44.889060+00:00"
 }

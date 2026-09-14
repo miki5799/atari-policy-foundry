@@ -1,6 +1,6 @@
 {
-  "not_before": "2026-09-15T01:00:00+00:00",
-  "latest_start": "2026-09-15T01:30:00+00:00",
+  "not_before": "2026-09-14T22:09:44.889060+00:00",
+  "latest_start": "2026-09-14T22:39:44.889060+00:00",
   "timezone": "Europe/Berlin",
   "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
   "runs": [
@@ -60,5 +60,8 @@
         "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
       }
     }
-  ]
+  ],
+  "original_not_before": "2026-09-15T01:00:00+00:00",
+  "original_latest_start": "2026-09-15T01:30:00+00:00",
+  "start_override": "User explicitly requested start both now on 15 September local time; original scheduled_start in frozen configs is superseded without changing experimental inputs."
 }

@@ -7553,6 +7553,16 @@
       "at": "2026-09-14T21:59:07.055954+00:00",
       "type": "scheduled-frostbite-v412-v413-pair",
       "path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/schedule.json"
+    },
+    {
+      "at": "2026-09-14T22:09:44.889060+00:00",
+      "type": "frostbite-pair-immediate-start-authorized",
+      "runs": [
+        "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+        "jaxatari-frostbite-v413-sol-xhigh-20260915-01"
+      ],
+      "automation_status": "PAUSED",
+      "scope": "User explicitly supersedes 03:00 schedule; reserved inputs/budgets/panels unchanged. Not yet launched."
     }
   ],
   "maintenance_events": [
