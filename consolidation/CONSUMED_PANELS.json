@@ -6605,6 +6605,25 @@
       "model": null,
       "reasoning_effort": null,
       "limitations": "Semantic sprite envelopes/current background, not pixel-exact perception or original Atari fidelity. Short diagnostic checks only; no learning or full-episode final results."
+    },
+    {
+      "date": "2026-09-14",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "688656ae73d1976a304389571e5b8b04e1665c52",
+      "base_commit": "179d6390cfb015c1c901e3d86d5a0e37c27befa5",
+      "scope": "Multi-file source bundles, factory/action compatibility, shorter prompt and optional model/frontier notes; research assessment, no diagnostic oracle change.",
+      "tests_passed": 76,
+      "clean_exports": 5,
+      "native_frames": 0,
+      "learner_started": false,
+      "panels_consumed": [],
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "open_decisions": [
+        "privileged diagnosis",
+        "diagnostic instruments",
+        "perturbation regime",
+        "controlled study arms"
+      ]
     }
   ],
   "run_metadata_events": [
