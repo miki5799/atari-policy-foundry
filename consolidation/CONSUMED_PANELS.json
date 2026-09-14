@@ -7237,6 +7237,16 @@
       "new_native_frames": 0,
       "new_panel_consumption": false,
       "limitations": "Different models/control/budgets/panels and incomplete scaffold coverage. Frostbite v4 is separately authorized post-hoc finalization with one guard. Historical runtime audits not repeated."
+    },
+    {
+      "date": "2026-09-14",
+      "type": "research-scope-decision",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "b08e9d37cf737848088072d8febaa6e7ce4e0a27",
+      "decision": "Privileged diagnosis and diagnostic-access ablations excluded by user; public observation contract fixed. Focus counterexample-guided repair and executable model refinement.",
+      "native_frames": 0,
+      "panels_consumed": [],
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md"
     }
   ],
   "maintenance_events": [

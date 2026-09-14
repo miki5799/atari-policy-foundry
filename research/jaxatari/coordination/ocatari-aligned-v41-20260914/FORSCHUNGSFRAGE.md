@@ -4,6 +4,11 @@
 Diese Datei und die zitierten historischen Befunde sind keine Learner-Inputs.
 Die wissenschaftlichen Vorschläge sind noch keine gestartete Studie.
 
+Aktuelle Nutzerentscheidung: Privilegierte Diagnose und ein Vergleich von
+Diagnosezugriffsrechten bleiben außerhalb dieser Variante und Untersuchung.
+Der öffentliche Beobachtungsvertrag bleibt konstant. Die technische Einordnung
+der alten Werkzeuge unten ist Hintergrund, keine noch offene Diagnosefrage.
+
 ## Forschungsfrage zuerst präzisieren
 
 Drei Fragen sind zu unterscheiden:
@@ -21,13 +26,11 @@ konstant sein. Eine Policy ohne internen Zustandszugriff bei der Ausführung kan
 trotzdem aus privilegiertem Lernen stammen. Ihre Laufzeit-Isolation entfernt
 bereits in die Policy übersetztes Wissen nicht.
 
-Die Empfehlung ist eine öffentliche Hauptbedingung plus eine separat ausgewiesene
-Diagnosebedingung. Sie untersucht sowohl autonomen Mechanikerwerb als auch den
-Nutzen eines zusätzlichen Orakels. Wer ausschließlich leistungsfähige Reparatur
-unter Simulatorzugriff untersuchen möchte, kann die privilegierte Bedingung zur
-Hauptbedingung machen; dann entfällt aber die stärkere Aussage über Entdeckung
-allein aus öffentlicher Interaktion. Die Entscheidung bleibt nach Nutzerwunsch
-zur Diskussion offen.
+Für die aktuelle Studie gelten nach Nutzerentscheidung öffentliche Beobachtungen
+und opake Checkpoints in allen Armen. Frage 3 bleibt außerhalb des Vorhabens;
+ein separater Orakelarm wird nicht weiter vorbereitet. Die folgende Einordnung
+begründet, welche Teile alter Werkzeuge unter dem öffentlichen Vertrag nutzbar
+sind, ohne das Diagnosezugriffsrecht erneut zum Untersuchungsgegenstand zu machen.
 
 ## Diagnosewerkzeuge: Informationsquelle statt Werkzeugname
 
@@ -193,19 +196,18 @@ Zuerst die Spielimplementierung, Sensorversion, Modell/Effort, Policyformat,
 Arbeitsauftrag und Budgets fixieren. OCAtari gegen JAX allein ist keine Ablation
 des Reparaturverfahrens: dabei ändern sich zugleich Dynamik und Beobachtungen.
 
-Ein möglicher erster 2×2-Vergleich:
+Ein möglicher erster Vergleich bei konstantem öffentlichen Informationszugang:
 
-| Rückmeldung | Öffentliche Diagnose | Zusätzlich privilegierte Ereignislabels |
-|---|---|---|
-| Budgetangepasste, nicht fehlergerichtete Fenster/Tests | Baseline | Orakel-Baseline |
-| Gegenbeispielgerichtete Fenster/Tests und Repair-Prüfung | CE-Methode | CE-Methode mit Orakel |
+| Arm | Rückmeldung / Experimentauswahl |
+|---|---|
+| Baseline | Budgetangepasste, nicht gezielt fehlergerichtete Fenster und Tests |
+| CE-Methode | Gegenbeispielgerichtete Fenster und Tests mit Repair-Prüfung |
 
-Das hält den zusätzlichen Diagnosezugriff innerhalb eines Vergleichspaars gleich.
-Es trennt den Effekt der angebotenen CE-Methode vom Orakeleffekt und erlaubt eine
-Interaktion. Weitere Faktoren wie explizites World Model, automatische Regression,
-Suchhorizont oder Sticky Actions erst danach separat variieren. Nicht alle
-Werkzeuge, Informationsrechte und den Prompt zugleich ändern und den gesamten
-Unterschied als CE-Effekt ausgeben.
+Modell/Effort, Ausgangspolicy, Werkzeugmöglichkeiten, Arbeitsbudget und
+Informationsrechte müssen übereinstimmen. Weitere Faktoren wie ausführbares
+World Model, automatische Regression, Suchhorizont oder Sticky Actions danach
+separat variieren. Nicht alle Werkzeuge und den Prompt gleichzeitig ändern und
+den gesamten Unterschied als CE-Effekt ausgeben. Kein privilegierter Diagnosearm.
 
 Für einen kleinen Mechanismustest kann ein eingefrorener gemeinsamer Fehlerkorpus
 mit gleichem Startcontroller verwendet werden. Das misst Reparaturleistung gegeben
@@ -237,13 +239,14 @@ kein Nachweis speziell für gegenbeispielgeleitete Programmreparatur.
 
 Bereits umgesetzt: mehrteiliges Policyformat mit vollständigem Source-Freeze,
 make_policy(), Aktionsnamen, kürzerer Auftrag, optionale Modell-/Frontiernotizen.
-Noch offen und nicht ausgeführt: privilegierte Diagnose, portierte Probes,
-automatischer CE-Korpus, gezielte Suche, veränderte Zufallsregimes oder Lernstudie.
+Noch offen und nicht ausgeführt: öffentliche portierte Probes, automatischer
+CE-Korpus, gezielte Suche, veränderte Zufallsregimes oder Lernstudie.
+Privilegierte Diagnose ist ausdrücklich ausgenommen.
 
 Empfohlene nächste Reihenfolge: (1) öffentliches ausführbares Gegenbeispiel- und
 Regressionsformat samt Prädikat-/Unknown-Vertrag; (2) mehrere Ankünfte und
-Anschlussfenster, Policyzustand und Kosten korrekt koppeln; (3) optionale
-privilegierte Labels hinter einem getrennten Vertrag; (4) kontrollierte Lernarme.
+Anschlussfenster, Policyzustand und Kosten korrekt koppeln; (3) ausführbare Modell-/Entscheidungsprüfungen; (4) kontrollierte Lernarme
+bei gleichem öffentlichem Informationsvertrag.
 Ein kleiner Automatismus sollte das Identifizieren und Wiederprüfen übernehmen;
 der Agent entscheidet weiterhin, ob Modell, Gedächtnis, Planer oder Policy zu
 ändern sind. Harte Pflicht zur Erfüllung jedes alten lokalen Tests ist in einer

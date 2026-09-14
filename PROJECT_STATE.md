@@ -2,17 +2,18 @@
 
 ## OCAtari-aligned v4.1 preparation and repair-research assessment — 14 September 2026
 
-`jaxatari-scaffold-v4.1-ocatari@688656a` adds captured multi-file Python
+`jaxatari-scaffold-v4.1-ocatari@b08e9d3` adds captured multi-file Python
 policies, make_policy() factories, action names and source-complete freeze while
 retaining the policy sandbox. RUN.md is reduced to 182 words; MODEL/FRONTIERS
 are optional. All 76 synthetic/real-worker tests passed, including five fresh
 exports; no game frames, learner calls or panels. Based on v4.2 179d639;
 historical v4.1 f9a970f is preserved. Public diagnostics, zero sticky actions,
-original budget/folds/STOP remain unchanged. Privileged diagnosis, instrument
-ports, perturbations and research arms await methodological discussion.
+original budget/folds/STOP remain unchanged. Privileged diagnosis and diagnostic-access ablations are excluded at the user's
+request. Public instrument ports, perturbations and repair-study design remain
+separate work.
 The assessment separates empirical counterexample repair, model refinement,
 oracle information and full CEGIS; recommends independent learning comparisons
-with feedback selection and diagnostic access varied separately.
+with feedback selection varied at fixed public information access.
 The later Seaquest binding and OpenCode/storage changes are not imported.
 Coordinator pointers and report: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
 

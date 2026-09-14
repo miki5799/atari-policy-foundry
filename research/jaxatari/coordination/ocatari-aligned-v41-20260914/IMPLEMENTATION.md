@@ -39,11 +39,13 @@ and ambiguous module/package paths are rejected. Multi-file inherited policies
 need a separately specified continuation contract; existing inheritance metadata
 only accepts the original single-file handoff.
 
-Public diagnostics and exact checkpoints remain the v4.2 baseline. The user asked
-to discuss privileged diagnostic access before choosing it. No native-state/RAM
-interface, telemetry oracle, automatic failure selector or sticky perturbation
-has therefore been added. [Research assessment](CE_REPAIR_RESEARCH.md) specifies
-how to compare those choices without conflating information with repair ability.
+Public diagnostics and exact checkpoints remain the v4.2 baseline. The user has
+excluded privileged diagnostic access and a diagnostic-access comparison arm from
+this study. No native-state/RAM interface or telemetry oracle will be introduced
+as part of this variant. Public probe ports, counterexample selection and
+perturbation protocols remain separate design work.
+[Research assessment](CE_REPAIR_RESEARCH.md) now focuses on counterexample-guided
+repair and executable model refinement under the fixed public observation contract.
 
 This first implementation does not enforce an automated counterexample regression
 loop. It supports it and avoids requiring a particular world-model document.

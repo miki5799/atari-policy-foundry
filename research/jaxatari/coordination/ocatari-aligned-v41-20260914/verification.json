@@ -22,7 +22,6 @@
     "historical branches and policies"
   ],
   "open_decisions": [
-    "privileged diagnostics",
     "diagnostic tool ports",
     "counterexample regression service",
     "perturbation regime",
@@ -49,5 +48,6 @@
     "research/jaxatari/scaffolds/games/montezumarevenge/EXPERIMENT.json": "dcab3bfce58b5b3b41b9d7672db6182fc445a198d82409f20fb0354bc1febcd0",
     "research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json": "f6c5b260a89b76a1e239910ac81a7914cca47f40d208cc0780274d0f19e990d2",
     "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "0504749275afcc6be8626097754276afa74bd9e9f037bd2d2e4ac1d2379c9b8d"
-  }
+  },
+  "scope_decision": "User excluded privileged diagnostics and diagnostic-access ablations; public observation contract retained."
 }
