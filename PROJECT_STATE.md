@@ -1,5 +1,16 @@
 # Current research state
 
+## Frostbite JAXAtari v4.1 learning — 14 September 2026
+
+`jaxatari-frostbite-v41-sol-xhigh-20260914-01` started 2026-09-14T21:00:36.813142+00:00; deadline
+2026-09-14T23:00:36.813142+00:00 (15 September 01:00 Berlin). Fresh Sol/xhigh,
+7200s/1M frames, consolidated scaffold 32e89a9, clean prepared runtime 0fce6f4.
+Actual sandbox preflight passed and learner broker status succeeded.
+Supervisor 17338 owns freeze and final 20-seed evaluation; panel remains
+reserved-unused. Learner context `01a0a1b8-e5dc-7a32-b60c-4a04ba15db7b`; no injected findings.
+Run records: `frostbite-v4.1@2b67acd`, research/jaxatari/runs/jaxatari-frostbite-v41-sol-xhigh-20260914-01/.
+Main pointer: research/jaxatari/coordination/frostbite-v41-20260914/launch.json.
+
 ## Frostbite JAXAtari v4.1 reserved — 14 September 2026
 
 `jaxatari-frostbite-v41-sol-xhigh-20260914-01` is reserved on `frostbite-v4.1@0fce6f4` from consolidated

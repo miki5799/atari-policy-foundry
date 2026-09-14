@@ -14,3 +14,7 @@ Code is pinned through this run branch; don't modify runtime or inject gameplay 
 Git/config identity does not prove an unchanged dependency installation. Single independent JAXAtari run; no ALE equivalence or causal comparison claimed.
 Report scores alongside descriptive HNS: 100*(score-65.2)/(4334.7-65.2).
 Separate natural episodes from decision/time censors when interpreting final results.
+
+Learning started at 2026-09-14T21:00:36.813142+00:00; deadline 2026-09-14T23:00:36.813142+00:00.
+Supervisor PID 17338; fresh learner `01a0a1b8-e5dc-7a32-b60c-4a04ba15db7b`.
+Actual sandbox preflight and learner broker status succeeded. See launch.json.
