@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -7202,6 +7202,22 @@
       "study": "opencode-optimization-20260912",
       "scope": "Both Sol learners were prematurely stopped by coordinator resume with expired deadlines. About 94m55s unused active learning each. No new learner or evaluation performed for this audit.",
       "evidence": "research/jaxatari/optimization-20260912/WAVE1_RESULT.md on opencode-scaffold-optimization-20260912"
+    },
+    {
+      "date": "2026-09-14",
+      "type": "read-only-predecessor-comparison",
+      "games": [
+        "frostbite",
+        "seaquest"
+      ],
+      "report": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md",
+      "metrics": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/metrics.json",
+      "retained_final_records": 140,
+      "natural_records": 139,
+      "guard_censored_records": 1,
+      "new_native_frames": 0,
+      "new_panel_consumption": false,
+      "limitations": "Different models/control/budgets/panels and incomplete scaffold coverage. Frostbite v4 is separately authorized post-hoc finalization with one guard. Historical runtime audits not repeated."
     }
   ],
   "maintenance_events": [

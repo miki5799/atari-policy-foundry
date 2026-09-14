@@ -1,5 +1,18 @@
 # Current research state
 
+## Frostbite/Seaquest v4.2 predecessor comparison — 14 September 2026
+
+Read-only comparison reaggregates 140 retained final records across seven JAX
+panels (139 natural, one guard censor). Frostbite v4.2 mean 5406.5 / HNS 125.10%
+exceeds earlier JAX results, including v4's post-hoc 19-natural subset
+3703.16 / HNS 85.21%; the historical all-record v4 mean includes one censor.
+Seaquest v4.2 mean 24886.5 / HNS 59.11% is 83.72% below the original JAX run
+152897.5 / HNS 364.00%. That predecessor used Astra/high; v4.2 uses Sol/xhigh.
+Sticky control, budgets, prompts, panels and runtime/asset identities differ.
+Version coverage is incomplete; no interpolation or causal scaffold ranking.
+No new games, reservations, learners or full runtime audit. Source snapshots,
+means/medians/IQMs in points and HNS, and limitations: research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md.
+
 ## Storage cleanup completed; future retention implemented — 14 September 2026
 
 User-authorized cleanup reduced project .local allocated file blocks from 12.55
