@@ -34,3 +34,7 @@ keep censoring explicit. Host/app must remain on for local scheduled execution.
 
 Verified v4.1 start: 00:17:12 Berlin, learning deadline 02:17:12.
 Active one-shot 03:00 automation for v4.1.2/v4.1.3: see schedule.json.
+
+Development-pool amendment: v4.1.2 source `733065b`, prepared `79edc14`. Pristine capsule regenerated before any learner launch; final panel and 03:00 Berlin schedule unchanged. `launch-plan.json` now pins this preparation. Earlier verification.json covers the old capsule; current evidence is ../development-pool-20260915/verification.json.
+
+Development-pool amendment: v4.1.3 source `b9903f3`, prepared `bbda342`. Pristine capsule regenerated before any learner launch; final panel and 03:00 Berlin schedule unchanged. `launch-plan.json` now pins this preparation. Earlier verification.json covers the old capsule; current evidence is ../development-pool-20260915/verification.json.

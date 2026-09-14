@@ -13,5 +13,12 @@
   "dispatch_check": "passed; two fresh capsules, exact sources/configs/reservations",
   "learner_calls": 0,
   "panels_consumed": [],
-  "limitation": "Local host and app must remain running; two CPU runs share resources."
+  "limitation": "Local host and app must remain running; two CPU runs share resources.",
+  "development_pool_refresh": {
+    "verified_at": "2026-09-14T22:41:29.231855+00:00",
+    "automation_status": "ACTIVE",
+    "dispatch_check": "ready; 2 pending; zero learner calls",
+    "scheduled_start": "2026-09-15T01:00:00+00:00",
+    "note": "Temporarily paused during unstarted preparation refresh; resumed unchanged after source/config/capsule checks."
+  }
 }

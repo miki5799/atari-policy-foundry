@@ -1,5 +1,20 @@
 # Current research state
 
+## v4.1-family adaptive development pool consolidated — 15 September 2026
+
+Current sources v4.1-ocatari bb5c432, v4.1.2 48319d1, v4.1.3 7ac3a5e share
+one reusable pool 0–23, explicit evaluation seeds, paired descriptive results and
+no fold consumption/stop semantics. Final hidden evaluation unchanged. Shared
+code hashes match; 36 full-suite tests including real isolation pass, plus variant
+integration/export checks. No new learners, Atari frames or panel consumption.
+Already-started Frostbite variants and Seaquest v4.1 retain their frozen protocol.
+Unstarted Seaquest v4.1.2/v4.1.3 preparations were regenerated with this same change;
+03:00 Berlin launch plan and existing final reservations preserved. Comparisons
+with old runs combine increased active seed access and changed selection protocol.
+Evidence: research/jaxatari/coordination/development-pool-20260915/.
+Launch identities: research/jaxatari/coordination/seaquest-v41-family-20260915/.
+
+
 ## Seaquest v4.1 active; v4.1.2/v4.1.3 scheduled — 15 September 2026
 
 Fresh Seaquest v4.1 Sol/xhigh learner started at 00:17:12 Berlin; deadline
