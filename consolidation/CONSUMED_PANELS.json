@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -8999,6 +8999,25 @@
       "files_deleted": 0,
       "evidence": "research/jaxatari/coordination/storage-audit-20260914/REPORT.md",
       "limitations": "Filesystem/process/status snapshot and in-memory compression/dedup probes; no archive migration, exact reconstruction implementation, or new evaluation audit."
+    },
+    {
+      "at": "2026-09-14T13:20:45.223023+00:00",
+      "action": "authorized-lossless-storage-cleanup-and-future-retention-implementation",
+      "implementation_branch": "storage-retention-20260914",
+      "implementation_commit": "590c506",
+      "model_calls": 0,
+      "native_frames": 0,
+      "panel_consumption": false,
+      "existing_run_storage_changed": true,
+      "historical_runtime_sources_changed": false,
+      "npm_caches_removed": 26,
+      "dependency_trees_consolidated": 26,
+      "terminal_run_roots_archived": 28,
+      "large_files_archived": 2191,
+      "nonterminal_runs_excluded": 4,
+      "allocated_reduction_bytes": 7898824704,
+      "evidence": "research/jaxatari/coordination/storage-retention-20260914/README.md",
+      "limitations": "File-block accounting, not guaranteed exclusive APFS reclaim. Raw artifact paths may require verified archive reader/restore; model and result semantics unchanged. No final-result re-audit or automatic migration of frozen future runs."
     }
   ]
 }

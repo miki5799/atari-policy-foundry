@@ -24,3 +24,17 @@ isolated wrapper. No global runtime upgrade was implied by consolidation.
 
 Use [RUN_PROMPT.md](RUN_PROMPT.md) for session templates. Do not automatically
 branch experiments from main or assume an environment directory is empty.
+
+## Storage routing after 14 September 2026
+
+For new OpenCode/reimagined runs, start from storage-retention-20260914@590c506
+and freshly prepare/freeze the capsule and runtime; omit --output to use the central
+run store. Read research/jaxatari/coordination/storage-retention-20260914/README.md.
+Other versioned scaffolds need an explicit forward port or historical storage choice;
+never silently swap the implementation in a previously frozen run. Main remains the
+coordination entry point, not the current runtime implementation.
+
+Large legacy artifacts may now be in RUN_ROOT/.retention/manifest.json and its ZIPs.
+Use the implementation branch's storage.py/evidence_reader.py, or restore original
+paths before running a legacy analysis. Preserve archives with their manifests and
+consult the consumed-panel ledger even when an original raw path is absent.

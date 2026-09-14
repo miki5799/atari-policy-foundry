@@ -1,0 +1,22 @@
+{
+  "python_common": {
+    "run": 79,
+    "skipped_opt_in_os_tests": 5,
+    "failed": 0
+  },
+  "python_integration": {
+    "run": 15,
+    "failed": 0
+  },
+  "javascript": [
+    "content store roundtrip/dedup/corruption",
+    "effective request body audit/no headers/budget rejection",
+    "native tools tests",
+    "context projection tests",
+    "plugin hook parity"
+  ],
+  "native_isolation_and_catalog": true,
+  "model_calls": 0,
+  "native_frames": 0,
+  "note": "System node was too old; JS checks use bundled Node runtime. Python suite reports a pre-existing unclosed SQLite ResourceWarning; no test failure."
+}

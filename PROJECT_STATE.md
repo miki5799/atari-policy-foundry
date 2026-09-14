@@ -1,5 +1,28 @@
 # Current research state
 
+## Storage cleanup completed; future retention implemented — 14 September 2026
+
+User-authorized cleanup reduced project .local allocated file blocks from 12.55
+to 5.20 GiB (7.36 GiB / 58.6%); APFS-exclusive reclaimed space may differ.
+26 npm caches removed, 26 identical dependency installations shared, 2,191 large
+artifacts losslessly archived across 28 terminal run roots. SHA256 round trips and
+unchanged final policies/freezes/status/results verified. Four nonterminal legacy
+records excluded from archiving; worktrees, branches and unrelated changes retained.
+
+New OpenCode/reimagined implementation base: storage-retention-20260914@590c506.
+Fresh preparation uses shared pinned packages, exact reconstructible request/plugin
+records, one copy per public response, verified terminal archives and central run
+storage defaults. Historical frozen runtime sources remain unchanged; do not silently
+upgrade existing configs. Other scaffold versions need an explicit forward port or
+historical storage choice. For archived paths use .retention/manifest.json and the
+new archive/evidence readers; raw-file absence never establishes seed freshness.
+
+251-request storage replay: 188.21 MB ->14.41 MB, 92.34% less logical data, all
+original body hashes matched. 79 common tests (5 skipped), 15 integration tests,
+JS tests and actual native catalogue/isolation checks passed. Zero models/frames,
+no new evaluation, no panel consumption; Wave2 and automation remain paused.
+[Cleanup, implementation routing and evidence](research/jaxatari/coordination/storage-retention-20260914/README.md).
+
 ## Storage audit and retention proposal — 14 September 2026
 
 Read-only inventory: .local has 12.55 GiB allocated file blocks (du rounds to 13G),
