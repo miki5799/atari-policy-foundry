@@ -1,5 +1,20 @@
 # Current research state
 
+## Frostbite v4.1.2 and v4.1.3 prepared for 03:00 — 14 September 2026
+
+v4.1.2 `59f55b6` implements I-02 executable case regression and I-05 model
+alternative ranking. v4.1.3 `06540db` builds on it with I-01 transparent
+utility/cost case selection and I-03 strategy/coverage exploration. No broker
+changes; 132 + 118 new public Python lines. 33/33 and 35/35 tests plus five
+actual sandbox exports per variant passed with zero game frames/model calls.
+Fresh Frostbite run branches `frostbite-v4.1.2@af84b4c` and
+`frostbite-v4.1.3@5290b77` reserve final panels 2500000–2500019 and
+2510000–2510019. Both Sol/xhigh, 7200s/1M frames, intended start
+15 September 03:00 Europe/Berlin. No inherited policies/findings.
+The existing v4.1 learner is unchanged. Pair shares CPU; not a per-idea causal
+study. Prepared launch plan and duplicate-safe dispatcher:
+research/jaxatari/coordination/frostbite-v412-v413-20260915/README.md.
+
 ## OCAtari adoption and open repair ideas rechecked — 14 September 2026
 
 Documentation-only assessment `jaxatari-scaffold-v4.1-ocatari@2c4db1f`

@@ -1,0 +1,64 @@
+{
+  "not_before": "2026-09-15T01:00:00+00:00",
+  "latest_start": "2026-09-15T01:30:00+00:00",
+  "timezone": "Europe/Berlin",
+  "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "runs": [
+    {
+      "run_id": "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+      "version": "4.1.2",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.2",
+      "expected_commit": "af84b4c96a9f78e57c3115d5550f26efc87b59e4",
+      "source_commit": "59f55b6ca20746e779fb137cd616b38968ad6350",
+      "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.2/.local/jaxatari/runs/jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+      "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.2/research/jaxatari/runs/jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+      "config_sha256": "28e154086784f25030c0290069feff14c34fb1f9fab17f230599faef35db653d",
+      "capsule_manifest": {
+        "AGENTS.md": "c11542c6069cff5dc02fe0df16c46d1cb3812b4cbccfb4569c3676dde9a89a42",
+        "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+        "GAME.md": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49",
+        "INSTRUMENTS.md": "0cf8a93cdd96feeb161ae8b4f62b620c8c8545aa4528ae56888edd31faf2150a",
+        "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+        "REPAIR.md": "af7afcda36c4eb60bdf1edc123c3bfb97dfc6f312d517327369f152f2b853747",
+        "RUN.md": "ff1f5c06c35f0f296f243d09716fefef06db59cc915dd8873ca35806603b8351",
+        "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+        "TOOLS.md": "acaf21bf8883760555a65ef1d69175a4870e6b6c33e01ca00bbcb6c7b40ea684",
+        "environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+        "instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+        "lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
+        "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+        "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+      }
+    },
+    {
+      "run_id": "jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+      "version": "4.1.3",
+      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.3",
+      "expected_commit": "5290b77b16ecd529deb0a2251e7cf0edd773ab62",
+      "source_commit": "06540db57a39b1b8a182d4ec3faa0cb52a0f15f0",
+      "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.3/.local/jaxatari/runs/jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+      "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.1.3/research/jaxatari/runs/jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+      "config_sha256": "a2c159e522e9bf4d2023261d0cdf900748f0ed2330bce6c587c3cb3b95c81ce9",
+      "capsule_manifest": {
+        "AGENTS.md": "f671633b8b78d2ba6d961bc1e9239c0cc0e339cf3b9ab24ef5a4240c6ea201ff",
+        "DISCOVERY.md": "6bfe5e6f08b831757bc0cca1765ca944f64c9d4802ce99d26cb43034fa726cd1",
+        "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+        "GAME.md": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49",
+        "INSTRUMENTS.md": "84e5b1657ebf99e41dfd51e1d50f0e987027495377c8011d6606e3549fbac871",
+        "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+        "REPAIR.md": "5704eee526220c1956f07045352ab0e26b3b00aef9870cd36960438a3c49a538",
+        "RUN.md": "f48344226ce0f2b40d61a2fd2d5565bd32b10209fe45afe0f24776c1de8ba098",
+        "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+        "TOOLS.md": "3d484f8ae58950312f509894ac1cfa8983b5a9f793e71f8e60fa2161deb31117",
+        "discovery.py": "b9d8d1f49715f7691e8376eb02d000275e82bd660b2a8afacc060d217fa13bca",
+        "environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+        "instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+        "lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
+        "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+        "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+      }
+    }
+  ]
+}
