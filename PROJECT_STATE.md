@@ -1,5 +1,17 @@
 # Current research state
 
+## OCAtari adoption and open repair ideas rechecked — 14 September 2026
+
+Documentation-only assessment `jaxatari-scaffold-v4.1-ocatari@2c4db1f`
+checks runtime 32e89a9 against OCAtari f366745. All selected general tool families
+exist; I-02 executable cases and I-05 decision-ranking tests have primitives,
+not integrated procedures. I-01/I-03/I-04 selection/exploration/portfolio and
+I-06 controlled attribution remain open. I-07 has bounded tools, but CLI omitted
+counts and measured context effects remain; I-09 is a later ablation.
+No-Restore remains outside scope. Window policy provenance is caller-managed.
+Runtime, prompts and the active Frostbite run unchanged; zero additional frames
+or panels. Updated assessment/catalogue: research/jaxatari/coordination/ocatari-aligned-v41-20260914/.
+
 ## Frostbite JAXAtari v4.1 learning — 14 September 2026
 
 `jaxatari-frostbite-v41-sol-xhigh-20260914-01` started 2026-09-14T21:00:36.813142+00:00; deadline

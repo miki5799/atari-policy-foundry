@@ -7444,6 +7444,19 @@
       "learner_calls": 0,
       "panels_consumed": [],
       "limitations": "API vocabulary updated before freeze. No exhaustive dependency identity proof; Git/config and policy source freeze remain. Detailed context and distinct interactive/isolated execution loops retained."
+    },
+    {
+      "at": "2026-09-14T21:08:35.293521+00:00",
+      "type": "ocatari-adoption-and-open-ideas-audit",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "2c4db1f3220ce97a87909b9001e1b7a679d8485b",
+      "runtime_reviewed": "32e89a9",
+      "ocatari_reviewed": "f366745",
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "scope": "Documentation-only status correction. Tools implemented; automated case selection/regression/model ranking and causal study remain open. Running Frostbite capsule/runtime unchanged.",
+      "path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/OCATARI_UEBERNAHMEN.md"
     }
   ],
   "maintenance_events": [
