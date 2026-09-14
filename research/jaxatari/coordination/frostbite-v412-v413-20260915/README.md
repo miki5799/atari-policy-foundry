@@ -39,3 +39,10 @@ two targeted test methods per variant. No broker endpoint/database/executor adde
 Scheduling confirmed: active one-shot thread automation
 `frostbite-v4-1-2-und-v4-1-3-um-03-uhr-starten`; see schedule.json.
 Dispatcher --check and both source-hash checks passed; neither learner started.
+
+## Immediate start supersedes scheduled handoff
+
+On 15 September the user requested "starte beide jetzt". Both started at
+00:09:47 Berlin, with learning deadlines 02:09:47. Successful sandbox and
+public broker calls verified; per-variant launch.json contains PIDs/context IDs.
+The original 03:00 automation is PAUSED. Do not dispatch again.

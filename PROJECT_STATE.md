@@ -1,5 +1,18 @@
 # Current research state
 
+## Frostbite v4.1.2 and v4.1.3 started immediately — 15 September 2026
+
+User superseded the 03:00 plan. Both independent Sol/xhigh learners started
+14 September 22:09:47 UTC (15 September 00:09:47 Berlin); deadlines
+15 September 00:09:47 UTC (02:09:47 Berlin). Each has 7200s/1M frames.
+Both actual sandbox preflights and fresh learner public broker calls passed.
+Supervisor PIDs 21033 (v4.1.2), 21034 (v4.1.3). The 03:00 automation is PAUSED.
+Reserved final panels remain unused; no gameplay guidance or findings inherited.
+Both supervisors own freeze and final evaluation. Concurrent CPU contention
+remains a comparison limitation. Launch records and source identities:
+research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.2/launch.json
+and v4.1.3/launch.json in the same directory.
+
 ## Frostbite v4.1.2 and v4.1.3 scheduled for 03:00 — 14 September 2026
 
 v4.1.2 `59f55b6` implements I-02 executable case regression and I-05 model
