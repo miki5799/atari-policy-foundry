@@ -17,11 +17,11 @@ Define a local contract with ordinary keyword arguments:
 
 ```python
 from instruments import run_contract, compare_policies
-contract = dict(success=lambda c: my_goal(c["observation"]), horizon=100,
+contract = dict(success=lambda c: my_goal(c["observation"]), max_steps=100,
                 violation=my_public_violation, handoff_steps=20)
 trial = run_contract(env, policy, **contract)
 report = compare_policies(env, cp, {"baseline": old_at_cp, "candidate": new_at_cp},
-    memory_provenance={"baseline": "copied at arrival", "candidate": "prefix-conditioned"},
+    memory_provenance={"baseline": "copied at arrival", "candidate": "prefix-conditioned"}, baseline="baseline",
     **contract)
 print(report)  # compact summary; report["trials"] contains the results
 ```
@@ -35,7 +35,7 @@ on an observed violation, or natural termination before its declared goal.
 Guard, horizon exhaustion and termination before completing a handoff are
 **unknown**. Success on the last horizon step still receives its full handoff.
 Violation takes precedence. These are local tests, not universal survival rules.
-Results include outcome/reason, success_step, steps, native_frames, return_value
+Results include outcome/reason, success_step, steps, native_frames, return
 and start/final history references. Errors propagate; executed history remains.
 
 Comparison deep-copies all policies before restoring the same checkpoint for
@@ -56,8 +56,8 @@ for arrival in my_natural_arrivals:
         cp.release()
 ```
 
-`compare_actions(env, cp, {name: actions, ...}, reference=name, measure=callback)`
-compares finite equal-length sequences. Choose the reference; NOOP is not presumed
+`compare_actions(env, cp, {name: actions, ...}, baseline=name, measure=callback)`
+compares finite equal-length sequences. Choose the baseline; NOOP is not presumed
 neutral. Optional `measure(initial, rows)` returns your JSON-compatible public
 measurements. Short branches/comparisons are unknown; inspect lengths and flags.
 Use `test_predictions(env, checkpoint, actions, predictions, measure=...)`
@@ -100,3 +100,10 @@ Reports are ordinary JSON-compatible dicts with compact printing. Save/load with
 are live handles, not JSON data. Histories/checkpoints expire with the learning
 broker: save selected public rows for durable evidence. Automatic scientific case
 ranking, regression and strategy discovery remain outside these instruments.
+
+All execution limits use max_steps (one step is one policy decision). Trial summaries
+use steps and return. Policy and action comparisons both accept baseline=name and
+identify trials by name. Scientific outcomes (pass/fail/unknown) remain distinct
+from job execution status. Use history=cp.history consistently for saved windows
+and policy-memory replay; checkpoints still need explicit release because they
+hold live simulator state. Completed evaluation results are saved automatically.

@@ -4,119 +4,106 @@
   "scaffold_version": "4.1",
   "version_status": "development-not-frozen",
   "branch": "jaxatari-scaffold-v4.1-ocatari",
-  "parent_commit": "c3e4bb070a75f9935f0f91bf18daeb088e75c0e3",
-  "scope": "Unified evaluation/client API, simple validation folds and optional stop notes; no learner or Atari execution",
+  "parent_commit": "4a3b03f197aaee1b45c4b450fde208a21e627721",
+  "scope": "Balanced consolidation: unified public vocabulary/RPC, shared defaults and result storage, lean development provenance and rare-failure tests",
   "final_suite": {
-    "tests": 66,
-    "passed": 66,
+    "tests": 31,
+    "passed": 31,
     "skipped": 0,
-    "log": "revision_v41_unified_checks/suite.log",
-    "includes": "Real isolated policy workers; synthetic dynamics only"
+    "log": "balanced_checks/suite.log"
   },
-  "line_counts": {
-    "public_python": {
-      "before": 911,
-      "after": 850
-    },
-    "trusted_common_python": {
-      "before": 1767,
-      "after": 1595
-    },
-    "all_test_python_including_fixtures": {
-      "before": 1593,
-      "after": 1392
-    },
-    "template/TOOLS.md": {
-      "before": 270,
-      "after": 261
-    }
-  },
-  "test_rationale": "18 obsolete/duplicate tests removed; shared fake broker retained in test_support, two thin CLI tests replace duplicate client coverage. Preserve isolation, source freeze, exact replay/memory, histories, charging/failure, bounded jobs and protected seed consumption.",
   "public_capsules": {
     "count": 5,
     "public_files_each": 13,
-    "proof": "revision_v41_unified_checks/public-capsules.json.gz",
-    "raw_sha256": "6e32f2960741f2eb5c5567cdca2e6ca47b15048a4f4e6ed2aceb8972d7edec21",
-    "source_reads_denied_per_python_command": 4
+    "proof": "balanced_checks/capsules.json.gz",
+    "raw_sha256": "ddeddb0f04edceed852e602cb14aeeff484634e2c2b2a33ec2f8965002edd7ae"
   },
-  "changes": [
-    "CLI and Python use one background evaluator; CLI waits and releases completed jobs",
-    "Public probe composes Environment operations; broker evaluate/probe endpoints removed",
-    "Prediction scoring moves to instruments.test_predictions; transport lives in environment",
-    "Four single-use validation folds on unchanged seeds 8..23 replace model-validation/promotion stages; no consumption gate",
-    "STOP.json is an optional note, not a validated certificate",
-    "Current version is JAXAtari 4.1 until freeze; development changes identified by Git commits",
-    "Initial document set retained; obsolete migration prose removed; significant shortening deferred to idea I-09"
-  ],
-  "behavior_details": [
-    "CLI evaluation now shares 64-decision failure reservations and default exploration seeds 0,1 with Python",
-    "Final eligibility no longer depends on prose or fold consumption; used folds, exit status and budget remain recorded",
-    "API changed before any learner launch; no compatibility shims"
-  ],
+  "benchmark": {
+    "report": "CONSOLIDATION.md",
+    "data": "balanced_checks/benchmark.json.gz",
+    "script": "balanced_checks/benchmark.py",
+    "workloads": 3,
+    "repetitions_per_workload_and_version": 5,
+    "identical_public_histories": true,
+    "scope": "Synthetic CPU policies; not Atari throughput or a learning comparison"
+  },
+  "counts": {
+    "production_python": [
+      2760,
+      2669
+    ],
+    "test_python_including_fixtures": [
+      1392,
+      878
+    ],
+    "default_and_selector_config": [
+      219,
+      33
+    ],
+    "obsolete_checks": [
+      286,
+      0
+    ]
+  },
+  "prior_verification": "4a3b03f:research/jaxatari/scaffolds/verification.json (66 tests; original scope)",
+  "development_checks": "balanced_checks/development-checks.json.gz",
   "native_game_frames": 0,
   "learner_calls": 0,
   "panels_consumed": [],
-  "prior_verification": "8fb4f0b:research/jaxatari/scaffolds/verification.json (84 tests; original scope)",
-  "earlier_attempts": {
-    "archive": "revision_v41_unified_checks/earlier-attempts.json.gz",
-    "notes": "First static suite found two test-fixture mistakes, corrected. Real workers require running outside the enclosing sandbox; successful host suite includes positive worker checks."
-  },
   "limitations": [
-    "No measured gameplay, throughput or token savings",
-    "Restore remains deliberate simulation access; privileged diagnosis excluded",
-    "No new learning runs, no automatic case selection/regression, no new environment integrations"
+    "No full dependency-installation identity proof during development; Git/config and frozen policy retained",
+    "Only fresh learners; cumulative continuation removed from this development scaffold",
+    "API names changed before freeze, without compatibility aliases",
+    "Completed jobs remain in the history store for the run, not manual release; live checkpoints still need release",
+    "No measured gameplay benefit or token savings"
   ],
   "source_sha256": {
-    "JAXATARI_EXPERIMENT.json": "86ae677e70dc3a8193e074fc21dcdad8885a02ad611aa23a2a3e818c08b77972",
+    "JAXATARI_EXPERIMENT.json": "e2591c7a8eadccbd7c7f0d97577f24a22be9342d36b0f0b96d508d16dfaa7a2b",
     "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
     "research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+    "research/jaxatari/scaffolds/EXPERIMENT.json": "b6930ecb92bc45b9ea1cc397f49190908db468f8d9db59ab4d2c6d37752080f7",
     "research/jaxatari/scaffolds/common/broker.py": "baae4570fef81d0f4edb091d74920518f0edaff2ff9ab0d3c9f067124c414a49",
     "research/jaxatari/scaffolds/common/check_public_python.py": "a42f97ffd2f730d37a89d7524260b9dc361ded45139e316b277f35d5475dbb6c",
-    "research/jaxatari/scaffolds/common/evaluations.py": "608fc92640ac980367662f0939428cda535fb405cd3cda0c7a0404f085a1cfc9",
-    "research/jaxatari/scaffolds/common/experiments.py": "2602c4c4002805e18c02e584f5763b63bf57291127f86b0b4de5aae1e9d107d9",
-    "research/jaxatari/scaffolds/common/folds.py": "2439e675c0b161f17af60ed30fd4329d8c2de8215005f73f4002179f37540d8f",
+    "research/jaxatari/scaffolds/common/evaluations.py": "942f781604f4ed57a30d31a5d28cc9e72393e4d7c1a65827968df0d1ce326c68",
+    "research/jaxatari/scaffolds/common/experiments.py": "a1eed60d95ebc861149ebe065bb141b9b85cc21b31d4515c2b50d805fa5e6d69",
+    "research/jaxatari/scaffolds/common/folds.py": "8786d90ce2510786cb80704b3a04ca1d279f821bf37205e17b02acb02d6780a4",
     "research/jaxatari/scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
     "research/jaxatari/scaffolds/common/mspacman_sensor.py": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
     "research/jaxatari/scaffolds/common/projection.py": "4f3c4361ba78cf620b95579f72ea191a7134f26032394424154f9274d56b96c9",
     "research/jaxatari/scaffolds/common/runtime.py": "ce086b58688ff752b5868b4f8dc827b19d349dd617784b0b7b0c38a2379f0ce9",
-    "research/jaxatari/scaffolds/common/supervisor.py": "64105851f90206509ae6016ce280132ce999ec7ccde8cb5e90d566933dd80942",
-    "research/jaxatari/scaffolds/common/test_client.py": "40750763f9cb05a8355a00132c3f0291efb51b6de8e7e273acf8ced3a31b8fa7",
-    "research/jaxatari/scaffolds/common/test_evaluations.py": "305bf92980904467f4803d8ce8194ebc857e2555ae35464111ac617e1ab00a6d",
-    "research/jaxatari/scaffolds/common/test_experiments.py": "75463f72deffd439e6277db9784f80b11f769fb7170736487be1581a44d501bf",
-    "research/jaxatari/scaffolds/common/test_folds.py": "3fdc904ab1f05e2696918955f5e2316a0deb5d3f182bf408d98a34214d6f25b6",
-    "research/jaxatari/scaffolds/common/test_instruments.py": "fbc016f3b3f51d0b4f2f00c47fc44bf4e6ac3c9ccb96074b868cdcf023dbc3b8",
-    "research/jaxatari/scaffolds/common/test_policy_bundle.py": "ab9d545f564335abcce90ae11fc5bb7edefd1e46f42c41e29ecd05c9f51870bf",
-    "research/jaxatari/scaffolds/common/test_revision.py": "6d99cd80f96fab987869f9c4f5b699739880e0f10ee5eb95313d1c1efa1df8c3",
-    "research/jaxatari/scaffolds/common/test_simplification.py": "622794922b5fa04704afc8628b2dac15528af5415f15f4ae5f5ee5d986c78fb6",
-    "research/jaxatari/scaffolds/common/test_support.py": "50ad82d89b7795f5c278f86ee6b891683e1d7c5f3725b9b725c231ed3cd43eeb",
-    "research/jaxatari/scaffolds/common/test_v42.py": "d6c3f6cfc3ea67216f8a1acdae581c4feff09431c885de9d1835b1e74ae19b65",
-    "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json": "ae7e22533223940b49d25a091bcb9bae34a0e23e846b697fb1cc12177084b1c4",
+    "research/jaxatari/scaffolds/common/supervisor.py": "1f676d337918b30f5632047ef4cceadf5bc39c8d5f98a0b0d000661fa368ad81",
+    "research/jaxatari/scaffolds/common/test_client.py": "3095132e46b18e6d5a02b47e61eb804a3e86328dd3c1255c16255931da797ac1",
+    "research/jaxatari/scaffolds/common/test_controls.py": "a0eec3fdcbceee72cbd7626aa60bb02c1322ea19613ddb5638b47e7356babdb3",
+    "research/jaxatari/scaffolds/common/test_evaluations.py": "76eeb7e1f7dd3faf20b895c8ee88316c8d35937f794c537f7dc902fd1f5f7427",
+    "research/jaxatari/scaffolds/common/test_experiments.py": "89e7fcd5c713a20c3b04bb5601ee7c37883b06be9c9983507e91e32da7576243",
+    "research/jaxatari/scaffolds/common/test_folds.py": "94bbf0cb8736301eedb85d0e38d101e037fc4dcb055cc094bfe9aa438bef4574",
+    "research/jaxatari/scaffolds/common/test_instruments.py": "f085e85116b245dc533882f4ef5ec97a879bfce85bbc05292cfeb1b9b8e1baea",
+    "research/jaxatari/scaffolds/common/test_isolation.py": "ace1d32640a3fe8457cde12648a2423125364fd2b0afb47b5fdc2ba11cef4f0c",
+    "research/jaxatari/scaffolds/common/test_policy_bundle.py": "72979657766512dda349f6d2ec44f287ae868358c3746d0ee6e52a6eabb84724",
+    "research/jaxatari/scaffolds/common/test_retention.py": "c6e22a93c41d6f6291ed5768b23999bc9afb96df4640ab6d93e1127fc23d2a69",
+    "research/jaxatari/scaffolds/common/test_support.py": "7af870cbd165726d2d2a504099977b45a9543f8b3387d1a58c070f9cf335d593",
     "research/jaxatari/scaffolds/games/frostbite/GAME.md": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49",
     "research/jaxatari/scaffolds/games/frostbite/SCHEMA.md": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c",
-    "research/jaxatari/scaffolds/games/kangaroo/EXPERIMENT.json": "4956798a7205f50152fd67d38140123c27598733decf4f7f8735490248407759",
     "research/jaxatari/scaffolds/games/kangaroo/GAME.md": "841a6a4b680ad8bd5d9a9768fb7a6f6513e852ff1cb3af14050c76c9b767dd89",
     "research/jaxatari/scaffolds/games/kangaroo/SCHEMA.md": "c360a2601d7a8870200af25cf17f5f4c11bff234c22a370ddfa09a245d048338",
-    "research/jaxatari/scaffolds/games/montezumarevenge/EXPERIMENT.json": "c5319a145cca6a497a566e58d4ae373c1c1f800680d4b8543bd0124cc5b60b09",
     "research/jaxatari/scaffolds/games/montezumarevenge/GAME.md": "6cc94cfa0839b33e7b71037068bfae189890fd6648228b0499d685d03b30dc10",
     "research/jaxatari/scaffolds/games/montezumarevenge/SCHEMA.md": "1e7692b850a71f6a94de44ab35face96ef855be49995b7de5de7213e4ea286bf",
-    "research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json": "86ae677e70dc3a8193e074fc21dcdad8885a02ad611aa23a2a3e818c08b77972",
     "research/jaxatari/scaffolds/games/mspacman/GAME.md": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
     "research/jaxatari/scaffolds/games/mspacman/SCHEMA.md": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839",
-    "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "611e091fe6bc13c6b98b289a02d35444c2777edddc0109a746f85484ac0f9cf8",
     "research/jaxatari/scaffolds/games/pong/GAME.md": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c",
     "research/jaxatari/scaffolds/games/pong/SCHEMA.md": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc",
-    "research/jaxatari/scaffolds/prepare.py": "facbfd7ee14931cbb29fa7662aa0f3f2809516b88b0b5e9fa5c9aed815609429",
+    "research/jaxatari/scaffolds/prepare.py": "e3016e38f51da52dd44e6dc84f3675c2cfd6ec6e91b0ca42a1dd3ff5819d242d",
     "research/jaxatari/scaffolds/template/AGENTS.md": "676ba5446ad5384100bdf9c89bd72bbe34b92f4f3ce4d349ada3cceff112e5e9",
     "research/jaxatari/scaffolds/template/FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
-    "research/jaxatari/scaffolds/template/INSTRUMENTS.md": "b58584d37179077245f918a7a0cdb7fbaf9e6cb5bfcb88e442bf088b30fa893e",
+    "research/jaxatari/scaffolds/template/INSTRUMENTS.md": "afc6f2b6c8e645ae1a955f52c65fbbc0fa2dd45940129ddaaa43e39066aa3227",
     "research/jaxatari/scaffolds/template/MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "research/jaxatari/scaffolds/template/MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
     "research/jaxatari/scaffolds/template/RUN.md": "a81895e9450f8be31064c99d17fdbfecea4264db841234fd98a03a79fedb61a6",
     "research/jaxatari/scaffolds/template/STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
-    "research/jaxatari/scaffolds/template/TOOLS.md": "75ad12a3a855ac6b71514362c4d360480c87d7a8d0a795ebb6f5764a139adf98",
-    "research/jaxatari/scaffolds/template/environment.py": "e64bf183c85f55c587eaec1e0b7d10eed440e4af77dfc79862b8d30902debeb7",
-    "research/jaxatari/scaffolds/template/instruments.py": "d0b1409c437cb4b8cb0863a34e389c55d23960beeae2f0aa89fc1f9829d99f44",
-    "research/jaxatari/scaffolds/template/lab.py": "f4789041501c207de0ef0e8a5ed1a0dd3b30c625a463f0662aaed2761c04b812",
+    "research/jaxatari/scaffolds/template/TOOLS.md": "5ec47bc92ab13e1dc689c06a6999e1cd12bcf4a86ff2d9a3eaf569e8b9721ff9",
+    "research/jaxatari/scaffolds/template/environment.py": "be7518b5dc6943b94d18b1a3396bafe0a3ff0af5186aca36a6912ef8ebcd6be0",
+    "research/jaxatari/scaffolds/template/instruments.py": "583d8364f26a34c941ca7e09f53082463a42aacab86cd46c60179539cae718fb",
+    "research/jaxatari/scaffolds/template/lab.py": "a114daca97f2fde0d41f57df50e1810987b6b1a2a6d39deb296b80b970f07bc5",
     "research/jaxatari/scaffolds/template/policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a"
   }
 }

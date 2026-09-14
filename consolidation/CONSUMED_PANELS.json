@@ -7333,6 +7333,26 @@
       "learner_calls": 0,
       "panels_consumed": [],
       "limitations": "No gameplay/context/throughput measurement; current API changed before any learner launch, without compatibility shims."
+    },
+    {
+      "date": "2026-09-14",
+      "type": "balanced-scaffold-consolidation",
+      "backend": "jaxatari",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "32e89a9c47de57949afe8f13e614b8b46c7b0e04",
+      "scaffold_version": "4.1",
+      "version_status": "development-not-frozen",
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "verification": {
+        "passed": 31,
+        "skipped": 0,
+        "actual_sandbox_capsules": 5
+      },
+      "benchmark": "Three synthetic CPU-policy workloads, five repetitions/version; identical histories/accounting; roughly -1%/+3% median throughput. No Atari runtime or learning execution.",
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "limitations": "API vocabulary updated before freeze. No exhaustive dependency identity proof; Git/config and policy source freeze remain. Detailed context and distinct interactive/isolated execution loops retained."
     }
   ],
   "maintenance_events": [

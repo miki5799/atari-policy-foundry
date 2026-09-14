@@ -3,16 +3,20 @@
 This is the JAXAtari scaffold on branch `jaxatari-scaffold-v4.1-ocatari`.
 The branch name describes the adoption history, not the environment backend.
 Development revisions are Git commits, not separate .1/.2 scaffold versions.
-No learner has started on this development scaffold. Freeze version, source,
-evaluator, data and runtime identity when reserving an actual learning run.
+No learner has started on this development scaffold. A run records Git commits, dirty status and its config. Policy source is captured
+and sandboxed; exhaustive dependency manifests and repeated installation audits
+are omitted during development. Git/config alone do not reproduce dependency drift.
 Historical branch records and verification snapshots retain their original names.
 
 - One background evaluation engine serves Python and CLI; CLI waits in the client.
   Both use 64-decision reservation chunks, with failures retaining reservations.
-  CLI releases completed job records; immutable episode histories remain readable.
+  Completed jobs are saved in the existing public-history SQLite store; results
+  remain retrievable without manual release. Only active jobs occupy scheduler state.
 - Probes compose Environment.restore/actions in the public client. The broker only
   handles status, evaluation jobs and public environment operations.
-- Environment owns transport, sessions, checkpoints, public histories and submission.
+- Environment owns one RPC response/error handler, sessions, checkpoints, public
+  histories and submission. Public limits use max_steps; results use steps/return;
+  both comparison tools use baseline and name. History selection uses history=cp.history.
   Prediction scoring is `instruments.test_predictions(env, ...)`, alongside the
   other public instruments; no duplicate method or compatibility wrapper remains.
 - Exploration seeds 0..7 are reusable. Four disjoint four-seed validation folds
@@ -37,12 +41,13 @@ seeds remain. Source-complete modular Python policies support make_policy()/Poli
 200 KB/128-file bounds and the existing OS sandbox remain. No-restore transfer,
 automatic case ranking/regression and new game integrations are not part of this work.
 
-Current verification is in verification.json. Previous snapshots keep their own
-source scope; this refactor does not claim measured gameplay or token-use gains.
+One shared EXPERIMENT.json supplies defaults; the root selector only chooses a game.
+Per-game duplicate configs, the cumulative-continuation branch and three obsolete
+check scripts are removed. Fresh-run reservation, seed separation, budget accounting,
+source capture and actual OS isolation remain. Existing detailed initial context
+remains requested; major shortening stays a later ablation.
 
-Verification: 66/66 tests pass with no skips, including real isolated policy workers;
-five fresh CLI-sandboxed capsules import the public APIs and deny all four selected
-private/source paths under both Python commands. Compared with 8fb4f0b: production
-Python falls 2,993→2,760 lines; tests/fixtures 1,593→1,392 lines; 84→66 tests.
-TOOLS remains 261 lines (previously 270). Counts include comments/blank lines;
-moving prediction code alone is not counted as a size reduction.
+Current verification: verification.json. The suite keeps rare/high-impact failure
+coverage rather than nominal API cases. Background-job measurements use synthetic
+CPU policies and identical histories; they do not establish Atari throughput or
+policy-quality improvements. See CONSOLIDATION.md for decisions and measurements.

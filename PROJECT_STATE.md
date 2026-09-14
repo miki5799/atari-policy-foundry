@@ -1,5 +1,18 @@
 # Current research state
 
+## Balanced JAXAtari v4.1 consolidation — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@32e89a9` unifies default configuration,
+public RPC/limit/result/history vocabulary and completed-job storage. Legacy
+continuation and repeated installation manifests removed for development;
+Git/config identity, policy freeze, reservation and sandbox protections remain.
+31/31 tests and five sandboxed exports pass. Synthetic job workloads preserve
+histories/accounting with about −1%/+3% median throughput change; no Atari claim.
+Production Python 2760→2669, tests/fixtures 1392→878, config 219→33 lines;
+286 obsolete check-script lines removed. No games, learners or panels consumed.
+Current details: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
+
+
 ## Latest harness instructions reviewed — 14 September 2026
 
 Read-only source comparison of Codex 0.154.0, OpenCode 1.18.31 and Pi 0.85.1.
