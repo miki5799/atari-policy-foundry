@@ -1,5 +1,22 @@
 # Current research state
 
+## Public experiment instruments implemented in v4.1 — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@f82ed4b` (4.1-ocatari.1) implements the adopted
+public state search, local contracts/handoffs, matched policy/action and arrival
+comparisons, merged event windows and compact pageable evidence with save/load.
+Unreached prediction horizons are unknown; helpers use the existing public broker
+and charge all steps. Thirteen fresh public files; instrument reference on demand.
+All 97 tests passed, plus five actual CLI-sandboxed capsule import/source-denial
+checks. No Atari frames, learner calls or panels; failed initial checks retained.
+The user clarifies restore is deliberately supplied as an abstraction for
+experimentation through simulated world models. This supersedes the earlier
+assessment's suggested requirement to avoid reliance on restore. Privileged
+diagnosis remains excluded; controls, observation, budgets and final isolation
+stay fixed. Automatic case ranking/regression/exploration remain catalogue ideas.
+Contract, tools and evidence: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
+
+
 ## Public event windows and generalizable repair ideas — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@1d31ac3` records the user's requested adoption

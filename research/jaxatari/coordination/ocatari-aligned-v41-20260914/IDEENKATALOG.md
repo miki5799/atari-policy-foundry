@@ -1,9 +1,9 @@
 # Ideenkatalog: übertragbare Counterexample-Guided Repair
 
 Angelegt am 14. September 2026 auf Wunsch des Nutzers. Koordinatorwissen;
-kein automatischer Export an unabhängige Lerner. Die Ideen sind nicht
-implementiert und autorisieren weder zusätzliche Runs noch Panelverbrauch.
-Die priorisierte Übernahme öffentlicher Ereignisfenster wird getrennt in
+kein automatischer Export an unabhängige Lerner. Der Umsetzungsstatus steht je
+Eintrag; der Katalog autorisiert weder zusätzliche Runs noch Panelverbrauch.
+Die inzwischen implementierte Übernahme öffentlicher Ereignisfenster wird getrennt in
 [OCATARI_UEBERNAHMEN.md](OCATARI_UEBERNAHMEN.md) geführt. Privilegierte Diagnose
 und Diagnosezugriffs-Ablationen sind nicht Gegenstand dieses Katalogs.
 
@@ -77,7 +77,8 @@ auch in HNS; für andere Aufgaben passende Erfolgskriterien statt Atari-HNS.
 
 ## I-07 — Kleine Kontextausgaben bei vollständig zugänglichen Belegen
 
-Status: ergänzende Designidee aus der Kontextfrage.
+Status: Ausgabehierarchie und Bytegrenzen in v4.1-ocatari.1 umgesetzt;
+Messung von Kontextkosten und kontrollierte Ablation bleiben offen.
 Kurzer Bericht, paginierter Ereignisindex, Fenster auf Abruf, dann Rohbelege.
 Überlappungen und Wiederholungen reduzieren; abgeschnittene Ansichten kenntlich
 machen. Kontextgröße und gespeicherte Daten getrennt messen. Ausgabe-/Abrufbudget
@@ -87,7 +88,10 @@ Tokenersparnis oder Leistung behaupten, bevor sie gemessen wurde.
 
 ## I-08 — Transfer mit und ohne exaktes Restore
 
-Status: ergänzende Generalisierungsidee, kein beschlossener Versuchsarm.
+Status: außerhalb des aktuellen Untersuchungsraums; kein beschlossener Versuchsarm.
+Der Nutzer stellt klar, dass Restore bewusst die Simulation von Weltmodellen
+abstrahiert und erleichtert. Sein Verzicht ist keine Voraussetzung oder Aufgabe
+der aktuellen Methodik. Der folgende Ansatz bleibt eine spätere Erweiterung.
 Kernmethode nach Entwicklung einfrieren, auf andere Aufgabenfamilien übertragen;
 Adapteränderungen von Algorithmusänderungen unterscheiden. Restore als optionale
 Fähigkeit deklarieren. Ohne Restore über Setup-Rezepte, natürliche Ankünfte und
@@ -98,8 +102,8 @@ an günstigen Atari-Simulatorfähigkeiten hängt.
 
 ## Arbeitsreihenfolge als Empfehlung
 
-Zunächst die markierten Ereignisfenster mit nachvollziehbarer, begrenzter Ausgabe.
-Danach bieten I-02 und I-05 eine messbare Reparaturgrundlage. I-01/I-03/I-04
+Die Ereignisfenster mit nachvollziehbarer, begrenzter Ausgabe sind umgesetzt.
+Als nächste offene Ansätze bieten I-02 und I-05 eine messbare Reparaturgrundlage. I-01/I-03/I-04
 erweitern Auswahl und Exploration; I-06 und I-08 prüfen Ursachen und Reichweite.
 Das ist eine Empfehlung, keine verbindliche Experimentplanung. Unterschiedliche
 Verbesserungen nicht gleichzeitig als eine unzerlegbare Intervention einführen.

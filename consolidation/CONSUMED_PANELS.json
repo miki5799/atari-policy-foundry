@@ -6624,6 +6624,26 @@
         "perturbation regime",
         "controlled study arms"
       ]
+    },
+    {
+      "date": "2026-09-14",
+      "type": "public-counterexample-experiment-instruments",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "f82ed4b2b7ce7c15621fda5f6f237f7012b9517d",
+      "scaffold_version": "4.1-ocatari.1",
+      "scope": "Public state search, local contracts/handoffs, matched comparisons, event windows and bounded evidence; exact restore intentionally retained.",
+      "tests": {
+        "passed": 97,
+        "skipped": 0,
+        "new_instrument_tests": 21
+      },
+      "actual_sandbox_capsules": 5,
+      "initial_public_files_each": 13,
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "limitations": "No gameplay/token-saving measurement. No automatic scientific case selection or regression service; later Seaquest/OpenCode/storage bindings not ported. Historical verification retained."
     }
   ],
   "run_metadata_events": [

@@ -1,5 +1,12 @@
 # Counterexample-guided repair: diagnosis, world models and study design
 
+> Aktualisierung v4.1-ocatari.1: Öffentliche Zustandssuche, lokale Verträge,
+> Vergleiche, Ereignisfenster und kompakte Ausgaben sind umgesetzt.
+> Restore bleibt gemäß Nutzerpräzisierung eine bewusst bereitgestellte
+> Abstraktion für Experimente über simulierte Weltmodelle; ein No-Restore-Nachweis
+> ist keine Anforderung dieser Studie. Historische Vergleiche unten behalten
+> ihren damaligen Geltungsbereich. Aktueller Stand: V4_1_OCATARI.md.
+
 14. September 2026. Koordinatoranalyse für die OCAtari-nahe JAX-Variante.
 Diese Datei und die zitierten historischen Befunde sind keine Learner-Inputs.
 Die wissenschaftlichen Vorschläge sind noch keine gestartete Studie.

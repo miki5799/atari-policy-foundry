@@ -1,85 +1,95 @@
-# v4.1-ocatari: implemented preparation and open research decisions
+# v4.1-ocatari.1: public experiment instruments
 
-14 September 2026. Branch `jaxatari-scaffold-v4.1-ocatari`, base v4.2 `179d639`.
-The historical `jaxatari-scaffold-v4.1@f9a970f` is unchanged. This parallel variant
-is named for the user's requested v4.1 redesign; it is not a historical predecessor
-of v4.2 or a full port of the OCAtari runtime.
+14 September 2026. Branch `jaxatari-scaffold-v4.1-ocatari`, original base v4.2
+`179d639`; this revision builds on `1d31ac3`. Historical v4.1 `f9a970f` is
+unchanged. This is a parallel redesign, not a historical predecessor of v4.2.
+
+## Research scope
+
+The user explicitly keeps exact restore as a deliberate abstraction for branching
+through simulated world models. The question concerns the potential of
+counterexample-oriented experimentation with this capability supplied. Removing
+restore or proving a no-restore variant is not a requirement of this v4.1.
+An exact simulator is the supplied experimental substrate; this does not establish
+performance with an imperfect learned model. Public observation access remains
+fixed. Privileged diagnostic access and diagnostic-access ablations stay excluded.
 
 ## Implemented
 
-- A final artifact can be one `policy.py` or a `policy/` source directory with
-  root `policy.py`, ordinary modules and nested regular packages.
-- OCAtari-style `make_policy()` is accepted; `Policy()` remains compatible.
-  `act()` may return an exact uppercase action name or integer 0..17.
-- All local Python files are captured without executing the policy. Their hashes,
-  original sources and the executable packed source are retained at freeze.
-  Capturing the whole directory avoids an incomplete static-import closure,
-  including dynamically imported local modules. Subsequent filesystem edits do
-  not affect submitted jobs. Evaluation reads no live policy directory.
-- The same fail-closed worker evaluates both formats. No simulator, native state,
-  repository, network or filesystem privilege is added.
-- RUN.md is shorter; MODEL.md and FRONTIERS.md are optional rather than checked
-  for mandatory edits. Changes may repair observation history, memory, dynamics,
-  reward model, planning or policy architecture. A world model is allowed, not
-  compulsory. Existing fold consumption and early-stop certificate remain.
-- Both synchronous CLI and asynchronous submissions use the same packer; final
-  freeze uses the trusted copy. Final integrity checks cover original sources,
-  the manifest and the executable packed policy.
+The original preparation added multi-file Python policies, `make_policy()` or
+`Policy()`, action names, immutable source capture and source-complete final freeze.
+The shorter research brief permits changes to memory, models, planning and policy
+architecture. MODEL.md and FRONTIERS.md remain optional.
 
-## Deliberate limits and unresolved choices
+This revision adds `instruments.py` and its on-demand `INSTRUMENTS.md` reference:
 
-14 September follow-up: public event windows are **marked for adoption**, not
-implemented. The user requests a method applicable beyond Atari. The
-[adoption assessment](OCATARI_UEBERNAHMEN.md) separates generic instruments from
-Atari controllers/heuristics and documents actual context-output behavior.
-The new [idea catalogue](IDEENKATALOG.md) records selection, regression,
-exploration, capabilities, decision-relevant models and controlled studies.
-Neither document is exported to learners; this follow-up changes no runtime.
+- Bounded public state search with a caller-supplied driver and predicate. Initial
+  and last-step conditions are checked, and found policy memory is copied.
+- Local SkillContract tests with explicit hypotheses, public success/violation
+  predicates, horizons and downstream handoff checks. Results distinguish pass,
+  fail and unknown; no death/survival heuristic is imposed.
+- Paired policy branches, sequential natural-arrival comparisons and explicit
+  action-sequence comparisons against a caller-chosen reference. Policy memory
+  provenance is required; no silent reset or invented compatible memory.
+- Public event indices with merged windows, repeated-tag counts, bounded scans,
+  explicit continuation cursors, coverage metadata and on-demand raw windows.
+- Compact report representations, JSON save/load and bounded UTF-8 detail pages.
+  Large rows are not silently split or skipped. Original public history remains.
+- Existing prediction tests now mark unreached horizons unknown without scoring
+  shorter prefixes or calling custom measurements on them. Invalid declarations
+  fail before execution. A compact report wrapper exposes paginated details.
+- RUN.md explicitly asks for a falsifiable expectation and observable success
+  criterion, and points to the instruments without forcing every reference into
+  the starting context. The exporter now supplies 13 sanitized public files.
 
-Policy packaging is aligned, not binary/source compatibility with every OCAtari
-policy. Observations remain JAX dictionaries; OCAtari attribute access requires an
-explicit adapter. Only standard-library and captured local Python modules are
-available. No external assets/native extensions or third-party packages are
-bundled; Python constants can hold static data. At most 128 Python files and
-200 KB of packed source are allowed. Nested packages require __init__.py; the
-source directory root has no __init__.py. Symlinks, standard-library shadowing
-and ambiguous module/package paths are rejected. Multi-file inherited policies
-need a separately specified continuation contract; existing inheritance metadata
-only accepts the original single-file handoff.
+All helper callbacks run in the learner capsule over the same broker API.
+The helpers contain no game controller, native-state access, life-counter oracle,
+impact attribution, collision heuristic, successful route or learned mechanics.
+They add no final-policy permissions. All executed branches remain charged.
 
-Public diagnostics and exact checkpoints remain the v4.2 baseline. The user has
-excluded privileged diagnostic access and a diagnostic-access comparison arm from
-this study. No native-state/RAM interface or telemetry oracle will be introduced
-as part of this variant. Public probe ports, counterexample selection and
-perturbation protocols remain separate design work.
-[Research assessment](CE_REPAIR_RESEARCH.md) now focuses on counterexample-guided
-repair and executable model refinement under the fixed public observation contract.
+## Evidence and interpretation
 
-This first implementation does not enforce an automated counterexample regression
-loop. It supports it and avoids requiring a particular world-model document.
-The protected stage called model-validation still tests a policy's episode return;
-it is not a trusted verifier of a predictive model. The historical evaluator's
-mixed completed-record aggregates remain unchanged; guard-censored observations
-must be separated in natural-return/HNS analyses.
+Policy tags and memory-provenance strings in local reports are caller declarations,
+not verified source hashes. Preserve the sources alongside experiment records.
+Final/sandboxed submissions retain their existing immutable source guarantees.
 
-Controls, public sensors, game manuals, development folds, 20-final-episode protocol,
-7200s/1M budget and STOP semantics remain v4.2. Keeping those unchanged isolates
-the requested packaging/briefing change and leaves the noise/diagnosis decision
-explicit. Five game profiles export. The later Seaquest binding is not in this
-shared base; no Seaquest launch is prepared by these edits. The historical v4.2
-storage route is retained; no silent OpenCode/retention integration.
+Exact repeated branches are not independent arrivals. Caller-generated arrivals
+and whole episodes test whether local findings transfer. Local returns may cover
+unequal durations; comparison tools do not automatically promote a candidate.
+Callback or execution exceptions propagate and leave executed history in the
+broker; they are not converted into scientific failures or automatic passes.
 
-## Verification
+Saved reports contain public history references, not serialized emulator state.
+The broker's histories/checkpoints are live-run resources. Save selected raw
+public evidence for longer-lived use. Byte bounds are explicit output controls,
+not a measured token or gameplay improvement.
 
-`verification.json` records final checks. Tests cover real isolated multi-file
-imports and factories, action names, memory reset, filesystem/source denial,
-immutable submission, dependency-change hashes, byte-preserving capture,
-symlink/path/size rejection, full-source freeze tampering, synchronous and async
-clients, existing fold gates, zero-frame preflights and all five clean exports.
-The supervisor success fixture leaves MODEL/FRONTIERS unchanged, establishing
-that those optional notes no longer block finalization.
+## Deliberate limits
 
-No native game frames, learner model calls, evaluations, new reservations, existing
-policy changes, history imports or benchmark-performance claims. A launch remains
-a separate task with a pinned game, model, source, experiment contract and fresh
-panel review.
+JAX observations remain dictionaries; old OCAtari attribute-based policies need
+an adapter. Packed policy source remains at most 200 KB and 128 Python files,
+with standard-library/local Python only. Existing multi-file freeze validation,
+OS isolation and single-file continuation inheritance remain unchanged.
+
+No automatic scientifically ranked case selection, executable counterexample
+regression service, capability portfolio or new strategic exploration system is
+implemented. These remain in [IDEENKATALOG.md](IDEENKATALOG.md). Public event
+indexing is distinct from ranking scientific importance or proving causation.
+
+Native controls, sensors, manuals, protected folds, 20 final episodes, 7200s/1M
+budget and STOP semantics remain fixed. The five existing game profiles export;
+the later Seaquest binding and OpenCode/storage-retention changes are not ported.
+Historical mixed completed-record return aggregation is unchanged; separate
+natural episodes and guard censors when reporting scores and HNS.
+
+## Verification and navigation
+
+[verification.json](verification.json) records the current checks; the original
+76-test preparation snapshot remains at
+[verification-core.json](verification-core.json).
+The new tests use the actual public broker/history protocol with toy dynamics,
+not Atari games. No learner, game frame, final panel or performance claim.
+
+[Tool reference](INSTRUMENTS.md) ·
+[Adoption assessment](OCATARI_UEBERNAHMEN.md) ·
+[Research assessment](FORSCHUNGSFRAGE.md).

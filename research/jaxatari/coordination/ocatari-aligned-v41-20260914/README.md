@@ -1,24 +1,33 @@
-# OCAtari-aligned JAX v4.1 preparation
+# OCAtari-aligned JAX v4.1
 
-Implementation: `jaxatari-scaffold-v4.1-ocatari@b08e9d37cf737848088072d8febaa6e7ce4e0a27`, based on v4.2 179d639.
-Historical v4.1 f9a970f is unchanged. These are coordinator-only copies; relative
-implementation links in copied documents resolve on the source branch.
+Current implementation: **v4.1-ocatari.1**,
+`jaxatari-scaffold-v4.1-ocatari@f82ed4b2b7ce7c15621fda5f6f237f7012b9517d`.
+Original base: v4.2 179d639; historical v4.1 f9a970f is unchanged.
 
-[Research discussion](FORSCHUNGSFRAGE.md) · [Implemented scope](IMPLEMENTATION.md) ·
-[Checks](verification.json). No learner, game frame or new panel.
-The user excluded privileged diagnostics and diagnostic-access ablations.
-Public observation access remains fixed; further design concerns public tools,
-executable model refinement and controlled counterexample-guided repair.
+Implemented public state search, local contracts with handoffs, paired policy and
+action comparisons, sequential arrival comparisons, merged event indices and
+bounded evidence pages with save/load. Unreached prediction horizons are unknown.
+Thirteen public files export; the instrument reference is read on demand.
+The user explicitly keeps exact restore as a deliberate abstraction for exploring
+simulated world models. No-restore transfer is outside the current study scope.
+Privileged diagnosis remains excluded. Controls, observation access, budgets,
+protected folds and final policy isolation remain fixed.
 
+[Implemented contract](IMPLEMENTATION.md) · [Instrument reference](INSTRUMENTS.md) ·
+[Adoption assessment](OCATARI_UEBERNAHMEN.md) · [Ideas](IDEENKATALOG.md) ·
+[Research discussion](FORSCHUNGSFRAGE.md) · [Current verification](verification.json).
 
-## Generalizable instruments and idea catalogue — 14 September 2026
+All 97 tests passed without skips, including 21 new instrument tests and real
+isolated workers. Five actual CLI-sandboxed capsules imported the new instruments;
+both Python commands denied all four protected source reads in each capsule.
+No Atari frames, learner calls, new panels or performance/token-saving claims.
+Initial fixture/path failures and successful results remain on the implementation
+branch at research/jaxatari/scaffolds/revision_v41_instruments_checks/.
+Relative log/source paths in copied reports resolve on that implementation branch.
 
-Documentation follow-up: `jaxatari-scaffold-v4.1-ocatari@1d31ac366f1f2693118d610b0bf445d9d47459ef`.
-Public event windows are marked for adoption at the user's request, not yet
-implemented. The [adoption assessment](OCATARI_UEBERNAHMEN.md) covers generic
-state search, prediction tests, public events, context size and limits to transfer.
-The new [idea catalogue](IDEENKATALOG.md) records selection, regression,
-exploration, capability portfolios, decision-relevant models and controlled
-studies, plus context management and transfer without exact restores.
-Runtime, exported prompts and prior verification remain unchanged. No learner,
-game frame, panel or new runtime tests. These documents are coordinator-only.
+The original 76-test core preparation is retained as [verification-core.json](verification-core.json),
+with its original scope. Historical decision-only catalogue: 1d31ac3; prior core
+implementation/diagnosis scope: b08e9d3. The catalogue's automatic scientific case
+selection, regression service and strategic exploration remain unimplemented.
+These coordinator copies are not independent learner inputs. Later Seaquest and
+OpenCode/storage bindings remain outside this variant; no launch was performed.

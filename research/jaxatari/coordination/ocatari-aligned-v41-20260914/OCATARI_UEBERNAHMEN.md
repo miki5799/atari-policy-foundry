@@ -3,14 +3,15 @@
 Stand: 14. September 2026. Koordinator-Dokument, kein Capsule-Inhalt.
 Geprüfte Quellen: JAX `jaxatari-scaffold-v4.1-ocatari@b08e9d3`,
 OCAtari `ocatari-scaffold-vo-empty@f366745`.
-Dieser Nachtrag ändert weder Runtime noch Lernprompt und startet keine Runs.
+Umsetzung: v4.1-ocatari.1 ergänzt die öffentlichen Instrumente und den Lernprompt.
+Keine Runs gestartet; siehe V4_1_OCATARI.md und verification.json.
 Privilegierte Diagnose bleibt gemäß Nutzerentscheidung außerhalb des Vorhabens.
 
 ## Entscheidung und Bewertungsmaßstab
 
-**Öffentliche Ereignisfenster sind auf Nutzerwunsch zur Übernahme markiert,
-aber noch nicht implementiert.** Weitere Empfehlungen unten sind bewertete
-Vorschläge, keine bereits erfolgten Ports. Neue Forschungsansätze stehen im
+**Die empfohlenen öffentlichen Instrumente sind in v4.1-ocatari.1 implementiert:**
+Zustandssuche, lokale Verträge, Vergleiche, Ereignisfenster und kompakte Belegansichten.
+Der folgende Bewertungstext begründet die Auswahl. Neue Forschungsansätze stehen im
 [Ideenkatalog](IDEENKATALOG.md).
 
 Ziel ist eine Methode für Gameplaying Agents und andere interaktive Aufgaben.
@@ -31,7 +32,7 @@ sein. Keine aus alten Runs abgeleiteten Mechaniken, Schwellen oder Lösungen.
 | Policy-Format | Bereits übernommene modulare Policy und eigenes Gedächtnis beibehalten | Factory/Reset/Act als Verpackung; keine Architekturpflicht. Aktionsraum und Beobachtung hängen vom Adapter ab. Das aktuelle 200-KB-/Standardbibliothek-Format ist eine Atari-Run-Beschränkung, kein universeller Vertrag für Minecraft oder andere Modellarchitekturen. |
 | Zustandssuche | `find_state` als begrenztes Suchen nach einer öffentlichen Bedingung empfehlen | Driver spielt; Prädikat prüft Beobachtung bzw. eigene Historie; Budget begrenzt Suche. Kein Zugriff auf verborgene Zustände, keine Teleportation, kein gelöster Planner. Driver und Prädikat stammen vom Lerner oder aus klar deklarierter gemeinsamer Aufgabeninformation. |
 | Vorhersagetest | Bestehenden JAX-Test beibehalten, mit lokalen Verträgen und Vergleichsausgaben verbinden | Vorab festgelegte Prognosen, Horizonte und Messfunktionen; keine mitgelieferten Spielmodelle. Entscheidungsranking und nicht erreichte Horizonte benötigen weitere Arbeit. |
-| Ereignisfenster | **Zur Übernahme markiert** | Öffentliche, nachvollziehbare Auslöser; kurzer Index, nachladbare Vor-/Nachgeschichte. Keine automatische Todesursache. |
+| Ereignisfenster | **Implementiert** | Öffentliche, nachvollziehbare Auslöser; kurzer Index, nachladbare Vor-/Nachgeschichte. Keine automatische Todesursache. |
 | Todes-/Impact-Analyse | Alte Implementierung nicht unverändert übernehmen | Life-Counter, Sprite-Verschwinden, Freeze-Dauer, Bildschirmbänder und nächste Gegner sind keine allgemeinen Fehlersignale. Öffentliche Fehlerprädikate und beschreibende Änderungen sind geeignet; Ursachen bleiben Hypothesen. |
 
 ### Was OCAtaris Zustandssuche tatsächlich tut
@@ -41,21 +42,22 @@ auf der aktuellen Beobachtung und spielt mit einem optionalen Driver weiter.
 Ohne Driver benutzt es NOOP. Es liefert einen Checkpoint oder `None`.
 Es ist eine Abbruchbedingung um einen Rollout, keine umfassende Suche nach einem
 Plan zu einem beliebigen Ziel. v4.1 kann Ähnliches bereits mit `rollout(until=...)`
-und anschließendem `clone()` ausdrücken, hat aber keine passende Komfortfunktion.
+und anschließendem `clone()` ausdrücken; v4.1-ocatari.1 ergänzt dafür `find_state`.
 
 Für einen Port sollten Driver, Budget und Ergebnisstatus ausdrücklich sein:
-`found`, `not_found_within_budget`, `terminated`, `truncated`, `error`.
+`found`, `not_found_within_budget`, `terminated`, `truncated`. Fehler werden als
+Ausnahmen weitergegeben; bereits ausgeführte Schritte bleiben dokumentiert.
 Die initiale sowie die letzte erreichte Beobachtung müssen geprüft werden.
-`not_found` bedeutet nicht unerreichbar. Exakte Checkpoints sind eine optionale
-Adapterfähigkeit. Ohne sie wird die erreichte öffentliche Historie/Setup-Rezept
-gespeichert; erneutes Erreichen kostet Arbeit und ist nicht automatisch exakt.
+`not_found` bedeutet nicht unerreichbar. Exaktes Restore bleibt eine bewusst
+bereitgestellte Fähigkeit dieser Untersuchung. Varianten ohne Restore sind kein
+Umsetzungsziel dieser v4.1.
 
 `drive_to(x,y)` ist dagegen bereits ein Controller: Es wählt UP/DOWN/LEFT/RIGHT
 aus Zielkoordinaten. Diesen und Bildschirm-/Kollisionsheuristiken nicht zum
 allgemeinen Methodenkern machen. Auch NOOP ist kein universeller neutraler
 Vergleich; eine Referenzpolicy oder ausdrücklich gewählte Aktion ist allgemeiner.
 
-### Anforderungen an die markierten Ereignisfenster
+### Umgesetzte Anforderungen an öffentliche Ereignisfenster
 
 1. Öffentliche Übergänge bleiben die Belege. Auslöser können Reward-Ereignisse,
    natürliches Ende, Abbruch oder lernerdefinierte Prädikate sein. Ende ist nicht
@@ -74,7 +76,7 @@ Vergleich; eine Referenzpolicy oder ausdrücklich gewählte Aktion ist allgemein
 6. Allgemeine Ereignisindizierung ist von einer Rangfolge nach wissenschaftlichem
    Nutzen getrennt. Letztere ist eine offene Forschungsintervention (Idee I-01).
 
-## Kontext: geprüfter Iststand und gewünschte Ausgabe
+## Kontext: Ausgangsstand vor dem Instrumenten-Port und neue Ausgabe
 
 JAX `lab.py` druckt standardmäßig kurze JSON-Zusammenfassungen, höchstens acht
 Episoden/Branches. Episoden enthalten unter anderem Return, Ende und History-ID.
@@ -89,7 +91,8 @@ pro Anfrage, nicht die Gesamtausgabe oder LLM-Kontextmenge.
 eine History-Referenz zurück, nicht die vollständige Trajektorie. Die Anzahl der
 gewählten Ziele/Horizonte kann die Antwort trotzdem vergrößern. Bei vorzeitigem
 Ende meldet es `ended_before_horizon`, berechnet aber weiterhin Werte auf dem
-verfügbaren Präfix: eine allgemeine pass/fail/unknown-Semantik fehlt noch.
+verfügbaren Präfix. Dieser Defekt ist in v4.1-ocatari.1 behoben: Nicht erreichte
+Horizonte bleiben unknown und werden nicht auf dem kürzeren Präfix bewertet.
 
 Diese Python-Werte werden nicht automatisch LLM-Nachrichten. Der Kontext wächst,
 wenn der Lerner sie ausgibt oder Dateien liest. Ein kompletter `print(list(history))`
@@ -104,15 +107,18 @@ zählt sie. Das Konzept übernehmen, nicht diese Ausgabe-/Löschstrategie.
 
 Empfohlen: kompakte Zusammenfassung → Ereignisindex → begrenztes Detailfenster →
 vollständige Belege auf Abruf. Ausgabegröße/Tokenbudget separat vom Datenspeicher
-begrenzen, Auslassungen benennen und Exaktdaten referenzieren. Das ist noch nicht
-als neue Toolschicht implementiert. Ein Ausgabe-Budget darf Belege nicht still
+begrenzen, Auslassungen benennen und Exaktdaten referenzieren. Die neue Toolschicht
+implementiert dies mit UTF-8-Bytegrenzen; eine gemessene Tokenersparnis steht aus. Ein Ausgabe-Budget darf Belege nicht still
 abschneiden oder aus unvollständigen Fällen ein Bestehen erzeugen.
 
 ## Übertragbarkeit und Grenzen der Aussage
 
 Der Methodenkern sollte auf öffentlichen Interaktionen, Hypothesen, Tests,
 Reparaturen und Wiederholungsbelegen beruhen. Er darf weder Objektboxen noch
-Todesfälle, NOOP, diskrete Aktionen, feste Bildraten oder exaktes Restore voraussetzen.
+Todesfälle, NOOP, diskrete Aktionen oder feste Bildraten als universelle Semantik
+voraussetzen. **Restore bleibt nach Nutzerpräzisierung bewusst Teil des
+Untersuchungsraums:** eine erleichterte Abstraktion für Experimente über simulierte
+Weltmodelle. Ein No-Restore-Nachweis ist keine Voraussetzung der Forschungsfrage.
 Gymnasium trennt bereits Beobachtungs-/Aktionsräume und `terminated`/`truncated`;
 sein allgemeiner Env-Vertrag garantiert kein Clone/Restore. Das dient als
 Schnittstellenorientierung, nicht als zusätzliche zu exportierende Abhängigkeit.
@@ -143,5 +149,6 @@ Atari-Ergebnis allein belegt reale Robotikfähigkeit oder allgemeine Agentenleis
 Lokale Quellen: `template/environment.py` (history/test_predictions/rollout),
 `template/lab.py` (summarize/main), `template/RUN.md`; auf OCAtari f366745
 `arcade/probes.py`, `arcade/recording.py`, `arcade/life.py`, `arcade/forensics.py`.
-Nur Quellenprüfung und Dokumentation; keine Tokens aus neuen Lerneraufrufen,
-keine Gameframes, Panels, neuen Tests oder Änderungen des verifizierten Runtimes.
+Die ursprüngliche Bewertung war reine Quellenprüfung. Die anschließende
+Implementierung und ihre synthetischen/Isolationschecks sind in verification.json
+getrennt dokumentiert; weiterhin keine Lerneraufrufe, Gameframes oder Panels.
