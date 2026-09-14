@@ -1,5 +1,15 @@
 # Current research state
 
+## Latest harness instructions reviewed — 14 September 2026
+
+Read-only source comparison of Codex 0.154.0, OpenCode 1.18.31 and Pi 0.85.1.
+Sol/Luna share an identical bundled base template; catalog defaults and conditional
+message blocks differ. OpenCode ships customize-opencode; Pi standard skill loading
+is discovery based. Tool descriptions encode behavioral guidance as well as schemas.
+Parallel/cancel recommendations preserve external broker authority; no implementation,
+model/game calls, panel consumption or live run changes.
+Evidence: [source audit and interpretation](research/harness-analysis/2026-09-14/README.md).
+
 ## JAXAtari v4.1 unified before freeze — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@4a3b03f` is the current JAXAtari v4.1
