@@ -1,5 +1,24 @@
 # Current research state
 
+## Storage audit and retention proposal — 14 September 2026
+
+Read-only inventory: .local has 12.55 GiB allocated file blocks (du rounds to 13G),
+including 9.4 GiB under worktrees; .git only about 11 MiB. Main avoidable groups:
+26 npm download caches 2.362 GiB, installed dependency copies 1.555 GiB, repeated
+plugin logs 1.204 GiB and full request bodies 0.919 GiB. No files deleted, no
+historical runtime changed, no new models/games/seeds. APFS actual reclaimability
+may differ from st_blocks totals. Two dirty worktrees were preserved.
+Lossless in-memory gzip probe: all 716 JSON/JSONL files of two old capsules,
+2.112 GB logical ->33.94 MB. One-run normalized request dedup probe:
+188.24 MB across 253 requests ->6.72 MB unique objects, before index overhead;
+not an implemented byte-exact archive. Future priorities: shared pinned packages,
+reconstructible request dedup, complete host/capsule/private archiving, unchanged
+public information rights. Historical runtime/archive readers need coordinated
+migration. Read-only inventory utility and detailed evidence:
+[Storage audit](research/jaxatari/coordination/storage-audit-20260914/REPORT.md).
+Process snapshot found no active research processes; both recovery status files
+report completed/accepted with 20 finals. This is not a new final-result audit.
+
 ## Pi harness source review — 13 September 2026
 
 Reviewed Pi v0.85.1 (d981de1) and distinguished newer main from the supported
