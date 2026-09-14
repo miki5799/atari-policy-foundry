@@ -8,7 +8,7 @@
       "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
       "version": "4.1",
       "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1",
-      "expected_commit": "304e9bcc9a168cd23ea536944e70bf390a8494e2",
+      "expected_commit": "637a95c0455f75f0fceb262977631f7a69be46fd",
       "source_commit": "ed6274c44daab295fc72c5bcc6c5297dbb16e32e",
       "raw": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/.local/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01",
       "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/research/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01",

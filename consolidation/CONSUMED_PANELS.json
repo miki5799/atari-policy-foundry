@@ -2992,6 +2992,16 @@
       "at": "2026-09-14T22:14:04.873371+00:00",
       "scope": "Fixed actions and isolated final-path preflight for identical Seaquest runtime/projection in three v4.1 variants; no learner or final panel.",
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/research/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01/diagnostic-reservation.json"
+    },
+    {
+      "at": "2026-09-14T22:17:10.448775+00:00",
+      "game": "seaquest",
+      "seed": 2630000,
+      "status": "completed-consumed",
+      "native_frames": 112,
+      "native_frame_limit": 256,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1/research/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01/preflight/result.json",
+      "scope": "Fixed-action smoke only; exact replay and isolated policy passed; identical common binding across three variants, no learned policy or final panel."
     }
   ],
   "new_learning_events": [
