@@ -1,4 +1,4 @@
-# Public instruments — v4.1-ocatari.2
+# Public instruments — JAXAtari v4.1
 
 Import functions from `instruments`. They use the existing public Environment;
 all executed steps cost the same budget. Restore is deliberately supplied for
@@ -60,7 +60,8 @@ for arrival in my_natural_arrivals:
 compares finite equal-length sequences. Choose the reference; NOOP is not presumed
 neutral. Optional `measure(initial, rows)` returns your JSON-compatible public
 measurements. Short branches/comparisons are unknown; inspect lengths and flags.
-Use existing `env.test_predictions` for declared multi-horizon predictions:
+Use `test_predictions(env, checkpoint, actions, predictions, measure=...)`
+from instruments for declared multi-horizon predictions:
 unreached horizons are unknown, with no scoring/custom callback on shorter prefixes.
 
 ## Events and bounded evidence

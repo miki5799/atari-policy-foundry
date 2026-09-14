@@ -107,3 +107,14 @@ Als nächste offene Ansätze bieten I-02 und I-05 eine messbare Reparaturgrundla
 erweitern Auswahl und Exploration; I-06 und I-08 prüfen Ursachen und Reichweite.
 Das ist eine Empfehlung, keine verbindliche Experimentplanung. Unterschiedliche
 Verbesserungen nicht gleichzeitig als eine unzerlegbare Intervention einführen.
+
+
+## I-09 — Umfang der Einstiegsdokumentation ablatieren
+
+Status: spätere Ablation, keine substanzielle Kürzung für die aktuelle JAXAtari v4.1.
+Der Nutzer berichtet gute Erfahrungen mit der ausführlichen Pflichtlektüre.
+Vergleiche bei identischen Tools, Informationen und Budgets den bisherigen Einstieg
+mit einem kurzen Einstieg plus Referenz auf Abruf. Messe tatsächliche Kontextkosten,
+Fehlbedienungen, Experimentnutzung und Gameplay-Ergebnisse einschließlich HNS.
+Historische Hinweise auf entfernte Optionen dürfen bereits jetzt entfallen;
+notwendige Aktualisierungen der API und des Forschungsprotokolls sind keine Ablation.

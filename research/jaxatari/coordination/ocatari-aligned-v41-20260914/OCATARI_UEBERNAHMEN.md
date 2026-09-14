@@ -4,7 +4,7 @@ Stand: 14. September 2026. Koordinator-Dokument, kein Capsule-Inhalt.
 Geprüfte Quellen: JAX `jaxatari-scaffold-v4.1-ocatari@b08e9d3`,
 OCAtari `ocatari-scaffold-vo-empty@f366745`.
 Umsetzung: v4.1-ocatari.2 verschlankt die öffentlichen Instrumente und den Lernprompt.
-Keine Runs gestartet; siehe V4_1_OCATARI.md und verification.json.
+Keine Runs gestartet; siehe IMPLEMENTATION.md und verification.json.
 Privilegierte Diagnose bleibt gemäß Nutzerentscheidung außerhalb des Vorhabens.
 
 ## Entscheidung und Bewertungsmaßstab

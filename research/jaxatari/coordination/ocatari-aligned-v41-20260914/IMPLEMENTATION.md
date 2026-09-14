@@ -1,55 +1,48 @@
-# v4.1-ocatari.2: minimal public instruments
+# JAXAtari v4.1 — development contract
 
-Branch `jaxatari-scaffold-v4.1-ocatari`, based on v4.2 `179d639`.
-This revision simplifies `f82ed4b`; historical v4.1 `f9a970f` is unchanged.
+This is the JAXAtari scaffold on branch `jaxatari-scaffold-v4.1-ocatari`.
+The branch name describes the adoption history, not the environment backend.
+Development revisions are Git commits, not separate .1/.2 scaffold versions.
+No learner has started on this development scaffold. Freeze version, source,
+evaluator, data and runtime identity when reserving an actual learning run.
+Historical branch records and verification snapshots retain their original names.
 
-## Scope and implementation
+- One background evaluation engine serves Python and CLI; CLI waits in the client.
+  Both use 64-decision reservation chunks, with failures retaining reservations.
+  CLI releases completed job records; immutable episode histories remain readable.
+- Probes compose Environment.restore/actions in the public client. The broker only
+  handles status, evaluation jobs and public environment operations.
+- Environment owns transport, sessions, checkpoints, public histories and submission.
+  Prediction scoring is `instruments.test_predictions(env, ...)`, alongside the
+  other public instruments; no duplicate method or compatibility wrapper remains.
+- Exploration seeds 0..7 are reusable. Four disjoint four-seed validation folds
+  cover 8..23 in sequence. Each is consumed once, after valid isolated preflight.
+  There are no model-validation/promotion stages or mandatory-consumption gate.
+  Fold consumption is recorded, not interpreted as model or final-policy validity.
+- STOP.json is an optional reason note, preserved without schema validation.
+  Supervisor records learner exit/deadline and remaining budget. Missing/malformed
+  prose cannot prevent final evaluation of an otherwise eligible saved policy.
+- The complete starting documentation remains requested. Only obsolete migration
+  prose and instructions invalidated by this cleanup change. Larger context reduction
+  is a future ablation in IDEENKATALOG.md, not this implementation.
 
-Exact restore remains a deliberately supplied abstraction for experimenting
-through simulated world models. Privileged diagnosis remains excluded.
+Exact restore deliberately abstracts simulation through world models. Public state
+search, contracts/handoffs, paired action/policy experiments, event windows and bounded
+reports remain. Predicates/models/controllers come from the learner; no privileged
+diagnosis. Instance memory copying does not snapshot module globals; changed policies
+need compatible memory and full-episode validation. Missing horizons remain unknown.
 
-- Modular Python policies, make_policy()/Policy(), action names and immutable
-  source-complete freeze remain implemented. The bundle collector is 140 lines;
-  its source validation and final sandbox protect the actual evaluation boundary.
-- Public state search, local success/violation tests with handoffs, paired policy
-  and action comparisons, merged event windows and bounded evidence pages remain.
-- Contracts and test context use dictionaries. Multiple natural arrivals use an
-  ordinary loop over the same comparison. Prediction tests use Environment's
-  existing API, with unknown outcomes for unreached horizons.
-- One four-line Report class keeps printing compact while behaving as a normal
-  JSON dict. Standard JSON/file operations replace custom save/load/hash methods.
-  Page and history_page share one bounded reader; no skipped oversized records.
-- Four dataclasses, the EventIndex subclass and duplicate Environment/prediction/
-  arrival wrappers were removed. There is no compatibility layer for the unused
-  .1 convenience API; [INSTRUMENTS.md](INSTRUMENTS.md) documents .2.
+Controls, sensors, game manuals, 7200s/1M native-frame budget and 20 reserved final
+seeds remain. Source-complete modular Python policies support make_policy()/Policy();
+200 KB/128-file bounds and the existing OS sandbox remain. No-restore transfer,
+automatic case ranking/regression and new game integrations are not part of this work.
 
-The instrument module shrank from 441 to 211 lines; its focused tests from 283
-lines/21 methods to 145 lines/8 methods. The reference shrank from 177 to 101 lines.
-This is structural simplification, not relocating implementation into other files.
-Eight tests cover search boundaries, contract outcomes, memory/accounting in
-paired arrivals, action comparisons, incomplete predictions, event evidence,
-scan continuation and byte-bounded pages. Existing budget, isolation, protocol,
-fold and source-freeze tests remain. Tests and coordinator evidence are not exported.
+Current verification is in verification.json. Previous snapshots keep their own
+source scope; this refactor does not claim measured gameplay or token-use gains.
 
-## Experimental limits
-
-Callers supply public predicates, compatible policy memory and provenance.
-Provenance is a declaration, not a source verifier. Exact replays are not new
-independent arrivals; local returns can cover different durations. Complete
-policies still require whole-episode evaluation. Errors preserve executed broker
-history and propagate; they do not become scientific failures or automatic passes.
-Saved history references expire with the broker; retain selected raw public rows
-for durable evidence. Byte bounds do not establish measured token savings.
-
-The fresh capsule still has 13 files, with the instrument reference read on demand.
-Controls, sensors, manuals, 7200s/1M budget, protected folds, 20 final episodes,
-STOP and final policy sandbox remain unchanged. Policies remain limited to 200 KB,
-128 Python files and standard-library/local modules. Later Seaquest and OpenCode/
-storage bindings are not ported. Separate natural returns from guard censors and
-report Atari scores with HNS. Automatic scientific case ranking and regression
-remain [catalogue ideas](IDEENKATALOG.md).
-
-[Current verification](verification.json) records tests and source identity.
-Earlier evidence retains its original scope: `f82ed4b` for the 97-test .1 revision
-and [the original core snapshot](verification-core.json).
-No learner, game frames, new panel or performance claim belongs to this refactor.
+Verification: 66/66 tests pass with no skips, including real isolated policy workers;
+five fresh CLI-sandboxed capsules import the public APIs and deny all four selected
+private/source paths under both Python commands. Compared with 8fb4f0b: production
+Python falls 2,993→2,760 lines; tests/fixtures 1,593→1,392 lines; 84→66 tests.
+TOOLS remains 261 lines (previously 270). Counts include comments/blank lines;
+moving prediction code alone is not counted as a size reduction.

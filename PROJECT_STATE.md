@@ -1,5 +1,18 @@
 # Current research state
 
+## JAXAtari v4.1 unified before freeze — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@4a3b03f` is the current JAXAtari v4.1
+development state; no separate .1/.2 version is needed before learner freeze.
+One evaluation backend, client-composed probes, prediction helpers in instruments,
+four single-use validation folds and optional STOP notes replace duplicate paths
+and research gates. Seeds, budgets, public access, restore and isolation remain.
+The detailed initial context stays; major shortening is future ablation I-09.
+66/66 tests and five sandboxed exports pass; production Python 2993→2760 lines.
+No Atari frames, learner calls or panel consumption. Current pointers:
+research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
+
+
 ## Remaining v4.1 design audited — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@c3e4bb0` records a static review of .2 at

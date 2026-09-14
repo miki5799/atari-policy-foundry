@@ -7313,6 +7313,26 @@
       "learner_calls": 0,
       "panels_consumed": [],
       "limitations": "Recommendations only; no runtime or prompt changes, new tests, token measurements or throughput benchmarks."
+    },
+    {
+      "date": "2026-09-14",
+      "type": "unified-scaffold-before-freeze",
+      "backend": "jaxatari",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "4a3b03f197aaee1b45c4b450fde208a21e627721",
+      "scaffold_version": "4.1",
+      "version_status": "development-not-frozen",
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "verification": {
+        "passed": 66,
+        "skipped": 0,
+        "actual_sandbox_capsules": 5
+      },
+      "protocol_changes": "Four single-use validation folds on unchanged seeds 8..23; no named stage or prose/consumption final gate. CLI shares 64-decision evaluation chunks and seeds 0,1 defaults.",
+      "native_frames": 0,
+      "learner_calls": 0,
+      "panels_consumed": [],
+      "limitations": "No gameplay/context/throughput measurement; current API changed before any learner launch, without compatibility shims."
     }
   ],
   "maintenance_events": [

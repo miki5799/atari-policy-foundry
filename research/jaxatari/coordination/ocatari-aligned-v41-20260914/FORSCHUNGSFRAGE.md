@@ -5,7 +5,7 @@
 > Restore bleibt gemäß Nutzerpräzisierung eine bewusst bereitgestellte
 > Abstraktion für Experimente über simulierte Weltmodelle; ein No-Restore-Nachweis
 > ist keine Anforderung dieser Studie. Historische Vergleiche unten behalten
-> ihren damaligen Geltungsbereich. Aktueller Stand: V4_1_OCATARI.md.
+> ihren damaligen Geltungsbereich. Aktueller Stand: IMPLEMENTATION.md.
 
 14. September 2026. Koordinatoranalyse für die OCAtari-nahe JAX-Variante.
 Diese Datei und die zitierten historischen Befunde sind keine Learner-Inputs.
