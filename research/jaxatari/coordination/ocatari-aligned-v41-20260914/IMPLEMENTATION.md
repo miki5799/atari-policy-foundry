@@ -28,6 +28,14 @@ of v4.2 or a full port of the OCAtari runtime.
 
 ## Deliberate limits and unresolved choices
 
+14 September follow-up: public event windows are **marked for adoption**, not
+implemented. The user requests a method applicable beyond Atari. The
+[adoption assessment](OCATARI_UEBERNAHMEN.md) separates generic instruments from
+Atari controllers/heuristics and documents actual context-output behavior.
+The new [idea catalogue](IDEENKATALOG.md) records selection, regression,
+exploration, capabilities, decision-relevant models and controlled studies.
+Neither document is exported to learners; this follow-up changes no runtime.
+
 Policy packaging is aligned, not binary/source compatibility with every OCAtari
 policy. Observations remain JAX dictionaries; OCAtari attribute access requires an
 explicit adapter. Only standard-library and captured local Python modules are

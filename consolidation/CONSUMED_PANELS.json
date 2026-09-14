@@ -4108,7 +4108,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -7247,6 +7247,19 @@
       "native_frames": 0,
       "panels_consumed": [],
       "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md"
+    },
+    {
+      "date": "2026-09-14",
+      "type": "research-design-and-adoption-catalogue",
+      "branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "1d31ac366f1f2693118d610b0bf445d9d47459ef",
+      "decision": "Public event windows marked for adoption, not implemented. Catalogue of generalizable counterexample repair ideas; privileged diagnosis remains excluded.",
+      "runtime_changed": false,
+      "learner_calls": 0,
+      "native_frames": 0,
+      "panels_consumed": [],
+      "report": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
+      "limitations": "Source/doc review only; no measured context savings, performance or cross-domain transfer; prior verification retains its original scope."
     }
   ],
   "maintenance_events": [

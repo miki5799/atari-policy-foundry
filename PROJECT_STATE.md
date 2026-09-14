@@ -1,5 +1,19 @@
 # Current research state
 
+## Public event windows and generalizable repair ideas — 14 September 2026
+
+`jaxatari-scaffold-v4.1-ocatari@1d31ac3` records the user's requested adoption
+of public event windows (marked, not implemented) and a new repair idea catalogue.
+Assessment distinguishes generic find-until-predicate, prediction/contract tests
+and bounded evidence views from Atari-specific controllers and death heuristics.
+Generality requires separating the core method from object sensors, action sets,
+NOOP and exact restore; Atari evidence alone does not establish domain transfer.
+Actual CLI/history output paths inspected for context growth; no new token-use
+measurement claimed. Runtime/capsule and historical tests unchanged; zero new
+learners, native frames or panels. Privileged diagnosis remains excluded.
+Documents: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
+
+
 ## OCAtari-aligned v4.1 preparation and repair-research assessment — 14 September 2026
 
 `jaxatari-scaffold-v4.1-ocatari@b08e9d3` adds captured multi-file Python
