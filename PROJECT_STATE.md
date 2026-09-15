@@ -1,5 +1,22 @@
 # Current research state
 
+## Seaquest v4.1.2/v4.1.3 fresh restarts active — 15 September 2026
+
+User requested both failed attempts restart from scratch. Attempt-02 learners
+started at 12:53:54 Berlin; deadlines 14:53:54. Sol/xhigh, 7200s/1M frames each,
+unchanged v4.1.2/v4.1.3 runtime and identical sanitized export manifests.
+New contexts and run directories; no prior findings/code/history transferred.
+Actual sandbox checks and initial public broker status passed. Supervisors
+30106 (v4.1.2) and 30107 (v4.1.3) own freeze and final evaluation.
+Attempt-01 failures retained: 1120/780 learning frames, no final policy or final
+evaluation. Their unconsumed panels are explicitly transferred to attempt-02.
+Both old streams logged idle timeouts; underlying cause remains unresolved.
+Initial launch checks do not establish continued progress; concurrent CPU limits
+comparisons. Old scheduled-start automation remains paused.
+Evidence: research/jaxatari/coordination/seaquest-v41-family-20260915/restart-plan-02.json
+and v4.1.2/restart-02-launch.json, v4.1.3/restart-02-launch.json.
+
+
 ## Seaquest v4.1.2 and v4.1.3 catch-up started — 15 September 2026
 
 Both user-authorized independent Sol/xhigh runs started at 03:42:13 Berlin,
