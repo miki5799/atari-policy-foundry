@@ -1,5 +1,18 @@
 # Current research state
 
+## Seaquest and Frostbite v4.1.4 learning — 15 September 2026
+
+Two fresh independent Sol/xhigh learners started: Seaquest 21:07:13,
+Frostbite 21:07:13 Berlin; learning deadlines 23:07:13 and
+23:07:13. Each 7200 seconds/1M native frames, reusable development 0–23.
+Actual sandbox/source-denial checks and successful learner broker calls verified.
+Source 03b765b; no prior policies, findings or coordinator context supplied.
+Supervisor PIDs 3880 (Seaquest), 3881 (Frostbite)
+own freeze and the independent final panels. Those panels remain unused at launch.
+Initial progress does not guarantee continuation; concurrent CPU limits comparison.
+Verified launch identities: research/jaxatari/coordination/v414-hypotheses-20260915/.
+
+
 ## v4.1.4 prepared and two independent runs reserved — 15 September 2026
 
 Source 03b765b builds on v4.1.2: executable pre-observation model forecasts,
