@@ -1,0 +1,40 @@
+{
+  "at": "2026-09-15T19:05:28.247676+00:00",
+  "base": "48319d1",
+  "scope": "v4.1.4 implementation, synthetic RPC and real isolated policy checks, six public sandbox exports; no native game frames or learner calls",
+  "tests": {
+    "full_suite": 39,
+    "status": "passed",
+    "followup": "5 hypothesis/repair tests passed after equivalent alternative-name check cleanup",
+    "log": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror/.local/jaxatari/v414-checks-20260915/tests.txt"
+  },
+  "exports": {
+    "status": "passed",
+    "games": [
+      "pong",
+      "frostbite",
+      "kangaroo",
+      "montezumarevenge",
+      "mspacman",
+      "seaquest"
+    ],
+    "public_files": 17,
+    "proof": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror/.local/jaxatari/v414-checks-20260915/final-exports/result.json"
+  },
+  "hashes": {
+    "template/hypotheses.py": "f826d3a190188302b3b970f18e2c4bb476648104bf5e7da2633ac506d5fc95dd",
+    "template/repair.py": "c3cd184a31b8877fc19e3d02afd6bd8b73951a20d37795baabd410dbf159fe13",
+    "template/HYPOTHESES.md": "4094531c93eeef49fa07910bf5406715d618f14082272a23b969bbc3a18f61e1",
+    "template/RUN.md": "6ef1852331bd7c76e57b80887740e76c8e16608fcc7ae9bf5537a14d50e5dec5",
+    "common/supervisor.py": "d60b6b1cb9ec80491f5bd8cbd69a795386ed8e781377863431a07026dfc690af",
+    "common/runtime.py": "fdcc7eff47487dcbc8a446bfde5f829fdef01aee5091abf7ed1f88bcb66d1989",
+    "common/projection.py": "bc3a45320f347ab32094bf1c375364b1b640297953c57b7a513b8b7fbc8a2c70"
+  },
+  "new_hypothesis_python_lines": 149,
+  "new_hypothesis_tests": 3,
+  "limitations": [
+    "Bounded falsification, no complete verifier.",
+    "Declared source snapshots do not prove every runtime dependency or causal model use.",
+    "No guarantee of transfer or return improvement."
+  ]
+}

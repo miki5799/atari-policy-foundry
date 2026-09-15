@@ -1,5 +1,17 @@
 # Current research state
 
+## v4.1.4 prepared and two independent runs reserved — 15 September 2026
+
+Source 03b765b builds on v4.1.2: executable pre-observation model forecasts,
+closed-loop alternative tests, bounded disagreement search from checkpoints, and
+reproducible model cases. Existing broker, learning budget and final isolation remain.
+39 tests including real isolated workers and six sandbox exports passed. Fresh
+Seaquest and Frostbite Sol/xhigh learners reserved: 7200s/1M frames each; development
+0–23; hidden final panels Seaquest 2800000–2800019, Frostbite 2700000–2700019.
+No learner started at this preparation commit. No previous policy/findings supplied.
+Run sources/capsules frozen. Evidence: research/jaxatari/coordination/v414-hypotheses-20260915/.
+
+
 ## Seaquest v4.1.2/v4.1.3 fresh restarts active — 15 September 2026
 
 User requested both failed attempts restart from scratch. Attempt-02 learners
