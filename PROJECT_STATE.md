@@ -1,5 +1,19 @@
 # Current research state
 
+## Seaquest v4.1.2 and v4.1.3 catch-up started — 15 September 2026
+
+Both user-authorized independent Sol/xhigh runs started at 03:42:13 Berlin,
+after the 03:00 scheduled launch did not occur. Learning deadlines 05:42:13;
+each 7200s / 1M native frames, reusable development seeds 0–23. Actual sandbox
+preflights and fresh learner public broker calls succeeded. Supervisors 28887
+(v4.1.2) and 28888 (v4.1.3) own learning, freeze and final evaluation. Same reserved
+final panels remain unused at launch; sources/capsules/budgets unchanged.
+Old start automation PAUSED; original plan retained, catchup-plan.json records
+new authorization. No previous findings injected; concurrent CPU limitation.
+Evidence: research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.2/launch.json
+and v4.1.3/launch.json. Scheduler failure cause not established.
+
+
 ## v4.1-family adaptive development pool consolidated — 15 September 2026
 
 Current sources v4.1-ocatari bb5c432, v4.1.2 48319d1, v4.1.3 7ac3a5e share
