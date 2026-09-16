@@ -1,5 +1,15 @@
 # Current research state
 
+## Seaquest 100M attempt-03 ended without a valid final score — 16 September 2026
+
+11,205,043 learning frames; connection/request timeouts, supervisor SIGTERM/deadline.
+All 20 final attempts failed loading policy.py: baseline import absent from frozen bundle.
+No final returns/HNS. Panel 2920000–2920019 retained as attempted/failed before reset,
+not silently made fresh. Separate adaptive 24-seed candidate: 21695 (51.51% HNS),
+24 natural episodes, not selected final. No quota failure or new gameplay for audit.
+Delayed monitoring/shutdown times recorded; cause remains unresolved. No further automatic restart.
+Evidence: research/jaxatari/coordination/seaquest-v414-100m-restart-20260916/attempt-03-RESULTS.md.
+
 ## Seaquest v4.1.4 100M learner started — 16 September 2026
 
 Fresh Sol/xhigh learner started at 2026-09-16T02:44:43.135118+00:00; learning deadline 2026-09-16T04:44:43.135118+00:00.
