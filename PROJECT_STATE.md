@@ -1,5 +1,18 @@
 # Current research state
 
+## v4.1.4 completed: mixed results — 16 September 2026
+
+Both learners and all 20 final episodes/game completed naturally. Frostbite mean
+7292 (169.27% HNS), slightly above v4.1.2 7041.5 (163.40%); Seaquest mean 2484.5
+(5.75% HNS), below v4.1.2 10163 (24.04%) and v4.1.3 11156.5 (26.41%). Final panels
+2700000–2700019 and 2800000–2800019 are consumed. No new evaluation for this report.
+Both stopped with roughly 18–19% learning frames unused: Frostbite 39.7 minutes,
+Seaquest 18.7 minutes. Intended active-hypothesis workflow only partly evidenced;
+no general or causal scaffold improvement established from one learner per variant.
+Results/evidence: research/jaxatari/coordination/v414-hypotheses-20260915/RESULTS.md.
+Earlier launch/status sections below retain their historical scope.
+
+
 ## Seaquest and Frostbite v4.1.4 learning — 15 September 2026
 
 Two fresh independent Sol/xhigh learners started: Seaquest 21:07:13,
