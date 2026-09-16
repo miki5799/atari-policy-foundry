@@ -8410,6 +8410,51 @@
       ],
       "limitations": "No valid final score or final method comparison. Development mean is adaptive and belongs to a different artifact. No additional frames, model substitution, policy repair or further restart for this audit.",
       "completion_commit": "5503acc9fe901a0bd4de37a58d74104da000335b"
+    },
+    {
+      "at": "2026-09-16T11:23:46.013421+00:00",
+      "run_id": "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+      "game": "seaquest",
+      "scaffold_version": "4.1.4",
+      "run_kind": "continuation",
+      "status": "reserved-ready",
+      "evaluation_status": "reserved-unused",
+      "evaluation_seeds": [
+        2930000,
+        2930001,
+        2930002,
+        2930003,
+        2930004,
+        2930005,
+        2930006,
+        2930007,
+        2930008,
+        2930009,
+        2930010,
+        2930011,
+        2930012,
+        2930013,
+        2930014,
+        2930015,
+        2930016,
+        2930017,
+        2930018,
+        2930019
+      ],
+      "native_frame_budget": 88794957,
+      "learning_seconds": 7200,
+      "continuation": {
+        "parent_run_id": "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-03",
+        "prior_native_frames": 11205043,
+        "total_native_frame_budget": 100000000,
+        "initial_policy_sha256": "4ddd92d72cb03fc1b121e773c1e05043d3bd735024eb32b40ec6d2b261139186",
+        "additional_learning_seconds": 7200,
+        "mode": "artifact-continuation-new-context",
+        "information": "Own public development artifacts only; no prior final data or other learners; old opaque checkpoints not restored"
+      },
+      "source_commit": "4e54e446c578caf14ffdcfd9f49e52a32a5c1502",
+      "prepared_commit": "2265d3633c6507509d7c19439ef8ff5a2d2ea883",
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.4-continuation/.local/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01"
     }
   ],
   "new_scaffold_preparations": [

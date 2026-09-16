@@ -1,5 +1,15 @@
 # Current research state
 
+## Seaquest artifact continuation reserved — 16 September 2026
+
+User-authorized continuation of attempt-03: 88,794,957 remaining native frames
+after 11,205,043; new 7200-second window, Sol/xhigh. Same own development artifacts only;
+no final data, other runs or opaque checkpoint state transferred. Initial candidate 4ddd92d72cb0
+selected from prior adaptive development; not an independent run. Verified initial fallback retained
+if final packaging/loading fails. Fresh panel 2930000–2930019 reserved and unused.
+Source 4e54e44, prepared 2265d36; six focused checks plus actual isolated policy preflight passed.
+Evidence: research/jaxatari/coordination/seaquest-v414-continuation-20260916/.
+
 ## Seaquest 100M attempt-03 ended without a valid final score — 16 September 2026
 
 11,205,043 learning frames; connection/request timeouts, supervisor SIGTERM/deadline.
