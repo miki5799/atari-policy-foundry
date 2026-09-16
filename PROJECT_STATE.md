@@ -1,5 +1,16 @@
 # Current research state
 
+## Seaquest artifact continuation started — 16 September 2026
+
+Started 2026-09-16T11:24:45.186151+00:00; new learning deadline 2026-09-16T13:24:45.186151+00:00.
+Sol/xhigh, 88,794,957 remaining frames plus 11,205,043 parent frames (100M cumulative).
+Own development artifacts only; initial confirmed candidate explicitly installed and isolated-load/reset checked.
+Private immutable initial fallback exists; final load failure is preserved and fallback use labeled.
+Live broker call and actual source-denial checks verified, new context 01a0a9f6-5edd-7f03-9af5-3db3b3b6daa3.
+Supervisor 16414, learner 16432; final panel 2930000–2930019 reserved/unused.
+Existing 15-minute chat monitor reactivated; host/app delays can postpone checks.
+Evidence: research/jaxatari/coordination/seaquest-v414-continuation-20260916/launch.json.
+
 ## Seaquest artifact continuation reserved — 16 September 2026
 
 User-authorized continuation of attempt-03: 88,794,957 remaining native frames
