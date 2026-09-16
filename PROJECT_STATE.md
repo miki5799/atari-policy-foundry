@@ -1,5 +1,14 @@
 # Current research state
 
+## Seaquest 100M attempt-02 interrupted; one replacement reserved
+
+Model capacity failure ended learning with exit 1 at 2026-09-16T02:35:30.133924+00:00;
+7,293,411 frames used. Last saved experimental candidate: 5119.5 (12.03% HNS),
+20 natural final episodes. This is not a learner-selected final policy; panel 2910000–2910019 consumed.
+History cap did not stop learning. One fresh attempt-03 reserved with identical source/model/budgets
+and capsule manifest; final panel 2920000–2920019. No learned artifact transfer.
+Evidence: research/jaxatari/coordination/seaquest-v414-100m-restart-20260916/attempt-03-plan.json.
+
 ## Seaquest v4.1.4 100M learner started — 16 September 2026
 
 Fresh Sol/xhigh learner started at 2026-09-16T01:51:59.780865+00:00; learning deadline 2026-09-16T03:51:59.780865+00:00.
