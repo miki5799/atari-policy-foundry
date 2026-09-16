@@ -1,5 +1,13 @@
 # Current research state
 
+## Seaquest v4.1.4 100M run reserved — 16 September 2026
+
+User-authorized fresh learner: 100M native learning frames, unchanged Sol/xhigh
+and 7200-second time limit, development 0–23. Fresh final panel 2900000–2900019
+reserved and unused. Source bd36498, prepared c4fb2ac; branch
+seaquest-v4.1.4-100m. Only frame budget changed; prior runs remain frozen.
+No previous learned artifacts supplied. Evidence: research/jaxatari/coordination/seaquest-v414-100m-20260916/.
+
 ## v4.1.4 completed: mixed results — 16 September 2026
 
 Both learners and all 20 final episodes/game completed naturally. Frostbite mean
