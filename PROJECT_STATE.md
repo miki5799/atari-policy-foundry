@@ -1,5 +1,13 @@
 # Current research state
 
+## Seaquest v4.1.4 100M run reserved — 16 September 2026
+
+User-authorized fresh learner: 100M native learning frames, unchanged Sol/xhigh
+and 7200-second time limit, development 0–23. New fresh final panel 2910000–2910019
+reserved and unused. Source fa885d2, prepared e129f8b; branch
+seaquest-v4.1.4-100m-restart. Frame budget 100M; history quota 50 GiB; prior runs remain frozen.
+No previous learned artifacts supplied. Evidence: research/jaxatari/coordination/seaquest-v414-100m-restart-20260916/.
+
 ## Seaquest v4.1.4 100M learner started — 16 September 2026
 
 Fresh Sol/xhigh learner started at 02:26:40 Berlin, learning deadline 04:26:40.
