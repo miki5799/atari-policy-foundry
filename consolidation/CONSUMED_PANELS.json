@@ -7856,6 +7856,106 @@
       "prepared_commit": "c4fb2acb0b9e6c06113286b7aad99eda2d491379",
       "evidence": "research/jaxatari/coordination/seaquest-v414-100m-20260916",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.4-100m/.local/jaxatari/runs/jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01"
+    },
+    {
+      "run_id": "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+      "game": "seaquest",
+      "scaffold_version": "4.1.4",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "xhigh",
+      "learning_seconds": 7200,
+      "native_frame_budget": 100000000,
+      "development_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "evaluation_seeds": [
+        2900000,
+        2900001,
+        2900002,
+        2900003,
+        2900004,
+        2900005,
+        2900006,
+        2900007,
+        2900008,
+        2900009,
+        2900010,
+        2900011,
+        2900012,
+        2900013,
+        2900014,
+        2900015,
+        2900016,
+        2900017,
+        2900018,
+        2900019
+      ],
+      "source_commit": "bd36498b141f7757eae011719fa296d31ede4197",
+      "status": "learning",
+      "started_at": "2026-09-16T00:26:40.569268+00:00",
+      "learning_deadline": "2026-09-16T02:26:40.569268+00:00",
+      "supervisor_pid": 6940,
+      "learner_pid": 6957,
+      "learner_context_id": "01a0a79b-d872-7b22-b7be-21d82d03cfb8",
+      "run_identity": {
+        "commit": "c4fb2acb0b9e6c06113286b7aad99eda2d491379",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "evaluation_status": "reserved-unused",
+      "sandbox_proof": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "initial_broker_command": "/bin/zsh -c \"rg --files -g '\"'!__pycache__/**'\"' | sort && python3 lab.py status\"",
+      "initial_broker_exit_code": 0,
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.4-100m/.local/jaxatari/runs/jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+      "result_path": "research/jaxatari/runs/jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+      "limitations": "100M is a frame ceiling; the unchanged 7200-second limit or learner stop may end learning first. Fresh independent run; no prior policies or findings supplied.",
+      "launch_commit": "86ec9ac4d16d98d3a593a697335f5e4db1ab7902",
+      "at": "2026-09-16T00:27:45.624994+00:00"
     }
   ],
   "new_scaffold_preparations": [
