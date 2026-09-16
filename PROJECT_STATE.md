@@ -1,5 +1,26 @@
 # Current research state
 
+## Simple JAXAtari launcher and status entry — 16 September 2026
+
+Implementation: `jaxatari-scaffold-v4.1.4` commit `2d418ba`.
+Use `python3 research/jaxatari/scaffolds/prepare.py start|continue|status`
+from that checkout; its README documents the three commands. Runtime parameters
+are separate from cached source snapshots; existing frozen runs stay unchanged.
+Shared `.local/jaxatari/run-registry.json` now owns standard-launch reservations
+in the exclusive namespace >=100000000 under a file lock. Bootstrap added only
+51 legacy path references after consulting the ledger and 176 retained configs/
+reservations; no report migration, new panel reservation or game execution.
+Ledger contains the permanent routing pointer. Routine starts use the register;
+reconcile only external/new imports, never recreate an empty missing register.
+Supervisor-bound caffeinate covers new runs through final evaluation. Existing
+scaled history quota and minimal isolated load/reset check remain; no connection
+retry or process-resume machinery. Compact status reports raw/HNS separately for
+development/final, frames, deadlines, disk and process-tree RSS. The current
+15-minute monitor now uses that entry and reads details only when actionable.
+Two existing contract checks and temporary concurrency/continuation/failure/status
+smokes passed; caffeinate lifetime checked. No new permanent tests or learners.
+Full real-learner launch was intentionally not exercised without a new-run request.
+
 ## Seaquest artifact continuation started — 16 September 2026
 
 Started 2026-09-16T11:24:45.186151+00:00; new learning deadline 2026-09-16T13:24:45.186151+00:00.

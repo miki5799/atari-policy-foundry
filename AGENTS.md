@@ -20,6 +20,16 @@ user asks for repository maintenance rather than a game experiment.
   newer reservations/results on relevant branches and in retained source repos.
   Branch-local empty state does not prove freshness. Reserve before execution,
   freeze code, data, evaluator and runtime identity, and preserve failures.
+- Standard JAXAtari v4.1.4 starts use `research/jaxatari/scaffolds/prepare.py`
+  (`start`, `continue`, `status`). The shared Git installation's
+  `.local/jaxatari/run-registry.json` is authoritative for new reservations in
+  the exclusive seed namespace >=100000000; `flock` protects allocation.
+  Legacy records remain in main's ledger, with path-only registry entries.
+  Routine starts consult this register, not repository-wide historical scans.
+  Reconcile only new external/imported experiments before using this path.
+  Never reconstruct a missing registry as empty or reuse failed reservations.
+  Per-run config/manifest/status and the shared registry replace hand-maintained
+  launch plans and per-run branch/config copies; main keeps the routing pointer.
 - Independent discovery agents must start in fresh contexts with only exported
   sanitized capsules and their assigned budgets. This coordination context is
   not an independent discovery run. Never pass historical policies, findings,

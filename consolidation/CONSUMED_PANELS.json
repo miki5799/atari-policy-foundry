@@ -11469,5 +11469,11 @@
       "evidence": "research/jaxatari/coordination/storage-retention-20260914/README.md",
       "limitations": "File-block accounting, not guaranteed exclusive APFS reclaim. Raw artifact paths may require verified archive reader/restore; model and result semantics unchanged. No final-result re-audit or automatic migration of frozen future runs."
     }
-  ]
+  ],
+  "standard_jaxatari_launcher_registry": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "exclusive_seed_namespace_start": 100000000,
+    "bootstrap": "2026-09-16: ledger plus 176 retained registered-worktree configs/reservations; no recorded seed >=100000000. Legacy run references only; no historical report migration.",
+    "rule": "Reserve new standard launches atomically here. Do not reconstruct a missing register or recycle failures. Reconcile only external/new imports; routine launches need no broad history scan."
+  }
 }
