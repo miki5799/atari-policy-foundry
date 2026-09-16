@@ -1,5 +1,16 @@
 # Current research state
 
+## Seaquest v4.1.4 100M learner started — 16 September 2026
+
+Fresh Sol/xhigh learner started at 2026-09-16T01:51:59.780865+00:00; learning deadline 2026-09-16T03:51:59.780865+00:00.
+Broker confirms 100,000,000 native learning frames; unchanged 7200-second ceiling.
+History quota now scales to 50 GiB. Chat heartbeat every 15 minutes: seaquest-100m-neustart-kontrollieren.
+Actual sandbox/source-denial proof and successful learner broker call verified.
+Supervisor 9337 owns freeze and hidden final evaluation; panel 2910000–2910019
+is reserved and unused at launch. Source fa885d2, fresh context 01a0a7e9-f461-74e3-a922-4f18933f8ce0.
+No previous learned policy/findings supplied. Initial progress does not guarantee completion.
+Evidence: research/jaxatari/coordination/seaquest-v414-100m-restart-20260916/launch.json.
+
 ## Seaquest v4.1.4 100M run reserved — 16 September 2026
 
 User-authorized fresh learner: 100M native learning frames, unchanged Sol/xhigh
