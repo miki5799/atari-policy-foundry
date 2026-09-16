@@ -1,5 +1,16 @@
 # Current research state
 
+## Seaquest continuation completed — 16 September 2026
+
+Final mean **30367 (72.16% HNS)**; 20/20 natural episodes, no errors/censoring.
+Panel 2930000–2930019 consumed. Frozen policy 880c6003835d verified unchanged;
+no fallback. Voluntary early stop, exit 0; approximately 73m28s including archival.
+15,742,451 new frames + 11,205,043 parent = 26,947,494 / 100M cumulative.
+New time allowance was 7200s; about 46m32s remained. Artifact continuation, not
+an independent replication. No extra evaluation or automatic restart.
+Evidence: research/jaxatari/coordination/seaquest-v414-continuation-20260916/RESULTS.md
+(on run branch: research/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01/RESULTS.md).
+
 ## Simple JAXAtari launcher and status entry — 16 September 2026
 
 Implementation: `jaxatari-scaffold-v4.1.4` commit `2d418ba`.

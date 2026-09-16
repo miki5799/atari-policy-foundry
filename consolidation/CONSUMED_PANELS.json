@@ -4127,7 +4127,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -8576,6 +8576,77 @@
       "limitations": "Artifact continuation with explicitly inherited own development data and coordinator-installed starting incumbent; no live checkpoint or original conversation restore. New 7200-second allowance; cumulative 100M frame ceiling. Heartbeat scheduling may be delayed by host/app availability.",
       "launch_commit": "16ea2b8daf4a21b467154b14db7fe67b4c76d0ea",
       "at": "2026-09-16T11:26:33.505850+00:00"
+    },
+    {
+      "at": "2026-09-16T12:40:24.839603+00:00",
+      "run_id": "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+      "game": "seaquest",
+      "scaffold_version": "4.1.4",
+      "run_kind": "continuation",
+      "status": "completed",
+      "evaluation_status": "consumed-completed",
+      "evaluation_seeds": [
+        2930000,
+        2930001,
+        2930002,
+        2930003,
+        2930004,
+        2930005,
+        2930006,
+        2930007,
+        2930008,
+        2930009,
+        2930010,
+        2930011,
+        2930012,
+        2930013,
+        2930014,
+        2930015,
+        2930016,
+        2930017,
+        2930018,
+        2930019
+      ],
+      "full_natural_episodes": 20,
+      "failed_episodes": 0,
+      "guard_censored": 0,
+      "scores": {
+        "completed_returns_mean": {
+          "raw": 30367.0,
+          "hns_percent": 72.16306271331364
+        },
+        "completed_returns_median": {
+          "raw": 27230.0,
+          "hns_percent": 64.6915779670988
+        },
+        "completed_returns_iqm": {
+          "raw": 27045.0,
+          "hns_percent": 64.25095805060222
+        }
+      },
+      "charged_native_frames": 15742451,
+      "prior_native_frames": 11205043,
+      "cumulative_native_frames": 26947494,
+      "cumulative_frame_budget": 100000000,
+      "additional_learning_seconds_allowed": 7200,
+      "learning_started_at": "2026-09-16T11:24:45.186151+00:00",
+      "learning_finished_at": "2026-09-16T12:38:13.183311+00:00",
+      "learning_wall_seconds_including_archival": 4407.99716,
+      "learner_exit_code": 0,
+      "stop_reason": "learner_exit",
+      "policy_sha256": "880c6003835ddc613c07ca0568d4df617ed10b2dd202f4acce5a922790f19f07",
+      "frozen_policy_unchanged": true,
+      "fallback_reason": null,
+      "source_commit": "4e54e446c578caf14ffdcfd9f49e52a32a5c1502",
+      "runtime_identity": {
+        "commit": "2265d3633c6507509d7c19439ef8ff5a2d2ea883",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.4-continuation/.local/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+      "evidence": "research/jaxatari/coordination/seaquest-v414-continuation-20260916/result-audit.json",
+      "limitations": "Own-artifact continuation, not an independent replication. Adaptive development scores are separate from the twenty held-out natural episodes. Voluntary early stop; substantial time/frame budget remained. No new evaluation performed for this audit."
     }
   ],
   "new_scaffold_preparations": [
