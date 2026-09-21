@@ -11539,6 +11539,19 @@
       "allocated_reduction_bytes": 7898824704,
       "evidence": "research/jaxatari/coordination/storage-retention-20260914/README.md",
       "limitations": "File-block accounting, not guaranteed exclusive APFS reclaim. Raw artifact paths may require verified archive reader/restore; model and result semantics unchanged. No final-result re-audit or automatic migration of frozen future runs."
+    },
+    {
+      "at": "2026-09-21T11:30:12.580348+00:00",
+      "action": "read-only-counterexample-evidence-audit-and-presentation",
+      "implementation_branch": "jaxatari-scaffold-v4.1.4",
+      "implementation_commit": "64514ec94314b4f95dbfc6267ce651507a5f4a62",
+      "native_frames": 0,
+      "model_calls": 0,
+      "panel_consumption": false,
+      "existing_run_storage_changed": false,
+      "historical_runtime_sources_changed": false,
+      "evidence": "research/jaxatari/coordination/counterexamples-presentation-20260921/README.md",
+      "scope": "Selected historical development cases; not a causal comparison or independent evaluation."
     }
   ],
   "standard_jaxatari_launcher_registry": {

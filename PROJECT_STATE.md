@@ -1,5 +1,16 @@
 # Current research state
 
+## Counterexample case studies prepared for presentation — 21 September 2026
+
+Read-only evidence audit and 10-slide presentation at `jaxatari-scaffold-v4.1.4@64514ec`.
+Seaquest's explicit prediction is contradicted; its broad panel includes two
+censored candidate episodes. Ms. Pac-Man shows a bundled early repair and a
+later mean improvement with the early life loss retained (different trajectories).
+Original events, source hashes and selected histories accompany the slides.
+Qualitative selected cases, no causal method-effect claim. Zero additional
+frames/model calls/panel use; historical runs and shared registry untouched.
+Pointer: research/jaxatari/coordination/counterexamples-presentation-20260921/README.md.
+
 ## Seaquest continuation completed — 16 September 2026
 
 Final mean **30367 (72.16% HNS)**; 20/20 natural episodes, no errors/censoring.
