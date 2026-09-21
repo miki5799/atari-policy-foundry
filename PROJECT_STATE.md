@@ -1,5 +1,18 @@
 # Current research state
 
+## Full counterexample research manuscript — 21 September 2026
+
+German 17-page manuscript at `jaxatari-scaffold-v4.1.4@53237af`, under
+`research/jaxatari/analysis/counterexamples-20260921/paper/`.
+Includes operational counterexample definition, CEGIS connection, historical
+scaffold/context contracts, three audited cases, HNS tables, three figures,
+limitations, proposed controlled follow-up, references and provenance appendix.
+Editable Markdown, vector PDF and portable report/evidence bundle retained.
+All 17 pages visually checked; 28 copied-source hashes and original block quotes
+verified. Selected retrospective evidence, no causal method-effect estimate or
+new simulator execution. No learner runs, frames or panel consumption.
+Pointer: research/jaxatari/coordination/counterexamples-presentation-20260921/README.md.
+
 ## Counterexample case studies prepared for presentation — 21 September 2026
 
 Read-only evidence audit and 10-slide presentation at `jaxatari-scaffold-v4.1.4@64514ec`.

@@ -11552,6 +11552,20 @@
       "historical_runtime_sources_changed": false,
       "evidence": "research/jaxatari/coordination/counterexamples-presentation-20260921/README.md",
       "scope": "Selected historical development cases; not a causal comparison or independent evaluation."
+    },
+    {
+      "at": "2026-09-21T11:53:03.192776+00:00",
+      "action": "counterexample-full-research-manuscript",
+      "implementation_branch": "jaxatari-scaffold-v4.1.4",
+      "implementation_commit": "53237aff8ae2e85679e429f988bd18f92ae839e8",
+      "native_frames": 0,
+      "new_learner_runs": 0,
+      "learner_model_calls": 0,
+      "panel_consumption": false,
+      "existing_run_storage_changed": false,
+      "historical_runtime_sources_changed": false,
+      "evidence": "research/jaxatari/coordination/counterexamples-presentation-20260921/README.md",
+      "scope": "Retrospective manuscript and artifact production; proposed follow-up is not executed."
     }
   ],
   "standard_jaxatari_launcher_registry": {
