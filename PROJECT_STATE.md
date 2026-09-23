@@ -1,5 +1,16 @@
 # Current research state
 
+## jaxatari-baseline-A2 prepared — 23 September 2026
+
+Frozen implementation 1116e2a on jaxatari-baseline-A2 adds read-only public
+trajectory inspection to baseline-A; checkpoint/restore and method helpers remain
+blocked. Prompt and 7200s/1M-frame contract unchanged. Fresh Ms. Pac-Man Sol/xhigh
+and Frostbite Sol/high capsules prepared, not launched. Final panels
+100000040–100000059 / 100000060–100000079 reserved-unused in shared registry.
+Six targeted synthetic tests and capsule hashes pass; zero game frames or model
+calls. Runtime preflight remains part of later supervisor launch. A runs untouched.
+Evidence/start commands: research/jaxatari/coordination/baseline-a2-20260923/.
+
 ## jaxatari-baseline-A Ms. Pac-Man and Frostbite launched — 23 September 2026
 
 User-requested implementation b53e682 on jaxatari-baseline-A, derived from

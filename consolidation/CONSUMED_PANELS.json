@@ -4127,7 +4127,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -11675,5 +11675,62 @@
     "exclusive_seed_namespace_start": 100000000,
     "bootstrap": "2026-09-16: ledger plus 176 retained registered-worktree configs/reservations; no recorded seed >=100000000. Legacy run references only; no historical report migration.",
     "rule": "Reserve new standard launches atomically here. Do not reconstruct a missing register or recycle failures. Reconcile only external/new imports; routine launches need no broad history scan."
+  },
+  "baseline_a2_preparation_20260923": {
+    "status": "reserved-unused; not launched",
+    "source_commit": "1116e2ab21245b76f56e0c519985a0cc638f4106",
+    "evidence": "research/jaxatari/coordination/baseline-a2-20260923/",
+    "runs": [
+      {
+        "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01",
+        "evaluation_seeds": [
+          100000040,
+          100000041,
+          100000042,
+          100000043,
+          100000044,
+          100000045,
+          100000046,
+          100000047,
+          100000048,
+          100000049,
+          100000050,
+          100000051,
+          100000052,
+          100000053,
+          100000054,
+          100000055,
+          100000056,
+          100000057,
+          100000058,
+          100000059
+        ]
+      },
+      {
+        "run_id": "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+        "evaluation_seeds": [
+          100000060,
+          100000061,
+          100000062,
+          100000063,
+          100000064,
+          100000065,
+          100000066,
+          100000067,
+          100000068,
+          100000069,
+          100000070,
+          100000071,
+          100000072,
+          100000073,
+          100000074,
+          100000075,
+          100000076,
+          100000077,
+          100000078,
+          100000079
+        ]
+      }
+    ]
   }
 }
