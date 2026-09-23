@@ -1,5 +1,15 @@
 # Current research state
 
+## Seaquest, Kangaroo and Ms. Pac-Man baseline-A2 launched — 23 September 2026
+
+User-authorized fresh Sol/xhigh runs, each 7200s/1M frames. Seaquest/Kangaroo
+source 192d70c; Ms. Pac-Man retains prepared 1116e2a. No memory instrumentation.
+Panels 100000080–100000099 / 100000100–100000119 / 100000040–100000059.
+Seaquest/Kangaroo learning began 18:13:44 UTC; supervisor-owned automatic final.
+Six targeted synthetic tests passed, no coordinator gameplay. Concurrent CPU use
+is a limitation. Frostbite A2 separately completed with memory instrumentation.
+Evidence: research/jaxatari/coordination/baseline-a2-three-launches-20260923/.
+
 ## jaxatari-baseline-A2 prepared — 23 September 2026
 
 Frozen implementation 1116e2a on jaxatari-baseline-A2 adds read-only public
