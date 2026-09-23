@@ -1,5 +1,18 @@
 # Current research state
 
+## jaxatari-baseline-A design — 23 September 2026
+
+Generic package ablation of original v4: neutral task instructions, no required
+memory/world-model/repair/tool-building workflow or research templates; no public
+clone/restore, history retrieval, memory replay or prediction scorer. Keep v4
+sensor/dynamics, budgets, single-file policy and development-fold access, with
+neutral A/B labels. Broker research gates and STOP certification are separated
+from the learner scaffold; the proposed matched v4 arm shares a neutral stop rule.
+Design and German learner templates only, not an implemented or verified export.
+No learner/model calls, game frames, reservations or panel consumption; historical
+sources and runs unchanged. Main is the design location, not the runtime base.
+Pointer: research/jaxatari/ablations/jaxatari-baseline-A/README.md.
+
 ## Full counterexample research manuscript — 21 September 2026
 
 German 17-page manuscript at `jaxatari-scaffold-v4.1.4@53237af`, under

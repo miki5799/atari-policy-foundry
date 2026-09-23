@@ -11566,6 +11566,19 @@
       "historical_runtime_sources_changed": false,
       "evidence": "research/jaxatari/coordination/counterexamples-presentation-20260921/README.md",
       "scope": "Retrospective manuscript and artifact production; proposed follow-up is not executed."
+    },
+    {
+      "at": "2026-09-23T15:47:34.469058+00:00",
+      "action": "jaxatari-baseline-A-design",
+      "status": "design-only-not-implemented",
+      "native_frames": 0,
+      "new_learner_runs": 0,
+      "learner_model_calls": 0,
+      "panel_consumption": false,
+      "reservations_created": false,
+      "historical_runtime_sources_changed": false,
+      "evidence": "research/jaxatari/ablations/jaxatari-baseline-A/README.md",
+      "scope": "Coordinator design and learner document templates; package ablation, not isolated repair effect. No runnable export or new execution."
     }
   ],
   "standard_jaxatari_launcher_registry": {
