@@ -1,5 +1,22 @@
 # Current research state
 
+## jaxatari-baseline-A Ms. Pac-Man and Frostbite launched — 23 September 2026
+
+User-requested implementation b53e682 on jaxatari-baseline-A, derived from
+original v4. Six-file neutral English capsules, no inherited policy/findings;
+method prompts and public clone/restore/history/replay/prediction tools removed.
+Original sensor/dynamics, 7200s/1M frames, single-file policy and A/B folds retained;
+research-file/STOP gates disabled. 63 synthetic + five real isolation tests pass,
+plus actual Python/source-denial checks for both exports, with zero diagnostic frames.
+Fresh Sol/xhigh Ms. Pac-Man and Sol/high Frostbite learners began at 16:00:15 /
+16:00:18 UTC; learning deadlines 18:00:15 / 18:00:18 UTC. Supervisor PIDs
+15796 / 15834 own budgets, freeze, final evaluation and caffeinate. Separate final
+panels 100000000–100000019 / 100000020–100000039 reserved atomically in the shared
+registry; unused at startup. No runtime changes or learner guidance after launch.
+Package ablation; historical comparisons differ in CLI, panels and stop contract;
+concurrent CPU use is a limitation. No independent v4 control launched.
+Evidence: research/jaxatari/coordination/baseline-a-20260923/.
+
 ## jaxatari-baseline-A design — 23 September 2026
 
 Generic package ablation of original v4: neutral task instructions, no required
