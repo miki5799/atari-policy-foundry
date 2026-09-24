@@ -11904,5 +11904,31 @@
     },
     "evidence": "research/jaxatari/coordination/kingkong-a2-20260924/",
     "started_at": "2026-09-24T11:10:09.294202+00:00"
-  }
+  },
+  "ocatari_execution_diagnostics": [
+    {
+      "run_id": "montezuma-no-sticky-20260924",
+      "game": "montezumarevenge",
+      "branch": "eval/montezuma-no-sticky-20260924",
+      "source_commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
+      "status": "consumed",
+      "seeds": [
+        9240000,
+        9240001,
+        9240002
+      ],
+      "repeat_action_probability": 0.0,
+      "frameskip": 4,
+      "max_decisions": 200000,
+      "random_noop_start": false,
+      "policy": "scheduled_route.py",
+      "scope": "Deterministic execution diagnostic; OCAtari RAM objects over ALE, unchanged frozen policy; no learning or promotion. Main onboarding applies to this older branch.",
+      "freshness_review": "Canonical ledger plus relevant branch and retained source records consulted; no recorded overlap; unrecorded external use cannot be excluded.",
+      "mean": 38400,
+      "natural_endings": 3,
+      "censors": 0,
+      "total_native_frames": 68694,
+      "result": "eval/montezuma-no-sticky-20260924:research/evaluations/montezuma-no-sticky-20260924/RESULT.md"
+    }
+  ]
 }

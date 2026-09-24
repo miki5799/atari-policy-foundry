@@ -1,5 +1,17 @@
 # Current research state
 
+## Montezuma OCAtari no-sticky evaluation — 24 September 2026
+
+Unchanged frozen scheduled-route incumbent (source 793a94c; entry 8d3ffe2360fc)
+scored **38,400 in each of three natural episodes**, no censors/errors.
+Wrapper and native ALE sticky probability asserted zero; action repeat 4,
+no randomized starts. Seeds 9240000–9240002 consumed; 68,694 native frames.
+All trajectories identical: deterministic reproducibility, not independent
+robustness samples or a paired sticky-on effect. Current installed runtime and
+ROM hashes retained; policy dependencies verified unchanged. No learning.
+Result branch: eval/montezuma-no-sticky-20260924;
+research/evaluations/montezuma-no-sticky-20260924/RESULT.md.
+
 ## King Kong A2 launched — 24 September 2026
 
 Prepared ae47b81 capsule started at 11:10:09 UTC after standard preflight.
