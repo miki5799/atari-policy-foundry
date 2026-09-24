@@ -11813,5 +11813,63 @@
         ]
       }
     ]
+  },
+  "baseline_a2_restarts_20260924": {
+    "evidence": "research/jaxatari/coordination/baseline-a2-restarts-20260924/",
+    "status": "reserved at launch; consult runtime evaluation reservations for consumption",
+    "runs": [
+      {
+        "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+        "evaluation_seeds": [
+          100000120,
+          100000121,
+          100000122,
+          100000123,
+          100000124,
+          100000125,
+          100000126,
+          100000127,
+          100000128,
+          100000129,
+          100000130,
+          100000131,
+          100000132,
+          100000133,
+          100000134,
+          100000135,
+          100000136,
+          100000137,
+          100000138,
+          100000139
+        ]
+      },
+      {
+        "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+        "evaluation_seeds": [
+          100000140,
+          100000141,
+          100000142,
+          100000143,
+          100000144,
+          100000145,
+          100000146,
+          100000147,
+          100000148,
+          100000149,
+          100000150,
+          100000151,
+          100000152,
+          100000153,
+          100000154,
+          100000155,
+          100000156,
+          100000157,
+          100000158,
+          100000159
+        ]
+      }
+    ]
   }
 }

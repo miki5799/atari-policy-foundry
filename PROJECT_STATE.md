@@ -1,5 +1,14 @@
 # Current research state
 
+## Fresh A2 restarts — 24 September 2026
+
+Ms. Pac-Man/Kangaroo fresh Sol/xhigh restarts dispatched from 0bc4302,
+7200s/1M frames, no inherited policy or memory instrumentation. Panels
+100000120–139 / 100000140–159 reserved. Prior failed runs retained.
+Source fixes missing Seaquest/Kangaroo HNS entries before launch; learner
+contract and validation gates unchanged. Supervisor PIDs 2081/2088.
+Evidence: research/jaxatari/coordination/baseline-a2-restarts-20260924/.
+
 ## Seaquest, Kangaroo and Ms. Pac-Man baseline-A2 launched — 23 September 2026
 
 User-authorized fresh Sol/xhigh runs, each 7200s/1M frames. Seaquest/Kangaroo
