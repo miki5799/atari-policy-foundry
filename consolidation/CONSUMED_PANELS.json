@@ -11935,7 +11935,7 @@
       "game": "montezumarevenge",
       "branch": "eval/montezuma-no-sticky-20260924",
       "source_commit": "f10ea07",
-      "status": "reserved-unused",
+      "status": "consumed",
       "seeds": [
         9240010,
         9240011,
@@ -11948,7 +11948,12 @@
       "policy": "scheduled_route.py",
       "scope": "Same frozen policy; sticky zero; exactly three NOOP decisions at repeat 4 before first policy action. Public episode_step includes startup; no clock rebasing. No learning.",
       "freshness_review": "Canonical ledger plus relevant branch and retained source records consulted; no recorded overlap; unrecorded external use cannot be excluded.",
-      "startup_noop_native_frames": 12
+      "startup_noop_native_frames": 12,
+      "mean": 38400.0,
+      "natural_endings": 3,
+      "censors": 0,
+      "total_native_frames": 67926,
+      "result": "eval/montezuma-no-sticky-20260924:research/evaluations/montezuma-no-sticky-noop12-20260924/RESULT.md"
     }
   ],
   "kingkong_v4_launch_20260924": {

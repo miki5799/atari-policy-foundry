@@ -1,5 +1,16 @@
 # Current research state
 
+## Montezuma no-sticky with 12 startup NOOP frames — 24 September 2026
+
+Same frozen scheduled_route scored **38,400 in all three natural episodes**,
+matching zero-delay return. Exactly 12 native NOOP frames (3 repeat-4 decisions)
+before first policy action; public clock includes startup. Both sticky layers
+asserted zero. Seeds 9240010–9240012 consumed; 67,926 native frames total;
+no errors/censors. Identical deterministic replicates, not broad start robustness.
+Policy/runtime/ROM hashes verified unchanged. Evidence on
+ eval/montezuma-no-sticky-20260924 at
+research/evaluations/montezuma-no-sticky-noop12-20260924/RESULT.md.
+
 ## King Kong v4 launched — 24 September 2026
 
 Independent method arm bf18096 on kingkong-v4 restores original v4 prompts,
