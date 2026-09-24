@@ -1,5 +1,27 @@
 # Current research state
 
+## Montezuma transfer diagnosed and adapted — 24 September 2026
+
+Instrumented replay confirms life loss during death animation triggers premature
+recovery near (72,74), then permanent waiting after corridor respawn at (4,74).
+Separate public-observation subclass repairs recovery, recognizes stable floor
+arrival, and uses diagonal DOWNLEFT/DOWNRIGHT to release at ladder bottoms.
+Matched native clone tests isolate the latch; a privileged latch-clearing arm
+was diagnostic only and never used in evaluated policy. Original policy and
+JAX c805a3d source/assets unchanged. Sensor v3 adds omitted visible inventory HUD.
+
+Selected variant reaches **4,000 on each of three fresh final seeds 9240060–62**,
+all censored at 20,000 decisions, identical trajectories; remaining rope stall
+at (68,96). Earlier stable-arrival final 9240050–52: 2,800, all censored, retained.
+Sticky0/repeat4/12-native-frame startup; no completed-episode score estimate.
+JAX sword reward 1,000 vs ALE 100 prevents direct raw-score equivalence.
+Eight synthetic checks and frozen hashes pass. Development/diagnosis 90,952
+frames (including 928 ALE), two final panels 480,072; total 571,024 native frames.
+Reusable development seeds 9240040/41 consumed; 9240042–49 remain reserved-unused.
+Coordinator/privileged diagnosis, not independent discovery or full portability.
+Evidence: eval/montezuma-jax-transfer-20260924,
+research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md.
+
 ## Montezuma JAXAtari transfer diagnostic — 24 September 2026
 
 Frozen scheduled_route runs through a new OCAtari-shaped semantic adapter on

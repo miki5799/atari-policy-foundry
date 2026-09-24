@@ -12035,6 +12035,79 @@
       "censors": 1,
       "total_native_frames": 80012,
       "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-transfer-20260924/RESULT.md"
+    },
+    {
+      "run_id": "montezuma-jax-diagnosis-20260924",
+      "branch": "eval/montezuma-jax-transfer-20260924",
+      "game": "montezumarevenge",
+      "status": "completed",
+      "development_seeds": [
+        9240040,
+        9240041,
+        9240042,
+        9240043,
+        9240044,
+        9240045,
+        9240046,
+        9240047,
+        9240048,
+        9240049
+      ],
+      "final_seeds": [
+        9240050,
+        9240051,
+        9240052
+      ],
+      "development_frame_cap": 250000,
+      "final_max_policy_decisions": 20000,
+      "scope": "Coordinator adaptive diagnosis, privileged native telemetry/clones permitted for diagnosis only, no independent-discovery claim. Policy repair variants separate; original policy, source and physics unchanged. Final freeze before execution. Sticky0/repeat4/12-native-NOOP start.",
+      "freshness_review": "Canonical ledger, relevant retained branches/source repos checked; no recorded overlap; unknown external use excluded from claim.",
+      "development_seeds_used": [
+        9240040,
+        9240041
+      ],
+      "unused_reserved_development_seeds": [
+        9240042,
+        9240043,
+        9240044,
+        9240045,
+        9240046,
+        9240047,
+        9240048,
+        9240049
+      ],
+      "development_native_frames": 90952,
+      "final_status": "consumed",
+      "final_observed_returns": [
+        2800,
+        2800,
+        2800
+      ],
+      "final_censors": 3,
+      "final_native_frames": 240036,
+      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md"
+    },
+    {
+      "run_id": "montezuma-jax-diagnosis-20260924-v4-final",
+      "game": "montezumarevenge",
+      "branch": "eval/montezuma-jax-transfer-20260924",
+      "status": "consumed",
+      "seeds": [
+        9240060,
+        9240061,
+        9240062
+      ],
+      "scope": "Final descriptive deterministic qualification of frozen ladder-release candidate; sticky0/repeat4/12 NOOP frames/20000-decision guard. Privileged interventions excluded.",
+      "freshness_review": "Canonical ledger and relevant retained Montezuma/source records checked; no recorded overlap. Unknown external use not claimed.",
+      "observed_returns": [
+        4000,
+        4000,
+        4000
+      ],
+      "natural_endings": 0,
+      "censors": 3,
+      "total_native_frames": 240036,
+      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md"
     }
   ]
 }
