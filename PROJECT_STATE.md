@@ -1,5 +1,20 @@
 # Current research state
 
+## Montezuma JAXAtari transfer diagnostic — 24 September 2026
+
+Frozen scheduled_route runs through a new OCAtari-shaped semantic adapter on
+JAXAtari c805a3d with current original-like assets, sticky zero/repeat 4 and
+12 native startup NOOP frames. Corrected sensor v2 scored **400**, collected
+first key/opened right door and entered next room, then stalled at (4,74).
+Seed 9240030 guard-censored at 20,000 decisions/80,012 frames; no completed
+score estimate. Sensor v1's three zero-return censors retained (9240020–22,
+240,036 frames); bounding-envelope defect corrected before fresh v2 trial.
+Total 320,048 frames. Three synthetic sensor tests pass; policy/source/assets
+hashes unchanged. Approximate geometry and detector semantics remain; failure
+not isolated to physics versus sensor. No policy learning or native changes.
+Branch eval/montezuma-jax-transfer-20260924; evidence and reusable wrapper:
+research/evaluations/montezuma-jax-transfer-20260924/RESULT.md.
+
 ## Montezuma no-sticky with 12 startup NOOP frames — 24 September 2026
 
 Same frozen scheduled_route scored **38,400 in all three natural episodes**,

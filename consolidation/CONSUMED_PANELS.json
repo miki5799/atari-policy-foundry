@@ -11983,5 +11983,58 @@
     ],
     "status": "reserved-unused at launch",
     "evidence": "research/jaxatari/coordination/kingkong-v4-20260924/"
-  }
+  },
+  "jaxatari_transfer_diagnostics": [
+    {
+      "run_id": "montezuma-jax-transfer-20260924",
+      "status": "consumed",
+      "game": "montezumarevenge",
+      "seeds": [
+        9240020,
+        9240021,
+        9240022
+      ],
+      "branch": "eval/montezuma-jax-transfer-20260924",
+      "jaxatari_source": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "policy_sha256": "8d3ffe2360fc8a49a44eb52ddbaf2f4edd2bfa172f7a896d34e2a5fbb4ccf435",
+      "sticky_probability": 0,
+      "action_repeat": 4,
+      "startup_native_noop_frames": 12,
+      "max_policy_decisions": 20000,
+      "scope": "Bounded transfer diagnostic, no learning or native dynamics changes. Censors are not complete episode returns. Current main onboarding overrides historical branch rules.",
+      "freshness_review": "Canonical ledger and relevant retained Montezuma branch/source records reviewed; no recorded overlap; unrecorded external use unknown.",
+      "censors": 3,
+      "natural_endings": 0,
+      "observed_returns": [
+        0,
+        0,
+        0
+      ],
+      "total_native_frames": 240036,
+      "limitation": "Initial sensor had incorrect Skull/Snake widths; retained, superseded by corrected sensor trial."
+    },
+    {
+      "run_id": "montezuma-jax-transfer-20260924-sensor-v2",
+      "status": "consumed",
+      "game": "montezumarevenge",
+      "seeds": [
+        9240030
+      ],
+      "branch": "eval/montezuma-jax-transfer-20260924",
+      "jaxatari_source": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "policy_sha256": "8d3ffe2360fc8a49a44eb52ddbaf2f4edd2bfa172f7a896d34e2a5fbb4ccf435",
+      "sticky_probability": 0,
+      "action_repeat": 4,
+      "startup_native_noop_frames": 12,
+      "max_policy_decisions": 20000,
+      "scope": "Bounded transfer diagnostic, no learning or native dynamics changes. Censors are not complete episode returns. Current main onboarding overrides historical branch rules.",
+      "freshness_review": "Canonical ledger and relevant retained Montezuma branch/source records reviewed; no recorded overlap; unrecorded external use unknown.",
+      "note": "Corrected Skull/Snake 7x13, Sword 6x15, Torch 6x13 envelopes against installed OCAtari RAM contract. V1 trials retained separately. No policy or physics changes.",
+      "observed_return": 400,
+      "natural_endings": 0,
+      "censors": 1,
+      "total_native_frames": 80012,
+      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-transfer-20260924/RESULT.md"
+    }
+  ]
 }
