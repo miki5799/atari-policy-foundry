@@ -11897,11 +11897,12 @@
       100000178,
       100000179
     ],
-    "status": "reserved-unused; not launched",
+    "status": "learning; final panel reserved-unused at launch",
     "diagnostics": {
       "public_seed": 0,
       "native_frames": 600
     },
-    "evidence": "research/jaxatari/coordination/kingkong-a2-20260924/"
+    "evidence": "research/jaxatari/coordination/kingkong-a2-20260924/",
+    "started_at": "2026-09-24T11:10:09.294202+00:00"
   }
 }

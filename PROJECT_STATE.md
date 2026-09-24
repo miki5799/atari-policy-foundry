@@ -1,5 +1,13 @@
 # Current research state
 
+## King Kong A2 launched — 24 September 2026
+
+Prepared ae47b81 capsule started at 11:10:09 UTC after standard preflight.
+Supervisor 5166, learner 5177; Sol/xhigh, 7200s/1M frames, deadline 13:10:09 UTC.
+Panel 100000160–179 reserved-unused at launch; no memory instrumentation.
+Supervisor owns automatic final evaluation. Source and capsule unchanged.
+Evidence: research/jaxatari/coordination/kingkong-a2-20260924/launch.json.
+
 ## King Kong A2 prepared — 24 September 2026
 
 Source ae47b81 adds public King Kong sensor with platforms/ladders, supplied
