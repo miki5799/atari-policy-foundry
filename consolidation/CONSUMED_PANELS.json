@@ -11929,6 +11929,54 @@
       "censors": 0,
       "total_native_frames": 68694,
       "result": "eval/montezuma-no-sticky-20260924:research/evaluations/montezuma-no-sticky-20260924/RESULT.md"
+    },
+    {
+      "run_id": "montezuma-no-sticky-noop12-20260924",
+      "game": "montezumarevenge",
+      "branch": "eval/montezuma-no-sticky-20260924",
+      "source_commit": "f10ea07",
+      "status": "reserved-unused",
+      "seeds": [
+        9240010,
+        9240011,
+        9240012
+      ],
+      "repeat_action_probability": 0.0,
+      "frameskip": 4,
+      "max_decisions": 200000,
+      "random_noop_start": false,
+      "policy": "scheduled_route.py",
+      "scope": "Same frozen policy; sticky zero; exactly three NOOP decisions at repeat 4 before first policy action. Public episode_step includes startup; no clock rebasing. No learning.",
+      "freshness_review": "Canonical ledger plus relevant branch and retained source records consulted; no recorded overlap; unrecorded external use cannot be excluded.",
+      "startup_noop_native_frames": 12
     }
-  ]
+  ],
+  "kingkong_v4_launch_20260924": {
+    "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+    "source_commit": "bf18096a3ad516754a64790002bde77a5b7e5916",
+    "evaluation_seeds": [
+      100000180,
+      100000181,
+      100000182,
+      100000183,
+      100000184,
+      100000185,
+      100000186,
+      100000187,
+      100000188,
+      100000189,
+      100000190,
+      100000191,
+      100000192,
+      100000193,
+      100000194,
+      100000195,
+      100000196,
+      100000197,
+      100000198,
+      100000199
+    ],
+    "status": "reserved-unused at launch",
+    "evidence": "research/jaxatari/coordination/kingkong-v4-20260924/"
+  }
 }

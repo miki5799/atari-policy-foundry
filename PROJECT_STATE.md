@@ -1,5 +1,14 @@
 # Current research state
 
+## King Kong v4 launched — 24 September 2026
+
+Independent method arm bf18096 on kingkong-v4 restores original v4 prompts,
+full tools and research/STOP gates, with exact STOP field names disclosed.
+Sensor/manual/dynamics identical to A2 ae47b81; Sol/xhigh, 7200s/1M frames.
+Fresh final panel 100000180–199 reserved, supervisor PID 7186. No inherited
+policy or findings. Four fold tests/export parity pass; no diagnostic frames.
+Evidence: research/jaxatari/coordination/kingkong-v4-20260924/.
+
 ## Montezuma OCAtari no-sticky evaluation — 24 September 2026
 
 Unchanged frozen scheduled-route incumbent (source 793a94c; entry 8d3ffe2360fc)
