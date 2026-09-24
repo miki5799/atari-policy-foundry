@@ -1,5 +1,14 @@
 # Current research state
 
+## King Kong A2 prepared — 24 September 2026
+
+Source ae47b81 adds public King Kong sensor with platforms/ladders, supplied
+manual and documented compact actions. Fresh Sol/xhigh capsule, 7200s/1M frames,
+not launched. Final panel 100000160–179 reserved-unused. Six synthetic tests and
+600 diagnostic frames on public seed 0 pass; actual sandbox preflight at launch.
+Raw-return-only reporting supported without HNS lookup failure.
+Evidence: research/jaxatari/coordination/kingkong-a2-20260924/.
+
 ## Fresh A2 restarts — 24 September 2026
 
 Ms. Pac-Man/Kangaroo fresh Sol/xhigh restarts dispatched from 0bc4302,

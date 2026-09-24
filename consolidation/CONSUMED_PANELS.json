@@ -11871,5 +11871,37 @@
         ]
       }
     ]
+  },
+  "kingkong_a2_prepared_20260924": {
+    "run_id": "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "evaluation_seeds": [
+      100000160,
+      100000161,
+      100000162,
+      100000163,
+      100000164,
+      100000165,
+      100000166,
+      100000167,
+      100000168,
+      100000169,
+      100000170,
+      100000171,
+      100000172,
+      100000173,
+      100000174,
+      100000175,
+      100000176,
+      100000177,
+      100000178,
+      100000179
+    ],
+    "status": "reserved-unused; not launched",
+    "diagnostics": {
+      "public_seed": 0,
+      "native_frames": 600
+    },
+    "evidence": "research/jaxatari/coordination/kingkong-a2-20260924/"
   }
 }
