@@ -1816,3 +1816,6 @@ These are viewing sessions, not a matched-policy evaluation. Reservation, freeze
 launch failures and live status are retained on `eval/montezuma-jax-transfer-20260924`
 at `research/evaluations/montezuma-live-view-20260926/`; canonical ledger records
 the deliberate seed reuse. Sessions have a 30-minute wall cap and repeat for viewing.
+Viewer launch evidence committed as `0ddf801`; persistent foreground sessions
+were verified advancing after display updates. Desktop screenshot inspection was
+denied, so independent confirmation of window visibility/placement is unavailable.

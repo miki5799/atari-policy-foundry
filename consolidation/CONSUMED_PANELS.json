@@ -12120,7 +12120,13 @@
       "scope": "User-requested simultaneous human-rendered viewing replay; original ALE scheduled_route and repaired JAX LadderReleasePolicy. Previously consumed seeds intentionally reused; no fresh evaluation or new independent result claim. Sticky0/repeat4/exactly12-native-NOOP start. Thirty-minute wall limit with repeated episodes; JAX display cutoff1800 decisions. Initial sandbox GUI attempts failed before gameplay; logs retained.",
       "reservation": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/reservation.json",
       "evidence": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/",
-      "limitations": "Live status and frame counts continue changing; consult viewer evidence for final counts."
+      "limitations": "Live status and frame counts continue changing; consult viewer evidence for final counts.",
+      "evidence_commit": "0ddf801",
+      "launch_status": "Initial sandbox attempts failed; detached GUI attempt ended unexpectedly after gameplay; relaunched in persistent foreground PTY sessions61479/28658 with advancing counters after display.flip, PIDs22531/22538. Desktop visual inspection denied by computer-use permission check.",
+      "prior_attempt_native_frames_lower_bound": {
+        "ale": 6732,
+        "jax": 5412
+      }
     }
   ]
 }
