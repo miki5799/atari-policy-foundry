@@ -12108,6 +12108,19 @@
       "censors": 3,
       "total_native_frames": 240036,
       "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md"
+    },
+    {
+      "run_id": "montezuma-live-view-20260926",
+      "branch": "eval/montezuma-jax-transfer-20260924",
+      "status": "viewing-replay-running",
+      "seeds": {
+        "ale": 9240041,
+        "jax": 9240060
+      },
+      "scope": "User-requested simultaneous human-rendered viewing replay; original ALE scheduled_route and repaired JAX LadderReleasePolicy. Previously consumed seeds intentionally reused; no fresh evaluation or new independent result claim. Sticky0/repeat4/exactly12-native-NOOP start. Thirty-minute wall limit with repeated episodes; JAX display cutoff1800 decisions. Initial sandbox GUI attempts failed before gameplay; logs retained.",
+      "reservation": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/reservation.json",
+      "evidence": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/",
+      "limitations": "Live status and frame counts continue changing; consult viewer evidence for final counts."
     }
   ]
 }

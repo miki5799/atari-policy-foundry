@@ -1,5 +1,19 @@
 # Current research state
 
+## Cross-game OCAtari fidelity audit — 26 September 2026
+
+Read-only review covers eight JAX-trained games (Montezuma, Frostbite,
+Ms. Pac-Man, Kangaroo, Seaquest, Pong, Asterix, King Kong), plus five games
+with ALE/imported-only evidence. Separates replacement assets from original-like
+assets; neither is simply rendering on/off. Montezuma's old collision map is
+asset-dependent, while later reward/control differences survive original-like
+assets. Other games mostly have sensor/action caveats, not controlled physics
+or asset A/B evidence. Score differences and censors cannot establish parity.
+Proposed next work: isolated pinned asset roots, short event-aligned probes,
+RGB/object/native telemetry together, minimal first-divergence regressions.
+No new gameplay for this audit. Separate live-viewing replay is not evaluation.
+Report/source hashes: research/jaxatari/analysis/ocatari-fidelity-20260926/.
+
 ## Montezuma transfer diagnosed and adapted — 24 September 2026
 
 Instrumented replay confirms life loss during death animation triggers premature
@@ -1792,3 +1806,13 @@ freeze; its learning deadline is 16:09:54 UTC. Montezuma's matching continuation
 `jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation` started on
 `montezuma-v5.1@a11b776` with fresh final seeds 990000..990099 after its parent
 freeze became available; its learning deadline is 16:13:13 UTC.
+
+### Montezuma live viewing replay — 26 September 2026
+
+User-requested simultaneous ALE and JAX human-rendered replays run on already
+consumed seeds 9240041/9240060 with sticky=0, repeat=4 and 12 native startup NOOP
+frames. ALE uses the original route; JAX uses the repaired LadderReleasePolicy.
+These are viewing sessions, not a matched-policy evaluation. Reservation, freeze,
+launch failures and live status are retained on `eval/montezuma-jax-transfer-20260924`
+at `research/evaluations/montezuma-live-view-20260926/`; canonical ledger records
+the deliberate seed reuse. Sessions have a 30-minute wall cap and repeat for viewing.
