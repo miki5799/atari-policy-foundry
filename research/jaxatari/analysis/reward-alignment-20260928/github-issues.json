@@ -1,0 +1,225 @@
+{
+  "checked_at_utc": "2026-09-28T15:47:44.187053+00:00",
+  "repository": "k4ntz/JAXAtari",
+  "method": "gh api REST issues state=open per_page=100, --paginate --slurp; exclude pull requests",
+  "pages": 1,
+  "open_issue_count": 20,
+  "issues": [
+    {
+      "number": 328,
+      "title": "[Klax] ensure the environment scales correctly in difficulty",
+      "body": "Compare the later difficulties of ALE Klax and JAXtari Klax and make sure JAXtari Klax has all the later modes and options",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/328",
+      "updated_at": "2026-08-18T20:09:08Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 327,
+      "title": "[Airraid] add color flickering",
+      "body": "In the ALE instance the environment is greyscale by default but if buildings are hit it will flicker in colors.\nThat is currently not supported in jaxtari\n\nAdditionally add mods that make it completly greyscale or full color\n\nAlso check level progression, currently unchecked",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/327",
+      "updated_at": "2026-08-18T15:17:58Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 322,
+      "title": "[MsPacMan] port the observations to use ObjectObservations and include visual informations like vulnerability state",
+      "body": null,
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/322",
+      "updated_at": "2026-07-28T00:15:34Z",
+      "comments": 1,
+      "state": "open"
+    },
+    {
+      "number": 256,
+      "title": "Check if we can make selected constants modifiable on demand",
+      "body": "See if we can maybe target singular constants as 'non static' so they can be changed when resetting environment / change them and trigger minor recompilation?\n\nWould enable: dynamic mods that change constants after each reset so we get more dynamic environments",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/256",
+      "updated_at": "2026-03-25T14:10:25Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 247,
+      "title": "[Choppercommand] check the observation space on how to handle radar",
+      "body": "How should the observation space handle the radar? Currently all object positions are the full coordinates (e.g. both on and off screen) but dont know if this is the proper way to do it.",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/247",
+      "updated_at": "2026-03-09T12:55:25Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 246,
+      "title": "[Mods] add a 'requires' flag in mods?",
+      "body": "Some of the mods may be complex enough to require other mods to work properly, for example I tested seaquest mods that completly re-vamp spawning and need a supporting base mod that patches some of the base spawning behavior to work correctly.\nMaybe users should be warned if they try to load one of these mods without loading the dependencies? ",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/246",
+      "updated_at": "2026-03-03T15:20:37Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 244,
+      "title": "Make sure that env done works properly in the wrappers",
+      "body": "Had an issue with namethisgame which had a bug with the AtariWrapper because the name of the 'lives' was different inside the environment. Make sure there are no further issues\n",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/244",
+      "updated_at": "2026-02-25T14:06:56Z",
+      "comments": 1,
+      "state": "open"
+    },
+    {
+      "number": 236,
+      "title": "Tron is not using the asset config",
+      "body": "jax_tron needs to be fundamentally reworked to also use the asset config like all other environments to enable full modding support. Currently it uses a mix and match approach with some sprites from disk and some dynamically generated ones.",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/236",
+      "updated_at": "2026-01-23T17:47:54Z",
+      "comments": 1,
+      "state": "open"
+    },
+    {
+      "number": 235,
+      "title": "Fix jax_surround",
+      "body": "enemy behavior and visuals are fundamentally incorrect, apparent when starting it",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/235",
+      "updated_at": "2026-03-16T14:38:32Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 200,
+      "title": "Bring the documentation up to date",
+      "body": "- [ ] check how we can integrate the dev guides\n- [ ] add sections for all the new games\n- [ ] devise a method to classify our environments according to how polished they are. Would prefer something more fancy than a txt file\n- [ ] update the sections about the rendering\n- [ ] update installation and dependencies",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/200",
+      "updated_at": "2026-01-26T06:11:04Z",
+      "comments": 2,
+      "state": "open"
+    },
+    {
+      "number": 199,
+      "title": "Add infrastructure to publish JAXAtari as a pip package",
+      "body": "ToDo: @dominikmandok you know better than me what is necessary for this",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/199",
+      "updated_at": "2025-12-16T15:35:26Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 196,
+      "title": "Dependency Dashboard",
+      "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.\n\n## Config Migration Needed\n\n - [ ] <!-- create-config-migration-pr --> Select this checkbox to let Renovate create an automated Config Migration PR.\n\n## Pending Approval\n\nThe following branches are pending approval. To create them, click on a checkbox below.\n\n - [ ] <!-- approve-branch=renovate/gymnasium-1.x -->Update dependency gymnasium to v1.3.0\n - [ ] <!-- approve-branch=renovate/pygame-2.x -->Update dependency pygame to v2.6.1\n - [ ] <!-- approve-branch=renovate/python-3.x -->Update dependency python to 3.14\n - [ ] <!-- approve-branch=renovate/renovatebot-github-action-46.x -->Update renovatebot/github-action action to v46.2.2\n - [ ] <!-- approve-branch=renovate/actions-checkout-7.x -->Update actions/checkout action to v7\n - [ ] <!-- approve-branch=renovate/actions-github-script-9.x -->Update actions/github-script action to v9\n - [ ] <!-- approve-branch=renovate/actions-setup-python-7.x -->Update actions/setup-python action to v7\n - [ ] <!-- approve-branch=renovate/syrupy-5.x -->Update dependency syrupy to v5\n - [ ] <!-- approve-all-pending-prs -->\ud83d\udd10 **Create all pending approval PRs at once** \ud83d\udd10\n\n## Detected Dependencies\n\n<details><summary>github-actions (7)</summary>\n<blockquote>\n\n<details><summary>.github/workflows/on-master-merge.yml (1)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n\n</details>\n\n<details><summary>.github/workflows/on-pr-full-ci-label.yml (1)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n\n</details>\n\n<details><summary>.github/workflows/on-pull-request-fork.yml (8)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/download-artifact v8`\n - `actions/setup-python v6` \u2192 [Updates: `v7`]\n - `actions/github-script v8` \u2192 [Updates: `v9`]\n - `peter-evans/create-or-update-comment v5`\n - `python 3.10` \u2192 [Updates: `3.14`]\n\n</details>\n\n<details><summary>.github/workflows/on-pull-request.yml (1)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n\n</details>\n\n<details><summary>.github/workflows/on-push-dev.yml (1)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n\n</details>\n\n<details><summary>.github/workflows/renovate.yml (1)</summary>\n\n - `renovatebot/github-action v46.1.9` \u2192 [Updates: `v46.2.2`]\n\n</details>\n\n<details><summary>.github/workflows/reusable-run-tests.yml (9)</summary>\n\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/checkout v6` \u2192 [Updates: `v7`]\n - `actions/setup-python v6` \u2192 [Updates: `v7`]\n - `cloudposse/github-action-matrix-outputs-write v1`\n - `actions/upload-artifact v7`\n - `cloudposse/github-action-matrix-outputs-read v1`\n - `python 3.11` \u2192 [Updates: `3.14`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>poetry (1)</summary>\n<blockquote>\n\n<details><summary>pyproject.toml (18)</summary>\n\n - `absl-py >=2.3`\n - `ale-py >=0.11.1`\n - `chex >=0.1.87`\n - `gymnasium ==1.2.0` \u2192 [Updates: `==1.3.0`]\n - `gymnax >=0.0.8`\n - `opt-einsum >=3.4.0`\n - `platformdirs >=4.5.1`\n - `requests >=2.32.5`\n - `scipy >=1.15.3`\n - `toolz >=1.0.0`\n - `typing-extensions >=4.14.0`\n - `pygame ==2.5.0` \u2192 [Updates: `==2.6.1`]\n - `syrupy ==4.9.1` \u2192 [Updates: `==5.5.3`]\n - `rtpt >=0.0.4`\n - `wandb >=0.24.0`\n - `hydra-core >=1.3.2`\n - `omegaconf >=2.3.0`\n - `safetensors >=0.7.0`\n\n</details>\n\n</blockquote>\n</details>\n\n",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/196",
+      "updated_at": "2026-08-10T02:41:21Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 191,
+      "title": "Fixes of other environments",
+      "body": "Casino:\n- merge files OR put into separate folder. Just not leave it as is (PR stays open, should happen in a seprate branch)\n\nCentipede:\n- fix performance, ~horrible~ suboptimal right now\n\nEnduro:\n- fix runtime and set num_enemies > 0\n\nLaserGates:\n- fix performance and check background scroll (is weird)",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/191",
+      "updated_at": "2026-03-16T14:39:00Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 190,
+      "title": "Pong todos",
+      "body": "Todos / enhancements for pong:\n\n- Implement hackatari mods\n  - hidden enemy\n  - ball drifts upwards\n  - ball drifts downwards \n  - ball drifts right\n  - ball drifts left\n  => use parameter for strength of the drifts\n  -  turn the game (player left, enemy right)\n  - turn the game upside down (might not be easy, probably have to overwrite some consts and functions\n- add argument to dynamically modify paddle movement speed",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/190",
+      "updated_at": "2025-12-16T12:11:18Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 189,
+      "title": "Breakout todos",
+      "body": "Todos / enhancements / bugfixes for breakout:\n\n- action space adjustment\n  > no further comments...\n- add mods:\n  - move the paddle up + make the paddle larger (2 mods)\n    ```python\n    # Currently there are the folllowing mods:\n    REGISTRY = {\n      \"speed_mode\": SpeedModeMod,\n      \"small_paddle\": SmallPaddleMod,\n      \"big_paddle\": BigPaddleMod,\n      \"ball_drift\": BallDriftMod,\n      \"ball_gravity\": BallGravityMod,\n      \"ball_color\": BallColorMod,\n      \"block_color\": BlockColorMod,\n      \"player_color\": PlayerColorMod,\n    }\n    ```\n- add argument to dynamically change paddle movement speed",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/189",
+      "updated_at": "2025-12-19T13:09:04Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 188,
+      "title": "Seaquest todos",
+      "body": "Todos / bugfixes / enhancements for seaquest:\n\n- Implement hackatari mods\n  - player gravity (+1 each tick on y)\n  - disable enemies (teleport them away)\n  - unlimited oxygen\n  - random color enemies\n- minor visual discrepancies\n  - score (score + size)\n  - lives (position)\n  - submarine rendered above of water",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/188",
+      "updated_at": "2025-12-16T12:04:52Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 187,
+      "title": "Kangaroo todos",
+      "body": "Bugs / enhancements / todos for the kangaroo environment:\n\n- implement hackatari mods\n  - disable monkeys\n  - disable coconut\n  - disable thrown coconut\n  - unlimited time\n  - start kangaroo on different platforms (ground, 1) + one for random\n  - change starter level\n  - no danger (multiwrapper with disable monkey, disable coconut, disable thrown coconut)\n- The player can walk over some gaps (fix the hitbox in collision detection)\n  > The kangaroo can walk over the gaps in level 2 and 3 and it feels like it can walk over the edge of platforms before jumping. I need to look into the original game and modify our \"hitbox\".\n- In the original game there is a timer that gets triggered when FIRE is being pressed once. The kangaroo is then freezed in the punching state for the duration of the timer. In our implementation the player can punch forever or for only a few frames.\n- In lvl3 our monkeys can fly :)\n- Coconut at the top does not appear and bounce (bugreport)\n- The respawning sometimes happens at the top left of the level instead of the bottom left (bugreport)",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/187",
+      "updated_at": "2026-03-02T20:23:19Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 169,
+      "title": "Riverraid: review the current implementation",
+      "body": "In the current riverraid implementation re-check the following potential issues:\n\n- [ ] - general performance, both render and game logic\n- [x] - review the scrolling mechanic\n- [X] - rework procedural generation algorithm (pre-calculate objects and spawn them in further up the screen so they dont pop in)\n- [X] - check enemy logic (helicopers specifically) -> bounding boxes are probably too small\n- [X] - find and fix bugs (for example I noticed the enemies sometimes clipping through the bottom part of the background sprite)\n- [X] - fuel does not spawn often enough\n- [ ] - add simple_river mod ()",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/169",
+      "updated_at": "2026-03-31T12:46:27Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 165,
+      "title": "Games in need of optimizations",
+      "body": "The game follwing games need to be optimized:\n\n- [ ] chopper command (both)\n- [ ] centipede (render)\n- [ ] Tron (game logic)\n- [ ] Skiing (both)\n- [ ] Frostbite (render)\n- [ ] Phoenix (render)\n- [x] Asterix (both) -> its not bad, but since its so simple it could be much, much faster",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/165",
+      "updated_at": "2025-12-07T15:36:20Z",
+      "comments": 0,
+      "state": "open"
+    },
+    {
+      "number": 163,
+      "title": "Restructure the dev environments step functions to more heavily separate logic into subfunctions",
+      "body": "See jax_pong.py for an example of the most extreme case.\nThe goal is that the step function can be more easily overwritten to add new functions / remove old ones for modifications without having to copy a bunch of boilerplate code. This means separating the logic into reasonable subfunctions by mechanic (for example a subfunction for the player_movement, etc.), there is no real guidelines on how to do it properly but just keep the goal of easy modifications in mind (i.e. functions should not have too much logic, should be separated by concern, step function should in the best case only delegate tasks, etc.)\nThis is very low priority, can be done in parallel to #162 for easy cases or later on.\n\n@PaulSeitz \n- [ ] jax_timepilot\n- [ ] jax_berzerk\n- [ ] jax_choppercommand\n- [ ] jax_kingkong\n- [ ] jax_centipede\n- [ ] jax_turmoil\n- [ ] jax_skiing (special)\n- [ ] jax_haunted_house\n- [ ] jax_tennis\n- [ ] jax_tron\n\n\n@dominikmandok \n- [ ] jax_videocube\n- [ ] jax_wordzapper\n- [ ] jax_enduro\n- [ ] jax_frostbite\n- [ ] jax_klax\n- [ ] jax_slotmachine\n- [ ] jax_human_cannonball\n- [ ] jax_namethisgame\n- [ ] Special Task: jax_surround correct rendering implementation\n\n\n@Dan041k \n- [ ] jax_flagcapture\n- [ ] jax_riverraid\n- [ ] jax_spacewar\n- [ ] jax_blackjack (this one might not be possible which would be fine)\n- [ ] jax_hangman (special)\n- [ ] jax_phoenix\n- [ ] jax_bankheist\n- [ ] jax_spaceinvaders\n\n\n@sebiwtt \n- [ ] jax_lasergates\n- [ ] jax_asterix\n- [ ] jax_videocheckers\n- [ ] jax_sir_lancelot\n- [ ] jax_videopinball\n- [ ] jax_alien\n- [ ] jax_fishingderby\n- [ ] jax_galaxian",
+      "html_url": "https://github.com/k4ntz/JAXAtari/issues/163",
+      "updated_at": "2025-10-29T12:50:45Z",
+      "comments": 0,
+      "state": "open"
+    }
+  ],
+  "selected_comments": {
+    "244": [
+      {
+        "html_url": "https://github.com/k4ntz/JAXAtari/issues/244#issuecomment-3959484362",
+        "body": "Extending this: use a generalized structure for lives lost. If its the exact same in all envs, we dont have the mentioned issue",
+        "updated_at": "2026-02-25T14:06:55Z"
+      }
+    ],
+    "322": [
+      {
+        "html_url": "https://github.com/k4ntz/JAXAtari/issues/322#issuecomment-5098305895",
+        "body": "Additionally properly add support for the JAXtari aligned action space\n```\n            Action.DOWNRIGHT,\n            Action.DOWNLEFT,\n        ]\n        # Overlay / gym wrappers pass an index into action_set, not the ALE Action enum.\n        self.ACTION_SET = jnp.array(self.action_set, dtype=jnp.int32)\n[...]\n       # Map action-set index \u2192 ALE Action enum (player_step expects enum values).\n        atari_action = jnp.take(self.ACTION_SET, action.astype(jnp.int32))\n\n        ( # 2) Pacman handling\n            player_position,\n            player_action,\n            ate_power_pellet,\n            pellet_reward,\n            level_id\n        ) = self.player_step(state, atari_action, dofmaze, self.consts)\n```",
+        "updated_at": "2026-07-28T00:15:34Z"
+      }
+    ],
+    "200": [
+      {
+        "html_url": "https://github.com/k4ntz/JAXAtari/issues/200#issuecomment-3797012157",
+        "body": "Especially the ReadME, I think we can add a few more games (and reference the games_covered.md), update usage and note the mods and wrappers.\n@sebiwtt you interested? ",
+        "updated_at": "2026-01-25T17:50:46Z"
+      },
+      {
+        "html_url": "https://github.com/k4ntz/JAXAtari/issues/200#issuecomment-3798028042",
+        "body": "Shall we have a quick call and from this I can quickly create a list of games/mods (etc.) and update the ReadME with this? @PaulSeitz ",
+        "updated_at": "2026-01-26T06:11:04Z"
+      }
+    ]
+  },
+  "closed_followup": {
+    "number": 238,
+    "title": "Minor issues in Pong",
+    "html_url": "https://github.com/k4ntz/JAXAtari/issues/238",
+    "state": "closed",
+    "closed_at": "2026-08-17T14:48:53Z",
+    "body": "- position of the score is slightly shifted\n- movement of the paddle is noticeably different, recheck the logic (its the known issue, but we can probably approximate closer than it is right now)\n\nAlso once on it also do the things from #190 "
+  }
+}

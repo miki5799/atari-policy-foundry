@@ -1,5 +1,20 @@
 # Current research state
 
+## Reward alignment static audit — 28 September 2026
+
+Two-agent manual/source review covers 13 scaffold games, 10 implemented in used
+JAXAtari c805a3d and local origin/dev 0c28283 (25 September; no fetch). Event tables,
+source hashes and provenance are retained. Strong findings: Montezuma sword,
+amulet and enemy-kill amounts disagree with retained manual; King Kong completion
+bonus absent. No fixes to those reward amounts in local dev. Montezuma/Kangaroo
+score-triggered lives absent statically; Kangaroo thrown-projectile award and
+Frostbite rollover require focused verification. Torch manual contradicts itself;
+Bank Heist/Venture lack numeric reference tables. No new ALE parity claim.
+All 20 live open upstream issues reviewed; no explicit reward-alignment duplicate,
+related physics/interface issues linked. No gameplay, panel consumption, upstream
+issues or PRs. Report: `research/jaxatari/analysis/reward-alignment-20260928/README.md`.
+
+
 ## JAXAtari system asset installation — 28 September 2026
 
 Installed a hash-verified copy of the existing local sprites, states and marker
