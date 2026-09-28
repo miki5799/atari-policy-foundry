@@ -11697,6 +11697,23 @@
       "local_development_commit": "0c2828349be1ac67e945d816865a1f38f2f7dfbc",
       "evidence": "research/jaxatari/analysis/reward-alignment-20260928/README.md",
       "scope": "Manual/source static audit with two subagents plus live open-issue review. Not a new ALE equivalence test; no panels consumed."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "literature_score_audit",
+      "evidence": "research/atari-paper-scores-20260928/README.md",
+      "papers": [
+        "NUDGE",
+        "SCoBots",
+        "BlendRL",
+        "GRAIL",
+        "ESBM"
+      ],
+      "exact_numeric_records": 252,
+      "games_and_variants": 47,
+      "simulation_frames": 0,
+      "panels_consumed": [],
+      "limitations": "Literature only; nominal HNS explicitly flagged for non-matched protocols. No experiment execution."
     }
   ],
   "standard_jaxatari_launcher_registry": {

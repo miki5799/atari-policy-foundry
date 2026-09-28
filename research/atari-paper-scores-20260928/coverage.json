@@ -1,0 +1,42 @@
+[
+  {
+    "paper": "NUDGE",
+    "exact_numeric_records": 6,
+    "games": "asterix, freeway",
+    "raw_return_records": 6,
+    "reported_hns_records": 0,
+    "source_url": "https://arxiv.org/pdf/2306.01439v2"
+  },
+  {
+    "paper": "SCoBots",
+    "exact_numeric_records": 64,
+    "games": "asterix, bowling, boxing, freeway, kangaroo, pong, seaquest, skiing, tennis",
+    "raw_return_records": 63,
+    "reported_hns_records": 0,
+    "source_url": "https://arxiv.org/pdf/2401.05821v4"
+  },
+  {
+    "paper": "BlendRL",
+    "exact_numeric_records": 59,
+    "games": "donkeykong, kangaroo, seaquest",
+    "raw_return_records": 27,
+    "reported_hns_records": 22,
+    "source_url": "https://arxiv.org/pdf/2410.11689v2"
+  },
+  {
+    "paper": "GRAIL",
+    "exact_numeric_records": 46,
+    "games": "kangaroo, seaquest, skiing",
+    "raw_return_records": 0,
+    "reported_hns_records": 0,
+    "source_url": "https://arxiv.org/pdf/2604.16871v1"
+  },
+  {
+    "paper": "ESBM",
+    "exact_numeric_records": 77,
+    "games": "alien, asterix, asteroids, atlantis, bankheist, bankheist_no_portals, berzerk, blackjack, breakout, centipede, choppercommand, enduro, fishingderby, flagcapture, freeway, frostbite, galaxian, hangman, haunted_house, human_cannonball, kangaroo, kingkong, klax, lasergates, namethisgame, phoenix, pong, riverraid, seaquest, sir_lancelot, skiing, slotmachine, spaceinvaders, spacewar, surround, tennis, tetris, timepilot, tron, turmoil, videocheckers, videocube, videopinball, wordzapper",
+    "raw_return_records": 59,
+    "reported_hns_records": 0,
+    "source_url": "https://arxiv.org/pdf/2606.07127v1"
+  }
+]

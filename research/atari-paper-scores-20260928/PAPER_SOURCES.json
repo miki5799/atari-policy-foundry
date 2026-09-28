@@ -1,0 +1,42 @@
+[
+  {
+    "paper": "nudge",
+    "version": "2306.01439v2",
+    "source_url": "https://arxiv.org/pdf/2306.01439v2",
+    "local_pdf": "research/atari-paper-scores-20260928/tmp/pdfs/nudge.pdf",
+    "sha256": "7605026617366f9861483d4c0071a28badad8ce1db445635981bf9972532f9a9",
+    "pages": 21
+  },
+  {
+    "paper": "scobots",
+    "version": "2401.05821v4",
+    "source_url": "https://arxiv.org/pdf/2401.05821v4",
+    "local_pdf": "research/atari-paper-scores-20260928/tmp/pdfs/scobots.pdf",
+    "sha256": "1fd6b72926951ed46a701da527770aba65ad6425d84dd184c52bf6779b60a336",
+    "pages": 31
+  },
+  {
+    "paper": "blendrl",
+    "version": "2410.11689v2",
+    "source_url": "https://arxiv.org/pdf/2410.11689v2",
+    "local_pdf": "research/atari-paper-scores-20260928/tmp/pdfs/blendrl.pdf",
+    "sha256": "5b1054614b49a6009156b889a732c8e1c512c24a74e9440273036087454043eb",
+    "pages": 32
+  },
+  {
+    "paper": "grail",
+    "version": "2604.16871v1",
+    "source_url": "https://arxiv.org/pdf/2604.16871v1",
+    "local_pdf": "research/atari-paper-scores-20260928/tmp/pdfs/grail.pdf",
+    "sha256": "b4734d00ed1ad16e6bafa5a3cacc1edf12fcc58348b366169e5f18143f9cd7e1",
+    "pages": 23
+  },
+  {
+    "paper": "esbm",
+    "version": "2606.07127v1",
+    "source_url": "https://arxiv.org/pdf/2606.07127v1",
+    "local_pdf": "research/atari-paper-scores-20260928/tmp/pdfs/esbm.pdf",
+    "sha256": "ac7ec0dc722561cee16f047f7171704fef91264ab370dbc06430713caff6805f",
+    "pages": 26
+  }
+]

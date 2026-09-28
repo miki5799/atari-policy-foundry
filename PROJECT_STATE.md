@@ -1,5 +1,19 @@
 # Current research state
 
+## Five-paper Atari score and HNS audit — 28 September 2026
+
+Subagent extraction of NUDGE, SCoBots, BlendRL, GRAIL and ESBM records 252
+explicit numerical observations across 47 games/variants, with source versions,
+pages, uncertainty and provenance. 31 differing-score groups retain protocol
+and variant distinctions. External references cover 29 DQN, 25 PPO and 28 human
+values; 27 complete human/random pairs permit 151 paper-score HNS calculations.
+JAXAtari, modified environments and GRAIL reward/stage comparisons are explicitly
+nominal; missing references and unlabelled graph values are not invented.
+Workbook formulas passed 728 numeric checks. Literature only: no simulations,
+learning runs or panel consumption. Report/data/builders:
+`research/atari-paper-scores-20260928/README.md`; workbook:
+`outputs/atari-paper-scores-20260928/Atari_Paper_Scores.xlsx`.
+
 ## JAXAtari CPU execution verified — 28 September 2026
 
 Standalone fork `c805a3d` with the Application Support assets: all 54 registered

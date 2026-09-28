@@ -1,0 +1,22 @@
+{
+  "sheets": [
+    {
+      "name": "Scores",
+      "rows": 252
+    },
+    {
+      "name": "Referenzen",
+      "rows": 47
+    },
+    {
+      "name": "Abweichungen",
+      "rows": 105
+    },
+    {
+      "name": "Lesehilfe",
+      "rows": 17
+    }
+  ],
+  "verified_numeric_formulas": 728,
+  "failures": []
+}
