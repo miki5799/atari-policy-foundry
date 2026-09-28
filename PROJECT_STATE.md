@@ -1819,3 +1819,16 @@ the deliberate seed reuse. Sessions have a 30-minute wall cap and repeat for vie
 Viewer launch evidence committed as `0ddf801`; persistent foreground sessions
 were verified advancing after display updates. Desktop screenshot inspection was
 denied, so independent confirmation of window visibility/placement is unavailable.
+
+## King Kong OCAtari-v0 learning — 28 September 2026
+
+Two independent fresh King Kong runs launched on
+`ocatari-kingkong-v0-20260928@8a4f190` with GPT-5.6-Sol/xhigh, two hours each,
+original v0 diagnostic tools and object-only evaluated policies. OCAtari vision
+grounding replaces the empty installed RAM detector; ladders are included,
+custom platforms are not. No central frame quota and no matched-sensor JAX
+comparison claim. Learners started at 14:06:36 UTC; learning deadline 16:06:36
+UTC, then automatic final evaluation on disjoint reserved 20-seed panels.
+Fresh exports, runtime hashes, preflight retry evidence and reservations are
+linked in `research/ocatari/kingkong-v0-20260928/`. These are launch snapshots,
+not completed results; consult the recorded private status paths.
