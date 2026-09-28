@@ -1,5 +1,19 @@
 # Current research state
 
+## JAXAtari system asset installation — 28 September 2026
+
+Installed a hash-verified copy of the existing local sprites, states and marker
+at `~/Library/Application Support/jaxatari` (3,951 files, 105,014,464 bytes).
+Standalone JAXAtari `c805a3d` already resolves this location. Maintenance branch
+`maintenance/jaxatari-system-assets-20260928` at `6cea6ce` updates both foundry
+runtime entrypoints and the supervisor asset fingerprint to use platformdirs.
+Eight game constructors passed; no stepping, learning or evaluation was run.
+Original local assets and historical experiment branches remain unchanged.
+This is a new runtime identity, not a validation of historical freezes or ALE
+fidelity. Details and full hash manifest: `research/jaxatari/ASSET_LOCATION.md`
+and `research/jaxatari/maintenance/system-assets-20260928/` on that branch.
+
+
 ## Cross-game OCAtari fidelity audit — 26 September 2026
 
 Read-only review covers eight JAX-trained games (Montezuma, Frostbite,

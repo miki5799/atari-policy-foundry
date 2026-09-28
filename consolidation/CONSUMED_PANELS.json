@@ -9815,6 +9815,7 @@
     }
   ],
   "maintenance_events": [
+    {"date": "2026-09-28", "kind": "asset-location-migration", "branch": "maintenance/jaxatari-system-assets-20260928", "commit": "6cea6ce", "report": "research/jaxatari/ASSET_LOCATION.md", "files_verified": 3951, "native_frames": 0, "evaluation_seeds": [], "limitation": "Construction-only checks for eight games; no stepping, fidelity evaluation or historical-run revalidation. Original asset tree retained."},
     {
       "at": "2026-09-07T18:12:26.507678+00:00",
       "type": "jaxatari-branch-tree-cleanup",
