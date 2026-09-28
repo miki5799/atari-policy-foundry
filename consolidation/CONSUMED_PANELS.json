@@ -2436,6 +2436,7 @@
     }
   ],
   "new_diagnostic_events": [
+    {"date": "2026-09-28", "id": "jaxatari-execution-verification-20260928", "status": "reserved-diagnostic-reuse", "branch": "maintenance/jaxatari-system-assets-20260928", "evidence": "research/jaxatari/maintenance/execution-verification-20260928", "seeds": [0, 1, 42, 43, 44, 45, 123], "freshness_claim": false, "scope": "Coordinator CPU software validation, reused diagnostic seeds; not policy evaluation or independent discovery", "limits": "54 raw probes: 120s/game; eight integration lanes: 300s/game; eight terminal probes: 50000 native steps/game, 120s/game. Failed or timed out checks retained."},
     {
       "namespace": "jaxatari/seaquest/installation-diagnostic",
       "game": "seaquest",
@@ -9815,7 +9816,17 @@
     }
   ],
   "maintenance_events": [
-    {"date": "2026-09-28", "kind": "asset-location-migration", "branch": "maintenance/jaxatari-system-assets-20260928", "commit": "6cea6ce", "report": "research/jaxatari/ASSET_LOCATION.md", "files_verified": 3951, "native_frames": 0, "evaluation_seeds": [], "limitation": "Construction-only checks for eight games; no stepping, fidelity evaluation or historical-run revalidation. Original asset tree retained."},
+    {
+      "date": "2026-09-28",
+      "kind": "asset-location-migration",
+      "branch": "maintenance/jaxatari-system-assets-20260928",
+      "commit": "6cea6ce",
+      "report": "research/jaxatari/ASSET_LOCATION.md",
+      "files_verified": 3951,
+      "native_frames": 0,
+      "evaluation_seeds": [],
+      "limitation": "Construction-only checks for eight games; no stepping, fidelity evaluation or historical-run revalidation. Original asset tree retained."
+    },
     {
       "at": "2026-09-07T18:12:26.507678+00:00",
       "type": "jaxatari-branch-tree-cleanup",
@@ -11669,6 +11680,23 @@
       "historical_runtime_sources_changed": false,
       "evidence": "research/jaxatari/ablations/jaxatari-baseline-A/README.md",
       "scope": "Coordinator design and learner document templates; package ablation, not isolated repair effect. No runnable export or new execution."
+    },
+    {
+      "at": "2026-09-28T15:52:23.223810+00:00",
+      "action": "reward-alignment-static-audit",
+      "status": "completed-static-first-pass",
+      "games_with_manuals": 13,
+      "games_with_jax_source": 10,
+      "native_frames": 0,
+      "new_learner_runs": 0,
+      "panel_consumption": false,
+      "reservations_created": false,
+      "historical_runtime_sources_changed": false,
+      "upstream_writes": false,
+      "used_jax_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "local_development_commit": "0c2828349be1ac67e945d816865a1f38f2f7dfbc",
+      "evidence": "research/jaxatari/analysis/reward-alignment-20260928/README.md",
+      "scope": "Manual/source static audit with two subagents plus live open-issue review. Not a new ALE equivalence test; no panels consumed."
     }
   ],
   "standard_jaxatari_launcher_registry": {
