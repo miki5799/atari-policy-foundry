@@ -1,5 +1,39 @@
 # Current research state
 
+## JAXAtari CPU execution verified — 28 September 2026
+
+Standalone fork `c805a3d` with the Application Support assets: all 54 registered
+games exercised for reset/step/render/JIT/vmap/scan. 52 strict probes passed;
+Beam Rider's timed-out scan passed in isolation; Berzerk's tiny float difference
+passes rtol=1e-6/atol=1e-5 (not bit-identical). All eight primary games passed
+object/pixel training-wrapper transforms, explicit time limits, and one natural
+terminal episode each (57,862 native transitions). Completed upstream suites:
+136 passed, 10 skipped, zero failures; larger Frostbite/Montezuma lanes timed out,
+but their isolated Gymnasium checkers passed. No blanket full-suite/fidelity claim.
+
+Two API defects remain: ignored `mode`/`difficulty` and incorrect Gymnasium action
+labels (Pong reports 18 names for six actions). No upstream source modifications.
+4,277 source/asset files and interpreter/harness hashes unchanged. Reused CPU
+diagnostics, no policy learning or held-out panels; total frames across pytest
+are not fully instrumented. Evidence, harnesses, failed/partial attempts and limits:
+`maintenance/jaxatari-system-assets-20260928@a5a6f76`,
+`research/jaxatari/maintenance/execution-verification-20260928/RESULT.md`.
+
+
+## Donkey Kong four independent runs — 28 September 2026
+
+Fresh OCAtari-v0, JAX baseline-A2, v4 and v4.1.2 runs are learning with
+GPT-5.6-Sol/xhigh, user-supplied Nintendo manual and separate final panels.
+Learning deadlines 18:18–18:19 UTC (20:18–20:19 Berlin); automatic final
+validation follows subject to each version's original eligibility gates.
+Each has 7200 seconds; JAX additionally 1M native frames, OCAtari no central
+frame quota. JAX arms share the new public sensor; v4.1.2 retains sticky=0,
+A2/v4 sticky=.25. OCAtari's installed RAM detector has narrower object coverage;
+this is not a matched-sensor/simulator comparison. Targeted smoke consumed
+128 public-seed diagnostic frames. Four source commits, runtime hashes, exact
+reservations and live status paths: `research/donkeykong/launch-20260928/`.
+
+
 ## Reward alignment static audit — 28 September 2026
 
 Two-agent manual/source review covers 13 scaffold games, 10 implemented in used
