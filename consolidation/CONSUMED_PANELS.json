@@ -3007,6 +3007,7 @@
     }
   ],
   "new_learning_events": [
+    {"date": "2026-09-29", "kind": "donkeykong_gpt6_sol_pair", "evidence": "research/donkeykong/gpt6-sol-launch-20260929/launches.json", "runs": [{"run_id": "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01", "evaluation_seeds": [100000565, 100000566, 100000567, 100000568, 100000569, 100000570, 100000571, 100000572, 100000573, 100000574, 100000575, 100000576, 100000577, 100000578, 100000579, 100000580, 100000581, 100000582, 100000583, 100000584], "model": "gpt-6-sol", "reasoning_effort": "xhigh", "status": "learning"}, {"run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01", "evaluation_seeds": [100000585, 100000586, 100000587, 100000588, 100000589, 100000590, 100000591, 100000592, 100000593, 100000594, 100000595, 100000596, 100000597, 100000598, 100000599, 100000600, 100000601, 100000602, 100000603, 100000604], "model": "gpt-6-sol", "reasoning_effort": "xhigh", "status": "learning"}]},
     {
       "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
       "branch": "mspacman-v42-cont-20260911",

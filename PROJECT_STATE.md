@@ -1,5 +1,12 @@
 # Current research state
 
+## Donkey Kong GPT-6-Sol pair — 29 September 2026
+
+Fresh A2 and v4.1.2 learners launched with gpt-6-sol/xhigh, 1M frames / 7200s.
+Deadlines 13:24 UTC; separate twenty-seed final panels. A2 sticky .25, v4.1.2
+sticky 0. Clean capsules, original source versions and isolation checks retained.
+Evidence: `research/donkeykong/gpt6-sol-launch-20260929/`. Results pending.
+
 ## Donkey Kong v4 zero-sticky reevaluation — 29 September 2026
 
 Frozen v4 policy reevaluation launched on twenty fresh seeds, sticky .25 -> 0.
