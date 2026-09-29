@@ -1,5 +1,12 @@
 # Current research state
 
+## Donkey Kong v4 zero-sticky reevaluation — 29 September 2026
+
+Frozen v4 policy reevaluation launched on twenty fresh seeds, sticky .25 -> 0.
+No learning; original sensor, repeat, seed mapping and episode guards retained.
+Reservation, adapter and live evidence pointer:
+`research/donkeykong/v4-no-sticky-20260929/README.md`. Results pending.
+
 ## Five-paper Atari score and HNS audit — 28 September 2026
 
 Subagent extraction of NUDGE, SCoBots, BlendRL, GRAIL and ESBM records 252

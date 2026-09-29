@@ -1435,6 +1435,7 @@
     }
   ],
   "new_validation_events": [
+    {"run_kind": "posthoc_frozen_policy_sticky_ablation", "game": "donkeykong", "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/donkeykong-v4-no-sticky-20260929", "evaluation_seeds": [100000545, 100000546, 100000547, 100000548, 100000549, 100000550, 100000551, 100000552, 100000553, 100000554, 100000555, 100000556, 100000557, 100000558, 100000559, 100000560, 100000561, 100000562, 100000563, 100000564], "policy_sha256": "cea7525694c49256652168b26906a3e9d1244a45a85b811af0a5beb07ecc9abf", "evaluator_sha256": "a777061100fa077438e7e8bd7cb1276660771b1642a5e5635a1817ae25b07b08", "sticky_probability": 0.0, "reserved_at": 1790672432.291472, "status": "reserved-and-launched", "freshness": "Main ledger plus shared registry and retained run configs inspected; unknown external use not excluded.", "prior_attempt": "Failed before policy creation/reset/stepping; retained in attempt-01-prestep-failure", "evidence": "research/donkeykong/v4-no-sticky-20260929/README.md"},
     {
       "at": "2026-09-11T12:36:09.538688+00:00",
       "status": "completed",
