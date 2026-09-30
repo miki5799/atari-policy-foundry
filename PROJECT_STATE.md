@@ -1,5 +1,16 @@
 # Current research state
 
+## Kangaroo and Ms. Pac-Man v4.1.2 GPT-6-Sol launches — 30 September 2026
+
+Two fresh independent learners started on v4.1.2 source `48319d18` with
+GPT-6-Sol/xhigh, 7,200 seconds / 1M native learning frames each. Separate
+20-seed final panels were reserved in the shared registry before launch;
+both runs passed selected-Python/source-isolation preflight and entered
+learning. Sticky 0, repeat 4; no startup NOOP. Learning deadline is
+02:44 UTC (04:44 Berlin), followed by automatic final evaluation subject
+to the frozen-policy gate. Results pending. Live status and exact provenance:
+`research/jaxatari/runs/gpt6-v412-pair-20260930/`.
+
 ## Donkey Kong GPT-6-Sol pair — 29 September 2026
 
 Fresh A2 and v4.1.2 learners launched with gpt-6-sol/xhigh, 1M frames / 7200s.
