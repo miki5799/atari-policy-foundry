@@ -2,11 +2,14 @@
 
 ## Ms. Pac-Man v4.1.2 model matrix — 30 September 2026
 
-Three fresh independent learners now run on frozen v4.1.2 source:
-GPT-6.1-Sol/xhigh, GPT-6.1-Sol/medium and GPT-6-Luna/max. Each has 7,200
-seconds / 1M native learning frames and a separate reserved 20-seed final
-panel. CLI token accounting is active; results are pending. Exact run IDs,
-reservations and status paths: `research/jaxatari/runs/gpt6-v412-matrix-20260930/`.
+Three independent learners started on frozen v4.1.2 source:
+GPT-6.1-Sol/xhigh, GPT-6.1-Sol/medium and GPT-6-Luna/max. All three
+supervisor and learner processes subsequently disappeared without final results;
+the raw status files remain stale at "learning". Last charged learning frames:
+242,491 / 491,605 / 47,095 respectively. Panels remain reserved unused, and
+no complete CLI token usage event was emitted. No final score or model
+comparison is available from these attempts. Evidence, run IDs and paths:
+`research/jaxatari/runs/gpt6-v412-matrix-20260930/INTERRUPTION.json`.
 
 ## Ms. Pac-Man A2 model matrix and Kangaroo v4.1.2 — 30 September 2026
 
