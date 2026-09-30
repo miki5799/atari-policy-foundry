@@ -1,5 +1,18 @@
 # Current research state
 
+## Ms. Pac-Man A2 model matrix and Kangaroo v4.1.2 — 30 September 2026
+
+Four fresh independent learners are running: Ms. Pac-Man A2 with
+GPT-6.1-Sol/xhigh, GPT-6.1-Sol/medium and GPT-6-Luna/max, plus Kangaroo
+v4.1.2 with GPT-6-Luna/max. Each has 7,200 seconds / 1M learning frames and
+a separate 20-seed final panel. Two initial GPT-6.1-Sol attempts failed at
+CLI model authorization before any game frames; their panels remain reserved
+unused. Fresh replacement contexts use the app-bundled CLI, which passed a
+game-free model and token-usage probe. The Luna learners use standalone CLI.
+A one-shot read-only collector records CLI token usage or explicit missing
+telemetry per run. Results pending. Evidence and status paths:
+`research/jaxatari/runs/gpt6-model-matrix-20260930/`.
+
 ## Kangaroo and Ms. Pac-Man v4.1.2 GPT-6-Sol results — 30 September 2026
 
 Both fresh independent runs completed with learner exit code 0 and unchanged
