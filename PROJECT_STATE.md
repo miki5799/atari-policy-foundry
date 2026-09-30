@@ -2,13 +2,14 @@
 
 ## Ms. Pac-Man v4.1.2 matrix restarted — 30 September 2026
 
-Three fresh independent replacement runs are learning with GPT-6.1-Sol/xhigh,
-GPT-6.1-Sol/medium and GPT-6-Luna/max. They retain the original frozen v4.1.2
-contract, 7,200 seconds / 1M native frames and separate fresh 20-seed panels.
-Launchd owns the one-shot supervisors; process-bound caffeinate prevents idle
-sleep. Token parsing runs when each supervisor exits. Interrupted attempts and
-their unused panels remain preserved. Evidence and live paths:
-`research/jaxatari/runs/gpt6-v412-restart-20260930/`.
+Two replacement runs completed with 20 natural final episodes each and no
+guard censors: GPT-6.1-Sol/medium raw mean 8,348 (HNS 121.02%), and
+GPT-6-Luna/max 2,338 (HNS 30.56%). Frozen policies are unchanged and CLI
+token totals are reported. GPT-6.1-Sol/xhigh is still learning. All retain the
+original v4.1.2 contract, 7,200 seconds / 1M native frames and distinct
+20-seed panels. Launchd owns the one-shot supervisors. Interrupted attempts
+and their unused panels remain preserved. Evidence and live result paths:
+`research/jaxatari/runs/gpt6-v412-restart-20260930/STATUS.md`.
 
 ## Ms. Pac-Man v4.1.2 model matrix — 30 September 2026
 
