@@ -1,15 +1,16 @@
 # Current research state
 
-## Kangaroo and Ms. Pac-Man v4.1.2 GPT-6-Sol launches — 30 September 2026
+## Kangaroo and Ms. Pac-Man v4.1.2 GPT-6-Sol results — 30 September 2026
 
-Two fresh independent learners started on v4.1.2 source `48319d18` with
-GPT-6-Sol/xhigh, 7,200 seconds / 1M native learning frames each. Separate
-20-seed final panels were reserved in the shared registry before launch;
-both runs passed selected-Python/source-isolation preflight and entered
-learning. Sticky 0, repeat 4; no startup NOOP. Learning deadline is
-02:44 UTC (04:44 Berlin), followed by automatic final evaluation subject
-to the frozen-policy gate. Results pending. Live status and exact provenance:
-`research/jaxatari/runs/gpt6-v412-pair-20260930/`.
+Both fresh independent runs completed with learner exit code 0 and unchanged
+frozen policies. Ms. Pac-Man used 949,450 charged learning frames; all 20
+final episodes ended naturally, with raw mean 3,967, median 3,205 and IQM
+3,426. Kangaroo used 983,878 frames; all 20 final episodes reached the
+200,000-decision guard. Its repeated 945,200 recorded return is censored,
+so no complete-episode final score is available. Each run used its own
+reserved 20-seed panel, JAXAtari semantic-object observations, sticky 0 and
+repeat 4. No ALE-equivalence or cross-game score comparison is claimed.
+Evidence: `research/jaxatari/runs/gpt6-v412-pair-20260930/RESULT.md`.
 
 ## Donkey Kong GPT-6-Sol pair — 29 September 2026
 
