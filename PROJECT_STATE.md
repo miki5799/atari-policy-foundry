@@ -2040,3 +2040,17 @@ UTC, then automatic final evaluation on disjoint reserved 20-seed panels.
 Fresh exports, runtime hashes, preflight retry evidence and reservations are
 linked in `research/ocatari/kingkong-v0-20260928/`. These are launch snapshots,
 not completed results; consult the recorded private status paths.
+
+## Kangaroo A3 supplemental 180K-frame evaluation — 1 October 2026
+
+User requested Kangaroo policy evaluation at a 180,000-native-frame horizon.
+Scope clarification offered; initial scope is the completed A3 final policy from
+this conversation (current 6.1 A2 learner is still active). Frozen policy c9db2910
+and source570687a remain unchanged, sticky0/repeat4. Twenty fresh seeds
+100001045..100001064 reserved before execution; one-shot launchd evaluation
+PID18290 started13:03 UTC, two workers, decision cap45,000. Original 800K-frame
+results remain intact. Runtime files/packages/interpreter and policy checked
+before execution and rechecked afterward. Evidence and live path:
+`research/jaxatari/evaluations/kangaroo-a3-180k-20261001/`,
+`.local/jaxatari/evaluations/kangaroo-a3-180k-20261001/`. No policy adaptation;
+report horizon return and natural/horizon terminations separately.
