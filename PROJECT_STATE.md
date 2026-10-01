@@ -1,5 +1,38 @@
 # Current research state
 
+## Fresh Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh replicate reserved — 1 October 2026
+
+User requested a fresh Donkey Kong GPT-5.6-Sol/xhigh run following the four
+v4.1.2 results. It uses the same pinned source 0cafd39, current development pool
+0–23, sticky0, repeat4, v4-split-first and no startup NOOP as the new GPT-6.1
+comparison. Budget 7,200 seconds / 1M native learning frames; fresh sanitized
+15-file capsule, empty initial memory and no historical policies/findings.
+Final seeds 100001145–100001164 are reserved unused after the 311-file retained
+ledger/registry/source-repository freshness check. Runtime/CLI identity frozen;
+selected-file/dependency-metadata scope is explicit. One-shot launchd wrapper
+owns learning, freeze/final evaluation, awake protection and token collection.
+This is an additional independent replicate, not a continuation of the older
+5.6-Sol run. Distinct panels and one learner per new setting limit comparison.
+Evidence: `research/jaxatari/coordination/v412-donkeykong-sol56-20261001/`.
+
+## Four-game A2/v4.1.2 GPT-6.1-Sol/xhigh final snapshot — 1 October 2026
+
+All eight 20-seed final panels completed and are consumed; no associated learner,
+supervisor or awake process remains. Last v4.1.2 final finished17:20:53 Berlin.
+A2 / v4.1.2 raw means: Donkey Kong23785 /66200; Seaquest287933.5 /85403;
+Kangaroo121100 /716600; Frostbite156474.5 /5611. Kangaroo v4.1.2 is censored
+on all20 episodes and has no complete-episode mean; A2 Frostbite has six censors.
+Frostbite v4.1.2 learner exited1 after329259frames due model-capacity failure;
+its eligible frozen policy still completed20 natural finals. No complete token
+usage event exists for that attempt; other learners exited0 and tokens reported.
+All selected pinned runtime files match post-run snapshots and frozen policies
+are unchanged. Distinct panels, single learners, sticky/projection/seed/development
+protocol differences and CPU contention prevent causal scaffold ranking.
+Complete metrics, failures, runtime scope, usage and source identities:
+`research/jaxatari/coordination/v412-gpt61-four-games-20261001/FINAL.md` and
+`research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json`.
+Older launch/live snapshots below retain their historical scope.
+
 ## Four fresh v4.1.2 GPT-6.1-Sol/xhigh learners started — 1 October 2026
 
 User authorized Kangaroo, Donkey Kong, Frostbite and Seaquest. Each receives
