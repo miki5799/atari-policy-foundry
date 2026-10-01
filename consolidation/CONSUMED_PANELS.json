@@ -14530,7 +14530,7 @@
     "final_evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json"
   },
   "v412_donkeykong_sol56_20261001": {
-    "status": "reserved-unused",
+    "status": "learning-final-panel-reserved-unused",
     "evidence": "research/jaxatari/coordination/v412-donkeykong-sol56-20261001/",
     "runs": {
       "jaxatari-donkeykong-v412-sol-xhigh-20261001-01": {
@@ -14561,8 +14561,14 @@
           100001163,
           100001164
         ],
-        "config_sha256": "7d32dac8370d3e5c884c1b4dc3b08574eb4a84d1610f600c7088a590c07bbc64"
+        "config_sha256": "7d32dac8370d3e5c884c1b4dc3b08574eb4a84d1610f600c7088a590c07bbc64",
+        "state": "learning",
+        "started_at": "2026-10-01T16:12:49.673502+00:00",
+        "learning_deadline": "2026-10-01T18:12:49.673502+00:00",
+        "panel_status": "reserved-unused"
       }
-    }
+    },
+    "startup_evidence": "research/jaxatari/coordination/v412-donkeykong-sol56-20261001/startup-audit.json",
+    "checked_at": "2026-10-01T16:15:08.088137+00:00"
   }
 }

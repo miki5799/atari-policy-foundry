@@ -50,11 +50,19 @@
       "policy_bundle.py",
       "repair.py"
     ],
-    "state_at_record": "prepared-not-launched",
+    "state_at_record": "learning",
     "launchd_label": "local.jaxatari.jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20261001-01/launcher.plist",
     "launcher_sha256": "f28f3a78e498a482168ccc07d0ba599d214ae1e5eb1ebaf025a716aab69ed5dc",
     "planned_runtime_sha256": "fd667a05d25ee5a6d0845af4c40c5becce40083118017461e2528f6c5c6438e7",
-    "planned_runtime_files": 4278
+    "planned_runtime_files": 4278,
+    "started_at": "2026-10-01T16:12:49.673502+00:00",
+    "learning_deadline": "2026-10-01T18:12:49.673502+00:00",
+    "supervisor_pid": 24982,
+    "learner_pid": 25004,
+    "wrapper_pid": 24979,
+    "caffeinate_pid": 24983,
+    "charged_native_frames_at_record": 1948,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20261001-01/private/status.json"
   }
 ]

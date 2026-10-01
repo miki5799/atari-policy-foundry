@@ -17,7 +17,7 @@ Complete metrics, failures, runtime scope, usage and source identities:
 `research/jaxatari/coordination/v412-gpt61-four-games-20261001/FINAL.md` and
 `research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json`.
 Older launch/live snapshots below retain their historical scope.
-## Fresh Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh replicate reserved — 1 October 2026
+## Fresh Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh learner started — 1 October 2026
 
 User requested a fresh Donkey Kong GPT-5.6-Sol/xhigh run following the four
 v4.1.2 results. It uses the same pinned source 0cafd39, current development pool
@@ -30,6 +30,10 @@ selected-file/dependency-metadata scope is explicit. One-shot launchd wrapper
 owns learning, freeze/final evaluation, awake protection and token collection.
 This is an additional independent replicate, not a continuation of the older
 5.6-Sol run. Distinct panels and one learner per new setting limit comparison.
+Learner started at 16:12:49 UTC (18:12:49 Berlin); deadline 18:12:49 UTC
+(20:12:49 Berlin), then automatic final evaluation. Actual python/python3
+sandbox denials passed; all 4,278 pinned runtime files remain unchanged and
+first native game commands succeeded. Startup audit is retained in the record.
 Evidence: `research/jaxatari/coordination/v412-donkeykong-sol56-20261001/`.
 
 ## Four fresh v4.1.2 GPT-6.1-Sol/xhigh learners started — 1 October 2026
