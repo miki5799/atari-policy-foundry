@@ -1,5 +1,21 @@
 # Current research state
 
+## A3 baseline prepared and two runs reserved — 1 October 2026
+
+User-requested A3 is A2 with sticky probability zero; repeat4, initial seed split,
+zero startup actions, six-file public capsule, history, fold protocol and final
+policy interface remain unchanged. No memory/model/repair directives or restore.
+GPT-6.1-Sol/xhigh implementation agent committed `jaxatari-baseline-A3@570687a`;
+eight targeted synthetic tests passed, zero native game frames. Fresh Kangaroo
+and Donkey Kong learners use GPT-6.1-Sol/xhigh, 7200 seconds / 1M frames, each
+with a separate 20-seed final panel (100001005–24 and 100001025–44).
+One-shot launchd supervisors own learning/freeze/final evaluation. Design,
+reservations and authoritative live-status paths:
+`research/jaxatari/coordination/a3-kangaroo-donkeykong-20261001/`.
+Source base is Donkey Kong A2 99dd673; earlier model and panel differences mean
+comparisons with existing A2 results are descriptive, not a paired ablation.
+
+
 ## Fresh A2 Frostbite and Seaquest started — 1 October 2026
 
 User authorized GPT-5.6-Sol/xhigh for both games, 7,200 seconds / 1M native
@@ -14,6 +30,23 @@ files per run remain unchanged. Model tool commands completed without errors.
 One-shot launchd supervisors own freeze/final evaluation and awake protection.
 Preferred future model is GPT-6.1-Sol/xhigh; later runs are not dispatched here.
 Evidence: `research/jaxatari/coordination/a2-frostbite-seaquest-20261001/`.
+
+## All JAXAtari A2 outcomes reconciled — 1 October 2026
+
+Fourteen A2 attempts: nine completed summaries, one Seaquest evaluation with 20
+natural episodes but a failed HNS lookup, and four failures before final evaluation.
+No A2 learner remains active. All ten evaluated panels are consumed; four failed
+final reservations remain unused and cannot be reused. Older launch/preparation
+snapshots below retain their original scope; the shared registry is reconciled.
+Raw means include Frostbite 5,548.5; Seaquest 4,485.5 (reconstructed from retained
+episode records); Kangaroo 7,320; King Kong 736.25; Donkey Kong 35,170 (5.6-Sol)
+and 7,590 (6-Sol); Ms. Pac-Man 4,429.5 (5.6-Sol), 8,779.5 (6.1-Sol/xhigh),
+7,244.5 (6.1-Sol/medium) and 2,646.5 (6-Luna/max). Ten attempts have complete
+CLI usage events; four lack numeric token totals. Frostbite was memory-instrumented;
+source/game/CLI and distinct-panel differences preclude causal model comparisons.
+Seaquest has no original result.json or retained unchanged-runtime summary assertion.
+Complete run IDs, raw/median/IQM/HNS, frames, token/cache/reasoning totals and
+source paths: `research/jaxatari/analyses/a2-all-runs-20261001/report.json`. No new gameplay.
 
 ## Ms. Pac-Man v4.1.2 matrix restarted — 30 September 2026
 

@@ -1,0 +1,9 @@
+# Baseline A3: A2 without sticky actions
+
+A3 estimates the effect of removing sticky action execution from the A2 baseline. The only intended methodological change is sticky probability .25 -> 0. Native game randomness, seed splitting, reset/startup, action repeat four, manuals, public object sensors, action mapping, policy API, history inspection, native-frame accounting, two-hour wall limit, development folds and isolated final evaluation remain the A2 contract. No new randomized NOOP starts or privileged access are introduced.
+
+The baseline prompt remains a general policy coding/evaluation/improvement task. No MEMORY.md, MODEL.md or FRONTIERS.md; no explicit world-model, cross-phase memory, counterfactual repair or tool-building instruction; no checkpoint/restore endpoint. An agent may spontaneously write analysis scripts and maintain policy-local state using ordinary capsule files.
+
+Implementation delegated at the user's request to GPT-6.1-Sol/xhigh, based on Donkey Kong A2 commit99dd673 (which already includes Kangaroo and HNS reporting fixes). Fresh Kangaroo and Donkey Kong discovery runs use GPT-6.1-Sol/xhigh, 7200 seconds, 1M native learning frames and distinct freshly reserved 20-seed final panels. No historical policies or findings transfer. The implementation agent is a coordinator, not one of the independent game learners.
+
+Pinned one-shot launchd supervisors survive the chat lifecycle and own freeze/final evaluation, with no automatic restarts. Source/runtime identity and actual public-Python sandbox denial checks precede learning. Only targeted checks are needed for the control change. Old runs, methods and sensors are preserved. Final summaries must distinguish natural endings from censors; changing learner model versus older A2 runs and using separate panels limits causal comparisons.
