@@ -20,3 +20,11 @@ dispatch and wrapper claims, launchd lifecycle/awake protection, automatic polic
 freeze/final 20-seed evaluation and CLI token collection are retained. launches.json
 is the token collector's JSON list manifest. Failed attempts are preserved and not
 silently restarted or substituted.
+
+## User cancellation
+
+User explicitly cancelled this new replicate after recalling the completed
+28 September 5.6-Sol/xhigh result (82,100 mean). Stopped 18:22:27 Berlin after
+31,040 native frames. launchd job unloaded; all captured child processes gone.
+No final evaluation occurred. Original logs/capsule and pre-cancellation status
+are preserved in cancellation.json. Reserved seeds remain excluded from reuse.

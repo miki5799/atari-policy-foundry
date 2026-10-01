@@ -1,19 +1,12 @@
-## Fresh Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh learner started — 1 October 2026
+## New Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh replicate cancelled — 1 October 2026
 
-User requested a fresh Donkey Kong GPT-5.6-Sol/xhigh run following the four
-v4.1.2 results. It uses the same pinned source 0cafd39, current development pool
-0–23, sticky0, repeat4, v4-split-first and no startup NOOP as the new GPT-6.1
-comparison. Budget 7,200 seconds / 1M native learning frames; fresh sanitized
-15-file capsule, empty initial memory and no historical policies/findings.
-Final seeds 100001145–100001164 are reserved unused after the 311-file retained
-ledger/registry/source-repository freshness check. Runtime/CLI identity frozen;
-selected-file/dependency-metadata scope is explicit. One-shot launchd wrapper
-owns learning, freeze/final evaluation, awake protection and token collection.
-This is an additional independent replicate, not a continuation of the older
-5.6-Sol run. Distinct panels and one learner per new setting limit comparison.
-Learner started at 16:12:49 UTC (18:12:49 Berlin); deadline 18:12:49 UTC
-(20:12:49 Berlin), then automatic final evaluation. Actual python/python3
-sandbox denials passed; all 4,278 pinned runtime files remain unchanged and
-first native game commands succeeded. Startup audit is retained in the record.
-Evidence: `research/jaxatari/coordination/v412-donkeykong-sol56-20261001/`.
+User noticed the existing completed 28 September GPT-5.6-Sol/xhigh Donkey Kong
+v4.1.2 result (mean 82,100, twenty natural finals) and explicitly requested aborting
+only the newly started replicate. New run jaxatari-donkeykong-v412-sol-xhigh-20261001-01
+started 18:12:49 Berlin and was stopped at 18:22:27 Berlin after 31,040 charged
+native frames. Its launchd job is unloaded and all captured descendants are gone.
+No final evaluation/result was produced. Original capsule, private events and
+pre-cancellation status snapshots remain preserved. Final seeds 100001145–164
+remain reserved unused and must not be reused. Existing completed runs are intact.
+Evidence: `research/jaxatari/coordination/v412-donkeykong-sol56-20261001/cancellation.json`.
 
