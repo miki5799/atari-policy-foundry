@@ -14210,7 +14210,7 @@
     }
   ],
   "v412_gpt61_four_games_20261001": {
-    "status": "reserved-unused",
+    "status": "learning-final-panels-reserved-unused",
     "evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/",
     "runs": {
       "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01": {
@@ -14241,7 +14241,11 @@
           100001083,
           100001084
         ],
-        "config_sha256": "0ad1beff784b5898c721913b56a72f37f9c22fe7b9b4218809bba74baccdea54"
+        "config_sha256": "0ad1beff784b5898c721913b56a72f37f9c22fe7b9b4218809bba74baccdea54",
+        "state": "learning",
+        "started_at": "2026-10-01T13:44:28.773734+00:00",
+        "learning_deadline": "2026-10-01T15:44:28.773734+00:00",
+        "panel_status": "reserved-unused"
       },
       "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "donkeykong",
@@ -14271,7 +14275,11 @@
           100001103,
           100001104
         ],
-        "config_sha256": "78ce73196e922fa7376823bd4da1b35b156ec25f917dc232ffcc39f0e3ed4a81"
+        "config_sha256": "78ce73196e922fa7376823bd4da1b35b156ec25f917dc232ffcc39f0e3ed4a81",
+        "state": "learning",
+        "started_at": "2026-10-01T13:44:28.773762+00:00",
+        "learning_deadline": "2026-10-01T15:44:28.773762+00:00",
+        "panel_status": "reserved-unused"
       },
       "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "frostbite",
@@ -14301,7 +14309,11 @@
           100001123,
           100001124
         ],
-        "config_sha256": "984190dc302a93cde19a1414f1aae28ab51a83ef5b46461e96abb33236c3aa45"
+        "config_sha256": "984190dc302a93cde19a1414f1aae28ab51a83ef5b46461e96abb33236c3aa45",
+        "state": "learning",
+        "started_at": "2026-10-01T13:44:28.779632+00:00",
+        "learning_deadline": "2026-10-01T15:44:28.779632+00:00",
+        "panel_status": "reserved-unused"
       },
       "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "seaquest",
@@ -14331,8 +14343,14 @@
           100001143,
           100001144
         ],
-        "config_sha256": "f6eb6cc550627bed8f06c9d679c7f056eaa2a89f1fce1bcbbda43a1069f7eadc"
+        "config_sha256": "f6eb6cc550627bed8f06c9d679c7f056eaa2a89f1fce1bcbbda43a1069f7eadc",
+        "state": "learning",
+        "started_at": "2026-10-01T13:44:28.779747+00:00",
+        "learning_deadline": "2026-10-01T15:44:28.779747+00:00",
+        "panel_status": "reserved-unused"
       }
-    }
+    },
+    "startup_evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/startup-audit.json",
+    "checked_at": "2026-10-01T13:47:04.268709+00:00"
   }
 }

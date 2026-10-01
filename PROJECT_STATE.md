@@ -1,6 +1,6 @@
 # Current research state
 
-## Four fresh v4.1.2 GPT-6.1-Sol/xhigh runs reserved — 1 October 2026
+## Four fresh v4.1.2 GPT-6.1-Sol/xhigh learners started — 1 October 2026
 
 User authorized Kangaroo, Donkey Kong, Frostbite and Seaquest. Each receives
 7,200 seconds / 1M native learning frames and only a fresh sanitized 15-file
@@ -12,6 +12,11 @@ v4-split-first seed mapping and no startup NOOP retained. Fresh 20-seed panels:
 All runnable synthetic checks passed (31/31 core, 33/33 Seaquest); three optional
 isolated checks per source skipped. Actual sandbox checks run before learning.
 launchd-owned one-shot wrappers supply awake protection and token collection.
+All four started 13:44:28 UTC (15:44 Berlin); deadline 15:44:28 UTC
+(17:44 Berlin), then automatic final evaluation. Actual python/python3 sandbox
+denials passed; all 4,273–4,278 pinned files per run are unchanged. Live learners
+and launchd-owned supervisor/awake processes verified; native commands succeed.
+Startup evidence: `research/jaxatari/coordination/v412-gpt61-four-games-20261001/startup-audit.json`.
 Historical Frostbite v4.1.2 used earlier protected folds; this run uses the current
 shared development pool. A2 comparisons also differ in sticky actions and public
 observation/seed contracts; independent panels and CPU contention are explicit.
