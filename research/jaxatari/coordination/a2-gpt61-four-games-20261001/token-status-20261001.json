@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "generated_at": "2026-10-01T13:36:16.452451+00:00",
+  "usage_contract": "Learner Codex CLI JSON turn.completed usage, not coordinator or diagnostic tokens.",
+  "runs": [
+    {
+      "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "game": "seaquest",
+      "run_state": "completed",
+      "charged_native_frames": 972796,
+      "event_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01/private/learner-events.jsonl.gz",
+      "usage_events": 1,
+      "token_status": "reported",
+      "tokens": {
+        "input_tokens": 3256530,
+        "cached_input_tokens": 3091968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29844,
+        "reasoning_output_tokens": 18118,
+        "uncached_input_tokens": 164562
+      },
+      "note": "Reasoning output tokens are included in output_tokens and are not added again."
+    },
+    {
+      "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "game": "frostbite",
+      "run_state": "completed",
+      "charged_native_frames": 999321,
+      "event_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01/private/learner-events.jsonl.gz",
+      "usage_events": 1,
+      "token_status": "reported",
+      "tokens": {
+        "input_tokens": 7384867,
+        "cached_input_tokens": 7184512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45958,
+        "reasoning_output_tokens": 24893,
+        "uncached_input_tokens": 200355
+      },
+      "note": "Reasoning output tokens are included in output_tokens and are not added again."
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "game": "donkeykong",
+      "run_state": "learning",
+      "charged_native_frames": 507521,
+      "event_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01/private/learner-events.jsonl",
+      "usage_events": 0,
+      "token_status": "pending",
+      "tokens": null
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "game": "kangaroo",
+      "run_state": "completed",
+      "charged_native_frames": 964187,
+      "event_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01/private/learner-events.jsonl.gz",
+      "usage_events": 1,
+      "token_status": "reported",
+      "tokens": {
+        "input_tokens": 11660704,
+        "cached_input_tokens": 11290624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58213,
+        "reasoning_output_tokens": 40433,
+        "uncached_input_tokens": 370080
+      },
+      "note": "Reasoning output tokens are included in output_tokens and are not added again."
+    }
+  ]
+}
