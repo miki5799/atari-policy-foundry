@@ -1,6 +1,6 @@
 # Current research state
 
-## A3 baseline prepared and two runs reserved — 1 October 2026
+## A3 baseline: Kangaroo and Donkey Kong learning — 1 October 2026
 
 User-requested A3 is A2 with sticky probability zero; repeat4, initial seed split,
 zero startup actions, six-file public capsule, history, fold protocol and final
@@ -9,6 +9,8 @@ GPT-6.1-Sol/xhigh implementation agent committed `jaxatari-baseline-A3@570687a`;
 eight targeted synthetic tests passed, zero native game frames. Fresh Kangaroo
 and Donkey Kong learners use GPT-6.1-Sol/xhigh, 7200 seconds / 1M frames, each
 with a separate 20-seed final panel (100001005–24 and 100001025–44).
+Both learners passed sandbox preflight and started at 11:16:31 UTC; learning
+deadline 13:16:31 UTC (15:16 Berlin), then automatic final evaluation.
 One-shot launchd supervisors own learning/freeze/final evaluation. Design,
 reservations and authoritative live-status paths:
 `research/jaxatari/coordination/a3-kangaroo-donkeykong-20261001/`.

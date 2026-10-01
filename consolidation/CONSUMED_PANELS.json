@@ -13813,7 +13813,7 @@
     "started_at": "2026-10-01T11:08:17+00:00"
   },
   "a3_kangaroo_donkeykong_20261001": {
-    "status": "reserved-not-launched",
+    "status": "learning-snapshot",
     "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
     "scaffold": "jaxatari-baseline-A3",
     "model": "gpt-6.1-sol",
@@ -13880,6 +13880,7 @@
           100001044
         ]
       }
-    ]
+    ],
+    "started_at": "2026-10-01T11:16:31.702285+00:00"
   }
 }

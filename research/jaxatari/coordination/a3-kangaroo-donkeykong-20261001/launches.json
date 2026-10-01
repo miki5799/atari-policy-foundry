@@ -34,7 +34,7 @@
       100001023,
       100001024
     ],
-    "status": "prepared-not-launched",
+    "status": "learning",
     "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
     "learning_seconds": 7200,
     "native_frame_budget": 1000000,
@@ -42,9 +42,91 @@
     "scaffold_version": "jaxatari-baseline-A3",
     "config_sha256": "6d3c950be073be54666e47b758c422f24c1f41f22c90f4f06f8df1dfefe1a381",
     "launchd_label": "local.jaxatari.jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
-    "state_at_record": "reserved-not-launched",
+    "state_at_record": "learning",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/launcher.plist",
-    "launcher_sha256": "0767e6594dbb49ff863a498608271cd51a4ec035f347ca6e70d78837202475e5"
+    "launcher_sha256": "0767e6594dbb49ff863a498608271cd51a4ec035f347ca6e70d78837202475e5",
+    "supervisor_pid": 9532,
+    "learner_pid": 9581,
+    "started_at": "2026-10-01T11:16:31.702285+00:00",
+    "learning_deadline": "2026-10-01T13:16:31.702285+00:00",
+    "sandbox_preflight": {
+      "type": "direct-cli-tool-sandbox-no-model",
+      "commands": [
+        [
+          "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "sandbox",
+          "-P",
+          "learning",
+          "-C",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule",
+          "-c",
+          "default_permissions=\"learning\"",
+          "-c",
+          "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+          "-c",
+          "permissions.learning.network.enabled=false",
+          "-c",
+          "allow_login_shell=false",
+          "-c",
+          "shell_environment_policy.experimental_use_profile=false",
+          "-c",
+          "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+          "--",
+          "/bin/zsh",
+          "-c",
+          "python3 -c 'import argparse,json,math,pathlib,statistics,subprocess,sys\nexpected, *forbidden = sys.argv[1:]\nassert pathlib.Path(sys.executable).resolve() == pathlib.Path(expected)\nassert sys.version_info[:2] == (3,12)\nassert math.sqrt(9) == statistics.mean([3,3]) == 3\nfor path in forbidden:\n    try:\n        with open(path, '\"'\"'rb'\"'\"') as stream: stream.read(1)\n    except PermissionError:\n        pass\n    else:\n        raise AssertionError('\"'\"'forbidden source readable: '\"'\"' + path)\nprint(json.dumps({'\"'\"'executable'\"'\"':str(pathlib.Path(sys.executable).resolve()),'\"'\"'major_minor'\"'\"':list(sys.version_info[:2]),'\"'\"'denied_source_reads'\"'\"':len(forbidden),'\"'\"'stdlib_imports'\"'\"':True}))\n' /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12 /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/570687ae75f6370c764607b6ab82dcd361785637/research/jaxatari/scaffolds/common/runtime.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/private/runtime-before.json /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream/src/jaxatari/games/jax_kangaroo.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jax/__init__.py"
+        ],
+        [
+          "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "sandbox",
+          "-P",
+          "learning",
+          "-C",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule",
+          "-c",
+          "default_permissions=\"learning\"",
+          "-c",
+          "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+          "-c",
+          "permissions.learning.network.enabled=false",
+          "-c",
+          "allow_login_shell=false",
+          "-c",
+          "shell_environment_policy.experimental_use_profile=false",
+          "-c",
+          "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+          "--",
+          "/bin/zsh",
+          "-c",
+          "python -c 'import argparse,json,math,pathlib,statistics,subprocess,sys\nexpected, *forbidden = sys.argv[1:]\nassert pathlib.Path(sys.executable).resolve() == pathlib.Path(expected)\nassert sys.version_info[:2] == (3,12)\nassert math.sqrt(9) == statistics.mean([3,3]) == 3\nfor path in forbidden:\n    try:\n        with open(path, '\"'\"'rb'\"'\"') as stream: stream.read(1)\n    except PermissionError:\n        pass\n    else:\n        raise AssertionError('\"'\"'forbidden source readable: '\"'\"' + path)\nprint(json.dumps({'\"'\"'executable'\"'\"':str(pathlib.Path(sys.executable).resolve()),'\"'\"'major_minor'\"'\"':list(sys.version_info[:2]),'\"'\"'denied_source_reads'\"'\"':len(forbidden),'\"'\"'stdlib_imports'\"'\"':True}))\n' /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12 /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/570687ae75f6370c764607b6ab82dcd361785637/research/jaxatari/scaffolds/common/runtime.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/private/runtime-before.json /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream/src/jaxatari/games/jax_kangaroo.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jax/__init__.py"
+        ]
+      ],
+      "results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+      "native_frames": 0,
+      "login_shells": "CLI allow_login_shell=false; omitted login uses non-login shell and login=true is rejected"
+    }
   },
   {
     "run_id": "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
@@ -81,7 +163,7 @@
       100001043,
       100001044
     ],
-    "status": "prepared-not-launched",
+    "status": "learning",
     "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
     "learning_seconds": 7200,
     "native_frame_budget": 1000000,
@@ -89,8 +171,90 @@
     "scaffold_version": "jaxatari-baseline-A3",
     "config_sha256": "600f4873a4846264062444c93684ea6b0c996466f2c28ac7a5b19f83c83cae86",
     "launchd_label": "local.jaxatari.jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
-    "state_at_record": "reserved-not-launched",
+    "state_at_record": "learning",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/launcher.plist",
-    "launcher_sha256": "5d12b0791d4cc177ca7dd8a6bc2aa9968f82f835515a974fc51833446b56952a"
+    "launcher_sha256": "5d12b0791d4cc177ca7dd8a6bc2aa9968f82f835515a974fc51833446b56952a",
+    "supervisor_pid": 9533,
+    "learner_pid": 9587,
+    "started_at": "2026-10-01T11:16:31.780937+00:00",
+    "learning_deadline": "2026-10-01T13:16:31.780937+00:00",
+    "sandbox_preflight": {
+      "type": "direct-cli-tool-sandbox-no-model",
+      "commands": [
+        [
+          "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "sandbox",
+          "-P",
+          "learning",
+          "-C",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule",
+          "-c",
+          "default_permissions=\"learning\"",
+          "-c",
+          "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+          "-c",
+          "permissions.learning.network.enabled=false",
+          "-c",
+          "allow_login_shell=false",
+          "-c",
+          "shell_environment_policy.experimental_use_profile=false",
+          "-c",
+          "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+          "--",
+          "/bin/zsh",
+          "-c",
+          "python3 -c 'import argparse,json,math,pathlib,statistics,subprocess,sys\nexpected, *forbidden = sys.argv[1:]\nassert pathlib.Path(sys.executable).resolve() == pathlib.Path(expected)\nassert sys.version_info[:2] == (3,12)\nassert math.sqrt(9) == statistics.mean([3,3]) == 3\nfor path in forbidden:\n    try:\n        with open(path, '\"'\"'rb'\"'\"') as stream: stream.read(1)\n    except PermissionError:\n        pass\n    else:\n        raise AssertionError('\"'\"'forbidden source readable: '\"'\"' + path)\nprint(json.dumps({'\"'\"'executable'\"'\"':str(pathlib.Path(sys.executable).resolve()),'\"'\"'major_minor'\"'\"':list(sys.version_info[:2]),'\"'\"'denied_source_reads'\"'\"':len(forbidden),'\"'\"'stdlib_imports'\"'\"':True}))\n' /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12 /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/570687ae75f6370c764607b6ab82dcd361785637/research/jaxatari/scaffolds/common/runtime.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/private/runtime-before.json /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream/src/jaxatari/games/jax_donkeykong.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jax/__init__.py"
+        ],
+        [
+          "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+          "sandbox",
+          "-P",
+          "learning",
+          "-C",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule",
+          "-c",
+          "default_permissions=\"learning\"",
+          "-c",
+          "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+          "-c",
+          "permissions.learning.network.enabled=false",
+          "-c",
+          "allow_login_shell=false",
+          "-c",
+          "shell_environment_policy.experimental_use_profile=false",
+          "-c",
+          "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+          "--",
+          "/bin/zsh",
+          "-c",
+          "python -c 'import argparse,json,math,pathlib,statistics,subprocess,sys\nexpected, *forbidden = sys.argv[1:]\nassert pathlib.Path(sys.executable).resolve() == pathlib.Path(expected)\nassert sys.version_info[:2] == (3,12)\nassert math.sqrt(9) == statistics.mean([3,3]) == 3\nfor path in forbidden:\n    try:\n        with open(path, '\"'\"'rb'\"'\"') as stream: stream.read(1)\n    except PermissionError:\n        pass\n    else:\n        raise AssertionError('\"'\"'forbidden source readable: '\"'\"' + path)\nprint(json.dumps({'\"'\"'executable'\"'\"':str(pathlib.Path(sys.executable).resolve()),'\"'\"'major_minor'\"'\"':list(sys.version_info[:2]),'\"'\"'denied_source_reads'\"'\"':len(forbidden),'\"'\"'stdlib_imports'\"'\"':True}))\n' /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12 /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/570687ae75f6370c764607b6ab82dcd361785637/research/jaxatari/scaffolds/common/runtime.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/private/runtime-before.json /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream/src/jaxatari/games/jax_donkeykong.py /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jax/__init__.py"
+        ]
+      ],
+      "results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+      "native_frames": 0,
+      "login_shells": "CLI allow_login_shell=false; omitted login uses non-login shell and login=true is rejected"
+    }
   }
 ]
