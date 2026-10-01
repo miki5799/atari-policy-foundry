@@ -1,5 +1,23 @@
 # Current research state
 
+## Local Focus dashboard implemented — 1 October 2026
+
+User selected the Focus interface and requested a minimal read-only dashboard.
+Implementation `feat/run-dashboard-20261001@76d3eb4` adds a Python standard-library
+HTTP server and static UI; no build, packages or dashboard database. Start and
+maintenance instructions: `tools/run_dashboard/README.md` on that branch;
+validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
+Implementation worktree: canonical repo `.local/run-dashboard/`.
+Local session server: `http://127.0.0.1:8765`, with process/log pointers in
+`.local/run-dashboard-server.json`. It is not a login service.
+Existing JAX/OCAtari run files provide phase, learning budgets, available tests,
+final progress and events. Fourteen synthetic checks and desktop/mobile browser
+inspection passed; discovery found 95 runs. Sample RSS ~17 MiB, warm requests
+~2–30 ms; not a performance guarantee. Large compressed histories stay closed,
+so archived development scores can be unavailable. Tokens/game images deferred.
+Zero simulator steps, learner launches, seed reservations or panel consumption;
+no frozen run/runtime modifications. Main ledger records maintenance only.
+
 ## Seaquest Sol policies audited offline — 1 October 2026
 
 User treats completed gameplay as successful even when a result-summary/HNS

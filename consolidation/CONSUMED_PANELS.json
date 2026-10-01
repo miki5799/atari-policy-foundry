@@ -11864,6 +11864,20 @@
       "simulation_frames": 0,
       "panels_consumed": [],
       "limitations": "Literature only; nominal HNS explicitly flagged for non-matched protocols. No experiment execution."
+    },
+    {
+      "date": "2026-10-01",
+      "action": "local-read-only-run-dashboard",
+      "status": "implemented-and-verified",
+      "implementation_branch": "feat/run-dashboard-20261001",
+      "implementation_commit": "76d3eb4",
+      "evidence": "research/maintenance/run-dashboard-20261001/RESULT.md",
+      "native_frames": 0,
+      "new_learner_runs": 0,
+      "panel_consumption": false,
+      "reservations_created": false,
+      "historical_runtime_sources_changed": false,
+      "scope": "Read existing JAX/OCAtari metadata; 14 synthetic tests, browser QA and small overhead sample. No token/game-image integration; no large compressed-history inflation."
     }
   ],
   "standard_jaxatari_launcher_registry": {
