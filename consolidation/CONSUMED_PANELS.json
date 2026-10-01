@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -13882,5 +13882,133 @@
       }
     ],
     "started_at": "2026-10-01T11:16:31.702285+00:00"
+  },
+  "a2_gpt61_four_games_scheduled_20261001": {
+    "status": "reserved-unused-scheduled",
+    "not_before_utc": "2026-10-01T11:55:52+00:00",
+    "evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/",
+    "freshness_limitation": "268 retained metadata files and semantic seed fields checked; unrecorded external use cannot be excluded.",
+    "runs": {
+      "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01": {
+        "game": "seaquest",
+        "evaluation_seeds": [
+          100000925,
+          100000926,
+          100000927,
+          100000928,
+          100000929,
+          100000930,
+          100000931,
+          100000932,
+          100000933,
+          100000934,
+          100000935,
+          100000936,
+          100000937,
+          100000938,
+          100000939,
+          100000940,
+          100000941,
+          100000942,
+          100000943,
+          100000944
+        ],
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "config_sha256": "4486c6e0bee08e64bf5f1504aea28fc12097adf6a9fc785153ee58f5611aa054",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01"
+      },
+      "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01": {
+        "game": "frostbite",
+        "evaluation_seeds": [
+          100000945,
+          100000946,
+          100000947,
+          100000948,
+          100000949,
+          100000950,
+          100000951,
+          100000952,
+          100000953,
+          100000954,
+          100000955,
+          100000956,
+          100000957,
+          100000958,
+          100000959,
+          100000960,
+          100000961,
+          100000962,
+          100000963,
+          100000964
+        ],
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "config_sha256": "beadc9f01c6033e7bb59084c19f0189bb0e2c0b000633f425ce6429c6bcaf7b3",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01"
+      },
+      "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01": {
+        "game": "donkeykong",
+        "evaluation_seeds": [
+          100000965,
+          100000966,
+          100000967,
+          100000968,
+          100000969,
+          100000970,
+          100000971,
+          100000972,
+          100000973,
+          100000974,
+          100000975,
+          100000976,
+          100000977,
+          100000978,
+          100000979,
+          100000980,
+          100000981,
+          100000982,
+          100000983,
+          100000984
+        ],
+        "source_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "config_sha256": "142a0a0f25de02bcedac2572fefaf1e3059cf099f4c15d12b7f33051481f40d5",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01"
+      },
+      "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01": {
+        "game": "kangaroo",
+        "evaluation_seeds": [
+          100000985,
+          100000986,
+          100000987,
+          100000988,
+          100000989,
+          100000990,
+          100000991,
+          100000992,
+          100000993,
+          100000994,
+          100000995,
+          100000996,
+          100000997,
+          100000998,
+          100000999,
+          100001000,
+          100001001,
+          100001002,
+          100001003,
+          100001004
+        ],
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "config_sha256": "10acd894eff4bb3be175c5877fd12ad11a5ecb51729887eeb193be637da732df",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01"
+      }
+    }
   }
 }

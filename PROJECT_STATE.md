@@ -1,5 +1,22 @@
 # Current research state
 
+## Four A2 GPT-6.1-Sol/xhigh runs reserved for delayed start — 1 October 2026
+
+User requested the remaining Seaquest, Frostbite, Donkey Kong and Kangaroo A2
+runs 45 minutes after 11:10:52 UTC: not before 11:55:52 UTC (13:55:52 Berlin).
+Each fresh independent learner receives 7,200 seconds / 1M native learning
+frames and only a sanitized six-file capsule. Source 0bc4302 is pinned for
+Seaquest/Frostbite/Kangaroo; Donkey Kong uses its matching A2 source 99dd673.
+Fresh 20-seed panels: 100000925–944 / 100000945–964 / 100000965–984 /
+100000985–100001004, respectively. Reserved unused; no learner launched yet.
+Runtime fingerprints cover 4,243 / 4,251 files, interpreter and package versions.
+Codex heartbeat schedules the one-time dispatch; launchd owns run lifecycles.
+One-shot claims prevent duplicate dispatch and failed starts are not retried.
+Original A2 folds, sticky .25, repeat four, no startup NOOP and no memory
+instrumentation retained. Four concurrent CPU runs may contend with the two
+5.6-Sol runs, so wall-time comparisons require that limitation.
+Evidence and exact launch plan: `research/jaxatari/coordination/a2-gpt61-four-games-20261001/`.
+
 ## A3 baseline: Kangaroo and Donkey Kong learning — 1 October 2026
 
 User-requested A3 is A2 with sticky probability zero; repeat4, initial seed split,
