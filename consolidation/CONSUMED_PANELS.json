@@ -13940,7 +13940,7 @@
     "started_at": "2026-10-01T11:16:31.702285+00:00"
   },
   "a2_gpt61_four_games_scheduled_20261001": {
-    "status": "final-panels-consumed",
+    "status": "mixed-completed-learning-evaluating",
     "not_before_utc": "2026-10-01T11:55:52+00:00",
     "evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/",
     "freshness_limitation": "268 retained metadata files and semantic seed fields checked; unrecorded external use cannot be excluded.",
@@ -14003,14 +14003,7 @@
         "raw_mean": 287933.5,
         "full_natural_episodes": 20,
         "guard_censored": 0,
-        "failed_episodes": 0,
-        "mean": 287933.5,
-        "natural_episodes": 20,
-        "learning_frames": 972796,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T13:02:22.316591+00:00",
-        "token_status": "reported"
+        "failed_episodes": 0
       },
       "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "frostbite",
@@ -14070,14 +14063,7 @@
         "raw_mean": 156474.5,
         "full_natural_episodes": 14,
         "guard_censored": 6,
-        "failed_episodes": 0,
-        "mean": 156474.5,
-        "natural_episodes": 14,
-        "learning_frames": 999321,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T13:29:28.473047+00:00",
-        "token_status": "reported"
+        "failed_episodes": 0
       },
       "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "donkeykong",
@@ -14108,43 +14094,15 @@
         "reasoning_effort": "xhigh",
         "config_sha256": "142a0a0f25de02bcedac2572fefaf1e3059cf099f4c15d12b7f33051481f40d5",
         "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
-        "state": "completed",
+        "state": "learning",
         "started_at": "2026-10-01T12:26:32.890575+00:00",
         "learning_deadline": "2026-10-01T14:26:32.890575+00:00",
-        "panel_status": "consumed",
-        "consumed_seeds": [
-          100000965,
-          100000966,
-          100000967,
-          100000968,
-          100000969,
-          100000970,
-          100000971,
-          100000972,
-          100000973,
-          100000974,
-          100000975,
-          100000976,
-          100000977,
-          100000978,
-          100000979,
-          100000980,
-          100000981,
-          100000982,
-          100000983,
-          100000984
-        ],
+        "panel_status": "reserved-unused",
+        "consumed_seeds": [],
         "raw_mean": null,
         "full_natural_episodes": null,
-        "guard_censored": 0,
-        "failed_episodes": 0,
-        "mean": 23785.0,
-        "natural_episodes": 20,
-        "learning_frames": 979042,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T13:47:23.385805+00:00",
-        "token_status": "reported"
+        "guard_censored": null,
+        "failed_episodes": null
       },
       "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "kangaroo",
@@ -14204,22 +14162,14 @@
         "raw_mean": 121100.0,
         "full_natural_episodes": 20,
         "guard_censored": 0,
-        "failed_episodes": 0,
-        "mean": 121100.0,
-        "natural_episodes": 20,
-        "learning_frames": 964187,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T13:34:44.949878+00:00",
-        "token_status": "reported"
+        "failed_episodes": 0
       }
     },
     "automation_id": "vier-a2-l-ufe-mit-6-1-sol-starten",
     "automation_status": "deleted",
     "manual_start_evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/manual-start-audit.json",
-    "status_checked_at": "2026-10-01T16:11:52.837527+00:00",
-    "current_status_evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/current-status-20261001.json",
-    "final_evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json"
+    "status_checked_at": "2026-10-01T13:36:03.369466+00:00",
+    "current_status_evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/current-status-20261001.json"
   },
   "supplementary_horizon_evaluations": [
     {
@@ -14260,7 +14210,7 @@
     }
   ],
   "v412_gpt61_four_games_20261001": {
-    "status": "final-panels-consumed",
+    "status": "learning-final-panels-reserved-unused",
     "evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/",
     "runs": {
       "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01": {
@@ -14292,41 +14242,10 @@
           100001084
         ],
         "config_sha256": "0ad1beff784b5898c721913b56a72f37f9c22fe7b9b4218809bba74baccdea54",
-        "state": "completed",
+        "state": "learning",
         "started_at": "2026-10-01T13:44:28.773734+00:00",
         "learning_deadline": "2026-10-01T15:44:28.773734+00:00",
-        "panel_status": "consumed",
-        "mean": 716600.0,
-        "natural_episodes": 0,
-        "guard_censored": 20,
-        "failed_episodes": 0,
-        "learning_frames": 995982,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T15:11:43.296414+00:00",
-        "token_status": "reported",
-        "consumed_seeds": [
-          100001065,
-          100001066,
-          100001067,
-          100001068,
-          100001069,
-          100001070,
-          100001071,
-          100001072,
-          100001073,
-          100001074,
-          100001075,
-          100001076,
-          100001077,
-          100001078,
-          100001079,
-          100001080,
-          100001081,
-          100001082,
-          100001083,
-          100001084
-        ]
+        "panel_status": "reserved-unused"
       },
       "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "donkeykong",
@@ -14357,41 +14276,10 @@
           100001104
         ],
         "config_sha256": "78ce73196e922fa7376823bd4da1b35b156ec25f917dc232ffcc39f0e3ed4a81",
-        "state": "completed",
+        "state": "learning",
         "started_at": "2026-10-01T13:44:28.773762+00:00",
         "learning_deadline": "2026-10-01T15:44:28.773762+00:00",
-        "panel_status": "consumed",
-        "mean": 66200.0,
-        "natural_episodes": 20,
-        "guard_censored": 0,
-        "failed_episodes": 0,
-        "learning_frames": 963099,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T15:20:53.745443+00:00",
-        "token_status": "reported",
-        "consumed_seeds": [
-          100001085,
-          100001086,
-          100001087,
-          100001088,
-          100001089,
-          100001090,
-          100001091,
-          100001092,
-          100001093,
-          100001094,
-          100001095,
-          100001096,
-          100001097,
-          100001098,
-          100001099,
-          100001100,
-          100001101,
-          100001102,
-          100001103,
-          100001104
-        ]
+        "panel_status": "reserved-unused"
       },
       "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "frostbite",
@@ -14422,41 +14310,10 @@
           100001124
         ],
         "config_sha256": "984190dc302a93cde19a1414f1aae28ab51a83ef5b46461e96abb33236c3aa45",
-        "state": "completed",
+        "state": "learning",
         "started_at": "2026-10-01T13:44:28.779632+00:00",
         "learning_deadline": "2026-10-01T15:44:28.779632+00:00",
-        "panel_status": "consumed",
-        "mean": 5611.0,
-        "natural_episodes": 20,
-        "guard_censored": 0,
-        "failed_episodes": 0,
-        "learning_frames": 329259,
-        "learner_exit_code": 1,
-        "learning_outcome": "learner-failed-with-eligible-policy",
-        "finished_at": "2026-10-01T14:17:46.034276+00:00",
-        "token_status": "not_reported",
-        "consumed_seeds": [
-          100001105,
-          100001106,
-          100001107,
-          100001108,
-          100001109,
-          100001110,
-          100001111,
-          100001112,
-          100001113,
-          100001114,
-          100001115,
-          100001116,
-          100001117,
-          100001118,
-          100001119,
-          100001120,
-          100001121,
-          100001122,
-          100001123,
-          100001124
-        ]
+        "panel_status": "reserved-unused"
       },
       "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01": {
         "game": "seaquest",
@@ -14487,47 +14344,14 @@
           100001144
         ],
         "config_sha256": "f6eb6cc550627bed8f06c9d679c7f056eaa2a89f1fce1bcbbda43a1069f7eadc",
-        "state": "completed",
+        "state": "learning",
         "started_at": "2026-10-01T13:44:28.779747+00:00",
         "learning_deadline": "2026-10-01T15:44:28.779747+00:00",
-        "panel_status": "consumed",
-        "mean": 85403.0,
-        "natural_episodes": 20,
-        "guard_censored": 0,
-        "failed_episodes": 0,
-        "learning_frames": 984991,
-        "learner_exit_code": 0,
-        "learning_outcome": "learner-completed",
-        "finished_at": "2026-10-01T14:28:59.938979+00:00",
-        "token_status": "reported",
-        "consumed_seeds": [
-          100001125,
-          100001126,
-          100001127,
-          100001128,
-          100001129,
-          100001130,
-          100001131,
-          100001132,
-          100001133,
-          100001134,
-          100001135,
-          100001136,
-          100001137,
-          100001138,
-          100001139,
-          100001140,
-          100001141,
-          100001142,
-          100001143,
-          100001144
-        ]
+        "panel_status": "reserved-unused"
       }
     },
     "startup_evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/startup-audit.json",
-    "checked_at": "2026-10-01T13:47:04.268709+00:00",
-    "status_checked_at": "2026-10-01T16:11:52.837527+00:00",
-    "final_evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json"
+    "checked_at": "2026-10-01T13:47:04.268709+00:00"
   },
   "v412_donkeykong_sol56_20261001": {
     "status": "reserved-unused",

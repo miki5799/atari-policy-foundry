@@ -15,24 +15,6 @@ This is an additional independent replicate, not a continuation of the older
 5.6-Sol run. Distinct panels and one learner per new setting limit comparison.
 Evidence: `research/jaxatari/coordination/v412-donkeykong-sol56-20261001/`.
 
-## Four-game A2/v4.1.2 GPT-6.1-Sol/xhigh final snapshot — 1 October 2026
-
-All eight 20-seed final panels completed and are consumed; no associated learner,
-supervisor or awake process remains. Last v4.1.2 final finished17:20:53 Berlin.
-A2 / v4.1.2 raw means: Donkey Kong23785 /66200; Seaquest287933.5 /85403;
-Kangaroo121100 /716600; Frostbite156474.5 /5611. Kangaroo v4.1.2 is censored
-on all20 episodes and has no complete-episode mean; A2 Frostbite has six censors.
-Frostbite v4.1.2 learner exited1 after329259frames due model-capacity failure;
-its eligible frozen policy still completed20 natural finals. No complete token
-usage event exists for that attempt; other learners exited0 and tokens reported.
-All selected pinned runtime files match post-run snapshots and frozen policies
-are unchanged. Distinct panels, single learners, sticky/projection/seed/development
-protocol differences and CPU contention prevent causal scaffold ranking.
-Complete metrics, failures, runtime scope, usage and source identities:
-`research/jaxatari/coordination/v412-gpt61-four-games-20261001/FINAL.md` and
-`research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json`.
-Older launch/live snapshots below retain their historical scope.
-
 ## Four fresh v4.1.2 GPT-6.1-Sol/xhigh learners started — 1 October 2026
 
 User authorized Kangaroo, Donkey Kong, Frostbite and Seaquest. Each receives
