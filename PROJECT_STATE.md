@@ -1,5 +1,21 @@
 # Current research state
 
+## Seaquest Sol policies audited offline — 1 October 2026
+
+User treats completed gameplay as successful even when a result-summary/HNS
+lookup fails. Audit selects both completed GPT-6.1-Sol runs and fresh 5.6-Sol
+A2 from 1 October (matching A2 source 0bc4302). Frozen policy hashes and sixty
+natural final summaries verified; means 287,933.5 / 85,403 / 4,265. Archived
+public histories for those exact policies: four A2-6.1, ten v4.1.2-6.1 and
+twelve A2-5.6 development episodes, with guards explicit. A2-6.1 combines
+moving-diver interception, torpedo-aware collision costs and patrol forecasts;
+v4.1.2-6.1 has verified surface repairs but an unsolved bobbing-shark case;
+5.6 is largely reactive. Behavioral counts are development-only, not finals.
+Zero new native frames, simulator calls, reservations or panel consumption.
+Policies unchanged; distinct panels/control/development protocols preclude
+causal ranking. Evidence, copied policies and reproducible offline extractor:
+`research/jaxatari/analyses/seaquest-sol-policies-20261001/`.
+
 ## Fresh Frostbite v4.1.2 GPT-6.1-Sol/xhigh replacement learner started — 1 October 2026
 
 User explicitly requested a new independent replacement for the model-capacity

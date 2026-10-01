@@ -9948,6 +9948,21 @@
       "limitation": "Local host and app must remain running; two CPU runs share resources.",
       "type": "seaquest-v412-v413-scheduled",
       "at": "2026-09-14T22:18:55.351410+00:00"
+    },
+    {
+      "date": "2026-10-01",
+      "type": "offline-seaquest-sol-policy-analysis",
+      "run_ids": [
+        "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+        "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+        "jaxatari-seaquest-a2-sol-xhigh-20261001-01"
+      ],
+      "evidence": "research/jaxatari/analyses/seaquest-sol-policies-20261001/",
+      "new_native_frames": 0,
+      "new_panels_consumed": 0,
+      "new_reservations": 0,
+      "success_definition": "Completed gameplay remains successful after summary/HNS lookup failure.",
+      "limitations": "Behavioral counts use retained development trajectories, including guards. Distinct final panels and protocols; no causal ranking. Historical records and simulator/policies unchanged."
     }
   ],
   "maintenance_events": [
