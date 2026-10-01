@@ -14574,5 +14574,43 @@
     "checked_at": "2026-10-01T16:15:08.088137+00:00",
     "cancelled_at": "2026-10-01T16:22:27.993486+00:00",
     "cancellation_evidence": "research/jaxatari/coordination/v412-donkeykong-sol56-20261001/cancellation.json"
+  },
+  "v412_frostbite_replacement_20261001": {
+    "status": "reserved-unused",
+    "evidence": "research/jaxatari/coordination/v412-frostbite-replacement-20261001/",
+    "replaces_run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+    "original_panel_status": "consumed-original-failure-and-result-preserved",
+    "runs": {
+      "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02": {
+        "game": "frostbite",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+        "evaluation_seeds": [
+          100001165,
+          100001166,
+          100001167,
+          100001168,
+          100001169,
+          100001170,
+          100001171,
+          100001172,
+          100001173,
+          100001174,
+          100001175,
+          100001176,
+          100001177,
+          100001178,
+          100001179,
+          100001180,
+          100001181,
+          100001182,
+          100001183,
+          100001184
+        ],
+        "config_sha256": "8c3c8f6dee8caa14fa0b52eb8ad5be33ce94a9f6be3db9540724bcd1564f4055"
+      }
+    }
   }
 }

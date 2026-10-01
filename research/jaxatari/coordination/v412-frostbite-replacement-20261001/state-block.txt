@@ -1,0 +1,16 @@
+## Fresh Frostbite v4.1.2 GPT-6.1-Sol/xhigh replacement reserved — 1 October 2026
+
+User explicitly requested a new independent replacement for the model-capacity
+failure in `jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01`. That attempt,
+its eligible policy, twenty consumed finals (mean 5,611) and error remain preserved.
+New run `jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02` uses the same
+frozen v4.1.2 source 48319d1 and app CLI, 7,200 seconds / 1M learning frames,
+fresh 15-file capsule, empty initial memory and no inherited policy/findings.
+Original sticky0, repeat4, development pool0–23, v4-split-first and no startup
+NOOP retained. New final panel 100001165–100001184 reserved unused after
+314 retained metadata files checked. All 4,273 pinned files still match the prior
+runtime snapshot; 31 prior synthetic checks reused on the unchanged source.
+One-shot launchd lifecycle, awake protection and token collection retained.
+A new failure is preserved without an automatic retry or model substitution.
+Evidence: `research/jaxatari/coordination/v412-frostbite-replacement-20261001/`.
+
