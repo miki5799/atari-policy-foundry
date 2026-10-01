@@ -1,5 +1,22 @@
 # Current research state
 
+## Four-game A2/v4.1.2 GPT-6.1-Sol/xhigh final snapshot — 1 October 2026
+
+All eight 20-seed final panels completed and are consumed; no associated learner,
+supervisor or awake process remains. Last v4.1.2 final finished 17:20:53 Berlin.
+A2 / v4.1.2 raw means: Donkey Kong 23,785 / 66,200; Seaquest 287,933.5 / 85,403;
+Kangaroo 121,100 / 716,600; Frostbite 156,474.5 / 5,611. Kangaroo v4.1.2 is censored
+on all 20 episodes and has no complete-episode mean; A2 Frostbite has six censors.
+Frostbite v4.1.2 learner exited 1 after 329,259 frames due model-capacity failure;
+its eligible frozen policy still completed 20 natural finals. No complete token
+usage event exists for that attempt; other learners exited 0 and tokens reported.
+All selected pinned runtime files match post-run snapshots and frozen policies
+are unchanged. Distinct panels, single learners, sticky/projection/seed/development
+protocol differences and CPU contention prevent causal scaffold ranking.
+Complete metrics, failures, runtime scope, usage and source identities:
+`research/jaxatari/coordination/v412-gpt61-four-games-20261001/FINAL.md` and
+`research/jaxatari/coordination/v412-gpt61-four-games-20261001/final-report.json`.
+Older launch/live snapshots below retain their historical scope.
 ## Fresh Donkey Kong v4.1.2 GPT-5.6-Sol/xhigh replicate reserved — 1 October 2026
 
 User requested a fresh Donkey Kong GPT-5.6-Sol/xhigh run following the four
