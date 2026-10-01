@@ -14208,5 +14208,131 @@
       "status": "consumed-evaluation-running",
       "evidence": "research/jaxatari/evaluations/kangaroo-a3-180k-20261001/"
     }
-  ]
+  ],
+  "v412_gpt61_four_games_20261001": {
+    "status": "reserved-unused",
+    "evidence": "research/jaxatari/coordination/v412-gpt61-four-games-20261001/",
+    "runs": {
+      "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01": {
+        "game": "kangaroo",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+        "evaluation_seeds": [
+          100001065,
+          100001066,
+          100001067,
+          100001068,
+          100001069,
+          100001070,
+          100001071,
+          100001072,
+          100001073,
+          100001074,
+          100001075,
+          100001076,
+          100001077,
+          100001078,
+          100001079,
+          100001080,
+          100001081,
+          100001082,
+          100001083,
+          100001084
+        ],
+        "config_sha256": "0ad1beff784b5898c721913b56a72f37f9c22fe7b9b4218809bba74baccdea54"
+      },
+      "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01": {
+        "game": "donkeykong",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "0cafd392019128313d0cf57dd908bf698fbc434f",
+        "evaluation_seeds": [
+          100001085,
+          100001086,
+          100001087,
+          100001088,
+          100001089,
+          100001090,
+          100001091,
+          100001092,
+          100001093,
+          100001094,
+          100001095,
+          100001096,
+          100001097,
+          100001098,
+          100001099,
+          100001100,
+          100001101,
+          100001102,
+          100001103,
+          100001104
+        ],
+        "config_sha256": "78ce73196e922fa7376823bd4da1b35b156ec25f917dc232ffcc39f0e3ed4a81"
+      },
+      "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01": {
+        "game": "frostbite",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+        "evaluation_seeds": [
+          100001105,
+          100001106,
+          100001107,
+          100001108,
+          100001109,
+          100001110,
+          100001111,
+          100001112,
+          100001113,
+          100001114,
+          100001115,
+          100001116,
+          100001117,
+          100001118,
+          100001119,
+          100001120,
+          100001121,
+          100001122,
+          100001123,
+          100001124
+        ],
+        "config_sha256": "984190dc302a93cde19a1414f1aae28ab51a83ef5b46461e96abb33236c3aa45"
+      },
+      "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01": {
+        "game": "seaquest",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "3582b9697a03cb691d942dfef9653e4c45e300da",
+        "evaluation_seeds": [
+          100001125,
+          100001126,
+          100001127,
+          100001128,
+          100001129,
+          100001130,
+          100001131,
+          100001132,
+          100001133,
+          100001134,
+          100001135,
+          100001136,
+          100001137,
+          100001138,
+          100001139,
+          100001140,
+          100001141,
+          100001142,
+          100001143,
+          100001144
+        ],
+        "config_sha256": "f6eb6cc550627bed8f06c9d679c7f056eaa2a89f1fce1bcbbda43a1069f7eadc"
+      }
+    }
+  }
 }

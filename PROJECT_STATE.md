@@ -1,5 +1,23 @@
 # Current research state
 
+## Four fresh v4.1.2 GPT-6.1-Sol/xhigh runs reserved — 1 October 2026
+
+User authorized Kangaroo, Donkey Kong, Frostbite and Seaquest. Each receives
+7,200 seconds / 1M native learning frames and only a fresh sanitized 15-file
+capsule. Pinned sources: 48319d1 (Kangaroo/Frostbite), 0cafd39 (Donkey Kong),
+3582b96 (Seaquest). Current v4.1.2 development pool 0–23, sticky zero, repeat4,
+v4-split-first seed mapping and no startup NOOP retained. Fresh 20-seed panels:
+100001065–84 / 100001085–104 / 100001105–124 / 100001125–144, respectively.
+294 retained metadata files were checked before reservation; panels are unused.
+All runnable synthetic checks passed (31/31 core, 33/33 Seaquest); three optional
+isolated checks per source skipped. Actual sandbox checks run before learning.
+launchd-owned one-shot wrappers supply awake protection and token collection.
+Historical Frostbite v4.1.2 used earlier protected folds; this run uses the current
+shared development pool. A2 comparisons also differ in sticky actions and public
+observation/seed contracts; independent panels and CPU contention are explicit.
+Evidence and authoritative live-status paths:
+`research/jaxatari/coordination/v412-gpt61-four-games-20261001/`.
+
 ## A2 live outcome snapshot — 1 October 2026, 15:36 Berlin
 
 Both new 5.6-Sol/xhigh runs completed 20 natural finals: Frostbite mean 4,465;
