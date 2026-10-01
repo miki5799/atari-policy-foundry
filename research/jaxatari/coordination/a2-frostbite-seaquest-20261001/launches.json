@@ -42,10 +42,16 @@
       "environment.py",
       "lab.py"
     ],
-    "state_at_record": "reserved-not-launched",
+    "state_at_record": "learning",
     "launchd_label": "local.jaxatari.jaxatari-frostbite-a2-sol-xhigh-20261001-01",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/launcher.plist",
-    "launcher_sha256": "2d7a416323a0f6912792dc01b6d39c75272424bd8db2f8b75c61d0604c1bb897"
+    "launcher_sha256": "2d7a416323a0f6912792dc01b6d39c75272424bd8db2f8b75c61d0604c1bb897",
+    "supervisor_pid": 7702,
+    "learner_pid": 7748,
+    "started_at": "2026-10-01T11:08:17.531500+00:00",
+    "learning_deadline": "2026-10-01T13:08:17.531500+00:00",
+    "charged_native_frames_at_record": 248,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/status.json"
   },
   {
     "run_id": "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
@@ -90,9 +96,15 @@
       "environment.py",
       "lab.py"
     ],
-    "state_at_record": "reserved-not-launched",
+    "state_at_record": "learning",
     "launchd_label": "local.jaxatari.jaxatari-seaquest-a2-sol-xhigh-20261001-01",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-sol-xhigh-20261001-01/launcher.plist",
-    "launcher_sha256": "c9996c5ea9c77d973c5a3bcbd0c6d3c87ac0794ec603da76d822865e091f8f7a"
+    "launcher_sha256": "c9996c5ea9c77d973c5a3bcbd0c6d3c87ac0794ec603da76d822865e091f8f7a",
+    "supervisor_pid": 7703,
+    "learner_pid": 7744,
+    "started_at": "2026-10-01T11:08:17.531406+00:00",
+    "learning_deadline": "2026-10-01T13:08:17.531406+00:00",
+    "charged_native_frames_at_record": 184,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-sol-xhigh-20261001-01/private/status.json"
   }
 ]
