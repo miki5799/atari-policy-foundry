@@ -1,5 +1,17 @@
 # Current research state
 
+## Fresh A2 Frostbite and Seaquest reserved — 1 October 2026
+
+User authorized GPT-5.6-Sol/xhigh for both games, 7,200 seconds / 1M native
+learning frames each, frozen original A2 source 0bc4302. Fresh six-file capsules,
+no policy/findings or memory instrumentation. Separate 20-seed final panels:
+Frostbite 100000885–100000904; Seaquest 100000905–100000924. Original sticky .25,
+repeat four and A/B validation folds retained. Ten synthetic checks passed,
+no diagnostic game frames; actual sandbox preflight occurs before learning.
+One-shot launchd supervisors own freeze/final evaluation and awake protection.
+Preferred future model is GPT-6.1-Sol/xhigh; later runs are not dispatched here.
+Evidence: `research/jaxatari/coordination/a2-frostbite-seaquest-20261001/`.
+
 ## Ms. Pac-Man v4.1.2 matrix restarted — 30 September 2026
 
 All three replacement runs completed with 20 natural final episodes each and
