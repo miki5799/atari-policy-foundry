@@ -50,7 +50,7 @@
       "policy_bundle.py",
       "repair.py"
     ],
-    "state_at_record": "prepared-not-launched",
+    "state_at_record": "learning",
     "launchd_label": "local.jaxatari.jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/launcher.plist",
     "launcher_sha256": "6734149126c4cb3bf8664cd3408afc4dddac4b15a16f955a425a86b157260c77",
@@ -59,6 +59,14 @@
     "replaces_run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
     "replacement_reason": "Original learner exited1 after model-capacity error; original final panel/results and partial policy remain preserved.",
     "inherited_policy": false,
-    "inherited_findings": false
+    "inherited_findings": false,
+    "started_at": "2026-10-01T16:24:18.050702+00:00",
+    "learning_deadline": "2026-10-01T18:24:18.050702+00:00",
+    "supervisor_pid": 25743,
+    "learner_pid": 25765,
+    "wrapper_pid": 25742,
+    "caffeinate_pid": 25744,
+    "charged_native_frames_at_record": 480,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/status.json"
   }
 ]

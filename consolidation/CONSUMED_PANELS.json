@@ -14576,7 +14576,7 @@
     "cancellation_evidence": "research/jaxatari/coordination/v412-donkeykong-sol56-20261001/cancellation.json"
   },
   "v412_frostbite_replacement_20261001": {
-    "status": "reserved-unused",
+    "status": "learning-final-panels-reserved-unused",
     "evidence": "research/jaxatari/coordination/v412-frostbite-replacement-20261001/",
     "replaces_run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
     "original_panel_status": "consumed-original-failure-and-result-preserved",
@@ -14609,8 +14609,14 @@
           100001183,
           100001184
         ],
-        "config_sha256": "8c3c8f6dee8caa14fa0b52eb8ad5be33ce94a9f6be3db9540724bcd1564f4055"
+        "config_sha256": "8c3c8f6dee8caa14fa0b52eb8ad5be33ce94a9f6be3db9540724bcd1564f4055",
+        "state": "learning",
+        "started_at": "2026-10-01T16:24:18.050702+00:00",
+        "learning_deadline": "2026-10-01T18:24:18.050702+00:00",
+        "panel_status": "reserved-unused"
       }
-    }
+    },
+    "startup_evidence": "research/jaxatari/coordination/v412-frostbite-replacement-20261001/startup-audit.json",
+    "checked_at": "2026-10-01T16:26:04.188824+00:00"
   }
 }

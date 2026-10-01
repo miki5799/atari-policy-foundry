@@ -1,6 +1,6 @@
 # Current research state
 
-## Fresh Frostbite v4.1.2 GPT-6.1-Sol/xhigh replacement reserved — 1 October 2026
+## Fresh Frostbite v4.1.2 GPT-6.1-Sol/xhigh replacement learner started — 1 October 2026
 
 User explicitly requested a new independent replacement for the model-capacity
 failure in `jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01`. That attempt,
@@ -14,6 +14,10 @@ NOOP retained. New final panel 100001165–100001184 reserved unused after
 runtime snapshot; 31 prior synthetic checks reused on the unchanged source.
 One-shot launchd lifecycle, awake protection and token collection retained.
 A new failure is preserved without an automatic retry or model substitution.
+Learner started 16:24:18 UTC (18:24:18 Berlin); deadline 18:24:18 UTC
+(20:24:18 Berlin), followed by automatic final evaluation. Actual python/python3
+sandbox proofs passed; all 4,273 pinned files unchanged. Native commands succeed.
+Startup evidence: `research/jaxatari/coordination/v412-frostbite-replacement-20261001/startup-audit.json`.
 Evidence: `research/jaxatari/coordination/v412-frostbite-replacement-20261001/`.
 
 ## Four-game A2/v4.1.2 GPT-6.1-Sol/xhigh final snapshot — 1 October 2026
