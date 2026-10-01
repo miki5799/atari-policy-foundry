@@ -31,3 +31,13 @@ as comparative evidence. Separate final seed panels are descriptive samples.
 After scheduled dispatch, verify actual sandbox proofs, model/effort, learning
 status, native commands and unchanged runtime, preserve failures, then update
 PROJECT_STATE and the ledger with evidence. Do not automatically retry runs.
+
+## Actual manual start
+
+The scheduled heartbeat did not dispatch by 14:23 Berlin. On explicit user
+request it was deleted via the Codex automation tool; all four prepared launches
+were dispatched exactly once at 14:26:29, with learner time starting 14:26:33.
+Their learning deadlines are 16:26:33 Berlin. manual-start-audit.json records
+actual model/effort, sandbox proofs, unchanged runtime and startup progress.
+Historical plan/automation/preparation snapshots above remain as evidence of
+the original reservation; the heartbeat is no longer active.

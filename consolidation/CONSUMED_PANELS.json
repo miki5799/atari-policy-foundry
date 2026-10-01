@@ -13884,7 +13884,7 @@
     "started_at": "2026-10-01T11:16:31.702285+00:00"
   },
   "a2_gpt61_four_games_scheduled_20261001": {
-    "status": "reserved-unused-scheduled",
+    "status": "learning-final-panels-reserved-unused",
     "not_before_utc": "2026-10-01T11:55:52+00:00",
     "evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/",
     "freshness_limitation": "268 retained metadata files and semantic seed fields checked; unrecorded external use cannot be excluded.",
@@ -13917,7 +13917,10 @@
         "model": "gpt-6.1-sol",
         "reasoning_effort": "xhigh",
         "config_sha256": "4486c6e0bee08e64bf5f1504aea28fc12097adf6a9fc785153ee58f5611aa054",
-        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01"
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+        "state": "learning",
+        "started_at": "2026-10-01T12:26:32.888328+00:00",
+        "learning_deadline": "2026-10-01T14:26:32.888328+00:00"
       },
       "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "frostbite",
@@ -13947,7 +13950,10 @@
         "model": "gpt-6.1-sol",
         "reasoning_effort": "xhigh",
         "config_sha256": "beadc9f01c6033e7bb59084c19f0189bb0e2c0b000633f425ce6429c6bcaf7b3",
-        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01"
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+        "state": "learning",
+        "started_at": "2026-10-01T12:26:32.888785+00:00",
+        "learning_deadline": "2026-10-01T14:26:32.888785+00:00"
       },
       "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "donkeykong",
@@ -13977,7 +13983,10 @@
         "model": "gpt-6.1-sol",
         "reasoning_effort": "xhigh",
         "config_sha256": "142a0a0f25de02bcedac2572fefaf1e3059cf099f4c15d12b7f33051481f40d5",
-        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01"
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+        "state": "learning",
+        "started_at": "2026-10-01T12:26:32.890575+00:00",
+        "learning_deadline": "2026-10-01T14:26:32.890575+00:00"
       },
       "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01": {
         "game": "kangaroo",
@@ -14007,9 +14016,14 @@
         "model": "gpt-6.1-sol",
         "reasoning_effort": "xhigh",
         "config_sha256": "10acd894eff4bb3be175c5877fd12ad11a5ecb51729887eeb193be637da732df",
-        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01"
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+        "state": "learning",
+        "started_at": "2026-10-01T12:26:32.890120+00:00",
+        "learning_deadline": "2026-10-01T14:26:32.890120+00:00"
       }
     },
-    "automation_id": "vier-a2-l-ufe-mit-6-1-sol-starten"
+    "automation_id": "vier-a2-l-ufe-mit-6-1-sol-starten",
+    "automation_status": "deleted",
+    "manual_start_evidence": "research/jaxatari/coordination/a2-gpt61-four-games-20261001/manual-start-audit.json"
   }
 }

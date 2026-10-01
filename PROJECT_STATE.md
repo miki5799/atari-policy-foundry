@@ -1,22 +1,23 @@
 # Current research state
 
-## Four A2 GPT-6.1-Sol/xhigh runs reserved for delayed start — 1 October 2026
+## Four A2 GPT-6.1-Sol/xhigh learners started manually — 1 October 2026
 
-User requested the remaining Seaquest, Frostbite, Donkey Kong and Kangaroo A2
-runs 45 minutes after 11:10:52 UTC: not before 11:55:52 UTC (13:55:52 Berlin).
-Each fresh independent learner receives 7,200 seconds / 1M native learning
-frames and only a sanitized six-file capsule. Source 0bc4302 is pinned for
-Seaquest/Frostbite/Kangaroo; Donkey Kong uses its matching A2 source 99dd673.
-Fresh 20-seed panels: 100000925–944 / 100000945–964 / 100000965–984 /
-100000985–100001004, respectively. Reserved unused; no learner launched yet.
-Runtime fingerprints cover 4,243 / 4,251 files, interpreter and package versions.
-Codex heartbeat `vier-a2-l-ufe-mit-6-1-sol-starten` is registered ACTIVE for
-the one-time dispatch; launchd owns run lifecycles.
-One-shot claims prevent duplicate dispatch and failed starts are not retried.
-Original A2 folds, sticky .25, repeat four, no startup NOOP and no memory
-instrumentation retained. Four concurrent CPU runs may contend with the two
-5.6-Sol runs, so wall-time comparisons require that limitation.
-Evidence and exact launch plan: `research/jaxatari/coordination/a2-gpt61-four-games-20261001/`.
+The scheduled 13:55:52 Berlin start did not occur. User explicitly requested
+immediate manual dispatch and deletion of that heartbeat; deletion is confirmed.
+Seaquest, Frostbite, Donkey Kong and Kangaroo fresh A2 learners all started at
+12:26:33 UTC (14:26:33 Berlin); learning deadline 14:26:33 UTC (16:26:33 Berlin).
+Each receives 7,200 seconds / 1M native learning frames, a sanitized six-file
+capsule and its previously reserved 20-seed panel (100000925–100001004 across
+four disjoint panels). Original A2 sticky .25, repeat four and A/B folds retained;
+no inherited policy/findings or memory instrumentation. Source 0bc4302 remains
+pinned for Seaquest/Frostbite/Kangaroo; Donkey Kong uses matching A2 99dd673.
+All four actual python/python3 sandbox denials passed and all 4,243 / 4,251
+pinned runtime files remain unchanged. Model tool commands execute successfully.
+One-shot launchd supervisors own learning, freeze/final evaluation, awake
+protection and token collection. Panels remain reserved unused until evaluation.
+Concurrent CPU runs may contend with the existing A3 Donkey Kong learner.
+Exact startup status, frames, proofs and process IDs are in
+`research/jaxatari/coordination/a2-gpt61-four-games-20261001/manual-start-audit.json`.
 
 ## A3 baseline: Kangaroo and Donkey Kong learning — 1 October 2026
 
