@@ -14009,6 +14009,7 @@
         "config_sha256": "10acd894eff4bb3be175c5877fd12ad11a5ecb51729887eeb193be637da732df",
         "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01"
       }
-    }
+    },
+    "automation_id": "vier-a2-l-ufe-mit-6-1-sol-starten"
   }
 }
