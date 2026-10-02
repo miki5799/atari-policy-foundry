@@ -14750,5 +14750,45 @@
     },
     "startup_evidence": "research/jaxatari/coordination/kingkong-a2-gpt61-20261002/startup-audit.json",
     "checked_at": "2026-10-02T12:18:55.351733+00:00"
+  },
+  "kingkong_v412_gpt61_20261002": {
+    "status": "reserved-unused",
+    "evidence": "research/jaxatari/coordination/kingkong-v412-gpt61-20261002/",
+    "diagnostics": {
+      "public_seed": 0,
+      "native_frames": 72
+    },
+    "runs": {
+      "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01": {
+        "game": "kingkong",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "59d9c152bb894e3f83f6cdd7355eb3dcef826e5d",
+        "evaluation_seeds": [
+          100001205,
+          100001206,
+          100001207,
+          100001208,
+          100001209,
+          100001210,
+          100001211,
+          100001212,
+          100001213,
+          100001214,
+          100001215,
+          100001216,
+          100001217,
+          100001218,
+          100001219,
+          100001220,
+          100001221,
+          100001222,
+          100001223,
+          100001224
+        ],
+        "config_sha256": "bc9849b17515dee55451683374ff634f12567f03d50d4431b22de123b96ec2fb"
+      }
+    }
   }
 }
