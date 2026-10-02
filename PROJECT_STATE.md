@@ -51,7 +51,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@0365fac` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@b7196f8` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -147,6 +147,13 @@ environments/limits preclude matched paper ratios. 26 tests plus JS/desktop/
 360px browser checks passed. Summary-only polling for games; no dependencies,
 learner/runtime changes, frames, reservations or panel consumption. Evidence:
 dashboard RESULT.md, catalog.json and tools/run_dashboard/README.md.
+
+Scaffold-only overview correction on 2 October: dashboard branch@b7196f8 limits
+Games to the nine verified scaffold games, retaining prepared games without visible
+runs. Full catalog remains reference data; discovered runs also establish scaffold
+availability before dismissal filtering. 26 tests, JS and live browser verification
+passed. Dashboard-only restart; zero frames, learners, reservations, panel consumption
+or frozen runtime changes. Evidence: dashboard RESULT.md and README.md.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 

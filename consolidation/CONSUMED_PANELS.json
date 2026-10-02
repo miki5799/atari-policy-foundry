@@ -11991,6 +11991,23 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-scaffold-only-game-overview",
+      "status": "implemented-and-browser-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "b7196f8",
+      "evidence": [
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "tools/run_dashboard/README.md"
+      ],
+      "scope": "Restrict game navigation and coverage to verified existing scaffolds; nine games, counts and sorting aligned. 26 tests and browser check passed. Dashboard-only restart.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
