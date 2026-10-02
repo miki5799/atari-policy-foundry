@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -11878,6 +11878,20 @@
       "reservations_created": false,
       "historical_runtime_sources_changed": false,
       "scope": "Read existing JAX/OCAtari metadata; 15 synthetic tests, browser QA and small overhead sample. No token/game-image integration; no large compressed-history inflation."
+    },
+    {
+      "date": "2026-10-02",
+      "action": "local-run-dashboard-search",
+      "status": "implemented-and-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "dfe736a5c59bafc3ad252a96d8c12146897ee256",
+      "evidence": "research/maintenance/run-dashboard-20261001/RESULT.md",
+      "scope": "Client-side search of already loaded summaries; desktop/mobile browser inspection, 15 existing synthetic checks, syntax/whitespace checks. 95 runs discovered; none active.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
