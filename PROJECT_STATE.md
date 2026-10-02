@@ -51,7 +51,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@e2110b0` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@0365fac` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -137,6 +137,16 @@ number/date formatting, explicit Berlin time retained. Identifiers and original
 logs remain verbatim. 25 existing tests and desktop/360px browser checks passed;
 no dependencies, learner/runtime changes, game frames or panel consumption.
 Evidence: dashboard branch RESULT.md and tools/run_dashboard/README.md.
+
+Game catalog continuation on 2 October: dashboard branch@0365fac adds Recent
+runs / Games, all 54 registered JAXAtari games, name/latest ordering, all-game
+Focus and game analysis. Contract-separated matrices/history, three comparisons,
+initial Agent57/ALE and retained ESBM/JAXAtari references, further-method
+placeholders and run tiles. Missing references remain missing; different
+environments/limits preclude matched paper ratios. 26 tests plus JS/desktop/
+360px browser checks passed. Summary-only polling for games; no dependencies,
+learner/runtime changes, frames, reservations or panel consumption. Evidence:
+dashboard RESULT.md, catalog.json and tools/run_dashboard/README.md.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 

@@ -11974,6 +11974,23 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-game-catalog-and-game-focus",
+      "status": "implemented-and-browser-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "0365fac5d29e86be7d8bb1883458f49bc0326d59",
+      "evidence": [
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "tools/run_dashboard/README.md"
+      ],
+      "scope": "54-game registered catalog, sortable Games sidebar, overall/game Focus and run tiles. Contract-separated score analysis; initial Agent57/ALE and retained ESBM/JAXAtari reference facts, no cross-environment ratios. 26 tests plus JS/desktop/mobile checks. Summary-only game polling. Run files/preferences and learner/supervisor/broker runtimes unchanged.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
