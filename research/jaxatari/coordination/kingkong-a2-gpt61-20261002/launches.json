@@ -42,7 +42,7 @@
       "environment.py",
       "lab.py"
     ],
-    "state_at_record": "reserved-not-launched",
+    "state_at_record": "learning",
     "runtime_identity": {
       "sha256": "b010a21920a3046e19613e0a34e92d19cac32a35845bca43c577f35495e0c699",
       "files": 4247,
@@ -54,6 +54,14 @@
     "inherited_findings": false,
     "launchd_label": "local.jaxatari.jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/launcher.plist",
-    "launcher_sha256": "1a48feb88f705a0e001c880a9413081e1ff83fac750fd42cadaa09cb2cd370cd"
+    "launcher_sha256": "1a48feb88f705a0e001c880a9413081e1ff83fac750fd42cadaa09cb2cd370cd",
+    "started_at": "2026-10-02T12:17:50.520567+00:00",
+    "learning_deadline": "2026-10-02T14:17:50.520567+00:00",
+    "supervisor_pid": 40567,
+    "learner_pid": 40588,
+    "wrapper_pid": 40564,
+    "caffeinate_pid": 40568,
+    "charged_native_frames_at_record": 200,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/private/status.json"
   }
 ]

@@ -14663,7 +14663,7 @@
     "checked_at": "2026-10-01T16:26:04.188824+00:00"
   },
   "kingkong_a2_gpt61_20261002": {
-    "status": "reserved-unused",
+    "status": "learning-final-panel-reserved-unused",
     "evidence": "research/jaxatari/coordination/kingkong-a2-gpt61-20261002/",
     "runs": {
       "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01": {
@@ -14694,8 +14694,14 @@
           100001203,
           100001204
         ],
-        "config_sha256": "456cf7dcaa7d3281b928147e68b320d18cccea22b886061ca547a667e7042c58"
+        "config_sha256": "456cf7dcaa7d3281b928147e68b320d18cccea22b886061ca547a667e7042c58",
+        "state": "learning",
+        "started_at": "2026-10-02T12:17:50.520567+00:00",
+        "learning_deadline": "2026-10-02T14:17:50.520567+00:00",
+        "panel_status": "reserved-unused"
       }
-    }
+    },
+    "startup_evidence": "research/jaxatari/coordination/kingkong-a2-gpt61-20261002/startup-audit.json",
+    "checked_at": "2026-10-02T12:18:55.351733+00:00"
   }
 }

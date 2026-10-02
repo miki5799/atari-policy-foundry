@@ -1,6 +1,6 @@
 # Current research state
 
-## King Kong A2 GPT-6.1-Sol/xhigh reserved — 2 October 2026
+## King Kong A2 GPT-6.1-Sol/xhigh learner started — 2 October 2026
 
 User requested a fresh King Kong A2 learner with GPT-6.1-Sol/xhigh.
 Run `jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01` pins the same A2 source ae47b81 as the completed
@@ -15,6 +15,10 @@ One-shot launchd wrapper owns learning/finals, awake protection and tokens.
 Raw returns and null HNS retained for unavailable King Kong reference.
 New failure is preserved without automatic retry. Distinct panels, one learner
 per model and the newer CLI limit model comparisons to descriptive results.
+Learner started 14:17:50 Berlin; deadline 16:17:50 Berlin,
+followed by automatic final evaluation. Actual python/python3 sandbox denials
+passed, all pinned files unchanged; 10 completed native CLI commands.
+Startup evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/startup-audit.json`.
 Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 
 ## Local Focus dashboard implemented — 1 October 2026
