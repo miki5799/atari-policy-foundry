@@ -14867,7 +14867,7 @@
     "checked_at": "2026-10-02T13:57:30.008140+00:00"
   },
   "a3_three_games_20261002": {
-    "status": "reserved-unused-not-launched",
+    "status": "learning-final-panels-reserved-unused",
     "evidence": "research/jaxatari/coordination/a3-three-games-20261002/",
     "scaffold": "jaxatari-baseline-A3",
     "model": "gpt-6.1-sol",
@@ -14906,7 +14906,10 @@
         ],
         "config_sha256": "db4c222c91f9bb8f35f188cb4efbcbb52d90cb2d1ec7a3a93505ace2127948d1",
         "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "state": "learning",
+        "started_at": "2026-10-02T21:20:22.586599+00:00",
+        "learning_deadline": "2026-10-02T23:20:22.586599+00:00"
       },
       "jaxatari-frostbite-a3-sol61-xhigh-20261002-01": {
         "game": "frostbite",
@@ -14935,7 +14938,10 @@
         ],
         "config_sha256": "4139e7a1a5eb739df1dff91a249cd65cc31a9e956b7ee6d44ab28a1a6168e54c",
         "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "state": "learning",
+        "started_at": "2026-10-02T21:20:22.586108+00:00",
+        "learning_deadline": "2026-10-02T23:20:22.586108+00:00"
       },
       "jaxatari-mspacman-a3-sol61-xhigh-20261002-01": {
         "game": "mspacman",
@@ -14964,8 +14970,13 @@
         ],
         "config_sha256": "5ee198f5f0bbddedeaa8c0dacd0298dc77ae1ca7ae2f66cf5937c82bdbc7645f",
         "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "state": "learning",
+        "started_at": "2026-10-02T21:20:22.586108+00:00",
+        "learning_deadline": "2026-10-02T23:20:22.586108+00:00"
       }
-    }
+    },
+    "checked_at": "2026-10-02T21:22:17.306112+00:00",
+    "startup_evidence": "research/jaxatari/coordination/a3-three-games-20261002/startup-audit.json"
   }
 }

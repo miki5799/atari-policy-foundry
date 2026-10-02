@@ -1,6 +1,6 @@
 # Current research state
 
-## Three fresh A3 learners reserved — 2 October 2026
+## Three fresh A3 learners started — 2 October 2026
 
 User authorised Seaquest, Frostbite and Ms. Pac-Man A3 runs. All use unchanged
 A3 source570687a, GPT-6.1-Sol/xhigh, CPU, 7200 seconds / 1M learning frames,
@@ -20,7 +20,11 @@ collection; no automatic retry/model substitution. Three independent final
 panels, one learner per game, concurrent CPU contention and versioned CLI/control
 contracts limit comparisons to descriptive results. Policy censors stay explicit.
 Evidence: `research/jaxatari/coordination/a3-three-games-20261002/`.
-Prepared only at this snapshot; consult dispatch/startup evidence for actual starts.
+All three learners started23:20:22 Berlin on2 October; learning deadline
+01:20:22 Berlin on3 October, then automatic final evaluation. Actual python/python3
+sandbox denials passed; all4251 selected files match prepared and supervisor
+snapshots. All learner/supervisor/wrapper/awake processes alive; successful native
+commands recorded for each game. Startup evidence: `startup-audit.json` above.
 
 
 ## King Kong v4.1.2 GPT-6.1-Sol/xhigh learner started — 2 October 2026
