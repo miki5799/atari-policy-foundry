@@ -57,6 +57,20 @@ Learning-view redesign and policy replay export are proposed, not implemented;
 documentation GIFs are illustrative, not learned-policy recordings. Zero new
 game frames, learner launches, reservations or panel consumption.
 
+
+Read-only feasibility audit on 2 October, dashboard branch@6a55957:
+`research/maintenance/run-dashboard-20261001/FEASIBILITY.md` checks current
+King Kong A2 and retained Seaquest A2/Frostbite v4.1.2/OC Donkey Kong metadata.
+Existing King Kong scores were hidden by a dashboard status-format mismatch;
+18/18 sampled completed tests join to candidate identities. Score distributions,
+test chronology and successful historical comparisons need dashboard adapters,
+not new learner runs. JAX development object/action histories support schematic
+views; checked final workers retain summaries but no images/actions. True videos
+need bounded capture or a separately declared replay. Broker episode reports,
+optional learner selection/case labels and supervisor final capture are proposed
+for future runs. No runtime/dashboard code changed, no simulator steps, no
+archive inflation, no policy changes and no panel consumption in this audit.
+
 ## Seaquest Sol policies audited offline — 1 October 2026
 
 User treats completed gameplay as successful even when a result-summary/HNS
