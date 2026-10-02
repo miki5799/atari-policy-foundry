@@ -24,7 +24,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@dfe736a` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@1701fa6` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -43,6 +43,19 @@ Continuation on 2 October adds a local multiword run search with no extra
 requests or dependencies; search/focus survives polling, archived matches
 expand automatically. Browser checks at 1100/360px passed; 95 runs detected,
 none active at this observation. Original validation scope remains below.
+
+Later on 2 October, user requested a conceptual learning-first Focus view and
+small permanently looping game previews. Bundled 52 unchanged upstream docs
+GIFs with license; only selected game's non-clickable image animates, cached
+for one day. All nine known games covered. Sixteen synthetic tests and normal
+desktop/mobile browser checks passed. Observed 96 runs, one active King Kong;
+earlier counts retain their historical scope. Only dashboard server restarted.
+Analysis `research/maintenance/run-dashboard-20261001/LEARNING_VIEW.md` defines
+tested policy chronology and score distributions, best/failure/final upper-median
+videos, successful historical comparisons and future scaffold composition.
+Learning-view redesign and policy replay export are proposed, not implemented;
+documentation GIFs are illustrative, not learned-policy recordings. Zero new
+game frames, learner launches, reservations or panel consumption.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 

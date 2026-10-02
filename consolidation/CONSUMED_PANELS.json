@@ -11892,6 +11892,21 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-game-previews-and-learning-view-analysis",
+      "status": "previews-implemented-analysis-recorded",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "1701fa6f637b409114ee3f751ad2b98a4845bcfa",
+      "evidence": "research/maintenance/run-dashboard-20261001/LEARNING_VIEW.md",
+      "validation": "research/maintenance/run-dashboard-20261001/RESULT.md",
+      "scope": "52 unchanged docs GIFs; one cached non-clickable preview for selected game; 16 synthetic checks and desktop/mobile browser QA; 96 runs, one active. Learning-view redesign and policy-video export remain proposed.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
