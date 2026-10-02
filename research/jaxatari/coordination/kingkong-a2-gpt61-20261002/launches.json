@@ -1,0 +1,59 @@
+[
+  {
+    "run_id": "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+    "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+    "game": "kingkong",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "codex_executable": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+    "evaluation_seeds": [
+      100001185,
+      100001186,
+      100001187,
+      100001188,
+      100001189,
+      100001190,
+      100001191,
+      100001192,
+      100001193,
+      100001194,
+      100001195,
+      100001196,
+      100001197,
+      100001198,
+      100001199,
+      100001200,
+      100001201,
+      100001202,
+      100001203,
+      100001204
+    ],
+    "learning_seconds": 7200,
+    "native_frame_budget": 1000000,
+    "scaffold_version": "jaxatari-baseline-A2",
+    "config_sha256": "456cf7dcaa7d3281b928147e68b320d18cccea22b886061ca547a667e7042c58",
+    "capsule_files": [
+      "AGENTS.md",
+      "GAME.md",
+      "RUN.md",
+      "TOOLS.md",
+      "environment.py",
+      "lab.py"
+    ],
+    "state_at_record": "reserved-not-launched",
+    "runtime_identity": {
+      "sha256": "b010a21920a3046e19613e0a34e92d19cac32a35845bca43c577f35495e0c699",
+      "files": 4247,
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "limitation": "Selected source/assets/interpreter hashes plus package metadata; not all dependency files or full OS image."
+    },
+    "planned_runtime_sha256": "55a38e186d973e2fd782c4c189fe9734ec0708a1125ae91baac02311d43e5e9f",
+    "inherited_policy": false,
+    "inherited_findings": false,
+    "launchd_label": "local.jaxatari.jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+    "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/launcher.plist",
+    "launcher_sha256": "1a48feb88f705a0e001c880a9413081e1ff83fac750fd42cadaa09cb2cd370cd"
+  }
+]

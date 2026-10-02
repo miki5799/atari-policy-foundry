@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -14661,5 +14661,41 @@
     },
     "startup_evidence": "research/jaxatari/coordination/v412-frostbite-replacement-20261001/startup-audit.json",
     "checked_at": "2026-10-01T16:26:04.188824+00:00"
+  },
+  "kingkong_a2_gpt61_20261002": {
+    "status": "reserved-unused",
+    "evidence": "research/jaxatari/coordination/kingkong-a2-gpt61-20261002/",
+    "runs": {
+      "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01": {
+        "game": "kingkong",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+        "evaluation_seeds": [
+          100001185,
+          100001186,
+          100001187,
+          100001188,
+          100001189,
+          100001190,
+          100001191,
+          100001192,
+          100001193,
+          100001194,
+          100001195,
+          100001196,
+          100001197,
+          100001198,
+          100001199,
+          100001200,
+          100001201,
+          100001202,
+          100001203,
+          100001204
+        ],
+        "config_sha256": "456cf7dcaa7d3281b928147e68b320d18cccea22b886061ca547a667e7042c58"
+      }
+    }
   }
 }
