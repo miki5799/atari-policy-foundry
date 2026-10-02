@@ -14752,7 +14752,7 @@
     "checked_at": "2026-10-02T12:18:55.351733+00:00"
   },
   "kingkong_v412_gpt61_20261002": {
-    "status": "reserved-unused",
+    "status": "learning-final-panel-reserved-unused",
     "evidence": "research/jaxatari/coordination/kingkong-v412-gpt61-20261002/",
     "diagnostics": {
       "public_seed": 0,
@@ -14787,8 +14787,14 @@
           100001223,
           100001224
         ],
-        "config_sha256": "bc9849b17515dee55451683374ff634f12567f03d50d4431b22de123b96ec2fb"
+        "config_sha256": "bc9849b17515dee55451683374ff634f12567f03d50d4431b22de123b96ec2fb",
+        "state": "learning",
+        "started_at": "2026-10-02T13:57:06.689674+00:00",
+        "learning_deadline": "2026-10-02T15:57:06.689674+00:00",
+        "panel_status": "reserved-unused"
       }
-    }
+    },
+    "startup_evidence": "research/jaxatari/coordination/kingkong-v412-gpt61-20261002/startup-audit.json",
+    "checked_at": "2026-10-02T13:57:30.008140+00:00"
   }
 }

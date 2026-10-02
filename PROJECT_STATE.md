@@ -1,6 +1,6 @@
 # Current research state
 
-## King Kong v4.1.2 GPT-6.1-Sol/xhigh reserved — 2 October 2026
+## King Kong v4.1.2 GPT-6.1-Sol/xhigh learner started — 2 October 2026
 
 User requested a fresh independent King Kong v4.1.2 GPT-6.1-Sol/xhigh learner.
 New adapter branch kingkong-v4.1.2-20261002 pins source 59d9c15,
@@ -21,6 +21,10 @@ collection. Failures preserved without automatic retry/model substitution.
 Separate panels and one learner per scaffold; A2 sticky/fold differences and
 concurrent CPU contention prevent causal scaffold ranking. King Kong reports
 raw returns; no normalization reference invented.
+Learner started 15:57:06 Berlin; deadline 17:57:06 Berlin,
+followed by automatic final evaluation. Actual python/python3 sandbox denials
+passed, all pinned files unchanged; 4 completed native CLI commands.
+Startup evidence: `research/jaxatari/coordination/kingkong-v412-gpt61-20261002/startup-audit.json`.
 Evidence: `research/jaxatari/coordination/kingkong-v412-gpt61-20261002/`.
 
 ## King Kong A2 GPT-6.1-Sol/xhigh learner started — 2 October 2026

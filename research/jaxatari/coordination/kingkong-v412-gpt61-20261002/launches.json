@@ -50,11 +50,19 @@
       "policy_bundle.py",
       "repair.py"
     ],
-    "state_at_record": "prepared-not-launched",
+    "state_at_record": "learning",
     "launchd_label": "local.jaxatari.jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
     "launcher_plist": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/launcher.plist",
     "launcher_sha256": "9d6eba894add617d8c9476951edc1fff03a69cfd3ab5f6b486d85140d79c5d8c",
     "planned_runtime_sha256": "59bde5ca29e566a5711eba0bd2c1d29d0d26b86456934824ad9a9653f29bdd19",
-    "planned_runtime_files": 4279
+    "planned_runtime_files": 4279,
+    "started_at": "2026-10-02T13:57:06.689674+00:00",
+    "learning_deadline": "2026-10-02T15:57:06.689674+00:00",
+    "supervisor_pid": 48037,
+    "learner_pid": 48058,
+    "wrapper_pid": 48036,
+    "caffeinate_pid": 48038,
+    "charged_native_frames_at_record": 0,
+    "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/status.json"
   }
 ]
