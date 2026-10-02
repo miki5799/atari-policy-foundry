@@ -1,0 +1,6 @@
+{
+  "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
+  "synthetic_checks": "Eight A3 boundary/export/action protocol tests passed, zero native game frames. Additional inherited test_simplification has four test-fixture import errors because mocked runtime lacks A3 constants; two mailbox tests passed. Frozen implementation unchanged; actual isolated Python denial checks are supervisor launch gates.",
+  "runtime_files": 4251,
+  "native_frames": 0
+}
