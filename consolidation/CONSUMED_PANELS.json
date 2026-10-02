@@ -11957,6 +11957,23 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-english-interface",
+      "status": "implemented-and-browser-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "e2110b045db17b2c49d31aa84985069cd1e242f2",
+      "evidence": [
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "tools/run_dashboard/README.md"
+      ],
+      "scope": "English UI and generated event/error copy; en-GB formatting with explicit Berlin time. Existing 25 tests and desktop/360px browser checks. Dashboard restart only; run files, preferences and learner/supervisor/broker runtimes unchanged.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

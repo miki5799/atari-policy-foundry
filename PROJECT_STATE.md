@@ -51,7 +51,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@4719eac` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@e2110b0` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -130,6 +130,13 @@ Evidence: dashboard branch RESULT.md, LEARNING_VIEW.md and tools README above.
 No chart dependencies/build, simulator frames, new learners, seed reservations,
 panel consumption or frozen-runtime changes. Policy videos/tokens remain deferred.
 Earlier proposed-only and run-count snapshots retain their historical scope.
+
+English interface continuation on 2 October: dashboard branch@e2110b0 translates
+all visible/accessible copy and generated event/error messages. British English
+number/date formatting, explicit Berlin time retained. Identifiers and original
+logs remain verbatim. 25 existing tests and desktop/360px browser checks passed;
+no dependencies, learner/runtime changes, game frames or panel consumption.
+Evidence: dashboard branch RESULT.md and tools/run_dashboard/README.md.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 
