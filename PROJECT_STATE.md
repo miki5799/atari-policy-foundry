@@ -51,7 +51,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@6b49861` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@4719eac` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -114,6 +114,22 @@ Updated conversation mockups use illustrative values; learning-view adapters and
 true policy videos remain proposed. No new frames, runs, runtime changes or panel
 consumption. A later browser snapshot observed no active runs; prior snapshots
 keep their original scope.
+
+Learning-first implementation on 2 October: dashboard branch@4719eac now shows
+comparable development-test curves, best/latest medians and recorded policy hashes.
+All three historical views are embedded responsively, with the current run bold:
+same-model scaffold comparison, same-scaffold model comparison, and matched
+baseline-relative scaffold effects per model. Successful complete final panels
+only; missing/unequal documented contracts never produce percentage comparisons.
+Failed learners/finals remain red for acknowledgement, accepted/budget stops stay
+eligible. Focus removal writes only local dashboard preferences; run files remain
+unchanged. Three older interrupted entries hidden at user request; newest three
+Ms. Pac-Man entries remain for testing. Orange learning, green completion, red
+interruption/failure. All 25 synthetic tests and JS/desktop/mobile checks passed.
+Evidence: dashboard branch RESULT.md, LEARNING_VIEW.md and tools README above.
+No chart dependencies/build, simulator frames, new learners, seed reservations,
+panel consumption or frozen-runtime changes. Policy videos/tokens remain deferred.
+Earlier proposed-only and run-count snapshots retain their historical scope.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 

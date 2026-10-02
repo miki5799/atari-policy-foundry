@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -11934,6 +11934,24 @@
         "research/maintenance/run-dashboard-20261001/LEARNING_VIEW.md"
       ],
       "scope": "Only static dashboard sidebar GIFs implemented; visible rows reuse cached images. Browser QA and illustrative comparison mockups; no backend/supervisor restart or policy replay. Best/latest medians and matched model/scaffold comparisons recorded for future implementation.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-learning-curves-comparisons-and-run-acknowledgement",
+      "status": "implemented-and-browser-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "4719eace97ca64da25d9f245ab227003f8c3b953",
+      "evidence": [
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "research/maintenance/run-dashboard-20261001/LEARNING_VIEW.md",
+        "tools/run_dashboard/README.md"
+      ],
+      "scope": "Existing broker/episode metadata only, bounded small archived score responses; three responsive comparison panels. Local UI preferences hide three older interrupted entries, latest three retained. Run files and learner/supervisor/broker runtimes unchanged. Policy videos/tokens deferred. 25 synthetic tests plus JS and desktop/mobile browser validation.",
       "native_frames": 0,
       "new_learner_launches": 0,
       "panel_consumption": false,
