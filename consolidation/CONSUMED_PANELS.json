@@ -11921,6 +11921,24 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-02",
+      "action": "dashboard-sidebar-game-previews-and-design-preferences",
+      "status": "implemented-and-browser-verified; learning-redesign-proposed",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "6b49861fc27a0baa87c905605559852a853ab13a",
+      "implementation_commit": "22c1c062a0847cbcd4aaf28d9f68e3a0c1d64cd1",
+      "evidence": [
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "research/maintenance/run-dashboard-20261001/LEARNING_VIEW.md"
+      ],
+      "scope": "Only static dashboard sidebar GIFs implemented; visible rows reuse cached images. Browser QA and illustrative comparison mockups; no backend/supervisor restart or policy replay. Best/latest medians and matched model/scaffold comparisons recorded for future implementation.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

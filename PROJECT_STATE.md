@@ -24,7 +24,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@1701fa6` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@6b49861` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -70,6 +70,23 @@ need bounded capture or a separately declared replay. Broker episode reports,
 optional learner selection/case labels and supervisor final capture are proposed
 for future runs. No runtime/dashboard code changed, no simulator steps, no
 archive inflation, no policy changes and no panel consumption in this audit.
+
+
+Sidebar continuation on 2 October: dashboard code@22c1c06 adds 38x50px looping
+GIFs to visible expanded run rows; cached image nodes are reused across polling,
+search and scroll, rather than eagerly animating all discovered runs. Backend
+unchanged; only browser reload required. Sixteen synthetic checks passed and
+browser verification covered animated previews, search/run switching, five/six
+mounted desktop images among 96 runs, and a 360px layout without page overflow.
+Evidence and design preferences: dashboard branch@6b49861,
+`research/maintenance/run-dashboard-20261001/RESULT.md` and `LEARNING_VIEW.md`.
+User selected Kurvenfokus: best comparable test median prominent, latest smaller;
+historical views prioritize same-model scaffold/baseline comparison, same-scaffold
+model comparison, and optional matched baseline-relative scaffold effect per model.
+Updated conversation mockups use illustrative values; learning-view adapters and
+true policy videos remain proposed. No new frames, runs, runtime changes or panel
+consumption. A later browser snapshot observed no active runs; prior snapshots
+keep their original scope.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 
