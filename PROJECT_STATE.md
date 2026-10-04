@@ -1,6 +1,6 @@
 # Current research state
 
-## Fresh King Kong A3 learner reserved — 4 October 2026
+## Fresh King Kong A3 learner started — 4 October 2026
 
 User authorised the missing King Kong A3 GPT-6.1-Sol/xhigh run.
 Run `jaxatari-kingkong-a3-sol61-xhigh-20261004-01` pins unchanged A3 source570687a:
@@ -19,7 +19,11 @@ no automatic retry or model substitution. Raw returns; no King Kong HNS referenc
 invented. One independent learner, distinct panels, versioned CLI and control
 contracts limit comparisons to descriptive results; censors remain explicit.
 Evidence: `research/jaxatari/coordination/kingkong-a3-gpt61-20261004/`.
-Prepared only in this snapshot; consult dispatch/startup evidence for actual start.
+Learner started17:53:44 Berlin on4 October; deadline19:53:44 Berlin, followed
+by automatic final evaluation. Actual python/python3 sandbox denials passed, all
+4251 selected files match supervisor/prepared freezes and all four lifecycle
+processes are alive. Startup audit records1520 charged native game frames and
+no CLI errors. Startup evidence: `startup-audit.json` in the above record.
 
 
 ## Three fresh A3 learners started — 2 October 2026

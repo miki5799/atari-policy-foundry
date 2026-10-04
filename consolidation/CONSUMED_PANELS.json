@@ -14980,7 +14980,7 @@
     "startup_evidence": "research/jaxatari/coordination/a3-three-games-20261002/startup-audit.json"
   },
   "kingkong_a3_gpt61_20261004": {
-    "status": "reserved-unused-not-launched",
+    "status": "learning-final-panel-reserved-unused",
     "evidence": "research/jaxatari/coordination/kingkong-a3-gpt61-20261004/",
     "scaffold": "jaxatari-baseline-A3",
     "model": "gpt-6.1-sol",
@@ -15019,8 +15019,13 @@
         ],
         "config_sha256": "7cac18e42f4ecbcad952147fbebeb651fa7b3f0a1af28c272886907de0ff0ee6",
         "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "state": "learning",
+        "started_at": "2026-10-04T15:53:44.199423+00:00",
+        "learning_deadline": "2026-10-04T17:53:44.199423+00:00"
       }
-    }
+    },
+    "checked_at": "2026-10-04T15:55:19.854588+00:00",
+    "startup_evidence": "research/jaxatari/coordination/kingkong-a3-gpt61-20261004/startup-audit.json"
   }
 }
