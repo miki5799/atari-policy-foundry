@@ -9179,6 +9179,22 @@
       "native_frames": 0,
       "learner_calls": 0,
       "evidence": "research/jaxatari/coordination/baseline-a-20260923"
+    },
+    {
+      "at": "2026-10-04",
+      "branch": "jaxatari-baseline-A3.1",
+      "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b",
+      "parent_commit": "570687ae75f6370c764607b6ab82dcd361785637",
+      "status": "prepared-not-launched",
+      "native_frame_budget": 20000000,
+      "evaluation_max_decisions": 5000000,
+      "action_repeat": 4,
+      "learning_seconds": 7200,
+      "evaluation_episode_timeout_seconds": 7200,
+      "evaluation_seeds": null,
+      "native_frames_consumed": 0,
+      "validation": "8 synthetic baseline tests passed; six game exports checked",
+      "contract_path": "research/jaxatari/scaffolds/BASELINE_A3_1.md"
     }
   ],
   "run_metadata_events": [

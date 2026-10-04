@@ -1,5 +1,16 @@
 # Current research state
 
+## A3.1 scaffold prepared — 4 October 2026
+
+User-requested copy of A3@570687a on `jaxatari-baseline-A3.1@0e04715`.
+All six supported games now allow 20M charged learning frames and 20M native
+frames per final episode (5M decisions at repeat4). The 7200-second learning
+and episode timeouts, sticky0, sensors, manuals, folds and six-file exports
+remain unchanged. Supervisor budget validation and Broker defaults match.
+Eight existing synthetic baseline tests passed; zero game frames or final seeds
+reserved/consumed, no learner launched. Historical A3 snapshots retain their scope.
+Contract: `research/jaxatari/scaffolds/BASELINE_A3_1.md` on the new branch.
+
 ## Fresh King Kong A3 learner started — 4 October 2026
 
 User authorised the missing King Kong A3 GPT-6.1-Sol/xhigh run.
