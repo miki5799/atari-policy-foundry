@@ -1,6 +1,6 @@
 # Current research state
 
-## v4.1.2-20M prepared; three runs reserved — 4 October 2026
+## v4.1.2-20M prepared; three learners started — 4 October 2026
 
 User requested matching20M v4.1.2 variant followed by fresh Kangaroo, Frostbite
 and Seaquest training. `jaxatari-scaffold-v4.1.2-20M@be90484` copies shared
@@ -14,6 +14,10 @@ frames; syntax, three exports, controls/budgets checked and4285 runtime files pi
 Fresh panels100001365–384 /100001385–404 /100001405–424 reserved before
 execution after770 canonical/branch/retained metadata checks, no recorded overlap.
 Evidence: `research/jaxatari/coordination/v412-20m-three-games-20261004/`.
+All three learners started around19:55:56 Berlin, deadlines around21:55:56;
+automatic freeze and final evaluation follow. Startup reports learning for all
+three, and all twelve learner/supervisor/wrapper/awake processes are alive.
+Actual budgets and status are preserved in startup-audit.json.
 Contract on the new source branch: `research/jaxatari/scaffolds/V4_1_2_20M.md`.
 
 ## Three fresh A3.1 learners started — 4 October 2026
