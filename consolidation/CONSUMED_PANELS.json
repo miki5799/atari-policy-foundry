@@ -15290,5 +15290,664 @@
       "status": "startup-request-captured-locally",
       "limitations": "Diagnostic model provider stops before inference; isolated CODEX_HOME; no production second request. 11 skills and 6 delegation tools remain despite proposed flags."
     }
-  ]
+  ],
+  "dashboard_video_viewing_20261004": {
+    "status": "reserved-viewing-reuse",
+    "reservation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/run-dashboard-media/reservation.json",
+    "reservation_sha256": "76fbd5662ff9c7c20778772a97baae3f8a0bc90b2a35d30ab075ae8112913df0",
+    "scope": "User-requested upper-middle final viewing videos. Reuse only already-consumed recorded final seeds. No learning, candidate reselection, fresh panel, adaptation, or original-footage claim. Exact frozen control/runtime sources; fail closed on known hash drift. Parity required for published replay.",
+    "entries": [
+      {
+        "run_id": "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+        "game": "frostbite",
+        "seed": 100001332,
+        "recorded_return": 112900.0,
+        "recorded_native_frames": null,
+        "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b"
+      },
+      {
+        "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+        "game": "kingkong",
+        "seed": 100001302,
+        "recorded_return": 2225.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-seaquest-a3-sol61-xhigh-20261002-01",
+        "game": "seaquest",
+        "seed": 100001225,
+        "recorded_return": 96840.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-frostbite-a3-sol61-xhigh-20261002-01",
+        "game": "frostbite",
+        "seed": 100001261,
+        "recorded_return": 88640.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+        "game": "mspacman",
+        "seed": 100001279,
+        "recorded_return": 7010.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+        "game": "kingkong",
+        "seed": 100001220,
+        "recorded_return": 1425.0,
+        "recorded_native_frames": null,
+        "source_commit": "59d9c152bb894e3f83f6cdd7355eb3dcef826e5d"
+      },
+      {
+        "run_id": "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+        "game": "kingkong",
+        "seed": 100001199,
+        "recorded_return": 1425.0,
+        "recorded_native_frames": null,
+        "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1"
+      },
+      {
+        "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+        "game": "frostbite",
+        "seed": 100001170,
+        "recorded_return": 135070.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+        "game": "seaquest",
+        "seed": 100001125,
+        "recorded_return": 88720.0,
+        "recorded_native_frames": null,
+        "source_commit": "3582b9697a03cb691d942dfef9653e4c45e300da"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+        "game": "donkeykong",
+        "seed": 100001095,
+        "recorded_return": 66200.0,
+        "recorded_native_frames": null,
+        "source_commit": "0cafd392019128313d0cf57dd908bf698fbc434f"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+        "game": "kangaroo",
+        "seed": 100001075,
+        "recorded_return": 716600.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "kangaroo-a3-180k-20261001",
+        "game": "kangaroo",
+        "seed": 100001055,
+        "recorded_return": 170600.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+        "game": "donkeykong",
+        "seed": 100000977,
+        "recorded_return": 20600.0,
+        "recorded_native_frames": null,
+        "source_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+        "game": "kangaroo",
+        "seed": 100000994,
+        "recorded_return": 91900.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+        "game": "frostbite",
+        "seed": 100000951,
+        "recorded_return": 155690.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+        "game": "seaquest",
+        "seed": 100000939,
+        "recorded_return": 291950.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
+        "game": "donkeykong",
+        "seed": 100001035,
+        "recorded_return": 81200.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
+        "game": "kangaroo",
+        "seed": 100001015,
+        "recorded_return": 759200.0,
+        "recorded_native_frames": null,
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637"
+      },
+      {
+        "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+        "game": "frostbite",
+        "seed": 100000887,
+        "recorded_return": 4840.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
+        "game": "seaquest",
+        "seed": 100000918,
+        "recorded_return": 2500.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+        "game": "mspacman",
+        "seed": 100000870,
+        "recorded_return": 2480.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+        "game": "mspacman",
+        "seed": 100000860,
+        "recorded_return": 7300.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+        "game": "mspacman",
+        "seed": 100000827,
+        "recorded_return": 13560.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02",
+        "game": "mspacman",
+        "seed": 100000764,
+        "recorded_return": 6830.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02",
+        "game": "mspacman",
+        "seed": 100000742,
+        "recorded_return": 8830.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-mspacman-a2-gpt6-luna-max-20260930-01",
+        "game": "mspacman",
+        "seed": 100000703,
+        "recorded_return": 1970.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+        "game": "kangaroo",
+        "seed": 100000715,
+        "recorded_return": 4100.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+        "game": "kangaroo",
+        "seed": 100000615,
+        "recorded_return": 945200.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+        "game": "mspacman",
+        "seed": 100000634,
+        "recorded_return": 3250.0,
+        "recorded_native_frames": null,
+        "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+        "game": "donkeykong",
+        "seed": 100000573,
+        "recorded_return": 8000.0,
+        "recorded_native_frames": null,
+        "source_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+        "game": "donkeykong",
+        "seed": 100000595,
+        "recorded_return": 92300.0,
+        "recorded_native_frames": null,
+        "source_commit": "0cafd392019128313d0cf57dd908bf698fbc434f"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+        "game": "donkeykong",
+        "seed": 100000535,
+        "recorded_return": 82100.0,
+        "recorded_native_frames": null,
+        "source_commit": "0cafd392019128313d0cf57dd908bf698fbc434f"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+        "game": "donkeykong",
+        "seed": 100000506,
+        "recorded_return": 29000.0,
+        "recorded_native_frames": null,
+        "source_commit": "f00d4e95869338cc282c772eca804678339b4096"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a2-sol-xhigh-20260928-01",
+        "game": "donkeykong",
+        "seed": 100000498,
+        "recorded_return": 34300.0,
+        "recorded_native_frames": null,
+        "source_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe"
+      },
+      {
+        "run_id": "ocatari-donkeykong-v0-sol-xhigh-20260928-01",
+        "game": "donkeykong",
+        "seed": 100000484,
+        "recorded_return": 9400.0,
+        "recorded_native_frames": null,
+        "source_commit": "4180512dced48a003addb1f7a316bf0b05b7b15a"
+      },
+      {
+        "run_id": "ocatari-kingkong-v0-sol-xhigh-20260928-01",
+        "game": "kingkong",
+        "seed": 100000279,
+        "recorded_return": 225.0,
+        "recorded_native_frames": null,
+        "source_commit": "8a4f190e66804da9a5f85d49b36288140e136668"
+      },
+      {
+        "run_id": "ocatari-kingkong-v0-sol-xhigh-20260928-02",
+        "game": "kingkong",
+        "seed": 100000389,
+        "recorded_return": 600.0,
+        "recorded_native_frames": null,
+        "source_commit": "8a4f190e66804da9a5f85d49b36288140e136668"
+      },
+      {
+        "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+        "game": "kingkong",
+        "seed": 100000194,
+        "recorded_return": 550.0,
+        "recorded_native_frames": null,
+        "source_commit": "bf18096a3ad516754a64790002bde77a5b7e5916"
+      },
+      {
+        "run_id": "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+        "game": "kingkong",
+        "seed": 100000169,
+        "recorded_return": 725.0,
+        "recorded_native_frames": null,
+        "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1"
+      },
+      {
+        "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+        "game": "kangaroo",
+        "seed": 100000142,
+        "recorded_return": 6900.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+        "game": "mspacman",
+        "seed": 100000128,
+        "recorded_return": 4270.0,
+        "recorded_native_frames": null,
+        "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec"
+      },
+      {
+        "run_id": "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+        "game": "frostbite",
+        "seed": 100000073,
+        "recorded_return": 4910.0,
+        "recorded_native_frames": null,
+        "source_commit": "1116e2ab21245b76f56e0c519985a0cc638f4106"
+      },
+      {
+        "run_id": "jaxatari-frostbite-baseline-a-sol-high-20260923-01",
+        "game": "frostbite",
+        "seed": 100000020,
+        "recorded_return": 5650.0,
+        "recorded_native_frames": null,
+        "source_commit": "b53e682acf40af69c83e21990441b2845e2fa9d4"
+      },
+      {
+        "run_id": "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
+        "game": "mspacman",
+        "seed": 100000004,
+        "recorded_return": 2580.0,
+        "recorded_native_frames": null,
+        "source_commit": "b53e682acf40af69c83e21990441b2845e2fa9d4"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+        "game": "seaquest",
+        "seed": 2930016,
+        "recorded_return": 28240.0,
+        "recorded_native_frames": null,
+        "source_commit": "4e54e446c578caf14ffdcfd9f49e52a32a5c1502"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+        "game": "seaquest",
+        "seed": 2900012,
+        "recorded_return": 2090.0,
+        "recorded_native_frames": null,
+        "source_commit": "bd36498b141f7757eae011719fa296d31ede4197"
+      },
+      {
+        "run_id": "jaxatari-frostbite-v414-sol-xhigh-20260915-01",
+        "game": "frostbite",
+        "seed": 2700006,
+        "recorded_return": 8180.0,
+        "recorded_native_frames": null,
+        "source_commit": "03b765baed171621d08fb264951326c737361cbd"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v414-sol-xhigh-20260915-01",
+        "game": "seaquest",
+        "seed": 2800012,
+        "recorded_return": 2290.0,
+        "recorded_native_frames": null,
+        "source_commit": "03b765baed171621d08fb264951326c737361cbd"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-02",
+        "game": "seaquest",
+        "seed": 2610000,
+        "recorded_return": 9580.0,
+        "recorded_native_frames": null,
+        "source_commit": "eba46b133b228bad3a14b2c0640088b802545a12"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-02",
+        "game": "seaquest",
+        "seed": 2620004,
+        "recorded_return": 10450.0,
+        "recorded_native_frames": null,
+        "source_commit": "770e27ababd01f00d05c52e4a8ea1ff939e0a3bc"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+        "game": "seaquest",
+        "seed": 2600009,
+        "recorded_return": 3010.0,
+        "recorded_native_frames": null,
+        "source_commit": "ed6274c44daab295fc72c5bcc6c5297dbb16e32e"
+      },
+      {
+        "run_id": "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+        "game": "frostbite",
+        "seed": 2500006,
+        "recorded_return": 6220.0,
+        "recorded_native_frames": null,
+        "source_commit": "59f55b6ca20746e779fb137cd616b38968ad6350"
+      },
+      {
+        "run_id": "jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+        "game": "frostbite",
+        "seed": 2510004,
+        "recorded_return": 2980.0,
+        "recorded_native_frames": null,
+        "source_commit": "06540db57a39b1b8a182d4ec3faa0cb52a0f15f0"
+      },
+      {
+        "run_id": "jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+        "game": "frostbite",
+        "seed": 2400002,
+        "recorded_return": 3320.0,
+        "recorded_native_frames": null,
+        "source_commit": "32e89a9c47de57949afe8f13e614b8b46c7b0e04"
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-sol-full-recovery-20260913",
+        "game": "mspacman",
+        "seed": 1620003,
+        "recorded_return": 1230.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913",
+        "game": "mspacman",
+        "seed": 1620013,
+        "recorded_return": 3490.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+        "game": "mspacman",
+        "seed": 1600009,
+        "recorded_return": 1410.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+        "game": "mspacman",
+        "seed": 1600007,
+        "recorded_return": 660.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+        "game": "mspacman",
+        "seed": 1600012,
+        "recorded_return": 860.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r1",
+        "game": "mspacman",
+        "seed": 1600012,
+        "recorded_return": 420.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+        "game": "mspacman",
+        "seed": 1510001,
+        "recorded_return": 2730.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+        "game": "mspacman",
+        "seed": 1520006,
+        "recorded_return": 4370.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+        "game": "mspacman",
+        "seed": 1500003,
+        "recorded_return": 2440.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+        "game": "frostbite",
+        "seed": 1400012,
+        "recorded_return": 5470.0,
+        "recorded_native_frames": null,
+        "source_commit": "84ac7a953d3b3ef10aeefa94771fb9125ab8892e"
+      },
+      {
+        "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+        "game": "seaquest",
+        "seed": 1410001,
+        "recorded_return": 19420.0,
+        "recorded_native_frames": null,
+        "source_commit": "8f71c967389f1b72fdfbeb42d4c9a419faedd17f"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
+        "game": "mspacman",
+        "seed": 1200017,
+        "recorded_return": 2330.0,
+        "recorded_native_frames": null,
+        "source_commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+        "game": "mspacman",
+        "seed": 1210005,
+        "recorded_return": 6590.0,
+        "recorded_native_frames": null,
+        "source_commit": "93f07da968676beb4135bbf48f516796bb200ec7"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+        "game": "mspacman",
+        "seed": 1100001,
+        "recorded_return": 1710.0,
+        "recorded_native_frames": null,
+        "source_commit": "141bfcd2f6de5dd2c057669c0957e3bb319fa736"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+        "game": "mspacman",
+        "seed": 1030014,
+        "recorded_return": 1170.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-v512-sol-high-20260908-01",
+        "game": "mspacman",
+        "seed": 1020004,
+        "recorded_return": 1490.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-v52-sol-high-20260908-01",
+        "game": "mspacman",
+        "seed": 1010015,
+        "recorded_return": 1240.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-montezuma-v5-sol-xhigh-20260908-01",
+        "game": "montezumarevenge",
+        "seed": 960050,
+        "recorded_return": 100.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+        "game": "mspacman",
+        "seed": 920012,
+        "recorded_return": 2870.0,
+        "recorded_native_frames": null,
+        "source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+        "game": "mspacman",
+        "seed": 910004,
+        "recorded_return": 2580.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-v2-frostbite-sol-high-20260907-01",
+        "game": "frostbite",
+        "seed": 860017,
+        "recorded_return": 3000.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-asterix-sol-high-20260907-01",
+        "game": "asterix",
+        "seed": 850012,
+        "recorded_return": 4494500.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-kangaroo-sol-high-20260907-01",
+        "game": "kangaroo",
+        "seed": 840004,
+        "recorded_return": 11300.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+        "game": "frostbite",
+        "seed": 830011,
+        "recorded_return": 2810.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "jaxatari-pong-sol-high-20260907-01",
+        "game": "pong",
+        "seed": 820002,
+        "recorded_return": 19.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      },
+      {
+        "run_id": "donkeykong-v4-no-sticky-20260929",
+        "game": "donkeykong",
+        "seed": 100000555,
+        "recorded_return": 0.0,
+        "recorded_native_frames": null,
+        "source_commit": null
+      }
+    ],
+    "limits": {
+      "workers": 1,
+      "priority": "nice19",
+      "episode_wall_seconds": 7200,
+      "native_frames": "same recorded final episode; final guard unchanged",
+      "media_total_bytes": 21474836480
+    },
+    "fresh_final_panel": false,
+    "new_learning_runs": false,
+    "results_manifest": "canonical .local/run-dashboard-media/manifest.json",
+    "limitations": "Replay, not original capture. Runtime hash drift/missing runtime reported unavailable; mismatched episode return/decision/frame/outcome retained as failure and not published. No policy changes."
+  }
 }
