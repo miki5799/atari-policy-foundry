@@ -15156,7 +15156,7 @@
     }
   },
   "v412_20m_three_games_20261004": {
-    "status": "learning-final-panels-reserved",
+    "status": "cancelled-by-user-before-finals",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261004/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -15195,10 +15195,13 @@
         ],
         "config_sha256": "c1f1052d78c85d0398db0f677dc88296d91bc2bc6d163be7630012cd203ddf05",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "reserved-unconsumed-retained",
         "learning_started_at": "2026-10-04T17:55:56.463928+00:00",
         "learning_deadline": "2026-10-04T19:55:56.463928+00:00",
-        "learner_pid": 18570
+        "learner_pid": 18570,
+        "status": "cancelled-by-user",
+        "stopped_at": "2026-10-04T17:57:48.125464+00:00",
+        "last_reported_charged_frames": 1840
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01": {
         "game": "frostbite",
@@ -15227,10 +15230,13 @@
         ],
         "config_sha256": "e70677688f14353dbe300db6c0b4ac43c5d6fdb4efedfd244cad0979074f1c23",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "reserved-unconsumed-retained",
         "learning_started_at": "2026-10-04T17:55:56.463171+00:00",
         "learning_deadline": "2026-10-04T19:55:56.463171+00:00",
-        "learner_pid": 18595
+        "learner_pid": 18595,
+        "status": "cancelled-by-user",
+        "stopped_at": "2026-10-04T17:57:48.135471+00:00",
+        "last_reported_charged_frames": 224
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01": {
         "game": "seaquest",
@@ -15259,11 +15265,15 @@
         ],
         "config_sha256": "2ee92c260c7ce9e9e365f9a0d7953a4c769c3be1f2eecc1fafe73731095acf38",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "reserved-unconsumed-retained",
         "learning_started_at": "2026-10-04T17:55:56.461434+00:00",
         "learning_deadline": "2026-10-04T19:55:56.461434+00:00",
-        "learner_pid": 18566
+        "learner_pid": 18566,
+        "status": "cancelled-by-user",
+        "stopped_at": "2026-10-04T17:57:48.147101+00:00",
+        "last_reported_charged_frames": 14470
       }
-    }
+    },
+    "note": "Stop requested after learners started; interrupted evidence retained. No automatic restart or schedule. Reserved final panels remain retained."
   }
 }

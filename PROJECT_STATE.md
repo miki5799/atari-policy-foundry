@@ -1,5 +1,18 @@
 # Current research state
 
+## Three v4.1.2-20M runs stopped by user — 4 October 2026
+
+User withdrew immediate execution and requested later training. Stopped only
+Kangaroo, Frostbite and Seaquest v4.1.2-20M runs from the preceding record;
+A3.1 processes were not touched. All three learner/supervisor/wrapper/awake
+lifecycles are absent and launchd jobs removed. No automatic restart/schedule.
+These learners had already started: last periodic reports charged1840 /224 /14470
+native frames respectively; these are last reports, not complete accounting.
+No final evaluation occurred; reserved panels remain recorded and retained.
+Source scaffold be90484 and interrupted capsules/logs are preserved. Later
+independent launches must use fresh run IDs/capsules; do not replay this start.
+Evidence: `research/jaxatari/coordination/v412-20m-three-games-20261004/cancellation-verification.json`.
+
 ## v4.1.2-20M prepared; three learners started — 4 October 2026
 
 User requested matching20M v4.1.2 variant followed by fresh Kangaroo, Frostbite
