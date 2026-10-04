@@ -15154,5 +15154,107 @@
         "learner_pid": 10287
       }
     }
+  },
+  "v412_20m_three_games_20261004": {
+    "status": "reserved-unused-not-launched",
+    "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261004/",
+    "scaffold": "4.1.2-20M",
+    "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learning_seconds": 7200,
+    "native_frame_budget": 20000000,
+    "evaluation_max_decisions": 5000000,
+    "evaluation_episode_timeout_seconds": 7200,
+    "diagnostic_native_frames": 0,
+    "runs": {
+      "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01": {
+        "game": "kangaroo",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+        "evaluation_seeds": [
+          100001365,
+          100001366,
+          100001367,
+          100001368,
+          100001369,
+          100001370,
+          100001371,
+          100001372,
+          100001373,
+          100001374,
+          100001375,
+          100001376,
+          100001377,
+          100001378,
+          100001379,
+          100001380,
+          100001381,
+          100001382,
+          100001383,
+          100001384
+        ],
+        "config_sha256": "c1f1052d78c85d0398db0f677dc88296d91bc2bc6d163be7630012cd203ddf05",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "panel_status": "reserved-unused"
+      },
+      "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01": {
+        "game": "frostbite",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+        "evaluation_seeds": [
+          100001385,
+          100001386,
+          100001387,
+          100001388,
+          100001389,
+          100001390,
+          100001391,
+          100001392,
+          100001393,
+          100001394,
+          100001395,
+          100001396,
+          100001397,
+          100001398,
+          100001399,
+          100001400,
+          100001401,
+          100001402,
+          100001403,
+          100001404
+        ],
+        "config_sha256": "e70677688f14353dbe300db6c0b4ac43c5d6fdb4efedfd244cad0979074f1c23",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "panel_status": "reserved-unused"
+      },
+      "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01": {
+        "game": "seaquest",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+        "evaluation_seeds": [
+          100001405,
+          100001406,
+          100001407,
+          100001408,
+          100001409,
+          100001410,
+          100001411,
+          100001412,
+          100001413,
+          100001414,
+          100001415,
+          100001416,
+          100001417,
+          100001418,
+          100001419,
+          100001420,
+          100001421,
+          100001422,
+          100001423,
+          100001424
+        ],
+        "config_sha256": "2ee92c260c7ce9e9e365f9a0d7953a4c769c3be1f2eecc1fafe73731095acf38",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "panel_status": "reserved-unused"
+      }
+    }
   }
 }
