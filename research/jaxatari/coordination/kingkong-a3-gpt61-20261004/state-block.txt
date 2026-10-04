@@ -1,0 +1,21 @@
+## Fresh King Kong A3 learner reserved — 4 October 2026
+
+User authorised the missing King Kong A3 GPT-6.1-Sol/xhigh run.
+Run `jaxatari-kingkong-a3-sol61-xhigh-20261004-01` pins unchanged A3 source570687a:
+CPU,7200 seconds /1M native learning frames,sticky0,repeat4,no startup NOOP,
+original seed split and protected A/B development folds. Fresh six-file capsule;
+no previous policies/findings/conversation or memory/model/repair directives.
+Final seeds100001285–100001304 reserved before execution after749 canonical,
+branch and retained/source-repository metadata checks, no recorded overlap.
+Eight targeted A3 tests passed with zero game frames. King Kong manual, schema
+and sensor match the existing A2 source; no policy or runtime integration.
+Selected4251 runtime files plus interpreter/package metadata and current app CLI
+pinned; not a complete OS/dependency proof. Historical inherited retention-test
+fixture incompatibility remains documented in the earlier A3 record.
+One-shot launchd owns learner/freeze/finals, awake protection and token collection;
+no automatic retry or model substitution. Raw returns; no King Kong HNS reference
+invented. One independent learner, distinct panels, versioned CLI and control
+contracts limit comparisons to descriptive results; censors remain explicit.
+Evidence: `research/jaxatari/coordination/kingkong-a3-gpt61-20261004/`.
+Prepared only in this snapshot; consult dispatch/startup evidence for actual start.
+

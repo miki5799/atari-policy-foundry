@@ -14978,5 +14978,49 @@
     },
     "checked_at": "2026-10-02T21:22:17.306112+00:00",
     "startup_evidence": "research/jaxatari/coordination/a3-three-games-20261002/startup-audit.json"
+  },
+  "kingkong_a3_gpt61_20261004": {
+    "status": "reserved-unused-not-launched",
+    "evidence": "research/jaxatari/coordination/kingkong-a3-gpt61-20261004/",
+    "scaffold": "jaxatari-baseline-A3",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learning_seconds": 7200,
+    "native_frame_budget": 1000000,
+    "sticky_probability": 0,
+    "action_repeat": 4,
+    "startup_noop_frames": 0,
+    "diagnostic_native_frames": 0,
+    "runs": {
+      "jaxatari-kingkong-a3-sol61-xhigh-20261004-01": {
+        "game": "kingkong",
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+        "evaluation_seeds": [
+          100001285,
+          100001286,
+          100001287,
+          100001288,
+          100001289,
+          100001290,
+          100001291,
+          100001292,
+          100001293,
+          100001294,
+          100001295,
+          100001296,
+          100001297,
+          100001298,
+          100001299,
+          100001300,
+          100001301,
+          100001302,
+          100001303,
+          100001304
+        ],
+        "config_sha256": "7cac18e42f4ecbcad952147fbebeb651fa7b3f0a1af28c272886907de0ff0ee6",
+        "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
+        "panel_status": "reserved-unused"
+      }
+    }
   }
 }
