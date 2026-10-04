@@ -1,0 +1,11 @@
+{
+  "not_before_utc": "2026-10-04T16:50:45.309142+00:00",
+  "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "codex_executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+  "adapters": {
+    "run_once.py": "7df06c902d03dfd0534c52b6bded0d2b19ba398b69254f1394d7f66764ab2c49",
+    "token_usage.py": "4cbd96f1ef5a5089dcc12a56294ff2fbfd06e2c5e4a5bb7d262b9c63022be183"
+  },
+  "run_count": 3,
+  "native_game_frames_during_preparation": 0
+}

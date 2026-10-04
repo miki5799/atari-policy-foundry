@@ -1,0 +1,137 @@
+{
+  "at": "2026-10-04T16:52:28.314925+00:00",
+  "runs": [
+    {
+      "run_id": "jaxatari-kangaroo-a31-sol61-xhigh-20261004-01",
+      "game": "kangaroo",
+      "state": "learning",
+      "started_at": "2026-10-04T16:51:36.033142+00:00",
+      "learning_deadline": "2026-10-04T18:51:36.033142+00:00",
+      "processes_alive": {
+        "wrapper_pid": 10148,
+        "supervisor_pid": 10155,
+        "caffeinate_pid": 10156,
+        "learner_pid": 10401
+      },
+      "budget": {
+        "seconds_remaining": 7151.821269035339,
+        "charged_native_frames": 40,
+        "completed_native_frames": 40,
+        "native_frame_budget": 20000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "validation-a": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "validation-b": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+      "game": "frostbite",
+      "state": "learning",
+      "started_at": "2026-10-04T16:51:36.037584+00:00",
+      "learning_deadline": "2026-10-04T18:51:36.037584+00:00",
+      "processes_alive": {
+        "wrapper_pid": 10150,
+        "supervisor_pid": 10153,
+        "caffeinate_pid": 10154,
+        "learner_pid": 10432
+      },
+      "budget": {
+        "seconds_remaining": 7149.047727823257,
+        "charged_native_frames": 0,
+        "completed_native_frames": 0,
+        "native_frame_budget": 20000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "validation-a": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "validation-b": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+      "game": "seaquest",
+      "state": "learning",
+      "started_at": "2026-10-04T16:51:36.028871+00:00",
+      "learning_deadline": "2026-10-04T18:51:36.028871+00:00",
+      "processes_alive": {
+        "wrapper_pid": 10152,
+        "supervisor_pid": 10157,
+        "caffeinate_pid": 10158,
+        "learner_pid": 10287
+      },
+      "budget": {
+        "seconds_remaining": 7147.956702947617,
+        "charged_native_frames": 384,
+        "completed_native_frames": 384,
+        "native_frame_budget": 20000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "validation-a": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "validation-b": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      }
+    }
+  ]
+}

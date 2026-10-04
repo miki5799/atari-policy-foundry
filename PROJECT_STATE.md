@@ -1,5 +1,23 @@
 # Current research state
 
+## Three fresh A3.1 learners started — 4 October 2026
+
+User requested immediate Kangaroo, Frostbite and Seaquest runs without further
+test suites. All pin A3.1@0e04715, GPT-6.1-Sol/xhigh, CPU, sticky0/repeat4,
+no startup NOOP, 7200 seconds /20M charged learning frames. Final episodes
+allow5M decisions (20M frames), timeout7200s. Fresh six-file capsules and original
+protected A/B development folds; no inherited policy/findings/conversation.
+Panels100001305–324 /100001325–344 /100001345–364 reserved before execution;
+754 canonical/branch/retained metadata records checked, no recorded overlap.
+No further test suite or diagnostic gameplay. Standard source/isolation gates
+retained;4251 selected runtime files pinned. One-shot launchd wrappers own
+learning, freeze, finals, awake protection and token collection.
+Evidence: `research/jaxatari/coordination/a31-three-games-20261004/`.
+All three learners started18:51:36 Berlin; learning deadline20:51:36 Berlin,
+then automatic final evaluation. Startup status reports learning and all twelve
+learner/supervisor/wrapper/awake processes are alive; startup-audit.json records
+the actual status and budgets.
+
 ## A3.1 scaffold prepared — 4 October 2026
 
 User-requested copy of A3@570687a on `jaxatari-baseline-A3.1@0e04715`.
