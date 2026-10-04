@@ -15275,5 +15275,20 @@
       }
     },
     "note": "Stop requested after learners started; interrupted evidence retained. No automatic restart or schedule. Reserved final panels remain retained."
-  }
+  },
+  "context_audits": [
+    {
+      "date": "2026-10-04",
+      "game": "frostbite",
+      "scaffold_version": "jaxatari-baseline-A3.1",
+      "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b",
+      "evidence_commit": "fe5ccb787c14c4c037a114b87c6e8b254fefbed3",
+      "evidence_path": "research/jaxatari/analyses/a31-start-context-20261004",
+      "native_frames_consumed": 0,
+      "model_inferences": 0,
+      "evaluation_seeds": null,
+      "status": "startup-request-captured-locally",
+      "limitations": "Diagnostic model provider stops before inference; isolated CODEX_HOME; no production second request. 11 skills and 6 delegation tools remain despite proposed flags."
+    }
+  ]
 }

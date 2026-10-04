@@ -1,5 +1,18 @@
 # Current research state
 
+## A3.1 startup-context audit — 4 October 2026
+
+Frostbite preview on unchanged implementation0e04715; CLI0.159.2.
+Compared existing startup with user-proposed extension-disabling flags using
+both prompt-input dumps and real exec requests captured by a local receiver.
+No model inference, game frames, final reservations/evaluation or active-run changes.
+Captured text plus canonical tool definitions fell59093→53693 characters (9.14%).
+All11 skills and6 delegation tools remained; plugin recommendations and4 nested
+MCP/plugin helpers disappeared. Flags do not prove full context isolation.
+Local provider/isolated CODEX_HOME limit production equivalence; no second request
+or training-quality claim. Evidence on `jaxatari-baseline-A3.1@fe5ccb7`:
+`research/jaxatari/analyses/a31-start-context-20261004/RESULT.md` and `summary.json`.
+
 ## Three v4.1.2-20M runs stopped by user — 4 October 2026
 
 User withdrew immediate execution and requested later training. Stopped only
