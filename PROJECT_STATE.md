@@ -179,7 +179,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@b7196f8` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@4328cc8` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -282,6 +282,20 @@ runs. Full catalog remains reference data; discovered runs also establish scaffo
 availability before dismissal filtering. 26 tests, JS and live browser verification
 passed. Dashboard-only restart; zero frames, learners, reservations, panel consumption
 or frozen runtime changes. Evidence: dashboard RESULT.md and README.md.
+
+Polling/video UI continuation on 4 October: dashboard branch@4328cc8 retains
+window/sidebar coordinates on telemetry redraws. Explicit game/run selection
+still reveals its heading. Browser verified stable page/list positions across
+polls. Completed-run replay status/player reads a cached bounded local manifest;
+ready fixed-path MP4s stream with seek ranges, no preload or HTTP simulation.
+Playing final panel stays attached: actual FrostbiteA3.1 playback0.628→47.928s
+and page y804 persisted across updates. 28 backend plus JS checks passed.
+Dashboard-only restarts; UI maintenance consumed zero frames/panels and changed
+no frozen learners. Separately user-authorised video export is still in progress
+under canonical dashboard_video_viewing_20261004 reservation; current manifest
+in .local/run-dashboard-media/ records actual readiness, failures and identity
+limitations, not a claim that all historical runs have videos. Evidence: dashboard
+RESULT.md, README.md and media manifest.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 
