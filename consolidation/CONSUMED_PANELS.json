@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -16841,7 +16841,7 @@
     ]
   },
   "v412_20m_three_games_20261005": {
-    "status": "kangaroo-user-cancelled-frostbite-evaluating-seaquest-completed",
+    "status": "kangaroo-completed-user-accepted-partial-frostbite-evaluating-seaquest-completed",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -16922,6 +16922,15 @@
           "branch": "analysis/v412-20m-evaluator-20261005",
           "commit": "e397f70",
           "scope": "User cancellation; no full-panel result. Original reservation remains consumed/quarantined, including unstarted seeds. Other runs not stopped."
+        },
+        "completion_acceptance": {
+          "state": "completed",
+          "accepted_by_user": true,
+          "final_panel_incomplete": true,
+          "at": "2026-10-05T17:09:19.928171+00:00",
+          "dashboard_commit": "93590d8",
+          "successful_comparisons": false,
+          "extra_native_frames": 0
         }
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01": {

@@ -1,5 +1,16 @@
 # Current research state
 
+## Kangaroo completion accepted with partial final panel — 5 October 2026
+
+User explicitly requested completed status after stopping redundant deterministic
+Kangaroo evaluations. Run status and lifecycle now completed; six horizon episodes,
+one failure, two user-cancelled censors and eleven unstarted seeds remain recorded.
+The entire original panel stays consumed/quarantined; no results fabricated and
+no new frames. Dashboard commit93590d8 honors explicit accepted partial completion
+with an incomplete-panel notice while excluding it from successful comparisons.
+Live API verified completed. All31 synthetic Python tests and JavaScript checks pass.
+Historical cancellation records remain intact.
+
 ## Two stalled Frostbite episodes forcibly stopped by user — 5 October 2026
 
 User requested immediate forced termination of affected processes. Seeds100001459
