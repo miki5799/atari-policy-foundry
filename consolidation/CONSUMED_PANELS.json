@@ -15358,6 +15358,18 @@
       "evaluation_seeds": null,
       "status": "startup-context-cleanup-diagnosed-no-rollout",
       "limitations": "Eight local first-request captures; skills catalog suppressed; v2 delegation removed via one-field diagnostic model catalog override with unchanged general instructions. No production authentication, second request, learner/runtime/model_instructions_file change or evaluation. CLI0.159.2-specific switches/metadata require validation."
+    },
+    {
+      "date": "2026-10-05",
+      "scaffold_version": "jaxatari-baseline-A3.2",
+      "source_parent_commit": "570687ae75f6370c764607b6ab82dcd361785637",
+      "evidence_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+      "evidence_path": "research/jaxatari/scaffolds/baseline_a3_2_checks",
+      "native_frames_consumed": 0,
+      "model_inferences": 0,
+      "evaluation_seeds": null,
+      "status": "prepared-context-cleanup-no-learner-launched",
+      "limitations": "Seven tests and two local first requests; original A3 budgets and capsule bytes retained, no sleep/view-image disabling. CLI0.159.2 pinned. Authentication, productive inference, second request and learning quality not tested."
     }
   ],
   "dashboard_video_viewing_20261004": {

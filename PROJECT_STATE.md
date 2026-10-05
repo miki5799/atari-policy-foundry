@@ -1,5 +1,22 @@
 # Current research state
 
+## A3.2 prepared — 5 October 2026
+
+User-requested direct copy of A3@570687a with reduced Codex learner startup.
+A3's7200s/1M learning budget, six-file capsules, manuals/sensors, repeat4/sticky0
+and development/final protocols retained; A3.1's20M budget is not adopted.
+Per-run private CODEX_HOME imports only optional file authentication; CLI0.159.2
+and both original default model records are pinned. Only multi_agent_version is
+changed to null; general instructions/model_instructions_file remain unchanged.
+Skills/plugins/delegation, goals and synchronous input excluded. No sleep_tool
+or view_image disabling switch. GPT-6.1-Sol retains both tools; GPT-5.6-Sol's
+native request has view_image but no clock.sleep. Seven tests, six fresh exports
+and two locally intercepted requests passed; four real Python sandbox commands
+verified source/catalog denials. No inference, game frames, reservation, training
+or final evaluation. Authentication/second requests/learning quality untested.
+Evidence on `jaxatari-baseline-A3.2@c51f7ad`:
+`research/jaxatari/scaffolds/BASELINE_A3_2.md` and `baseline_a3_2_checks/RESULT.md`.
+
 ## A3.1 startup-context cleanup diagnosed — 5 October 2026
 
 Eight locally intercepted first requests on CLI0.159.2, GPT-6.1-Sol/xhigh.
