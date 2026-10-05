@@ -1,5 +1,20 @@
 # Current research state
 
+## Deterministic Kangaroo finals use one seed0 — 5 October 2026
+
+Nine canonical no-sticky/fixed-start scaffolds updated: A3/A3.1/A3.2,
+v4.1-ocatari/v4.1.2/v4.1.2-20M/v4.1.3/v4.1.4/v4.2. Export and supervisor
+require [0]; integrated reservers preserve next_seed. No version bump and no
+training changes.27 synthetic tests plus8 allocator checks passed, zero frames.
+Canonical branch commits and limits: research/jaxatari/analyses/
+kangaroo-final-seed-policy-20261005/{branches.json,RESULT.md}. Old game-run
+branches/frozen sources remain historical; use updated canonical heads for starts.
+Earlier sticky0.25 variants retain panels. v5 variants have random startup NOOPs
+(seed0=28 decisions,seed1=1), so seed-invariant premise does not hold there;
+clarification requested before reducing their panels. Training deduplication is
+recommended only for identical starts; changed search budget/validation protocol
+would justify a separate scaffold revision. Existing results/panels preserved.
+
 ## Kangaroo effective final panel reduced to one seed — 5 October 2026
 
 User requested one evaluation episode instead of20. Effective config now selects

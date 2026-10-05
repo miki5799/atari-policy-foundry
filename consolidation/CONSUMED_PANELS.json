@@ -12080,6 +12080,107 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-05",
+      "action": "deterministic-kangaroo-final-seed-zero",
+      "status": "nine-deterministic-canonical-scaffolds-updated-v5-random-noops-pending-clarification",
+      "evidence": "research/jaxatari/analyses/kangaroo-final-seed-policy-20261005/",
+      "branches": [
+        {
+          "branch": "jaxatari-baseline-A3",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-baseline-A3",
+          "commit": "0984344320d9ba98e50a3689e336b71072adbc31",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 2,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-baseline-A3.1",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-baseline-A3.1",
+          "commit": "45a5d44027ecaac03b5efebb2e175abeae26891c",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 2,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-baseline-A3.2",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-baseline-A3.2",
+          "commit": "357d5c519aa2050199ddb8e686b7b2ee71d2cc61",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 2,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.1-ocatari",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1-ocatari",
+          "commit": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 0,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.1.2",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1.2",
+          "commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 0,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.1.2-20M",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1.2-20M",
+          "commit": "046f7cd96dca61980c9faab0374aa1f496e9cf9f",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 0,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.1.3",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1.3",
+          "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 0,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.1.4",
+          "worktree": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror",
+          "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 2,
+          "learner_and_runtime_files_unchanged": true
+        },
+        {
+          "branch": "jaxatari-scaffold-v4.2",
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.2",
+          "commit": "7861abd8d8350eadded7097b1cf868de57d2190c",
+          "synthetic_tests": 3,
+          "scaffold_version_unchanged": true,
+          "allocator_checks": 0,
+          "learner_and_runtime_files_unchanged": true
+        }
+      ],
+      "synthetic_contract_export_tests": 27,
+      "allocator_checks": 8,
+      "evaluation_seeds": [
+        0
+      ],
+      "scaffold_versions_changed": false,
+      "training_changed": false,
+      "historical_runtime_changed": false,
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

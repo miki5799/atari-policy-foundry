@@ -38,3 +38,11 @@ Large legacy artifacts may now be in RUN_ROOT/.retention/manifest.json and its Z
 Use the implementation branch's storage.py/evidence_reader.py, or restore original
 paths before running a legacy analysis. Preserve archives with their manifests and
 consult the consumed-panel ledger even when an original raw path is absent.
+
+For future deterministic Kangaroo finals without sticky actions and without
+random startup NOOPs, use exactly [0] on the updated canonical scaffold heads
+listed in research/jaxatari/analyses/kangaroo-final-seed-policy-20261005/branches.json.
+This explicitly reserved per-run deterministic-trajectory exception may overlap
+the development pool; it does not provide fresh held-out evidence or release any
+historical consumed seeds. No scaffold version bump. v5 random-NOOP variants
+retain their original panels pending clarification; their seeds vary starts.
