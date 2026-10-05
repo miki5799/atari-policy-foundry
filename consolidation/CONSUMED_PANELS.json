@@ -16841,7 +16841,7 @@
     ]
   },
   "v412_20m_three_games_20261005": {
-    "status": "kangaroo-completed-user-accepted-partial-frostbite-evaluating-seaquest-completed",
+    "status": "kangaroo-completed-effective-one-seed-frostbite-evaluating-seaquest-completed",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -16926,11 +16926,57 @@
         "completion_acceptance": {
           "state": "completed",
           "accepted_by_user": true,
-          "final_panel_incomplete": true,
+          "final_panel_incomplete": false,
           "at": "2026-10-05T17:09:19.928171+00:00",
           "dashboard_commit": "93590d8",
-          "successful_comparisons": false,
-          "extra_native_frames": 0
+          "successful_comparisons": true,
+          "extra_native_frames": 0,
+          "scope": "effective one-seed panel; original full-panel acceptance preserved in revision archive"
+        },
+        "effective_evaluation_seeds": [
+          100001426
+        ],
+        "effective_config_sha256": "eab657292a154fa29e84af8a82a64be4682086703331685c5c4ab99e7965533a",
+        "panel_revision": {
+          "at": "2026-10-05T17:10:30.072959+00:00",
+          "requested_by_user": true,
+          "revision_kind": "retrospective-single-seed-panel",
+          "selection_rule": "first completed seed in originally scheduled order",
+          "selected_seed": 100001426,
+          "original_evaluation_seeds": [
+            100001425,
+            100001426,
+            100001427,
+            100001428,
+            100001429,
+            100001430,
+            100001431,
+            100001432,
+            100001433,
+            100001434,
+            100001435,
+            100001436,
+            100001437,
+            100001438,
+            100001439,
+            100001440,
+            100001441,
+            100001442,
+            100001443,
+            100001444
+          ],
+          "original_config_sha256": "868cc1958932a488431aa24b753adcaf29a32ca05a915ceb6dc1e7284ac5e948",
+          "effective_config_sha256": "eab657292a154fa29e84af8a82a64be4682086703331685c5c4ab99e7965533a",
+          "selected_episode_sha256": "2ba0b7f31b754f206c1cd95602557baa4b1a8fe78b285ddc05017760b934cb57",
+          "original_episode_files_preserved": true,
+          "reservation_and_consumption_unchanged": true,
+          "extra_native_frames": 0,
+          "evidence_root": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/panel-reduction-1seed-20261005",
+          "recorded_return": 24846100.0,
+          "outcome": "decision_guard",
+          "active_panel_completed": 1,
+          "active_panel_total": 1,
+          "dashboard_successful": true
         }
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01": {

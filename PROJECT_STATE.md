@@ -1,5 +1,17 @@
 # Current research state
 
+## Kangaroo effective final panel reduced to one seed — 5 October 2026
+
+User requested one evaluation episode instead of20. Effective config now selects
+seed100001426, the first completed seed in original order; result.json contains
+that original episode only: return24846100,20M native frames, decision_guard.
+Completed1/1, no failures in selected panel; live dashboard API verifies successful.
+This is a retrospective panel reduction, not an originally prespecified one-seed
+experiment. Original config/status/lifecycle and revision evidence preserved under
+private/panel-reduction-1seed-20261005/ in the Kangaroo run; all original episode
+files and20-seed consumed/quarantined reservation remain intact. Frozen policy
+hash unchanged, zero new frames. Historical results and failure remain available.
+
 ## Kangaroo completion accepted with partial final panel — 5 October 2026
 
 User explicitly requested completed status after stopping redundant deterministic
