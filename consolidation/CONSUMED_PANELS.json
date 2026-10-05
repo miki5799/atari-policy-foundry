@@ -17142,5 +17142,21 @@
       }
     ],
     "scope": "Two additional independent Sol6.1/xhigh runs; earlier runs unchanged and not stopped. No earlier completion aggregate audit; per-run records/registry remain authoritative."
+  },
+  "montezuma_dev_20261005": {
+    "at": "2026-10-05T16:23:58.197275+00:00",
+    "status": "reserved-before-execution",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001585,
+      100001586
+    ],
+    "variants": {
+      "original": 100001585,
+      "adapted": 100001586
+    },
+    "source_commit": "139774c1d8ac586bec4766f174177604fc729fac",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/reservation.json",
+    "scope": "Two frozen-policy diagnostic episodes; no learning or adaptation"
   }
 }
