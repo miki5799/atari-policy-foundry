@@ -1,5 +1,23 @@
 # Current research state
 
+## A3.1 startup-context cleanup diagnosed — 5 October 2026
+
+Eight locally intercepted first requests on CLI0.159.2, GPT-6.1-Sol/xhigh.
+skills.include_instructions=false removes the injected catalog; fresh CODEX_HOME
+alone retains four bundled skills. Both multi-agent disabling flags retain v2
+collaboration. A diagnostic model catalog changing only multi_agent_version to
+null removes six delegation tools and both multi-agent instruction blocks;
+general model instructions/model slug unchanged and hashes verified.
+Restricted control53780→smallest diagnostic35580 measured characters (33.84%);
+not token measurements. Goals/sleep/view-image and synchronous input also removed;
+asynchronous input and core tools remain. No model_instructions_file, frozen
+learner implementation, active runs, policies or accounts changed; no inference,
+game frames, reservations or evaluation. Internal switches/catalog metadata
+require version pinning and request validation before future scaffold adoption.
+Evidence on `jaxatari-baseline-A3.1@0561471`:
+`research/jaxatari/analyses/a31-context-cleanup-20261005/RESULT.md` and `summary.json`.
+The 4 October audit remains a historical snapshot of its original flags/scope.
+
 ## Dashboard-owned video storage — 5 October 2026
 
 Standalone dashboard main@f7d679d now serves videos and export evidence from

@@ -15345,6 +15345,19 @@
       "evaluation_seeds": null,
       "status": "startup-request-captured-locally",
       "limitations": "Diagnostic model provider stops before inference; isolated CODEX_HOME; no production second request. 11 skills and 6 delegation tools remain despite proposed flags."
+    },
+    {
+      "date": "2026-10-05",
+      "game": "frostbite",
+      "scaffold_version": "jaxatari-baseline-A3.1",
+      "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b",
+      "evidence_commit": "05614718eb48054e17de0d6c1bffe875e7c6a0b0",
+      "evidence_path": "research/jaxatari/analyses/a31-context-cleanup-20261005",
+      "native_frames_consumed": 0,
+      "model_inferences": 0,
+      "evaluation_seeds": null,
+      "status": "startup-context-cleanup-diagnosed-no-rollout",
+      "limitations": "Eight local first-request captures; skills catalog suppressed; v2 delegation removed via one-field diagnostic model catalog override with unchanged general instructions. No production authentication, second request, learner/runtime/model_instructions_file change or evaluation. CLI0.159.2-specific switches/metadata require validation."
     }
   ],
   "dashboard_video_viewing_20261004": {
