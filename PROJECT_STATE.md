@@ -1,5 +1,24 @@
 # Current research state
 
+## Dashboard moved to a standalone project — 5 October 2026
+
+The dashboard now belongs to `~/dev/dashboard-atari-learner`, a standalone
+local Git repository on main at001f2de. Start/maintenance instructions are in
+its README.md; its IMPORT.json pins the extracted Foundry snapshot2367304.
+Foundry branch `feat/run-dashboard-20261001@721ca90` removes migrated UI/server
+files and retains the frozen replay exporter, selection tests and a redirect
+README. Historical dashboard reports below retain their original scope.
+
+The standalone server defaults to this Foundry repository as its data source.
+Run paths/keys, registry, launch manifests and video files remain unchanged;
+preferences were copied into standalone .local and are now owned there.
+No interface redesign, integration protocol or dependencies were introduced.
+Live URL remains http://127.0.0.1:8765; process/log metadata now lives in
+standalone .local/server.json (historical Foundry pointer also updated).
+29 synthetic Python tests and both JS suites passed. Handover preserved85
+visible run keys and9 scaffold games; GIF reads and206 video seeking passed.
+No learners/supervisors changed, no game frames or panel consumption.
+
 ## Three fresh v4.1.2-20M learners started — 5 October 2026
 
 User authorised immediate Kangaroo, Frostbite and Seaquest training after the

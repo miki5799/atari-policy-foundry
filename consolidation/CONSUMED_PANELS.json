@@ -12041,6 +12041,27 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-05",
+      "action": "dashboard-standalone-project-extraction",
+      "status": "implemented-and-live-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "721ca90",
+      "standalone_project": "/Users/mikaelhailu/dev/dashboard-atari-learner",
+      "standalone_branch": "main",
+      "standalone_commit": "001f2de",
+      "evidence": [
+        "tools/run_dashboard/README.md",
+        "research/maintenance/run-dashboard-20261001/RESULT.md",
+        "/Users/mikaelhailu/dev/dashboard-atari-learner/IMPORT.json"
+      ],
+      "scope": "Move UI/server/assets/tests to standalone Git project, preserve Foundry run and media paths, copy UI preferences, hand over only dashboard server. 29 synthetic Python tests and two JS suites passed;85 visible run keys,9 games,GIF and206 video ranges preserved. Replay exporter remains Foundry-owned.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
