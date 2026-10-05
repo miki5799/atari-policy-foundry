@@ -1,5 +1,32 @@
 # Current research state
 
+## v4.1.2-20M final runtime and Frostbite deadlock audit — 5 October 2026
+
+Coordinator investigation on unchanged be90484/upstream c805a3d. Snapshot18:20:39
+Berlin: Kangaroo7/20 jobs ended (6 frame guards,1 policy timeout), Frostbite14/20
+(8 natural,5 two-hour timeouts,1 policy timeout); Seaquest20 natural finals
+completed in214s. All60 final seeds consumed at original evaluation starts;
+Kangaroo/Frostbite panels remain incomplete. Kangaroo20M-frame episodes took
+88–119min; 20 episodes permit400M frames, with two workers per run.
+Kangaroo reset ignores its seed: deterministic sticky0/no-NOOP repeats do not
+provide20 independent trajectories. Do not interpret horizon returns as natural
+complete-episode returns or exclude operational failures without an explicit scope.
+
+Already-consumed Frostbite seed100001449 reproduces bear-capture plus igloo-entry
+latches: position7,54, controls blocked, temperature paused, no death/level exit.
+All18 actions preserve the stall; a synthetic diagnostic clearing only the bear
+latch reaches the next level. Proven for this seed, not every timeout. Short CPU
+profiling also identifies action boxing, object decode and synchronous JSON/IPC;
+JIT kernels are reused, not recompiled each decision. Runtime selected4285-file
+closure matches all original hashes. Extra106352 diagnostic native frames:
+30000 reusable development seed0 frames plus76352 deliberate consumed-seed
+replay/causal-probe frames. No fresh final panel, learner, active-run/runtime/policy
+changes or result replacement. Existing run identities retain their original scope.
+Evidence on analysis/v412-20m-evaluator-20261005@5b85d4b:
+research/jaxatari/analyses/v412-20m-evaluator-20261005/REPORT.md and JSON evidence.
+Performance attribution under concurrent load is partial; policy timeout causes
+remain unknown. Any simulator fix requires a newly pinned source/evaluation.
+
 ## Two additional A3.2 Sol6.1 learners started — 5 October 2026
 
 User requested parallel Seaquest and Frostbite runs with GPT-6.1-Sol/xhigh,

@@ -16841,7 +16841,7 @@
     ]
   },
   "v412_20m_three_games_20261005": {
-    "status": "learning-final-panels-reserved",
+    "status": "evaluation-in-progress-two-games-seaquest-completed",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -16880,10 +16880,18 @@
         ],
         "config_sha256": "868cc1958932a488431aa24b753adcaf29a32ca05a915ceb6dc1e7284ac5e948",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "consumed-before-first-episode",
         "learning_started_at": "2026-10-05T08:52:11.373412+00:00",
         "learning_deadline": "2026-10-05T10:52:11.373412+00:00",
-        "learner_pid": 27785
+        "learner_pid": 27785,
+        "startup_panel_status": "reserved-unused",
+        "panel_consumed_at": "2026-10-05T09:43:49.440187+00:00",
+        "evaluation_audit": {
+          "at": "2026-10-05T16:20:39.962923+00:00",
+          "state": "evaluating",
+          "ended_episode_jobs": 7,
+          "episode_records": 9
+        }
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01": {
         "game": "frostbite",
@@ -16912,10 +16920,18 @@
         ],
         "config_sha256": "03b5f13567bf535951d3d2c47bfa394561ae8d1c592f78073bda1346b40b5ced",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "consumed-before-first-episode",
         "learning_started_at": "2026-10-05T08:52:11.373401+00:00",
         "learning_deadline": "2026-10-05T10:52:11.373401+00:00",
-        "learner_pid": 27792
+        "learner_pid": 27792,
+        "startup_panel_status": "reserved-unused",
+        "panel_consumed_at": "2026-10-05T09:40:54.833203+00:00",
+        "evaluation_audit": {
+          "at": "2026-10-05T16:20:39.962923+00:00",
+          "state": "evaluating",
+          "ended_episode_jobs": 14,
+          "episode_records": 16
+        }
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01": {
         "game": "seaquest",
@@ -16944,11 +16960,27 @@
         ],
         "config_sha256": "412d61f88a107d7b6aa485554a367b47481f6a52cdf16ca7f4978fc2c534b33b",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused",
+        "panel_status": "consumed-before-first-episode",
         "learning_started_at": "2026-10-05T08:52:11.374698+00:00",
         "learning_deadline": "2026-10-05T10:52:11.374698+00:00",
-        "learner_pid": 27778
+        "learner_pid": 27778,
+        "startup_panel_status": "reserved-unused",
+        "panel_consumed_at": "2026-10-05T10:36:25.960788+00:00",
+        "evaluation_audit": {
+          "at": "2026-10-05T16:20:39.962923+00:00",
+          "state": "completed",
+          "ended_episode_jobs": 20,
+          "episode_records": 20
+        }
       }
+    },
+    "startup_status": "learning-final-panels-reserved",
+    "latest_audit": {
+      "at": "2026-10-05T16:20:39.962923+00:00",
+      "branch": "analysis/v412-20m-evaluator-20261005",
+      "commit": "5b85d4b",
+      "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/REPORT.md",
+      "scope": "Partial final panel snapshot, not completed Kangaroo/Frostbite results; startup configuration metadata unchanged. All 60 seeds consumed at evaluation start."
     }
   },
   "a32_three_games_20261005": {
@@ -17158,5 +17190,21 @@
     "source_commit": "139774c1d8ac586bec4766f174177604fc729fac",
     "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/reservation.json",
     "scope": "Two frozen-policy diagnostic episodes; no learning or adaptation"
+  },
+  "v412_20m_evaluator_diagnosis_20261005": {
+    "status": "completed-coordinator-diagnosis",
+    "branch": "analysis/v412-20m-evaluator-20261005",
+    "commit": "5b85d4b",
+    "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/REPORT.md",
+    "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "diagnostic_native_frames": 106352,
+    "reusable_development_seed": 0,
+    "development_native_frames": 30000,
+    "deliberately_reused_consumed_seeds": [
+      100001449
+    ],
+    "replay_and_causal_probe_native_frames": 76352,
+    "fresh_final_panels": 0,
+    "scope": "Bounded profiling and original frozen-policy replay; simulator state interventions only in labelled coordinator branch probes; active runs and original results unchanged. Frostbite deadlock proven for one seed; load attribution and individual policy timeouts unresolved. Selected 4285-file runtime identity verified unchanged."
   }
 }
