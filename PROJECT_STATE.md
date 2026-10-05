@@ -1,5 +1,26 @@
 # Current research state
 
+## Three A3.2 learners started — 5 October 2026
+
+User-authorized fresh Kangaroo, Seaquest and Frostbite runs pin unchanged
+jaxatari-baseline-A3.2@c51f7ad. Original A3 budgets7200s/1M learning frames,
+CPU/sticky0/repeat4, six-file sanitized capsules and final200000-decision/7200s
+caps retained. Defaults: Kangaroo GPT-6.1-Sol/xhigh, Seaquest GPT-5.6-Sol/xhigh,
+Frostbite GPT-5.6-Sol/high. No inherited policy/findings/conversation.
+Fresh final panels100001485–504 /100001505–524 /100001525–544 reserved atomically
+in the shared register after checking its next namespace against main's ledger;
+no overlap found. Existing source/runtime/auth/catalog preflight gates passed.
+No additional tests or diagnostic gameplay were run. The three learners began
+at15:34:28 Berlin, deadlines17:34:28; supervisor-owned freeze/final evaluation
+follow. One startup check found all three learning and all six supervisor/learner
+processes alive, with no CLI errors. Panel status remains reserved-unused.
+The authoritative shared `.local/jaxatari/run-registry.json` and each run's
+config/launch/private/status records contain exact identities and live status.
+Run IDs: `jaxatari-kangaroo-a32-sol61-xhigh-20261005-01`,
+`jaxatari-seaquest-a32-sol56-xhigh-20261005-01`,
+`jaxatari-frostbite-a32-sol56-high-20261005-01`.
+Startup snapshot: `.local/jaxatari/diagnostics/a32-three-games-20261005/startup-audit.json`.
+
 ## A3.2 prepared — 5 October 2026
 
 User-requested direct copy of A3@570687a with reduced Codex learner startup.

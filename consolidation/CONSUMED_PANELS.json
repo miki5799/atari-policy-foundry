@@ -16950,5 +16950,110 @@
         "learner_pid": 27778
       }
     }
+  },
+  "a32_three_games_20261005": {
+    "status": "learning-final-panels-reserved-unused",
+    "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+    "scaffold": "jaxatari-baseline-A3.2",
+    "learning_seconds": 7200,
+    "native_frame_budget": 1000000,
+    "shared_registry": ".local/jaxatari/run-registry.json",
+    "startup_evidence": ".local/jaxatari/diagnostics/a32-three-games-20261005/startup-audit.json",
+    "runs": {
+      "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01": {
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "evaluation_seeds": [
+          100001485,
+          100001486,
+          100001487,
+          100001488,
+          100001489,
+          100001490,
+          100001491,
+          100001492,
+          100001493,
+          100001494,
+          100001495,
+          100001496,
+          100001497,
+          100001498,
+          100001499,
+          100001500,
+          100001501,
+          100001502,
+          100001503,
+          100001504
+        ],
+        "state": "learning",
+        "started_at": "2026-10-05T13:34:28.531986+00:00",
+        "learning_deadline": "2026-10-05T15:34:28.531986+00:00",
+        "panel_status": "reserved-unused"
+      },
+      "jaxatari-seaquest-a32-sol56-xhigh-20261005-01": {
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a32-sol56-xhigh-20261005-01",
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "xhigh",
+        "evaluation_seeds": [
+          100001505,
+          100001506,
+          100001507,
+          100001508,
+          100001509,
+          100001510,
+          100001511,
+          100001512,
+          100001513,
+          100001514,
+          100001515,
+          100001516,
+          100001517,
+          100001518,
+          100001519,
+          100001520,
+          100001521,
+          100001522,
+          100001523,
+          100001524
+        ],
+        "state": "learning",
+        "started_at": "2026-10-05T13:34:28.532313+00:00",
+        "learning_deadline": "2026-10-05T15:34:28.532313+00:00",
+        "panel_status": "reserved-unused"
+      },
+      "jaxatari-frostbite-a32-sol56-high-20261005-01": {
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a32-sol56-high-20261005-01",
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "high",
+        "evaluation_seeds": [
+          100001525,
+          100001526,
+          100001527,
+          100001528,
+          100001529,
+          100001530,
+          100001531,
+          100001532,
+          100001533,
+          100001534,
+          100001535,
+          100001536,
+          100001537,
+          100001538,
+          100001539,
+          100001540,
+          100001541,
+          100001542,
+          100001543,
+          100001544
+        ],
+        "state": "learning",
+        "started_at": "2026-10-05T13:34:28.532249+00:00",
+        "learning_deadline": "2026-10-05T15:34:28.532249+00:00",
+        "panel_status": "reserved-unused"
+      }
+    },
+    "scope": "Fresh independent capsules; no coordinator policy/findings supplied. Native A3 budgets and versioned A3.2 startup. Default models differ across games; concurrent CPU execution. Per-run status and shared registry are authoritative."
   }
 }
