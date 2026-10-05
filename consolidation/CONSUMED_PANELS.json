@@ -15968,7 +15968,7 @@
     "limitations": "Replay, not original capture. Runtime hash drift/missing runtime reported unavailable; mismatched episode return/decision/frame/outcome retained as failure and not published. No policy changes."
   },
   "v412_20m_three_games_20261005": {
-    "status": "reserved-unused-not-launched",
+    "status": "learning-final-panels-reserved",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -16007,7 +16007,10 @@
         ],
         "config_sha256": "868cc1958932a488431aa24b753adcaf29a32ca05a915ceb6dc1e7284ac5e948",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "learning_started_at": "2026-10-05T08:52:11.373412+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.373412+00:00",
+        "learner_pid": 27785
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01": {
         "game": "frostbite",
@@ -16036,7 +16039,10 @@
         ],
         "config_sha256": "03b5f13567bf535951d3d2c47bfa394561ae8d1c592f78073bda1346b40b5ced",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "learning_started_at": "2026-10-05T08:52:11.373401+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.373401+00:00",
+        "learner_pid": 27792
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01": {
         "game": "seaquest",
@@ -16065,7 +16071,10 @@
         ],
         "config_sha256": "412d61f88a107d7b6aa485554a367b47481f6a52cdf16ca7f4978fc2c534b33b",
         "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
-        "panel_status": "reserved-unused"
+        "panel_status": "reserved-unused",
+        "learning_started_at": "2026-10-05T08:52:11.374698+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.374698+00:00",
+        "learner_pid": 27778
       }
     }
   }

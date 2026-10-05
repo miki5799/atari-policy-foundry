@@ -1,4 +1,4 @@
-## Three fresh v4.1.2-20M runs reserved — 5 October 2026
+## Three fresh v4.1.2-20M learners started — 5 October 2026
 
 User authorised immediate Kangaroo, Frostbite and Seaquest training after the
 4 October cancellation. Fresh independent runs pin unchanged be90484,
@@ -11,3 +11,7 @@ findings or history exported. New panels100001425–444 /100001445–464 /
 no recorded overlap. Source/config/capsule/launcher and4285 runtime files pinned.
 No extra test suite or diagnostic gameplay; standard isolation gates retained.
 Evidence: `research/jaxatari/coordination/v412-20m-three-games-20261005/`.
+All three learners started around 10:52:11 Berlin, deadlines around 12:52:11;
+automatic freeze and final evaluation follow. All three report learning and
+all twelve learner/supervisor/wrapper/awake processes are alive. Actual status
+and budgets are recorded in startup-audit.json.
