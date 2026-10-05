@@ -1,5 +1,27 @@
 # Current research state
 
+## Two additional A3.2 Sol6.1 learners started — 5 October 2026
+
+User requested parallel Seaquest and Frostbite runs with GPT-6.1-Sol/xhigh,
+leaving the earlier three runs intact. New independent six-file capsules pin
+unchanged A3.2@c51f7ad;7200s/1M learning frames, CPU/sticky0/repeat4 and original
+final200000-decision/7200s limits retained. Model/effort selected in per-run export
+before reservation/config hashes froze; no source/default/runtime edits and no
+inherited policies, findings or conversation. Separate final panels100001545–564
+and100001565–584 allocated atomically in the authoritative shared registry.
+Standard runtime/auth/source preflight gates retained; no extra test suite,
+diagnostic gameplay, restarts, cancellations or intervention in old runs.
+Both new learners began17:03:30 Berlin, deadlines19:03:30, with supervisor-owned
+freeze/final evaluation afterward. One startup snapshot found both learning,
+all four new supervisor/learner processes alive, no CLI errors. Earlier Kangaroo
+and Seaquest now report completed; earlier Frostbite reports evaluating.
+Live status/config/launch identity and exact reservations remain in the shared
+registry and each run's private records. New IDs:
+`jaxatari-seaquest-a32-sol61-xhigh-20261005-01`,
+`jaxatari-frostbite-a32-sol61-xhigh-20261005-01`.
+Snapshot: `.local/jaxatari/diagnostics/a32-sol61-additions-20261005/startup-audit.json`.
+Old completion aggregates were not audited in this startup task.
+
 ## Three A3.2 learners started — 5 October 2026
 
 User-authorized fresh Kangaroo, Seaquest and Frostbite runs pin unchanged

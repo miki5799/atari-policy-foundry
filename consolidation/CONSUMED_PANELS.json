@@ -17055,5 +17055,92 @@
       }
     },
     "scope": "Fresh independent capsules; no coordinator policy/findings supplied. Native A3 budgets and versioned A3.2 startup. Default models differ across games; concurrent CPU execution. Per-run status and shared registry are authoritative."
+  },
+  "a32_sol61_additions_20261005": {
+    "status": "learning-final-panels-reserved-unused",
+    "checked_at": "2026-10-05T15:04:16.210293+00:00",
+    "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+    "scaffold": "jaxatari-baseline-A3.2",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learning_seconds": 7200,
+    "native_frame_budget": 1000000,
+    "shared_registry": ".local/jaxatari/run-registry.json",
+    "startup_evidence": ".local/jaxatari/diagnostics/a32-sol61-additions-20261005/startup-audit.json",
+    "runs": {
+      "jaxatari-seaquest-a32-sol61-xhigh-20261005-01": {
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01",
+        "evaluation_seeds": [
+          100001545,
+          100001546,
+          100001547,
+          100001548,
+          100001549,
+          100001550,
+          100001551,
+          100001552,
+          100001553,
+          100001554,
+          100001555,
+          100001556,
+          100001557,
+          100001558,
+          100001559,
+          100001560,
+          100001561,
+          100001562,
+          100001563,
+          100001564
+        ],
+        "state": "learning",
+        "started_at": "2026-10-05T15:03:30.340083+00:00",
+        "learning_deadline": "2026-10-05T17:03:30.340083+00:00",
+        "panel_status": "reserved-unused"
+      },
+      "jaxatari-frostbite-a32-sol61-xhigh-20261005-01": {
+        "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+        "evaluation_seeds": [
+          100001565,
+          100001566,
+          100001567,
+          100001568,
+          100001569,
+          100001570,
+          100001571,
+          100001572,
+          100001573,
+          100001574,
+          100001575,
+          100001576,
+          100001577,
+          100001578,
+          100001579,
+          100001580,
+          100001581,
+          100001582,
+          100001583,
+          100001584
+        ],
+        "state": "learning",
+        "started_at": "2026-10-05T15:03:30.339959+00:00",
+        "learning_deadline": "2026-10-05T17:03:30.339959+00:00",
+        "panel_status": "reserved-unused"
+      }
+    },
+    "earlier_runs_observed_state": [
+      {
+        "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+        "state": "completed"
+      },
+      {
+        "run_id": "jaxatari-seaquest-a32-sol56-xhigh-20261005-01",
+        "state": "completed"
+      },
+      {
+        "run_id": "jaxatari-frostbite-a32-sol56-high-20261005-01",
+        "state": "evaluating"
+      }
+    ],
+    "scope": "Two additional independent Sol6.1/xhigh runs; earlier runs unchanged and not stopped. No earlier completion aggregate audit; per-run records/registry remain authoritative."
   }
 }
