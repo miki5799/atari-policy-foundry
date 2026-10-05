@@ -16962,6 +16962,19 @@
           "state": "evaluating",
           "ended_episode_jobs": 14,
           "episode_records": 16
+        },
+        "forced_episode_stops": {
+          "at": "2026-10-05T16:48:06.648775+00:00",
+          "seeds": [
+            100001459,
+            100001460
+          ],
+          "outcome": "user_cancelled",
+          "method": "SIGKILL",
+          "owned_processes_verified_absent": true,
+          "supervisor_continues_other_seeds": true,
+          "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/frostbite-forced-stop",
+          "commit": "e2a9e3ac5e573842be88beab760606b364195d8d"
         }
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01": {

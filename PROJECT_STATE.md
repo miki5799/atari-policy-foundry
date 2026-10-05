@@ -1,5 +1,15 @@
 # Current research state
 
+## Two stalled Frostbite episodes forcibly stopped by user — 5 October 2026
+
+User requested immediate forced termination of affected processes. Seeds100001459
+and100001460 plus their policy workers killed via SIGKILL; four owned processes
+verified absent. Original last checkpoints retained as user_cancelled censors.
+Supervisor resumed to evaluate other seeds; no whole-run cancellation or restart.
+Original20-seed reservation remains consumed/quarantined. No extra diagnostic
+frames. Evidence: analysis/v412-20m-evaluator-20261005@e2a9e3a,
+research/jaxatari/analyses/v412-20m-evaluator-20261005/frostbite-forced-stop/.
+
 ## Frostbite deadlock illustrated with original frames — 5 October 2026
 
 User requested frames and simulator-versus-policy attribution, with minimal
