@@ -15309,7 +15309,7 @@
     }
   ],
   "dashboard_video_viewing_20261004": {
-    "status": "viewing-rendering",
+    "status": "viewing-export-complete-with-unavailable",
     "reservation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/run-dashboard-media/reservation.json",
     "reservation_sha256": "76fbd5662ff9c7c20778772a97baae3f8a0bc90b2a35d30ab075ae8112913df0",
     "scope": "User-requested upper-middle final viewing videos. Reuse only already-consumed recorded final seeds. No learning, candidate reselection, fresh panel, adaptation, or original-footage claim. Exact frozen control/runtime sources; fail closed on known hash drift. Parity required for published replay.",
@@ -15965,9 +15965,9 @@
     "fresh_final_panel": false,
     "new_learning_runs": false,
     "results_manifest": "canonical .local/run-dashboard-media/manifest.json",
-    "limitations": "Replay, not original capture. Runtime hash drift/missing runtime reported unavailable; mismatched episode return/decision/frame/outcome retained as failure and not published. No policy changes.",
+    "limitations": "Viewing replays, not original footage or new independent results. Counter/source scopes retained per-video; original guards and outcomes explicit. All initial80 audited;25 exact historical runtimes unavailable. No policy revisions or learner feedback.",
     "implementation_branch": "feat/run-dashboard-20261001",
-    "implementation_commit": "e82863e",
+    "implementation_commit": "2367304",
     "evidence": "research/maintenance/run-dashboard-20261001/VIDEO_EXPORT.md",
     "progress_snapshot": {
       "at": 1791191097.3085282,
@@ -15975,7 +15975,806 @@
       "queued_or_running": 18,
       "unavailable": 25,
       "limitations": "Historical snapshot; actual manifest progresses. Full-horizon capped videos intentionally retained; no original-footage claim."
-    }
+    },
+    "audit": "research/maintenance/run-dashboard-20261001/VIDEO_EXPORT_AUDIT.json",
+    "final_counts": {
+      "ready": 55,
+      "unavailable": 25
+    },
+    "video_bytes": 304562567,
+    "encoded_frames": 1060527,
+    "jax_replay_native_frames": 4221111,
+    "ocatari_sum_observed_ending_native_frame_counters": 20712,
+    "count_limitations": "JAX counters are exact. OC historical native counts were absent; recorded steps/returns/outcomes/deaths match and new ending native frame counters are reported separately. No extra gameplay on failure retries: all source-import retries occurred before reset; two completed encodings recovered without repeating gameplay.",
+    "unavailable_counts": {
+      "Recorded interpreter unavailable or changed": 22,
+      "Runtime pin mismatch": 3
+    },
+    "verified_at": "2026-10-05T09:23:04.109156+00:00",
+    "verified_replays": [
+      {
+        "key": "ddecca86e214f143",
+        "run_id": "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+        "seed": 100001332,
+        "recorded_return": 112900.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "b3be19ef08355d68fb93b6c282eed44407cd11cdebd7e0de84d199791170acc3",
+        "replay_native_frames_or_counter": 35279,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "189441e1b19e85c0",
+        "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+        "seed": 100001302,
+        "recorded_return": 2225.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "6d6b0180ab7ad44bb0ddb264510619d1630c96062e641c5f81978a6648e099f8",
+        "replay_native_frames_or_counter": 16108,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "5d6896fd40966e4a",
+        "run_id": "jaxatari-seaquest-a3-sol61-xhigh-20261002-01",
+        "seed": 100001225,
+        "recorded_return": 96840.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "20d061ffb20af4e1188159dc20394f835dc53c22ab4f85cae4f5da368cf9b8e1",
+        "replay_native_frames_or_counter": 42517,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "3ff8df8359dfe0e5",
+        "run_id": "jaxatari-frostbite-a3-sol61-xhigh-20261002-01",
+        "seed": 100001261,
+        "recorded_return": 88640.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "845aa9717eb5a9c556e1b37104f624efc7afb480e770f6c52166c5da96132833",
+        "replay_native_frames_or_counter": 22723,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "b72ba1cd8ce1cd6c",
+        "run_id": "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+        "seed": 100001279,
+        "recorded_return": 7010.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "50ea79601b07bbfc465bd4e2c77eee1c73b1e0893b436b87a7544d9a9d2466c7",
+        "replay_native_frames_or_counter": 8084,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "7eacb94550023f52",
+        "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+        "seed": 100001220,
+        "recorded_return": 1425.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "0ca787e5a19b3b56377cadea72fb67032d28ab46bba7be2addcb01a6e619eeb8",
+        "replay_native_frames_or_counter": 20468,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "a31d9d1f56831003",
+        "run_id": "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+        "seed": 100001199,
+        "recorded_return": 1425.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "aa152766c18537bc3dbf4a9b72bcc41dce51f056cf696e4871810c873d83b4b2",
+        "replay_native_frames_or_counter": 19036,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "d144b56c98ce78c1",
+        "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+        "seed": 100001170,
+        "recorded_return": 135070.0,
+        "recorded_outcome": "decision_guard",
+        "video_sha256": "a069c884c4a6d91827bdf1aedbda76cf325cae9b5252209aa17a6b02410e092b",
+        "replay_native_frames_or_counter": 800000,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "9cb98962d7fc2ae2",
+        "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+        "seed": 100001125,
+        "recorded_return": 88720.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "dd2c095903a987f2cc7a8cbe72bf78b2acbb9ace181aacde6c4d979bc4dc8d7a",
+        "replay_native_frames_or_counter": 28863,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "8adf212ddc158807",
+        "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+        "seed": 100001095,
+        "recorded_return": 66200.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "cd3ffb925523896ac428a994d8c3078338afa4cf6b5a5f03b7f2e5e6bf6436af",
+        "replay_native_frames_or_counter": 27428,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "4011a7516aa6c93f",
+        "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+        "seed": 100001075,
+        "recorded_return": 716600.0,
+        "recorded_outcome": "decision_guard",
+        "video_sha256": "f12889adc0b9b251f6af58ff76762ca7bf865df551c391afc4ef05a4a6ba752e",
+        "replay_native_frames_or_counter": 800000,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "9cb7299b9a712110",
+        "run_id": "kangaroo-a3-180k-20261001",
+        "seed": 100001055,
+        "recorded_return": 170600.0,
+        "recorded_outcome": "decision_guard",
+        "video_sha256": "35fc676b8d0cda4b790ed62372e5fa6d492d6865c34bb62d57c5ca91a975a540",
+        "replay_native_frames_or_counter": 180000,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "b62c104dadcd819d",
+        "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+        "seed": 100000977,
+        "recorded_return": 20600.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "88e1c35e7dceec3290ef730d7011045ce48159a45f5a96ab29e168ffb778616a",
+        "replay_native_frames_or_counter": 11901,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "89867c4dd58dde25",
+        "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+        "seed": 100000994,
+        "recorded_return": 91900.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "dae526697e886f62cca32a9bf6b9570318db91d69a193dbe70d25616e183d08f",
+        "replay_native_frames_or_counter": 98679,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "48ff4bfda25eb93d",
+        "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+        "seed": 100000951,
+        "recorded_return": 155690.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "0be206c73d903a5c8951b2c7a5caa8eb02a0957a4f3216a73d8ec55fdf840d76",
+        "replay_native_frames_or_counter": 45709,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "307765ea9f364cd9",
+        "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+        "seed": 100000939,
+        "recorded_return": 291950.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "2a430906a0cfebff7dd5e358ac4ef461dd023d7c0c2a5dfb281b28a53b906599",
+        "replay_native_frames_or_counter": 65364,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "21d8cb8fceea146d",
+        "run_id": "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
+        "seed": 100001035,
+        "recorded_return": 81200.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "f3311eb8f7a147801448fc0617397dae7d7b90c91474e61d11f65a7d12b45cbe",
+        "replay_native_frames_or_counter": 53790,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "acad5a131487dbf1",
+        "run_id": "jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
+        "seed": 100001015,
+        "recorded_return": 759200.0,
+        "recorded_outcome": "decision_guard",
+        "video_sha256": "0f8d48e4b45571101f33ceda3bb25367d1a3bdf23a3dfa74523cd9fdb1a77b0b",
+        "replay_native_frames_or_counter": 800000,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "431b79edbeedce65",
+        "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+        "seed": 100000887,
+        "recorded_return": 4840.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "70a9d17a1986622b15a14148315f46fbc023892966fc74687c7d4dc0e1148e07",
+        "replay_native_frames_or_counter": 3919,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "39c191b35a187558",
+        "run_id": "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
+        "seed": 100000918,
+        "recorded_return": 2500.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "dc0e22cfbad7f2fe80fadf4e36a5180ff67c736a383a0fa6811b7a7d028f2333",
+        "replay_native_frames_or_counter": 16777,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "da7ae4a33928aa32",
+        "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+        "seed": 100000870,
+        "recorded_return": 2480.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "7655b2bf9bc2b337b72360f5e6ddacce95311bc8762f3ed5f20cf1e0f13a39a8",
+        "replay_native_frames_or_counter": 3425,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "27cee94b75e8f7e2",
+        "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+        "seed": 100000860,
+        "recorded_return": 7300.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "e62c608847f3632a4cd9e55f0fade56d1e379d2ecda7002a4cc54afa22a12249",
+        "replay_native_frames_or_counter": 3075,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "5833941e5d99f559",
+        "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+        "seed": 100000827,
+        "recorded_return": 13560.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "b786d90d7d255571814aae8f1229de074147b1d1781a0e6018ee7f879e029f7d",
+        "replay_native_frames_or_counter": 9888,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "d3d8ed3d0f3ffad2",
+        "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02",
+        "seed": 100000764,
+        "recorded_return": 6830.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "8863d721453b45b90610ab6b9074233c11f2632d3f7a0f3404ca8d40000adea3",
+        "replay_native_frames_or_counter": 2883,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "129d30f44d7a1424",
+        "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02",
+        "seed": 100000742,
+        "recorded_return": 8830.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "c45adef1308876276f08c6a171938d465645d9a502eab0e1890e00f9421b0d9a",
+        "replay_native_frames_or_counter": 8846,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "e10718cd036ee9b3",
+        "run_id": "jaxatari-mspacman-a2-gpt6-luna-max-20260930-01",
+        "seed": 100000703,
+        "recorded_return": 1970.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "db212ec4a18c732eb2f5c14ebfee4a05de6a6c976e85e02e5d28febb4ae00997",
+        "replay_native_frames_or_counter": 1744,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "51aed8a4f709224b",
+        "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+        "seed": 100000715,
+        "recorded_return": 4100.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "0a4742523dd9731ffc60d8b98f11ee6d01f0b7f8ab28795f6d528554f4d018f7",
+        "replay_native_frames_or_counter": 4383,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "718b47f86fceb730",
+        "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+        "seed": 100000615,
+        "recorded_return": 945200.0,
+        "recorded_outcome": "decision_guard",
+        "video_sha256": "4eed53a1024a5cf2df7cac975ad9372cf7f75c66f67c89a6a3ac8b2158eec576",
+        "replay_native_frames_or_counter": 800000,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "1a1d8ec1cba26a31",
+        "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+        "seed": 100000634,
+        "recorded_return": 3250.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "82faaa88125bcafd171ad643fb07bc50cce7053b7b809901deb73a2f886e608c",
+        "replay_native_frames_or_counter": 2406,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "58001c82e665ccdc",
+        "run_id": "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+        "seed": 100000573,
+        "recorded_return": 8000.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "d5a3347d0707186f3de15dd9dd7948defc0f74b8f2e14d20dc066c3c07907c65",
+        "replay_native_frames_or_counter": 4872,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "97532bfb37da6a12",
+        "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+        "seed": 100000595,
+        "recorded_return": 92300.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "44e6529fd95dd99d551c27e78eddab2056ee54c9978616eb2ce0f3a611f7d227",
+        "replay_native_frames_or_counter": 38314,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "2964954e6cd5afc8",
+        "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+        "seed": 100000535,
+        "recorded_return": 82100.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "3c54a8aa7dad590d2e9d29319ff001ced21a08bdb7cdffcb88b4caaecef8cb92",
+        "replay_native_frames_or_counter": 33898,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "0583de0ae68cacc8",
+        "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+        "seed": 100000506,
+        "recorded_return": 29000.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "5aea5b444a573456981672c38966e7f4a939f472ab6be4240f940e2ae99971ee",
+        "replay_native_frames_or_counter": 14710,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "75c1cdccf3c85659",
+        "run_id": "jaxatari-donkeykong-a2-sol-xhigh-20260928-01",
+        "seed": 100000498,
+        "recorded_return": 34300.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "4d56af8beee65bb127c9221a60fb97c5c52a0d96cdbe412f021a2284bfcc2bb0",
+        "replay_native_frames_or_counter": 22531,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "93d1f90f15a18143",
+        "run_id": "ocatari-donkeykong-v0-sol-xhigh-20260928-01",
+        "seed": 100000484,
+        "recorded_return": 9400.0,
+        "recorded_outcome": "terminated",
+        "video_sha256": "b4080166ad64f73cf7fbd5d47e10318147813852b4af7e29751bf680a8b43b9b",
+        "replay_native_frames_or_counter": 6690,
+        "native_scope": "observed ending ALE native frame counter; historical native-frame parity absent",
+        "runtime_identity_scope": "retained OCAtari dependency/ROM hashes, trusted capsule inputs, frozen policy source manifest and recorded episode parity"
+      },
+      {
+        "key": "49b6256d7e9a072c",
+        "run_id": "ocatari-kingkong-v0-sol-xhigh-20260928-01",
+        "seed": 100000279,
+        "recorded_return": 225.0,
+        "recorded_outcome": "terminated",
+        "video_sha256": "e0f72f7a796ec8e1707db1d5a7603669de5f3b3de73234511ce4d9cc6fb65ab9",
+        "replay_native_frames_or_counter": 6275,
+        "native_scope": "observed ending ALE native frame counter; historical native-frame parity absent",
+        "runtime_identity_scope": "retained OCAtari dependency/ROM hashes, trusted capsule inputs, frozen policy source manifest and recorded episode parity"
+      },
+      {
+        "key": "4696a045b63bd7d7",
+        "run_id": "ocatari-kingkong-v0-sol-xhigh-20260928-02",
+        "seed": 100000389,
+        "recorded_return": 600.0,
+        "recorded_outcome": "terminated",
+        "video_sha256": "0e88003b290eae32433934392b1c80511d540f61855a6441f08be9b8d7fc0bcc",
+        "replay_native_frames_or_counter": 7747,
+        "native_scope": "observed ending ALE native frame counter; historical native-frame parity absent",
+        "runtime_identity_scope": "retained OCAtari dependency/ROM hashes, trusted capsule inputs, frozen policy source manifest and recorded episode parity"
+      },
+      {
+        "key": "28b5bb4be78bf771",
+        "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+        "seed": 100000194,
+        "recorded_return": 550.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "1f17bb5ea04137fc8807b848e515be0cfac3834476ad9ced33c1576723ab77bb",
+        "replay_native_frames_or_counter": 12024,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "3f5036013c7a23c3",
+        "run_id": "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+        "seed": 100000169,
+        "recorded_return": 725.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "95a819bc4a2abf77eed4c1946d2c9bd47fd4b2d96ccfc2f8abb798a6d0501139",
+        "replay_native_frames_or_counter": 15141,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "fe57e4366392b2bd",
+        "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+        "seed": 100000142,
+        "recorded_return": 6900.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "4b63062e04a08ef95d71fbe287d7d2e6526ae2d26e24936de8984a79f63d8313",
+        "replay_native_frames_or_counter": 8652,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "36343e61ebc04334",
+        "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+        "seed": 100000128,
+        "recorded_return": 4270.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "699fa8d6dd0ec986707b05f95dee5ddca58120504856b8f5c82e001176a15c44",
+        "replay_native_frames_or_counter": 3699,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "ecbcd929a36830dd",
+        "run_id": "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+        "seed": 100000073,
+        "recorded_return": 4910.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "a550d64c8be905593a3d0c50c6b7b4f1525f30bb8f34c0694ec09fa2dd9378a1",
+        "replay_native_frames_or_counter": 8086,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "adb3650bd3cdbba5",
+        "run_id": "jaxatari-frostbite-baseline-a-sol-high-20260923-01",
+        "seed": 100000020,
+        "recorded_return": 5650.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "a0653a06b74a5e6b8003507f9628acb1ef7c46820098d0f35a59454f930772c4",
+        "replay_native_frames_or_counter": 4153,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "13b853181cbc3614",
+        "run_id": "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
+        "seed": 100000004,
+        "recorded_return": 2580.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "63040fc6eccc207dca9d35e967822df29d80b8d6c22b9421868ec9e2580d7a89",
+        "replay_native_frames_or_counter": 1880,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      },
+      {
+        "key": "bba04edbe3789280",
+        "run_id": "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+        "seed": 2930016,
+        "recorded_return": 28240.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "bfb1d7921332784c619cc4d400ac105db03b8d7075afd60539283c24b0949edd",
+        "replay_native_frames_or_counter": 19492,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "9eb3d66b820cdde8",
+        "run_id": "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+        "seed": 2900012,
+        "recorded_return": 2090.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "c7c377bfb8aeeab32431081eab6f651273aa08a74844797b26217560878bb2a4",
+        "replay_native_frames_or_counter": 14461,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "99bf5171c636381c",
+        "run_id": "jaxatari-frostbite-v414-sol-xhigh-20260915-01",
+        "seed": 2700006,
+        "recorded_return": 8180.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "8e76740ed11943a0922ee4cf4fe6eb8001b2f4e4e96cde6fbba40e2c648ecb37",
+        "replay_native_frames_or_counter": 5143,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "75007b0b94de2b48",
+        "run_id": "jaxatari-seaquest-v414-sol-xhigh-20260915-01",
+        "seed": 2800012,
+        "recorded_return": 2290.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "50948a57f671aabb45fc8b300db45af4ec1b3e2c3607d84931cb435ec4db8246",
+        "replay_native_frames_or_counter": 6637,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "d63eea50056347ac",
+        "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-02",
+        "seed": 2610000,
+        "recorded_return": 9580.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "d72887e59e261cb76f24d4ab4157b068c987d4131cd880b7ed105b119ea4bf1c",
+        "replay_native_frames_or_counter": 22969,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "edaacb5a3bc8e7f4",
+        "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-02",
+        "seed": 2620004,
+        "recorded_return": 10450.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "be35bbe0ed82a91f6c5de1b660b503e5e41f7dcd7f0c873bd3d2c08e1b8de95e",
+        "replay_native_frames_or_counter": 21534,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "a5260c2730059b67",
+        "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+        "seed": 2600009,
+        "recorded_return": 3010.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "83a030c059a937dfd900e97c9743d3b7c84c24e6045914f89334d19ffcc2a9e8",
+        "replay_native_frames_or_counter": 15440,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "89845f3c51b6923b",
+        "run_id": "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+        "seed": 2500006,
+        "recorded_return": 6220.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "87f9089b54e0a39c232e3b7887c8b46489050de929e508c1ee3947e8518f02cc",
+        "replay_native_frames_or_counter": 4791,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "b138dc9cbef166de",
+        "run_id": "jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+        "seed": 2510004,
+        "recorded_return": 2980.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "a8a13159e57d0d2dc0855bdea1efe99c2a67b906cd3b9b00a02d04891d04c60b",
+        "replay_native_frames_or_counter": 3263,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "fb1567f255394576",
+        "run_id": "jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+        "seed": 2400002,
+        "recorded_return": 3320.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "958a0ea833fd91dd0224a156379826b8b8654e7d2a4192801fa88f0c633b00d9",
+        "replay_native_frames_or_counter": 3739,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "compact source identity plus final episode parity"
+      },
+      {
+        "key": "02f6b5bd3f70498d",
+        "run_id": "donkeykong-v4-no-sticky-20260929",
+        "seed": 100000555,
+        "recorded_return": 0.0,
+        "recorded_outcome": "game_over",
+        "video_sha256": "3aada2e84c20641ff6aa3279ad7f2d0c51e291087118fd4a6e0ebcab5abb6a02",
+        "replay_native_frames_or_counter": 2387,
+        "native_scope": "exact complete replay native_frames, equal to historical final",
+        "runtime_identity_scope": "all selected frozen runtime file hashes, interpreter and package versions"
+      }
+    ],
+    "unavailable_runs": [
+      {
+        "key": "8806bceeebe14c82",
+        "run_id": "jaxatari-mspacman-ocopt-sol-full-recovery-20260913",
+        "seed": 1620003,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "a1b02939c4957fff",
+        "run_id": "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913",
+        "seed": 1620013,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "107c176fd5b0682d",
+        "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+        "seed": 1600009,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "46888eb8e3fa8f90",
+        "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+        "seed": 1600007,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "06f877aaf86430cb",
+        "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+        "seed": 1600012,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "3063a5054bf30b7d",
+        "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r1",
+        "seed": 1600012,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "b31da31eaff3e573",
+        "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+        "seed": 1510001,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "cd54cc3393b95b02",
+        "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+        "seed": 1520006,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "97db94aa0cda1a22",
+        "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+        "seed": 1500003,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "bd07879c4f081979",
+        "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+        "seed": 1400012,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "e66bf3433e247939",
+        "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+        "seed": 1410001,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "e0e67f8d71275dcc",
+        "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
+        "seed": 1200017,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "de413dcdd8ae3c2a",
+        "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+        "seed": 1210005,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "f9510c882f81f153",
+        "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+        "seed": 1100001,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "788b7144cbb49ba6",
+        "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+        "seed": 1030014,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "69d30914281474ec",
+        "run_id": "jaxatari-mspacman-v512-sol-high-20260908-01",
+        "seed": 1020004,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "1b08476cc39cbf68",
+        "run_id": "jaxatari-mspacman-v52-sol-high-20260908-01",
+        "seed": 1010015,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "94e1bfb5c5e3b940",
+        "run_id": "jaxatari-montezuma-v5-sol-xhigh-20260908-01",
+        "seed": 960050,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "e55485f2ca77c428",
+        "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+        "seed": 920012,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "61cf1b89fa1ad1c9",
+        "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+        "seed": 910004,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "3d65a8f3e5a08af3",
+        "run_id": "jaxatari-v2-frostbite-sol-high-20260907-01",
+        "seed": 860017,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "bd3edbb30604aeac",
+        "run_id": "jaxatari-asterix-sol-high-20260907-01",
+        "seed": 850012,
+        "reason": "Recorded interpreter unavailable or changed",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "d1e66865c3d9ab37",
+        "run_id": "jaxatari-kangaroo-sol-high-20260907-01",
+        "seed": 840004,
+        "reason": "Runtime pin mismatch: 3371 files; /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong/research/jaxatari/learning_broker.py",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "bc4ecdfec37e1d16",
+        "run_id": "jaxatari-frostbite-sol-high-20260907-01",
+        "seed": 830011,
+        "reason": "Runtime pin mismatch: 3373 files; /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/learning_broker.py",
+        "replay_game_frames": 0
+      },
+      {
+        "key": "e911977b8e1421ac",
+        "run_id": "jaxatari-pong-sol-high-20260907-01",
+        "seed": 820002,
+        "reason": "Runtime pin mismatch: 3370 files; /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong/research/jaxatari/learning_broker.py",
+        "replay_game_frames": 0
+      }
+    ]
   },
   "v412_20m_three_games_20261005": {
     "status": "learning-final-panels-reserved",

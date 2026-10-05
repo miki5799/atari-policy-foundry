@@ -197,7 +197,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@e82863e` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@2367304` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -333,6 +333,22 @@ checks passed. Evidence: dashboard research/maintenance/run-dashboard-20261001/
 VIDEO_EXPORT.md and media manifest. These counts are a historical progress
 snapshot; consult manifest for actual completion. Deliberate seed reuse was
 reserved on main44bf339 before any gameplay.
+
+Final video audit on 5 October: dashboard branch@2367304 finished all80 initial
+entries:55 complete verified H.264 viewing replays,25 exact historical runtimes
+unavailable (22 removed/changed interpreters,3 source/asset hash drift). Zero
+queued/running/failed video jobs remain. All available raw counter parity fields,
+media hashes/sizes and encoded frame counts passed;304,562,567 video bytes total.
+Both full200,000-decision capped episodes,all3 OCAtari finals and both supplemental
+JAX evaluations are represented. Actual viewing reuse:4,221,111 exact JAX native
+frames; OCAtari ending native frame counters sum20,712,reported separately because
+historical native counts were absent. Original results/panels/policies unchanged,
+no new learner or fresh evaluation; unmatched runtimes never silently substituted.
+Source-import retries used zero game frames;2 early completed encodings recovered
+without repeating gameplay.32 Python tests and JS checks passed. Complete per-run
+scope/hash/censor/unavailable evidence: dashboard branch
+research/maintenance/run-dashboard-20261001/VIDEO_EXPORT_AUDIT.json and VIDEO_EXPORT.md.
+Media/raw replay evidence remain local in .local/run-dashboard-media/.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 
