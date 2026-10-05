@@ -197,7 +197,7 @@ Evidence: `research/jaxatari/coordination/kingkong-a2-gpt61-20261002/`.
 ## Local Focus dashboard implemented — 1 October 2026
 
 User selected the Focus interface and requested a minimal read-only dashboard.
-Implementation `feat/run-dashboard-20261001@4328cc8` adds a Python standard-library
+Implementation `feat/run-dashboard-20261001@e82863e` adds a Python standard-library
 HTTP server and static UI; no build, packages or dashboard database. Start and
 maintenance instructions: `tools/run_dashboard/README.md` on that branch;
 validation: `research/maintenance/run-dashboard-20261001/RESULT.md`.
@@ -314,6 +314,25 @@ under canonical dashboard_video_viewing_20261004 reservation; current manifest
 in .local/run-dashboard-media/ records actual readiness, failures and identity
 limitations, not a claim that all historical runs have videos. Evidence: dashboard
 RESULT.md, README.md and media manifest.
+
+Video export continuation on 5 October: dashboard branch@e82863e adds the bounded
+resumable offline exporter and four representative-selection checks.37 complete
+videos are verified at this snapshot;18 reconstructible entries are still queued
+or rendering, including long original guard-censored episodes.25 older entries
+are unavailable:22 historical interpreters removed/changed,3 source/asset pins
+changed. These are declared viewing replays of already-consumed upper-middle
+final seeds, never original footage or fresh performance results. Exact recorded
+returns, decisions/native frames and outcomes must match for JAX; OCAtari matches
+its retained steps/outcome/deaths and explicitly lacks historical native-frame
+parity. Pin checks run before/after playback. Single worker,nice19,immutable
+observer snapshot,original guards,7200s wall cap,20GiB total/512MiB per video.
+No learner/supervisor changes; media local under .local/run-dashboard-media.
+Initial observer metadata/import/publication failures retained; successful pending
+encodings recovered without repeating gameplay.32 Python tests and existing JS
+checks passed. Evidence: dashboard research/maintenance/run-dashboard-20261001/
+VIDEO_EXPORT.md and media manifest. These counts are a historical progress
+snapshot; consult manifest for actual completion. Deliberate seed reuse was
+reserved on main44bf339 before any gameplay.
 
 ## Seaquest Sol policies audited offline — 1 October 2026
 

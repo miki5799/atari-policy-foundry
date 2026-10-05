@@ -15309,7 +15309,7 @@
     }
   ],
   "dashboard_video_viewing_20261004": {
-    "status": "reserved-viewing-reuse",
+    "status": "viewing-rendering",
     "reservation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/run-dashboard-media/reservation.json",
     "reservation_sha256": "76fbd5662ff9c7c20778772a97baae3f8a0bc90b2a35d30ab075ae8112913df0",
     "scope": "User-requested upper-middle final viewing videos. Reuse only already-consumed recorded final seeds. No learning, candidate reselection, fresh panel, adaptation, or original-footage claim. Exact frozen control/runtime sources; fail closed on known hash drift. Parity required for published replay.",
@@ -15965,7 +15965,17 @@
     "fresh_final_panel": false,
     "new_learning_runs": false,
     "results_manifest": "canonical .local/run-dashboard-media/manifest.json",
-    "limitations": "Replay, not original capture. Runtime hash drift/missing runtime reported unavailable; mismatched episode return/decision/frame/outcome retained as failure and not published. No policy changes."
+    "limitations": "Replay, not original capture. Runtime hash drift/missing runtime reported unavailable; mismatched episode return/decision/frame/outcome retained as failure and not published. No policy changes.",
+    "implementation_branch": "feat/run-dashboard-20261001",
+    "implementation_commit": "e82863e",
+    "evidence": "research/maintenance/run-dashboard-20261001/VIDEO_EXPORT.md",
+    "progress_snapshot": {
+      "at": 1791191097.3085282,
+      "verified_videos": 37,
+      "queued_or_running": 18,
+      "unavailable": 25,
+      "limitations": "Historical snapshot; actual manifest progresses. Full-horizon capped videos intentionally retained; no original-footage claim."
+    }
   },
   "v412_20m_three_games_20261005": {
     "status": "learning-final-panels-reserved",
