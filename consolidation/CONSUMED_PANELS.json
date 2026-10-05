@@ -17177,7 +17177,7 @@
   },
   "montezuma_dev_20261005": {
     "at": "2026-10-05T16:23:58.197275+00:00",
-    "status": "reserved-before-execution",
+    "status": "completed",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001585,
@@ -17189,7 +17189,30 @@
     },
     "source_commit": "139774c1d8ac586bec4766f174177604fc729fac",
     "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/reservation.json",
-    "scope": "Two frozen-policy diagnostic episodes; no learning or adaptation"
+    "scope": "Two frozen-policy diagnostic episodes; no learning or adaptation",
+    "panel_status": "both-seeds-consumed",
+    "completed_at": "2026-10-05T16:29:04.449931+00:00",
+    "results": [
+      {
+        "variant": "original",
+        "seed": 100001585,
+        "status": "guard-censored",
+        "return": 2900.0,
+        "decisions": 20000,
+        "native_frames": 80012
+      },
+      {
+        "variant": "adapted",
+        "seed": 100001586,
+        "status": "terminated",
+        "return": 3900.0,
+        "decisions": 1180,
+        "native_frames": 4730
+      }
+    ],
+    "total_native_frames": 84742,
+    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/RESULT.md",
+    "limitations": "One deterministic episode per variant; original guard-censored, adapted native game-over. Same unchanged wrapper_v3. Historical runtime packages differ. No new policy adaptation."
   },
   "v412_20m_evaluator_diagnosis_20261005": {
     "status": "completed-coordinator-diagnosis",

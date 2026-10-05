@@ -1,5 +1,26 @@
 # Current research state
 
+## Frozen Montezuma policies evaluated on JAXAtari dev — 5 October 2026
+
+User requested one unchanged OCAtari scheduled_route and one existing
+LadderReleasePolicy episode on JAXAtari dev139774c. Same unchanged wrapper_v3,
+CPU/sticky0/repeat4/twelve native startup NOOPs, no mods or new policy repairs.
+Fresh reserved seeds100001585/586 consumed: original2,900 at20,000-decision
+guard (80,012 frames); adapted3,900 at native game-over after1,180 decisions
+(4,730 frames). Total84,742 native frames. Actions/observations/native states
+match until the first action difference at883: LEFT stays ladder-bound in
+room19; DOWNLEFT releases it. Original later stalls after a fall; adapted
+passes the floor, dies twice against snakes then three times against lasers
+in room21. Its inherited wait pointX46 overlaps JAX laserX44..47. The former
+room23 rope stall is not reached, hence untested. Earlier400-point corridor
+stall is absent in both current trajectories; no ALE fidelity proof implied.
+All4,111 frozen files and runtime versions unchanged before/after. One
+deterministic episode per variant, original censored; historical packages
+also differ, so the old/new comparison is not a source-only causal ablation.
+Evidence: eval/montezuma-jax-transfer-20260924@86a4148,
+research/evaluations/montezuma-dev-20261005/RESULT.md. Raw traces/source:
+.local/jaxatari/evaluations/montezuma-dev-20261005/. Registry and ledger updated.
+
 ## v4.1.2-20M final runtime and Frostbite deadlock audit — 5 October 2026
 
 Coordinator investigation on unchanged be90484/upstream c805a3d. Snapshot18:20:39
