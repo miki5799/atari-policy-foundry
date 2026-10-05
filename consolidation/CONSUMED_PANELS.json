@@ -16841,7 +16841,7 @@
     ]
   },
   "v412_20m_three_games_20261005": {
-    "status": "evaluation-in-progress-two-games-seaquest-completed",
+    "status": "kangaroo-user-cancelled-frostbite-evaluating-seaquest-completed",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -16891,6 +16891,37 @@
           "state": "evaluating",
           "ended_episode_jobs": 7,
           "episode_records": 9
+        },
+        "cancellation": {
+          "at": "2026-10-05T16:36:22.164065+00:00",
+          "state": "cancelled",
+          "ended_episode_jobs_before_stop": 7,
+          "completed_horizon_episodes": 6,
+          "prior_policy_failures": 1,
+          "interrupted_seeds": [
+            100001432,
+            100001433
+          ],
+          "not_started_seeds": [
+            100001434,
+            100001435,
+            100001436,
+            100001437,
+            100001438,
+            100001439,
+            100001440,
+            100001441,
+            100001442,
+            100001443,
+            100001444
+          ],
+          "process_survivors": 0,
+          "launchd_job_absent": true,
+          "frozen_policy_unchanged": true,
+          "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md",
+          "branch": "analysis/v412-20m-evaluator-20261005",
+          "commit": "e397f70",
+          "scope": "User cancellation; no full-panel result. Original reservation remains consumed/quarantined, including unstarted seeds. Other runs not stopped."
         }
       },
       "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01": {

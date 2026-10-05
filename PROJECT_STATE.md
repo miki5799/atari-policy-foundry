@@ -1,5 +1,20 @@
 # Current research state
 
+## Kangaroo v4.1.2-20M finals stopped by user — 5 October 2026
+
+At18:36:22 Berlin, user cancelled further redundant deterministic Kangaroo
+final episodes. Exact wrapper/supervisor/awake and two episode/policy process
+pairs stopped; launchd job removed and verified absent. Six completed20M-frame
+horizon returns24846100 each and one prior policy timeout retained unchanged.
+Two active seeds100001432/433 marked user-cancelled with last checkpoints;
+eleven queued seeds100001434–444 never started. Run/lifecycle now cancelled,
+not a completed20-seed panel. Frozen policy unchanged; token usage collected.
+All original20 reserved seeds retain consumed-before-first-episode quarantine;
+no seeds reclaimed, new gameplay or restart. Frostbite still evaluating;
+Seaquest remains completed. Evidence on analysis/v412-20m-evaluator-20261005@e397f70:
+research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md.
+Earlier diagnosis snapshots retain their original scope.
+
 ## Frozen Montezuma policies evaluated on JAXAtari dev — 5 October 2026
 
 User requested one unchanged OCAtari scheduled_route and one existing
