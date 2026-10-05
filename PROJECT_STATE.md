@@ -1,5 +1,18 @@
 # Current research state
 
+## Frostbite evaluation fully stopped; completion accepted — 5 October 2026
+
+User requested full termination and completed status with JAXAtari error comment.
+Seven exact owned processes stopped and verified absent; launchd job removed.
+Seeds100001461/462 retained as user-cancelled censors;100001463/464 never started.
+Run/lifecycle completed by explicit acceptance with final_panel_incomplete=true;
+live dashboard verifies completed and shows diagnosed pinned-upstream c805a3d
+Frostbite igloo/bear deadlock as stopping reason. Eight natural episodes,nine
+censors,one separate policy timeout remain;18/20 records, no fabricated outcomes.
+All20 seeds retain consumed/quarantined status. No new frames or policy/runtime
+changes. Evidence: research/jaxatari/analyses/frostbite-evaluation-stop-20261005/.
+Earlier snapshots retain their historical scope; Frostbite is no longer evaluating.
+
 ## Deterministic Kangaroo finals use one seed0 — 5 October 2026
 
 Nine canonical no-sticky/fixed-start scaffolds updated: A3/A3.1/A3.2,

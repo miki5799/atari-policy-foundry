@@ -16942,7 +16942,7 @@
     ]
   },
   "v412_20m_three_games_20261005": {
-    "status": "kangaroo-completed-effective-one-seed-frostbite-evaluating-seaquest-completed",
+    "status": "kangaroo-completed-effective-one-seed-frostbite-user-accepted-completed-partial-seaquest-completed",
     "evidence": "research/jaxatari/coordination/v412-20m-three-games-20261005/",
     "scaffold": "4.1.2-20M",
     "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
@@ -17131,6 +17131,29 @@
           "supervisor_continues_other_seeds": true,
           "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/frostbite-forced-stop",
           "commit": "e2a9e3ac5e573842be88beab760606b364195d8d"
+        },
+        "completion_stop": {
+          "state": "completed",
+          "accepted_by_user": true,
+          "final_panel_incomplete": true,
+          "at": "2026-10-05T17:46:22.146529+00:00",
+          "reason": "diagnosed pinned JAXAtari Frostbite igloo/bear deadlock",
+          "interrupted_seeds": [
+            100001461,
+            100001462
+          ],
+          "not_started_seeds": [
+            100001463,
+            100001464
+          ],
+          "recorded_episodes": 18,
+          "natural_completed": 8,
+          "censored": 9,
+          "failed": 1,
+          "all_owned_processes_absent": true,
+          "stopped_process_count": 7,
+          "evidence": "research/jaxatari/analyses/frostbite-evaluation-stop-20261005/",
+          "extra_native_frames": 0
         }
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01": {
