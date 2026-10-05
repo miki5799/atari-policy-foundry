@@ -1,0 +1,13 @@
+## Three fresh v4.1.2-20M runs reserved — 5 October 2026
+
+User authorised immediate Kangaroo, Frostbite and Seaquest training after the
+4 October cancellation. Fresh independent runs pin unchanged be90484,
+GPT-6.1-Sol/xhigh, CPU,7200s/20M charged learning frames; final max5M decisions
+at repeat4 (20M frames per episode), timeout7200s. Original15-file capsules,
+sticky0, zero startup actions and reusable development0–23 remain unchanged.
+Previous cancelled capsules/logs/reservations retained; no inherited policy,
+findings or history exported. New panels100001425–444 /100001445–464 /
+100001465–484 reserved before execution after783 metadata/branch checks,
+no recorded overlap. Source/config/capsule/launcher and4285 runtime files pinned.
+No extra test suite or diagnostic gameplay; standard isolation gates retained.
+Evidence: `research/jaxatari/coordination/v412-20m-three-games-20261005/`.
