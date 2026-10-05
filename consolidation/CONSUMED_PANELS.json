@@ -17260,5 +17260,17 @@
     "replay_and_causal_probe_native_frames": 76352,
     "fresh_final_panels": 0,
     "scope": "Bounded profiling and original frozen-policy replay; simulator state interventions only in labelled coordinator branch probes; active runs and original results unchanged. Frostbite deadlock proven for one seed; load attribution and individual policy timeouts unresolved. Selected 4285-file runtime identity verified unchanged."
+  },
+  "v412_20m_frostbite_frame_illustration_20261005": {
+    "status": "completed",
+    "branch": "analysis/v412-20m-evaluator-20261005",
+    "commit": "50356eacd43c63239baadef07c761bd45b5a6e5a",
+    "evidence": "research/jaxatari/analyses/v412-20m-evaluator-20261005/frames/README.md",
+    "diagnostic_native_frames": 24000,
+    "deliberately_reused_consumed_seeds": [
+      100001449
+    ],
+    "fresh_final_panels": 0,
+    "scope": "User-requested original renderer frames; unchanged frozen policy/runtime, no active-run or original-result changes. Pinned upstream Frostbite source unmodified; no claim about newer upstream versions."
   }
 }

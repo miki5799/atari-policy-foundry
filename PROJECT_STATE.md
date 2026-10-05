@@ -1,5 +1,19 @@
 # Current research state
 
+## Frostbite deadlock illustrated with original frames — 5 October 2026
+
+User requested frames and simulator-versus-policy attribution, with minimal
+additional work. Unchanged frozen policy/runtime replay on already-consumed
+seed100001449 produced native frames21448/21452/21564/24000. Images show igloo
+entry, bear catch at y54 and the ensuing left-edge stall. Upstream Frostbite
+source is unmodified at c805a3d; this is a defect in that pinned simulator,
+triggered by the policy's route. Normal actions cannot resolve the reached state;
+prior all18-action and bear-latch intervention probes remain the causal evidence.
+Extra24000 illustration frames only, no fresh panel or active-run changes.
+Source/policy identities verified unchanged; rendered contact sheet inspected.
+Evidence on analysis/v412-20m-evaluator-20261005@50356ea:
+research/jaxatari/analyses/v412-20m-evaluator-20261005/frames/README.md and PNGs.
+
 ## Kangaroo v4.1.2-20M finals stopped by user — 5 October 2026
 
 At18:36:22 Berlin, user cancelled further redundant deterministic Kangaroo
