@@ -12062,6 +12062,24 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-05",
+      "action": "dashboard-owned-video-storage",
+      "status": "implemented-and-live-verified",
+      "branch": "feat/run-dashboard-20261001",
+      "commit": "5ef21f5",
+      "standalone_commit": "f7d679d",
+      "media_directory": "/Users/mikaelhailu/dev/dashboard-atari-learner/.local/videos",
+      "verified_existing_videos": 55,
+      "moved_files": 818,
+      "all_file_checksums_preserved": true,
+      "scope": "Move existing media/evidence into ignored dashboard directory; retain compatibility symlink for historical paths. Exporter default and dashboard read path updated. 30 dashboard Python tests,5 exporter tests,both JS suites and55 HTTP206 clip reads passed. No new replay execution.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

@@ -1,5 +1,23 @@
 # Current research state
 
+## Dashboard-owned video storage — 5 October 2026
+
+Standalone dashboard main@f7d679d now serves videos and export evidence from
+`~/dev/dashboard-atari-learner/.local/videos/` (ignored by Git). All55 verified
+recordings and818 files were moved unchanged; every file SHA256 matched before
+and after. The former Foundry .local/run-dashboard-media path is only a
+compatibility symlink, retaining historical absolute references without a
+duplicate media copy. Original replay verification snapshots remain scoped.
+
+Foundry `feat/run-dashboard-20261001@5ef21f5` sets the exporter default output
+to the neighbouring dashboard project's .local/videos/; source/default repo
+is resolved via Foundry's Git common directory. Existing --media remains usable.
+Replay code, original runtime dependencies and reservations remain Foundry-owned.
+30 dashboard Python tests, both JS suites and5 exporter tests passed.
+The same local dashboard URL serves all55 clips with verified206 range reads.
+Only the dashboard process restarted. No new replays, game frames, panels,
+learner launches or runtime/policy/result changes occurred.
+
 ## Dashboard moved to a standalone project — 5 October 2026
 
 The dashboard now belongs to `~/dev/dashboard-atari-learner`, a standalone
