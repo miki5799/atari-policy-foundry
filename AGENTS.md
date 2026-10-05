@@ -16,6 +16,15 @@ user asks for repository maintenance rather than a game experiment.
   branch before a continuation. Do not port or merge a policy merely to start it.
 - Keep the original Seaquest repository available for Claude Code sessions.
   Imports are snapshots, not automatic synchronization.
+- Run only essential, non-redundant tests of changed behavior and interfaces
+  where a failure in later use would incur substantial cost, invalidate results
+  or be difficult to reverse. Each check must answer a concrete open question
+  whose outcome could change the implementation. Reuse existing verification
+  evidence for unchanged components; a duplicated scaffold needs only minimal
+  checks of the intended differences and their direct effects. Do not run full
+  suites or add verification loops for general reassurance. Repeat checks only
+  when relevant changes or new failures invalidate the previous evidence.
+  Stop verification once the necessary checks pass.
 - Before evaluating, consult the canonical consumed-panel ledger on `main` AND
   newer reservations/results on relevant branches and in retained source repos.
   Branch-local empty state does not prove freshness. Reserve before execution,
