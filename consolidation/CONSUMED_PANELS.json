@@ -12221,6 +12221,18 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-06",
+      "action": "dashboard-all-game-tile-gifs",
+      "status": "implemented-and-browser-verified",
+      "standalone_commit": "6398744",
+      "scope": "Looping bundled GIF previews in all9 coverage tiles, retained image nodes across polls/sorting. JS suites and browser9/9 loaded image check passed.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

@@ -1,5 +1,15 @@
 # Current research state
 
+## All-games tiles include looping previews — 6 October 2026
+
+Standalone dashboard main@6398744 embeds existing bundled documentation GIFs
+in all nine game-coverage tiles. Small64x80 previews are lazy decoded, have no
+separate action/controls, and retain their image nodes on polling/sorting.
+Existing tile-to-game navigation and sidebar state remain intact.
+Both JS suites/syntax checks passed; browser verified9 tiles/9 loaded GIFs
+and no horizontal overflow. Existing assets/cache reused; no extra poll,
+dependencies, simulation, replay jobs or learner/runtime changes.
+
 ## Dashboard sidebar remains stable during selection — 6 October 2026
 
 Standalone dashboard main@1094296 retains sidebar rows when only focus/selection
