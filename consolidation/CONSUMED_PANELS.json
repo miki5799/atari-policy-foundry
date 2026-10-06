@@ -17464,5 +17464,21 @@
     ],
     "fresh_final_panels": 0,
     "scope": "User-requested original renderer frames; unchanged frozen policy/runtime, no active-run or original-result changes. Pinned upstream Frostbite source unmodified; no claim about newer upstream versions."
+  },
+  "runtime_savings_diagnosis_20261006": {
+    "status": "reserved-before-execution",
+    "at": "2026-10-06T15:32:52.222395+00:00",
+    "branch": "analysis/v412-20m-evaluator-20261005",
+    "evidence": "research/jaxatari/analyses/runtime-savings-20261006/",
+    "maximum_native_frames": 100000,
+    "development_seed": 0,
+    "games": [
+      "kangaroo",
+      "frostbite",
+      "seaquest"
+    ],
+    "new_final_panels": false,
+    "learner_launches": 0,
+    "historical_runtimes_changed": false
   }
 }
