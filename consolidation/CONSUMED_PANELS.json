@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -12188,6 +12188,22 @@
       "status": "implemented-and-live-verified",
       "standalone_commit": "0e0cb00",
       "scope": "Existing55 recordings marked and searchable; unexported runs link distinct earlier same-game recordings. Original80-entry export snapshot unchanged. 32 Python tests,both JS suites,55 HTTP206 ranges and browser playback verified. No fresh exports.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-06",
+      "action": "dashboard-completed-run-final-focus",
+      "status": "implemented-and-browser-verified",
+      "standalone_commit": "115ed53",
+      "evidence": [
+        "/Users/mikaelhailu/dev/dashboard-atari-learner/README.md",
+        "/Users/mikaelhailu/dev/dashboard-atari-learner/test_views.js"
+      ],
+      "scope": "Completed runs lead with final score distribution in learning-card style, ready video responsive alongside/below, comparisons and collapsed learning history. Active order unchanged; accepted partial panels labelled.32 Python checks,JS suites and1280/390px browser checks passed;55s playback and history state retained through polls.",
       "native_frames": 0,
       "new_learner_launches": 0,
       "panel_consumption": false,

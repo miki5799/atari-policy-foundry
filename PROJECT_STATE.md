@@ -1,5 +1,23 @@
 # Current research state
 
+## Completed-run dashboard focus redesigned — 6 October 2026
+
+Standalone dashboard main@115ed53 now leads completed/completed-with-limitations
+runs with Final evaluation in the learning-card style: large final median,
+ranked episode-return dots, median reference line, limits and compact outcome
+counts. Accepted incomplete panels are explicitly labelled Partial final
+evaluation. Failed/cancelled episodes remain in the counts; distributions only
+plot recorded valid returns. Ranked scores are not chronological learning data.
+
+Ready videos sit alongside the chart when the detail area is wide, below when
+narrow. Game comparisons follow, then collapsed Learning history. Active runs
+retain learning-first order. Learning-history expansion and video playback
+survive polls and responsive resizing (55s uninterrupted playback observed).
+32 synthetic Python checks, JS suites and negative/zero-score/partial-panel
+render checks passed. Browser checked1280px and390px without horizontal overflow;
+normal viewport restored. No extra requests, dependencies, replay execution,
+game frames, learner changes or panel consumption. Startup remains unchanged.
+
 ## A3.2: three Donkey Kong and three King Kong runs (2026-10-06)
 
 Six independent sanitized-capsule learners started at15:55:18 UTC, all
