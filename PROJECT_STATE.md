@@ -199,6 +199,33 @@ Seaquest remains completed. Evidence on analysis/v412-20m-evaluator-20261005@e39
 research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md.
 Earlier diagnosis snapshots retain their original scope.
 
+## Montezuma fidelity audited against native ALE transitions — 6 October 2026
+
+Completed bounded coordinator diagnosis on d6e97f9/dev139774c, unchanged original
+policy and historical wrapper_v3. Fresh reusable diagnostic seeds100001709/710
+consumed. Actual ALE500-decision reference earns600 without life loss; Fidelity0
+with one loss. New start/entry matches ALE player coordinates through42 native
+frames; first mismatch at43 on common DOWN: ALE75,116 versus JAX76,112 still
+climbing. Only replacing Player input pose switches decision9 DOWN→RIGHTFIRE.
+Repeat4/native-step recorder parity verified over500 unchanged decisions.
+Renderer conveyor corrected toY136 but physics supports standingY115; injected
+ALE standY116 falls to118. New ropeX112 plus old width/2 offset snaps player109
+instead ofALE108; changing only ropeX back111 cancels that error synthetically.
+Actual ALE rope clone holds RIGHTFIRE without jumping; release/repress jumps.
+JAX still accepts held FIRE for rope jumps; legacy guard, newly exposed timing.
+Adapter ladder/platform/conveyor boxes remain unequal toOCAtari. Stage watchdog
+NOOP pin is a separate inherited policy-memory error after the divergent route.
+Six source reversions/baselines show100/400/1500 returns at500 but none prove
+ALE parity or recommend restoring wrong parameters. No policy/upstream edits.
+5427 frozen files and JAX runtime packages unchanged.19404 verified diagnostic
+frames, conservative upper bound19412: two interrupted unjitted recorder attempts
+retain up to8 in-flight-frame uncertainty; successful JIT retry and evidence
+preserved. No new final panel/independent discovery/full-episode score claim.
+Evidence: eval/montezuma-jax-transfer-20260924@3f74843,
+research/evaluations/montezuma-fidelity-audit-20261006/RESULT.md; raw native traces,
+ALE clones and source copies under .local/jaxatari/evaluations/
+montezuma-fidelity-audit-20261006/. Ledger/registry consumed; prior result intact.
+
 ## Frozen Montezuma policies tested on montezuma-fidelity — 6 October 2026
 
 User-requested policy test on clean JAXAtari montezuma-fidelity@d6e97f9.

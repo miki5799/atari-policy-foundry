@@ -17821,7 +17821,7 @@
   },
   "montezuma_fidelity_audit_20261006": {
     "at": "2026-10-06T16:45:54.181821+00:00",
-    "status": "reserved-before-execution",
+    "status": "completed-diagnosis-with-retained-failed-attempts",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001709,
@@ -17832,7 +17832,22 @@
       "jax": 100001710
     },
     "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-audit-20261006/reservation.json",
-    "scope": "Coordinator fidelity diagnosis: ALE/JAX native-frame replay, adapter checks and isolated source reversions; same reserved diagnostic seeds reusable within bounded probes, no policy changes or held-out claim"
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-audit-20261006/RESULT.md",
+    "scope": "Coordinator fidelity diagnosis: ALE/JAX native-frame replay, adapter checks and isolated source reversions; same reserved diagnostic seeds reusable within bounded probes, no policy changes or held-out claim",
+    "completed_at": "2026-10-06T17:08:13.680017+00:00",
+    "consumed_seeds": [
+      100001709,
+      100001710
+    ],
+    "frame_accounting": {
+      "completed_probes": 19140,
+      "completed_frames_in_interrupted_attempts": 264,
+      "total_verified_lower_bound": 19404,
+      "total_conservative_upper_bound": 19412,
+      "interrupted_inflight_frames_uncertainty": 8,
+      "reserved_cap": 100000
+    },
+    "result_commit": "3f74843",
+    "limitations": "Coordinator native replay, source ablations and real/synthetic clones; no held-out or repaired-policy result. Two interrupted attempts retained;19404 verified frames,19412 conservative upper bound."
   }
 }
