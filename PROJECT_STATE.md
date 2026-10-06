@@ -1,5 +1,27 @@
 # Current research state
 
+## A3.2: three Donkey Kong and three King Kong runs (2026-10-06)
+
+Six independent sanitized-capsule learners started at15:55:18 UTC, all
+GPT-6.1-Sol/xhigh on jaxatari-baseline-A3.2@5bf7f66. Learning limits remain
+7200s/1M charged native frames, deadline17:55:18 UTC, followed by the unchanged
+final protocol. Three fresh20-seed panels per game reserved atomically:
+Donkey Kong100001587–606 /100001607–626 /100001627–646;
+King Kong100001647–666 /100001667–686 /100001687–706.
+
+Installed CLI updated to0.160.0; one local first-request capture qualified the
+existing Sol6.1 catalog with identical general instructions/tool size, no skills
+or delegation, sleep/view_image retained, and zero inference/game frames. Only
+CLI binding and its mismatch fixture changed; historical checks retain scope.
+All six production sandbox preflights passed; startup audit observed active
+supervisor/learner PIDs and state learning. No earlier policies/findings/history
+exported. Run IDs use jaxatari-{donkeykong,kingkong}-a32-sol61-xhigh-20261006-01..03.
+Raw authoritative config/launch/status records are under .local/jaxatari/runs/;
+startup snapshot: .local/jaxatari/diagnostics/a32-donkeykong-kingkong-20261006/
+startup-audit.json. Shared registry and ledger contain reservations; panels were
+unused at this startup snapshot. No completion audit or persistent monitor.
+
+
 ## Evaluator micro-optimizations measured with trajectory parity — 6 October 2026
 
 Bounded coordinator dev0 comparison on unchanged be90484/c805a3d/JAX0.11.1.
