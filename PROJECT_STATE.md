@@ -199,6 +199,29 @@ Seaquest remains completed. Evidence on analysis/v412-20m-evaluator-20261005@e39
 research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md.
 Earlier diagnosis snapshots retain their original scope.
 
+## Frozen Montezuma policies tested on montezuma-fidelity — 6 October 2026
+
+User-requested policy test on clean JAXAtari montezuma-fidelity@d6e97f9.
+Unchanged scheduled_route and existing LadderReleasePolicy, same wrapper_v3,
+CPU/sticky0/repeat4/twelve native startup NOOPs. Fresh seeds100001707/708
+consumed: both return0, guard-censored at20,000 decisions/80,012 frames each;
+total160,024 native frames. All20,000 actions/public objects/recorded native
+fields/rewards/positions identical between variants. Each dies once against
+the start-room skull at70, recovers, then remains on the right ladder.
+At337 the inherited stage watchdog sets recovery without another death;
+NOOP persists through the guard at screen132,155, room4, four native lives.
+This is a policy stall; no all-action native-softlock proof. Later floor/arrival
+workarounds and laser/snake/room23 issues are not reached. New diagonal-input
+ladder priority also requires checking the old DOWNLEFT workaround separately.
+Against prior dev:0/0 versus2,900-censored/3,900-natural; policy compatibility
+regresses on these conditions, not a blanket ALE-fidelity judgment. Same
+interpreter/packages and3,962 common frozen files; all4,112 current frozen files
+verified unchanged before/after. No policy repairs, learning, ALE episode or
+single-change causal isolation. Results, traces/source hashes and source diff:
+eval/montezuma-jax-transfer-20260924@d445070,
+research/evaluations/montezuma-fidelity-20261006/RESULT.md; raw artifacts under
+.local/jaxatari/evaluations/montezuma-fidelity-20261006/. Ledger/registry updated.
+
 ## Frozen Montezuma policies evaluated on JAXAtari dev — 5 October 2026
 
 User requested one unchanged OCAtari scheduled_route and one existing

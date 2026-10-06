@@ -17782,7 +17782,7 @@
   },
   "montezuma_fidelity_20261006": {
     "at": "2026-10-06T16:26:04.487269+00:00",
-    "status": "reserved-before-execution",
+    "status": "completed-both-guard-censored",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001707,
@@ -17793,7 +17793,30 @@
       "adapted": 100001708
     },
     "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-20261006/reservation.json",
-    "scope": "Two frozen-policy diagnostic episodes on montezuma-fidelity; no learning or new adaptation"
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-20261006/RESULT.md",
+    "scope": "Two frozen-policy diagnostic episodes on montezuma-fidelity; no learning or new adaptation",
+    "completed_at": "2026-10-06T16:29:09.877935+00:00",
+    "consumed_seeds": [
+      100001707,
+      100001708
+    ],
+    "results": {
+      "original": {
+        "seed": 100001707,
+        "return": 0.0,
+        "decisions": 20000,
+        "native_frames": 80012,
+        "status": "guard-censored"
+      },
+      "adapted": {
+        "seed": 100001708,
+        "return": 0.0,
+        "decisions": 20000,
+        "native_frames": 80012,
+        "status": "guard-censored"
+      }
+    },
+    "total_native_frames": 160024,
+    "limitations": "One deterministic episode per unchanged policy, both censored. Identical 20,000-step public/action/native traces; no ALE parity or complete-episode performance claim."
   }
 }
