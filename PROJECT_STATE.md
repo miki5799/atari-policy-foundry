@@ -1,5 +1,21 @@
 # Current research state
 
+## Dashboard sidebar remains stable during selection — 6 October 2026
+
+Standalone dashboard main@1094296 retains sidebar rows when only focus/selection
+changes, updating the pressed marker directly. The list's displayed-data
+signature excludes clocks/current selection; real displayed-data changes still
+refresh content with scroll and Completed open state retained. Automatic
+selection scrolling/expansion was removed. Search expands matching results
+when the query changes; subsequent selections/polls preserve manual collapse.
+
+Both JS suites and syntax checks passed. Browser confirmed run-to-run selection
+at4901px sidebar scroll, filtered selection at4575px retaining query video,
+collapsed Completed retained through a comparison link and later polls, and
+Pong game selection at571px retaining name sorting. Central focus changed
+normally. No dependencies, extra requests, game frames, replays or learner
+changes. Historical runtime/panel evidence remains unchanged.
+
 ## Completed-run dashboard focus redesigned — 6 October 2026
 
 Standalone dashboard main@115ed53 now leads completed/completed-with-limitations

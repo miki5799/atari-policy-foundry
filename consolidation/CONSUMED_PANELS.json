@@ -12209,6 +12209,18 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-06",
+      "action": "dashboard-stable-sidebar-selection",
+      "status": "implemented-and-browser-verified",
+      "standalone_commit": "1094296",
+      "scope": "Keep existing sidebar nodes on focus-only changes, direct pressed marker, preserve scroll/search/expanded group state. JS suites and browser run/game/filter/collapsed-group checks passed. No backend/runtime changes.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
