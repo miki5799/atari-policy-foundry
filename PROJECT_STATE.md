@@ -1,5 +1,23 @@
 # Current research state
 
+## Evaluator micro-optimizations measured with trajectory parity — 6 October 2026
+
+Bounded coordinator dev0 comparison on unchanged be90484/c805a3d/JAX0.11.1.
+Cached18 JAX action scalars, NumPy-to-Python decode via tolist and write-first IPC
+combined reduce warmed act+step time23.7 % Kangaroo,19.8 % Frostbite,23.8 % Seaquest.
+Each variant/game two reversed-order rounds of800 decisions;600 timed per round.
+Actions/public observations/rewards and full native end-state hashes identical
+across all variants. Cache alone is most robust; IPC alone no stable improvement.
+No measured20M speedup, no production/training/runtime or historical run changes.
+400 decode parity cases,4 timeout/invalid-action probes;4285 original runtime
+files checked, zero mismatches. First6400-frame attempt failed because diagnostic
+cumulative frame counters were not cleared between resets; artifacts retained.
+Corrected retry96000 frames; total102400 dev0 diagnosis frames, no final panels
+or learners. Recommendations/limits: analysis/v412-20m-evaluator-20261005@d554a0c,
+research/jaxatari/analyses/runtime-savings-20261006/{RESULT.md,summary.json}.
+Prioritize action cache/decode, Frostbite defect handling, then controlled global
+worker-load comparison. Large batching redesign potential remains unmeasured.
+
 ## Existing dashboard videos made discoverable — 6 October 2026
 
 Standalone dashboard main@0e0cb00 marks exported runs with Video available and

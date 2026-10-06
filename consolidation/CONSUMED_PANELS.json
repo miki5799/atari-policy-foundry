@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -17478,7 +17478,7 @@
     "scope": "User-requested original renderer frames; unchanged frozen policy/runtime, no active-run or original-result changes. Pinned upstream Frostbite source unmodified; no claim about newer upstream versions."
   },
   "runtime_savings_diagnosis_20261006": {
-    "status": "first-attempt-failed-second-attempt-reserved",
+    "status": "completed-coordinator-runtime-savings-analysis",
     "at": "2026-10-06T15:32:52.222395+00:00",
     "branch": "analysis/v412-20m-evaluator-20261005",
     "evidence": "research/jaxatari/analyses/runtime-savings-20261006/",
@@ -17503,6 +17503,33 @@
       "evidence": "research/jaxatari/analyses/runtime-savings-20261006/attempt-2/reservation.json",
       "correction": "Reset diagnostic accounting counters per variant, preserving trajectory state and failure evidence"
     },
-    "maximum_native_frames_all_attempts": 200000
+    "maximum_native_frames_all_attempts": 200000,
+    "evidence_commit": "d554a0cf66c22bab41fe553729cae27e7418b84a",
+    "native_frames": 102400,
+    "retry_native_frames": 96000,
+    "production_runtime_changed": false,
+    "all_trajectories_identical": true,
+    "decode_parity_cases": 400,
+    "protocol_failure_probes": 4,
+    "runtime_files_checked": 4285,
+    "runtime_file_mismatches": 0,
+    "results": {
+      "kangaroo": {
+        "baseline_mean_us": 320.76660667257784,
+        "combined_mean_us": 244.7674275007709,
+        "saved_percent": 23.6929834935664
+      },
+      "frostbite": {
+        "baseline_mean_us": 412.9189458266561,
+        "combined_mean_us": 331.3620950079136,
+        "saved_percent": 19.751297837755356
+      },
+      "seaquest": {
+        "baseline_mean_us": 279.18629333877715,
+        "combined_mean_us": 212.84876168086458,
+        "saved_percent": 23.761027400229718
+      }
+    },
+    "scope_limitations": "Short early dev0 trajectories;1200 timed decisions per variant/game across two rounds. Not measured20M speedup or proof for all games/states. IPC alone no stable gain. First failed diagnostic counter audit retained."
   }
 }
