@@ -17466,7 +17466,7 @@
     "scope": "User-requested original renderer frames; unchanged frozen policy/runtime, no active-run or original-result changes. Pinned upstream Frostbite source unmodified; no claim about newer upstream versions."
   },
   "runtime_savings_diagnosis_20261006": {
-    "status": "reserved-before-execution",
+    "status": "first-attempt-failed-second-attempt-reserved",
     "at": "2026-10-06T15:32:52.222395+00:00",
     "branch": "analysis/v412-20m-evaluator-20261005",
     "evidence": "research/jaxatari/analyses/runtime-savings-20261006/",
@@ -17479,6 +17479,18 @@
     ],
     "new_final_panels": false,
     "learner_launches": 0,
-    "historical_runtimes_changed": false
+    "historical_runtimes_changed": false,
+    "first_attempt": {
+      "status": "failed",
+      "native_frames": 6400,
+      "reason": "Parity audit compared cumulative Runtime.total_native_frames across resets; fresh episode counters now cleared",
+      "evidence": "research/jaxatari/analyses/runtime-savings-20261006/benchmark.json"
+    },
+    "retry_reservation": {
+      "maximum_native_frames": 100000,
+      "evidence": "research/jaxatari/analyses/runtime-savings-20261006/attempt-2/reservation.json",
+      "correction": "Reset diagnostic accounting counters per variant, preserving trajectory state and failure evidence"
+    },
+    "maximum_native_frames_all_attempts": 200000
   }
 }
