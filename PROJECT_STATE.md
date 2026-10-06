@@ -1,5 +1,20 @@
 # Current research state
 
+## Existing dashboard videos made discoverable — 6 October 2026
+
+Standalone dashboard main@0e0cb00 marks exported runs with Video available and
+allows searching video/replay. A completed run missing an export says so and
+links up to three existing recordings from the same game; those links open the
+original run and never substitute footage for the selected policy. The selected
+new Seaquest A3.2 run is outside the original reserved80-entry export snapshot.
+All55 ready recordings are present and serve verified206 byte ranges from the
+dashboard-owned .local/videos; later runs do not automatically trigger exports.
+32 synthetic Python tests and both JS suites passed. Browser verification
+opened an existing Seaquest recording from the missing-export links and started
+playback. Old process metadata was stale after a manual server restart; the
+actual listener's command/working directory were checked before replacing only
+the dashboard server. No game frames, new replay jobs, panels or learner changes.
+
 ## Frostbite evaluation fully stopped; completion accepted — 5 October 2026
 
 User requested full termination and completed status with JAXAtari error comment.
