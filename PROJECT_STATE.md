@@ -1,5 +1,15 @@
 # Current research state
 
+## Sidebar GIF preview quality — 6 October 2026
+
+Standalone dashboard main@7a8512a enlarges sidebar previews to 48x64,
+uses smooth downscaling to preserve thin sprites, and mounts cached GIFs
+within 120px of the visible sidebar without a second lazy-loading gate.
+Existing animation assets and image-node reuse remain in place.
+Both JS suites, syntax and diff checks passed; browser verified loaded
+48x64 previews with smooth scaling. No learner or runtime changes,
+new dependencies, simulations, panel consumption or replay jobs.
+
 ## All-games tiles include looping previews — 6 October 2026
 
 Standalone dashboard main@6398744 embeds existing bundled documentation GIFs

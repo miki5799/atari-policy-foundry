@@ -12233,6 +12233,18 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-06",
+      "action": "dashboard-sidebar-preview-quality",
+      "status": "implemented-and-browser-verified",
+      "standalone_commit": "7a8512a",
+      "scope": "48x64 smooth sidebar thumbnails with 120px observer preloading and cached image reuse. JS suites and browser loaded-image/style verification passed.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
