@@ -1,5 +1,17 @@
 # Current research state
 
+## Historical evaluator slowdown includes reported priority downgrade — 7 October 2026
+
+User reports priorities31→approximately20 during historical evaluation. Benchmarks
+and retained samples did not log a priority/QoS time series; historical launcher
+ProcessType/Nice/LowPriorityIO fields unset. Separate scheduling from implementation:
+88–119min and scaled67–91min are not normal-priority forecasts. Short benchmark
+paired savings remain observed;26.7→20.4min projections are not sustained-run proof.
+Next comparison must track/match priority/QoS, CPU/wall time and global concurrency.
+Correction: analysis/v412-20m-evaluator-20261005@cd796f7,
+research/jaxatari/analyses/runtime-savings-20261006/PRIORITY_NOTE.md. Zero new frames
+or scheduling/runtime/launcher changes; preserve all historical measurements.
+
 ## Sidebar GIF preview quality — 6 October 2026
 
 Standalone dashboard main@7a8512a enlarges sidebar previews to 48x64,

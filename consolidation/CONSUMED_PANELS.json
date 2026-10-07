@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -17582,7 +17582,16 @@
         "saved_percent": 23.761027400229718
       }
     },
-    "scope_limitations": "Short early dev0 trajectories;1200 timed decisions per variant/game across two rounds. Not measured20M speedup or proof for all games/states. IPC alone no stable gain. First failed diagnostic counter audit retained."
+    "scope_limitations": "Short early dev0 trajectories;1200 timed decisions per variant/game across two rounds. Not measured20M speedup or proof for all games/states. IPC alone no stable gain. First failed diagnostic counter audit retained.",
+    "priority_correction": {
+      "date": "2026-10-07",
+      "source": "user-reported historical priority downgrade31 to approximately20",
+      "priority_history_recorded": false,
+      "launcher_process_type_explicit": false,
+      "analysis_commit": "cd796f7",
+      "extra_native_frames": 0,
+      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+    }
   },
   "a32_donkeykong_kingkong_six_runs_20261006": {
     "status": "learning-final-panels-reserved-unused",
