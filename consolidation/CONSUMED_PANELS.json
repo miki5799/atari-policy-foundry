@@ -17876,5 +17876,48 @@
     "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
     "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/reservation.json",
     "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim"
+  },
+  "priority_savings_diagnosis_20261007": {
+    "status": "reserved-before-execution",
+    "branch": "analysis/v412-20m-evaluator-20261005",
+    "evidence": "research/jaxatari/analyses/priority-savings-20261007/",
+    "reservation": {
+      "at": "2026-10-07T09:26:07.271145+00:00",
+      "status": "reserved-before-execution",
+      "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "development_seed": 0,
+      "maximum_native_frames": 100000,
+      "planned_native_frames": 96000,
+      "conditions": [
+        "normal_idle",
+        "utility_idle",
+        "normal_load",
+        "utility_load"
+      ],
+      "variants": [
+        "baseline",
+        "cache_decode",
+        "combined"
+      ],
+      "rounds": 2,
+      "decisions_per_trajectory": 1000,
+      "warmup_per_trajectory": 200,
+      "load_workers": 4,
+      "load_worker_deadline_seconds": 120,
+      "sha256": {
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/be90484e938eb777130187f98a511dff1381f9e3/research/jaxatari/scaffolds/common/runtime.py": "fdcc7eff47487dcbc8a446bfde5f829fdef01aee5091abf7ed1f88bcb66d1989",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/be90484e938eb777130187f98a511dff1381f9e3/research/jaxatari/scaffolds/common/projection.py": "bc3a45320f347ab32094bf1c375364b1b640297953c57b7a513b8b7fbc8a2c70",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/be90484e938eb777130187f98a511dff1381f9e3/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/be90484e938eb777130187f98a511dff1381f9e3/research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream/src/jaxatari/games/jax_kangaroo.py": "cdff6518cbf67d190ffabcf625ccdde47b1be9c569566ce4b662f87a462a0135",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/policy.py": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/evaluator-analysis-20261005/research/jaxatari/analyses/priority-savings-20261007/benchmark.py": "a094fc9ccfe32538c3aa64ae0b8002324716cf3cb4309e6c4ee5ee74c0347917"
+      },
+      "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "scope": "Reusable development seed0; no new final panel. QoS utility clamp approximates observed PRI20; normal-priority disposable CPU load. No induced memory pressure, global priority changes, learning or production changes."
+    },
+    "new_final_panels": false,
+    "learner_launches": 0
   }
 }
