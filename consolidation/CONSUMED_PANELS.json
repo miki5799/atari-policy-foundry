@@ -17878,7 +17878,7 @@
     "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim"
   },
   "priority_savings_diagnosis_20261007": {
-    "status": "reserved-before-execution",
+    "status": "completed-coordinator-priority-savings-analysis",
     "branch": "analysis/v412-20m-evaluator-20261005",
     "evidence": "research/jaxatari/analyses/priority-savings-20261007/",
     "reservation": {
@@ -17918,7 +17918,312 @@
       "scope": "Reusable development seed0; no new final panel. QoS utility clamp approximates observed PRI20; normal-priority disposable CPU load. No induced memory pressure, global priority changes, learning or production changes."
     },
     "new_final_panels": false,
-    "learner_launches": 0
+    "learner_launches": 0,
+    "evidence_commit": "e9488adaf7aa32a1aec70ee30361678b629c8014",
+    "native_frames": 96000,
+    "all_trajectories_identical": true,
+    "identities_unchanged": true,
+    "production_runtime_changed": false,
+    "owned_load_processes_reaped": true,
+    "results": {
+      "normal_idle": {
+        "variants": {
+          "baseline": {
+            "mean_us": 497.55153065120794,
+            "round_means_us": [
+              470.2323187643742,
+              524.8707425380417
+            ],
+            "p95_round_us": [
+              524.8086498795601,
+              673.3687503583491
+            ],
+            "act_mean_us": 172.09074311494987,
+            "step_mean_us": 325.46078753625807,
+            "parent_cpu_per_timed_loop_wall": 1.22852883538098,
+            "projected_20M_minutes": 41.46262755426733,
+            "saved_percent": 0.0,
+            "round_saved_percent": [
+              0.0,
+              0.0
+            ]
+          },
+          "cache_decode": {
+            "mean_us": 362.7479749968643,
+            "round_means_us": [
+              366.13485375482924,
+              359.36109623889934
+            ],
+            "p95_round_us": [
+              420.2235503726115,
+              412.32915127693553
+            ],
+            "act_mean_us": 156.4694474927819,
+            "step_mean_us": 206.27852750408238,
+            "parent_cpu_per_timed_loop_wall": 1.2739331978111497,
+            "projected_20M_minutes": 30.22899791640536,
+            "saved_percent": 27.093385780144096,
+            "round_saved_percent": [
+              22.13745437214547,
+              31.533410587683207
+            ]
+          },
+          "combined": {
+            "mean_us": 350.22592247059947,
+            "round_means_us": [
+              351.02318872077376,
+              349.4286562204252
+            ],
+            "p95_round_us": [
+              388.89344932613307,
+              410.88364941970207
+            ],
+            "act_mean_us": 142.48703812199892,
+            "step_mean_us": 207.73888434860055,
+            "parent_cpu_per_timed_loop_wall": 1.3047688731369735,
+            "projected_20M_minutes": 29.185493539216623,
+            "saved_percent": 29.61012058143706,
+            "round_saved_percent": [
+              25.35111375518496,
+              33.42576983225556
+            ]
+          }
+        },
+        "observed_process_priority_nice": [
+          [
+            31,
+            0
+          ]
+        ],
+        "observed_thread_PRI": [
+          31
+        ],
+        "jit_cached_signatures": 2
+      },
+      "utility_idle": {
+        "variants": {
+          "baseline": {
+            "mean_us": 480.80064752184626,
+            "round_means_us": [
+              492.92812627754756,
+              468.67316876614495
+            ],
+            "p95_round_us": [
+              558.2104006862209,
+              587.0702004358463
+            ],
+            "act_mean_us": 170.55281438729253,
+            "step_mean_us": 310.24783313455373,
+            "parent_cpu_per_timed_loop_wall": 1.198072097454425,
+            "projected_20M_minutes": 40.06672062682052,
+            "saved_percent": 0.0,
+            "round_saved_percent": [
+              0.0,
+              0.0
+            ]
+          },
+          "cache_decode": {
+            "mean_us": 370.78846374356544,
+            "round_means_us": [
+              357.1682349956973,
+              384.4086924914336
+            ],
+            "p95_round_us": [
+              392.5545005586173,
+              471.8580001281225
+            ],
+            "act_mean_us": 162.3971631238419,
+            "step_mean_us": 208.39130061972355,
+            "parent_cpu_per_timed_loop_wall": 1.2339590427183902,
+            "projected_20M_minutes": 30.89903864529712,
+            "saved_percent": 22.88103902216192,
+            "round_saved_percent": [
+              27.541518538832467,
+              17.97936854301916
+            ]
+          },
+          "combined": {
+            "mean_us": 357.38903561082225,
+            "round_means_us": [
+              365.8036012643606,
+              348.9744699572839
+            ],
+            "p95_round_us": [
+              472.9374991256918,
+              411.4544987714907
+            ],
+            "act_mean_us": 148.8553518890967,
+            "step_mean_us": 208.53368372172554,
+            "parent_cpu_per_timed_loop_wall": 1.255995728530612,
+            "projected_20M_minutes": 29.782419634235186,
+            "saved_percent": 25.667937958718433,
+            "round_saved_percent": [
+              25.789667547111794,
+              25.539908572958538
+            ]
+          }
+        },
+        "observed_process_priority_nice": [
+          [
+            20,
+            0
+          ]
+        ],
+        "observed_thread_PRI": [
+          20
+        ],
+        "jit_cached_signatures": 2
+      },
+      "normal_load": {
+        "variants": {
+          "baseline": {
+            "mean_us": 1030.769546874808,
+            "round_means_us": [
+              1012.0089525253206,
+              1049.5301412242952
+            ],
+            "p95_round_us": [
+              1360.3319010144328,
+              1532.9827004279648
+            ],
+            "act_mean_us": 346.69991499185926,
+            "step_mean_us": 684.0696318829487,
+            "parent_cpu_per_timed_loop_wall": 1.1170223418601104,
+            "projected_20M_minutes": 85.89746223956733,
+            "saved_percent": 0.0,
+            "round_saved_percent": [
+              0.0,
+              0.0
+            ]
+          },
+          "cache_decode": {
+            "mean_us": 929.6370768595352,
+            "round_means_us": [
+              1022.6693262188746,
+              836.6048275001958
+            ],
+            "p95_round_us": [
+              2017.695799895591,
+              1241.3621488121862
+            ],
+            "act_mean_us": 372.93168496034923,
+            "step_mean_us": 556.705391899186,
+            "parent_cpu_per_timed_loop_wall": 1.0783899748402712,
+            "projected_20M_minutes": 77.46975640496127,
+            "saved_percent": 9.811356022487905,
+            "round_saved_percent": [
+              -1.0533872913824016,
+              20.287679730257036
+            ]
+          },
+          "combined": {
+            "mean_us": 848.7741156136508,
+            "round_means_us": [
+              815.6839049934206,
+              881.864326233881
+            ],
+            "p95_round_us": [
+              1180.2077000538698,
+              1582.4455501387993
+            ],
+            "act_mean_us": 322.0327312283189,
+            "step_mean_us": 526.7413843853319,
+            "parent_cpu_per_timed_loop_wall": 1.0992868576120127,
+            "projected_20M_minutes": 70.73117630113757,
+            "saved_percent": 17.65626776741216,
+            "round_saved_percent": [
+              19.399536638682847,
+              15.975321565784583
+            ]
+          }
+        },
+        "observed_process_priority_nice": [
+          [
+            31,
+            0
+          ]
+        ],
+        "observed_thread_PRI": [
+          31
+        ],
+        "jit_cached_signatures": 2
+      },
+      "utility_load": {
+        "variants": {
+          "baseline": {
+            "mean_us": 4359.919283746194,
+            "round_means_us": [
+              5609.297998755665,
+              3110.5405687367243
+            ],
+            "p95_round_us": [
+              10554.085101193768,
+              7350.986850087783
+            ],
+            "act_mean_us": 1186.8035106590469,
+            "step_mean_us": 3173.1157730871473,
+            "parent_cpu_per_timed_loop_wall": 0.38736282937047933,
+            "projected_20M_minutes": 363.32660697884955,
+            "saved_percent": 0.0,
+            "round_saved_percent": [
+              0.0,
+              0.0
+            ]
+          },
+          "cache_decode": {
+            "mean_us": 3677.4016106176077,
+            "round_means_us": [
+              5775.825968742083,
+              1578.9772524931323
+            ],
+            "p95_round_us": [
+              23628.59855047645,
+              3778.1479497425544
+            ],
+            "act_mean_us": 1104.0587081060949,
+            "step_mean_us": 2573.342902511513,
+            "parent_cpu_per_timed_loop_wall": 0.4860861154583597,
+            "projected_20M_minutes": 306.45013421813394,
+            "saved_percent": 15.654364879483351,
+            "round_saved_percent": [
+              -2.9687845078539388,
+              49.23785054073741
+            ]
+          },
+          "combined": {
+            "mean_us": 1858.9927943855855,
+            "round_means_us": [
+              2192.4513462613504,
+              1525.5342425098206
+            ],
+            "p95_round_us": [
+              6076.389898862538,
+              3545.5333487334424
+            ],
+            "act_mean_us": 585.2463050007373,
+            "step_mean_us": 1273.7464893848482,
+            "parent_cpu_per_timed_loop_wall": 0.6332073761787216,
+            "projected_20M_minutes": 154.9160661987988,
+            "saved_percent": 57.36176122994014,
+            "round_saved_percent": [
+              60.913979846538524,
+              50.955976660694006
+            ]
+          }
+        },
+        "observed_process_priority_nice": [
+          [
+            20,
+            0
+          ]
+        ],
+        "observed_thread_PRI": [
+          20
+        ],
+        "jit_cached_signatures": 2
+      }
+    },
+    "limitations": "Two short reverse-order rounds, development seed0 only. Measured process/thread PRI31/20 via QoS clamp; four CPU competitors. No historical OS-cause reconstruction, memory pressure or sustained20M timing. Large load-dependent variation; no fixed percentage forecast."
   },
   "baseline_consistency_audit_20261007": {
     "status": "completed-source-and-synthetic-audit",

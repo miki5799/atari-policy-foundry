@@ -1,5 +1,20 @@
 # Current research state
 
+## Evaluator optimizations tested at PRI20 under CPU competition — 7 October 2026
+
+Bounded Kangaroo diagnosis:96000 dev0 native frames,24 identical full public/action
+traces and native final-state hashes. Normal process/thread PRI31 and utility-clamped
+PRI20 verified for evaluator, policy worker and JAX threads. Four disposable CPU
+competitors reaped. Combined mean decision times without extra load0.498→0.350ms
+at31 and0.481→0.357ms at20; with load1.031→0.849ms at31 and4.360→1.859ms at20.
+Two reversed-order short rounds only: utility+load original5.61/3.11ms versus
+combined2.19/1.53ms; cache+decode alone less reliable under contention. No fixed24%
+or57% historical/20M forecast. OS-initiated downgrade reason and memory pressure
+not reproduced; no production runtime, policies, scores, learning or final panels
+changed. Evidence: analysis/v412-20m-evaluator-20261005@e9488ad,
+research/jaxatari/analyses/priority-savings-20261007/RESULT.md; canonical ledger
+priority_savings_diagnosis_20261007. Frozen identities unchanged.
+
 ## Baseline A2/A3 consistency audit — 7 October 2026
 
 Coordinator audit of A2@ae47b81, A3@0984344, A3.1@45a5d44 and A3.2@5bf7f66.
