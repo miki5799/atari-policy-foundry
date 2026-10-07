@@ -1,5 +1,27 @@
 # Current research state
 
+## Three v4.1.2-20M additions reserved — 7 October 2026
+
+User authorised fresh Ms. Pac-Man, Donkey Kong and King Kong learners with
+GPT-6.1-Sol/xhigh, CPU,7200s/20M charged learning frames. Source67180a1
+on v412-20m-three-bindings-20261007 starts from canonical20M@046f7cd;
+retained Donkey Kong@0cafd39 and King Kong@59d9c15 sensors/manuals/schema
+and King Kong compact action binding imported; Ms. Pac-Man unchanged.
+Original15-file templates, tools, evaluator, sticky0/repeat4/no startup NOOPs
+and reusable development0–23 retained; no policies/findings/history exported.
+40 synthetic tests:37 passed,3 optional isolation tests skipped. Initial assembly,
+invocation and inherited1M fixture failures retained, corrected retry passes.
+Zero diagnostic game frames/model inferences. CLI0.160.0 and4295 selected
+runtime files/packages/interpreter pinned; per-run actual isolation gates required.
+897 canonical/branch/retained metadata checks; new20-seed panels:
+Ms. Pac-Man100001714–733, Donkey Kong100001734–753, King Kong100001754–773.
+Reserved unused before launch, no recorded overlap. Final5M decisions at
+repeat4 (20M native frames/episode),7200s timeout. launchd owns learning,
+freeze/finals/awake/token collection, no retry or model substitution.
+Evidence: research/jaxatari/coordination/v412-20m-three-additions-20261007/.
+Reservation snapshot only; startup audit follows. Concurrent CPU contention
+prevents a causal scaffold comparison; selected runtime hashes are not a full OS proof.
+
 ## Evaluator optimizations tested at PRI20 under CPU competition — 7 October 2026
 
 Bounded Kangaroo diagnosis:96000 dev0 native frames,24 identical full public/action
