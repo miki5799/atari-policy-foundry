@@ -1,0 +1,307 @@
+{
+  "at": "2026-10-07T09:40:39.874304+00:00",
+  "runs": [
+    {
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "mspacman",
+      "status": {
+        "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-10-07T09:39:44.188431+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188431+00:00",
+        "pid": 31871,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/capsule",
+        "learner_pid": 31936,
+        "budget": {
+          "seconds_remaining": 7149.700328111649,
+          "charged_native_frames": 80,
+          "completed_native_frames": 80,
+          "native_frame_budget": 20000000,
+          "development_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "updated_at": "2026-10-07T09:40:34.488111+00:00"
+      },
+      "lifecycle": {
+        "wrapper_pid": 31864,
+        "started_at": "2026-10-07T09:39:41.746696+00:00",
+        "state": "running",
+        "supervisor_pid": 31871,
+        "caffeinate_pid": 31872
+      },
+      "pids": [
+        31864,
+        31871,
+        31872,
+        31936
+      ],
+      "python_source_isolation": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "runtime_files_checked": 4295,
+      "runtime_mismatches": [],
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 7,
+        "item.started": 6
+      },
+      "completed_native_cli_commands": 6,
+      "errors": [],
+      "launchd_running": true
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "donkeykong",
+      "status": {
+        "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-10-07T09:39:44.188288+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188288+00:00",
+        "pid": 31873,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/capsule",
+        "learner_pid": 31932,
+        "budget": {
+          "seconds_remaining": 7145.687407016754,
+          "charged_native_frames": 348,
+          "completed_native_frames": 348,
+          "native_frame_budget": 20000000,
+          "development_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "updated_at": "2026-10-07T09:40:38.500910+00:00"
+      },
+      "lifecycle": {
+        "wrapper_pid": 31866,
+        "started_at": "2026-10-07T09:39:41.754914+00:00",
+        "state": "running",
+        "supervisor_pid": 31873,
+        "caffeinate_pid": 31874
+      },
+      "pids": [
+        31866,
+        31873,
+        31874,
+        31932
+      ],
+      "python_source_isolation": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "runtime_files_checked": 4295,
+      "runtime_mismatches": [],
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 11,
+        "item.started": 9
+      },
+      "completed_native_cli_commands": 8,
+      "errors": [],
+      "launchd_running": true
+    },
+    {
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "kingkong",
+      "status": {
+        "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "run_kind": "independent",
+        "state": "learning",
+        "started_at": "2026-10-07T09:39:44.188365+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188365+00:00",
+        "pid": 31875,
+        "capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/capsule",
+        "learner_pid": 31928,
+        "budget": {
+          "seconds_remaining": 7146.350355863571,
+          "charged_native_frames": 120,
+          "completed_native_frames": 120,
+          "native_frame_budget": 20000000,
+          "development_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "updated_at": "2026-10-07T09:40:37.838017+00:00"
+      },
+      "lifecycle": {
+        "wrapper_pid": 31868,
+        "started_at": "2026-10-07T09:39:41.762418+00:00",
+        "state": "running",
+        "supervisor_pid": 31875,
+        "caffeinate_pid": 31876
+      },
+      "pids": [
+        31868,
+        31875,
+        31876,
+        31928
+      ],
+      "python_source_isolation": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "runtime_files_checked": 4295,
+      "runtime_mismatches": [],
+      "event_types": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 15,
+        "item.started": 14
+      },
+      "completed_native_cli_commands": 12,
+      "errors": [],
+      "launchd_running": true
+    }
+  ],
+  "owned_processes": [
+    "31864     1  20  0   0:00.07    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31866     1  20  0   0:00.07    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31868     1  20  0   0:00.07    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31871 31864  20  0   0:13.68    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31872 31864  20  0   0:00.01    00:58 S    /usr/bin/caffeinate",
+    "31873 31866  20  0   0:16.45    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31874 31866  20  0   0:00.01    00:58 S    /usr/bin/caffeinate",
+    "31875 31868  20  0   0:11.48    00:58 S    /opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "31876 31868  20  0   0:00.01    00:58 S    /usr/bin/caffeinate",
+    "31928 31875  20  0   0:03.40    00:53 Ss   /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex",
+    "31932 31873  20  0   0:02.63    00:52 Ss   /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex",
+    "31936 31871  20  0   0:02.50    00:52 Ss   /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/../CodexCLI.app/Contents/MacOS/codex"
+  ],
+  "priority_scope": "Single startup PRI/nice/CPU snapshot; no continuous QoS or historical scheduling proof.",
+  "global_process_count": 561,
+  "new_diagnostic_frames": 0
+}

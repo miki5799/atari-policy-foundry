@@ -1,6 +1,6 @@
 # Current research state
 
-## Three v4.1.2-20M additions reserved — 7 October 2026
+## Three v4.1.2-20M additions started — 7 October 2026
 
 User authorised fresh Ms. Pac-Man, Donkey Kong and King Kong learners with
 GPT-6.1-Sol/xhigh, CPU,7200s/20M charged learning frames. Source67180a1
@@ -19,7 +19,12 @@ Reserved unused before launch, no recorded overlap. Final5M decisions at
 repeat4 (20M native frames/episode),7200s timeout. launchd owns learning,
 freeze/finals/awake/token collection, no retry or model substitution.
 Evidence: research/jaxatari/coordination/v412-20m-three-additions-20261007/.
-Reservation snapshot only; startup audit follows. Concurrent CPU contention
+All three started11:39:44 Berlin, learning deadlines13:39:44. Startup audit
+verified learning, native CLI commands and first80/348/120 charged frames
+(Ms. Pac-Man/Donkey Kong/King Kong), both Python isolation probes per run,
+4295 unchanged runtime files and all12 owned processes alive. Final panels
+remain reserved unused. Process PRI/nice/CPU captured once; no continuous
+QoS/scheduling proof or completion audit. Concurrent CPU contention
 prevents a causal scaffold comparison; selected runtime hashes are not a full OS proof.
 
 ## Evaluator optimizations tested at PRI20 under CPU competition — 7 October 2026
