@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -17590,7 +17590,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     }
   },
   "a32_donkeykong_kingkong_six_runs_20261006": {
@@ -17858,5 +17858,23 @@
     },
     "result_commit": "3f74843",
     "limitations": "Coordinator native replay, source ablations and real/synthetic clones; no held-out or repaired-policy result. Two interrupted attempts retained;19404 verified frames,19412 conservative upper bound."
+  },
+  "montezuma_fidelity_fixes_20261007": {
+    "at": "2026-10-07T09:24:47.566616+00:00",
+    "status": "reserved-before-execution",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001711,
+      100001712,
+      100001713
+    ],
+    "diagnostic_seeds": {
+      "ale": 100001711,
+      "jax": 100001712,
+      "tests": 100001713
+    },
+    "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/reservation.json",
+    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim"
   }
 }
