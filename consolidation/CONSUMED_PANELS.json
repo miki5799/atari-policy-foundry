@@ -18540,5 +18540,29 @@
       100001775,
       100001776
     ]
+  },
+  "montezuma_fidelity_pickup_20261007": {
+    "at": "2026-10-07T16:16:16.349712+00:00",
+    "status": "reserved-before-execution",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001777,
+      100001778,
+      100001779,
+      100001780,
+      100001781,
+      100001782
+    ],
+    "diagnostic_seeds": {
+      "ale": 100001777,
+      "jax": 100001778,
+      "tests": 100001779,
+      "platform": 100001780,
+      "snake": 100001781,
+      "ladder": 100001782
+    },
+    "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/reservation.json",
+    "scope": "User-authorized pickup/contact corrections on montezuma-fidelity plus parallel fresh-context coordinator causal audits (not independent discovery); unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 300000 native frames including tests; no learning or held-out claim"
   }
 }
