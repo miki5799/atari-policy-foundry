@@ -1,5 +1,19 @@
 # Current research state
 
+## Frozen Frostbite policy passes bounded igloo/bear regression — 7 October 2026
+
+User-requested corrected environment test: JAXAtari frostbranch-fix@1c6d00f,
+compared with immediate pre-fix base139774c. Original v4.1.2-20M policy unchanged.
+Seed100001449 matches recorded action/reward/selected-state prefixes through5362:
+base conflicts at5363 and stalls54980; fix completes entry, level15 at5406,
+natural game over79450/level18 at6974 decisions. All nine corrected episodes end
+naturally, zero conflicting flags at decision boundaries; control100001445
+reproduces66680/6860 decisions/27439 frames. Deliberate consumed-seed reuse;
+255947 diagnostic frames,352 file hashes unchanged, no installs or active-run edits.
+No general ALE parity claim; other historical failures not individually diagnosed.
+Evidence: analysis/v412-20m-evaluator-20261005@f8a538f,
+research/jaxatari/analyses/frostbite-fidelity-policy-20261007/RESULT.md.
+
 ## Montezuma fidelity corrections evaluated against a full ALE episode — 7 October 2026
 
 User-authorized environment repairs committed on JAXAtari montezuma-fidelity@d3b7649

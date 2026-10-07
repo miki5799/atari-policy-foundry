@@ -18377,5 +18377,33 @@
     },
     "startup_audit_at": "2026-10-07T09:40:39.874304+00:00",
     "startup_evidence": "research/jaxatari/coordination/v412-20m-three-additions-20261007/startup-audit.json"
+  },
+  "frostbite_fidelity_policy_regression_20261007": {
+    "status": "completed-coordinator-regression",
+    "analysis_branch": "analysis/v412-20m-evaluator-20261005",
+    "analysis_commit": "f8a538f4c1204506d8f839d0f4b95d221db82235",
+    "record": "research/jaxatari/analyses/frostbite-fidelity-policy-20261007/RESULT.md",
+    "upstream_branch": "frostbranch-fix",
+    "upstream_commit": "1c6d00fed97c3f5ea18e2941d2affd5f519aa4c7",
+    "comparison_base": "139774c1d8ac586bec4766f174177604fc729fac",
+    "original_run": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "panel_status": "deliberate-reuse-of-already-consumed-seeds",
+    "seeds": [
+      100001449,
+      100001452,
+      100001454,
+      100001455,
+      100001457,
+      100001458,
+      100001459,
+      100001460,
+      100001445
+    ],
+    "reserved_native_frames": 744000,
+    "diagnostic_native_frames": 255947,
+    "corrected_natural_episodes": 9,
+    "conflicting_flag_decisions": 0,
+    "identities_verified": 352,
+    "limitations": "Direct controlled pre/post comparison seed100001449 only; other historical failures not individually attributed. Four-frame decision-boundary checks; no full ALE fidelity or untouched-panel claim. Frozen policy, original results, installed upstream and active runs unchanged."
   }
 }
