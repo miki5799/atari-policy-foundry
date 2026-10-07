@@ -18476,5 +18476,23 @@
     "original_archive": "private/evaluation-revisions/original-c805a3d-before-frostbranch-fix-654b5bb/",
     "dashboard_commit": "ff8ebdc275de97ccb608311966febc20acd86b8b",
     "scope": "User-authorized post-hoc final replay on corrected environment; displayed final result/status replaced, originals including full episode logs retained. Learning/config/frozen policy/install and other runs unchanged. No untouched-panel or full ALE-fidelity claim."
+  },
+  "montezuma_fidelity_rewards_20261007": {
+    "at": "2026-10-07T16:01:06.819251+00:00",
+    "status": "reserved-before-execution",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001774,
+      100001775,
+      100001776
+    ],
+    "diagnostic_seeds": {
+      "ale": 100001774,
+      "jax": 100001775,
+      "tests": 100001776
+    },
+    "source_commit": "d3b76492a883797741188c56ba7b5a4f5cac98d2",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/reservation.json",
+    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 200000 native frames including tests; no learning or held-out claim"
   }
 }
