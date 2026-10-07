@@ -18479,7 +18479,7 @@
   },
   "montezuma_fidelity_rewards_20261007": {
     "at": "2026-10-07T16:01:06.819251+00:00",
-    "status": "reserved-before-execution",
+    "status": "completed-diagnosis",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001774,
@@ -18491,8 +18491,54 @@
       "jax": 100001775,
       "tests": 100001776
     },
-    "source_commit": "d3b76492a883797741188c56ba7b5a4f5cac98d2",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/reservation.json",
-    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 200000 native frames including tests; no learning or held-out claim"
+    "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/RESULT.md",
+    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 200000 native frames including tests; no learning or held-out claim",
+    "completed_at": "2026-10-07T16:10:32.282825+00:00",
+    "native_frames": 41113,
+    "result_commit": "82e185b4f26e54e8ae0256647ff45101cf0f03ec",
+    "outcomes": {
+      "ale": {
+        "return": 38400,
+        "decisions": 5658,
+        "frames": 22642,
+        "end": "natural"
+      },
+      "baseline": {
+        "return": 3900,
+        "decisions": 1180,
+        "frames": 4729,
+        "room": 21
+      },
+      "reward_only": {
+        "return": 4900,
+        "decisions": 1180,
+        "frames": 4729,
+        "room": 21
+      },
+      "corrected": {
+        "return": 4900,
+        "decisions": 1105,
+        "frames": 4432,
+        "room": 20
+      }
+    },
+    "tests": {
+      "passed": 69,
+      "frames": 1037
+    },
+    "limitations": [
+      "Original policy and object adapter unchanged; no legacy behavioral adaptations executed.",
+      "Reusable coordinator diagnosis, not independent or held-out.",
+      "Reward-only actions and selected native fields identical to baseline.",
+      "Lethal enemies preserved; repeated snake deaths now end in room20.",
+      "Remaining landing, pickup pause, other-room geometry, respawn and laser mismatches; torch reward unverified.",
+      "Scoped mechanics tests, not full wrapper/mod CI; selected runtime closure not all OS binaries."
+    ],
+    "consumed_seeds": [
+      100001774,
+      100001775,
+      100001776
+    ]
   }
 }

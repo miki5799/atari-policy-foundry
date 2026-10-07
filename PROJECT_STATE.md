@@ -1,5 +1,29 @@
 # Current research state
 
+## Montezuma rewards and lethal-enemy behavior corrected — 7 October 2026
+
+JAXAtari montezuma-fidelity@e48e0f9 corrects measured sword100,amulet200,
+skull2000 and spider3000 rewards; explicit uniform reward mods remain supported.
+Fatal enemy contact preserves enemies; swords cannot kill snakes; death animation
+cannot collect items or spend swords. Original OCAtari policy and object adapter
+unchanged; legacy Recovery/Arrival/LadderRelease modifications excluded.
+Full new ALE reference38400 at5658 decisions/22642 frames; baseline3900 room21,
+reward-only4900 room21 with all actions/logged native fields identical to baseline.
+Corrected4900 at1105/4432 naturally inroom20: fall837 then five snake deaths;
+previous simulator incorrectly removed snakes after fatal contact. Synthetic
+ALE contact with/without sword confirms loss of life without sword consumption.
+69 scoped mechanics tests pass,1037 frames; no new game/test failures or installs.
+First native mismatch130 and action87 remain; pickup pause, other-room poses,
+platform/respawn/laser rules and adapter boxes remain, torch reward unverified.
+923 metadata checks; fresh reusable diagnostic seeds100001774/775/776 consumed;
+inherited mechanics seeds0/100001713 deliberately retained.41113 frames total
+under200000 cap;5027 files/packages verified, upstream source clean/tested.
+No learner/held-out claim or policy behavior changes. Evidence:
+eval/montezuma-jax-transfer-20260924@82e185b,
+research/evaluations/montezuma-fidelity-rewards-20261007/RESULT.md;
+raw immutable arms/traces in .local/jaxatari/evaluations/
+montezuma-fidelity-rewards-20261007/. Registry/ledger completed.
+
 ## Dashboard research workspace — 7 October 2026
 
 Standalone dashboard branch `feat/research-workspace-redesign` at `f3556c3`
