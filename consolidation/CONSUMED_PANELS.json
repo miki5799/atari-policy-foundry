@@ -17919,5 +17919,14 @@
     },
     "new_final_panels": false,
     "learner_launches": 0
+  },
+  "baseline_consistency_audit_20261007": {
+    "status": "completed-source-and-synthetic-audit",
+    "record": "research/jaxatari/analyses/baseline-consistency-20261007/RESULT.md",
+    "native_frames": 0,
+    "model_calls": 0,
+    "panels_reserved_or_consumed": 0,
+    "tests_passed": 44,
+    "limitations": "No production launch, full historical score audit or runtime changes; existing evidence retains original scope."
   }
 }

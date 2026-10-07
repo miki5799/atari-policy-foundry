@@ -1,5 +1,16 @@
 # Current research state
 
+## Baseline A2/A3 consistency audit — 7 October 2026
+
+Coordinator audit of A2@ae47b81, A3@0984344, A3.1@45a5d44 and A3.2@5bf7f66.
+44 targeted synthetic tests pass;23 fresh exports inspected. Confirmed stale A2
+CLI path, guard returns counted as completed, deterministic Kangaroo fold limits,
+A3.1 unchanged512MiB history capacity risk, and stale freeze information contract.
+Intended sticky/budget/context differences agree with implementation. No runtime,
+policy or run edits; no learners, model calls, game frames or panels. Not a full
+historical result or production isolation audit. Evidence and recommendations:
+research/jaxatari/analyses/baseline-consistency-20261007/{RESULT.md,evidence.json}.
+
 ## Historical evaluator slowdown includes reported priority downgrade — 7 October 2026
 
 User reports priorities31→approximately20 during historical evaluation. Benchmarks
