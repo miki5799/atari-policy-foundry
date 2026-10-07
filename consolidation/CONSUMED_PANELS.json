@@ -17218,6 +17218,14 @@
           "stopped_process_count": 7,
           "evidence": "research/jaxatari/analyses/frostbite-evaluation-stop-20261005/",
           "extra_native_frames": 0
+        },
+        "corrected_final_evaluation": {
+          "record": "research/jaxatari/analyses/frostbite-final-fix-20261007/RESULT.md",
+          "ledger_record": "frostbite_final_environment_correction_20261007",
+          "environment_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+          "natural_episodes": 20,
+          "published": true,
+          "historical_partial_records_retained": true
         }
       },
       "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01": {
@@ -18405,5 +18413,51 @@
     "conflicting_flag_decisions": 0,
     "identities_verified": 352,
     "limitations": "Direct controlled pre/post comparison seed100001449 only; other historical failures not individually attributed. Four-frame decision-boundary checks; no full ALE fidelity or untouched-panel claim. Frozen policy, original results, installed upstream and active runs unchanged."
+  },
+  "frostbite_final_environment_correction_20261007": {
+    "status": "completed-published-corrected-final",
+    "record": "research/jaxatari/analyses/frostbite-final-fix-20261007/RESULT.md",
+    "analysis_branch": "analysis/v412-20m-evaluator-20261005",
+    "analysis_commit": "ce6522b5bbb6698594dbcb9b920f7e13445c09f8",
+    "original_run": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "upstream_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+    "upstream_branch": "frostbranch-fix",
+    "panel_status": "deliberate-original-consumed-panel-reuse",
+    "evaluation_seeds": [
+      100001445,
+      100001446,
+      100001447,
+      100001448,
+      100001449,
+      100001450,
+      100001451,
+      100001452,
+      100001453,
+      100001454,
+      100001455,
+      100001456,
+      100001457,
+      100001458,
+      100001459,
+      100001460,
+      100001461,
+      100001462,
+      100001463,
+      100001464
+    ],
+    "maximum_native_frames": 400000000,
+    "evaluation_native_frames": 419902,
+    "policy_unchanged": true,
+    "natural_episodes": 20,
+    "censored_episodes": 0,
+    "failed_episodes": 0,
+    "mean": 52123.0,
+    "median": 47370.0,
+    "iqm": 49986.0,
+    "seconds": 86.64002937499754,
+    "verified_input_files": 217,
+    "original_archive": "private/evaluation-revisions/original-c805a3d-before-frostbranch-fix-654b5bb/",
+    "dashboard_commit": "ff8ebdc275de97ccb608311966febc20acd86b8b",
+    "scope": "User-authorized post-hoc final replay on corrected environment; displayed final result/status replaced, originals including full episode logs retained. Learning/config/frozen policy/install and other runs unchanged. No untouched-panel or full ALE-fidelity claim."
   }
 }

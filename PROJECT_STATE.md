@@ -1,5 +1,22 @@
 # Current research state
 
+## Frostbite corrected final panel published — 7 October 2026
+
+User requested verification of changed frostbranch-fix and replacement final
+results with a dashboard note. Current JAXAtari654b5bb exports148 Python files
+identical to previously tested1c6d00f; only extra tests removed. Frozen original
+policy unchanged; original20-seed panel100001445–464 deliberately replayed.
+20/20 natural endings, zero conflicts at decision boundaries, no failures/censors;
+mean52123, median47370, IQM49986;419902 additional native frames in86.64seconds.
+Original partial evaluation/status/logs archived under the run's private/
+evaluation-revisions/original-c805a3d-before-frostbranch-fix-654b5bb/. Displayed
+final result and status now corrected; learning/config/freeze/install untouched.
+217 original inputs verified including archives; no fresh-panel/ALE parity claim.
+Dashboard@ff8ebdc displays note and correct evaluation environment;33 Python and
+both JS suites pass, live API verified20/20. Evidence:
+analysis/v412-20m-evaluator-20261005@ce6522b,
+research/jaxatari/analyses/frostbite-final-fix-20261007/RESULT.md.
+
 ## Frozen Frostbite policy passes bounded igloo/bear regression — 7 October 2026
 
 User-requested corrected environment test: JAXAtari frostbranch-fix@1c6d00f,
