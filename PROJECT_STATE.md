@@ -1,5 +1,20 @@
 # Current research state
 
+## Dashboard research workspace — 7 October 2026
+
+Standalone dashboard branch `feat/research-workspace-redesign` at `f3556c3`
+(backend `944d9e0`, workspace `991b78c`) adds Runs / Analysis navigation,
+experiment coverage and timeline, game drilldowns, four analysis presets,
+and browser-local frozen summary snapshots with JSON / SVG exports.
+Unknown contracts remain separate; retained failed/cancelled outcomes stay
+in denominators. Published references are contextual, not matched rankings.
+Snapshots preserve selected run summaries and decisions, not raw episode archives.
+Validation: 37 Python tests, 10 workspace invariant groups, existing JS suites;
+desktop and 390px browser checks. Local dashboard restarted on port 8765.
+No learners, policy evaluations, replay generation, frames or panels consumed.
+An unrelated dashboard server.py A2-source change was preserved uncommitted.
+
+
 ## Frostbite corrected final panel published — 7 October 2026
 
 User requested verification of changed frostbranch-fix and replacement final

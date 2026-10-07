@@ -12245,6 +12245,23 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-07",
+      "action": "dashboard-research-workspace-redesign",
+      "status": "implemented-and-browser-verified",
+      "standalone_branch": "feat/research-workspace-redesign",
+      "standalone_commits": [
+        "944d9e0",
+        "991b78c",
+        "f3556c3"
+      ],
+      "scope": "Runs and analysis workspace; summary snapshots and JSON/SVG exports. 37 Python tests, 10 workspace groups and existing JS suites passed; desktop and narrow browser checks. Snapshots retain summaries, not raw episode archives.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {
