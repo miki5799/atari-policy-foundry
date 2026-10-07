@@ -17861,7 +17861,7 @@
   },
   "montezuma_fidelity_fixes_20261007": {
     "at": "2026-10-07T09:24:47.566616+00:00",
-    "status": "reserved-before-execution",
+    "status": "completed-diagnosis-with-retained-failed-test-attempts",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001711,
@@ -17875,7 +17875,38 @@
     },
     "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
     "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/reservation.json",
-    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim"
+    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim",
+    "completed_at": "2026-10-07T09:58:20.029415+00:00",
+    "consumed_seeds": [
+      100001711,
+      100001712,
+      100001713
+    ],
+    "corrected_source_commit": "d3b76492a883797741188c56ba7b5a4f5cac98d2",
+    "native_frames": 128887,
+    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/RESULT.md",
+    "result_commit": "b8ddd620b77ab6e11d8c23796ee1dd802e20184c",
+    "outcomes": {
+      "ale-closed": {
+        "return": 38400.0,
+        "decisions": 5658,
+        "native_frames": 22642,
+        "status": "terminated"
+      },
+      "final-original": {
+        "return": 3900.0,
+        "decisions": 1180,
+        "native_frames": 4729,
+        "status": "terminated"
+      },
+      "final-adapted": {
+        "return": 2900.0,
+        "decisions": 20000,
+        "native_frames": 80012,
+        "status": "diagnostic-cutoff"
+      }
+    },
+    "limitations": "Reusable deterministic diagnostic seeds; original natural3900, adaptation guard2900, ALE natural38400. Native parity only through129; pickup pauses, other rooms, approximate sensor and reward differences remain. Two retained failed test attempts; final64 tests pass. Legacy public-seed0 mechanics tests included in frame count; no independent/held-out claim."
   },
   "priority_savings_diagnosis_20261007": {
     "status": "completed-coordinator-priority-savings-analysis",

@@ -1,5 +1,32 @@
 # Current research state
 
+## Montezuma fidelity corrections evaluated against a full ALE episode — 7 October 2026
+
+User-authorized environment repairs committed on JAXAtari montezuma-fidelity@d3b7649
+(base d6e97f9). Coherent first-room belt height/phase, rope anchor and FIRE edge,
+catch-frame motion, first-room upward ladder poses, full-footprint static contact
+and contact-line consistency, measured first-room skull bounds. Original policy,
+existing transfer adaptations and wrapper_v3 unchanged.64 scoped mechanics tests
+pass, including six new native ALE regressions; prior two failed test attempts
+preserved (missing pytest zero frames;62 pass/2 failures then fixed). No installs.
+Player native parity improves42→129; first remaining mismatch130 at right landing,
+first requested action difference9→87. Early key collision and missing four-frame
+pickup pause, approximate objects, other-room poses and reward errors remain.
+Full fresh ALE reference reproduces38400 naturally at5658 decisions/22642 frames.
+Corrected original3900 naturally at1180/4729: fall room19, two snake deaths room20,
+three laser deaths room21. Existing adaptation2900 censored at20000/80012 inroom19:
+same trace through837/shared fall, Recovery NOOP versusUP at838; DOWNLEFT no longer
+moves on fidelity ladders; second fall913, wrong resumed stage cycles at76,52.
+Revision6 intermediate3900/3900 is not final; its two regressions were corrected.
+Fresh reusable diagnosis seeds100001711/712/713 consumed; legacy mechanics seed0
+retained explicitly. Total128887 native frames including all probes/tests, under
+500000 reservation;5027 files/runtime verified unchanged, corrected upstream clean.
+No policy learning, held-out claim, pushes or external issues. Evidence:
+eval/montezuma-jax-transfer-20260924@b8ddd62,
+research/evaluations/montezuma-fidelity-fixes-20261007/RESULT.md; hashes/native traces
+and immutable source revisions in .local/jaxatari/evaluations/
+montezuma-fidelity-fixes-20261007/. Ledger/registry consumed; historical records intact.
+
 ## Three v4.1.2-20M additions started — 7 October 2026
 
 User authorised fresh Ms. Pac-Man, Donkey Kong and King Kong learners with
