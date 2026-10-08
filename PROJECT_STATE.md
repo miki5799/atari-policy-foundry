@@ -1,5 +1,26 @@
 # Current research state
 
+## Private supervisor publication preview — 9 October 2026
+
+User-authorized first GitHub cleanup completed on
+`publication/supervisor-review-20261008@fee7a13`.
+Private destination: https://github.com/miki5799/atari-policy-foundry.
+The curated default view contains concise English READMEs, six preliminary
+v4.1.2-20M episode distributions, all 76 central-run statuses, nine A3.2 context
+runs, a separate Montezuma fidelity diagnostic and 114 exact source-reading files.
+Frostbite's corrected consumed-panel replay and Kangaroo's retrospective single
+horizon episode are explicit; no controlled comparison or final paper claim.
+All 99 pre-cleanup local heads are preserved under `history/2026-10-08/`;
+five dirty worktrees were snapshotted without changing their files/staging.
+Three dirty-work snapshots are private-export history, two remain local-only
+under `history-local/2026-10-08/` with paper/generated artifact collections.
+Original raw stores, dependencies, checkouts and separate foundries stay intact.
+Checks: curated links/JSON, 99 history identities, 114 exact source hashes,
+credential-pattern/large-blob audit and visual figure inspection. No gameplay,
+learners, policy evaluation, new reservations or panel consumption. Reproduction
+is deliberately not packaged; public licensing/material review remains open.
+Publication manifests and maintenance record live in that branch's `archive/`.
+
 ## Independent evaluator audit with two analysts — 8 October 2026
 
 User-authorized scheduling and evaluator/IPC analysts ran no benchmarks; coordinator

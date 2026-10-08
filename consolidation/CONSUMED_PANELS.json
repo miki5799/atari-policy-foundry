@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -12262,6 +12262,33 @@
       "panel_consumption": false,
       "new_reservations": false,
       "historical_runtime_changed": false
+    },
+    {
+      "date": "2026-10-09",
+      "action": "private-supervisor-publication-preview",
+      "status": "curated-and-locally-verified",
+      "publication_branch": "publication/supervisor-review-20261008",
+      "publication_commit": "fee7a1346ca6137deaaa7ddd4861f3bd963bac02",
+      "private_repository": "https://github.com/miki5799/atari-policy-foundry",
+      "scope": "Curated English supervisor view, six qualified existing result distributions, 76 central-run catalog, nine A3.2 context records, Montezuma diagnostic, 114 exact source-reading files. 99 original heads and five dirty worktrees preserved; three dirt snapshots exported privately and two remain local-only. Original implementations and all raw runtime stores unchanged.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false,
+      "limits": "Exploratory metadata snapshot; incomplete/retrospective Kangaroo panel and corrected consumed Frostbite panel remain explicit. Not a controlled scaffold comparison or executable reproduction package. Public rights/license review remains open.",
+      "checks": [
+        "history/source integrity",
+        "curated links/JSON and whitespace",
+        "history credential patterns and large blobs",
+        "visual figure inspection"
+      ],
+      "evidence": [
+        "archive/branches.json",
+        "archive/working-trees.json",
+        "archive/hygiene-report.json",
+        "archive/maintenance.json"
+      ]
     }
   ],
   "standard_jaxatari_launcher_registry": {
@@ -17615,7 +17642,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
