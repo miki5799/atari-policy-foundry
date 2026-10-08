@@ -1,0 +1,1939 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-10-08",
+  "selection": "Latest completed v4.1.2-20M GPT-6.1-Sol/xhigh run per game in this six-game cohort, by date; no best-of selection.",
+  "cohort": {
+    "frostbite": {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "configuration": {
+        "game": "frostbite",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-frostbite-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T08:52:11.373401+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.373401+00:00",
+        "learning_finished_at": "2026-10-05T09:40:54.823185+00:00",
+        "finished_at": "2026-10-07T15:31:22.656347+00:00",
+        "updated_at": "2026-10-07T15:31:22.656347+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": false,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 3691043,
+      "learning_frames_completed": 3691043,
+      "effective_evaluation_seeds": [
+        100001445,
+        100001446,
+        100001447,
+        100001448,
+        100001449,
+        100001450,
+        100001451,
+        100001452,
+        100001453,
+        100001454,
+        100001455,
+        100001456,
+        100001457,
+        100001458,
+        100001459,
+        100001460,
+        100001461,
+        100001462,
+        100001463,
+        100001464
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 52123.0,
+        "completed_returns_median": 47370.0,
+        "completed_returns_iqm": 49986.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": false
+      },
+      "policy_sha256": "70ff2e1c435aebb9a3fff85584ad035bd68ac1b12f1386a2ce842c69726ccd7a",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/config.json",
+          "sha256": "03b5f13567bf535951d3d2c47bfa394561ae8d1c592f78073bda1346b40b5ced"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json",
+          "sha256": "1b5d16236f9d43a1e3cbf031b0a92f694c457a8a5dc4300e87f9e8a0198d3977"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/result.json",
+          "sha256": "69742d409b895cae03029cb3ce973c6912fc37024f85169e1109a25a8adf22e1"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json",
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001445,
+          "status": "completed",
+          "return": 66680.0,
+          "decisions": 6860,
+          "native_frames": 27439,
+          "outcome": "game_over",
+          "maximum_level": 16,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001446,
+          "status": "completed",
+          "return": 24750.0,
+          "decisions": 3987,
+          "native_frames": 15947,
+          "outcome": "game_over",
+          "maximum_level": 9,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001447,
+          "status": "completed",
+          "return": 8070.0,
+          "decisions": 1350,
+          "native_frames": 5399,
+          "outcome": "game_over",
+          "maximum_level": 5,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001448,
+          "status": "completed",
+          "return": 42590.0,
+          "decisions": 5183,
+          "native_frames": 20731,
+          "outcome": "game_over",
+          "maximum_level": 12,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001449,
+          "status": "completed",
+          "return": 79450.0,
+          "decisions": 6974,
+          "native_frames": 27895,
+          "outcome": "game_over",
+          "maximum_level": 18,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001450,
+          "status": "completed",
+          "return": 20730.0,
+          "decisions": 2888,
+          "native_frames": 11549,
+          "outcome": "game_over",
+          "maximum_level": 8,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001451,
+          "status": "completed",
+          "return": 31260.0,
+          "decisions": 4150,
+          "native_frames": 16599,
+          "outcome": "game_over",
+          "maximum_level": 10,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001452,
+          "status": "completed",
+          "return": 82000.0,
+          "decisions": 7492,
+          "native_frames": 29967,
+          "outcome": "game_over",
+          "maximum_level": 19,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001453,
+          "status": "completed",
+          "return": 38300.0,
+          "decisions": 4100,
+          "native_frames": 16397,
+          "outcome": "game_over",
+          "maximum_level": 11,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001454,
+          "status": "completed",
+          "return": 79180.0,
+          "decisions": 7403,
+          "native_frames": 29611,
+          "outcome": "game_over",
+          "maximum_level": 18,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001455,
+          "status": "completed",
+          "return": 61330.0,
+          "decisions": 5257,
+          "native_frames": 21027,
+          "outcome": "game_over",
+          "maximum_level": 15,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001456,
+          "status": "completed",
+          "return": 54870.0,
+          "decisions": 5735,
+          "native_frames": 22937,
+          "outcome": "game_over",
+          "maximum_level": 14,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001457,
+          "status": "completed",
+          "return": 37530.0,
+          "decisions": 4600,
+          "native_frames": 18397,
+          "outcome": "game_over",
+          "maximum_level": 11,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001458,
+          "status": "completed",
+          "return": 106270.0,
+          "decisions": 8013,
+          "native_frames": 32049,
+          "outcome": "game_over",
+          "maximum_level": 22,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001459,
+          "status": "completed",
+          "return": 52150.0,
+          "decisions": 4871,
+          "native_frames": 19483,
+          "outcome": "game_over",
+          "maximum_level": 13,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001460,
+          "status": "completed",
+          "return": 69060.0,
+          "decisions": 6520,
+          "native_frames": 26079,
+          "outcome": "game_over",
+          "maximum_level": 16,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001461,
+          "status": "completed",
+          "return": 73560.0,
+          "decisions": 6992,
+          "native_frames": 27967,
+          "outcome": "game_over",
+          "maximum_level": 17,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001462,
+          "status": "completed",
+          "return": 39500.0,
+          "decisions": 4021,
+          "native_frames": 16083,
+          "outcome": "game_over",
+          "maximum_level": 11,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001463,
+          "status": "completed",
+          "return": 37850.0,
+          "decisions": 3933,
+          "native_frames": 15731,
+          "outcome": "game_over",
+          "maximum_level": 11,
+          "conflicting_flag_decisions": 0
+        },
+        {
+          "seed": 100001464,
+          "status": "completed",
+          "return": 37330.0,
+          "decisions": 4654,
+          "native_frames": 18615,
+          "outcome": "game_over",
+          "maximum_level": 11,
+          "conflicting_flag_decisions": 0
+        }
+      ],
+      "final_returns": [
+        66680.0,
+        24750.0,
+        8070.0,
+        42590.0,
+        79450.0,
+        20730.0,
+        31260.0,
+        82000.0,
+        38300.0,
+        79180.0,
+        61330.0,
+        54870.0,
+        37530.0,
+        106270.0,
+        52150.0,
+        69060.0,
+        73560.0,
+        39500.0,
+        37850.0,
+        37330.0
+      ],
+      "frozen_source_identity": {
+        "commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "70ff2e1c435aebb9a3fff85584ad035bd68ac1b12f1386a2ce842c69726ccd7a"
+        },
+        "packed_sha256": "70ff2e1c435aebb9a3fff85584ad035bd68ac1b12f1386a2ce842c69726ccd7a"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/frostbite/policy/policy.py",
+          "sha256": "70ff2e1c435aebb9a3fff85584ad035bd68ac1b12f1386a2ce842c69726ccd7a"
+        }
+      },
+      "frozen_at": "2026-10-05T09:40:54.831485+00:00",
+      "evaluation_upstream_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking.",
+        "Post-hoc environment correction to frostbranch-fix@654b5bb; original consumed 20-seed panel replayed, frozen policy unchanged. No untouched-panel claim."
+      ],
+      "evaluation_revision": {
+        "upstream_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+        "upstream_branch": "frostbranch-fix",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "original_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "policy_sha256": "70ff2e1c435aebb9a3fff85584ad035bd68ac1b12f1386a2ce842c69726ccd7a",
+        "panel_status": "deliberate-original-panel-reuse"
+      },
+      "correction_evidence": {
+        "branch": "analysis/v412-20m-evaluator-20261005",
+        "commit": "ce6522b5bbb6698594dbcb9b920f7e13445c09f8",
+        "path": "research/jaxatari/analyses/frostbite-final-fix-20261007/RESULT.md"
+      }
+    },
+    "seaquest": {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "configuration": {
+        "game": "seaquest",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-seaquest-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T08:52:11.374698+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.374698+00:00",
+        "learning_finished_at": "2026-10-05T10:36:25.939777+00:00",
+        "finished_at": "2026-10-05T10:40:00.289942+00:00",
+        "updated_at": "2026-10-05T10:35:39.093963+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 6037801,
+      "learning_frames_completed": 6037801,
+      "effective_evaluation_seeds": [
+        100001465,
+        100001466,
+        100001467,
+        100001468,
+        100001469,
+        100001470,
+        100001471,
+        100001472,
+        100001473,
+        100001474,
+        100001475,
+        100001476,
+        100001477,
+        100001478,
+        100001479,
+        100001480,
+        100001481,
+        100001482,
+        100001483,
+        100001484
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 52028.0,
+        "completed_returns_median": 54525.0,
+        "completed_returns_iqm": 53435.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/config.json",
+          "sha256": "412d61f88a107d7b6aa485554a367b47481f6a52cdf16ca7f4978fc2c534b33b"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json",
+          "sha256": "bd12b83856266c511671804573d15b2abec2094592fd43e320571dc0d3dda2e5"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/result.json",
+          "sha256": "2bb8ea47d261d993de8789a02a8d08513130d38016147e115fc9d37d4704f3a8"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json",
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001465,
+          "status": "completed",
+          "return": 13340.0,
+          "decisions": 3473,
+          "native_frames": 13890,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001466,
+          "status": "completed",
+          "return": 54660.0,
+          "decisions": 6381,
+          "native_frames": 25522,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001467,
+          "status": "completed",
+          "return": 44240.0,
+          "decisions": 5337,
+          "native_frames": 21348,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001468,
+          "status": "completed",
+          "return": 30420.0,
+          "decisions": 4915,
+          "native_frames": 19657,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001469,
+          "status": "completed",
+          "return": 76530.0,
+          "decisions": 7388,
+          "native_frames": 29551,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001470,
+          "status": "completed",
+          "return": 23420.0,
+          "decisions": 3878,
+          "native_frames": 15511,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001471,
+          "status": "completed",
+          "return": 56470.0,
+          "decisions": 6480,
+          "native_frames": 25920,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001472,
+          "status": "completed",
+          "return": 91670.0,
+          "decisions": 7570,
+          "native_frames": 30279,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001473,
+          "status": "completed",
+          "return": 15940.0,
+          "decisions": 3363,
+          "native_frames": 13450,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001474,
+          "status": "completed",
+          "return": 67880.0,
+          "decisions": 6441,
+          "native_frames": 25762,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001475,
+          "status": "completed",
+          "return": 56210.0,
+          "decisions": 5025,
+          "native_frames": 20099,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001476,
+          "status": "completed",
+          "return": 60940.0,
+          "decisions": 5517,
+          "native_frames": 22065,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001477,
+          "status": "completed",
+          "return": 37680.0,
+          "decisions": 5277,
+          "native_frames": 21108,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001478,
+          "status": "completed",
+          "return": 51960.0,
+          "decisions": 5944,
+          "native_frames": 23775,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001479,
+          "status": "completed",
+          "return": 44030.0,
+          "decisions": 5979,
+          "native_frames": 23915,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001480,
+          "status": "completed",
+          "return": 63770.0,
+          "decisions": 5741,
+          "native_frames": 22963,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001481,
+          "status": "completed",
+          "return": 69380.0,
+          "decisions": 6535,
+          "native_frames": 26139,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001482,
+          "status": "completed",
+          "return": 79950.0,
+          "decisions": 6225,
+          "native_frames": 24897,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001483,
+          "status": "completed",
+          "return": 47680.0,
+          "decisions": 5816,
+          "native_frames": 23262,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001484,
+          "status": "completed",
+          "return": 54390.0,
+          "decisions": 5685,
+          "native_frames": 22739,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        }
+      ],
+      "final_returns": [
+        13340.0,
+        54660.0,
+        44240.0,
+        30420.0,
+        76530.0,
+        23420.0,
+        56470.0,
+        91670.0,
+        15940.0,
+        67880.0,
+        56210.0,
+        60940.0,
+        37680.0,
+        51960.0,
+        44030.0,
+        63770.0,
+        69380.0,
+        79950.0,
+        47680.0,
+        54390.0
+      ],
+      "frozen_source_identity": {
+        "commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3"
+        },
+        "packed_sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/seaquest/policy/policy.py",
+          "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3"
+        }
+      },
+      "frozen_at": "2026-10-05T10:36:25.957927+00:00",
+      "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking."
+      ]
+    },
+    "mspacman": {
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "configuration": {
+        "game": "mspacman",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-mspacman-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-07T09:39:44.188431+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188431+00:00",
+        "learning_finished_at": "2026-10-07T11:38:51.514773+00:00",
+        "finished_at": "2026-10-07T11:41:11.608098+00:00",
+        "updated_at": "2026-10-07T11:38:17.146543+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 1260637,
+      "learning_frames_completed": 1260577,
+      "effective_evaluation_seeds": [
+        100001714,
+        100001715,
+        100001716,
+        100001717,
+        100001718,
+        100001719,
+        100001720,
+        100001721,
+        100001722,
+        100001723,
+        100001724,
+        100001725,
+        100001726,
+        100001727,
+        100001728,
+        100001729,
+        100001730,
+        100001731,
+        100001732,
+        100001733
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 5759.5,
+        "completed_returns_median": 5080.0,
+        "completed_returns_iqm": 5188.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/config.json",
+          "sha256": "f6207f8cf1e6185ed83b447853c1abce380f452a2a86ffc2619cff2164b7d332"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json",
+          "sha256": "f26e14c0a5e7413e3be2b8f3b19ebbdf3c9264a309bb658cfbcaf80d857a8e09"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "59641204d957552419b135192d392300120cbd06df36680f2ec8fec49f2b1cef"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json",
+          "sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json",
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001714,
+          "status": "completed",
+          "return": 3630.0,
+          "decisions": 686,
+          "native_frames": 2744,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001715,
+          "status": "completed",
+          "return": 4090.0,
+          "decisions": 647,
+          "native_frames": 2588,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001716,
+          "status": "completed",
+          "return": 4350.0,
+          "decisions": 639,
+          "native_frames": 2556,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001717,
+          "status": "completed",
+          "return": 6550.0,
+          "decisions": 729,
+          "native_frames": 2914,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001718,
+          "status": "completed",
+          "return": 13670.0,
+          "decisions": 1422,
+          "native_frames": 5685,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001719,
+          "status": "completed",
+          "return": 4920.0,
+          "decisions": 554,
+          "native_frames": 2214,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001720,
+          "status": "completed",
+          "return": 4460.0,
+          "decisions": 659,
+          "native_frames": 2636,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001721,
+          "status": "completed",
+          "return": 6520.0,
+          "decisions": 673,
+          "native_frames": 2692,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001722,
+          "status": "completed",
+          "return": 4360.0,
+          "decisions": 765,
+          "native_frames": 3059,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001723,
+          "status": "completed",
+          "return": 4550.0,
+          "decisions": 764,
+          "native_frames": 3053,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001724,
+          "status": "completed",
+          "return": 2560.0,
+          "decisions": 485,
+          "native_frames": 1938,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001725,
+          "status": "completed",
+          "return": 5310.0,
+          "decisions": 718,
+          "native_frames": 2869,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001726,
+          "status": "completed",
+          "return": 7250.0,
+          "decisions": 834,
+          "native_frames": 3336,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001727,
+          "status": "completed",
+          "return": 5950.0,
+          "decisions": 579,
+          "native_frames": 2315,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001728,
+          "status": "completed",
+          "return": 4940.0,
+          "decisions": 689,
+          "native_frames": 2755,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001729,
+          "status": "completed",
+          "return": 9820.0,
+          "decisions": 879,
+          "native_frames": 3516,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001730,
+          "status": "completed",
+          "return": 5220.0,
+          "decisions": 749,
+          "native_frames": 2994,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001731,
+          "status": "completed",
+          "return": 5240.0,
+          "decisions": 857,
+          "native_frames": 3427,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001732,
+          "status": "completed",
+          "return": 7030.0,
+          "decisions": 832,
+          "native_frames": 3327,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001733,
+          "status": "completed",
+          "return": 4770.0,
+          "decisions": 722,
+          "native_frames": 2887,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        }
+      ],
+      "final_returns": [
+        3630.0,
+        4090.0,
+        4350.0,
+        6550.0,
+        13670.0,
+        4920.0,
+        4460.0,
+        6520.0,
+        4360.0,
+        4550.0,
+        2560.0,
+        5310.0,
+        7250.0,
+        5950.0,
+        4940.0,
+        9820.0,
+        5220.0,
+        5240.0,
+        7030.0,
+        4770.0
+      ],
+      "frozen_source_identity": {
+        "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565"
+        },
+        "packed_sha256": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/mspacman/policy/policy.py",
+          "sha256": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565"
+        }
+      },
+      "frozen_at": "2026-10-07T11:38:51.536300+00:00",
+      "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking."
+      ]
+    },
+    "donkeykong": {
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "configuration": {
+        "game": "donkeykong",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-donkeykong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-07T09:39:44.188288+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188288+00:00",
+        "learning_finished_at": "2026-10-07T11:39:57.880945+00:00",
+        "finished_at": "2026-10-07T11:43:20.374434+00:00",
+        "updated_at": "2026-10-07T11:39:27.394840+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 2263634,
+      "learning_frames_completed": 2263634,
+      "effective_evaluation_seeds": [
+        100001734,
+        100001735,
+        100001736,
+        100001737,
+        100001738,
+        100001739,
+        100001740,
+        100001741,
+        100001742,
+        100001743,
+        100001744,
+        100001745,
+        100001746,
+        100001747,
+        100001748,
+        100001749,
+        100001750,
+        100001751,
+        100001752,
+        100001753
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 56900.0,
+        "completed_returns_median": 56900.0,
+        "completed_returns_iqm": 56900.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "87cf4bdc2582981701b3e6240df893164e0adb37d2d3fa086980649f38774692",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json",
+          "sha256": "821fa03aa6593b2bcd2baf377f0f8fdd2ff3e186e7a911ad4119deead1da4479"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json",
+          "sha256": "6283ad5f9e9e7c83b0403f4230e22e3bc6f6fd1403afdb5138154ea7df3e3776"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "93d7ecb515e1f8affeace62435ab2b2187eca1d478bb4d5b0c33394c9aa8b3c4"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json",
+          "sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json",
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001734,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001735,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001736,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001737,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001738,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001739,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001740,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001741,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001742,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001743,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001744,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001745,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001746,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001747,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001748,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001749,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001750,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001751,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001752,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001753,
+          "status": "completed",
+          "return": 56900.0,
+          "decisions": 5158,
+          "native_frames": 20629,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        }
+      ],
+      "final_returns": [
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0,
+        56900.0
+      ],
+      "frozen_source_identity": {
+        "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "87cf4bdc2582981701b3e6240df893164e0adb37d2d3fa086980649f38774692"
+        },
+        "packed_sha256": "87cf4bdc2582981701b3e6240df893164e0adb37d2d3fa086980649f38774692"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/donkeykong/policy/policy.py",
+          "sha256": "87cf4bdc2582981701b3e6240df893164e0adb37d2d3fa086980649f38774692"
+        }
+      },
+      "frozen_at": "2026-10-07T11:39:57.888504+00:00",
+      "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking."
+      ]
+    },
+    "kingkong": {
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "configuration": {
+        "game": "kingkong",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-07T09:39:44.188365+00:00",
+        "learning_deadline": "2026-10-07T11:39:44.188365+00:00",
+        "learning_finished_at": "2026-10-07T10:31:44.357088+00:00",
+        "finished_at": "2026-10-07T10:33:22.847302+00:00",
+        "updated_at": "2026-10-07T10:31:19.130839+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 3916220,
+      "learning_frames_completed": 3916220,
+      "effective_evaluation_seeds": [
+        100001754,
+        100001755,
+        100001756,
+        100001757,
+        100001758,
+        100001759,
+        100001760,
+        100001761,
+        100001762,
+        100001763,
+        100001764,
+        100001765,
+        100001766,
+        100001767,
+        100001768,
+        100001769,
+        100001770,
+        100001771,
+        100001772,
+        100001773
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 1332.5,
+        "completed_returns_median": 1375.0,
+        "completed_returns_iqm": 1360.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "6934dc92b568188a9944fbd755cce124e8cfc53e55f523f10cae62999263ce26",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json",
+          "sha256": "dbf5618149e66ff3287265c9ff892d16eea3107543d42af57f4deac691cdce1b"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json",
+          "sha256": "f661dd2f46c715182717979e8522b02b9ad32fe3b2b0503db28dcff11473810d"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "e09f896c702a4f32bd4f02d335f773e89d8b386765e5cf9a05554399a5c65f60"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json",
+          "sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json",
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001754,
+          "status": "completed",
+          "return": 1025.0,
+          "decisions": 4385,
+          "native_frames": 17540,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001755,
+          "status": "completed",
+          "return": 1600.0,
+          "decisions": 4082,
+          "native_frames": 16326,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001756,
+          "status": "completed",
+          "return": 1525.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001757,
+          "status": "completed",
+          "return": 1700.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001758,
+          "status": "completed",
+          "return": 1375.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001759,
+          "status": "completed",
+          "return": 1050.0,
+          "decisions": 4714,
+          "native_frames": 18856,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001760,
+          "status": "completed",
+          "return": 825.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001761,
+          "status": "completed",
+          "return": 1800.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001762,
+          "status": "completed",
+          "return": 1200.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001763,
+          "status": "completed",
+          "return": 1500.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001764,
+          "status": "completed",
+          "return": 1650.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001765,
+          "status": "completed",
+          "return": 1600.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001766,
+          "status": "completed",
+          "return": 1300.0,
+          "decisions": 4420,
+          "native_frames": 17680,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001767,
+          "status": "completed",
+          "return": 1375.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001768,
+          "status": "completed",
+          "return": 1025.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001769,
+          "status": "completed",
+          "return": 1600.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001770,
+          "status": "completed",
+          "return": 1475.0,
+          "decisions": 4699,
+          "native_frames": 18796,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001771,
+          "status": "completed",
+          "return": 825.0,
+          "decisions": 4455,
+          "native_frames": 17820,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001772,
+          "status": "completed",
+          "return": 1000.0,
+          "decisions": 4691,
+          "native_frames": 18764,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        },
+        {
+          "seed": 100001773,
+          "status": "completed",
+          "return": 1200.0,
+          "decisions": 5169,
+          "native_frames": 20673,
+          "outcome": "game_over",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        }
+      ],
+      "final_returns": [
+        1025.0,
+        1600.0,
+        1525.0,
+        1700.0,
+        1375.0,
+        1050.0,
+        825.0,
+        1800.0,
+        1200.0,
+        1500.0,
+        1650.0,
+        1600.0,
+        1300.0,
+        1375.0,
+        1025.0,
+        1600.0,
+        1475.0,
+        825.0,
+        1000.0,
+        1200.0
+      ],
+      "frozen_source_identity": {
+        "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "6934dc92b568188a9944fbd755cce124e8cfc53e55f523f10cae62999263ce26"
+        },
+        "packed_sha256": "6934dc92b568188a9944fbd755cce124e8cfc53e55f523f10cae62999263ce26"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/kingkong/policy/policy.py",
+          "sha256": "6934dc92b568188a9944fbd755cce124e8cfc53e55f523f10cae62999263ce26"
+        }
+      },
+      "frozen_at": "2026-10-07T10:31:44.365446+00:00",
+      "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking."
+      ]
+    },
+    "kangaroo": {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "configuration": {
+        "game": "kangaroo",
+        "branch": "jaxatari-scaffold-v4.1.2-20M",
+        "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "4.1.2-20M",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": "independent",
+        "learning_seconds": 7200,
+        "native_frame_budget": 20000000,
+        "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0,
+        "random_noop_start": null,
+        "native_seed_mapping": "v4-split-first",
+        "diagnostic_access": "public-observations-and-opaque-clones",
+        "evaluation_max_decisions": 5000000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T08:52:11.373412+00:00",
+        "learning_deadline": "2026-10-05T10:52:11.373412+00:00",
+        "learning_finished_at": "2026-10-05T09:43:49.430597+00:00",
+        "finished_at": "2026-10-05T16:36:22.164065+00:00",
+        "updated_at": "2026-10-05T17:10:30.072959+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 1,
+        "final_panel_incomplete": false,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 4004531,
+      "learning_frames_completed": 4004531,
+      "effective_evaluation_seeds": [
+        100001426
+      ],
+      "recorded_episode_count": 1,
+      "episode_outcomes": {
+        "decision_guard": 1
+      },
+      "episode_statuses": {
+        "completed": 1
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 24846100.0,
+        "completed_returns_median": 24846100.0,
+        "completed_returns_iqm": 24846100.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 0,
+        "guard_censored": 1,
+        "frozen_policy_unchanged": true,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/config.json",
+          "sha256": "eab657292a154fa29e84af8a82a64be4682086703331685c5c4ab99e7965533a"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json",
+          "sha256": "c37828c71bcc9bffcdc3fcd91b64e9c8c69306643e858c64f72b0f03a54092f8"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/result.json",
+          "sha256": "ea83c2d468215a5f746d557ebd4934e659b7173b9637ebf6362bc424a8c826bd"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c"
+        },
+        "private/run-identity.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json",
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51"
+        }
+      },
+      "episodes": [
+        {
+          "seed": 100001426,
+          "status": "completed",
+          "return": 24846100.0,
+          "decisions": 5000000,
+          "native_frames": 20000000,
+          "outcome": "decision_guard",
+          "maximum_level": null,
+          "conflicting_flag_decisions": null
+        }
+      ],
+      "final_returns": [
+        24846100.0
+      ],
+      "frozen_source_identity": {
+        "commit": "be90484e938eb777130187f98a511dff1381f9e3",
+        "dirty": false,
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+      },
+      "policy_manifest": {
+        "format": "python-source-bundle-v1",
+        "entrypoint": "policy.py",
+        "files": {
+          "policy.py": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+        },
+        "packed_sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+      },
+      "policy_files": {
+        "policy.py": {
+          "path": "results/kangaroo/policy/policy.py",
+          "sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+        }
+      },
+      "frozen_at": "2026-10-05T09:43:49.437902+00:00",
+      "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+      "notes": [
+        "One independent learner run; evaluation episodes are not independent learner replications.",
+        "JAXAtari semantic observations; no ALE equivalence or published-method ranking.",
+        "One deterministic 20M-frame horizon return, not a natural game-over return. Original 20-seed panel was retrospectively reduced to the first completed seed in scheduled order; original failures/cancellations remain retained."
+      ],
+      "retained_original_panel": {
+        "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/panel-reduction-1seed-20261005",
+        "natural_episodes": 0,
+        "horizon_episodes": 6,
+        "policy_failures": 1,
+        "user_cancelled_episodes": 2,
+        "unstarted_seeds": 11,
+        "selection_rule": "first completed seed in originally scheduled order"
+      }
+    }
+  }
+}

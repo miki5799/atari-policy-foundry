@@ -1,0 +1,62 @@
+# History & provenance
+
+**The cleanup changes the reading surface; the original research histories remain
+available.** This branch descends from coordination `main@3d8b8a1` and replaces
+its old runtime, chronological journals and operational logs with a small review
+layout. No policy was retrained or evaluated during preparation.
+
+## Find an original state
+
+All **99 original branch tips** are preserved verbatim as
+`history/2026-10-08/<original-branch>`. [branches.json](branches.json) records
+each full commit ID. The private GitHub repository includes those history
+branches alongside the curated default view.
+
+| Original material | Preserved branch | Useful path at that branch |
+|---|---|---|
+| Coordination state and consumed panels | `history/2026-10-08/main` | `PROJECT_STATE.md`, `consolidation/CONSUMED_PANELS.json` |
+| Current reviewed system-identification scaffold | `history/2026-10-08/v412-20m-three-bindings-20261007` | `research/jaxatari/scaffolds/` |
+| Reviewed baseline A3.2 | `history/2026-10-08/jaxatari-baseline-A3.2` | `research/jaxatari/scaffolds/` |
+| Original mirror foundry | `history/2026-10-08/consolidation/canonical-foundry-2026-09-07` | `arcade/`, `envs/` |
+| Original Seaquest framework | `history/2026-10-08/source/seaquest-framework/main` | `arcade/`, `envs/` |
+| Seaquest planner validation | `history/2026-10-08/validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md` |
+| Evaluator analysis and Frostbite correction | `history/2026-10-08/analysis/v412-20m-evaluator-20261005` | `research/jaxatari/analyses/` |
+| Montezuma simulator transfer diagnostics | `history/2026-10-08/eval/montezuma-jax-transfer-20260924` | `research/evaluations/` |
+
+For example, with a clone that includes remote branches:
+
+```sh
+git show origin/history/2026-10-08/main:PROJECT_STATE.md
+git show origin/history/2026-10-08/main:consolidation/CONSUMED_PANELS.json
+```
+
+The two older foundries remain distinct implementations. Source copies in the
+current tree are selected reading artifacts with exact per-file manifests;
+they do not merge the foundries or replace their frozen execution environments.
+
+## Uncommitted work and local evidence
+
+[working-trees.json](working-trees.json) records snapshots of five dirty
+worktrees. Original working files and staging were preserved. Three snapshots
+of research work are included in the private history export; two snapshots of
+untracked collections stay under local `history-local/2026-10-08/…` branches.
+The latter include downloaded paper caches and generated presentation material.
+They remain available on the research machine and are not pushed to GitHub.
+
+The central raw run store, retained archives, dependency environments, source
+checkouts and original Seaquest checkout remain in place. They are excluded
+from the review export. Compact result metadata records source hashes, while
+operational paths and full transcripts remain local. History branches can
+contain original machine paths and manual transcripts.
+
+## Maintenance scope
+
+[hygiene-report.json](hygiene-report.json) records the private-export scan and
+its limits. [maintenance.json](maintenance.json) records the final preparation
+checks. The original coordination branch receives a maintenance event with
+zero new gameplay frames and zero panel consumption.
+
+The original measurement records keep their historical scope. The selected
+preview results are a dated metadata snapshot; they do not silently revise
+earlier papers, evaluations or incomplete attempts. A later public release
+needs the licensing/material review described in [NOTICE.md](../NOTICE.md).

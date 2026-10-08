@@ -1,6 +1,0 @@
-{
-  "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b",
-  "synthetic_checks": "No additional tests requested or run. A3.1 implementation previously passed eight synthetic baseline tests. Standard supervisor isolation/freeze gates retained.",
-  "runtime_files": 4251,
-  "native_frames": 0
-}

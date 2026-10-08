@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "date": "2026-10-08",
+  "purpose": "Private supervisor publication preview",
+  "coordination_base": "3d8b8a1",
+  "publication_branch": "publication/supervisor-review-20261008",
+  "history_heads": 99,
+  "dirty_worktree_snapshots": 5,
+  "private_export_dirty_snapshots": 3,
+  "local_only_dirty_snapshots": 2,
+  "new_game_frames": 0,
+  "new_panel_consumption": 0,
+  "new_learners": 0,
+  "view": "Curated English documentation, preliminary result figures, metadata and pinned source-reading selections",
+  "checks": {
+    "history_tip_integrity": "passed",
+    "source_files_byte_integrity": 114,
+    "original_history_credential_pattern_scan": "no matches within recorded scope",
+    "new_figures": "visual inspection performed",
+    "publication_validator": "passed"
+  },
+  "scope_limits": [
+    "Results are exploratory, not final scientific protocols",
+    "Central-run catalog is not every historical experiment",
+    "Snapshots are reading selections, not complete executable packages",
+    "Third-party paper caches and bulk run stores remain local",
+    "Private history includes historical machine paths and manuals; public licensing/material review remains open"
+  ]
+}

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Check the review surface without importing an Atari runtime or running games."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+IGNORED_DIRS = {".git", ".local", ".venv", "__pycache__", "node_modules"}
+MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]*\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)")
+MACHINE_PATH = re.compile(r"(?:/(?:Users|home)/[^/\s]+/|[A-Z]:\\Users\\)")
+SECRET = re.compile(
+    rb"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+    rb"|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"
+    rb"|\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{25,}\b"
+    rb"|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"
+    rb"|\bxox[baprs]-[A-Za-z0-9-]{20,}\b"
+)
+
+
+def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def git(*args: str) -> str | None:
+    completed = subprocess.run(
+        ["git", "-C", str(ROOT), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return completed.stdout.strip() if completed.returncode == 0 else None
+
+
+def main() -> int:
+    errors: list[str] = []
+    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "exact_source_files": 0}
+    parsed_json: dict[str, object] = {}
+    exact_source_files: set[Path] = set()
+    inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
+    for source_manifest in sorted((ROOT / "implementations").glob("*/SOURCE_MANIFEST.json")):
+        relative_manifest = source_manifest.relative_to(ROOT).as_posix()
+        try:
+            source = json.loads(source_manifest.read_text(), object_pairs_hook=unique_keys)
+            source_commit = source["source_commit"]
+            if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+                raise ValueError("invalid source_commit")
+            for record in source["files"]:
+                target = (source_manifest.parent / record["path"]).resolve()
+                if not target.is_relative_to(source_manifest.parent):
+                    raise ValueError("source file path leaves its snapshot")
+                if target in exact_source_files:
+                    raise ValueError("duplicate source file")
+                data = target.read_bytes()
+                if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                    errors.append(f"{relative_manifest}: source file integrity mismatch: {record['path']}")
+                if inside_git:
+                    original_blob = git("rev-parse", "--verify", f"{source_commit}:{record['path']}")
+                    copied_blob = git("hash-object", str(target))
+                    if original_blob != record["git_blob"] or copied_blob != record["git_blob"]:
+                        errors.append(f"{relative_manifest}: source Git blob mismatch: {record['path']}")
+                exact_source_files.add(target)
+                counts["exact_source_files"] += 1
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{relative_manifest}: {exc}")
+    files = sorted(
+        path for path in ROOT.rglob("*")
+        if path.is_file() and not any(part in IGNORED_DIRS for part in path.relative_to(ROOT).parts)
+    )
+
+    for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        data = path.read_bytes()
+        if SECRET.search(data):
+            errors.append(f"{relative}: credential marker detected (value withheld)")
+        if path.suffix not in {".md", ".json", ".csv", ".svg", ".py", ".txt"}:
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{relative}: expected UTF-8 text")
+            continue
+        is_exact_source = path.resolve() in exact_source_files
+        if not is_exact_source and MACHINE_PATH.search(text):
+            errors.append(f"{relative}: machine-specific absolute path")
+
+        if path.suffix == ".md":
+            counts["markdown"] += 1
+            if is_exact_source:
+                continue
+            for match in MARKDOWN_LINK.finditer(text):
+                destination = match.group(1).strip("<>")
+                parsed = urlsplit(destination)
+                if parsed.scheme or parsed.netloc or not parsed.path:
+                    continue
+                target = (path.parent / unquote(parsed.path)).resolve()
+                if not target.is_relative_to(ROOT):
+                    errors.append(f"{relative}: local link leaves repository: {destination}")
+                elif not target.exists():
+                    errors.append(f"{relative}: broken local link: {destination}")
+        elif path.suffix == ".json":
+            counts["json"] += 1
+            try:
+                parsed_json[relative] = json.loads(text, object_pairs_hook=unique_keys)
+            except (json.JSONDecodeError, ValueError) as exc:
+                errors.append(f"{relative}: {exc}")
+        elif path.suffix == ".csv":
+            counts["csv"] += 1
+            try:
+                with path.open(newline="", encoding="utf-8") as handle:
+                    reader = csv.reader(handle)
+                    header = next(reader, [])
+                    if not header or len(set(header)) != len(header):
+                        errors.append(f"{relative}: empty or duplicate CSV column names")
+                    for number, row in enumerate(reader, 2):
+                        if len(row) != len(header):
+                            errors.append(f"{relative}:{number}: CSV column count differs from header")
+            except csv.Error as exc:
+                errors.append(f"{relative}: {exc}")
+
+    manifest = parsed_json.get("archive/branches.json")
+    audit = parsed_json.get("archive/hygiene-report.json")
+    if not isinstance(manifest, list) or not manifest:
+        errors.append("archive/branches.json: expected a nonempty branch list")
+    else:
+        if isinstance(audit, dict):
+            expected = audit.get("scope", {}).get("original_local_heads")
+            if expected != len(manifest):
+                errors.append("archive/branches.json: branch count differs from hygiene audit")
+        original_names: set[str] = set()
+        history_names: set[str] = set()
+        for row in manifest:
+            if not isinstance(row, dict):
+                errors.append("archive/branches.json: branch entry must be an object")
+                continue
+            original = row.get("original_branch")
+            preserved = row.get("history_branch")
+            commit = row.get("commit")
+            if not isinstance(original, str) or original in original_names:
+                errors.append("archive/branches.json: missing or duplicate original branch")
+            else:
+                original_names.add(original)
+            if not isinstance(preserved, str) or preserved in history_names:
+                errors.append("archive/branches.json: missing or duplicate history branch")
+            else:
+                history_names.add(preserved)
+            if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                errors.append(f"archive/branches.json: invalid commit for {original}")
+                continue
+            if inside_git and isinstance(preserved, str):
+                actual = git("rev-parse", "--verify", f"refs/heads/{preserved}^{{commit}}")
+                if actual is None:
+                    actual = git("rev-parse", "--verify", f"refs/remotes/origin/{preserved}^{{commit}}")
+                if actual != commit:
+                    errors.append(f"archive/branches.json: preserved ref mismatch for {original}")
+                else:
+                    counts["history_refs"] += 1
+
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        print(f"Publication checks failed: {len(errors)} issue(s).", file=sys.stderr)
+        return 1
+    print("Publication checks passed: " + ", ".join(f"{key}={value}" for key, value in counts.items()))
+    if counts["history_refs"] == 0:
+        print("History identity checks skipped: no repository metadata in this source export.")
+    print("No Atari runtime, gameplay, network requests or scientific evaluations were executed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,151 @@
+"""Versioned semantic current-screen sensor, not pixel-exact OCAtari emulation.
+
+Only this explicit allowlist crosses the trusted boundary. Native object.state,
+movement velocities, raw info, future timers, RNG and global room tables do not.
+See SENSOR.md for visibility/geometry limits and every state-derived addition.
+"""
+import jax.numpy as jnp
+
+CATEGORIES = (
+    "Hammer", "Barrel", "Fireball", "Rivet", "Girlfriend",
+    "Player", "Opponent", "Ball", "PlayerScore", "OpponentScore", "Lives",
+    "Obstacle", "Bear", "IceWhite", "IceBlue", "IglooProgress", "Temperature",
+    "SnowGoose", "Fish", "Crab", "Clam", "Platform", "Ladder", "Fruit",
+    "Bell", "Child", "FallingCoconut", "Monkey", "ThrownCoconut", "Time",
+    "Enemy", "Item", "Conveyor", "Door", "Rope", "Key", "Gem", "Amulet",
+    "Sword", "Torch", "Skull", "Spider", "Snake", "InventoryKeys",
+    "InventorySwords", "InventoryTorch", "InventoryAmulet",
+    "Wall", "Pellet", "PowerPellet", "Blinky", "Pinky", "Inky", "Sue",
+    "BlueGhost", "WhiteGhost", "Cherry", "Strawberry", "Orange", "Pretzel",
+    "Apple", "Pear", "Banana",
+    "Kong", "Princess", "Bomb", "MagicBomb", "BonusPoints",
+    "Diver", "Shark", "Submarine", "SurfaceSubmarine", "PlayerMissile",
+    "EnemyMissile", "OxygenBar", "CollectedDivers",
+)
+IDS = {name: i for i, name in enumerate(CATEGORIES)}
+
+
+def row(category, x, y, width, height, active=1, orientation=-1, value=-1, hud=0):
+    if isinstance(category, str): category = IDS[category]
+    fields = jnp.broadcast_arrays(*[jnp.atleast_1d(jnp.asarray(v)) for v in
+        (category, x, y, width, height, active, orientation, value, hud)])
+    return jnp.stack([v.reshape(-1) for v in fields], axis=1).astype(jnp.float32)
+
+
+def obj(category, o, *, orientation=False, active=None, dy=0):
+    return row(category, o.x, o.y + dy, o.width, o.height,
+               o.active if active is None else active,
+               o.orientation if orientation else -1)
+
+
+def hud(category, value):
+    return row(category, 0, 0, 0, 0, value=jnp.maximum(value, 0), hud=1)
+
+
+class Projector:
+    def __init__(self, game, env):
+        self.game, self.env = game, env
+        if game == "donkeykong":
+            from donkeykong_sensor import DonkeyKongSensor
+            self._donkeykong = DonkeyKongSensor(env)
+        self.version = "jaxatari-" + game + "-semantic-objects-v1"
+        if game == "seaquest":
+            self.version = "jaxatari-seaquest-objects-v1"
+        if game == "kingkong":
+            from kingkong_sensor import KingKongSensor
+            self._kingkong = KingKongSensor(env)
+        if game == "mspacman":
+            from mspacman_sensor import MsPacmanSensor
+            self._mspacman = MsPacmanSensor(env)
+
+    def pack(self, state):
+        o = self.env._get_observation(state)
+        if self.game == "donkeykong":
+            return jnp.concatenate(self._donkeykong.rows(state, o)).reshape(-1)
+        if self.game == "kingkong":
+            rows = self._kingkong.rows(state, o)
+        elif self.game == "pong":
+            rows = [obj("Player", o.player), obj("Opponent", o.enemy), obj("Ball", o.ball),
+                    hud("PlayerScore", o.score_player), hud("OpponentScore", o.score_enemy)]
+        elif self.game == "kangaroo":
+            rows = [obj(cat, getattr(o, field), orientation=(field == "player")) for field, cat in (
+                ("player", "Player"), ("platforms", "Platform"), ("ladders", "Ladder"),
+                ("fruits", "Fruit"), ("bell", "Bell"), ("child", "Child"),
+                ("falling_coconut", "FallingCoconut"), ("monkeys", "Monkey"),
+                ("thrown_coconuts", "ThrownCoconut"))]
+            # Same quantities/clamps as the HUD renderer; lives are reserve icons.
+            rows += [hud("PlayerScore", state.score % 1000000),
+                     hud("Lives", jnp.clip(state.lives - 1, 0, 5)),
+                     hud("Time", jnp.maximum(state.level.timer, 0) % 10000)]
+        elif self.game == "frostbite":
+            types = jnp.array([IDS[c] for c in ("SnowGoose", "Fish", "Crab", "Clam")])
+            rows = [obj("Player", o.bailey, orientation=True),
+                    obj(types[jnp.repeat(state.obstacle_types, 3)], o.obstacles),
+                    obj("Bear", o.bear)]
+            # Screen-space segments used by the native ice geometry/rendering.
+            # Include clipped wrap copies; never export offscreen coordinates.
+            xs = state.ice_segments_x.reshape(-1)
+            ws = state.ice_segments_w.reshape(-1)
+            ys = jnp.repeat(jnp.array(self.env.consts.ICE_ROW_Y), 6)
+            cats = jnp.repeat(jnp.where(state.ice_colors == self.env.consts.COLOR_ICE_BLUE,
+                                       IDS["IceBlue"], IDS["IceWhite"]), 6)
+            for offset in (-self.env.consts.PLAYFIELD_WIDTH, 0, self.env.consts.PLAYFIELD_WIDTH):
+                x = xs + offset
+                left = jnp.maximum(x, self.env.consts.PLAYFIELD_LEFT)
+                right = jnp.minimum(x + ws, self.env.consts.PLAYFIELD_RIGHT)
+                rows.append(row(cats, left, ys, jnp.maximum(right-left, 0), 7,
+                                (ws > 0) & (right > left)))
+            rows += [hud("IglooProgress", jnp.clip(o.igloo_progress, 0, 16)),
+                     hud("Temperature", o.temperature), hud("PlayerScore", o.score),
+                     hud("Lives", jnp.clip(o.lives, 0, 9))]
+        elif self.game == "seaquest":
+            # Exact legacy public-only projection from f8a98e1 learning_runtime.
+            # Group slots classify native public objects; no slot IDs are emitted.
+            enemy_cats = jnp.array([IDS["Shark"]] * 12 + [IDS["Submarine"]] * 12 + [IDS["SurfaceSubmarine"]])
+            missile_cats = jnp.array([IDS["PlayerMissile"]] + [IDS["EnemyMissile"]] * 4)
+            rows = [obj("Player", o.player), obj("Diver", o.divers),
+                    obj(enemy_cats, o.enemies), obj(missile_cats, o.projectiles)]
+            # Preserve raw public scalar values, including any negative values;
+            # do not silently use the common nonnegative HUD clamp.
+            rows += [row(cat, 0, 0, 0, 0, value=value, hud=1) for cat, value in (
+                ("OxygenBar", o.oxygen_level), ("PlayerScore", o.player_score),
+                ("Lives", o.lives), ("CollectedDivers", o.collected_divers))]
+        elif self.game == "mspacman":
+            rows = self._mspacman.rows(state, o)
+        elif self.game == "montezumarevenge":
+            # Montezuma native coordinates are playfield-relative (render offset 47).
+            # Keep that coordinate system consistently, including added ladders.
+            dark = jnp.isin(state.room_id, jnp.array([25,26,27,28,29,30,31,32])) & (state.inventory[2] != 1)
+            item_cats = jnp.array([IDS[c] for c in ("Key","Gem","Amulet","Sword","Torch")])[state.items_type]
+            enemy_cats = jnp.where(state.enemies_type == 3, IDS["Spider"],
+                                  jnp.where(state.enemies_type == 4, IDS["Snake"], IDS["Skull"]))
+            item_visible = o.items.active & ~((state.items_type == 1) & dark)
+            item_visible &= ~((state.room_id == 24) & (state.items_type == 1) & (state.frame_count % 2 == 0))
+            rows = [obj("Player", o.player), obj(enemy_cats, o.enemies),
+                    obj(item_cats, o.items, active=item_visible),
+                    obj("Conveyor", o.conveyors, active=o.conveyors.active & ~dark), obj("Door", o.doors, active=o.doors.active & ~dark),
+                    obj("Rope", o.ropes, active=o.ropes.active & ~dark),
+                    obj("Platform", o.platforms, active=o.platforms.active &
+                        (state.platform_cycle < self.env.consts.PLATFORM_ACTIVE_DURATION)),
+                    row("Ladder", state.ladders_x, state.ladders_top, 16,
+                        state.ladders_bottom-state.ladders_top, state.ladders_active & ~dark),
+                    hud("PlayerScore", jnp.sum(state.score) % 1000000), hud("Lives", state.lives)]
+            rows += [hud(cat, state.inventory[i]) for i, cat in enumerate(
+                ("InventoryKeys", "InventorySwords", "InventoryTorch", "InventoryAmulet"))]
+        else:
+            raise ValueError("unsupported sensor")
+        return jnp.concatenate(rows).reshape(-1)
+
+    def decode(self, packed, episode_step):
+        objects = []
+        for cat, x, y, w, h, active, ori, value, is_hud in packed.reshape(-1, 9):
+            if active:
+                objects.append(dict(category=CATEGORIES[int(cat)], x=int(x), y=int(y),
+                    width=int(w), height=int(h), hud=bool(is_hud),
+                    orientation=None if ori < 0 else int(ori), value=int(value) if is_hud else None))
+        if self.game in ("mspacman", "kingkong"):
+            # Do not identify blue/white ghosts by hidden native array slot.
+            objects.sort(key=lambda o: (o["category"], o["x"], o["y"], o["width"], o["height"]))
+        if self.game == "donkeykong":
+            objects.sort(key=lambda o: (o["category"], o["x"], o["y"], o["width"], o["height"]))
+        return {"objects": objects, "episode_step": int(episode_step)}

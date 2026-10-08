@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-10-08",
+  "kind": "coordinated environment-fidelity diagnosis; not a held-out learner evaluation",
+  "source": {
+    "branch": "eval/montezuma-jax-transfer-20260924",
+    "commit": "4bfc1d5",
+    "path": "research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md",
+    "sha256": "faf05f9f67e878c5583128ff079e6d070b0a17a0929df271aa5e4a9fe4c509ec"
+  },
+  "environment_commit": "a82a2ed788c51014f9ef4228ab9e5632b3538d39",
+  "policy": "Unchanged original frozen OCAtari scheduled_route; five dependencies and object adapter unchanged.",
+  "episodes": [
+    {
+      "environment": "ALE",
+      "return": 38400,
+      "decisions": 5658,
+      "native_frames": 22642,
+      "outcome": "natural",
+      "scope": "Full reference reused from previous diagnosis"
+    },
+    {
+      "environment": "JAXAtari montezuma-fidelity",
+      "return": 4900,
+      "decisions": 1235,
+      "native_frames": 4951,
+      "outcome": "natural",
+      "last_room": 22,
+      "scope": "Final environment-corrected diagnostic episode"
+    }
+  ],
+  "native_player_first_mismatch_frame": 130,
+  "first_requested_action_mismatch_decision": 147,
+  "matching_initial_requested_actions": 146,
+  "limitations": [
+    "Diagnostic consumed/reusable seeds; no untouched panel or independent discovery claim.",
+    "Player geometry, contacts, enemy phase and room-transition differences remain.",
+    "Equal return does not establish equal trajectories or ALE fidelity."
+  ]
+}

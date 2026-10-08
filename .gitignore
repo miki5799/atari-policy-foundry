@@ -1,9 +1,19 @@
-.venv
+# Machine-local execution and bulk artifacts
+.local/
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+outputs/
 scratch/
+*.rom
+*.a26
 
-# Results: track curated summaries under envs/<env>/out/, ignore bulk traces.
-envs/*/out/**
-!envs/*/out/*.summary.json
+# Review views are generated from retained metadata, never fresh gameplay.
+*.tmp

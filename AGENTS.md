@@ -1,54 +1,23 @@
-# Repository onboarding
+# Working on this publication preview
 
-This repository's `main` is the canonical coordination entry point. Start a
-normal session by reading [PROJECT_STATE.md](PROJECT_STATE.md), then only the
-branch records and evidence relevant to the user's task. [AGENT_START.md](AGENT_START.md)
-explains how to choose a run contract. These instructions also apply when the
-user asks for repository maintenance rather than a game experiment.
+Read PROJECT_STATE.md, then only the material relevant to the task. Inspect
+branch, status and registered worktrees before any checkout change.
 
-- Inspect the current branch, working-tree status and registered worktrees
-  before changing checkouts. Preserve unrelated work.
-- Coordinators may inspect branches, source histories, archives and results.
-  There is no repository-wide ban on cross-branch reads. Preserve the two
-  foundry implementations on separate branches until explicitly integrating them.
-- `main` contains coordination documents and an older runtime snapshot; it is
-  not automatically the right implementation base. Choose and pin the matching
-  branch before a continuation. Do not port or merge a policy merely to start it.
-- Keep the original Seaquest repository available for Claude Code sessions.
-  Imports are snapshots, not automatic synchronization.
-- Run only essential, non-redundant tests of changed behavior and interfaces
-  where a failure in later use would incur substantial cost, invalidate results
-  or be difficult to reverse. Each check must answer a concrete open question
-  whose outcome could change the implementation. Reuse existing verification
-  evidence for unchanged components; a duplicated scaffold needs only minimal
-  checks of the intended differences and their direct effects. Do not run full
-  suites or add verification loops for general reassurance. Repeat checks only
-  when relevant changes or new failures invalidate the previous evidence.
-  Stop verification once the necessary checks pass.
-- Before evaluating, consult the canonical consumed-panel ledger on `main` AND
-  newer reservations/results on relevant branches and in retained source repos.
-  Branch-local empty state does not prove freshness. Reserve before execution,
-  freeze code, data, evaluator and runtime identity, and preserve failures.
-- Standard JAXAtari v4.1.4 starts use `research/jaxatari/scaffolds/prepare.py`
-  (`start`, `continue`, `status`). The shared Git installation's
-  `.local/jaxatari/run-registry.json` is authoritative for new reservations in
-  the exclusive seed namespace >=100000000; `flock` protects allocation.
-  Legacy records remain in main's ledger, with path-only registry entries.
-  Routine starts consult this register, not repository-wide historical scans.
-  Reconcile only new external/imported experiments before using this path.
-  Never reconstruct a missing registry as empty or reuse failed reservations.
-  Per-run config/manifest/status and the shared registry replace hand-maintained
-  launch plans and per-run branch/config copies; main keeps the routing pointer.
-- Independent discovery agents must start in fresh contexts with only exported
-  sanitized capsules and their assigned budgets. This coordination context is
-  not an independent discovery run. Never pass historical policies, findings,
-  this overview or conversation history into those agents.
-- After substantive work, commit results on the appropriate branch and update
-  main's PROJECT_STATE.md and consumption ledger with pointers and limitations.
-  Keep historical verification snapshots labeled with their original scope.
+This branch is a supervisor-facing publication view. Keep the README concise,
+use English consistently, and label every exploratory result with its actual
+protocol, panel completeness and simulator revision. Do not imply that episode
+replicates are independent learner replicates.
 
-Current research priorities and result status live in PROJECT_STATE.md, not in
-this instruction file. Older branch-local journals and prompts are historical
-context; they do not override the user's current scope or a newly declared run
-contract. Carry this onboarding routing explicitly when starting work on an
-older branch that predates these files.
+Source copies under implementations/ are pinned reading selections. Preserve
+their exact bytes and source manifests; edit an original implementation branch
+for runtime changes. Keep the two historical foundries separate until an
+explicit integration is requested.
+
+Preserve history/2026-10-08/* branches. Raw run stores, local worktrees,
+dependencies, ROMs and third-party paper caches stay outside this view.
+
+No game execution is needed for documentation maintenance. Before any new
+evaluation, consult the canonical coordination ledger and newer reservations,
+reserve before execution, and freeze code, inputs, evaluator and runtime.
+Independent discovery agents must receive only fresh sanitised capsules and
+their budgets; this publication material is coordinator context.

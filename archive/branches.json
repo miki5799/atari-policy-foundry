@@ -1,0 +1,497 @@
+[
+  {
+    "original_branch": "analysis/v412-20m-evaluator-20261005",
+    "commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
+    "history_branch": "history/2026-10-08/analysis/v412-20m-evaluator-20261005"
+  },
+  {
+    "original_branch": "consolidation/canonical-foundry-2026-09-07",
+    "commit": "cb88731c1aebf38cb92e871596c57cfd299c522d",
+    "history_branch": "history/2026-10-08/consolidation/canonical-foundry-2026-09-07"
+  },
+  {
+    "original_branch": "donkeykong-a2-20260928",
+    "commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+    "history_branch": "history/2026-10-08/donkeykong-a2-20260928"
+  },
+  {
+    "original_branch": "donkeykong-ocatari-v0-20260928",
+    "commit": "4180512dced48a003addb1f7a316bf0b05b7b15a",
+    "history_branch": "history/2026-10-08/donkeykong-ocatari-v0-20260928"
+  },
+  {
+    "original_branch": "donkeykong-v4-20260928",
+    "commit": "f00d4e95869338cc282c772eca804678339b4096",
+    "history_branch": "history/2026-10-08/donkeykong-v4-20260928"
+  },
+  {
+    "original_branch": "donkeykong-v412-20260928",
+    "commit": "0cafd392019128313d0cf57dd908bf698fbc434f",
+    "history_branch": "history/2026-10-08/donkeykong-v412-20260928"
+  },
+  {
+    "original_branch": "eval/montezuma-jax-transfer-20260924",
+    "commit": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d",
+    "history_branch": "history/2026-10-08/eval/montezuma-jax-transfer-20260924"
+  },
+  {
+    "original_branch": "eval/montezuma-no-sticky-20260924",
+    "commit": "8d1e0412487d8a9a39cba048386c99f61f4007e9",
+    "history_branch": "history/2026-10-08/eval/montezuma-no-sticky-20260924"
+  },
+  {
+    "original_branch": "feat/run-dashboard-20261001",
+    "commit": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27",
+    "history_branch": "history/2026-10-08/feat/run-dashboard-20261001"
+  },
+  {
+    "original_branch": "frostbite-v4",
+    "commit": "a779a5eef64014eb6b7992b61cc80f573f4901d5",
+    "history_branch": "history/2026-10-08/frostbite-v4"
+  },
+  {
+    "original_branch": "frostbite-v4.1",
+    "commit": "2b67acdbed7441c676934301c99c81a8e1cd385a",
+    "history_branch": "history/2026-10-08/frostbite-v4.1"
+  },
+  {
+    "original_branch": "frostbite-v4.1.2",
+    "commit": "fd49d4758af80ab06dcd0126d7086dac9b158a8b",
+    "history_branch": "history/2026-10-08/frostbite-v4.1.2"
+  },
+  {
+    "original_branch": "frostbite-v4.1.3",
+    "commit": "03a6074aa7877a1aa66e1cdf3c304c0b91c4584f",
+    "history_branch": "history/2026-10-08/frostbite-v4.1.3"
+  },
+  {
+    "original_branch": "frostbite-v4.1.4",
+    "commit": "6c79d7f4279114ffd3af492fcdab67ed4276cfa9",
+    "history_branch": "history/2026-10-08/frostbite-v4.1.4"
+  },
+  {
+    "original_branch": "frostbite-v4.2",
+    "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+    "history_branch": "history/2026-10-08/frostbite-v4.2"
+  },
+  {
+    "original_branch": "frostbite-v5",
+    "commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
+    "history_branch": "history/2026-10-08/frostbite-v5"
+  },
+  {
+    "original_branch": "jaxatari",
+    "commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+    "history_branch": "history/2026-10-08/jaxatari"
+  },
+  {
+    "original_branch": "jaxatari-asterix-v2",
+    "commit": "98059e74c84bf253352a4858da6ce8691debac00",
+    "history_branch": "history/2026-10-08/jaxatari-asterix-v2"
+  },
+  {
+    "original_branch": "jaxatari-baseline-A",
+    "commit": "b53e682acf40af69c83e21990441b2845e2fa9d4",
+    "history_branch": "history/2026-10-08/jaxatari-baseline-A"
+  },
+  {
+    "original_branch": "jaxatari-baseline-A2",
+    "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "history_branch": "history/2026-10-08/jaxatari-baseline-A2"
+  },
+  {
+    "original_branch": "jaxatari-baseline-A3",
+    "commit": "0984344320d9ba98e50a3689e336b71072adbc31",
+    "history_branch": "history/2026-10-08/jaxatari-baseline-A3"
+  },
+  {
+    "original_branch": "jaxatari-baseline-A3.1",
+    "commit": "45a5d44027ecaac03b5efebb2e175abeae26891c",
+    "history_branch": "history/2026-10-08/jaxatari-baseline-A3.1"
+  },
+  {
+    "original_branch": "jaxatari-baseline-A3.2",
+    "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+    "history_branch": "history/2026-10-08/jaxatari-baseline-A3.2"
+  },
+  {
+    "original_branch": "jaxatari-frostbite",
+    "commit": "f4839e27dd542a5e5d82025ec891aedcd388f9d4",
+    "history_branch": "history/2026-10-08/jaxatari-frostbite"
+  },
+  {
+    "original_branch": "jaxatari-frostbite-v3",
+    "commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
+    "history_branch": "history/2026-10-08/jaxatari-frostbite-v3"
+  },
+  {
+    "original_branch": "jaxatari-frostbite-v3-sol-high-20260907-01",
+    "commit": "abdf69229024250355bd109ab501fe0a69125d2b",
+    "history_branch": "history/2026-10-08/jaxatari-frostbite-v3-sol-high-20260907-01"
+  },
+  {
+    "original_branch": "jaxatari-kangaroo",
+    "commit": "f03edca1b5704ef54bd3819321115a56d4f999f7",
+    "history_branch": "history/2026-10-08/jaxatari-kangaroo"
+  },
+  {
+    "original_branch": "jaxatari-kangaroo-sol-high",
+    "commit": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
+    "history_branch": "history/2026-10-08/jaxatari-kangaroo-sol-high"
+  },
+  {
+    "original_branch": "jaxatari-montezumarevenge",
+    "commit": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8",
+    "history_branch": "history/2026-10-08/jaxatari-montezumarevenge"
+  },
+  {
+    "original_branch": "jaxatari-pong",
+    "commit": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc",
+    "history_branch": "history/2026-10-08/jaxatari-pong"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v2",
+    "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v2"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v3",
+    "commit": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v3"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v3.0.1",
+    "commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v3.0.1"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4",
+    "commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1",
+    "commit": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1-ocatari",
+    "commit": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1-ocatari"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1.2",
+    "commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.2"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1.2-20M",
+    "commit": "046f7cd96dca61980c9faab0374aa1f496e9cf9f",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.2-20M"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1.3",
+    "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.3"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.1.4",
+    "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.4"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v4.2",
+    "commit": "7861abd8d8350eadded7097b1cf868de57d2190c",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.2"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v5",
+    "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v5"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v5.1",
+    "commit": "c98f62d4ed37a8bb3712993f07c6bc58498e4eb4",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v5.1"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v5.1.2",
+    "commit": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v5.1.2"
+  },
+  {
+    "original_branch": "jaxatari-scaffold-v5.2",
+    "commit": "6b16431706f7fd5aa723be18794ed5010e074ea0",
+    "history_branch": "history/2026-10-08/jaxatari-scaffold-v5.2"
+  },
+  {
+    "original_branch": "jaxatari-v2-frostbite",
+    "commit": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb",
+    "history_branch": "history/2026-10-08/jaxatari-v2-frostbite"
+  },
+  {
+    "original_branch": "kangaroo-v5",
+    "commit": "981cf6747ef82cbf839bbe6a48c1ca992130c120",
+    "history_branch": "history/2026-10-08/kangaroo-v5"
+  },
+  {
+    "original_branch": "kangaroo-v5.1",
+    "commit": "17e1e95d8f87cab3c56b70f149477403b58c3b3d",
+    "history_branch": "history/2026-10-08/kangaroo-v5.1"
+  },
+  {
+    "original_branch": "kingkong-v4",
+    "commit": "bf18096a3ad516754a64790002bde77a5b7e5916",
+    "history_branch": "history/2026-10-08/kingkong-v4"
+  },
+  {
+    "original_branch": "kingkong-v4.1.2-20261002",
+    "commit": "59d9c152bb894e3f83f6cdd7355eb3dcef826e5d",
+    "history_branch": "history/2026-10-08/kingkong-v4.1.2-20261002"
+  },
+  {
+    "original_branch": "main",
+    "commit": "3d8b8a1279d9e11393237b028b704de07e48242c",
+    "history_branch": "history/2026-10-08/main"
+  },
+  {
+    "original_branch": "maintenance/jaxatari-system-assets-20260928",
+    "commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
+    "history_branch": "history/2026-10-08/maintenance/jaxatari-system-assets-20260928"
+  },
+  {
+    "original_branch": "montezuma-v3.0.1",
+    "commit": "d9b8c807709cad28bf4681fcf32b51d2105f234b",
+    "history_branch": "history/2026-10-08/montezuma-v3.0.1"
+  },
+  {
+    "original_branch": "montezuma-v5",
+    "commit": "b46799bbbead5104d187af9ee2c7fa8d8e9de06c",
+    "history_branch": "history/2026-10-08/montezuma-v5"
+  },
+  {
+    "original_branch": "montezuma-v5.1",
+    "commit": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8",
+    "history_branch": "history/2026-10-08/montezuma-v5.1"
+  },
+  {
+    "original_branch": "mspacman-opencode-integrated-20260912",
+    "commit": "9f7292a71dc5723d5111aaa5f4ab491994a02e0f",
+    "history_branch": "history/2026-10-08/mspacman-opencode-integrated-20260912"
+  },
+  {
+    "original_branch": "mspacman-opencode-reimagined-20260912",
+    "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
+    "history_branch": "history/2026-10-08/mspacman-opencode-reimagined-20260912"
+  },
+  {
+    "original_branch": "mspacman-opencode-v4-20260912",
+    "commit": "5d9ba0dbdabe24a3c684c89417d7b740a8e2104a",
+    "history_branch": "history/2026-10-08/mspacman-opencode-v4-20260912"
+  },
+  {
+    "original_branch": "mspacman-v3.0.1",
+    "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+    "history_branch": "history/2026-10-08/mspacman-v3.0.1"
+  },
+  {
+    "original_branch": "mspacman-v4",
+    "commit": "889495c3fd1601784dd281148f4fdc937309f52e",
+    "history_branch": "history/2026-10-08/mspacman-v4"
+  },
+  {
+    "original_branch": "mspacman-v4-replicate-20260911",
+    "commit": "7c0d394b0ef92a522b3de34bf70d1fd939b44961",
+    "history_branch": "history/2026-10-08/mspacman-v4-replicate-20260911"
+  },
+  {
+    "original_branch": "mspacman-v4-sticky-ablation-20260911",
+    "commit": "94313d0a3baabf722baf9d8884378e3ecb8e23c2",
+    "history_branch": "history/2026-10-08/mspacman-v4-sticky-ablation-20260911"
+  },
+  {
+    "original_branch": "mspacman-v4.2",
+    "commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
+    "history_branch": "history/2026-10-08/mspacman-v4.2"
+  },
+  {
+    "original_branch": "mspacman-v42-cont-20260911",
+    "commit": "f0928a832a78321b1cb4b2c5824e7d6b06336517",
+    "history_branch": "history/2026-10-08/mspacman-v42-cont-20260911"
+  },
+  {
+    "original_branch": "mspacman-v5",
+    "commit": "9b75cbf32b97360cc7c4ce31047905b840b0a069",
+    "history_branch": "history/2026-10-08/mspacman-v5"
+  },
+  {
+    "original_branch": "mspacman-v5.1",
+    "commit": "8856d86b47050f566283277781dea0f0962963f5",
+    "history_branch": "history/2026-10-08/mspacman-v5.1"
+  },
+  {
+    "original_branch": "mspacman-v5.1.2",
+    "commit": "7fd075c73b820dab7de6acda992f2515c8b411da",
+    "history_branch": "history/2026-10-08/mspacman-v5.1.2"
+  },
+  {
+    "original_branch": "mspacman-v5.2",
+    "commit": "767db3c6d3e5f96e5b5ae39feba2e870623c524d",
+    "history_branch": "history/2026-10-08/mspacman-v5.2"
+  },
+  {
+    "original_branch": "ocatari-kingkong-v0-20260928",
+    "commit": "8a4f190e66804da9a5f85d49b36288140e136668",
+    "history_branch": "history/2026-10-08/ocatari-kingkong-v0-20260928"
+  },
+  {
+    "original_branch": "ocatari-scaffold-v0",
+    "commit": "0a4aed68059fedcc90365bb1bc6bac364bdca5a5",
+    "history_branch": "history/2026-10-08/ocatari-scaffold-v0"
+  },
+  {
+    "original_branch": "ocatari-scaffold-vo-empty",
+    "commit": "f36674562dde985f6128214d0d0eca591020bc46",
+    "history_branch": "history/2026-10-08/ocatari-scaffold-vo-empty"
+  },
+  {
+    "original_branch": "opencode-scaffold-optimization-20260912",
+    "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
+    "history_branch": "history/2026-10-08/opencode-scaffold-optimization-20260912"
+  },
+  {
+    "original_branch": "opencode-sol-recovery-20260913",
+    "commit": "e390452d84d0e250ecda7ca41df5f0bca9f67b10",
+    "history_branch": "history/2026-10-08/opencode-sol-recovery-20260913"
+  },
+  {
+    "original_branch": "research/reproducible-discovery-2026-09-07",
+    "commit": "e31bc53ce5534cbb0cda8afbba1c2bfcc1de8b60",
+    "history_branch": "history/2026-10-08/research/reproducible-discovery-2026-09-07"
+  },
+  {
+    "original_branch": "run/bankheist/2026-08-30",
+    "commit": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
+    "history_branch": "history/2026-10-08/run/bankheist/2026-08-30"
+  },
+  {
+    "original_branch": "run/frostbite/2026-09-07-object-policy",
+    "commit": "68c8591df391117931378cfaf938b95f903c2cf4",
+    "history_branch": "history/2026-10-08/run/frostbite/2026-09-07-object-policy"
+  },
+  {
+    "original_branch": "run/kangaroo/2026-08-30",
+    "commit": "7e179521f8e130df4d0ccd00e9ed35c1fde2b918",
+    "history_branch": "history/2026-10-08/run/kangaroo/2026-08-30"
+  },
+  {
+    "original_branch": "run/kangaroo/2026-09-07-object-policy",
+    "commit": "aeddc98935fb3e24609167512832fd5e3df22dab",
+    "history_branch": "history/2026-10-08/run/kangaroo/2026-09-07-object-policy"
+  },
+  {
+    "original_branch": "run/montezumarevenge/2026-08-30",
+    "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
+    "history_branch": "history/2026-10-08/run/montezumarevenge/2026-08-30"
+  },
+  {
+    "original_branch": "run/privateeye/2026-08-30",
+    "commit": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3",
+    "history_branch": "history/2026-10-08/run/privateeye/2026-08-30"
+  },
+  {
+    "original_branch": "seaquest-v4.1",
+    "commit": "f66c80148da894d2173839d1251df12b17ea2030",
+    "history_branch": "history/2026-10-08/seaquest-v4.1"
+  },
+  {
+    "original_branch": "seaquest-v4.1.2",
+    "commit": "3582b9697a03cb691d942dfef9653e4c45e300da",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.2"
+  },
+  {
+    "original_branch": "seaquest-v4.1.3",
+    "commit": "a3d7dca15a0bad90d02944f723530c0840c143cb",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.3"
+  },
+  {
+    "original_branch": "seaquest-v4.1.4",
+    "commit": "b0ea1b01bd8ad414148806312fe2dfcce0fdbae4",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.4"
+  },
+  {
+    "original_branch": "seaquest-v4.1.4-100m",
+    "commit": "86ec9ac4d16d98d3a593a697335f5e4db1ab7902",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.4-100m"
+  },
+  {
+    "original_branch": "seaquest-v4.1.4-100m-restart",
+    "commit": "5503acc9fe901a0bd4de37a58d74104da000335b",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.4-100m-restart"
+  },
+  {
+    "original_branch": "seaquest-v4.1.4-continuation",
+    "commit": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5",
+    "history_branch": "history/2026-10-08/seaquest-v4.1.4-continuation"
+  },
+  {
+    "original_branch": "seaquest-v4.2",
+    "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
+    "history_branch": "history/2026-10-08/seaquest-v4.2"
+  },
+  {
+    "original_branch": "source/asterix/main",
+    "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+    "history_branch": "history/2026-10-08/source/asterix/main"
+  },
+  {
+    "original_branch": "source/asterix/pixels-only-discovery",
+    "commit": "d9bd75696330b3f2430235058e97e61af74a92d3",
+    "history_branch": "history/2026-10-08/source/asterix/pixels-only-discovery"
+  },
+  {
+    "original_branch": "source/asterix/privileged-oracle",
+    "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+    "history_branch": "history/2026-10-08/source/asterix/privileged-oracle"
+  },
+  {
+    "original_branch": "source/seaquest-framework/main",
+    "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+    "history_branch": "history/2026-10-08/source/seaquest-framework/main"
+  },
+  {
+    "original_branch": "source/seaquest-framework/run/bankheist/2026-08-31",
+    "commit": "73e9173956670a29fc9cf2c537dd2b91d1def304",
+    "history_branch": "history/2026-10-08/source/seaquest-framework/run/bankheist/2026-08-31"
+  },
+  {
+    "original_branch": "source/seaquest-framework/run/frostbite/2026-08-30",
+    "commit": "877f135df572cac522dad4b1f2cf0e5119016596",
+    "history_branch": "history/2026-10-08/source/seaquest-framework/run/frostbite/2026-08-30"
+  },
+  {
+    "original_branch": "source/seaquest-framework/run/kangaroo/2026-08-31",
+    "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+    "history_branch": "history/2026-10-08/source/seaquest-framework/run/kangaroo/2026-08-31"
+  },
+  {
+    "original_branch": "source/seaquest-framework/run/venture/2026-08-31",
+    "commit": "0465f24d34c463ebac27369f6bbc81bb948fe1dd",
+    "history_branch": "history/2026-10-08/source/seaquest-framework/run/venture/2026-08-31"
+  },
+  {
+    "original_branch": "storage-retention-20260914",
+    "commit": "590c506f4911a4a8005b357db029331660b4127c",
+    "history_branch": "history/2026-10-08/storage-retention-20260914"
+  },
+  {
+    "original_branch": "v412-20m-three-bindings-20261007",
+    "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+    "history_branch": "history/2026-10-08/v412-20m-three-bindings-20261007"
+  },
+  {
+    "original_branch": "validate/seaquest-planner-2026-09-07",
+    "commit": "3dca87812d963ea6376bd16daa5a3e1fa652e483",
+    "history_branch": "history/2026-10-08/validate/seaquest-planner-2026-09-07"
+  }
+]
