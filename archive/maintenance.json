@@ -25,5 +25,12 @@
     "Snapshots are reading selections, not complete executable packages",
     "Third-party paper caches and bulk run stores remain local",
     "Private history includes historical machine paths and manuals; public licensing/material review remains open"
-  ]
+  ],
+  "prepared_on": "2026-10-09",
+  "evidence_snapshot_date": "2026-10-08",
+  "review_commit_before_coordination_note": "fee7a1346ca6137deaaa7ddd4861f3bd963bac02",
+  "coordination_commit": "7d34c82775df01cc759db8ce5aefc50476591098",
+  "coordination_history_branch": "history/2026-10-09/coordination",
+  "private_repository": "https://github.com/miki5799/atari-policy-foundry",
+  "github_visibility_verified": "PRIVATE"
 }

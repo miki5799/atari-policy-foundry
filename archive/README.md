@@ -56,6 +56,10 @@ its limits. [maintenance.json](maintenance.json) records the final preparation
 checks. The original coordination branch receives a maintenance event with
 zero new gameplay frames and zero panel consumption.
 
+The completed coordination entry is also exported separately as
+`history/2026-10-09/coordination@7d34c82`. The immutable 8 October snapshot above
+continues to identify the pre-cleanup state.
+
 The original measurement records keep their historical scope. The selected
 preview results are a dated metadata snapshot; they do not silently revise
 earlier papers, evaluations or incomplete attempts. A later public release
