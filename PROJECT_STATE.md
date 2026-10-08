@@ -1,5 +1,32 @@
 # Current research state
 
+## Montezuma pickup, geometry and snake recovery corrected — 8 October 2026
+
+JAXAtari montezuma-fidelity@a82a2ed fixes measured first-key pixel contact/four
+held frames, selected room floors and ladder poses, coherent pit ledges/endpoint,
+death pose/cadence/boundary respawn, room20 snake pixel contact and post-respawn
+cleanup. Original frozen policy and both object-adapter layers unchanged.
+88/88 scoped mechanics tests pass; final4900 naturally at1235 decisions/4951
+frames inroom22, beyond previous room20 dead-end and through laserroom21.
+First requested action difference moves87->147 (first146 decisions match ALE);
+first native Player mismatch130 remains. Previous broad permanent-enemy-persistence
+claim corrected: ALE second snake jump also dies, touched snakes disappear after
+respawn without reward/sword use. New native pixel replays confirm both cleanups;
+first snake jump now matches all four natural ALE launch positions32–35.
+Early skullroom5 contact still consumes the sword ALE preserves; enemy spacing/
+bounce, pit phase, normal room-transition pipeline and remaining contacts unresolved.
+Intermediate incoherent pit candidate/cutoff and four failures preserved.
+Three fresh-context policy-free causal agents, zero agent-native execution;
+root ran proposals under shared diagnostic cap.924 metadata checks; reusable
+seeds100001777–782 consumed, inherited mechanics0/713/776 deliberately retained.
+79626 total native frames under300000 cap;5048 final inputs verified, committed
+source byte-identical to tested export and clean. Prior full ALE38400 reference
+reused; current primary native replays checked, no new held-out or parity claim.
+Evidence: eval/montezuma-jax-transfer-20260924@4bfc1d5,
+research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md;
+raw immutable arms/traces in .local/jaxatari/evaluations/
+montezuma-fidelity-pickup-20261007/. Ledger/registry completed.
+
 ## Montezuma rewards and lethal-enemy behavior corrected — 7 October 2026
 
 JAXAtari montezuma-fidelity@e48e0f9 corrects measured sword100,amulet200,

@@ -18543,7 +18543,7 @@
   },
   "montezuma_fidelity_pickup_20261007": {
     "at": "2026-10-07T16:16:16.349712+00:00",
-    "status": "reserved-before-execution",
+    "status": "consumed-diagnostic",
     "game": "montezumarevenge",
     "evaluation_seeds": [
       100001777,
@@ -18562,7 +18562,24 @@
       "ladder": 100001782
     },
     "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/reservation.json",
-    "scope": "User-authorized pickup/contact corrections on montezuma-fidelity plus parallel fresh-context coordinator causal audits (not independent discovery); unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 300000 native frames including tests; no learning or held-out claim"
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md",
+    "scope": "User-authorized pickup/contact corrections on montezuma-fidelity plus parallel fresh-context coordinator causal audits (not independent discovery); unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 300000 native frames including tests; no learning or held-out claim",
+    "completed_at": "2026-10-08T09:53:04.714099+00:00",
+    "final_source_commit": "a82a2ed788c51014f9ef4228ab9e5632b3538d39",
+    "result_commit": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d",
+    "native_frames": 79626,
+    "frame_cap": 300000,
+    "tests_passed": 88,
+    "original_policy_unchanged": true,
+    "adapter_unchanged": true,
+    "final_result": {
+      "return": 4900,
+      "decisions": 1235,
+      "native_frames": 4951,
+      "end": "natural room22",
+      "first_action_difference": 147,
+      "first_native_pose_difference": 130
+    },
+    "limitations": "Prior full ALE38400 reference reused; current primary native fixed-action replays plus cloned diagnostics. Three fresh-context source/traces-only causal agents, root executes all proposals. No learning/held-out/independent discovery claim; inherited test seeds0/100001713/100001776 deliberately reused; failed attempts and intermediate cutoff retained."
   }
 }
