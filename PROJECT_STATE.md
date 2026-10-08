@@ -1,5 +1,21 @@
 # Current research state
 
+## Independent evaluator audit with two analysts — 8 October 2026
+
+User-authorized scheduling and evaluator/IPC analysts ran no benchmarks; coordinator
+executed serial zero-gameplay transport/decode checks, then independent source review.
+Cache instance monkeypatch fork-ownership defect reproduced; class binding stub safe.
+Write-first stale EAGAIN timeout reproduced; corrected harness passes focused tests.
+20 protocol cases,600 float32 parity cases+11 boundaries,72 decode timing blocks;
+instrumented IPC gains mixed, adoption deferred. Four frozen source inputs unchanged.
+Worker limits are per supervisor/broker, not machine-wide. Historical burner sample
+included PRI46; audit hashing/short blocks confound fixed performance attribution.
+No production changes, frames, new final panels or learners. C1/C2 equal-work plan
+76800 frames remains unexecuted/unreserved; batch design deferred. Evidence:
+analysis/v412-20m-evaluator-20261005@604161f,
+research/jaxatari/analyses/parallel-evaluator-audit-20261008/RESULT.md and two reports.
+Original raw evidence retained; dated errata appended to earlier reports.
+
 ## Montezuma pickup, geometry and snake recovery corrected — 8 October 2026
 
 JAXAtari montezuma-fidelity@a82a2ed fixes measured first-key pixel contact/four

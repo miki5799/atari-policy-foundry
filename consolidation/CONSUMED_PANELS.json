@@ -17616,6 +17616,12 @@
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
       "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+    },
+    "independent_audit_20261008": {
+      "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
+      "evidence": "research/jaxatari/analyses/parallel-evaluator-audit-20261008/RESULT.md",
+      "native_frames": 0,
+      "limitations": "Retain measured prefixes; prototype instance fork binding unsafe; write-first stale wait; audit pacing affects scheduling; one artificial-load process sampled PRI46; no fixed historical/20M forecast."
     }
   },
   "a32_donkeykong_kingkong_six_runs_20261006": {
@@ -18279,7 +18285,13 @@
         "jit_cached_signatures": 2
       }
     },
-    "limitations": "Two short reverse-order rounds, development seed0 only. Measured process/thread PRI31/20 via QoS clamp; four CPU competitors. No historical OS-cause reconstruction, memory pressure or sustained20M timing. Large load-dependent variation; no fixed percentage forecast."
+    "limitations": "Two short reverse-order rounds, development seed0 only. Measured process/thread PRI31/20 via QoS clamp; four CPU competitors. No historical OS-cause reconstruction, memory pressure or sustained20M timing. Large load-dependent variation; no fixed percentage forecast.",
+    "independent_audit_20261008": {
+      "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
+      "evidence": "research/jaxatari/analyses/parallel-evaluator-audit-20261008/RESULT.md",
+      "native_frames": 0,
+      "limitations": "Retain measured prefixes; prototype instance fork binding unsafe; write-first stale wait; audit pacing affects scheduling; one artificial-load process sampled PRI46; no fixed historical/20M forecast."
+    }
   },
   "baseline_consistency_audit_20261007": {
     "status": "completed-source-and-synthetic-audit",
@@ -18581,5 +18593,32 @@
       "first_native_pose_difference": 130
     },
     "limitations": "Prior full ALE38400 reference reused; current primary native fixed-action replays plus cloned diagnostics. Three fresh-context source/traces-only causal agents, root executes all proposals. No learning/held-out/independent discovery claim; inherited test seeds0/100001713/100001776 deliberately reused; failed attempts and intermediate cutoff retained."
+  },
+  "parallel_evaluator_audit_20261008": {
+    "status": "completed-coordinator-and-two-analyst-audit",
+    "completed_at": "2026-10-08T09:55:38.793428+00:00",
+    "branch": "analysis/v412-20m-evaluator-20261005",
+    "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
+    "evidence": "research/jaxatari/analyses/parallel-evaluator-audit-20261008/RESULT.md",
+    "native_frames": 0,
+    "new_final_panels": 0,
+    "learner_launches": 0,
+    "production_changes": false,
+    "protocol_cases_passed": 20,
+    "decode_random_parity_cases": 600,
+    "decode_boundary_cases": 11,
+    "decode_timing_blocks": 72,
+    "ipc_timing_blocks": 12,
+    "frozen_source_inputs_unchanged": 4,
+    "retained_zero_frame_fixture_failure": true,
+    "scope": "Two user-authorized read-only analysts; coordinator-only serial zero-gameplay tests/microbenchmarks; independent review. No batch implementation. Real C1/C2 plan76800 frames not executed/reserved.",
+    "findings": [
+      "Worker limits per supervisor/broker, not host-wide",
+      "Instance cached-step monkeypatch breaks Runtime.fork ownership; class binding stub verified",
+      "Write-first stale timeout after EAGAIN reproduced and corrected in harness only",
+      "Float32 tolist parity and synthetic decode-only speedup; not end-to-end claim",
+      "Instrumented IPC timings mixed; production adoption deferred",
+      "Earlier load-start sample includes one PRI46; no historic QoS-cause attribution"
+    ]
   }
 }
