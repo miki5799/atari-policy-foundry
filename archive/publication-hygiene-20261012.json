@@ -5,13 +5,13 @@
   "required_visibility": "private",
   "scope": {
     "history_and_tag_refs": 116,
-    "unique_history_blobs": 4952,
-    "history_blob_bytes": 241861812,
+    "unique_history_blobs": 5042,
+    "history_blob_bytes": 245727280,
     "largest_history_blob_bytes": 6807185,
     "blobs_over_50_mib": 0,
-    "curated_files_scanned": 255,
-    "compressed_containers_scanned": 27,
-    "members_scanned": 232,
+    "curated_files_scanned": 257,
+    "compressed_containers_scanned": 28,
+    "members_scanned": 248,
     "members_skipped_for_size": 0
   },
   "credential_pattern_matches": 0,
