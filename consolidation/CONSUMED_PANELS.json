@@ -4263,7 +4263,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -17642,7 +17642,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
@@ -18647,5 +18647,31 @@
       "Instrumented IPC timings mixed; production adoption deferred",
       "Earlier load-start sample includes one PRI46; no historic QoS-cause attribution"
     ]
+  },
+  "montezuma_fidelity_skulls_20261012": {
+    "at": "2026-10-12T14:39:03.619547+00:00",
+    "status": "completed-diagnostic",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001783,
+      100001784,
+      100001785
+    ],
+    "diagnostic_seeds": {
+      "ale": 100001783,
+      "jax": 100001784,
+      "tests": 100001785
+    },
+    "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/reservation.json",
+    "scope": "User-authorized room5 skull geometry and phase corrections on montezuma-fidelity; unchanged original frozen policy; namespace/native object-adapter port only; fresh reusable diagnostic seeds across revisions/probes/tests; bounded complete episodes and native ALE regressions; 300000 native-frame cap including failures; no learning or held-out claim",
+    "completed_at": "2026-10-12T15:02:53.366382+00:00",
+    "baseline_commit": "88095dfc8f4cd0009b6814967a85e3921a36d2ec",
+    "native_frames_charged": 90732,
+    "completed_native_transitions": 90731,
+    "frame_cap": 300000,
+    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/result.json",
+    "evidence": "eval/montezuma-jax-transfer-20260924@f142a9f:research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md",
+    "limitations": "Diagnostic reusable seeds; no learning/held-out/complete Atari parity claim. Four entry phases and active two-skull pair validated, not all later single-survivor/death behavior. Corrected episode capped20k decisions inroom23 rope loop, not game-over."
   }
 }

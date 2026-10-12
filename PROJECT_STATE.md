@@ -1,5 +1,32 @@
 # Current research state
 
+## Montezuma room5 skull geometry and entry phase corrected — 12 October 2026
+
+JAXAtari montezuma-fidelity@433b5750 replaces room5 pair112/95 with115/131,
+fixed16 spacing, base/apex79/54, measured120-frame bounce and exclusive4/132
+primary turn limits. Entry resets local bounce age, one initialization frame;
+quarter-rate movement follows native clock. Shared renderer/collision/object
+height helper; adapter namespace/native-height port only, original frozen policy
+and all dependencies unchanged. Four ALE entry phases and both turns match1797
+native transitions.48 unique mechanics tests pass across full47/48 plus focused
+3/3 retest of corrected obsolete bound fixture. Uncompiled interruption and old
+fixture failure preserved/charged, no gameplay Source change after policy run.
+Fresh baseline reproduces4900 natural room22, sword consumed at523. Corrected
+keeps sword through room5/exit546, spends it on room22 spider for3000 at1182,
+avoids all three former room22 deaths, reaches room23 at1201 and key6000 at1228.
+Three earlier pit/snake deaths remain; bounded20k decisions/80012 frames ends
+in right-rope loop, not game-over. JAX catches at83 vs ALE84/policy gate84;
+right-rope width2/center is next candidate, not corrected/isolated in this task.
+926 reservation metadata reads; fresh reusable diagnostic seeds100001783–785,
+inherited mechanics0 explicitly reused.90732 charged native frames includes one
+conservative interrupted-call charge, under300k cap.5120 final inputs verified;
+source clean and byte-identical to tested export. Previous complete ALE38400
+reference retained with preexisting hash, no new held-out/full parity claim.
+Evidence: eval/montezuma-jax-transfer-20260924@f142a9f,
+research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md.
+Raw exports/traces remain .local/jaxatari/evaluations/montezuma-fidelity-skulls-20261012/.
+Ledger and shared registry completed; no push, learning or policy behavior edits.
+
 ## Montezuma fidelity status and semantic distinction — 12 October 2026
 
 User requested full ALE fidelity and durable separation of fidelity mismatches,
