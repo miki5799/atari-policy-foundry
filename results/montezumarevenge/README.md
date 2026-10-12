@@ -16,3 +16,12 @@ remaining contact, timing and transition differences prevent a fidelity claim.
 These are individual diagnostic trajectories, not a fresh held-out comparison.
 
 [Compact diagnostic and source reference](diagnostic.json) · [Results overview](../README.md)
+
+## Coordination update · 12 October 2026
+
+The [retained status note](https://github.com/miki5799/atari-policy-foundry/blob/8a8d8d97e45f9d822f0041d62937f20b28f16b98/research/evaluations/montezuma-fidelity-status-20261012/STATUS.md)
+separates ALE-fidelity differences, observation consistency and renderer/adapter
+differences. The 38,400 / 4,900 returns remain the historical 8 October episodes;
+the status review did not run a new evaluation. A separate skull diagnostic was
+in progress at the publication snapshot and is retained in working-state history,
+without adding a completed result to this page.

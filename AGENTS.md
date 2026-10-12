@@ -13,8 +13,14 @@ their exact bytes and source manifests; edit an original implementation branch
 for runtime changes. Keep the two historical foundries separate until an
 explicit integration is requested.
 
-Preserve history/2026-10-08/* branches. Raw run stores, local worktrees,
+Preserve the history/* branches and original imported tags. Raw run stores, local worktrees,
 dependencies, ROMs and third-party paper caches stay outside this view.
+
+NUDGE and symbolic-ce-repair remain independent. Selected NUDGE-hosted Foundry
+documents, figures and prototypes under archive/nudge-foundry/ are frozen source
+snapshots, not active run contracts. Preserve their exact bytes and manifests;
+update editorial guides separately. Coordinate new Foundry research using the
+latest retained coordination branch and implementation-specific run contract.
 
 No game execution is needed for documentation maintenance. Before any new
 evaluation, consult the canonical coordination ledger and newer reservations,

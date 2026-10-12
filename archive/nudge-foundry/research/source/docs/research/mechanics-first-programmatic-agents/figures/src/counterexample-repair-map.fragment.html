@@ -1,0 +1,217 @@
+<section id="counterexample-repair-map" aria-labelledby="crm-title">
+  <style>
+    #counterexample-repair-map {
+      --crm-blue: var(--viz-series-1);
+      --crm-orange: var(--viz-series-2);
+      --crm-green: var(--viz-series-3);
+      --crm-purple: var(--viz-series-4);
+      color: var(--foreground);
+      width: 100%;
+    }
+    #counterexample-repair-map * { box-sizing: border-box; }
+    #counterexample-repair-map .crm-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    #counterexample-repair-map .crm-head h2 { margin: 0; font-weight: 500; }
+    #counterexample-repair-map .crm-kicker {
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .82);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    #counterexample-repair-map .crm-layout {
+      display: grid;
+      grid-template-columns: minmax(150px, .85fr) 42px minmax(260px, 1.55fr) 42px minmax(170px, 1fr);
+      align-items: center;
+    }
+    #counterexample-repair-map .crm-side {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    #counterexample-repair-map .crm-label {
+      margin-bottom: 3px;
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .72);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    #counterexample-repair-map .crm-event,
+    #counterexample-repair-map .crm-output {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+      background: color-mix(in srgb, var(--crm-orange) 8%, var(--background));
+    }
+    #counterexample-repair-map .crm-event strong,
+    #counterexample-repair-map .crm-output strong {
+      display: block;
+      font-weight: 500;
+    }
+    #counterexample-repair-map .crm-event span,
+    #counterexample-repair-map .crm-output span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .73);
+    }
+    #counterexample-repair-map .crm-output { background: color-mix(in srgb, var(--crm-green) 9%, var(--background)); }
+    #counterexample-repair-map .crm-arrow {
+      position: relative;
+      width: 76%;
+      height: 2px;
+      justify-self: center;
+      background: var(--border);
+    }
+    #counterexample-repair-map .crm-arrow::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -4px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--border);
+      border-right: 2px solid var(--border);
+      transform: rotate(45deg);
+    }
+    #counterexample-repair-map .crm-diagnosis {
+      padding: 16px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--muted) 30%, transparent);
+    }
+    #counterexample-repair-map .crm-diagnosis-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+      font-weight: 500;
+    }
+    #counterexample-repair-map .crm-diagnosis-title span:last-child {
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .74);
+      font-weight: 400;
+    }
+    #counterexample-repair-map .crm-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #counterexample-repair-map .crm-rung {
+      display: grid;
+      grid-template-columns: 28px minmax(94px, .8fr) minmax(130px, 1.2fr);
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--background);
+      border: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+    }
+    #counterexample-repair-map .crm-rung-num {
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .7);
+    }
+    #counterexample-repair-map .crm-rung strong { font-weight: 500; }
+    #counterexample-repair-map .crm-rung span:last-child {
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .73);
+    }
+    #counterexample-repair-map .crm-rung[data-tone="blue"] { background: color-mix(in srgb, var(--crm-blue) 8%, var(--background)); }
+    #counterexample-repair-map .crm-rung[data-tone="purple"] { background: color-mix(in srgb, var(--crm-purple) 8%, var(--background)); }
+    #counterexample-repair-map .crm-rung[data-tone="green"] { background: color-mix(in srgb, var(--crm-green) 8%, var(--background)); }
+    #counterexample-repair-map .crm-principle {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .76);
+      text-align: center;
+    }
+    #counterexample-repair-map .crm-return {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 5% 0;
+      color: var(--muted-foreground);
+      font-size: calc(var(--font-size-base) * .78);
+      text-align: center;
+    }
+    #counterexample-repair-map .crm-return-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--crm-blue));
+    }
+    #counterexample-repair-map .crm-return-line:last-child {
+      background: linear-gradient(90deg, var(--crm-blue), transparent);
+    }
+    @media (max-width: 720px) {
+      #counterexample-repair-map .crm-head { align-items: flex-start; flex-direction: column; }
+      #counterexample-repair-map .crm-layout { grid-template-columns: 1fr; }
+      #counterexample-repair-map .crm-arrow {
+        width: 2px;
+        height: 26px;
+        margin: 5px 0;
+      }
+      #counterexample-repair-map .crm-arrow::after {
+        right: -3px;
+        top: auto;
+        bottom: 0;
+        transform: rotate(135deg);
+      }
+      #counterexample-repair-map .crm-rung { grid-template-columns: 24px minmax(90px, .8fr) minmax(105px, 1.2fr); }
+      #counterexample-repair-map .crm-return { grid-template-columns: 1fr; }
+      #counterexample-repair-map .crm-return-line { display: none; }
+    }
+  </style>
+
+  <div class="crm-head">
+    <h2 id="crm-title">Counterexamples repair the deepest shared cause</h2>
+    <div class="crm-kicker">Figure 3 · Repair mechanism</div>
+  </div>
+
+  <div class="crm-layout" role="img" aria-label="Behavioral counterexamples are diagnosed at progressively deeper policy levels and converted into the smallest causal repair.">
+    <div class="crm-side">
+      <div class="crm-label">Real behavioral evidence</div>
+      <div class="crm-event"><strong>Death</strong><span>Predicted safe, actually fatal</span></div>
+      <div class="crm-event"><strong>Safety wall</strong><span>Predicted unsafe, viable action exists</span></div>
+      <div class="crm-event"><strong>Missed reward</strong><span>Survival without task progress</span></div>
+      <div class="crm-event"><strong>Stall or loop</strong><span>No useful state transition</span></div>
+      <div class="crm-event"><strong>Regression</strong><span>Previously acquired capability lost</span></div>
+    </div>
+
+    <div class="crm-arrow" aria-hidden="true"></div>
+
+    <div class="crm-diagnosis">
+      <div class="crm-diagnosis-title"><span>Locate the limiting model</span><span>structural before numeric</span></div>
+      <div class="crm-ladder">
+        <div class="crm-rung" data-tone="blue"><span class="crm-rung-num">01</span><strong>Observation</strong><span>Identity, tracking, latent phase</span></div>
+        <div class="crm-rung" data-tone="purple"><span class="crm-rung-num">02</span><strong>Dynamics</strong><span>Motion, collision, action effect</span></div>
+        <div class="crm-rung" data-tone="green"><span class="crm-rung-num">03</span><strong>Task model</strong><span>Goal, resource, room transition</span></div>
+        <div class="crm-rung" data-tone="purple"><span class="crm-rung-num">04</span><strong>Reachability</strong><span>Timing, path, safety envelope</span></div>
+        <div class="crm-rung" data-tone="blue"><span class="crm-rung-num">05</span><strong>Execution</strong><span>Skill progress and termination</span></div>
+        <div class="crm-rung"><span class="crm-rung-num">06</span><strong>Parameter</strong><span>Threshold only if structure is sound</span></div>
+      </div>
+      <div class="crm-principle">Repeated exceptions are evidence for a missing abstraction—not an invitation to append patches.</div>
+    </div>
+
+    <div class="crm-arrow" aria-hidden="true"></div>
+
+    <div class="crm-side">
+      <div class="crm-label">Executable repair</div>
+      <div class="crm-output"><strong>New state concept</strong><span>Represent what was aliased</span></div>
+      <div class="crm-output"><strong>Mechanics rule</strong><span>Update evidence and confidence</span></div>
+      <div class="crm-output"><strong>Controller change</strong><span>Goal machine, safety, or skill</span></div>
+      <div class="crm-output"><strong>Regression case</strong><span>Preserve the acquired capability</span></div>
+      <div class="crm-output"><strong>Frozen candidate</strong><span>Measure end-to-end behavior</span></div>
+    </div>
+  </div>
+
+  <div class="crm-return" aria-label="The repaired policy produces a new rollout and therefore the next counterexample.">
+    <span class="crm-return-line" aria-hidden="true"></span>
+    <span>Repaired policy → sticky-action rollout → next counterexample ↺</span>
+    <span class="crm-return-line" aria-hidden="true"></span>
+  </div>
+</section>

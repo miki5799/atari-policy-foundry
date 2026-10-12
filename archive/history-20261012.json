@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-12",
+  "branches": [
+    {
+      "original_branch": "analysis/v412-20m-evaluator-20261005",
+      "commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
+      "preserved_ref": "refs/heads/history/2026-10-08/analysis/v412-20m-evaluator-20261005"
+    },
+    {
+      "original_branch": "consolidation/canonical-foundry-2026-09-07",
+      "commit": "cb88731c1aebf38cb92e871596c57cfd299c522d",
+      "preserved_ref": "refs/heads/history/2026-10-08/consolidation/canonical-foundry-2026-09-07"
+    },
+    {
+      "original_branch": "donkeykong-a2-20260928",
+      "commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+      "preserved_ref": "refs/heads/history/2026-10-08/donkeykong-a2-20260928"
+    },
+    {
+      "original_branch": "donkeykong-ocatari-v0-20260928",
+      "commit": "4180512dced48a003addb1f7a316bf0b05b7b15a",
+      "preserved_ref": "refs/heads/history/2026-10-08/donkeykong-ocatari-v0-20260928"
+    },
+    {
+      "original_branch": "donkeykong-v4-20260928",
+      "commit": "f00d4e95869338cc282c772eca804678339b4096",
+      "preserved_ref": "refs/heads/history/2026-10-08/donkeykong-v4-20260928"
+    },
+    {
+      "original_branch": "donkeykong-v412-20260928",
+      "commit": "0cafd392019128313d0cf57dd908bf698fbc434f",
+      "preserved_ref": "refs/heads/history/2026-10-08/donkeykong-v412-20260928"
+    },
+    {
+      "original_branch": "eval/montezuma-jax-transfer-20260924",
+      "commit": "8a8d8d97e45f9d822f0041d62937f20b28f16b98",
+      "preserved_ref": "refs/heads/history/2026-10-12/eval/montezuma-jax-transfer-20260924"
+    },
+    {
+      "original_branch": "eval/montezuma-no-sticky-20260924",
+      "commit": "8d1e0412487d8a9a39cba048386c99f61f4007e9",
+      "preserved_ref": "refs/heads/history/2026-10-08/eval/montezuma-no-sticky-20260924"
+    },
+    {
+      "original_branch": "feat/run-dashboard-20261001",
+      "commit": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27",
+      "preserved_ref": "refs/heads/history/2026-10-08/feat/run-dashboard-20261001"
+    },
+    {
+      "original_branch": "frostbite-v4",
+      "commit": "a779a5eef64014eb6b7992b61cc80f573f4901d5",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4"
+    },
+    {
+      "original_branch": "frostbite-v4.1",
+      "commit": "2b67acdbed7441c676934301c99c81a8e1cd385a",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4.1"
+    },
+    {
+      "original_branch": "frostbite-v4.1.2",
+      "commit": "fd49d4758af80ab06dcd0126d7086dac9b158a8b",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4.1.2"
+    },
+    {
+      "original_branch": "frostbite-v4.1.3",
+      "commit": "03a6074aa7877a1aa66e1cdf3c304c0b91c4584f",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4.1.3"
+    },
+    {
+      "original_branch": "frostbite-v4.1.4",
+      "commit": "6c79d7f4279114ffd3af492fcdab67ed4276cfa9",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4.1.4"
+    },
+    {
+      "original_branch": "frostbite-v4.2",
+      "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v4.2"
+    },
+    {
+      "original_branch": "frostbite-v5",
+      "commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
+      "preserved_ref": "refs/heads/history/2026-10-08/frostbite-v5"
+    },
+    {
+      "original_branch": "jaxatari",
+      "commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari"
+    },
+    {
+      "original_branch": "jaxatari-asterix-v2",
+      "commit": "98059e74c84bf253352a4858da6ce8691debac00",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-asterix-v2"
+    },
+    {
+      "original_branch": "jaxatari-baseline-A",
+      "commit": "b53e682acf40af69c83e21990441b2845e2fa9d4",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A"
+    },
+    {
+      "original_branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A2"
+    },
+    {
+      "original_branch": "jaxatari-baseline-A3",
+      "commit": "0984344320d9ba98e50a3689e336b71072adbc31",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A3"
+    },
+    {
+      "original_branch": "jaxatari-baseline-A3.1",
+      "commit": "45a5d44027ecaac03b5efebb2e175abeae26891c",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A3.1"
+    },
+    {
+      "original_branch": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A3.2"
+    },
+    {
+      "original_branch": "jaxatari-frostbite",
+      "commit": "f4839e27dd542a5e5d82025ec891aedcd388f9d4",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-frostbite"
+    },
+    {
+      "original_branch": "jaxatari-frostbite-v3",
+      "commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-frostbite-v3"
+    },
+    {
+      "original_branch": "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "commit": "abdf69229024250355bd109ab501fe0a69125d2b",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-frostbite-v3-sol-high-20260907-01"
+    },
+    {
+      "original_branch": "jaxatari-kangaroo",
+      "commit": "f03edca1b5704ef54bd3819321115a56d4f999f7",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-kangaroo"
+    },
+    {
+      "original_branch": "jaxatari-kangaroo-sol-high",
+      "commit": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-kangaroo-sol-high"
+    },
+    {
+      "original_branch": "jaxatari-montezumarevenge",
+      "commit": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-montezumarevenge"
+    },
+    {
+      "original_branch": "jaxatari-pong",
+      "commit": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-pong"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v2",
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v2"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v3",
+      "commit": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v3"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v3.0.1",
+      "commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v3.0.1"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4",
+      "commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1",
+      "commit": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1-ocatari",
+      "commit": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1-ocatari"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1.2",
+      "commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.2"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1.2-20M",
+      "commit": "046f7cd96dca61980c9faab0374aa1f496e9cf9f",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.2-20M"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1.3",
+      "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.3"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1.4",
+      "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.4"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.2",
+      "commit": "7861abd8d8350eadded7097b1cf868de57d2190c",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.2"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v5",
+      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v5.1",
+      "commit": "c98f62d4ed37a8bb3712993f07c6bc58498e4eb4",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5.1"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v5.1.2",
+      "commit": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5.1.2"
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v5.2",
+      "commit": "6b16431706f7fd5aa723be18794ed5010e074ea0",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5.2"
+    },
+    {
+      "original_branch": "jaxatari-v2-frostbite",
+      "commit": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb",
+      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-v2-frostbite"
+    },
+    {
+      "original_branch": "kangaroo-v5",
+      "commit": "981cf6747ef82cbf839bbe6a48c1ca992130c120",
+      "preserved_ref": "refs/heads/history/2026-10-08/kangaroo-v5"
+    },
+    {
+      "original_branch": "kangaroo-v5.1",
+      "commit": "17e1e95d8f87cab3c56b70f149477403b58c3b3d",
+      "preserved_ref": "refs/heads/history/2026-10-08/kangaroo-v5.1"
+    },
+    {
+      "original_branch": "kingkong-v4",
+      "commit": "bf18096a3ad516754a64790002bde77a5b7e5916",
+      "preserved_ref": "refs/heads/history/2026-10-08/kingkong-v4"
+    },
+    {
+      "original_branch": "kingkong-v4.1.2-20261002",
+      "commit": "59d9c152bb894e3f83f6cdd7355eb3dcef826e5d",
+      "preserved_ref": "refs/heads/history/2026-10-08/kingkong-v4.1.2-20261002"
+    },
+    {
+      "original_branch": "main",
+      "commit": "345052d0eda17998efefd5f6d3d8ebbb3e2aa497",
+      "preserved_ref": "refs/heads/history/2026-10-12/main"
+    },
+    {
+      "original_branch": "maintenance/jaxatari-system-assets-20260928",
+      "commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
+      "preserved_ref": "refs/heads/history/2026-10-08/maintenance/jaxatari-system-assets-20260928"
+    },
+    {
+      "original_branch": "montezuma-v3.0.1",
+      "commit": "d9b8c807709cad28bf4681fcf32b51d2105f234b",
+      "preserved_ref": "refs/heads/history/2026-10-08/montezuma-v3.0.1"
+    },
+    {
+      "original_branch": "montezuma-v5",
+      "commit": "b46799bbbead5104d187af9ee2c7fa8d8e9de06c",
+      "preserved_ref": "refs/heads/history/2026-10-08/montezuma-v5"
+    },
+    {
+      "original_branch": "montezuma-v5.1",
+      "commit": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8",
+      "preserved_ref": "refs/heads/history/2026-10-08/montezuma-v5.1"
+    },
+    {
+      "original_branch": "mspacman-opencode-integrated-20260912",
+      "commit": "9f7292a71dc5723d5111aaa5f4ab491994a02e0f",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-opencode-integrated-20260912"
+    },
+    {
+      "original_branch": "mspacman-opencode-reimagined-20260912",
+      "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-opencode-reimagined-20260912"
+    },
+    {
+      "original_branch": "mspacman-opencode-v4-20260912",
+      "commit": "5d9ba0dbdabe24a3c684c89417d7b740a8e2104a",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-opencode-v4-20260912"
+    },
+    {
+      "original_branch": "mspacman-v3.0.1",
+      "commit": "2d92b6d8d01e6de9707a7936e6a16c50d06346bb",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v3.0.1"
+    },
+    {
+      "original_branch": "mspacman-v4",
+      "commit": "889495c3fd1601784dd281148f4fdc937309f52e",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v4"
+    },
+    {
+      "original_branch": "mspacman-v4-replicate-20260911",
+      "commit": "7c0d394b0ef92a522b3de34bf70d1fd939b44961",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v4-replicate-20260911"
+    },
+    {
+      "original_branch": "mspacman-v4-sticky-ablation-20260911",
+      "commit": "94313d0a3baabf722baf9d8884378e3ecb8e23c2",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v4-sticky-ablation-20260911"
+    },
+    {
+      "original_branch": "mspacman-v4.2",
+      "commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v4.2"
+    },
+    {
+      "original_branch": "mspacman-v42-cont-20260911",
+      "commit": "f0928a832a78321b1cb4b2c5824e7d6b06336517",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v42-cont-20260911"
+    },
+    {
+      "original_branch": "mspacman-v5",
+      "commit": "9b75cbf32b97360cc7c4ce31047905b840b0a069",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v5"
+    },
+    {
+      "original_branch": "mspacman-v5.1",
+      "commit": "8856d86b47050f566283277781dea0f0962963f5",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v5.1"
+    },
+    {
+      "original_branch": "mspacman-v5.1.2",
+      "commit": "7fd075c73b820dab7de6acda992f2515c8b411da",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v5.1.2"
+    },
+    {
+      "original_branch": "mspacman-v5.2",
+      "commit": "767db3c6d3e5f96e5b5ae39feba2e870623c524d",
+      "preserved_ref": "refs/heads/history/2026-10-08/mspacman-v5.2"
+    },
+    {
+      "original_branch": "ocatari-kingkong-v0-20260928",
+      "commit": "8a4f190e66804da9a5f85d49b36288140e136668",
+      "preserved_ref": "refs/heads/history/2026-10-08/ocatari-kingkong-v0-20260928"
+    },
+    {
+      "original_branch": "ocatari-scaffold-v0",
+      "commit": "0a4aed68059fedcc90365bb1bc6bac364bdca5a5",
+      "preserved_ref": "refs/heads/history/2026-10-08/ocatari-scaffold-v0"
+    },
+    {
+      "original_branch": "ocatari-scaffold-vo-empty",
+      "commit": "f36674562dde985f6128214d0d0eca591020bc46",
+      "preserved_ref": "refs/heads/history/2026-10-08/ocatari-scaffold-vo-empty"
+    },
+    {
+      "original_branch": "opencode-scaffold-optimization-20260912",
+      "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
+      "preserved_ref": "refs/heads/history/2026-10-08/opencode-scaffold-optimization-20260912"
+    },
+    {
+      "original_branch": "opencode-sol-recovery-20260913",
+      "commit": "e390452d84d0e250ecda7ca41df5f0bca9f67b10",
+      "preserved_ref": "refs/heads/history/2026-10-08/opencode-sol-recovery-20260913"
+    },
+    {
+      "original_branch": "publication/supervisor-review-20261008",
+      "commit": "ce3f11f3300f354184ea6a14783268d559a72810",
+      "preserved_ref": "refs/heads/history/2026-10-12/publication/supervisor-review-20261008"
+    },
+    {
+      "original_branch": "research/reproducible-discovery-2026-09-07",
+      "commit": "e31bc53ce5534cbb0cda8afbba1c2bfcc1de8b60",
+      "preserved_ref": "refs/heads/history/2026-10-08/research/reproducible-discovery-2026-09-07"
+    },
+    {
+      "original_branch": "run/bankheist/2026-08-30",
+      "commit": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/bankheist/2026-08-30"
+    },
+    {
+      "original_branch": "run/frostbite/2026-09-07-object-policy",
+      "commit": "68c8591df391117931378cfaf938b95f903c2cf4",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/frostbite/2026-09-07-object-policy"
+    },
+    {
+      "original_branch": "run/kangaroo/2026-08-30",
+      "commit": "7e179521f8e130df4d0ccd00e9ed35c1fde2b918",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/kangaroo/2026-08-30"
+    },
+    {
+      "original_branch": "run/kangaroo/2026-09-07-object-policy",
+      "commit": "aeddc98935fb3e24609167512832fd5e3df22dab",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/kangaroo/2026-09-07-object-policy"
+    },
+    {
+      "original_branch": "run/montezumarevenge/2026-08-30",
+      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/montezumarevenge/2026-08-30"
+    },
+    {
+      "original_branch": "run/privateeye/2026-08-30",
+      "commit": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3",
+      "preserved_ref": "refs/heads/history/2026-10-08/run/privateeye/2026-08-30"
+    },
+    {
+      "original_branch": "seaquest-v4.1",
+      "commit": "f66c80148da894d2173839d1251df12b17ea2030",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1"
+    },
+    {
+      "original_branch": "seaquest-v4.1.2",
+      "commit": "3582b9697a03cb691d942dfef9653e4c45e300da",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.2"
+    },
+    {
+      "original_branch": "seaquest-v4.1.3",
+      "commit": "a3d7dca15a0bad90d02944f723530c0840c143cb",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.3"
+    },
+    {
+      "original_branch": "seaquest-v4.1.4",
+      "commit": "b0ea1b01bd8ad414148806312fe2dfcce0fdbae4",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4"
+    },
+    {
+      "original_branch": "seaquest-v4.1.4-100m",
+      "commit": "86ec9ac4d16d98d3a593a697335f5e4db1ab7902",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-100m"
+    },
+    {
+      "original_branch": "seaquest-v4.1.4-100m-restart",
+      "commit": "5503acc9fe901a0bd4de37a58d74104da000335b",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-100m-restart"
+    },
+    {
+      "original_branch": "seaquest-v4.1.4-continuation",
+      "commit": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-continuation"
+    },
+    {
+      "original_branch": "seaquest-v4.2",
+      "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
+      "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.2"
+    },
+    {
+      "original_branch": "source/asterix/main",
+      "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/main"
+    },
+    {
+      "original_branch": "source/asterix/pixels-only-discovery",
+      "commit": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/pixels-only-discovery"
+    },
+    {
+      "original_branch": "source/asterix/privileged-oracle",
+      "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/privileged-oracle"
+    },
+    {
+      "original_branch": "source/seaquest-framework/main",
+      "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/seaquest-framework/main"
+    },
+    {
+      "original_branch": "source/seaquest-framework/run/bankheist/2026-08-31",
+      "commit": "73e9173956670a29fc9cf2c537dd2b91d1def304",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/seaquest-framework/run/bankheist/2026-08-31"
+    },
+    {
+      "original_branch": "source/seaquest-framework/run/frostbite/2026-08-30",
+      "commit": "877f135df572cac522dad4b1f2cf0e5119016596",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/seaquest-framework/run/frostbite/2026-08-30"
+    },
+    {
+      "original_branch": "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/seaquest-framework/run/kangaroo/2026-08-31"
+    },
+    {
+      "original_branch": "source/seaquest-framework/run/venture/2026-08-31",
+      "commit": "0465f24d34c463ebac27369f6bbc81bb948fe1dd",
+      "preserved_ref": "refs/heads/history/2026-10-08/source/seaquest-framework/run/venture/2026-08-31"
+    },
+    {
+      "original_branch": "storage-retention-20260914",
+      "commit": "590c506f4911a4a8005b357db029331660b4127c",
+      "preserved_ref": "refs/heads/history/2026-10-08/storage-retention-20260914"
+    },
+    {
+      "original_branch": "v412-20m-three-bindings-20261007",
+      "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+      "preserved_ref": "refs/heads/history/2026-10-08/v412-20m-three-bindings-20261007"
+    },
+    {
+      "original_branch": "validate/seaquest-planner-2026-09-07",
+      "commit": "3dca87812d963ea6376bd16daa5a3e1fa652e483",
+      "preserved_ref": "refs/heads/history/2026-10-08/validate/seaquest-planner-2026-09-07"
+    }
+  ],
+  "working_tree_snapshots": [
+    {
+      "original_branch": "maintenance/jaxatari-system-assets-20260928",
+      "parent_commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
+      "commit": "19db41e93ea225dac8a9f60e8beac73f61c0f33e",
+      "preserved_ref": "refs/heads/history-local/2026-10-12/worktree/maintenance/jaxatari-system-assets-20260928",
+      "remote_export": false,
+      "selected_files": [
+        "fork_guide.html",
+        "outputs/atari-paper-scores-20260928/Atari_Paper_Scores.xlsx",
+        "outputs/atari-paper-scores-20260928/Atari_Paper_Scores.xlsx.inspect.ndjson",
+        "outputs/atari-paper-scores-20260928/formula_check.txt",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Atari_Paper_Scores.xlsx",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Atari_Paper_Scores.xlsx.inspect.ndjson",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/README.md",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Referenzen_gefiltert.csv",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Scores_gefiltert.csv",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/formula_check.txt",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Abweichungen.png",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Lesehilfe.png",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Referenzen.png",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Scores.png",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/workbook_data.json",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/workbook_qa.json",
+        "outputs/atari-paper-scores-20260928/preview_Abweichungen.png",
+        "outputs/atari-paper-scores-20260928/preview_Lesehilfe.png",
+        "outputs/atari-paper-scores-20260928/preview_Referenzen.png",
+        "outputs/atari-paper-scores-20260928/preview_Scores.png",
+        "outputs/atari-paper-scores-20260928/workbook_qa.json",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.csv",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.xlsx",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.xlsx.inspect.ndjson",
+        "outputs/manuscript-jaxatari-01a0e8f0/README.txt",
+        "outputs/manuscript-jaxatari-01a0e8f0/build.mjs",
+        "outputs/manuscript-jaxatari-01a0e8f0/inspection.txt",
+        "outputs/manuscript-jaxatari-01a0e8f0/node_modules",
+        "outputs/manuscript-jaxatari-01a0e8f0/preview-Scores.png",
+        "outputs/manuscript-jaxatari-01a0e8f0/preview-Sources.png",
+        "research/atari-paper-scores-20260928/PAPER_SOURCES.json",
+        "research/atari-paper-scores-20260928/README.md",
+        "research/atari-paper-scores-20260928/REFERENZEN.md",
+        "research/atari-paper-scores-20260928/SCORES.md",
+        "research/atari-paper-scores-20260928/analysis/assemble.py",
+        "research/atari-paper-scores-20260928/analysis/build_workbook.mjs",
+        "research/atari-paper-scores-20260928/analysis/node_modules",
+        "research/atari-paper-scores-20260928/analysis/summary.json",
+        "research/atari-paper-scores-20260928/analysis/workbook_data.json",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_notes.md",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_scores.csv",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_scores.json",
+        "research/atari-paper-scores-20260928/blendrl_hns_arithmetic_discrepancies.json",
+        "research/atari-paper-scores-20260928/coverage.csv",
+        "research/atari-paper-scores-20260928/coverage.json",
+        "research/atari-paper-scores-20260928/differing_scores.csv",
+        "research/atari-paper-scores-20260928/differing_scores.json",
+        "research/atari-paper-scores-20260928/environment_references.csv",
+        "research/atari-paper-scores-20260928/environment_references.json",
+        "research/atari-paper-scores-20260928/explicit_secondary_scores.json",
+        "research/atari-paper-scores-20260928/extract_blend_grail_esbm.py",
+        "research/atari-paper-scores-20260928/nudge_scobots_graphical_coverage.json",
+        "research/atari-paper-scores-20260928/nudge_scobots_notes.md",
+        "research/atari-paper-scores-20260928/nudge_scobots_scores.json",
+        "research/atari-paper-scores-20260928/references/SOURCES_REFERENCES.md",
+        "research/atari-paper-scores-20260928/references/dqn_dueling_57_noop.csv",
+        "research/atari-paper-scores-20260928/references/dqn_dueling_57_noop.json",
+        "research/atari-paper-scores-20260928/references/dqn_nature_49_noop5min.csv",
+        "research/atari-paper-scores-20260928/references/dqn_nature_49_noop5min.json",
+        "research/atari-paper-scores-20260928/references/extract_references.py",
+        "research/atari-paper-scores-20260928/references/human_random_57.csv",
+        "research/atari-paper-scores-20260928/references/human_random_57.json",
+        "research/atari-paper-scores-20260928/references/ppo_original_49.csv",
+        "research/atari-paper-scores-20260928/references/ppo_original_49.json",
+        "research/atari-paper-scores-20260928/references/raw/atari_data.py",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_change.json",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_commits.json",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_initial.py",
+        "research/atari-paper-scores-20260928/references/raw/ddqn-table.png",
+        "research/atari-paper-scores-20260928/references/raw/ddqn.pdf",
+        "research/atari-paper-scores-20260928/references/raw/ddqn.txt",
+        "research/atari-paper-scores-20260928/references/raw/dueling-table.png",
+        "research/atari-paper-scores-20260928/references/raw/dueling.pdf",
+        "research/atari-paper-scores-20260928/references/raw/dueling.txt",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017-table.png",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017.pdf",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017.txt",
+        "research/atari-paper-scores-20260928/references/raw/rainbow.pdf",
+        "research/atari-paper-scores-20260928/references/raw/rainbow.txt",
+        "research/atari-paper-scores-20260928/references/reference_scores_57.csv",
+        "research/atari-paper-scores-20260928/references/reference_scores_57.json",
+        "research/atari-paper-scores-20260928/references/source_sha256.json",
+        "research/atari-paper-scores-20260928/scores_with_hns.csv",
+        "research/atari-paper-scores-20260928/scores_with_hns.json",
+        "research/atari-paper-scores-20260928/source_files_sha256.json",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-24.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-27.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-7.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-9.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl.pdf",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl.txt",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm-10.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm-24.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm.pdf",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm.txt",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-13.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-14.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-16.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail.pdf",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail.txt",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge-8.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge.pdf",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge.txt",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-17.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-22.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-6.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-8.png",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots.pdf",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots.txt"
+      ],
+      "source_file_sha256": {
+        "fork_guide.html": "bf253ab95bf8db104b5ce85272e14faa9691a8f4e6637a2b6cd6ba53f00893b8",
+        "outputs/atari-paper-scores-20260928/Atari_Paper_Scores.xlsx": "616849ea0edfbe5986057885906ec6960458071d443afa4fca8cdeed4e570415",
+        "outputs/atari-paper-scores-20260928/Atari_Paper_Scores.xlsx.inspect.ndjson": "f33e162aca52cf08a6bdac2e78068bcbef15a418f3aa14c7d72cc4473af444ca",
+        "outputs/atari-paper-scores-20260928/formula_check.txt": "acc0111e19cf44d2753fc9ecd164bf1b27fbd65597463a25cf48bd1c65e90146",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Atari_Paper_Scores.xlsx": "d732a6c79a9c8556042e9fc23b822d44ad5e8bb63a2294b32272587d730887ec",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Atari_Paper_Scores.xlsx.inspect.ndjson": "d16cb9cc7f3d8261f6acd2278426520440ea7378222be7eea66ca2e4d3f299e9",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/README.md": "8e064e6871de9835b6d193515d8ecccdb01f969150739b9df2f2ce85cbde7989",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Referenzen_gefiltert.csv": "58f31f3d5400fa2a57609f34df0a11197fc2fc247dd5fba54e3e6d489f25b40e",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/Scores_gefiltert.csv": "a22d9d49491ba0b2efe6809e1d878efa76e05802e63b57fd8ed02456864a7098",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/formula_check.txt": "acc0111e19cf44d2753fc9ecd164bf1b27fbd65597463a25cf48bd1c65e90146",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Abweichungen.png": "242e9f8a3ad76ba97fee69041464e27884e08b3157aae44e9b84cfcef5230728",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Lesehilfe.png": "90940b341d87c2bb2a4061574f5bfb0105bd8bc7637a7acc4571437849becd3a",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Referenzen.png": "e236273a25d4a7c376181c6c2dddf543fc30ccc50069c2a20f12f0c22dcd5096",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/preview_Scores.png": "228f9b0f9205b9f64f4221c4d3b5ed7596544acd3e447ce6493cbab4f73e2a9e",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/workbook_data.json": "b70647fbfdb6c2c1370ee6434e0bd14a5bcdd13271198cd591fe5c58c7c04083",
+        "outputs/atari-paper-scores-20260928/ohne-esbm-exklusive-spiele/workbook_qa.json": "74271b520b3faae19b575f694b540057dcba41c0c2e5f7c331ac789b50bfc533",
+        "outputs/atari-paper-scores-20260928/preview_Abweichungen.png": "242e9f8a3ad76ba97fee69041464e27884e08b3157aae44e9b84cfcef5230728",
+        "outputs/atari-paper-scores-20260928/preview_Lesehilfe.png": "7020525ed641b1c457b943b1faebc78ab8dde09b11857518d5398fd12e65c06f",
+        "outputs/atari-paper-scores-20260928/preview_Referenzen.png": "6710eeb4036b582bb36ab1f2ea060971cb55c04c709646bb2f05682b698f5e39",
+        "outputs/atari-paper-scores-20260928/preview_Scores.png": "228f9b0f9205b9f64f4221c4d3b5ed7596544acd3e447ce6493cbab4f73e2a9e",
+        "outputs/atari-paper-scores-20260928/workbook_qa.json": "336063c18393d82697706bf115ffb90f23dc0c7ca13753199a73639b515cb77b",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.csv": "6baeadee84bff4b68b02a6fc48171477c6a5fe6a3e542d95a7c5fb51da4f2513",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.xlsx": "51bf755dd990c69842e0c7b06f9f534ced90a9cb42359f47d457d9b3545d3bcd",
+        "outputs/manuscript-jaxatari-01a0e8f0/JAXAtari_Manuscript_Table.xlsx.inspect.ndjson": "83a4769a221298e4186f15d0a3db8c110d2bf17752c9c20901dd70330c8084d0",
+        "outputs/manuscript-jaxatari-01a0e8f0/README.txt": "3a9cfc515ae87b749b23ba302e2eef589cd3309cfef301c2ca53e51eaf980f6a",
+        "outputs/manuscript-jaxatari-01a0e8f0/build.mjs": "fca70e1f9c1de84671c47299474a7cbb09d04ba561e9e535157ed3cbcb7e463f",
+        "outputs/manuscript-jaxatari-01a0e8f0/inspection.txt": "4b3f9b315d678d87481888e4768e0c4ed7fa5435cefb47e3c8c2517c7117f503",
+        "outputs/manuscript-jaxatari-01a0e8f0/node_modules": "c8133c1b188b746d6e8bc77109397f6c4a818c3b6da4a551b3fbf973f7782775",
+        "outputs/manuscript-jaxatari-01a0e8f0/preview-Scores.png": "226a6e0f76ede255d00d21a8068a68a494c306c8453ae72e31808b8a56275f84",
+        "outputs/manuscript-jaxatari-01a0e8f0/preview-Sources.png": "f77fde1c0d85a384a9ac61c031d84aab656bd9e82f2b536aa87507c4424edb65",
+        "research/atari-paper-scores-20260928/PAPER_SOURCES.json": "870d5758119a639595da80070a86d72b78825a7dd9921c9cc18a531044490aa5",
+        "research/atari-paper-scores-20260928/README.md": "51dc8a720e2ef9dc00607e40c235c44efedacbba49d52eac90aa3cb7faa5a8d2",
+        "research/atari-paper-scores-20260928/REFERENZEN.md": "da130713b31161f1b98d498604d5f86b5bf182d03254889e14f7f191cd1bbd52",
+        "research/atari-paper-scores-20260928/SCORES.md": "d755d373f1a26e8dacf399660dc50df2a1895464c7ba78df8eeb82e5b31c2e14",
+        "research/atari-paper-scores-20260928/analysis/assemble.py": "96cc6850161fff3900f33b2161dd8ecd08b7cd69cddb947dde84996ff1c1ee7b",
+        "research/atari-paper-scores-20260928/analysis/build_workbook.mjs": "a7bc7349e06d05c1216e83df66d869360e741fbd1be3c29b8c63adc6465ddff0",
+        "research/atari-paper-scores-20260928/analysis/node_modules": "c8133c1b188b746d6e8bc77109397f6c4a818c3b6da4a551b3fbf973f7782775",
+        "research/atari-paper-scores-20260928/analysis/summary.json": "525aa362b114c5194c7080db146766c6c8f8e1c9a6a85665f68ee2ff33d859a0",
+        "research/atari-paper-scores-20260928/analysis/workbook_data.json": "cfed08c892a5144a34885f7831fcbaba52cadba5cc3640e5a77f33f7555c5e19",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_notes.md": "1aa671b067283de70ee9a48111171920a074a940042dbe1879d401970f1933c3",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_scores.csv": "cd5ba526832227a9765bc14d2fd48d93fecda454711e93d808fbf52019b6128a",
+        "research/atari-paper-scores-20260928/blend_grail_esbm_scores.json": "4f4f01794ac6e96ff4d6fd5ce1ed65199ab2e92af6a1e82d71b30f40ab5cf60d",
+        "research/atari-paper-scores-20260928/blendrl_hns_arithmetic_discrepancies.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "research/atari-paper-scores-20260928/coverage.csv": "6e9e4869337adba475d099569a2f82d0611c2f1642308e0b4a0162bacafda522",
+        "research/atari-paper-scores-20260928/coverage.json": "5317ffc8520b780f8ec094d612831e68fd1a45399a8e44ac1883a3dc48c0edf6",
+        "research/atari-paper-scores-20260928/differing_scores.csv": "75693cd0e35d7a730bff5bd559853590bfcb17addc96a00d389087f8ea850716",
+        "research/atari-paper-scores-20260928/differing_scores.json": "e11951d203b756cd5ad3c5abbc3dbd199184467f299d1da54ac6e2d5abcb9f6b",
+        "research/atari-paper-scores-20260928/environment_references.csv": "c3dcc09fd81e6669494b32aecbf3f3873fd9bfae70d154466a484e311d1f1ea6",
+        "research/atari-paper-scores-20260928/environment_references.json": "016ba82b0191a2623a57fc770d948974b471472d153c68fb38ddab6e50f9eab3",
+        "research/atari-paper-scores-20260928/explicit_secondary_scores.json": "5568ca58223f2586a07bb56ca072b89c452264e50eb0cc19dbfb636903842bfa",
+        "research/atari-paper-scores-20260928/extract_blend_grail_esbm.py": "db1ab58277ecef9632dc546528c59e027c3db98fd136d9a6ccdc23e01a6ff1fb",
+        "research/atari-paper-scores-20260928/nudge_scobots_graphical_coverage.json": "7880af09f76f5597737f0a4c7ee06ab9d8abd7cd687c1fdd18acd64ce7da54c1",
+        "research/atari-paper-scores-20260928/nudge_scobots_notes.md": "193538ef4fd206dd2ef7bdba0e529323cc13bc99f915425a7929d1bd7c0256dc",
+        "research/atari-paper-scores-20260928/nudge_scobots_scores.json": "41f01e960b5601987132e0537c77b2d8a1afbd9b2585e246e0df018c60466efd",
+        "research/atari-paper-scores-20260928/references/SOURCES_REFERENCES.md": "1e340aad13a599e88581f6b31e4c009f8cac20f90a1092d9b28738efa03cb31a",
+        "research/atari-paper-scores-20260928/references/dqn_dueling_57_noop.csv": "b8841e2cd859e9b3ce2930cb77a81809849419321a393e94ef3dd7069cef3d3f",
+        "research/atari-paper-scores-20260928/references/dqn_dueling_57_noop.json": "4d5eaa2c621a5f8c65214f7668a7f01d02c6cbcaf006a4fffe000d64f9fc7061",
+        "research/atari-paper-scores-20260928/references/dqn_nature_49_noop5min.csv": "ee848d58b0731f9f1bece31ea285417665fbe015f54384a3976c3f084c12e7a4",
+        "research/atari-paper-scores-20260928/references/dqn_nature_49_noop5min.json": "31446d8db3ec9cf8e3f9f196bf28c053ff8cbf058b985d38fceb5cc0761a465c",
+        "research/atari-paper-scores-20260928/references/extract_references.py": "dbff0cc0730f7e0f35f765f7a7f8bc652427d3981c744673e25739e962b827c6",
+        "research/atari-paper-scores-20260928/references/human_random_57.csv": "949c34829af17873f1d524d8eaf8c42e77d0966cf00924221d1df9b12bafb7a6",
+        "research/atari-paper-scores-20260928/references/human_random_57.json": "2abff9345a670e0d40f7b3b866d7ce5bc0b95180a9a43c448ed58369f4a918d2",
+        "research/atari-paper-scores-20260928/references/ppo_original_49.csv": "60f0100a8edaa56741e9d120bdac3de4fdb0a8d1180046c9bcd3086dbc4391d0",
+        "research/atari-paper-scores-20260928/references/ppo_original_49.json": "4d4eae496ed89949d97b93f8b3a36a03e7b6bbd0874dd940e91c95ce48556e05",
+        "research/atari-paper-scores-20260928/references/raw/atari_data.py": "bd03be3bd0b4ac4710f18900858aca0657b35a0a4fdd7146c3b4153fac8f1d17",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_change.json": "17855ea1bbf82aac04b6044628afa05c167e98c0f94decdde7cbaea98d54c0f6",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_commits.json": "6c95b6c93a68e636b0a46c21aaa4a54b36d7ad641b8ae6dbff2c72cff553beed",
+        "research/atari-paper-scores-20260928/references/raw/atari_data_initial.py": "56325eb95b02bb9f5c0d054a84f397d6c7cd39aaa0c9ba10b3e2e72ff51cd992",
+        "research/atari-paper-scores-20260928/references/raw/ddqn-table.png": "0de1482ea3f6331fbcacfed986ba7ac5b1ca295bf4006ccf9c445bc25375dbb3",
+        "research/atari-paper-scores-20260928/references/raw/ddqn.pdf": "a37336d7f35be5842740ef8e320bce03e725c03e56b7093afe98475c5c72e496",
+        "research/atari-paper-scores-20260928/references/raw/ddqn.txt": "9d6493c407b0d681825d889bff342445234bbd53c31d74b5b54aae2887b22755",
+        "research/atari-paper-scores-20260928/references/raw/dueling-table.png": "959a3a69829754c37f217d28d31a9160b4b40bb773fd71438a2fdd5345d04d53",
+        "research/atari-paper-scores-20260928/references/raw/dueling.pdf": "11239e342d42a03836fc9772b1a408bd8c2d483a86b5a18202dd1ef4d1f86a47",
+        "research/atari-paper-scores-20260928/references/raw/dueling.txt": "d5725c215f77730f3b815a24d0223ed11e6eb03dad80fbfdbf3e54bb143be347",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017-table.png": "3d671302672048ab048fa97b120e270248fa89e6b4cd7a63bb64bce06ff42e0e",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017.pdf": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+        "research/atari-paper-scores-20260928/references/raw/ppo2017.txt": "78360b1e015dbf4dd5c3c6d698ac66d891004aeb7ca00d73ddae54af82a914be",
+        "research/atari-paper-scores-20260928/references/raw/rainbow.pdf": "0a209934694aa5575fb9bbce8db1c3a6a25a42e152df94eae7b8eacdc1dfc821",
+        "research/atari-paper-scores-20260928/references/raw/rainbow.txt": "cec8a408b42dcc47767172a68a9f2ab34b33dfb8fbf8f59411d35faa5aab369b",
+        "research/atari-paper-scores-20260928/references/reference_scores_57.csv": "f145355ec36521b668aa7e76f5d8453be34b3e30df32b3bf09e41debb07143cb",
+        "research/atari-paper-scores-20260928/references/reference_scores_57.json": "9fbeb9daa82e72375118de7c0fc26af4a90392b6057dfe6da7cc88a5b1dcebab",
+        "research/atari-paper-scores-20260928/references/source_sha256.json": "cb52a03d3e1cd6018436d98283d25b2e7cff77543d6281c5a1f167879d5f3b8d",
+        "research/atari-paper-scores-20260928/scores_with_hns.csv": "5b646faf0bff02596f437a65f5bf7e84cffda05a9446da2c3714d70ca46bf1bf",
+        "research/atari-paper-scores-20260928/scores_with_hns.json": "67250ec61efb8493beb83403ad9f9fcac4f5498517e88f545155ee575b0b2113",
+        "research/atari-paper-scores-20260928/source_files_sha256.json": "e9b84abae88f311688ab54e35c40fc4f2f5ff4ba17122091a903e46fe1f8dae2",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-24.png": "84ec746859a319f8d86bf854ce2cbaaa03459c1875fe2cd110f2fde4c30fcb3f",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-27.png": "4308eaf69ac9b750bce439f69df4686be2061b5a6012f0821837f0980c9c1a73",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-7.png": "ad5d1ef462ca9721ed102c0ec7bdc6de4950c7f68b37afed0812780e1a9f354f",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl-9.png": "f75e87e9481b0792a249b93cb25339232d7d5284f0b2641df8491ac13cbb96c9",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl.pdf": "5b1054614b49a6009156b889a732c8e1c512c24a74e9440273036087454043eb",
+        "research/atari-paper-scores-20260928/tmp/pdfs/blendrl.txt": "af5c8b2a83a9926882e937c6cfb7d2f1ffa187bc2ab3a03542553f80203cbf6b",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm-10.png": "069f0b168b7b9ab59c6bd3e0eb4d7cdb6546025d649e246ff71ab121aa5acb3e",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm-24.png": "fe051ac3341c281ef5bbd31c01db619935a2b75e54b46abbc66443e7cabebd62",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm.pdf": "ac7ec0dc722561cee16f047f7171704fef91264ab370dbc06430713caff6805f",
+        "research/atari-paper-scores-20260928/tmp/pdfs/esbm.txt": "2831156cd25afef1cb2df017d63ee7b61fe79773d8251efce340df8198bbfbe1",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-13.png": "3e914b6920bc10e1e6b85934fb60c83c829e282766c4c94395eddfe1095ff38f",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-14.png": "cce99819997285004272a3b648819b46d5ce05a0cc3524d32718fdd3ee42b4b0",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail-16.png": "fd436092bf84c633348137c51077dd68bcfdd33b020349239bcd77094f615f87",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail.pdf": "b4734d00ed1ad16e6bafa5a3cacc1edf12fcc58348b366169e5f18143f9cd7e1",
+        "research/atari-paper-scores-20260928/tmp/pdfs/grail.txt": "319ff40205606eb26e798c8dcbb72b89e990d606cf9419f267f8762c9403dede",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge-8.png": "267c0123c7662f28bdc480c901366949f415c6577fbaa7f5daa846b2db8fbfbb",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge.pdf": "7605026617366f9861483d4c0071a28badad8ce1db445635981bf9972532f9a9",
+        "research/atari-paper-scores-20260928/tmp/pdfs/nudge.txt": "68b60bf66fb4eb90671b728c192a4cdc68e46ab00745df0978020fc452daf9af",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-17.png": "b8a87cb2eb197e5ecf654ae27b7f60c12e604377fe7451b34de9b2edd57e5ea5",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-22.png": "e21a0037f0171ab74680f346546b45a81671541b5dabac34a134b15e544dc11b",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-6.png": "66563be7f355eb1e769a342e89ebfdff1ee8beae4a83624e018ab73b3b62c7e3",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots-8.png": "4678481f0b2f482106bc26e9c93f7da62c38bc5a8a9d85d38ef5258f475dfec4",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots.pdf": "1fd6b72926951ed46a701da527770aba65ad6425d84dd184c52bf6779b60a336",
+        "research/atari-paper-scores-20260928/tmp/pdfs/scobots.txt": "97860c1031656c9986ac1a92fbab90de0e9224fce83b0448cc078d1f279300ae"
+      },
+      "original_index_sha256": "1e15bfbce33e0d8e097442106e6f46272e5fb8e964325499f4906644645d09c6",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    },
+    {
+      "original_branch": "jaxatari-scaffold-v4.1.4",
+      "parent_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "commit": "91824f22be6014ba47d7ba57bf19a2e1476a2846",
+      "preserved_ref": "refs/heads/history-local/2026-10-08/jaxatari-scaffold-v4.1.4",
+      "remote_export": false,
+      "selected_files": [
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/QUELLEN.md",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/README.md",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/SPRECHTEXT.md",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/build_slides.mjs",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/audit.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/aggregate_history.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/analyze_history.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/baseline-prefix.json.gz",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/baseline_v0.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/inspect_policy_window.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/inspect_windows.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/map_maze.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v1.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v12.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v9.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/transcript-excerpts.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v1.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v12-window.json.gz",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v12_all.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v9-window.json.gz",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v9_all.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/MEMORY.md",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/broad_candidate_v5.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/broad_incumbent.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/hypotheses.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/hypothesis_experiment.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/orientation_case.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/policy-20b5629765e9bb94d1a38f6ae9d1af46e032cbb6b3eeeef46fba05ab042631e7.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/policy-e0bb6de1a8f7f9e1d9caee68cfa8afe02d49086c1c0ccfa306dbea09a4c0a58c.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/stale_facing-trace.json.gz",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/synced_facing-trace.json.gz",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/transcript-excerpts.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/source-manifest.json",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/extract_evidence.py",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/output/Gegenbeispiele_Fallstudien_final.pptx"
+      ],
+      "source_file_sha256": {
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/QUELLEN.md": "cd0e6ca85e4ea24e10668cac63b4080ed70fbecf740fa810d992855d871635a3",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/README.md": "fa246471789ba781c77a5ce25173a852d5893ebc6660f8da19f8df83378f0bf3",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/SPRECHTEXT.md": "f63fb89642e6a38bdc2e6cd02c267f0a4d29f3fea80c25b167fa9034084bc4d9",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/build_slides.mjs": "3821651e2b0f5b3c340d7d19ec60f1662b180e06ebb93a9c326c4e4f1e21eb64",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/audit.json": "088217eadf8ca896884594b1a1312c6268f7b93452f644ac3d8f38767c856b4b",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/aggregate_history.py": "9288d9e9f1ceeb0b921cba79ae916c055fac5958a294853e0c9424408835b6b5",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/analyze_history.py": "ab2d4c1cfe08c488c1a7189bd598cd5f5181e45c67a4485d20905c57988f7aac",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/baseline-prefix.json.gz": "8ad0564e2741ecfd8700783d3c47f1aacf1405814e9661c2636f9b0d7d0c1b9a",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/baseline_v0.json": "d07617949eb71361c8b4ce6ef92b1629f861fccbc586ac403bdb07f72b5c313d",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/inspect_policy_window.py": "91ce313bb26db774e5af2eadfe175c93529e6585bf6ef3902e618a140b98b5c3",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/inspect_windows.py": "a76d6a8ce0fd55b819deeccc5e59a9093ddc2065577b5dc84b4d840d80bed291",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/map_maze.py": "718f12b50144c0e771f6211191158405a06db27a3a04939b74157c5ddb5bd9cf",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v1.py": "744164f033e2534ca2f51914f2dfff48f3416e041c762e8294458597845e0eb6",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v12.py": "e0970ca7d18168c054cfacc55107332352493cb180aa69c1dc47ee33f1688828",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/policy_v9.py": "d5a0201788f394865d9a8b7ee1abd7febca18b7ab563ba464fc4616b669e2426",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/transcript-excerpts.json": "55e9f18bed8c4458350383c0de7142cbd8c308c0d67f6c59c8aaee9e75f7589d",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v1.json": "851c98a197f490794c32ef1f4375323fc408dd6c780942b5f5bc7a1b0a344bb6",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v12-window.json.gz": "47e01b26515a06aaf1d1050ab6ac0a3fe252065881e7e026406eab795b4f18ba",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v12_all.json": "e2e8d385d76771731e10f38158b6b554f772f849ea00057b11b94204b34f651e",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v9-window.json.gz": "5f7099eed60c3e2a8cfcec3824ccd470920e37529c6c57cf08e90a3945b2883b",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/mspacman/v9_all.json": "314c3f85eddd21e33b1b327ef2ff25c61235a8c8366f56923aff334069937a76",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/MEMORY.md": "b1d2f9111b965369009566f618b89f36fe0a6018d8418dee44cf91d8972eb054",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/broad_candidate_v5.json": "71b1a0c401e605574d2754d526559a3aeb29a8fb9e919011a922fa192ef377a3",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/broad_incumbent.json": "34e5d5e81c187a64a51898a62f186a5a41ab40da4c307bc0cefe3a4a810032f5",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/hypotheses.py": "f826d3a190188302b3b970f18e2c4bb476648104bf5e7da2633ac506d5fc95dd",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/hypothesis_experiment.py": "6dc16812d2d3d2b665957e880d1973a3336104a9893f744361aa1994b5601394",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/orientation_case.json": "e5be2ad6799e4bb937ab7f678f0bd6d31826cd5f85d5ffdd9ff1f31f046dfc0d",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/policy-20b5629765e9bb94d1a38f6ae9d1af46e032cbb6b3eeeef46fba05ab042631e7.py": "20b5629765e9bb94d1a38f6ae9d1af46e032cbb6b3eeeef46fba05ab042631e7",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/policy-e0bb6de1a8f7f9e1d9caee68cfa8afe02d49086c1c0ccfa306dbea09a4c0a58c.py": "e0bb6de1a8f7f9e1d9caee68cfa8afe02d49086c1c0ccfa306dbea09a4c0a58c",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/stale_facing-trace.json.gz": "fa0323548e1ec8e6461ce9b41eb49203423534b85b5f6a365201130e83c2ef45",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/synced_facing-trace.json.gz": "52376d086888f4b216988b3bed2c3eb9cfcdeb44b60b372fb5ede66126a9a4d0",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/seaquest/transcript-excerpts.json": "2d080292ebe2499abf1a2ba8f29d53c303afce8c2ef7bf4431f54625d33a23c1",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/evidence/source-manifest.json": "ad81b66f5abefdc5c9dcfe6b901b539364ace979618ca7dfc3ce08777f86c0b5",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/extract_evidence.py": "40af8e2dd8bf443d6af583d7c71796c2fbcdc2b9ecce6a3c01f50e794c1b5c12",
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/output/Gegenbeispiele_Fallstudien_final.pptx": "6bbf8e676fa867c75cdd1a33bf0ff6bf98dfb8d8140470cf8c157e685d9aefa1"
+      },
+      "original_index_sha256": "5ab61941b6f0f05f6322eadceee853deff71af4bf77ebbf634328104acd49e47",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    },
+    {
+      "original_branch": "main",
+      "parent_commit": "2fde973f1ba71564a7a715e9397b79136be70a68",
+      "commit": "6a7ef32311adb703fd875be0de00c0fef7b1c795",
+      "preserved_ref": "refs/heads/history/2026-10-12/worktree/main",
+      "remote_export": true,
+      "selected_files": [
+        "PROJECT_STATE.md",
+        "research/jaxatari/analyses/a2-all-runs-20261001/report.json"
+      ],
+      "source_file_sha256": {
+        "PROJECT_STATE.md": "be6001c47b594bdc4bd2c280288a3d3ebeed18a242857106e034a2491c1c2416",
+        "research/jaxatari/analyses/a2-all-runs-20261001/report.json": "3329e03654c187de7dd6c98b321f2e8c337e72b738e50ad17b2d5dc5e0f013c2"
+      },
+      "original_index_sha256": "3fea59977b2f8b779758f8aa2b2a420418e35cde35f8499a69b0f07e6efe6646",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    },
+    {
+      "original_branch": "frostbite-v5",
+      "parent_commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
+      "commit": "74e740c41e9339720f56c75ac17a0f1170af7811",
+      "preserved_ref": "refs/heads/history/2026-10-08/worktree/frostbite-v5",
+      "remote_export": true,
+      "selected_files": [
+        "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json"
+      ],
+      "source_file_sha256": {
+        "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json": "6bcaccd650e9f4ad49024c44577176b7602cf2d6643026d7ddb61cbf90f9f9ad"
+      },
+      "original_index_sha256": "a25df6983de7ee2cb7ee67bdcf1a7a2657377a4eee753a2a684d98f5119256ed",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    },
+    {
+      "original_branch": "mspacman-v5.1",
+      "parent_commit": "8856d86b47050f566283277781dea0f0962963f5",
+      "commit": "c9ffe434168362c9bb78b145722e56743e3312c8",
+      "preserved_ref": "refs/heads/history/2026-10-08/worktree/mspacman-v5.1",
+      "remote_export": true,
+      "selected_files": [
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md",
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json"
+      ],
+      "source_file_sha256": {
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md": null,
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json": null
+      },
+      "original_index_sha256": "29531d43e4f7896a60080bcb777206de92234f66ea602d7fe70ccfd528415abb",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    },
+    {
+      "original_branch": "eval/montezuma-jax-transfer-20260924",
+      "parent_commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554",
+      "commit": "51595594849791fc034a52202c79fa2f518b684d",
+      "preserved_ref": "refs/heads/history/2026-10-12/worktree/eval/montezuma-jax-transfer-20260924",
+      "remote_export": true,
+      "selected_files": [],
+      "source_file_sha256": {},
+      "original_index_sha256": "e626c9bd1cbb1a50ce6d5293493015fa94193a3c6a34ba6d8f02acb1908be5f8",
+      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
+    }
+  ],
+  "tags": [
+    {
+      "original_ref": "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03",
+      "preserved_ref": "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03",
+      "object": "1252047a410951130cf218ac4dfba38b1c9ffd2f",
+      "commit": "fa8cf631c15816eb284d65c3abb40aeb484d40ff"
+    },
+    {
+      "original_ref": "refs/tags/pristine/seaquest",
+      "preserved_ref": "refs/tags/pristine/seaquest",
+      "object": "f588c7d912b023ccd5eb6fe144c49738d31050d0",
+      "commit": "f588c7d912b023ccd5eb6fe144c49738d31050d0"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/archive/seaquest/original-distillation-2026-08-30",
+      "preserved_ref": "refs/tags/source/seaquest-framework/archive/seaquest/original-distillation-2026-08-30",
+      "object": "0a08d2a5e7f5b23f47ba6fdbcebfe5fec67117e0",
+      "commit": "c69588f060a5af1f7f2c7d2e5d0c53985ff7eb1c"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/pristine/seaquest",
+      "preserved_ref": "refs/tags/source/seaquest-framework/pristine/seaquest",
+      "object": "f588c7d912b023ccd5eb6fe144c49738d31050d0",
+      "commit": "f588c7d912b023ccd5eb6fe144c49738d31050d0"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/result/bankheist/2026-08-31",
+      "preserved_ref": "refs/tags/source/seaquest-framework/result/bankheist/2026-08-31",
+      "object": "73e9173956670a29fc9cf2c537dd2b91d1def304",
+      "commit": "73e9173956670a29fc9cf2c537dd2b91d1def304"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/result/frostbite/2026-08-30",
+      "preserved_ref": "refs/tags/source/seaquest-framework/result/frostbite/2026-08-30",
+      "object": "877f135df572cac522dad4b1f2cf0e5119016596",
+      "commit": "877f135df572cac522dad4b1f2cf0e5119016596"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/result/kangaroo/2026-08-31",
+      "preserved_ref": "refs/tags/source/seaquest-framework/result/kangaroo/2026-08-31",
+      "object": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
+    },
+    {
+      "original_ref": "refs/tags/source/seaquest-framework/result/venture/2026-08-31",
+      "preserved_ref": "refs/tags/source/seaquest-framework/result/venture/2026-08-31",
+      "object": "0465f24d34c463ebac27369f6bbc81bb948fe1dd",
+      "commit": "0465f24d34c463ebac27369f6bbc81bb948fe1dd"
+    }
+  ],
+  "registered_worktrees": 95,
+  "scope": "All pre-publication ordinary Foundry heads retained exactly; earlier history refs unchanged. No NUDGE or symbolic-ce-repair history imported.",
+  "local_only": "Downloaded-paper collections, generated duplicates and bulk runtime stores remain local and are not GitHub payload."
+}

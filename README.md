@@ -7,9 +7,12 @@ Python code. This research explores how far that loop can go with a limited
 interaction budget, and where the simulator or evaluation contract changes the
 answer.
 
-> **Supervisor preview · 8 October 2026.** Results are exploratory placeholders
+> **Private supervisor preview · 12 October 2026.** Results are exploratory placeholders
 > for the final scientific protocols. The figures describe retained runs;
 > they do not establish a controlled comparison or ALE benchmark performance.
+
+The selected results retain their **8 October snapshot**. Historical ALE/OCAtari
+case studies and the later JAXAtari experiments have different contracts.
 
 ```mermaid
 flowchart LR
@@ -33,7 +36,14 @@ replays its original panel. Scores across games use different scales.
 | [Results](results/README.md) | Episode distributions, six game pages, complete central-run inventory and qualifications |
 | [Method](docs/METHOD.md) | The learning loop, observation boundary and scaffold variants |
 | [Implementation snapshots](implementations/README.md) | Two small, pinned source selections for code review |
+| [Research lineage](docs/RESEARCH_LINEAGE.md) | Foundry scope, historical method studies and selected material formerly stored in NUDGE |
+| [Manuscript drafts](paper/README.md) | Proposed method and retrospective case studies, with their original limits |
 | [History & provenance](archive/README.md) | Preserved branches, original evidence and the scope of this cleanup |
+
+This repository concerns **coding-agent discovery of executable Atari policies**.
+NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain
+independent projects. The [selected historical imports](archive/nudge-foundry/README.md)
+preserve Foundry-related author material with exact source manifests.
 
 The next scientific milestone is a fixed protocol with independent replicates,
 matched conditions and explicit simulator-fidelity checks. This first release

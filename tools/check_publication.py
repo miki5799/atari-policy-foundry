@@ -47,33 +47,42 @@ def git(*args: str) -> str | None:
 
 def main() -> int:
     errors: list[str] = []
-    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "exact_source_files": 0}
+    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "exact_source_files": 0, "imported_source_files": 0}
     parsed_json: dict[str, object] = {}
     exact_source_files: set[Path] = set()
     inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
-    for source_manifest in sorted((ROOT / "implementations").glob("*/SOURCE_MANIFEST.json")):
+    manifests = sorted((ROOT / "implementations").glob("*/SOURCE_MANIFEST.json"))
+    manifests += sorted((ROOT / "archive/nudge-foundry").glob("*/SOURCE_MANIFEST.json"))
+    for source_manifest in manifests:
         relative_manifest = source_manifest.relative_to(ROOT).as_posix()
         try:
             source = json.loads(source_manifest.read_text(), object_pairs_hook=unique_keys)
             source_commit = source["source_commit"]
             if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
                 raise ValueError("invalid source_commit")
-            for record in source["files"]:
+            for record in source["files"] + source.get("license_files", []):
                 target = (source_manifest.parent / record["path"]).resolve()
-                if not target.is_relative_to(source_manifest.parent):
-                    raise ValueError("source file path leaves its snapshot")
+                if not target.is_relative_to(ROOT):
+                    raise ValueError("source file path leaves the repository")
                 if target in exact_source_files:
                     raise ValueError("duplicate source file")
                 data = target.read_bytes()
                 if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
                     errors.append(f"{relative_manifest}: source file integrity mismatch: {record['path']}")
-                if inside_git:
+                imported = source_manifest.is_relative_to(ROOT / "archive/nudge-foundry")
+                if inside_git and not imported:
                     original_blob = git("rev-parse", "--verify", f"{source_commit}:{record['path']}")
                     copied_blob = git("hash-object", str(target))
                     if original_blob != record["git_blob"] or copied_blob != record["git_blob"]:
                         errors.append(f"{relative_manifest}: source Git blob mismatch: {record['path']}")
+                if imported:
+                    blob = record.get("git_blob")
+                    if blob is not None and hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() != blob:
+                        errors.append(f"{relative_manifest}: imported Git blob mismatch: {record['path']}")
+                    counts["imported_source_files"] += 1
                 exact_source_files.add(target)
-                counts["exact_source_files"] += 1
+                if not imported:
+                    counts["exact_source_files"] += 1
         except (OSError, KeyError, TypeError, ValueError) as exc:
             errors.append(f"{relative_manifest}: {exc}")
     files = sorted(
@@ -166,6 +175,22 @@ def main() -> int:
                     actual = git("rev-parse", "--verify", f"refs/remotes/origin/{preserved}^{{commit}}")
                 if actual != commit:
                     errors.append(f"archive/branches.json: preserved ref mismatch for {original}")
+                else:
+                    counts["history_refs"] += 1
+
+    latest = parsed_json.get("archive/history-20261012.json")
+    if isinstance(latest, dict):
+        for row in latest.get("branches", []) + latest.get("working_tree_snapshots", []) + latest.get("tags", []):
+            ref = row.get("preserved_ref")
+            identity = row.get("object", row.get("commit"))
+            if not isinstance(ref, str) or not isinstance(identity, str) or not re.fullmatch(r"[0-9a-f]{40}", identity):
+                errors.append("archive/history-20261012.json: invalid preserved identity")
+            elif inside_git:
+                actual = git("rev-parse", "--verify", ref)
+                if actual is None and ref.startswith("refs/heads/"):
+                    actual = git("rev-parse", "--verify", ref.replace("refs/heads/", "refs/remotes/origin/", 1))
+                if actual != identity:
+                    errors.append(f"archive/history-20261012.json: preserved ref mismatch: {ref}")
                 else:
                     counts["history_refs"] += 1
 

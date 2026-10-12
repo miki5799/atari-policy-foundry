@@ -12,6 +12,12 @@ All **99 original branch tips** are preserved verbatim as
 each full commit ID. The private GitHub repository includes those history
 branches alongside the curated default view.
 
+The [12 October preservation manifest](history-20261012.json) maps all **100
+pre-publication ordinary heads** to their exact retained refs. Ninety-seven
+unchanged tips reuse the 8 October refs; newer coordination, Montezuma diagnostic
+and prepared publication tips use `history/2026-10-12/…`. All eight original
+tags retain their exact objects. No source branch was deleted or reset.
+
 | Original material | Preserved branch | Useful path at that branch |
 |---|---|---|
 | Coordination state and consumed panels | `history/2026-10-08/main` | `PROJECT_STATE.md`, `consolidation/CONSUMED_PANELS.json` |
@@ -43,6 +49,12 @@ untracked collections stay under local `history-local/2026-10-08/…` branches.
 The latter include downloaded paper caches and generated presentation material.
 They remain available on the research machine and are not pushed to GitHub.
 
+The 12 October manifest records six dirty worktrees. Four research snapshots
+are included in the private export; two collection snapshots remain local.
+Unchanged working trees reuse their earlier snapshot. The new Montezuma skull
+diagnostic is preserved as work in progress; publication does not promote it
+into an evaluated result or change its reservation status.
+
 The central raw run store, retained archives, dependency environments, source
 checkouts and original Seaquest checkout remain in place. They are excluded
 from the review export. Compact result metadata records source hashes, while
@@ -59,6 +71,11 @@ zero new gameplay frames and zero panel consumption.
 The completed coordination entry is also exported separately as
 `history/2026-10-09/coordination@7d34c82`. The immutable 8 October snapshot above
 continues to identify the pre-cleanup state.
+
+Selected [Foundry research material from NUDGE](nudge-foundry/README.md) is
+preserved as exact author-file snapshots with original source manifests. NUDGE
+and symbolic-ce-repair remain independent repositories. The publication event
+is recorded in [publication-20261012.json](publication-20261012.json).
 
 The original measurement records keep their historical scope. The selected
 preview results are a dated metadata snapshot; they do not silently revise

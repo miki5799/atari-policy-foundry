@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-12",
+  "destination": "https://github.com/miki5799/atari-policy-foundry",
+  "required_visibility": "private",
+  "status": "prepared-for-authorized-publication",
+  "authorization": "User explicitly requested Foundry cleanup, selective Foundry-related NUDGE imports and publication to the private atari-policy-foundry repository while preserving history and keeping NUDGE/symbolic-ce-repair independent.",
+  "ordinary_heads_preserved": 100,
+  "original_tags_preserved": 8,
+  "private_history_refs_in_payload": 116,
+  "working_snapshots": 6,
+  "selected_imports": [
+    {
+      "collection": "components",
+      "source_commit": "3f3bb889684f1798c38510e42fd19fddabdbdeba",
+      "files": 45,
+      "bytes": 371984,
+      "manifest": "archive/nudge-foundry/components/SOURCE_MANIFEST.json"
+    },
+    {
+      "collection": "figures",
+      "source_commit": "66e77f2b84eab8913340dcb89129b1f2aab4e7df",
+      "files": 7,
+      "bytes": 1671319,
+      "manifest": "archive/nudge-foundry/figures/SOURCE_MANIFEST.json"
+    },
+    {
+      "collection": "research",
+      "source_commit": "66e77f2b84eab8913340dcb89129b1f2aab4e7df",
+      "files": 20,
+      "bytes": 1691659,
+      "manifest": "archive/nudge-foundry/research/SOURCE_MANIFEST.json"
+    }
+  ],
+  "new_game_frames": 0,
+  "new_learner_runs": 0,
+  "new_evaluations": 0,
+  "new_panel_consumption": 0,
+  "scope": [
+    "Selected results retain 2026-10-08 metadata snapshot",
+    "Historical author-file imports retain exact bytes and original qualifications",
+    "NUDGE and symbolic-ce-repair source files, branch tips and working state remain unchanged",
+    "No donor Git histories were merged",
+    "Bulk stores, dependencies, ROMs and history-local remain local",
+    "Ongoing diagnostic work is preserved as working state, not a new published result"
+  ],
+  "checks": {
+    "history_preservation_manifest": "history-20261012.json",
+    "credential_and_size_audit": "publication-hygiene-20261012.json",
+    "publication_validator": "passed: 213 ref checks, 114 original source files and 72 imported donor files",
+    "private_remote_verification": "private:true; branches empty before upload"
+  }
+}
