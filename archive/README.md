@@ -51,9 +51,9 @@ They remain available on the research machine and are not pushed to GitHub.
 
 The 12 October manifest records six dirty worktrees. Four research snapshots
 are included in the private export; two collection snapshots remain local.
-Unchanged working trees reuse their earlier snapshot. The new Montezuma skull
-diagnostic is preserved as work in progress; publication does not promote it
-into an evaluated result or change its reservation status.
+Unchanged working trees reuse their earlier snapshot. The Montezuma skull
+diagnostic's working state and subsequently committed completion are preserved
+with their original scope; the selected results remain an 8 October snapshot.
 
 The central raw run store, retained archives, dependency environments, source
 checkouts and original Seaquest checkout remain in place. They are excluded
@@ -76,6 +76,13 @@ Selected [Foundry research material from NUDGE](nudge-foundry/README.md) is
 preserved as exact author-file snapshots with original source manifests. NUDGE
 and symbolic-ce-repair remain independent repositories. The publication event
 is recorded in [publication-20261012.json](publication-20261012.json).
+
+The completed 12 October publication entry is retained separately at
+`history/2026-10-12/publication-coordination@c3aa67b`. It includes the latest
+consumed-panel ledger and points to the concurrently completed Montezuma
+diagnostic at `history/2026-10-12/montezuma-finalized-diagnostic@f142a9f`.
+These two additional refs supplement the 116 original export refs; the dated
+preservation manifest remains an exact record of its pre-publication inputs.
 
 The original measurement records keep their historical scope. The selected
 preview results are a dated metadata snapshot; they do not silently revise

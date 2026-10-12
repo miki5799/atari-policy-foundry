@@ -4,9 +4,9 @@
   "destination": "https://github.com/miki5799/atari-policy-foundry",
   "required_visibility": "private",
   "scope": {
-    "history_and_tag_refs": 116,
-    "unique_history_blobs": 5042,
-    "history_blob_bytes": 245727280,
+    "history_and_tag_refs": 118,
+    "unique_history_blobs": 5045,
+    "history_blob_bytes": 246577771,
     "largest_history_blob_bytes": 6807185,
     "blobs_over_50_mib": 0,
     "curated_files_scanned": 257,

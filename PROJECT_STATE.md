@@ -26,8 +26,16 @@ consumed-panel ledger and subsequent implementation reservations before any
 continuation; the older ledger above is historical.
 
 The private working-state snapshot `history/2026-10-12/worktree/main` also
-preserves the uncommitted skull-diagnostic reservation present at publication.
-Consult this and newer retained-source records when checking panel freshness.
+preserves coordination edits and the diagnostic state present during preparation.
+The latest completed publication entry and consumed-panel ledger are at
+`history/2026-10-12/publication-coordination@c3aa67b`. They include the concurrently
+completed skull diagnostic, retained at
+`history/2026-10-12/montezuma-finalized-diagnostic@f142a9f`.
+Consult these and newer retained-source records when checking panel freshness.
+
+The private GitHub publication and its exact preserved refs were verified.
+The [publication receipt](archive/publication-20261012.json) records the first
+published commit, source boundaries and checks.
 
 NUDGE and symbolic-ce-repair remain independent. Imported documents and
 prototypes retain their original contracts and are not current run instructions.

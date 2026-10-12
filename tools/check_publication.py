@@ -47,7 +47,7 @@ def git(*args: str) -> str | None:
 
 def main() -> int:
     errors: list[str] = []
-    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "exact_source_files": 0, "imported_source_files": 0}
+    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "local_only_refs_absent": 0, "exact_source_files": 0, "imported_source_files": 0}
     parsed_json: dict[str, object] = {}
     exact_source_files: set[Path] = set()
     inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
@@ -189,8 +189,25 @@ def main() -> int:
                 actual = git("rev-parse", "--verify", ref)
                 if actual is None and ref.startswith("refs/heads/"):
                     actual = git("rev-parse", "--verify", ref.replace("refs/heads/", "refs/remotes/origin/", 1))
-                if actual != identity:
+                if actual is None and row.get("remote_export") is False and ref.startswith("refs/heads/history-local/"):
+                    counts["local_only_refs_absent"] += 1
+                elif actual != identity:
                     errors.append(f"archive/history-20261012.json: preserved ref mismatch: {ref}")
+                else:
+                    counts["history_refs"] += 1
+
+    receipt = parsed_json.get("archive/publication-20261012.json")
+    if isinstance(receipt, dict):
+        for row in receipt.get("additional_preserved_refs", []):
+            ref, identity = row.get("ref"), row.get("commit")
+            if not isinstance(ref, str) or not ref.startswith("refs/heads/history/") or not isinstance(identity, str) or not re.fullmatch(r"[0-9a-f]{40}", identity):
+                errors.append("archive/publication-20261012.json: invalid additional preserved identity")
+            elif inside_git:
+                actual = git("rev-parse", "--verify", ref)
+                if actual is None:
+                    actual = git("rev-parse", "--verify", ref.replace("refs/heads/", "refs/remotes/origin/", 1))
+                if actual != identity:
+                    errors.append(f"archive/publication-20261012.json: preserved ref mismatch: {ref}")
                 else:
                     counts["history_refs"] += 1
 
