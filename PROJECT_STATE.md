@@ -1,5 +1,20 @@
 # Current research state
 
+## Montezuma fidelity status and semantic distinction — 12 October 2026
+
+User requested full ALE fidelity and durable separation of fidelity mismatches,
+learning/observation consistency, and renderer/adapter differences. Consistent
+alternative dynamics are not by themselves defects preventing new learning;
+object-only aliasing and physics/observation contradictions require separate
+analysis. Original policy behavior remains frozen; adapter porting only.
+Local JAXAtari montezuma-fidelity@88095dfc MZR core/renderer/rooms match tested
+source a82a2ed after package namespace normalization; main game only adds renamed
+Action import. No policy/runtime rerun: existing4900 vs ALE38400 retain historical
+scope. Archived screenshots and native-coordinate plot reused/generated; zero
+new native frames, seeds or panel consumption, existing ledger unchanged.
+Evidence: eval/montezuma-jax-transfer-20260924@8a8d8d9,
+research/evaluations/montezuma-fidelity-status-20261012/STATUS.md.
+
 ## Private supervisor publication preview — 9 October 2026
 
 User-authorized first GitHub cleanup completed on
