@@ -18673,5 +18673,28 @@
     "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/result.json",
     "evidence": "eval/montezuma-jax-transfer-20260924@f142a9f:research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md",
     "limitations": "Diagnostic reusable seeds; no learning/held-out/complete Atari parity claim. Four entry phases and active two-skull pair validated, not all later single-survivor/death behavior. Corrected episode capped20k decisions inroom23 rope loop, not game-over."
+  },
+  "private_foundry_publication_20261012": {
+    "date": "2026-10-12",
+    "status": "published-private-and-ref-verified",
+    "repository": "https://github.com/miki5799/atari-policy-foundry",
+    "first_publication_commit": "3d47d859170895a2a932f30a242e041c5e264dd2",
+    "publication_branch": "publication/supervisor-review-20261008",
+    "evidence": "archive/publication-20261012.json",
+    "ordinary_heads_preserved": 100,
+    "original_tags_preserved": 8,
+    "initial_private_history_refs_verified": 116,
+    "imported_author_files": 72,
+    "new_native_frames": 0,
+    "new_final_panels": 0,
+    "learner_launches": 0,
+    "policy_evaluations": 0,
+    "donor_repositories_unchanged": [
+      "NUDGE",
+      "symbolic-ce-repair"
+    ],
+    "additional_coordination_ref": "history/2026-10-12/publication-coordination",
+    "concurrent_completed_diagnostic_ref": "history/2026-10-12/montezuma-finalized-diagnostic",
+    "scope": "Private reading surface and historical preservation only; concurrent diagnostic is independently scoped. Selected results keep their 8 October snapshot; raw stores and history-local stay local."
   }
 }

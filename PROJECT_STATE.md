@@ -1,5 +1,29 @@
 # Current research state
 
+## Private Atari Policy Foundry publication completed — 12 October 2026
+
+User-authorized independent publication is available at
+https://github.com/miki5799/atari-policy-foundry (verified private).
+First published main: publication/supervisor-review-20261008@3d47d85.
+The curated review surface contains concise illustrated READMEs, dated preliminary
+results and selected Foundry-only NUDGE manuscripts, prototypes and five figures.
+All 72 imported author files have exact-byte/source manifests; no donor Git
+history was merged. NUDGE and symbolic-ce-repair remain independent and unchanged.
+All 100 pre-publication ordinary heads and eight original tag objects were
+preserved; 116 history/tag refs were verified against the uploaded object IDs.
+Six dirty worktrees were snapshotted without changing their files or staging;
+four research snapshots are private-export history, two collection snapshots
+remain local. Raw runtime stores, dependencies and original checkouts remain local.
+The concurrently completed Montezuma diagnostic is additionally retained at
+history/2026-10-12/montezuma-finalized-diagnostic@f142a9f; it does not revise the
+selected 8 October results or become a held-out claim. This coordination entry is
+retained at history/2026-10-12/publication-coordination.
+Checks: editorial links/JSON, exact source hashes, history identities and private
+remote; full credential-pattern scan had zero matches. This publication work
+ran no games, learners or policy evaluations and consumed no frames or panels.
+Evidence: publication branch archive/publication-20261012.json,
+archive/history-20261012.json and archive/publication-hygiene-20261012.json.
+
 ## Montezuma room5 skull geometry and entry phase corrected — 12 October 2026
 
 JAXAtari montezuma-fidelity@433b5750 replaces room5 pair112/95 with115/131,
