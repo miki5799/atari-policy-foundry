@@ -1,5 +1,15 @@
 # Current research state
 
+## MZR diagnosis workflow preferences — 13 October 2026
+
+User separates new test development from fidelity fixes; prioritize targeted
+empirical evidence and reuse compiled evaluators. Treat plateaus as opportunities
+for parallel causal work, not universal stopping rules. Subagents/tools and interim
+conclusions explicitly permitted; report actual running status. Preserve failures,
+frame accounting and source identity with less ad hoc preparation/reporting.
+Detailed coordinator instructions (not discovery input):
+research/jaxatari/coordination/mzr-fidelity-workflow-20261013/WORKFLOW.md.
+
 ## Private Atari Policy Foundry publication completed — 12 October 2026
 
 User-authorized independent publication is available at
