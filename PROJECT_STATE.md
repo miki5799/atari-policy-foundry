@@ -1,5 +1,21 @@
 # Current research state
 
+## Dashboard critical review — 13 October 2026
+
+Standalone dashboard source `feat/research-workspace-redesign@1fde0de` reviewed;
+findings retained in documentation commit `54d7c9a`. Existing 37 Python cases,
+JS suites and 18 workspace groups pass. Actual SVG export claims complete
+matching contracts for nine incomplete-contract observations and drops the UI
+warning. A dismissed Frostbite link silently opens latest Ms. Pac-Man; synthetic
+missing-result probe retains successful cached scores without a stale warning.
+Terminal-row process markers and default mobile navigator also need correction.
+124 discovered runs, 97 eligible panels, only 19 eligible complete protocols;
+counts are this review snapshot. Process inspection denied in review sandbox,
+so active file states are not confirmed running learners. No application fix,
+new game frames, learner/evaluator launches, reservations or panel consumption.
+Evidence: `dashboard-atari-learner/reviews/dashboard-review-20261013.json`.
+Earlier implementation and validation records retain their historical scope.
+
 ## MZR diagnosis workflow preferences — 13 October 2026
 
 User excludes test development and comprehensive suites from current MZR work.

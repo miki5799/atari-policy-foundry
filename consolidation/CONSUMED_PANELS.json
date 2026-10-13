@@ -9983,6 +9983,22 @@
   ],
   "maintenance_events": [
     {
+      "date": "2026-10-13",
+      "action": "standalone-dashboard-critical-review",
+      "status": "reviewed-findings-not-fixed",
+      "standalone_branch": "feat/research-workspace-redesign",
+      "standalone_commit": "54d7c9a24c35607a05fbdb4b63665a34751fad89",
+      "reviewed_source_commit": "1fde0de",
+      "evidence": "dashboard-atari-learner/reviews/dashboard-review-20261013.json",
+      "scope": "Source, live metadata, desktop/mobile browser and actual SVG export review. 37 Python cases, existing JS suites and 18 workspace groups passed. Export caveat loss, hidden-link fallback, cached-only result freshness and UI issues reproduced; no application fixes.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false,
+      "limits": "Dated 124-run discovery snapshot; 97 eligible score panels but only 19 complete protocols among them. ps denied in review sandbox; active lifecycles unconfirmed. No paper-value, runtime-parity or comprehensive browser re-audit."
+    },
+    {
       "date": "2026-09-28",
       "kind": "asset-location-migration",
       "branch": "maintenance/jaxatari-system-assets-20260928",
