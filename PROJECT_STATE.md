@@ -1,20 +1,5 @@
 # Current research state
 
-## Montezuma first-level continuation — partial, 13 October 2026
-
-JAXAtari montezuma-fidelity@6038c0cf retains native climbing, skull, snake,
-item, timer/RNG and bonus corrections; original policy unchanged. Local bonus
-suffix reached20900 and natural JAX end11322, matching ALE through11311.
-Reset arm on642a26cc reached18900 and exposed an earlier shared walking-mask
-regression at3745. Final room20 isolation was not re-evaluated: user stopped
-agents and further tests/regressions after more than80min. Full parity remains
-unverified; static object/pixel differences and next-level semantics remain.
-Batched JIT/checkpoint suffixes now6–11s; earlier repeated reset prefixes were
-inefficient. No tests developed/run or held-out claim. Evidence
- eval/montezuma-jax-transfer-20260924@f51763b:
-research/evaluations/montezuma-fidelity-frontier-20261013/RESULT.md.
-Consumed reusable JAX100001790; see canonical ledger for retained arm totals.
-
 ## Paper visual design study v2 — 13 October 2026
 
 Bolder alternative retained at publication/supervisor-review-20261008@27effc9,
@@ -35,42 +20,6 @@ are explicitly not learned-policy replays. Source hashes, plotted records,
 standalone vector figures and build script accompany the PDF. No game execution,
 new frames, seeds, evaluations or panel consumption. No push.
 
-## Montezuma first-snake collision demonstrator — 13 October 2026
-
-English40.03s chapter: identical recorded first-jump inputs from reachable ALE
-standing x32, compared with historical pre-/post-pixel-contact source snapshots.
-ALE and isolated fix preserve6 lives; old JAX loses a life at local tick25 and
-holds the player in death pause. Source diff alters contact only. Diagram explains
-3×1px overlap in next-pose boxes vs zero overlap in prior-drawn sprite pixels;
-both contact shape and timing change, not a mask-only ablation. Slow motion,
-freeze, rewind, corrected replay and life outcomes; later real ALE deaths excluded.
-Controlled historical diagnostic, no new full policy rollout or policy changes.
-3643 replay frames including ALE setup, reused consumed seeds100001777/100001781.
-No new seeds/panels, tests, source edits, learning or room23 work. H.2641520×800,
-30fps; metadata/previews checked and full video decoded. HUD omitted; normalized
-lives shown, ALE display+1tick explicitly labeled. Inputs/source identity retained.
-Video: outputs/montezuma-snake-demo-20261013/snake-contact-demo-en.mp4.
-Evidence: eval/montezuma-jax-transfer-20260924@3cd58c2,
-research/evaluations/montezuma-snake-demo-20261013/README.md.
-
-## Montezuma room23 right-rope center corrected — 13 October 2026
-
-JAXAtari montezuma-fidelity@83a52934 uses shared rope width2 at right-room23
-columns87/88 for collision, attachment, native objects, sensor and renderer.
-Player now attaches84,98 at4764 instead83,98, then DOWN reaches84,99 at4765.
-Original frozen policy unchanged; positions/rewards/life-loss match saved ALE
-through4841, requested actions through1208. Former right-rope loop exits; short
-1280-decision segment ends room32/6000/four total lives. Later trajectory is not
-claimed ALE-identical after first left-rope endpoint divergence4842/action1209.
-That separate left-rope issue and other static geometry remain uncorrected.
-One compiled5132-frame segment19.2s; no tests developed/run or broad regressions.
-Fresh reusable diagnostic JAX100001789 reserved via integrated journal;5132/15000
-frames, reference/policy/assets and committed executed bytes verified. No learning,
-held-out or full-game parity claim. Evidence eval/montezuma-jax-transfer-20260924
-@5e6a42c:research/evaluations/montezuma-right-rope-20261013/RESULT.md.
-Raw checkpoints/traces/focus .local/jaxatari/evaluations/montezuma-right-rope-20261013/.
-Ledger/shared registry completed; source clean, no push.
-
 ## Storage re-audit — 13 October 2026
 
 Read-only file inventory confirms30.098GB allocated file blocks /29.756GB logical
@@ -87,83 +36,6 @@ Fresh GitHub bare clone52.448MB plus main tracked blobs27.871MB confirms80.3MB.
 Three old central records still say learning; ps denied, stopped writers unproven.
 No games, learners, tests, frames, reservations or panel consumption. Evidence:
 research/jaxatari/coordination/storage-audit-20261013/evidence.json.
-
-## Montezuma isolated landing demonstrator — 13 October 2026
-
-English39.8s chapter explains first Player divergence130 vs landing131,
-then explicitly rewinds and applies only the actual isolated landing snapshot.
-Fast-forward, all-native-frame slow motion, full-room/detail views, coordinate
-outlines, landing event markers and matched-prefix progress129→588. Same retained
-ALE inputs in all three arms. Captured160 transitions/arm,480 total using consumed
-diagnostic seeds; no new policy decisions, seeds, tests, source fixes or room23 work.
-ALE screenshot pose lags RAM one tick in this scene; video explicitly labels
-state/image indices and aligns ALE image+1tick. Agreement is Player coordinates,
-not complete state/pixel fidelity; no downstream policy-action cause asserted.
-1520×800,30fps,H.264; metadata/previews checked and full MP4 decoded successfully.
-Video: outputs/montezuma-landing-demo-20261013/landing-fix-demo-en.mp4.
-Evidence: eval/montezuma-jax-transfer-20260924@1690140,
-research/evaluations/montezuma-landing-demo-20261013/README.md.
-
-## Montezuma persistent OC diagnosis and first room23 dynamic correction — 13 October 2026
-
-JAXAtari montezuma-fidelity@7ceea568 integrates OC-Parity alignment ee1ff00e,
-persistent JSONL/NPZ query access, cached JIT/action mapping, online exact native
-and requested-action/object events, complete state/policy/sensor checkpoints,
-on-demand images and base-plus-delta identity without tests/pytest packages.
-Run journal handles canonical ledger/newer reservation checks and frame charging;
-compact resume focus points to the first open cause/file/next comparison.
-Original frozen policy/dependencies unchanged. First room23 native mismatch4723:
-ALE holds on left rope under UPRIGHT; JAX climbed. Shared horizontal-input priority
-now holds ropes as ladders. Player/reward/life exact through4763, requested actions
-through1188, key collected4749 for total6000. Next separate issue4764: right-rope
-anchor83 vs ALE84; policy action differs1189. Static object/render mismatches
-remain separately reported; right-rope geometry left for next task. Complete
-room23 checkpoint retained; four resumed native rows match original recorded
-local state exactly even after tool/commit metadata changes. Warm20-frame replay
-0.038s; baseline5052 frames23.7s, fixed4892 frames19.9s.9976 diagnostic native
-frames including4 image-replay ticks, under30k; fresh reusable JAX100001788,
-retained ALE reference hashes verified. Setup import failure before reset0 frames
-preserved. No tests developed/run, broad regressions, learning or held-out claim.
-Source committed clean; essential evidence eval/montezuma-jax-transfer-20260924
-@c58b753:research/evaluations/montezuma-parity-room23-20261013/RESULT.md.
-Raw traces/checkpoints/source blobs under .local/jaxatari/evaluations/
-montezuma-parity-room23-20261013/. Ledger/shared registry completed; no push.
-
-## Montezuma three-video comparison rendered — 13 October 2026
-
-Three original-policy videos share native frames0–4628 (77.17s), at30fps:
-ALE Original, MZR old433b575, MZR newa7dad812. Each replays its own recorded
-policy actions and matches its retained trajectory; final scores5900/2900/5900,
-rooms23/21/23 and total lives4/3/4. H.264 clips decoded through final frame.
-13884 replay frames, consumed diagnostic seeds explicitly reused; zero fresh
-seeds, panels, policy decisions, tests, source edits or room23 continuation.
-Final entry frame reveals ALE outgoing background vs JAX destination background;
-render parity remains distinct from Player/reward/life/action prefix parity.
-Local videos: outputs/montezuma-comparison-20261013/{ale,old,new}.mp4.
-Evidence: eval/montezuma-jax-transfer-20260924@b528d72,
-research/evaluations/montezuma-comparison-videos-20261013/README.md.
-
-## Montezuma chronological fidelity prefix through room23 entry — 13 October 2026
-
-JAXAtari montezuma-fidelity@a7dad812 corrects landing/rope/conveyor contact,
-collectible pixel contact and cadence, delayed room initialization/anchors,
-upper floors, global hazard/enemy clocks, rolling-skull direction persistence,
-ladder handoff, spider anchors and sword-kill pause. Original frozen policy and
-its dependencies remain unchanged; adapter port adds OCAtari first-room dynamic
-slot reset ordering. Final policy reaches room23 entry at native4628/decision1154
-with5900. All requested actions, Player coordinates, rewards and life-loss ticks
-match the retained preexisting ALE reference prefix. Separate native-action replay
-also matches every Player pose through4628. Sword survives room5 and yields3000
-on room22 spider at4549; two snake deaths3653/3745 also occur in ALE. Stop on first
-entry: no room23 mechanics work or continuation. No tests developed/run, broad
-regressions deferred; other inputs, phases and static pixel/object fidelity remain
-unproven. Fresh reusable JAX seed100001787; ALE100001786 reserved unused, prior
-ALE38400 reference hash verified.58466 diagnostic native frames including failed
-intermediate arms, under300k cap; constructor failure retained with0 frames.
-5116 final inputs verified; committed JAX source clean and identical to export.
-Evidence: eval/montezuma-jax-transfer-20260924@2a5e1f2,
-research/evaluations/montezuma-chronological-20261013/RESULT.md.
-Ledger/shared registry completed; no push, learning, held-out or full-game claim.
 
 ## Shared GitHub and local workspace consolidated — 13 October 2026
 
@@ -203,19 +75,6 @@ new game frames, learner/evaluator launches, reservations or panel consumption.
 Evidence: `dashboard-atari-learner/reviews/dashboard-review-20261013.json`.
 Earlier implementation and validation records retain their historical scope.
 
-## MZR diagnosis workflow preferences — 13 October 2026
-
-User excludes test development and comprehensive suites from current MZR work.
-Coordinator implements fixes personally in chronological discrepancy order, starting
-with native mismatch130; agents only diagnose upcoming sections. Prefer provisional
-logic and short compiled probes/original-policy segments. Prioritize targeted
-empirical evidence and reuse compiled evaluators. Treat plateaus as opportunities
-for parallel causal work, not universal stopping rules. Subagents/tools and interim
-conclusions explicitly permitted; report actual running status. Preserve failures,
-frame accounting and source identity with less ad hoc preparation/reporting.
-Detailed coordinator instructions (not discovery input):
-research/jaxatari/coordination/mzr-fidelity-workflow-20261013/WORKFLOW.md.
-
 ## Private Atari Policy Foundry publication completed — 12 October 2026
 
 User-authorized independent publication is available at
@@ -239,48 +98,6 @@ remote; full credential-pattern scan had zero matches. This publication work
 ran no games, learners or policy evaluations and consumed no frames or panels.
 Evidence: publication branch archive/publication-20261012.json,
 archive/history-20261012.json and archive/publication-hygiene-20261012.json.
-
-## Montezuma room5 skull geometry and entry phase corrected — 12 October 2026
-
-JAXAtari montezuma-fidelity@433b5750 replaces room5 pair112/95 with115/131,
-fixed16 spacing, base/apex79/54, measured120-frame bounce and exclusive4/132
-primary turn limits. Entry resets local bounce age, one initialization frame;
-quarter-rate movement follows native clock. Shared renderer/collision/object
-height helper; adapter namespace/native-height port only, original frozen policy
-and all dependencies unchanged. Four ALE entry phases and both turns match1797
-native transitions.48 unique mechanics tests pass across full47/48 plus focused
-3/3 retest of corrected obsolete bound fixture. Uncompiled interruption and old
-fixture failure preserved/charged, no gameplay Source change after policy run.
-Fresh baseline reproduces4900 natural room22, sword consumed at523. Corrected
-keeps sword through room5/exit546, spends it on room22 spider for3000 at1182,
-avoids all three former room22 deaths, reaches room23 at1201 and key6000 at1228.
-Three earlier pit/snake deaths remain; bounded20k decisions/80012 frames ends
-in right-rope loop, not game-over. JAX catches at83 vs ALE84/policy gate84;
-right-rope width2/center is next candidate, not corrected/isolated in this task.
-926 reservation metadata reads; fresh reusable diagnostic seeds100001783–785,
-inherited mechanics0 explicitly reused.90732 charged native frames includes one
-conservative interrupted-call charge, under300k cap.5120 final inputs verified;
-source clean and byte-identical to tested export. Previous complete ALE38400
-reference retained with preexisting hash, no new held-out/full parity claim.
-Evidence: eval/montezuma-jax-transfer-20260924@f142a9f,
-research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md.
-Raw exports/traces remain .local/jaxatari/evaluations/montezuma-fidelity-skulls-20261012/.
-Ledger and shared registry completed; no push, learning or policy behavior edits.
-
-## Montezuma fidelity status and semantic distinction — 12 October 2026
-
-User requested full ALE fidelity and durable separation of fidelity mismatches,
-learning/observation consistency, and renderer/adapter differences. Consistent
-alternative dynamics are not by themselves defects preventing new learning;
-object-only aliasing and physics/observation contradictions require separate
-analysis. Original policy behavior remains frozen; adapter porting only.
-Local JAXAtari montezuma-fidelity@88095dfc MZR core/renderer/rooms match tested
-source a82a2ed after package namespace normalization; main game only adds renamed
-Action import. No policy/runtime rerun: existing4900 vs ALE38400 retain historical
-scope. Archived screenshots and native-coordinate plot reused/generated; zero
-new native frames, seeds or panel consumption, existing ledger unchanged.
-Evidence: eval/montezuma-jax-transfer-20260924@8a8d8d9,
-research/evaluations/montezuma-fidelity-status-20261012/STATUS.md.
 
 ## Private supervisor publication preview — 9 October 2026
 
@@ -318,57 +135,6 @@ No production changes, frames, new final panels or learners. C1/C2 equal-work pl
 analysis/v412-20m-evaluator-20261005@604161f,
 research/jaxatari/analyses/parallel-evaluator-audit-20261008/RESULT.md and two reports.
 Original raw evidence retained; dated errata appended to earlier reports.
-
-## Montezuma pickup, geometry and snake recovery corrected — 8 October 2026
-
-JAXAtari montezuma-fidelity@a82a2ed fixes measured first-key pixel contact/four
-held frames, selected room floors and ladder poses, coherent pit ledges/endpoint,
-death pose/cadence/boundary respawn, room20 snake pixel contact and post-respawn
-cleanup. Original frozen policy and both object-adapter layers unchanged.
-88/88 scoped mechanics tests pass; final4900 naturally at1235 decisions/4951
-frames inroom22, beyond previous room20 dead-end and through laserroom21.
-First requested action difference moves87->147 (first146 decisions match ALE);
-first native Player mismatch130 remains. Previous broad permanent-enemy-persistence
-claim corrected: ALE second snake jump also dies, touched snakes disappear after
-respawn without reward/sword use. New native pixel replays confirm both cleanups;
-first snake jump now matches all four natural ALE launch positions32–35.
-Early skullroom5 contact still consumes the sword ALE preserves; enemy spacing/
-bounce, pit phase, normal room-transition pipeline and remaining contacts unresolved.
-Intermediate incoherent pit candidate/cutoff and four failures preserved.
-Three fresh-context policy-free causal agents, zero agent-native execution;
-root ran proposals under shared diagnostic cap.924 metadata checks; reusable
-seeds100001777–782 consumed, inherited mechanics0/713/776 deliberately retained.
-79626 total native frames under300000 cap;5048 final inputs verified, committed
-source byte-identical to tested export and clean. Prior full ALE38400 reference
-reused; current primary native replays checked, no new held-out or parity claim.
-Evidence: eval/montezuma-jax-transfer-20260924@4bfc1d5,
-research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md;
-raw immutable arms/traces in .local/jaxatari/evaluations/
-montezuma-fidelity-pickup-20261007/. Ledger/registry completed.
-
-## Montezuma rewards and lethal-enemy behavior corrected — 7 October 2026
-
-JAXAtari montezuma-fidelity@e48e0f9 corrects measured sword100,amulet200,
-skull2000 and spider3000 rewards; explicit uniform reward mods remain supported.
-Fatal enemy contact preserves enemies; swords cannot kill snakes; death animation
-cannot collect items or spend swords. Original OCAtari policy and object adapter
-unchanged; legacy Recovery/Arrival/LadderRelease modifications excluded.
-Full new ALE reference38400 at5658 decisions/22642 frames; baseline3900 room21,
-reward-only4900 room21 with all actions/logged native fields identical to baseline.
-Corrected4900 at1105/4432 naturally inroom20: fall837 then five snake deaths;
-previous simulator incorrectly removed snakes after fatal contact. Synthetic
-ALE contact with/without sword confirms loss of life without sword consumption.
-69 scoped mechanics tests pass,1037 frames; no new game/test failures or installs.
-First native mismatch130 and action87 remain; pickup pause, other-room poses,
-platform/respawn/laser rules and adapter boxes remain, torch reward unverified.
-923 metadata checks; fresh reusable diagnostic seeds100001774/775/776 consumed;
-inherited mechanics seeds0/100001713 deliberately retained.41113 frames total
-under200000 cap;5027 files/packages verified, upstream source clean/tested.
-No learner/held-out claim or policy behavior changes. Evidence:
-eval/montezuma-jax-transfer-20260924@82e185b,
-research/evaluations/montezuma-fidelity-rewards-20261007/RESULT.md;
-raw immutable arms/traces in .local/jaxatari/evaluations/
-montezuma-fidelity-rewards-20261007/. Registry/ledger completed.
 
 ## Dashboard research workspace — 7 October 2026
 
@@ -415,33 +181,6 @@ reproduces66680/6860 decisions/27439 frames. Deliberate consumed-seed reuse;
 No general ALE parity claim; other historical failures not individually diagnosed.
 Evidence: analysis/v412-20m-evaluator-20261005@f8a538f,
 research/jaxatari/analyses/frostbite-fidelity-policy-20261007/RESULT.md.
-
-## Montezuma fidelity corrections evaluated against a full ALE episode — 7 October 2026
-
-User-authorized environment repairs committed on JAXAtari montezuma-fidelity@d3b7649
-(base d6e97f9). Coherent first-room belt height/phase, rope anchor and FIRE edge,
-catch-frame motion, first-room upward ladder poses, full-footprint static contact
-and contact-line consistency, measured first-room skull bounds. Original policy,
-existing transfer adaptations and wrapper_v3 unchanged.64 scoped mechanics tests
-pass, including six new native ALE regressions; prior two failed test attempts
-preserved (missing pytest zero frames;62 pass/2 failures then fixed). No installs.
-Player native parity improves42→129; first remaining mismatch130 at right landing,
-first requested action difference9→87. Early key collision and missing four-frame
-pickup pause, approximate objects, other-room poses and reward errors remain.
-Full fresh ALE reference reproduces38400 naturally at5658 decisions/22642 frames.
-Corrected original3900 naturally at1180/4729: fall room19, two snake deaths room20,
-three laser deaths room21. Existing adaptation2900 censored at20000/80012 inroom19:
-same trace through837/shared fall, Recovery NOOP versusUP at838; DOWNLEFT no longer
-moves on fidelity ladders; second fall913, wrong resumed stage cycles at76,52.
-Revision6 intermediate3900/3900 is not final; its two regressions were corrected.
-Fresh reusable diagnosis seeds100001711/712/713 consumed; legacy mechanics seed0
-retained explicitly. Total128887 native frames including all probes/tests, under
-500000 reservation;5027 files/runtime verified unchanged, corrected upstream clean.
-No policy learning, held-out claim, pushes or external issues. Evidence:
-eval/montezuma-jax-transfer-20260924@b8ddd62,
-research/evaluations/montezuma-fidelity-fixes-20261007/RESULT.md; hashes/native traces
-and immutable source revisions in .local/jaxatari/evaluations/
-montezuma-fidelity-fixes-20261007/. Ledger/registry consumed; historical records intact.
 
 ## Three v4.1.2-20M additions started — 7 October 2026
 
@@ -706,33 +445,6 @@ no seeds reclaimed, new gameplay or restart. Frostbite still evaluating;
 Seaquest remains completed. Evidence on analysis/v412-20m-evaluator-20261005@e397f70:
 research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md.
 Earlier diagnosis snapshots retain their original scope.
-
-## Montezuma fidelity audited against native ALE transitions — 6 October 2026
-
-Completed bounded coordinator diagnosis on d6e97f9/dev139774c, unchanged original
-policy and historical wrapper_v3. Fresh reusable diagnostic seeds100001709/710
-consumed. Actual ALE500-decision reference earns600 without life loss; Fidelity0
-with one loss. New start/entry matches ALE player coordinates through42 native
-frames; first mismatch at43 on common DOWN: ALE75,116 versus JAX76,112 still
-climbing. Only replacing Player input pose switches decision9 DOWN→RIGHTFIRE.
-Repeat4/native-step recorder parity verified over500 unchanged decisions.
-Renderer conveyor corrected toY136 but physics supports standingY115; injected
-ALE standY116 falls to118. New ropeX112 plus old width/2 offset snaps player109
-instead ofALE108; changing only ropeX back111 cancels that error synthetically.
-Actual ALE rope clone holds RIGHTFIRE without jumping; release/repress jumps.
-JAX still accepts held FIRE for rope jumps; legacy guard, newly exposed timing.
-Adapter ladder/platform/conveyor boxes remain unequal toOCAtari. Stage watchdog
-NOOP pin is a separate inherited policy-memory error after the divergent route.
-Six source reversions/baselines show100/400/1500 returns at500 but none prove
-ALE parity or recommend restoring wrong parameters. No policy/upstream edits.
-5427 frozen files and JAX runtime packages unchanged.19404 verified diagnostic
-frames, conservative upper bound19412: two interrupted unjitted recorder attempts
-retain up to8 in-flight-frame uncertainty; successful JIT retry and evidence
-preserved. No new final panel/independent discovery/full-episode score claim.
-Evidence: eval/montezuma-jax-transfer-20260924@3f74843,
-research/evaluations/montezuma-fidelity-audit-20261006/RESULT.md; raw native traces,
-ALE clones and source copies under .local/jaxatari/evaluations/
-montezuma-fidelity-audit-20261006/. Ledger/registry consumed; prior result intact.
 
 ## Frozen Montezuma policies tested on montezuma-fidelity — 6 October 2026
 
