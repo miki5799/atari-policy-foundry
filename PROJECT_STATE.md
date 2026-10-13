@@ -1,5 +1,23 @@
 # Current research state
 
+## Montezuma room23 right-rope center corrected — 13 October 2026
+
+JAXAtari montezuma-fidelity@83a52934 uses shared rope width2 at right-room23
+columns87/88 for collision, attachment, native objects, sensor and renderer.
+Player now attaches84,98 at4764 instead83,98, then DOWN reaches84,99 at4765.
+Original frozen policy unchanged; positions/rewards/life-loss match saved ALE
+through4841, requested actions through1208. Former right-rope loop exits; short
+1280-decision segment ends room32/6000/four total lives. Later trajectory is not
+claimed ALE-identical after first left-rope endpoint divergence4842/action1209.
+That separate left-rope issue and other static geometry remain uncorrected.
+One compiled5132-frame segment19.2s; no tests developed/run or broad regressions.
+Fresh reusable diagnostic JAX100001789 reserved via integrated journal;5132/15000
+frames, reference/policy/assets and committed executed bytes verified. No learning,
+held-out or full-game parity claim. Evidence eval/montezuma-jax-transfer-20260924
+@5e6a42c:research/evaluations/montezuma-right-rope-20261013/RESULT.md.
+Raw checkpoints/traces/focus .local/jaxatari/evaluations/montezuma-right-rope-20261013/.
+Ledger/shared registry completed; source clean, no push.
+
 ## Storage re-audit — 13 October 2026
 
 Read-only file inventory confirms30.098GB allocated file blocks /29.756GB logical

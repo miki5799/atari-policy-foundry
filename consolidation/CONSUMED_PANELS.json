@@ -18912,5 +18912,45 @@
     "evidence": "eval/montezuma-jax-transfer-20260924@1690140980860df7f2e9290959621544af3243c4:research/evaluations/montezuma-landing-demo-20261013/README.md",
     "video": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013/landing-fix-demo-en.mp4",
     "limitations": "Isolated landing demonstration only. Retained position-prefix evidence; same inputs. ALE display alignment+1tick explicitly labeled. No pixel-perfect or full-state fidelity claim; no policy, source or room23 work."
+  },
+  "montezuma_right_rope_20261013": {
+    "id": "montezuma-right-rope-20261013",
+    "status": "completed-right-rope-fix",
+    "at": "2026-10-13T20:10:38.786508+00:00",
+    "diagnostic_seeds": {
+      "jax": 100001789
+    },
+    "evaluation_seeds": [
+      100001789
+    ],
+    "scope": "User-authorized fast room23 right-rope fix; unchanged original policy, object-adapter ports only, short compiled segment, no tests or broad regression",
+    "frame_cap": 15000,
+    "native_frames_charged": 5132,
+    "tests_created_or_run": 0,
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-right-rope-20261013/reservation.json",
+    "runs": [
+      {
+        "name": "right-rope-fixed",
+        "status": "diagnostic-cutoff",
+        "mode": "policy",
+        "revision": "d1cd640a25f65b183bd7c1b474c16cb3492b9c178a03874a46a827eb0793e344",
+        "executed_frames": 5132,
+        "end_frame": 5132,
+        "decision": 1280,
+        "return": 6000.0,
+        "stage": "d9_entry",
+        "elapsed_seconds": 19.16704862500046,
+        "identity_verified_after": true
+      }
+    ],
+    "completed_at": "2026-10-13T20:13:02.324243+00:00",
+    "source_commit": "83a52934b22a398721e11318d76dbdabdb7f8b20",
+    "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-right-rope-20261013/result.json",
+    "matched_native_through": 4841,
+    "matched_requested_actions_through": 1208,
+    "next_issue": "left-rope detachment at4842; first requested action difference1209",
+    "limitations": "One reusable diagnostic trajectory; static sensor/render and later mechanics remain incomplete; no broad regressions or held-out claim.",
+    "evidence_commit": "5e6a42c45865cbdba9f58cad1bf134c086b03af0",
+    "evidence": "eval/montezuma-jax-transfer-20260924@5e6a42c:research/evaluations/montezuma-right-rope-20261013/RESULT.md"
   }
 }
