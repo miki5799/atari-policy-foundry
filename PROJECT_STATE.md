@@ -1,5 +1,23 @@
 # Current research state
 
+## Montezuma first-snake collision demonstrator — 13 October 2026
+
+English40.03s chapter: identical recorded first-jump inputs from reachable ALE
+standing x32, compared with historical pre-/post-pixel-contact source snapshots.
+ALE and isolated fix preserve6 lives; old JAX loses a life at local tick25 and
+holds the player in death pause. Source diff alters contact only. Diagram explains
+3×1px overlap in next-pose boxes vs zero overlap in prior-drawn sprite pixels;
+both contact shape and timing change, not a mask-only ablation. Slow motion,
+freeze, rewind, corrected replay and life outcomes; later real ALE deaths excluded.
+Controlled historical diagnostic, no new full policy rollout or policy changes.
+3643 replay frames including ALE setup, reused consumed seeds100001777/100001781.
+No new seeds/panels, tests, source edits, learning or room23 work. H.2641520×800,
+30fps; metadata/previews checked and full video decoded. HUD omitted; normalized
+lives shown, ALE display+1tick explicitly labeled. Inputs/source identity retained.
+Video: outputs/montezuma-snake-demo-20261013/snake-contact-demo-en.mp4.
+Evidence: eval/montezuma-jax-transfer-20260924@3cd58c2,
+research/evaluations/montezuma-snake-demo-20261013/README.md.
+
 ## Montezuma room23 right-rope center corrected — 13 October 2026
 
 JAXAtari montezuma-fidelity@83a52934 uses shared rope width2 at right-room23

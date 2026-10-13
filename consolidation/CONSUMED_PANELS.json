@@ -18952,5 +18952,25 @@
     "limitations": "One reusable diagnostic trajectory; static sensor/render and later mechanics remain incomplete; no broad regressions or held-out claim.",
     "evidence_commit": "5e6a42c45865cbdba9f58cad1bf134c086b03af0",
     "evidence": "eval/montezuma-jax-transfer-20260924@5e6a42c:research/evaluations/montezuma-right-rope-20261013/RESULT.md"
+  },
+  "montezuma_snake_demo_20261013": {
+    "status": "completed-first-snake-demonstrator",
+    "at": "2026-10-13T20:27:34.977405+00:00",
+    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-snake-demo-20261013/reservation.json",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-snake-demo-20261013",
+    "reused_diagnostic_seeds": [
+      100001777,
+      100001781
+    ],
+    "new_seeds": [],
+    "frame_cap": 15000,
+    "scope": "English first-snake-jump demonstration. Historical controlled diagnostic replay from reachable ALE start x32 and matching JAX room20 state. Identical recorded jump inputs, pre-pixel and immediately post-pixel frozen sources. No new policy decisions, source fixes, test development or broader evaluation; explicitly reuse consumed diagnostic seeds.",
+    "completed_at": "2026-10-13T20:37:05.361797+00:00",
+    "native_frames_charged": 3643,
+    "new_policy_decisions": 0,
+    "tests_created_or_run": 0,
+    "evidence": "eval/montezuma-jax-transfer-20260924@3cd58c2d2872d22b29234d39c18ab63294b80d14:research/evaluations/montezuma-snake-demo-20261013/README.md",
+    "video": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-snake-demo-20261013/snake-contact-demo-en.mp4",
+    "limitations": "Historical reachable-state contact replay, identical jump inputs; geometry and previous-drawn-pose timing both change. Only first safe jump; later ALE deaths excluded. No learning, new policy rollout, source fix, broad tests or room23 work. ALE display+1tick explicitly labeled."
   }
 }
