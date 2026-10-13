@@ -18776,5 +18776,121 @@
       "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/new.mp4"
     ],
     "limitations": "Fixed77.17s recorded-policy prefix; no new panel, policy evaluation, learning, source changes or room23 continuation. Distinct rendering preserved; visible final-transition background mismatch retained."
+  },
+  "montezuma_parity_room23_20261013": {
+    "id": "montezuma-parity-room23-20261013",
+    "status": "completed-first-room23-dynamic-fix",
+    "at": "2026-10-13T19:48:53.578774+00:00",
+    "diagnostic_seeds": {
+      "jax": 100001788
+    },
+    "evaluation_seeds": [
+      100001788
+    ],
+    "scope": "User-authorized OC-Parity tool integration and first room23 discrepancy fix; original frozen policy, adapter ports only; short compiled closed runs/native replays, no tests, regressions, learning or held-out claim",
+    "frame_cap": 30000,
+    "native_frames_charged": 9976,
+    "tests_created_or_run": 0,
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-parity-room23-20261013/reservation.json",
+    "runs": [
+      {
+        "name": "room23-baseline",
+        "status": "diagnostic-cutoff",
+        "revision": "5783e5ea055150f0bffc250e8b26afe50f17b8c49097b9760ae37b1024c5f32b",
+        "executed_frames": 5052,
+        "end_frame": 5052,
+        "decision": 1260,
+        "return": 6000.0,
+        "stage": "c7_catch_right_rope",
+        "elapsed_seconds": 23.66969162500027,
+        "identity_verified_after": true
+      },
+      {
+        "name": "checkpoint-repeat",
+        "status": "diagnostic-cutoff",
+        "revision": "5783e5ea055150f0bffc250e8b26afe50f17b8c49097b9760ae37b1024c5f32b",
+        "executed_frames": 20,
+        "end_frame": 4740,
+        "decision": 1182,
+        "return": 5900.0,
+        "stage": "c7_key_align",
+        "elapsed_seconds": 0.037962874994263984,
+        "identity_verified_after": true
+      },
+      {
+        "name": "rope-priority-fixed",
+        "status": "diagnostic-cutoff",
+        "mode": "policy",
+        "revision": "e333c9771c8ce28e2434827fd925b034ec296c0981d17f2ad59d2632face9ce8",
+        "executed_frames": 4892,
+        "end_frame": 4892,
+        "decision": 1220,
+        "return": 6000.0,
+        "stage": "c7_catch_right_rope",
+        "elapsed_seconds": 19.909747833000438,
+        "identity_verified_after": true
+      },
+      {
+        "name": "integrated-resume",
+        "status": "diagnostic-cutoff",
+        "mode": "policy",
+        "revision": "b06ecc592f50be9a39a54ecb2cb7393812362d4cfd834aca51dc2715a3f0f5d1",
+        "executed_frames": 4,
+        "end_frame": 4764,
+        "decision": 1188,
+        "return": 6000.0,
+        "stage": "c7_catch_right_rope",
+        "elapsed_seconds": 2.6777924160051043,
+        "identity_verified_after": true
+      },
+      {
+        "name": "render-window",
+        "executed_frames": 4,
+        "start": 4760,
+        "end": 4764
+      },
+      {
+        "name": "final-checkpoint-segment",
+        "status": "diagnostic-cutoff",
+        "mode": "policy",
+        "revision": "07aa509ffd31ee042ef08a00937113ffcc31ff998d85c8c2921d71925c9c6e36",
+        "executed_frames": 4,
+        "end_frame": 4764,
+        "decision": 1188,
+        "return": 6000.0,
+        "stage": "c7_catch_right_rope",
+        "elapsed_seconds": 2.8063245829980588,
+        "identity_verified_after": true
+      },
+      {
+        "name": "initial-contract-import",
+        "status": "startup-error",
+        "executed_frames": 0,
+        "error": "ModuleNotFoundError: ocatari while importing arcade.__init__; corrected by loading the independent frozen contracts file directly."
+      }
+    ],
+    "source_commit": "7ceea568102f6296d166bf23572afd3aaac90e30",
+    "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-parity-room23-20261013/result.json",
+    "matched_native_through": 4763,
+    "matched_requested_actions_through": 1188,
+    "next_issue": "right rope anchor83 vs ALE84 at4764",
+    "limitations": "Reusable diagnostic seed; original policy unchanged; no tests, comprehensive regressions, pixel-perfect or full-game parity claim.",
+    "completed_at": "2026-10-13T20:02:08+00:00",
+    "evidence_commit": "c58b75321ead203a7fec16b5ec4ec0c88795cc9a",
+    "evidence": "eval/montezuma-jax-transfer-20260924@c58b753:research/evaluations/montezuma-parity-room23-20261013/RESULT.md"
+  },
+  "montezuma_landing_demo_20261013": {
+    "status": "reserved-render-replay",
+    "at": "2026-10-13T19:56:19.661405+00:00",
+    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-landing-demo-20261013/reservation.json",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013",
+    "reused_diagnostic_seeds": [
+      100001777,
+      100001784,
+      100001787
+    ],
+    "new_seeds": [],
+    "frame_cap": 5000,
+    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused."
   }
 }

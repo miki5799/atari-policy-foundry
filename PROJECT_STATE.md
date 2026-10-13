@@ -1,5 +1,30 @@
 # Current research state
 
+## Montezuma persistent OC diagnosis and first room23 dynamic correction — 13 October 2026
+
+JAXAtari montezuma-fidelity@7ceea568 integrates OC-Parity alignment ee1ff00e,
+persistent JSONL/NPZ query access, cached JIT/action mapping, online exact native
+and requested-action/object events, complete state/policy/sensor checkpoints,
+on-demand images and base-plus-delta identity without tests/pytest packages.
+Run journal handles canonical ledger/newer reservation checks and frame charging;
+compact resume focus points to the first open cause/file/next comparison.
+Original frozen policy/dependencies unchanged. First room23 native mismatch4723:
+ALE holds on left rope under UPRIGHT; JAX climbed. Shared horizontal-input priority
+now holds ropes as ladders. Player/reward/life exact through4763, requested actions
+through1188, key collected4749 for total6000. Next separate issue4764: right-rope
+anchor83 vs ALE84; policy action differs1189. Static object/render mismatches
+remain separately reported; right-rope geometry left for next task. Complete
+room23 checkpoint retained; four resumed native rows match original recorded
+local state exactly even after tool/commit metadata changes. Warm20-frame replay
+0.038s; baseline5052 frames23.7s, fixed4892 frames19.9s.9976 diagnostic native
+frames including4 image-replay ticks, under30k; fresh reusable JAX100001788,
+retained ALE reference hashes verified. Setup import failure before reset0 frames
+preserved. No tests developed/run, broad regressions, learning or held-out claim.
+Source committed clean; essential evidence eval/montezuma-jax-transfer-20260924
+@c58b753:research/evaluations/montezuma-parity-room23-20261013/RESULT.md.
+Raw traces/checkpoints/source blobs under .local/jaxatari/evaluations/
+montezuma-parity-room23-20261013/. Ledger/shared registry completed; no push.
+
 ## Montezuma three-video comparison rendered — 13 October 2026
 
 Three original-policy videos share native frames0–4628 (77.17s), at30fps:
