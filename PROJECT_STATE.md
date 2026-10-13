@@ -1,5 +1,19 @@
 # Current research state
 
+## Montezuma three-video comparison rendered — 13 October 2026
+
+Three original-policy videos share native frames0–4628 (77.17s), at30fps:
+ALE Original, MZR old433b575, MZR newa7dad812. Each replays its own recorded
+policy actions and matches its retained trajectory; final scores5900/2900/5900,
+rooms23/21/23 and total lives4/3/4. H.264 clips decoded through final frame.
+13884 replay frames, consumed diagnostic seeds explicitly reused; zero fresh
+seeds, panels, policy decisions, tests, source edits or room23 continuation.
+Final entry frame reveals ALE outgoing background vs JAX destination background;
+render parity remains distinct from Player/reward/life/action prefix parity.
+Local videos: outputs/montezuma-comparison-20261013/{ale,old,new}.mp4.
+Evidence: eval/montezuma-jax-transfer-20260924@b528d72,
+research/evaluations/montezuma-comparison-videos-20261013/README.md.
+
 ## Montezuma chronological fidelity prefix through room23 entry — 13 October 2026
 
 JAXAtari montezuma-fidelity@a7dad812 corrects landing/rope/conveyor contact,

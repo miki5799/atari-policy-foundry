@@ -18754,5 +18754,27 @@
     "new_final_panels": 0,
     "learner_launches": 0,
     "scope": "Git/evidence consolidation only; historical result and provisional-source scopes unchanged."
+  },
+  "montezuma_comparison_videos_20261013": {
+    "status": "completed-render-replay",
+    "at": "2026-10-13T13:47:11.391008+00:00",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-comparison-videos-20261013/reservation.json",
+    "reused_diagnostic_seeds": [
+      100001777,
+      100001784,
+      100001787
+    ],
+    "new_seeds": [],
+    "scope": "User-authorized video rendering: deterministic replay of each recorded original-policy action stream, own source commit/seed, common native prefix4628; no new policy decisions, learning, held-out evaluation or room23 continuation. Reuses explicitly consumed diagnostic seeds.",
+    "completed_at": "2026-10-13T13:53:37.436363+00:00",
+    "native_frames_charged": 13884,
+    "new_policy_decisions": 0,
+    "evidence": "eval/montezuma-jax-transfer-20260924@b528d72dcda96730597ed324e53a79532bb3d452:research/evaluations/montezuma-comparison-videos-20261013/README.md",
+    "videos": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/ale.mp4",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/old.mp4",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/new.mp4"
+    ],
+    "limitations": "Fixed77.17s recorded-policy prefix; no new panel, policy evaluation, learning, source changes or room23 continuation. Distinct rendering preserved; visible final-transition background mismatch retained."
   }
 }
