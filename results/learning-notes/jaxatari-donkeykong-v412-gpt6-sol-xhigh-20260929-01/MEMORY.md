@@ -1,0 +1,9 @@
+# Donkey Kong development notes
+
+Final executable: `policy.py` (SHA-256 `622036950b6cff31f76c02172c33c444cb725307b13c39a63a336fb1350e30bf`). It uses only the public object observations, screen type, remaining lives, and per-screen action memory. The rivet screen is identified by visible ladders at x=40. Route timing changes by completed screen count; a life loss restarts the current route.
+
+Observed full episodes (decision guard 20,000): final policy returned 92,300 and game_over at 9,579 decisions on development seeds 0 and 23. The retained prior winner `candidate6.py` returned 80,200 and game_over at 8,420 decisions on seed 0 with the same guard, a matched gain of 12,100. Earlier seed 0–3 evaluations gave identical deterministic trajectories at their guards; this does not provide independent stochastic evidence. The final policy clears eight rivet screens, then eventually loses its three lives on a later rivet screen. HNS was unavailable.
+
+Repair hypotheses were local timing claims: a fireball can reach a ladder or crossing while Mario is vulnerable; short waits, or a different ladder, can change that encounter. Observed tests support those particular continuations, not a complete collision model. The versioned `repair_tests.py` contract requires reaching the next barrel screen without losing a life. `repair_cases.json` holds two reproducible prefixes; `repair_results.jsonl` records both policies passing the first-rivet contrast (3,800 local return), and the old policy failing while the final policy passes the eighth-rivet case (0 versus 5,400 local return). The new policy also improved a complete episode, so it was promoted.
+
+A later rivet encounter remains unresolved. A velocity-aware hazard model, adaptive wait memory, or an alternative route could help, but these mechanisms were not established by the current evidence.

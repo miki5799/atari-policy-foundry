@@ -1,0 +1,66 @@
+{
+  "configuration_identity": {
+    "branch": "mspacman-v3.0.1",
+    "game": "mspacman",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+    "scaffold_version": "3.0.1",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 3237,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "sha256": "79e7322ae0d597b828c7cdfb36a11273199f1450778585179673ad12ffd758e5",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 1084,
+      "name": "LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "sha256": "73998734edc7b6a8a46d361a5a54c50ff92bbed317b7af0e9efc9dc15770bd38",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/LEARNING_REPORT.md"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-09-08T02:03:59.454290+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-09-08T02:06:43.868697+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-09-08T02:03:58.509247+00:00",
+    "started_at": "2026-09-08T01:09:35.948272+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+  "runtime_source_identity": {},
+  "schema": 1,
+  "snapshot_sha256": "f1f5688a83432b82aeb30b276b908f59ae7e957c70827bd2fb339f578cdd5fd4",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/config.json": {
+      "bytes": 1952,
+      "sha256": "ae28009350ba5e9ccdcdaa1ba11f7a6a39337ade76c382836bf1ed0223b3f1ac",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/freeze.json": {
+      "bytes": 1104,
+      "sha256": "bd5309a85857c82d6282eb8623962f18decfb9611a161112b7a929b54fc5488d",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/status.json": {
+      "bytes": 814,
+      "sha256": "62531b49f43f27d89ebe4815208774b3584167618272512a7accd4a2483d1174",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/status.json"
+    }
+  }
+}

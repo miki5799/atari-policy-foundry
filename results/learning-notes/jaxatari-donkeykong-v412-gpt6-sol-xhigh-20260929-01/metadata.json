@@ -1,0 +1,99 @@
+{
+  "configuration_identity": {
+    "branch": "donkeykong-v412-20260928",
+    "capsule_manifest_sha256": "768f4017a8b294e72cf94ce316c4a2549869f6cbd70ba31e03a880baa142bad6",
+    "game": "donkeykong",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+    "scaffold_version": "4.1.2",
+    "source_commit": "0cafd392019128313d0cf57dd908bf698fbc434f",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 1859,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "sha256": "b7ba0e67bf7a22599f5b938190acb4764ef854eb2b3972376693cc93f0acb275",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 510,
+      "name": "STOP.json",
+      "registered_freeze_sha256": "f1b3471afc1074cf300155e1b2789b578dadb2f8841f4449d196ded894caf47e",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "sha256": "f1b3471afc1074cf300155e1b2789b578dadb2f8841f4449d196ded894caf47e",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/STOP.json"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-09-29T12:17:28.743183+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "622036950b6cff31f76c02172c33c444cb725307b13c39a63a336fb1350e30bf",
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-09-29T12:22:32.619256+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-09-29T12:17:28.739846+00:00",
+    "started_at": "2026-09-29T11:24:00.883760+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+  "runtime_source_identity": {
+    "commit": "0cafd392019128313d0cf57dd908bf698fbc434f",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "schema": 1,
+  "snapshot_sha256": "719b0c516f273edd88d59fbce4150989a2acdf75126961f1a004129629254d5c",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/config.json": {
+      "bytes": 2433,
+      "sha256": "cab10c9c2d6a8772d8a046fb77b825eb09078f93cfb01cd9b15dd4b0859ad4f0",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/freeze.json": {
+      "bytes": 1745,
+      "sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "fc0d20af966b7832d1266671b1e14aacb4c4dff9ae7a04bb772e9bc8bd5b1670",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/status.json": {
+      "bytes": 935,
+      "sha256": "0899ef2a3b9eb282040e7acd050676b1b0d1a3866440b0842c2fbedf02ecfcb8",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/status.json"
+    }
+  }
+}

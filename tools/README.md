@@ -15,6 +15,9 @@ or evaluate policies.
 - `sync_branches.py --remote <remote>` checks the complete local branch/tag set
   against the private repository. Add `--push` to publish the exact checked refs
   atomically. Divergent refs are rejected; there is no force or deletion path.
+- `export_learning_notes.py --source-repo <research-checkout>` preserves the
+  small reports already present in frozen run artifacts. It verifies recorded
+  hashes and keeps their exact bytes; it exports no raw conversations or databases.
 
 `github-review` is the remote in the original checkout; a fresh clone normally
 uses `origin`. Run-artifact export and branch synchronization are explicit

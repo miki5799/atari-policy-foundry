@@ -1,0 +1,2249 @@
+{
+  "allowed_names": [
+    "MODEL.md",
+    "FRONTIERS.md",
+    "MEMORY.md",
+    "LEARNING_REPORT.md",
+    "STOP.json"
+  ],
+  "counts": {
+    "by_name": {
+      "FRONTIERS.md": 23,
+      "LEARNING_REPORT.md": 15,
+      "MEMORY.md": 26,
+      "MODEL.md": 23,
+      "STOP.json": 23
+    },
+    "files": 110,
+    "frozen_runs_examined": 65,
+    "note_bytes": 268914,
+    "registered_hash_verified_files": 69,
+    "runs_with_notes": 26,
+    "unregistered_frozen_files": 41
+  },
+  "credential_pattern_issue_count": 0,
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 8919,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/MODEL.md",
+      "registered_freeze_sha256": "76f5b782345627978072639e35920fcd8909bbd159ac2c9045890ca4188e7950",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "625e63a55b59a9792087e5fc5f12116892c918ed05dfbdda7f9287fab34139ce",
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "76f5b782345627978072639e35920fcd8909bbd159ac2c9045890ca4188e7950",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 3182,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/FRONTIERS.md",
+      "registered_freeze_sha256": "14585f56177767001b201fd2dbc8b55aecc786a08ec0b471b30ae2fe765ffb4c",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "625e63a55b59a9792087e5fc5f12116892c918ed05dfbdda7f9287fab34139ce",
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "14585f56177767001b201fd2dbc8b55aecc786a08ec0b471b30ae2fe765ffb4c",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 1110,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "625e63a55b59a9792087e5fc5f12116892c918ed05dfbdda7f9287fab34139ce",
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "ca2bfa927d639dade1b1deaa7731e37e9fce91638e7e6cabdacb04829bbcab09",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 1217,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/STOP.json",
+      "registered_freeze_sha256": "e8598257d639aae3728568411c6ae3a2328821b934c350bd1b031398f009dd03",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "625e63a55b59a9792087e5fc5f12116892c918ed05dfbdda7f9287fab34139ce",
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "e8598257d639aae3728568411c6ae3a2328821b934c350bd1b031398f009dd03",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 9010,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "53df55495464162d583ecb645f0a2cf06f7d8e082becffadf5c262c17bea64ca",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 5244,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "0284a97f2583085b5ce808fa5e216156f658b5ea04343e26f7517d30bc661444",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1490,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/STOP.json",
+      "registered_freeze_sha256": "df3f146fd276331648007dc4bb28c347d945eac00d575324bec71ecd3e19ed8a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "df3f146fd276331648007dc4bb28c347d945eac00d575324bec71ecd3e19ed8a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 1859,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json",
+      "sha256": "b7ba0e67bf7a22599f5b938190acb4764ef854eb2b3972376693cc93f0acb275",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 510,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/STOP.json",
+      "registered_freeze_sha256": "f1b3471afc1074cf300155e1b2789b578dadb2f8841f4449d196ded894caf47e",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json",
+      "sha256": "f1b3471afc1074cf300155e1b2789b578dadb2f8841f4449d196ded894caf47e",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 5889,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "f2b0f9d28bba4c6e6bf38629a63260520aaf423bce1cf0f45bfaa09110310249",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4407,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "bdbf0c9b90641358592417ed403333c84bc096dbae304bcf71bea6de5271cd69",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1369,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/STOP.json",
+      "registered_freeze_sha256": "1f6bfa251876158eab36a45526e1f511d5893cf5fd4ba3f439cf950bee5f13a7",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "1f6bfa251876158eab36a45526e1f511d5893cf5fd4ba3f439cf950bee5f13a7",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "72edb0ba003ae6a36aa27d1e81b9db499dc7767532d933699889d92777f70946",
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "72edb0ba003ae6a36aa27d1e81b9db499dc7767532d933699889d92777f70946",
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 0,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "72edb0ba003ae6a36aa27d1e81b9db499dc7767532d933699889d92777f70946",
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 19,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/STOP.json",
+      "registered_freeze_sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "72edb0ba003ae6a36aa27d1e81b9db499dc7767532d933699889d92777f70946",
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json",
+      "sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 7733,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "8d117312600b04bd27b44806df536d5b912f7e308e8b82f80e4419fcbe9e15a5",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 2613,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "c11ac19486481621d481b0ac38121974f60f1d29c9d370c551495f29c58a57ca",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1695,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/STOP.json",
+      "registered_freeze_sha256": "2558b8e41cd83ec5e0df084e479670e5008f02c69d2dc1a0a2422eb644cf7412",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "2558b8e41cd83ec5e0df084e479670e5008f02c69d2dc1a0a2422eb644cf7412",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "4ed2529b03598256a0735c1ff4c3067aab952374b9c1ee9ea29130ee011bdae9",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "4ed2529b03598256a0735c1ff4c3067aab952374b9c1ee9ea29130ee011bdae9",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2119,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "4ed2529b03598256a0735c1ff4c3067aab952374b9c1ee9ea29130ee011bdae9",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "5cae237fbad1d04626b8dc172cdbff34ccdc19c38b56b90da53c75ce7386c525",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 19,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/STOP.json",
+      "registered_freeze_sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "4ed2529b03598256a0735c1ff4c3067aab952374b9c1ee9ea29130ee011bdae9",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 4581,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "sha256": "ab01229a504db11fe8aac4bde969a14041a9a72ebd09cb1e982cc5afb761b36f",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4524,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "sha256": "110eb7f3c5eb4341e424108938eb0a2759b8d84969ee708d702556efb015cdd0",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 528,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/STOP.json",
+      "registered_freeze_sha256": "199c9ebfc72b235481769842148ae7d1c1432e798dd7ceece0af58dcab5da477",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "sha256": "199c9ebfc72b235481769842148ae7d1c1432e798dd7ceece0af58dcab5da477",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 5203,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "ea97b56d22e0dc36bf34eac64a086dd6a2b1f5c4bb51b6217106ff96d5ca397c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4621,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "b9460d77170c2e31bce98f36aa16349c90ccbb29199807235878d7e26154efff",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 2397,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/STOP.json",
+      "registered_freeze_sha256": "3d0de6ceff61427dd216ec00f1e43712acfd93fdb848e50af588abfb9cc03efe",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "3d0de6ceff61427dd216ec00f1e43712acfd93fdb848e50af588abfb9cc03efe",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2910,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json",
+      "sha256": "05598693b6462e6f872b3e223570811a68bb8b30f9f01d56c550f20645b52879",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 750,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/STOP.json",
+      "registered_freeze_sha256": "2cf8ad63355ecdb37d49e4fd9e4648f988e3e6543cf35645e332b86064840d5b",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json",
+      "sha256": "2cf8ad63355ecdb37d49e4fd9e4648f988e3e6543cf35645e332b86064840d5b",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2212,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "ed247115a5f2c7d6aaa5fd56a365b8247d2650907d4c828f894cc23f6a4d40a4",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 484,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/STOP.json",
+      "registered_freeze_sha256": "f1fea47e26d00db2dd4e12e39ee7f1d8b07e80e49d2695e137bfaa0083e89a19",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "f1fea47e26d00db2dd4e12e39ee7f1d8b07e80e49d2695e137bfaa0083e89a19",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 3084,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "92afc98c5299932d0df40e9695ab68e68650d1785c37048fb81a3e4eb697a698",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4063,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "a0549eb7055eb705647477ff16c9832b1d426d09195b136268c64ba2c48b2704",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 887,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/STOP.json",
+      "registered_freeze_sha256": "319483cdee27881b4638c0f0a8df079d6340a97891bdafd35947842eeaeed400",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "319483cdee27881b4638c0f0a8df079d6340a97891bdafd35947842eeaeed400",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 9206,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/MODEL.md",
+      "registered_freeze_sha256": "5fec5aa82171fba79d674fa4b4138d3cf2cb4e5e5b8a8c611c500547dcad4ff7",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "aec04b060f6bfe26b343a238025f160b5ddac9165fbf20a4aa74b057c5a72f5a",
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json",
+      "sha256": "5fec5aa82171fba79d674fa4b4138d3cf2cb4e5e5b8a8c611c500547dcad4ff7",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 3976,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/FRONTIERS.md",
+      "registered_freeze_sha256": "82bce50c4921f39a811605d3842b5aaa9ab9240145d1c357296d42780229ddce",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "aec04b060f6bfe26b343a238025f160b5ddac9165fbf20a4aa74b057c5a72f5a",
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json",
+      "sha256": "82bce50c4921f39a811605d3842b5aaa9ab9240145d1c357296d42780229ddce",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 1042,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "aec04b060f6bfe26b343a238025f160b5ddac9165fbf20a4aa74b057c5a72f5a",
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json",
+      "sha256": "a9328c9dda7972ac4e2518529a1c256a786b11cca1d340207482973678f929f6",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 3327,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/STOP.json",
+      "registered_freeze_sha256": "e740b994b45e82e7a19cd24287db0facf6253cc8d7654014d632727b4eb2f07e",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "aec04b060f6bfe26b343a238025f160b5ddac9165fbf20a4aa74b057c5a72f5a",
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json",
+      "sha256": "e740b994b45e82e7a19cd24287db0facf6253cc8d7654014d632727b4eb2f07e",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 4365,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "c91889c66bc89079c2ea9eb3cae2e98a1aa8fe88825a804444878f2f5559acf8",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 2800,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "de592a92ce0816a4e9d54b616a39eda1a8ea34891fde9ec287a2eb815d95201b",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1537,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/STOP.json",
+      "registered_freeze_sha256": "2a97e0c17b0a1f472af99975c08e5afb1edaec1e072f8e2b0030ca0b2a5d319e",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "2a97e0c17b0a1f472af99975c08e5afb1edaec1e072f8e2b0030ca0b2a5d319e",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 2212,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/MODEL.md",
+      "registered_freeze_sha256": "314442e2d8976b6d6487d62e05ae6f2d2f117730344c63d093c526de45ef154f",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "sha256": "314442e2d8976b6d6487d62e05ae6f2d2f117730344c63d093c526de45ef154f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 4709,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "sha256": "c1448aaf3b51ddf6244a03480f59a54bed1fdfadc9f2f910a32ba9265f4e456f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 2541,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "sha256": "a9ce0c33721350e8bd43c7e8648b876c13991400b41bce9e2f4e581abb5a694c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 913,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/STOP.json",
+      "registered_freeze_sha256": "22ea6e1ad3334237258329b2b43f144643fcfec1d6d2714c3ae001fd6cfa0af8",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "sha256": "22ea6e1ad3334237258329b2b43f144643fcfec1d6d2714c3ae001fd6cfa0af8",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 4146,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "c7e0ae8cd6b17a9bde27a9f45609f2406db959695b3d0de25f1868fd3325abc7",
+      "run_id": "jaxatari-montezuma-v301-sol-xhigh-20260908-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/metadata.json",
+      "sha256": "4193cffa960416cc634b68a9aeb0d61636749b4027b4acfa271c18630430ead1",
+      "source_path": ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 1424,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "c7e0ae8cd6b17a9bde27a9f45609f2406db959695b3d0de25f1868fd3325abc7",
+      "run_id": "jaxatari-montezuma-v301-sol-xhigh-20260908-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/metadata.json",
+      "sha256": "c1bd4d11ad3269c6e675df118ad18f39d683af3137c8d9002213e78fbfaf859e",
+      "source_path": ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 9888,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/MODEL.md",
+      "registered_freeze_sha256": "108297aed8a4b2fd227f7aff6ce25969cde5fabf71520306aeb440eda5cd14ea",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json",
+      "sha256": "108297aed8a4b2fd227f7aff6ce25969cde5fabf71520306aeb440eda5cd14ea",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 2981,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/FRONTIERS.md",
+      "registered_freeze_sha256": "bddc24530112edc8c67971fe29c06e4b6b6d134c72e4a93976d0e00593875243",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json",
+      "sha256": "bddc24530112edc8c67971fe29c06e4b6b6d134c72e4a93976d0e00593875243",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2363,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json",
+      "sha256": "efa360c860d40dc07d7ee8f1c1ad045fce98bb88e6732068fb82d9373f45229b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 2304,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/STOP.json",
+      "registered_freeze_sha256": "5b6264ec3619dc691d3bff06f59dd4a80294aab1c9a4911b668f3393c4bab492",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6",
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json",
+      "sha256": "5b6264ec3619dc691d3bff06f59dd4a80294aab1c9a4911b668f3393c4bab492",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 3237,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "bd5309a85857c82d6282eb8623962f18decfb9611a161112b7a929b54fc5488d",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/metadata.json",
+      "sha256": "79e7322ae0d597b828c7cdfb36a11273199f1450778585179673ad12ffd758e5",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 1084,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "bd5309a85857c82d6282eb8623962f18decfb9611a161112b7a929b54fc5488d",
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/metadata.json",
+      "sha256": "73998734edc7b6a8a46d361a5a54c50ff92bbed317b7af0e9efc9dc15770bd38",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 4283,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "aea9beea26c664539c4f5fd4f5da17d89fd03a5674986af64f5f8d9316e3fef4",
+      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/metadata.json",
+      "sha256": "f6439868ba3b70afb244135a98d3832fd459825262197c1f806fb01ad316751e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 2599,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/MODEL.md",
+      "registered_freeze_sha256": "9ba768c56f30879747c4147a05f90eac333a4bcb14589c2eeaf948019eab7fbc",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "9ba768c56f30879747c4147a05f90eac333a4bcb14589c2eeaf948019eab7fbc",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 1853,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/FRONTIERS.md",
+      "registered_freeze_sha256": "4996857e0ebf8beb51b71475757a25c4752ccb0f475d9f09f73437e9919ffb8a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "4996857e0ebf8beb51b71475757a25c4752ccb0f475d9f09f73437e9919ffb8a",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2801,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "d213e6c16789547275c6d3fd30625800765fee21468a90c862cfbd7044cd7778",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4749,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "942e7107e2d5e89d743e387f0195d2a96f4dfb8e7809d1c42f5160d9a4a72f72",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 2116,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/STOP.json",
+      "registered_freeze_sha256": "15dcef73fd6a47940dc03980c75e27400c7dc292dfc2c5f9b26cbbef2d67c10b",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "sha256": "15dcef73fd6a47940dc03980c75e27400c7dc292dfc2c5f9b26cbbef2d67c10b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 3710,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/MODEL.md",
+      "registered_freeze_sha256": "253db5a21d99f4272d146be4ee068feda444038c54db623c39542afd673b8d41",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "sha256": "253db5a21d99f4272d146be4ee068feda444038c54db623c39542afd673b8d41",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 2571,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/FRONTIERS.md",
+      "registered_freeze_sha256": "ac4e13f9abdd191d2c6bc14fe31b6ed0125cfb035f67f388be192d70b64e2f86",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "sha256": "ac4e13f9abdd191d2c6bc14fe31b6ed0125cfb035f67f388be192d70b64e2f86",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2542,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "sha256": "f0c1312d833f9c040929293dc577c02319f2a46ad0b8457827a053838eafcbd6",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4276,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "sha256": "578bfcb8cea46df5e5d4731a0301eb7b505c1fb006a11eb1f1962c20b8fd2d5f",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 945,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/STOP.json",
+      "registered_freeze_sha256": "5fdde93a152e7281a8d627f7342f1005397fe1e5e30da590e58e350112ba3ca0",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "sha256": "5fdde93a152e7281a8d627f7342f1005397fe1e5e30da590e58e350112ba3ca0",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "961ab6227c6ba26060ef9084e5d5c56ac388d41336d14bcd4efe390678de2118",
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "961ab6227c6ba26060ef9084e5d5c56ac388d41336d14bcd4efe390678de2118",
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2782,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "961ab6227c6ba26060ef9084e5d5c56ac388d41336d14bcd4efe390678de2118",
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "f85e469242c3963d584a0468de386dd8c9ade142b01e610de0d7c4b69f14ee0f",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 708,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/STOP.json",
+      "registered_freeze_sha256": "adfdaeae78c5c0e8e172ee62da377cc08bc50a9ed137216923013cd7aa38688e",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "961ab6227c6ba26060ef9084e5d5c56ac388d41336d14bcd4efe390678de2118",
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "sha256": "adfdaeae78c5c0e8e172ee62da377cc08bc50a9ed137216923013cd7aa38688e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 1055,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/MODEL.md",
+      "registered_freeze_sha256": "5f94e7e9a5c8c29111f69c86ac707a5371d64126b37f8d5392c64369b0ab9929",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "sha256": "5f94e7e9a5c8c29111f69c86ac707a5371d64126b37f8d5392c64369b0ab9929",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 944,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/FRONTIERS.md",
+      "registered_freeze_sha256": "d0ed13ffbca6fb215979c4ca2620fa5ffa025ffc2e1719f6e247a17df8bc668f",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "sha256": "d0ed13ffbca6fb215979c4ca2620fa5ffa025ffc2e1719f6e247a17df8bc668f",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 7480,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "sha256": "d579f1ce7a95c89ba6bd1d57337b8b9ffdfc3fae3d2ceae8af481b986e768e5b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 3295,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "sha256": "9f284d572d45227f2864c944b372852d6864cf4a5f3c03cf7cc8d2edf4e1cc17",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1432,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/STOP.json",
+      "registered_freeze_sha256": "8e936fa63567bf12cd8dfa75b5a2fec6be3864c6498dac2cfc7dd1474098a9a1",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "sha256": "8e936fa63567bf12cd8dfa75b5a2fec6be3864c6498dac2cfc7dd1474098a9a1",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "92159878c8bd247a6f5f5a96442f050c3eee44ce55bae91c8b993ba861886b9a",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "92159878c8bd247a6f5f5a96442f050c3eee44ce55bae91c8b993ba861886b9a",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 4118,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "92159878c8bd247a6f5f5a96442f050c3eee44ce55bae91c8b993ba861886b9a",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json",
+      "sha256": "7e71f9835aa8879f72ed17f8fec3f95c4c7ee91910d8543fc96a2af54617e364",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 19,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/STOP.json",
+      "registered_freeze_sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "92159878c8bd247a6f5f5a96442f050c3eee44ce55bae91c8b993ba861886b9a",
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "run_metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json",
+      "sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 9254,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "890349ac96c9133d00659adf7a5367f30a5c798f46890f918c54bb4a897cebff",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4977,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "73fac16a947cf92743e0f31d8ebfb0c7a5115f7d1b3cde0adfad0469cc9e3973",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1957,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/STOP.json",
+      "registered_freeze_sha256": "8af9a7bbcf09a9b51a839d2a719f941a17cfbf9ff7d31d6bdbfa95f091752362",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "sha256": "8af9a7bbcf09a9b51a839d2a719f941a17cfbf9ff7d31d6bdbfa95f091752362",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/STOP.json"
+    },
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 5496,
+      "name": "MEMORY.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "dd42ec20b4cfb266ba1e183f7a8c4eab06f0e5fe6d96a471132290619369efb7",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 3474,
+      "name": "LEARNING_REPORT.md",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_freeze_record_sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "e6a33571dd3db90621ea3515df063f2052a43b6672c0ccb8d0d796e260ea4b6c",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 748,
+      "name": "STOP.json",
+      "path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/STOP.json",
+      "registered_freeze_sha256": "b0bf9a3fbd4788109b338f3d45bcc16a0ef05c47733dfa7aa5642ad2a986ac79",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_freeze_record_sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "run_metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "sha256": "b0bf9a3fbd4788109b338f3d45bcc16a0ef05c47733dfa7aa5642ad2a986ac79",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/STOP.json"
+    }
+  ],
+  "frozen_runs_without_allowed_notes": [
+    "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+    "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+    "jaxatari-donkeykong-a2-sol-xhigh-20260928-01",
+    "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
+    "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+    "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+    "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+    "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+    "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+    "jaxatari-frostbite-a3-sol61-xhigh-20261002-01",
+    "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+    "jaxatari-frostbite-a32-sol56-high-20261005-01",
+    "jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+    "jaxatari-frostbite-baseline-a-sol-high-20260923-01",
+    "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+    "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+    "jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
+    "jaxatari-kangaroo-a31-sol61-xhigh-20261004-01",
+    "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+    "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+    "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+    "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+    "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+    "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+    "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+    "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+    "jaxatari-mspacman-a2-gpt6-luna-max-20260930-01",
+    "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02",
+    "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02",
+    "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+    "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
+    "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+    "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+    "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
+    "jaxatari-seaquest-a3-sol61-xhigh-20261002-01",
+    "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+    "jaxatari-seaquest-a32-sol56-xhigh-20261005-01",
+    "jaxatari-seaquest-a32-sol61-xhigh-20261005-01",
+    "jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01"
+  ],
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "preservation": "Exact original note bytes, including historical paths, are never rewritten. Changed records create a new immutable snapshot. Generated collection index/overview may be refreshed; existing run artifacts and all other documents are untouched.",
+  "runs": [
+    {
+      "metadata_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json",
+      "metadata_sha256": "b81110697c6f186d79cd4bd6e872e0f3ff3964e1c1f1d8c33e43bc2892f332eb",
+      "note_bytes": 14428,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/metadata.json"
+      ],
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "snapshot_sha256": "006a1cae7c4a4eedbbf0e6900e58f426892bddfd4e7f8185c12cb049e2950b05",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/config.json": {
+          "bytes": 2592,
+          "sha256": "9f66acad1b47c79e1d280eaaf267788ed4ccc6a22c56507eeb276e3146858514",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/freeze.json": {
+          "bytes": 1908,
+          "sha256": "625e63a55b59a9792087e5fc5f12116892c918ed05dfbdda7f9287fab34139ce",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/status.json": {
+          "bytes": 1063,
+          "sha256": "7fb9fad9c3ef63f150ceb959b898a5d34def84332d859f64c2e89dd2a0a4c43a",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "metadata_sha256": "72b8fcb221b37e971dd29457698ff6218aa25c1c51a05c5a1c4ef4c6c496389f",
+      "note_bytes": 17568,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json"
+      ],
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "snapshot_sha256": "4f32e2b0139e97f68011f75e9d99946c6b4fc46e2d8caf368017e716f798207a",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json": {
+          "bytes": 2508,
+          "sha256": "821fa03aa6593b2bcd2baf377f0f8fdd2ff3e186e7a911ad4119deead1da4479",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json": {
+          "bytes": 1731,
+          "sha256": "c7d3b7de04a9eb59bbf8cbe3a0d5cfc5794d672a16ef27ed3d5b5b4a98effa2f",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json": {
+          "bytes": 933,
+          "sha256": "6283ad5f9e9e7c83b0403f4230e22e3bc6f6fd1403afdb5138154ea7df3e3776",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json",
+      "metadata_sha256": "81973f1f0c2a2b2328927cc6da32e32ba43741bf088a2627729c79f36c39ee9f",
+      "note_bytes": 4193,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/metadata.json"
+      ],
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "snapshot_sha256": "719b0c516f273edd88d59fbce4150989a2acdf75126961f1a004129629254d5c",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/config.json": {
+          "bytes": 2433,
+          "sha256": "cab10c9c2d6a8772d8a046fb77b825eb09078f93cfb01cd9b15dd4b0859ad4f0",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "1f7b6a6c6749dcef5b2d368341f2a4763bb08f1edcd74e41cdd2da6076f044f5",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "fc0d20af966b7832d1266671b1e14aacb4c4dff9ae7a04bb772e9bc8bd5b1670",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/status.json": {
+          "bytes": 935,
+          "sha256": "0899ef2a3b9eb282040e7acd050676b1b0d1a3866440b0842c2fbedf02ecfcb8",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "metadata_sha256": "4777d2aa790a6210e6aea39d5abb72b08e87cc1041982bf26fbb5f5445687cdd",
+      "note_bytes": 13489,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/metadata.json"
+      ],
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "snapshot_sha256": "d2cc29237905d2fd333c6f827739baf959cfff90e7ceec309e786636f8b6cdd5",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/config.json": {
+          "bytes": 2482,
+          "sha256": "78ce73196e922fa7376823bd4da1b35b156ec25f917dc232ffcc39f0e3ed4a81",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "65293e440fb38852c1bc3fe0e2d4a329bae84836a703a75d2e55bccc4c2d7c69",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "fc0d20af966b7832d1266671b1e14aacb4c4dff9ae7a04bb772e9bc8bd5b1670",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/status.json": {
+          "bytes": 939,
+          "sha256": "8763ded920073f95b5a1538413caf4ba56ba5cdfcd2336115b9ff41f7cc7a729",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json",
+      "metadata_sha256": "d1d6519c636fe0d224c03628facf04cf8320bad1334fcad1c9df64dbb45631ac",
+      "note_bytes": 1843,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/metadata.json"
+      ],
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "snapshot_sha256": "a9ce4e2a1e6539cfe6e08a5abdf1e1255d50382320f14033de61762ab60fbaa6",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/config.json": {
+          "bytes": 2415,
+          "sha256": "d9082978cc236e9a44eea93e56643ca095fa7a8896f0a1e271d8e9b9ddbea4d0",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/freeze.json": {
+          "bytes": 1726,
+          "sha256": "72edb0ba003ae6a36aa27d1e81b9db499dc7767532d933699889d92777f70946",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "fc0d20af966b7832d1266671b1e14aacb4c4dff9ae7a04bb772e9bc8bd5b1670",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/status.json": {
+          "bytes": 911,
+          "sha256": "3b4449366f869727aba956b4a4e4ce0f3076fbbfa9f41a28ff9c5ee28a176c6e",
+          "source_path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "metadata_sha256": "6cdf919a42c9a4eadac84f0f5d215961b133312f05c3c2fe02857a28edad4763",
+      "note_bytes": 13865,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json"
+      ],
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "snapshot_sha256": "9aef1db3d50505f64a4db6321f532317d46b9f20143fd56950c2518ea362fe36",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/config.json": {
+          "bytes": 2502,
+          "sha256": "03b5f13567bf535951d3d2c47bfa394561ae8d1c592f78073bda1346b40b5ced",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json": {
+          "bytes": 1747,
+          "sha256": "3b8ca53237899d854d84bceed0295d9de5af00f4c6c4084bc79e2f50bc7a0456",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json": {
+          "bytes": 2553,
+          "sha256": "1b5d16236f9d43a1e3cbf031b0a92f694c457a8a5dc4300e87f9e8a0198d3977",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "metadata_sha256": "ec8a115fce65ac6bfa93a43cb2f581eb7b187601d6404a8f9b9755c4f77745f3",
+      "note_bytes": 3962,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/metadata.json"
+      ],
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "snapshot_sha256": "3e4393edc036abedcbf51fddceecba7439864f3f40cf987b8c9e2e223a83770d",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/config.json": {
+          "bytes": 2476,
+          "sha256": "984190dc302a93cde19a1414f1aae28ab51a83ef5b46461e96abb33236c3aa45",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json": {
+          "bytes": 1744,
+          "sha256": "4ed2529b03598256a0735c1ff4c3067aab952374b9c1ee9ea29130ee011bdae9",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/status.json": {
+          "bytes": 1071,
+          "sha256": "87868d8c44ef0243ad80fa71f22b727ee0b3c7a089d806ec613eef602b10404a",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json",
+      "metadata_sha256": "f0e49d0575f81370af050231a39e9f136a937cb00dfb513fb9e9ab654b6348e0",
+      "note_bytes": 11457,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/metadata.json"
+      ],
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "snapshot_sha256": "b3a2375cc15104a57b7e8697782aa07714ad09277df5b2d7006ebf916596907c",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/config.json": {
+          "bytes": 2476,
+          "sha256": "8c3c8f6dee8caa14fa0b52eb8ad5be33ce94a9f6be3db9540724bcd1564f4055",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/freeze.json": {
+          "bytes": 1744,
+          "sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/status.json": {
+          "bytes": 936,
+          "sha256": "8ccaaba4e12fdfcfbbb7170a1c29ce37bd1a89e53cba4ffb5ab949e1e6304101",
+          "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "metadata_sha256": "7e104c0563dc4a4b03e77b835fcec5d5b7fd49aaed06c9b70ce419215b816dcc",
+      "note_bytes": 14045,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "snapshot_sha256": "c0775d75e2a0bdd82f479f71ac4d7dbab896761ff7258c97e3d0b9dadb18048b",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/config.json": {
+          "bytes": 2296,
+          "sha256": "eab657292a154fa29e84af8a82a64be4682086703331685c5c4ab99e7965533a",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json": {
+          "bytes": 1747,
+          "sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json": {
+          "bytes": 1707,
+          "sha256": "c37828c71bcc9bffcdc3fcd91b64e9c8c69306643e858c64f72b0f03a54092f8",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json",
+      "metadata_sha256": "2470df216d8924db2a571a7ba1c3af68524dbf410bb1b4513588eb12d1bb83ec",
+      "note_bytes": 5484,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "snapshot_sha256": "d806674c4c336c0d33b6b49b81efd84d086e14bcaa466db00cef5b94c376f12c",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/config.json": {
+          "bytes": 2430,
+          "sha256": "13cddc580d59e9be2b852863d6883aac5950ec6bac6e98efc1c97eb912aef0a8",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/status.json": {
+          "bytes": 929,
+          "sha256": "ef21ed713cf5766424b9b792a2d7ebb6c18723aa6b763fbd2f1383b514530ab0",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "metadata_sha256": "9d1385afa9ac9b282e7c5e1fb64cf1591c53e7a0937492343cb7ca9588a3a173",
+      "note_bytes": 4520,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "snapshot_sha256": "c679fcfa1978ca10a0c71ee8f94a5267144d9e2b27fe4b36e52d9e7350e4be8e",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/config.json": {
+          "bytes": 2321,
+          "sha256": "d0d2dd68daf4e4e48ca84a9f2674c5c636560b26cca2fefa64f5334481c35a14",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json": {
+          "bytes": 1744,
+          "sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/status.json": {
+          "bytes": 932,
+          "sha256": "1ad61d45ef8de0ce0e2cd8c9a846da25f147a4f001725921c453b726ec5799a6",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "metadata_sha256": "5b6a53580d5344d36b605fcf5c9c97eac180c436d8ad825e69d8ce7ed32715a1",
+      "note_bytes": 9858,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "snapshot_sha256": "0dbb9b18c01387f2d6c04d59a10ce813dcee517d3567f5796a4d439892ca8778",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/config.json": {
+          "bytes": 2470,
+          "sha256": "0ad1beff784b5898c721913b56a72f37f9c22fe7b9b4218809bba74baccdea54",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json": {
+          "bytes": 1744,
+          "sha256": "d87a03368a2ec6717b4aefb961da67dc20f51b38ecaa727cef999d8dc04ac895",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/status.json": {
+          "bytes": 934,
+          "sha256": "921e997062642a26436c43ddece4c00a5bdad6bb7628b8b8c46f459326c9de5a",
+          "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json",
+      "metadata_sha256": "3edd7d7271522184100cf45c08a9b6a21707977b24f1831154d1ba14b09a87d4",
+      "note_bytes": 17551,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kingkong-v4-sol-xhigh-20260924-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "snapshot_sha256": "71aca23357f231423093af6d4bc5ac00d737654aeaf91f8cd5bf40d3c6b470a8",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/config.json": {
+          "bytes": 2567,
+          "sha256": "b90d308932cbe3746248548dd8492935ba92261a1e2a5ff7f832058e1ab6dc43",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/freeze.json": {
+          "bytes": 1906,
+          "sha256": "aec04b060f6bfe26b343a238025f160b5ddac9165fbf20a4aa74b057c5a72f5a",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/status.json": {
+          "bytes": 1057,
+          "sha256": "151587d34003c712bc434c9d1731774dee03e5a8b621631f2a6e4507b25bd0f3",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "metadata_sha256": "ce1b49742b2d8ef19ae1571c98a6a01adf03a91c6ed603f81d77b4ed52d77031",
+      "note_bytes": 10526,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "snapshot_sha256": "40d6e2d016a61ee5b87e8dad3d43f10304cf87738026b8c9c351db565087759e",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json": {
+          "bytes": 2496,
+          "sha256": "dbf5618149e66ff3287265c9ff892d16eea3107543d42af57f4deac691cdce1b",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json": {
+          "bytes": 1747,
+          "sha256": "75f7782d15b50e454c02d4e217466408d7c862a77faa52aef765e44e94980560",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json": {
+          "bytes": 945,
+          "sha256": "f661dd2f46c715182717979e8522b02b9ad32fe3b2b0503db28dcff11473810d",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json",
+      "metadata_sha256": "38463b4ad8a6a270af0c4f2435e5fcaf8e8c6ee66a117dcd4513dbcc3dd64bd5",
+      "note_bytes": 11218,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/metadata.json"
+      ],
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "snapshot_sha256": "1ee541e5f39d05d139b49453725fea73a72df6224651e1f90b782d9668aaa9be",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/config.json": {
+          "bytes": 2540,
+          "sha256": "bc9849b17515dee55451683374ff634f12567f03d50d4431b22de123b96ec2fb",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "ccf712a087e3b9ac3db7c01e65952af4f87252510f3dfb48e47acd13dab823c8",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "f25ef59e53406fcce8161111b53772f428c9b0bba32162cb475a84c9c31ea700",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/status.json": {
+          "bytes": 935,
+          "sha256": "4972922fd34e9534b5a858fdd7b6ec0db4b642287caafc0156e96d3813a375fb",
+          "source_path": ".local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/metadata.json",
+      "metadata_sha256": "08d1d4aa61515c68665c19119109a7b8777a441a7b790353778bfd58bbc14cb8",
+      "note_bytes": 5570,
+      "note_count": 2,
+      "readme_path": "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-montezuma-v301-sol-xhigh-20260908-01/metadata.json"
+      ],
+      "run_id": "jaxatari-montezuma-v301-sol-xhigh-20260908-01",
+      "snapshot_sha256": "57f02b49175a779557fe0dbf22a1f09046f6f9fe6a73e8bed1a3b5881d64df04",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/config.json": {
+          "bytes": 1898,
+          "sha256": "77eb2e92beefc802efb3e53d05a1bc7789f3ff5b880b4d4e2ef86f1bca913b16",
+          "source_path": ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/frozen/freeze.json": {
+          "bytes": 1103,
+          "sha256": "c7e0ae8cd6b17a9bde27a9f45609f2406db959695b3d0de25f1868fd3325abc7",
+          "source_path": ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/status.json": {
+          "bytes": 841,
+          "sha256": "634a3c9632149f58a76f9ba8fd119f23bde8e8d878600488e3b7c73309b424a7",
+          "source_path": ".local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json",
+      "metadata_sha256": "24a2fd6df286e9b6825e40f09f3fdf0da78e22ddcc25ac734964c488375c071f",
+      "note_bytes": 17536,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "snapshot_sha256": "bdd487b5dc839eab6ed06e8caaefb1939c7b1e3a79401dcf7b5df1596a1b0a56",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/config.json": {
+          "bytes": 2790,
+          "sha256": "e661c12c5a592294680a34ce9c323f8e834d71e63bc6f5d12d085b2d7babdc98",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/freeze.json": {
+          "bytes": 1790,
+          "sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/status.json": {
+          "bytes": 1077,
+          "sha256": "1b651459b4ea775f171a875a28e55d140228d357dd8d116c396498851e5c08a3",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/metadata.json",
+      "metadata_sha256": "fd404ccb1ab18c569b81c4d311bee57d33e1c10956ee7fea8fce7cc72e4aa207",
+      "note_bytes": 4321,
+      "note_count": 2,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v301-sol-xhigh-20260908-01/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "snapshot_sha256": "f1f5688a83432b82aeb30b276b908f59ae7e957c70827bd2fb339f578cdd5fd4",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/config.json": {
+          "bytes": 1952,
+          "sha256": "ae28009350ba5e9ccdcdaa1ba11f7a6a39337ade76c382836bf1ed0223b3f1ac",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/freeze.json": {
+          "bytes": 1104,
+          "sha256": "bd5309a85857c82d6282eb8623962f18decfb9611a161112b7a929b54fc5488d",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/status.json": {
+          "bytes": 814,
+          "sha256": "62531b49f43f27d89ebe4815208774b3584167618272512a7accd4a2483d1174",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/metadata.json",
+      "metadata_sha256": "1ef296a23efca2d69f5dc3ca6b62dae188b78a4e01768997108664213ac303a1",
+      "note_bytes": 4283,
+      "note_count": 1,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+      "snapshot_sha256": "b0d5c23b2eeefa5362da3f1bd6958493b9ecadf737ccf351d9bc5318fd2c698e",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/config.json": {
+          "bytes": 2603,
+          "sha256": "fd407036567870804469b3aeae2e8c2bafe368283e0d027a92c1674cf301322e",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/frozen/freeze.json": {
+          "bytes": 1874,
+          "sha256": "aea9beea26c664539c4f5fd4f5da17d89fd03a5674986af64f5f8d9316e3fef4",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/status.json": {
+          "bytes": 861,
+          "sha256": "ba86252b09b69bce7cee6b98b920b1d573f7a064f354358726ab61aac46b4b93",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json",
+      "metadata_sha256": "7d71f9f46d85fdd20d2a3363c798fef4091492f4b33396d488094e6af84a8ef3",
+      "note_bytes": 14118,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "snapshot_sha256": "eabf40027e926a3b6a8cd40f20f16ec8dce5c198aeddac3566b551ece8a74ebd",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/config.json": {
+          "bytes": 2496,
+          "sha256": "f6207f8cf1e6185ed83b447853c1abce380f452a2a86ffc2619cff2164b7d332",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json": {
+          "bytes": 1747,
+          "sha256": "e99e811c9b68bf4a6568703dea9cac41a345eeff8a3be718cd9a4e8e27ba51e5",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "561c3dfcf07a7769edfb9618790081b45413a48ba723aa4811297f27feecc47f",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json": {
+          "bytes": 945,
+          "sha256": "f26e14c0a5e7413e3be2b8f3b19ebbdf3c9264a309bb658cfbcaf80d857a8e09",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json",
+      "metadata_sha256": "26c2931782f7ad5c04f531ac45e7bd897afd2ed98498efe2c7ec1af0d260dd8c",
+      "note_bytes": 14044,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "snapshot_sha256": "902a59b71652b36cae773fe4d420ad6104c188a261e6302945e5505a2a5a1421",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/config.json": {
+          "bytes": 2316,
+          "sha256": "3b394296a2205b9d48b23ecb576dfa4e1399d9060eb016b7818020b298762f4e",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/status.json": {
+          "bytes": 931,
+          "sha256": "ed2463c565b6d13a18533840998dacb68dd3205b3348e1824349601159311dda",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json",
+      "metadata_sha256": "4a5d6035d4b16f3f39eafe99db0db72aaa9d0b77662da969fabaaba7bcd69ed2",
+      "note_bytes": 5314,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "snapshot_sha256": "bce293386299ff2ffd29f9d8dc8f3cd9af82b605c6ab9e29309484b4883fcbba",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/config.json": {
+          "bytes": 2321,
+          "sha256": "63bbb813fb123ac875945ba62003e8c38f751d201ad849480d04e3ed9a052e3b",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json": {
+          "bytes": 1744,
+          "sha256": "961ab6227c6ba26060ef9084e5d5c56ac388d41336d14bcd4efe390678de2118",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/status.json": {
+          "bytes": 932,
+          "sha256": "bc19f01915308d4189010574650c69eeaa4001ddf990ad0be026fc3bb0663a08",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json",
+      "metadata_sha256": "52ae274e81c4a87285c05b6fdad6160d76fb810fe7e3e202756cb00d95046d71",
+      "note_bytes": 14206,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "snapshot_sha256": "b2e1c3ce159a09c7dd051b5577681a0d7275220b1d568cca2d37a945b9dd2256",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/config.json": {
+          "bytes": 2361,
+          "sha256": "0b7ed45d7abe8339ff7ced22bb8db8fe56c29e62ce97049d3b0e1fca997b7a7b",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/freeze.json": {
+          "bytes": 1745,
+          "sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/status.json": {
+          "bytes": 937,
+          "sha256": "1832446bd502c51575b537eee1e68807952d69bd21c97c4b942f6b6541486f74",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json",
+      "metadata_sha256": "c6d417509b97d89cfa77e73560aac9739f6683b2ea95cba49bfb7b35dc82a598",
+      "note_bytes": 5961,
+      "note_count": 4,
+      "readme_path": "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/metadata.json"
+      ],
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "snapshot_sha256": "ea24f443d6fa34a5b8ccd3c7d6fbd38f5cd4baee6a20bbca6535b03df064b9b9",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/config.json": {
+          "bytes": 2356,
+          "sha256": "f01ee0f0a7ff643de537f13b150c95d2d1867a35df0d5f874b72e9f4d97092b4",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/freeze.json": {
+          "bytes": 1726,
+          "sha256": "92159878c8bd247a6f5f5a96442f050c3eee44ce55bae91c8b993ba861886b9a",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/status.json": {
+          "bytes": 919,
+          "sha256": "bcf75a240aacc26f2c805719e69bd69018a57616e8183c5f88b54db0b3477ca5",
+          "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json",
+      "metadata_sha256": "a1d74b2a7a2e89b426c014f86d6fb437da3fa1f8fce9984cdcc38da852cec80b",
+      "note_bytes": 18012,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/metadata.json"
+      ],
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "snapshot_sha256": "05d9a7a8997f6cf6517d5bb8ae7e5a00ce95d6dba382fe35b7169850925c082e",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/config.json": {
+          "bytes": 2487,
+          "sha256": "412d61f88a107d7b6aa485554a367b47481f6a52cdf16ca7f4978fc2c534b33b",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json": {
+          "bytes": 1747,
+          "sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json": {
+          "bytes": 945,
+          "sha256": "bd12b83856266c511671804573d15b2abec2094592fd43e320571dc0d3dda2e5",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json"
+        }
+      }
+    },
+    {
+      "metadata_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json",
+      "metadata_sha256": "7b74101fe48ff049676ac21bf8aaa613d5e9e50a72d24258bb251027e9523ec1",
+      "note_bytes": 11542,
+      "note_count": 5,
+      "readme_path": "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/README.md",
+      "retained_snapshot_paths": [
+        "results/learning-notes/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/metadata.json"
+      ],
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "snapshot_sha256": "c373b39f0b83b372e2525166bc60725148127ecf535abf5dbab805ed165ad330",
+      "source_records": {
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/config.json": {
+          "bytes": 2461,
+          "sha256": "f6eb6cc550627bed8f06c9d679c7f056eaa2a89f1fce1bcbbda43a1069f7eadc",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/config.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json": {
+          "bytes": 1743,
+          "sha256": "727c5fdb835bf06cbb08f4237e2cf1044a35c9066d820512df1398fdc7c8d234",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/frozen/freeze.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json": {
+          "bytes": 214,
+          "sha256": "523ffed189e923b9a1038f1b5dfb719d2e5b11f01e3f53509e03e06d00888c2d",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/run-identity.json"
+        },
+        ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/status.json": {
+          "bytes": 933,
+          "sha256": "e700fcc7d55f33444cd2b5fc14cef0e7a39de15bc3cdff8f880fee1ed9b9ba85",
+          "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/status.json"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Allowlisted finalized files beside actual central-store freeze.json records only. This is not a complete development history."
+}

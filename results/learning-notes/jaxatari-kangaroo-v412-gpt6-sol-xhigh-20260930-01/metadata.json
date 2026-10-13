@@ -1,0 +1,100 @@
+{
+  "configuration_identity": {
+    "branch": "jaxatari-scaffold-v4.1.2",
+    "capsule_manifest_sha256": "33052d3d4036ac13a5ad3d4e2e3cafd81d017b92f4f42d2e46d1523db9d94266",
+    "game": "kangaroo",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2",
+    "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2212,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "sha256": "ed247115a5f2c7d6aaa5fd56a365b8247d2650907d4c828f894cc23f6a4d40a4",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 484,
+      "name": "STOP.json",
+      "registered_freeze_sha256": "f1fea47e26d00db2dd4e12e39ee7f1d8b07e80e49d2695e137bfaa0083e89a19",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "sha256": "f1fea47e26d00db2dd4e12e39ee7f1d8b07e80e49d2695e137bfaa0083e89a19",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/STOP.json"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-09-30T01:15:56.529763+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "6cd81c1aa0ba2fd1667bb253b73acf06852ca353a5d6a4f30f14762b61bce62e",
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-09-30T01:30:57.824849+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-09-30T01:15:56.526264+00:00",
+    "started_at": "2026-09-30T00:44:20.582169+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+  "runtime_source_identity": {
+    "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "schema": 1,
+  "snapshot_sha256": "c679fcfa1978ca10a0c71ee8f94a5267144d9e2b27fe4b36e52d9e7350e4be8e",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/config.json": {
+      "bytes": 2321,
+      "sha256": "d0d2dd68daf4e4e48ca84a9f2674c5c636560b26cca2fefa64f5334481c35a14",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json": {
+      "bytes": 1744,
+      "sha256": "e15e9daf01eca6a9768b70a0a0d69473a043892b19bcebfc49ab97633ed2ca43",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/status.json": {
+      "bytes": 932,
+      "sha256": "1ad61d45ef8de0ce0e2cd8c9a846da25f147a4f001725921c453b726ec5799a6",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/status.json"
+    }
+  }
+}

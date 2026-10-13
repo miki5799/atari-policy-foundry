@@ -1,0 +1,109 @@
+{
+  "configuration_identity": {
+    "branch": "jaxatari-scaffold-v4.1.2",
+    "capsule_manifest_sha256": "557c5949adbd474a4c4a68b0207407b74aeae20fd8a56c0678d8a2c507e7ceba",
+    "game": "mspacman",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2",
+    "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 3710,
+      "name": "MODEL.md",
+      "registered_freeze_sha256": "253db5a21d99f4272d146be4ee068feda444038c54db623c39542afd673b8d41",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "sha256": "253db5a21d99f4272d146be4ee068feda444038c54db623c39542afd673b8d41",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 2571,
+      "name": "FRONTIERS.md",
+      "registered_freeze_sha256": "ac4e13f9abdd191d2c6bc14fe31b6ed0125cfb035f67f388be192d70b64e2f86",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "sha256": "ac4e13f9abdd191d2c6bc14fe31b6ed0125cfb035f67f388be192d70b64e2f86",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 2542,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "sha256": "f0c1312d833f9c040929293dc577c02319f2a46ad0b8457827a053838eafcbd6",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4276,
+      "name": "LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "sha256": "578bfcb8cea46df5e5d4731a0301eb7b505c1fb006a11eb1f1962c20b8fd2d5f",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 945,
+      "name": "STOP.json",
+      "registered_freeze_sha256": "5fdde93a152e7281a8d627f7342f1005397fe1e5e30da590e58e350112ba3ca0",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "sha256": "5fdde93a152e7281a8d627f7342f1005397fe1e5e30da590e58e350112ba3ca0",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/STOP.json"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-09-30T17:39:10.058197+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "b72319297769c75909b4d4ba0845f2986f007a315543b5a19242f573d2d8a6ba",
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-09-30T17:41:12.859097+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-09-30T17:39:10.051798+00:00",
+    "started_at": "2026-09-30T16:15:09.424577+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+  "runtime_source_identity": {
+    "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "schema": 1,
+  "snapshot_sha256": "902a59b71652b36cae773fe4d420ad6104c188a261e6302945e5505a2a5a1421",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/config.json": {
+      "bytes": 2316,
+      "sha256": "3b394296a2205b9d48b23ecb576dfa4e1399d9060eb016b7818020b298762f4e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/freeze.json": {
+      "bytes": 1745,
+      "sha256": "161264e06615891392906ecb57e81125ec4f55d0bf95af68242daf19fa06a762",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/status.json": {
+      "bytes": 931,
+      "sha256": "ed2463c565b6d13a18533840998dacb68dd3205b3348e1824349601159311dda",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/status.json"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "decision": "continue",
+  "reason": "Normal completion after using both model-validation and both promotion folds; only 52562 native frames (5.26% of budget) remain, so this is not a certified voluntary early stop.",
+  "unresolved_high_value_uncertainties": [
+    "Optimal third-and-later rivet row-2 jump duration across natural sticky arrivals",
+    "Whether later levels expose an extra-life threshold or new top-barrel drop geometry"
+  ],
+  "candidate_experiments": [
+    {
+      "experiment": "Clone 8-12 natural late row-2 arrivals and compare stationary jump durations",
+      "estimated_native_frames": 6000,
+      "expected_information": "Separates jump timing error from arrival-phase error",
+      "reason_not_run": "No protected folds remain and the remaining budget cannot support the required full multi-seed validation of a selected change"
+    },
+    {
+      "experiment": "Four-seed full-episode regression for any selected late-row change",
+      "estimated_native_frames": 50000,
+      "expected_information": "Measures return and lower-tail regression",
+      "reason_not_run": "Would consume essentially all remaining frames and cannot be paired with a protected validation fold"
+    }
+  ]
+}

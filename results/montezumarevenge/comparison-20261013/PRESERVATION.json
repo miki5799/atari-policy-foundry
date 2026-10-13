@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13T14:00:10.198877+00:00",
+  "source_commit": "b528d72dcda96730597ed324e53a79532bb3d452",
+  "path_scope": "repository-relative",
+  "source_result": {
+    "path": "research/evaluations/montezuma-comparison-videos-20261013/result.json",
+    "git_blob": "92229e572b5a3da3acf512a538fbb2d1c8cc3789",
+    "sha256": "62397fa5d4126a5737738e95b9b58a1342571e0bb799427640e8801b681dbb75",
+    "bytes": 4295
+  },
+  "source_report": {
+    "path": "research/evaluations/montezuma-comparison-videos-20261013/README.md",
+    "git_blob": "79a5f40ca3fe417c4241a1f10ff52750c45e75b6",
+    "sha256": "8441ecc0f9d6fdc662e96c9bd8505e01f1f8526b48618bee61371629178a6e94",
+    "bytes": 2287
+  },
+  "files": [
+    {
+      "path": "results/montezumarevenge/comparison-20261013/ale.mp4",
+      "source_path": "outputs/montezuma-comparison-20261013/ale.mp4",
+      "bytes": 1192200,
+      "sha256": "b11eb85aed5bba016c24120b9c4aa294a71a50ec54b6089dc289e77a994acb36",
+      "source_result_sha256_match": true
+    },
+    {
+      "path": "results/montezumarevenge/comparison-20261013/old.mp4",
+      "source_path": "outputs/montezuma-comparison-20261013/old.mp4",
+      "bytes": 1065496,
+      "sha256": "f7e2d6b91d28f5033178d06c99d772d5cd3e82dea50a18460ceff05db6a2b1d1",
+      "source_result_sha256_match": true
+    },
+    {
+      "path": "results/montezumarevenge/comparison-20261013/new.mp4",
+      "source_path": "outputs/montezuma-comparison-20261013/new.mp4",
+      "bytes": 1077658,
+      "sha256": "042490e9057321adb9fe21acacf7c170edfdbd1fa81ea5080c34a90b33e40de5",
+      "source_result_sha256_match": true
+    },
+    {
+      "path": "results/montezumarevenge/comparison-20261013/final-contact-sheet.png",
+      "source_path": "outputs/montezuma-comparison-20261013/final-contact-sheet.png",
+      "bytes": 144260,
+      "sha256": "19c71fe09c297eb8372aa4d554f789d45408465b6f4bcc675c5dfc338c8837f5",
+      "source_result_sha256_match": null
+    }
+  ],
+  "portable_source_result": {
+    "path": "results/montezumarevenge/comparison-20261013/SOURCE_RESULT.json",
+    "bytes": 4492,
+    "sha256": "e2c1b332089bd8d03bde183abbc0700fbc4e6c30c075e087db0a549f67712c89",
+    "transformation": "Source result metadata retained; absolute machine-root prefixes replaced with symbolic repository paths and videos linked to published copies."
+  },
+  "verification": {
+    "original_videos_match_recorded_source_result_hashes": true,
+    "source_files_stable_before_after_read": true,
+    "contact_sheet": "Exact existing bytes preserved and stability verified; the original result JSON did not record a contact-sheet hash.",
+    "media_decoding_or_rendering_performed": false,
+    "new_game_frames": 0,
+    "new_evaluations": 0
+  },
+  "scope": "Preservation of existing diagnostic comparison media only. Each arm replays its own recorded actions on frame0..4628; not a common-action comparison or a new evaluation."
+}

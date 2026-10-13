@@ -1,0 +1,19 @@
+{
+  "reason": "The remaining frame budget cannot support a new candidate, matched full episodes and broader checks. The retained v5 has completed broader isolated evaluation and executable regression checks. Identical replays would add no independent evidence.",
+  "charged_native_frames": 984991,
+  "native_frames_remaining": 15009,
+  "seconds_remaining": 4645.5586659908295,
+  "tested_alternatives": [
+    "movement bounds",
+    "lane aim and facing",
+    "surface refill forecast",
+    "vertical direction memory (v6 rejected)"
+  ],
+  "remaining_hypotheses": [
+    "missile-aware attack model",
+    "target persistence",
+    "absent patrol respawn forecast",
+    "multi-action escape planning",
+    "zero-diver oxygen and surface hazards"
+  ]
+}

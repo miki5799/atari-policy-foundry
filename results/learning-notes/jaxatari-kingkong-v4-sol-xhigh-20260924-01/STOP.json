@@ -1,0 +1,36 @@
+{
+  "decision": "stop",
+  "reason": "The frozen direction-primed farmer more than doubled the prior robust-return frontier, generalized without modification from an eight-seed exploration mean of 584.375 to model-validation mean 568.75 and promotion mean 606.25, and satisfies the required formal prediction and protected-fold checks. The remaining questions require either rare-event checkpoint campaigns or a qualitatively different top-transition breakthrough; neither has enough expected value to justify changing a policy after successful promotion.",
+  "unresolved_high_value_uncertainties": [
+    "Whether the two rare rewarded-but-lethal bomb crossings can be eliminated by a sticky-robust FIRE offset or a second priming pause.",
+    "Whether final-ladder success depends on Kong animation phase, a hidden route prerequisite, or a precise action sequence not represented by the public geometry.",
+    "Whether successful rescue loops to another level and whether any score milestone grants an extra life.",
+    "Whether deliberately seeking more magic bombs on upper floors can improve expected return without sacrificing the robust bottom-floor rate."
+  ],
+  "candidate_experiments": [
+    {
+      "experiment": "Clone the two public lethal crossing arrivals and compare four preregistered FIRE offsets across eight replacement sticky streams each.",
+      "estimated_native_frames": 25600,
+      "expected_information": "Directly estimates death probability versus offset and could identify a small, causal safety improvement to the final jump model.",
+      "reason_not_run": "The lethal events are rare relative to 115 successful exploration crossings, and applying a post-promotion change would require another full selection and validation cycle."
+    },
+    {
+      "experiment": "Branch final-ladder arrivals over a full observed Kong animation cycle, testing aligned UP release and re-entry windows.",
+      "estimated_native_frames": 65000,
+      "expected_information": "Could distinguish phase-gated rescue from a missing route prerequisite and unlock the up-to-990 completion bonus plus a possible level loop.",
+      "reason_not_run": "Prior x alignment, waits, action follow-ups, and sticky replacements were invariantly fatal, so the posterior chance of finding a reliable controller within the remaining budget is low."
+    },
+    {
+      "experiment": "Run extended 8000-decision farming episodes on all exploration seeds while recording score milestones, life resets, and upper-floor magic-bomb density.",
+      "estimated_native_frames": 96000,
+      "expected_information": "Tests extra-life thresholds, longer-run reward rate, and whether upper-floor farming changes magic-bomb yield.",
+      "reason_not_run": "It mostly refines tail estimates; the frozen candidate already completed sixteen full or guarded exploration/protected episodes with stable return."
+    },
+    {
+      "experiment": "Consume the second model-validation and promotion folds on the same frozen policy.",
+      "estimated_native_frames": 120000,
+      "expected_information": "Would narrow held-out variance estimates for the selected artifact.",
+      "reason_not_run": "No competing frozen candidate or pending selection decision remains, so consuming one-way protected data would not change the artifact."
+    }
+  ]
+}

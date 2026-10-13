@@ -45,6 +45,10 @@ were rewritten or merged together. BRANCHES.md and CONTRIBUTING.md route work.
 All 76 central-run artifact snapshots include 65 byte-verified frozen policy sets,
 available final episode records, failures, stop/freeze identity and source hashes.
 The selected result tables retain their 8 October scientific scope.
+Frozen learner notes retain 110 original files from 26 runs, with source hashes
+and explicit unvalidated/template status. Small Montezuma comparison videos and
+their final-frame overview are accessible directly in Git, with their own
+diagnostic scope and unchanged source identity.
 The NUDGE archive adds two method reports and Seaquest/Frostbite component variants.
 External JAXAtari completed changes and a clearly provisional working-state capture
 are preserved as exact patches/source selections; source checkouts stay untouched.

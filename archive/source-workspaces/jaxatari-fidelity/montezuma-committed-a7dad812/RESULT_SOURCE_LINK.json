@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "foundry_commit": "2a5e1f231c573db7d530b26e0d80439f3c7afae8",
+  "source_commit": "a7dad81254595c95a659fb2ed5fc48e411f97b8c",
+  "result_path": "research/evaluations/montezuma-chronological-20261013/RESULT.md",
+  "result_git_blob": "58558c0bc44e84fa8e4053d85b9a44f8ef01b274",
+  "result_sha256": "e691dcaffb537f4c2ce3d80fba0961ca57434cd731776c3ab60646c5d7476710",
+  "final_freeze_path": "research/evaluations/montezuma-chronological-20261013/final-freeze.json",
+  "final_freeze_git_blob": "1829643af0e9678cb576397100c0f295ecb92b72",
+  "final_freeze_sha256": "3337d3cf2d67bc8562ecdc027e5de07bf15e8adcf4ddd64fa2fbf921afba5bfe",
+  "recorded_source_hashes_match_archived_committed_files": true,
+  "earlier_provisional_capture_identity": "3f9300c40d9dfcf2d5137b4352f891cd06e42a80e243a4f7487f633350d2f9be",
+  "provisional_comparison": [
+    {
+      "source_path": "src/jaxtari/games/jax_montezumarevenge.py",
+      "provisional_sha256": "f804cd4d7f3637db0e43575bb0cbade569e4eaddb8e2922bbb67dd485dbe9869",
+      "final_sha256": "8d319d5428ec20e8d15670d59fa9d22538f3e9da42584d18b16a69e1419c42d1",
+      "covered_byte_for_byte_by_provisional": false
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/core.py",
+      "provisional_sha256": "2db220a7087674fcb0cdb2b03570a6c1b656ea8d27c09b46353e1703b6f34bf7",
+      "final_sha256": "372489424355f3be87d27678712e323f5d0f864af02855d8ee4005f6db87ec8b",
+      "covered_byte_for_byte_by_provisional": false
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/renderer.py",
+      "provisional_sha256": "e07efa1dc7113f07240bf0ab0b7d7f04a814d35bf983c3625c6ea46bd36e4052",
+      "final_sha256": "ec5ca20071a274133154472dde1a14335a137c2ec0611cf1b2820043c31e44db",
+      "covered_byte_for_byte_by_provisional": false
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/rooms.py",
+      "provisional_sha256": null,
+      "final_sha256": "76506edcf2e55306d296efce5f2bc7006701ff9353610ec4baf2fe3786b3f791",
+      "covered_byte_for_byte_by_provisional": false
+    }
+  ],
+  "scope": "Source-byte identity check against existing recorded evaluation metadata only; no replay, test, evaluation or new fidelity claim."
+}

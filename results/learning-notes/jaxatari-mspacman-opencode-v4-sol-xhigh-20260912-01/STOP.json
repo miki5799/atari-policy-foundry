@@ -1,0 +1,29 @@
+{
+  "decision": "stop",
+  "reason": "The selected policy completed eight exploration, four model-validation, and four promotion episodes after 31 structural candidates. Remaining ideas depend on rare all-power arrivals or repeat mechanisms already rejected across complete episodes, so further reuse of public seeds is more likely to overfit than improve expected final return.",
+  "unresolved_high_value_uncertainties": [
+    "No policy completed maze one, so later fruit values, maze layouts, and repeated level-loop return remain unmeasured.",
+    "The remaining frightened duration is not observable, and white-ghost timing was not predicted reliably enough to improve return.",
+    "The conditions that produce the exploration seed-6 low-return trajectory remain non-identifiable from reset observations."
+  ],
+  "candidate_experiments": [
+    {
+      "experiment": "Collect multiple natural all-four-power arrivals and branch post-power corridor coverage controllers.",
+      "estimated_native_frames": 40000,
+      "expected_information": "Whether explicit corridor coverage can finish maze one before the unpowered player loses all lives.",
+      "reason_not_run": "Only one reusable seed reached this state consistently, so candidate selection would be dominated by a single trajectory and likely overfit."
+    },
+    {
+      "experiment": "Place checkpoints at several blue-to-white transitions and test chase versus retreat over sticky continuations.",
+      "estimated_native_frames": 20000,
+      "expected_information": "A calibrated public-history estimate of remaining edible time and the safe chase radius.",
+      "reason_not_run": "White-only and selective-white complete-episode candidates were already dominated, and enough independent transition arrivals were not available."
+    },
+    {
+      "experiment": "Search a topological first-maze route that reserves the fourth power until most pellets are cleared.",
+      "estimated_native_frames": 60000,
+      "expected_information": "Whether delayed protection unlocks maze completion, later fruit, and the 10000-point extra life.",
+      "reason_not_run": "True power retreat trapped the player in complete episodes, while explicit power seeking also reduced return; no validated safe reservation controller remained."
+    }
+  ]
+}

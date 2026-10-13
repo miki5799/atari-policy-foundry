@@ -1,0 +1,109 @@
+{
+  "configuration_identity": {
+    "branch": "jaxatari-scaffold-v4.1.2-20M",
+    "capsule_manifest_sha256": "e6d3933299417e15ed3de9d8c67a61929e3782851665271ea70eeca1e4a4784d",
+    "game": "seaquest",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2-20M",
+    "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 9254,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "sha256": "890349ac96c9133d00659adf7a5367f30a5c798f46890f918c54bb4a897cebff",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4977,
+      "name": "LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "sha256": "73fac16a947cf92743e0f31d8ebfb0c7a5115f7d1b3cde0adfad0469cc9e3973",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 1957,
+      "name": "STOP.json",
+      "registered_freeze_sha256": "8af9a7bbcf09a9b51a839d2a719f941a17cfbf9ff7d31d6bdbfa95f091752362",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "sha256": "8af9a7bbcf09a9b51a839d2a719f941a17cfbf9ff7d31d6bdbfa95f091752362",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/STOP.json"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-10-05T10:36:25.957927+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-10-05T10:40:00.289942+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-10-05T10:36:25.939777+00:00",
+    "started_at": "2026-10-05T08:52:11.374698+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+  "runtime_source_identity": {
+    "commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "schema": 1,
+  "snapshot_sha256": "05d9a7a8997f6cf6517d5bb8ae7e5a00ce95d6dba382fe35b7169850925c082e",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/config.json": {
+      "bytes": 2487,
+      "sha256": "412d61f88a107d7b6aa485554a367b47481f6a52cdf16ca7f4978fc2c534b33b",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json": {
+      "bytes": 1747,
+      "sha256": "ddc2cf48b01434624a4760e69abf115d2460b9fee0a243a662f92511c1edefdb",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json": {
+      "bytes": 945,
+      "sha256": "bd12b83856266c511671804573d15b2abec2094592fd43e320571dc0d3dda2e5",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json"
+    }
+  }
+}

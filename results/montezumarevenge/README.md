@@ -26,3 +26,12 @@ the status review did not run a new evaluation. A separate skull diagnostic
 completed during publication preparation and is retained in
 [its original branch history](https://github.com/miki5799/atari-policy-foundry/blob/f142a9f9ef90f91ad606b8c2c4ce1dab59529554/research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md).
 It keeps its bounded diagnostic scope and does not revise this dated table.
+
+[Retained local simulator changes](../../archive/source-workspaces/jaxatari-fidelity/README.md)
+provide the committed source patches and a separately labelled provisional
+working-state capture. The external source checkout remains independent.
+
+[Recorded-route videos and final-frame comparison](comparison-20261013/README.md)
+retain the three existing ALE/old-JAX/new-JAX clips directly in Git. Each arm
+replays its own recorded actions; their diagnostic scope remains separate from
+this dated result table.

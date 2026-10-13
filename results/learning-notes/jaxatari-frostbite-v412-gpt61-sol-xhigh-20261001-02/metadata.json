@@ -1,0 +1,109 @@
+{
+  "configuration_identity": {
+    "branch": "jaxatari-scaffold-v4.1.2",
+    "capsule_manifest_sha256": "5c316a09a2a3489c2b20b8d3516800762be8cb8170047217ea4ea230118ad503",
+    "game": "frostbite",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2",
+    "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "export_snapshot_date": "2026-10-13",
+  "files": [
+    {
+      "bytes": 981,
+      "name": "MODEL.md",
+      "registered_freeze_sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/MODEL.md"
+    },
+    {
+      "bytes": 843,
+      "name": "FRONTIERS.md",
+      "registered_freeze_sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/FRONTIERS.md"
+    },
+    {
+      "bytes": 4581,
+      "name": "MEMORY.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "sha256": "ab01229a504db11fe8aac4bde969a14041a9a72ebd09cb1e982cc5afb761b36f",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/MEMORY.md"
+    },
+    {
+      "bytes": 4524,
+      "name": "LEARNING_REPORT.md",
+      "registered_freeze_sha256": null,
+      "registration_scope": "Unregistered frozen file; checksum computed during preservation",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "sha256": "110eb7f3c5eb4341e424108938eb0a2759b8d84969ee708d702556efb015cdd0",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/LEARNING_REPORT.md"
+    },
+    {
+      "bytes": 528,
+      "name": "STOP.json",
+      "registered_freeze_sha256": "199c9ebfc72b235481769842148ae7d1c1432e798dd7ceece0af58dcab5da477",
+      "registration_scope": "Original research_artifacts hash verified",
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "sha256": "199c9ebfc72b235481769842148ae7d1c1432e798dd7ceece0af58dcab5da477",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/STOP.json"
+    }
+  ],
+  "freeze_identity": {
+    "frozen_at": "2026-10-01T17:09:16.394958+00:00",
+    "learner_exit_code": 0,
+    "policy_sha256": "a9261aeb34698e14b45450b1f2ef5e51165bed1a90a2f4d1f49f9d97baf86fb2",
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "interpretation": "Historical learner-authored/frozen learning notes; unvalidated and possibly retained templates. Never current rules or independent-discovery input.",
+  "recorded_status": {
+    "finished_at": "2026-10-01T17:43:01.709659+00:00",
+    "learner_exit_code": 0,
+    "learning_finished_at": "2026-10-01T17:09:16.386123+00:00",
+    "started_at": "2026-10-01T16:24:18.050702+00:00",
+    "state": "completed"
+  },
+  "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+  "runtime_source_identity": {
+    "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "schema": 1,
+  "snapshot_sha256": "b3a2375cc15104a57b7e8697782aa07714ad09277df5b2d7006ebf916596907c",
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/config.json": {
+      "bytes": 2476,
+      "sha256": "8c3c8f6dee8caa14fa0b52eb8ad5be33ce94a9f6be3db9540724bcd1564f4055",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/freeze.json": {
+      "bytes": 1744,
+      "sha256": "9ad58174f1fedf957ca92896772558cba7604078b3d19e8665fa6ecc51430c25",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/status.json": {
+      "bytes": 936,
+      "sha256": "8ccaaba4e12fdfcfbbb7170a1c29ce37bd1a89e53cba4ffb5ab949e1e6304101",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/status.json"
+    }
+  }
+}

@@ -42,6 +42,9 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
   frozen policy sets, complete available final outcomes and original-record
   checksums. The export also retains failed attempts and the original Kangaroo
   panel separately. Eleven runs have no recorded frozen policy.
+- [Frozen learner notes](learning-notes/README.md) preserve small model, memory,
+  frontier and learning reports. They are original agent-authored artifacts,
+  including possible templates and unvalidated claims, not new scientific findings.
 - [Latest A3.2 context](context/README.md) keeps every matching completed Sol61
   replication, including all three Donkey Kong and King Kong runs. Different
   budgets and contracts make this descriptive context only.

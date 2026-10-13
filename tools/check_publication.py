@@ -47,7 +47,7 @@ def git(*args: str) -> str | None:
 
 def main() -> int:
     errors: list[str] = []
-    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "local_only_refs_absent": 0, "exact_source_files": 0, "imported_source_files": 0, "external_source_files": 0, "coordination_source_files": 0, "frozen_policy_files": 0}
+    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "local_only_refs_absent": 0, "exact_source_files": 0, "imported_source_files": 0, "external_source_files": 0, "coordination_source_files": 0, "frozen_policy_files": 0, "frozen_learning_files": 0, "preserved_media_files": 0}
     parsed_json: dict[str, object] = {}
     exact_source_files: set[Path] = set()
     inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
@@ -93,7 +93,7 @@ def main() -> int:
         except (OSError, KeyError, TypeError, ValueError) as exc:
             errors.append(f"{relative_manifest}: {exc}")
         if isinstance(source, dict):
-            for key in ("patch", "change_inventory"):
+            for key in ("patch", "change_inventory", "result_source_link"):
                 record = source.get(key)
                 if isinstance(record, dict) and "path" in record:
                     try:
@@ -135,6 +135,66 @@ def main() -> int:
                     counts["frozen_policy_files"] += 1
         except (OSError, KeyError, TypeError, ValueError) as exc:
             errors.append(f"results/run-artifacts.json: {exc}")
+    notes_index = ROOT / "results/learning-notes.json"
+    if notes_index.exists():
+        try:
+            notes = json.loads(notes_index.read_text(), object_pairs_hook=unique_keys)
+            rows = notes["runs"]
+            run_ids = [row["run_id"] for row in rows]
+            paths = [record["path"] for record in notes["files"]]
+            if (notes.get("schema") != 1 or len(set(run_ids)) != len(run_ids)
+                    or len(set(paths)) != len(paths)
+                    or len(paths) != notes["counts"]["files"]
+                    or len(rows) != notes["counts"]["runs_with_notes"]):
+                raise ValueError("invalid learning-notes schema")
+            metadata_by_run = {}
+            for row in rows:
+                target = (ROOT / row["metadata_path"]).resolve()
+                if not target.is_relative_to(ROOT) or hashlib.sha256(target.read_bytes()).hexdigest() != row["metadata_sha256"]:
+                    raise ValueError("learning-note metadata integrity mismatch: " + row["run_id"])
+                metadata_by_run[row["run_id"]] = row["metadata_path"]
+            for record in notes["files"]:
+                if metadata_by_run.get(record["run_id"]) != record["run_metadata_path"]:
+                    raise ValueError("learning-note metadata/run mismatch: " + record["path"])
+                target = (ROOT / record["path"]).resolve()
+                if not target.is_relative_to(ROOT):
+                    raise ValueError("learning-note path leaves repository")
+                data = target.read_bytes()
+                if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                    errors.append("results/learning-notes.json: note integrity mismatch: " + record["path"])
+                exact_source_files.add(target)
+                counts["frozen_learning_files"] += 1
+            if sum(record["bytes"] for record in notes["files"]) != notes["counts"]["note_bytes"]:
+                raise ValueError("learning-note byte count mismatch")
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            errors.append(f"results/learning-notes.json: {exc}")
+    for manifest in sorted((ROOT / "results").rglob("PRESERVATION.json")):
+        try:
+            media = json.loads(manifest.read_text(), object_pairs_hook=unique_keys)
+            if media.get("schema_version") != 1 or not re.fullmatch(r"[0-9a-f]{40}", media["source_commit"]):
+                raise ValueError("invalid media preservation schema or source commit")
+            records = media["files"]
+            if len({record["path"] for record in records}) != len(records):
+                raise ValueError("duplicate preserved media path")
+            for record in records + [media["portable_source_result"]]:
+                target = (ROOT / record["path"]).resolve()
+                if not target.is_relative_to(ROOT):
+                    raise ValueError("preserved media path leaves repository")
+                data = target.read_bytes()
+                if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                    raise ValueError("preserved media integrity mismatch: " + record["path"])
+            counts["preserved_media_files"] += len(records)
+            if inside_git:
+                for key in ("source_result", "source_report"):
+                    record = media[key]
+                    blob = git("rev-parse", "--verify", media["source_commit"] + ":" + record["path"])
+                    if blob != record["git_blob"]:
+                        raise ValueError("preserved media source Git blob mismatch")
+                    original = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", blob], capture_output=True, check=True).stdout
+                    if len(original) != record["bytes"] or hashlib.sha256(original).hexdigest() != record["sha256"]:
+                        raise ValueError("preserved media source integrity mismatch")
+        except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as exc:
+            errors.append(f"{manifest.relative_to(ROOT)}: {exc}")
     files = sorted(
         path for path in ROOT.rglob("*")
         if path.is_file() and not any(part in IGNORED_DIRS for part in path.relative_to(ROOT).parts)

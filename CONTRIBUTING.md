@@ -43,7 +43,8 @@ only their fresh capsule and budget, without this overview or retained findings.
   to check the full local branch set. It never force-pushes or deletes remote refs.
 
 A fresh clone normally uses remote `origin`; the original research checkout uses
-`github-review`. Fetch before choosing a base. Review divergent changes rather
+`github-review`. Publish a new working branch with `git push -u <remote> HEAD`
+to establish its upstream. Fetch before choosing a base. Review divergent changes rather
 than forcing a rejected non-fast-forward push.
 
 [docs/STORAGE.md](docs/STORAGE.md) lists shared artifacts and development-specific

@@ -1,0 +1,28 @@
+{
+  "reason": "Retain v52 after matched 24-seed complete-episode comparisons and five passing executable repairs. The remaining history reserve and wall time limit the expected benefit of another well-validated learning cycle. Forty-three frozen policy hashes explored several distinct mechanisms; the final ghost-density probe gained on none of four matched seeds. Short local improvements alone do not justify replacement.",
+  "selected_entry": "policy.py",
+  "policy_sha256": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565",
+  "seconds_remaining_at_closure": 141.93989300727844,
+  "charged_native_frames": 1260637,
+  "completed_native_frames": 1260577,
+  "native_frames_remaining": 18739363,
+  "history_bytes_used": 483979263,
+  "history_bytes_remaining": 52891649,
+  "history_limit_bytes": 536870912,
+  "resource_context": "Native frames remain abundant, but histories cannot be automatically deleted. Another matched 24-seed incumbent/candidate comparison at observed episode lengths would consume substantial trace capacity; further repairs and later-maze arrivals also need histories. All recorded jobs are terminal; sessions and checkpoints are released.",
+  "alternative_mechanisms_examined": [
+    "directional and elapsed-travel ghost reachability",
+    "buffered turns, reversal phase setup and conditional control memory",
+    "explicit multi-food route search and reward priorities",
+    "energizer pressure thresholds and chamber emergence",
+    "frightened expiry, WhiteGhost continuity and capture-chain weights",
+    "safe tunnel exclusion, access uncertainty and active waiting",
+    "hard safety gates and clustered-blue-ghost density"
+  ],
+  "underexplored": [
+    "fourth and later mazes and later fruit rewards",
+    "longer interception and entire frightened capture schedules",
+    "uncertainty-aware ghost motion and pause-aware control memory"
+  ],
+  "interpretation": "Adaptive development evidence only. No optimality or independent validation claim. Lack of unused seeds and HNS are not stop reasons. Measured v52 gains do not establish a unique causal mechanism."
+}
