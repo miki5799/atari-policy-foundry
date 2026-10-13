@@ -51,6 +51,7 @@ def main() -> int:
     parsed_json: dict[str, object] = {}
     exact_source_files: set[Path] = set()
     inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
+    tracked_paths = set((git("ls-files") or "").splitlines()) if inside_git else None
     manifests = sorted((ROOT / "implementations").glob("*/SOURCE_MANIFEST.json"))
     manifests += sorted((ROOT / "archive").rglob("SOURCE_MANIFEST.json"))
     for source_manifest in manifests:
@@ -137,6 +138,7 @@ def main() -> int:
     files = sorted(
         path for path in ROOT.rglob("*")
         if path.is_file() and not any(part in IGNORED_DIRS for part in path.relative_to(ROOT).parts)
+        and (tracked_paths is None or path.relative_to(ROOT).as_posix() in tracked_paths)
     )
 
     for path in files:
