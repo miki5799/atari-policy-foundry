@@ -1,5 +1,27 @@
 # Current research state
 
+## Montezuma chronological fidelity prefix through room23 entry — 13 October 2026
+
+JAXAtari montezuma-fidelity@a7dad812 corrects landing/rope/conveyor contact,
+collectible pixel contact and cadence, delayed room initialization/anchors,
+upper floors, global hazard/enemy clocks, rolling-skull direction persistence,
+ladder handoff, spider anchors and sword-kill pause. Original frozen policy and
+its dependencies remain unchanged; adapter port adds OCAtari first-room dynamic
+slot reset ordering. Final policy reaches room23 entry at native4628/decision1154
+with5900. All requested actions, Player coordinates, rewards and life-loss ticks
+match the retained preexisting ALE reference prefix. Separate native-action replay
+also matches every Player pose through4628. Sword survives room5 and yields3000
+on room22 spider at4549; two snake deaths3653/3745 also occur in ALE. Stop on first
+entry: no room23 mechanics work or continuation. No tests developed/run, broad
+regressions deferred; other inputs, phases and static pixel/object fidelity remain
+unproven. Fresh reusable JAX seed100001787; ALE100001786 reserved unused, prior
+ALE38400 reference hash verified.58466 diagnostic native frames including failed
+intermediate arms, under300k cap; constructor failure retained with0 frames.
+5116 final inputs verified; committed JAX source clean and identical to export.
+Evidence: eval/montezuma-jax-transfer-20260924@2a5e1f2,
+research/evaluations/montezuma-chronological-20261013/RESULT.md.
+Ledger/shared registry completed; no push, learning, held-out or full-game claim.
+
 ## Shared GitHub and local workspace consolidated — 13 October 2026
 
 Local and GitHub main now have the same coordination and overview role.

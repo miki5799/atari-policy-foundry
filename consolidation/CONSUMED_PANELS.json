@@ -18713,6 +18713,34 @@
     "concurrent_completed_diagnostic_ref": "history/2026-10-12/montezuma-finalized-diagnostic",
     "scope": "Private reading surface and historical preservation only; concurrent diagnostic is independently scoped. Selected results keep their 8 October snapshot; raw stores and history-local stay local."
   },
+  "montezuma_chronological_20261013": {
+    "at": "2026-10-13T12:48:23.440635+00:00",
+    "status": "completed-diagnostic-room23-boundary",
+    "game": "montezumarevenge",
+    "evaluation_seeds": [
+      100001786,
+      100001787
+    ],
+    "diagnostic_seeds": {
+      "ale": 100001786,
+      "jax": 100001787
+    },
+    "source_commit": "a7dad81254595c95a659fb2ed5fc48e411f97b8c",
+    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-chronological-20261013/reservation.json",
+    "scope": "User-authorized chronological environment fixes through room22, room23 excluded on montezuma-fidelity; unchanged original frozen policy; namespace/native object-adapter port only; fresh reusable diagnostic seeds across revisions and short probes; short compiled native replays and unchanged-policy segments; no test development or comprehensive suites; 300000 native-frame cap including failures, no tests; no learning or held-out claim",
+    "completed_at": "2026-10-13T13:40:24.609668+00:00",
+    "baseline_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "native_frames_charged": 58466,
+    "executed_seeds": [
+      100001787
+    ],
+    "unused_reserved_seeds": [
+      100001786
+    ],
+    "tests_created_or_run": 0,
+    "evidence": "eval/montezuma-jax-transfer-20260924@2a5e1f231c573db7d530b26e0d80439f3c7afae8:research/evaluations/montezuma-chronological-20261013/RESULT.md",
+    "limitations": "Reusable diagnostic original-policy prefix through room23 entry only; no comprehensive regressions, learning, pixel-perfect or full-game parity claim; room23 deferred."
+  },
   "shared_foundry_consolidation_20261013": {
     "date": "2026-10-13",
     "status": "consolidated-shared-main",
