@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "native_frames": 0,
+  "model_requests": 0,
+  "catalog": {
+    "enabled_tools": [
+      "capsule_shell",
+      "research",
+      "research_evaluate",
+      "research_evaluation_job",
+      "research_history",
+      "research_probe",
+      "research_status"
+    ],
+    "zero_model_calls": true
+  },
+  "synthetic_broker_requests": [
+    {
+      "op": "status"
+    },
+    {
+      "op": "evaluation",
+      "method": "submit",
+      "source": "class Policy:\n def act(self, observation): return 0\n",
+      "fold": "exploration",
+      "seeds": [
+        0
+      ],
+      "max_decisions": 3000,
+      "workers": 1
+    },
+    {
+      "op": "research",
+      "method": "context"
+    },
+    {
+      "op": "research",
+      "method": "declare",
+      "hypothesis": "synthetic claim",
+      "prediction": "synthetic prediction",
+      "test": "synthetic plan"
+    }
+  ],
+  "limitation": "Fake broker proves native transport, no simulator, model or game correctness claim.",
+  "sandbox_check_count": 6,
+  "all_exit_codes_zero": true,
+  "adapter_manifest_verified_after_preflight": true,
+  "npm_cache_created": false
+}

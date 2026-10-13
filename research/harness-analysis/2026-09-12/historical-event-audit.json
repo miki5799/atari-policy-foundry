@@ -1,0 +1,349 @@
+[
+  {
+    "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+    "branch": "mspacman-v4-replicate-20260911",
+    "launch_command": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex",
+      "exec",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-C",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/capsule",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "default_permissions=\"learning\"",
+      "-c",
+      "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+      "-c",
+      "permissions.learning.network.enabled=false",
+      "-c",
+      "allow_login_shell=false",
+      "-c",
+      "shell_environment_policy.experimental_use_profile=false",
+      "-c",
+      "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+      "-c",
+      "model=\"gpt-5.6-sol\"",
+      "-c",
+      "model_reasoning_effort=\"xhigh\"",
+      "--json",
+      "--output-last-message",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/private/learner-final.txt",
+      "-"
+    ],
+    "launch_prompt": "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md.",
+    "cli_sha256": "c147aa90d34139599711fb568102ceefc6319ca1ac5cb6f4056ca46a1834edd9",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "archive_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/private/learner-events.jsonl.gz",
+    "archive_sha256": "0adea0679d3dc7f8b8732dd4e8de5b30b4dbff578141887d9346aec2f69bba55",
+    "events": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 212,
+      "item.started": 167,
+      "turn.completed": 1
+    },
+    "completed_item_types": {
+      "agent_message": 45,
+      "command_execution": 107,
+      "file_change": 60
+    },
+    "item_schema_keys": {
+      "agent_message": [
+        "id",
+        "text",
+        "type"
+      ],
+      "command_execution": [
+        "aggregated_output",
+        "command",
+        "exit_code",
+        "id",
+        "status",
+        "type"
+      ],
+      "file_change": [
+        "changes",
+        "id",
+        "status",
+        "type"
+      ]
+    },
+    "failed_completed_items": 3,
+    "shell_exit_codes": {
+      "127": 1,
+      "0": 104,
+      "1": 2
+    },
+    "missing_command_errors": [
+      {
+        "command": "/bin/zsh -c \"pwd && rg --files -g 'AGENTS.md' -g 'RUN.md' -g 'GAME.md' -g 'TOOLS.md' -g '\"'!**/.git/**'\"'\"",
+        "output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/capsule\nzsh:1: command not found: rg\n"
+      }
+    ],
+    "cli_error_events": [],
+    "shell_output_chars": {
+      "total": 258360,
+      "maximum": 16267,
+      "count": 107
+    },
+    "terminal_usage": [
+      {
+        "input_tokens": 21543404,
+        "cached_input_tokens": 21285504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 99280,
+        "reasoning_output_tokens": 41214
+      }
+    ],
+    "training_events": {
+      "candidate": 39,
+      "evaluation_completed": 39
+    },
+    "training_request_failures": [],
+    "limits": "Retained exec JSON is a projection, not full request/prompt/context trace. No causal attribution from counts."
+  },
+  {
+    "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+    "branch": "frostbite-v4.2",
+    "launch_command": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex",
+      "exec",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-C",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "default_permissions=\"learning\"",
+      "-c",
+      "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+      "-c",
+      "permissions.learning.network.enabled=false",
+      "-c",
+      "allow_login_shell=false",
+      "-c",
+      "shell_environment_policy.experimental_use_profile=false",
+      "-c",
+      "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+      "-c",
+      "model=\"gpt-5.6-sol\"",
+      "-c",
+      "model_reasoning_effort=\"xhigh\"",
+      "--json",
+      "--output-last-message",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/private/learner-final.txt",
+      "-"
+    ],
+    "launch_prompt": "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md.",
+    "cli_sha256": "c147aa90d34139599711fb568102ceefc6319ca1ac5cb6f4056ca46a1834edd9",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "archive_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/private/learner-events.jsonl.gz",
+    "archive_sha256": "c8e343dc06bf7377433a082e8c0a06a56d29cead0d7a6347e3bed61753b00425",
+    "events": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 247,
+      "item.started": 195,
+      "error": 1,
+      "turn.completed": 1
+    },
+    "completed_item_types": {
+      "agent_message": 52,
+      "command_execution": 125,
+      "file_change": 70
+    },
+    "item_schema_keys": {
+      "agent_message": [
+        "id",
+        "text",
+        "type"
+      ],
+      "command_execution": [
+        "aggregated_output",
+        "command",
+        "exit_code",
+        "id",
+        "status",
+        "type"
+      ],
+      "file_change": [
+        "changes",
+        "id",
+        "status",
+        "type"
+      ]
+    },
+    "failed_completed_items": 6,
+    "shell_exit_codes": {
+      "127": 1,
+      "0": 119,
+      "1": 5
+    },
+    "missing_command_errors": [
+      {
+        "command": "/bin/zsh -c \"pwd && rg --files -g 'AGENTS.md' -g 'RUN.md' -g 'GAME.md' -g 'TOOLS.md'\"",
+        "output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule\nzsh:1: command not found: rg\n"
+      }
+    ],
+    "cli_error_events": [
+      {
+        "type": "error",
+        "message": "Reconnecting... 2/5 (stream disconnected before completion: websocket closed by server before response.completed)"
+      }
+    ],
+    "shell_output_chars": {
+      "total": 1318152,
+      "maximum": 161707,
+      "count": 125
+    },
+    "terminal_usage": [
+      {
+        "input_tokens": 23671718,
+        "cached_input_tokens": 23020288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121070,
+        "reasoning_output_tokens": 55245
+      }
+    ],
+    "training_events": {
+      "candidate": 27,
+      "evaluation_completed": 27,
+      "request_failed": 3
+    },
+    "training_request_failures": [
+      "FileNotFoundError: [Errno 2] No such file or directory: '/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule/mailbox/requests/e172075fdad54131a86dd519883e0b1a.json'",
+      "FileNotFoundError: [Errno 2] No such file or directory: '/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule/mailbox/requests/d141203278b540eab5b74e91c04f75a9.json'",
+      "FileNotFoundError: [Errno 2] No such file or directory: '/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/capsule/mailbox/requests/e436f92d60a04c75a1ee0e7efab82784.json'"
+    ],
+    "limits": "Retained exec JSON is a projection, not full request/prompt/context trace. No causal attribution from counts."
+  },
+  {
+    "run_id": "jaxatari-mspacman-v52-sol-high-20260908-01",
+    "branch": "mspacman-v5.2",
+    "launch_command": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex",
+      "exec",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-C",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/capsule",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "default_permissions=\"learning\"",
+      "-c",
+      "permissions.learning.filesystem={\":root\"=\"deny\",\":minimal\"=\"read\",\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/capsule\"=\"write\",\"/private/tmp/**\"=\"deny\",\"/tmp/**\"=\"deny\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/bin/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/Python\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12\"=\"read\",\"/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages\"=\"deny\"}",
+      "-c",
+      "permissions.learning.network.enabled=false",
+      "-c",
+      "allow_login_shell=false",
+      "-c",
+      "shell_environment_policy.experimental_use_profile=false",
+      "-c",
+      "shell_environment_policy.set={\"PATH\"=\"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/capsule/.python-bin:/usr/bin:/bin:/usr/sbin:/sbin\",\"PYTHONNOUSERSITE\"=\"1\",\"PYTHONDONTWRITEBYTECODE\"=\"1\"}",
+      "-c",
+      "model=\"gpt-5.6-sol\"",
+      "-c",
+      "model_reasoning_effort=\"high\"",
+      "--json",
+      "--output-last-message",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/private/learner-final.txt",
+      "-"
+    ],
+    "launch_prompt": "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md.",
+    "cli_sha256": "a30ec314bbd0e3721632234d07db7c99855db3b9f1e32dbe8c791947f07e7629",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "high",
+    "archive_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/private/learner-events.jsonl.gz",
+    "archive_sha256": "a7ee9c3feeb491b444f2befa4c757c00136d03c0afbc7bf4c846cb1d43a5987d",
+    "events": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 94,
+      "item.started": 74,
+      "turn.completed": 1
+    },
+    "completed_item_types": {
+      "agent_message": 20,
+      "command_execution": 48,
+      "file_change": 26
+    },
+    "item_schema_keys": {
+      "agent_message": [
+        "id",
+        "text",
+        "type"
+      ],
+      "command_execution": [
+        "aggregated_output",
+        "command",
+        "exit_code",
+        "id",
+        "status",
+        "type"
+      ],
+      "file_change": [
+        "changes",
+        "id",
+        "status",
+        "type"
+      ]
+    },
+    "failed_completed_items": 2,
+    "shell_exit_codes": {
+      "127": 1,
+      "0": 46,
+      "1": 1
+    },
+    "missing_command_errors": [
+      {
+        "command": "/bin/zsh -c \"pwd && rg --files -g 'AGENTS.md' -g 'RUN.md' -g 'GAME.md' -g 'TOOLS.md' -g '\"'!**/.git/**'\"'\"",
+        "output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/capsule\nzsh:1: command not found: rg\n"
+      }
+    ],
+    "cli_error_events": [],
+    "shell_output_chars": {
+      "total": 701227,
+      "maximum": 408324,
+      "count": 48
+    },
+    "terminal_usage": [
+      {
+        "input_tokens": 8457831,
+        "cached_input_tokens": 8264320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33327,
+        "reasoning_output_tokens": 14813
+      }
+    ],
+    "training_events": {
+      "candidate": 28,
+      "evaluation_completed": 28
+    },
+    "training_request_failures": [],
+    "limits": "Retained exec JSON is a projection, not full request/prompt/context trace. No causal attribution from counts."
+  }
+]

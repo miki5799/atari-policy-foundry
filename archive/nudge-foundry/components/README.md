@@ -15,7 +15,21 @@ original repository-relative path and exact Git-blob bytes. The
 |---|---:|---:|---|
 | Generic learning substrate | 20 | 142,230 | [Agentic learning](source/experiments/agentic_learning/README.md) |
 | Typed-sketch policy lab and five pilot records | 24 | 228,684 | [Policy lab](source/experiments/agentic_policy_lab/README.md) |
+| Historical pipeline analysis and idea catalog | 2 | 78,907 | [Pipeline analysis](source/experiments/AGENTIC_POLICY_LEARNING_PIPELINE_ANALYSIS.md), [idea catalog](source/experiments/AGENTIC_POLICY_LEARNING_IDEA_CATALOG.md) |
 | Original root license | 1 | 1,070 | [NUDGE license](source/LICENSE) |
+
+The two original method documents explain the autonomous Atari discovery work
+that motivated these components. The pipeline analysis compares the retained
+RGB policies and their development limitations; the idea catalog gives stable
+proposal IDs and records the first policy-lab implementation and five pilots.
+Both are exact files from the same `3f3bb88` snapshot, added on 13 October 2026.
+Their dates, recommendations and implementation status remain historical. The
+policy lab's original reference to the idea catalog is now available in this
+source layout.
+
+Separate [Seaquest and Frostbite tracking variants](../variants/README.md)
+preserve later branch-specific module revisions and compact diagnostic records.
+They were not merged into this baseline selection or the current runtime.
 
 The two prototypes expose complementary stages; the diagram summarizes their
 designs rather than claiming a completed integration:

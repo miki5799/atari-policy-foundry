@@ -1,0 +1,300 @@
+{
+  "at": "2026-09-12T21:56:50.421469+00:00",
+  "scope": "Read-only selected runtime/adapter hashes, effective request contract, reported token usage and result arithmetic/policy identity. No complete trajectory/OS audit. No execution or intervention.",
+  "runtime_files_checked": 4261,
+  "runtime_mismatches": [],
+  "arms": [
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+      "condition": "sol-full",
+      "wave": 1,
+      "model": "openai/gpt-5.6-sol",
+      "context_profile": "full",
+      "state": "learning",
+      "started_at": "2026-09-12T21:52:11.108925+00:00",
+      "deadline": "2026-09-12T23:52:11.108925+00:00",
+      "supervisor_pid": 66864,
+      "learner_pid": 66944,
+      "budget": {
+        "seconds_remaining": 6922.18562579155,
+        "charged_native_frames": 628,
+        "completed_native_frames": 628,
+        "native_frame_budget": 1000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "model-validation": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "promotion": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      },
+      "runtime_matches_prepared": true,
+      "adapter_mismatches": [],
+      "requests": 12,
+      "request_contract_valid": true,
+      "instruction_hash_count": 1,
+      "usage": {
+        "input": 55319,
+        "output": 6607,
+        "reasoning": 5686,
+        "total": 362524,
+        "cache_read": 294912
+      },
+      "tools": {
+        "capsule_shell": 16,
+        "research_status": 1,
+        "research": 2
+      },
+      "tools_with_snapshot": 19,
+      "model_error_events": 0,
+      "tool_failure_events": 1
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+      "condition": "sol-compact",
+      "wave": 1,
+      "model": "openai/gpt-5.6-sol",
+      "context_profile": "compact",
+      "state": "learning",
+      "started_at": "2026-09-12T21:52:11.009460+00:00",
+      "deadline": "2026-09-12T23:52:11.009460+00:00",
+      "supervisor_pid": 66867,
+      "learner_pid": 66943,
+      "budget": {
+        "seconds_remaining": 6925.299649953842,
+        "charged_native_frames": 3469,
+        "completed_native_frames": 3469,
+        "native_frame_budget": 1000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "model-validation": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "promotion": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      },
+      "runtime_matches_prepared": true,
+      "adapter_mismatches": [],
+      "requests": 19,
+      "request_contract_valid": true,
+      "instruction_hash_count": 1,
+      "usage": {
+        "input": 49098,
+        "output": 6466,
+        "reasoning": 4338,
+        "total": 538622,
+        "cache_read": 478720
+      },
+      "tools": {
+        "capsule_shell": 22,
+        "research_status": 1,
+        "research": 2,
+        "research_evaluate": 1,
+        "research_evaluation_job": 1
+      },
+      "tools_with_snapshot": 27,
+      "model_error_events": 0,
+      "tool_failure_events": 4
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+      "condition": "terra-compact",
+      "wave": 1,
+      "model": "openai/gpt-5.6-terra",
+      "context_profile": "compact",
+      "state": "learning",
+      "started_at": "2026-09-12T21:52:10.991836+00:00",
+      "deadline": "2026-09-12T23:52:10.991836+00:00",
+      "supervisor_pid": 66870,
+      "learner_pid": 66942,
+      "budget": {
+        "seconds_remaining": 6922.056814670563,
+        "charged_native_frames": 3409,
+        "completed_native_frames": 3409,
+        "native_frame_budget": 1000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "model-validation": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "promotion": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      },
+      "runtime_matches_prepared": true,
+      "adapter_mismatches": [],
+      "requests": 24,
+      "request_contract_valid": true,
+      "instruction_hash_count": 1,
+      "usage": {
+        "input": 52465,
+        "output": 5788,
+        "reasoning": 5682,
+        "total": 606655,
+        "cache_read": 542720
+      },
+      "tools": {
+        "capsule_shell": 26,
+        "research_status": 1,
+        "research": 1,
+        "research_evaluate": 1,
+        "research_evaluation_job": 1,
+        "research_history": 2
+      },
+      "tools_with_snapshot": 32,
+      "model_error_events": 0,
+      "tool_failure_events": 7
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r1",
+      "condition": "luna-compact",
+      "wave": 1,
+      "model": "openai/gpt-5.6-luna",
+      "context_profile": "compact",
+      "state": "learning",
+      "started_at": "2026-09-12T21:52:10.984625+00:00",
+      "deadline": "2026-09-12T23:52:10.984625+00:00",
+      "supervisor_pid": 66873,
+      "learner_pid": 66945,
+      "budget": {
+        "seconds_remaining": 6921.66436290741,
+        "charged_native_frames": 4557,
+        "completed_native_frames": 4045,
+        "native_frame_budget": 1000000,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "reusable": true
+          },
+          "model-validation": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "promotion": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        }
+      },
+      "runtime_matches_prepared": true,
+      "adapter_mismatches": [],
+      "requests": 32,
+      "request_contract_valid": true,
+      "instruction_hash_count": 1,
+      "usage": {
+        "input": 101239,
+        "output": 5273,
+        "reasoning": 5783,
+        "total": 957607,
+        "cache_read": 845312
+      },
+      "tools": {
+        "capsule_shell": 18,
+        "research_status": 1,
+        "research": 6,
+        "research_evaluate": 3,
+        "research_evaluation_job": 4,
+        "research_history": 5
+      },
+      "tools_with_snapshot": 37,
+      "model_error_events": 0,
+      "tool_failure_events": 5
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r2",
+      "condition": "sol-full",
+      "wave": 2,
+      "model": "openai/gpt-5.6-sol",
+      "context_profile": "full",
+      "state": "prepared"
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r2",
+      "condition": "sol-compact",
+      "wave": 2,
+      "model": "openai/gpt-5.6-sol",
+      "context_profile": "compact",
+      "state": "prepared"
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r2",
+      "condition": "terra-compact",
+      "wave": 2,
+      "model": "openai/gpt-5.6-terra",
+      "context_profile": "compact",
+      "state": "prepared"
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r2",
+      "condition": "luna-compact",
+      "wave": 2,
+      "model": "openai/gpt-5.6-luna",
+      "context_profile": "compact",
+      "state": "prepared"
+    }
+  ]
+}

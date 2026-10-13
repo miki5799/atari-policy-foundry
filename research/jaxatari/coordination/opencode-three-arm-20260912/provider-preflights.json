@@ -1,0 +1,193 @@
+{
+  "at": "2026-09-12T18:26:03.685742+00:00",
+  "arms": [
+    {
+      "arm": 1,
+      "source_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/opencode-checks/arm1-model-01",
+      "source_result_sha256": "e32ec14883fa319a1e12728841d0b7826bd16c38bc9db5f855f5952e74ec1a02",
+      "exit_code": 0,
+      "elapsed_seconds": 9.417765140533447,
+      "native_frames": 0,
+      "requests": [
+        {
+          "id": "09a22a7b-b921-4751-8317-b0f126d99fa8",
+          "at": "2026-09-12T18:24:50.673Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell"
+          ],
+          "full_catalog": true,
+          "body_sha256": "eb87ff57ae0e55ab83c63883a5ca1671d94f2a9ad73a66145b90fc37034b445f",
+          "http_status": 200,
+          "record_sha256": "ee693afb7f605e7fcedc5df61a4f7aad5f93821c07b6fef81dc9d2392430c074"
+        },
+        {
+          "id": "88bde5b8-c647-4eec-8fd0-8831a13a6a98",
+          "at": "2026-09-12T18:24:54.075Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell"
+          ],
+          "full_catalog": true,
+          "body_sha256": "017eb9ebc9a079516e93766f2336b45ece086a31a455cb8f4fedb75c73d439be",
+          "http_status": 200,
+          "record_sha256": "54e25cab88168ae7487575ce172ed32ed29ad3d049066c46298e013d1ed31a55"
+        }
+      ],
+      "raw_opencode_token_sums": {
+        "total": 4404,
+        "input": 2316,
+        "output": 40,
+        "reasoning": 0,
+        "cache_read": 2048,
+        "cache_write": 0
+      },
+      "scope": "Game-free discarded diagnostic session; not learner history or learning-budget consumption."
+    },
+    {
+      "arm": 2,
+      "source_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-smoke-01",
+      "source_result_sha256": "0e714aeb447304c588390d9a8909aa96d7313702454da8205591b0109f10ebf4",
+      "exit_code": 0,
+      "elapsed_seconds": 12.668874025344849,
+      "native_frames": 0,
+      "requests": [
+        {
+          "id": "9020d57b-57f3-42b3-9549-061dd7f25b3a",
+          "at": "2026-09-12T18:22:42.098Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status",
+            "research_validate_submission",
+            "research_write_stop"
+          ],
+          "full_catalog": true,
+          "body_sha256": "7f3450735021e1b4799239c82a68f28caaec7bda835af9fe22ec0212eb569138",
+          "http_status": 200,
+          "record_sha256": "90ce1e9ff2214d90288ceea91c52ae4256549caa2fe06da4cba3e28f85088c82"
+        },
+        {
+          "id": "c929cc42-7022-4630-b981-0f2ae3efb16a",
+          "at": "2026-09-12T18:22:44.918Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status",
+            "research_validate_submission",
+            "research_write_stop"
+          ],
+          "full_catalog": true,
+          "body_sha256": "daf2729933962a3af2eb867d5f4b728461f76ecd08b7964b3800d2360a79328c",
+          "http_status": 200,
+          "record_sha256": "643a8141368b2c20e8897e5662bf7331bbe86ed96d5da3a12ca95631e1e210d9"
+        }
+      ],
+      "raw_opencode_token_sums": {
+        "total": 5915,
+        "input": 5895,
+        "output": 20,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "scope": "Game-free discarded diagnostic session; not learner history or learning-budget consumption."
+    },
+    {
+      "arm": 3,
+      "source_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/opencode-arm3-provider-smoke",
+      "source_result_sha256": "64cb2898b199ac752ab87edb0073d9541245d4412f2a4228722b442cab7be7e9",
+      "exit_code": 0,
+      "elapsed_seconds": 8.04091477394104,
+      "native_frames": 0,
+      "requests": [
+        {
+          "id": "cd90b078-816c-4312-8381-fd8f4d35d60c",
+          "at": "2026-09-12T18:22:52.269Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell",
+            "research",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status"
+          ],
+          "full_catalog": true,
+          "body_sha256": "7b7186e20c1a2cc40a73d7e1bcabd580758d723394f2fe60e9d3d035213d325d",
+          "http_status": 200,
+          "record_sha256": "349d9073c9f21e93f9e399fd5756d896f8cfa1991386730ba1872192f65f3873"
+        },
+        {
+          "id": "18362029-ffa0-4caf-97f7-0cb08b14d774",
+          "at": "2026-09-12T18:22:55.211Z",
+          "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "tool_names": [
+            "capsule_shell",
+            "research",
+            "research_evaluate",
+            "research_evaluation_job",
+            "research_history",
+            "research_probe",
+            "research_status"
+          ],
+          "full_catalog": true,
+          "body_sha256": "63687126dfcd6a69e827ea6ff0f0c8bddc0a94b8390b4d646d822ac43c01a11b",
+          "http_status": 200,
+          "record_sha256": "4be2d7cb6d345269f2bf4fb0c521dfc269ea4705d68e9a7fe6408f59287f989c"
+        }
+      ],
+      "raw_opencode_token_sums": {
+        "total": 5598,
+        "input": 2975,
+        "output": 51,
+        "reasoning": 12,
+        "cache_read": 2560,
+        "cache_write": 0
+      },
+      "scope": "Game-free discarded diagnostic session; not learner history or learning-budget consumption."
+    }
+  ],
+  "model_requests_total": 6,
+  "game_frames_total": 0,
+  "usage_note": "Raw OpenCode counters retained, no monetary/API-equivalent compute claim; OAuth cost=0 is not zero compute."
+}

@@ -1,0 +1,6 @@
+paper,exact_numeric_records,games,raw_return_records,reported_hns_records,source_url
+NUDGE,6,"asterix, freeway",6,0,https://arxiv.org/pdf/2306.01439v2
+SCoBots,64,"asterix, bowling, boxing, freeway, kangaroo, pong, seaquest, skiing, tennis",63,0,https://arxiv.org/pdf/2401.05821v4
+BlendRL,59,"donkeykong, kangaroo, seaquest",27,22,https://arxiv.org/pdf/2410.11689v2
+GRAIL,46,"kangaroo, seaquest, skiing",0,0,https://arxiv.org/pdf/2604.16871v1
+ESBM,77,"alien, asterix, asteroids, atlantis, bankheist, bankheist_no_portals, berzerk, blackjack, breakout, centipede, choppercommand, enduro, fishingderby, flagcapture, freeway, frostbite, galaxian, hangman, haunted_house, human_cannonball, kangaroo, kingkong, klax, lasergates, namethisgame, phoenix, pong, riverraid, seaquest, sir_lancelot, skiing, slotmachine, spaceinvaders, spacewar, surround, tennis, tetris, timepilot, tron, turmoil, videocheckers, videocube, videopinball, wordzapper",59,0,https://arxiv.org/pdf/2606.07127v1

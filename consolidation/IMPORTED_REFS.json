@@ -1,0 +1,78 @@
+{
+  "source_repository": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation",
+  "canonical_repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+  "verified_exact_ref_objects": [
+    {
+      "source": "refs/heads/main",
+      "canonical": "refs/heads/source/seaquest-framework/main",
+      "object": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
+    },
+    {
+      "source": "refs/tags/archive/seaquest/original-distillation-2026-08-30",
+      "canonical": "refs/tags/source/seaquest-framework/archive/seaquest/original-distillation-2026-08-30",
+      "object": "0a08d2a5e7f5b23f47ba6fdbcebfe5fec67117e0",
+      "commit": "c69588f060a5af1f7f2c7d2e5d0c53985ff7eb1c"
+    },
+    {
+      "source": "refs/tags/pristine/seaquest",
+      "canonical": "refs/tags/source/seaquest-framework/pristine/seaquest",
+      "object": "f588c7d912b023ccd5eb6fe144c49738d31050d0",
+      "commit": "f588c7d912b023ccd5eb6fe144c49738d31050d0"
+    },
+    {
+      "source": "refs/tags/result/bankheist/2026-08-31",
+      "canonical": "refs/tags/source/seaquest-framework/result/bankheist/2026-08-31",
+      "object": "73e9173956670a29fc9cf2c537dd2b91d1def304",
+      "commit": "73e9173956670a29fc9cf2c537dd2b91d1def304"
+    },
+    {
+      "source": "refs/tags/result/frostbite/2026-08-30",
+      "canonical": "refs/tags/source/seaquest-framework/result/frostbite/2026-08-30",
+      "object": "877f135df572cac522dad4b1f2cf0e5119016596",
+      "commit": "877f135df572cac522dad4b1f2cf0e5119016596"
+    },
+    {
+      "source": "refs/tags/result/kangaroo/2026-08-31",
+      "canonical": "refs/tags/source/seaquest-framework/result/kangaroo/2026-08-31",
+      "object": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
+    },
+    {
+      "source": "refs/tags/result/venture/2026-08-31",
+      "canonical": "refs/tags/source/seaquest-framework/result/venture/2026-08-31",
+      "object": "0465f24d34c463ebac27369f6bbc81bb948fe1dd",
+      "commit": "0465f24d34c463ebac27369f6bbc81bb948fe1dd"
+    }
+  ],
+  "source_head": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+  "source_status": "",
+  "mirror_original_head": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
+  "additional_sources": [
+    {
+      "source_repository": "/Users/mikaelhailu/dev/asterix_discovery",
+      "verified_exact_ref_objects": [
+        {
+          "source": "refs/heads/main",
+          "canonical": "refs/heads/source/asterix/main",
+          "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+          "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
+        },
+        {
+          "source": "refs/heads/pixels-only-discovery",
+          "canonical": "refs/heads/source/asterix/pixels-only-discovery",
+          "object": "d9bd75696330b3f2430235058e97e61af74a92d3",
+          "commit": "d9bd75696330b3f2430235058e97e61af74a92d3"
+        },
+        {
+          "source": "refs/heads/privileged-oracle",
+          "canonical": "refs/heads/source/asterix/privileged-oracle",
+          "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+          "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
+        }
+      ],
+      "source_head": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "source_status": ""
+    }
+  ]
+}

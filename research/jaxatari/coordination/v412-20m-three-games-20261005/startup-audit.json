@@ -1,0 +1,140 @@
+{
+  "at": "2026-10-05T08:53:06.001312+00:00",
+  "runs": [
+    {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "kangaroo",
+      "state": "learning",
+      "started_at": "2026-10-05T08:52:11.373412+00:00",
+      "learning_deadline": "2026-10-05T10:52:11.373412+00:00",
+      "processes_alive": {
+        "wrapper_pid": 27713,
+        "supervisor_pid": 27721,
+        "caffeinate_pid": 27723,
+        "learner_pid": 27785
+      },
+      "budget": {
+        "seconds_remaining": 7149.542535305023,
+        "charged_native_frames": 0,
+        "completed_native_frames": 0,
+        "native_frame_budget": 20000000,
+        "development_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "frostbite",
+      "state": "learning",
+      "started_at": "2026-10-05T08:52:11.373401+00:00",
+      "learning_deadline": "2026-10-05T10:52:11.373401+00:00",
+      "processes_alive": {
+        "wrapper_pid": 27715,
+        "supervisor_pid": 27720,
+        "caffeinate_pid": 27724,
+        "learner_pid": 27792
+      },
+      "budget": {
+        "seconds_remaining": 7148.482518196106,
+        "charged_native_frames": 0,
+        "completed_native_frames": 0,
+        "native_frame_budget": 20000000,
+        "development_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "seaquest",
+      "state": "learning",
+      "started_at": "2026-10-05T08:52:11.374698+00:00",
+      "learning_deadline": "2026-10-05T10:52:11.374698+00:00",
+      "processes_alive": {
+        "wrapper_pid": 27717,
+        "supervisor_pid": 27722,
+        "caffeinate_pid": 27725,
+        "learner_pid": 27778
+      },
+      "budget": {
+        "seconds_remaining": 7150.288402795792,
+        "charged_native_frames": 0,
+        "completed_native_frames": 0,
+        "native_frame_budget": 20000000,
+        "development_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    }
+  ]
+}

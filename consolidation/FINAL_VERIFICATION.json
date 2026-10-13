@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-07",
+  "canonical_repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+  "original_mirror_head": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
+  "original_mirror_clean": true,
+  "sources": {
+    "/Users/mikaelhailu/dev/seaquest_counterexample_distillation": {
+      "head": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "clean": true
+    },
+    "/Users/mikaelhailu/dev/asterix_discovery": {
+      "head": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "clean": true
+    }
+  },
+  "seaquest_result_commit": "3dca87812d963ea6376bd16daa5a3e1fa652e483",
+  "seaquest_validation_complete": {
+    "elapsed_seconds": 313.9764476250275,
+    "dependencies_unchanged": true
+  },
+  "historical_refs_verified": true,
+  "notes": [
+    "Two foundry implementations remain on distinct branches; no runtime merger.",
+    "Original archive root was not modified.",
+    "No independent discovery comparison has been executed."
+  ],
+  "discovery_protocol_commit": "e31bc53ce5534cbb0cda8afbba1c2bfcc1de8b60",
+  "discovery_checks": {
+    "export_has_no_inherited_history": true,
+    "tracked_capsule_freeze_passed": true,
+    "ignored_unrestorable_file_rejected": true,
+    "search_panel_rejections": [
+      "held_out_kind",
+      "out_of_panel_seed",
+      "duplicate_seed"
+    ],
+    "preflight": "18 decisions NOOP seed0, search only",
+    "no_frozen_validation_episodes_run": true,
+    "coordinator_fingerprint_recorded_in_real_freeze": true,
+    "modified_coordinator_fingerprint_rejected": true,
+    "coordinator_fingerprint_check_no_emulator": true
+  }
+}

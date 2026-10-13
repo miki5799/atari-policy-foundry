@@ -1,0 +1,36 @@
+{
+  "decision": "stop",
+  "reason": "The promoted policy is restored and independently integrity-tested, both required protected stages are consumed, and the remaining wall time is insufficient to implement and validate another structural controller without risking the verified artifact and evidence registers.",
+  "unresolved_high_value_uncertainties": [
+    "Whether an online learned corridor graph can clear maze one despite conservative Wall boxes.",
+    "How long frightened mode remains and whether WhiteGhost expiry can be estimated safely.",
+    "Whether repeatable four-ghost chains can reach the 10000-point extra life on unseen arrivals.",
+    "How tunnel wrapping changes shortest safe paths and interception risk."
+  ],
+  "candidate_experiments": [
+    {
+      "experiment": "Compare immediate pill consumption, one-pass lure, and reverse continuations from multiple pill-adjacent checkpoints.",
+      "estimated_native_frames": 24000,
+      "expected_information": "Separates unsafe staging from repeatable 3000-point four-ghost chains.",
+      "reason_not_run": "Insufficient wall time for multiple arrivals, fixed predictions, and complete-episode validation."
+    },
+    {
+      "experiment": "Learn traversability from successful Player transitions and compare it with Wall-box occupancy on tunnel rows.",
+      "estimated_native_frames": 16000,
+      "expected_information": "Could unlock pellet clearance, maze progression, and graph-distance avoidance.",
+      "reason_not_run": "Standalone graph integration and validation require more implementation time than remains."
+    },
+    {
+      "experiment": "Fit a multi-ghost graph-distance closest-approach model on pre-death continuation windows.",
+      "estimated_native_frames": 32000,
+      "expected_information": "Tests the protected-fold failure from future turns and converging second pursuers.",
+      "reason_not_run": "Credible testing needs checkpoint collection and unused episodes beyond remaining wall time."
+    },
+    {
+      "experiment": "Use the remaining protected folds for a newly frozen graph-aware policy.",
+      "estimated_native_frames": 56000,
+      "expected_information": "Would test generalization beyond the current promotion mean of 840.",
+      "reason_not_run": "No superior frozen structural candidate remains after the final ablations."
+    }
+  ]
+}

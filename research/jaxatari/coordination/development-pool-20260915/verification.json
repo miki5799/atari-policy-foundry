@@ -1,0 +1,726 @@
+{
+  "at": "2026-09-14T22:40:45.396289+00:00",
+  "status": "passed",
+  "shared_patch": "7ac3a5e",
+  "shared_files_sha256": {
+    "common/seeds.py": "4d9faedf4650cb7902f2048e2256f65e354f084eaad0beb089df26085d5caf3d",
+    "common/broker.py": "81d29e9a5c4797de54eb0bee5bbb33946da723347efee76d7d10ce5a07b64eac",
+    "common/experiments.py": "acd918d35157f8089aac6391066711667c7b80d68ecf72288e04020b4562a1ac",
+    "common/evaluations.py": "bfdaf1144cb828a8385ff53ea75a1a57a2602ec8e327dd7247ae88ea97b764c5",
+    "template/environment.py": "ec3ed00054e380d7bc872095e4d233dc6a46b773527787a3fe5839054391f228",
+    "template/lab.py": "e0feb00336c24604f4aa178e1ab16f202ca8641c3e73ba325d346740e1b1ba15",
+    "template/instruments.py": "9b10a9812bdc4b917d217ae71670f1375086d532b5acb12cec31c2a34f988358"
+  },
+  "supervisor": "identical except version declaration/error label",
+  "variants": {
+    "jaxatari-scaffold-v4.1.3": {
+      "commit": "7ac3a5ec9e2e36b22c4b5b629f3ba2e9fce4c6a1",
+      "version": "4.1.3",
+      "test_count": 36,
+      "tests": "full suite including real isolated policies",
+      "export_games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge",
+        "mspacman"
+      ],
+      "public_files": 17,
+      "raw_proof": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror/.local/jaxatari/pool-checks-20260915/exports/result.json",
+      "proof_sha256": "7622bc4ec3de51d55e38785184f589fd4ea6458b56f8bc5c456f46719bbe4170",
+      "sandbox_proofs": {
+        "pong": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "frostbite": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "kangaroo": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "montezumarevenge": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "mspacman": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ]
+      }
+    },
+    "jaxatari-scaffold-v4.1-ocatari": {
+      "commit": "bb5c432dbb43112df7401ecdbf1ac28ba35c03e9",
+      "version": "4.1",
+      "test_count": 19,
+      "tests": "changed public contracts, export/config controls and available repair/discovery/Seaquest binding checks; shared isolation already exercised on identical code",
+      "export_games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge",
+        "mspacman"
+      ],
+      "public_files": 13,
+      "raw_proof": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1-ocatari/.local/jaxatari/pool-checks-20260915/exports/result.json",
+      "proof_sha256": "498859de5495fab70ebb1710d60b16bce186721860f1e6066e987d0eda012d71",
+      "sandbox_proofs": {
+        "pong": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "frostbite": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "kangaroo": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "montezumarevenge": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "mspacman": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ]
+      }
+    },
+    "jaxatari-scaffold-v4.1.2": {
+      "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+      "version": "4.1.2",
+      "test_count": 21,
+      "tests": "changed public contracts, export/config controls and available repair/discovery/Seaquest binding checks; shared isolation already exercised on identical code",
+      "export_games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge",
+        "mspacman"
+      ],
+      "public_files": 15,
+      "raw_proof": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.1.2/.local/jaxatari/pool-checks-20260915/exports/result.json",
+      "proof_sha256": "f6d48b5affe6179af08bc0b148a26ecab78e9bb188f35fc28bc95347f27371ee",
+      "sandbox_proofs": {
+        "pong": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "frostbite": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "kangaroo": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "montezumarevenge": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "mspacman": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ]
+      }
+    },
+    "seaquest-v4.1.2": {
+      "commit": "79edc143bbfcd499956d44fcf10950ed997bb23c",
+      "version": "4.1.2",
+      "test_count": 23,
+      "tests": "changed public contracts, export/config controls and available repair/discovery/Seaquest binding checks; shared isolation already exercised on identical code",
+      "export_games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge",
+        "mspacman",
+        "seaquest"
+      ],
+      "public_files": 15,
+      "raw_proof": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.2/.local/jaxatari/pool-checks-20260915/exports/result.json",
+      "proof_sha256": "11066caeae242a71c96296856c6164b8965dd793831158b9acf42e85f3c85036",
+      "sandbox_proofs": {
+        "pong": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "frostbite": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "kangaroo": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "montezumarevenge": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "mspacman": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "seaquest": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ]
+      }
+    },
+    "seaquest-v4.1.3": {
+      "commit": "bbda3422894bab3a07f9093363e5d5a4ad103861",
+      "version": "4.1.3",
+      "test_count": 25,
+      "tests": "changed public contracts, export/config controls and available repair/discovery/Seaquest binding checks; shared isolation already exercised on identical code",
+      "export_games": [
+        "pong",
+        "frostbite",
+        "kangaroo",
+        "montezumarevenge",
+        "mspacman",
+        "seaquest"
+      ],
+      "public_files": 17,
+      "raw_proof": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.3/.local/jaxatari/pool-checks-20260915/exports/result.json",
+      "proof_sha256": "c2f49901fa11f2e3a6c39106510162a339d1a509d410db5b8542f1fb96f038a0",
+      "sandbox_proofs": {
+        "pong": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "frostbite": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "kangaroo": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "montezumarevenge": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "mspacman": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ],
+        "seaquest": [
+          {
+            "command_name": "python3",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          },
+          {
+            "command_name": "python",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+            "major_minor": [
+              3,
+              12
+            ],
+            "denied_source_reads": 4,
+            "stdlib_imports": true
+          }
+        ]
+      }
+    }
+  },
+  "production_python_line_delta": -83,
+  "native_frames": 0,
+  "learner_calls": 0,
+  "panels_consumed": false,
+  "final_contract": "unchanged: twenty distinct reserved held-out seeds disjoint from development; immutable policy freeze; no feedback to learner",
+  "test_adjustments": "Replaced fold test with pool test, adapted existing reset/evaluation/CLI tests to explicit seeds and new error; added one paired-result censoring/matching test.",
+  "failed_attempts": [
+    {
+      "scope": "First full suite",
+      "cause": "Two stale test assumptions: former reset error text and helper omitted seeds. Updated helper to submit explicit [0], then real isolation tests exercised and full suite passed."
+    },
+    {
+      "scope": "Fresh export under /tmp",
+      "cause": "Learning sandbox deliberately denies /tmp; local wrapper inaccessible and system Python fallback failed. Retried under workspace, no profile/runtime changes.",
+      "retained": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror/.local/jaxatari/pool-checks-20260915/failed-temp-export.json"
+    }
+  ],
+  "preserved_runs": [
+    "frostbite-v4.1",
+    "frostbite-v4.1.2",
+    "frostbite-v4.1.3",
+    "seaquest-v4.1"
+  ]
+}

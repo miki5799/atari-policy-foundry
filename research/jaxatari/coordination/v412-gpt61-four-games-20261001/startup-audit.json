@@ -1,0 +1,174 @@
+{
+  "at": "2026-10-01T13:47:04.268709+00:00",
+  "runs": [
+    {
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "state": "learning",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-01T13:44:28.773734+00:00",
+      "learning_deadline": "2026-10-01T15:44:28.773734+00:00",
+      "thread_id": "01a0f7b5-b80d-7202-949c-e0a624b06970",
+      "runtime_files_checked": 4273,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "completed_commands": 11,
+      "command_errors": [],
+      "charged_native_frames": 1972,
+      "pids": {
+        "supervisor_pid": 21409,
+        "learner_pid": 21490,
+        "wrapper_pid": 21402,
+        "caffeinate_pid": 21412
+      }
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "state": "learning",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-01T13:44:28.773762+00:00",
+      "learning_deadline": "2026-10-01T15:44:28.773762+00:00",
+      "thread_id": "01a0f7b5-ae7d-71d2-8875-9c2a9007bbc8",
+      "runtime_files_checked": 4278,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "completed_commands": 12,
+      "command_errors": [],
+      "charged_native_frames": 4992,
+      "pids": {
+        "supervisor_pid": 21410,
+        "learner_pid": 21486,
+        "wrapper_pid": 21404,
+        "caffeinate_pid": 21411
+      }
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "state": "learning",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-01T13:44:28.779632+00:00",
+      "learning_deadline": "2026-10-01T15:44:28.779632+00:00",
+      "thread_id": "01a0f7b5-b1cc-7063-a8be-654dab309e29",
+      "runtime_files_checked": 4273,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "completed_commands": 13,
+      "command_errors": [],
+      "charged_native_frames": 448,
+      "pids": {
+        "supervisor_pid": 21414,
+        "learner_pid": 21494,
+        "wrapper_pid": 21406,
+        "caffeinate_pid": 21416
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "state": "learning",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-01T13:44:28.779747+00:00",
+      "learning_deadline": "2026-10-01T15:44:28.779747+00:00",
+      "thread_id": "01a0f7b5-b508-7190-a0e7-f33cec5d03d4",
+      "runtime_files_checked": 4275,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "completed_commands": 13,
+      "command_errors": [],
+      "charged_native_frames": 19594,
+      "pids": {
+        "supervisor_pid": 21413,
+        "learner_pid": 21482,
+        "wrapper_pid": 21408,
+        "caffeinate_pid": 21415
+      }
+    }
+  ],
+  "process_snapshot": "  PID  PPID ELAPSED STAT\n21402     1   02:38 S   \n21404     1   02:38 S   \n21406     1   02:38 S   \n21408     1   02:38 S   \n21409 21402   02:38 S   \n21410 21404   02:38 S   \n21411 21404   02:38 S   \n21412 21402   02:38 S   \n21413 21408   02:38 S   \n21414 21406   02:38 S   \n21415 21408   02:38 S   \n21416 21406   02:38 S   \n21482 21413   02:35 Ss  \n21486 21410   02:35 Ss  \n21490 21409   02:35 Ss  \n21494 21414   02:34 Ss  \n"
+}

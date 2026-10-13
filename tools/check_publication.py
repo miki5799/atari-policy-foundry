@@ -47,14 +47,15 @@ def git(*args: str) -> str | None:
 
 def main() -> int:
     errors: list[str] = []
-    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "local_only_refs_absent": 0, "exact_source_files": 0, "imported_source_files": 0}
+    counts = {"markdown": 0, "json": 0, "csv": 0, "history_refs": 0, "local_only_refs_absent": 0, "exact_source_files": 0, "imported_source_files": 0, "external_source_files": 0, "coordination_source_files": 0, "frozen_policy_files": 0}
     parsed_json: dict[str, object] = {}
     exact_source_files: set[Path] = set()
     inside_git = git("rev-parse", "--show-toplevel") == str(ROOT)
     manifests = sorted((ROOT / "implementations").glob("*/SOURCE_MANIFEST.json"))
-    manifests += sorted((ROOT / "archive/nudge-foundry").glob("*/SOURCE_MANIFEST.json"))
+    manifests += sorted((ROOT / "archive").rglob("SOURCE_MANIFEST.json"))
     for source_manifest in manifests:
         relative_manifest = source_manifest.relative_to(ROOT).as_posix()
+        source = {}
         try:
             source = json.loads(source_manifest.read_text(), object_pairs_hook=unique_keys)
             source_commit = source["source_commit"]
@@ -70,21 +71,69 @@ def main() -> int:
                 if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
                     errors.append(f"{relative_manifest}: source file integrity mismatch: {record['path']}")
                 imported = source_manifest.is_relative_to(ROOT / "archive/nudge-foundry")
-                if inside_git and not imported:
-                    original_blob = git("rev-parse", "--verify", f"{source_commit}:{record['path']}")
+                external = source_manifest.is_relative_to(ROOT / "archive/source-workspaces")
+                coordination = source_manifest.is_relative_to(ROOT / "archive/coordination-20261013")
+                if inside_git and not (imported or external):
+                    original_path = record.get("source_path", record["path"])
+                    original_blob = git("rev-parse", "--verify", f"{source_commit}:{original_path}")
                     copied_blob = git("hash-object", str(target))
                     if original_blob != record["git_blob"] or copied_blob != record["git_blob"]:
                         errors.append(f"{relative_manifest}: source Git blob mismatch: {record['path']}")
-                if imported:
+                if imported or external:
                     blob = record.get("git_blob")
                     if blob is not None and hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() != blob:
                         errors.append(f"{relative_manifest}: imported Git blob mismatch: {record['path']}")
-                    counts["imported_source_files"] += 1
+                    counts["imported_source_files" if imported else "external_source_files"] += 1
                 exact_source_files.add(target)
-                if not imported:
+                if coordination:
+                    counts["coordination_source_files"] += 1
+                elif not (imported or external):
                     counts["exact_source_files"] += 1
         except (OSError, KeyError, TypeError, ValueError) as exc:
             errors.append(f"{relative_manifest}: {exc}")
+        if isinstance(source, dict):
+            for key in ("patch", "change_inventory"):
+                record = source.get(key)
+                if isinstance(record, dict) and "path" in record:
+                    try:
+                        target = (source_manifest.parent / record["path"]).resolve()
+                        if not target.is_relative_to(ROOT):
+                            raise ValueError("auxiliary source path leaves repository")
+                        data = target.read_bytes()
+                        if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                            errors.append(f"{relative_manifest}: {key} integrity mismatch")
+                    except (OSError, KeyError, TypeError, ValueError) as exc:
+                        errors.append(f"{relative_manifest}: {exc}")
+    artifact_index = ROOT / "results/run-artifacts.json"
+    if artifact_index.exists():
+        try:
+            artifact_data = json.loads(artifact_index.read_text(), object_pairs_hook=unique_keys)
+            rows = artifact_data["runs"]
+            identifiers = [row["run_id"] for row in rows]
+            if artifact_data.get("schema") != 1 or len(set(identifiers)) != len(identifiers) or len(rows) != artifact_data["counts"]["runs"]:
+                raise ValueError("invalid schema, duplicate run IDs or mismatched run count")
+            catalog_record = artifact_data["catalog_snapshot"]
+            catalog_path = (ROOT / catalog_record["path"]).resolve()
+            if not catalog_path.is_relative_to(ROOT) or hashlib.sha256(catalog_path.read_bytes()).hexdigest() != catalog_record["sha256"]:
+                raise ValueError("catalog snapshot integrity mismatch")
+            catalog_ids = {row["run_id"] for row in json.loads(catalog_path.read_text())["runs"]}
+            if not catalog_ids.issubset(identifiers):
+                raise ValueError("catalog run omitted from artifact index")
+            for row in artifact_data["runs"]:
+                artifact = (ROOT / row["artifact_path"]).resolve()
+                if not artifact.is_relative_to(ROOT) or hashlib.sha256(artifact.read_bytes()).hexdigest() != row["artifact_sha256"]:
+                    errors.append("results/run-artifacts.json: artifact integrity mismatch: " + row["run_id"])
+                for record in row["policy_files"]:
+                    target = (ROOT / record["path"]).resolve()
+                    if not target.is_relative_to(ROOT):
+                        raise ValueError("frozen policy path leaves repository")
+                    data = target.read_bytes()
+                    if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                        errors.append("results/run-artifacts.json: frozen policy integrity mismatch: " + record["path"])
+                    exact_source_files.add(target)
+                    counts["frozen_policy_files"] += 1
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            errors.append(f"results/run-artifacts.json: {exc}")
     files = sorted(
         path for path in ROOT.rglob("*")
         if path.is_file() and not any(part in IGNORED_DIRS for part in path.relative_to(ROOT).parts)
@@ -103,12 +152,13 @@ def main() -> int:
             errors.append(f"{relative}: expected UTF-8 text")
             continue
         is_exact_source = path.resolve() in exact_source_files
-        if not is_exact_source and MACHINE_PATH.search(text):
+        maintained_history = relative in {"PROJECT_STATE.md", "consolidation/CONSUMED_PANELS.json"}
+        if not (is_exact_source or maintained_history) and MACHINE_PATH.search(text):
             errors.append(f"{relative}: machine-specific absolute path")
 
         if path.suffix == ".md":
             counts["markdown"] += 1
-            if is_exact_source:
+            if is_exact_source or maintained_history:
                 continue
             for match in MARKDOWN_LINK.finditer(text):
                 destination = match.group(1).strip("<>")

@@ -1,0 +1,942 @@
+{
+  "audit_date": "2026-09-28",
+  "scope": "Tracked MANUAL.md/GAME.md across local branch heads",
+  "game_count": 13,
+  "selected_sources": [
+    {
+      "game": "asterix",
+      "branch": "source/asterix/main",
+      "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+      "path": "GAME.md",
+      "sha256": "00ee6db78eb5f8ba776a6fa09a537ac1e613a2049ce7c7ac41850aaca2fc63f0",
+      "text": "# Asterix\n\nThe game is set in 50 B.C. Asterix and Obelix are collecting objects after a\nbattle with the Romans. The player's task is to collect as many valuable\nobjects as possible while avoiding the deadly lyres thrown by Cacofonix.\n\n## Game play\n\nThe player starts with three lives. Touching a lyre costs one life. Every\ncollectible object awards points. Bonus lives are awarded at 10,000, 30,000,\n50,000, 80,000, and 110,000 points, and every 40,000 points thereafter.\n\nEight groups of ordinary objects appear in sequence. Asterix collects\ncauldrons of magic potion, helmets, shields, and lamps. Obelix collects apples,\nfish, wild-boar legs, and mugs. After fifty objects of one kind have been\ncollected, the next group begins. A surprise object appears after the third\ntime Obelix completes the mug group, if the player survives that long.\n\nAfter Asterix finishes the lamp group, play pauses and `OBELIX WAVE` appears.\nFrom that point onward, objects move faster.\n\n## Scoring\n\n| Character | Object | Points |\n| --- | --- | ---: |\n| Asterix | Cauldron | 50 |\n| Asterix | Helmet | 100 |\n| Asterix | Shield | 200 |\n| Asterix | Lamp | 300 |\n| Obelix | Apple | 400 |\n| Obelix | Fish | 500 |\n| Obelix | Wild-boar leg | 500 |\n| Obelix | Mug | 500 |\n| Obelix | Surprise object | 500 |\n\nThe highest attainable game score is 1,000,000 points.\n\n## Controls\n\nThe joystick provides movement in eight directions. The fire button can be\npressed alone or together with a direction. The controller button starts the\ngame from its initial screen. Difficulty switches are unused.\n\nThese are game instructions, not a supplied controller. Determine their\noperational meaning through interaction.\n",
+      "events": [
+        {
+          "event": "Cauldron / helmet / shield / lamp",
+          "points": "50 / 100 / 200 / 300",
+          "lines": "26–29"
+        },
+        {
+          "event": "Apple / fish / wild-boar leg / mug / surprise object",
+          "points": "400 / 500 / 500 / 500 / 500",
+          "lines": "30–34"
+        },
+        {
+          "event": "Extra lives",
+          "points": "10,000; 30,000; 50,000; 80,000; 110,000; every 40,000 thereafter",
+          "lines": "9–11"
+        }
+      ],
+      "limitations": "Retained source scaffold instruction document, not a scan. The newer JAX adapted GAME.md omits numerical values, so this fuller imported source was selected. It says each group lasts 50 collected objects and the highest score is 1,000,000 (lines 13–17, 36). These claims need original/ALE verification before treating them as normative."
+    },
+    {
+      "game": "bankheist",
+      "branch": "main",
+      "commit": "17d268609bd645bc02c69e51b08537663ae97627",
+      "path": "envs/bankheist/MANUAL.md",
+      "sha256": "b03ba97c894ec5056bda4bf4d0b32d41880a376c64f752fa1ceb7927d67372a6",
+      "text": "# bankheist: manual\n\nDrive through a sequence of towns, rob every bank, evade police cars and use\ndynamite to destroy pursuers. Driving over a bank robs it and brings another\npolice car into pursuit. Dynamite is left behind the getaway car and also\nconsumes fuel.\n\nAfter all banks in a town have been robbed, leave through the town exit. Nine\nbanks robbed in one town awards a bonus car; completing a town refills fuel.\nLater towns and levels increase pursuit pressure. Points are awarded for banks,\npolice cars and bonus objectives.\n\nThis is a concise paraphrase of the game instructions. Geometry, timing,\ncollision behavior and exact score values remain hypotheses until observed.\n",
+      "events": [
+        {
+          "event": "Rob bank / destroy police / bonus objectives",
+          "points": "Points awarded, amounts absent",
+          "lines": "10–14"
+        },
+        {
+          "event": "Nine banks robbed in one town",
+          "points": "Bonus car (not points)",
+          "lines": "8–9"
+        }
+      ],
+      "limitations": "Concise paraphrase explicitly warns exact values remain hypotheses. Missing values are unknown, not zero."
+    },
+    {
+      "game": "frostbite",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/frostbite/GAME.md",
+      "sha256": "3ee869e631f80078f141132a408ac787c94ad8a85daee353c2c7df77e8d986cc",
+      "text": "> Provenance and applicability: The historical OCAtari manual text below is\n> supplied with its original gameplay sections, scoring and designer tips.\n> It is a transcription, not a facsimile; no learned policies or run findings.\n> Original-manual claims, including points, lives, controls and tips, are\n> **unverified hypotheses for this JAXAtari reimplementation**. They may differ\n> from the running game. The experiment's action mapping is defined in TOOLS.md.\n> This manual is prior information, not a report of measured JAX behavior.\n\n# Frostbite: manual\n\nActivision, 1983. Designed by Steve Cartwright. Reproduced from the Arctic\nArchitect's Handbook; the ordering information, mailing address and the\npublisher's essay on Arctic life are omitted. Console setup and other non-gameplay\nmaterial are abridged. An editorial directional correction from the electronic\nreproduction is excluded. Gameplay text is cross-checked against the archived\n[Activision manual transcription](https://www.atariage.com/2600/manuals_old/frostbite.html).\n\nThe object of the game is to help Frostbite Bailey build igloos by jumping on\nfloating blocks of ice. Be careful to avoid these deadly hazards: clams,\nsnowgeese, Alaskan king crab, grizzly polar bears, and the rapidly dropping\ntemperature.\n\n## Basics\n\nThe difficulty switches are not used.\n\n    Game 1 - Regular      Game 2 - Regular, Two Players\n    Game 3 - Advanced     Game 4 - Advanced, Two Players\n\nRegular games start at level 1. Advanced games start at level 5.\n\nThe Joystick Controller is held with the red button in the upper left position.\n\n- To move Frostbite Bailey left or right, move Joystick left or right.\n- He'll move up when you push the Joystick forward, and move down when you pull\n  it back.\n- To reverse the direction of the ice floe you are standing on, press the red\n  button. But remember, each time you do, your igloo will lose a block, unless\n  it's completely built.\n\nTo begin a new game, press the game reset. The ice will start to move and\nFrostbite can start jumping.\n\n**Reserves.** You begin the game with one active Frostbite Bailey and three on\nreserve. With each increase of 5,000 points, a bonus Frostbite is added to your\nreserves (up to a maximum of nine).\n\nFrostbite gets lost each time he falls into the Arctic Sea, gets chased away by\na Polar Grizzly, or gets caught outside when the temperature drops to zero.\n\n## Igloo construction\n\n**Building codes.** Each time Frostbite Bailey jumps onto a white ice floe, a\n\"block\" is added to the igloo. Once jumped upon, the white ice turns blue. It\ncan still be jumped on, but it won't add points to your score or blocks to your\nigloo. When all four rows are blue, they turn white again. The igloo is complete\nwhen the door appears. Frostbite may then jump into it.\n\n**Work hazards.** Avoid contact with Alaskan King Crabs, snow geese, and killer\nclams, as they will push Frostbite Bailey into the fatal Arctic Sea. The Polar\nGrizzlies come out of hibernation at level 4 and, upon contact, will chase\nFrostbite right off-screen.\n\n## Special features\n\n**Fresh Fish** swim by regularly. They are Frostbite's only food, and, as such,\nare also additives to your score. Catch 'em if you can.\n\n**Night and Day.** Frostbite works the day shift and the night shift. He must\nbuild four igloos per shift.\n\n**A Magic Fish** will appear near your score when you've racked up a certain\nhigh number of points. Watch for it!\n\n## Scoring\n\n| Level | Points per iceblock | Points for entering igloo |\n|---|---|---|\n| 1 | 10 | 160 |\n| 2 | 20 | 320 |\n| 3 | 30 | 480 |\n| 4 | 40 | 640 |\n| 5 | 50 | 800 |\n| 6 | 60 | 960 |\n| 7 | 70 | 1120 |\n| 8 | 80 | 1280 |\n| 9 | 90 | 1440 |\n\nScoring remains constant after the ninth level.\n\n- Fish are worth 200 points each.\n- Each degree remaining when Frostbite Bailey enters his igloo will add points\n  to your score as follows: `10 * Degree * Level Number`.\n\nScoring 40,000 points or more qualifies for the Arctic Architects emblem.\n\n## Tips from Steve Cartwright, designer of Frostbite\n\n\"Learn to use the red button sparingly. The best time to use it is to 'fake out'\nthe bear by drawing him to the middle of the screen and quickly changing\ndirection.\n\n\"Don't be greedy with the fish. Get them if they come by. However, going out of\nyour way often uses too much time.\n\n\"Another thing: You can move Frostbite Bailey in mid-air and, at the higher\nlevels, you can really hook him around. Check out just how far he'll go.\n\n\"Notice that hazards only get you when both feet are planted. Therefore, it's\npossible to jump 'around' hazards since they can't hurt you in mid-air.\n\n\"Now here's a secret tip I've decided to share: If you jump up onto the extreme\nleft of the shore, the bear can't get you. It's Frostbite's emergency hide-out.\"\n",
+      "events": [
+        {
+          "event": "Land on white ice (blue gives no points)",
+          "points": "10 × min(level, 9)",
+          "lines": "53–57, 77–89"
+        },
+        {
+          "event": "Enter completed igloo",
+          "points": "160 × min(level, 9)",
+          "lines": "77–89"
+        },
+        {
+          "event": "Catch fish",
+          "points": "200",
+          "lines": "91"
+        },
+        {
+          "event": "Remaining-temperature bonus at igloo entry",
+          "points": "10 × degrees × level; see cap ambiguity below",
+          "lines": "89–93"
+        },
+        {
+          "event": "Extra life",
+          "points": "Every 5,000; at most nine reserves",
+          "lines": "44–46"
+        }
+      ],
+      "limitations": "Transcription cross-checked against AtariAge according to its own provenance. “Scoring remains constant after the ninth level” precedes the temperature formula; applying min(level,9) to that formula is plausible but should be checked against ALE. Reverse-floe costs an igloo block, not an explicitly stated score penalty (37–39)."
+    },
+    {
+      "game": "hero",
+      "branch": "main",
+      "commit": "17d268609bd645bc02c69e51b08537663ae97627",
+      "path": "envs/hero/MANUAL.md",
+      "sha256": "654b358bb7d9ed9310413d2d6245bfa27aedc9d3ce97e6462488926350fd3197",
+      "text": "# hero: manual\n\nRoderick Hero enters volcanic mine shafts to rescue miners before the power\ngauge expires. Up flies or hovers with the prop-pack; left and right move\nhorizontally. Fire operates the microlaser and may be held. Down places and\nignites dynamite. Gravity carries the player down shafts.\n\nThe laser destroys creatures and can cut walls slowly. Six dynamite sticks are\nsupplied per level and their blast is also dangerous. Mines span several\nscreens and contain ledges, shafts, walls, lava, creatures and later moving\nstructures.\n\nCreatures award 50 points, unused dynamite 50 per stick, dynamited walls 75,\nand miners 1,000 plus a remaining-power bonus. Deeper levels are faster and\nmore hazardous.\n",
+      "events": [
+        {
+          "event": "Destroy creature",
+          "points": "50",
+          "lines": "13"
+        },
+        {
+          "event": "Unused dynamite at level end",
+          "points": "50 per stick",
+          "lines": "13"
+        },
+        {
+          "event": "Dynamite wall",
+          "points": "75",
+          "lines": "13"
+        },
+        {
+          "event": "Rescue miner",
+          "points": "1,000 + remaining-power bonus (formula absent)",
+          "lines": "14"
+        }
+      ],
+      "limitations": "Concise retained paraphrase. No remaining-power conversion or extra-life rule supplied."
+    },
+    {
+      "game": "kangaroo",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/kangaroo/GAME.md",
+      "sha256": "841a6a4b680ad8bd5d9a9768fb7a6f6513e852ff1cb3af14050c76c9b767dd89",
+      "text": "> Provenance and applicability: The historical OCAtari manual text below is\n> supplied in full, without learned policies, mechanics notes or run findings.\n> Original-manual claims, including points, lives, controls and tips, are\n> **unverified hypotheses for this JAXAtari reimplementation**. They may differ\n> from the running game. The experiment's action mapping is defined in TOOLS.md.\n> This manual is prior information, not a report of measured JAX behavior.\n\n# Kangaroo: manual\n\nAtari, 1983. Reproduced from the cartridge booklet; console-handling and\ntwo-player variation details are omitted.\n\n## Objective\n\nScore as many points as you can while helping Mother Kangaroo rescue her\nprecious baby. You start the game with three lives.\n\nDuring this rescue mission, Mother Kangaroo encounters many obstacles. Push\nthe joystick up to help her climb ladders, hop over logs, and jump over\napples; pull the joystick down to help her duck under apples. Help her pick\nbonus fruit, and ring the bell at the top of the screen by making her hop up\nto touch the fruit and bell. Push the joystick diagonally right and left to\nhelp her take Super Leaps across broken logs. Press the fire button to make\nher throw punches at monkeys and apples.\n\n## Game play\n\nGame play progresses by level. **Each level has three screens.** A screen is\ncompleted when Mother Kangaroo reaches her baby. When all three screens are\ncompleted, the screen flashes, and you begin a more difficult round of the\nsame three screens.\n\n- **Screen 1** — the easiest. She must hop along tree branches and climb up\n  ladders while avoiding monkeys and apples.\n- **Screen 2** — the most difficult, because she must take Super Leaps across\n  several broken logs to reach her baby.\n- **Screen 3** — similar to both. More logs, branches and ladders.\n\nTo score points, Mother Kangaroo picks fruit, punches monkeys and apples, and\nrescues Baby Kangaroo. She earns extra points for picking even more fruit. She\ncan ring the bell (up to three times in one screen) to replenish the fruit;\nthen she can climb up and down the screen to pick all of it.\n\nIn the novice version, four monkeys chase and throw apples at her. The\nadvanced version starts at the second level with monkeys throwing more apples\nat a faster speed.\n\n## Controls\n\n- **Hop** — move the joystick right or left.\n- **Jump** — push the joystick up.\n- **Duck** — pull the joystick down.\n- **Super Leap** — push the joystick up diagonally right or left. Continue to\n  hold the diagonal for a higher leap.\n- **Punch** — press the fire button.\n\n## Scoring\n\n- **Monkeys** — punch one for 200 points. If a monkey touches her, you lose a\n  life.\n- **Apples** — punch a *falling* apple for 200, a *thrown* apple for 100. If an\n  apple touches her, you lose a life.\n- **Fruit** — the game begins with three strawberries. When she jumps up and\n  rings the bell, the fruit she has picked is replaced with more valuable fruit.\n\n  | Strawberries | Tomatoes | Cherries | Pineapples |\n  |---|---|---|---|\n  | 100 | 200 | 400 | 800 |\n\n- One bonus life is earned every 20,000 points.\n- **Bonus Timer** — the number at the lower centre of the screen. It starts at\n  2000 at the beginning of each turn, and the longer the rescue takes the more\n  bonus points you lose. After the baby is rescued the remainder is added to\n  your score. **If the Bonus Timer runs down to zero, you lose a life.**\n\nThe score is displayed at the lower right; lives remaining are the boxes at the\nlower left.\n\n## Helpful hints\n\nWhen a monkey moves toward you ready to throw, watch its throwing arm. Wound\nback underhand, the apple will be thrown low, so jump over it. Wound up\noverhand, it will be thrown high, so duck under it. At higher levels apples are\nthrown mid-level, so either punch them or jump over them.\n\nTime your ladder climbing carefully so you can be out of the firing range of\nfalling apples.\n\nMonkeys are usually most dangerous when you move away from them, so try to move\ntoward them so you can punch them before they can throw apples.\n\nTime your jumps carefully. She can leap from the edge of a branch or log, but\nshe must land flat on her feet. When preparing for a Super Leap, walk to the\nend of the log with her toes hanging over the edge, then pull the joystick back\nand immediately push it up in the direction of the leap.\n\nFor a high score, climb up and down each screen until every type of fruit is\npicked.\n",
+      "events": [
+        {
+          "event": "Punch monkey",
+          "points": "200",
+          "lines": "59–60"
+        },
+        {
+          "event": "Punch falling / thrown apple",
+          "points": "200 / 100",
+          "lines": "61–62"
+        },
+        {
+          "event": "Strawberry / tomato / cherry / pineapple",
+          "points": "100 / 200 / 400 / 800",
+          "lines": "63–68"
+        },
+        {
+          "event": "Rescue baby",
+          "points": "Remaining bonus timer; starts at 2,000, decreases with time",
+          "lines": "71–74"
+        },
+        {
+          "event": "Extra life",
+          "points": "Every 20,000",
+          "lines": "70"
+        }
+      ],
+      "limitations": "Booklet-derived text with non-gameplay omissions. Timer expiry costs a life; elapsed bonus loss is not described as an immediate score penalty."
+    },
+    {
+      "game": "kingkong",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/kingkong/GAME.md",
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "text": "King Kong(tm)\n\nKing Kong has captured the girl and put her on top of the Empire State Building. You must climb up and save her. But watch out, King Kong is throwing bombs. If you're quick, you can jump over them and score points. But if you miss, you'll be blown to bits. Some of the bombs are magic. if you jump them, you'll score extra points and get boosted to the next higher floor. There are holes in some of the floors too. You have to take a running jump to get over these, or else you'll fall through...and splat.\n\nINSTRUCTIONS\n\nUse your joystick controllers with this TIGERVISION(tm) game cartridge. For a one player game, use the left joystick only. Hold the joystick with the red button to your upper left.\n\nNOTE:\n\nMake sure the console unit is turned off when removing or plugging in the game cartridge.\n\nGAME SELECTION:\n\nTurn the console unit on. The game number will be displayed at the top of the TV screen. See the game feature chart for the particular features associated with each game number. Press the game select switch to select the desired game number.\n\nSTARTING THE GAME\n\nWhen you are ready to play, press the game reset switch. King Kong will jump up to the seventh floor of the building and put the girl on top of the building. You will start with three men, displayed at the lower left of the TV screen for player one: at the lower right for player two. When your man is killed, the number of men you have left will be displayed. When you've lost your third man, the game is over. At the end of a two player game, the players' scores will be displayed alternately. Player one's score will be displayed with a man at the lower left, player two's with a man at the lower right.\n\nJOYSTICK CONTROLLER ACTION\n\nYou control the man with your joystick. Move the handle left and the man will walk to the left. Move the handle right and the man will walk to the right. When the man is at the foot of one of the ladders, push the handle forward and the man will climb up. Pull the handle back and the man will climb back down. When the man is standing, press the red button on the joystick and the man will jump straight up. if the man is walking, press the red button and the man will jump in an arc. When the man is climbing, he can't jump. Also, when the man is on the top floor of the building, he can't jump.\n\nSCORING\n\nJumping over a bomb will add 25 points to your score. Jumping over a magic bomb will add 125 points to your score. Bonus points are displayed at the top right of the TV screen. The bonus points start at 990 and count down at 10 points per second. When the man reaches the top of the building, the bonus points will be added to your score. The faster you get the man to the top, the higher your bonus. If the bonus points reach zero, your man is killed.\n\n_____________________________________________________________________\nGAME FEATURE CHART\n\n+--------+-----------+-------+-------+\n| GAME   | NUMBER OF | MAGIC | BOMB  |\n| NUMBER | PLAYERS   | BOMBS | SPEED |\n+--------+-----------+-------+-------+\n|   1    |     1     |  YES  | SLOW  |\n|   2    |     2     |  YES  | SLOW  |\n|   3    |     1     |   NO  | SLOW  |\n|   4    |     2     |   NO  | SLOW  |\n|   5    |     1     |  YES  | FAST  |\n|   6    |     2     |  YES  | FAST  |\n|   7    |     1     |   NO  | FAST  |\n|   8    |     2     |   NO  | FAST  |\n+--------+-----------+-------+-------+\n",
+      "events": [
+        {
+          "event": "Jump ordinary / magic bomb",
+          "points": "25 / 125",
+          "lines": "27"
+        },
+        {
+          "event": "Reach top",
+          "points": "Remaining bonus; starts 990, decreases 10 per second",
+          "lines": "27"
+        }
+      ],
+      "limitations": "User-supplied manual text; provenance file records conversation import on 2026-09-24. Timer expiry kills the player; no explicit score penalty or extra-life rule."
+    },
+    {
+      "game": "montezumarevenge",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/montezumarevenge/GAME.md",
+      "sha256": "6cc94cfa0839b33e7b71037068bfae189890fd6648228b0499d685d03b30dc10",
+      "text": "# Montezuma’s Revenge — original-manual input\n\nThe complete HTML-manual text supplied by the user follows below. It is an\nAtari 2600 manual attributed to Parker Brothers (1984), transcribed by Paul Vidro.\nThis is not a facsimile: damaged punctuation and table leaders were normalized;\nall supplied sections, wording and numerical claims are retained. The five-page\nscan (cover, paired booklet pages 2–7, back cover) was visually reviewed. The\nsupplied HTML text omits the scan's warranty/back-cover material.\n\nFull original scan: https://www.retrogames.cz/manualy/Atari2600/Montezuma_-_Atari2600.pdf\nHTML transcription: https://www.atariage.com/manual_html_page.php?SoftwareLabelID=310\nThese links identify the sources; they do not authorize external browsing during\nthis isolated run. The playable instructions are supplied here in full.\n\n**Applicability:** every original-manual claim is unverified for JAXAtari.\nThe action numbering and available observations are defined in TOOLS.md.\nThe source itself disagrees about torch reward: the description says 300,\nthe scoring table says 3000. Both figures are retained; neither is a measured\nJAXAtari result. Console setup/reset instructions do not override the tool API.\n\n## Short task briefing derived from the manual\n\nMaximize complete-episode return. Also track progress through chambers, access\nopened with collected tools, reaching the treasure chamber, and advancing to\nfurther difficulty levels. These are capability goals, not extra environment\nrewards. Treat inventory use and access to further areas as possible means to\nthose goals; determine their value experimentally. Preserve evidence for useful\nprogress even when it does not immediately improve the score. No route or\npreferred controller architecture is prescribed.\n\n## Supplied manual text\n\nMontezuma's Revenge Featuring Panama Joe\nBy  Parker Brothers\nFor the Atari 2600 & Compatible Systems\nTyped by Paul Vidro\n\nMONTEZUMA'S REVENGE\n\nPANAMA JOE, That's what they call him 'round these parts; though no one knows his real name or where he comes from.  But one thing's for sure,  PANAMA JOE's a daredevil from the word 'go!'  No risk's too great if the reward's large enough.  Winning.  That's what's the most important to him.  And more times than not, that's exactly what he does.  Because he's tough, clever — resourceful.  And sometimes, downright pig-headed!  Though occasionally (ah-hum), he's been known to get in over his head.  Luckily, he's got a knack for getting himself out of hot water as quickly as he gets into it!  Let's hope MONTEZUMA'S REVENGE is one of those times.\n\nOBJECT\n\nTo help PANAMA JOE safely reach Montezuma's fantastic treasure by guiding him through a maze of death-dealing chambers within the emperor's fortress.  Along the way, PANAMA JOE must avoid an array of deadly creatures while he collects valuables and tools which can aid him in mastering the evils of the fortress and eventually, escaping with the  loot!\n\nSETTING THE CONTROLS\n1.        Place the cartridge firmly into the cartridge slot.\n2.        Turn the ON/OFF switch to ON.\n3.        The first screen to appear will feature PANAMA JOE in the center of the first chamber.  Now, you're ready to start the action.\n\nTHE JOYSTICK\nBecause this is a one-player game, plug the joystick firmly into the LEFT jack only.\n\nUse your joystick to move PANAMA JOE through the emperor's fortress.  To make PANAMA JOE walk left or right, move the joystick in those directions.  To make him climb up a ladder or chain, push forward on the joystick; to climb down, pull backwards on the joystick.\n\nNOTE:  you'll discover that a combination of left/right and backwards/forwards joystick movements will make guiding PANAMA JOE on and off ladders and chains easier\n\nTHE FIRE BUTTON\nPress the FIRE button any time you want PANAMA JOE to jump.  If PANAMA JOE is standing still, he will jump straight up and down, if he is moving left or right, PANAMA JOE will leap in that direction.\n\nSCREEN DISPLAYS\nAt the top, center portion of the screen there are 5 hats representing your remaining number of PANAMA JOEs.  Each time you lose a PANAMA JOE, one hat disappears.  You'll begin the game with 6 PANAMA JOEs, including the one on screen.\n\nIn the space directly beneath the 5 hats is a box called the INVENTORY WINDOW.  Each time PANAMA JOE collects a special tool (e.g., a sword, torch, or a key), that tool is displayed in the Inventory Window until he finishes using it.\n\nIn the space over the 5 hats is the SCORE BOX.\n\nThroughout the game, points will be accumulated and your score will be displayed in this space (see SCORING section).\n\nPLAYING\nOnce you start this game, your are PANAMA JOE-winding your way through MONTEZUMA'S fortress!  That means you've got to be ready to handle lots of action.  Like climbing ladders and chains.  Jumping over (and under) deadly creatures.  And grabbing precious jewels and special tools along the way.  No sweat, right?  You'll be ready for anything because, like PANAMA JOE, you thrive on the spirit of adventure and exploration.  Maybe you'll need to backtrack through certain chambers.  Or perhaps forge ahead blindly.  Even test you memory to remember the location of a room you fought through earlier.  Just be sure to keep a cool head.  Use your special tools wisely.  And please — try not to let greed blind you as you snatch up MONTEZUMA's fabulous treasures.  Happy hunting, PANAMA JOE!\n\nINSIDE MONTEZUMA'S FORTRESS\nAs you guide PANAMA JOE through Montezuma's fortress, you'll encounter 3 major groups of elements.  They are:\n\n- Room Fixtures\n- Killer Creatures\n- Special Tools & Rewards\n\nVarious combinations of these elements are found in all the chambers throughout the fortress.  Each is described as follows:\n\nROOM FIXTURES\n\nLASER GATES  Destructive laser gates intermittently appear and disappear in various parts of a chamber.  PANAMA JOE must avoid these laser gates, and pass through ONLY when they disappear.  IF PANAMA JOE HITS A LASER GATE, YOU LOSE HIM.\n\nCONVEYOR BELTS  Conveyor belts force PANAMA JOE to speed up or slow down, depending upon the direction in which he is moving.  In general, if you move the joystick IN THE DIRECTION OPPOSITE to which the conveyor is moving, PANAMA JOE will slow down while moving against the conveyor.  If PANAMA JOE is heading in the SAME DIRECTION as the conveyor, he will speed across to the other side where, at times, you must safely jump him off.  IF PANAMA JOE MISSES JUMPING ONTO OR OFF OF A CONVEYOR BELT, YOU LOSE HIM.\n\nDISAPPEARING FLOORS  in the same chambers, there are certain sections of the floor which look different from the rest.  These sections intermittently appear and disappear.  You must time PANAMA JOE's crossing of these sections just right or—IF HE FALLS TOO FAR, OR FALLS INTO A FIRE PIT, YOU LOSE THAT PANAMA JOE.\n\nDOORS  Throughout the fortress you'll encounter yellow or blue doors.  These doors can ONLY be opened when PANAMA JOE approaches them with a key (displayed in the Inventory Window).  YOU GAIN 300 POINTS FOR OPENING ANY DOOR.\n\nFIRE PITS  Occasionally, PANAMA JOE will come across a blazing fire pit as he maneuvers through a chamber.  Fire pits must be avoided at all costs!  Time your crossing carefully, OR YOU'LL LOSE PANAMA JOE TO A PUFF OF SMOKE\n\nLADDERS  Ladders allow PANAMA JOE to travel up to, or down from one level to the next.  Simply move the joystick in the appropriate direction.\n\nCHAINS  Much like ladders, chains offer PANAMA JOE a way to travel from on level to the next.  Simply jump PANAMA JOE onto a chain and guide him up or down by using your joystick.\n\nKILLER CREATURES\n\nSKULLS  In his travels, PANAMA JOE will come across bouncing and rolling skulls.  He must jump over the rolling skulls, and walk under the bouncing ones.  IF PANAMA JOE IS HIT BY A SKULL, YOU LOSE HIM.  But, if he has a sword (displayed in the Inventory Window), PANAMA JOE can eliminate a skull by simply walking through it.  YOU GAIN 2000 POINTS FOR ELIMINATING A SKULL.\n\nSNAKES  Watch out for the snakes!  Though they don't move, they have a deadly bite.  Whenever PANAMA JOE meets up with one, he must jump over it.  Not even a sword will eliminate a snake.  IF PANAMA JOE IS BITTEN, YOU LOSE HIM.\n\nSPIDERS  Unlike snakes, spiders do get around.  IF ONE BITES PANAMA JOE, YOU LOSE HIM.  So PANAMA JOE must either jump over spiders, or slay them with a sword (displayed in the Inventory Window).  YOU'LL GAIN 3000 POINTS FOR SLAYING A SPIDER.\n\nSPECIAL TOOLS & REWARDS\nAs PANAMA JOE works his way through the fortress, he'll encounter special tools and rewards — all there for his taking.  When possible, PANAMA JOE should jump up and grab a special item, which will then be displayed in the Inventory Window until it is used.  The Inventory Window can only hold 4 items at a time.  Once it is filled, PANAMA JOE cannot collect any more special items.\n\nThe 5 special tools and rewards are:\n\nAMULET  This hammer shaped object helps PANAMA JOE evade killer creatures.  Whenever he grabs the amulet, all killer creatures are disabled for several seconds — allowing PANAMA JOE to safely walk through them.  He can even travel into another chamber during this time.  Once this time is up, the amulet will disappear from the Inventory Window and the killer creatures will return to their nasty, normal — colored selves.  COLLECTING AN AMULET IS WORTH 200 POINTS.\n\nJEWELS  These dazzling beauties are worth 1000 points apiece!  PANAMA JOE simply jumps up and plucks them as he goes by.  However, if the Inventory Window contains 4 items, PANAMA JOE cannot collect more jewels — even though jewels are not displayed in the Window.\n\nKEYS  To every door in the fortress — there's a key.  And the only way to get these keys is by helping PANAMA JOE grab them along the way.  Keys will be displayed in the Inventory Window until used.  YOU GAIN 100 POINTS FOR GRABBING A KEY AND 300 POINTS FOR OPENING A DOOR.\n\nSWORD  A SWORD IN THE HAND IS WORTH 100 POINTS — so be sure not to pass it up along the way.  More important, a sword enables PANAMA JOE to eliminate a spider or a skull on contact.\n\nTORCH  Don't underestimate the necessity of a torch.  As PANAMA JOE travels deeper into the fortress, he may encounter dark chambers.  Only with the torch can he illuminate these hazardous rooms.  Once PANAMA JOE has the torch, he keeps it throughout the current game level.  Without the torch, there is no light at all — and you must rely on your memory to guide PANAMA JOE safely through these chambers.  GRABBING A TORCH EARNS YOU 300 POINTS.\n\nTHE TREASURE ROOM\nIf PANAMA JOE safely navigates through all of the chambers in the fortress, he'll eventually reach his ultimate goal — the Treasure Chamber.  Herein lies the fabulous treasure of the emperor, Montezuma!\n\nOnce inside, PANAMA JOE will see the infamous jewels flashing.  In just several seconds, he must collect as many jewels as possible.  When this time is up, you'll automatically advance to the next Difficulty Level.\n\nEND OF GAME\nThe game ends when you've lost all of you PANAMA JOEs.  When this happens, PANAMA JOE will disappear and all action on the screen will stop.\n\nTo play again, simply press the RESET switch, or the FIRE button on the joystick controller.\n\nSCORING\n\nCOLLECTING SPECIAL TOOLS & REWARDS\nKEYS — 100 POINTS EACH\nSWORDS — 100 POINTS EACH\nAMULETS — 200 POINTS EACH\nJEWELS — 1000 POINTS EACH\nTORCHES — 3000 POINTS EACH\n\nELIMINATING KILLER CREATURES\nSKULLS — 2000 POINTS EACH\nSPIDERS — 3000 POINTS EACH\n\nROOM FIXTURES\nOPENING DOORS — 300 POINTS EACH\n\nBONUS PANAMA JOES\nYou'll gain an extra PANAMA JOE for every 10,000 points scored.  NOTE: the maximum number of PANAMA JOEs you can have at any one time is 6.\n\nDIFFICULTY LEVELS\nIn this game, there are 3 Difficulty Levels.  Each time you successfully complete one Difficulty Level, and have a remaining PANAMA JOE, you'll automatically advance to the next Difficulty Level.\n",
+      "events": [
+        {
+          "event": "Key / sword",
+          "points": "100 / 100",
+          "lines": "115–117, 134–135"
+        },
+        {
+          "event": "Amulet / jewel",
+          "points": "200 / 1,000",
+          "lines": "136–137"
+        },
+        {
+          "event": "Torch",
+          "points": "300 in prose; 3,000 in scoring table (contradiction)",
+          "lines": "119, 138"
+        },
+        {
+          "event": "Open door",
+          "points": "300",
+          "lines": "90, 145"
+        },
+        {
+          "event": "Eliminate skull / spider",
+          "points": "2,000 / 3,000",
+          "lines": "100–104, 140–142"
+        },
+        {
+          "event": "Extra life",
+          "points": "Every 10,000; six total lives maximum",
+          "lines": "147–148"
+        }
+      ],
+      "limitations": "Full supplied HTML gameplay transcript, with scan review recorded in provenance. Preserve the torch contradiction rather than choose a value. Treasure-room jewels are collectable under a time limit (121–124); no separate completion bonus specified. Six initial lives (62)."
+    },
+    {
+      "game": "mspacman",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/mspacman/GAME.md",
+      "sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+      "text": "# Ms. Pac-Man\n\nThe following is the original-console manual transcript supplied for this run.\nIts gameplay claims are reference information to test in this reimplementation.\nConsole switches, game selection and two-player controls are not exposed by this\ninterface. Use the actions and observation schema in TOOLS.md.\n\nThe primary objective is cumulative return over complete episodes. Track maze\ncompletion separately when supported by public observations.\n\n## Supplied manual (verbatim)\n\n  MS. PAC-MAN *\n\n                                         {picture credited to GUS ALLEN}\n\n* MS. PAC-MAN and characters are trademark of Bally Midway Mfg. Co.\n  sublicensed to Atari, Inc. by Namco-America, Inc.\n\nATARI welcomes your comments. Please address all correspondence to:\n\n                               ATARI, CORP\n                           Sunnyvale, CA 94086\n\nNOTE: Always turn the console POWER switch OFF before inserting or removing\nan ATARI (R) Game Program (TM) cartridge. This will protect the electronic\ncomponents and prolong the life of your ATARI 2600 (TM) Video Computer\nSystem (TM) game.\n\n(C) 1987 ATARI, CORP. ALL RIGHTS RESERVED\n\n\nTABLE OF CONTENTS\n\n1. THE BEAUTY QUEEN OF VIDEO GAMES\n2. GAME PLAY\n3. USING THE CONTROLLER\n4. CONSOLE CONTROLS\n5. GAME VARIATIONS\n6. SCORING\n7. HINTS FOR SURVIVAL\n8. YOUR BEST GAME SCORES\n\n\n                    1. THE BEAUTY QUEEN OF VIDEO GAMES\n\n{picture credited to GUS ALLEN}\n\nBy now you've probably spent some time playing the master of mazes --\nPAC-MAN *. Well, lookout PAC-MAN lovers, ATARI is proud to bring you the\n\"femme fatale\" of computer video game world -- MS. PAC-MAN!\n\nThat's right, she's here in all her shining glory. MS. PAC-MAN is sure to\nsteal your heart with her grace and charm.\n\n* Trademark of Bally Midway Mfg. Co. licensed by Namco-America, Inc.\n\nAnd she's all dolled up with a ribbon in her hair. Just like the arcade\nMS. PAC-MAN, this ATARI home version has multiple mazes, floating fruit,\npretzels, an end-of-game cartoon, and four fearless ghosts -- Inky, Blinky,\nPinky, and Sue.\n\nGet ready to feast your eyes on the original video beauty queen. She's\nready to bring you many delightful hours of fun and excitement. So,\nsit back, relax and have a good time playing MS. PAC-MAN.\n\n                               2. GAME PLAY\n\nThe object of the game is to score as many points as you can while\nMS. PAC-MAN eats dots, fruit, pretzels, energy pills, and ghosts. Score\n10,000 points and earn a bonus MS. PAC-MAN life.\n\nThe game starts with three MS. PAC-MAN lives, which are indicated by three\nMS. PAC-MAN symbols at the lower left corner of the screen. When game play\nbegins, MS. PAC-MAN is located close to the center of the screen, just\nbelow the ghosts' reincarnation chamber in the center of the maze\n(see Figure 1).\n\nUse your Joystick controller to guide MS. PAC-MAN around the maze. When\nshe passes over dots, she gobbles them up, and you score points. If she\neats all the dots on the screen, the maze flashes momentarily, and you\nstart playing on a new maze.\n\nFigure 1 {picture of the game screen}\n\nMS. PAC-MAN encounters floating fruit and pretzels while traveling around\nthe maze. Gobble up these munchies, and you score bonus points. But watch\nout! Fearful ghosts scurry about trying to gobble up MS. PAC-MAN. Her only\nrecourse is to eat an energy pill and then go after the ghosts.\n\nAs soon as she gulps down the energy pill, the ghosts turn blue with fright.\nYou earn 200 points for the first ghost, 400 points for the second ghost,\n800 for the third ghost, and a whopping 1600 points for the fourth ghost,\nall on the same energy pill. (See Section 6, SCORING, for details about\npoint values.)\n\nUnfortunately, the effects of the energy pills are short-lived, so you'll\nhave to move fast. After the ghosts are gobbled up, their eyes head back\nto the chamber in the center of the screen for reincarnation. If you don't\ngobble up the ghosts, they start to blink just before they turn back to\ntheir original colors.\n\n                         3. USING THE CONTROLLER\n\nUse one Joystick Controller with the ATARI Game Program cartridge. Be sure\nto plug the controller cable firmly into the LEFT CONTROLLER jack at the\nback of your ATARI 2600 Video Computer System console. Hold the controller\nwith the red button to your upper left, toward the television screen.\n(See your Owner's Manual for further details.)\n\nUse the Joystick to maneuver MS. PAC-MAN up, down, right and left around the\nmaze. Use it also to slide MS. PAC-MAN in and out of tunnels on both sides\nof the maze.\n\nFigure 2 {pointing out all four tunnels}\n\nIf MS. PAC-MAN exits on the right, she re-enters on the left; if she exits\non the left, she re-enters on the right (see Figure 2).\n\n                           4. CONSOLE CONTROLS\n\nGAME SELECT SWITCH\n\nUse the GAME SELECT switch to choose the game variation you want to play.\nPress this switch and the game variation changes as indicated by the number\nin the lower right corner of the screen. Read Section 5, GAME VARIATIONS,\nfor more information about different game variations. (See Figure 3.)\n\nFigure 3 {pointing out game number}\n\nGAME RESET SWITCH\n\nOnce you have selected the game variation you want to play, press the\nGAME RESET switch to start the game. Pressing the red controller button\nalso starts the game.\n\nDIFFICULTY SWITCHES\n\nRIGHT and LEFT DIFFICULTY switches are not used in this game.\n\nTV TYPE SWITCH\n\nSet this switch to COLOR if you're playing on a color television set.\nSet it to B-W to play the game on a black and white television.\n\n                            5. GAME VARIATIONS\n\nThe ATARI MS. PAC-MAN includes the following four game variations:\n\nCHERRIES:\nAn arcade version MS. PAC-MAN. Just like the original game, MS. PAC-MAN\nis pursued by four ghosts.\n\nONE BEAR:\nA good choice for beginners. MS. PAC-MAN is pursued by only one ghost.\n\nTWO BEARS:\nA novice player's choice. MS. PAC-MAN is pursued by only two ghosts.\n\nTHREE BEARS:\nAn intermediate player's choice. MS. PAC-MAN is pursued by only three\nghosts.\n\nAll four game variations start at the easiest level, cherries. Games then\nprogress to the highest level, banana. If you survive the banana level,\nthe mazes alternate between maze three and maze four. Every two times the\nmaze is cleared of dots, the fruits are randomly selected, and the time\nthe ghosts stay blue decreases.\n\n                                6. SCORING\n\nYou begin the game with three MS. PAC-MAN lives which are indicated at\nthe lower left side of the screen. Your score is displayed at the bottom\ncenter of the screen (see Figure 4).\n\nFigure 4 {pointing out score}\n\nYou earn a bonus MS. PAC-MAN life after the first 10,000 points you score.\n\nHere's how points are scored:\n\nDOT             10 POINTS\nENERGY PILL     50 POINTS\n\nCHERRY          100 POINTS\nSTRAWBERRY      200 POINTS\nORANGE          500 POINTS\nPRETZEL         700 POINTS\nAPPLE           1000 POINTS\nPEAR            2000 POINTS\nBANANA          5000 POINTS\n\nFIRST GHOST     200 POINTS\nSECOND GHOST    400 POINTS\nTHIRD GHOST     800 POINTS\nFOURTH GHOST    1600 POINTS\n\n                          7. HINTS FOR SURVIVAL\n\nPractice clearing the maze of dots before trying to gobble up the ghosts.\n\nStay close to an energy pill before eating it, and tease the ghosts into\nmoving toward you. When the ghosts get close, eat the energy pill and gobble\nup as many ghosts as you can.\n\nUse the openings in the maze as escape tunnels. Move to either side to\nquickly evade the ghosts. Don't forget, different mazes have different\ntunnels.",
+      "events": [
+        {
+          "event": "Dot / energy pill",
+          "points": "10 / 50",
+          "lines": "182–183"
+        },
+        {
+          "event": "Cherry / strawberry / orange / pretzel",
+          "points": "100 / 200 / 500 / 700",
+          "lines": "185–188"
+        },
+        {
+          "event": "Apple / pear / banana",
+          "points": "1,000 / 2,000 / 5,000",
+          "lines": "189–191"
+        },
+        {
+          "event": "Ghosts 1 / 2 / 3 / 4 on same energy pill",
+          "points": "200 / 400 / 800 / 1,600",
+          "lines": "91–95, 193–196"
+        },
+        {
+          "event": "Extra life",
+          "points": "Once, after first 10,000 points",
+          "lines": "178"
+        }
+      ],
+      "limitations": "User-supplied transcript, not independently checked against a scan. Extra life is explicitly first 10,000, not every 10,000."
+    },
+    {
+      "game": "pitfall",
+      "branch": "main",
+      "commit": "17d268609bd645bc02c69e51b08537663ae97627",
+      "path": "envs/pitfall/MANUAL.md",
+      "sha256": "1df8d5d103d4acdbbf38a6ebee0307719154c9fb29b755d17110d750dffb16a5",
+      "text": "# pitfall: manual\n\nPitfall Harry explores a circular jungle of 255 scenes and tries to collect 32\ntreasures before twenty minutes expire or all three lives are lost.\nUnderground passages advance the equivalent of three surface scenes.\n\nHarry can run, jump, climb ladders, catch and release vines, and walk into\ntreasures. Open holes and rolling logs deduct score. Scorpions, fires, snakes,\ncrocodiles, swamps, quicksand and tar pits cost a life. A replacement Harry\nreappears at the left side of the current scene.\n\nMoney bags, silver bars, gold bars and diamond rings award 2,000, 3,000, 4,000\nand 5,000 points. The initial displayed score is 2,000; ALE episode return\nreports changes from it. The manual explicitly recommends mapping the jungle.\n",
+      "events": [
+        {
+          "event": "Money bag / silver bar / gold bar / diamond ring",
+          "points": "2,000 / 3,000 / 4,000 / 5,000",
+          "lines": "12–13"
+        },
+        {
+          "event": "Open hole / rolling log",
+          "points": "Score deducted; amounts absent",
+          "lines": "8–9"
+        },
+        {
+          "event": "Initial displayed score",
+          "points": "2,000 (not earned reward)",
+          "lines": "13–14"
+        }
+      ],
+      "limitations": "Concise paraphrase includes an editorial ALE-return statement. That statement is not evidence that a cartridge manual defines an RL reward API. No new ALE verification performed."
+    },
+    {
+      "game": "pong",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/pong/GAME.md",
+      "sha256": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c",
+      "text": "> Provenance: Retained Pong instructions from scaffold v2, not a recovered\n> original cartridge booklet. No matching historical OCAtari Pong manual is\n> present in this scaffold's sources. These instructions are supplied as prior\n> hypotheses; game behavior is to be checked experimentally. This is not a\n> claim of matched manual provenance with the historical Pong result.\n\n# Pong\n\nControl the right-hand paddle to return the ball past the opposing paddle.\nThe ball rebounds from paddles and the upper and lower walls. A player scores\nwhen the ball passes the other player's paddle. A match ends when either side\nreaches the winning score. FIRE serves the ball. The Atari control labels RIGHT\nand LEFT move your paddle up and down in this implementation.\n\nThis is a short description of the default JAXAtari game, not a learned strategy.\nThe experiment measures cumulative native reward (points won minus points lost).\n",
+      "events": [
+        {
+          "event": "Point won / point lost",
+          "points": "Description defines cumulative native reward as points won minus points lost; numeric per-event mapping not independently specified",
+          "lines": "9–16"
+        }
+      ],
+      "limitations": "Not an original manual: retained JAX game description explicitly disclaims original-manual provenance. Use only as scaffold contract, not independent proof of ALE semantics."
+    },
+    {
+      "game": "privateeye",
+      "branch": "main",
+      "commit": "17d268609bd645bc02c69e51b08537663ae97627",
+      "path": "envs/privateeye/MANUAL.md",
+      "sha256": "1947b6f104a62f10b24d39dfa9495378ba84a0ab1ab96fa0e258d2960178d211",
+      "text": "# Private Eye\n\nPierre Touche drives through city streets, parks, alleys, secret passages,\ndead ends and one-way routes to gather a case against Henri Le Fiend before\nthe statute of limitations expires. This is a concise paraphrase of the\noriginal Activision instructions supplied with this experiment. The printed\nmap is intentionally incomplete: useful passages and route direction must be\ndiscovered and remembered.\n\n## Cases\n\nEvery ordinary case has the same three-part structure:\n\n1. find one piece of evidence and verify it at its place of origin;\n2. recover one stolen item and return it to its owner;\n3. find Le Fiend and book him at Police Headquarters.\n\nEvidence and stolen property may be handled in either order, but only one item\ncan be carried at once.\n\n| Case | Evidence / verification | Property / return | Limit | Locale |\n|---|---|---|---:|---:|\n| 1, Safecracker Suite | gun / gunstore | money / bank | 3 min | Uptown, 32 blocks |\n| 2, Closed on Mondays | button / tailor | vase / museum | 2 min | Upper midtown, 32 blocks |\n| 3, Dealing in Diamonds | comb / barbershop | necklace / gemstore | 4 min | Midtown, 64 blocks |\n| 4, Rare Stamp Roulette | shoe sole / shoe store | stamp / stampstore | 10 min | Downtown, 120 blocks |\n| 5, The Big Sweep | all evidence from cases 1-4 | all four stolen items | 20 min | Entire city, 248 blocks |\n\nCase 5 combines the first four cases and books Le Fiend once at the end, but\nsome secret passages differ from their versions in the individual cases. The\ntarget ALE reset selects its configured case; a deployable policy should infer\ntask progress only from its public observation and memory.\n\n## Controls and movement\n\nLeft and right accelerate the car along a street. Up enters an alley or park\nlane. Fire makes the specially equipped car jump, potentially as high as two\nstories. The car can make 90-degree turns and the original cartridge offers\nfast or slow cruise control and two jump-control modes. The target environment\nuses its configured difficulty settings and exposes the full standard ALE\naction set.\n\nThe case timer begins when the player first moves. Striped obstacles are\ndetours; solid yellow obstacles are roadblocks. Secret passages can connect\ndistant blocks, be bidirectional, be one-way, or terminate in a dead end.\n\n## Items, characters and hazards\n\nQuestionable characters appear at windows. Jumping to reach one earns points\nand may reveal the currently sought evidence, stolen item, or Le Fiend. If the\nplayer already carries an item and finds another, the character switches the\nitems and the newly found item becomes the carried one.\n\nAfter the first item is returned, thugs begin throwing daggers from steps and\nbushes. A dagger hit drops the carried item. Other road hazards include\npotholes, bricks, flowerpots, rats and birds. The manual recommends jumping to\navoid thrown objects and learning detours, roadblocks and passage topology.\n\n## Merit system\n\nThe score begins at 1,000 merit points.\n\n| Event | Merit change |\n|---|---:|\n| car on a pothole | -1 |\n| hit by a brick | -100 |\n| hit by a flowerpot | -200 |\n| hit by a rat | -300 |\n| hit by a bird | -400 |\n| hit by a dagger | -1,000 |\n| catch an empty-handed questionable character | +100 |\n| find evidence | +5,000 |\n| find stolen property | +15,000 |\n| verify evidence | +10,000 |\n| return stolen property | +20,000 |\n| catch Le Fiend | +25,000 |\n| book Le Fiend and close the case | +25,000 |\n\n## Designer hints\n\nThe original designer recommends discovering, separately for each case, the\nbetter initial travel direction and whether evidence or stolen property should\nbe sought first. Case 5 reuses the broad city but changes some passage links.\nThese are hypotheses about useful concepts, not operational routes: verify\ngeometry, timing, scoring and collision behavior through the environment.\n",
+      "events": [
+        {
+          "event": "Pothole / brick / flowerpot / rat / bird / dagger",
+          "points": "−1 / −100 / −200 / −300 / −400 / −1,000",
+          "lines": "65–70"
+        },
+        {
+          "event": "Empty-handed questionable character",
+          "points": "100",
+          "lines": "71"
+        },
+        {
+          "event": "Find / verify evidence",
+          "points": "5,000 / 10,000",
+          "lines": "72, 74"
+        },
+        {
+          "event": "Find / return stolen property",
+          "points": "15,000 / 20,000",
+          "lines": "73, 75"
+        },
+        {
+          "event": "Catch / book Le Fiend",
+          "points": "25,000 / 25,000",
+          "lines": "76–77"
+        },
+        {
+          "event": "Initial displayed score",
+          "points": "1,000 (not earned reward)",
+          "lines": "61"
+        }
+      ],
+      "limitations": "Concise original-instructions paraphrase with a full merit table. Starting score is a baseline; do not count it as an event reward."
+    },
+    {
+      "game": "seaquest",
+      "branch": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/games/seaquest/GAME.md",
+      "sha256": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+      "text": "> Provenance and applicability: Retained concise manual paraphrase, not a full original booklet. Original-console claims are unverified hypotheses for this JAXAtari implementation. No prior policies, measured mechanics or run findings are included. Action mapping is specified in TOOLS.md.\n\n# Seaquest\n\nThe player commands a rescue submarine. The objective is to recover as many\ntreasure divers as possible while avoiding or destroying enemy submarines and\nkiller sharks before the submarine runs out of oxygen.\n\nThis is a concise paraphrase of the original Activision instructions:\n<https://www.atariage.com/2600/manuals_old/seaquest.html>.\n\n## Game play\n\nThe submarine moves vertically and horizontally. Moving left or right sets its\nfacing direction. The fire button launches torpedoes and may be held for\ncontinuous fire. Divers are rescued by touching them. After retrieving a sixth\ndiver, surface to deliver the complete group.\n\nOxygen drains at a constant rate while underwater and is shown by a gauge at\nthe bottom of the screen. If it becomes critically low, only a short interval\nremains to surface. Running out destroys the submarine and loses a carried\ndiver. Surfacing with fewer than six divers also loses one carried diver;\nsurfacing with no divers destroys the submarine. Colliding with anything other\nthan a diver is fatal.\n\nThe game becomes harder after completed rounds: sharks and enemy submarines\nmove faster. After the second completed group of six divers, an enemy patrol\nsubmarine appears at the surface. The player's submarine cannot move while its\noxygen tank refills, so the surfacing location matters.\n\nThe player begins with one active and three reserve submarines. An extra\nsubmarine is awarded for every 10,000 additional points, with at most six\nreserves visible at once.\n\n## Scoring\n\nAt the beginning, each destroyed shark or enemy submarine is worth 20 points.\nTheir value rises by 10 after every successful six-diver delivery, up to 90\npoints each. Rescued divers begin at 50 points each; their value rises by 50\nafter every successful delivery, up to 1,000 points each. Surfacing with six\ndivers also awards a bonus based on the oxygen remaining.\n\n## Controls\n\nThe joystick moves in four directions and the fire button launches torpedoes.\nThe interface exposes all eighteen standard ALE joystick/fire combinations.\nThe original difficulty switch changes the continuous-fire rate; the target\nenvironment uses its configured default difficulty.\n\nThese are game instructions, not a controller. Determine their operational\nmeaning through interaction.\n",
+      "events": [
+        {
+          "event": "Destroy shark / enemy submarine",
+          "points": "20 initially; +10 after each six-diver delivery, capped at 90",
+          "lines": "37–39"
+        },
+        {
+          "event": "Rescued diver",
+          "points": "50 initially; +50 after each successful delivery, capped at 1,000",
+          "lines": "39–40"
+        },
+        {
+          "event": "Surface with six divers",
+          "points": "Remaining-oxygen bonus; formula absent",
+          "lines": "40–41"
+        },
+        {
+          "event": "Extra life",
+          "points": "Every 10,000; at most six reserves visible",
+          "lines": "31–33"
+        }
+      ],
+      "limitations": "Concise original-instructions paraphrase. Diver payout timing is not sufficiently precise to distinguish pickup versus delivery, nor whether a delivery uses the pre- or post-increment rate; consult the original manual/ALE before raising timing defects."
+    },
+    {
+      "game": "venture",
+      "branch": "main",
+      "commit": "17d268609bd645bc02c69e51b08537663ae97627",
+      "path": "envs/venture/MANUAL.md",
+      "sha256": "e99198768e2b09c27dcbf1cd95e2eba1745576edd1c60ff0e056a18e4317d73f",
+      "text": "# venture: manual\n\nWinky explores a dungeon hall and enters rooms to collect treasures. Each room\ncontains a different layout and enemies. A room treasure must be brought back\nto the hall; spending too long in a room attracts an invulnerable hall monster.\n\nThe joystick moves in eight directions and fire shoots. Room enemies may be\nshot, while hall monsters may not. Touching walls or enemies costs a life.\nCompleting all rooms advances to a harder dungeon.\n\nThis is a concise paraphrase of the game instructions. Door geometry, enemy\ntiming and exact routes are not supplied controller knowledge.\n",
+      "events": [
+        {
+          "event": "Treasure / enemies",
+          "points": "No numerical scoring supplied",
+          "lines": "3–12"
+        }
+      ],
+      "limitations": "Concise gameplay paraphrase with no numeric score table, bonus threshold or penalty amount. Need original manual before numerical comparison."
+    }
+  ],
+  "inventory": {
+    "envs/_template/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/bankheist/2026-08-31",
+      "source/seaquest-framework/run/frostbite/2026-08-30",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "envs/bankheist/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/bankheist/2026-08-31",
+      "source/seaquest-framework/run/frostbite/2026-08-30",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "envs/frostbite/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/bankheist/2026-08-31",
+      "source/seaquest-framework/run/frostbite/2026-08-30",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "envs/hero/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30"
+    ],
+    "envs/kangaroo/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/bankheist/2026-08-31",
+      "source/seaquest-framework/run/frostbite/2026-08-30",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "envs/montezumarevenge/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30"
+    ],
+    "envs/pitfall/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30"
+    ],
+    "envs/privateeye/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30"
+    ],
+    "envs/seaquest/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/bankheist/2026-08-31",
+      "source/seaquest-framework/run/frostbite/2026-08-30",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "envs/venture/MANUAL.md": [
+      "consolidation/canonical-foundry-2026-09-07",
+      "eval/montezuma-jax-transfer-20260924",
+      "eval/montezuma-no-sticky-20260924",
+      "main",
+      "ocatari-kingkong-v0-20260928",
+      "ocatari-scaffold-v0",
+      "ocatari-scaffold-vo-empty",
+      "research/reproducible-discovery-2026-09-07",
+      "run/bankheist/2026-08-30",
+      "run/frostbite/2026-09-07-object-policy",
+      "run/kangaroo/2026-08-30",
+      "run/kangaroo/2026-09-07-object-policy",
+      "run/montezumarevenge/2026-08-30",
+      "run/privateeye/2026-08-30",
+      "source/seaquest-framework/main",
+      "source/seaquest-framework/run/kangaroo/2026-08-31",
+      "source/seaquest-framework/run/venture/2026-08-31",
+      "validate/seaquest-planner-2026-09-07"
+    ],
+    "research/jaxatari/scaffolds/games/frostbite/GAME.md": [
+      "frostbite-v4",
+      "frostbite-v4.1",
+      "frostbite-v4.1.2",
+      "frostbite-v4.1.3",
+      "frostbite-v4.1.4",
+      "frostbite-v4.2",
+      "frostbite-v5",
+      "jaxatari",
+      "jaxatari-asterix-v2",
+      "jaxatari-baseline-A",
+      "jaxatari-baseline-A2",
+      "jaxatari-frostbite",
+      "jaxatari-frostbite-v3",
+      "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "jaxatari-kangaroo",
+      "jaxatari-kangaroo-sol-high",
+      "jaxatari-montezumarevenge",
+      "jaxatari-pong",
+      "jaxatari-scaffold-v2",
+      "jaxatari-scaffold-v3",
+      "jaxatari-scaffold-v3.0.1",
+      "jaxatari-scaffold-v4",
+      "jaxatari-scaffold-v4.1",
+      "jaxatari-scaffold-v4.1-ocatari",
+      "jaxatari-scaffold-v4.1.2",
+      "jaxatari-scaffold-v4.1.3",
+      "jaxatari-scaffold-v4.1.4",
+      "jaxatari-scaffold-v4.2",
+      "jaxatari-scaffold-v5",
+      "jaxatari-scaffold-v5.1",
+      "jaxatari-scaffold-v5.1.2",
+      "jaxatari-scaffold-v5.2",
+      "jaxatari-v2-frostbite",
+      "kangaroo-v5",
+      "kangaroo-v5.1",
+      "kingkong-v4",
+      "maintenance/jaxatari-system-assets-20260928",
+      "montezuma-v3.0.1",
+      "montezuma-v5",
+      "montezuma-v5.1",
+      "mspacman-opencode-integrated-20260912",
+      "mspacman-opencode-reimagined-20260912",
+      "mspacman-opencode-v4-20260912",
+      "mspacman-v3.0.1",
+      "mspacman-v4",
+      "mspacman-v4-replicate-20260911",
+      "mspacman-v4-sticky-ablation-20260911",
+      "mspacman-v4.2",
+      "mspacman-v42-cont-20260911",
+      "mspacman-v5",
+      "mspacman-v5.1",
+      "mspacman-v5.1.2",
+      "mspacman-v5.2",
+      "opencode-scaffold-optimization-20260912",
+      "opencode-sol-recovery-20260913",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2",
+      "storage-retention-20260914"
+    ],
+    "research/jaxatari/scaffolds/games/kangaroo/GAME.md": [
+      "frostbite-v4",
+      "frostbite-v4.1",
+      "frostbite-v4.1.2",
+      "frostbite-v4.1.3",
+      "frostbite-v4.1.4",
+      "frostbite-v4.2",
+      "frostbite-v5",
+      "jaxatari",
+      "jaxatari-asterix-v2",
+      "jaxatari-baseline-A",
+      "jaxatari-baseline-A2",
+      "jaxatari-frostbite",
+      "jaxatari-frostbite-v3",
+      "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "jaxatari-kangaroo",
+      "jaxatari-kangaroo-sol-high",
+      "jaxatari-montezumarevenge",
+      "jaxatari-pong",
+      "jaxatari-scaffold-v2",
+      "jaxatari-scaffold-v3",
+      "jaxatari-scaffold-v3.0.1",
+      "jaxatari-scaffold-v4",
+      "jaxatari-scaffold-v4.1",
+      "jaxatari-scaffold-v4.1-ocatari",
+      "jaxatari-scaffold-v4.1.2",
+      "jaxatari-scaffold-v4.1.3",
+      "jaxatari-scaffold-v4.1.4",
+      "jaxatari-scaffold-v4.2",
+      "jaxatari-scaffold-v5",
+      "jaxatari-scaffold-v5.1",
+      "jaxatari-scaffold-v5.1.2",
+      "jaxatari-scaffold-v5.2",
+      "jaxatari-v2-frostbite",
+      "kangaroo-v5",
+      "kangaroo-v5.1",
+      "kingkong-v4",
+      "maintenance/jaxatari-system-assets-20260928",
+      "montezuma-v3.0.1",
+      "montezuma-v5",
+      "montezuma-v5.1",
+      "mspacman-opencode-integrated-20260912",
+      "mspacman-opencode-reimagined-20260912",
+      "mspacman-opencode-v4-20260912",
+      "mspacman-v3.0.1",
+      "mspacman-v4",
+      "mspacman-v4-replicate-20260911",
+      "mspacman-v4-sticky-ablation-20260911",
+      "mspacman-v4.2",
+      "mspacman-v42-cont-20260911",
+      "mspacman-v5",
+      "mspacman-v5.1",
+      "mspacman-v5.1.2",
+      "mspacman-v5.2",
+      "opencode-scaffold-optimization-20260912",
+      "opencode-sol-recovery-20260913",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2",
+      "storage-retention-20260914"
+    ],
+    "research/jaxatari/scaffolds/games/montezumarevenge/GAME.md": [
+      "frostbite-v4",
+      "frostbite-v4.1",
+      "frostbite-v4.1.2",
+      "frostbite-v4.1.3",
+      "frostbite-v4.1.4",
+      "frostbite-v4.2",
+      "frostbite-v5",
+      "jaxatari",
+      "jaxatari-asterix-v2",
+      "jaxatari-baseline-A",
+      "jaxatari-baseline-A2",
+      "jaxatari-frostbite",
+      "jaxatari-frostbite-v3",
+      "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "jaxatari-kangaroo",
+      "jaxatari-kangaroo-sol-high",
+      "jaxatari-montezumarevenge",
+      "jaxatari-pong",
+      "jaxatari-scaffold-v2",
+      "jaxatari-scaffold-v3",
+      "jaxatari-scaffold-v3.0.1",
+      "jaxatari-scaffold-v4",
+      "jaxatari-scaffold-v4.1",
+      "jaxatari-scaffold-v4.1-ocatari",
+      "jaxatari-scaffold-v4.1.2",
+      "jaxatari-scaffold-v4.1.3",
+      "jaxatari-scaffold-v4.1.4",
+      "jaxatari-scaffold-v4.2",
+      "jaxatari-scaffold-v5",
+      "jaxatari-scaffold-v5.1",
+      "jaxatari-scaffold-v5.1.2",
+      "jaxatari-scaffold-v5.2",
+      "jaxatari-v2-frostbite",
+      "kangaroo-v5",
+      "kangaroo-v5.1",
+      "kingkong-v4",
+      "maintenance/jaxatari-system-assets-20260928",
+      "montezuma-v3.0.1",
+      "montezuma-v5",
+      "montezuma-v5.1",
+      "mspacman-opencode-integrated-20260912",
+      "mspacman-opencode-reimagined-20260912",
+      "mspacman-opencode-v4-20260912",
+      "mspacman-v3.0.1",
+      "mspacman-v4",
+      "mspacman-v4-replicate-20260911",
+      "mspacman-v4-sticky-ablation-20260911",
+      "mspacman-v4.2",
+      "mspacman-v42-cont-20260911",
+      "mspacman-v5",
+      "mspacman-v5.1",
+      "mspacman-v5.1.2",
+      "mspacman-v5.2",
+      "opencode-scaffold-optimization-20260912",
+      "opencode-sol-recovery-20260913",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2",
+      "storage-retention-20260914"
+    ],
+    "research/jaxatari/scaffolds/games/mspacman/GAME.md": [
+      "frostbite-v4",
+      "frostbite-v4.1",
+      "frostbite-v4.1.2",
+      "frostbite-v4.1.3",
+      "frostbite-v4.1.4",
+      "frostbite-v4.2",
+      "frostbite-v5",
+      "jaxatari-baseline-A",
+      "jaxatari-baseline-A2",
+      "jaxatari-scaffold-v4",
+      "jaxatari-scaffold-v4.1",
+      "jaxatari-scaffold-v4.1-ocatari",
+      "jaxatari-scaffold-v4.1.2",
+      "jaxatari-scaffold-v4.1.3",
+      "jaxatari-scaffold-v4.1.4",
+      "jaxatari-scaffold-v4.2",
+      "jaxatari-scaffold-v5",
+      "jaxatari-scaffold-v5.1",
+      "jaxatari-scaffold-v5.1.2",
+      "jaxatari-scaffold-v5.2",
+      "kangaroo-v5",
+      "kangaroo-v5.1",
+      "kingkong-v4",
+      "maintenance/jaxatari-system-assets-20260928",
+      "montezuma-v5",
+      "montezuma-v5.1",
+      "mspacman-opencode-integrated-20260912",
+      "mspacman-opencode-reimagined-20260912",
+      "mspacman-opencode-v4-20260912",
+      "mspacman-v3.0.1",
+      "mspacman-v4",
+      "mspacman-v4-replicate-20260911",
+      "mspacman-v4-sticky-ablation-20260911",
+      "mspacman-v4.2",
+      "mspacman-v42-cont-20260911",
+      "mspacman-v5",
+      "mspacman-v5.1",
+      "mspacman-v5.1.2",
+      "mspacman-v5.2",
+      "opencode-scaffold-optimization-20260912",
+      "opencode-sol-recovery-20260913",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2",
+      "storage-retention-20260914"
+    ],
+    "research/jaxatari/scaffolds/games/pong/GAME.md": [
+      "frostbite-v4",
+      "frostbite-v4.1",
+      "frostbite-v4.1.2",
+      "frostbite-v4.1.3",
+      "frostbite-v4.1.4",
+      "frostbite-v4.2",
+      "frostbite-v5",
+      "jaxatari",
+      "jaxatari-asterix-v2",
+      "jaxatari-baseline-A",
+      "jaxatari-baseline-A2",
+      "jaxatari-frostbite",
+      "jaxatari-frostbite-v3",
+      "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "jaxatari-kangaroo",
+      "jaxatari-kangaroo-sol-high",
+      "jaxatari-montezumarevenge",
+      "jaxatari-pong",
+      "jaxatari-scaffold-v2",
+      "jaxatari-scaffold-v3",
+      "jaxatari-scaffold-v3.0.1",
+      "jaxatari-scaffold-v4",
+      "jaxatari-scaffold-v4.1",
+      "jaxatari-scaffold-v4.1-ocatari",
+      "jaxatari-scaffold-v4.1.2",
+      "jaxatari-scaffold-v4.1.3",
+      "jaxatari-scaffold-v4.1.4",
+      "jaxatari-scaffold-v4.2",
+      "jaxatari-scaffold-v5",
+      "jaxatari-scaffold-v5.1",
+      "jaxatari-scaffold-v5.1.2",
+      "jaxatari-scaffold-v5.2",
+      "jaxatari-v2-frostbite",
+      "kangaroo-v5",
+      "kangaroo-v5.1",
+      "kingkong-v4",
+      "maintenance/jaxatari-system-assets-20260928",
+      "montezuma-v3.0.1",
+      "montezuma-v5",
+      "montezuma-v5.1",
+      "mspacman-opencode-integrated-20260912",
+      "mspacman-opencode-reimagined-20260912",
+      "mspacman-opencode-v4-20260912",
+      "mspacman-v3.0.1",
+      "mspacman-v4",
+      "mspacman-v4-replicate-20260911",
+      "mspacman-v4-sticky-ablation-20260911",
+      "mspacman-v4.2",
+      "mspacman-v42-cont-20260911",
+      "mspacman-v5",
+      "mspacman-v5.1",
+      "mspacman-v5.1.2",
+      "mspacman-v5.2",
+      "opencode-scaffold-optimization-20260912",
+      "opencode-sol-recovery-20260913",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2",
+      "storage-retention-20260914"
+    ],
+    "research/jaxatari/scaffolds/games/seaquest/GAME.md": [
+      "frostbite-v4.1.4",
+      "jaxatari-baseline-A2",
+      "jaxatari-scaffold-v4.1.4",
+      "kingkong-v4",
+      "seaquest-v4.1",
+      "seaquest-v4.1.2",
+      "seaquest-v4.1.3",
+      "seaquest-v4.1.4",
+      "seaquest-v4.1.4-100m",
+      "seaquest-v4.1.4-100m-restart",
+      "seaquest-v4.1.4-continuation",
+      "seaquest-v4.2"
+    ],
+    "research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/inputs/GAME.md": [
+      "frostbite-v4.2"
+    ],
+    "research/jaxatari/scaffolds/games/asterix/GAME.md": [
+      "jaxatari-asterix-v2"
+    ],
+    "research/jaxatari/scaffolds/games/kingkong/GAME.md": [
+      "jaxatari-baseline-A2",
+      "kingkong-v4"
+    ],
+    "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/inputs/GAME.md": [
+      "mspacman-v4-replicate-20260911"
+    ],
+    "research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/inputs/GAME.md": [
+      "mspacman-v42-cont-20260911"
+    ],
+    "research/kingkong_v0/MANUAL.md": [
+      "ocatari-kingkong-v0-20260928"
+    ],
+    "research/discovery/capsule/GAME.md": [
+      "research/reproducible-discovery-2026-09-07"
+    ],
+    "research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/inputs/GAME.md": [
+      "seaquest-v4.2"
+    ],
+    "GAME.md": [
+      "source/asterix/main",
+      "source/asterix/pixels-only-discovery",
+      "source/asterix/privileged-oracle"
+    ]
+  },
+  "coverage_limit": "Coverage check: alternative tracked filenames containing manual/instruction/gameplay, plus PDF/HTML/TXT files under scaffold/capsule/env paths, found no additional manuals or games. Game-directory union is the same thirteen plus the empty template. README candidates concern policy/tools/scaffold coordination; reference README files inspected contain controller provenance, not manuals. Untracked files, external repositories and manuals only inside packed archives were not exhaustively searched."
+}

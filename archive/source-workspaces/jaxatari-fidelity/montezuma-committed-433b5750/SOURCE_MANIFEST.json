@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13T13:05:51.737902+00:00",
+  "source_repository": {
+    "label": "JAXAtari",
+    "url": "https://github.com/miki5799/JAXAtari",
+    "upstream_url": "https://github.com/k4ntz/JAXAtari"
+  },
+  "source_ref": "montezuma-fidelity",
+  "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+  "base_commit": "88095dfc8f4cd0009b6814967a85e3921a36d2ec",
+  "scope": "Exact committed changed source/test files and original license; no source Git history, complete runtime or new evaluation.",
+  "files": [
+    {
+      "source_path": "src/jaxtari/games/jax_montezumarevenge.py",
+      "path": "source/src/jaxtari/games/jax_montezumarevenge.py",
+      "git_blob": "cc1fda8a0af62ccdff0ea4e48ecd292ad83708eb",
+      "sha256": "b5a51b020617ceaaed4f26bfcf9d9003207b1dd5989ae3f68bbaa336d085d565",
+      "bytes": 76750,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/core.py",
+      "path": "source/src/jaxtari/games/montezuma_revenge/core.py",
+      "git_blob": "6ed0bf44e0ace331a5f7825c738629c8ada1f532",
+      "sha256": "8fe0d54a91cdeb4d3a87a1882baaed1e76e8101ca63e1a3a49f9c24d4c57a4d3",
+      "bytes": 10741,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/renderer.py",
+      "path": "source/src/jaxtari/games/montezuma_revenge/renderer.py",
+      "git_blob": "5f638c461f2e118c4f42afe49e6936648419cce9",
+      "sha256": "b1be1d7a1c16fdf0ae557fafe8dd32458bbec973f30bb8ca1aa25c88b40cc632",
+      "bytes": 50575,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/rooms.py",
+      "path": "source/src/jaxtari/games/montezuma_revenge/rooms.py",
+      "git_blob": "769102f53cd87720b0836dddfab756c09e531fc6",
+      "sha256": "b914ace0f87e628539b01ac592419cc481d11e19a6c964ca1436822e45e7af9b",
+      "bytes": 34377,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "tests/games/montezuma_revenge/fixtures/room5_native.json",
+      "path": "source/tests/games/montezuma_revenge/fixtures/room5_native.json",
+      "git_blob": "abad96473f1176c8a6117b3e29e1b577a5f6c86d",
+      "sha256": "4569a7d06752b68ffa6241ab33dd290d88a4659dc2b8ad63cadb5b1caac59c8a",
+      "bytes": 23874,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "tests/games/montezuma_revenge/test_enemies.py",
+      "path": "source/tests/games/montezuma_revenge/test_enemies.py",
+      "git_blob": "b82fcaff4d74df96a94f27df4142e546cbdff312",
+      "sha256": "584bf0ed3a8bdb6df52977837cd29108fca95c60cab79ac7c400c37cebcdbc11",
+      "bytes": 3169,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "tests/games/montezuma_revenge/test_room5_native_skulls.py",
+      "path": "source/tests/games/montezuma_revenge/test_room5_native_skulls.py",
+      "git_blob": "c2198360c55eb35080515a2de5170abbf0cc5988",
+      "sha256": "901a900ffb003c0a64f79f502ab905928f0a5f42371737ce3d126b02cc5ab563",
+      "bytes": 2028,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "source/LICENSE",
+      "git_blob": "95eac49e874d0fb3770d5960e6c75f5f83d9cb94",
+      "sha256": "e068cdb97839d343320ab35dd3ece846e6041ab1eaf769d66d13c0ae18c84346",
+      "bytes": 1087,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    }
+  ],
+  "patch": {
+    "path": "88095dfc-to-433b5750.patch",
+    "sha256": "e2bbc18a1514755a64729eb71d3b0f9dc82429d3a202a19bde2acb2512fe1828",
+    "bytes": 37081,
+    "base_commit": "88095dfc8f4cd0009b6814967a85e3921a36d2ec",
+    "target_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "format": "git diff --binary --full-index --find-renames"
+  },
+  "changed_paths": [
+    "src/jaxtari/games/jax_montezumarevenge.py",
+    "src/jaxtari/games/montezuma_revenge/core.py",
+    "src/jaxtari/games/montezuma_revenge/renderer.py",
+    "src/jaxtari/games/montezuma_revenge/rooms.py",
+    "tests/games/montezuma_revenge/fixtures/room5_native.json",
+    "tests/games/montezuma_revenge/test_enemies.py",
+    "tests/games/montezuma_revenge/test_room5_native_skulls.py"
+  ]
+}

@@ -1,0 +1,30 @@
+# Branch map
+
+**All local Foundry branches are published under the same names.** `main` is
+the canonical coordination and overview branch in every clone.
+
+| Branch family | Role | Where to continue |
+|---|---|---|
+| `main` | Current coordination, overview, result artifacts and evidence routing | Documentation or coordination branch from `main` |
+| Versioned scaffold and game branches | Full implementation histories with their own contracts | Matching version, pinned tip, new `work/<topic>` branch |
+| `analysis/`, `eval/`, `research/`, `run/`, `validate/`, `feat/`, `maintenance/` | Topic-specific code, diagnostics and records | Relevant topic branch; current coordination first |
+| `source/` | Retained original source histories | Separate imports; no automatic synchronization |
+| `publication/` | Earlier publication preparation | Current overview changes belong on `main` |
+| `history/`, `history-local/` | Immutable dated branch and working-state snapshots | New branch from a selected historical tip |
+
+`history-local/` records an earlier export decision. These refs are now also
+published privately. Historical manifests retain their original dates and scope.
+
+## Common entry points
+
+| Work | Published branch | Reading guide |
+|---|---|---|
+| Reviewed system-identification tools | [`v412-20m-three-bindings-20261007`](https://github.com/miki5799/atari-policy-foundry/tree/v412-20m-three-bindings-20261007) | [v4.1.2-20M](implementations/jaxatari-v412-20m/README.md) |
+| Reviewed A3.2 | [`jaxatari-baseline-A3.2`](https://github.com/miki5799/atari-policy-foundry/tree/jaxatari-baseline-A3.2) | [A3.2](implementations/baseline-a32/README.md) |
+| Standard v4.1.4 preparation | [`jaxatari-scaffold-v4.1.4`](https://github.com/miki5799/atari-policy-foundry/tree/jaxatari-scaffold-v4.1.4) | Branch contract and local registry rules in AGENTS.md |
+| Montezuma diagnosis | [`eval/montezuma-jax-transfer-20260924`](https://github.com/miki5799/atari-policy-foundry/tree/eval%2Fmontezuma-jax-transfer-20260924) | [Diagnostic overview](results/montezumarevenge/README.md) |
+| Evaluator analysis | [`analysis/v412-20m-evaluator-20261005`](https://github.com/miki5799/atari-policy-foundry/tree/analysis%2Fv412-20m-evaluator-20261005) | Branch analysis records |
+| Dashboard | [`feat/run-dashboard-20261001`](https://github.com/miki5799/atari-policy-foundry/tree/feat%2Frun-dashboard-20261001) | Branch source documentation; server stays local |
+
+PROJECT_STATE and the specific run contract determine the correct base.
+The [history index](archive/README.md) preserves exact pre-consolidation states.

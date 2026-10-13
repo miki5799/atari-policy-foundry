@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-02T13:56:27.186545+00:00",
+  "source_commit": "59d9c152bb894e3f83f6cdd7355eb3dcef826e5d",
+  "tests": {
+    "total": 35,
+    "passed": 32,
+    "skipped_optional_isolation": 3
+  },
+  "native_diagnostic_frames": 72,
+  "public_seed": 0,
+  "diagnostic_scope": "18 decisions, all action IDs, geometry/bounds and guard; compatibility only, not search; no protected or final panels.",
+  "source_evidence": "research/jaxatari/scaffolds/checks/kingkong-v412-20261002/RESULT.md",
+  "wrapper_sha256": "7df06c902d03dfd0534c52b6bded0d2b19ba398b69254f1394d7f66764ab2c49",
+  "token_collector_sha256": "4cbd96f1ef5a5089dcc12a56294ff2fbfd06e2c5e4a5bb7d262b9c63022be183",
+  "dispatcher_sha256": "484a77a65fde8d19e3406b3a30b079765820c0fe7dee90aef7247d70c97697ab"
+}

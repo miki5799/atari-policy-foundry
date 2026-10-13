@@ -38,6 +38,10 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
 
 ## Context and evidence
 
+- [Essential artifacts for all 76 recorded runs](runs/README.md) provide 65
+  frozen policy sets, complete available final outcomes and original-record
+  checksums. The export also retains failed attempts and the original Kangaroo
+  panel separately. Eleven runs have no recorded frozen policy.
 - [Latest A3.2 context](context/README.md) keeps every matching completed Sol61
   replication, including all three Donkey Kong and King Kong runs. Different
   budgets and contracts make this descriptive context only.

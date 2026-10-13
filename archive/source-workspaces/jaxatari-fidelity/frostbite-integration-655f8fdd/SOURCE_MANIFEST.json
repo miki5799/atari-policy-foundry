@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13T13:07:06.884271+00:00",
+  "source_repository": {
+    "label": "JAXAtari",
+    "url": "https://github.com/miki5799/JAXAtari",
+    "upstream_url": "https://github.com/k4ntz/JAXAtari"
+  },
+  "source_ref": "frostbranch-fix",
+  "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8",
+  "base_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+  "source_commit_parents": [
+    "654b5bb16902745038aeac42ee9acde2f723f3b6",
+    "9f41bcf48826ca8a49e5d3ac03fc197ac6fe2443"
+  ],
+  "scope": "Broad upstream-dev/JAXtari-rename integration, not a newly measured Frostbite correction. Full binary-capable delta patch; narrow Frostbite/core/packaging reading selection. Historical result identity remains at base 654b5bb.",
+  "files": [
+    {
+      "source_path": "LICENSE",
+      "path": "source/LICENSE",
+      "git_blob": "95eac49e874d0fb3770d5960e6c75f5f83d9cb94",
+      "sha256": "e068cdb97839d343320ab35dd3ece846e6041ab1eaf769d66d13c0ae18c84346",
+      "bytes": 1087,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "pyproject.toml",
+      "path": "source/pyproject.toml",
+      "git_blob": "d06b31052e28f6c5ed7626b541d10f9dee039a94",
+      "sha256": "cfe6b4d6c19b2048c6424b27dd104594f06fbf28dffda53f5808cebc924eecc7",
+      "bytes": 2042,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/__init__.py",
+      "path": "source/src/jaxtari/__init__.py",
+      "git_blob": "3846e5a12fa6a44df57a2b6c1da41a684db51c44",
+      "sha256": "d49698cd245969cb3d46f394d238d5cde2e444e810dc4a6e8207bcaca586cd08",
+      "bytes": 3827,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/core.py",
+      "path": "source/src/jaxtari/core.py",
+      "git_blob": "67bff0d17b2c65d1cf531e14b6ba36a7f94af339",
+      "sha256": "116f69d3154fb2a63c2812e78e4097fa9d60403c25fd030bfb8517fc4b41b25b",
+      "bytes": 11473,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/environment.py",
+      "path": "source/src/jaxtari/environment.py",
+      "git_blob": "ab169159e3e571f5b99968a8b4330c213203cc99",
+      "sha256": "19e31dabc4f4a42965e4f2160921621fac1c4e01bda21f894740aae0ec02a1ef",
+      "bytes": 11597,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/gym_wrapper.py",
+      "path": "source/src/jaxtari/gym_wrapper.py",
+      "git_blob": "3c16cc8b84098b6cea2be3ea821c692ba6c96b12",
+      "sha256": "64282fe453e07a40a36ca1f9d56dcb8ee7c211da061aa29bd46064668e0d5e5e",
+      "bytes": 15353,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/wrappers.py",
+      "path": "source/src/jaxtari/wrappers.py",
+      "git_blob": "25672ba62e8a21dcac1ee50a49d669ac09c2ce48",
+      "sha256": "f947427f357133d2bfd4781e5793da54aaacc00669e9edbd839fdf10a8688c03",
+      "bytes": 55817,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/paths.py",
+      "path": "source/src/jaxtari/paths.py",
+      "git_blob": "dab603a14ade70e1a3af5e4987fe17d3082f9de1",
+      "sha256": "1074f279e6a013222ad291e62934ebf5d1c6196a67701f05433de684d0692ab4",
+      "bytes": 5850,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/rendering/jax_rendering_utils.py",
+      "path": "source/src/jaxtari/rendering/jax_rendering_utils.py",
+      "git_blob": "4c3c0ee65b4d97f31b5a8957d838d8b66626ff50",
+      "sha256": "a93ab0545095399ba3dfafdfca8c658aa8bc549594c577d0d33a04750e0645c0",
+      "bytes": 60700,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/games/jax_frostbite.py",
+      "path": "source/src/jaxtari/games/jax_frostbite.py",
+      "git_blob": "b95817b06606b19c76aceaa69d94c3ce546ce71c",
+      "sha256": "0028f223fb797899e415e1d45b43668fa18b3bb6bec510621acb65886f917a36",
+      "bytes": 180032,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/games/mods/frostbite/__init__.py",
+      "path": "source/src/jaxtari/games/mods/frostbite/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/games/mods/frostbite/frostbite_mod_plugins.py",
+      "path": "source/src/jaxtari/games/mods/frostbite/frostbite_mod_plugins.py",
+      "git_blob": "69c7098a10cf8b1effa844384adbbbcd9725388a",
+      "sha256": "44120d51a01f6dcb25e1c525919454a566a56d931768187b55a04cf9c50ef836",
+      "bytes": 6766,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    },
+    {
+      "source_path": "src/jaxtari/games/mods/frostbite_mods.py",
+      "path": "source/src/jaxtari/games/mods/frostbite_mods.py",
+      "git_blob": "0f611fc8aaa908c03703042eafbbb700e62d73a5",
+      "sha256": "163d678149d5331af06e50213acb15e667783f9705375d8f750e854953863712",
+      "bytes": 1680,
+      "source_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8"
+    }
+  ],
+  "patch": {
+    "path": "654b5bb-to-655f8fdd.patch",
+    "sha256": "5dfa24410bff31f34037543edd9506cfc7d486f69ea0ed8490baf241d595a7d7",
+    "bytes": 2531015,
+    "base_commit": "654b5bb16902745038aeac42ee9acde2f723f3b6",
+    "target_commit": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8",
+    "format": "git diff --binary --full-index --find-renames"
+  },
+  "change_inventory": {
+    "path": "CHANGED_PATHS.json",
+    "sha256": "80d003e250ae18441e703d54de3ee5e7994399061515a5f9f07f283b2534d5f9",
+    "bytes": 192854,
+    "entries": 436
+  },
+  "selection_limitations": [
+    "The patch includes the entire 436-entry integration delta, including documentation, renamed poster and sprite data.",
+    "Only 13 target files are separately copied for reading; this is not the complete upstream package.",
+    "No runtime execution, source-history merge, tests or new evaluation performed."
+  ]
+}

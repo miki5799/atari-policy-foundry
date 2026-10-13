@@ -1,5 +1,14 @@
 # Manuscripts and research drafts
 
+| Document | Date | Role | Reading format |
+|---|---|---|---|
+| [Method manuscript](../archive/nudge-foundry/research/source/docs/research/mechanics-first-programmatic-agents/MANUSCRIPT.docx) | 22 September 2026 | Proposed design, unfinished protocol | DOCX download |
+| [Research synthesis](../archive/nudge-foundry/research/source/docs/research/mechanics-first-programmatic-agents/REPORT.md) | 7 September 2026 | Historical policy-discovery evidence | Markdown on GitHub |
+| [Counterexample case studies](https://github.com/miki5799/atari-policy-foundry/blob/523a1016dcf3d2c14b3f406e4f2e2c7af36c9069/research/jaxatari/analysis/counterexamples-20260921/paper/REPORT.md) | 21 September 2026 | Three retrospective cases from two runs | Markdown on GitHub |
+
+The original documents remain at their preserved source locations. Download
+the DOCX to read or edit it; GitHub provides the Markdown reading views directly.
+
 The retained [editable method manuscript](../archive/nudge-foundry/research/source/docs/research/mechanics-first-programmatic-agents/MANUSCRIPT.docx)
 comes from `NUDGE@66e77f2` on 22 September 2026. Sections 3 and 4 describe a
 proposed design; the remaining sections are placeholders and the experimental

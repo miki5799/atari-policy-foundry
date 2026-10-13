@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    {
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "state": "dispatched",
+      "at": "2026-10-02T13:57:04.000617+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

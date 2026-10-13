@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    {
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
+      "state": "dispatched",
+      "at": "2026-10-01T16:12:47.179160+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Python code. This research explores how far that loop can go with a limited
 interaction budget, and where the simulator or evaluation contract changes the
 answer.
 
-> **Private supervisor preview · 12 October 2026.** Results are exploratory placeholders
+> **Private research workspace · 13 October 2026.** Results are exploratory placeholders
 > for the final scientific protocols. The figures describe retained runs;
 > they do not establish a controlled comparison or ALE benchmark performance.
 
@@ -39,11 +39,18 @@ replays its original panel. Scores across games use different scales.
 | [Research lineage](docs/RESEARCH_LINEAGE.md) | Foundry scope, historical method studies and selected material formerly stored in NUDGE |
 | [Manuscript drafts](paper/README.md) | Proposed method and retrospective case studies, with their original limits |
 | [History & provenance](archive/README.md) | Preserved branches, original evidence and the scope of this cleanup |
+| [Working together](CONTRIBUTING.md) | Shared branch roles, local execution and publishing research artifacts |
 
 This repository concerns **coding-agent discovery of executable Atari policies**.
 NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain
 independent projects. The [selected historical imports](archive/nudge-foundry/README.md)
 preserve Foundry-related author material with exact source manifests.
+
+`main` is the same coordination and overview branch locally and on GitHub.
+[PROJECT_STATE.md](PROJECT_STATE.md) records current routing and decisions;
+[BRANCHES.md](BRANCHES.md) maps the implementation and historical branches.
+Experiments run on the designated local research machine. Other environments
+can review code, propose changes and inspect the [retained run artifacts](results/runs/README.md).
 
 The next scientific milestone is a fixed protocol with independent replicates,
 matched conditions and explicit simulator-fidelity checks. This first release

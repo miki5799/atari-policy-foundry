@@ -1,0 +1,811 @@
+{
+  "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local",
+  "logical_bytes": 13322061133,
+  "allocated_bytes": 13480714240,
+  "count": 156571,
+  "categories_bytes": {
+    "history_sqlite": 2623389696,
+    "plugin_events": 1293033472,
+    "shared_venv": 600567808,
+    "harness_sources": 486330368,
+    "npm_cache": 2535837696,
+    "other": 2367295488,
+    "mailbox": 787763200,
+    "node_modules": 1669857280,
+    "tool_traces": 129945600,
+    "request_bodies": 986693632
+  },
+  "cache_dependency_directories": {
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/host/home/.npm/_cacache": 97550336,
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/host/home/.npm/_cacache": 97550336,
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/recovery-native-check/host/home/.npm/_cacache": 97550336,
+    "jaxatari/opencode-checks/arm1-07/host/home/.npm/_cacache": 97529856,
+    "jaxatari/opencode-checks/arm1-06/host/home/.npm/_cacache": 97529856,
+    "jaxatari/opencode-checks/arm1-model-01/host/home/.npm/_cacache": 97529856,
+    "jaxatari/opencode-checks/arm1-05/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-20260912-r1/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r1/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-compact/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/common-preflight-host/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-terra-compact/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-legacy/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-full/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/native-preflight-host/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-luna-compact/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-01/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-04/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-02/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-smoke-01/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/host/home/.npm/_cacache": 97529856,
+    "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/opencode-arm3-provider-smoke/host/home/.npm/_cacache": 97529856,
+    "jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/opencode-host/home/.npm/_cacache": 97529856,
+    "jaxatari/opencode-checks/arm1-07/host/config/opencode/node_modules": 64225280,
+    "jaxatari/opencode-checks/arm1-06/host/config/opencode/node_modules": 64225280,
+    "jaxatari/opencode-checks/arm1-model-01/host/config/opencode/node_modules": 64225280,
+    "jaxatari/opencode-checks/arm1-05/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-20260912-r1/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r1/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-compact/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/common-preflight-host/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-terra-compact/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-legacy/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-sol-full/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/native-preflight-host/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/optimization/diagnostic-luna-compact/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-01/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-04/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-preflight-02/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/opencode-native-smoke-01/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/recovery-native-check/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/host/config/opencode/node_modules": 64225280,
+    "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/opencode-arm3-provider-smoke/host/config/opencode/node_modules": 64225280,
+    "jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/opencode-host/config/opencode/node_modules": 64225280
+  },
+  "runs": {
+    "jaxatari-mspacman-v42-sol-xhigh-20260910-01": {
+      "history_sqlite": 290209792,
+      "other": 5644288
+    },
+    "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01": {
+      "plugin_events": 286183424,
+      "history_sqlite": 81027072,
+      "npm_cache": 97529856,
+      "other": 63881216,
+      "node_modules": 64225280,
+      "tool_traces": 21016576,
+      "request_bodies": 205901824
+    },
+    "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01": {
+      "plugin_events": 275955712,
+      "history_sqlite": 139841536,
+      "npm_cache": 97529856,
+      "other": 21340160,
+      "node_modules": 64225280,
+      "request_bodies": 197971968,
+      "tool_traces": 1372160,
+      "mailbox": 28672
+    },
+    "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01": {
+      "plugin_events": 259174400,
+      "history_sqlite": 186220544,
+      "npm_cache": 97529856,
+      "other": 37584896,
+      "mailbox": 3780608,
+      "node_modules": 64225280,
+      "tool_traces": 18702336,
+      "request_bodies": 188702720
+    },
+    "jaxatari-mspacman-v4-sol-xhigh-20260908-01": {
+      "history_sqlite": 241143808,
+      "other": 3768320
+    },
+    "jaxatari-mspacman-v301-sol-xhigh-20260908-01": {
+      "history_sqlite": 224546816,
+      "other": 3395584,
+      "mailbox": 40960
+    },
+    "jaxatari-mspacman-v4-sol-xhigh-20260911-02": {
+      "history_sqlite": 193167360,
+      "other": 3383296
+    },
+    "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont": {
+      "history_sqlite": 188887040,
+      "other": 3231744,
+      "mailbox": 28672
+    },
+    "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913": {
+      "plugin_events": 138420224,
+      "history_sqlite": 108224512,
+      "npm_cache": 97550336,
+      "other": 49352704,
+      "node_modules": 64225280,
+      "tool_traces": 21848064,
+      "request_bodies": 115515392,
+      "mailbox": 8192
+    },
+    "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02": {
+      "history_sqlite": 118403072,
+      "other": 1470464,
+      "mailbox": 12288
+    },
+    "jaxatari-mspacman-ocopt-sol-compact-20260912-r1": {
+      "plugin_events": 114372608,
+      "history_sqlite": 33058816,
+      "npm_cache": 97529856,
+      "other": 17338368,
+      "node_modules": 64225280,
+      "request_bodies": 91471872,
+      "tool_traces": 7987200
+    },
+    "jaxatari-frostbite-v42-sol-xhigh-20260911-01": {
+      "history_sqlite": 91246592,
+      "other": 5058560,
+      "mailbox": 12288
+    },
+    "jaxatari-mspacman-v52-sol-high-20260908-01": {
+      "history_sqlite": 88850432,
+      "other": 2326528
+    },
+    "jaxatari-seaquest-v42-sol-xhigh-20260911-01": {
+      "history_sqlite": 87699456,
+      "other": 4222976
+    },
+    "jaxatari-mspacman-ocopt-sol-full-recovery-20260913": {
+      "plugin_events": 77873152,
+      "npm_cache": 97550336,
+      "history_sqlite": 26144768,
+      "other": 126754816,
+      "node_modules": 64225280,
+      "tool_traces": 19148800,
+      "request_bodies": 70131712,
+      "mailbox": 12288
+    },
+    "jaxatari-frostbite-v4-sol-high-20260908-01": {
+      "history_sqlite": 77512704,
+      "other": 4067328
+    },
+    "jaxatari-mspacman-ocopt-sol-full-20260912-r1": {
+      "plugin_events": 65396736,
+      "npm_cache": 97529856,
+      "history_sqlite": 26120192,
+      "other": 81371136,
+      "mailbox": 5644288,
+      "node_modules": 64225280,
+      "tool_traces": 27348992,
+      "request_bodies": 56852480
+    },
+    "jaxatari-kangaroo-v5-sol-xhigh-20260908-01": {
+      "history_sqlite": 58642432,
+      "other": 28098560,
+      "mailbox": 8192
+    },
+    "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation": {
+      "history_sqlite": 54661120,
+      "other": 1396736,
+      "mailbox": 8192
+    },
+    "jaxatari-frostbite-v3-sol-high-20260907-02-continuation": {
+      "history_sqlite": 54927360,
+      "other": 1736704,
+      "mailbox": 430080
+    },
+    "jaxatari-mspacman-v51-sol-xhigh-20260908-01": {
+      "history_sqlite": 42536960,
+      "other": 1810432
+    },
+    "jaxatari-mspacman-v512-sol-high-20260908-01": {
+      "history_sqlite": 39964672,
+      "other": 1531904,
+      "mailbox": 16384
+    },
+    "jaxatari-mspacman-ocopt-terra-compact-20260912-r1": {
+      "plugin_events": 39538688,
+      "npm_cache": 97529856,
+      "history_sqlite": 25837568,
+      "other": 14127104,
+      "node_modules": 64225280,
+      "request_bodies": 31027200,
+      "tool_traces": 4235264,
+      "mailbox": 20480
+    },
+    "jaxatari-mspacman-ocopt-luna-compact-20260912-r1": {
+      "plugin_events": 34848768,
+      "npm_cache": 97529856,
+      "history_sqlite": 12529664,
+      "other": 20672512,
+      "node_modules": 64225280,
+      "tool_traces": 6692864,
+      "request_bodies": 28176384,
+      "mailbox": 24576
+    },
+    "jaxatari-montezuma-v301-sol-xhigh-20260908-01": {
+      "history_sqlite": 34324480,
+      "other": 2396160,
+      "mailbox": 12288
+    },
+    "jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation": {
+      "history_sqlite": 24940544,
+      "other": 2174976,
+      "mailbox": 4096
+    },
+    "jaxatari-kangaroo-sol-high-20260907-01": {
+      "other": 485629952,
+      "mailbox": 432427008
+    },
+    "jaxatari-frostbite-sol-high-20260907-01": {
+      "other": 795066368,
+      "mailbox": 201318400
+    },
+    "jaxatari-montezuma-v5-sol-xhigh-20260908-01": {
+      "history_sqlite": 8155136,
+      "other": 1626112
+    },
+    "jaxatari-v2-frostbite-sol-high-20260907-01": {
+      "other": 53501952,
+      "mailbox": 51347456
+    },
+    "jaxatari-pong-sol-high-20260907-01": {
+      "other": 36052992,
+      "mailbox": 1032192
+    },
+    "jaxatari-asterix-sol-high-20260907-01": {
+      "other": 16285696,
+      "mailbox": 14131200
+    },
+    "jaxatari-mspacman-v4-sticky-ablation-20260911": {
+      "other": 5382144
+    },
+    "jaxatari-mspacman-ocopt-sol-compact-20260912-r2": {
+      "other": 159744
+    },
+    "jaxatari-mspacman-ocopt-terra-compact-20260912-r2": {
+      "other": 159744
+    },
+    "jaxatari-mspacman-ocopt-luna-compact-20260912-r2": {
+      "other": 159744
+    },
+    "jaxatari-mspacman-ocopt-sol-full-20260912-r2": {
+      "other": 159744
+    },
+    "jaxatari-frostbite-v3-sol-high-20260907-01": {
+      "other": 77824
+    }
+  },
+  "largest_files": [
+    {
+      "path": "jaxatari/worktrees/mspacman-v4.2/.local/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/private/public-history.sqlite.gz",
+      "bytes": 290163406,
+      "allocated": 290209792
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/plugin-events.jsonl",
+      "bytes": 286182188,
+      "allocated": 286183424
+    },
+    {
+      "path": "jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/opencode-host/plugin-events.jsonl",
+      "bytes": 275952009,
+      "allocated": 275955712
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/host/plugin-events.jsonl",
+      "bytes": 259170926,
+      "allocated": 259174400
+    },
+    {
+      "path": "jaxatari/venv/lib/python3.12/site-packages/jaxlib/libjax_common.dylib",
+      "bytes": 255174608,
+      "allocated": 255176704
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v4/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 241002871,
+      "allocated": 241143808
+    },
+    {
+      "path": "jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 224304485,
+      "allocated": 224546816
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02/private/public-history.sqlite.gz",
+      "bytes": 192641313,
+      "allocated": 193167360
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v42-cont-20260911/.local/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/private/public-history.sqlite.gz",
+      "bytes": 188686747,
+      "allocated": 188887040
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 186096489,
+      "allocated": 186220544
+    },
+    {
+      "path": "jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 139673743,
+      "allocated": 139841536
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/host/plugin-events.jsonl",
+      "bytes": 138416661,
+      "allocated": 138420224
+    },
+    {
+      "path": "jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/public-history.sqlite.gz",
+      "bytes": 118073385,
+      "allocated": 118403072
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r1/host/plugin-events.jsonl",
+      "bytes": 114371387,
+      "allocated": 114372608
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/private/public-history.sqlite.gz",
+      "bytes": 108175638,
+      "allocated": 108224512
+    },
+    {
+      "path": "jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz",
+      "bytes": 90944326,
+      "allocated": 91246592
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 88516150,
+      "allocated": 88850432
+    },
+    {
+      "path": "jaxatari/worktrees/seaquest-v4.2/.local/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz",
+      "bytes": 87628362,
+      "allocated": 87699456
+    },
+    {
+      "path": "jaxatari/harness-analysis/opencode-latest/.git/objects/pack/pack-422cf29d196676a479888b59ece33a21f4ae3303.pack",
+      "bytes": 81112681,
+      "allocated": 81113088
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 80679832,
+      "allocated": 81027072
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/host/plugin-events.jsonl",
+      "bytes": 77872010,
+      "allocated": 77873152
+    },
+    {
+      "path": "jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 77203915,
+      "allocated": 77512704
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-20260912-r1/host/plugin-events.jsonl",
+      "bytes": 65394430,
+      "allocated": 65396736
+    },
+    {
+      "path": "jaxatari/worktrees/kangaroo-v5/.local/jaxatari/runs/jaxatari-kangaroo-v5-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 58225373,
+      "allocated": 58642432
+    },
+    {
+      "path": "jaxatari/archives/jaxatari-frostbite-v3-sol-high-20260907-01/private/public-history.sqlite.gz",
+      "bytes": 55741492,
+      "allocated": 56209408
+    },
+    {
+      "path": "jaxatari/worktrees/kangaroo-v5.1/.local/jaxatari/runs/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation/private/public-history.sqlite.gz",
+      "bytes": 54251619,
+      "allocated": 54661120
+    },
+    {
+      "path": "jaxatari/worktrees/jaxatari-frostbite-v3/.local/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation/private/public-history.sqlite",
+      "bytes": 53903360,
+      "allocated": 54333440
+    },
+    {
+      "path": "jaxatari/harness-analysis/codex-latest/.git/objects/pack/pack-e1c39c2197a53594983c03a720ee5ad9a55a7394.pack",
+      "bytes": 53453436,
+      "allocated": 53456896
+    },
+    {
+      "path": "jaxatari/venv/lib/python3.12/site-packages/tensorstore/_tensorstore.cpython-312-darwin.so",
+      "bytes": 49705792,
+      "allocated": 49709056
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 42328701,
+      "allocated": 42536960
+    },
+    {
+      "path": "jaxatari/worktrees/mspacman-v5.1.2/.local/jaxatari/runs/jaxatari-mspacman-v512-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 39754601,
+      "allocated": 39964672
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/host/plugin-events.jsonl",
+      "bytes": 39537231,
+      "allocated": 39538688
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/host/plugin-events.jsonl",
+      "bytes": 34845635,
+      "allocated": 34848768
+    },
+    {
+      "path": "jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 34221403,
+      "allocated": 34324480
+    },
+    {
+      "path": "jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r1/private/public-history.sqlite.gz",
+      "bytes": 32616343,
+      "allocated": 33058816
+    }
+  ],
+  "compression": [
+    {
+      "category": "plugin_events",
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/plugin-events.jsonl",
+      "raw_bytes": 286182188,
+      "gzip6_bytes": 110727520,
+      "reduction_percent": 61.31,
+      "seconds": 4.95
+    },
+    {
+      "category": "plugin_events",
+      "path": "jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/opencode-host/plugin-events.jsonl",
+      "raw_bytes": 275952009,
+      "gzip6_bytes": 106051572,
+      "reduction_percent": 61.57,
+      "seconds": 4.72
+    },
+    {
+      "category": "plugin_events",
+      "path": "jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/host/plugin-events.jsonl",
+      "raw_bytes": 259170926,
+      "gzip6_bytes": 94431318,
+      "reduction_percent": 63.56,
+      "seconds": 4.59
+    },
+    {
+      "category": "request",
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/responses/2e291342-ebbf-44b0-b4d9-cdedbce4ebd7.request.json",
+      "raw_bytes": 1398316,
+      "gzip6_bytes": 685039,
+      "reduction_percent": 51.01,
+      "seconds": 0.03
+    },
+    {
+      "category": "request",
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/responses/34be5b8c-c267-4229-ab8f-bca242f0e116.request.json",
+      "raw_bytes": 1394522,
+      "gzip6_bytes": 682965,
+      "reduction_percent": 51.03,
+      "seconds": 0.03
+    },
+    {
+      "category": "request",
+      "path": "jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/host/responses/80fc243b-fcf3-4949-822c-96181341fbbc.request.json",
+      "raw_bytes": 1389248,
+      "gzip6_bytes": 681024,
+      "reduction_percent": 50.98,
+      "seconds": 0.03
+    },
+    {
+      "category": "old_capsule_json",
+      "path": "jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/capsule/cguard01.json",
+      "raw_bytes": 9634999,
+      "gzip6_bytes": 161906,
+      "reduction_percent": 98.32,
+      "seconds": 0.04
+    },
+    {
+      "category": "old_capsule_json",
+      "path": "jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/capsule/base_r01.json",
+      "raw_bytes": 9562087,
+      "gzip6_bytes": 161134,
+      "reduction_percent": 98.31,
+      "seconds": 0.04
+    },
+    {
+      "category": "old_capsule_json",
+      "path": "jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/capsule/cguard23.json",
+      "raw_bytes": 8712038,
+      "gzip6_bytes": 142713,
+      "reduction_percent": 98.36,
+      "seconds": 0.04
+    },
+    {
+      "category": "old_mailbox",
+      "path": "jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/capsule/mailbox/responses/a8c7be247c0849749ce681ed0569cd89.json",
+      "raw_bytes": 17388399,
+      "gzip6_bytes": 206101,
+      "reduction_percent": 98.81,
+      "seconds": 0.07
+    },
+    {
+      "category": "old_mailbox",
+      "path": "jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/capsule/mailbox/responses/f338fdb8bbb34e84a441e0260a43eb13.json",
+      "raw_bytes": 14408287,
+      "gzip6_bytes": 187776,
+      "reduction_percent": 98.7,
+      "seconds": 0.06
+    },
+    {
+      "category": "old_mailbox",
+      "path": "jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01/capsule/mailbox/responses/fe09f70f4d4c403f881126bcd26c9697.json",
+      "raw_bytes": 12109614,
+      "gzip6_bytes": 160020,
+      "reduction_percent": 98.68,
+      "seconds": 0.05
+    }
+  ],
+  "dedup-probe": {
+    "scope": "Planning estimate only: normalized JSON objects from one run; metadata and exact byte reconstruction not implemented",
+    "requests": 253,
+    "stored_request_bytes": 188239625,
+    "unique_objects": 1091,
+    "object_references": 110761,
+    "unique_normalized_bytes": 6724014,
+    "unique_objects_zlib6_bytes": 2846891,
+    "reference_hash_bytes_lower_bound": 7088704,
+    "repeated_normalized_bytes": 181249508
+  },
+  "old-capsules": {
+    "old_two_capsules_json": {
+      "files": 716,
+      "raw_bytes": 2111584585,
+      "gzip6_bytes": 33939669
+    }
+  },
+  "worktree_status": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/a124/atari_policy_foundry_mirror",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/a42c/atari_policy_foundry_mirror",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/_atari_foundry_worktrees/canonical",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/_atari_foundry_worktrees/discovery",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/_atari_foundry_worktrees/seaquest-validation",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v5",
+      "dirty": true,
+      "status": " M research/jaxatari/scaffolds/MANUAL_PROVENANCE.json\n"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite-v3",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-kangaroo",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-montezumarevenge",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-pong",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v3",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v3.0.1",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v4.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v5.1",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v5.1.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-scaffold-v5.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/kangaroo-v5",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/kangaroo-v5.1",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/montezuma-v5",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/montezuma-v5.1",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-v4-20260912",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4-sticky-ablation-20260911",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v42-cont-20260911",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1",
+      "dirty": true,
+      "status": "D  research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md\nD  research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json\n"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.2",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/opencode-sol-recovery-20260913",
+      "dirty": false,
+      "status": ""
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.2",
+      "dirty": false,
+      "status": ""
+    }
+  ],
+  "old_capsules_allocated_bytes": 1887281152,
+  "scope": "Local filesystem inventory; symlinks not followed; allocated means stat.st_blocks*512, not guaranteed APFS exclusive reclaimable bytes. No credentials inspected. No deletions, runtime modifications, evaluation or model calls.",
+  "process_check": "2026-09-14: ps listing found no supervisor/jaxatari/opencode research processes; this is a snapshot, not a future cleanup lock.",
+  "recovery_status_snapshot": [
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-recovery-20260913",
+      "state": "completed",
+      "finished_at": "2026-09-13T16:54:02.271518+00:00",
+      "completion_reason": "accepted_submission",
+      "evaluation_completed": 20
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913",
+      "state": "completed",
+      "finished_at": "2026-09-13T17:06:24.918474+00:00",
+      "completion_reason": "accepted_submission",
+      "evaluation_completed": 20
+    }
+  ]
+}

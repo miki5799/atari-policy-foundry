@@ -1,0 +1,749 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "backend": "cpu",
+    "branch": "jaxatari-baseline-A2",
+    "capsule_manifest_sha256": "07c0005df8502951f107db92078ee0e23ca3b132032b29c66522ff455f7cd137",
+    "development_folds": {
+      "exploration": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "diagnostic_access": "public-reset-step-evaluate-history",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 200000,
+    "evaluation_seeds": [
+      100000885,
+      100000886,
+      100000887,
+      100000888,
+      100000889,
+      100000890,
+      100000891,
+      100000892,
+      100000893,
+      100000894,
+      100000895,
+      100000896,
+      100000897,
+      100000898,
+      100000899,
+      100000900,
+      100000901,
+      100000902,
+      100000903,
+      100000904
+    ],
+    "game": "frostbite",
+    "learning_seconds": 7200,
+    "model": "gpt-5.6-sol",
+    "native_frame_budget": 1000000,
+    "observation_version": "jaxatari-frostbite-semantic-objects-v1",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+    "run_kind": "independent",
+    "scaffold_base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "scaffold_version": "jaxatari-baseline-A2",
+    "schema": 2,
+    "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 1043,
+        "native_frames": 4169,
+        "outcome": "game_over",
+        "return": 5610.0,
+        "seconds": 11.143094062805176,
+        "seed": 100000885,
+        "status": "completed"
+      },
+      {
+        "decisions": 1013,
+        "native_frames": 4051,
+        "outcome": "game_over",
+        "return": 5810.0,
+        "seconds": 11.178682804107666,
+        "seed": 100000886,
+        "status": "completed"
+      },
+      {
+        "decisions": 980,
+        "native_frames": 3919,
+        "outcome": "game_over",
+        "return": 4840.0,
+        "seconds": 12.869008779525757,
+        "seed": 100000887,
+        "status": "completed"
+      },
+      {
+        "decisions": 745,
+        "native_frames": 2979,
+        "outcome": "game_over",
+        "return": 2640.0,
+        "seconds": 12.568696975708008,
+        "seed": 100000888,
+        "status": "completed"
+      },
+      {
+        "decisions": 773,
+        "native_frames": 3091,
+        "outcome": "game_over",
+        "return": 2850.0,
+        "seconds": 7.47225022315979,
+        "seed": 100000889,
+        "status": "completed"
+      },
+      {
+        "decisions": 734,
+        "native_frames": 2935,
+        "outcome": "game_over",
+        "return": 3040.0,
+        "seconds": 7.3849778175354,
+        "seed": 100000890,
+        "status": "completed"
+      },
+      {
+        "decisions": 722,
+        "native_frames": 2885,
+        "outcome": "game_over",
+        "return": 2800.0,
+        "seconds": 7.85792088508606,
+        "seed": 100000891,
+        "status": "completed"
+      },
+      {
+        "decisions": 660,
+        "native_frames": 2637,
+        "outcome": "game_over",
+        "return": 2990.0,
+        "seconds": 7.630612850189209,
+        "seed": 100000892,
+        "status": "completed"
+      },
+      {
+        "decisions": 1342,
+        "native_frames": 5366,
+        "outcome": "game_over",
+        "return": 8470.0,
+        "seconds": 7.3941969871521,
+        "seed": 100000893,
+        "status": "completed"
+      },
+      {
+        "decisions": 723,
+        "native_frames": 2891,
+        "outcome": "game_over",
+        "return": 3380.0,
+        "seconds": 7.005070924758911,
+        "seed": 100000894,
+        "status": "completed"
+      },
+      {
+        "decisions": 682,
+        "native_frames": 2725,
+        "outcome": "game_over",
+        "return": 3390.0,
+        "seconds": 7.458194017410278,
+        "seed": 100000895,
+        "status": "completed"
+      },
+      {
+        "decisions": 1184,
+        "native_frames": 4736,
+        "outcome": "game_over",
+        "return": 5360.0,
+        "seconds": 7.782919883728027,
+        "seed": 100000896,
+        "status": "completed"
+      },
+      {
+        "decisions": 1058,
+        "native_frames": 4231,
+        "outcome": "game_over",
+        "return": 5580.0,
+        "seconds": 7.871318101882935,
+        "seed": 100000897,
+        "status": "completed"
+      },
+      {
+        "decisions": 1147,
+        "native_frames": 4588,
+        "outcome": "game_over",
+        "return": 5150.0,
+        "seconds": 7.882687091827393,
+        "seed": 100000898,
+        "status": "completed"
+      },
+      {
+        "decisions": 985,
+        "native_frames": 3939,
+        "outcome": "game_over",
+        "return": 4790.0,
+        "seconds": 8.566767692565918,
+        "seed": 100000899,
+        "status": "completed"
+      },
+      {
+        "decisions": 1076,
+        "native_frames": 4303,
+        "outcome": "game_over",
+        "return": 5390.0,
+        "seconds": 8.676131963729858,
+        "seed": 100000900,
+        "status": "completed"
+      },
+      {
+        "decisions": 1101,
+        "native_frames": 4403,
+        "outcome": "game_over",
+        "return": 5380.0,
+        "seconds": 9.013474941253662,
+        "seed": 100000901,
+        "status": "completed"
+      },
+      {
+        "decisions": 1137,
+        "native_frames": 4546,
+        "outcome": "game_over",
+        "return": 5500.0,
+        "seconds": 9.185965061187744,
+        "seed": 100000902,
+        "status": "completed"
+      },
+      {
+        "decisions": 679,
+        "native_frames": 2713,
+        "outcome": "game_over",
+        "return": 3010.0,
+        "seconds": 9.162068843841553,
+        "seed": 100000903,
+        "status": "completed"
+      },
+      {
+        "decisions": 795,
+        "native_frames": 3179,
+        "outcome": "game_over",
+        "return": 3320.0,
+        "seconds": 9.349507808685303,
+        "seed": 100000904,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100000885,
+      100000886,
+      100000887,
+      100000888,
+      100000889,
+      100000890,
+      100000891,
+      100000892,
+      100000893,
+      100000894,
+      100000895,
+      100000896,
+      100000897,
+      100000898,
+      100000899,
+      100000900,
+      100000901,
+      100000902,
+      100000903,
+      100000904
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 1043,
+          "native_frames": 4169,
+          "outcome": "game_over",
+          "return": 5610.0,
+          "seconds": 11.143094062805176,
+          "seed": 100000885,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000885.json"
+      },
+      {
+        "episode": {
+          "decisions": 1013,
+          "native_frames": 4051,
+          "outcome": "game_over",
+          "return": 5810.0,
+          "seconds": 11.178682804107666,
+          "seed": 100000886,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000886.json"
+      },
+      {
+        "episode": {
+          "decisions": 980,
+          "native_frames": 3919,
+          "outcome": "game_over",
+          "return": 4840.0,
+          "seconds": 12.869008779525757,
+          "seed": 100000887,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000887.json"
+      },
+      {
+        "episode": {
+          "decisions": 745,
+          "native_frames": 2979,
+          "outcome": "game_over",
+          "return": 2640.0,
+          "seconds": 12.568696975708008,
+          "seed": 100000888,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000888.json"
+      },
+      {
+        "episode": {
+          "decisions": 773,
+          "native_frames": 3091,
+          "outcome": "game_over",
+          "return": 2850.0,
+          "seconds": 7.47225022315979,
+          "seed": 100000889,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000889.json"
+      },
+      {
+        "episode": {
+          "decisions": 734,
+          "native_frames": 2935,
+          "outcome": "game_over",
+          "return": 3040.0,
+          "seconds": 7.3849778175354,
+          "seed": 100000890,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000890.json"
+      },
+      {
+        "episode": {
+          "decisions": 722,
+          "native_frames": 2885,
+          "outcome": "game_over",
+          "return": 2800.0,
+          "seconds": 7.85792088508606,
+          "seed": 100000891,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000891.json"
+      },
+      {
+        "episode": {
+          "decisions": 660,
+          "native_frames": 2637,
+          "outcome": "game_over",
+          "return": 2990.0,
+          "seconds": 7.630612850189209,
+          "seed": 100000892,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000892.json"
+      },
+      {
+        "episode": {
+          "decisions": 1342,
+          "native_frames": 5366,
+          "outcome": "game_over",
+          "return": 8470.0,
+          "seconds": 7.3941969871521,
+          "seed": 100000893,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000893.json"
+      },
+      {
+        "episode": {
+          "decisions": 723,
+          "native_frames": 2891,
+          "outcome": "game_over",
+          "return": 3380.0,
+          "seconds": 7.005070924758911,
+          "seed": 100000894,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000894.json"
+      },
+      {
+        "episode": {
+          "decisions": 682,
+          "native_frames": 2725,
+          "outcome": "game_over",
+          "return": 3390.0,
+          "seconds": 7.458194017410278,
+          "seed": 100000895,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000895.json"
+      },
+      {
+        "episode": {
+          "decisions": 1184,
+          "native_frames": 4736,
+          "outcome": "game_over",
+          "return": 5360.0,
+          "seconds": 7.782919883728027,
+          "seed": 100000896,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000896.json"
+      },
+      {
+        "episode": {
+          "decisions": 1058,
+          "native_frames": 4231,
+          "outcome": "game_over",
+          "return": 5580.0,
+          "seconds": 7.871318101882935,
+          "seed": 100000897,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000897.json"
+      },
+      {
+        "episode": {
+          "decisions": 1147,
+          "native_frames": 4588,
+          "outcome": "game_over",
+          "return": 5150.0,
+          "seconds": 7.882687091827393,
+          "seed": 100000898,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000898.json"
+      },
+      {
+        "episode": {
+          "decisions": 985,
+          "native_frames": 3939,
+          "outcome": "game_over",
+          "return": 4790.0,
+          "seconds": 8.566767692565918,
+          "seed": 100000899,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000899.json"
+      },
+      {
+        "episode": {
+          "decisions": 1076,
+          "native_frames": 4303,
+          "outcome": "game_over",
+          "return": 5390.0,
+          "seconds": 8.676131963729858,
+          "seed": 100000900,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000900.json"
+      },
+      {
+        "episode": {
+          "decisions": 1101,
+          "native_frames": 4403,
+          "outcome": "game_over",
+          "return": 5380.0,
+          "seconds": 9.013474941253662,
+          "seed": 100000901,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000901.json"
+      },
+      {
+        "episode": {
+          "decisions": 1137,
+          "native_frames": 4546,
+          "outcome": "game_over",
+          "return": 5500.0,
+          "seconds": 9.185965061187744,
+          "seed": 100000902,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000902.json"
+      },
+      {
+        "episode": {
+          "decisions": 679,
+          "native_frames": 2713,
+          "outcome": "game_over",
+          "return": 3010.0,
+          "seconds": 9.162068843841553,
+          "seed": 100000903,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000903.json"
+      },
+      {
+        "episode": {
+          "decisions": 795,
+          "native_frames": 3179,
+          "outcome": "game_over",
+          "return": 3320.0,
+          "seconds": 9.349507808685303,
+          "seed": 100000904,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000904.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 4404.0,
+      "completed_returns_mean": 4465.0,
+      "completed_returns_median": 4815.0,
+      "failed_episodes": 0,
+      "finished_at": "2026-10-01T11:38:37.896779+00:00",
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "limitation": "Single independent-context coding run; JAX-specific public observation; no ALE equivalence claim. Censored episodes and interrupted learner status remain explicit.",
+      "natural_mean_scope": "conditional subset if any episodes are censored or failed",
+      "natural_returns_mean": 4465.0,
+      "operational_censored": 0,
+      "run_kind": "independent",
+      "runtime_and_policy_unchanged": true,
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-10-01T11:36:07.843746+00:00",
+    "information_contract": "public objects + own memory at evaluation; learning reset/step/evaluate only; fresh context; no prior policy",
+    "learner_exit_code": 0,
+    "learning_budget": {
+      "charged_native_frames": 861583,
+      "completed_native_frames": 861583,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 5530.780992984772
+    },
+    "policy_sha256": "9a94ed7a91757e448c7176414c403f12d52ee8d9b5f982e219dbd3307f401ef3",
+    "research_artifacts": {},
+    "run_kind": "independent",
+    "runtime_manifest_file_count": 22,
+    "runtime_manifest_sha256": "f656ab836fa736838e5f4e901dc36a13ce44f6ef564bfdbafb2ef821bc4f251e",
+    "stop_certificate_required": false,
+    "stop_certificate_valid": null
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 8283,
+    "sha256": "9a94ed7a91757e448c7176414c403f12d52ee8d9b5f982e219dbd3307f401ef3",
+    "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 8283,
+      "relative_path": "policy.py",
+      "sha256": "9a94ed7a91757e448c7176414c403f12d52ee8d9b5f982e219dbd3307f401ef3",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 861583,
+      "completed_native_frames": 861583,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 5530.780992984772
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-10-01T11:38:37.896779+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "learning_deadline": "2026-10-01T13:08:17.531500+00:00",
+    "learning_finished_at": "2026-10-01T11:36:06.750520+00:00",
+    "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+    "run_kind": "independent",
+    "started_at": "2026-10-01T11:08:17.531500+00:00",
+    "state": "completed",
+    "updated_at": "2026-10-01T11:36:00.298791+00:00"
+  },
+  "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "c2358313898257fefd98b3e7346a4659940a39b84d755361d9b5c7950555a1d4",
+  "source_identity": {},
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/config.json": {
+      "bytes": 2589,
+      "sha256": "4b4acfef37c5787e076ae1d5cd42dd3c32f890a390869c7a2c00d19e2bdec4f0",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000885.json": {
+      "bytes": 145,
+      "sha256": "7048b3dcc38bd8127303938f0a50ea6edbd06f487ab5dcbc8ea731b5a12ec20b",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000885.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000886.json": {
+      "bytes": 145,
+      "sha256": "abe37e33bfb8b691d2be2b8b2309d1f22c1bf3b50a0504658371893dde97309a",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000886.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000887.json": {
+      "bytes": 144,
+      "sha256": "fd9c9153184009d5377f1596dddedd4a8ec1fbb178454ff180196d32bb18d8ef",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000887.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000888.json": {
+      "bytes": 144,
+      "sha256": "3c5720911ae236c6a0f89f5adc9a2e9da42d409f88a3884e6d247492e0973fa4",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000888.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000889.json": {
+      "bytes": 142,
+      "sha256": "0274d9c9717513076dd71b8472a218851a88ea3b074c8b48bb978cd0e9d77156",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000889.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000890.json": {
+      "bytes": 141,
+      "sha256": "94d99f05eada516ef8da8a9da0e1d37eb56e50269b4f1c61660181826c1f52ab",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000890.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000891.json": {
+      "bytes": 142,
+      "sha256": "019147a304549023f8b81456439f0fcbc91ea22c0e1c483bfdd3b290f7f7991c",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000891.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000892.json": {
+      "bytes": 143,
+      "sha256": "4fd5b7688c1207d1426f2845fa701fa92bd7203e4b50e6661c307a31012d89cc",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000892.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000893.json": {
+      "bytes": 142,
+      "sha256": "91c311317e1d26b17fbd46a6ff698930e484945b9322cfa53bbc671354b091bd",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000893.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000894.json": {
+      "bytes": 143,
+      "sha256": "2e15dfed4f54263ed4293e3b0b1b87e55b02ab362f578b353174fe19c5ea2a1c",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000894.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000895.json": {
+      "bytes": 143,
+      "sha256": "98a358fe4d51b7dedf0ed6fdd4cdac09b549953ab1028ccbcc22958339abea59",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000895.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000896.json": {
+      "bytes": 144,
+      "sha256": "eb165609a63a3a0094c6128051a36ca18fc8bd829299261c03990d41a56f0efa",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000896.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000897.json": {
+      "bytes": 144,
+      "sha256": "86bd5f160c9f48a6341c7f6b70ec343fe6283c2abe6c8ec9b466b6818c07d790",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000897.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000898.json": {
+      "bytes": 144,
+      "sha256": "e84c237e50060a21780ba4b08ee28cf9ebd2a996c5b91e53983ae989529d972c",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000898.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000899.json": {
+      "bytes": 143,
+      "sha256": "e8f8cd420224d5e5cbc00d15af2c5cb787aa6f4ed231fb8f274056ed92585d92",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000899.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000900.json": {
+      "bytes": 144,
+      "sha256": "43e7e93304f9900846d4effa0fe6499395a571366188b4f86ccb767ab9e2ab43",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000900.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000901.json": {
+      "bytes": 144,
+      "sha256": "575af3b16aa9d8fb0fc680ec33547ce70a0da66166a4f2ebf7484725106054a2",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000901.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000902.json": {
+      "bytes": 144,
+      "sha256": "99e69d5c9d308f50e1b1c77a8100d361c6d1ead50cf9ed3ee4fea2b5b0c1dfd8",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000902.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000903.json": {
+      "bytes": 143,
+      "sha256": "60e320deeceb54a2070abc0bb1cfe672bf0d05f683763eb880708e065ec4bbd4",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000903.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000904.json": {
+      "bytes": 143,
+      "sha256": "ef6a423db2c4b82d79d56e438a66acb6df6668de5bddce613a67dcb34d740eb7",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/evaluation/seed-100000904.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/freeze.json": {
+      "bytes": 1672,
+      "sha256": "af53fcef21f51f4e1729727aae8784840361d1c2c4bd7dde98cca4238c4b3de1",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/policy.py": {
+      "bytes": 8283,
+      "sha256": "9a94ed7a91757e448c7176414c403f12d52ee8d9b5f982e219dbd3307f401ef3",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/result.json": {
+      "bytes": 3537,
+      "sha256": "b7dfc3ece4ac76d59e5dd27264830f59927edf33e4326316b05f99ee470943f7",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/status.json": {
+      "bytes": 1058,
+      "sha256": "00d0d8324b565fb668de51d13bbcf09bfa79f1ffdef7389fa2c9f457ac471ea5",
+      "source_path": ".local/jaxatari/runs/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

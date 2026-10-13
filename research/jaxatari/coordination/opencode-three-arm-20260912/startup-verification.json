@@ -1,0 +1,168 @@
+{
+  "at": "2026-09-12T18:32:31.118767+00:00",
+  "scope": "Independent coordinator read-only startup audit, no game/model execution and no learner intervention. Runtime hashes are this timestamp scope, not a final audit.",
+  "arms": [
+    {
+      "arm": 1,
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-v4-20260912",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "state": "learning",
+      "started_at": "2026-09-12T18:26:39.925034+00:00",
+      "learning_deadline": "2026-09-12T20:26:39.925034+00:00",
+      "supervisor_pid": 15031,
+      "learner_pid": 15052,
+      "learner_session_ids": [
+        "ses_f6920d135ffegb9qZaMaJH19ZC"
+      ],
+      "charged_learning_frames_at_snapshot": 1878,
+      "runtime_manifest_sha256": "541aa5af25b3eb28ccd2fe4c770e1c8ea301cef25dfdb2065f5ce31364299a61",
+      "runtime_files_verified": 4247,
+      "runtime_changed_paths": [],
+      "adapter_manifest_sha256": "d437c3f6712fe9e914194e27710b14dfbc052fbc9872ea3b3b3fecef219b1aa6",
+      "adapter_changed_paths": [],
+      "binary_unchanged": true,
+      "expected_tools": [
+        "capsule_shell"
+      ],
+      "first_successful_request": {
+        "id": "6556258f-a930-4711-928a-a9678b2865c7",
+        "at": "2026-09-12T18:26:45.567Z",
+        "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+        "model": "gpt-5.6-sol",
+        "reasoning": {
+          "effort": "xhigh",
+          "summary": "auto"
+        },
+        "tool_names": [
+          "capsule_shell"
+        ],
+        "full_catalog": true,
+        "body_sha256": "4157eddc9d61332b9754b32d4be57f56f8272c5166c2953cb958a239455b209c",
+        "http_status": 200,
+        "error_class": null
+      },
+      "completed_learner_tools": {
+        "capsule_shell": 29
+      },
+      "branch_head_at_audit": "5d9ba0dbdabe24a3c684c89417d7b740a8e2104a"
+    },
+    {
+      "arm": 2,
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-integrated-20260912",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "state": "learning",
+      "started_at": "2026-09-12T18:31:26.984722+00:00",
+      "learning_deadline": "2026-09-12T20:31:26.984722+00:00",
+      "supervisor_pid": 16770,
+      "learner_pid": 16846,
+      "learner_session_ids": [
+        "ses_f691c6d62ffeWfNloNPs4TjAFA"
+      ],
+      "charged_learning_frames_at_snapshot": 640,
+      "runtime_manifest_sha256": "f63d3830be3529193cfc10c9d905f0ec3112207d3ac5e0522e16263235d40bc5",
+      "runtime_files_verified": 4247,
+      "runtime_changed_paths": [],
+      "adapter_manifest_sha256": "2d150ddd71ca4c8df2e374d25112a48c64c9bfdbb1a9c5d7d9b9b624500d6238",
+      "adapter_changed_paths": [],
+      "binary_unchanged": true,
+      "expected_tools": [
+        "capsule_shell",
+        "research_status",
+        "research_evaluate",
+        "research_evaluation_job",
+        "research_history",
+        "research_probe",
+        "research_validate_submission",
+        "research_write_stop"
+      ],
+      "first_successful_request": {
+        "id": "41a40f23-cb2b-4512-995e-89cedcd0d5f2",
+        "at": "2026-09-12T18:31:34.244Z",
+        "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+        "model": "gpt-5.6-sol",
+        "reasoning": {
+          "effort": "xhigh",
+          "summary": "auto"
+        },
+        "tool_names": [
+          "capsule_shell",
+          "research_evaluate",
+          "research_evaluation_job",
+          "research_history",
+          "research_probe",
+          "research_status",
+          "research_validate_submission",
+          "research_write_stop"
+        ],
+        "full_catalog": true,
+        "body_sha256": "1e85caaa973e379ab6977c4efd1529e54907fcf00b0c3b266d34a49216a73044",
+        "http_status": 200,
+        "error_class": null
+      },
+      "completed_learner_tools": {
+        "capsule_shell": 7,
+        "research_status": 1
+      },
+      "branch_head_at_audit": "055f307706f086f010b830e03284ee2b72c5eb8a"
+    },
+    {
+      "arm": 3,
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "branch": "mspacman-opencode-reimagined-20260912",
+      "run_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "state": "learning",
+      "started_at": "2026-09-12T18:27:56.588892+00:00",
+      "learning_deadline": "2026-09-12T20:27:56.588892+00:00",
+      "supervisor_pid": 15570,
+      "learner_pid": 15609,
+      "learner_session_ids": [
+        "ses_f691fa612ffeczLf206wTfq6ce"
+      ],
+      "charged_learning_frames_at_snapshot": 400,
+      "runtime_manifest_sha256": "f930a727aea84c9b171907aa6626651a6410f1d8faa6ea4de06ba3ac9f5bacad",
+      "runtime_files_verified": 4257,
+      "runtime_changed_paths": [],
+      "adapter_manifest_sha256": "7083ff1b34f17019f5497331241cd1e243e1515a5efb6a9605eeb0c26f82fb85",
+      "adapter_changed_paths": [],
+      "binary_unchanged": true,
+      "expected_tools": [
+        "capsule_shell",
+        "research_status",
+        "research_evaluate",
+        "research_evaluation_job",
+        "research_history",
+        "research_probe",
+        "research"
+      ],
+      "first_successful_request": {
+        "id": "dd1d106f-4ff1-488d-ae9e-d527c3b067a5",
+        "at": "2026-09-12T18:28:02.459Z",
+        "endpoint": "https://chatgpt.com/backend-api/codex/responses",
+        "model": "gpt-5.6-sol",
+        "reasoning": {
+          "effort": "xhigh",
+          "summary": "auto"
+        },
+        "tool_names": [
+          "capsule_shell",
+          "research",
+          "research_evaluate",
+          "research_evaluation_job",
+          "research_history",
+          "research_probe",
+          "research_status"
+        ],
+        "full_catalog": true,
+        "body_sha256": "8563992de41ef83078620de54d92d27a71a67f1d593f674076dbd63b1cf084a5",
+        "http_status": 200,
+        "error_class": null
+      },
+      "completed_learner_tools": {
+        "capsule_shell": 17
+      },
+      "branch_head_at_audit": "73f2f88fbcb489520164a4e1b375e27313593260"
+    }
+  ]
+}

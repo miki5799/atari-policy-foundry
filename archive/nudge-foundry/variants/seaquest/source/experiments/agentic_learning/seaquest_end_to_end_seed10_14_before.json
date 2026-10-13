@@ -1,0 +1,242 @@
+{
+  "episodes": [
+    {
+      "seed": 10,
+      "steps": 1137,
+      "outcome": "terminated",
+      "return": 1590.0,
+      "deliveries": 1,
+      "action": {
+        "count": 1137,
+        "fraction_mae": 0.3634072768545284,
+        "execution_brier": 0.28267487829627114,
+        "mean_execution_probability": 0.6806221412554192,
+        "mean_blocked_probability": 0.30906046037832463,
+        "mean_autonomous_probability": 0.0
+      },
+      "action_switches": {
+        "count": 123,
+        "fraction_mae": 0.21429401936340492,
+        "execution_brier": 0.13559860471977914,
+        "mean_execution_probability": 0.8180304374440438,
+        "mean_blocked_probability": 0.17347866933470177,
+        "mean_autonomous_probability": 0.0
+      },
+      "blocked_execution": {
+        "count": 630,
+        "fraction_mae": 0.4935932235910227,
+        "execution_brier": 0.4262541198321273,
+        "mean_execution_probability": 0.5409263704765525,
+        "mean_blocked_probability": 0.45097113618346374,
+        "mean_autonomous_probability": 0.0
+      },
+      "tracking": {
+        "tracks_created": 178,
+        "stable_slot_continuities": 3547,
+        "stable_slot_switches": 0,
+        "short_reacquisitions": 0,
+        "short_reacquisition_successes": 0,
+        "velocity_rmse": 0.16556610248569126,
+        "high_velocity_tracks": 2,
+        "maximum_track_speed": 26.074503434635332
+      },
+      "world_model": {
+        "primary_prediction_rmse": 1.6473189510469226,
+        "blocked_primary_prediction_rmse": 1.4735296006918563
+      }
+    },
+    {
+      "seed": 11,
+      "steps": 1132,
+      "outcome": "terminated",
+      "return": 1730.0,
+      "deliveries": 1,
+      "action": {
+        "count": 1132,
+        "fraction_mae": 0.3758596641873407,
+        "execution_brier": 0.2995198455288564,
+        "mean_execution_probability": 0.6672077012561143,
+        "mean_blocked_probability": 0.3226605481093544,
+        "mean_autonomous_probability": 0.0
+      },
+      "action_switches": {
+        "count": 117,
+        "fraction_mae": 0.22597371389025644,
+        "execution_brier": 0.144287291523442,
+        "mean_execution_probability": 0.8038518945629843,
+        "mean_blocked_probability": 0.1878280020461351,
+        "mean_autonomous_probability": 0.0
+      },
+      "blocked_execution": {
+        "count": 636,
+        "fraction_mae": 0.510503127831965,
+        "execution_brier": 0.4523926850199964,
+        "mean_execution_probability": 0.5218572045132527,
+        "mean_blocked_probability": 0.4703360339419883,
+        "mean_autonomous_probability": 0.0
+      },
+      "tracking": {
+        "tracks_created": 177,
+        "stable_slot_continuities": 3582,
+        "stable_slot_switches": 0,
+        "short_reacquisitions": 0,
+        "short_reacquisition_successes": 0,
+        "velocity_rmse": 0.16707800071875903,
+        "high_velocity_tracks": 1,
+        "maximum_track_speed": 27.284999999999997
+      },
+      "world_model": {
+        "primary_prediction_rmse": 1.8117983214270592,
+        "blocked_primary_prediction_rmse": 1.5791832960095413
+      }
+    },
+    {
+      "seed": 12,
+      "steps": 905,
+      "outcome": "terminated",
+      "return": 140.0,
+      "deliveries": 0,
+      "action": {
+        "count": 905,
+        "fraction_mae": 0.33006692018134803,
+        "execution_brier": 0.24994048544661776,
+        "mean_execution_probability": 0.7122353491945791,
+        "mean_blocked_probability": 0.2769736314709341,
+        "mean_autonomous_probability": 0.0
+      },
+      "action_switches": {
+        "count": 113,
+        "fraction_mae": 0.21601160975087458,
+        "execution_brier": 0.16492045227197663,
+        "mean_execution_probability": 0.7861281483594543,
+        "mean_blocked_probability": 0.20551260777212435,
+        "mean_autonomous_probability": 0.0
+      },
+      "blocked_execution": {
+        "count": 494,
+        "fraction_mae": 0.4111843116497295,
+        "execution_brier": 0.3415266590995437,
+        "mean_execution_probability": 0.6256682280765741,
+        "mean_blocked_probability": 0.3647718842373199,
+        "mean_autonomous_probability": 0.0
+      },
+      "tracking": {
+        "tracks_created": 178,
+        "stable_slot_continuities": 2948,
+        "stable_slot_switches": 0,
+        "short_reacquisitions": 0,
+        "short_reacquisition_successes": 0,
+        "velocity_rmse": 0.21425965886510265,
+        "high_velocity_tracks": 0,
+        "maximum_track_speed": 24.228107519985965
+      },
+      "world_model": {
+        "primary_prediction_rmse": 1.7690659690531716,
+        "blocked_primary_prediction_rmse": 1.335367643320528
+      }
+    },
+    {
+      "seed": 13,
+      "steps": 1519,
+      "outcome": "terminated",
+      "return": 1880.0,
+      "deliveries": 1,
+      "action": {
+        "count": 1519,
+        "fraction_mae": 0.32264066874611214,
+        "execution_brier": 0.24532529322993088,
+        "mean_execution_probability": 0.7231135309293625,
+        "mean_blocked_probability": 0.2658756477705322,
+        "mean_autonomous_probability": 0.0
+      },
+      "action_switches": {
+        "count": 202,
+        "fraction_mae": 0.18423584754466737,
+        "execution_brier": 0.12735546233331566,
+        "mean_execution_probability": 0.8454803177891476,
+        "mean_blocked_probability": 0.14461239502965753,
+        "mean_autonomous_probability": 0.0
+      },
+      "blocked_execution": {
+        "count": 865,
+        "fraction_mae": 0.42979354709068807,
+        "execution_brier": 0.36556815103967816,
+        "mean_execution_probability": 0.6088500750010393,
+        "mean_blocked_probability": 0.38215013830437483,
+        "mean_autonomous_probability": 0.0
+      },
+      "tracking": {
+        "tracks_created": 293,
+        "stable_slot_continuities": 5138,
+        "stable_slot_switches": 0,
+        "short_reacquisitions": 0,
+        "short_reacquisition_successes": 0,
+        "velocity_rmse": 0.19409123424752636,
+        "high_velocity_tracks": 2,
+        "maximum_track_speed": 27.585851337234452
+      },
+      "world_model": {
+        "primary_prediction_rmse": 1.8048604292246613,
+        "blocked_primary_prediction_rmse": 1.4384427755708693
+      }
+    },
+    {
+      "seed": 14,
+      "steps": 1460,
+      "outcome": "terminated",
+      "return": 1650.0,
+      "deliveries": 1,
+      "action": {
+        "count": 1460,
+        "fraction_mae": 0.2972554952423974,
+        "execution_brier": 0.21449540436099554,
+        "mean_execution_probability": 0.7520942325325817,
+        "mean_blocked_probability": 0.23670685978896952,
+        "mean_autonomous_probability": 0.0
+      },
+      "action_switches": {
+        "count": 139,
+        "fraction_mae": 0.20515510896934017,
+        "execution_brier": 0.1404298828370838,
+        "mean_execution_probability": 0.8292025172856228,
+        "mean_blocked_probability": 0.16539870474602625,
+        "mean_autonomous_probability": 0.0
+      },
+      "blocked_execution": {
+        "count": 824,
+        "fraction_mae": 0.39202463578471747,
+        "execution_brier": 0.31728611967288806,
+        "mean_execution_probability": 0.6499057883524285,
+        "mean_blocked_probability": 0.3402157402007461,
+        "mean_autonomous_probability": 0.0
+      },
+      "tracking": {
+        "tracks_created": 258,
+        "stable_slot_continuities": 4808,
+        "stable_slot_switches": 0,
+        "short_reacquisitions": 0,
+        "short_reacquisition_successes": 0,
+        "velocity_rmse": 0.16899476737754307,
+        "high_velocity_tracks": 1,
+        "maximum_track_speed": 27.284999999999997
+      },
+      "world_model": {
+        "primary_prediction_rmse": 1.5813158066872455,
+        "blocked_primary_prediction_rmse": 1.2337846326806339
+      }
+    }
+  ],
+  "return_median": 1650.0,
+  "deliveries": 4,
+  "action_fraction_mae": 0.33784600504234535,
+  "action_switch_fraction_mae": 0.2091340599037087,
+  "action_execution_brier": 0.25839118137253436,
+  "stable_slot_switches": 0,
+  "stable_slot_continuities": 20023,
+  "short_reacquisitions": 0,
+  "short_reacquisition_successes": 0,
+  "high_velocity_tracks": 6,
+  "maximum_track_speed": 27.585851337234452,
+  "world_model_primary_prediction_rmse": 1.722871895487812,
+  "world_model_blocked_prediction_rmse": 1.4120615896546858
+}

@@ -13,6 +13,10 @@ a Python policy. We study the discovery process and the resulting behaviour.
 *Game illustrations from [JAXAtari](../assets/previews/README.md), not learned
 policy replays.*
 
+[Historical explanatory figures](../archive/nudge-foundry/figures/README.md)
+show object observations, a stored world model and program behavior from the
+earlier ALE/OCAtari work, with their original contracts and reading limits.
+
 | Learning | Final evaluation |
 |---|---|
 | Public object observations, experimental tools and reusable development seeds | Frozen selected policy on its recorded final panel |
@@ -21,7 +25,7 @@ policy replays.*
 
 An independently started learner receives a fresh, sanitised capsule. A
 continuation inherits artifacts from its parent and answers a different question.
-This publication checkout is coordinator material; it must never be passed into
+Shared main is coordinator material; it must never be passed into
 an independent learner as prior knowledge.
 
 ## Two review snapshots

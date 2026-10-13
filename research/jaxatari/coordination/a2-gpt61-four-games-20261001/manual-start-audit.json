@@ -1,0 +1,263 @@
+{
+  "checked_at": "2026-10-01T12:28:41.934420+00:00",
+  "trigger": "User explicitly requested immediate manual start after scheduled start did not occur.",
+  "automation": {
+    "id": "vier-a2-l-ufe-mit-6-1-sol-starten",
+    "delete_status": "deleted",
+    "confirmed_by": "Codex automation tool"
+  },
+  "runs": [
+    {
+      "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "seaquest",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+      "evaluation_seeds": [
+        100000925,
+        100000926,
+        100000927,
+        100000928,
+        100000929,
+        100000930,
+        100000931,
+        100000932,
+        100000933,
+        100000934,
+        100000935,
+        100000936,
+        100000937,
+        100000938,
+        100000939,
+        100000940,
+        100000941,
+        100000942,
+        100000943,
+        100000944
+      ],
+      "state": "learning",
+      "started_at": "2026-10-01T12:26:32.888328+00:00",
+      "learning_deadline": "2026-10-01T14:26:32.888328+00:00",
+      "supervisor_pid": 14623,
+      "learner_pid": 14708,
+      "caffeinate_pid": 14624,
+      "charged_native_frames": 680,
+      "completed_commands": 7,
+      "failed_commands": [],
+      "runtime_files_checked": 4243,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01/private/status.json"
+    },
+    {
+      "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "frostbite",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+      "evaluation_seeds": [
+        100000945,
+        100000946,
+        100000947,
+        100000948,
+        100000949,
+        100000950,
+        100000951,
+        100000952,
+        100000953,
+        100000954,
+        100000955,
+        100000956,
+        100000957,
+        100000958,
+        100000959,
+        100000960,
+        100000961,
+        100000962,
+        100000963,
+        100000964
+      ],
+      "state": "learning",
+      "started_at": "2026-10-01T12:26:32.888785+00:00",
+      "learning_deadline": "2026-10-01T14:26:32.888785+00:00",
+      "supervisor_pid": 14625,
+      "learner_pid": 14720,
+      "caffeinate_pid": 14626,
+      "charged_native_frames": 580,
+      "completed_commands": 9,
+      "failed_commands": [],
+      "runtime_files_checked": 4243,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01/private/status.json"
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "donkeykong",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "source_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+      "evaluation_seeds": [
+        100000965,
+        100000966,
+        100000967,
+        100000968,
+        100000969,
+        100000970,
+        100000971,
+        100000972,
+        100000973,
+        100000974,
+        100000975,
+        100000976,
+        100000977,
+        100000978,
+        100000979,
+        100000980,
+        100000981,
+        100000982,
+        100000983,
+        100000984
+      ],
+      "state": "learning",
+      "started_at": "2026-10-01T12:26:32.890575+00:00",
+      "learning_deadline": "2026-10-01T14:26:32.890575+00:00",
+      "supervisor_pid": 14627,
+      "learner_pid": 14707,
+      "caffeinate_pid": 14628,
+      "charged_native_frames": 7164,
+      "completed_commands": 10,
+      "failed_commands": [],
+      "runtime_files_checked": 4251,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01/private/status.json"
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "kangaroo",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "source_commit": "0bc4302190dc52d534def08ad80896dc608d7fec",
+      "evaluation_seeds": [
+        100000985,
+        100000986,
+        100000987,
+        100000988,
+        100000989,
+        100000990,
+        100000991,
+        100000992,
+        100000993,
+        100000994,
+        100000995,
+        100000996,
+        100000997,
+        100000998,
+        100000999,
+        100001000,
+        100001001,
+        100001002,
+        100001003,
+        100001004
+      ],
+      "state": "learning",
+      "started_at": "2026-10-01T12:26:32.890120+00:00",
+      "learning_deadline": "2026-10-01T14:26:32.890120+00:00",
+      "supervisor_pid": 14629,
+      "learner_pid": 14715,
+      "caffeinate_pid": 14630,
+      "charged_native_frames": 1904,
+      "completed_commands": 10,
+      "failed_commands": [],
+      "runtime_files_checked": 4243,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01/private/status.json"
+    }
+  ]
+}

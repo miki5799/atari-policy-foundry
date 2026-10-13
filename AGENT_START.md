@@ -1,6 +1,22 @@
-# Start here
+# Start a session
 
-Read [AGENTS.md](AGENTS.md) and [PROJECT_STATE.md](PROJECT_STATE.md).
-For this preview, use [README.md](README.md). For an original experiment,
-use the [history map](archive/README.md), select its implementation branch and
-carry forward the original run contract and current consumed-panel ledger.
+Read [AGENTS.md](AGENTS.md), then [PROJECT_STATE.md](PROJECT_STATE.md).
+Local and GitHub `main` are the same coordination entry point.
+
+| Task | Starting point |
+|---|---|
+| Understand the project | [README.md](README.md), then the relevant result, method or manuscript guide |
+| Review or consolidate work | `main`; use [BRANCHES.md](BRANCHES.md) and relevant evidence |
+| Change an implementation | Its published implementation branch, pinned to an exact commit; create a working branch |
+| Continue a policy or run an experiment | Local research machine only; current coordination, original run contract and authoritative local registry |
+| Inspect historical work | Immutable `history/`, `history-local/` or `source/` refs and their dated contracts |
+| Independent discovery | Fresh sanitized capsule from the local coordinator; no project overview or historical findings |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains branch changes and result publication.
+[Storage routing](docs/STORAGE.md) separates shared artifacts and local state.
+Frozen reading selections under `implementations/` are incomplete installations.
+
+When starting from an older branch, carry this routing into the new working
+branch. Older instructions cannot override current user scope or coordinator
+authorization. Keep the original contract for a recorded continuation; do not
+silently change its runtime or tools.

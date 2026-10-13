@@ -1,9 +1,19 @@
 # History & provenance
 
-**The cleanup changes the reading surface; the original research histories remain
-available.** This branch descends from coordination `main@3d8b8a1` and replaces
-its old runtime, chronological journals and operational logs with a small review
-layout. No policy was retrained or evaluated during preparation.
+**Current consolidation · 13 October 2026.** All Foundry branches are now
+published under their local names, including the formerly excluded
+`history-local/` snapshots. [BRANCHES.md](../BRANCHES.md) maps active work;
+[CONTRIBUTING.md](../CONTRIBUTING.md) explains shared coordination and local runs.
+The dated manifests below retain their original preparation/export scope.
+The current [run-artifact collection](../results/runs/README.md) and
+[external-source archive](source-workspaces/jaxatari-fidelity/README.md)
+close gaps left by the initial reading-only export.
+
+**The original research histories remain available.** The initial publication
+preview descended from coordination `main@3d8b8a1` and offered a small review
+layout. Shared main now also retains the original coordination/research records;
+the retired runtime remains on its preserved implementation/history branches.
+No policy was retrained or evaluated during consolidation.
 
 ## Find an original state
 
@@ -20,14 +30,14 @@ tags retain their exact objects. No source branch was deleted or reset.
 
 | Original material | Preserved branch | Useful path at that branch |
 |---|---|---|
-| Coordination state and consumed panels | `history/2026-10-08/main` | `PROJECT_STATE.md`, `consolidation/CONSUMED_PANELS.json` |
-| Current reviewed system-identification scaffold | `history/2026-10-08/v412-20m-three-bindings-20261007` | `research/jaxatari/scaffolds/` |
-| Reviewed baseline A3.2 | `history/2026-10-08/jaxatari-baseline-A3.2` | `research/jaxatari/scaffolds/` |
-| Original mirror foundry | `history/2026-10-08/consolidation/canonical-foundry-2026-09-07` | `arcade/`, `envs/` |
-| Original Seaquest framework | `history/2026-10-08/source/seaquest-framework/main` | `arcade/`, `envs/` |
-| Seaquest planner validation | `history/2026-10-08/validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md` |
-| Evaluator analysis and Frostbite correction | `history/2026-10-08/analysis/v412-20m-evaluator-20261005` | `research/jaxatari/analyses/` |
-| Montezuma simulator transfer diagnostics | `history/2026-10-08/eval/montezuma-jax-transfer-20260924` | `research/evaluations/` |
+| Coordination state and consumed panels | [`history/2026-10-08/main`](https://github.com/miki5799/atari-policy-foundry/tree/3d8b8a1279d9e11393237b028b704de07e48242c) | `PROJECT_STATE.md`, `consolidation/CONSUMED_PANELS.json` |
+| Current reviewed system-identification scaffold | [`history/2026-10-08/v412-20m-three-bindings-20261007`](https://github.com/miki5799/atari-policy-foundry/tree/67180a1e0e6458e02dcf59c3c2efeefb858d91ca) | `research/jaxatari/scaffolds/` |
+| Reviewed baseline A3.2 | [`history/2026-10-08/jaxatari-baseline-A3.2`](https://github.com/miki5799/atari-policy-foundry/tree/5bf7f669a7a6cdc128c3db3031f3c51c844e436e) | `research/jaxatari/scaffolds/` |
+| Original mirror foundry | [`history/2026-10-08/consolidation/canonical-foundry-2026-09-07`](https://github.com/miki5799/atari-policy-foundry/tree/cb88731c1aebf38cb92e871596c57cfd299c522d) | `arcade/`, `envs/` |
+| Original Seaquest framework | [`history/2026-10-08/source/seaquest-framework/main`](https://github.com/miki5799/atari-policy-foundry/tree/0d95aafc3ed415c65057d0b72097d030ef4105ae) | `arcade/`, `envs/` |
+| Seaquest planner validation | [`history/2026-10-08/validate/seaquest-planner-2026-09-07`](https://github.com/miki5799/atari-policy-foundry/tree/3dca87812d963ea6376bd16daa5a3e1fa652e483) | `envs/seaquest/validation_2026-09-07/RESULT.md` |
+| Evaluator analysis and Frostbite correction | [`history/2026-10-08/analysis/v412-20m-evaluator-20261005`](https://github.com/miki5799/atari-policy-foundry/tree/604161f53be51047b1a09b3b32c48945b73bbc1e) | `research/jaxatari/analyses/` |
+| Montezuma simulator transfer diagnostics | [`history/2026-10-08/eval/montezuma-jax-transfer-20260924`](https://github.com/miki5799/atari-policy-foundry/tree/4bfc1d5b8b3882c38157bb2fe0121eb23113d97d) | `research/evaluations/` |
 
 For example, with a clone that includes remote branches:
 
@@ -47,10 +57,12 @@ worktrees. Original working files and staging were preserved. Three snapshots
 of research work are included in the private history export; two snapshots of
 untracked collections stay under local `history-local/2026-10-08/…` branches.
 The latter include downloaded paper caches and generated presentation material.
-They remain available on the research machine and are not pushed to GitHub.
+They were initially retained only on the research machine. The current
+all-branch publication also preserves these refs on the private repository.
 
-The 12 October manifest records six dirty worktrees. Four research snapshots
-are included in the private export; two collection snapshots remain local.
+The 12 October manifest records six dirty worktrees and the original export
+decision: four research snapshots were exported, two collection snapshots stayed
+local until the current all-branch consolidation.
 Unchanged working trees reuse their earlier snapshot. The Montezuma skull
 diagnostic's working state and subsequently committed completion are preserved
 with their original scope; the selected results remain an 8 October snapshot.

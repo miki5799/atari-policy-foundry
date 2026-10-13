@@ -16,6 +16,20 @@
       "bytes": 1070
     },
     {
+      "source_path": "experiments/AGENTIC_POLICY_LEARNING_IDEA_CATALOG.md",
+      "path": "source/experiments/AGENTIC_POLICY_LEARNING_IDEA_CATALOG.md",
+      "git_blob": "c5bc1e89e14a2843ea2f2c6fa6a4856240f16675",
+      "sha256": "0a87cb8f05d1e80a4c9e2b6cec529b36a7be23f7deea5ec79dcf1a5c18aec5f6",
+      "bytes": 36273
+    },
+    {
+      "source_path": "experiments/AGENTIC_POLICY_LEARNING_PIPELINE_ANALYSIS.md",
+      "path": "source/experiments/AGENTIC_POLICY_LEARNING_PIPELINE_ANALYSIS.md",
+      "git_blob": "2299ab124f2144805b71cd2d8db20d62decdc0c8",
+      "sha256": "b763db4e7b29f8c5274ca8d0cb56d3e4cf28053c773e90a72dbfc387f0ac760a",
+      "bytes": 42634
+    },
+    {
       "source_path": "experiments/agentic_learning/README.md",
       "path": "source/experiments/agentic_learning/README.md",
       "git_blob": "babee2039eac008f04277ab0dcde03d45f67f33f",
@@ -323,5 +337,6 @@
       "sha256": "6c17528b0ac6cccc7a13f7e463cae14ed53d521a69f5b3b2e4c7f8ece54d99dd",
       "bytes": 22479
     }
-  ]
+  ],
+  "updated": "2026-10-13"
 }

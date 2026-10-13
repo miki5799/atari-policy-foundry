@@ -1,0 +1,191 @@
+{
+  "date": "2026-09-28",
+  "clone": "/Users/mikaelhailu/dev/JAXAtari",
+  "origin": "https://github.com/miki5799/JAXAtari.git",
+  "used": "c805a3db961c9d1a503af5791b320965d337b02c",
+  "used_pin_evidence": "research/evaluations/montezuma-jax-transfer-20260924/reservation-v2.json",
+  "development_ref": "refs/remotes/origin/dev",
+  "development_sha": "0c2828349be1ac67e945d816865a1f38f2f7dfbc",
+  "development_commit": "2026-09-25 14:51:27 +0200 Training",
+  "status": "?? uv.lock",
+  "fetch_performed": false,
+  "scope": "13 scaffold manual games; source only; no gameplay",
+  "files": {
+    "src/jaxatari/games/jax_montezumarevenge.py": {
+      "used": {
+        "exists": true,
+        "sha256": "7f7983f2533c628ffa5c35a60e217703d65ad1287bbaa2223df44c3c00ac74dd"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "0eaf98a7cfd4401bdc75fc84a698d2f5bc449bae94e2f136bc41e5f79cd7dc96"
+      },
+      "identical": false
+    },
+    "src/jaxatari/games/jax_frostbite.py": {
+      "used": {
+        "exists": true,
+        "sha256": "b806e7a69754fbc8b1e102174534f1fc375bd649e4fc7834d17b0576b06d1234"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "b806e7a69754fbc8b1e102174534f1fc375bd649e4fc7834d17b0576b06d1234"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_mspacman.py": {
+      "used": {
+        "exists": true,
+        "sha256": "edd727ea915e521a3af47d06c0631056be528b7f4fbc30103ea986279537006a"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "01fa92ae513b426dee14fd4a1752e57c9749781de2aa022e71c37da25891a8a6"
+      },
+      "identical": false
+    },
+    "src/jaxatari/games/jax_kangaroo.py": {
+      "used": {
+        "exists": true,
+        "sha256": "cdff6518cbf67d190ffabcf625ccdde47b1be9c569566ce4b662f87a462a0135"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "cdff6518cbf67d190ffabcf625ccdde47b1be9c569566ce4b662f87a462a0135"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_seaquest.py": {
+      "used": {
+        "exists": true,
+        "sha256": "0089dc6bf010fbad2b69b64f81fe7627a9d415198e8878c10ce3ec5f40a12446"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "0089dc6bf010fbad2b69b64f81fe7627a9d415198e8878c10ce3ec5f40a12446"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_pong.py": {
+      "used": {
+        "exists": true,
+        "sha256": "241c40ccd2b931218f47ee560fc33b72e81c51a6ca21899c96e9413f48bfddcd"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "241c40ccd2b931218f47ee560fc33b72e81c51a6ca21899c96e9413f48bfddcd"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_asterix.py": {
+      "used": {
+        "exists": true,
+        "sha256": "7ce75f3f54aa8595d3a2becd0edc1d021914aed7f86f0793ddcab07ac3dbe502"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "8efc98d27c551741c90a9dbff6d5b3e07e8599300c616abf70b004a686f401e5"
+      },
+      "identical": false
+    },
+    "src/jaxatari/games/jax_kingkong.py": {
+      "used": {
+        "exists": true,
+        "sha256": "41109b8ec8d6b98082c7deec370ed9b1cce49db2f97cf96e2486c6bf3fe1aa9b"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "41109b8ec8d6b98082c7deec370ed9b1cce49db2f97cf96e2486c6bf3fe1aa9b"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_bankheist.py": {
+      "used": {
+        "exists": true,
+        "sha256": "732b33f89b1813d0cbf2f6174ac901971dbd0d7f68225b41471e7d194ade1ccc"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "732b33f89b1813d0cbf2f6174ac901971dbd0d7f68225b41471e7d194ade1ccc"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_hero.py": {
+      "used": {
+        "exists": false,
+        "sha256": null
+      },
+      "dev": {
+        "exists": false,
+        "sha256": null
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_pitfall.py": {
+      "used": {
+        "exists": false,
+        "sha256": null
+      },
+      "dev": {
+        "exists": false,
+        "sha256": null
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_privateeye.py": {
+      "used": {
+        "exists": false,
+        "sha256": null
+      },
+      "dev": {
+        "exists": false,
+        "sha256": null
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/jax_venture.py": {
+      "used": {
+        "exists": true,
+        "sha256": "a2245455c20ad6868f64ed96f32ee8644735266020c4b104463b04d3393dc7c2"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "a2245455c20ad6868f64ed96f32ee8644735266020c4b104463b04d3393dc7c2"
+      },
+      "identical": true
+    },
+    "src/jaxatari/games/montezuma_revenge/core.py": {
+      "used": {
+        "exists": true,
+        "sha256": "140fa8c183b319e6432269b32bb36d93d5278814d209d7f8b7ae8ac0808bbd2a"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "1c259038a25f184d2dacb5bb2e75da0a04021fadd5c7cab34689785c0bb12ede"
+      },
+      "identical": false
+    },
+    "src/jaxatari/wrappers.py": {
+      "used": {
+        "exists": true,
+        "sha256": "fe7eb7162cdb75a752bd6552dc8e37d6bd0551ed698975bb582dd8774355bd05"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "f3b7c41b2f93f730d4265981bda6d5a807a62912360ee2c447795850a2f6f321"
+      },
+      "identical": false
+    },
+    "src/jaxatari/gym_wrapper.py": {
+      "used": {
+        "exists": true,
+        "sha256": "ae5a4c099a171385cf2171108b6dd3e8f8779de77cdfa3f08fa15cefb5575479"
+      },
+      "dev": {
+        "exists": true,
+        "sha256": "ae5a4c099a171385cf2171108b6dd3e8f8779de77cdfa3f08fa15cefb5575479"
+      },
+      "identical": true
+    }
+  }
+}

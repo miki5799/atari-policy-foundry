@@ -21,3 +21,6 @@ replications. No best replication is selected.
 | Seaquest | 2026-10-05 / 01 | 240,838 | 244,710 | 20 / 0 |
 
 [All context records](runs.json) · [Cohort overview](../README.md)
+
+The frozen policy sources and complete available episode records are also
+accessible through the [all-run artifact collection](../runs/README.md).

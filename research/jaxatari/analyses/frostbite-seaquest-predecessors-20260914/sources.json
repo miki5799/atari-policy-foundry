@@ -1,0 +1,56 @@
+[
+  {
+    "file": "sources/seaquest-original-contract.md",
+    "commit": "f8a98e10d0d6d9f71ca7b8f8bc99a2801a751d1e",
+    "path": "research/jaxatari/learning_2026-09-07/CONTRACT.md",
+    "sha256": "15bbb6aaacaf929ffba86174c6ae8ca58a3de1987c2b526b43f0f4283ddd62b9"
+  },
+  {
+    "file": "sources/seaquest-original-status.json",
+    "commit": "f8a98e10d0d6d9f71ca7b8f8bc99a2801a751d1e",
+    "path": "research/jaxatari/learning_2026-09-07/completed/status.json",
+    "sha256": "36648d009d4f2f54cb872833e5e3637aa6dcd5494e2044e83f5446d7ee82e010"
+  },
+  {
+    "file": "sources/frostbite-original-report.md",
+    "commit": "964df038409312988c109e1d1c3d04f06ff7cedf",
+    "path": "research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md",
+    "sha256": "0e2cd0fb77c95c5ce83a5efc38300907b5b24205496af723438bbc12d98b21fb"
+  },
+  {
+    "file": "sources/frostbite-v2-report.md",
+    "commit": "037011be61b5e86009faeb64973fe03a2d598f33",
+    "path": "research/jaxatari/runs/jaxatari-v2-frostbite-sol-high-20260907-01/RESULT.md",
+    "sha256": "cc9abc17e7d886f60abbeba75def96ad188d30059825e69b576906ca43669328"
+  },
+  {
+    "file": "sources/frostbite-v3-report.md",
+    "commit": "bf0aabb8502bb02ab1cd8daef48dbaa4dfcc177a",
+    "path": "research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-01/RESULT.md",
+    "sha256": "b38a2bb9779d2dadc0f0f737ec01c16b4e188b1f2f91ed0a69a332d51accf350"
+  },
+  {
+    "file": "sources/frostbite-v3-continuation-report.md",
+    "commit": "391158b7093f2fe12c8cc2b27fd93593a149b9da",
+    "path": "research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation/RESULT.md",
+    "sha256": "2209f6bc8be6fa2332e42b2ee4ca2f08059ee2405a314a6c9b69db4fe5c22a56"
+  },
+  {
+    "file": "sources/frostbite-v4-report.md",
+    "commit": "a779a5eef64014eb6b7992b61cc80f573f4901d5",
+    "path": "research/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/RESULT.md",
+    "sha256": "06f394590b145365f256968bc34636d4f6847d1d064d163d8880b4dd02403a16"
+  },
+  {
+    "file": "sources/frostbite-v42-report.md",
+    "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
+    "path": "research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/RESULT.md",
+    "sha256": "38c1cf56ecc630b5da7e84874fc46cae59db0b0bc36c0fe8a0506d10cf5010c3"
+  },
+  {
+    "file": "sources/seaquest-v42-report.md",
+    "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
+    "path": "research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/RESULT.md",
+    "sha256": "968cf36160792721e9e91d0e3e04ace8c4e9e71e8a66f5d54c06a0cf12cdf359"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-01T16:12:20.546681+00:00",
+  "native_game_frames": 0,
+  "learner_calls": 0,
+  "synthetic_tests": {
+    "scope": "Unchanged 0cafd39 source checks passed earlier today in v412-gpt61-four-games-20261001; not rerun.",
+    "passed": 31,
+    "skipped_optional": 3,
+    "log": "../v412-gpt61-four-games-20261001/tests-0cafd39.log"
+  },
+  "runtime_files": 4278,
+  "wrapper_sha256": "7df06c902d03dfd0534c52b6bded0d2b19ba398b69254f1394d7f66764ab2c49",
+  "token_collector_sha256": "4cbd96f1ef5a5089dcc12a56294ff2fbfd06e2c5e4a5bb7d262b9c63022be183"
+}

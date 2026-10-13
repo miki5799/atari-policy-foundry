@@ -1,0 +1,68 @@
+{
+  "scope": "Koordinatoranalyse der drei erfolgreichen Läufe vom 1. Oktober 2026; keine Policy-Änderung und keine neue Evaluation.",
+  "success_definition": "Erfolgreiches Policy-Spiel bleibt erfolgreich, wenn nur die Ergebniszusammenfassung oder der HNS-Lookup scheitert. Der A2-Lauf vom 23. September bleibt deshalb erfolgreich, ist aber nicht das hier ausgewählte 5.6-Vergleichsartefakt.",
+  "policy_findings": {
+    "sol61_a2": {
+      "type": "Zustandsbehafteter heuristischer Kurzfristplaner, kein neuronales Netz.",
+      "implemented": [
+        "Geschwindigkeitsschätzung von Tauchern und Gegnern aus öffentlichen Beobachtungen; Nullgeschwindigkeit behält vorherige Schätzung.",
+        "Taucher-Abfangpunkte und gezieltes Warten statt reiner Positionsverfolgung.",
+        "Persistenter Rückkehrmodus ab sechs Tauchern oder oxygen < (y-46)/32+7 bei vorhandenen Tauchern.",
+        "Patrouillenprognose mit gemessener Geschwindigkeit, Wraparound und 36 Entscheidungszeitschritten.",
+        "Neun Bewegung/Feuer-Kandidaten mit Kollisionsprüfung zu 0.5/1/2/3 Entscheidungszeitschritten.",
+        "Torpedorichtung, Trefferzeiten, Wiederverfügbarkeit des einzigen Torpedos und stark reduzierte Kollisionskosten nach vorhergesagtem Abschuss."
+      ],
+      "inference": "Angriff und Ausweichen sind gekoppelt. Hohe Rettungsfrequenz kann die steigenden Bonuswerte und Extraleben wiederholt erschließen; die Policy optimiert Extraleben nicht ausdrücklich.",
+      "weaknesses": [
+        "Horizontale Extrapolation vernachlässigt vertikale Hai-Bewegung.",
+        "Greedy-Zielwahl ohne persistente Taucher-ID oder globale Route.",
+        "Keine explizite Sauerstoffnotfall-Rückkehr ohne getragenen Taucher.",
+        "Angeforderte Blickrichtung kann unter Sticky Actions von tatsächlicher Blickrichtung abweichen; Torpedobeobachtung korrigiert nur einen Teil davon."
+      ]
+    },
+    "sol61_v412": {
+      "type": "Zustandsbehafteter heuristischer Kurzfristplaner.",
+      "implemented": [
+        "Gemessene Spielergrenzen x21..134/y46..141.",
+        "Nahe Taucher als Ziel, ohne Geschwindigkeitsprognose für Taucher.",
+        "Persistenter Auftauchmodus ab sechs Tauchern oder Sauerstoff <9 bei vorhandenen Tauchern.",
+        "Patrouillenmodell: konstant ein Pixel nach links je Entscheidung und 34 Entscheidungszeitschritte Gefahrenintervall.",
+        "Neun Bewegung/Feuer-Kandidaten; Gegnerposition zu 1/2/4 Entscheidungszeitschritten prognostiziert.",
+        "Schussausrichtung über Bonus, ohne Trefferzeit-/Torpedoverfügbarkeitsmodell."
+      ],
+      "verified_learning_evidence": {
+        "surface_repair_complete_matched_seeds": 6,
+        "wins": 4,
+        "losses": 2,
+        "mean_delta": 26778.333333333332,
+        "rejected_v6_mean_delta": -15105,
+        "unsolved_case": "right_edge_bobbing_lane: v5 und v6 bestehen das 80-Entscheidungs-Survival-Kriterium nicht."
+      },
+      "documentation_limit": "MODEL.md und FRONTIERS.md sind im Freeze unveränderte Vorlagen. Konkrete Befunde stehen in MEMORY.md, LEARNING_REPORT.md und separaten Entscheidungs-/Regressionsresultaten.",
+      "weaknesses": [
+        "Keine Torpedo-Trefferzeit und kein Taucher-Abfangmodell.",
+        "Patrouillenprognose behandelt abwesende/neue Patrouillen und Wraparound unvollständig.",
+        "Vertikale Hai-Bewegung im finalen Modell ungelöst.",
+        "Keine explizite Sauerstoffnotfall-Rückkehr ohne getragenen Taucher."
+      ]
+    },
+    "sol56_a2": {
+      "type": "Überwiegend reaktive Positionsheuristik; kurze Erinnerung an Sauerstoff/Leben, keine Objektgeschwindigkeiten.",
+      "implemented": [
+        "Verfolgt nächsten Taucher anhand aktueller Zentren und gewichteter Distanz.",
+        "Auftauchen bei sechs Tauchern oder Sauerstoff <=11 mit mindestens einem Taucher; horizontale Zentrierung statt Patrouillenprognose.",
+        "Gefahrenprüfung nur im lokalen Fenster; wählt primär maximalen vertikalen Abstand, dann Risiko und Bewegungspräferenz.",
+        "Horizontaler Fluchtreflex bei vertikalem Abstand unter14; alle Bewegungsaktionen enthalten Feuer."
+      ],
+      "inference": "Fehlerkorrekturen bleiben auf Positionsabstände beschränkt. Die Policy behandelt einen bald zerstörten Gegner genauso wie einen Gegner ohne erreichbare Schussbahn und berechnet keinen sicheren Auftauchort.",
+      "weaknesses": [
+        "Keine Bewegungsprognose, kein Torpedo-/Trefferzeitmodell.",
+        "Keine Gefahrenprognose für die bewegungslose Nachfüllphase.",
+        "Kein persistenter Auftauchmodus; lokale Gefahrenvermeidung kann Aufstieg wiederholt verdrängen.",
+        "Gespeicherte facing-Variable wird aktualisiert, beeinflusst aber die Entscheidung nicht.",
+        "Grenzregeln nutzen Zentren und erlauben links Anfragen jenseits der tatsächlich erreichbaren Grenze.",
+        "Keine explizite Sauerstoffnotfall-Rückkehr ohne getragenen Taucher."
+      ]
+    }
+  }
+}

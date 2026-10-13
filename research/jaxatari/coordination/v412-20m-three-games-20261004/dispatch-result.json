@@ -1,0 +1,28 @@
+{
+  "outcomes": [
+    {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "state": "dispatched",
+      "at": "2026-10-04T17:55:49.266236+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "state": "dispatched",
+      "at": "2026-10-04T17:55:49.282402+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "state": "dispatched",
+      "at": "2026-10-04T17:55:49.298288+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

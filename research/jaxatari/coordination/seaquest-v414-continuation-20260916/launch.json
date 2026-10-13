@@ -1,0 +1,120 @@
+{
+  "run_id": "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+  "game": "seaquest",
+  "scaffold_version": "4.1.4",
+  "run_kind": "continuation",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "xhigh",
+  "learning_seconds": 7200,
+  "native_frame_budget": 88794957,
+  "development_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "evaluation_seeds": [
+    2930000,
+    2930001,
+    2930002,
+    2930003,
+    2930004,
+    2930005,
+    2930006,
+    2930007,
+    2930008,
+    2930009,
+    2930010,
+    2930011,
+    2930012,
+    2930013,
+    2930014,
+    2930015,
+    2930016,
+    2930017,
+    2930018,
+    2930019
+  ],
+  "source_commit": "4e54e446c578caf14ffdcfd9f49e52a32a5c1502",
+  "continuation": {
+    "parent_run_id": "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-03",
+    "prior_native_frames": 11205043,
+    "total_native_frame_budget": 100000000,
+    "initial_policy_sha256": "4ddd92d72cb03fc1b121e773c1e05043d3bd735024eb32b40ec6d2b261139186",
+    "additional_learning_seconds": 7200,
+    "mode": "artifact-continuation-new-context",
+    "information": "Own public development artifacts only; no prior final data or other learners; old opaque checkpoints not restored"
+  },
+  "status": "learning",
+  "started_at": "2026-09-16T11:24:45.186151+00:00",
+  "learning_deadline": "2026-09-16T13:24:45.186151+00:00",
+  "supervisor_pid": 16414,
+  "learner_pid": 16432,
+  "learner_context_id": "01a0a9f6-5edd-7f03-9af5-3db3b3b6daa3",
+  "run_identity": {
+    "commit": "2265d3633c6507509d7c19439ef8ff5a2d2ea883",
+    "dirty": false,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "sandbox_proof": [
+    {
+      "command_name": "python3",
+      "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "major_minor": [
+        3,
+        12
+      ],
+      "denied_source_reads": 4,
+      "stdlib_imports": true
+    },
+    {
+      "command_name": "python",
+      "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "major_minor": [
+        3,
+        12
+      ],
+      "denied_source_reads": 4,
+      "stdlib_imports": true
+    }
+  ],
+  "initial_broker_command": "/bin/zsh -c 'python3 lab.py status'",
+  "initial_broker_exit_code": 0,
+  "initial_policy_isolated_preflight": true,
+  "initial_policy_manifest": {
+    "format": "python-source-bundle-v1",
+    "entrypoint": "policy.py",
+    "files": {
+      "policy.py": "4ddd92d72cb03fc1b121e773c1e05043d3bd735024eb32b40ec6d2b261139186"
+    },
+    "packed_sha256": "4ddd92d72cb03fc1b121e773c1e05043d3bd735024eb32b40ec6d2b261139186"
+  },
+  "evaluation_status": "reserved-unused",
+  "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/seaquest-v4.1.4-continuation/.local/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+  "result_path": "research/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01",
+  "automation_id": "seaquest-100m-neustart-kontrollieren",
+  "history_quota_bytes": 47781511168,
+  "limitations": "Artifact continuation with explicitly inherited own development data and coordinator-installed starting incumbent; no live checkpoint or original conversation restore. New 7200-second allowance; cumulative 100M frame ceiling. Heartbeat scheduling may be delayed by host/app availability.",
+  "launch_commit": "16ea2b8daf4a21b467154b14db7fe67b4c76d0ea"
+}

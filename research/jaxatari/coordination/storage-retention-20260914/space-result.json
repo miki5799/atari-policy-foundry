@@ -1,0 +1,10 @@
+{
+  "at": "2026-09-14T13:12:19.486099+00:00",
+  "before_allocated_bytes": 13480714240,
+  "after_allocated_bytes": 5581889536,
+  "allocated_reduction_bytes": 7898824704,
+  "reduction_percent": 58.593517846128606,
+  "before_files": 156571,
+  "after_files": 59841,
+  "scope": "Project .local tree, symlinks not followed. st_blocks totals are not guaranteed exclusive APFS reclaimed blocks. No games or models run."
+}

@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-02T13:57:30.008140+00:00",
+  "runs": [
+    {
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "state": "learning",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-02T13:57:06.689674+00:00",
+      "learning_deadline": "2026-10-02T15:57:06.689674+00:00",
+      "thread_id": "01a0fce7-aac6-77b3-9b8f-78451afaf52e",
+      "runtime_files_checked": 4279,
+      "changed_runtime_files": [],
+      "python_proof_results": [
+        {
+          "command_name": "python3",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        },
+        {
+          "command_name": "python",
+          "executable": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "major_minor": [
+            3,
+            12
+          ],
+          "denied_source_reads": 4,
+          "stdlib_imports": true
+        }
+      ],
+      "completed_commands": 4,
+      "command_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "charged_native_frames": 0,
+      "pids": {
+        "supervisor_pid": 48037,
+        "learner_pid": 48058,
+        "wrapper_pid": 48036,
+        "caffeinate_pid": 48038
+      }
+    }
+  ],
+  "process_snapshot": "  PID  PPID ELAPSED STAT\n48036     1   00:27 S   \n48037 48036   00:26 S   \n48038 48036   00:26 S   \n48058 48037   00:21 Ss  \n"
+}

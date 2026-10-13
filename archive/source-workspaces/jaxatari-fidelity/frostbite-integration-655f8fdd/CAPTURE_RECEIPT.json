@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13T13:07:06.884271+00:00",
+  "source_workspace": "<external-local-path>",
+  "capture_started_at": "2026-10-13T13:07:06.213527+00:00",
+  "capture_finished_at": "2026-10-13T13:07:06.884271+00:00",
+  "donor_observation_before": {
+    "head": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8",
+    "index_sha256": "e1f963e1d5bf5f68365002430229532ef6d00a6200b165c9c2e49e9193949be0",
+    "tracked_status": "",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "donor_observation_after": {
+    "head": "655f8fddfd7d8f8a52ef487fc41f49fcac3192f8",
+    "index_sha256": "e1f963e1d5bf5f68365002430229532ef6d00a6200b165c9c2e49e9193949be0",
+    "tracked_status": "",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "donor_unchanged_during_capture": true,
+  "scope": "Read-only Git/blob capture with GIT_OPTIONAL_LOCKS=0; no checkout, fetch, source/index mutation or execution."
+}

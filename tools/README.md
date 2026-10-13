@@ -1,4 +1,4 @@
-# Review maintenance
+# Research-record maintenance
 
 These tools operate on retained files and metadata. They do not launch learners
 or evaluate policies.
@@ -8,6 +8,17 @@ or evaluate policies.
   its local evidence store available; see its CLI help.
 - `check_publication.py` checks the curated review tree and history manifests.
   It uses the Python standard library.
+- `export_run_artifacts.py --source-repo <research-checkout> --snapshot-date YYYY-MM-DD`
+  exports essential retained run evidence. Frozen source bytes are verified;
+  changed records create new snapshots. Existing authored result pages are not
+  overwritten. Use it on the local research machine.
+- `sync_branches.py --remote <remote>` checks the complete local branch/tag set
+  against the private repository. Add `--push` to publish the exact checked refs
+  atomically. Divergent refs are rejected; there is no force or deletion path.
+
+`github-review` is the remote in the original checkout; a fresh clone normally
+uses `origin`. Run-artifact export and branch synchronization are explicit
+maintenance steps. They do not launch or synchronize running experiments.
 
 Source snapshots stay byte-identical to their manifests. Update them only by
 selecting and recording another original source revision.

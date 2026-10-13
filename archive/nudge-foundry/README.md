@@ -8,7 +8,8 @@ human repair teachers, blame studies and optimizer campaigns remain in NUDGE;
 | Collection | What was retained | Scope |
 |---|---|---|
 | [Research report and manuscript](research/README.md) | September synthesis, 57-endpoint registry, plotting sources and a method draft | Historical ALE/OCAtari evidence and proposed design |
-| [Components](components/README.md) | Experience/tracking infrastructure and typed-policy pilots | Archived prototypes; not adopted by the current scaffold |
+| [Components](components/README.md) | Experience/tracking infrastructure, typed-policy pilots, pipeline analysis and idea catalog | Archived prototypes and method documents; not adopted by the current scaffold |
+| [Tracking variants](variants/README.md) | Separate Seaquest and Frostbite module revisions, reports and selected diagnostic evidence | Frozen historical branches; no current runtime adoption |
 | [Figures](figures/README.md) | Five unchanged explanatory figures and original source notes | Historical illustrations with individual qualifications |
 
 Each collection records source revision, original path, destination path, byte
