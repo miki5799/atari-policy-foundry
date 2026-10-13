@@ -5,11 +5,11 @@
   "required_visibility": "private",
   "scope": {
     "all_branch_and_tag_refs": 229,
-    "unique_history_blobs": 5149,
-    "history_blob_bytes": 298967501,
+    "unique_history_blobs": 5446,
+    "history_blob_bytes": 308031224,
     "largest_history_blob_bytes": 9410086,
     "blobs_over_50_mib": 0,
-    "curated_files_scanned": 1119,
+    "curated_files_scanned": 1120,
     "compressed_containers_scanned": 30,
     "members_scanned": 274,
     "members_skipped_for_size": 0
