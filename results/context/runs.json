@@ -1,0 +1,924 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-10-08",
+  "runs": [
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+      "configuration": {
+        "game": "donkeykong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-donkeykong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.566857+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.566857+00:00",
+        "learning_finished_at": "2026-10-06T16:40:40.677996+00:00",
+        "finished_at": "2026-10-06T16:45:54.227761+00:00",
+        "updated_at": "2026-10-06T16:40:30.404757+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 966968,
+      "learning_frames_completed": 966968,
+      "effective_evaluation_seeds": [
+        100001587,
+        100001588,
+        100001589,
+        100001590,
+        100001591,
+        100001592,
+        100001593,
+        100001594,
+        100001595,
+        100001596,
+        100001597,
+        100001598,
+        100001599,
+        100001600,
+        100001601,
+        100001602,
+        100001603,
+        100001604,
+        100001605,
+        100001606
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 103600.0,
+        "completed_returns_median": 103600.0,
+        "completed_returns_iqm": 103600.0,
+        "natural_returns_mean": 103600.0,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "803c2578b5d0398db11acb2df378e91d3bc44e38ed1d941306f50b3d664401f3",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/config.json",
+          "sha256": "0552c8d7b0409d6d8b62c48cf3e7aaf6d0f8357fa72475e773100afd9b0ddb79"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/status.json",
+          "sha256": "f38937b134325b33887fda8db6966519c1e4b436cf83c0ded5129443da9e5497"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/result.json",
+          "sha256": "bcac4f314bb1dd2c8984bdff03e378e08397162500424cc2329b3eb648cfda1b"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/frozen/freeze.json",
+          "sha256": "5749980ecc25e6a1bccb349cc80afe205524d6c126770f16903d5723c4f240af"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+      "configuration": {
+        "game": "donkeykong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-donkeykong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.556828+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.556828+00:00",
+        "learning_finished_at": "2026-10-06T16:49:12.619406+00:00",
+        "finished_at": "2026-10-06T16:55:13.554012+00:00",
+        "updated_at": "2026-10-06T16:49:02.098875+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 994436,
+      "learning_frames_completed": 994436,
+      "effective_evaluation_seeds": [
+        100001607,
+        100001608,
+        100001609,
+        100001610,
+        100001611,
+        100001612,
+        100001613,
+        100001614,
+        100001615,
+        100001616,
+        100001617,
+        100001618,
+        100001619,
+        100001620,
+        100001621,
+        100001622,
+        100001623,
+        100001624,
+        100001625,
+        100001626
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 261700.0,
+        "completed_returns_median": 261700.0,
+        "completed_returns_iqm": 261700.0,
+        "natural_returns_mean": 261700.0,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "fbffab336059a6cd11b1975dd16244adfd60ba23c71858d27419e6194f0386f8",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/config.json",
+          "sha256": "f07072a3a46cf26cf9437e482c953917ddb569ff49f8da72c7350dca0c30fb07"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/status.json",
+          "sha256": "d0b059d93f2efe57e738d67eee2a26779e042eabb5c0228985d40e0c0ea5f6a2"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/result.json",
+          "sha256": "5105de9d598f627eaab20ef32d2cac3c93be19cf714a2dbbf6403061800fa865"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/frozen/freeze.json",
+          "sha256": "2e33bc47bc533b0a91588c35e01e64fcd0134a53b4abc990d96e75db6e72684b"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+      "configuration": {
+        "game": "donkeykong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-donkeykong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.568653+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.568653+00:00",
+        "learning_finished_at": "2026-10-06T16:30:11.844442+00:00",
+        "finished_at": "2026-10-06T16:34:29.155072+00:00",
+        "updated_at": "2026-10-06T16:30:00.655963+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 983824,
+      "learning_frames_completed": 983824,
+      "effective_evaluation_seeds": [
+        100001627,
+        100001628,
+        100001629,
+        100001630,
+        100001631,
+        100001632,
+        100001633,
+        100001634,
+        100001635,
+        100001636,
+        100001637,
+        100001638,
+        100001639,
+        100001640,
+        100001641,
+        100001642,
+        100001643,
+        100001644,
+        100001645,
+        100001646
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 115500.0,
+        "completed_returns_median": 115500.0,
+        "completed_returns_iqm": 115500.0,
+        "natural_returns_mean": 115500.0,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "88fcfc5ccd33eaa1069380d5abe085de8efce6a5b1e2a92049f36a31db0e9b2a",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/config.json",
+          "sha256": "568285ddfe8b84d9129ba26c53328103e304296511df912b6d63b071b888a37b"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/status.json",
+          "sha256": "4d5e1a6613872912b73876d4fbc233815c0ef9cd2eae3ca1ca55202c132a974c"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/result.json",
+          "sha256": "0885853f08e3b6300d443bfc9f4b0c3f9713d934eb96e5943ccce6537a48d386"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/frozen/freeze.json",
+          "sha256": "f3d73ea958f59c1294de3bda9b6ca531cd3df25df175b81e60af410060c47546"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+      "configuration": {
+        "game": "frostbite",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-frostbite-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T15:03:30.339959+00:00",
+        "learning_deadline": "2026-10-05T17:03:30.339959+00:00",
+        "learning_finished_at": "2026-10-05T15:48:29.475160+00:00",
+        "finished_at": "2026-10-05T15:53:55.744137+00:00",
+        "updated_at": "2026-10-05T15:48:20.898757+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 994741,
+      "learning_frames_completed": 994741,
+      "effective_evaluation_seeds": [
+        100001565,
+        100001566,
+        100001567,
+        100001568,
+        100001569,
+        100001570,
+        100001571,
+        100001572,
+        100001573,
+        100001574,
+        100001575,
+        100001576,
+        100001577,
+        100001578,
+        100001579,
+        100001580,
+        100001581,
+        100001582,
+        100001583,
+        100001584
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 166612.5,
+        "completed_returns_median": 167350.0,
+        "completed_returns_iqm": 167019.0,
+        "natural_returns_mean": 166612.5,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "5d74d615561869417bdf9f85428a7bc625d6df71b823fba3943eab8754b9f0f6",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/config.json",
+          "sha256": "0934f756d7a1d4164da524a788eecdd4f2c28937f0ef3eb24a4786844bc293d1"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/private/status.json",
+          "sha256": "ad4657dca3b000b1844c510397c8232071a44ddb1db39f0f256203787805500d"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/private/result.json",
+          "sha256": "c9b6d9ae4b42c4a7db86d0b63aeb215a1300bcc0d814cd56f85669953e9dc317"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "1164dac5810794a9b7855fe0d27bdfeb9597b67bbcbf6b963ad09da0d57dac19"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+      "configuration": {
+        "game": "kangaroo",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T13:34:28.531986+00:00",
+        "learning_deadline": "2026-10-05T15:34:28.531986+00:00",
+        "learning_finished_at": "2026-10-05T14:10:35.409107+00:00",
+        "finished_at": "2026-10-05T14:46:25.941394+00:00",
+        "updated_at": "2026-10-05T14:10:21.331438+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 951465,
+      "learning_frames_completed": 951465,
+      "effective_evaluation_seeds": [
+        100001485,
+        100001486,
+        100001487,
+        100001488,
+        100001489,
+        100001490,
+        100001491,
+        100001492,
+        100001493,
+        100001494,
+        100001495,
+        100001496,
+        100001497,
+        100001498,
+        100001499,
+        100001500,
+        100001501,
+        100001502,
+        100001503,
+        100001504
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "decision_guard": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 988500.0,
+        "completed_returns_median": 988500.0,
+        "completed_returns_iqm": 988500.0,
+        "natural_returns_mean": null,
+        "full_natural_episodes": 0,
+        "guard_censored": 20,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/config.json",
+          "sha256": "9f597666834b82daed471f1c76012a812562497b19124b021d333cc8bfc695c0"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/status.json",
+          "sha256": "88d03872e0cdef9a5e5662992eceb14fe239ee9afe489a7e9a6ecb0f77e3d563"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/result.json",
+          "sha256": "7e2c537d8d8a9a6d4d24265d3ba6dc96a37379bef1d31960ba237666505a4d6c"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "6ab621742b3d5df3e84b7ea6b75309a020ddd88735683d9f37581da6ba0b2f3e"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+      "configuration": {
+        "game": "kingkong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.570916+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.570916+00:00",
+        "learning_finished_at": "2026-10-06T16:43:07.804779+00:00",
+        "finished_at": "2026-10-06T16:46:01.390865+00:00",
+        "updated_at": "2026-10-06T16:42:53.012692+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 995901,
+      "learning_frames_completed": 995901,
+      "effective_evaluation_seeds": [
+        100001647,
+        100001648,
+        100001649,
+        100001650,
+        100001651,
+        100001652,
+        100001653,
+        100001654,
+        100001655,
+        100001656,
+        100001657,
+        100001658,
+        100001659,
+        100001660,
+        100001661,
+        100001662,
+        100001663,
+        100001664,
+        100001665,
+        100001666
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 1666.25,
+        "completed_returns_median": 1725.0,
+        "completed_returns_iqm": 1690.0,
+        "natural_returns_mean": 1666.25,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "cea5150c7bb9d703e93fd4ef379796464296ba913a516b63063e30c163c612be",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/config.json",
+          "sha256": "b3f1e2a72660985b3ca4579c88cff54543ad5806560c0fc3905e80dab6ca77a1"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/status.json",
+          "sha256": "68d2fb25a7771625f6ce877f09e02dfd1b6d76d64de00ea237f22f280243030b"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/result.json",
+          "sha256": "e9e6ccb84d483599a2c6085e832ec64391bf66c1084f31fce7ebf506e2dce288"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/frozen/freeze.json",
+          "sha256": "c127f2c51beb5777ab268cb5315534e8bc3725630ebfc24bd5d0670306616343"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+      "configuration": {
+        "game": "kingkong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.548248+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.548248+00:00",
+        "learning_finished_at": "2026-10-06T16:13:46.986540+00:00",
+        "finished_at": "2026-10-06T16:15:10.774832+00:00",
+        "updated_at": "2026-10-06T16:13:42.951093+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 884766,
+      "learning_frames_completed": 884766,
+      "effective_evaluation_seeds": [
+        100001667,
+        100001668,
+        100001669,
+        100001670,
+        100001671,
+        100001672,
+        100001673,
+        100001674,
+        100001675,
+        100001676,
+        100001677,
+        100001678,
+        100001679,
+        100001680,
+        100001681,
+        100001682,
+        100001683,
+        100001684,
+        100001685,
+        100001686
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 1378.75,
+        "completed_returns_median": 1400.0,
+        "completed_returns_iqm": 1370.0,
+        "natural_returns_mean": 1378.75,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "2194bc73fa2613f870cb8fbf709e7d6369c490c4dc21448cafb8914e375c7877",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/config.json",
+          "sha256": "0992dd0a8eedb1cac6be63ec9b86ba141f193cb96476b271530e0b6cd7872bbd"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/status.json",
+          "sha256": "31f6cca7ec2f4c8aab63e085961d8a649d13497ddfba424eb46db848d201595e"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/result.json",
+          "sha256": "83d6009a1fdf25684dd124d4265bd89718f1d8bbc1594f1c2d0fa10aa1b8fb40"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/frozen/freeze.json",
+          "sha256": "8f03f978791ab536938da693c2c3fb83c78b7ba035e585bf3d0813946828b297"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+      "configuration": {
+        "game": "kingkong",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-06T15:55:18.550692+00:00",
+        "learning_deadline": "2026-10-06T17:55:18.550692+00:00",
+        "learning_finished_at": "2026-10-06T16:30:41.582839+00:00",
+        "finished_at": "2026-10-06T16:33:03.046971+00:00",
+        "updated_at": "2026-10-06T16:30:31.227859+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 866090,
+      "learning_frames_completed": 866090,
+      "effective_evaluation_seeds": [
+        100001687,
+        100001688,
+        100001689,
+        100001690,
+        100001691,
+        100001692,
+        100001693,
+        100001694,
+        100001695,
+        100001696,
+        100001697,
+        100001698,
+        100001699,
+        100001700,
+        100001701,
+        100001702,
+        100001703,
+        100001704,
+        100001705,
+        100001706
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 1386.25,
+        "completed_returns_median": 1325.0,
+        "completed_returns_iqm": 1370.0,
+        "natural_returns_mean": 1386.25,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "256aa5fa30f4c2ebbff335beaf6acd80f4cdc7bdd831e5abc5634c1e21d358f2",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/config.json",
+          "sha256": "cc2c86caba112ed3fbd00dbbabd69ab2f65293c73b018c81ed2d855fcd79d72e"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/status.json",
+          "sha256": "33bb41a70e876024eeba46c0d3450a2ca51e543c287286814c02305c46078e70"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/result.json",
+          "sha256": "e161c63b5217800ef52a340bac15eccdf7d77b5cd84906b55d2e5dc6a6e84bd6"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/frozen/freeze.json",
+          "sha256": "1d67fad800cc87bee114538f15b86a2706c5a7c9146962c9ab0b1543abc0a019"
+        }
+      }
+    },
+    {
+      "run_id": "jaxatari-seaquest-a32-sol61-xhigh-20261005-01",
+      "configuration": {
+        "game": "seaquest",
+        "branch": "jaxatari-baseline-A3.2",
+        "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+        "backend": "cpu",
+        "scaffold_version": "jaxatari-baseline-A3.2",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "run_kind": null,
+        "learning_seconds": 7200,
+        "native_frame_budget": 1000000,
+        "observation_version": "jaxatari-seaquest-objects-v1",
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "random_noop_start": null,
+        "native_seed_mapping": null,
+        "diagnostic_access": "public-reset-step-evaluate-history",
+        "evaluation_max_decisions": 200000,
+        "evaluation_episode_timeout_seconds": 7200
+      },
+      "recorded_status": {
+        "state": "completed",
+        "started_at": "2026-10-05T15:03:30.340083+00:00",
+        "learning_deadline": "2026-10-05T17:03:30.340083+00:00",
+        "learning_finished_at": "2026-10-05T15:45:28.586245+00:00",
+        "finished_at": "2026-10-05T16:15:32.083472+00:00",
+        "updated_at": "2026-10-05T15:45:22.151490+00:00",
+        "learner_exit_code": 0,
+        "learning_budget_exhausted": false,
+        "evaluation_completed": 20,
+        "final_panel_incomplete": null,
+        "error": null,
+        "note": null,
+        "cancellation_reason": null,
+        "stopped_at": null,
+        "cancelled_at": null
+      },
+      "status_category": "completed",
+      "learning_frames_charged": 947494,
+      "learning_frames_completed": 947494,
+      "effective_evaluation_seeds": [
+        100001545,
+        100001546,
+        100001547,
+        100001548,
+        100001549,
+        100001550,
+        100001551,
+        100001552,
+        100001553,
+        100001554,
+        100001555,
+        100001556,
+        100001557,
+        100001558,
+        100001559,
+        100001560,
+        100001561,
+        100001562,
+        100001563,
+        100001564
+      ],
+      "recorded_episode_count": 20,
+      "episode_outcomes": {
+        "game_over": 20
+      },
+      "episode_statuses": {
+        "completed": 20
+      },
+      "recorded_metrics": {
+        "completed_returns_mean": 240838.0,
+        "completed_returns_median": 244710.0,
+        "completed_returns_iqm": 241117.0,
+        "natural_returns_mean": 240838.0,
+        "full_natural_episodes": 20,
+        "guard_censored": 0,
+        "frozen_policy_unchanged": null,
+        "final_panel_incomplete": null
+      },
+      "policy_sha256": "d34b92f0414da75af8288eccd206a2cc94507e2202db5f55b894876644315c1d",
+      "source_metadata": {
+        "config.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/config.json",
+          "sha256": "0fa57b076d990fb5662e80aa60cf5c6ed92f24dd253077cb80ed46df1cebd475"
+        },
+        "private/status.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/private/status.json",
+          "sha256": "c11c740ed10ead00416b4c1ad2e9f443c3d12c3e61866b068af687fff98ad03d"
+        },
+        "private/result.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/private/result.json",
+          "sha256": "27e3c8cdc1041ed8c7b30ff05061aa81607311e336ac5133856ab3fece35298b"
+        },
+        "private/frozen/freeze.json": {
+          "path": ".local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/private/frozen/freeze.json",
+          "sha256": "e76857eb5bc4821cba5f4964dbe1b9ca2ba43feab1e1f5a751a235c716685549"
+        }
+      }
+    }
+  ]
+}

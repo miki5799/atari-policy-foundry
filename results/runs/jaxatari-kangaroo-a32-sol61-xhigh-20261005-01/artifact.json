@@ -1,0 +1,752 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "action_repeat": 4,
+    "backend": "cpu",
+    "baseline_parent_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+    "branch": "jaxatari-baseline-A3.2",
+    "capsule_manifest_sha256": "003b79b06f1dad19ddb10ceefd97a5787cb3fb1a564eac8856002d1515265559",
+    "development_folds": {
+      "exploration": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "diagnostic_access": "public-reset-step-evaluate-history",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 200000,
+    "evaluation_seeds": [
+      100001485,
+      100001486,
+      100001487,
+      100001488,
+      100001489,
+      100001490,
+      100001491,
+      100001492,
+      100001493,
+      100001494,
+      100001495,
+      100001496,
+      100001497,
+      100001498,
+      100001499,
+      100001500,
+      100001501,
+      100001502,
+      100001503,
+      100001504
+    ],
+    "game": "kangaroo",
+    "learning_seconds": 7200,
+    "model": "gpt-6.1-sol",
+    "native_frame_budget": 1000000,
+    "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+    "scaffold_base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "scaffold_version": "jaxatari-baseline-A3.2",
+    "schema": 2,
+    "source_commit": "c51f7adf177f2e5764aa719fda05074c8ed276d9",
+    "startup_noop_frames": 0,
+    "sticky_probability": 0.0,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 222.7239830493927,
+        "seed": 100001485,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 223.39031982421875,
+        "seed": 100001486,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 206.37428879737854,
+        "seed": 100001487,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 205.55541491508484,
+        "seed": 100001488,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 209.87957525253296,
+        "seed": 100001489,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 211.00217080116272,
+        "seed": 100001490,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 210.38470196723938,
+        "seed": 100001491,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 211.47529006004333,
+        "seed": 100001492,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 209.7767333984375,
+        "seed": 100001493,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 207.7821922302246,
+        "seed": 100001494,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 208.93756699562073,
+        "seed": 100001495,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 206.64428520202637,
+        "seed": 100001496,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 206.80770182609558,
+        "seed": 100001497,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 208.77736401557922,
+        "seed": 100001498,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 208.30203890800476,
+        "seed": 100001499,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 208.86693930625916,
+        "seed": 100001500,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 206.90002298355103,
+        "seed": 100001501,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 205.86763429641724,
+        "seed": 100001502,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 205.02971601486206,
+        "seed": 100001503,
+        "status": "completed"
+      },
+      {
+        "decisions": 200000,
+        "native_frames": 800000,
+        "outcome": "decision_guard",
+        "return": 988500.0,
+        "seconds": 205.8585169315338,
+        "seed": 100001504,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100001485,
+      100001486,
+      100001487,
+      100001488,
+      100001489,
+      100001490,
+      100001491,
+      100001492,
+      100001493,
+      100001494,
+      100001495,
+      100001496,
+      100001497,
+      100001498,
+      100001499,
+      100001500,
+      100001501,
+      100001502,
+      100001503,
+      100001504
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 222.7239830493927,
+          "seed": 100001485,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001485.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 223.39031982421875,
+          "seed": 100001486,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001486.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 206.37428879737854,
+          "seed": 100001487,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001487.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 205.55541491508484,
+          "seed": 100001488,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001488.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 209.87957525253296,
+          "seed": 100001489,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001489.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 211.00217080116272,
+          "seed": 100001490,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001490.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 210.38470196723938,
+          "seed": 100001491,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001491.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 211.47529006004333,
+          "seed": 100001492,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001492.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 209.7767333984375,
+          "seed": 100001493,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001493.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 207.7821922302246,
+          "seed": 100001494,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001494.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 208.93756699562073,
+          "seed": 100001495,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001495.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 206.64428520202637,
+          "seed": 100001496,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001496.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 206.80770182609558,
+          "seed": 100001497,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001497.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 208.77736401557922,
+          "seed": 100001498,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001498.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 208.30203890800476,
+          "seed": 100001499,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001499.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 208.86693930625916,
+          "seed": 100001500,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001500.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 206.90002298355103,
+          "seed": 100001501,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001501.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 205.86763429641724,
+          "seed": 100001502,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001502.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 205.02971601486206,
+          "seed": 100001503,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001503.json"
+      },
+      {
+        "episode": {
+          "decisions": 200000,
+          "native_frames": 800000,
+          "outcome": "decision_guard",
+          "return": 988500.0,
+          "seconds": 205.8585169315338,
+          "seed": 100001504,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001504.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 988500.0,
+      "completed_returns_mean": 988500.0,
+      "completed_returns_median": 988500.0,
+      "failed_episodes": 0,
+      "finished_at": "2026-10-05T14:46:25.941394+00:00",
+      "full_natural_episodes": 0,
+      "guard_censored": 20,
+      "limitation": "Single independent-context coding run; JAX-specific public observation; no ALE equivalence claim. Censored episodes and interrupted learner status remain explicit.",
+      "natural_mean_scope": "conditional subset if any episodes are censored or failed",
+      "natural_returns_mean": null,
+      "operational_censored": 0,
+      "run_kind": "independent",
+      "runtime_and_policy_unchanged": true,
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-10-05T14:10:36.975948+00:00",
+    "information_contract": "public objects + own memory at evaluation; learning reset/step/evaluate only; fresh context; no prior policy",
+    "learner_exit_code": 0,
+    "learning_budget": {
+      "charged_native_frames": 951465,
+      "completed_native_frames": 951465,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 5033.12294793129
+    },
+    "policy_sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+    "research_artifacts": {},
+    "run_kind": "independent",
+    "runtime_manifest_file_count": 22,
+    "runtime_manifest_sha256": "8f2de28b8df34fbfd149a082bcf6eda0bee98993792ba20efc4c4d0df9f22cbd",
+    "stop_certificate_required": false,
+    "stop_certificate_valid": null
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 4996,
+    "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+    "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 4996,
+      "relative_path": "policy.py",
+      "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 951465,
+      "completed_native_frames": 951465,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 5033.12294793129
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-10-05T14:46:25.941394+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "learning_deadline": "2026-10-05T15:34:28.531986+00:00",
+    "learning_finished_at": "2026-10-05T14:10:35.409107+00:00",
+    "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+    "run_kind": "independent",
+    "started_at": "2026-10-05T13:34:28.531986+00:00",
+    "state": "completed",
+    "updated_at": "2026-10-05T14:10:21.331438+00:00"
+  },
+  "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "d89e626b6b516d341f257c6d7aa6c37f77dd0ba646734c6042de34b2a7008be8",
+  "source_identity": {},
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/config.json": {
+      "bytes": 2773,
+      "sha256": "9f597666834b82daed471f1c76012a812562497b19124b021d333cc8bfc695c0",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001485.json": {
+      "bytes": 155,
+      "sha256": "d2437ea86fdf5805b94243b93efdd1b4ab68d3511dd65aab7eb7f0bca46cf46a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001485.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001486.json": {
+      "bytes": 156,
+      "sha256": "c97a9d2599418473dfaf57f7a2f9fd6b01e124b0209457a5b0b12cdb3150e76a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001486.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001487.json": {
+      "bytes": 156,
+      "sha256": "792a8be734ea9dfc5179d80aa4117ad8112a02031b717a1f4da593d605cec04c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001487.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001488.json": {
+      "bytes": 156,
+      "sha256": "713917b5077dd5ec5e517ce86014e5119dac4f6a169603d415125d6278c25578",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001488.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001489.json": {
+      "bytes": 156,
+      "sha256": "eefd55d8529de12d366a1aa0abc10770e12f75d9f09de8ff4d5d05dd5ad18f72",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001489.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001490.json": {
+      "bytes": 156,
+      "sha256": "5d5ceda315370f88b70bbdff95f0ad537d338153e61d81910777f0677ad935f0",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001490.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001491.json": {
+      "bytes": 156,
+      "sha256": "00f8f985dae85050782c4f39e7d480fcc664286f56d84ba29da6d40039a61812",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001491.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001492.json": {
+      "bytes": 156,
+      "sha256": "5ea4ba89265bdad66c769d2bc5898fdec3cfcc82b59b4bbef660108d7b4ae95f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001492.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001493.json": {
+      "bytes": 155,
+      "sha256": "d1a3fd0552d54ade66cde711b26df0d12773b77e94b5ec9fafb26fbe69032275",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001493.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001494.json": {
+      "bytes": 155,
+      "sha256": "33cf29550f28e36bcbc37d846b09178249ad7dfc8c8169ef8915574121771f0c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001494.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001495.json": {
+      "bytes": 156,
+      "sha256": "05beb180726a452fa579778be1dddab2261be2d2d67ff4ab384c94ed9f16e9f9",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001495.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001496.json": {
+      "bytes": 156,
+      "sha256": "4a5e807c0ef78877b47a83950d6133afa9bd490297469f75355a41039c88727f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001496.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001497.json": {
+      "bytes": 156,
+      "sha256": "16d6425530bcd2c4bd4b30eed3d5d77a7ba0e388e1eac1125dc4f02fef3543d2",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001497.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001498.json": {
+      "bytes": 156,
+      "sha256": "9910b72b6e104e984b5fbe99a2de78c99d26c9c5be6d684ef851caf35b2e6f76",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001498.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001499.json": {
+      "bytes": 156,
+      "sha256": "149e4e3c6e5b651f034903bd2ae0f34c0d3044eef169531e3cffffc745f60ca8",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001499.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001500.json": {
+      "bytes": 156,
+      "sha256": "ba0ad10efa49e321b100f71df41c48c60da56af6b909e21049ff97ef1f1f1bc5",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001500.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001501.json": {
+      "bytes": 156,
+      "sha256": "b2bc0403be3ff2c69ed5862bec58f4c0563f71e2a2179adbd765c90f7f632327",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001501.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001502.json": {
+      "bytes": 156,
+      "sha256": "b61a0ad93301a7a4272c863b691bcc1f1c5d39a72c621e29bbc717c1ab1c7d3f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001502.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001503.json": {
+      "bytes": 156,
+      "sha256": "1eb923b4d70db680d911cab1fa2b6b0d24e012f5b76f73597f884abaa296c5ff",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001503.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001504.json": {
+      "bytes": 155,
+      "sha256": "beacf5d7ba46a9912a78475c3082522761e3f70743da1b3fa77f4944aca68422",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/evaluation/seed-100001504.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/freeze.json": {
+      "bytes": 1671,
+      "sha256": "6ab621742b3d5df3e84b7ea6b75309a020ddd88735683d9f37581da6ba0b2f3e",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/policy.py": {
+      "bytes": 4996,
+      "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/result.json": {
+      "bytes": 3811,
+      "sha256": "7e2c537d8d8a9a6d4d24265d3ba6dc96a37379bef1d31960ba237666505a4d6c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/status.json": {
+      "bytes": 1063,
+      "sha256": "88d03872e0cdef9a5e5662992eceb14fe239ee9afe489a7e9a6ecb0f77e3d563",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

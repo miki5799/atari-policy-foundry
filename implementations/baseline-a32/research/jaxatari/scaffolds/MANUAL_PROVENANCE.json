@@ -1,0 +1,57 @@
+{
+  "frostbite": {
+    "source_commit": "219ea1aa189950c6f59f3d705415dfc6b5ba5057",
+    "source_path": "envs/frostbite/MANUAL.md",
+    "source_sha256": "f300ebc69cc3536aba57a8cfcf63b21e0cebea0e772d56eecedd45a462ee7ab0",
+    "transformation": "verbatim retained manual body plus applicability notice; no historical mechanics or policies"
+  },
+  "kangaroo": {
+    "source_commit": "8e882874956df021050ac05e94d40b07480e6b34",
+    "source_path": "envs/kangaroo/MANUAL.md",
+    "source_sha256": "3140cccfa3ec0b12adc7d4d292afaa325a5f183e0bdb02e54c688e8b9e5f0305",
+    "transformation": "verbatim retained manual body plus applicability notice; no historical mechanics or policies"
+  },
+  "montezumarevenge": {
+    "previous_input": {
+      "source_commit": "e7d4ccee9837d25f28d660dbbee4c2f1ad3f1238",
+      "source_path": "envs/montezumarevenge/MANUAL.md",
+      "source_sha256": "51ccb22c465e30374766265140b1dc41526dc24a9abaac6f4bf178024cd42926",
+      "transformation": "verbatim retained manual body plus applicability notice; no historical mechanics or policies"
+    },
+    "source_kind": "user-provided complete HTML manual text",
+    "source_filename": "pasted-text.txt",
+    "source_sha256": "f01996749fc4ca5548c40a34a177297b2a269dae94ee6946056bef24022b4f77",
+    "html_url": "https://www.atariage.com/manual_html_page.php?SoftwareLabelID=310",
+    "scan_url": "https://www.retrogames.cz/manualy/Atari2600/Montezuma_-_Atari2600.pdf",
+    "scan_sha256": "5c120ee099b25351b0dc7c12248d41e3b051127b33b74bc01333e1386ffbfe38",
+    "scan_pages": 5,
+    "scan_visually_reviewed": true,
+    "transformation": "Normalize damaged apostrophes/dashes/bullets/table leaders and trailing whitespace; retain every supplied word/section/value. Add distinct provenance, applicability and goal briefing.",
+    "exported_game_sha256": "6cc94cfa0839b33e7b71037068bfae189890fd6648228b0499d685d03b30dc10",
+    "limitations": "Full user-supplied HTML gameplay text, not complete booklet facsimile; warranty/back cover not in supplied text. Original torch reward contradiction 300/3000 retained. All gameplay claims unverified for JAXAtari; no runtime findings exported."
+  },
+  "pong": {
+    "source_commit": "0a4315b26954bfa3221be5556effc583db52976c",
+    "source_path": "research/jaxatari/scaffolds/games/pong/GAME.md",
+    "source_sha256": "752a9f0405627034947ee44d45914346acbc553daba2296398b10c17a965bc4c",
+    "limitation": "Retained v2 Pong description; no historical OCAtari manual available; no invented original-manual provenance."
+  },
+  "mspacman": {
+    "source_kind": "user-provided Atari Ms. Pac-Man manual transcript",
+    "source_filename": "pasted-text.txt",
+    "source_sha256": "38093b622fb36000716be808d3e5ed379c379f32d7164a5e25daae5e36a5c2ea",
+    "transformation": "Verbatim supplied bytes following separate applicability/goal notice; no historical policies or findings.",
+    "exported_game_sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+    "limitations": "Not independently verified against a scan. Supplied text ends in gameplay tips; not claimed to be the complete booklet. Original-console claims are unverified for this JAXAtari build."
+  },
+  "kingkong": {
+    "source_kind": "user-provided manual in conversation, 2026-09-24",
+    "transformation": "Supplied manual text preserved; interface applicability documented separately in SCHEMA.md",
+    "exported_game_sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88"
+  },
+  "donkeykong": {
+    "source": "User-supplied Nintendo cartridge manual, 2026-09-28",
+    "transformation": "Markdown formatting and spelling/spacing normalization only; no added tactics",
+    "sha256": "e81d240b435b6c663edc0b9f6f816751493ce86304fc80422f9d37aab03748e4"
+  }
+}

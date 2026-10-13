@@ -1,0 +1,752 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "action_repeat": 4,
+    "backend": "cpu",
+    "baseline_parent_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+    "branch": "jaxatari-baseline-A3.1",
+    "capsule_manifest_sha256": "ea4586bdb0306c906346cbaf2edebc5087412d13e03792407fb197c59e7dfc69",
+    "development_folds": {
+      "exploration": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "diagnostic_access": "public-reset-step-evaluate-history",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 5000000,
+    "evaluation_seeds": [
+      100001345,
+      100001346,
+      100001347,
+      100001348,
+      100001349,
+      100001350,
+      100001351,
+      100001352,
+      100001353,
+      100001354,
+      100001355,
+      100001356,
+      100001357,
+      100001358,
+      100001359,
+      100001360,
+      100001361,
+      100001362,
+      100001363,
+      100001364
+    ],
+    "game": "seaquest",
+    "learning_seconds": 7200,
+    "model": "gpt-6.1-sol",
+    "native_frame_budget": 20000000,
+    "observation_version": "jaxatari-seaquest-objects-v1",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+    "scaffold_base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "scaffold_version": "jaxatari-baseline-A3.1",
+    "schema": 2,
+    "source_commit": "0e04715166260960e1892d0a559aca9ebcfb759b",
+    "startup_noop_frames": 0,
+    "sticky_probability": 0.0,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 15430,
+        "native_frames": 61720,
+        "outcome": "game_over",
+        "return": 323840.0,
+        "seconds": 2095.37588596344,
+        "seed": 100001345,
+        "status": "completed"
+      },
+      {
+        "decisions": 11942,
+        "native_frames": 47766,
+        "outcome": "game_over",
+        "return": 241380.0,
+        "seconds": 1750.0780410766602,
+        "seed": 100001346,
+        "status": "completed"
+      },
+      {
+        "decisions": 15607,
+        "native_frames": 62426,
+        "outcome": "game_over",
+        "return": 314570.0,
+        "seconds": 6336.23987197876,
+        "seed": 100001347,
+        "status": "completed"
+      },
+      {
+        "decisions": 14184,
+        "native_frames": 56735,
+        "outcome": "game_over",
+        "return": 287790.0,
+        "seconds": 6102.157986879349,
+        "seed": 100001348,
+        "status": "completed"
+      },
+      {
+        "decisions": 18819,
+        "native_frames": 75275,
+        "outcome": "game_over",
+        "return": 353440.0,
+        "seconds": 7111.9995839595795,
+        "seed": 100001349,
+        "status": "completed"
+      },
+      {
+        "decisions": 18371,
+        "native_frames": 73482,
+        "outcome": "game_over",
+        "return": 369670.0,
+        "seconds": 6960.17076921463,
+        "seed": 100001350,
+        "status": "completed"
+      },
+      {
+        "decisions": 13904,
+        "native_frames": 55613,
+        "outcome": "game_over",
+        "return": 294030.0,
+        "seconds": 4034.271903991699,
+        "seed": 100001351,
+        "status": "completed"
+      },
+      {
+        "decisions": 14178,
+        "native_frames": 56712,
+        "outcome": "game_over",
+        "return": 288000.0,
+        "seconds": 5056.030426025391,
+        "seed": 100001352,
+        "status": "completed"
+      },
+      {
+        "decisions": 14126,
+        "native_frames": 56503,
+        "outcome": "game_over",
+        "return": 287260.0,
+        "seconds": 4048.100574016571,
+        "seed": 100001353,
+        "status": "completed"
+      },
+      {
+        "decisions": 12696,
+        "native_frames": 50784,
+        "outcome": "game_over",
+        "return": 267050.0,
+        "seconds": 3829.46817612648,
+        "seed": 100001354,
+        "status": "completed"
+      },
+      {
+        "decisions": 18320,
+        "native_frames": 73280,
+        "outcome": "game_over",
+        "return": 383240.0,
+        "seconds": 1995.7568128108978,
+        "seed": 100001355,
+        "status": "completed"
+      },
+      {
+        "decisions": 15912,
+        "native_frames": 63646,
+        "outcome": "game_over",
+        "return": 304670.0,
+        "seconds": 1990.2923500537872,
+        "seed": 100001356,
+        "status": "completed"
+      },
+      {
+        "decisions": 12933,
+        "native_frames": 51729,
+        "outcome": "game_over",
+        "return": 244000.0,
+        "seconds": 1199.2923080921173,
+        "seed": 100001357,
+        "status": "completed"
+      },
+      {
+        "decisions": 13853,
+        "native_frames": 55410,
+        "outcome": "game_over",
+        "return": 266380.0,
+        "seconds": 2120.3240780830383,
+        "seed": 100001358,
+        "status": "completed"
+      },
+      {
+        "decisions": 12429,
+        "native_frames": 49714,
+        "outcome": "game_over",
+        "return": 254070.0,
+        "seconds": 4824.381278991699,
+        "seed": 100001359,
+        "status": "completed"
+      },
+      {
+        "decisions": 9315,
+        "native_frames": 37258,
+        "outcome": "game_over",
+        "return": 183690.0,
+        "seconds": 2831.9048330783844,
+        "seed": 100001360,
+        "status": "completed"
+      },
+      {
+        "decisions": 12386,
+        "native_frames": 49544,
+        "outcome": "game_over",
+        "return": 251050.0,
+        "seconds": 4223.4167602062225,
+        "seed": 100001361,
+        "status": "completed"
+      },
+      {
+        "decisions": 15377,
+        "native_frames": 61506,
+        "outcome": "game_over",
+        "return": 307570.0,
+        "seconds": 5219.960790157318,
+        "seed": 100001362,
+        "status": "completed"
+      },
+      {
+        "decisions": 12257,
+        "native_frames": 49026,
+        "outcome": "game_over",
+        "return": 254970.0,
+        "seconds": 3510.3060340881348,
+        "seed": 100001363,
+        "status": "completed"
+      },
+      {
+        "decisions": 13825,
+        "native_frames": 55300,
+        "outcome": "game_over",
+        "return": 243990.0,
+        "seconds": 2693.9729750156403,
+        "seed": 100001364,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100001345,
+      100001346,
+      100001347,
+      100001348,
+      100001349,
+      100001350,
+      100001351,
+      100001352,
+      100001353,
+      100001354,
+      100001355,
+      100001356,
+      100001357,
+      100001358,
+      100001359,
+      100001360,
+      100001361,
+      100001362,
+      100001363,
+      100001364
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 15430,
+          "native_frames": 61720,
+          "outcome": "game_over",
+          "return": 323840.0,
+          "seconds": 2095.37588596344,
+          "seed": 100001345,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001345.json"
+      },
+      {
+        "episode": {
+          "decisions": 11942,
+          "native_frames": 47766,
+          "outcome": "game_over",
+          "return": 241380.0,
+          "seconds": 1750.0780410766602,
+          "seed": 100001346,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001346.json"
+      },
+      {
+        "episode": {
+          "decisions": 15607,
+          "native_frames": 62426,
+          "outcome": "game_over",
+          "return": 314570.0,
+          "seconds": 6336.23987197876,
+          "seed": 100001347,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001347.json"
+      },
+      {
+        "episode": {
+          "decisions": 14184,
+          "native_frames": 56735,
+          "outcome": "game_over",
+          "return": 287790.0,
+          "seconds": 6102.157986879349,
+          "seed": 100001348,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001348.json"
+      },
+      {
+        "episode": {
+          "decisions": 18819,
+          "native_frames": 75275,
+          "outcome": "game_over",
+          "return": 353440.0,
+          "seconds": 7111.9995839595795,
+          "seed": 100001349,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001349.json"
+      },
+      {
+        "episode": {
+          "decisions": 18371,
+          "native_frames": 73482,
+          "outcome": "game_over",
+          "return": 369670.0,
+          "seconds": 6960.17076921463,
+          "seed": 100001350,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001350.json"
+      },
+      {
+        "episode": {
+          "decisions": 13904,
+          "native_frames": 55613,
+          "outcome": "game_over",
+          "return": 294030.0,
+          "seconds": 4034.271903991699,
+          "seed": 100001351,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001351.json"
+      },
+      {
+        "episode": {
+          "decisions": 14178,
+          "native_frames": 56712,
+          "outcome": "game_over",
+          "return": 288000.0,
+          "seconds": 5056.030426025391,
+          "seed": 100001352,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001352.json"
+      },
+      {
+        "episode": {
+          "decisions": 14126,
+          "native_frames": 56503,
+          "outcome": "game_over",
+          "return": 287260.0,
+          "seconds": 4048.100574016571,
+          "seed": 100001353,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001353.json"
+      },
+      {
+        "episode": {
+          "decisions": 12696,
+          "native_frames": 50784,
+          "outcome": "game_over",
+          "return": 267050.0,
+          "seconds": 3829.46817612648,
+          "seed": 100001354,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001354.json"
+      },
+      {
+        "episode": {
+          "decisions": 18320,
+          "native_frames": 73280,
+          "outcome": "game_over",
+          "return": 383240.0,
+          "seconds": 1995.7568128108978,
+          "seed": 100001355,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001355.json"
+      },
+      {
+        "episode": {
+          "decisions": 15912,
+          "native_frames": 63646,
+          "outcome": "game_over",
+          "return": 304670.0,
+          "seconds": 1990.2923500537872,
+          "seed": 100001356,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001356.json"
+      },
+      {
+        "episode": {
+          "decisions": 12933,
+          "native_frames": 51729,
+          "outcome": "game_over",
+          "return": 244000.0,
+          "seconds": 1199.2923080921173,
+          "seed": 100001357,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001357.json"
+      },
+      {
+        "episode": {
+          "decisions": 13853,
+          "native_frames": 55410,
+          "outcome": "game_over",
+          "return": 266380.0,
+          "seconds": 2120.3240780830383,
+          "seed": 100001358,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001358.json"
+      },
+      {
+        "episode": {
+          "decisions": 12429,
+          "native_frames": 49714,
+          "outcome": "game_over",
+          "return": 254070.0,
+          "seconds": 4824.381278991699,
+          "seed": 100001359,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001359.json"
+      },
+      {
+        "episode": {
+          "decisions": 9315,
+          "native_frames": 37258,
+          "outcome": "game_over",
+          "return": 183690.0,
+          "seconds": 2831.9048330783844,
+          "seed": 100001360,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001360.json"
+      },
+      {
+        "episode": {
+          "decisions": 12386,
+          "native_frames": 49544,
+          "outcome": "game_over",
+          "return": 251050.0,
+          "seconds": 4223.4167602062225,
+          "seed": 100001361,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001361.json"
+      },
+      {
+        "episode": {
+          "decisions": 15377,
+          "native_frames": 61506,
+          "outcome": "game_over",
+          "return": 307570.0,
+          "seconds": 5219.960790157318,
+          "seed": 100001362,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001362.json"
+      },
+      {
+        "episode": {
+          "decisions": 12257,
+          "native_frames": 49026,
+          "outcome": "game_over",
+          "return": 254970.0,
+          "seconds": 3510.3060340881348,
+          "seed": 100001363,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001363.json"
+      },
+      {
+        "episode": {
+          "decisions": 13825,
+          "native_frames": 55300,
+          "outcome": "game_over",
+          "return": 243990.0,
+          "seconds": 2693.9729750156403,
+          "seed": 100001364,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001364.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 281179.0,
+      "completed_returns_mean": 286033.0,
+      "completed_returns_median": 287525.0,
+      "failed_episodes": 0,
+      "finished_at": "2026-10-05T06:56:59.890025+00:00",
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "limitation": "Single independent-context coding run; JAX-specific public observation; no ALE equivalence claim. Censored episodes and interrupted learner status remain explicit.",
+      "natural_mean_scope": "conditional subset if any episodes are censored or failed",
+      "natural_returns_mean": 286033.0,
+      "operational_censored": 0,
+      "run_kind": "independent",
+      "runtime_and_policy_unchanged": true,
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-10-04T19:11:52.053790+00:00",
+    "information_contract": "public objects + own memory at evaluation; learning reset/step/evaluate only; fresh context; no prior policy",
+    "learner_exit_code": -15,
+    "learning_budget": {
+      "charged_native_frames": 4272757,
+      "completed_native_frames": 4272757,
+      "native_frame_budget": 20000000,
+      "seconds_remaining": 0
+    },
+    "policy_sha256": "c1272ea4a261f55c151cbbd8cde553d4410cfd3c955dbb29743287ead8508eee",
+    "research_artifacts": {},
+    "run_kind": "independent",
+    "runtime_manifest_file_count": 22,
+    "runtime_manifest_sha256": "84ac7c3deac875af79ca56d33c7856edb1adff72f6a7921fbc9126a5c3e7d3c7",
+    "stop_certificate_required": false,
+    "stop_certificate_valid": null
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 8662,
+    "sha256": "c1272ea4a261f55c151cbbd8cde553d4410cfd3c955dbb29743287ead8508eee",
+    "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 8662,
+      "relative_path": "policy.py",
+      "sha256": "c1272ea4a261f55c151cbbd8cde553d4410cfd3c955dbb29743287ead8508eee",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 4272757,
+      "completed_native_frames": 4272757,
+      "native_frame_budget": 20000000,
+      "seconds_remaining": 0
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-10-05T06:56:59.890025+00:00",
+    "learner_exit_code": -15,
+    "learning_budget_exhausted": true,
+    "learning_deadline": "2026-10-04T18:51:36.028871+00:00",
+    "learning_finished_at": "2026-10-04T19:11:51.100918+00:00",
+    "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+    "run_kind": "independent",
+    "started_at": "2026-10-04T16:51:36.028871+00:00",
+    "state": "completed",
+    "updated_at": "2026-10-04T18:46:10.820937+00:00"
+  },
+  "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "c4747bb78e406260aa568241766066301f28147b5cd21f90e8a5e6d379ab6cb3",
+  "source_identity": {},
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/config.json": {
+      "bytes": 2714,
+      "sha256": "7bbb9aac23a0d019c9284d8879acd09913ccea49844cfc7e3252a1eceb4907eb",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001345.json": {
+      "bytes": 147,
+      "sha256": "63273831c686d7492c3941b1d64dc8864889c7b08205df4de33dc1ef6499e3fb",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001345.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001346.json": {
+      "bytes": 149,
+      "sha256": "492884af80cc9818ec8ef5a216d79b48b30c6f0f4b3fa1e8e8cc898bbe0efb27",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001346.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001347.json": {
+      "bytes": 147,
+      "sha256": "d2af88c5c4754828ebadc789a6b1cce7ed83404b3020f33911d3515314f2336d",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001347.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001348.json": {
+      "bytes": 148,
+      "sha256": "9915a210ddb78f914630e51ad2720adca450638ad7c7f678b6e18de36ff15f56",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001348.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001349.json": {
+      "bytes": 149,
+      "sha256": "7a1cb1cfbc92554f2f3b6911139060bfbfe211a959c1f35e4e1bbbfd3bbad033",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001349.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001350.json": {
+      "bytes": 147,
+      "sha256": "220dec3b49848f549e50f50cca8ab8d20fe8ad4dd74b7e2cdda0e77d7db4fc13",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001350.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001351.json": {
+      "bytes": 148,
+      "sha256": "50634cb3102435cf3cd9f63ab942b86f41fd9da0a7d23ae62fce7126239cd7cb",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001351.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001352.json": {
+      "bytes": 148,
+      "sha256": "8f45126662e1903d4c52a4d575c00b1baa6406ffe2ec4cb116ed2007fbe2976c",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001352.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001353.json": {
+      "bytes": 148,
+      "sha256": "7daa0a6a02896e451239685684411c71d655f36188d6040397741e2bc8b89f19",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001353.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001354.json": {
+      "bytes": 147,
+      "sha256": "0d281742c811d07ffc4db193d9867e7d0fbd27d17f26a85dfcfc12ee041818a8",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001354.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001355.json": {
+      "bytes": 149,
+      "sha256": "a56f7d7f1e21461c408ad66347e6e7a0929eb921208fbab2d2c0e0a1723b472c",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001355.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001356.json": {
+      "bytes": 149,
+      "sha256": "d8720c8a074afb41895dd1624604869b999768d225555408dc26718f8b70a21f",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001356.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001357.json": {
+      "bytes": 149,
+      "sha256": "5c5be5e29614c631b7c74bc516fb15fda5bcc2917fa3ae2fc855a1fa146a73c0",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001357.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001358.json": {
+      "bytes": 149,
+      "sha256": "fbbe463c1c4bfe930a7d1324db7c2d84cf8fd0edcb9ee0d1113be1582e9a78aa",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001358.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001359.json": {
+      "bytes": 148,
+      "sha256": "c9f65f00f22c73760f3e5fd2203de07f37c7c6c0d2ce60c60fd3c1a962351cef",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001359.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001360.json": {
+      "bytes": 148,
+      "sha256": "16fad74ce471609acb8be4845f970a37c8c8d45d52ae2fbbb517ff6f2b222a8f",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001360.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001361.json": {
+      "bytes": 149,
+      "sha256": "46d2f1a3e538c13c27c896a30356e54f4b4738ed231997d0b5350b57c9ceffa3",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001361.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001362.json": {
+      "bytes": 148,
+      "sha256": "4fb3d8cc0c7ded5943e4d0fd0257f90c452753cb3da54cfa11f41ec98c543513",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001362.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001363.json": {
+      "bytes": 149,
+      "sha256": "f698d48a882024a5b5a8401e0b45b43856cb712384bc8eea9e27f770ca273f94",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001363.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001364.json": {
+      "bytes": 149,
+      "sha256": "06c1aaa955654185c57776f3a529a26bb2633c613fe834d830eadb6631c67f33",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/evaluation/seed-100001364.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/freeze.json": {
+      "bytes": 1661,
+      "sha256": "82c6a296a8580484770e7368792537f527a10f9709ed2c49b5a2d4e3f8e4627c",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/policy.py": {
+      "bytes": 8662,
+      "sha256": "c1272ea4a261f55c151cbbd8cde553d4410cfd3c955dbb29743287ead8508eee",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/result.json": {
+      "bytes": 3676,
+      "sha256": "302cd5ffabcf1a009170d6ffd7d2734ac0f9cb48a581ec3bdca683337b198d43",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/status.json": {
+      "bytes": 1052,
+      "sha256": "3cda585a81328222dda96624037cd7965987161f9231f0ba30aab150dff62183",
+      "source_path": ".local/jaxatari/runs/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

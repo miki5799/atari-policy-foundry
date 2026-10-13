@@ -1,5 +1,0 @@
-ale-py
-gymnasium[atari]
-numpy
-ocatari
-pytest

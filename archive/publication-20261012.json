@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-12",
+  "destination": "https://github.com/miki5799/atari-policy-foundry",
+  "required_visibility": "private",
+  "status": "published-private-and-verified",
+  "authorization": "User explicitly requested Foundry cleanup, selective Foundry-related NUDGE imports and publication to the private atari-policy-foundry repository while preserving history and keeping NUDGE/symbolic-ce-repair independent.",
+  "ordinary_heads_preserved": 100,
+  "original_tags_preserved": 8,
+  "private_history_refs_in_payload": 118,
+  "working_snapshots": 6,
+  "selected_imports": [
+    {
+      "collection": "components",
+      "source_commit": "3f3bb889684f1798c38510e42fd19fddabdbdeba",
+      "files": 45,
+      "bytes": 371984,
+      "manifest": "archive/nudge-foundry/components/SOURCE_MANIFEST.json"
+    },
+    {
+      "collection": "figures",
+      "source_commit": "66e77f2b84eab8913340dcb89129b1f2aab4e7df",
+      "files": 7,
+      "bytes": 1671319,
+      "manifest": "archive/nudge-foundry/figures/SOURCE_MANIFEST.json"
+    },
+    {
+      "collection": "research",
+      "source_commit": "66e77f2b84eab8913340dcb89129b1f2aab4e7df",
+      "files": 20,
+      "bytes": 1691659,
+      "manifest": "archive/nudge-foundry/research/SOURCE_MANIFEST.json"
+    }
+  ],
+  "new_game_frames": 0,
+  "new_learner_runs": 0,
+  "new_evaluations": 0,
+  "new_panel_consumption": 0,
+  "scope": [
+    "Selected results retain 2026-10-08 metadata snapshot",
+    "Historical author-file imports retain exact bytes and original qualifications",
+    "NUDGE and symbolic-ce-repair source files, branch tips and working state remain unchanged",
+    "No donor Git histories were merged",
+    "Bulk stores, dependencies, ROMs and history-local remain local",
+    "Working-state snapshots and the concurrent completed diagnostic retain their original scope; selected result tables remain the 2026-10-08 snapshot"
+  ],
+  "checks": {
+    "history_preservation_manifest": "history-20261012.json",
+    "credential_and_size_audit": "publication-hygiene-20261012.json",
+    "publication_validator": "passed: 215 local ref checks, 114 original source files and 72 imported donor files; clones may omit the two explicitly local-only refs",
+    "private_remote_verification": "private:true; exact first main commit and all 118 history/tag ref object IDs verified after upload",
+    "fresh_clone_source_integrity": "independent full clone: 114 implementation files and 72 donor files verified; GitHub-rendered root README targets and six PNGs checked",
+    "donor_working_state": "NUDGE and symbolic-ce-repair HEAD, branch, working diff, index diff and untracked inventory equal the pre-import baseline",
+    "local_only_ref_handling": "Validator checks local-only preservation refs when present and permits their absence in remote clones; all exported refs remain mandatory"
+  },
+  "first_published_main_commit": "3d47d859170895a2a932f30a242e041c5e264dd2",
+  "additional_preserved_refs": [
+    {
+      "ref": "refs/heads/history/2026-10-12/publication-coordination",
+      "commit": "c3aa67b773b99c994ae81dd6d157d13c12d34cb6",
+      "scope": "Completed publication coordination event and current consumed-panel ledger; publication work itself consumed no panels."
+    },
+    {
+      "ref": "refs/heads/history/2026-10-12/montezuma-finalized-diagnostic",
+      "commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554",
+      "scope": "Concurrent completed Montezuma skull diagnostic retained with its own bounded scope; selected 8 October result tables remain unchanged."
+    }
+  ]
+}

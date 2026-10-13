@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13",
+  "source_repository": {
+    "label": "NUDGE",
+    "url": "https://github.com/miki5799/NUDGE"
+  },
+  "source_ref": "archive/nudge/frostbite-component-variant-2026-08-30",
+  "source_commit": "7b8ceef45d3126f4f6ae241e6cb66c3d1c4a1b1c",
+  "files": [
+    {
+      "source_path": "LICENSE",
+      "path": "source/LICENSE",
+      "git_blob": "fa966840aa334139d3f314b5868bd835fd9c1672",
+      "sha256": "7158a7bfa1be12506e038dfbff282ee5ce6d87bca8ab8c159725d31c70c8e467",
+      "bytes": 1070
+    },
+    {
+      "source_path": "experiments/agentic_learning/FROSTBITE_TEMPORAL_REPORT.md",
+      "path": "source/experiments/agentic_learning/FROSTBITE_TEMPORAL_REPORT.md",
+      "git_blob": "84fa82aff19b810911267a328d333c291f1d7ea6",
+      "sha256": "20dd223fe9a49dec9ac72ac03da64174bc34a7a80ef65f731b76926e38b9a4f4",
+      "bytes": 6155
+    },
+    {
+      "source_path": "experiments/agentic_learning/README.md",
+      "path": "source/experiments/agentic_learning/README.md",
+      "git_blob": "d50e93a38347a7146d4fbe803e47f23fbe83a38a",
+      "sha256": "7a0b499a15e151e84d5ad97c8c4ac4a11babc96aa4cee4764b34f5067f4527ef",
+      "bytes": 6195
+    },
+    {
+      "source_path": "experiments/agentic_learning/belief.py",
+      "path": "source/experiments/agentic_learning/belief.py",
+      "git_blob": "115573d05131c900b6106dd46337d07e23c2cc9a",
+      "sha256": "b6cfe0e5957220de4b4e0896154818b7bff2f770bd5646e06b8adf61eef3c6d3",
+      "bytes": 9784
+    },
+    {
+      "source_path": "experiments/agentic_learning/dynamics.py",
+      "path": "source/experiments/agentic_learning/dynamics.py",
+      "git_blob": "06400e9c0a643c305f5e59acbdc6af1dc1c75eb1",
+      "sha256": "2052d7b5c746df740efc9acf0a9a68a67b084bef8792e98a29d47a57875a062d",
+      "bytes": 15991
+    },
+    {
+      "source_path": "experiments/agentic_learning/frostbite_temporal_diagnostic.py",
+      "path": "source/experiments/agentic_learning/frostbite_temporal_diagnostic.py",
+      "git_blob": "baf1ad1626bf3815b2d6f6cc5079f22e337f0649",
+      "sha256": "02992ba75394a04a7446023bcbf756e957b21a7f355931dd0644dd921110980b",
+      "bytes": 19318
+    },
+    {
+      "source_path": "experiments/agentic_learning/tracking.py",
+      "path": "source/experiments/agentic_learning/tracking.py",
+      "git_blob": "6c0d2e76e6c723bee7453cbe13b68d91594d169f",
+      "sha256": "3f7e8d3797eadad2e7161133bc89ad5e7faab95014ae7894ef9ee48cf50805d0",
+      "bytes": 10235
+    },
+    {
+      "source_path": "experiments/agentic_learning/types.py",
+      "path": "source/experiments/agentic_learning/types.py",
+      "git_blob": "99694ba2534a4467c427f5a6e109124c2e6c0027",
+      "sha256": "e2c2cb41701523b53b1cdbcbd238763ddacb868579e55acf68e60611cfb141ff",
+      "bytes": 5302
+    },
+    {
+      "source_path": "experiments/agentic_learning/world_model.py",
+      "path": "source/experiments/agentic_learning/world_model.py",
+      "git_blob": "afda605d1cb526f7aba00c423194b76f19082ce9",
+      "sha256": "db08437628f326f59e3adbd05d15355ab6739fdcbf2ea303903f72d5973d001a",
+      "bytes": 14560
+    }
+  ]
+}

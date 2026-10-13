@@ -11,8 +11,8 @@ user asks for repository maintenance rather than a game experiment.
 - Coordinators may inspect branches, source histories, archives and results.
   There is no repository-wide ban on cross-branch reads. Preserve the two
   foundry implementations on separate branches until explicitly integrating them.
-- `main` contains coordination documents and an older runtime snapshot; it is
-  not automatically the right implementation base. Choose and pin the matching
+- `main` contains coordination, overview documents, research records and frozen
+  source selections. Choose and pin the matching
   branch before a continuation. Do not port or merge a policy merely to start it.
 - Keep the original Seaquest repository available for Claude Code sessions.
   Imports are snapshots, not automatic synchronization.
@@ -52,3 +52,16 @@ this instruction file. Older branch-local journals and prompts are historical
 context; they do not override the user's current scope or a newly declared run
 contract. Carry this onboarding routing explicitly when starting work on an
 older branch that predates these files.
+
+Local and GitHub `main` have the same role. All Foundry branches are published;
+`history/` and the formerly local-only `history-local/` refs are immutable
+historical snapshots. See CONTRIBUTING.md and BRANCHES.md before opening a
+new implementation branch. Run execution is restricted to the designated local
+research machine; a clone elsewhere is for coordination, review and development.
+Portable result exports cannot replace the runner's authoritative registry.
+Never initialize an absent local registry as an empty one.
+
+Source selections under implementations/ and archive/ retain exact bytes and
+manifests. Edit the corresponding implementation branch for runtime changes.
+NUDGE and symbolic-ce-repair remain independent. Historical imports and
+provisional source snapshots are coordinator evidence, never discovery input.

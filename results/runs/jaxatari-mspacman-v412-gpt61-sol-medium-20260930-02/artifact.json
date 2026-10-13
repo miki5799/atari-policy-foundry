@@ -1,0 +1,766 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "action_repeat": 4,
+    "backend": "cpu",
+    "branch": "jaxatari-scaffold-v4.1.2",
+    "capsule_manifest_sha256": "557c5949adbd474a4c4a68b0207407b74aeae20fd8a56c0678d8a2c507e7ceba",
+    "development_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "diagnostic_access": "public-observations-and-opaque-clones",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 200000,
+    "evaluation_seeds": [
+      100000845,
+      100000846,
+      100000847,
+      100000848,
+      100000849,
+      100000850,
+      100000851,
+      100000852,
+      100000853,
+      100000854,
+      100000855,
+      100000856,
+      100000857,
+      100000858,
+      100000859,
+      100000860,
+      100000861,
+      100000862,
+      100000863,
+      100000864
+    ],
+    "game": "mspacman",
+    "learning_seconds": 7200,
+    "model": "gpt-6.1-sol",
+    "native_frame_budget": 1000000,
+    "native_seed_mapping": "v4-split-first",
+    "observation_version": "jaxatari-mspacman-semantic-objects-v1",
+    "random_noop_start": null,
+    "reasoning_effort": "medium",
+    "require_research_artifacts": false,
+    "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2",
+    "schema": 2,
+    "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "sticky_probability": 0,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 627,
+        "native_frames": 2506,
+        "outcome": "game_over",
+        "return": 3830.0,
+        "seconds": 9.612153053283691,
+        "seed": 100000845,
+        "status": "completed"
+      },
+      {
+        "decisions": 1687,
+        "native_frames": 6745,
+        "outcome": "game_over",
+        "return": 18570.0,
+        "seconds": 14.61761999130249,
+        "seed": 100000846,
+        "status": "completed"
+      },
+      {
+        "decisions": 1967,
+        "native_frames": 7865,
+        "outcome": "game_over",
+        "return": 14290.0,
+        "seconds": 17.68836808204651,
+        "seed": 100000847,
+        "status": "completed"
+      },
+      {
+        "decisions": 785,
+        "native_frames": 3137,
+        "outcome": "game_over",
+        "return": 5750.0,
+        "seconds": 11.002652168273926,
+        "seed": 100000848,
+        "status": "completed"
+      },
+      {
+        "decisions": 671,
+        "native_frames": 2682,
+        "outcome": "game_over",
+        "return": 7190.0,
+        "seconds": 8.328250885009766,
+        "seed": 100000849,
+        "status": "completed"
+      },
+      {
+        "decisions": 1021,
+        "native_frames": 4082,
+        "outcome": "game_over",
+        "return": 9800.0,
+        "seconds": 9.818446159362793,
+        "seed": 100000850,
+        "status": "completed"
+      },
+      {
+        "decisions": 1752,
+        "native_frames": 7005,
+        "outcome": "game_over",
+        "return": 15650.0,
+        "seconds": 13.620548248291016,
+        "seed": 100000851,
+        "status": "completed"
+      },
+      {
+        "decisions": 876,
+        "native_frames": 3504,
+        "outcome": "game_over",
+        "return": 6550.0,
+        "seconds": 9.416651010513306,
+        "seed": 100000852,
+        "status": "completed"
+      },
+      {
+        "decisions": 990,
+        "native_frames": 3957,
+        "outcome": "game_over",
+        "return": 7840.0,
+        "seconds": 13.120956897735596,
+        "seed": 100000853,
+        "status": "completed"
+      },
+      {
+        "decisions": 683,
+        "native_frames": 2730,
+        "outcome": "game_over",
+        "return": 6600.0,
+        "seconds": 11.318835973739624,
+        "seed": 100000854,
+        "status": "completed"
+      },
+      {
+        "decisions": 940,
+        "native_frames": 3760,
+        "outcome": "game_over",
+        "return": 4200.0,
+        "seconds": 10.752318859100342,
+        "seed": 100000855,
+        "status": "completed"
+      },
+      {
+        "decisions": 805,
+        "native_frames": 3217,
+        "outcome": "game_over",
+        "return": 7340.0,
+        "seconds": 10.236806154251099,
+        "seed": 100000856,
+        "status": "completed"
+      },
+      {
+        "decisions": 933,
+        "native_frames": 3732,
+        "outcome": "game_over",
+        "return": 6930.0,
+        "seconds": 10.126476049423218,
+        "seed": 100000857,
+        "status": "completed"
+      },
+      {
+        "decisions": 899,
+        "native_frames": 3596,
+        "outcome": "game_over",
+        "return": 8130.0,
+        "seconds": 9.993408203125,
+        "seed": 100000858,
+        "status": "completed"
+      },
+      {
+        "decisions": 895,
+        "native_frames": 3580,
+        "outcome": "game_over",
+        "return": 10650.0,
+        "seconds": 9.995739936828613,
+        "seed": 100000859,
+        "status": "completed"
+      },
+      {
+        "decisions": 769,
+        "native_frames": 3075,
+        "outcome": "game_over",
+        "return": 7300.0,
+        "seconds": 9.388463973999023,
+        "seed": 100000860,
+        "status": "completed"
+      },
+      {
+        "decisions": 949,
+        "native_frames": 3794,
+        "outcome": "game_over",
+        "return": 6410.0,
+        "seconds": 10.46447491645813,
+        "seed": 100000861,
+        "status": "completed"
+      },
+      {
+        "decisions": 1167,
+        "native_frames": 4667,
+        "outcome": "game_over",
+        "return": 6670.0,
+        "seconds": 11.588237047195435,
+        "seed": 100000862,
+        "status": "completed"
+      },
+      {
+        "decisions": 898,
+        "native_frames": 3591,
+        "outcome": "game_over",
+        "return": 5850.0,
+        "seconds": 9.761760950088501,
+        "seed": 100000863,
+        "status": "completed"
+      },
+      {
+        "decisions": 640,
+        "native_frames": 2560,
+        "outcome": "game_over",
+        "return": 7410.0,
+        "seconds": 8.673908948898315,
+        "seed": 100000864,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100000845,
+      100000846,
+      100000847,
+      100000848,
+      100000849,
+      100000850,
+      100000851,
+      100000852,
+      100000853,
+      100000854,
+      100000855,
+      100000856,
+      100000857,
+      100000858,
+      100000859,
+      100000860,
+      100000861,
+      100000862,
+      100000863,
+      100000864
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 627,
+          "native_frames": 2506,
+          "outcome": "game_over",
+          "return": 3830.0,
+          "seconds": 9.612153053283691,
+          "seed": 100000845,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000845.json"
+      },
+      {
+        "episode": {
+          "decisions": 1687,
+          "native_frames": 6745,
+          "outcome": "game_over",
+          "return": 18570.0,
+          "seconds": 14.61761999130249,
+          "seed": 100000846,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000846.json"
+      },
+      {
+        "episode": {
+          "decisions": 1967,
+          "native_frames": 7865,
+          "outcome": "game_over",
+          "return": 14290.0,
+          "seconds": 17.68836808204651,
+          "seed": 100000847,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000847.json"
+      },
+      {
+        "episode": {
+          "decisions": 785,
+          "native_frames": 3137,
+          "outcome": "game_over",
+          "return": 5750.0,
+          "seconds": 11.002652168273926,
+          "seed": 100000848,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000848.json"
+      },
+      {
+        "episode": {
+          "decisions": 671,
+          "native_frames": 2682,
+          "outcome": "game_over",
+          "return": 7190.0,
+          "seconds": 8.328250885009766,
+          "seed": 100000849,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000849.json"
+      },
+      {
+        "episode": {
+          "decisions": 1021,
+          "native_frames": 4082,
+          "outcome": "game_over",
+          "return": 9800.0,
+          "seconds": 9.818446159362793,
+          "seed": 100000850,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000850.json"
+      },
+      {
+        "episode": {
+          "decisions": 1752,
+          "native_frames": 7005,
+          "outcome": "game_over",
+          "return": 15650.0,
+          "seconds": 13.620548248291016,
+          "seed": 100000851,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000851.json"
+      },
+      {
+        "episode": {
+          "decisions": 876,
+          "native_frames": 3504,
+          "outcome": "game_over",
+          "return": 6550.0,
+          "seconds": 9.416651010513306,
+          "seed": 100000852,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000852.json"
+      },
+      {
+        "episode": {
+          "decisions": 990,
+          "native_frames": 3957,
+          "outcome": "game_over",
+          "return": 7840.0,
+          "seconds": 13.120956897735596,
+          "seed": 100000853,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000853.json"
+      },
+      {
+        "episode": {
+          "decisions": 683,
+          "native_frames": 2730,
+          "outcome": "game_over",
+          "return": 6600.0,
+          "seconds": 11.318835973739624,
+          "seed": 100000854,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000854.json"
+      },
+      {
+        "episode": {
+          "decisions": 940,
+          "native_frames": 3760,
+          "outcome": "game_over",
+          "return": 4200.0,
+          "seconds": 10.752318859100342,
+          "seed": 100000855,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000855.json"
+      },
+      {
+        "episode": {
+          "decisions": 805,
+          "native_frames": 3217,
+          "outcome": "game_over",
+          "return": 7340.0,
+          "seconds": 10.236806154251099,
+          "seed": 100000856,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000856.json"
+      },
+      {
+        "episode": {
+          "decisions": 933,
+          "native_frames": 3732,
+          "outcome": "game_over",
+          "return": 6930.0,
+          "seconds": 10.126476049423218,
+          "seed": 100000857,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000857.json"
+      },
+      {
+        "episode": {
+          "decisions": 899,
+          "native_frames": 3596,
+          "outcome": "game_over",
+          "return": 8130.0,
+          "seconds": 9.993408203125,
+          "seed": 100000858,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000858.json"
+      },
+      {
+        "episode": {
+          "decisions": 895,
+          "native_frames": 3580,
+          "outcome": "game_over",
+          "return": 10650.0,
+          "seconds": 9.995739936828613,
+          "seed": 100000859,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000859.json"
+      },
+      {
+        "episode": {
+          "decisions": 769,
+          "native_frames": 3075,
+          "outcome": "game_over",
+          "return": 7300.0,
+          "seconds": 9.388463973999023,
+          "seed": 100000860,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000860.json"
+      },
+      {
+        "episode": {
+          "decisions": 949,
+          "native_frames": 3794,
+          "outcome": "game_over",
+          "return": 6410.0,
+          "seconds": 10.46447491645813,
+          "seed": 100000861,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000861.json"
+      },
+      {
+        "episode": {
+          "decisions": 1167,
+          "native_frames": 4667,
+          "outcome": "game_over",
+          "return": 6670.0,
+          "seconds": 11.588237047195435,
+          "seed": 100000862,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000862.json"
+      },
+      {
+        "episode": {
+          "decisions": 898,
+          "native_frames": 3591,
+          "outcome": "game_over",
+          "return": 5850.0,
+          "seconds": 9.761760950088501,
+          "seed": 100000863,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000863.json"
+      },
+      {
+        "episode": {
+          "decisions": 640,
+          "native_frames": 2560,
+          "outcome": "game_over",
+          "return": 7410.0,
+          "seconds": 8.673908948898315,
+          "seed": 100000864,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000864.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 7196.0,
+      "completed_returns_mean": 8348.0,
+      "completed_returns_median": 7245.0,
+      "finished_at": "2026-09-30T17:46:13.979058+00:00",
+      "frozen_policy_unchanged": true,
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "limitation": "Single fresh-context JAX coding run; no ALE equivalence claim. Censored episodes remain explicit; Git/config provenance does not prove an unchanged dependency installation.",
+      "run_kind": "independent",
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-09-30T17:43:40.628735+00:00",
+    "information_contract": "Fresh learner; public observations and own memory; learning-only opaque restore.",
+    "learner_exit_code": 0,
+    "learning_budget": {
+      "charged_native_frames": 986013,
+      "completed_native_frames": 985769,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 1888.5586287975311
+    },
+    "policy_manifest": {
+      "entrypoint": "policy.py",
+      "files": {
+        "policy.py": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9"
+      },
+      "format": "python-source-bundle-v1",
+      "packed_sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9"
+    },
+    "policy_manifest_sha256": "b985cc0607827190b280e4b525b411a69e1b319a9b0d74028a9639d68903ed28",
+    "policy_sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9",
+    "research_artifacts": {
+      "FRONTIERS.md": "d0ed13ffbca6fb215979c4ca2620fa5ffa025ffc2e1719f6e247a17df8bc668f",
+      "MODEL.md": "5f94e7e9a5c8c29111f69c86ac707a5371d64126b37f8d5392c64369b0ab9929",
+      "STOP.json": "8e936fa63567bf12cd8dfa75b5a2fec6be3864c6498dac2cfc7dd1474098a9a1"
+    },
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 5366,
+    "sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9",
+    "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 5366,
+      "relative_path": "policy.py",
+      "sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy-sources/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 986013,
+      "completed_native_frames": 985769,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 1888.5586287975311
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-09-30T17:46:13.979058+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "learning_deadline": "2026-09-30T18:15:09.140916+00:00",
+    "learning_finished_at": "2026-09-30T17:43:40.582364+00:00",
+    "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+    "run_kind": "independent",
+    "started_at": "2026-09-30T16:15:09.140916+00:00",
+    "state": "completed",
+    "updated_at": "2026-09-30T17:43:17.525684+00:00"
+  },
+  "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "89ea100681fb1d235064263d487468a43fd6aea8ab5a9aa5cb9a08e14e403c20",
+  "source_identity": {
+    "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/config.json": {
+      "bytes": 2361,
+      "sha256": "0b7ed45d7abe8339ff7ced22bb8db8fe56c29e62ce97049d3b0e1fca997b7a7b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000845.json": {
+      "bytes": 143,
+      "sha256": "d4bd69fe097bdb9793354b4fe48fcfb20cb1cd7b98d8b994bd3c7ae60607c6e6",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000845.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000846.json": {
+      "bytes": 145,
+      "sha256": "50095426915056d7fbcad78de0f566d30192ac5e8ea95bc9e28c539e7b8770f4",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000846.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000847.json": {
+      "bytes": 145,
+      "sha256": "274f6c530968a13943ba4f927aebf60dfac2702d1f66ec2b74273f108bf11ce5",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000847.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000848.json": {
+      "bytes": 144,
+      "sha256": "1aa1dab11cef573bf0c3b9efc210b6f614100331e51c39eb9a31b4fb60965600",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000848.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000849.json": {
+      "bytes": 143,
+      "sha256": "533d726c09f196c0a414521e90d87509880a9c6de173d3ee0e68dfd1453ec13d",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000849.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000850.json": {
+      "bytes": 144,
+      "sha256": "545e1344b302f3bc1cc073d0b485bc2003beb1717a68561bb20d95066bd1f5c2",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000850.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000851.json": {
+      "bytes": 146,
+      "sha256": "373a1a65455f6496b679decc8a0db5219507a9d14e10b2c0b20e3eefb0ca6109",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000851.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000852.json": {
+      "bytes": 143,
+      "sha256": "e29e81ce585aff961edfdc93a71dde950ccf145a3fbe496cc7815b62051aa9c7",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000852.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000853.json": {
+      "bytes": 144,
+      "sha256": "d719fcb89c1027283df6f6e4911cbac94a8479e77d8f4ef60454c565b0794018",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000853.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000854.json": {
+      "bytes": 144,
+      "sha256": "515da72173a5f9fc5fc6a785028f7861fd20e85ee9c199e05d9a65f6f103654b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000854.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000855.json": {
+      "bytes": 144,
+      "sha256": "07405ca549c87db8854aa20ff8e614d3e5168f92618995de58de97c08ae2469b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000855.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000856.json": {
+      "bytes": 144,
+      "sha256": "1dae3d754f64f81d7fb8d6114c0316fdf674242524579b20adef022b94adf2b3",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000856.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000857.json": {
+      "bytes": 144,
+      "sha256": "584167c53e7c7c40f8b11e51b4c003f3e210fabca078fcacaa73fdc4ab37c6ba",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000857.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000858.json": {
+      "bytes": 140,
+      "sha256": "e3a83ea6494d20f0224f758e62b48567ab81d980096b8d9c3a9d32ee72e8074f",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000858.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000859.json": {
+      "bytes": 144,
+      "sha256": "c7c5e7f756b6f90a89a119082b8a5c8e7dba24ab2f83fba640c5f2179778b93e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000859.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000860.json": {
+      "bytes": 143,
+      "sha256": "0b5f6b1bad913b09dc87d85ca2aa5f3c4afa93fe8b302fdaebd0e939a8f1896e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000860.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000861.json": {
+      "bytes": 143,
+      "sha256": "9e396b628b6b385b993ac4f13cf1f1ca34b6e3a23a4023df91b6b89035cc26b0",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000861.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000862.json": {
+      "bytes": 145,
+      "sha256": "e2d71bb61435231b93e894ba17ca9dc3d1f0a04f56e6ce4c632cbd84d0abb7ae",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000862.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000863.json": {
+      "bytes": 143,
+      "sha256": "247f9a747bf633432d207d775ba4e8c9adef4d7b75825406ae7594c2ccde1a4a",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000863.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000864.json": {
+      "bytes": 143,
+      "sha256": "7fde7d6f0eee41c5ef1207f9a82fd54626dec1df543dc77bbf02a5891c31358e",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/evaluation/seed-100000864.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/freeze.json": {
+      "bytes": 1745,
+      "sha256": "a4d73912d57a7c5e8d91a0e9cef589e5d39f753d2b706fa91e426446bf159a82",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy-manifest.json": {
+      "bytes": 260,
+      "sha256": "b985cc0607827190b280e4b525b411a69e1b319a9b0d74028a9639d68903ed28",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy-manifest.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy-sources/policy.py": {
+      "bytes": 5366,
+      "sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy-sources/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy.py": {
+      "bytes": 5366,
+      "sha256": "72cf6a24e9b6fdd666955e977b23dcbbbdd65a55f57e4dbb67bcbaf291ee69d9",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/result.json": {
+      "bytes": 3346,
+      "sha256": "d8a0d8e2090a2a21e39122bc6e11e0a4dbb197da10a11ced6f262c736190d32b",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/status.json": {
+      "bytes": 937,
+      "sha256": "1832446bd502c51575b537eee1e68807952d69bd21c97c4b942f6b6541486f74",
+      "source_path": ".local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-10-12",
+  "destination": "https://github.com/miki5799/atari-policy-foundry",
+  "required_visibility": "private",
+  "scope": {
+    "history_and_tag_refs": 118,
+    "unique_history_blobs": 5045,
+    "history_blob_bytes": 246577771,
+    "largest_history_blob_bytes": 6807185,
+    "blobs_over_50_mib": 0,
+    "curated_files_scanned": 257,
+    "compressed_containers_scanned": 28,
+    "members_scanned": 248,
+    "members_skipped_for_size": 0
+  },
+  "credential_pattern_matches": 0,
+  "limits": [
+    "Pattern-based scan, not a guarantee of absence",
+    "Archives above the declared member limits were not decompressed",
+    "history-local and raw runtime stores remain local; original personal paths and manual material may exist in private history"
+  ],
+  "no_rom_or_runtime_export_in_curated_tree": true
+}

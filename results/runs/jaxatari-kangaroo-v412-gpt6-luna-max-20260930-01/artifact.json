@@ -1,0 +1,766 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "action_repeat": 4,
+    "backend": "cpu",
+    "branch": "jaxatari-scaffold-v4.1.2",
+    "capsule_manifest_sha256": "33052d3d4036ac13a5ad3d4e2e3cafd81d017b92f4f42d2e46d1523db9d94266",
+    "development_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "diagnostic_access": "public-observations-and-opaque-clones",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 200000,
+    "evaluation_seeds": [
+      100000705,
+      100000706,
+      100000707,
+      100000708,
+      100000709,
+      100000710,
+      100000711,
+      100000712,
+      100000713,
+      100000714,
+      100000715,
+      100000716,
+      100000717,
+      100000718,
+      100000719,
+      100000720,
+      100000721,
+      100000722,
+      100000723,
+      100000724
+    ],
+    "game": "kangaroo",
+    "learning_seconds": 7200,
+    "model": "gpt-6-luna",
+    "native_frame_budget": 1000000,
+    "native_seed_mapping": "v4-split-first",
+    "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+    "random_noop_start": null,
+    "reasoning_effort": "max",
+    "require_research_artifacts": false,
+    "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+    "run_kind": "independent",
+    "scaffold_version": "4.1.2",
+    "schema": 2,
+    "source_commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "sticky_probability": 0,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.573681831359863,
+        "seed": 100000705,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.541245937347412,
+        "seed": 100000706,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.291622877120972,
+        "seed": 100000707,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.2715349197387695,
+        "seed": 100000708,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.854284048080444,
+        "seed": 100000709,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.861557960510254,
+        "seed": 100000710,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.042976140975952,
+        "seed": 100000711,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.146814346313477,
+        "seed": 100000712,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.718652248382568,
+        "seed": 100000713,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.746397018432617,
+        "seed": 100000714,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.0611138343811035,
+        "seed": 100000715,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.034443140029907,
+        "seed": 100000716,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.813283205032349,
+        "seed": 100000717,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.759692907333374,
+        "seed": 100000718,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 4.969826936721802,
+        "seed": 100000719,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 5.0123841762542725,
+        "seed": 100000720,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 11.975212097167969,
+        "seed": 100000721,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 11.947145938873291,
+        "seed": 100000722,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 17.288791179656982,
+        "seed": 100000723,
+        "status": "completed"
+      },
+      {
+        "decisions": 1096,
+        "native_frames": 4383,
+        "outcome": "game_over",
+        "return": 4100.0,
+        "seconds": 17.26928400993347,
+        "seed": 100000724,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100000705,
+      100000706,
+      100000707,
+      100000708,
+      100000709,
+      100000710,
+      100000711,
+      100000712,
+      100000713,
+      100000714,
+      100000715,
+      100000716,
+      100000717,
+      100000718,
+      100000719,
+      100000720,
+      100000721,
+      100000722,
+      100000723,
+      100000724
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.573681831359863,
+          "seed": 100000705,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000705.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.541245937347412,
+          "seed": 100000706,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000706.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.291622877120972,
+          "seed": 100000707,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000707.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.2715349197387695,
+          "seed": 100000708,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000708.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.854284048080444,
+          "seed": 100000709,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000709.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.861557960510254,
+          "seed": 100000710,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000710.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.042976140975952,
+          "seed": 100000711,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000711.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.146814346313477,
+          "seed": 100000712,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000712.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.718652248382568,
+          "seed": 100000713,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000713.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.746397018432617,
+          "seed": 100000714,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000714.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.0611138343811035,
+          "seed": 100000715,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000715.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.034443140029907,
+          "seed": 100000716,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000716.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.813283205032349,
+          "seed": 100000717,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000717.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.759692907333374,
+          "seed": 100000718,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000718.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 4.969826936721802,
+          "seed": 100000719,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000719.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 5.0123841762542725,
+          "seed": 100000720,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000720.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 11.975212097167969,
+          "seed": 100000721,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000721.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 11.947145938873291,
+          "seed": 100000722,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000722.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 17.288791179656982,
+          "seed": 100000723,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000723.json"
+      },
+      {
+        "episode": {
+          "decisions": 1096,
+          "native_frames": 4383,
+          "outcome": "game_over",
+          "return": 4100.0,
+          "seconds": 17.26928400993347,
+          "seed": 100000724,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000724.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 4100.0,
+      "completed_returns_mean": 4100.0,
+      "completed_returns_median": 4100.0,
+      "finished_at": "2026-09-30T13:09:39.801808+00:00",
+      "frozen_policy_unchanged": true,
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "limitation": "Single fresh-context JAX coding run; no ALE equivalence claim. Censored episodes remain explicit; Git/config provenance does not prove an unchanged dependency installation.",
+      "run_kind": "independent",
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-09-30T13:07:57.888245+00:00",
+    "information_contract": "Fresh learner; public observations and own memory; learning-only opaque restore.",
+    "learner_exit_code": 0,
+    "learning_budget": {
+      "charged_native_frames": 381617,
+      "completed_native_frames": 381617,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 1374.3891179561615
+    },
+    "policy_manifest": {
+      "entrypoint": "policy.py",
+      "files": {
+        "policy.py": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67"
+      },
+      "format": "python-source-bundle-v1",
+      "packed_sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67"
+    },
+    "policy_manifest_sha256": "0e67b51ba47078a20c83e11efd103bb9bfc975208fb7f9ecdf23e4fd4aeec461",
+    "policy_sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67",
+    "research_artifacts": {
+      "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "STOP.json": "2cf8ad63355ecdb37d49e4fd9e4648f988e3e6543cf35645e332b86064840d5b"
+    },
+    "run_kind": "independent",
+    "stop_note": "STOP.json",
+    "stop_reason": "learner_exit"
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 11927,
+    "sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67",
+    "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 11927,
+      "relative_path": "policy.py",
+      "sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy-sources/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 381617,
+      "completed_native_frames": 381617,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 1374.3891179561615
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-09-30T13:09:39.801808+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "learning_deadline": "2026-09-30T13:30:52.272840+00:00",
+    "learning_finished_at": "2026-09-30T13:07:57.883728+00:00",
+    "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+    "run_kind": "independent",
+    "started_at": "2026-09-30T11:30:52.272840+00:00",
+    "state": "completed",
+    "updated_at": "2026-09-30T13:07:54.942467+00:00"
+  },
+  "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "9f03b10d82cf3d35efebad1b489a49dadbb9dd6095c09405a5211e1b7a0664b9",
+  "source_identity": {
+    "commit": "48319d18f6fc1ce4606ff42fa24572b18174d1a6",
+    "dirty": false,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/config.json": {
+      "bytes": 2430,
+      "sha256": "13cddc580d59e9be2b852863d6883aac5950ec6bac6e98efc1c97eb912aef0a8",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000705.json": {
+      "bytes": 144,
+      "sha256": "7b7737b64d57cfff8d9dc675064303b123f5e53b3c0dad0528a855a46fced253",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000705.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000706.json": {
+      "bytes": 144,
+      "sha256": "0b4ecc5ce5208ac4662f4ccadc93475c1e97fc9ddb6d405a9b642f3433b85e01",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000706.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000707.json": {
+      "bytes": 144,
+      "sha256": "37ddbcab7cd89ebc375b40c1c687042fcf2521d22de12c164d99dcf944f1d07d",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000707.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000708.json": {
+      "bytes": 145,
+      "sha256": "81fb594de8ef5b7878cd43ba985f5da7ae4d95dda220d89e309007ee99d8cf4f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000708.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000709.json": {
+      "bytes": 144,
+      "sha256": "db8faf980267a98f0f6ab45a0c7f65bc6dca3d5a8e7a5979a6a84a9149262bb7",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000709.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000710.json": {
+      "bytes": 144,
+      "sha256": "c8d4e1a80ff782a40e4db6dfb872d09e791710f1433be5366467c0b39587b621",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000710.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000711.json": {
+      "bytes": 144,
+      "sha256": "172995baee4f3a95feb0a45b83d6f35954b1e83f2ad0cca5549ff2eaa5f787b9",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000711.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000712.json": {
+      "bytes": 144,
+      "sha256": "a970363629b77ede37a668f182bea7284756beea26f68343a0d18e847dea1e2f",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000712.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000713.json": {
+      "bytes": 144,
+      "sha256": "d523bc710b45ce059ef8c50971962ac1aba488101cdb30ca6fe881ea175299a6",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000713.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000714.json": {
+      "bytes": 144,
+      "sha256": "8068f55909413a1d0a8f1bcc4c27a4c688c499383011b234b516be9a11f8bf1a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000714.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000715.json": {
+      "bytes": 145,
+      "sha256": "ce7c161fdf36d75b62229e6ba6ba924c034e343f36b2dbdff7f196efe6ed18bb",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000715.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000716.json": {
+      "bytes": 144,
+      "sha256": "b34032bebca8b78da1e3001c073ba7fad92be36ba086ab1339c1dfa3ff9a90c1",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000716.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000717.json": {
+      "bytes": 144,
+      "sha256": "401d5adeb14e689dee8225953d14fc42f2ff1f6fe100bca705c2d14f0ad82d80",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000717.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000718.json": {
+      "bytes": 144,
+      "sha256": "9ebcc79965cd680727376a2ae06b4b111297ae1b5d25a2fb2d3b64cac80e586d",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000718.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000719.json": {
+      "bytes": 144,
+      "sha256": "91b2638303aa134eb4a4729309ac224d00f5e471341fc311ccdebd01d3309178",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000719.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000720.json": {
+      "bytes": 145,
+      "sha256": "0307de42309679688dab4a9133632c9ac8d96970cffe4b776ac7478209fe37df",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000720.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000721.json": {
+      "bytes": 145,
+      "sha256": "8aa3007afc0b56076a0ca74cf58f5faf8e359d81ba7364a3df8ac39c2c63d8cf",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000721.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000722.json": {
+      "bytes": 145,
+      "sha256": "b5632745db6b304551f6030f1cef2f5dbab52b0bbe4110e2d23528f7da700a0c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000722.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000723.json": {
+      "bytes": 145,
+      "sha256": "6f8fbf33e4cf1b3c5de5edc9f011e45aca2423565cfeb6af6d5d8255497ea717",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000723.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000724.json": {
+      "bytes": 144,
+      "sha256": "d5141c48e238204aa2d0055e21eed85643126a533be04776fc4b7b4de7208a37",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/evaluation/seed-100000724.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/freeze.json": {
+      "bytes": 1745,
+      "sha256": "a05c5f987ff919034a6fb1cefe9d3fd061bd53bc33b14f4c64bf0b661acb5935",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy-manifest.json": {
+      "bytes": 260,
+      "sha256": "0e67b51ba47078a20c83e11efd103bb9bfc975208fb7f9ecdf23e4fd4aeec461",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy-manifest.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy-sources/policy.py": {
+      "bytes": 11927,
+      "sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy-sources/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy.py": {
+      "bytes": 11927,
+      "sha256": "4bc986bfc5f7436ec5284b72b38a06c780a4e09e6ffcc209c6ac8cb8a275db67",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/result.json": {
+      "bytes": 3358,
+      "sha256": "3f0b2e7aa473d8ca9a1815c6e346ad7111ececcc2eebc64572e42bdfb91564cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/run-identity.json": {
+      "bytes": 214,
+      "sha256": "6c1e6ecc2dbd67fe271c6837cef934eff0e3927df4d3454efadc653e4d93b7cd",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/run-identity.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/status.json": {
+      "bytes": 929,
+      "sha256": "ef21ed713cf5766424b9b792a2d7ebb6c18723aa6b763fbd2f1383b514530ab0",
+      "source_path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

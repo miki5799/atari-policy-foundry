@@ -1,0 +1,138 @@
+{
+  "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+  "configuration": {
+    "game": "kangaroo",
+    "branch": "jaxatari-scaffold-v4.1.2-20M",
+    "source_commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+    "backend": "cpu",
+    "scaffold_version": "4.1.2-20M",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "run_kind": "independent",
+    "learning_seconds": 7200,
+    "native_frame_budget": 20000000,
+    "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+    "action_repeat": 4,
+    "sticky_probability": 0,
+    "random_noop_start": null,
+    "native_seed_mapping": "v4-split-first",
+    "diagnostic_access": "public-observations-and-opaque-clones",
+    "evaluation_max_decisions": 5000000,
+    "evaluation_episode_timeout_seconds": 7200
+  },
+  "recorded_status": {
+    "state": "completed",
+    "started_at": "2026-10-05T08:52:11.373412+00:00",
+    "learning_deadline": "2026-10-05T10:52:11.373412+00:00",
+    "learning_finished_at": "2026-10-05T09:43:49.430597+00:00",
+    "finished_at": "2026-10-05T16:36:22.164065+00:00",
+    "updated_at": "2026-10-05T17:10:30.072959+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "evaluation_completed": 1,
+    "final_panel_incomplete": false,
+    "error": null,
+    "note": null,
+    "cancellation_reason": null,
+    "stopped_at": null,
+    "cancelled_at": null
+  },
+  "status_category": "completed",
+  "learning_frames_charged": 4004531,
+  "learning_frames_completed": 4004531,
+  "effective_evaluation_seeds": [
+    100001426
+  ],
+  "recorded_episode_count": 1,
+  "episode_outcomes": {
+    "decision_guard": 1
+  },
+  "episode_statuses": {
+    "completed": 1
+  },
+  "recorded_metrics": {
+    "completed_returns_mean": 24846100.0,
+    "completed_returns_median": 24846100.0,
+    "completed_returns_iqm": 24846100.0,
+    "natural_returns_mean": null,
+    "full_natural_episodes": 0,
+    "guard_censored": 1,
+    "frozen_policy_unchanged": true,
+    "final_panel_incomplete": null
+  },
+  "policy_sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6",
+  "source_metadata": {
+    "config.json": {
+      "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/config.json",
+      "sha256": "eab657292a154fa29e84af8a82a64be4682086703331685c5c4ab99e7965533a"
+    },
+    "private/status.json": {
+      "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/status.json",
+      "sha256": "c37828c71bcc9bffcdc3fcd91b64e9c8c69306643e858c64f72b0f03a54092f8"
+    },
+    "private/result.json": {
+      "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/result.json",
+      "sha256": "ea83c2d468215a5f746d557ebd4934e659b7173b9637ebf6362bc424a8c826bd"
+    },
+    "private/frozen/freeze.json": {
+      "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/frozen/freeze.json",
+      "sha256": "9ce353e72cecbeccb3cd9187090835fbf9005761dc1fbe9d4d8253a302613c3c"
+    },
+    "private/run-identity.json": {
+      "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/run-identity.json",
+      "sha256": "0f6344a10ccd28c912880bc47623325d0b5a5d220031875d0747780cebb01e51"
+    }
+  },
+  "episodes": [
+    {
+      "seed": 100001426,
+      "status": "completed",
+      "return": 24846100.0,
+      "decisions": 5000000,
+      "native_frames": 20000000,
+      "outcome": "decision_guard",
+      "maximum_level": null,
+      "conflicting_flag_decisions": null
+    }
+  ],
+  "final_returns": [
+    24846100.0
+  ],
+  "frozen_source_identity": {
+    "commit": "be90484e938eb777130187f98a511dff1381f9e3",
+    "dirty": false,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "policy_manifest": {
+    "format": "python-source-bundle-v1",
+    "entrypoint": "policy.py",
+    "files": {
+      "policy.py": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+    },
+    "packed_sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+  },
+  "policy_files": {
+    "policy.py": {
+      "path": "results/kangaroo/policy/policy.py",
+      "sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6"
+    }
+  },
+  "frozen_at": "2026-10-05T09:43:49.437902+00:00",
+  "evaluation_upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+  "notes": [
+    "One independent learner run; evaluation episodes are not independent learner replications.",
+    "JAXAtari semantic observations; no ALE equivalence or published-method ranking.",
+    "One deterministic 20M-frame horizon return, not a natural game-over return. Original 20-seed panel was retrospectively reduced to the first completed seed in scheduled order; original failures/cancellations remain retained."
+  ],
+  "retained_original_panel": {
+    "path": ".local/jaxatari/runs/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/panel-reduction-1seed-20261005",
+    "natural_episodes": 0,
+    "horizon_episodes": 6,
+    "policy_failures": 1,
+    "user_cancelled_episodes": 2,
+    "unstarted_seeds": 11,
+    "selection_rule": "first completed seed in originally scheduled order"
+  }
+}

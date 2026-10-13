@@ -1,0 +1,752 @@
+{
+  "catalog_snapshot_entry": {
+    "recorded_state": "completed",
+    "snapshot_date": "2026-10-08",
+    "status_category": "completed"
+  },
+  "configuration": {
+    "action_repeat": 4,
+    "backend": "cpu",
+    "baseline_parent_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+    "branch": "jaxatari-baseline-A3",
+    "capsule_manifest_sha256": "3a29c0b453c60e7199d20437f599f3d9c47ae50813fce4f61a0ea49b6f8331c5",
+    "development_folds": {
+      "exploration": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "diagnostic_access": "public-reset-step-evaluate-history",
+    "evaluation_episode_timeout_seconds": 7200,
+    "evaluation_max_decisions": 200000,
+    "evaluation_seeds": [
+      100001285,
+      100001286,
+      100001287,
+      100001288,
+      100001289,
+      100001290,
+      100001291,
+      100001292,
+      100001293,
+      100001294,
+      100001295,
+      100001296,
+      100001297,
+      100001298,
+      100001299,
+      100001300,
+      100001301,
+      100001302,
+      100001303,
+      100001304
+    ],
+    "game": "kingkong",
+    "learning_seconds": 7200,
+    "model": "gpt-6.1-sol",
+    "native_frame_budget": 1000000,
+    "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+    "reasoning_effort": "xhigh",
+    "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+    "scaffold_base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+    "scaffold_version": "jaxatari-baseline-A3",
+    "schema": 2,
+    "source_commit": "570687ae75f6370c764607b6ab82dcd361785637",
+    "startup_noop_frames": 0,
+    "sticky_probability": 0.0,
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c"
+  },
+  "evaluation_revision": {},
+  "excluded_content": [
+    "Raw conversations, model transcripts, launch/auth configuration and process IDs",
+    "Environments, runtime installations, runtime file manifests and worktrees",
+    "Full development histories, public-history databases and training-event streams",
+    "Research MODEL/FRONTIERS text; available frozen artifact checksums remain recorded",
+    "Historical human-normalized score fields; original records remain local"
+  ],
+  "export_snapshot_date": "2026-10-13",
+  "final_evaluation": {
+    "aggregate_episodes": [
+      {
+        "decisions": 4156,
+        "native_frames": 16624,
+        "outcome": "game_over",
+        "return": 1875.0,
+        "seconds": 3.4816300868988037,
+        "seed": 100001285,
+        "status": "completed"
+      },
+      {
+        "decisions": 5140,
+        "native_frames": 20559,
+        "outcome": "game_over",
+        "return": 2775.0,
+        "seconds": 3.839179039001465,
+        "seed": 100001286,
+        "status": "completed"
+      },
+      {
+        "decisions": 4701,
+        "native_frames": 18804,
+        "outcome": "game_over",
+        "return": 2575.0,
+        "seconds": 3.7049551010131836,
+        "seed": 100001287,
+        "status": "completed"
+      },
+      {
+        "decisions": 2861,
+        "native_frames": 11443,
+        "outcome": "game_over",
+        "return": 1325.0,
+        "seconds": 2.9112629890441895,
+        "seed": 100001288,
+        "status": "completed"
+      },
+      {
+        "decisions": 2606,
+        "native_frames": 10421,
+        "outcome": "game_over",
+        "return": 900.0,
+        "seconds": 2.900919198989868,
+        "seed": 100001289,
+        "status": "completed"
+      },
+      {
+        "decisions": 3266,
+        "native_frames": 13062,
+        "outcome": "game_over",
+        "return": 1450.0,
+        "seconds": 2.984079122543335,
+        "seed": 100001290,
+        "status": "completed"
+      },
+      {
+        "decisions": 4218,
+        "native_frames": 16872,
+        "outcome": "game_over",
+        "return": 2050.0,
+        "seconds": 3.419654130935669,
+        "seed": 100001291,
+        "status": "completed"
+      },
+      {
+        "decisions": 3857,
+        "native_frames": 15426,
+        "outcome": "game_over",
+        "return": 1750.0,
+        "seconds": 3.1645498275756836,
+        "seed": 100001292,
+        "status": "completed"
+      },
+      {
+        "decisions": 4925,
+        "native_frames": 19697,
+        "outcome": "game_over",
+        "return": 2950.0,
+        "seconds": 3.6913230419158936,
+        "seed": 100001293,
+        "status": "completed"
+      },
+      {
+        "decisions": 5182,
+        "native_frames": 20725,
+        "outcome": "game_over",
+        "return": 3150.0,
+        "seconds": 3.7012951374053955,
+        "seed": 100001294,
+        "status": "completed"
+      },
+      {
+        "decisions": 3800,
+        "native_frames": 15200,
+        "outcome": "game_over",
+        "return": 2775.0,
+        "seconds": 3.454758882522583,
+        "seed": 100001295,
+        "status": "completed"
+      },
+      {
+        "decisions": 6654,
+        "native_frames": 26616,
+        "outcome": "game_over",
+        "return": 3250.0,
+        "seconds": 4.5164361000061035,
+        "seed": 100001296,
+        "status": "completed"
+      },
+      {
+        "decisions": 1464,
+        "native_frames": 5856,
+        "outcome": "game_over",
+        "return": 275.0,
+        "seconds": 2.183899164199829,
+        "seed": 100001297,
+        "status": "completed"
+      },
+      {
+        "decisions": 4043,
+        "native_frames": 16170,
+        "outcome": "game_over",
+        "return": 1825.0,
+        "seconds": 3.277723789215088,
+        "seed": 100001298,
+        "status": "completed"
+      },
+      {
+        "decisions": 4328,
+        "native_frames": 17310,
+        "outcome": "game_over",
+        "return": 2375.0,
+        "seconds": 3.3062679767608643,
+        "seed": 100001299,
+        "status": "completed"
+      },
+      {
+        "decisions": 5835,
+        "native_frames": 23337,
+        "outcome": "game_over",
+        "return": 3225.0,
+        "seconds": 3.8936049938201904,
+        "seed": 100001300,
+        "status": "completed"
+      },
+      {
+        "decisions": 3853,
+        "native_frames": 15411,
+        "outcome": "game_over",
+        "return": 2025.0,
+        "seconds": 3.29392671585083,
+        "seed": 100001301,
+        "status": "completed"
+      },
+      {
+        "decisions": 4027,
+        "native_frames": 16108,
+        "outcome": "game_over",
+        "return": 2225.0,
+        "seconds": 3.953580856323242,
+        "seed": 100001302,
+        "status": "completed"
+      },
+      {
+        "decisions": 2711,
+        "native_frames": 10843,
+        "outcome": "game_over",
+        "return": 550.0,
+        "seconds": 3.9330217838287354,
+        "seed": 100001303,
+        "status": "completed"
+      },
+      {
+        "decisions": 4877,
+        "native_frames": 19508,
+        "outcome": "game_over",
+        "return": 2625.0,
+        "seconds": 6.416750192642212,
+        "seed": 100001304,
+        "status": "completed"
+      }
+    ],
+    "effective_seeds": [
+      100001285,
+      100001286,
+      100001287,
+      100001288,
+      100001289,
+      100001290,
+      100001291,
+      100001292,
+      100001293,
+      100001294,
+      100001295,
+      100001296,
+      100001297,
+      100001298,
+      100001299,
+      100001300,
+      100001301,
+      100001302,
+      100001303,
+      100001304
+    ],
+    "effective_seeds_without_episode_record": [],
+    "episode_file_records": [
+      {
+        "episode": {
+          "decisions": 4156,
+          "native_frames": 16624,
+          "outcome": "game_over",
+          "return": 1875.0,
+          "seconds": 3.4816300868988037,
+          "seed": 100001285,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001285.json"
+      },
+      {
+        "episode": {
+          "decisions": 5140,
+          "native_frames": 20559,
+          "outcome": "game_over",
+          "return": 2775.0,
+          "seconds": 3.839179039001465,
+          "seed": 100001286,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001286.json"
+      },
+      {
+        "episode": {
+          "decisions": 4701,
+          "native_frames": 18804,
+          "outcome": "game_over",
+          "return": 2575.0,
+          "seconds": 3.7049551010131836,
+          "seed": 100001287,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001287.json"
+      },
+      {
+        "episode": {
+          "decisions": 2861,
+          "native_frames": 11443,
+          "outcome": "game_over",
+          "return": 1325.0,
+          "seconds": 2.9112629890441895,
+          "seed": 100001288,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001288.json"
+      },
+      {
+        "episode": {
+          "decisions": 2606,
+          "native_frames": 10421,
+          "outcome": "game_over",
+          "return": 900.0,
+          "seconds": 2.900919198989868,
+          "seed": 100001289,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001289.json"
+      },
+      {
+        "episode": {
+          "decisions": 3266,
+          "native_frames": 13062,
+          "outcome": "game_over",
+          "return": 1450.0,
+          "seconds": 2.984079122543335,
+          "seed": 100001290,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001290.json"
+      },
+      {
+        "episode": {
+          "decisions": 4218,
+          "native_frames": 16872,
+          "outcome": "game_over",
+          "return": 2050.0,
+          "seconds": 3.419654130935669,
+          "seed": 100001291,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001291.json"
+      },
+      {
+        "episode": {
+          "decisions": 3857,
+          "native_frames": 15426,
+          "outcome": "game_over",
+          "return": 1750.0,
+          "seconds": 3.1645498275756836,
+          "seed": 100001292,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001292.json"
+      },
+      {
+        "episode": {
+          "decisions": 4925,
+          "native_frames": 19697,
+          "outcome": "game_over",
+          "return": 2950.0,
+          "seconds": 3.6913230419158936,
+          "seed": 100001293,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001293.json"
+      },
+      {
+        "episode": {
+          "decisions": 5182,
+          "native_frames": 20725,
+          "outcome": "game_over",
+          "return": 3150.0,
+          "seconds": 3.7012951374053955,
+          "seed": 100001294,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001294.json"
+      },
+      {
+        "episode": {
+          "decisions": 3800,
+          "native_frames": 15200,
+          "outcome": "game_over",
+          "return": 2775.0,
+          "seconds": 3.454758882522583,
+          "seed": 100001295,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001295.json"
+      },
+      {
+        "episode": {
+          "decisions": 6654,
+          "native_frames": 26616,
+          "outcome": "game_over",
+          "return": 3250.0,
+          "seconds": 4.5164361000061035,
+          "seed": 100001296,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001296.json"
+      },
+      {
+        "episode": {
+          "decisions": 1464,
+          "native_frames": 5856,
+          "outcome": "game_over",
+          "return": 275.0,
+          "seconds": 2.183899164199829,
+          "seed": 100001297,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001297.json"
+      },
+      {
+        "episode": {
+          "decisions": 4043,
+          "native_frames": 16170,
+          "outcome": "game_over",
+          "return": 1825.0,
+          "seconds": 3.277723789215088,
+          "seed": 100001298,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001298.json"
+      },
+      {
+        "episode": {
+          "decisions": 4328,
+          "native_frames": 17310,
+          "outcome": "game_over",
+          "return": 2375.0,
+          "seconds": 3.3062679767608643,
+          "seed": 100001299,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001299.json"
+      },
+      {
+        "episode": {
+          "decisions": 5835,
+          "native_frames": 23337,
+          "outcome": "game_over",
+          "return": 3225.0,
+          "seconds": 3.8936049938201904,
+          "seed": 100001300,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001300.json"
+      },
+      {
+        "episode": {
+          "decisions": 3853,
+          "native_frames": 15411,
+          "outcome": "game_over",
+          "return": 2025.0,
+          "seconds": 3.29392671585083,
+          "seed": 100001301,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001301.json"
+      },
+      {
+        "episode": {
+          "decisions": 4027,
+          "native_frames": 16108,
+          "outcome": "game_over",
+          "return": 2225.0,
+          "seconds": 3.953580856323242,
+          "seed": 100001302,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001302.json"
+      },
+      {
+        "episode": {
+          "decisions": 2711,
+          "native_frames": 10843,
+          "outcome": "game_over",
+          "return": 550.0,
+          "seconds": 3.9330217838287354,
+          "seed": 100001303,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001303.json"
+      },
+      {
+        "episode": {
+          "decisions": 4877,
+          "native_frames": 19508,
+          "outcome": "game_over",
+          "return": 2625.0,
+          "seconds": 6.416750192642212,
+          "seed": 100001304,
+          "status": "completed"
+        },
+        "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001304.json"
+      }
+    ],
+    "recorded_aggregate": {
+      "completed_returns_iqm": 2210.0,
+      "completed_returns_mean": 2097.5,
+      "completed_returns_median": 2137.5,
+      "failed_episodes": 0,
+      "finished_at": "2026-10-04T16:51:44.536268+00:00",
+      "full_natural_episodes": 20,
+      "guard_censored": 0,
+      "limitation": "Single independent-context coding run; JAX-specific public observation; no ALE equivalence claim. Censored episodes and interrupted learner status remain explicit.",
+      "natural_mean_scope": "conditional subset if any episodes are censored or failed",
+      "natural_returns_mean": 2097.5,
+      "operational_censored": 0,
+      "run_kind": "independent",
+      "runtime_and_policy_unchanged": true,
+      "status": "completed"
+    },
+    "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."
+  },
+  "freeze": {
+    "frozen_at": "2026-10-04T16:50:42.911479+00:00",
+    "information_contract": "public objects + own memory at evaluation; learning reset/step/evaluate only; fresh context; no prior policy",
+    "learner_exit_code": 0,
+    "learning_budget": {
+      "charged_native_frames": 977236,
+      "completed_native_frames": 977236,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 3782.2502331733704
+    },
+    "policy_sha256": "f23f00e0dff5d704a260a2d2a4fc0e00f475b23c7767d4e48416649d3f844464",
+    "research_artifacts": {},
+    "run_kind": "independent",
+    "runtime_manifest_file_count": 22,
+    "runtime_manifest_sha256": "8c8dae1c09bbd1cc8048313a87375015d59162a4df043efc47f97c456b7edd43",
+    "stop_certificate_required": false,
+    "stop_certificate_valid": null
+  },
+  "packed_frozen_entrypoint_record": {
+    "bytes": 12040,
+    "sha256": "f23f00e0dff5d704a260a2d2a4fc0e00f475b23c7767d4e48416649d3f844464",
+    "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/policy.py"
+  },
+  "policy_availability": "verified-frozen-source",
+  "policy_files": [
+    {
+      "bytes": 12040,
+      "relative_path": "policy.py",
+      "sha256": "f23f00e0dff5d704a260a2d2a4fc0e00f475b23c7767d4e48416649d3f844464",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/policy.py"
+    }
+  ],
+  "recorded_status": {
+    "budget": {
+      "charged_native_frames": 977236,
+      "completed_native_frames": 977236,
+      "native_frame_budget": 1000000,
+      "seconds_remaining": 3782.2502331733704
+    },
+    "evaluation_completed": 20,
+    "finished_at": "2026-10-04T16:51:44.536268+00:00",
+    "learner_exit_code": 0,
+    "learning_budget_exhausted": false,
+    "learning_deadline": "2026-10-04T17:53:44.199423+00:00",
+    "learning_finished_at": "2026-10-04T16:50:41.949214+00:00",
+    "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+    "run_kind": "independent",
+    "started_at": "2026-10-04T15:53:44.199423+00:00",
+    "state": "completed",
+    "updated_at": "2026-10-04T16:50:35.545921+00:00"
+  },
+  "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+  "schema": 1,
+  "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
+  "snapshot_sha256": "fa5aa3b95fdf943d24ebcd65c8e76e70eba0452b41a75661c716adf7a2f0d4e6",
+  "source_identity": {},
+  "source_records": {
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/config.json": {
+      "bytes": 2713,
+      "sha256": "7cac18e42f4ecbcad952147fbebeb651fa7b3f0a1af28c272886907de0ff0ee6",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/config.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001285.json": {
+      "bytes": 146,
+      "sha256": "a00322ba852196de2644e85eb0cf5fd17378493c077be7ff2189aa2627629e15",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001285.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001286.json": {
+      "bytes": 145,
+      "sha256": "dc7cb0b58393baa1d6559238604a0513bac9b8f619c1460f512154756695641a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001286.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001287.json": {
+      "bytes": 146,
+      "sha256": "9bd360a1606105e890171463732ab4357115ccb847236637c31400b5e679d1f4",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001287.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001288.json": {
+      "bytes": 146,
+      "sha256": "eb51a30c88792ef9644e21d2ac2349781f1cf2e191c704039a5f9f2465ad4155",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001288.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001289.json": {
+      "bytes": 144,
+      "sha256": "78bdb593bfad715e608182ab77ae3ccb599734dbbfafa91ef8a71f3ee9d61e9a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001289.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001290.json": {
+      "bytes": 145,
+      "sha256": "f4966ec46090e657115ebb71961018d8951d94290fd70250ad316956fa2210df",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001290.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001291.json": {
+      "bytes": 145,
+      "sha256": "50bc136b5739f94fadc635b51991a822aab3759699189583a8726bec9d9435c5",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001291.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001292.json": {
+      "bytes": 146,
+      "sha256": "afc498b8f87a550bb24d5367ba7d3000c39fdfbae7535a9ba29259c1df6f51cf",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001292.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001293.json": {
+      "bytes": 146,
+      "sha256": "27cc06b35e6ec29e10622e094aeee2bcc6526943d8eaa50197e280afce174be7",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001293.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001294.json": {
+      "bytes": 146,
+      "sha256": "2270f8ed621ab751feeab28faa69bb2d0308d3763a09c8261bd8161d6c7a74bc",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001294.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001295.json": {
+      "bytes": 145,
+      "sha256": "d52bb03ef1c7f982a88505079c80a4330e96cae5fa3e01af5b52aeb46f81dc60",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001295.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001296.json": {
+      "bytes": 146,
+      "sha256": "f9a3d8eded61689d7b947c996282b6b5a35dc627756614be8c71addc913361af",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001296.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001297.json": {
+      "bytes": 143,
+      "sha256": "030f3e11b28b3644d8932521b4bb5c06e518137469e4093971169ea08bef6481",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001297.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001298.json": {
+      "bytes": 145,
+      "sha256": "5f9f7765845aa499171ef7fb79fdc20a18b05940801bc7552439c2f3cdd285b3",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001298.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001299.json": {
+      "bytes": 146,
+      "sha256": "c26dd20c969b0a3be6302e2d777d32caa0700717db577b6cf6f12ed76044d24a",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001299.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001300.json": {
+      "bytes": 146,
+      "sha256": "5ea616ea9d9cd1f8b0fb7320205c16ec52abc061f8a81f3a1e3eaf38faa82bba",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001300.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001301.json": {
+      "bytes": 144,
+      "sha256": "59c50c622fc3265e01f70b438c3922a0f6a94adfd2099f9530d398e59a6bf0aa",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001301.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001302.json": {
+      "bytes": 145,
+      "sha256": "5300921955f91ac14307feb97f2062b07228bc4393ada41378ae8782fdfabeb2",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001302.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001303.json": {
+      "bytes": 145,
+      "sha256": "48218ae1cf8bd08d5c56a32f13225ff70c6847ee63a4faa81623f3cf0883232b",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001303.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001304.json": {
+      "bytes": 145,
+      "sha256": "4e642d47d0db96331b8b042a1f104c0b115ec3da5e8f9c2bf5d3d84496914b13",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/evaluation/seed-100001304.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/freeze.json": {
+      "bytes": 1673,
+      "sha256": "cf00c10174150610bf3d29a3ecf98c800678e7f95bb0c57761a04ff8bc8e0c0c",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/freeze.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/policy.py": {
+      "bytes": 12040,
+      "sha256": "f23f00e0dff5d704a260a2d2a4fc0e00f475b23c7767d4e48416649d3f844464",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/frozen/policy.py"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/result.json": {
+      "bytes": 3615,
+      "sha256": "8a148da569aead9424e734074a000a83102a570b021a154f16683866e18e03b4",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/result.json"
+    },
+    ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/status.json": {
+      "bytes": 1061,
+      "sha256": "291063d2642d6a85e1d33664aa2ef027a6bfc61e3794fbd020d7ebbd95b6b6ea",
+      "source_path": ".local/jaxatari/runs/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/status.json"
+    }
+  },
+  "status_category": "completed"
+}

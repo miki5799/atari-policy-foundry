@@ -1,5 +1,23 @@
 # Current research state
 
+## Shared GitHub and local workspace consolidated — 13 October 2026
+
+Local and GitHub main now have the same coordination and overview role.
+All Foundry branches and original tags are published under their local names,
+including formerly local-only history snapshots; no implementation histories
+were rewritten or merged together. BRANCHES.md and CONTRIBUTING.md route work.
+All 76 central-run artifact snapshots include 65 byte-verified frozen policy sets,
+available final episode records, failures, stop/freeze identity and source hashes.
+The selected result tables retain their 8 October scientific scope.
+The NUDGE archive adds two method reports and Seaquest/Frostbite component variants.
+External JAXAtari completed changes and a clearly provisional working-state capture
+are preserved as exact patches/source selections; source checkouts stay untouched.
+Runs remain local to the designated research machine. Raw stores, registries,
+environments and caches remain local; essential evidence is exported into Git.
+This consolidation launches no games/learners and consumes no frames or panels.
+Evidence: archive/consolidation-20261013.json, results/run-artifacts.json,
+archive/nudge-foundry/README.md, archive/source-workspaces/jaxatari-fidelity/README.md.
+
 ## Dashboard critical review — 13 October 2026
 
 Standalone dashboard source `feat/research-workspace-redesign@1fde0de` reviewed;

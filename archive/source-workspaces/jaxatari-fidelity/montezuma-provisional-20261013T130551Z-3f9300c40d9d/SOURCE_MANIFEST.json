@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-13T13:05:51.893373+00:00",
+  "source_repository": {
+    "label": "JAXAtari",
+    "url": "https://github.com/miki5799/JAXAtari",
+    "upstream_url": "https://github.com/k4ntz/JAXAtari"
+  },
+  "source_ref": "montezuma-fidelity dirty tracked working tree",
+  "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+  "base_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+  "scope": "Provisional time/hash-pinned working source; not committed, tested, evaluated or a new result. Untracked files are outside this capture.",
+  "capture_identity": "3f9300c40d9dfcf2d5137b4352f891cd06e42a80e243a4f7487f633350d2f9be",
+  "capture_started_at": "2026-10-13T13:05:51.738405+00:00",
+  "capture_finished_at": "2026-10-13T13:05:51.893373+00:00",
+  "capture_attempt": 1,
+  "files": [
+    {
+      "source_path": "src/jaxtari/games/jax_montezumarevenge.py",
+      "path": "source/src/jaxtari/games/jax_montezumarevenge.py",
+      "git_blob": null,
+      "sha256": "f804cd4d7f3637db0e43575bb0cbade569e4eaddb8e2922bbb67dd485dbe9869",
+      "bytes": 80191,
+      "base_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+      "state": "uncommitted tracked working file"
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/core.py",
+      "path": "source/src/jaxtari/games/montezuma_revenge/core.py",
+      "git_blob": null,
+      "sha256": "2db220a7087674fcb0cdb2b03570a6c1b656ea8d27c09b46353e1703b6f34bf7",
+      "bytes": 10997,
+      "base_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+      "state": "uncommitted tracked working file"
+    },
+    {
+      "source_path": "src/jaxtari/games/montezuma_revenge/renderer.py",
+      "path": "source/src/jaxtari/games/montezuma_revenge/renderer.py",
+      "git_blob": null,
+      "sha256": "e07efa1dc7113f07240bf0ab0b7d7f04a814d35bf983c3625c6ea46bd36e4052",
+      "bytes": 50579,
+      "base_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+      "state": "uncommitted tracked working file"
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "source/LICENSE",
+      "git_blob": "95eac49e874d0fb3770d5960e6c75f5f83d9cb94",
+      "sha256": "e068cdb97839d343320ab35dd3ece846e6041ab1eaf769d66d13c0ae18c84346",
+      "bytes": 1087,
+      "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31"
+    }
+  ],
+  "patch": {
+    "path": "433b5750-to-working.patch",
+    "sha256": "375f82b4e98969cbae16326a98815074ac9a406095bac09d0cd2704eee2167a9",
+    "bytes": 17327,
+    "base_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "target_commit": null,
+    "format": "git diff --binary --full-index HEAD"
+  },
+  "donor_observation_before": {
+    "head": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "index_sha256": "8edefb9feaac707d334c96c08cc8e4e115760d873a4cb8c392232aa8a5218338",
+    "tracked_status": " M src/jaxtari/games/jax_montezumarevenge.py\n M src/jaxtari/games/montezuma_revenge/core.py\n M src/jaxtari/games/montezuma_revenge/renderer.py\n",
+    "tracked_diff_sha256": "375f82b4e98969cbae16326a98815074ac9a406095bac09d0cd2704eee2167a9",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "donor_observation_after": {
+    "head": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
+    "index_sha256": "8edefb9feaac707d334c96c08cc8e4e115760d873a4cb8c392232aa8a5218338",
+    "tracked_status": " M src/jaxtari/games/jax_montezumarevenge.py\n M src/jaxtari/games/montezuma_revenge/core.py\n M src/jaxtari/games/montezuma_revenge/renderer.py\n",
+    "tracked_diff_sha256": "375f82b4e98969cbae16326a98815074ac9a406095bac09d0cd2704eee2167a9",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "donor_unchanged_during_capture": true,
+  "selected_working_file_hashes_rechecked": true
+}

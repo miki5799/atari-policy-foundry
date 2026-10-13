@@ -18712,5 +18712,19 @@
     "additional_coordination_ref": "history/2026-10-12/publication-coordination",
     "concurrent_completed_diagnostic_ref": "history/2026-10-12/montezuma-finalized-diagnostic",
     "scope": "Private reading surface and historical preservation only; concurrent diagnostic is independently scoped. Selected results keep their 8 October snapshot; raw stores and history-local stay local."
+  },
+  "shared_foundry_consolidation_20261013": {
+    "date": "2026-10-13",
+    "status": "consolidated-shared-main",
+    "repository": "https://github.com/miki5799/atari-policy-foundry",
+    "evidence": "archive/consolidation-20261013.json",
+    "all_local_branches_published": true,
+    "run_execution": "designated-local-machine-only",
+    "portable_run_records": 76,
+    "frozen_policy_sets": 65,
+    "new_native_frames": 0,
+    "new_final_panels": 0,
+    "learner_launches": 0,
+    "scope": "Git/evidence consolidation only; historical result and provisional-source scopes unchanged."
   }
 }
