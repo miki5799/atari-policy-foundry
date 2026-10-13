@@ -18880,7 +18880,7 @@
     "evidence": "eval/montezuma-jax-transfer-20260924@c58b753:research/evaluations/montezuma-parity-room23-20261013/RESULT.md"
   },
   "montezuma_landing_demo_20261013": {
-    "status": "reserved-render-replay",
+    "status": "completed-landing-demonstrator",
     "at": "2026-10-13T19:56:19.661405+00:00",
     "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-landing-demo-20261013/reservation.json",
     "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013",
@@ -18891,6 +18891,13 @@
     ],
     "new_seeds": [],
     "frame_cap": 5000,
-    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused."
+    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
+    "completed_at": "2026-10-13T20:05:22.232260+00:00",
+    "native_frames_charged": 480,
+    "new_policy_decisions": 0,
+    "tests_created_or_run": 0,
+    "evidence": "eval/montezuma-jax-transfer-20260924@1690140980860df7f2e9290959621544af3243c4:research/evaluations/montezuma-landing-demo-20261013/README.md",
+    "video": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013/landing-fix-demo-en.mp4",
+    "limitations": "Isolated landing demonstration only. Retained position-prefix evidence; same inputs. ALE display alignment+1tick explicitly labeled. No pixel-perfect or full-state fidelity claim; no policy, source or room23 work."
   }
 }

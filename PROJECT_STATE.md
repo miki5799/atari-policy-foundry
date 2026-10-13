@@ -1,5 +1,21 @@
 # Current research state
 
+## Montezuma isolated landing demonstrator — 13 October 2026
+
+English39.8s chapter explains first Player divergence130 vs landing131,
+then explicitly rewinds and applies only the actual isolated landing snapshot.
+Fast-forward, all-native-frame slow motion, full-room/detail views, coordinate
+outlines, landing event markers and matched-prefix progress129→588. Same retained
+ALE inputs in all three arms. Captured160 transitions/arm,480 total using consumed
+diagnostic seeds; no new policy decisions, seeds, tests, source fixes or room23 work.
+ALE screenshot pose lags RAM one tick in this scene; video explicitly labels
+state/image indices and aligns ALE image+1tick. Agreement is Player coordinates,
+not complete state/pixel fidelity; no downstream policy-action cause asserted.
+1520×800,30fps,H.264; metadata/previews checked and full MP4 decoded successfully.
+Video: outputs/montezuma-landing-demo-20261013/landing-fix-demo-en.mp4.
+Evidence: eval/montezuma-jax-transfer-20260924@1690140,
+research/evaluations/montezuma-landing-demo-20261013/README.md.
+
 ## Montezuma persistent OC diagnosis and first room23 dynamic correction — 13 October 2026
 
 JAXAtari montezuma-fidelity@7ceea568 integrates OC-Parity alignment ee1ff00e,
