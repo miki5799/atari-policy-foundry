@@ -1,5 +1,20 @@
 # Current research state
 
+## Montezuma first-level continuation — partial, 13 October 2026
+
+JAXAtari montezuma-fidelity@6038c0cf retains native climbing, skull, snake,
+item, timer/RNG and bonus corrections; original policy unchanged. Local bonus
+suffix reached20900 and natural JAX end11322, matching ALE through11311.
+Reset arm on642a26cc reached18900 and exposed an earlier shared walking-mask
+regression at3745. Final room20 isolation was not re-evaluated: user stopped
+agents and further tests/regressions after more than80min. Full parity remains
+unverified; static object/pixel differences and next-level semantics remain.
+Batched JIT/checkpoint suffixes now6–11s; earlier repeated reset prefixes were
+inefficient. No tests developed/run or held-out claim. Evidence
+ eval/montezuma-jax-transfer-20260924@f51763b:
+research/evaluations/montezuma-fidelity-frontier-20261013/RESULT.md.
+Consumed reusable JAX100001790; see canonical ledger for retained arm totals.
+
 ## Paper visual design study v2 — 13 October 2026
 
 Bolder alternative retained at publication/supervisor-review-20261008@27effc9,
