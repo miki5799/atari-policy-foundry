@@ -2,7 +2,10 @@
 
 ## MZR diagnosis workflow preferences — 13 October 2026
 
-User separates new test development from fidelity fixes; prioritize targeted
+User excludes test development and comprehensive suites from current MZR work.
+Coordinator implements fixes personally in chronological discrepancy order, starting
+with native mismatch130; agents only diagnose upcoming sections. Prefer provisional
+logic and short compiled probes/original-policy segments. Prioritize targeted
 empirical evidence and reuse compiled evaluators. Treat plateaus as opportunities
 for parallel causal work, not universal stopping rules. Subagents/tools and interim
 conclusions explicitly permitted; report actual running status. Preserve failures,
