@@ -1,5 +1,14 @@
 # Current research state
 
+## Paper visual design study v2 — 13 October 2026
+
+Bolder alternative retained at publication/supervisor-review-20261008@27effc9,
+output/pdf/paper-design-v2/: two visually checked PDF pages, dark oversized
+teaser, illustrated method and six-game plots. Object geometry, A/B trajectories
+and pseudocode explicitly schematic; upstream game image not a policy replay.
+Same 8 October exploratory data and limitations as v1; no new frames, gameplay,
+evaluation, seeds or consumed panels. Reproducible source and input hashes saved.
+
 ## Paper visual design study — 13 October 2026
 
 Publication branch `publication/supervisor-review-20261008@fb8fff6` retains a

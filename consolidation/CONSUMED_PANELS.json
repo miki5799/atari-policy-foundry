@@ -1,4 +1,5 @@
 {
+  "paper_design_v2_20261013": {"branch_commit": "publication/supervisor-review-20261008@27effc9", "evidence": "output/pdf/paper-design-v2/source-manifest.json", "new_frames": 0, "new_panels": 0, "scope": "Visual redesign of retained exploratory evidence; no evaluation."},
   "paper_design_20261013": {"branch_commit": "publication/supervisor-review-20261008@fb8fff6", "evidence": "output/pdf/paper-design-v1/source-manifest.json", "new_frames": 0, "new_panels": 0, "scope": "Rendering retained exploratory data only; historical qualifications unchanged."},
   "schema": 1,
   "as_of": "2026-09-12",
