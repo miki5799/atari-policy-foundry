@@ -1,5 +1,16 @@
 # Current research state
 
+## Paper visual design study — 13 October 2026
+
+Publication branch `publication/supervisor-review-20261008@fb8fff6` retains a
+visually checked two-page PDF with teaser, method diagram and six-game episode
+plots in `output/pdf/paper-design-v1/`. English prose is proposed layout copy,
+not the shared manuscript. Data retain the 8 October exploratory scope,
+Frostbite replay and Kangaroo horizon qualifications. Upstream game illustrations
+are explicitly not learned-policy replays. Source hashes, plotted records,
+standalone vector figures and build script accompany the PDF. No game execution,
+new frames, seeds, evaluations or panel consumption. No push.
+
 ## Montezuma first-snake collision demonstrator — 13 October 2026
 
 English40.03s chapter: identical recorded first-jump inputs from reachable ALE
