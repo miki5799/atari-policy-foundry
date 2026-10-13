@@ -1,5 +1,22 @@
 # Current research state
 
+## Storage re-audit — 13 October 2026
+
+Read-only file inventory confirms30.098GB allocated file blocks /29.756GB logical
+bytes in the project; six external worktrees add61.571MB blocks. Central runstores
+18.150GB plus8.379GB nested in older worktrees dominate. Central capsule4.708GB
+is mostly learner-generated history JSON, not duplicate initial input capsules.
+All3846 central capsule JSON/JSONL files compressed in memory with exact round
+trips:4.665GB ->79.195MB. One998.480MB Seaquest prior/history pair is SHA256-identical.
+Combined5.584GB logical savings potential, excluding archive overhead/APFS effects;
+no originals deleted or runtime/storage formats changed. All history databases
+20.549GB blocks, mostly compressed; two4096-row samples suggest indexed block
+compression merits prototyping, with exact JSON and original quotas preserved.
+Fresh GitHub bare clone52.448MB plus main tracked blobs27.871MB confirms80.3MB.
+Three old central records still say learning; ps denied, stopped writers unproven.
+No games, learners, tests, frames, reservations or panel consumption. Evidence:
+research/jaxatari/coordination/storage-audit-20261013/evidence.json.
+
 ## Montezuma isolated landing demonstrator — 13 October 2026
 
 English39.8s chapter explains first Player divergence130 vs landing131,

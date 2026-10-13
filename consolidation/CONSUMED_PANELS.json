@@ -9984,6 +9984,19 @@
   "maintenance_events": [
     {
       "date": "2026-10-13",
+      "action": "read-only-storage-re-audit",
+      "status": "measured-no-cleanup",
+      "evidence": "research/jaxatari/coordination/storage-audit-20261013/evidence.json",
+      "scope": "File inventory, fresh remote Git clone, full lossless capsule JSON compression probe, exact history duplicate verification and two SQLite row-format samples. Original files/runtimes/registry preserved.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false,
+      "limits": "Non-atomic file inventory; allocated blocks are not APFS-exclusive reclaim. Three old learning statuses; ps denied. History format savings only two row samples, no full format migration."
+    },
+    {
+      "date": "2026-10-13",
       "action": "standalone-dashboard-critical-review",
       "status": "reviewed-findings-not-fixed",
       "standalone_branch": "feat/research-workspace-redesign",

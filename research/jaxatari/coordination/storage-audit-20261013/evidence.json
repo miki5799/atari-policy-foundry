@@ -1,0 +1,353 @@
+{
+  "measurement": {
+    "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+    "timestamp": "2026-10-13T22:01:16+0200",
+    "seconds": 7.339777946472168,
+    "errors": [
+      [
+        "/private/tmp/atari-sol-pair-coordination",
+        "registered worktree absent"
+      ]
+    ],
+    "external": [
+      "/Users/mikaelhailu/.codex/worktrees/71f3/atari_policy_foundry_mirror",
+      "/Users/mikaelhailu/.codex/worktrees/770a/atari_policy_foundry_mirror",
+      "/Users/mikaelhailu/.codex/worktrees/a42c/atari_policy_foundry_mirror",
+      "/Users/mikaelhailu/dev/_atari_foundry_worktrees/canonical",
+      "/Users/mikaelhailu/dev/_atari_foundry_worktrees/discovery",
+      "/Users/mikaelhailu/dev/_atari_foundry_worktrees/seaquest-validation"
+    ],
+    "inode_unique_bytes": 29811974819,
+    "inode_unique_blocks": 30159339520
+  },
+  "project_total": {
+    "logical_bytes": 29756353576,
+    "allocated_file_blocks_bytes": 30097768448,
+    "files": 120060
+  },
+  "external_total": {
+    "logical_bytes": 55621243,
+    "allocated_file_blocks_bytes": 61571072,
+    "files": 2412
+  },
+  "groups": {
+    ".local/jaxatari/runs": {
+      "logical_bytes": 18089783085,
+      "allocated_file_blocks_bytes": 18150281216,
+      "files": 14717
+    },
+    ".local/jaxatari/worktrees": {
+      "logical_bytes": 8481400621,
+      "allocated_file_blocks_bytes": 8571314176,
+      "files": 28789
+    },
+    ".local/jaxatari/capsules": {
+      "logical_bytes": 231160971,
+      "allocated_file_blocks_bytes": 231522304,
+      "files": 173
+    },
+    ".local/jaxatari/sources": {
+      "logical_bytes": 13608716,
+      "allocated_file_blocks_bytes": 19525632,
+      "files": 2590
+    },
+    ".local/jaxatari/upstream": {
+      "logical_bytes": 42479118,
+      "allocated_file_blocks_bytes": 43368448,
+      "files": 385
+    },
+    ".local/jaxatari/venv": {
+      "logical_bytes": 608960824,
+      "allocated_file_blocks_bytes": 633888768,
+      "files": 10652
+    },
+    ".venv": {
+      "logical_bytes": 463011342,
+      "allocated_file_blocks_bytes": 489967616,
+      "files": 11971
+    },
+    ".local/jaxatari/harness-analysis": {
+      "logical_bytes": 434025938,
+      "allocated_file_blocks_bytes": 485773312,
+      "files": 19391
+    },
+    ".local/jaxatari/evaluations": {
+      "logical_bytes": 477725422,
+      "allocated_file_blocks_bytes": 511201280,
+      "files": 14644
+    },
+    ".local/jaxatari/archives": {
+      "logical_bytes": 56775367,
+      "allocated_file_blocks_bytes": 57536512,
+      "files": 118
+    },
+    ".git": {
+      "logical_bytes": 362200470,
+      "allocated_file_blocks_bytes": 368271360,
+      "files": 1763
+    }
+  },
+  "worktree_local_subgroups": {
+    "other": {
+      "logical_bytes": 151468494,
+      "allocated_file_blocks_bytes": 177274880,
+      "files": 11024
+    },
+    "kangaroo-preflight-20260907-02": {
+      "logical_bytes": 1864,
+      "allocated_file_blocks_bytes": 16384,
+      "files": 4
+    },
+    "runs": {
+      "logical_bytes": 8316351646,
+      "allocated_file_blocks_bytes": 8378793984,
+      "files": 17125
+    },
+    "kangaroo-dense-preflight-20260907-01": {
+      "logical_bytes": 1478,
+      "allocated_file_blocks_bytes": 12288,
+      "files": 3
+    },
+    "prepared": {
+      "logical_bytes": 239582,
+      "allocated_file_blocks_bytes": 364544,
+      "files": 57
+    },
+    "preflight-seaquest": {
+      "logical_bytes": 285612,
+      "allocated_file_blocks_bytes": 454656,
+      "files": 63
+    },
+    "pool-checks-20260915": {
+      "logical_bytes": 2323785,
+      "allocated_file_blocks_bytes": 3514368,
+      "files": 454
+    },
+    "videos": {
+      "logical_bytes": 2798215,
+      "allocated_file_blocks_bytes": 2818048,
+      "files": 8
+    },
+    "diagnostic-seaquest-binding": {
+      "logical_bytes": 391,
+      "allocated_file_blocks_bytes": 8192,
+      "files": 2
+    },
+    "checks": {
+      "logical_bytes": 7929554,
+      "allocated_file_blocks_bytes": 8056832,
+      "files": 49
+    }
+  },
+  "capsule_types": {
+    "JSON/JSONL": {
+      "logical_bytes": 4664857750,
+      "allocated_file_blocks_bytes": 4677009408,
+      "files": 3846
+    },
+    "Python": {
+      "logical_bytes": 11336911,
+      "allocated_file_blocks_bytes": 16936960,
+      "files": 2295
+    },
+    "other": {
+      "logical_bytes": 9002272,
+      "allocated_file_blocks_bytes": 10620928,
+      "files": 531
+    },
+    "Markdown": {
+      "logical_bytes": 2006277,
+      "allocated_file_blocks_bytes": 3182592,
+      "files": 470
+    }
+  },
+  "compression_probes": [
+    {
+      "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/capsule/v4_long_eval_0.jsonl",
+      "original_bytes": 181941857,
+      "gzip6_bytes": 3428339,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-mspacman-a3-sol61-xhigh-20261002-01/capsule/inspect_history_2.json",
+      "original_bytes": 169703770,
+      "gzip6_bytes": 2589537,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/capsule/edge_trace.jsonl",
+      "original_bytes": 163004901,
+      "gzip6_bytes": 1646325,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/capsule/best_trace.jsonl",
+      "original_bytes": 141676275,
+      "gzip6_bytes": 1408506,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/capsule/validation_b_final_2.jsonl",
+      "original_bytes": 99920355,
+      "gzip6_bytes": 2012219,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/capsule/hunt2_result_0_history.json",
+      "original_bytes": 94392828,
+      "gzip6_bytes": 1454274,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-frostbite-a31-sol61-xhigh-20261004-01/capsule/history_v9_7_prefix.json",
+      "original_bytes": 89090656,
+      "gzip6_bytes": 1793792,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/capsule/v2_2_history.json",
+      "original_bytes": 88246158,
+      "gzip6_bytes": 1343271,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/capsule/hunt2_result_1_history.json",
+      "original_bytes": 87857037,
+      "gzip6_bytes": 1364569,
+      "roundtrip_verified": true
+    },
+    {
+      "path": ".local/jaxatari/runs/jaxatari-mspacman-a3-sol61-xhigh-20261002-01/capsule/protected_history_18.json",
+      "original_bytes": 82921339,
+      "gzip6_bytes": 1261469,
+      "roundtrip_verified": true
+    }
+  ],
+  "history_exact_duplicates": [
+    {
+      "sha256": "63e61956855ca7ce9217e5db693ef28367295302e07391bc900700821866e1ed",
+      "bytes_per_copy": 998480112,
+      "paths": [
+        ".local/jaxatari/worktrees/seaquest-v4.1.4-continuation/.local/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01/capsule/prior/public-history.sqlite.gz",
+        ".local/jaxatari/worktrees/seaquest-v4.1.4-100m-restart/.local/jaxatari/runs/jaxatari-seaquest-v414-100m-sol-xhigh-20260916-03/private/public-history.sqlite.gz"
+      ]
+    }
+  ],
+  "all_history_databases": {
+    "logical_bytes": 20515352456,
+    "allocated_file_blocks_bytes": 20548730880,
+    "files": 121
+  },
+  "full_central_capsule_json_compression": {
+    "files": 3846,
+    "original_bytes": 4664857750,
+    "gzip6_bytes": 79195087,
+    "saved_logical_bytes": 4585662663,
+    "all_roundtrips_verified": true,
+    "seconds": 26.019953727722168,
+    "scope": "all central runs/capsule JSON and JSONL; original files untouched; compressed streams only in memory; per-file gzip level 6, archive overhead excluded"
+  },
+  "published_clone": {
+    "bare_clone_logical_bytes": 52448133,
+    "bare_clone_allocated_bytes": 53284864,
+    "main_tracked_blob_bytes": 27870775,
+    "main_files": 1302,
+    "default_main": "f6b49f7187be682e85a60cbc0e4caab7bcba9427",
+    "refs": 229,
+    "method": "fresh bare clone directly from private github-review remote; main tracked blob sizes; checkout block allocation not measured"
+  },
+  "history_format_probes": {
+    "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-01/private/public-history.sqlite",
+    "source_scope": "one nonterminal-status central MsPacman database; read-only; two 4096-row ordered samples; no complete format migration or quota change",
+    "layout": {
+      "logical_database_bytes": 574046208,
+      "freelist_pages": 0,
+      "history_table_unused_bytes": 375680574,
+      "history_rows": 122880
+    },
+    "samples": [
+      {
+        "offset": 0,
+        "rows": 4096,
+        "stored_zlib_blobs_with_length_prefixes_bytes": 6420680,
+        "gzip_of_stored_blobs_bytes": 4327178,
+        "decompressed_exact_json_with_length_prefixes_bytes": 177007981,
+        "gzip_of_exact_json_block_bytes": 2567829,
+        "exact_json_roundtrip_verified": true,
+        "stored_blobs_sha256": "a1bfc84dcd8c44976e718732368704e38c0b15294706bbca434c251b21b39d55"
+      },
+      {
+        "offset": 114688,
+        "rows": 4096,
+        "stored_zlib_blobs_with_length_prefixes_bytes": 6340108,
+        "gzip_of_stored_blobs_bytes": 4204202,
+        "decompressed_exact_json_with_length_prefixes_bytes": 174325797,
+        "gzip_of_exact_json_block_bytes": 2496286,
+        "exact_json_roundtrip_verified": true,
+        "stored_blobs_sha256": "1713503a73e1e1283cdfb1d553ef7951cd1b2b521e4b308d35614c3ca4ae0c3d"
+      }
+    ],
+    "limitations": "Exact public row JSON preserved, not original compressed blob serialization or SQLite file. Branch/depth indexes, full-file reconstruction, all-run sampling, random access, CPU and original logical quota accounting remain unimplemented and unvalidated."
+  },
+  "schema": "foundry-storage-audit-v1",
+  "coordination_base_commit": "a3b56537b37631eebaab83b8e9c4867fc3c5687d",
+  "definitions": {
+    "runstore": "Per-run input/configuration, reservations, working learner capsule, private public-history database, candidate/frozen policies, events, final episodes, failures and receipts. Found centrally and inside older worktrees.",
+    "capsule": "Fresh sanitized learner workspace at launch; after a run it may contain agent-generated JSON histories, tools, policy candidates and notes. Central capsule bytes are not equivalent to duplicate initial input bytes.",
+    "sources": "Pinned Git source checkouts, separate from installed Python environments and upstream simulator assets.",
+    "runtime": "Pinned executable code, interpreter, packages and simulator/assets needed to reproduce a historical run. A checksum identifies bytes but cannot restore unavailable dependencies.",
+    "evaluations": "Separate diagnostic/replay/source exports and checkpoints; final evaluation records also occur within private runstores.",
+    "archives": "Retained older evidence; .retention ZIPs also occur inside runstores. Preserve archives and their manifests together.",
+    "registry": "Small authoritative operational reservation/consumption/lifecycle metadata, not the raw experiment data."
+  },
+  "findings": {
+    "central_runstores_allocated_bytes": 18150281216,
+    "nested_runstores_allocated_bytes": 8378793984,
+    "central_run_capsules_allocated_bytes": 4707749888,
+    "exact_duplicate_history_logical_bytes_avoidable": 998480112,
+    "measured_json_compression_plus_duplicate_logical_savings_bytes": 5584142775,
+    "central_status_records": {
+      "completed": 63,
+      "failed": 6,
+      "cancelled": 4,
+      "learning": 3
+    },
+    "old_learning_status_records": "Three MsPacman records dated 2026-09-30 still say learning; process inspection denied by sandbox, writers not established absent."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Offline lossless verified archiving of all central capsule JSON/JSONL, after proving stopped writers. Preserve original paths, content hashes and a working reader/restore path.",
+      "measured_scope": "3846 files, 4664857750 bytes to 79195087 gzip bytes; all exact round trips verified. Archive overhead and APFS reclaim excluded."
+    },
+    {
+      "priority": 2,
+      "action": "One immutable retained Seaquest history with explicit references and tested restore/materialization for both historical paths.",
+      "measured_scope": "998480112 byte-identical bytes duplicated; two SHA256 hashes matched."
+    },
+    {
+      "priority": 3,
+      "action": "Centralize older runstores and inventory/dematerialize clean worktrees only after unique ignored evidence and dirty source changes are secured.",
+      "measured_scope": "8378793984 allocated file-block bytes of runstores inside worktrees; moving alone saves no storage."
+    },
+    {
+      "priority": 4,
+      "action": "Make future retention cover private, capsule and host uniformly across intended scaffold versions; do not upgrade historical frozen runs.",
+      "historical_scope": "storage-retention-20260914 implemented broader retention for OpenCode/reimagined; other scaffold versions require explicit ports."
+    },
+    {
+      "priority": 5,
+      "action": "Prototype indexed block-compressed history, retaining exact public JSON, observation access and original logical budget accounting.",
+      "measured_scope": "Two 4096-row samples from one SQLite show about40% less gzip output than gzip of stored individually zlib-compressed blobs. No all-run estimate or format adoption."
+    }
+  ],
+  "limitations": [
+    "Read-only research inventory, compression and hash probes; original research data and runtimes untouched. Only coordination documentation/evidence added.",
+    "Decimal MB/GB. Logical bytes differ from allocated file blocks; file blocks do not establish exclusive APFS usage or actual reclaimable space. No directory allocation counted.",
+    "No symlink targets followed, no hardlink duplicates found; APFS clone/snapshot sharing not measured. Six external worktrees separately measured, one absent registered worktree recorded.",
+    "Not atomic across concurrently edited files; measurement timestamp is original inventory time. Dashboard video symlink target and original external Seaquest/NUDGE/JAXAtari source repos excluded.",
+    "Exact duplicate scan limited to same-sized history databases larger than1MB; not a global content deduplication audit.",
+    "Published size: fresh remote bare clone52.448MB plus main tracked blobs27.871MB; complete checkout allocation not measured.",
+    "No policies executed, game frames, tests, model/learner launches, reservations or panels consumed. Registry unchanged."
+  ]
+}
