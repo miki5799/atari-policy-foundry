@@ -50,7 +50,7 @@ def main():
         p.add_argument("--max-chars", type=int, default=3000)
         p.add_argument("--offset", type=int, default=0)
         p.add_argument("--match", help="Literal substring, case insensitive")
-        p.add_argument("--section", help="Exact Markdown heading text")
+        p.add_argument("--section", help="Exact ATX Markdown heading text; fenced code is ignored")
         p.add_argument("--context-lines", type=int, default=2)
         p.add_argument("--max-hits", type=int, default=5)
     args = parser.parse_args()
@@ -92,9 +92,19 @@ def main():
     if args.section:
         found = False
         selected = []
+        fence = None
         for number, line in numbered:
-            heading = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
-            if not found and heading and heading[2] == args.section:
+            marker = re.match(r"^ {0,3}(`{3,}|~{3,})([^\n]*)", line)
+            in_code = fence is not None
+            if fence:
+                if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                    fence = None
+            elif marker and (marker[1][0] != "`" or "`" not in marker[2]):
+                fence = (marker[1][0], len(marker[1]))
+                in_code = True
+            heading = None if in_code else re.match(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*$", line)
+            title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[2]).strip() if heading else None
+            if not found and heading and title == args.section:
                 found = True
                 depth = len(heading[1])
             elif found and heading and len(heading[1]) <= depth:

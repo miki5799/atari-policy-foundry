@@ -54,5 +54,10 @@
   "stale_source_rejected": true,
   "repeat_network_fetches": 0,
   "context": "Coordinator documentation only; no learner export, provider inference or frames.",
-  "immutable_metadata_drift_rejected": true
+  "immutable_metadata_drift_rejected": true,
+  "peer_review_fenced_heading_case": {
+    "fenced_false_heading_ignored": true,
+    "fenced_heading_inside_selected_section_retained": true,
+    "literal_trailing_hash_preserved": true
+  }
 }
