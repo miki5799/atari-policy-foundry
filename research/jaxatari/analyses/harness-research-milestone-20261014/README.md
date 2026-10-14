@@ -7,6 +7,8 @@ Stand: 14. Oktober 2026. Entwickelt auf `work/harness-research-20261014`, Koordi
 - [Einzelvergleich und Spielauswahl](STUDY_DESIGN.md) samt [noch ungefrorenem Pilotvertrag](journal_pilot_contract.json): Journal-Instruktion als einziger Faktor, kleiner deskriptiver Pilot und explizite offene Budget-/Startgates.
 - `seed_diagnosis.py`: begrenzter öffentlicher identischer-Aktions-Seedtest, standardmäßig nur Plan; Ausführung braucht Rootbinding und vorherige Reservierung.
 - `study_tools.py`: sanitisierten Armpreview exportieren, Vertragsgates prüfen und Ergebnisse auf Learner-/Blockebene reduzieren. Kein Launcher und kein Reservierungswerkzeug.
+- `qualify_public_api.py` samt `PUBLIC_API_QUALIFICATION.json`: tatsächliche exportierte King-Kong-Public-API gelesen/importiert und Signaturen geprüft, ohne Constructor-/Brokercall. Vor echter Diagnose bleiben Root-Broker-/Runtimebeleg und exakte zukünftige Capsulemanifestprüfung nötig.
+- [Seaquest-Mechanismuskandidat](SEAQUEST_MOTION.md): Originaltrackfunktion der neueren eingefrorenen Policy mit synthetischen und kleinen gespeicherten öffentlichen Beobachtungspaaren geprüft; kein lokaler Gameplayfix behauptet.
 
 Reproduktion im Repository ohne Runtimeinstallation:
 
@@ -18,6 +20,6 @@ python3 research/jaxatari/analyses/harness-research-milestone-20261014/seed_diag
 python3 research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py validate-contract research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json
 ```
 
-Der letzte Befehl liefert aktuell absichtlich Exit1 mit offenen Gates. Für lokale Neuaufnahme von Kostenfeldern kann `analyze_inventory.py --capture-raw-root ABSOLUTER_REPOSITORYPFAD` verwendet werden. Diese Option liest nur native abgeschlossene Usageevents und ausgewählte nicht geheime Identitäten der neun angegebenen Runs. Gespräche, Credentials, Policies, laufende Prozesse und native Zustände werden nicht exportiert. `cost_inputs.json` ermöglicht anschließend dieselbe Offlineanalyse ohne lokale Rohdaten.
+Der letzte Befehl liefert aktuell absichtlich Exit1 mit offenen Source-/Runtime-/Panel-/Diagnosegates; das erste Pilotbudget ist ausdrücklich entschieden, zukünftige1M-Budgetbedeutung bleibt offen. Für lokale Neuaufnahme von Kostenfeldern kann `analyze_inventory.py --capture-raw-root ABSOLUTER_REPOSITORYPFAD` verwendet werden. Diese Option liest nur native abgeschlossene Usageevents und ausgewählte nicht geheime Identitäten der neun angegebenen Runs. Gespräche, Credentials, Policies, laufende Prozesse und native Zustände werden nicht exportiert. `cost_inputs.json` ermöglicht anschließend dieselbe Offlineanalyse ohne lokale Rohdaten.
 
 Rohdaten, historische Verifikation, Policies, Laufzeit-/Bewertungsverträge, Registry und Ledger bleiben unverändert. Keine neuen Modellaufrufe, reservierten Panels oder Gameplayframes. Die Ausführung der synthetischen Tests zählt nicht als Simulatorvalidierung oder wissenschaftlicher Piloterfolg.

@@ -9,14 +9,78 @@ The coordinator must start the already qualified diagnostic broker separately.
 from __future__ import annotations
 
 import argparse
+import ast
 from collections import defaultdict
 import hashlib
 import importlib
+import inspect
 import json
 from pathlib import Path
 import sys
 
 TRANSPORT_FIELDS = {"seed", "session", "history", "history_id", "timestamp", "seconds"}
+PUBLIC_FILES = {"AGENTS.md", "RUN.md", "GAME.md", "TOOLS.md", "lab.py", "environment.py"}
+
+
+def file_sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def public_api_shape(source):
+    """Inspect the actual exported API source without opening a broker session."""
+    module = ast.parse(source)
+    classes = [n for n in module.body if isinstance(n, ast.ClassDef) and n.name == "Environment"]
+    if len(classes) != 1:
+        raise ValueError("Expected exactly one public Environment class")
+    functions = {n.name: n for n in classes[0].body if isinstance(n, ast.FunctionDef)}
+    expected = {"reset": (["self", "seed"], ["max_decisions"]),
+                "step": (["self", "action"], ["annotation"]),
+                "close": (["self"], [])}
+    shapes = {}
+    for name, (positional, keyword) in expected.items():
+        node = functions.get(name)
+        if node is None:
+            raise ValueError("Public API method missing: " + name)
+        a = node.args
+        shape = ([p.arg for p in a.posonlyargs + a.args], [p.arg for p in a.kwonlyargs])
+        if shape != (positional, keyword) or a.vararg or a.kwarg:
+            raise ValueError("Public API signature is not qualified: " + name)
+        shapes[name] = {"positional": shape[0], "keyword_only": shape[1]}
+    return shapes
+
+
+def verify_capsule(binding, capsule, manifest_path, runtime_receipt_path):
+    """Verify exact input bytes; broker/runtime checks remain root-attested.
+
+    The public client cannot hash the protected live broker. The external receipt
+    must bind a root-performed before-execution identity/isolation check to the
+    diagnostic ID. Hashing that receipt is provenance, not continuous OS proof.
+    """
+    if file_sha(manifest_path) != binding["capsule_manifest_sha256"]:
+        raise ValueError("Capsule manifest bytes differ from frozen diagnostic binding")
+    manifest = json.loads(manifest_path.read_text())
+    if set(manifest) != PUBLIC_FILES:
+        raise ValueError("Expected exactly six sanitized public input hashes")
+    if {p.name for p in capsule.iterdir()} != PUBLIC_FILES:
+        raise ValueError("Diagnostic capsule is not a fresh six-file export")
+    for name, expected in manifest.items():
+        path = capsule / name
+        if path.is_symlink() or not path.is_file() or file_sha(path) != expected:
+            raise ValueError("Public capsule input hash mismatch: " + name)
+    if file_sha(runtime_receipt_path) != binding["root_runtime_qualification_sha256"]:
+        raise ValueError("Root runtime qualification receipt bytes mismatch")
+    receipt = json.loads(runtime_receipt_path.read_text())
+    for field in ("diagnostic_id", "game", "source_commit", "runtime_manifest_sha256", "broker_sha256"):
+        if receipt.get(field) != binding[field]:
+            raise ValueError("Root runtime qualification receipt identity mismatch: " + field)
+    if receipt.get("status") != "qualified" or receipt.get("verified_before_execution") is not True:
+        raise ValueError("Root has not attested the actual before-execution runtime/broker checks")
+    shape = public_api_shape((capsule / "environment.py").read_text())
+    if receipt.get("public_environment_sha256") != manifest["environment.py"] or receipt.get("public_api_shape") != shape:
+        raise ValueError("Root qualification does not bind this actual exported public API")
+    return {"public_inputs_verified": manifest, "public_api_shape": shape,
+            "root_runtime_qualification_sha256": binding["root_runtime_qualification_sha256"],
+            "runtime_identity_scope": "Root external before-execution broker/runtime attestation; public runner does not continuously rehash protected live sources."}
 
 
 def physical(value):
@@ -45,7 +109,8 @@ def planned_cases(seeds, repeats=2, decisions=512):
 def validate_binding(binding, reservation):
     required = ("diagnostic_id", "game", "source_commit", "runtime_manifest_sha256",
                 "capsule_manifest_sha256", "seeds", "action_repeat", "max_decisions",
-                "repeats", "max_native_frames", "startup_noop_frames", "ledger_revision", "registry_record")
+                "repeats", "max_native_frames", "startup_noop_frames", "ledger_revision", "registry_record",
+                "broker_sha256", "root_runtime_qualification_sha256")
     missing = [k for k in required if k not in binding or binding[k] is None]
     if missing:
         raise ValueError("Incomplete root diagnostic binding: " + ", ".join(missing))
@@ -104,16 +169,19 @@ def collect(adapter_factory, cases, action_repeat=4, max_native_frames=24576, on
                 spent += used
                 frames += used
                 rewards.append(last["reward"])
-                hashes.append(digest({k: last.get(k) for k in ("observation", "reward", "terminated", "truncated", "native_frames")}))
+                hashes.append(digest({k: last.get(k) for k in ("observation", "reward", "terminated", "truncated", "termination_reason", "native_frames")}))
                 if on_progress:
                     on_progress({"phase": "after_step", "seed": case["seed"], "sequence": case["sequence"],
-                                 "repeat": case["repeat"], "public_row_sha256": hashes[-1], "known_native_frames_used": spent})
+                                 "repeat": case["repeat"], "public_row_sha256": hashes[-1], "known_native_frames_used": spent,
+                                 **{k: last.get(k) for k in ("reward", "terminated", "truncated", "termination_reason", "native_frames")}})
             results.append({"seed": case["seed"], "sequence": case["sequence"], "repeat": case["repeat"],
                             "requested_actions_sha256": digest(case["actions"]), "public_row_hashes": hashes,
                             "public_trace_sha256": digest(hashes), "return": sum(rewards),
                             "native_frames": frames, "decisions": len(rewards),
                             "end_reason": last.get("termination_reason"),
                             "horizon_reached": len(rewards) == len(case["actions"])})
+            if on_progress:
+                on_progress({"phase": "case_completed", "case": results[-1], "known_native_frames_used": spent})
         finally:
             adapter.close()
     return {"cases": results, "native_frames_used": spent, "max_native_frames": max_native_frames,
@@ -147,6 +215,8 @@ def main():
     parser.add_argument("--binding", type=Path)
     parser.add_argument("--reservation", type=Path)
     parser.add_argument("--capsule", type=Path)
+    parser.add_argument("--capsule-manifest", type=Path)
+    parser.add_argument("--root-runtime-qualification", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.execute:
@@ -154,22 +224,28 @@ def main():
                           "repeats_per_seed": 2, "action_sequences": 2, "decisions_per_case": 512,
                           "action_repeat": 4, "max_native_frames": 24576, "frames_executed": 0}))
         return
-    if not all((args.binding, args.reservation, args.capsule, args.output)):
-        parser.error("Execution requires binding, reservation, capsule and new output path")
+    if not all((args.binding, args.reservation, args.capsule, args.capsule_manifest, args.root_runtime_qualification, args.output)):
+        parser.error("Execution requires binding, reservation, capsule, exact manifest, root runtime qualification and new output path")
     progress_path = args.output.with_suffix(".progress.jsonl")
     if args.output.exists() or progress_path.exists():
         parser.error("Refusing to overwrite an existing diagnostic result")
     binding = json.loads(args.binding.read_text())
     reservation = json.loads(args.reservation.read_text())
     cases = validate_binding(binding, reservation)
+    verification = verify_capsule(binding, args.capsule, args.capsule_manifest, args.root_runtime_qualification)
     sys.path.insert(0, str(args.capsule.resolve()))
     public = importlib.import_module("environment")
     expected = (args.capsule / "environment.py").resolve()
     if Path(public.__file__).resolve() != expected:
         raise ValueError("The selected exported public environment was not imported")
+    lab_module = sys.modules.get("lab")
+    if lab_module is None or Path(lab_module.__file__).resolve() != (args.capsule / "lab.py").resolve():
+        raise ValueError("Public API imported a different transport module")
+    if str(inspect.signature(public.Environment.reset)) != "(self, seed=0, *, max_decisions=None)" or str(inspect.signature(public.Environment.step)) != "(self, action, *, annotation=None)":
+        raise ValueError("Imported public API runtime signature disagrees with qualification")
     # An attempted execution always retains partial evidence on failure. This
     # runner does not consume/cancel the authoritative registry entry itself.
-    result = {"binding": binding, "status": "failed", "scope": "public diagnostic, not learner/final data"}
+    result = {"binding": binding, "verification": verification, "status": "failed", "scope": "public diagnostic, not learner/final data"}
     last_progress = {}
     progress = progress_path.open("x")
     def record_progress(event):

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "date": "2026-10-14",
+  "study_id": "kingkong-journal-instruction-pilot-20261014",
+  "authority": "Explicit root coordinator instruction within the authorized development task, incorporating the user's smaller-frame-first steering",
+  "status": "first-pilot-budget-approved; execution still gated",
+  "maximum_learning_native_frames_per_run": 100000,
+  "learners_per_arm": 3,
+  "arms": 2,
+  "maximum_total_learning_native_frames": 600000,
+  "learning_wall_seconds_per_run": 7200,
+  "wall_semantics": "Operational safety limit, not primary learning budget",
+  "final_native_frame_horizon_per_episode": 200000,
+  "final_starts_per_run": 4,
+  "maximum_total_final_native_frames": 4800000,
+  "final_pairing": "Root reserves a new shared private panel within each block before execution; distinct panels across blocks",
+  "unresolved_user_question": "Whether the later final 1M allowance is per run or total; elapsed time is not an answer",
+  "scope_boundary": "First pilot fits the conservative total1M learning interpretation; this does not authorize later250K/1M series or remove source/result/context/seed gates",
+  "supersedes": "Initial unapproved1800-second proposed pilot wall limit and blanket first-pilot budget blocker"
+}

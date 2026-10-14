@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "date": "2026-10-14",
+  "scope": "Follow-up changes after root review; original VERIFICATION.json retains its initial scope",
+  "root_review_corrections": [
+    "Exact capsule manifest bytes, six input hashes and fresh input set checked before import",
+    "Root runtime/broker qualification receipt hashed and identity-bound; external attestation scope explicit",
+    "Actual imported environment and transport file paths plus reset/step signatures checked",
+    "termination_reason included in physical trace hashes",
+    "Per-step public reward/end/frame fields and completed cases retained in progress journal for failures"
+  ],
+  "budget_contract_delta": {
+    "record": "pilot_budget_decision.json",
+    "first_pilot": "Root expressly approved100K learning per run,3 learners per arm,600K total learning;7200s operational wall cap",
+    "final": "200K native frames per episode,4 starts per learner,4.8M maximum separate total final frames",
+    "source": "A3.2-pilot.1@2cae76ee2f052cbc53e31a1efbcac32d74807386",
+    "not_implied": "No answer assumed to future total-versus-per-run1M question"
+  },
+  "checks": [
+    {
+      "command": "python3 qualify_public_api.py --raw-repository /Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "result": "Actual retained King Kong public source bytes and imported reset/step/close signatures qualified",
+      "broker_calls": 0,
+      "environment_constructor_calls": 0,
+      "limits": "Source/interface qualification only; future live runtime/broker receipt still required"
+    },
+    {
+      "command": "python3 -m unittest discover -s research/jaxatari/analyses/harness-research-milestone-20261014 -p test_research_tools.py -v",
+      "result": "15 tests passed including changed-manifest rejection and original vertical-track function probes"
+    },
+    {
+      "command": "python3 seaquest_motion_audit.py --capture-raw-repository /Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "result": "Nine isolated estimator cases from three synthetic and six retained public observation pairs;261 eligible observed pairs in4861 historical rows",
+      "limits": "No collision/return/fidelity improvement or final-policy trace attribution"
+    },
+    {
+      "command": "python3 seaquest_motion_audit.py",
+      "result": "Portable input pairs reproduce the same nine estimator cases"
+    },
+    {
+      "command": "python3 study_tools.py validate-contract journal_pilot_contract.json",
+      "result": "Expected exit1 with remaining runtime/context/evaluator/sensor/manual/panel/seed gates; first-pilot budget is no longer a blanket blocker"
+    }
+  ],
+  "new_gameplay_frames": 0,
+  "new_model_calls": 0,
+  "new_reservations": 0,
+  "policy_changes": 0
+}

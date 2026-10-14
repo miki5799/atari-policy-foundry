@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "date": "2026-10-14",
+  "trace_source": ".local/jaxatari/runs/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/capsule/history1.json",
+  "trace_sha256": "517d93da82ac7dd4ad0fb9f1f7f9b1242b4c65e82889edc2af43f750fdf5dde7",
+  "trace_rows": 4861,
+  "eligible_public_pair_counts": {
+    "positive_dy": 136,
+    "negative_dy": 125
+  },
+  "recorded_pairs": [
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 243,
+      "direction": "negative_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 153,
+        "y": 74,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 152,
+        "y": 73,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    },
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 245,
+      "direction": "negative_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 150,
+        "y": 73,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 149,
+        "y": 72,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    },
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 247,
+      "direction": "negative_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 148,
+        "y": 72,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 146,
+        "y": 71,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    },
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 259,
+      "direction": "positive_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 131,
+        "y": 67,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 130,
+        "y": 68,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    },
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 261,
+      "direction": "positive_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 129,
+        "y": 68,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 127,
+        "y": 69,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    },
+    {
+      "kind": "retained_public_pair",
+      "history_row_index": 263,
+      "direction": "positive_dy",
+      "recorded_action": 1,
+      "previous_shark": {
+        "category": "Shark",
+        "x": 126,
+        "y": 69,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 125,
+        "y": 70,
+        "width": 8,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "pair_scope": "one observed shark before/after; physical continuity inferred, not native identity proof"
+    }
+  ],
+  "trace_policy_attribution": "Unknown from history1.json alone; not claimed to be the final frozen policy's trajectory",
+  "synthetic_pairs": [
+    {
+      "kind": "synthetic_upward",
+      "previous_shark": {
+        "category": "Shark",
+        "x": 50,
+        "y": 72,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 51,
+        "y": 70,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      }
+    },
+    {
+      "kind": "synthetic_downward",
+      "previous_shark": {
+        "category": "Shark",
+        "x": 50,
+        "y": 70,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 51,
+        "y": 72,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      }
+    },
+    {
+      "kind": "synthetic_stationary",
+      "previous_shark": {
+        "category": "Shark",
+        "x": 50,
+        "y": 70,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      },
+      "current_shark": {
+        "category": "Shark",
+        "x": 51,
+        "y": 70,
+        "width": 16,
+        "height": 7,
+        "hud": false,
+        "orientation": null,
+        "value": null
+      }
+    }
+  ]
+}

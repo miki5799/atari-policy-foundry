@@ -7,6 +7,7 @@ import unittest
 import analyze_inventory
 import scoring_diagnosis
 import seed_diagnosis
+import seaquest_motion_audit
 import study_tools
 
 
@@ -72,6 +73,41 @@ class ResearchToolsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             seed_diagnosis.validate_binding({"status": "draft"}, {})
 
+    def test_actual_public_api_source_shape_and_manifest_mutation_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            capsule = root / "capsule"
+            capsule.mkdir()
+            source = "class Environment:\n def reset(self, seed=0, *, max_decisions=None): pass\n def step(self, action, *, annotation=None): pass\n def close(self): pass\n"
+            for name in seed_diagnosis.PUBLIC_FILES:
+                (capsule / name).write_text(source if name == "environment.py" else name)
+            manifest = {name: seed_diagnosis.file_sha(capsule / name) for name in seed_diagnosis.PUBLIC_FILES}
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest))
+            shape = seed_diagnosis.public_api_shape(source)
+            receipt = {"diagnostic_id": "test", "game": "kingkong", "source_commit": "abc", "runtime_manifest_sha256": "runtime",
+                       "broker_sha256": "broker", "status": "qualified", "verified_before_execution": True,
+                       "public_environment_sha256": manifest["environment.py"], "public_api_shape": shape}
+            receipt_path = root / "receipt.json"
+            receipt_path.write_text(json.dumps(receipt))
+            binding = {**receipt, "capsule_manifest_sha256": seed_diagnosis.file_sha(manifest_path),
+                       "root_runtime_qualification_sha256": seed_diagnosis.file_sha(receipt_path)}
+            verified = seed_diagnosis.verify_capsule(binding, capsule, manifest_path, receipt_path)
+            self.assertEqual(verified["public_api_shape"]["reset"]["keyword_only"], ["max_decisions"])
+            (capsule / "RUN.md").write_text("changed instruction after freeze")
+            with self.assertRaises(ValueError):
+                seed_diagnosis.verify_capsule(binding, capsule, manifest_path, receipt_path)
+
+    def test_manifest_bytes_and_root_identity_are_bound(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            capsule = root / "capsule"
+            capsule.mkdir()
+            manifest = root / "manifest.json"
+            manifest.write_text("{}")
+            with self.assertRaises(ValueError):
+                seed_diagnosis.verify_capsule({"capsule_manifest_sha256": "different"}, capsule, manifest, root / "absent")
+
     def test_progress_keeps_pending_tool_effect_at_budget_boundary(self):
         progress = []
         with self.assertRaises(ValueError):
@@ -88,6 +124,15 @@ class ResearchToolsTest(unittest.TestCase):
         self.assertIsNone(cases["continued_higher_bounded_return"]["historical_natural_mean"])
         self.assertEqual(cases["mixed_panel_progress_disappears"]["valid_bounded_mean"], 550)
         self.assertIsNone(cases["operational_failure_is_missing"]["valid_bounded_mean"])
+
+    def test_original_frozen_seaquest_track_handles_vertical_sign(self):
+        source = (analyze_inventory.REPOSITORY / seaquest_motion_audit.POLICY_PATH).read_text()
+        Policy = seaquest_motion_audit.original_policy_class(source)
+        for previous_y, current_y, expected in ((72, 70, -1.2), (70, 72, 1.2), (70, 70, 0)):
+            policy = Policy()
+            policy.track([seaquest_motion_audit.shark(50, previous_y)])
+            track = policy.track([seaquest_motion_audit.shark(51, current_y)])[0]
+            self.assertAlmostEqual(track[2], expected)
 
     def test_arm_export_excludes_policy_and_coordinator_documents(self):
         with tempfile.TemporaryDirectory() as d:
@@ -123,7 +168,8 @@ class ResearchToolsTest(unittest.TestCase):
     def test_pilot_contract_is_deliberately_unlaunchable(self):
         contract = json.loads((analyze_inventory.HERE / "journal_pilot_contract.json").read_text())
         reasons = study_tools.validate_contract(contract)
-        self.assertIn("Root budget decision is pending", reasons)
+        self.assertNotIn("Root budget decision is pending", reasons)
+        self.assertIn("Study is still draft", reasons)
         self.assertIn("Root paired final panels are not assigned", reasons)
 
 
