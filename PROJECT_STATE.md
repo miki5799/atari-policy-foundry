@@ -1,5 +1,26 @@
 # Current research state
 
+## Harness development implementation milestone001 —14October2026
+
+The full27-point program is active with three developer/research agents and one
+coordinator. Separate A2/A3.2 working branches repair pre-reservation runtime
+identity and public-history freeze metadata; A3.2-pilot.1@2cae76e declares smaller
+learning budgets and separate final horizons. Operations@d9b33fe supplies additive
+result semantics, measured history limits, durable broker effects/fold claims,
+process pause and transport telemetry. Root exporter and dashboard consumer
+5addebf keep horizon, operational prefix and reporting outcomes separate.
+All nine retained learners/180 finals are analyzed; no best repetition selected.
+A100K/learner journal-instruction pilot is prepared, with three learners per arm,
+<=600K total learning frames and separately declared four200K-frame finals/run.
+Future1M budget interpretation remains pending; no larger stage is assumed.
+Actual provider follow-up, reserved seed diagnosis, independent comparison,
+full destroyed-CLI recovery, Pi adapter, abilities and targeted game repairs
+remain open. Higher configured history quota is not20M capacity proof.
+Report001 is a0-new-frame/0-inference/0-reservation cut, with critical reviews and
+all27 statuses: research/jaxatari/development/harness-20261014/{status.json,
+reports/REPORT_001.md}. Original contracts/results and unrelated work are preserved;
+coordinator evidence is never independent-discovery input.
+
 ## Harness and scaffold development plan — 14 October 2026
 
 The development plan covers all27 audited points in seven packages: start/context,
