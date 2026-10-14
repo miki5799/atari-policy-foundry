@@ -1,5 +1,24 @@
 # Current research state
 
+## Harness and scaffold backlog reconciled — 14 October 2026
+
+Coordinator audit reconciles the 27 open points from the 13 October chat inventory:
+four satisfied within their reporting/contract/result scope, twelve partial,
+eleven open. The three 20M additions and six A3.2 Donkey Kong/King Kong repetitions
+have completed finals; local status, 20 natural outcomes, means and frozen policy
+hashes agree with the retained catalog for all nine. No replacement run is needed.
+A2's default CLI path is still missing; A3.2 pins CLI0.160.0 while its configured
+host path now reports0.162.0-alpha.17.2. Baseline history-freeze metadata and generic
+guard/completed aggregation remain unchanged. First priorities are versioned start
+and result-contract repairs, then telemetry/history analysis and a controlled
+comparison with matched dynamics, budgets and horizons. Pi remains a proposed
+adapter, not an evaluated alternative. Evidence and all 27 decisions:
+research/jaxatari/analyses/harness-open-points-20261014/{RESULT.md,audit.json}.
+No implementation, policy or experiment changes; zero inference, game frames,
+reservations or panel consumption. Existing dated verification and failures retain
+their scope. Absence findings apply to the inspected sources/artifacts, not every
+external repository; productive post-capsule request context remains unverified.
+
 ## Alternative Classic dashboard design — 14 October 2026
 
 Standalone dashboard `feat/classic-design-alternative@501169d` restores the
