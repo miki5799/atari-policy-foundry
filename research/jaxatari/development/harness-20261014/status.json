@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-14T18:07:02.471897+00:00",
+  "updated_at": "2026-10-14T18:17:42.287244+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -365,13 +365,15 @@
     "final_native_frame_horizon_per_episode": 200000,
     "maximum_pilot_final_frames_total": 4800000,
     "seed_diagnosis_max_native_frames": 24576,
-    "user_preference": "Small initial frame budgets; final limit1M. Per-run versus total interpretation pending; pilot respects1M total learning ceiling.",
+    "user_preference": "Start with small frame budgets; final learning cap is1M per learner-run, explicitly clarified by user.",
     "execution_gates": [
       "pinned small-budget runtime revision",
       "real provider post-document context evidence",
       "reserved seed variation diagnosis",
       "frozen study identities and pre-reserved paired panels"
-    ]
+    ],
+    "maximum_learning_frames_per_learner": 1000000,
+    "clarification_status": "resolved-per-learner"
   },
   "milestone_commits": {
     "coordinator_tools": "e3c10d2",
@@ -380,7 +382,8 @@
     "a2_startup": "8a64067",
     "operations": "d9b33fe",
     "dashboard_consumer": "dashboard-atari-learner:5addebf",
-    "a32_pilot": "2cae76e"
+    "a32_pilot": "2cae76e",
+    "research_gate_update": "7e54bc1"
   },
   "latest_report_scope": {
     "new_game_frames": 0,

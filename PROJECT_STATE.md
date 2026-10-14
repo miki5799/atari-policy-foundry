@@ -12,7 +12,8 @@ process pause and transport telemetry. Root exporter and dashboard consumer
 All nine retained learners/180 finals are analyzed; no best repetition selected.
 A100K/learner journal-instruction pilot is prepared, with three learners per arm,
 <=600K total learning frames and separately declared four200K-frame finals/run.
-Future1M budget interpretation remains pending; no larger stage is assumed.
+The user clarified the final ceiling as1M learning frames per learner-run.
+The first100K pilot stays unchanged; later stages need separately frozen contracts.
 Actual provider follow-up, reserved seed diagnosis, independent comparison,
 full destroyed-CLI recovery, Pi adapter, abilities and targeted game repairs
 remain open. Higher configured history quota is not20M capacity proof.
