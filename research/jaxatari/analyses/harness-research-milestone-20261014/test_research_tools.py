@@ -108,6 +108,37 @@ class ResearchToolsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 seed_diagnosis.verify_capsule({"capsule_manifest_sha256": "different"}, capsule, manifest, root / "absent")
 
+    def test_only_known_runtime_directories_are_allowed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            capsule = root / "capsule"
+            capsule.mkdir()
+            source = "class Environment:\n def reset(self, seed=0, *, max_decisions=None): pass\n def step(self, action, *, annotation=None): pass\n def close(self): pass\n"
+            for name in seed_diagnosis.PUBLIC_FILES:
+                (capsule/name).write_text(source if name == "environment.py" else name)
+            manifest = {name: seed_diagnosis.file_sha(capsule/name) for name in seed_diagnosis.PUBLIC_FILES}
+            path = root/"manifest.json"
+            path.write_text(json.dumps(manifest))
+            receipt = {"diagnostic_id": "test", "game": "kingkong", "source_commit": "test-source",
+                       "runtime_manifest_sha256": "test-runtime", "broker_sha256": "test-broker",
+                       "status": "qualified", "verified_before_execution": True,
+                       "public_environment_sha256": manifest["environment.py"],
+                       "public_api_shape": seed_diagnosis.public_api_shape(source)}
+            receipt_path = root/"receipt.json"
+            receipt_path.write_text(json.dumps(receipt))
+            binding = {**receipt, "capsule_manifest_sha256": seed_diagnosis.file_sha(path),
+                       "root_runtime_qualification_sha256": seed_diagnosis.file_sha(receipt_path)}
+            (capsule/"mailbox").mkdir()
+            (capsule/".python-bin").mkdir()
+            (capsule/"mailbox/request.json").write_text("{}")
+            (capsule/".python-bin/python").write_text("qualified shim")
+            seed_diagnosis.verify_capsule(binding, capsule, path, receipt_path)
+            (capsule/"mailbox/link").symlink_to(root/"receipt.json")
+            with self.assertRaises(ValueError): seed_diagnosis.verify_capsule(binding, capsule, path, receipt_path)
+            (capsule/"mailbox/link").unlink()
+            (capsule/"unexpected").mkdir()
+            with self.assertRaises(ValueError): seed_diagnosis.verify_capsule(binding, capsule, path, receipt_path)
+
     def test_progress_keeps_pending_tool_effect_at_budget_boundary(self):
         progress = []
         with self.assertRaises(ValueError):

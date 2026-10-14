@@ -70,6 +70,8 @@ def validate_contract(contract):
         errors.append("Study is still draft")
     if contract.get("root_budget_approved") is not True:
         errors.append("Root budget decision is pending")
+    if contract.get("independent_learner_execution_authorized") is not True:
+        errors.append("Current local-only steering forbids independent model learner execution")
     for k in ("source_commit", "cli_sha256", "catalog_sha256", "runtime_manifest_sha256",
               "context_manifest_sha256", "evaluator_sha256", "sensor_sha256", "manual_sha256"):
         value = contract["identities"].get(k)

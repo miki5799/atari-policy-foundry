@@ -1,0 +1,46 @@
+# Lokale Werkzeuge für Replay, deterministische Auswertung und eigene Fähigkeiten
+
+Stand: 14. Oktober 2026. Koordinator-/Entwicklungsarbeit, kein unabhängiger Discovery-Kontext. Aktuelle Nutzersteuerung: nur lokale Tests, keine neuen Modell-Learner oder externen Providerrequests. Es wurden hier keine Simulatorframes ausgeführt und keine Seeds reserviert. Die Werkzeuge sind vorbereitet; ihre Existenz schließt die wissenschaftlichen Ziele O08/O09/O13 nicht ab.
+
+## O08: eingefrorene Policy gegen eingefrorenes Replay
+
+`replay_diagnosis.py` erzeugt standardmäßig nur einen Vorschlag: eine vorab ausgewählte Policy nimmt eine Referenzfolge bis 8.192 nativen Frames auf; vier ausdrücklich erklärte Teststarts werden danach mit Policy und Replay bis zum selben Horizont geprüft. Höchstens 73.728 Frames einschließlich Referenzgewinnung. Reihenfolge, Starts, NOOP-Padding nach früher Referenztermination und Ressourcen werden vorab erklärt. Die Replaydatei muss vor jedem Teststart persistiert werden; sie wird nicht nach Ergebnisansicht nachgebessert.
+
+Beide Steuerungen benutzen denselben eingefrorenen nativen `PolicyProcess` mit Seatbelt-Isolation und denselben öffentlichen Beobachtungsweg. Policy, Process, Worker und tatsächlicher Pythoninterpreter sind gehasht. Der Rootnachweis bindet die vor Ausführung geprüfte Runtime/Broker-/Isolationidentität, während der öffentliche Runner keine laufende Betriebssystemgarantie aus seiner Receiptdatei ableitet. Fälle und unklare Toolwirkungen bleiben im Progressjournal erhalten.
+
+Kritisch verbleibt: relevante wirksame Startvariation zuerst belegen; eine Policy ohne Auswahl nach Testresultaten bestimmen; konkrete qualifizierte Capsule/Runtime und Sandboxroute pinnen; Rootlaufvertrag, Ledgerprüfung und frische Reservierung. Das Referenzstart-Replay ist ein Reproduktionskontrollfall und kein ungesehener Robustheitstest. Ohne Variation bleibt ein Generalisierungsvergleich offen. Ein solcher Diagnosevergleich untersucht einen vorhandenen Controller, keine unabhängigen Learner und keinen Architekturvorteil.
+
+## O09: neue deklarierte Cache-/Foldrevision
+
+`deterministic_cache.py` ist eine vorbereitete Primitive, noch nicht in Broker oder Capsule integriert. Kandidatenbasis für eine eigene Revision ist die saubere A3.2-Pilotquelle `ee7fe749692107f20bfc4d3956f57666a991fa70`. Historische Laufverträge und Ergebnisse werden nicht geändert. Kangaroo ist der erste Gegenstand einer begrenzten Fixed-start-Frage; die laufende Root-O07-Diagnose allein liefert keinen vollständigen Cacheäquivalenzbeweis.
+
+Ein Cacheeintrag benötigt die vom vertrauenswürdigen Broker abgeleitete Identität: Policy-, Source-, Runtime-, Evaluator-, Projektions- und Aktionsmappinghashes, Repeat/Sticky/Startaktionen, Horizont, Entscheidungslimit, operative Timeoutgrenze, Endvertrag, effektiver nativer Startzustand samt Zufallsmechanismen und Zugangsbereich. Zusätzlich muss die konkrete Policy deterministisch qualifiziert sein. Endliche öffentliche Tracegleichheit genügt nicht. Nur nach vollständigem nativen Äquivalenzbeweis dürfen verschiedene Seedlabels denselben physischen Schlüssel teilen.
+
+Standardmäßig bleibt Wiederverwendung innerhalb desselben Runs und derselben Variante. Varianten/Runs dürfen ausschließlich ein ausdrücklich vor Ausführung gemeinsam reserviertes Panel teilen; Eigentümer, Seeds, Zugangsbereich und Rootreservierungsnachweis sind gebunden. Öffentliche Entwicklung und private Finals bleiben verschiedene Bereiche. Ein Lookup benötigt bereits beanspruchten Fold/Panelzugang, auch bei Hits. Gleiche Trajektorien sind keine unabhängigen Replikationen.
+
+Es werden nur natürliche Enden oder vollständig erreichte erklärte Horizonte gespeichert. Unvollständige Präfixe, operative Fehler und Timeouts werden abgelehnt. Horizon-, Budget- und Timeoutwerte müssen positiv bzw. endlich sein, Boolwerte gelten nicht als Zahlen; Provenienz muss echte SHA256 enthalten. Einträge sind unveränderlich und integritätsgeprüft. Unterschiedliche Ergebnisse unter gleichem Schlüssel bleiben ein Fehler statt einer Überschreibung.
+
+Kritisch verbleibt: vollständigen effektiven Start-/RNG- und Policybeweis auf exakt eingefrorener Runtime erstellen; eine eigene Budget-/Foldrevision mit entweder tatsächlichen Frames oder ausdrücklich äquivalent verrechneten Frames wählen; Lookup, Anspruch, Belastung und Cacheprovenienz im Broker atomar vor Antwort verankern; neue Revision samt öffentlicher Ressourcenbeschreibung qualifizieren. Beide Abrechnungsarten ändern die Kosteninterpretation und dürfen nicht ungeplant in den Journalvergleich eingehen. Kein Finalstart darf als Entwicklungsinformation zurückfließen.
+
+## O13: eigene Fähigkeiten wiederverwenden
+
+`capability_library.py` stellt eine leere Bibliothek je Run bereit. Der Learner kann ausschließlich eigene Driver mit unveränderlichen Versionen/Hashes, eigenen öffentlichen Evidenzverweisen und einem Entscheidungslimit pro Aktivierung registrieren. Fremde Runs bzw. nicht leere Bibliotheken für frische Discovery werden abgelehnt. Evidenzlabels beweisen noch keinen Erfolg.
+
+Eine ausdrücklich angegebene Folge wird in eine geschlossene Policydatei gepackt. Wiederholte Aktivierung setzt Driver zurück; öffentliche Beobachtungen steuern optionale Start-/Abschlussbedingungen, und jede Aktivierung ist begrenzt. Nach dem Plan folgt eine erklärte Fallbackaktion. Finalausführung liest keine Entwicklungsbibliothek oder historischen Artefakte. Das erzeugte Programm muss über den qualifizierten Sandboxworker ausgeführt werden.
+
+Kritisch verbleibt: eigene Runtime-/Capsulerevision mit garantiert leerem Ausgangszustand erstellen, gepackte Policy im tatsächlichen nativen Worker qualifizieren, konkrete innerhalb eines Runs entwickelte Fähigkeiten und ihren Wiederverwendungsnutzen untersuchen. Dieser Faktor wird separat vom Journal-Instruktionspilot deklariert. Es werden keine Koordinatorfähigkeiten, historischen Spielpläne oder Policies als ungeplanter Coachinput an unabhängige Learner geliefert.
+
+## Gezielte lokale Prüfung und O07-Korrektur
+
+Die lokale Prüfung umfasst 16 Forschungstests und zunächst elf neue Tooltests; nach dem Review wurden die beiden konkreten neuen Sicherheitsfälle gezielt geprüft. Insgesamt enthalten die Dateien jetzt 28 Tests. Authored Toyenvironment/-policies ersetzen in diesen Tests keine echte Simulator-/Sandboxqualifikation. Belegte Mechanismen sind Freeze vor Teststart, harte Framegrenzen, Cacheidentitäts-/Bereichstrennung, deklarierter geteilter Panelzugang, Kosten-/Korruptionsbehandlung sowie begrenzte Wiederverwendung eigener Driver.
+
+Die neue O07-Kapselprüfung erlaubt zusätzlich zu den sechs exakt gehashten öffentlichen Dateien ausschließlich reale operative Verzeichnisse `mailbox/` und `.python-bin/`, ohne Symlinks auch unterhalb dieser Verzeichnisse. Unbekannte Dateien/Verzeichnisse bleiben abgelehnt. Das erhält die vollständige Manifest-/Dateibyteprüfung und akzeptiert den tatsächlich vom Broker/Launcher erzeugten Arbeitszustand. Der gezielte Test akzeptiert diese beiden Verzeichnisse und lehnt einen verschachtelten Symlink sowie einen unbekannten Ordner ab. Der Cache-Reviewtest lehnt Bool-/negative-/unendliche Grenzen, unvollständigen Horizontabschluss und ungültige SHA-Provenienz ab.
+
+Reproduktion der lokalen Tooltests, ohne Simulator oder Provider:
+
+```sh
+python3 -m unittest discover -s research/jaxatari/analyses/harness-research-milestone-20261014 -p 'test_local_development_tools.py' -v
+python3 research/jaxatari/analyses/harness-research-milestone-20261014/replay_diagnosis.py
+python3 research/jaxatari/analyses/harness-research-milestone-20261014/deterministic_cache.py
+python3 research/jaxatari/analyses/harness-research-milestone-20261014/capability_library.py
+```

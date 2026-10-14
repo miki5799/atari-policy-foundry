@@ -20,6 +20,7 @@ import sys
 
 TRANSPORT_FIELDS = {"seed", "session", "history", "history_id", "timestamp", "seconds"}
 PUBLIC_FILES = {"AGENTS.md", "RUN.md", "GAME.md", "TOOLS.md", "lab.py", "environment.py"}
+OPERATIVE_DIRECTORIES = {"mailbox", ".python-bin"}
 
 
 def file_sha(path):
@@ -61,8 +62,13 @@ def verify_capsule(binding, capsule, manifest_path, runtime_receipt_path):
     manifest = json.loads(manifest_path.read_text())
     if set(manifest) != PUBLIC_FILES:
         raise ValueError("Expected exactly six sanitized public input hashes")
-    if {p.name for p in capsule.iterdir()} != PUBLIC_FILES:
-        raise ValueError("Diagnostic capsule is not a fresh six-file export")
+    entries = {p.name for p in capsule.iterdir()}
+    if not PUBLIC_FILES.issubset(entries) or entries - PUBLIC_FILES - OPERATIVE_DIRECTORIES:
+        raise ValueError("Diagnostic capsule has missing public inputs or unknown entries")
+    for name in entries.intersection(OPERATIVE_DIRECTORIES):
+        directory = capsule / name
+        if directory.is_symlink() or not directory.is_dir() or any(p.is_symlink() for p in directory.rglob("*")):
+            raise ValueError("Operative capsule directories must be real directories without symlinks")
     for name, expected in manifest.items():
         path = capsule / name
         if path.is_symlink() or not path.is_file() or file_sha(path) != expected:
