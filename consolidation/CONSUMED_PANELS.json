@@ -12332,6 +12332,18 @@
         "archive/hygiene-report.json",
         "archive/maintenance.json"
       ]
+    },
+    {
+      "date": "2026-10-14",
+      "action": "dashboard-classic-design-alternative",
+      "branch_commit": "feat/classic-design-alternative@501169d",
+      "status": "implemented-and-browser-verified",
+      "scope": "Restore pre-redesign Classic focus at /classic/ alongside current research workspace; one current API/data/media service, focus-preserving links, current comparison eligibility and provenance. Synthetic Python/JS tests and browser checks passed.",
+      "native_frames": 0,
+      "new_learner_launches": 0,
+      "panel_consumption": false,
+      "new_reservations": false,
+      "historical_runtime_changed": false
     }
   ],
   "standard_jaxatari_launcher_registry": {

@@ -1,5 +1,20 @@
 # Current research state
 
+## Alternative Classic dashboard design — 14 October 2026
+
+Standalone dashboard `feat/classic-design-alternative@501169d` restores the
+pre-redesign focus layout from `ff8ebdc` under `/classic/`; the current research
+workspace remains at `/`. Header links retain compatible selected run/game
+routes. Both use one current Python server, API, dataset and media store.
+Classic preserves current panel eligibility, full provider identities,
+comparison boundaries and corrected evaluation provenance. Restored layout
+assets and source hashes are recorded in `classic/RESTORATION.json`.
+38 synthetic Python tests, existing JS suites and Classic integration checks
+passed. Browser verified game coverage, Seaquest final distribution/replay
+source and focus-preserving switch in both directions without overflow.
+No new service, dependencies, replay jobs, learner launches, game frames,
+panel reservations or historical run changes. Dashboard PID11312 on8765.
+
 ## Historical Kangaroo 30,600 video — 14 October 2026
 
 Unchanged OCAtari router-v1 from source/seaquest-framework (not early JAXAtari)
