@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-14",
+  "status": "development-plan-no-execution",
+  "source_audit": "audit.json",
+  "source_audit_sha256": "9259454c3570584be77d0681ed34e50e226ae57206fbce1945fee8e9f1d28d40",
+  "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "point_count": 27,
+  "packages": {
+    "A": [
+      "O11",
+      "O19",
+      "O20",
+      "O21",
+      "O22"
+    ],
+    "B": [
+      "O06",
+      "O10",
+      "O17",
+      "O18"
+    ],
+    "C": [
+      "O07",
+      "O08",
+      "O09",
+      "O24",
+      "O27"
+    ],
+    "D": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O23",
+      "O25"
+    ],
+    "E": [
+      "O12",
+      "O13",
+      "O14"
+    ],
+    "F": [
+      "O15",
+      "O16"
+    ],
+    "G": [
+      "O26"
+    ]
+  },
+  "items": [
+    {
+      "id": "O11",
+      "package": "A",
+      "title": "Startpfad und Freeze-Metadaten korrigieren",
+      "intended_goal": "Ein vorbereiteter Run verwendet die beabsichtigte Runtime, und sein Informationsvertrag beschreibt alle tatsächlich erlaubten Zugriffe.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 49
+    },
+    {
+      "id": "O19",
+      "package": "A",
+      "title": "Kontextbereinigung unter einer verfügbaren CLI qualifizieren",
+      "intended_goal": "Die vorgesehenen Kontextbedingungen lassen sich mit einer verfügbaren, eindeutig identifizierten CLI reproduzieren.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 59
+    },
+    {
+      "id": "O20",
+      "package": "A",
+      "title": "Produktive Requests und Folgekontext nachweisen",
+      "intended_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 69
+    },
+    {
+      "id": "O21",
+      "package": "A",
+      "title": "Anweisungsquellen getrennt halten",
+      "intended_goal": "Eine Kontextänderung ist einer bestimmten Quelle zurechenbar.",
+      "audit_status": "done",
+      "plan_mode": "maintain-established-requirement",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 79
+    },
+    {
+      "id": "O22",
+      "package": "A",
+      "title": "Dokumentrecherche begrenzen und Quellen wiederverwenden",
+      "intended_goal": "Dokumentrecherche bleibt überprüfbar und aktuell, ohne unnötige Ausgabe oder wiederholte Lektüre.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 89
+    },
+    {
+      "id": "O06",
+      "package": "B",
+      "title": "Abschluss, Zensierung und Fehler korrekt aggregieren",
+      "intended_goal": "Technischer Abschluss und wissenschaftlich relevante Episodenenden werden über die gesamte Berichtskette korrekt behandelt.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 101
+    },
+    {
+      "id": "O10",
+      "package": "B",
+      "title": "History-Kapazität zum zugesagten Budget passend gestalten",
+      "intended_goal": "Speichergrenzen und Datenzugriff sind ein transparenter Teil des Lernvertrags; zugesagte größere Budgets scheitern nicht unerwartet an einer ungeprüften Historyannahme.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 111
+    },
+    {
+      "id": "O17",
+      "package": "B",
+      "title": "Budgetcheckpoint, Unterbrechungen und Isolation absichern",
+      "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 121
+    },
+    {
+      "id": "O18",
+      "package": "B",
+      "title": "Request-, Retry-, Tool- und Compaction-Telemetrie vereinheitlichen",
+      "intended_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 131
+    },
+    {
+      "id": "O07",
+      "package": "C",
+      "title": "Wirksame Seedvariation empirisch belegen",
+      "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 143
+    },
+    {
+      "id": "O08",
+      "package": "C",
+      "title": "Beobachtungsabhängige Policy gegen festes Aktionsreplay vergleichen",
+      "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 153
+    },
+    {
+      "id": "O09",
+      "package": "C",
+      "title": "Deterministische Panels und Trainings-Folds richtig behandeln",
+      "intended_goal": "Trajektorienreproduktion, Startvariation und unabhängige Learnerstreuung werden auseinandergehalten; redundante Arbeit erhält keinen falschen Validierungswert.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 163
+    },
+    {
+      "id": "O27",
+      "package": "C",
+      "title": "Eine begründete Kernauswahl von Spielen treffen",
+      "intended_goal": "Eine kleine, aussagekräftige Spielauswahl trägt die Forschungsfrage und entsteht nicht bloß aus den vorhandenen Runhistorien.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 173
+    },
+    {
+      "id": "O24",
+      "package": "C",
+      "title": "Weitere Spielanbindungen und qualifizierte Runs vorbereiten",
+      "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 183
+    },
+    {
+      "id": "O03",
+      "package": "D",
+      "title": "Aktions-, Ressourcen- und Evaluationsprotokolle angleichen",
+      "intended_goal": "Ein beobachteter Unterschied lässt sich der untersuchten Intervention zuordnen, soweit das Studiendesign diese Aussage trägt.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 195
+    },
+    {
+      "id": "O01",
+      "package": "D",
+      "title": "Unabhängige Discovery-Wiederholungen planen",
+      "intended_goal": "Streuung des Lernverfahrens und Unsicherheit eines Methodenunterschieds werden sichtbar.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 205
+    },
+    {
+      "id": "O02",
+      "package": "D",
+      "title": "Journal, Kontextprojektion und Stoppregeln getrennt ablatieren",
+      "intended_goal": "Der Beitrag einer bestimmten Scaffold-Komponente zum Lernprozess und Ergebnis wird verständlich.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 215
+    },
+    {
+      "id": "O04",
+      "package": "D",
+      "title": "Lernbudget, tatsächlichen Aufwand und Finalhorizont getrennt berichten",
+      "intended_goal": "Leistung bei einer bestimmten Laufdauer und der dafür aufgewendete Lernprozess sind verständlich auseinandergehalten.",
+      "audit_status": "done",
+      "plan_mode": "maintain-established-requirement",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 225
+    },
+    {
+      "id": "O05",
+      "package": "D",
+      "title": "Spielfortschritt und Fähigkeiten statt Dokumentmenge messen",
+      "intended_goal": "Erfolg wird anhand Leistung und zuverlässig ausführbarer Spielkompetenz beurteilt.",
+      "audit_status": "done",
+      "plan_mode": "maintain-established-requirement",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 235
+    },
+    {
+      "id": "O23",
+      "package": "D",
+      "title": "Vorhandene 20M-Finals als vollständigen Bestand weiterführen",
+      "intended_goal": "Folgeanalysen nutzen die abgeschlossenen Ergebnisse samt Provenienz und Grenzen.",
+      "audit_status": "done",
+      "plan_mode": "maintain-established-requirement",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 245
+    },
+    {
+      "id": "O25",
+      "package": "D",
+      "title": "Vorhandene A3.2-Replikationen auswerten und weiteren Umfang begründen",
+      "intended_goal": "Die vorhandene Learnerstreuung wird genutzt, und künftige Wiederholungszahlen sind nachvollziehbar gewählt.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 255
+    },
+    {
+      "id": "O12",
+      "package": "E",
+      "title": "Bewertungsfehlanreiz zum absichtlichen Sterben klären und beheben",
+      "intended_goal": "Die Bewertung bevorzugt kein künstlich frühes Game-over allein durch ihre Ausschluss- oder Aggregationsregeln; legitime Returnmaximierung bleibt beurteilbar.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 267
+    },
+    {
+      "id": "O13",
+      "package": "E",
+      "title": "Wiederverwendbare Fähigkeiten und längere Planung entwickeln",
+      "intended_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
+      "audit_status": "partial",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 277
+    },
+    {
+      "id": "O14",
+      "package": "E",
+      "title": "Seaquest-Verhalten bei vertikal bewegten Haien verbessern",
+      "intended_goal": "Die dokumentierte Verhaltensgrenze wird konkret verstanden und bei fortbestehendem Fehler gezielt repariert.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 287
+    },
+    {
+      "id": "O16",
+      "package": "F",
+      "title": "Pi-Architekturbefunde für die gewählte Version aktualisieren",
+      "intended_goal": "Integrationsentscheidungen beruhen auf der tatsächlich verwendeten Version und ihren relevanten Schnittstellen.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 299
+    },
+    {
+      "id": "O15",
+      "package": "F",
+      "title": "Einen äquivalenten Pi-Forschungsadapter entwickeln und vergleichen",
+      "intended_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 309
+    },
+    {
+      "id": "O26",
+      "package": "G",
+      "title": "Literaturhöchstwerte und Vergleichsprotokolle absichern",
+      "intended_goal": "Eigene Leistung wird anhand passender Referenzen eingeordnet, ohne einen ungestützten Rekord- oder Benchmarkanspruch.",
+      "audit_status": "open",
+      "plan_mode": "planned-goal-not-implemented",
+      "document": "DEVELOPMENT_PLAN.md",
+      "line": 321
+    }
+  ],
+  "verification": "27 unique original IDs; each has intended goal, work scope, completion evidence and design/dependency guidance; coordinator reviews by research and infrastructure agents."
+}
