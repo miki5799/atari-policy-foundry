@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "date": "2026-10-14",
+  "scope": "New offline analysis and synthetic tooling only; no historical runtime verification repeated",
+  "checks": [
+    {
+      "command": "python3 analyze_inventory.py --capture-raw-root /Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "result": "Nine whitelisted cost snapshots and full offline inventory generated",
+      "learners": 9,
+      "final_episodes": 180,
+      "charged_learning_frames_from_existing_runs": 13132476,
+      "final_frames_from_existing_runs": 5559143
+    },
+    {
+      "command": "python3 analyze_inventory.py",
+      "result": "Offline reproduction from portable artifacts plus captured cost_inputs.json produces same inventory totals"
+    },
+    {
+      "command": "python3 scoring_diagnosis.py",
+      "result": "Five synthetic cases run using four inspected pure AST assignments from pinned historical source"
+    },
+    {
+      "command": "python3 -m unittest discover -s research/jaxatari/analyses/harness-research-milestone-20261014 -p test_research_tools.py -v",
+      "result": "12 tests passed",
+      "coverage": [
+        "Learner-level uncertainty and complete nine-run inclusion",
+        "Same-action late seed effect and transport-label exclusion",
+        "Frame-bound prevention and retained tool-progress evidence",
+        "Draft/unreserved execution rejection",
+        "Six-file arm export with only RUN.md intervention and no history/policies",
+        "Three-block statistical unit, incomplete-pair failure visibility",
+        "Historical scoring eligibility mechanism and operational-error exclusion"
+      ]
+    },
+    {
+      "command": "python3 seed_diagnosis.py",
+      "result": "Unreserved 24576-frame proposal, zero execution"
+    },
+    {
+      "command": "python3 study_tools.py validate-contract journal_pilot_contract.json",
+      "result": "Expected exit1: budget, frozen runtime identities, root panels and seed qualification still missing"
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "Passed"
+    }
+  ],
+  "new_gameplay_frames": 0,
+  "new_model_calls": 0,
+  "new_reservations": 0,
+  "historical_source_policy_runtime_or_result_mutations": 0,
+  "not_verified": [
+    "Actual diagnostic broker execution or simulator trajectories",
+    "Productive post-capsule context on the future common pilot revision",
+    "New 100K-budget source revision and its integrated result contract",
+    "Journal manipulation or performance in a real learner run"
+  ]
+}

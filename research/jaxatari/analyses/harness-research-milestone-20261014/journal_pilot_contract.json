@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "study_id": "kingkong-journal-instruction-pilot-20261014",
+  "status": "draft",
+  "root_budget_approved": false,
+  "question": "Does an explicit compact journal instruction change useful learning and bounded final return at a small common resource allowance?",
+  "intervention": {
+    "control": "Unchanged qualified A3.2 learner briefing",
+    "journal_instruction": "Append only the working-method instruction in study_tools.JOURNAL_INSTRUCTION to RUN.md",
+    "scope": "instruction intervention; no journal enforcement, automatic projection, new tools or stop-rule changes",
+    "manipulation_check": "After freeze, code pre-measurement questions/predictions and post-measurement results/decisions. Keep noncompliance visible; do not exclude it from the assigned-arm analysis."
+  },
+  "identities": {
+    "implementation_family": "qualified A3.2 maintenance revision",
+    "source_commit": null,
+    "cli_sha256": null,
+    "catalog_sha256": null,
+    "runtime_manifest_sha256": null,
+    "context_manifest_sha256": null,
+    "evaluator_sha256": null,
+    "sensor_sha256": null,
+    "manual_sha256": null
+  },
+  "shared": {
+    "game": "kingkong",
+    "model": "gpt-6.1-sol",
+    "provider": "same root-qualified account/backend for both arms",
+    "reasoning_effort": "xhigh",
+    "sampling": "same qualified catalog/runtime defaults, explicitly captured before freeze",
+    "backend": "cpu",
+    "action_repeat": 4,
+    "sticky_probability": 0,
+    "startup_noop_frames": 0,
+    "native_frame_budget": 100000,
+    "learning_seconds": 1800,
+    "deadline_semantics": "1800 seconds wall safety cap, no pause/resume; same cap in both arms, actual binding resource reported",
+    "development_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    "development_access": "Same public A3.2 API and fold rules; no inherited policy, findings or history",
+    "history_quota": "same qualified baseline quota and public access in both arms",
+    "sensor_semantics": "same qualified kingkong semantic-object observation and action decoder",
+    "selection_and_stop": "Same baseline voluntary-stop/candidate-selection rules; learner-selected frozen final policy",
+    "final_episodes_per_learner": 4,
+    "evaluation_max_decisions": 50000,
+    "evaluation_native_frame_horizon": 200000,
+    "evaluation_episode_timeout_seconds": 7200,
+    "final_information": "Public observation plus own policy memory; hidden final starts and records unavailable to learner",
+    "aggregation": "Mean of scientifically valid returns to natural end or common declared frame horizon; end classes and natural-only secondary mean kept separate",
+    "operational_failure": "No invented score zero; retain original failure, count all assigned runs and incomplete blocks; no automatic retry or replacement"
+  },
+  "replications": {
+    "pairs": 3,
+    "learners_per_arm": 3,
+    "unit": "independent learner; final episodes nested within each learner",
+    "schedule": "Three time blocks, one fresh learner per arm in each; randomized arm order, serialized learners to reduce concurrent CPU contention",
+    "minimum_two_sided_block_randomization_p": 0.25,
+    "purpose": "Descriptive small-budget pilot, no powered superiority claim",
+    "rationale": "Six fresh learners cost at most 600K learning frames, within the conservative interim 1M total ceiling. They expose learner variability and actual journal use. Existing n3 at 1M suggest King Kong CV11.1% versus DK54.9%, but cannot predict variance at 100K."
+  },
+  "budget": {
+    "maximum_learning_native_frames": 600000,
+    "maximum_learning_wall_seconds": 10800,
+    "maximum_final_native_frames": 4800000,
+    "final_budget_status": "separate proposed cap; needs root budget decision",
+    "maximum_seed_diagnosis_native_frames": 24576,
+    "inference": "Fresh independent learners only; no model substitution or unplanned retries",
+    "monetary_cost": "unknown; report native usage without inventing prices"
+  },
+  "paired_final_panels": [],
+  "seed_diagnosis_status": "pending-root-reserved-bounded-diagnosis",
+  "prelaunch_gates": [
+    "Root resolves per-run versus total 1M budget interpretation and approves separate final allowance",
+    "Context agent qualifies common launch revision and effective request identities",
+    "Operations agent qualifies result dimensions and bounded-return aggregation",
+    "Root reserves diagnostic panel after canonical/branch/retained-source ledger check",
+    "Identical-action diagnosis confirms relevant start variation in declared finite scope",
+    "Root freezes this contract and reserves three disjoint private panels, shared only within each declared arm pair",
+    "Each capsule has six sanitized public files, empty working memory and no prior policy/findings; only RUN.md differs as the studied factor",
+    "Actual sandbox/isolation probes pass before learner launch; failures preserved"
+  ],
+  "analysis": {
+    "primary": "All assigned learners, paired differences of final-policy bounded means; show each learner, complete/incomplete pairs, dispersion and costs",
+    "secondary": ["journal use as an observed manipulation check", "natural-only means with their denominator", "frame/time/usage consumption", "technical failures and censor fractions"],
+    "forbidden_inference": "No causal comparison against old 1M/20M cohorts, no pseudo-replication from final episodes, no worldwide or ALE claim",
+    "pilot_decision": "After all planned pilot records freeze, root evaluates feasibility, variance, actual journal use and cost. The pilot can motivate a new contract, not a claim that an architecture is superior.",
+    "future_effect_scale": "A provisional practically relevant difference around 20% of the comparable control mean may guide the next design; first estimate the 100K scale. The old 1M King Kong mean1477 implies about295 raw points only as a planning reference.",
+    "extension_rule": "No automatic extension and no optional stopping for significance. Any 250K or final1M stage requires resolved budget meaning, a new fixed contract and independent cohort; report stages separately. Choose replication count from pilot uncertainty and cost, not smallest attainable p-value."
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "date": "2026-10-14",
+  "limitations": [
+    "CLI events are not complete effective provider requests.",
+    "Reasoning/cached fields are reported separately, not added again to output/input totals.",
+    "No monetary cost, active compute time or continuous OS contention measurement."
+  ],
+  "runs": [
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 12092032,
+          "input_tokens": 12351841,
+          "output_tokens": 66253,
+          "reasoning_output_tokens": 43714
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 140,
+        "item.started": 124,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/learner-events.jsonl.gz",
+          "sha256": "d3a9b147251f21189675f2da6d79265c82a7f762169b3dd139c5aeeaa154208c"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/learner-context.json",
+          "sha256": "26a2e0649ea452aeef48e7a9f723489fbc6c68b288504defa08aaf79c5ebdd44"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/learner-launch.json",
+          "sha256": "9e5dfb4de877887e92a8e3d3624926837cec6f0c83edd0a0c22f7f66070c0bfe"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 13553920,
+          "input_tokens": 13967161,
+          "output_tokens": 72634,
+          "reasoning_output_tokens": 50410
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 159,
+        "item.started": 137,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/learner-events.jsonl.gz",
+          "sha256": "4ca25ea325a89f26c9c5c5c63c34a7ad2f5374b9ea368f08ca4be2b2163b82c2"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/learner-context.json",
+          "sha256": "4287a496f3e7d65307a8c73209d3f4190de681b4e4ba0146b75425d0469e351a"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/learner-launch.json",
+          "sha256": "0cca3a5d6fdc70e70340a6fd8f43c758a65b17a4c3e8e4239cc31da29f6e624b"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 11504128,
+          "input_tokens": 11899525,
+          "output_tokens": 51093,
+          "reasoning_output_tokens": 32714
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 136,
+        "item.started": 121,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/learner-events.jsonl.gz",
+          "sha256": "63c3c2d37d0f17165bdc485a1ea59bd7f414652bc9e366985ec5567c31a6b69f"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/learner-context.json",
+          "sha256": "2cb4609955180790ee67eff15d3dba7c56a1a200f60c52d3a87063fe5f9df07b"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/learner-launch.json",
+          "sha256": "beda976e4e2ddf15d988afa2f63c9f1569e140c49b6fa8b8e3d2c3f5689bb9ff"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 7982464,
+          "input_tokens": 8184970,
+          "output_tokens": 67425,
+          "reasoning_output_tokens": 49666
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 108,
+        "item.started": 89,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/learner-events.jsonl.gz",
+          "sha256": "a646455d387a451b4376b35fffa19d25f389be5123e0806979176f1e1dbcded7"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/learner-context.json",
+          "sha256": "b50b4eed77d6848d0b8c3beff15f83963191639049a60c5b19f6df1cf4186181"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/learner-launch.json",
+          "sha256": "ea52897b4562017e2c24f34e9af803ffb9b2075cfb77ca93d53beaddb60142ad"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 4028160,
+          "input_tokens": 4151700,
+          "output_tokens": 26224,
+          "reasoning_output_tokens": 15487
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 87,
+        "item.started": 76,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/learner-events.jsonl.gz",
+          "sha256": "48c6a09a510651d9902ea8865fb15a97682582aca8c381d57b98e5ab77f9c4ad"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/learner-context.json",
+          "sha256": "b88677d387c0b5748e867ee3892f717cea5bdab07278001f739e5a0f40916c0a"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/learner-launch.json",
+          "sha256": "973de347484caedc9cca1e43f16132f66de442999ac9403d93149bb33099c0c1"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 7315584,
+          "input_tokens": 7566422,
+          "output_tokens": 52067,
+          "reasoning_output_tokens": 34120
+        }
+      ],
+      "context_identity": {
+        "cli_version": "codex-cli 0.160.0",
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals"
+        ],
+        "model": "gpt-6.1-sol",
+        "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "model_instructions_file": null,
+        "multi_agent_version": null,
+        "skills_include_instructions": false
+      },
+      "event_types": {
+        "item.completed": 120,
+        "item.started": 106,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/learner-events.jsonl.gz",
+          "sha256": "73d6b56318d858037dbf6515fd46a505d1dccd27ec1f9eb72f8dcdb406a17762"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/learner-context.json",
+          "sha256": "21fd011487894511f38420e2056b0bd49bfce5d1eea38765bd6ef0fee0d8dc9f"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/learner-launch.json",
+          "sha256": "5d1bf0cc95d7064b626a918f339ebe29b7b4a894da4f33761af31d3a4848d687"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 11744640,
+          "input_tokens": 12232766,
+          "output_tokens": 153982,
+          "reasoning_output_tokens": 110710
+        }
+      ],
+      "context_identity": {},
+      "event_types": {
+        "item.completed": 201,
+        "item.started": 184,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-events.jsonl.gz",
+          "sha256": "8f7035d13e2bd6687f094fb6496348ba0614072cc1e86e8b30885177c06e6596"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-launch.json",
+          "sha256": "2c53b3f731fe9e49c6a0f389e4c5306dd9d6401efcb7726fd51631564cb56b21"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 21263872,
+          "input_tokens": 21697882,
+          "output_tokens": 169979,
+          "reasoning_output_tokens": 117858
+        }
+      ],
+      "context_identity": {},
+      "event_types": {
+        "item.completed": 369,
+        "item.started": 336,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-events.jsonl.gz",
+          "sha256": "90dd135780320159855a0803a1655a78330f7bfaf179414251f189a4ce4172f3"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-launch.json",
+          "sha256": "2400ffefd1120e25a12bc89ea52bd0afede821e7e17229a862a59e4b3ed2ec0f"
+        }
+      ]
+    },
+    {
+      "completed_turn_usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9257088,
+          "input_tokens": 9463884,
+          "output_tokens": 71362,
+          "reasoning_output_tokens": 45727
+        }
+      ],
+      "context_identity": {},
+      "event_types": {
+        "item.completed": 106,
+        "item.started": 92,
+        "thread.started": 1,
+        "turn.completed": 1,
+        "turn.started": 1
+      },
+      "launch_identity": {
+        "cli_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "sources": [
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-events.jsonl.gz",
+          "sha256": "0776a910a266a5deebfc6abc9c44dd9e991b70e270a3d00f1505e07174ea0f91"
+        },
+        {
+          "path": ".local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/learner-launch.json",
+          "sha256": "8c817e22e380d10258ac1da3b6d3189c811b307a0c14042dc7b2ac70fe35183b"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "scope": "Whitelist extraction of native completed-turn usage and non-secret identities; no transcript export."
+}
