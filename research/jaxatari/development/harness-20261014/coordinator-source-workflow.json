@@ -53,5 +53,6 @@
   "changed_snapshot_rejected": true,
   "stale_source_rejected": true,
   "repeat_network_fetches": 0,
-  "context": "Coordinator documentation only; no learner export, provider inference or frames."
+  "context": "Coordinator documentation only; no learner export, provider inference or frames.",
+  "immutable_metadata_drift_rejected": true
 }

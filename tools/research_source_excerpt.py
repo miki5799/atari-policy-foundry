@@ -63,15 +63,17 @@ def main():
         data.decode("utf-8")
         records = json.loads(index.read_text()) if index.exists() else {}
         previous = records.get(args.key)
-        if previous and previous["immutable"] and previous["sha256"] != digest(data):
-            parser.error("Immutable source changed; use a new version/key")
+        if previous and previous["immutable"] and (
+                previous["sha256"] != digest(data) or previous["source"] != args.source
+                or previous["version"] != args.version or not args.immutable):
+            parser.error("Immutable source identity changed; use a new version/key")
         record = dict(source=args.source, version=args.version, immutable=args.immutable,
                       snapshot=str(snapshot.relative_to(index.parent)), sha256=digest(data),
                       retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat(),
                       reason=args.reason)
         if previous:
             record["previous_checks"] = previous.get("previous_checks", []) + [
-                {k: previous[k] for k in ("retrieved_at", "reason", "sha256", "version")}]
+                {k: previous[k] for k in ("retrieved_at", "reason", "sha256", "version", "source", "snapshot")}]
         records[args.key] = record
         index.parent.mkdir(parents=True, exist_ok=True)
         index.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")

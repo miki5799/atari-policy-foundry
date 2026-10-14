@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-10-14T18:07:02.471897+00:00",
+  "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
+  "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
+  "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "status": "active",
+  "agents_max_including_coordinator": 4,
+  "independent_discovery": "Only fresh sanitized capsules; this tracker and coordinator history are excluded.",
+  "work_branches": {
+    "root": "work/harness-open-points-audit-20261014",
+    "plan_infrastructure": "work/harness-context-20261014",
+    "implementation_operations": "work/harness-operations-20261014",
+    "plan_research": "work/harness-research-20261014",
+    "pi_adapter": "work/harness-pi-adapter-20261014"
+  },
+  "items": [
+    {
+      "id": "O01",
+      "title": "Unabhängige Discovery-Wiederholungen planen",
+      "intended_goal": "Streuung des Lernverfahrens und Unsicherheit eines Methodenunterschieds werden sichtbar.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "prepared-not-executed",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
+      ],
+      "remaining": "Execute all assigned fresh learners after runtime and reservation gates."
+    },
+    {
+      "id": "O02",
+      "title": "Journal, Kontextprojektion und Stoppregeln getrennt ablatieren",
+      "intended_goal": "Der Beitrag einer bestimmten Scaffold-Komponente zum Lernprozess und Ergebnis wird verständlich.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "prepared-not-executed",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py"
+      ],
+      "remaining": "Journal instruction is isolated; real manipulation check and learner comparison still missing."
+    },
+    {
+      "id": "O03",
+      "title": "Aktions-, Ressourcen- und Evaluationsprotokolle angleichen",
+      "intended_goal": "Ein beobachteter Unterschied lässt sich der untersuchten Intervention zuordnen, soweit das Studiendesign diese Aussage trägt.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json"
+      ],
+      "remaining": "Freeze exact small-budget runtime/evaluator/context identities and matched paired final starts."
+    },
+    {
+      "id": "O04",
+      "title": "Lernbudget, tatsächlichen Aufwand und Finalhorizont getrennt berichten",
+      "intended_goal": "Leistung bei einer bestimmten Laufdauer und der dafür aufgewendete Lernprozess sind verständlich auseinandergehalten.",
+      "audit_status": "done",
+      "owner": "plan_research",
+      "status": "retained-requirement",
+      "completion_verified": true,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O05",
+      "title": "Spielfortschritt und Fähigkeiten statt Dokumentmenge messen",
+      "intended_goal": "Erfolg wird anhand Leistung und zuverlässig ausführbarer Spielkompetenz beurteilt.",
+      "audit_status": "done",
+      "owner": "plan_research",
+      "status": "retained-requirement",
+      "completion_verified": true,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O06",
+      "title": "Abschluss, Zensierung und Fehler korrekt aggregieren",
+      "intended_goal": "Technischer Abschluss und wissenschaftlich relevante Episodenenden werden über die gesamte Berichtskette korrekt behandelt.",
+      "audit_status": "partial",
+      "owner": "implementation_operations",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-operations-20261014@9df3de6",
+        "tools/export_run_artifacts.py",
+        "dashboard-atari-learner:work/harness-result-contract-20261014@5addebf"
+      ],
+      "remaining": "New semantics and consumers verified. Matching A3.2 production port and adoption remain."
+    },
+    {
+      "id": "O07",
+      "title": "Wirksame Seedvariation empirisch belegen",
+      "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "prepared-not-executed",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/seed_diagnosis.py"
+      ],
+      "remaining": "Verify live public API and capsule hashes, reserve/freeze separate diagnostic broker, execute bounded traces."
+    },
+    {
+      "id": "O08",
+      "title": "Beobachtungsabhängige Policy gegen festes Aktionsreplay vergleichen",
+      "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O09",
+      "title": "Deterministische Panels und Trainings-Folds richtig behandeln",
+      "intended_goal": "Trajektorienreproduktion, Startvariation und unabhängige Learnerstreuung werden auseinandergehalten; redundante Arbeit erhält keinen falschen Validierungswert.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O10",
+      "title": "History-Kapazität zum zugesagten Budget passend gestalten",
+      "intended_goal": "Speichergrenzen und Datenzugriff sind ein transparenter Teil des Lernvertrags; zugesagte größere Budgets scheitern nicht unerwartet an einer ungeprüften Historyannahme.",
+      "audit_status": "open",
+      "owner": "implementation_operations",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-operations-20261014:research/jaxatari/scaffolds/operations-20261014/history-capacity.json"
+      ],
+      "remaining": "Real quotas bind below20M; declared12GiB option is not20M capacity evidence. Qualify the selected <=1M learner contract and durable storage."
+    },
+    {
+      "id": "O11",
+      "title": "Startpfad und Freeze-Metadaten korrigieren",
+      "intended_goal": "Ein vorbereiteter Run verwendet die beabsichtigte Runtime, und sein Informationsvertrag beschreibt alle tatsächlich erlaubten Zugriffe.",
+      "audit_status": "open",
+      "owner": "plan_infrastructure",
+      "status": "implemented-start-milestone",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-context-20261014@a0af1c5",
+        "work/harness-a2-launcher-20261014@8a64067"
+      ],
+      "remaining": "New small-budget revision must preserve pre-reservation identity gate and accurate freeze metadata."
+    },
+    {
+      "id": "O12",
+      "title": "Bewertungsfehlanreiz zum absichtlichen Sterben klären und beheben",
+      "intended_goal": "Die Bewertung bevorzugt kein künstlich frühes Game-over allein durch ihre Ausschluss- oder Aggregationsregeln; legitime Returnmaximierung bleibt beurteilbar.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/SCORING_DIAGNOSIS.md",
+        "work/harness-operations-20261014@9df3de6"
+      ],
+      "remaining": "Natural-subset eligibility mechanism demonstrated; apply declared new scoring contract on affected future implementation family, preserve historical scores."
+    },
+    {
+      "id": "O13",
+      "title": "Wiederverwendbare Fähigkeiten und längere Planung entwickeln",
+      "intended_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O14",
+      "title": "Seaquest-Verhalten bei vertikal bewegten Haien verbessern",
+      "intended_goal": "Die dokumentierte Verhaltensgrenze wird konkret verstanden und bei fortbestehendem Fehler gezielt repariert.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Newer A3.2 Seaquest policy models vertical velocity; targeted behavior traces and regression evidence still missing."
+    },
+    {
+      "id": "O15",
+      "title": "Einen äquivalenten Pi-Forschungsadapter entwickeln und vergleichen",
+      "intended_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
+      "audit_status": "open",
+      "owner": "implementation_operations",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Versioned Pi review, adapter conformance and independent comparison still required."
+    },
+    {
+      "id": "O16",
+      "title": "Pi-Architekturbefunde für die gewählte Version aktualisieren",
+      "intended_goal": "Integrationsentscheidungen beruhen auf der tatsächlich verwendeten Version und ihren relevanten Schnittstellen.",
+      "audit_status": "open",
+      "owner": "implementation_operations",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Review actual selected Pi lifecycle/source version; no current qualification yet."
+    },
+    {
+      "id": "O17",
+      "title": "Budgetcheckpoint, Unterbrechungen und Isolation absichern",
+      "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
+      "audit_status": "partial",
+      "owner": "implementation_operations",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-operations-20261014@fa3f99f"
+      ],
+      "remaining": "Durable broker effects/budget/fold claims and process pause tested; destroyed CLI session recovery and A3.2 fold production integration still missing."
+    },
+    {
+      "id": "O18",
+      "title": "Request-, Retry-, Tool- und Compaction-Telemetrie vereinheitlichen",
+      "intended_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
+      "audit_status": "partial",
+      "owner": "implementation_operations",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-operations-20261014@b05b57f"
+      ],
+      "remaining": "Native logs and local HTTP retry/projection flow measured; real Codex/Pi transport adoption and budget reconciliation remain."
+    },
+    {
+      "id": "O19",
+      "title": "Kontextbereinigung unter einer verfügbaren CLI qualifizieren",
+      "intended_goal": "Die vorgesehenen Kontextbedingungen lassen sich mit einer verfügbaren, eindeutig identifizierten CLI reproduzieren.",
+      "audit_status": "partial",
+      "owner": "plan_infrastructure",
+      "status": "qualified-local-transport",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-context-20261014@a0af1c5"
+      ],
+      "remaining": "Preserved CLI0.160 qualified for both intended models locally; actual-provider scope remains separate."
+    },
+    {
+      "id": "O20",
+      "title": "Produktive Requests und Folgekontext nachweisen",
+      "intended_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
+      "audit_status": "partial",
+      "owner": "plan_infrastructure",
+      "status": "diagnostic-authorized-not-executed",
+      "completion_verified": false,
+      "evidence": [
+        "work/harness-context-20261014:research/jaxatari/scaffolds/context_maintenance_checks/PROVIDER_DIAGNOSTIC_CONTRACT.md"
+      ],
+      "remaining": "Two-model bounded0-frame provider diagnosis after exact source freeze; no calls performed at report cut."
+    },
+    {
+      "id": "O21",
+      "title": "Anweisungsquellen getrennt halten",
+      "intended_goal": "Eine Kontextänderung ist einer bestimmten Quelle zurechenbar.",
+      "audit_status": "done",
+      "owner": "plan_infrastructure",
+      "status": "retained-requirement",
+      "completion_verified": true,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O22",
+      "title": "Dokumentrecherche begrenzen und Quellen wiederverwenden",
+      "intended_goal": "Dokumentrecherche bleibt überprüfbar und aktuell, ohne unnötige Ausgabe oder wiederholte Lektüre.",
+      "audit_status": "partial",
+      "owner": "root",
+      "status": "implemented-verified",
+      "completion_verified": true,
+      "evidence": [
+        "tools/research_source_excerpt.py",
+        "research/jaxatari/development/harness-20261014/COORDINATOR_RESEARCH.md",
+        "research/jaxatari/development/harness-20261014/coordinator-source-workflow.json"
+      ],
+      "remaining": "Maintain coordinator source freshness and bounded views; never export personal workflow into learner capsules."
+    },
+    {
+      "id": "O23",
+      "title": "Vorhandene 20M-Finals als vollständigen Bestand weiterführen",
+      "intended_goal": "Folgeanalysen nutzen die abgeschlossenen Ergebnisse samt Provenienz und Grenzen.",
+      "audit_status": "done",
+      "owner": "plan_research",
+      "status": "retained-requirement",
+      "completion_verified": true,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O24",
+      "title": "Weitere Spielanbindungen und qualifizierte Runs vorbereiten",
+      "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "in-progress",
+      "completion_verified": false,
+      "evidence": [],
+      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+    },
+    {
+      "id": "O25",
+      "title": "Vorhandene A3.2-Replikationen auswerten und weiteren Umfang begründen",
+      "intended_goal": "Die vorhandene Learnerstreuung wird genutzt, und künftige Wiederholungszahlen sind nachvollziehbar gewählt.",
+      "audit_status": "partial",
+      "owner": "plan_research",
+      "status": "analysis-verified",
+      "completion_verified": true,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/inventory_analysis.json",
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
+      ],
+      "remaining": "All six retained repetitions included; future studies retain explicit sample-size and cost rationale."
+    },
+    {
+      "id": "O26",
+      "title": "Literaturhöchstwerte und Vergleichsprotokolle absichern",
+      "intended_goal": "Eigene Leistung wird anhand passender Referenzen eingeordnet, ohne einen ungestützten Rekord- oder Benchmarkanspruch.",
+      "audit_status": "open",
+      "owner": "root",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/LITERATURE.md",
+        "research/jaxatari/development/harness-20261014/literature-inventory.json"
+      ],
+      "remaining": "79 retained rows plus17 primary score entries; further relevant tables and final own-protocol comparison remain. No world-record claim."
+    },
+    {
+      "id": "O27",
+      "title": "Eine begründete Kernauswahl von Spielen treffen",
+      "intended_goal": "Eine kleine, aussagekräftige Spielauswahl trägt die Forschungsfrage und entsteht nicht bloß aus den vorhandenen Runhistorien.",
+      "audit_status": "open",
+      "owner": "plan_research",
+      "status": "partial",
+      "completion_verified": false,
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
+      ],
+      "remaining": "Provisional first-game matrix exists; seed evidence and final scientific game selection remain."
+    }
+  ],
+  "reports": [
+    "reports/REPORT_001.md"
+  ],
+  "budget_decision": {
+    "pilot_learning_frames_per_learner": 100000,
+    "learners_per_arm": 3,
+    "maximum_pilot_learning_frames_total": 600000,
+    "pilot_wall_safety_seconds": 7200,
+    "final_episodes_per_learner": 4,
+    "final_native_frame_horizon_per_episode": 200000,
+    "maximum_pilot_final_frames_total": 4800000,
+    "seed_diagnosis_max_native_frames": 24576,
+    "user_preference": "Small initial frame budgets; final limit1M. Per-run versus total interpretation pending; pilot respects1M total learning ceiling.",
+    "execution_gates": [
+      "pinned small-budget runtime revision",
+      "real provider post-document context evidence",
+      "reserved seed variation diagnosis",
+      "frozen study identities and pre-reserved paired panels"
+    ]
+  },
+  "milestone_commits": {
+    "coordinator_tools": "e3c10d2",
+    "research_analysis": "af5037e",
+    "a32_context": "a0af1c5",
+    "a2_startup": "8a64067",
+    "operations": "d9b33fe",
+    "dashboard_consumer": "dashboard-atari-learner:5addebf",
+    "a32_pilot": "2cae76e"
+  },
+  "latest_report_scope": {
+    "new_game_frames": 0,
+    "new_provider_inferences": 0,
+    "new_panel_reservations": 0,
+    "qualification": "Report cut only; agent continuation work remains active."
+  }
+}

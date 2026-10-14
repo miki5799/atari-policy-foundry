@@ -31,6 +31,7 @@ CONFIG_KEYS = (
     "require_research_artifacts", "evaluation_panel_revision",
     "operations_contract", "maintenance_base_commit", "learner_runtime_identity",
     "model_provider", "provider", "study_id", "study_arm", "study_contract_sha256",
+    "resource_contract", "final_episode_native_frames", "final_panel_size", "final_panel_native_frame_ceiling",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -50,6 +51,8 @@ FREEZE_KEYS = (
     "information_contract", "stop_certificate_required", "stop_certificate_valid",
     "stop_reason", "stop_note", "research_artifacts",
     "operations_contract", "learner_context_manifest_sha256",
+    "resource_contract", "learning_safety_seconds", "final_episode_native_frames",
+    "final_panel_size", "final_panel_native_frame_ceiling",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",
@@ -62,6 +65,7 @@ RESULT_KEYS = (
     "expected_episodes", "recorded_episodes", "missing_episode_records", "excess_episode_records",
     "duplicate_seeds", "unexpected_seeds", "episode_end_counts",
     "panel_identity_complete",
+    "resource_contract", "learning_safety_seconds", "final_episode_native_frames", "final_panel_size",
     "bounded_returns", "natural_returns", "natural_subset_note",
 )
 EPISODE_KEYS = (
@@ -228,7 +232,7 @@ def prepare_run(run, source, catalog_row, snapshot_date):
     compact_freeze = picked(freeze, FREEZE_KEYS, source)
     if freeze:
         compact_freeze["learning_budget"] = picked(freeze.get("learning_budget", {}), BUDGET_KEYS, source)
-        if "runtime_manifest" in freeze:
+        if isinstance(freeze.get("runtime_manifest"), (dict, list)):
             compact_freeze["runtime_manifest_file_count"] = len(freeze["runtime_manifest"])
     data = {
         "schema": 1, "run_id": run.name, "export_snapshot_date": snapshot_date,

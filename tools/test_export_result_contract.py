@@ -1,5 +1,6 @@
 """Portable evidence must survive export without merging distinct estimands."""
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -29,6 +30,13 @@ class ResultContractExport(unittest.TestCase):
             (run / "private/result.json").write_text(json.dumps(result))
             (run / "private/status.json").write_text(json.dumps(dict(state="completed", reporting_status="failed",
                 budget=dict(public_history_bytes=128, public_history_byte_budget=512, uncertain_reserved_native_frames=8))))
+            (run / "private/frozen").mkdir()
+            policy_bytes = b"class Policy: pass\n"
+            (run / "private/frozen/policy.py").write_bytes(policy_bytes)
+            (run / "private/frozen/freeze.json").write_text(json.dumps(dict(runtime_manifest="../runtime-before.json",
+                policy_sha256=hashlib.sha256(policy_bytes).hexdigest(),
+                resource_contract="native-frames-primary-wall-safety-v1", learning_safety_seconds=7200,
+                final_episode_native_frames=200000, final_panel_size=4, final_panel_native_frame_ceiling=800000)))
             data, _ = prepare_run(run, root, {}, "2026-10-14")
             final = data["final_evaluation"]
             self.assertEqual(final["recorded_aggregate"]["bounded_returns"]["mean"], 550)
@@ -39,6 +47,9 @@ class ResultContractExport(unittest.TestCase):
             self.assertTrue(final["recorded_aggregate"]["panel_identity_complete"])
             self.assertEqual(data["recorded_status"]["budget"]["uncertain_reserved_native_frames"], 8)
             self.assertEqual(data["configuration"]["operations_contract"]["pause_clock"], "absolute-walltime")
+            self.assertEqual(data["freeze"]["final_panel_native_frame_ceiling"], 800000)
+            self.assertEqual(data["freeze"]["learning_safety_seconds"], 7200)
+            self.assertNotIn("runtime_manifest_file_count", data["freeze"])
             self.assertEqual(final["aggregate_episodes"][1]["episode_end"], "horizon")
             self.assertNotIn("/Users/", json.dumps(data))
 
