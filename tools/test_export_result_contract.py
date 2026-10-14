@@ -1,0 +1,47 @@
+"""Portable evidence must survive export without merging distinct estimands."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from export_run_artifacts import prepare_run
+
+
+class ResultContractExport(unittest.TestCase):
+    def test_result_dimensions_and_denominators_survive_export(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            run = root / ".local/jaxatari/runs/new-contract"
+            (run / "private").mkdir(parents=True)
+            (run / "config.json").write_text(json.dumps({"game": "kingkong", "evaluation_seeds": [1, 2],
+                "operations_contract": {"pause_clock": "absolute-walltime"}}))
+            result = dict(result_schema="foundry-result-v1", status="completed",
+                          gameplay_status="completed", reporting_status="failed",
+                          reporting_errors=["disk full /Users/example/private.log"],
+                          expected_episodes=2, panel_identity_complete=True,
+                          bounded_returns=dict(n=2, denominator=2, missing=0, mean=550),
+                          natural_returns=dict(n=1, denominator=2, missing=1, mean=100),
+                          episodes=[dict(seed=1, status="completed", outcome="game_over", **{"return": 100},
+                                         execution_status="succeeded", episode_end="natural", valid_completed_return=True),
+                                    dict(seed=2, status="completed", outcome="decision_guard", **{"return": 1000},
+                                         execution_status="succeeded", episode_end="horizon",
+                                         return_scope="declared_horizon", valid_completed_return=True)])
+            (run / "private/result.json").write_text(json.dumps(result))
+            (run / "private/status.json").write_text(json.dumps(dict(state="completed", reporting_status="failed",
+                budget=dict(public_history_bytes=128, public_history_byte_budget=512, uncertain_reserved_native_frames=8))))
+            data, _ = prepare_run(run, root, {}, "2026-10-14")
+            final = data["final_evaluation"]
+            self.assertEqual(final["recorded_aggregate"]["bounded_returns"]["mean"], 550)
+            self.assertEqual(final["recorded_aggregate"]["natural_returns"]["denominator"], 2)
+            self.assertEqual(final["recorded_aggregate"]["reporting_status"], "failed")
+            self.assertEqual(final["recorded_aggregate"]["gameplay_status"], "completed")
+            self.assertEqual(data["recorded_status"]["reporting_status"], "failed")
+            self.assertTrue(final["recorded_aggregate"]["panel_identity_complete"])
+            self.assertEqual(data["recorded_status"]["budget"]["uncertain_reserved_native_frames"], 8)
+            self.assertEqual(data["configuration"]["operations_contract"]["pause_clock"], "absolute-walltime")
+            self.assertEqual(final["aggregate_episodes"][1]["episode_end"], "horizon")
+            self.assertNotIn("/Users/", json.dumps(data))
+
+
+if __name__ == "__main__":
+    unittest.main()

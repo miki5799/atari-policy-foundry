@@ -29,6 +29,8 @@ CONFIG_KEYS = (
     "action_repeat", "sticky_probability", "startup_noop_frames",
     "random_noop_start", "native_seed_mapping", "capsule_manifest_sha256",
     "require_research_artifacts", "evaluation_panel_revision",
+    "operations_contract", "maintenance_base_commit", "learner_runtime_identity",
+    "model_provider", "provider", "study_id", "study_arm", "study_contract_sha256",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -38,13 +40,16 @@ STATUS_KEYS = (
     "stopped_at", "cancelled_at", "completion_reason", "learner_nonzero_exit_note",
     "evaluation_stopped_by_user", "evaluation_interrupted", "evaluation_not_started",
     "final_panel_completion_accepted_by_user", "status_reclassified_at",
+    "result_schema", "gameplay_status", "learner_status", "reporting_status", "reporting_errors",
 )
-BUDGET_KEYS = ("seconds_remaining", "charged_native_frames", "completed_native_frames", "native_frame_budget")
+BUDGET_KEYS = ("seconds_remaining", "charged_native_frames", "completed_native_frames", "native_frame_budget",
+               "public_history_bytes", "public_history_byte_budget", "uncertain_reserved_native_frames")
 FREEZE_KEYS = (
     "policy_sha256", "policy_manifest", "policy_manifest_sha256",
     "runtime_manifest_sha256", "frozen_at", "learner_exit_code", "run_kind",
     "information_contract", "stop_certificate_required", "stop_certificate_valid",
     "stop_reason", "stop_note", "research_artifacts",
+    "operations_contract", "learner_context_manifest_sha256",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",
@@ -53,10 +58,17 @@ RESULT_KEYS = (
     "operational_censored", "finished_at", "limitation",
     "runtime_and_policy_unchanged", "frozen_policy_unchanged", "final_panel_incomplete",
     "continuation_parent_run_id", "parent_policy_sha256",
+    "result_schema", "gameplay_status", "learner_status", "reporting_status", "reporting_errors",
+    "expected_episodes", "recorded_episodes", "missing_episode_records", "excess_episode_records",
+    "duplicate_seeds", "unexpected_seeds", "episode_end_counts",
+    "panel_identity_complete",
+    "bounded_returns", "natural_returns", "natural_subset_note",
 )
 EPISODE_KEYS = (
     "seed", "status", "return", "decisions", "native_frames", "outcome", "seconds",
     "maximum_level", "conflicting_flag_decisions", "error", "cancelled_at", "progress_scope",
+    "result_schema", "execution_status", "episode_end", "censor_reason", "return_scope",
+    "valid_completed_return", "error_scope", "semantic_conflict", "cleanup_error",
 )
 REVISION_KEYS = (
     "upstream_commit", "upstream_branch", "source_commit", "original_upstream_commit",

@@ -1,0 +1,236 @@
+[
+  {
+    "name": "MEME",
+    "url": "https://arxiv.org/html/2209.07550v1",
+    "version": "2209.07550v1",
+    "checked_at": "2026-10-14",
+    "location": "Table6; Table3; AppendixD",
+    "protocol_summary": "ALE; 200M training frames; sticky enabled; repeat4;108K-frame episode cap. Greedy evaluator uses continually updated EMA parameters.",
+    "comparison_limit": "Different simulator, observation and training scale. Sticky probability and start details not established here; EMA evaluation is distinct from a single frozen policy.",
+    "protocol": {
+      "simulator": "ALE",
+      "simulator_version": null,
+      "observation": "grayscale pixels",
+      "training_native_frames": 200000000,
+      "action_repeat": 4,
+      "sticky_enabled": true,
+      "sticky_probability": null,
+      "start_regime": null,
+      "evaluation_native_frame_horizon": 108000,
+      "checkpoint_selection": "continually updated EMA evaluator",
+      "reward": "raw score reporting",
+      "action_set": null,
+      "evaluation_measure": "Table6 per-game reported score"
+    },
+    "scores": [
+      {
+        "game": "frostbite",
+        "value": 137638.5,
+        "dispersion": 38943.68,
+        "metric": "raw_return"
+      },
+      {
+        "game": "kangaroo",
+        "value": 15559.0,
+        "dispersion": 1494.83,
+        "metric": "raw_return"
+      },
+      {
+        "game": "mspacman",
+        "value": 25158.68,
+        "dispersion": 1786.43,
+        "metric": "raw_return"
+      },
+      {
+        "game": "seaquest",
+        "value": 474164.86,
+        "dispersion": 62059.73,
+        "metric": "raw_return"
+      },
+      {
+        "game": "pong",
+        "value": 19.38,
+        "dispersion": 0.58,
+        "metric": "raw_return"
+      }
+    ]
+  },
+  {
+    "name": "Beyond the Rainbow",
+    "url": "https://arxiv.org/html/2411.03820v2",
+    "version": "2411.03820v2",
+    "checked_at": "2026-10-14",
+    "location": "TableA1; TableD4; AppendixI",
+    "protocol_summary": "Atari60;200M training frames; sticky enabled;108K episode cap; maximum checkpoint scores averaged over100 episodes; no life information.",
+    "comparison_limit": "Best-during-training selection differs from a pre-final frozen policy. ALE/pixel dynamics differ; unknown NOOP and sticky probability retained as missing.",
+    "protocol": {
+      "simulator": "ALE",
+      "simulator_version": null,
+      "observation": "84x84 grayscale pixels,4 stacked frames",
+      "training_native_frames": 200000000,
+      "action_repeat": null,
+      "sticky_enabled": true,
+      "sticky_probability": null,
+      "start_regime": null,
+      "evaluation_native_frame_horizon": 108000,
+      "checkpoint_selection": "maximum score during training",
+      "reward": "training clipping [-1,1]; raw score table",
+      "action_set": null,
+      "evaluation_measure": "100 episodes per checkpoint"
+    },
+    "scores": [
+      {
+        "game": "kangaroo",
+        "value": 14300,
+        "metric": "raw_return"
+      },
+      {
+        "game": "mspacman",
+        "value": 13200,
+        "metric": "raw_return"
+      },
+      {
+        "game": "seaquest",
+        "value": 428263,
+        "metric": "raw_return"
+      },
+      {
+        "game": "pong",
+        "value": 21,
+        "metric": "raw_return"
+      },
+      {
+        "game": "asterix",
+        "value": 608829,
+        "metric": "raw_return"
+      }
+    ]
+  },
+  {
+    "name": "Optimistic Policy Regularization",
+    "url": "https://arxiv.org/html/2603.06793v1",
+    "version": "2603.06793v1",
+    "checked_at": "2026-10-14",
+    "location": "Table1; Section5.2; Table3",
+    "protocol_summary": "PPO+OPR;10M environment interactions/100 epochs. Printed convergence-or-100-episode evaluation wording is ambiguous. Separate50M-step series retained separately.",
+    "comparison_limit": "Environment steps are not silently converted to native frames. Sticky, episode cap and full checkpoint selection are not established; context only.",
+    "protocol": {
+      "simulator": "ALE",
+      "simulator_version": null,
+      "observation": "4 stacked frames",
+      "training_native_frames": null,
+      "training_environment_steps": 10000000,
+      "action_repeat": null,
+      "sticky_enabled": null,
+      "sticky_probability": null,
+      "start_regime": null,
+      "evaluation_native_frame_horizon": null,
+      "checkpoint_selection": "convergence or 100-episode mark; paper wording",
+      "reward": null,
+      "action_set": null,
+      "evaluation_measure": "Table1 raw scores"
+    },
+    "scores": [
+      {
+        "game": "kangaroo",
+        "value": 12300,
+        "metric": "raw_return"
+      },
+      {
+        "game": "mspacman",
+        "value": 2970,
+        "metric": "raw_return"
+      },
+      {
+        "game": "seaquest",
+        "value": 1720,
+        "metric": "raw_return"
+      },
+      {
+        "game": "pong",
+        "value": 14.2,
+        "metric": "raw_return"
+      }
+    ]
+  },
+  {
+    "name": "ESBM",
+    "url": "https://arxiv.org/html/2606.07127v1",
+    "version": "2606.07127v1",
+    "checked_at": "2026-10-14",
+    "location": "AppendixA.7; TableS10",
+    "protocol_summary": "JAXAtari;5 seeds;20K raw-frame cap. Kangaroo first-level/no-falling-coconut;KingKong first-level-only. Accepted model iteration selected by joint criteria.",
+    "comparison_limit": "Only in-protocol PPO/EvoSymbol/ESBM comparisons are same-wrapper. Our longer caps and potentially different variants prevent direct ranking; no ALE fidelity assumed.",
+    "protocol": {
+      "simulator": "JAXAtari",
+      "simulator_version": null,
+      "observation": "symbolic objects",
+      "training_native_frames": null,
+      "action_repeat": null,
+      "sticky_enabled": null,
+      "sticky_probability": null,
+      "start_regime": null,
+      "evaluation_native_frame_horizon": 20000,
+      "checkpoint_selection": "final accepted model iteration by multi-criterion selection",
+      "reward": "raw score",
+      "action_set": null,
+      "evaluation_measure": "5 seeds",
+      "game_variants": {
+        "kangaroo": "first-level/no-falling-coconut",
+        "kingkong": "first-level-only"
+      }
+    },
+    "scores": [
+      {
+        "game": "kangaroo",
+        "value": 104010,
+        "dispersion": 32,
+        "metric": "raw_return",
+        "existing_source_recheck": true
+      },
+      {
+        "game": "seaquest",
+        "value": 11716,
+        "dispersion": 3715,
+        "metric": "raw_return",
+        "existing_source_recheck": true
+      },
+      {
+        "game": "kingkong",
+        "value": 2726,
+        "dispersion": 977,
+        "metric": "raw_return",
+        "existing_source_recheck": true
+      }
+    ]
+  },
+  {
+    "name": "GRAIL",
+    "url": "https://arxiv.org/html/2604.16871v1",
+    "version": "2604.16871v1",
+    "checked_at": "2026-10-14",
+    "location": "Section5.3; Table1; Section6.3",
+    "protocol_summary": "Stage1: removed enemies, achievement reward,3000-step cap,10M steps. Stage2: enemies restored,changed reward,60M steps; selected hyperparameter sweep.",
+    "comparison_limit": "Simplified/full settings and goal completion cannot be pooled with unchanged raw-return tasks. Existing numeric extraction reused; no new numbers copied.",
+    "protocol": {
+      "simulator": "OCAtari/HackAtari",
+      "simulator_version": null,
+      "observation": "object concepts plus neural policy",
+      "training_native_frames": null,
+      "training_environment_steps": {
+        "stage1": 10000000,
+        "stage2": 60000000
+      },
+      "action_repeat": null,
+      "sticky_enabled": null,
+      "sticky_probability": null,
+      "start_regime": null,
+      "evaluation_native_frame_horizon": null,
+      "checkpoint_selection": "best-performing concept-alignment sweep",
+      "reward": "stage-dependent modified achievement reward",
+      "action_set": null,
+      "evaluation_measure": "3 seeds/100 episodes reported"
+    },
+    "scores": []
+  }
+]
