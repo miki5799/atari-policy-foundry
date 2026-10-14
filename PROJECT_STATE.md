@@ -1,5 +1,14 @@
 # Current research state
 
+## Historical Kangaroo 30,600 video — 14 October 2026
+
+Unchanged OCAtari router-v1 from source/seaquest-framework (not early JAXAtari)
+replayed consumed seed1000: natural30,600,5690 decisions/22760 native frames.
+Full normal-speed60fps video379.333s,640x840; full decode/final score checked.
+No fresh panel, policy adaptation or learning; present dependencies recorded.
+Output: outputs/kangaroo-30600-20261014/kangaroo-30600.mp4.
+Evidence: research/evaluations/kangaroo-30600-video-20261014/.
+
 ## Combined full ALE/historical JAX video — 14 October 2026
 
 ALE left/JAX right in one960×674,30fps video; right turns black after78.87s,

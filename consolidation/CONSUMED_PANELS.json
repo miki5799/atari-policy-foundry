@@ -19468,5 +19468,14 @@
       "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014/jax-full-episode.mp4"
     ],
     "limitations": "Complete retained original-policy episodes replayed in own environments; old d3b7649 is historical. No policy/source edits, new learning, fresh panel, tests or fidelity claim. Native display unshifted, normal speed."
+  },
+  "kangaroo_30600_video_20261014": {
+    "scope": "Viewing replay of consumed seed1000; no fresh evaluation or adaptation",
+    "seed": 1000,
+    "new_panels": 0,
+    "replay_native_frames": 22760,
+    "score": 30600,
+    "evidence": "research/evaluations/kangaroo-30600-video-20261014/",
+    "source_commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
   }
 }
