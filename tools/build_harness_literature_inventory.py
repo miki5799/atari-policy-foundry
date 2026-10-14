@@ -42,8 +42,10 @@ def build(repo, destination):
                "ein anderer eigener Horizont oder eine andere Spielmechanik macht den Zahlenvergleich deskriptiv. "
                "Für Pong unterscheiden sich JAX- und ALE-Scoreskalen bereits nominal.", "",
                "Die Recherche nutzte Primärquellen, Suchbegriffe zu Atari-SOTA/2025/2026, BTR, MEME und direkte versionierte Paper-IDs. "
-               "Agent57, Muesli und Go-Explore wurden als ergänzende Quellen identifiziert; deren umfassende neue Tabellenextraktion "
-               "ist noch offen. Die 2026er Relative-Value-Arbeit wurde gesichtet, ohne unvollständig geprüfte Zahlen zu übernehmen. "
+               "Agent57 wurde anhand der PMLR-Hauptarbeit und ihrer ergänzenden Tabellen geprüft; "
+               "EfficientZero anhand der NeurIPS-Fassung mit32 Seeds. Atari100K bezeichnet dort100K Aktionen/400K native Frames "
+               "und entspricht nicht unserem100K-Frame-Pilot. Muesli und Go-Explore bleiben ergänzende offene Tabellenquellen. "
+               "Die 2026er Relative-Value-Arbeit wurde gesichtet, ohne unvollständig geprüfte Zahlen zu übernehmen. "
                "Ein weltweiter Höchstwert oder eine universelle Rangliste ist damit nicht belegt. "
                "Die endgültige Vergleichseinordnung folgt den tatsächlich eingefrorenen eigenen Spiel- und Evaluationsverträgen.", ""]
     (destination / "LITERATURE.md").write_text("\n".join(report))

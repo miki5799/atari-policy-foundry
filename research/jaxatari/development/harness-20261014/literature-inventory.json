@@ -1912,6 +1912,151 @@
         "evaluation_measure": "3 seeds/100 episodes reported"
       },
       "scores": []
+    },
+    {
+      "name": "Agent57",
+      "url": "https://proceedings.mlr.press/v119/badia20a/badia20a-supp.pdf",
+      "version": "PMLR119/2020 published main+supplement",
+      "checked_at": "2026-10-14",
+      "location": "Main section4/page5; supplement G.2/page12, G.3/page13, H.4/page16",
+      "protocol_summary": "ALE; repeat4; sticky disabled; random NOOP range30;30-minute episode cap. Six-seed averaged50-episode window, maximum over training; evaluation epsilon0.01.",
+      "comparison_limit": "Best training-window selection and large training scale differ from our frozen <=1M-frame learners. Exact selected per-game training frames and meaning of printed +/- are not established here.",
+      "source_files": [
+        {
+          "url": "https://proceedings.mlr.press/v119/badia20a/badia20a.pdf",
+          "sha256": "a0c1a306d77edd16a4705003278bcf80c129cdd142b345a3b6820f0f65a7a07d"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v119/badia20a/badia20a-supp.pdf",
+          "sha256": "4ac35113b904234d6f998535fef9b0d385b030489e2cac94f00ede3f0b891b37"
+        }
+      ],
+      "protocol": {
+        "simulator": "ALE",
+        "simulator_version": null,
+        "observation": "grayscale pixels; one stacked frame",
+        "training_native_frames": null,
+        "action_repeat": 4,
+        "sticky_enabled": false,
+        "sticky_probability": 0,
+        "start_regime": "random NOOP range30 (table wording; lower endpoint not established)",
+        "evaluation_native_frame_horizon": null,
+        "episode_cap_minutes": 30,
+        "checkpoint_selection": "maximum over training of six-seed averaged50-episode window",
+        "evaluation_epsilon": 0.01,
+        "training_seed_count": 6,
+        "reward": "undiscounted raw episode return",
+        "action_set": "full",
+        "evaluation_measure": "windowed mean50 episodes; maximum over training"
+      },
+      "scores": [
+        {
+          "game": "asterix",
+          "value": 991384.42,
+          "dispersion": 9493.32,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        },
+        {
+          "game": "frostbite",
+          "value": 541280.88,
+          "dispersion": 17485.76,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        },
+        {
+          "game": "kangaroo",
+          "value": 24034.16,
+          "dispersion": 12565.88,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        },
+        {
+          "game": "mspacman",
+          "value": 63994.44,
+          "dispersion": 6652.16,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        },
+        {
+          "game": "seaquest",
+          "value": 999997.63,
+          "dispersion": 1.42,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        },
+        {
+          "game": "pong",
+          "value": 20.67,
+          "dispersion": 0.47,
+          "dispersion_kind": "printed +/-; definition not established in inspected table",
+          "metric": "raw_return"
+        }
+      ]
+    },
+    {
+      "name": "EfficientZero",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/d5eca8dc3820cad9fe56a3bafda65ca1-Paper.pdf",
+      "version": "NeurIPS2021 published32-seed Table1",
+      "checked_at": "2026-10-14",
+      "location": "Section5.1/page7; Table1/page8 (visually checked)",
+      "protocol_summary": "Atari100K:100K environment steps =400K native frames with repeat4. Published Table1 caption specifies32 seeds; values from Ours column.",
+      "comparison_limit": "Our100K pilot counts native frames, only one quarter of this training amount. Simulator, observation/access and unresolved evaluation settings prevent direct ranking; do not pool with other arXiv versions.",
+      "source_files": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/d5eca8dc3820cad9fe56a3bafda65ca1-Paper.pdf",
+          "sha256": "9cb63d9454c7c8afb9144306979d355145ad814a6742ebcfd7611bbe9fc7567f"
+        }
+      ],
+      "protocol": {
+        "simulator": null,
+        "simulator_version": null,
+        "observation": "Atari game frames; exact input wrapper not established by inspected passages",
+        "training_native_frames": 400000,
+        "training_environment_steps": 100000,
+        "action_repeat": 4,
+        "sticky_enabled": null,
+        "sticky_probability": null,
+        "start_regime": null,
+        "evaluation_native_frame_horizon": null,
+        "checkpoint_selection": null,
+        "reward": "raw score table",
+        "action_set": null,
+        "table_seed_count": 32,
+        "evaluation_measure": "Table1 Ours column; episode count not established"
+      },
+      "scores": [
+        {
+          "game": "asterix",
+          "value": 16843.8,
+          "metric": "raw_return"
+        },
+        {
+          "game": "frostbite",
+          "value": 313.8,
+          "metric": "raw_return"
+        },
+        {
+          "game": "kangaroo",
+          "value": 962.0,
+          "metric": "raw_return"
+        },
+        {
+          "game": "mspacman",
+          "value": 1387.0,
+          "metric": "raw_return"
+        },
+        {
+          "game": "pong",
+          "value": 20.6,
+          "metric": "raw_return"
+        },
+        {
+          "game": "seaquest",
+          "value": 1020.5,
+          "metric": "raw_return"
+        }
+      ]
     }
   ],
   "comparison_rules": [
