@@ -19445,5 +19445,28 @@
     "final_run": "final-original-policy",
     "limitations": "User stopped agents and prohibited further tests/regressions after more than80min. Local bonus suffix20900 through11311 matched. Reset arm18900 exposed walking-mask interaction at3745. Source isolation applied without reevaluation. Static object/pixel differences and next-level semantics remain. No full parity claim.",
     "evidence": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-fidelity-frontier-20261013/RESULT.md"
+  },
+  "montezuma_simple_full_videos_20261014": {
+    "status": "completed-simple-full-videos",
+    "at": "2026-10-14T09:12:53.870485+00:00",
+    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-simple-full-videos-20261014/reservation.json",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014",
+    "reused_diagnostic_seeds": [
+      100001774,
+      100001775
+    ],
+    "new_seeds": [],
+    "frame_cap": 60000,
+    "scope": "User-requested simple unannotated original-policy gameplay videos. Replay complete retained ALE episode and historical JAX d3b7649 episode in each own environment/source. ALE continues beyond JAX natural game-over. Own recorded policy actions; no new decisions, policy/source changes, tests or learning. Consumed diagnostic seeds explicitly reused.",
+    "completed_at": "2026-10-14T09:18:11.920635+00:00",
+    "native_frames_charged": 27371,
+    "new_policy_decisions": 0,
+    "tests_created_or_run": 0,
+    "evidence": "eval/montezuma-jax-transfer-20260924@ce21428f6c54a8dde64f17960197fd17de4cf207:research/evaluations/montezuma-simple-full-videos-20261014/README.md",
+    "videos": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014/ale-full-episode.mp4",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014/jax-full-episode.mp4"
+    ],
+    "limitations": "Complete retained original-policy episodes replayed in own environments; old d3b7649 is historical. No policy/source edits, new learning, fresh panel, tests or fidelity claim. Native display unshifted, normal speed."
   }
 }

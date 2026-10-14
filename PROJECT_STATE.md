@@ -1,5 +1,21 @@
 # Current research state
 
+## Simple complete ALE/historical JAX videos — 14 October 2026
+
+Two plain normal-speed original-policy episode videos: historical JAX d3b7649
+ends naturally at4729native frames/3900points (~79s); ALE continues naturally
+through22642/38400 (~377s), about299s beyond JAX end. Own retained policy inputs,
+no new decisions, policy/source changes, learning or tests. Display unshifted,
+no zooms/rewinds/contact overlays; only thin English environment/end caption.
+Natural terminal state and stored positions/rewards/lives verified; H.264480×674,
+30fps, metadata/previews/full decode checked.27371native replay frames; consumed
+seeds100001774/100001775 explicitly reused, no fresh seeds/panels. Historical
+snapshot retains multiple later-fixed reward/enemy, pickup, geometry, skull and
+timer problems; video is not a claim about the current environment or learning.
+Outputs: outputs/montezuma-simple-full-videos-20261014/{ale,jax}-full-episode.mp4.
+Evidence: eval/montezuma-jax-transfer-20260924@ce21428,
+research/evaluations/montezuma-simple-full-videos-20261014/README.md.
+
 ## Paper visual design study v2 — 13 October 2026
 
 Bolder alternative retained at publication/supervisor-review-20261008@27effc9,
