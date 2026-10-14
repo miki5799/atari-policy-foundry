@@ -14,6 +14,8 @@ A100K/learner journal-instruction pilot is prepared, with three learners per arm
 <=600K total learning frames and separately declared four200K-frame finals/run.
 The user clarified the final ceiling as1M learning frames per learner-run.
 The first100K pilot stays unchanged; later stages need separately frozen contracts.
+The user currently selects local tests only: no real provider diagnosis or new
+independent learner inference. Those full-plan requirements remain open.
 Actual provider follow-up, reserved seed diagnosis, independent comparison,
 full destroyed-CLI recovery, Pi adapter, abilities and targeted game repairs
 remain open. Higher configured history quota is not20M capacity proof.

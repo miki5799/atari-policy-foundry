@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-14T18:17:42.287244+00:00",
+  "updated_at": "2026-10-14T18:33:10.950761+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -26,7 +26,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
       ],
-      "remaining": "Execute all assigned fresh learners after runtime and reservation gates."
+      "remaining": "Execute all assigned fresh learners after runtime and reservation gates. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
     },
     {
       "id": "O02",
@@ -39,7 +39,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py"
       ],
-      "remaining": "Journal instruction is isolated; real manipulation check and learner comparison still missing."
+      "remaining": "Journal instruction is isolated; real manipulation check and learner comparison still missing. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
     },
     {
       "id": "O03",
@@ -198,7 +198,7 @@
       "status": "in-progress",
       "completion_verified": false,
       "evidence": [],
-      "remaining": "Versioned Pi review, adapter conformance and independent comparison still required."
+      "remaining": "Versioned Pi review, adapter conformance and independent comparison still required. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
     },
     {
       "id": "O16",
@@ -256,12 +256,12 @@
       "intended_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
       "audit_status": "partial",
       "owner": "plan_infrastructure",
-      "status": "diagnostic-authorized-not-executed",
+      "status": "deferred-by-user-local-tests-only",
       "completion_verified": false,
       "evidence": [
         "work/harness-context-20261014:research/jaxatari/scaffolds/context_maintenance_checks/PROVIDER_DIAGNOSTIC_CONTRACT.md"
       ],
-      "remaining": "Two-model bounded0-frame provider diagnosis after exact source freeze; no calls performed at report cut."
+      "remaining": "Actual provider follow-up remains unverified. User selected local tests after reviewing the concrete payload explanation; no further egress attempt."
     },
     {
       "id": "O21",
@@ -390,5 +390,12 @@
     "new_provider_inferences": 0,
     "new_panel_reservations": 0,
     "qualification": "Report cut only; agent continuation work remains active."
+  },
+  "execution_mode": {
+    "mode": "local-tests-only",
+    "decided_by": "user",
+    "real_provider_requests_allowed": false,
+    "independent_learner_inference_allowed": false,
+    "goal_scope": "Full plan remains active; deferred real-inference goals are not completed."
   }
 }
