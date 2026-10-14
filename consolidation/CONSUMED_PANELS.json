@@ -19489,5 +19489,20 @@
     "score": 30600,
     "evidence": "research/evaluations/kangaroo-30600-video-20261014/",
     "source_commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
+  },
+  "harness_open_points_audit_20261014": {
+    "date": "2026-10-14",
+    "kind": "read-only-coordinator-repository-audit",
+    "evidence": "research/jaxatari/analyses/harness-open-points-20261014/audit.json",
+    "points": 27,
+    "counts": {
+      "partial": 12,
+      "open": 11,
+      "done": 4
+    },
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "evaluation_seeds": [],
+    "limitations": "No implementation change or evaluation; nine existing final artifacts reconciled; original ledger scope/as_of and reservations remain unchanged."
   }
 }
