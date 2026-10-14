@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+  "policy_process_sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+  "actual_constructor_signature": "(source: str, *, python=None, timeout=2.0)",
+  "both_modes_explicitly_bind_checked_interpreter": true,
+  "constructors_called": 0,
+  "gameplay_frames": 0,
+  "provider_requests": 0,
+  "scope": "Actual source constructor/import and diagnostic call-site qualification only; no sandbox/controller or simulator execution."
+}

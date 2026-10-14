@@ -219,8 +219,12 @@ def main():
                 json.dump(value, stream, ensure_ascii=False, indent=2)
                 stream.write("\n")
         try:
-            data = collect_diagnosis(public.Environment, lambda: isolated.PolicyProcess(original_source),
-                                     lambda source: lambda: isolated.PolicyProcess(source), binding, freeze_replay, record)
+            # The source worktree has no private .local/venv. Explicitly select
+            # the actual interpreter whose bytes were checked above for both
+            # modes; do not let PolicyProcess infer a different default path.
+            qualified_python = Path(sys.executable).resolve()
+            data = collect_diagnosis(public.Environment, lambda: isolated.PolicyProcess(original_source, python=qualified_python),
+                                     lambda source: lambda: isolated.PolicyProcess(source, python=qualified_python), binding, freeze_replay, record)
             result.update(status="completed", **data, replay_artifact_sha256=file_sha(args.replay_artifact))
         except BaseException as exc:
             result.update(error=type(exc).__name__ + ": " + str(exc), last_progress=dict(last),
