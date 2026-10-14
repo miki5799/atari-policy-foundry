@@ -1,5 +1,14 @@
 # Current research state
 
+## Combined full ALE/historical JAX video — 14 October 2026
+
+ALE left/JAX right in one960×674,30fps video; right turns black after78.87s,
+ALE continues to377.4s. Existing complete episode videos only; zero new native
+frames, seeds, policies or tests. Metadata/full decode/black panel verified.
+Output: outputs/montezuma-simple-full-videos-20261014/ale-vs-jax-full-episodes.mp4.
+Evidence: eval/montezuma-jax-transfer-20260924@edf168e,
+research/evaluations/montezuma-simple-full-videos-20261014/combined-video.json.
+
 ## Simple complete ALE/historical JAX videos — 14 October 2026
 
 Two plain normal-speed original-policy episode videos: historical JAX d3b7649
