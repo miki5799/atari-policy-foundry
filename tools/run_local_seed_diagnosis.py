@@ -79,7 +79,7 @@ def prepare(args):
     if hashlib.sha256(committed_runner).hexdigest() != sha(args.runner):
         raise ValueError("Diagnostic runner must be byte-identical to its committed source")
     export, supervisor = source_modules(args.source, args.source_commit)
-    config = export.export("kangaroo", args.output, ID, learning_frames=MAX_FRAMES)
+    config = export.export("kangaroo", args.output, ID, learning_frames=MAX_FRAMES, safety_seconds=600)
     private = args.output / "private"
     private.mkdir()
     sentinel = private / "source-isolation-sentinel"
@@ -136,6 +136,7 @@ def prepare(args):
                "capsule_manifest_sha256": sha(manifest_path), "root_runtime_qualification_sha256": sha(args.output / "root-runtime-qualification.json"),
                "seeds": reservation["seeds"], "action_repeat": 4, "max_decisions": 512, "repeats": 2,
                "max_native_frames": MAX_FRAMES, "startup_noop_frames": 0, "ledger_revision": git(args.ledger.parent, "rev-parse", "HEAD"),
+               "diagnostic_wall_safety_seconds": 600,
                "registry_record": ID, "execution_authorized": True, "status": "frozen", "runner_sha256": sha(args.runner),
                "runner_source_commit": git(runner_root, "rev-parse", "HEAD"), "coordinator_driver_sha256": sha(__file__),
                "reservation_sha256": sha(args.output / "reservation.json"), "config_sha256": sha(args.output / "config.json"),
@@ -190,7 +191,7 @@ def execute(args):
     child = None
     status = {"diagnostic_id": ID, "status": "failed", "model_requests": 0, "authentication_imported": False}
     try:
-        broker = Broker(args.output / "capsule", args.output / "private", time.time() + 600,
+        broker = Broker(args.output / "capsule", args.output / "private", time.time() + binding["diagnostic_wall_safety_seconds"],
                         frame_budget=MAX_FRAMES, game="kangaroo", development_folds=reservation["development_folds"])
         command = [config["learner_python"], "-S", "-B", str(args.runner), "--execute", "--binding", str(args.output / "binding.json"),
                    "--reservation", str(args.output / "reservation.json"), "--capsule", str(args.output / "capsule"),
