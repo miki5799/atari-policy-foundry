@@ -1,5 +1,23 @@
 # Current research state
 
+## Harness and scaffold development plan — 14 October 2026
+
+The development plan covers all27 audited points in seven packages: start/context,
+results/operations, variation/game selection, controlled comparisons, abilities/
+policy repair, Pi integration and literature. Each point states its intended goal,
+concrete work scope, completion evidence and implementation/dependency freedom.
+The four satisfied requirements are retained; completed finals need no replacement
+runs. First work closes CLI/start and result-contract gaps, analyzes existing
+history/repetitions and prepares one controlled comparison. Model/provider/catalog,
+reasoning, dynamics, information and resource conditions remain explicit; changes
+to frozen contracts require separately declared future experiments. Coordinator
+infrastructure and research reviewers checked the plan; all27 IDs are indexed.
+Evidence: research/jaxatari/analyses/harness-open-points-20261014/
+{DEVELOPMENT_PLAN.md,development-plan-index.json}. Planning only: no implementation,
+policy, runtime or experiment changes, inference, game frames, reservations or
+panel consumption. The plan and historical coordinator findings are not discovery
+input; earlier audit statuses and verification retain their original scope.
+
 ## Harness and scaffold backlog reconciled — 14 October 2026
 
 Coordinator audit reconciles the 27 open points from the 13 October chat inventory:
