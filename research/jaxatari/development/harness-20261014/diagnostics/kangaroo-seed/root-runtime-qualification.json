@@ -1,0 +1,49 @@
+{
+  "diagnostic_id": "harness-kangaroo-seed-diagnosis-20261014",
+  "game": "kangaroo",
+  "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+  "runtime_manifest_sha256": "79f94536f64bafee576fca1ee48980899b990e86604c6279262691d874812d4d",
+  "broker_sha256": "b217e52de7d34435aecfa0377783d72be42ec703799b8f76dfca2477c23b550f",
+  "public_environment_sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+  "public_api_shape": {
+    "reset": {
+      "positional": [
+        "self",
+        "seed"
+      ],
+      "keyword_only": [
+        "max_decisions"
+      ]
+    },
+    "step": {
+      "positional": [
+        "self",
+        "action"
+      ],
+      "keyword_only": [
+        "annotation"
+      ]
+    },
+    "close": {
+      "positional": [
+        "self"
+      ],
+      "keyword_only": []
+    }
+  },
+  "status": "qualified",
+  "verified_before_execution": true,
+  "sandbox_preflight_sha256": "4399dffb4f0b143b480e20980a1de523244c7547fef83e61014ccb4048df350d",
+  "coordinator_client_scope": "Trusted coordinator driver; exact learner tool profile is separately probed, no independent discovery claim",
+  "sandbox_preflight_home": "Fresh private home with no authentication copy; inherited credential/app variables excluded",
+  "authentication_imported": false,
+  "model_requests": 0,
+  "learner_runtime_identity": {
+    "cli_version": "codex-cli 0.160.0",
+    "cli_path": "/Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex",
+    "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+    "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+    "model": "gpt-6.1-sol",
+    "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+  }
+}

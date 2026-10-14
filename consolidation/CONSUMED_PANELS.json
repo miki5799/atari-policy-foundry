@@ -19526,5 +19526,30 @@
     "model_inferences": 0,
     "evaluation_seeds": [],
     "limitations": "Report001 cut only: local CLI transport/sandbox, synthetic operations, existing-data analyses and consumer changes. Actual provider diagnosis and fresh comparisons remain unexecuted at this cut; separate future records required."
+  },
+  "harness_kangaroo_seed_diagnosis_20261014": {
+    "date": "2026-10-14",
+    "kind": "local-public-api-seed-diagnosis",
+    "status": "reserved-unused",
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed",
+    "binding_sha256": "14370b529f25bf4911a097c9fea7c6d4507fd2e6f0596e51b46b8ac4b9570d0f",
+    "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+    "runner_source_commit": "a1338908e908a89a1f1895ec6c8ddc63fecc9dda",
+    "diagnostic_seeds": [
+      100001791,
+      100001792,
+      100001793
+    ],
+    "protected_reserved_unused_seeds": [
+      100001794,
+      100001795
+    ],
+    "max_native_frames": 24576,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "evaluation_seeds": [],
+    "reservation_registry_record": "harness-kangaroo-seed-diagnosis-20261014",
+    "reserved_at": "2026-10-14T19:04:48.044710+00:00",
+    "limits": "Three exploration starts, two action sequences, two repeats,512 decisions, repeat4. Two genuine protected seeds stay reserved-unused. Trusted coordinator client, no independent learner or final evaluation."
   }
 }
