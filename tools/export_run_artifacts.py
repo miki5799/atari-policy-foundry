@@ -20,7 +20,7 @@ import tempfile
 
 CONFIG_KEYS = (
     "schema", "run_id", "game", "branch", "source_commit", "upstream_commit",
-    "scaffold_version", "scaffold_base_commit", "baseline_parent_commit",
+    "scaffold_version", "scaffold_revision", "scaffold_base_commit", "baseline_parent_commit",
     "preparation_parent_commit", "backend", "model", "reasoning_effort",
     "run_kind", "harness", "observation_version", "diagnostic_access",
     "learning_seconds", "native_frame_budget", "public_history_max_bytes",
@@ -63,6 +63,9 @@ FREEZE_KEYS = (
     "final_panel_size", "final_panel_native_frame_ceiling",
     "scoring_contract", "storage_contract", "storage_revision", "storage_contract_sha256",
     "storage_source_closure",
+    "scaffold_version", "scaffold_revision", "native_frame_budget", "learning_seconds",
+    "evaluation_max_decisions", "action_repeat", "sticky_probability", "startup_noop_frames",
+    "public_history_bytes", "broker_state_contract",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",

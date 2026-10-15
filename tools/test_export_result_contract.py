@@ -56,8 +56,13 @@ class ResultContractExport(unittest.TestCase):
             root = Path(directory).resolve()
             run = root / ".local/jaxatari/runs/new-contract"
             (run / "private").mkdir(parents=True)
+            composition = dict(scaffold_version="jaxatari-baseline-A3.2-foundation.1",
+                scaffold_revision="jaxatari-baseline-A3.2-foundation.1", native_frame_budget=100000,
+                learning_seconds=7200, evaluation_max_decisions=50000, action_repeat=4,
+                sticky_probability=0, startup_noop_frames=0, public_history_bytes=536870912,
+                broker_state_contract="a3.2-durable-storage-v1")
             (run / "config.json").write_text(json.dumps({"game": "kingkong", "evaluation_seeds": [1, 2],
-                "operations_contract": {"pause_clock": "absolute-walltime"}}))
+                "operations_contract": {"pause_clock": "absolute-walltime"}, **composition}))
             result = dict(result_schema="foundry-result-v1", status="completed",
                           gameplay_status="completed", reporting_status="failed",
                           reporting_errors=["disk full /Users/example/private.log"],
@@ -79,7 +84,8 @@ class ResultContractExport(unittest.TestCase):
             (run / "private/frozen/freeze.json").write_text(json.dumps(dict(runtime_manifest="../runtime-before.json",
                 policy_sha256=hashlib.sha256(policy_bytes).hexdigest(),
                 resource_contract="native-frames-primary-wall-safety-v1", learning_safety_seconds=7200,
-                final_episode_native_frames=200000, final_panel_size=4, final_panel_native_frame_ceiling=800000)))
+                final_episode_native_frames=200000, final_panel_size=4, final_panel_native_frame_ceiling=800000,
+                **composition)))
             data, _ = prepare_run(run, root, {}, "2026-10-14")
             final = data["final_evaluation"]
             self.assertEqual(final["recorded_aggregate"]["bounded_returns"]["mean"], 550)
@@ -93,6 +99,9 @@ class ResultContractExport(unittest.TestCase):
             self.assertEqual(data["configuration"]["operations_contract"]["pause_clock"], "absolute-walltime")
             self.assertEqual(data["freeze"]["final_panel_native_frame_ceiling"], 800000)
             self.assertEqual(data["freeze"]["learning_safety_seconds"], 7200)
+            for key, value in composition.items():
+                self.assertEqual(data["configuration"][key], value)
+                self.assertEqual(data["freeze"][key], value)
             self.assertNotIn("runtime_manifest_file_count", data["freeze"])
             self.assertEqual(final["aggregate_episodes"][1]["episode_end"], "horizon")
             self.assertNotIn("/Users/", json.dumps(data))

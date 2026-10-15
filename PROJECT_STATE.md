@@ -1,5 +1,20 @@
 # Current research state
 
+## A3.2 foundation local composition accepted — 15 October 2026
+
+Future explicit local contracts may select foundation1d7cc0a: mandatory bounded
+storage4827d46 plus raw-return scoring0e7c8b3, without a broad family/policy merge.
+Root verified18 unchanged component byte comparisons and22 capture source hashes;
+actual arithmetic SQLite recovery retains primary300 after complete gameplay,
+while a reply-quota gap retains16 charged/observed/uncertain and no primary.
+The portable exporter preserves all18 config/freeze composition fields. This is
+local composition and metadata qualification:0 new game frames, models, auth
+inspections, real reservations or learners. Existing CLI/capacity/dashboard proofs
+keep their original pins; full learner/freeze lifecycle, O17/O18 integration,
+actual provider context and exact paired study freeze remain open. No new goal
+is counted complete:12/27 remains the Report003 scope.
+Evidence: research/jaxatari/development/harness-20261014/diagnostics/foundation/ROOT_REVIEW.json.
+
 ## Harness development local milestone003 — 15 October 2026
 
 The27-point program remains active;12 requirements are verified in explicit

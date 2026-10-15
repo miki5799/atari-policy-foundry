@@ -4277,7 +4277,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -17697,7 +17697,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
@@ -18930,7 +18930,7 @@
     ],
     "new_seeds": [],
     "frame_cap": 5000,
-    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
+    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0–160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
     "completed_at": "2026-10-13T20:05:22.232260+00:00",
     "native_frames_charged": 480,
     "new_policy_decisions": 0,
@@ -19624,5 +19624,17 @@
     ],
     "consumption_record": "seaquest_vertical_shark_local_20261015",
     "limitations": "Report cut only; game frames are solely the separately recorded local Seaquest diagnosis. New O06/O10/O12/O26 acceptance is explicitly scoped. O14 benefit, O17/O18 operational completion and real-inference goals remain open."
+  },
+  "harness_foundation_composition_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-composition-and-portable-metadata-qualification",
+    "source_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/foundation/ROOT_REVIEW.json",
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "evaluation_seeds": [],
+    "reservations_created": 0,
+    "limitations": "Arithmetic synthetic counters only; existing capacity/CLI/dashboard evidence retain original pins. O03 stays open for exact study freeze; O17/O18 not integrated."
   }
 }

@@ -55,12 +55,13 @@
       "intended_goal": "Ein beobachteter Unterschied lässt sich der untersuchten Intervention zuordnen, soweit das Studiendesign diese Aussage trägt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "partial",
+      "status": "foundation-composition-qualified-study-freeze-open",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/foundation/ROOT_REVIEW.json"
       ],
-      "remaining": "Freeze exact small-budget runtime/evaluator/context identities and matched paired final starts."
+      "remaining": "Coherent A3.2 storage/scoring foundation1d7cc0a is locally qualified; freeze exact study runtime/evaluator/context identities and matched paired final starts. Production resume/telemetry composition and actual provider context qualification remain separate."
     },
     {
       "id": "O04",
@@ -433,7 +434,8 @@
     "outer_qualification": "5845066",
     "runtime_closure": "b50f509",
     "natural_known_cleanup": "1c14c36",
-    "forced_finish_saved_identity_fix": "5bd5c55"
+    "forced_finish_saved_identity_fix": "5bd5c55",
+    "foundation": "1d7cc0a"
   },
   "latest_report_scope": {
     "new_game_frames": 104870,
