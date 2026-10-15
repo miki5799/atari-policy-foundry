@@ -350,9 +350,11 @@
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/LITERATURE.md",
-        "research/jaxatari/development/harness-20261014/literature-inventory.json"
+        "research/jaxatari/development/harness-20261014/literature-inventory.json",
+        "research/jaxatari/development/harness-20261014/OWN_PROTOCOL_COMPARISON.md",
+        "research/jaxatari/development/harness-20261014/literature-search-scope.json"
       ],
-      "remaining": "79 retained rows plus29 checked primary score entries across7 sources. Muesli/Go-Explore and final own-protocol comparison remain; no worldwide-record claim."
+      "remaining": "Bounded9-source inventory now has79 retained rows plus41 checked primary entries, with12 frozen own learners and32 nominal protocol comparisons; no direct ranking. Independent review of this current reference/comparison scope remains; new studies need an updated frozen-protocol comparison."
     },
     {
       "id": "O27",

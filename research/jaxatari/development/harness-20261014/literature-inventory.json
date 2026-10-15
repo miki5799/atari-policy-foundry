@@ -1,6 +1,6 @@
 {
   "schema": "foundry-literature-inventory-v1",
-  "checked_at": "2026-10-14",
+  "checked_at": "2026-10-15",
   "scope": "Eight candidate games; retained five-paper inventory plus bounded primary-source screening. Not an exhaustive world-record search.",
   "selected_games": [
     "asterix",
@@ -2055,6 +2055,175 @@
           "game": "seaquest",
           "value": 1020.5,
           "metric": "raw_return"
+        }
+      ]
+    },
+    {
+      "name": "Muesli",
+      "url": "https://proceedings.mlr.press/v139/hessel21a/hessel21a-supp.pdf",
+      "version": "PMLR139/2021 published supplement",
+      "checked_at": "2026-10-15",
+      "location": "Supplement F.1/F.3 page8; Table4 page10; Table6 page11; Table11 page15; tables4/11 visually checked",
+      "protocol_summary": "ALE;200M native training frames; sticky0.25; start NOOP0;18 actions; repeat4;108K-frame episode cap. Last200 completed training episodes; mean and standard error over2 seeds.",
+      "comparison_limit": "Training-window return is not a separately frozen final policy. Pixel input, simulator, sticky dynamics, training amount and horizon differ from the retained JAXAtari cohorts.",
+      "source_files": [
+        {
+          "url": "https://proceedings.mlr.press/v139/hessel21a/hessel21a.pdf",
+          "sha256": "a115381ba95a02de0ce2ba2f6501fad2f53c5396bef6934a96b605c0450fbc8e"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v139/hessel21a/hessel21a-supp.pdf",
+          "sha256": "117d93200abb23670f80baeb231a6afcbf1d209555d8160acab9122a961f96c6"
+        }
+      ],
+      "protocol": {
+        "simulator": "ALE",
+        "simulator_version": null,
+        "observation": "96x96 pixels; large-scale16 stacked frames",
+        "training_native_frames": 200000000,
+        "action_repeat": 4,
+        "sticky_enabled": true,
+        "sticky_probability": 0.25,
+        "start_regime": "zero starting NOOP actions; no random modes/difficulties",
+        "evaluation_native_frame_horizon": 108000,
+        "checkpoint_selection": "last200 completed training episodes before200M native frames, not maximum checkpoint",
+        "reward": "raw episode score",
+        "action_set": "18 actions",
+        "evaluation_measure": "mean last200 training episodes per seed; mean and standard error across2 seeds",
+        "training_seed_count": 2,
+        "life_information_allowed": false
+      },
+      "scores": [
+        {
+          "game": "asterix",
+          "value": 316210,
+          "dispersion": 48368,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        },
+        {
+          "game": "frostbite",
+          "value": 301694,
+          "dispersion": 275298,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        },
+        {
+          "game": "kangaroo",
+          "value": 14096,
+          "dispersion": 421,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        },
+        {
+          "game": "mspacman",
+          "value": 65278,
+          "dispersion": 1589,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        },
+        {
+          "game": "pong",
+          "value": 20,
+          "dispersion": 1,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        },
+        {
+          "game": "seaquest",
+          "value": 815970,
+          "dispersion": 128885,
+          "dispersion_kind": "standard error across2 training seeds",
+          "metric": "raw_return",
+          "evidence_class": "training_episode_window"
+        }
+      ]
+    },
+    {
+      "name": "Go-Explore",
+      "url": "https://arxiv.org/pdf/2004.12919v6",
+      "version": "arXiv2004.12919v6,16September2021; associated Nature2021 article",
+      "checked_at": "2026-10-15",
+      "location": "Pages5/7/18-20; Extended Data Tables1b/page31 and3/page33 visually checked; SI page41 distinguishes stochastic policy tests",
+      "protocol_summary": "Exploration archive with simulator-state restoration;2B native frames for these six games;400K episode cap; repeat4. Mean highest end-of-episode archive score across5 runs. Table3 has no robustified-policy entry for these games.",
+      "comparison_limit": "These are restoration-assisted search outcomes, not stochastic closed-policy test returns. Sticky0.25 plus random NOOP apply to robustified tests; they must not be assigned to the exploration column.",
+      "source_files": [
+        {
+          "url": "https://arxiv.org/pdf/2004.12919v6",
+          "sha256": "e293b9f72b0ed95277eb356ff543db8011ede976ba07e628cf2fa81e16a027f3"
+        }
+      ],
+      "protocol": {
+        "simulator": "ALE via OpenAI Gym",
+        "simulator_version": null,
+        "observation": "downscaled pixel cell representation; simulator states restorable",
+        "training_native_frames": 2000000000,
+        "action_repeat": 4,
+        "sticky_enabled": false,
+        "sticky_probability": 0,
+        "start_regime": "restored exploration archive states; closed-policy stochastic starts are a separate phase",
+        "evaluation_native_frame_horizon": 400000,
+        "checkpoint_selection": "highest end-of-episode score found in each exploration run",
+        "reward": "raw end-of-episode archive return",
+        "action_set": null,
+        "evaluation_measure": "mean archive maximum over5 exploration runs",
+        "training_seed_count": 5,
+        "evidence_class": "restoration_assisted_exploration_archive",
+        "robustified_test_protocol": {
+          "sticky_probability": 0.25,
+          "random_noop_max": 30,
+          "episode_horizon": 400000,
+          "checkpoint_selection": "best candidate from100-episode tests, retested on1000 new episodes",
+          "applicable_to_selected_six_game_scores": false
+        }
+      },
+      "scores": [
+        {
+          "game": "asterix",
+          "value": 999500,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
+        },
+        {
+          "game": "frostbite",
+          "value": 999990,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
+        },
+        {
+          "game": "kangaroo",
+          "value": 24300,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
+        },
+        {
+          "game": "mspacman",
+          "value": 456123,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
+        },
+        {
+          "game": "pong",
+          "value": 21,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
+        },
+        {
+          "game": "seaquest",
+          "value": 539456,
+          "metric": "raw_return",
+          "evidence_class": "restoration_assisted_exploration_archive",
+          "robustified_policy_score": null
         }
       ]
     }
