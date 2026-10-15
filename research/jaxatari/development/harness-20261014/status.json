@@ -71,8 +71,11 @@
       "owner": "plan_research",
       "status": "retained-requirement",
       "completion_verified": true,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+        "research/jaxatari/analyses/harness-open-points-20261014/RESULT.md"
+      ],
+      "remaining": "Maintain configured versus actual learning costs, diagnosis/final costs and common final horizons as distinct reported dimensions; no causal budget-effect claim."
     },
     {
       "id": "O05",
@@ -82,8 +85,11 @@
       "owner": "plan_research",
       "status": "retained-requirement",
       "completion_verified": true,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+        "research/jaxatari/analyses/harness-open-points-20261014/RESULT.md"
+      ],
+      "remaining": "Maintain gameplay return, progression and demonstrable capability as outcome evidence. Notes, hypotheses and document volume remain unvalidated process artifacts."
     },
     {
       "id": "O06",
@@ -300,8 +306,11 @@
       "owner": "plan_infrastructure",
       "status": "retained-requirement",
       "completion_verified": true,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+        "research/jaxatari/analyses/harness-open-points-20261014/RESULT.md"
+      ],
+      "remaining": "Preserve separate identities for general instructions, catalog, tools, launcher, environment, private home and capsule; new revisions need focused source-change verification, and productive follow-up context remains O20."
     },
     {
       "id": "O22",
@@ -326,8 +335,11 @@
       "owner": "plan_research",
       "status": "retained-requirement",
       "completion_verified": true,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+        "research/jaxatari/analyses/harness-open-points-20261014/RESULT.md"
+      ],
+      "remaining": "Preserve all three completed20M additions with original policy/runtime/budget provenance and20 natural finals each. Reuse the retained14October raw/catalog verification scope; no new runs are needed."
     },
     {
       "id": "O24",
@@ -387,7 +399,8 @@
   ],
   "reports": [
     "reports/REPORT_001.md",
-    "reports/REPORT_002.md"
+    "reports/REPORT_002.md",
+    "reports/REPORT_003.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -435,7 +448,8 @@
     "runtime_closure": "b50f509",
     "natural_known_cleanup": "1c14c36",
     "forced_finish_saved_identity_fix": "5bd5c55",
-    "foundation": "1d7cc0a"
+    "foundation": "1d7cc0a",
+    "coordinator_metadata_exporter": "f9fd7c8"
   },
   "latest_report_scope": {
     "new_game_frames": 104870,
