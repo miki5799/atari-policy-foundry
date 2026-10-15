@@ -28,6 +28,21 @@ def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
+def verify_loader_aliases(freeze):
+    """Bind static non-system loader aliases as well as resolved file bytes."""
+    closure = freeze["external_library_closure"]
+    if sha(closure["record_path"]) != closure["record_sha256"]:
+        raise ValueError("External library closure record changed")
+    record = json.loads(Path(closure["record_path"]).read_text())
+    aliases = closure["external_load_paths"]
+    if record.get("status") != "resolved-static-load-command-closure" or aliases != record["external_load_paths"]:
+        raise ValueError("External loader aliases differ from qualified static closure")
+    for name, identity in aliases.items():
+        path = Path(name)
+        if str(path.resolve(strict=True)) != identity["resolved"] or sha(path) != identity["sha256"]:
+            raise ValueError("External loader alias target or bytes changed: " + name)
+
+
 def save(path, value, *, exclusive=False):
     path = Path(path)
     with path.open("x" if exclusive else "w") as stream:
@@ -80,6 +95,7 @@ def main():
         raise ValueError("Actual imported supervisor is absent from the reviewed closure")
     if sha(receipt_path) != authority["reservation_sha256"] or sha(freeze_path) != binding["source"]["runtime_manifest_sha256"]:
         raise ValueError("Root reservation or runtime manifest drift")
+    verify_loader_aliases(freeze)
     if Path(binding["retained_output_root"]).resolve() != root / "cases":
         raise ValueError("Output-root substitution would evade preserved case claims")
     ledger_root = Path(subprocess.check_output(["git", "-C", str(args.ledger.parent), "rev-parse", "--show-toplevel"], text=True).strip())
