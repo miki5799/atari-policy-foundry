@@ -32,7 +32,8 @@ CONFIG_KEYS = (
     "operations_contract", "maintenance_base_commit", "learner_runtime_identity",
     "model_provider", "provider", "study_id", "study_arm", "study_contract_sha256",
     "resource_contract", "final_episode_native_frames", "final_panel_size", "final_panel_native_frame_ceiling",
-    "scoring_contract", "storage_contract",
+    "scoring_contract", "storage_contract", "storage_revision", "storage_contract_sha256",
+    "storage_source_closure", "broker_state_contract", "public_history_bytes",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -43,6 +44,7 @@ STATUS_KEYS = (
     "evaluation_stopped_by_user", "evaluation_interrupted", "evaluation_not_started",
     "final_panel_completion_accepted_by_user", "status_reclassified_at",
     "result_schema", "gameplay_status", "learner_status", "reporting_status", "reporting_errors",
+    "cleanup_errors",
 )
 BUDGET_KEYS = ("seconds_remaining", "charged_native_frames", "completed_native_frames", "native_frame_budget",
                "public_history_bytes", "public_history_byte_budget", "uncertain_reserved_native_frames",
@@ -59,7 +61,8 @@ FREEZE_KEYS = (
     "operations_contract", "learner_context_manifest_sha256",
     "resource_contract", "learning_safety_seconds", "final_episode_native_frames",
     "final_panel_size", "final_panel_native_frame_ceiling",
-    "scoring_contract", "storage_contract",
+    "scoring_contract", "storage_contract", "storage_revision", "storage_contract_sha256",
+    "storage_source_closure",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",

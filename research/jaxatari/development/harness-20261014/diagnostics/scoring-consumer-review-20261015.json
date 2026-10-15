@@ -19,8 +19,8 @@
     "research/jaxatari/analyses/scoring-revision-20261015/SCORING_REVISION.md": "0f545eb0bfe58726efed4e6b0b2ac9a45d692e26238010c74695dc05cbf06ab2"
   },
   "exporter_files": {
-    "tools/export_run_artifacts.py": "45d1a5843d53a069c8754e2db4a8f910aadbf24cbba81bcedfd8731ff38cff39",
-    "tools/test_export_result_contract.py": "b70a141f37b2e8b6ceb3f531793a0bd03f477e60d6c74db134a85be3bd07ab5d"
+    "tools/export_run_artifacts.py": "1588486df34dc1f10b704756235fc5c026a878b66c9b275daa1b68f5bae8e038",
+    "tools/test_export_result_contract.py": "734b14031babdcbe5851d4c0068972d255054813cede8622330a68f7622df763"
   },
   "checks": [
     "Natural termination and exact common horizon eligible; no survival bonus or game-sacrifice prohibition.",
@@ -37,5 +37,14 @@
     "No change to historical run artifacts or pilot contract."
   ],
   "new_native_frames": 0,
-  "provider_requests": 0
+  "provider_requests": 0,
+  "independent_peer_review": {
+    "reviewer": "implementation_operations",
+    "status": "findings-corrected-and-targeted-tests-passed",
+    "findings": [
+      "Preserve complete selected storage revision/profile/source identity in config and freeze.",
+      "Preserve separate Supervisor cleanup_errors in status."
+    ],
+    "null_primary_and_historical_snapshot_review": "passed"
+  }
 }

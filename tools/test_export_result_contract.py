@@ -39,6 +39,11 @@ class ResultContractExport(unittest.TestCase):
                 self.assertEqual(exported["aggregate_episodes"][0]["reporting_status"], "failed")
             for keys in (CONFIG_KEYS, FREEZE_KEYS):
                 self.assertEqual(picked(dict(scoring_contract=contract), keys, root)["scoring_contract"], contract)
+                storage = dict(storage_revision="a3.2-bounded-storage.1",
+                               storage_contract=dict(schema="foundry-bounded-storage-v1"),
+                               storage_contract_sha256="declared-profile-digest",
+                               storage_source_closure={"common/storage_contract.py": "source-digest"})
+                self.assertEqual(picked(storage, keys, root), storage)
             budget = dict(execution_observed_native_frames=12, completed_native_frames=0,
                           uncertain_charged_native_frames=12, public_history_native_frames=0,
                           durable_checkpoint_failed=True, storage_contract=dict(revision="foundry-bounded-storage-v1"))
@@ -64,6 +69,7 @@ class ResultContractExport(unittest.TestCase):
                                          return_scope="declared_horizon", valid_completed_return=True)])
             (run / "private/result.json").write_text(json.dumps(result))
             (run / "private/status.json").write_text(json.dumps(dict(state="completed", reporting_status="failed",
+                cleanup_errors=["separate shutdown failure /Users/example/private.log"],
                 budget=dict(public_history_bytes=128, public_history_byte_budget=512, uncertain_reserved_native_frames=8))))
             (run / "private/frozen").mkdir()
             policy_bytes = b"class Policy: pass\n"
@@ -79,6 +85,7 @@ class ResultContractExport(unittest.TestCase):
             self.assertEqual(final["recorded_aggregate"]["reporting_status"], "failed")
             self.assertEqual(final["recorded_aggregate"]["gameplay_status"], "completed")
             self.assertEqual(data["recorded_status"]["reporting_status"], "failed")
+            self.assertIn("separate shutdown failure", data["recorded_status"]["cleanup_errors"][0])
             self.assertTrue(final["recorded_aggregate"]["panel_identity_complete"])
             self.assertEqual(data["recorded_status"]["budget"]["uncertain_reserved_native_frames"], 8)
             self.assertEqual(data["configuration"]["operations_contract"]["pause_clock"], "absolute-walltime")
