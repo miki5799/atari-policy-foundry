@@ -1,5 +1,29 @@
 # Current research state
 
+## Harness development local milestone002 —14October2026
+
+The full27-point program remains active; eight requirements are verified in
+explicit scope. Local-only tests are the user-selected mode: no real provider
+requests or independent learner inference. The ceiling is1M learning frames per
+learner-run; the100K journal pilot and separately declared finals remain unrun.
+Pi SDK1.0.2@16fa0bd now has actual local SDK/OS/broker/freeze conformance and
+pre-reservation/start/child source-closure gates. Native CLI hardkill/resume at
+an already completed document-tool boundary is evidenced atc75ee1f; joint
+session/broker/budget/fold/history recovery remains under development.
+Local replay/cache/own-capability tools are prepared, not empirical benefit proof.
+Kangaroo diagnosis on clean A3.2@ee7fe74 used16,764 native diagnostic frames,
+zero learners/inferences: all12 cases reproducible, no between-seed public
+trace variation under either declared action sequence. Three fresh exploration
+seeds consumed; two genuinely reserved protected seeds remain unused with0claims.
+Sources, public inputs, evaluator and runtime were frozen before Main reservation
+1b29fc7; public/Broker accounting and after-run identity agree. Finite trace
+equality is not global determinism or cache eligibility. Literature now retains
+79 existing rows plus29 checked primary entries across7 sources; Atari100K in
+the published EfficientZero protocol is400K native frames, unlike our100K pilot.
+Evidence/status/critical team review: research/jaxatari/development/harness-20261014/
+{reports/REPORT_002.md,status.json,diagnostics/kangaroo-seed/RESULT.md,LITERATURE.md}.
+Separate implementation branches and unrelated local work remain preserved.
+
 ## Harness development implementation milestone001 —14October2026
 
 The full27-point program is active with three developer/research agents and one

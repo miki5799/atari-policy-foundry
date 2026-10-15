@@ -1,0 +1,262 @@
+{
+  "status": "completed",
+  "native_frames_used": 16764,
+  "max_native_frames": 24576,
+  "scope": "Hash equality of declared public rows only; no hidden state/fidelity equality claim.",
+  "startup_action_frames": 0,
+  "comparisons": {
+    "within_seed_repetition": [
+      {
+        "sequence": "fixed_movement_fire",
+        "seed": 100001791,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      },
+      {
+        "sequence": "fixed_movement_fire",
+        "seed": 100001792,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      },
+      {
+        "sequence": "fixed_movement_fire",
+        "seed": 100001793,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      },
+      {
+        "sequence": "noop",
+        "seed": 100001791,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      },
+      {
+        "sequence": "noop",
+        "seed": 100001792,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      },
+      {
+        "sequence": "noop",
+        "seed": 100001793,
+        "repeats": 2,
+        "reproducible_public_trace": true
+      }
+    ],
+    "between_seed_comparison": [
+      {
+        "sequence": "fixed_movement_fire",
+        "seeds": [
+          100001791,
+          100001792,
+          100001793
+        ],
+        "distinct_public_traces": 1,
+        "within_seed_reproducible": true,
+        "seed_variation_in_observed_scope": false,
+        "limitation": "Identical finite traces do not prove global determinism; nondeterministic repeats prevent seed attribution."
+      },
+      {
+        "sequence": "noop",
+        "seeds": [
+          100001791,
+          100001792,
+          100001793
+        ],
+        "distinct_public_traces": 1,
+        "within_seed_reproducible": true,
+        "seed_variation_in_observed_scope": false,
+        "limitation": "Identical finite traces do not prove global determinism; nondeterministic repeats prevent seed attribution."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "seed": 100001791,
+      "sequence": "noop",
+      "repeat": 0,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001791,
+      "sequence": "noop",
+      "repeat": 1,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001792,
+      "sequence": "noop",
+      "repeat": 0,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001792,
+      "sequence": "noop",
+      "repeat": 1,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001793,
+      "sequence": "noop",
+      "repeat": 0,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001793,
+      "sequence": "noop",
+      "repeat": 1,
+      "requested_actions_sha256": "7a8fbc4ec8fdb61f4dedd844db4cce3213d6805d4745ab462d5b85a9bca34c4e",
+      "public_trace_sha256": "acba6f3df6b17b1c74f085e212360dec5e7d96699130c426528c348a1f18620a",
+      "return": 0.0,
+      "native_frames": 1416,
+      "decisions": 354,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001791,
+      "sequence": "fixed_movement_fire",
+      "repeat": 0,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001791,
+      "sequence": "fixed_movement_fire",
+      "repeat": 1,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001792,
+      "sequence": "fixed_movement_fire",
+      "repeat": 0,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001792,
+      "sequence": "fixed_movement_fire",
+      "repeat": 1,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001793,
+      "sequence": "fixed_movement_fire",
+      "repeat": 0,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    },
+    {
+      "seed": 100001793,
+      "sequence": "fixed_movement_fire",
+      "repeat": 1,
+      "requested_actions_sha256": "0e1607dffb6de7bbb2f00b76746c2f31501a4097bb24d6fae9871845f156d0f4",
+      "public_trace_sha256": "48e51fdd21b09f9cda73bd3b153a5434edfe659e2497f12ad9c926bc279c911c",
+      "return": 0.0,
+      "native_frames": 1378,
+      "decisions": 345,
+      "end_reason": "game_over",
+      "horizon_reached": false
+    }
+  ],
+  "result_json_sha256": "648f7436d180b55f01b14517a7428d940694b7b49bddcf8b5250791d2685e5b5",
+  "execution_status": {
+    "diagnostic_id": "harness-kangaroo-seed-diagnosis-20261014",
+    "status": "completed",
+    "model_requests": 0,
+    "authentication_imported": false,
+    "client_exit_code": 0,
+    "budget": {
+      "seconds_remaining": 562.8392877578735,
+      "charged_native_frames": 16764,
+      "completed_native_frames": 16764,
+      "native_frame_budget": 24576,
+      "resource_contract": "native-frames-primary-wall-safety-v1",
+      "public_history_bytes": 1735296,
+      "public_history_byte_budget": 536870912,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            100001791,
+            100001792,
+            100001793
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        }
+      }
+    },
+    "actual_native_frames": 16764,
+    "runtime_identity_verified_after": true,
+    "protected_reserved_unused_seeds": [
+      100001794,
+      100001795
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-14T18:33:10.950761+00:00",
+  "updated_at": "2026-10-15T10:32:39.269267+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -12,7 +12,10 @@
     "plan_infrastructure": "work/harness-context-20261014",
     "implementation_operations": "work/harness-operations-20261014",
     "plan_research": "work/harness-research-20261014",
-    "pi_adapter": "work/harness-pi-adapter-20261014"
+    "pi_adapter": "work/harness-pi-adapter-20261014",
+    "session_recovery": "work/harness-session-recovery-20261014",
+    "recovery_integration": "work/harness-recovery-integration-20261014",
+    "seaquest_repair": "work/seaquest-vertical-shark-repair-20261014"
   },
   "items": [
     {
@@ -97,12 +100,12 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "prepared-not-executed",
+      "status": "partial-local-diagnosis-verified",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/seed_diagnosis.py"
+        "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/summary.json"
       ],
-      "remaining": "Verify live public API and capsule hashes, reserve/freeze separate diagnostic broker, execute bounded traces."
+      "remaining": "Kangaroo has identical finite public traces across three fresh seeds under two action sequences. Qualify variation for the selected other study games; no global deterministic/cache proof."
     },
     {
       "id": "O08",
@@ -110,10 +113,12 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "in-progress",
+      "status": "prepared-not-executed",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/replay_diagnosis.py"
+      ],
+      "remaining": "Both arms now explicitly pass the qualified interpreter. Actual relevant variation, preselected controller, real isolated worker execution and fresh Root contract/reservation remain."
     },
     {
       "id": "O09",
@@ -121,10 +126,12 @@
       "intended_goal": "Trajektorienreproduktion, Startvariation und unabhängige Learnerstreuung werden auseinandergehalten; redundante Arbeit erhält keinen falschen Validierungswert.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "in-progress",
+      "status": "prepared-primitive-only",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/deterministic_cache.py"
+      ],
+      "remaining": "Full native start/RNG and specific-policy determinism proof plus declared transactional broker integration remain; finite trace equality is insufficient."
     },
     {
       "id": "O10",
@@ -145,13 +152,13 @@
       "intended_goal": "Ein vorbereiteter Run verwendet die beabsichtigte Runtime, und sein Informationsvertrag beschreibt alle tatsächlich erlaubten Zugriffe.",
       "audit_status": "open",
       "owner": "plan_infrastructure",
-      "status": "implemented-start-milestone",
-      "completion_verified": false,
+      "status": "implemented-verified-declared-revisions",
+      "completion_verified": true,
       "evidence": [
-        "work/harness-context-20261014@a0af1c5",
-        "work/harness-a2-launcher-20261014@8a64067"
+        "work/harness-context-20261014@ee7fe74",
+        "work/harness-a2-launcher-20261014@9a454a8"
       ],
-      "remaining": "New small-budget revision must preserve pre-reservation identity gate and accurate freeze metadata."
+      "remaining": "Maintain exact declared startup/freeze gates in future revisions; productive provider context belongs to O20."
     },
     {
       "id": "O12",
@@ -173,10 +180,12 @@
       "intended_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "in-progress",
+      "status": "prepared-primitive-only",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/capability_library.py"
+      ],
+      "remaining": "Actual isolated packed-policy qualification, separate empty-capability capsule revision and empirical own-run reuse/planning evidence remain."
     },
     {
       "id": "O14",
@@ -195,10 +204,12 @@
       "intended_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
       "audit_status": "open",
       "owner": "implementation_operations",
-      "status": "in-progress",
+      "status": "implemented-local-conformance",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Versioned Pi review, adapter conformance and independent comparison still required. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
+      "evidence": [
+        "work/harness-pi-adapter-20261014@16fa0bd"
+      ],
+      "remaining": "Local actual SDK/OS/broker/freeze and source-drift gates verified. Production account/payload/freeze-error integration and independent comparison remain deferred by user."
     },
     {
       "id": "O16",
@@ -206,10 +217,12 @@
       "intended_goal": "Integrationsentscheidungen beruhen auf der tatsächlich verwendeten Version und ihren relevanten Schnittstellen.",
       "audit_status": "open",
       "owner": "implementation_operations",
-      "status": "in-progress",
-      "completion_verified": false,
-      "evidence": [],
-      "remaining": "Review actual selected Pi lifecycle/source version; no current qualification yet."
+      "status": "review-verified-selected-version",
+      "completion_verified": true,
+      "evidence": [
+        "work/harness-pi-adapter-20261014@16fa0bd:research/jaxatari/pi-adapter/REVIEW.md"
+      ],
+      "remaining": "Maintain the selected1.0.2 architecture/source pin; future versions require a fresh review."
     },
     {
       "id": "O17",
@@ -220,9 +233,11 @@
       "status": "partial",
       "completion_verified": false,
       "evidence": [
-        "work/harness-operations-20261014@fa3f99f"
+        "work/harness-operations-20261014@fa3f99f",
+        "work/harness-session-recovery-20261014@c75ee1f",
+        "work/harness-operations-20261014@bd57d12"
       ],
-      "remaining": "Durable broker effects/budget/fold claims and process pause tested; destroyed CLI session recovery and A3.2 fold production integration still missing."
+      "remaining": "Actual native CLI hardkill/resume verified at completed document-tool boundary; settle-before-checkpoint accounting fixed with explicit observed/uncertain versus checkpointed counters. Joint session/broker/folds/budget/history recovery and lossless recoverability remain unproven; retained uncertain charges do not prove restorable remaining budget."
     },
     {
       "id": "O18",
@@ -337,7 +352,7 @@
         "research/jaxatari/development/harness-20261014/LITERATURE.md",
         "research/jaxatari/development/harness-20261014/literature-inventory.json"
       ],
-      "remaining": "79 retained rows plus17 primary score entries; further relevant tables and final own-protocol comparison remain. No world-record claim."
+      "remaining": "79 retained rows plus29 checked primary score entries across7 sources. Muesli/Go-Explore and final own-protocol comparison remain; no worldwide-record claim."
     },
     {
       "id": "O27",
@@ -354,7 +369,8 @@
     }
   ],
   "reports": [
-    "reports/REPORT_001.md"
+    "reports/REPORT_001.md",
+    "reports/REPORT_002.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -380,16 +396,26 @@
     "research_analysis": "af5037e",
     "a32_context": "a0af1c5",
     "a2_startup": "8a64067",
-    "operations": "d9b33fe",
+    "operations": "bd57d12",
     "dashboard_consumer": "dashboard-atari-learner:5addebf",
     "a32_pilot": "2cae76e",
-    "research_gate_update": "7e54bc1"
+    "research_gate_update": "7e54bc1",
+    "local_research_tools": "07d1f41",
+    "pi_adapter": "16fa0bd",
+    "session_recovery": "c75ee1f",
+    "local_seed_reservation": "1b29fc7",
+    "literature_update": "baa53ea",
+    "replay_interpreter_pin": "9ca5a91",
+    "settlement_checkpoint_fix": "bd57d12"
   },
   "latest_report_scope": {
-    "new_game_frames": 0,
+    "new_game_frames": 16764,
+    "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
-    "new_panel_reservations": 0,
-    "qualification": "Report cut only; agent continuation work remains active."
+    "new_seed_reservations": 5,
+    "diagnostic_exploration_seeds_used": 3,
+    "protected_seeds_reserved_unused": 2,
+    "qualification": "Report002 local-only cut; component checks do not close remaining full-plan scientific goals."
   },
   "execution_mode": {
     "mode": "local-tests-only",

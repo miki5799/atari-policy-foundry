@@ -19530,7 +19530,7 @@
   "harness_kangaroo_seed_diagnosis_20261014": {
     "date": "2026-10-14",
     "kind": "local-public-api-seed-diagnosis",
-    "status": "reserved-unused",
+    "status": "completed",
     "evidence": "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed",
     "binding_sha256": "14370b529f25bf4911a097c9fea7c6d4507fd2e6f0596e51b46b8ac4b9570d0f",
     "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
@@ -19545,11 +19545,35 @@
       100001795
     ],
     "max_native_frames": 24576,
-    "native_frames_consumed": 0,
+    "native_frames_consumed": 16764,
     "model_inferences": 0,
     "evaluation_seeds": [],
     "reservation_registry_record": "harness-kangaroo-seed-diagnosis-20261014",
     "reserved_at": "2026-10-14T19:04:48.044710+00:00",
-    "limits": "Three exploration starts, two action sequences, two repeats,512 decisions, repeat4. Two genuine protected seeds stay reserved-unused. Trusted coordinator client, no independent learner or final evaluation."
+    "limits": "Three exploration starts, two action sequences, two repeats,512 decisions, repeat4. Two genuine protected seeds stay reserved-unused. Trusted coordinator client, no independent learner or final evaluation.",
+    "completed_native_frames": 16764,
+    "result_json_sha256": "648f7436d180b55f01b14517a7428d940694b7b49bddcf8b5250791d2685e5b5",
+    "protected_fold_claims": 0,
+    "outcome": "No between-seed public trace variation for either declared sequence; all within-seed repeats reproducible. Finite scope only."
+  },
+  "harness_development_milestone_002_20261014": {
+    "date": "2026-10-14",
+    "kind": "local-implementation-and-seed-diagnosis-milestone",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_002.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 8,
+    "native_frames_consumed": 0,
+    "referenced_native_frames": 16764,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "evaluation_seeds": [],
+    "new_diagnostic_seed_reservations": 5,
+    "protected_seeds_reserved_unused": [
+      100001794,
+      100001795
+    ],
+    "consumption_record": "harness_kangaroo_seed_diagnosis_20261014",
+    "limitations": "Report cut. All game frames are the separately recorded local diagnosis, not additional consumption. Real provider and independent learner evidence remain deferred by user; component conformance is not a full operational/scientific acceptance."
   }
 }
