@@ -1,0 +1,137 @@
+{
+  "schema": "harness-kingkong-zero-frame-root-review-v1",
+  "reviewed_at": "2026-10-15T12:37:24.898388+00:00",
+  "decision": "accepted-local-public-client-transport-preparation-only",
+  "runtime_source": "6883c1c491a30c7eeb34bbb5a7503b704cc1d4bc",
+  "evidence_commit": "d57e45f95f61563d4d7768aae93528b64db844ee",
+  "manifest_sha256": "098c3f5be2891e45111064dee205ed547501aa5fb96d8d6c518cb5f5de4bf6f2",
+  "qualification_sha256": "685cdfc9e25bb9df794fa2fcdfc0634a5c98a87effc1938359e625db5d63a957",
+  "curated_evidence_files_verified": 19,
+  "source_files_verified": 5,
+  "foundation_files_three_way_verified": 138,
+  "portable_files_equal_origin": {
+    "CONTRACT.md": {
+      "sha256": "49e7f516f63d46c8ae771f357bcf783427689d84875038851ffc780a590be5d4",
+      "bytes": 6889
+    },
+    "RESULT.md": {
+      "sha256": "ad9d189ffc5a02ead7e0c6982fffb687a1bfaa69d52f173c0a2ee8ab0c4a5817",
+      "bytes": 5059
+    },
+    "contract.py": {
+      "sha256": "708fa5acd52a4fec8ea7c26af2ee37e88544d67820166c7eccc446b4867ea559",
+      "bytes": 8232
+    },
+    "evidence/attempt01/QUALIFICATION.json": {
+      "sha256": "9f6712814ace82c78aacbabf71899bafa6c319ba1aae40efe0e90191c5e7d951",
+      "bytes": 2315
+    },
+    "evidence/attempt01/six-phase-actual-workers/journal.jsonl": {
+      "sha256": "5500363345ce197ff6c76cf4151176cf664ab51a937bbc658988797fe02685d8",
+      "bytes": 619
+    },
+    "evidence/attempt01/six-phase-actual-workers/result.json": {
+      "sha256": "377b0f81ce8a1e5ade479b764a87e65d8148e773f8cca41c1bb7ec943b85258f",
+      "bytes": 927
+    },
+    "evidence/attempt02/QUALIFICATION.json": {
+      "sha256": "d478df8527b6a2030560fda6d10acca054fd6dd2ef14001e2c20203865cfbfd7",
+      "bytes": 3754
+    },
+    "evidence/attempt02/six-phase-actual-workers/journal.jsonl": {
+      "sha256": "65239ec490efa476cd9f25d32ab3ac7d0642915e701650c3eb3c9c673eda7327",
+      "bytes": 35119
+    },
+    "evidence/attempt02/six-phase-actual-workers/result.json": {
+      "sha256": "9069c950a06c3cef5616629d8e46bb7f258b1e1ae99313280d975ca3b1249450",
+      "bytes": 20945
+    },
+    "evidence/attempt03/QUALIFICATION.json": {
+      "sha256": "685cdfc9e25bb9df794fa2fcdfc0634a5c98a87effc1938359e625db5d63a957",
+      "bytes": 4626
+    },
+    "evidence/attempt03/disabled-export/capsule-manifest.json": {
+      "sha256": "79caaaa268a0cc21f3e89d2dd64200a725e5071edf0ba9bdaa77f8f9d76e2760",
+      "bytes": 497
+    },
+    "evidence/attempt03/lost-reply/journal.jsonl": {
+      "sha256": "29c29e5682349f27ffe1ffa0e354f6eb13f27ba0d164578cbb2215e0e44aa042",
+      "bytes": 1749
+    },
+    "evidence/attempt03/lost-reply/result.json": {
+      "sha256": "74a4e2955043ddad60674ae88ebfb94e61cbfb1acb0e30f3dd79c10c2f5ea5fc",
+      "bytes": 1247
+    },
+    "evidence/attempt03/replay-write-failure/journal.jsonl": {
+      "sha256": "01c222f84f622d76c4493498270ef7f1ac8078e371f328747fa928b5c2b259c2",
+      "bytes": 4314
+    },
+    "evidence/attempt03/replay-write-failure/result.json": {
+      "sha256": "1387a09bf9a05d1e651f5bfd750f2bc7c8320b45aa6fc8d720c0cabd25c0778c",
+      "bytes": 2991
+    },
+    "evidence/attempt03/reset-mismatch/frozen-replay.json": {
+      "sha256": "efcd7e2350a2b7c60c3e81f269a335db4bf875417933787dacb2e07c6bf6815b",
+      "bytes": 595
+    },
+    "evidence/attempt03/reset-mismatch/journal.jsonl": {
+      "sha256": "850c6a4d5f781c8d39321608c4e46cf904c1a9aaf11fe0754645ac0148564dbf",
+      "bytes": 8874
+    },
+    "evidence/attempt03/reset-mismatch/result.json": {
+      "sha256": "66a02ac51b419c1dd308fbd1b46e00fa64bcc008dc80e12dae8ed426b5efb252",
+      "bytes": 5500
+    },
+    "evidence/attempt03/six-phase-actual-workers/frozen-replay.json": {
+      "sha256": "0bd123258177ba75f48778a909198291e9ee55c90601f39f59fe7bf3755a1e55",
+      "bytes": 600
+    },
+    "evidence/attempt03/six-phase-actual-workers/journal.jsonl": {
+      "sha256": "e37f144f78dceae95e4f5c3957d851eb560807cf1884f87184485409640b3def",
+      "bytes": 35116
+    },
+    "evidence/attempt03/six-phase-actual-workers/result.json": {
+      "sha256": "db8d7d5ae8af6c857e385a35aa98f341968fdd6f644dcb20f61f974673a1c4c5",
+      "bytes": 20945
+    },
+    "evidence/attempt03/toy-broker-private/accounting.json": {
+      "sha256": "3217c2c54d16173b02ffea2911dfbd4857b42cad5535b89826ea8119d51f8d24",
+      "bytes": 1061
+    },
+    "evidence/manifest.json": {
+      "sha256": "098c3f5be2891e45111064dee205ed547501aa5fb96d8d6c518cb5f5de4bf6f2",
+      "bytes": 26068
+    },
+    "qualify.py": {
+      "sha256": "4ff7a06929f28e10253dfa28626117bc86680757e2fa16f10eb7938fb55c2def",
+      "bytes": 14013
+    },
+    "runner.py": {
+      "sha256": "8be85e098b0237117c34b9672fd2e2ad81ed06909eba987160d56d44fd314780",
+      "bytes": 23559
+    },
+    "toy_broker.py": {
+      "sha256": "ca128f2cb887213e73cf0bd692975c6954ba2b990dacd0db14b6f2d4baa4fa66",
+      "bytes": 1960
+    },
+    "verify_evidence.py": {
+      "sha256": "edd9d37e13692d3bb055024bc70615e9ad04ac60cd73bc719d4c59109ef71ff1",
+      "bytes": 1310
+    }
+  },
+  "scope": "Seven actual isolated PolicyProcess workers; public Export→Environment/lab→Mailbox→Foundation Broker/Experiments with explicitly injected ToyRuntime. 72 arithmetic units, not game frames.",
+  "failures_retained": [
+    "Attempt01 outer sandbox prevented worker initialization; no work.",
+    "Attempt02 actual workers/direct Toy interface only; later before/after observation mismatch found before real frames.",
+    "Attempt03 corrected actual public serializer and action/input echoes."
+  ],
+  "remaining": [
+    "Actual Root/native/assets/loading/process-safety/broker-settlement closure and canonical fresh reservation before native execution.",
+    "24576-frame maximum is an unreserved, unexecuted draft.",
+    "O07/O08/O24/O27 are not completed by a Toy preparation."
+  ],
+  "new_native_frames": 0,
+  "new_model_provider_requests": 0,
+  "new_auth_imports": 0,
+  "new_real_reservations": 0
+}

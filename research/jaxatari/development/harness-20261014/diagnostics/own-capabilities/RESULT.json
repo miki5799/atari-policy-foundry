@@ -1,0 +1,604 @@
+{
+  "status": "passed",
+  "source_commit": "aafd398a6242f7f8fff9ff9e593398d1cd3cce47",
+  "actual_native_game_frames": 0,
+  "model_inferences": 0,
+  "external_provider_requests": 0,
+  "auth_inspections": 0,
+  "authoritative_reservations": 0,
+  "scope": "Empty actual capsule plus own synthetic capability packing/real Seatbelt workers/Toy Broker only; no learner benefit or empirical planning proof",
+  "exported_empty_capsule_sha256": {
+    "capabilities.json": "4234823f8d09a392b72216cae69d2ef5c046837631d117dfbe9f12bc803003ec",
+    "capabilities.py": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+    "environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+    "RUN.md": "9c2293f1d623402df05699c337b8f3c3d602d03a0387b3288956abb7e593500f",
+    "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+    "GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+    "lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+    "TOOLS.md": "2f771bbf5d0f85244457403ee60e07e916e4006879f94d8573b400e023b4c7a3"
+  },
+  "initial_registry": {
+    "revision": "a3.2-own-capabilities.1",
+    "owner_run_id": "own-capability-local-proof",
+    "capabilities": []
+  },
+  "public_files": [
+    "AGENTS.md",
+    "GAME.md",
+    "RUN.md",
+    "TOOLS.md",
+    "capabilities.json",
+    "capabilities.py",
+    "environment.py",
+    "lab.py"
+  ],
+  "export_contract": {
+    "scaffold_version": "jaxatari-baseline-A3.2-foundation.1",
+    "scaffold_revision": "jaxatari-baseline-A3.2-foundation.1",
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "native_frame_budget": 100000,
+    "learning_seconds": 7200,
+    "evaluation_max_decisions": 50000,
+    "final_episode_native_frames": 200000,
+    "final_panel_size": 4,
+    "action_repeat": 4,
+    "sticky_probability": 0.0,
+    "startup_noop_frames": 0,
+    "storage_revision": "a3.2-bounded-storage.1",
+    "storage_contract": {
+      "schema": "foundry-bounded-storage-v1",
+      "learning_frame_ceiling": 100000,
+      "history_bytes": 536870912,
+      "history_rows": 104096,
+      "history_branches": 4096,
+      "receipt_bytes": 1073741824,
+      "receipts": 116384,
+      "request_raw_bytes": 300000,
+      "response_raw_bytes": 314572800,
+      "checkpoint_bytes": 536870912,
+      "ledger_reservations": 100000,
+      "database_bytes": 3221225472
+    },
+    "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+    "storage_source_closure": {
+      "prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+      "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "common/broker.py": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+      "common/experiments.py": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+      "common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+      "common/evaluations.py": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+      "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd"
+    },
+    "public_history_bytes": 536870912,
+    "broker_state_contract": "a3.2-durable-storage-v1",
+    "scoring_contract": {
+      "revision": "jaxatari-bounded-raw-return-v1",
+      "native_frame_horizon": 200000,
+      "max_decisions": 50000,
+      "action_repeat": 4,
+      "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+      "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+      "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+      "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+    },
+    "capsule_revision": "a3.2-own-capabilities.1",
+    "capability_contract": {
+      "revision": "a3.2-own-capabilities.1",
+      "initial_capabilities": "empty-own-run-registry",
+      "policy_boundary": "standalone200KB-stdlib-public-observations-and-own-state",
+      "activation": "explicit-with-precondition-postcondition-reset-and-decision-bound",
+      "accounting": "unchanged-public-broker-frame-fold-and-storage-contract",
+      "provenance": "declared-own-run-artifacts-not-independent-authorship-proof"
+    },
+    "capability_source_closure": {
+      "research/jaxatari/scaffolds/prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+      "research/jaxatari/scaffolds/common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+      "research/jaxatari/scaffolds/common/capability_contract.py": "bae8c70afc021e443244c0c6d7b827c1c8cec1ed2007d742e69e9bf872fae531",
+      "research/jaxatari/scaffolds/template/capabilities.py": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+      "research/jaxatari/scaffolds/template/capabilities.json": "6ac3ddd8f1606c629d7a5cee866aa642f5fcc949fe6f36d83602138eb401a509",
+      "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+    }
+  },
+  "freeze": {
+    "capsule_revision": "a3.2-own-capabilities.1",
+    "capability_contract": {
+      "revision": "a3.2-own-capabilities.1",
+      "initial_capabilities": "empty-own-run-registry",
+      "policy_boundary": "standalone200KB-stdlib-public-observations-and-own-state",
+      "activation": "explicit-with-precondition-postcondition-reset-and-decision-bound",
+      "accounting": "unchanged-public-broker-frame-fold-and-storage-contract",
+      "provenance": "declared-own-run-artifacts-not-independent-authorship-proof"
+    },
+    "capability_source_closure": {
+      "research/jaxatari/scaffolds/prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+      "research/jaxatari/scaffolds/common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+      "research/jaxatari/scaffolds/common/capability_contract.py": "bae8c70afc021e443244c0c6d7b827c1c8cec1ed2007d742e69e9bf872fae531",
+      "research/jaxatari/scaffolds/template/capabilities.py": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+      "research/jaxatari/scaffolds/template/capabilities.json": "6ac3ddd8f1606c629d7a5cee866aa642f5fcc949fe6f36d83602138eb401a509",
+      "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+    },
+    "capability_bundle": {
+      "revision": "a3.2-own-capabilities.1",
+      "owner_run_id": "own-capability-local-proof",
+      "manifest": {
+        "revision": "a3.2-own-capabilities.1",
+        "owner_run_id": "own-capability-local-proof",
+        "capabilities": [
+          {
+            "name": "pulse",
+            "source_sha256": "b4adc9f769231b0b24f830c712e80ad2915bb94fde469299ea653598f72fb953",
+            "data": {
+              "action": 3,
+              "finish": 100,
+              "minimum": 0
+            },
+            "data_sha256": "c1bae0b4e617c40a0db7633580815d187d40bd216a935b363789927fbc63627c",
+            "max_decisions": 2,
+            "evidence": [],
+            "version": "pulse-1adbf283c509038fefe5",
+            "source_file": "pulse-1adbf283c509038fefe5.py"
+          }
+        ]
+      },
+      "policy_entry_sha256": "618a997db47c22c4dc437406235d90024f396d3e22426efdf36515cb9e0801aa",
+      "packed_policy_sha256": "3e7d8dbf7913ca1db37a4a664a292f44a6a0fba627df52e2827d80cc31978b3e",
+      "runtime_sha256": "c1b87de9604bc52792e40b16a0f3cb97f34213958216b3a05f8051567a6aff8b",
+      "provenance": "Declared own-run source/data; no independent authorship or skill-success proof"
+    },
+    "policy_sha256": "3e7d8dbf7913ca1db37a4a664a292f44a6a0fba627df52e2827d80cc31978b3e",
+    "capability_packaging": "canonical-packed"
+  },
+  "controller_versions": [
+    "pulse-1adbf283c509038fefe5",
+    "later-397cd7e214cb4ca30d24",
+    "pulse-bf27ffd27b0a641ee6f5"
+  ],
+  "stateful_trace": [
+    3,
+    4,
+    0
+  ],
+  "pre_post_trace": [
+    0,
+    0,
+    6,
+    0
+  ],
+  "engineered_composition_trace": [
+    3,
+    4,
+    6,
+    0
+  ],
+  "reset_repeats_first_action": true,
+  "invalid_data_rejected_before_registration": true,
+  "invalid_condition_rejected": true,
+  "source_and_freeze_drift_rejected": true,
+  "policy_filesystem_denial": true,
+  "packing_does_not_execute_controller": true,
+  "selected_definition_and_packed_size_limits": true,
+  "packed_budget": {
+    "budget": {
+      "seconds_remaining": 29.803045988082886,
+      "charged_native_frames": 12,
+      "completed_native_frames": 12,
+      "native_frame_budget": 12,
+      "resource_contract": "native-frames-primary-wall-safety-v1",
+      "public_history_bytes": 939,
+      "public_history_byte_budget": 536870912,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            0
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        }
+      },
+      "execution_observed_native_frames": 12,
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0,
+      "public_history_native_frames": 12,
+      "storage_contract": {
+        "schema": "foundry-bounded-storage-v1",
+        "learning_frame_ceiling": 12,
+        "history_bytes": 536870912,
+        "history_rows": 4108,
+        "history_branches": 4096,
+        "receipt_bytes": 1073741824,
+        "receipts": 16396,
+        "request_raw_bytes": 300000,
+        "response_raw_bytes": 314572800,
+        "checkpoint_bytes": 536870912,
+        "ledger_reservations": 12,
+        "database_bytes": 3221225472
+      },
+      "durable_receipt_bytes": 3324,
+      "durable_receipts": 1,
+      "durable_checkpoint_failed": false,
+      "broker_database_bytes": 65536,
+      "broker_close_errors": [],
+      "broker_state_contract": "a3.2-durable-storage-v1"
+    },
+    "result": {
+      "ok": true,
+      "result": {
+        "fold": "exploration",
+        "budget": {
+          "seconds_remaining": 29.805516958236694,
+          "charged_native_frames": 12,
+          "completed_native_frames": 12,
+          "native_frame_budget": 12,
+          "resource_contract": "native-frames-primary-wall-safety-v1",
+          "public_history_bytes": 939,
+          "public_history_byte_budget": 536870912,
+          "development_folds": {
+            "exploration": {
+              "seeds": [
+                0
+              ],
+              "reusable": true
+            },
+            "validation-a": {
+              "folds_total": 1,
+              "folds_consumed": 0,
+              "folds_remaining": 1
+            },
+            "validation-b": {
+              "folds_total": 1,
+              "folds_consumed": 0,
+              "folds_remaining": 1
+            }
+          },
+          "execution_observed_native_frames": 12,
+          "uncertain_reserved_native_frames": 0,
+          "uncertain_settled_native_frames": 0,
+          "uncheckpointed_settled_native_frames": 0,
+          "uncertain_charged_native_frames": 0,
+          "public_history_native_frames": 12,
+          "storage_contract": {
+            "schema": "foundry-bounded-storage-v1",
+            "learning_frame_ceiling": 12,
+            "storage_bytes": 536870912,
+            "history_rows": 4108,
+            "history_branches": 4096,
+            "receipt_bytes": 1073741824,
+            "receipts": 16396,
+            "request_raw_bytes": 300000,
+            "response_raw_bytes": 314572800,
+            "checkpoint_bytes": 536870912,
+            "ledger_reservations": 12,
+            "database_bytes": 3221225472
+          },
+          "durable_receipt_bytes": 1935,
+          "durable_receipts": 1,
+          "durable_checkpoint_failed": false,
+          "broker_database_bytes": 78360,
+          "broker_close_errors": [],
+          "broker_state_contract": "a3.2-durable-storage-v1"
+        },
+        "result_schema": "foundry-result-v1",
+        "gameplay_status": "completed",
+        "learner_status": "unknown",
+        "reporting_status": "succeeded",
+        "reporting_errors": [],
+        "expected_episodes": 1,
+        "recorded_episodes": 1,
+        "missing_episode_records": 0,
+        "excess_episode_records": 0,
+        "panel_identity_complete": true,
+        "episode_end_counts": {
+          "horizon": 1
+        },
+        "bounded_returns": {
+          "n": 1,
+          "denominator": 1,
+          "missing": 0,
+          "excess": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "natural_returns": {
+          "n": 0,
+          "denominator": 1,
+          "missing": 1,
+          "excess": 0,
+          "mean": null,
+          "median": null
+        },
+        "natural_subset_note": "Conditional subset, not an unconditional policy estimate; horizon censoring may be informative.",
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 0.0,
+            "decisions": 3,
+            "native_frames": 12,
+            "history": "309d25495f654d9bd8cbcc5166ed3c2e:3",
+            "outcome": "decision_guard",
+            "result_schema": "foundry-result-v1",
+            "execution_status": "succeeded",
+            "episode_end": "horizon",
+            "censor_reason": "declared_horizon",
+            "return_scope": "declared_horizon",
+            "valid_completed_return": true,
+            "semantic_conflict": false,
+            "error_scope": null,
+            "scoring_contract": {
+              "revision": "jaxatari-bounded-raw-return-v1",
+              "native_frame_horizon": 12,
+              "max_decisions": 3,
+              "action_repeat": 4,
+              "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+              "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+              "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+              "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+            },
+            "scoring_eligible": true,
+            "scoring_errors": [],
+            "bounded_return": 0.0,
+            "observed_prefix_return": 0.0
+          }
+        ],
+        "scoring": {
+          "contract": {
+            "revision": "jaxatari-bounded-raw-return-v1",
+            "native_frame_horizon": 12,
+            "max_decisions": 3,
+            "action_repeat": 4,
+            "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+            "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+            "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+            "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+          },
+          "expected_seeds": [
+            0
+          ],
+          "status": "complete",
+          "primary_mean": 0.0,
+          "valid_n": 1,
+          "planned_denominator": 1,
+          "invalid_or_unrecorded": 0,
+          "eligible_record_n": 1,
+          "panel_identity_complete": true,
+          "available_case_mean": 0.0,
+          "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+          "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+          "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+        }
+      }
+    }
+  },
+  "plain_budget": {
+    "budget": {
+      "seconds_remaining": 29.819594860076904,
+      "charged_native_frames": 12,
+      "completed_native_frames": 12,
+      "native_frame_budget": 12,
+      "resource_contract": "native-frames-primary-wall-safety-v1",
+      "public_history_bytes": 933,
+      "public_history_byte_budget": 536870912,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            0
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        }
+      },
+      "execution_observed_native_frames": 12,
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0,
+      "public_history_native_frames": 12,
+      "storage_contract": {
+        "schema": "foundry-bounded-storage-v1",
+        "learning_frame_ceiling": 12,
+        "history_bytes": 536870912,
+        "history_rows": 4108,
+        "history_branches": 4096,
+        "receipt_bytes": 1073741824,
+        "receipts": 16396,
+        "request_raw_bytes": 300000,
+        "response_raw_bytes": 314572800,
+        "checkpoint_bytes": 536870912,
+        "ledger_reservations": 12,
+        "database_bytes": 3221225472
+      },
+      "durable_receipt_bytes": 1784,
+      "durable_receipts": 1,
+      "durable_checkpoint_failed": false,
+      "broker_database_bytes": 65536,
+      "broker_close_errors": [],
+      "broker_state_contract": "a3.2-durable-storage-v1"
+    },
+    "result": {
+      "ok": true,
+      "result": {
+        "fold": "exploration",
+        "budget": {
+          "seconds_remaining": 29.82182502746582,
+          "charged_native_frames": 12,
+          "completed_native_frames": 12,
+          "native_frame_budget": 12,
+          "resource_contract": "native-frames-primary-wall-safety-v1",
+          "public_history_bytes": 933,
+          "public_history_byte_budget": 536870912,
+          "development_folds": {
+            "exploration": {
+              "seeds": [
+                0
+              ],
+              "reusable": true
+            },
+            "validation-a": {
+              "folds_total": 1,
+              "folds_consumed": 0,
+              "folds_remaining": 1
+            },
+            "validation-b": {
+              "folds_total": 1,
+              "folds_consumed": 0,
+              "folds_remaining": 1
+            }
+          },
+          "execution_observed_native_frames": 12,
+          "uncertain_reserved_native_frames": 0,
+          "uncertain_settled_native_frames": 0,
+          "uncheckpointed_settled_native_frames": 0,
+          "uncertain_charged_native_frames": 0,
+          "public_history_native_frames": 12,
+          "storage_contract": {
+            "schema": "foundry-bounded-storage-v1",
+            "learning_frame_ceiling": 12,
+            "storage_bytes": 536870912,
+            "history_rows": 4108,
+            "history_branches": 4096,
+            "receipt_bytes": 1073741824,
+            "receipts": 16396,
+            "request_raw_bytes": 300000,
+            "response_raw_bytes": 314572800,
+            "checkpoint_bytes": 536870912,
+            "ledger_reservations": 12,
+            "database_bytes": 3221225472
+          },
+          "durable_receipt_bytes": 397,
+          "durable_receipts": 1,
+          "durable_checkpoint_failed": false,
+          "broker_database_bytes": 78360,
+          "broker_close_errors": [],
+          "broker_state_contract": "a3.2-durable-storage-v1"
+        },
+        "result_schema": "foundry-result-v1",
+        "gameplay_status": "completed",
+        "learner_status": "unknown",
+        "reporting_status": "succeeded",
+        "reporting_errors": [],
+        "expected_episodes": 1,
+        "recorded_episodes": 1,
+        "missing_episode_records": 0,
+        "excess_episode_records": 0,
+        "panel_identity_complete": true,
+        "episode_end_counts": {
+          "horizon": 1
+        },
+        "bounded_returns": {
+          "n": 1,
+          "denominator": 1,
+          "missing": 0,
+          "excess": 0,
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "natural_returns": {
+          "n": 0,
+          "denominator": 1,
+          "missing": 1,
+          "excess": 0,
+          "mean": null,
+          "median": null
+        },
+        "natural_subset_note": "Conditional subset, not an unconditional policy estimate; horizon censoring may be informative.",
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 0.0,
+            "decisions": 3,
+            "native_frames": 12,
+            "history": "3954267cff362e65d726c7abc1bcc9bb:3",
+            "outcome": "decision_guard",
+            "result_schema": "foundry-result-v1",
+            "execution_status": "succeeded",
+            "episode_end": "horizon",
+            "censor_reason": "declared_horizon",
+            "return_scope": "declared_horizon",
+            "valid_completed_return": true,
+            "semantic_conflict": false,
+            "error_scope": null,
+            "scoring_contract": {
+              "revision": "jaxatari-bounded-raw-return-v1",
+              "native_frame_horizon": 12,
+              "max_decisions": 3,
+              "action_repeat": 4,
+              "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+              "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+              "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+              "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+            },
+            "scoring_eligible": true,
+            "scoring_errors": [],
+            "bounded_return": 0.0,
+            "observed_prefix_return": 0.0
+          }
+        ],
+        "scoring": {
+          "contract": {
+            "revision": "jaxatari-bounded-raw-return-v1",
+            "native_frame_horizon": 12,
+            "max_decisions": 3,
+            "action_repeat": 4,
+            "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+            "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+            "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+            "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+          },
+          "expected_seeds": [
+            0
+          ],
+          "status": "complete",
+          "primary_mean": 0.0,
+          "valid_n": 1,
+          "planned_denominator": 1,
+          "invalid_or_unrecorded": 0,
+          "eligible_record_n": 1,
+          "panel_identity_complete": true,
+          "available_case_mean": 0.0,
+          "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+          "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+          "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+        }
+      }
+    }
+  },
+  "policy_worker_identity": {
+    "policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+    "policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+  },
+  "python": {
+    "invocation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "resolved": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+  },
+  "limits": [
+    "Engineered Toy composition, not learner discovery, within-run learned reuse or longer planning benefit",
+    "Activation bounds are local mechanism bounds, not extra frame/time allowances",
+    "No change to PolicyProcess/worker/Broker/Folds/Runtime/Scoring/Storage contracts"
+  ]
+}

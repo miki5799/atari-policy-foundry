@@ -1,5 +1,28 @@
 # Current research state
 
+## Harness development local milestone005 — 15 October 2026
+
+The27-point program remains active;15 requirements are verified in explicit
+scope. O09 now accepts harness-no-trajectory-cache.1: reproduction, effective
+start variation and independent learners are distinct; every new accepted
+episode follows ordinary reserve/settlement, with conservative charged uncertainty.
+No cache is selected or required by the plan. O19 accepts historical a0af1c5
+local CLI0.160/catalog/context captures; O20 actual model-selected provider
+continuation remains deferred. Both corrections have independent criteria reviews.
+Foundation telemetry9e4afc0 is locally accepted:22 composition fields preserved,
+independent persistent quotas and capture fail-stop; no whole-private-disk or
+exclusive-host-space promise. Empty own-run capability capsule aafd398 is
+technically qualified; learned reuse/planning benefit and full lifecycle remain O13.
+KingKong6883c1c uses actual public Export/Mailbox/Broker with ToyRuntime and
+seven isolated workers;19 evidence files/138 Foundation comparisons verified.
+Native24576-frame draft remains unreserved/unexecuted pending its own Root closure.
+Controlled instrumented learning resume and Pi-v2 integration are in progress.
+User mode remains local tests only, <=1M learning frames per learner-run.
+This report adds0 native game frames/models/auth imports/real reservations.
+Report/evidence: research/jaxatari/development/harness-20261014/
+{reports/REPORT_005.md,diagnostics/local-acceptance-review,status.json}.
+Older dated entries retain their original scope and counts.
+
 ## Harness development local milestone004 — 15 October 2026
 
 The27-point program remains active;13 requirements are now verified in their

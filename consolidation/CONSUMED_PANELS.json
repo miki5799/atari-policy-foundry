@@ -19660,5 +19660,30 @@
       "controlled_resume_cleanup_guard": "920dda54e92a7a20872360d350d851479ac91588"
     },
     "limitations": "O18 acceptance is the declared local synthetic reconstruction contract, not productive telemetry/provider completeness. O17 controlled learning-only resume is partial; native Toy execution and additive zero-native guards retain separate pins. Real inference remains deferred. Prior simulator costs are not recharged; variation drafts are not reservations."
+  },
+  "harness_development_milestone_005_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-scoped-criteria-and-composition-milestone",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_005.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 15,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "new_seed_reservations": 0,
+    "evaluation_seeds": [],
+    "protected_seeds_reserved_unused": [
+      100001794,
+      100001795
+    ],
+    "source_commits": {
+      "telemetry_foundation": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+      "own_capabilities": "aafd398a6242f7f8fff9ff9e593398d1cd3cce47",
+      "kingkong_toy_client": "6883c1c491a30c7eeb34bbb5a7503b704cc1d4bc",
+      "O19_historical_context": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+      "independent_scope_review": "5808370096ee2db6ce158f8e487abab83a232c4e"
+    },
+    "limitations": "O09 no-cache interpretation and historical local O19 criteria accepted; no cache implementation, provider inference or learner benefit. Telemetry/capabilities/KingKong Toy preparation have explicit limits. Native diagnostic24576 draft is not a reservation or consumption. Prior Seaquest/Kangaroo costs unchanged."
   }
 }

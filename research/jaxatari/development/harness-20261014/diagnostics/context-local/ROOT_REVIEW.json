@@ -1,0 +1,265 @@
+{
+  "schema": "harness-O19-local-context-root-review-v1",
+  "reviewed_at": "2026-10-15T12:36:32.512689+00:00",
+  "decision": "O19-local-pinned-runtime-and-context-scope-accepted",
+  "source_commit": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+  "criterion": "Runtime and catalog pinned; start accepts only qualified identity; actual initial and scripted post-document-tool request captures document local context sources. Productive model-selected continuation is the separate O20 criterion.",
+  "source_file_checks": {
+    "research/jaxatari/scaffolds/learner-model-catalog.json": {
+      "qualified_source_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "current_source_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "current_equal_qualified": true
+    },
+    "research/jaxatari/scaffolds/learner-context-qualification.json": {
+      "qualified_source_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "current_source_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "current_equal_qualified": true
+    },
+    "research/jaxatari/scaffolds/common/learner_context.py": {
+      "qualified_source_sha256": "a677d160d549435f643e5afbf231fa27e1a9c055a08355c4a0275ebdc37c8986",
+      "current_source_sha256": "a4049f4442e04abcccd556a6f28742c1c7ee6bcbffb10c030dbc1f400a0e8ae0",
+      "current_equal_qualified": false
+    },
+    "research/jaxatari/scaffolds/prepare.py": {
+      "qualified_source_sha256": "3a28ee1e1033a27cff76444eecf28d5144a7406494a90c07d956f95bc1e765df",
+      "current_source_sha256": "0639f6dc5325ea888c1ed1ae0c5cec58381884d2a90dab6b69619008d0e9f578",
+      "current_equal_qualified": false
+    },
+    "research/jaxatari/scaffolds/context_maintenance_checks/RESULT.md": {
+      "qualified_source_sha256": "5b7e345ffb0de2c03fa8adea54db168145158f85ece8f0fe7ac3541c56a3a768",
+      "current_source_sha256": "5b7e345ffb0de2c03fa8adea54db168145158f85ece8f0fe7ac3541c56a3a768",
+      "current_equal_qualified": true
+    }
+  },
+  "later_source_scope": "Later pilot revision changes learner_context.REVISION context.1→pilot.1 and prepare resource/config/provenance/final-panel sizing. Read-only git diff confirms no change to context launcher or inspect acceptance code. These later source bytes do not become historical a0af captures.",
+  "original_summary_sha256": "9f030c7feaac8b89efff1ff92e7c396bcfa474a9c8f6a616ac3c6fb6085fbc59",
+  "capture_checks": [
+    {
+      "capture": "requests/kangaroo-1.json.gz",
+      "compressed_sha256": "60edb5cf829e0bb6e6a1b22bdc2bf3ca9513be1ee97b3c91e36f97686df1fd16",
+      "decompressed_request_sha256": "1e06f5fe33ab88e5e5f87bdd3359041a7b0a60640eb1ebd0e1c6c36124379063",
+      "bytes": 14266,
+      "uncompressed_bytes": 42253,
+      "matches_pinned_git_bytes": true
+    },
+    {
+      "capture": "requests/kangaroo-2.json.gz",
+      "compressed_sha256": "e9fa9201bd6b4d89d15f30792cfaa7a2bfa913d930f28ef031d772168733ec49",
+      "decompressed_request_sha256": "24a263e65bed65993a54ca428c5275eba6039df0cb7938fe172539e8d5fc963a",
+      "bytes": 19672,
+      "uncompressed_bytes": 56548,
+      "matches_pinned_git_bytes": true
+    },
+    {
+      "capture": "requests/frostbite-1.json.gz",
+      "compressed_sha256": "f168496ed0429a7e18366243cd66db4c4106c1e092ed15373dd8958c3ab85178",
+      "decompressed_request_sha256": "74eb30318c30ee32bdba845f704d7be8599a253ddae353519993ff65d937edc0",
+      "bytes": 11818,
+      "uncompressed_bytes": 33557,
+      "matches_pinned_git_bytes": true
+    },
+    {
+      "capture": "requests/frostbite-2.json.gz",
+      "compressed_sha256": "e0942b4deaa760fe970cd502781e184fb7c6a9ac3e938af273911d05c9aafbce",
+      "decompressed_request_sha256": "641367b645a4398db95746c619efd61bfe859887d1db1fed3693e7832bd50141",
+      "bytes": 17541,
+      "uncompressed_bytes": 48263,
+      "matches_pinned_git_bytes": true
+    }
+  ],
+  "models": [
+    {
+      "game": "kangaroo",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "cli_version": "codex-cli 0.160.0",
+      "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+      "catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "requests": [
+        {
+          "model": "gpt-6.1-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "context": "all_turns"
+          },
+          "message_characters": 25775,
+          "tool_characters": 11357,
+          "tool_output_characters": 0,
+          "content_and_tools_characters": 37132,
+          "general_instruction_sha256": "e1bdd4f8f0df4b20f4a0ffc8a861ce819df45325d8cecdfb92e80379cf8d142e",
+          "general_instruction_characters": 21769,
+          "direct_tools": [
+            "functions.exec",
+            "functions.wait",
+            "functions.request_user_input_async",
+            "clock.sleep"
+          ],
+          "skills_catalog_present": false,
+          "delegation_present": false,
+          "view_image_present": true,
+          "tokens_measured": false
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "reasoning": {
+            "effort": "xhigh",
+            "context": "all_turns"
+          },
+          "message_characters": 25775,
+          "tool_characters": 11357,
+          "tool_output_characters": 13037,
+          "content_and_tools_characters": 50169,
+          "general_instruction_sha256": "e1bdd4f8f0df4b20f4a0ffc8a861ce819df45325d8cecdfb92e80379cf8d142e",
+          "general_instruction_characters": 21769,
+          "direct_tools": [
+            "functions.exec",
+            "functions.wait",
+            "functions.request_user_input_async",
+            "clock.sleep"
+          ],
+          "skills_catalog_present": false,
+          "delegation_present": false,
+          "view_image_present": true,
+          "tokens_measured": false
+        }
+      ],
+      "source_manifest": {
+        "general_model_instructions": {
+          "source": "pinned model catalog",
+          "overridden": false
+        },
+        "catalog": {
+          "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+          "sole_record_change": "multi_agent_version=null"
+        },
+        "skills_plugins": {
+          "imported": false,
+          "host_skill_discovery": false
+        },
+        "delegation": {
+          "catalog_version": null,
+          "feature_enabled": false
+        },
+        "environment": {
+          "fresh_home": true,
+          "scrubbed_prefixes": [
+            "CODEX_",
+            "NODE_REPL_"
+          ]
+        },
+        "capsule": {
+          "automatic_document_injection": false,
+          "reading": "explicit learner tool calls"
+        },
+        "authentication": {
+          "file_copied": false,
+          "contents_recorded": false
+        }
+      }
+    },
+    {
+      "game": "frostbite",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "cli_version": "codex-cli 0.160.0",
+      "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+      "catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "requests": [
+        {
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "high",
+            "context": "all_turns"
+          },
+          "message_characters": 20821,
+          "tool_characters": 9024,
+          "tool_output_characters": 0,
+          "content_and_tools_characters": 29845,
+          "general_instruction_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+          "general_instruction_characters": 17730,
+          "direct_tools": [
+            "functions.exec",
+            "functions.wait"
+          ],
+          "skills_catalog_present": false,
+          "delegation_present": false,
+          "view_image_present": true,
+          "tokens_measured": false
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "reasoning": {
+            "effort": "high",
+            "context": "all_turns"
+          },
+          "message_characters": 20821,
+          "tool_characters": 9024,
+          "tool_output_characters": 13441,
+          "content_and_tools_characters": 43286,
+          "general_instruction_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+          "general_instruction_characters": 17730,
+          "direct_tools": [
+            "functions.exec",
+            "functions.wait"
+          ],
+          "skills_catalog_present": false,
+          "delegation_present": false,
+          "view_image_present": true,
+          "tokens_measured": false
+        }
+      ],
+      "source_manifest": {
+        "general_model_instructions": {
+          "source": "pinned model catalog",
+          "overridden": false
+        },
+        "catalog": {
+          "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+          "sole_record_change": "multi_agent_version=null"
+        },
+        "skills_plugins": {
+          "imported": false,
+          "host_skill_discovery": false
+        },
+        "delegation": {
+          "catalog_version": null,
+          "feature_enabled": false
+        },
+        "environment": {
+          "fresh_home": true,
+          "scrubbed_prefixes": [
+            "CODEX_",
+            "NODE_REPL_"
+          ]
+        },
+        "capsule": {
+          "automatic_document_injection": false,
+          "reading": "explicit learner tool calls"
+        },
+        "authentication": {
+          "file_copied": false,
+          "contents_recorded": false
+        }
+      }
+    }
+  ],
+  "prior_test_result": {
+    "context_export_tests": 9,
+    "action_protocol_tests": 1,
+    "success": true
+  },
+  "raw_captures_exported": false,
+  "new_CLI_processes_tests_auth_inspections_provider_requests_frames_reservations": 0,
+  "limits": [
+    "Actual CLI/OS/local scripted transport only; no real provider/model inference or provider-side hidden-context claim.",
+    "Exactly CLI0.160.0 and declared two model/effort identities; arbitrary CLI/model/resume/Pi not qualified.",
+    "Historical capture launcher hash retains its capture scope; unused diagnostic bypass removal is separately declared in original evidence.",
+    "O20 stays user-deferred and O03 study freeze remains open."
+  ],
+  "independent_peer_review": {
+    "commit": "5808370096ee2db6ce158f8e487abab83a232c4e",
+    "path": "../local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.json"
+  }
+}

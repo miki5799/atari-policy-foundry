@@ -1,0 +1,256 @@
+{
+  "schema": "harness-telemetry-foundation-root-review-v1",
+  "reviewed_at": "2026-10-15T12:34:45.467826+00:00",
+  "decision": "accepted-local-explicit-foundation-telemetry-composition-not-study-completion",
+  "runtime_source": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "evidence_commit": "02de758a772d1109dc9e7cb3fe84bd79e83dc9ce",
+  "historical_source_file_hash_checks": 38,
+  "manifest_sha256": "da88cb34cd5ceb3b39e355a1730fd61cd5fe61c0706bfe608552f0ec4ec95d59",
+  "portable_files_equal_origin": {
+    "CONTRACT.md": {
+      "sha256": "e1cd730fa653a482577c9847ed7b6448aa3fe42241a2349078e8c93df7b9432d",
+      "bytes": 4122
+    },
+    "RESULT.md": {
+      "sha256": "a8fa83d726a632a31c46c28d66cbe1ca389efc729c32908255bf36300efb7e08",
+      "bytes": 5097
+    },
+    "evidence/attempt01.json": {
+      "sha256": "3a01929ed1a7e6d6cab65eae7ffdbd6ec5ae409f24f88691fef815aa69085b40",
+      "bytes": 6298
+    },
+    "evidence/attempt02.json": {
+      "sha256": "0524777cc1c948b38ea75f2ac2edbe2636fe3f3797cacc405ccae9fecb352c44",
+      "bytes": 7061
+    },
+    "evidence/attempt03.json": {
+      "sha256": "a352d822696d8e942416b0f0e9094d64e5ebe570f0b51caeca5b153383a52816",
+      "bytes": 3691
+    },
+    "evidence/invocation-failure.json": {
+      "sha256": "1a1120adf0ae0ae59f06c2c91ab976542fb4eed88ca26fe6d2ab0403faaac7b5",
+      "bytes": 440
+    },
+    "evidence/manifest.json": {
+      "sha256": "da88cb34cd5ceb3b39e355a1730fd61cd5fe61c0706bfe608552f0ec4ec95d59",
+      "bytes": 859
+    },
+    "evidence/reuse.json": {
+      "sha256": "f630e47a0ddd593329bf8b796e7541cc827fcb7d631f2793b7cc2a9ef72972f5",
+      "bytes": 1418
+    },
+    "qualify.py": {
+      "sha256": "86efcbc5344c20ceda8da093f86fb68bde3708694622720db9aeae94ad4273b0",
+      "bytes": 4854
+    },
+    "test_adoption.py": {
+      "sha256": "982beb79df8f8d3a8920ecda83365eb1b45f30bb4ab4e258300b63a8de911d2e",
+      "bytes": 19623
+    },
+    "verify_evidence.py": {
+      "sha256": "60debd9a366e906c2364680ea61a5ace128cef2f6389d9d4da8db1a4fe6bc03c",
+      "bytes": 1654
+    }
+  },
+  "reuse_checks": {
+    "broker_ast_identical_after_exact_opt_in_guard_removed": true,
+    "prepare_ast_identical_after_public_scope_string_replaced": true,
+    "public_scope_before_after_sha256": [
+      "bc1c3874866a33f75cf657ef50c2be96b2ae0600e2bddf80f8ad3813ac26a49d",
+      "d17716c5439ff866f8966a6242e6d5f4f04b635a21ae047243ab466021a23728"
+    ],
+    "prior_eleven_checks_source": "15d524e864c8ebdd297c9b8f79a74c85915790d3",
+    "final_source_focused_checks": 1,
+    "all_twelve_freshly_rerun_on_final_source": false
+  },
+  "actual_metadata_projection": {
+    "configuration_and_freeze_preserve_all_fields": true,
+    "composition_fields": 22,
+    "coordinator_exporter_sha256": "60c5cfefc6796374c140a7c39db0de74d4516cad048aad7b1382b22c6908a66d",
+    "projected": {
+      "configuration": {
+        "scaffold_version": "jaxatari-baseline-A3.2-foundation-telemetry.1",
+        "scaffold_revision": "jaxatari-baseline-A3.2-foundation-telemetry.1",
+        "learning_seconds": 7200,
+        "native_frame_budget": 100000,
+        "evaluation_max_decisions": 50000,
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "startup_noop_frames": 0,
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "final_episode_native_frames": 200000,
+        "final_panel_size": 4,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 200000,
+          "max_decisions": 50000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "storage_contract": {
+          "schema": "foundry-bounded-storage-v1",
+          "learning_frame_ceiling": 100000,
+          "history_bytes": 536870912,
+          "history_rows": 104096,
+          "history_branches": 4096,
+          "receipt_bytes": 1073741824,
+          "receipts": 116384,
+          "request_raw_bytes": 300000,
+          "response_raw_bytes": 314572800,
+          "checkpoint_bytes": 536870912,
+          "ledger_reservations": 100000,
+          "database_bytes": 3221225472
+        },
+        "storage_revision": "a3.2-bounded-storage.1",
+        "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+        "storage_source_closure": {
+          "prepare.py": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+          "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+          "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+          "common/broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+          "common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+          "common/supervisor.py": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+          "common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+          "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+          "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+          "common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+          "common/telemetry_contract.py": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+          "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+          "common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+          "common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8"
+        },
+        "broker_state_contract": "a3.2-durable-storage-v1",
+        "public_history_bytes": 536870912,
+        "telemetry_revision": "a3.2-bounded-telemetry.1",
+        "telemetry_contract": {
+          "schema": "foundry-bounded-telemetry-v1",
+          "learning_frame_ceiling": 100000,
+          "log_bytes": 1073741824,
+          "event_slots": 65536,
+          "streams": 32,
+          "max_event_bytes": 16384,
+          "control_bytes": 65536,
+          "native_stdout_bytes": 268435456,
+          "native_stderr_bytes": 16777216,
+          "archive_reserve_bytes": 1595932672,
+          "admission": "conservative-nonrefundable-worst-case-event-slots",
+          "write_failure": "terminal-poison-preserve-accounted-effects",
+          "disk_admission": "conservative-current-free-space-not-exclusive-reservation"
+        },
+        "telemetry_contract_sha256": "5f2feb3ee227daabad62b0d306aa5590b6d31e8039a3090764d80630029ed2e8",
+        "telemetry_source_closure": {
+          "prepare.py": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+          "common/telemetry_contract.py": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+          "common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+          "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+          "common/broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+          "common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+          "common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+          "common/supervisor.py": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+          "common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+          "common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8"
+        }
+      },
+      "freeze": {
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "final_episode_native_frames": 200000,
+        "final_panel_size": 4,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 200000,
+          "max_decisions": 50000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "storage_contract": {
+          "schema": "foundry-bounded-storage-v1",
+          "learning_frame_ceiling": 100000,
+          "history_bytes": 536870912,
+          "history_rows": 104096,
+          "history_branches": 4096,
+          "receipt_bytes": 1073741824,
+          "receipts": 116384,
+          "request_raw_bytes": 300000,
+          "response_raw_bytes": 314572800,
+          "checkpoint_bytes": 536870912,
+          "ledger_reservations": 100000,
+          "database_bytes": 3221225472
+        },
+        "storage_revision": "a3.2-bounded-storage.1",
+        "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+        "storage_source_closure": {
+          "prepare.py": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+          "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+          "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+          "common/broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+          "common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+          "common/supervisor.py": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+          "common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+          "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+          "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+          "common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+          "common/telemetry_contract.py": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+          "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+          "common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+          "common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8"
+        },
+        "scaffold_version": "jaxatari-baseline-A3.2-foundation-telemetry.1",
+        "scaffold_revision": "jaxatari-baseline-A3.2-foundation-telemetry.1",
+        "native_frame_budget": 100000,
+        "learning_seconds": 7200,
+        "evaluation_max_decisions": 50000,
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "startup_noop_frames": 0,
+        "public_history_bytes": 536870912,
+        "broker_state_contract": "a3.2-durable-storage-v1",
+        "telemetry_revision": "a3.2-bounded-telemetry.1",
+        "telemetry_contract": {
+          "schema": "foundry-bounded-telemetry-v1",
+          "learning_frame_ceiling": 100000,
+          "log_bytes": 1073741824,
+          "event_slots": 65536,
+          "streams": 32,
+          "max_event_bytes": 16384,
+          "control_bytes": 65536,
+          "native_stdout_bytes": 268435456,
+          "native_stderr_bytes": 16777216,
+          "archive_reserve_bytes": 1595932672,
+          "admission": "conservative-nonrefundable-worst-case-event-slots",
+          "write_failure": "terminal-poison-preserve-accounted-effects",
+          "disk_admission": "conservative-current-free-space-not-exclusive-reservation"
+        },
+        "telemetry_contract_sha256": "5f2feb3ee227daabad62b0d306aa5590b6d31e8039a3090764d80630029ed2e8",
+        "telemetry_source_closure": {
+          "prepare.py": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+          "common/telemetry_contract.py": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+          "common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+          "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+          "common/broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+          "common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+          "common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+          "common/supervisor.py": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+          "common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+          "common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8"
+        }
+      }
+    }
+  },
+  "scope_limits": [
+    "Zero actual game frames/model/provider calls/auth imports/real reservations.",
+    "Bounded named metadata/native output; not total private disk closure or exclusive host disk reservation.",
+    "Slots can bind before frame ceiling; no 1M capacity promise.",
+    "Legacy per-candidate/episode metadata not fully translated.",
+    "Controlled resume and Pi integration not selected; O03 exact study freeze and O20 actual provider context remain open."
+  ],
+  "independent_peer_review": {
+    "commit": "5808370096ee2db6ce158f8e487abab83a232c4e",
+    "path": "../local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.json"
+  }
+}

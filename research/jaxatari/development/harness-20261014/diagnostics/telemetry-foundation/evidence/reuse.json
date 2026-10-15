@@ -1,0 +1,25 @@
+{
+  "broker_ast_delta": "Exactly selected legacy Broker.event guard; all remaining Broker AST identical",
+  "changed_files": [
+    "research/jaxatari/scaffolds/common/broker.py",
+    "research/jaxatari/scaffolds/prepare.py",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/CONTRACT.md",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/qualify.py",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/test_adoption.py"
+  ],
+  "final_runtime_source": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "new_targeted_evidence_path": "evidence/attempt03.json",
+  "new_targeted_evidence_sha256": "a352d822696d8e942416b0f0e9094d64e5ebe570f0b51caeca5b153383a52816",
+  "prepare_ast_delta": [
+    {
+      "after_sha256": "d17716c5439ff866f8966a6242e6d5f4f04b635a21ae047243ab466021a23728",
+      "before_sha256": "bc1c3874866a33f75cf657ef50c2be96b2ae0600e2bddf80f8ad3813ac26a49d",
+      "scope": "Public contract scope text extension only"
+    }
+  ],
+  "prior_evidence_path": "evidence/attempt02.json",
+  "prior_evidence_sha256": "0524777cc1c948b38ea75f2ac2edbe2636fe3f3797cacc405ccae9fecb352c44",
+  "prior_source": "15d524e864c8ebdd297c9b8f79a74c85915790d3",
+  "schema": "narrow-evidence-reuse-v1",
+  "scope": "Reuse11 unchanged checks from qualified source15d524e plus one focused selected/unselected legacy-writer/public-scope check on9e4afc0. No claim that all12 were rerun on final source."
+}

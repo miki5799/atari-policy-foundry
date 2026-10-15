@@ -34,6 +34,8 @@ CONFIG_KEYS = (
     "resource_contract", "final_episode_native_frames", "final_panel_size", "final_panel_native_frame_ceiling",
     "scoring_contract", "storage_contract", "storage_revision", "storage_contract_sha256",
     "storage_source_closure", "broker_state_contract", "public_history_bytes",
+    "telemetry_revision", "telemetry_contract", "telemetry_contract_sha256", "telemetry_source_closure",
+    "capsule_revision", "capability_contract", "capability_source_closure",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -66,6 +68,8 @@ FREEZE_KEYS = (
     "scaffold_version", "scaffold_revision", "native_frame_budget", "learning_seconds",
     "evaluation_max_decisions", "action_repeat", "sticky_probability", "startup_noop_frames",
     "public_history_bytes", "broker_state_contract",
+    "telemetry_revision", "telemetry_contract", "telemetry_contract_sha256", "telemetry_source_closure",
+    "capsule_revision", "capability_contract", "capability_source_closure", "capability_packaging",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",
