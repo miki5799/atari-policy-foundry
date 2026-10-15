@@ -19685,5 +19685,40 @@
       "independent_scope_review": "5808370096ee2db6ce158f8e487abab83a232c4e"
     },
     "limitations": "O09 no-cache interpretation and historical local O19 criteria accepted; no cache implementation, provider inference or learner benefit. Telemetry/capabilities/KingKong Toy preparation have explicit limits. Native diagnostic24576 draft is not a reservation or consumption. Prior Seaquest/Kangaroo costs unchanged."
+  },
+  "harness_development_milestone_006_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-pi-event-acceptance-and-retained-integration-failure-milestone",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_006.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 15,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "new_seed_reservations": 0,
+    "evaluation_seeds": [],
+    "protected_seeds_reserved_unused": [
+      100001794,
+      100001795
+    ],
+    "source_commits": {
+      "pi_events_runtime": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+      "pi_events_sdk_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+      "pi_events_evidence": "87e8df5097cc5220bb3b664edbe36aadaabf78ec",
+      "controlled_learning_local_source": "0d8db108ec97cf4e10d7975e58b4b3f5ae875337",
+      "controlled_learning_streamed_seal": "f0e5becb40acae0c0b220988fdb60604eeae132e",
+      "controlled_learning_failed_native_source": "5a6f31b8c157f2e115d748a6eef9073c7aa74d15",
+      "kingkong_root_deadline_source": "88e4257c0c0fbd1768df641cdc13c3663aed1f81",
+      "kingkong_root_start_cleanup": "790465023b5049cb7408aba07e875637dd12947a",
+      "kingkong_root_failed_byte_freeze_evidence": "299e5ff2221102cb72d967fa2148db89f1caa1b3",
+      "pi_controlled_independent_review": "627ab69b92f35274f0a8c2a73448e3642ab96661"
+    },
+    "local_fixture_activity": {
+      "actual_pi_sdk_faux_calls": 9,
+      "scripted_native_cli_loopback_requests": 4,
+      "provider_requests": 0
+    },
+    "limitations": "Pi component only; actual SDK source57331b1 distinct from c322de3 cleanup guards. Controlled resume composition native attempt failed-partial, UID cause unknown; second case not started. KingKong historical120s OS preparation qualified, first byte freeze failed on directory alias;24576 frame draft remains unreserved. O20/independent real-inference goals deferred. Prior game costs unchanged."
   }
 }

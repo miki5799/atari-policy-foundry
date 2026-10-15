@@ -1,0 +1,104 @@
+{
+  "actual_game_frames": 0,
+  "auth_imports": 0,
+  "authoritative_reservations": 0,
+  "cas_losers": 1,
+  "case": "committed",
+  "case_success": false,
+  "cause_limit": "The refusal did not retain its triggering ps/Kernel row; historical foreign UID versus snapshot race is unknown.",
+  "claimed_root_cause": null,
+  "closure": {
+    "final_controlled_stop_refused": true,
+    "final_stop_receipt_present": false,
+    "finally_cleanup_errors_recorded": false,
+    "finally_limit": "The old diagnostic suppressed stop_tree cleanup exceptions and recorded no cleanup receipt. The primary RuntimeError survived; cleanup cause/success is not retrospectively known.",
+    "first_controlled_stop_status": "stopped",
+    "first_controlled_stop_verified": true,
+    "full_process_closure_proved": false,
+    "metadata_only_postcheck": {
+      "all_saved_absent": true,
+      "currently_connected_foreign_count": 0,
+      "known_saved_lifetimes": 4,
+      "signals_sent_by_postcheck": 0
+    },
+    "unknown_lineage_complete": false
+  },
+  "coordinator_generations": 2,
+  "error": "RuntimeError: Descendant has another owner; refusing to signal it",
+  "external_provider_requests": 0,
+  "limits": [
+    "This is one failed partial transport attempt, not a successful resume-composition qualification.",
+    "The second planned boundary was not started.",
+    "Interrupted raw capture is incomplete; no native request, command, capture or session contents are exported.",
+    "Existing known process disappearance is not proof of complete unknown lineage closure.",
+    "No automatic retry or new allocation."
+  ],
+  "model_inferences": 0,
+  "native_launches": 2,
+  "observed_loopback_requests": 4,
+  "pre_failure_observations": {
+    "budget": {
+      "charged_native_frames": 12,
+      "completed_native_frames": 12,
+      "development_folds": {
+        "exploration": {
+          "reusable": true,
+          "seeds": [
+            0
+          ]
+        },
+        "validation-a": {
+          "folds_consumed": 1,
+          "folds_remaining": 0,
+          "folds_total": 1
+        },
+        "validation-b": {
+          "folds_consumed": 0,
+          "folds_remaining": 1,
+          "folds_total": 1
+        }
+      },
+      "execution_observed_native_frames": 12,
+      "native_frame_budget": 120,
+      "uncertain_charged_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0
+    },
+    "no_effect_repeat": true,
+    "protected_fold_retry_refused": true,
+    "restored_public_toy_units": 12,
+    "saved_reply_ok": true
+  },
+  "raw_attempt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01",
+  "raw_metadata_records": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/capsule/production-resume-observation.json": "8db0c7735133da514de771692b1c2b02146041a12916b8d344c33848977f034b",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/config.json": "1311885f9b5078ab09663daa35bb047e2cabb75223a26d3392bd20949ce494b0",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/coordinator-ready-0.json": "79b6870afd94b38612e8ed603a553a146f94968eade2a7f0f6931a197fbeed76",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/coordinator-ready-1.json": "564e52e0eebecc86dc6f2b6033a3247dd3d382cfd9cca4c326c7aa355647d477",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/post-failure-process-check.json": "09040415fd0eae4f27c24bc98b05f89d186dba5222c2958df6c85a3f8bcd7fdb",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/production-crash-boundary.json": "9697254f7fe5801a53935596cacb09059fed03c3b253185959c72e2605f6563b",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/resume-owner.json": "f75493a100a8631049c38c0ff671e91564a8a09b1946c17478ed711b292a6291",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/resume-stop-0.json": "b06f69d9e4de2f7cd957661fc3aafff4f4707ad003040c64e7eb0025b62b3931",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/run/private/telemetry-v2/budget.json": "a31684044e6f5b9892a3a7db084d1f245c3ec89c4a972f2e24c0b44d7f5e6283",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/.local/controlled-learning-native/attempt01/committed/summary.json": "d5ab49f076f5b36d85b8ee4d66265c2507ba739154a26300298a931995c69b2a"
+  },
+  "request_body_hashes_private_only": {
+    "request-1.json": "13d59a8076049d06746fbf185f5d2a3639859e938dbbf3d0def44ac90a096129",
+    "request-2.json": "adbbd3bb8f8109123dfeb00c74182f44e6e4a058e9a9fad3faf9c92e3a5cf253",
+    "request-3.json": "65930dc17eead243a2fc017a9e477b4c09737a3eae299ffdc42a66498f4b0f37",
+    "request-4.json": "58222a730b33c52881ab822a32294d925123a9bac328f92176d3f2a7b497be8d"
+  },
+  "same_native_session_uuid": true,
+  "schema": "a32-controlled-learning-native-failure-v1",
+  "second_case_started": false,
+  "session_uuid_sha256": "adb70fb8939fdfec0e09b139170da0675432507d67a61dc70760fdee2e07b3ba",
+  "source_commit": "5a6f31b8c157f2e115d748a6eef9073c7aa74d15",
+  "status": "failed-partial",
+  "telemetry_post_failure": {
+    "admitted_slots_after": 32,
+    "admitted_slots_before": 9,
+    "not_a_successful_capture_closure": true,
+    "streams_after": 2,
+    "streams_before": 1
+  }
+}

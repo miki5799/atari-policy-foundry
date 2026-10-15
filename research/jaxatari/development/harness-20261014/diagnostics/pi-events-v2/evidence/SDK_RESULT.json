@@ -1,0 +1,81 @@
+{
+  "auth_inspections_or_imports": 0,
+  "authoritative_reservations": 0,
+  "checks": {
+    "actual_orderly_same_session_reopen": true,
+    "actual_sdk_request_end_identity": true,
+    "actual_stream_abort": true,
+    "actual_tool_error_preserved": true,
+    "actual_write_failure_after_effect_preserves_result": true,
+    "metadata_privacy": true,
+    "original_tool_error_survives_secondary_writer_error": true,
+    "poison_reopen_refused_without_sdk_call": true,
+    "quota_refuses_tool_before_effect": true,
+    "stable_process_clock_separate_stream_sequences": true,
+    "unattributed_and_late_callbacks_not_paired": true,
+    "uncached_synthetic_usage_only": true,
+    "unknown_owner_reopen_failclosed": true
+  },
+  "external_provider_calls": 0,
+  "limits": [
+    "Only actual SDK boundaries, not HTTP attempts or real provider usage",
+    "Retry/compaction are callbackfixtures: production settings remain disabled",
+    "Orderly reopen only; crashlock unknown, full natural process closure and O17 remain unqualified",
+    "Metadata quotas exclude private SDK session/content/tooloutput and other run storage",
+    "No learned policy, empirical harness comparison or full production Supervisor/final lifecycle"
+  ],
+  "native_game_frames": 0,
+  "observed_actual_sdk_calls": 9,
+  "quota_snapshot": {
+    "admitted_slots": 5,
+    "poisoned": true,
+    "streams": 1,
+    "unused_slots_refunded": false
+  },
+  "real_models": 0,
+  "records": [
+    {
+      "case": "main",
+      "events": 28,
+      "first_stream": "bf283be8-326e-443c-92d5-e00609b0dd6f",
+      "log": "events/main.jsonl"
+    },
+    {
+      "case": "tool-error",
+      "log": "events/tool-error.jsonl"
+    },
+    {
+      "case": "quota",
+      "log": "events/quota.jsonl"
+    },
+    {
+      "case": "after-effect-write-error",
+      "log": "events/after-effect-write-error.jsonl"
+    },
+    {
+      "case": "original-plus-write-error",
+      "log": "events/original-plus-write-error.jsonl"
+    }
+  ],
+  "sdk_identity": {
+    "installation_tree": {
+      "algorithm": "UTF8-byte-sorted relative path NUL SHA256 newline for regular files; symlink text only, not followed.",
+      "entries": 15021,
+      "regular_file_bytes": 122177439,
+      "sha256": "b205c1e0cb1dbe98c3950883b42596778fd3942aee3a0b061fc29fd495d73cc1"
+    },
+    "node": {
+      "sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253",
+      "version": "v26.8.2"
+    },
+    "version": "1.0.2"
+  },
+  "source_commit": "57331b12c51744c7a7184b547e79fb4f20106857",
+  "status": "passed",
+  "write_error_snapshot": {
+    "admitted_slots": 7,
+    "poisoned": true,
+    "streams": 1,
+    "unused_slots_refunded": false
+  }
+}

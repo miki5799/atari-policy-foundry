@@ -1,0 +1,94 @@
+{
+  "accepted_o17_reference": [
+    "db09e70",
+    "a690521",
+    "920dda5"
+  ],
+  "actual_game_frames": 0,
+  "actual_reservations": 0,
+  "auth_imports": 0,
+  "base_telemetry": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "errors": [],
+  "facts": {
+    "cas": {
+      "after": {
+        "admitted_event_slots": 11,
+        "charged_max_event_bytes": 180224,
+        "observed_log_bytes": 1477,
+        "streams": 2,
+        "unused_slots_refunded": false
+      },
+      "authority_ownership": "mocked; actual canonical files and flock CAS",
+      "before": {
+        "admitted_event_slots": 8,
+        "charged_max_event_bytes": 131072,
+        "observed_log_bytes": 1477,
+        "streams": 1,
+        "unused_slots_refunded": false
+      },
+      "claimants": 2,
+      "losers_before_broker_popen": 1,
+      "old_generation_archived": true,
+      "winners": 1
+    },
+    "seal": {
+      "broker_starts": 0,
+      "capacity_refused_before_cas": true,
+      "mutated_original_files_refused": 5,
+      "ownership_authority": "mocked; no OS closure proof"
+    },
+    "streaming_seal": {
+      "growth_oversize_refused": true,
+      "input_bytes": 196615,
+      "max_read_request": 65536,
+      "native_history_quota": null,
+      "segmented_reads": 196,
+      "small_record_hash_parse_same_bytes": true,
+      "static_oversize_refused": true
+    }
+  },
+  "failures": [],
+  "limitations": [
+    "No native CLI resume qualification at this source.",
+    "No natural/unknown process closure or automatic final eligibility.",
+    "Interrupted capture prefix explicitly incomplete.",
+    "No exclusive host disk reservation, full private byte closure or lossless uncertain rest-budget claim."
+  ],
+  "model_requests": 0,
+  "native_cli_probes": 0,
+  "preserved_source_hashes": {
+    "broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+    "durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+    "evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+    "experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+    "learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+    "learner_runtime.py": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+    "learner_session.py": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+    "process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+    "storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891"
+  },
+  "provider_requests": 0,
+  "schema": "a32-controlled-learning-local-qualification-v1",
+  "scope": "Actual Python byte subprocesses, cumulative file capture, SQLite ToyRuntime, sealed metadata and flock CAS; authority/OS ownership explicitly mocked for CAS/error tests.",
+  "selected_tests": [
+    "test_segmented_seal_reads_are_bounded_and_reject_growth",
+    "test_sealed_prefix_drift_and_capacity_refuse_before_cas",
+    "test_exactly_one_cas_winner_and_cumulative_admission"
+  ],
+  "source_commit": "f0e5becb40acae0c0b220988fdb60604eeae132e",
+  "source_hashes": {
+    "research/jaxatari/scaffolds/common/natural_exit.py": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+    "research/jaxatari/scaffolds/common/production_resume.py": "5adbc0c7e2cff7777375147d9f565f172f4a06c606a31af6476cc150e4bcacd3",
+    "research/jaxatari/scaffolds/common/supervisor.py": "5279a7b3820873256b8a790bd9be52c55705d8d8de40b46b4ffa942204b1c271",
+    "research/jaxatari/scaffolds/common/telemetry_capture.py": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py": "b5136e67170492b78db58cacb93208608ce5f51881807b6d07b327f49f1bc121",
+    "research/jaxatari/scaffolds/controlled_learning_checks/CONTRACT.md": "57c685202f0fba9ca70f3ff7884c3a4095459b4da805e3e0027c82b3ef5ae144",
+    "research/jaxatari/scaffolds/controlled_learning_checks/qualify.py": "652e912a5a1cca23020780715cdf857f15e4d9346ee257693f61aea2122e39a1",
+    "research/jaxatari/scaffolds/controlled_learning_checks/test_composition.py": "34d5fa7d32f7e73b704ce78869d2127a6ed23cb275bef7478f4f49309d5f0a40",
+    "research/jaxatari/scaffolds/prepare.py": "3df4bead99d30b8248fb9be0d0fe08746b1b29eb32900e80f7016911f1fa17e8"
+  },
+  "status": "passed",
+  "tests_run": 3
+}

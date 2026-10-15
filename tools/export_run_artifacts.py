@@ -36,6 +36,9 @@ CONFIG_KEYS = (
     "storage_source_closure", "broker_state_contract", "public_history_bytes",
     "telemetry_revision", "telemetry_contract", "telemetry_contract_sha256", "telemetry_source_closure",
     "capsule_revision", "capability_contract", "capability_source_closure",
+    "resume_contract", "resume_source_closure", "ownership_contract", "ownership_source_closure",
+    "learner_backend", "pi_adapter_revision", "pi_source_closure", "pi_pre_reservation_identity",
+    "pi_event_revision", "pi_event_contract", "pi_event_contract_sha256",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -70,6 +73,9 @@ FREEZE_KEYS = (
     "public_history_bytes", "broker_state_contract",
     "telemetry_revision", "telemetry_contract", "telemetry_contract_sha256", "telemetry_source_closure",
     "capsule_revision", "capability_contract", "capability_source_closure", "capability_packaging",
+    "resume_contract", "resume_source_closure", "ownership_contract", "ownership_source_closure",
+    "learner_backend", "provider", "pi_adapter_manifest_sha256", "pi_source_closure", "pi_runtime_identity",
+    "pi_event_revision", "pi_event_contract", "pi_event_contract_sha256",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-15T12:39:49.067192+00:00",
+  "updated_at": "2026-10-15T13:12:17.491306+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -27,7 +27,9 @@
     "capabilities": "work/harness-capabilities-20261015",
     "kingkong_variation": "work/kingkong-variation-20261015",
     "pi_events": "work/harness-pi-events-20261015",
-    "controlled_learning": "work/harness-controlled-learning-20261015"
+    "controlled_learning": "work/harness-controlled-learning-20261015",
+    "kingkong_root_driver": "work/kingkong-root-driver-20261015",
+    "seaquest_quantized_motion": "work/seaquest-quantized-motion-20261015"
   },
   "items": [
     {
@@ -67,9 +69,10 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json",
         "research/jaxatari/development/harness-20261014/diagnostics/foundation/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/EXPORT_PROJECTION.json"
       ],
-      "remaining": "Explicit opt-in Foundation telemetry9e4afc0 is locally accepted with all22 fields preserved by exporter. Controlled learning-only resume integration is in progress; exact study runtime/evaluator/context and paired final starts remain to freeze. O20 actual provider evidence remains user-deferred."
+      "remaining": "Exact no-resume journal-pilot runtime/evaluator/context and paired panels remain to freeze; opt-in controlled resume is a separate O17 component, not an added pilot prerequisite. Actual config metadata preserves all26 controlled-composition fields. O20 actual provider evidence remains user-deferred."
     },
     {
       "id": "O04",
@@ -121,16 +124,17 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "kingkong-public-transport-toy-qualified-native-closure-open",
+      "status": "kingkong-os-preparation-qualified-byte-freeze-failed",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json"
       ],
-      "remaining": "Retain finite Kangaroo equality and old-family Seaquest variation. KingKong6883c1c actual public transport/isolated-worker Toy preparation is accepted; native Root/runtime/loading/safety/settlement closure and fresh reservation remain before24576 maximum diagnostic frames. No relevant bomb variation measured yet."
+      "remaining": "Retain finite Kangaroo equality and old-family Seaquest variation. KingKong public Toy transport and historical120s owned-group watchdog are locally qualified. Actual byte freeze failed on explicit Python stdlib directory alias; a new declared alias closure, complete source/runtime/loading/capsule gates and fresh Root reservation remain before24576 maximum diagnostic frames. No bomb variation measured yet."
     },
     {
       "id": "O08",
@@ -142,7 +146,8 @@
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json"
       ],
       "remaining": "Three actual isolated Toy policy workers qualify adaptive/replay/reset/padding behavior. A relevant predeclared native-game comparison and fresh Root reservation remain; no learner benefit follows."
     },
@@ -232,7 +237,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json",
         "work/seaquest-vertical-shark-repair-20261014@40786df"
       ],
-      "remaining": "Minimal old-policy vertical-motion repair changes an actual common Shark action; both predeclared first windows have0 life loss and paired total-return directions conflict. Avoidance/firing benefit remains unproven; no automatic extension/retry/policy promotion."
+      "remaining": "Existing source40786df changes action under real vertical Shark motion but targeted avoidance/firing benefit remains unproven. Local geometric before/after and relevant regression evidence is required; independent final superiority/overall return gain is not an extra completion gate. New0Frame quantized-motion mechanism contract is separate; teacherforcing cannot establish native trajectory benefit."
     },
     {
       "id": "O15",
@@ -240,12 +245,13 @@
       "intended_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
       "audit_status": "open",
       "owner": "implementation_operations",
-      "status": "implemented-local-conformance",
+      "status": "local-pi-event-v2-component-qualified-full-comparison-open",
       "completion_verified": false,
       "evidence": [
-        "work/harness-pi-adapter-20261014@16fa0bd"
+        "work/harness-pi-adapter-20261014@16fa0bd",
+        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
       ],
-      "remaining": "Pi1.0.2@7b4f7a7 has actual local SDK/OS/broker/freeze conformance and10-file closure/strict known-tree checks. Productive account/payload/error integration and independent comparison remain deferred; no complete natural-exit claim."
+      "remaining": "Pi event-v2 runtimec322de3 has bounded source-bound event admission and request identity with separate actual SDK evidence57331b1 and later0SDK cleanup guards. Root/peer reviewed; no productive provider, full final/natural lineage lifecycle, Foundation adoption or independent harness comparison accepted. Real inference remains deferred."
     },
     {
       "id": "O16",
@@ -266,7 +272,7 @@
       "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "controlled-production-learning-resume-qualified-full-recovery-open",
+      "status": "controlled-learning-local-checks-native-composition-failed-partial",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/joint-recovery",
@@ -275,9 +281,11 @@
         "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/production-resume/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/production-resume/PRODUCTION_RESUME_RESULT.md",
-        "work/harness-production-resume-20261015@e90acd9"
+        "work/harness-production-resume-20261015@e90acd9",
+        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/PRELIMINARY_ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/evidence/native-attempt01-failed.json"
       ],
-      "remaining": "Actual shared selected_learning/native CLI controlled-stop resume qualified on db09e70: exact UUID/home/history/mailbox/databases/deadline/folds, one CAS winner and one resumed CLI, committed replay versus consumed settlement uncertainty. Deadline-after-SQLite guard a690521 and exited-root exceptional cleanup920dda5 have separate four targeted zero-native checks. Learning-only revision forbids automatic finals. Unknown natural descendants, arbitrary dead coordinator takeover, full JAX startup/native game checkpoint, lossless remaining budget and powerloss/full-disk recovery remain open."
+      "remaining": "Historical db09e70 native component retains its qualification. New telemetry composition has8 local checks on0d8db108 plus3 streaming/seal/CAS checks onf0e5bec; its actual5a6f31b committed-case native-loopback attempt failed at final controlled stop after4 requests/two generations. Foreign-owner triggering row unknown; old diagnostic swallowed cleanup errors. Four saved identities later absent is not full closure. Improve metadata/error capture without weakening gates, then qualify separately. General natural/unknown lineage and real-game checkpoint remain open; learning-only selection forbids automatic finals."
     },
     {
       "id": "O18",
@@ -285,16 +293,17 @@
       "intended_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "verified-local-events-plus-explicit-foundation-adoption",
+      "status": "verified-local-events-foundation-and-pi-components",
       "completion_verified": true,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry/O18_COMPONENT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry/evidence/manifest.json",
         "work/harness-telemetry-20261015@5540c491",
-        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
       ],
-      "remaining": "Maintain v2 event semantics and separate unknown provider usage. Foundation9e4afc0 has local bounded explicit quota/source/freeze adoption,11 reused checks plus one focused final-source check. Pi-v2 integration, controlled resume composition and actual study selection remain separate gates."
+      "remaining": "Maintain accepted local v2 semantics and explicit unknown provider usage. Foundation telemetry9e4afc0 and separate Pi-v2 c322de3 have scoped local evidence; controlled resume composition native attempt failed and actual study selection remain separate. No full provider/runtime storage claim."
     },
     {
       "id": "O19",
@@ -373,14 +382,15 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "next-game-contract-designed-not-executed",
+      "status": "kingkong-os-preparation-qualified-byte-freeze-failed",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json"
       ],
-      "remaining": "KingKong public transport preparation is locally qualified with ToyRuntime. Complete native Root closure and reserved six-phase diagnostic first; Pong then needs its own export/fold/action/sensor revision. No automatic game start or extension."
+      "remaining": "Explicit new KingKong client/driver directory-alias closure and byte freeze first; then full native source/assets/loading/capsule/Root authority and canonical reserved six-phase diagnostic. Pong retains its separate export/fold/action/sensor contract. No automatic extension or game start."
     },
     {
       "id": "O25",
@@ -434,7 +444,8 @@
     "reports/REPORT_002.md",
     "reports/REPORT_003.md",
     "reports/REPORT_004.md",
-    "reports/REPORT_005.md"
+    "reports/REPORT_005.md",
+    "reports/REPORT_006.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -499,7 +510,17 @@
     "no_cache_peer_review": "d22d1d2",
     "local_acceptance_peer_review": "5808370096ee2db6ce158f8e487abab83a232c4e",
     "kingkong_client_source": "6883c1c491a30c7eeb34bbb5a7503b704cc1d4bc",
-    "kingkong_client_evidence": "d57e45f95f61563d4d7768aae93528b64db844ee"
+    "kingkong_client_evidence": "d57e45f95f61563d4d7768aae93528b64db844ee",
+    "pi_events_runtime": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+    "pi_events_sdk_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+    "pi_events_evidence": "87e8df5097cc5220bb3b664edbe36aadaabf78ec",
+    "controlled_learning_local_source": "0d8db108ec97cf4e10d7975e58b4b3f5ae875337",
+    "controlled_learning_streamed_seal": "f0e5becb40acae0c0b220988fdb60604eeae132e",
+    "controlled_learning_failed_native_source": "5a6f31b8c157f2e115d748a6eef9073c7aa74d15",
+    "kingkong_root_deadline_source": "88e4257c0c0fbd1768df641cdc13c3663aed1f81",
+    "kingkong_root_start_cleanup": "790465023b5049cb7408aba07e875637dd12947a",
+    "kingkong_root_failed_byte_freeze_evidence": "299e5ff2221102cb72d967fa2148db89f1caa1b3",
+    "pi_controlled_independent_review": "627ab69b92f35274f0a8c2a73448e3642ab96661"
   },
   "latest_report_scope": {
     "new_game_frames": 0,
@@ -512,7 +533,9 @@
       100001795
     ],
     "verified_items_in_scope": 15,
-    "qualification": "Report005 local-only cut. O09 no-cache interpretation and O19 historical pinned local context criteria accepted. No actual provider/model inference. Empty capabilities and telemetry adoption are scoped technical components; KingKong client qualification uses ToyRuntime,72 arithmetic units and seven isolated policy workers. Native diagnostic draft unreserved."
+    "qualification": "Report006 local-only cut;15/27 unchanged. Pi event-v2 component accepted with source-scoped actual SDK and0SDK followups. Controlled-learning local8+3 checks accepted only in scope; actual CLI composition failed-partial at final stop. Historical KingKong120s OS watchdog accepted, first actual byte freeze failed on Python directory alias. No new gameframes/models/auth/reservations.",
+    "new_loopback_requests": 4,
+    "new_real_sdk_faux_calls": 9
   },
   "execution_mode": {
     "mode": "local-tests-only",

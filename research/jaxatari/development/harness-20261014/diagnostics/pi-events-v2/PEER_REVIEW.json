@@ -1,0 +1,25 @@
+{
+  "schema": "pi-event-v2-independent-peer-review-v1",
+  "reviewer": "plan_research",
+  "method": "read-only source/Git/byte review; no SDK, test, runtime, provider, auth or game execution",
+  "runtime_source": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+  "evidence_commit": "e2bd76a8e58404e3b3a2873f745477bc2d4e2a07",
+  "reviewed_manifest_sha256": "3320957278c71f21a03be5e9ac52b2a75eb5be02a100b58f86ae8edf8c0890fd",
+  "required_corrections": [],
+  "independently_checked": {
+    "portable_file_hashes": 17,
+    "source_pins": 4,
+    "runtime_source_files_per_pin": 13
+  },
+  "findings": [
+    "Actual result()-message WeakMap identity plus active request/session/model/provider binds end correlation; late/duplicate callbacks stay unattributed.",
+    "Pi SDK input stays uncached; inclusive input, HTTP attempts and complete provider usage remain unknown.",
+    "Persistent start/end leases precede SDK/tool effects; known post-effect result and original tool error remain despite secondary logging error.",
+    "Unknown owner and unresolved/poisoned controls refuse orderly reopen.",
+    "Eight zero-SDK metadata/callbackfixture checks retain their distinct source scope from actual SDK source57331b1."
+  ],
+  "limits": [
+    "No full O15 comparison, empirical benefit, natural unknown-lineage closure, O17 recovery or Foundation integration accepted.",
+    "Reviewer plans a separately committed independent record; this file preserves the received review statement without changing its method."
+  ]
+}

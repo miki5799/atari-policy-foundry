@@ -1,5 +1,29 @@
 # Current research state
 
+## Harness development local milestone006 — 15 October 2026
+
+The27-point program remains active;15 requirements stay verified in explicit
+scope. Pi-v2 runtimec322de3 has accepted bounded source-bound event admission,
+actual request identity and unknown callback handling; nine SDK/Faux calls and
+thirteen SDK checks retain source57331b1, later0SDK cleanup guards remain separate.
+Root/peer reviews reproduce five logs; private sessions/requests remain excluded.
+Controlled instrumented learning has8 local checks on0d8db108 plus3 streaming
+checks onf0e5bec; all26 actual config composition fields survive export.
+Its actual5a6f31b CLI-loopback attempt failed at final controlled stop after
+four requests/two generations. Foreign-owner triggering row is unknown;
+cleanup diagnostics require correction, so native composition is not accepted.
+KingKong88e4257 has an actual120s owned-host/Seatbeltworker watchdog;7904650
+adds separately checked safe own-Popen startup cleanup. First actual byte freeze
+failed on a Python stdlib directory alias before MachO scanning; explicit alias
+closure is new work. Native24576-frame draft remains unreserved/unexecuted.
+Seaquest now has a concrete0Frame quantized-motion mechanism question; no new
+native improvement is claimed. The no-resume journal pilot does not require
+optional controlled resume. User mode remains local tests only, <=1M learning
+frames per learner-run. This report adds0 gameframes/models/auth/reservations.
+Report/evidence: research/jaxatari/development/harness-20261014/
+{reports/REPORT_006.md,diagnostics/pi-events-v2,diagnostics/controlled-learning,
+diagnostics/kingkong-root,status.json}. Older entries retain original scope.
+
 ## Harness development local milestone005 — 15 October 2026
 
 The27-point program remains active;15 requirements are verified in explicit
