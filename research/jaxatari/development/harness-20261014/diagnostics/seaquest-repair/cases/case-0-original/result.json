@@ -1,0 +1,30 @@
+{
+  "contract_id": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+  "case_index": 0,
+  "pair": 0,
+  "mode": "original",
+  "seed": 100001796,
+  "started_unix": 1792063449.6836412,
+  "maximum_native_frames": 32768,
+  "verification": {
+    "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+    "runtime_manifest_sha256": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423",
+    "native_game_path": "source-repo:/.local/jaxatari/upstream/src/jaxatari/games/jax_seaquest.py",
+    "identity_scope": "Actual listed files checked before import; closure completeness/isolation/outer supervisor are explicit external Root attestations, not a continuous OS guarantee."
+  },
+  "technical_status": "completed",
+  "episode_end": "game_over",
+  "censor": null,
+  "known_native_frames": 29023,
+  "decisions": 7256,
+  "observed_prefix_return": 76100.0,
+  "bounded_return": 76100.0,
+  "first_public_encounter_decision": 63,
+  "encounter_window_decisions": 80,
+  "encounter_window_public_life_losses": 0,
+  "public_life_losses": 7,
+  "public_death_hide_onsets": 7,
+  "public_encounter_eligible_rows": 612,
+  "error_dimensions": [],
+  "scope": "One existing-policy local trajectory; public life/proximity indicators do not prove a shark collision cause."
+}

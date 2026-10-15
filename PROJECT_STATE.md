@@ -1,5 +1,34 @@
 # Current research state
 
+## Harness development local milestone003 — 15 October 2026
+
+The27-point program remains active;12 requirements are verified in explicit
+scope (new: O06/O10/O12/O26 since Report002). User mode remains local tests only:
+no real provider/model learner; ceiling1M learning frames per learner-run.
+The prepared100K pilot/finals and all historical contracts are unchanged.
+A3.2 scoring0e7c8b3 uses unmodified return until natural termination or a common
+horizon; incomplete panels have no primary mean. Exportera6aee9f and isolated
+Dashboard6fd95ce preserve this through actual metadata payload checks, including
+valid complete gameplay plus a failed reporting lifecycle. A3.2 storage4827d46
+adopts explicit <=1M quotas and the actual historical-corpus100K/1M SQLite proof;
+this is not arbitrary-payload or full-learner throughput qualification.
+Joint CLI/Broker crash recovery35d043b preserves committed replay/folds and
+settle-gap uncertainty. Known natural-exit child cleanup and the forced-finish
+saved-orphan correction5bd5c55 are narrowly qualified (evidence1c14c36); complete
+process lineage and production resume remain O17 work. Common telemetry and a coherent combined
+A3.2 study foundation are in progress on separate branches.
+Local Seaquest repair40786df used104,870 native diagnostic frames under prior
+Main reservation03d51eb: all four predeclared cases naturally completed with
+verified process closure. Vertical-motion-dependent action changed, but first
+encounter windows show no advantage and paired return directions conflict;
+O14 benefit remains unproven. Seaquest has finite positive between-seed public
+variation; Kangaroo's earlier finite no-variation result and two unused protected
+seeds remain. Literature now retains79 historical rows and41 checked primary
+entries across9 sources; no direct policy ranking follows.
+Report/status/evidence: research/jaxatari/development/harness-20261014/
+{reports/REPORT_003.md,status.json,diagnostics/seaquest-repair/RESULT.md}.
+Older dated sections below retain their original verification/report scope.
+
 ## Harness development local milestone002 —14October2026
 
 The full27-point program remains active; eight requirements are verified in

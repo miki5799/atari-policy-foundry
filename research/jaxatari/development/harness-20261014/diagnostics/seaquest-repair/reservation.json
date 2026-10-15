@@ -1,0 +1,21 @@
+{
+  "state_at_receipt": "reserved-unused",
+  "reserved_before_execution": true,
+  "contract_id": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+  "game": "seaquest",
+  "seeds": [
+    100001796,
+    100001797
+  ],
+  "maximum_total_native_frames": 131072,
+  "shared_variants": [
+    "original",
+    "candidate"
+  ],
+  "reserved_at": "2026-10-15T11:23:10.551288+00:00",
+  "canonical_ledger_revision": "dad5e8466e7b9e35284306790113d38c9b60615e",
+  "authoritative_registry_record": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+  "registry_before_sha256": "f8b598e25abfffb8a7c71c37a75a039f8adaf654ad48063f5bf1fd02bf73e96b",
+  "canonical_ledger_before_sha256": "b7f1888e04c6c314a7b29d08c92311bbb003181d927a5a0e1c7737e1c2151680",
+  "scope": "Local existing-policy mechanism diagnosis; no models/learners/private finals"
+}

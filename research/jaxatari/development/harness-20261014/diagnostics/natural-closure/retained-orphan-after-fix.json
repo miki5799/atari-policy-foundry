@@ -1,0 +1,121 @@
+{
+  "schema": "foundry-retained-orphan-forced-finish-v1",
+  "source_commit": "5bd5c553b631f149df0d53f7c4622a29dc132c76",
+  "status": "fixed-known-saved-orphan-closed",
+  "source_sha256": {
+    "source-repo/research/jaxatari/scaffolds/context_maintenance_checks/capture_retained_orphan.py": "69ecbc37abf078676586273da9c62080d752290875f8c3d3f8f14a16b0b8167e",
+    "source-repo/research/jaxatari/scaffolds/common/natural_exit.py": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+    "source-repo/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "source-repo/research/jaxatari/scaffolds/common/supervisor.py": "2b079bec97b2d562177331fa79d545115aa83a6558fe62b09006449c53577aff"
+  },
+  "saved_grandchild": {
+    "pid": 29685,
+    "parent_pid": 29684,
+    "uid": 501,
+    "started_at": [
+      1792064214,
+      358227
+    ]
+  },
+  "after_intermediate_exit": {
+    "pid": 29685,
+    "parent_pid": 1,
+    "uid": 501,
+    "started_at": [
+      1792064214,
+      358227
+    ]
+  },
+  "intermediate_exit": {
+    "pid": 29684,
+    "exit_code": 0
+  },
+  "root_alive_before_forced_finish": true,
+  "root_returncode": -9,
+  "forced_receipt": {
+    "root_pid": 29683,
+    "signal": "SIGKILL-of-stopped-owned-tree",
+    "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+    "owned": [
+      {
+        "pid": 29683,
+        "parent_pid": 29673,
+        "uid": 501,
+        "started_at": [
+          1792064214,
+          271531
+        ]
+      }
+    ],
+    "ownership_lost_before_stop": [],
+    "status": "stopped",
+    "live_owned_tree_verified": true,
+    "retained_identity_cleanup": {
+      "schema": "foundry-observed-natural-cleanup-v1",
+      "revision": "a3.2-observed-natural-cleanup.1",
+      "root_pid": 29683,
+      "root_exit_code": -9,
+      "owned_before_root_exit": [
+        {
+          "pid": 29683,
+          "parent_pid": 29673,
+          "uid": 501,
+          "started_at": [
+            1792064214,
+            271531
+          ]
+        },
+        {
+          "pid": 29684,
+          "parent_pid": 29683,
+          "uid": 501,
+          "started_at": [
+            1792064214,
+            315722
+          ]
+        },
+        {
+          "pid": 29685,
+          "parent_pid": 29684,
+          "uid": 501,
+          "started_at": [
+            1792064214,
+            358227
+          ]
+        }
+      ],
+      "observations": 1,
+      "signals": [
+        {
+          "pid": 29685,
+          "signal": "SIGSTOP"
+        },
+        {
+          "pid": 29685,
+          "signal": "SIGKILL"
+        }
+      ],
+      "replaced_or_different_owner_pids": [],
+      "remaining_live_known_pids": [],
+      "observation_errors": [],
+      "root_observed_alive": true,
+      "known_owned_tree_closed": true,
+      "ownership_coverage_complete": false,
+      "live_owned_tree_verified": false,
+      "final_eligible": false,
+      "status": "known-identities-closed-coverage-incomplete",
+      "coverage_limit": "Only identities connected to the live root before its exit were captured; unknown reparented descendants are not discoverable or signaled."
+    },
+    "known_saved_identities_closed": true,
+    "ownership_coverage_complete": false,
+    "closure_scope": "Frozen live connected tree plus earlier observed identities; unknown old orphans excluded."
+  },
+  "known_saved_grandchild_alive_after_finish": false,
+  "fresh_home": true,
+  "provider_requests": 0,
+  "model_requests": 0,
+  "credentials_used": false,
+  "actual_native_game_frames": 0,
+  "reservations_created": 0,
+  "scope": "One previously observed grandchild reparented while root still lives; no complete unknown-orphan coverage claim."
+}

@@ -1,0 +1,80 @@
+{
+  "contract_id": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+  "case": 3,
+  "started_at": "2026-10-15T11:26:11.491504+00:00",
+  "binding_sha256": "37d3f3ce5f2798736368386f7ca31e49ad049335ecaeb84b0fa2781ab7b4397a",
+  "maximum_native_frames": 32768,
+  "provider_requests": 0,
+  "learner_requests": 0,
+  "status": "supervisor-returned",
+  "closure_verified": true,
+  "native_frame_scope": "See preserved evaluator result/progress; never assume zero after interruption",
+  "supervisor": {
+    "status": "exited",
+    "identity": {
+      "source_root": "source-repo:/.local/seaquest-vertical-shark-repair-20261014",
+      "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+      "files": {
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_eval.py": "41d9ab75e5d098152113768b9f656b3e022c11050290db17555648c3ee53674e",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+        "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+      },
+      "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+      "binary_resolved_pin": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "installation_root": "source-repo:/.local/jaxatari",
+      "outer_supervisor_sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+      "owned_process_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "known_topology": "Pinned trusted evaluator; PolicyProcess worker inherits evaluator PGID; Seatbelt policy cannot start processes",
+      "root_inputs": {
+        "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/binding.json": "37d3f3ce5f2798736368386f7ca31e49ad049335ecaeb84b0fa2781ab7b4397a",
+        "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/reservation.json": "b80350de61a3fef0843c9d5567f90159d0c728bc03792a67ebb9106e4da7c0f1",
+        "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze.json": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423"
+      }
+    },
+    "command": [
+      "source-repo:/.local/jaxatari/venv/bin/python",
+      "-I",
+      "-B",
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_eval.py",
+      "--execute-case",
+      "3",
+      "--binding",
+      "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/binding.json",
+      "--reservation",
+      "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/reservation.json",
+      "--runtime-freeze",
+      "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze.json",
+      "--output-root",
+      "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/cases"
+    ],
+    "case_safety_seconds": 120,
+    "fixture_only": false,
+    "environment": {
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "LANG": "C",
+      "HOME": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/outer/outer-case-3/private-home",
+      "TMPDIR": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/outer/outer-case-3/tmp",
+      "JAXATARI_INSTALL_ROOT": "source-repo:/.local/jaxatari"
+    },
+    "clock": "monotonic; deadline measured from immediately before Popen",
+    "automatic_retry": false,
+    "root": {
+      "pid": 27827,
+      "parent_pid": 27810,
+      "uid": 501,
+      "started_at": [
+        1792063571,
+        550136
+      ]
+    },
+    "evaluator_pgid": 27827,
+    "evaluator_exit_code": 0,
+    "deadline_reached": false,
+    "hardkill_performed": false,
+    "elapsed_seconds": 13.854481624999607,
+    "remaining_live_process_group_members": [],
+    "known_process_group_empty": true
+  },
+  "finished_at": "2026-10-15T11:26:25.404405+00:00"
+}

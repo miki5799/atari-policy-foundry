@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-15T10:53:46.160337+00:00",
+  "updated_at": "2026-10-15T11:37:43.694518+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -15,7 +15,12 @@
     "pi_adapter": "work/harness-pi-adapter-20261014",
     "session_recovery": "work/harness-session-recovery-20261014",
     "recovery_integration": "work/harness-recovery-integration-20261014",
-    "seaquest_repair": "work/seaquest-vertical-shark-repair-20261014"
+    "seaquest_repair": "work/seaquest-vertical-shark-repair-20261014",
+    "storage_adoption": "work/harness-storage-a32-20261015",
+    "scoring": "work/harness-scoring-20261015",
+    "o14_qualification": "work/harness-o14-qualification-20261015",
+    "natural_closure": "work/harness-natural-closure-20261015",
+    "telemetry": "work/harness-telemetry-20261015"
   },
   "items": [
     {
@@ -85,14 +90,15 @@
       "intended_goal": "Technischer Abschluss und wissenschaftlich relevante Episodenenden werden über die gesamte Berichtskette korrekt behandelt.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "partial",
-      "completion_verified": false,
+      "status": "implemented-verified-declared-scoring-and-consumer-revisions",
+      "completion_verified": true,
       "evidence": [
-        "work/harness-operations-20261014@9df3de6",
-        "tools/export_run_artifacts.py",
-        "dashboard-atari-learner:work/harness-result-contract-20261014@5addebf"
+        "research/jaxatari/analyses/scoring-revision-20261015",
+        "research/jaxatari/development/harness-20261014/diagnostics/scoring-consumer-review-20261015.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard",
+        "dashboard-atari-learner:6fd95ce"
       ],
-      "remaining": "New semantics and consumers verified. Matching A3.2 production port and adoption remain."
+      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed; operational study readiness still depends on O17/O20."
     },
     {
       "id": "O07",
@@ -100,12 +106,13 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "partial-local-diagnosis-verified",
+      "status": "partial-two-games-local-evidence",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/summary.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json"
       ],
-      "remaining": "Kangaroo has identical finite public traces across three fresh seeds under two action sequences. Qualify variation for the selected other study games; no global deterministic/cache proof."
+      "remaining": "Kangaroo finite traces are identical for three starts/two sequences; Seaquest differs between the two newly reserved starts at public decision103 with identical prior actions in each arm. Extend only to the final selected study games; no full determinism claim."
     },
     {
       "id": "O08",
@@ -113,12 +120,12 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "prepared-not-executed",
+      "status": "isolated-toy-worker-qualified-native-comparison-open",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/replay_diagnosis.py"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015"
       ],
-      "remaining": "Both arms now explicitly pass the qualified interpreter. Actual relevant variation, preselected controller, real isolated worker execution and fresh Root contract/reservation remain."
+      "remaining": "Three actual isolated Toy policy workers qualify adaptive/replay/reset/padding behavior. A relevant predeclared native-game comparison and fresh Root reservation remain; no learner benefit follows."
     },
     {
       "id": "O09",
@@ -139,12 +146,13 @@
       "intended_goal": "Speichergrenzen und Datenzugriff sind ein transparenter Teil des Lernvertrags; zugesagte größere Budgets scheitern nicht unerwartet an einer ungeprüften Historyannahme.",
       "audit_status": "open",
       "owner": "implementation_operations",
-      "status": "partial",
-      "completion_verified": false,
+      "status": "implemented-verified-explicit-at-most-1M-storage-contract",
+      "completion_verified": true,
       "evidence": [
-        "work/harness-operations-20261014:research/jaxatari/scaffolds/operations-20261014/history-capacity.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/storage-capacity",
+        "work/harness-storage-a32-20261015@4827d46"
       ],
-      "remaining": "Real quotas bind below20M; declared12GiB option is not20M capacity evidence. Qualify the selected <=1M learner contract and durable storage."
+      "remaining": "Maintain explicit independent quotas/source closure/disk staging gates for selected <=1M contracts. Actual fixed-corpus100K/1M SQLite capacity is qualified, not arbitrary-payload/full-learner throughput or20M capacity."
     },
     {
       "id": "O11",
@@ -166,13 +174,13 @@
       "intended_goal": "Die Bewertung bevorzugt kein künstlich frühes Game-over allein durch ihre Ausschluss- oder Aggregationsregeln; legitime Returnmaximierung bleibt beurteilbar.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "partial",
-      "completion_verified": false,
+      "status": "implemented-verified-new-common-horizon-scoring",
+      "completion_verified": true,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/SCORING_DIAGNOSIS.md",
-        "work/harness-operations-20261014@9df3de6"
+        "research/jaxatari/analyses/scoring-revision-20261015",
+        "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard/pipeline.json"
       ],
-      "remaining": "Natural-subset eligibility mechanism demonstrated; apply declared new scoring contract on affected future implementation family, preserve historical scores."
+      "remaining": "Use the explicit new scoring contract for affected future studies; historical runs/pilot are unchanged. No survival bonus/death ban. Complete means and natural conditional subsets remain separate."
     },
     {
       "id": "O13",
@@ -180,12 +188,12 @@
       "intended_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "prepared-primitive-only",
+      "status": "actual-packed-toy-policy-qualified-benefit-open",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/capability_library.py"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015"
       ],
-      "remaining": "Actual isolated packed-policy qualification, separate empty-capability capsule revision and empirical own-run reuse/planning evidence remain."
+      "remaining": "Actual isolated packed Toy registry activation/reset/precondition/postcondition checks passed. Separate own empty-capability capsule revision and empirical within-run reuse/planning evidence remain."
     },
     {
       "id": "O14",
@@ -193,10 +201,14 @@
       "intended_goal": "Die dokumentierte Verhaltensgrenze wird konkret verstanden und bei fortbestehendem Fehler gezielt repariert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "partial",
+      "status": "targeted-native-behavior-verified-benefit-unproven",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Newer A3.2 Seaquest policy models vertical velocity; targeted behavior traces and regression evidence still missing."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/RESULT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json",
+        "work/seaquest-vertical-shark-repair-20261014@40786df"
+      ],
+      "remaining": "Minimal old-policy vertical-motion repair changes an actual common Shark action; both predeclared first windows have0 life loss and paired total-return directions conflict. Avoidance/firing benefit remains unproven; no automatic extension/retry/policy promotion."
     },
     {
       "id": "O15",
@@ -209,7 +221,7 @@
       "evidence": [
         "work/harness-pi-adapter-20261014@16fa0bd"
       ],
-      "remaining": "Local actual SDK/OS/broker/freeze and source-drift gates verified. Production account/payload/freeze-error integration and independent comparison remain deferred by user."
+      "remaining": "Pi1.0.2@7b4f7a7 has actual local SDK/OS/broker/freeze conformance and10-file closure/strict known-tree checks. Productive account/payload/error integration and independent comparison remain deferred; no complete natural-exit claim."
     },
     {
       "id": "O16",
@@ -230,14 +242,15 @@
       "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "partial",
+      "status": "joint-crash-recovery-verified-production-ownership-resume-open",
       "completion_verified": false,
       "evidence": [
-        "work/harness-operations-20261014@fa3f99f",
-        "work/harness-session-recovery-20261014@c75ee1f",
-        "work/harness-operations-20261014@bd57d12"
+        "research/jaxatari/development/harness-20261014/diagnostics/joint-recovery",
+        "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/NATURAL_RESULT.md",
+        "work/harness-natural-closure-20261015@1c14c36",
+        "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/ROOT_REVIEW.json"
       ],
-      "remaining": "Actual native CLI hardkill/resume verified at completed document-tool boundary; settle-before-checkpoint accounting fixed with explicit observed/uncertain versus checkpointed counters. Joint session/broker/folds/budget/history recovery and lossless recoverability remain unproven; retained uncertain charges do not prove restorable remaining budget."
+      "remaining": "Actual joint CLI/Broker SIGKILL recovery retains exact UUID/docs, folds, original deadline and committed replay; settle-gap remains charged/observed12, completed/public0, uncertain12. Native sandbox natural-exit known-child cleanup is qualified but full lineage is unavailable (kqueue TRACK ENOTSUP); a previously observed reparented survivor exposed a forced-finish gap, reproduced on65d7789 and corrected/qualified on5bd5c55 with evidence1c14c36. This closes only the known saved identity case. Full native state/lossless rest budget and production resume integration remain open."
     },
     {
       "id": "O18",
@@ -245,12 +258,12 @@
       "intended_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "partial",
+      "status": "common-telemetry-v2-in-progress",
       "completion_verified": false,
       "evidence": [
         "work/harness-operations-20261014@b05b57f"
       ],
-      "remaining": "Native logs and local HTTP retry/projection flow measured; real Codex/Pi transport adoption and budget reconciliation remain."
+      "remaining": "Additive A3.2 writer and bounded native-CLI/Pi import/reconstruction are under local qualification. Native turns, SDK calls and observed HTTP attempts stay distinct; Pi uncached input is not CLI inclusive input. Productive hooks/consumer review and budget reconciliation acceptance remain."
     },
     {
       "id": "O19",
@@ -368,7 +381,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
       ],
-      "remaining": "Provisional first-game matrix exists; seed evidence and final scientific game selection remain."
+      "remaining": "Provisional core-game matrix now has finite Kangaroo no-variation and Seaquest positive-variation evidence. Final game selection still needs the chosen study question, control/value coverage and frozen study protocol."
     }
   ],
   "reports": [
@@ -400,25 +413,40 @@
     "a32_context": "a0af1c5",
     "a2_startup": "8a64067",
     "operations": "bd57d12",
-    "dashboard_consumer": "dashboard-atari-learner:5addebf",
+    "dashboard_consumer": "dashboard-atari-learner:6fd95ce",
     "a32_pilot": "2cae76e",
     "research_gate_update": "7e54bc1",
     "local_research_tools": "07d1f41",
-    "pi_adapter": "16fa0bd",
+    "pi_adapter": "7b4f7a7",
     "session_recovery": "c75ee1f",
     "local_seed_reservation": "1b29fc7",
     "literature_update": "baa53ea",
     "replay_interpreter_pin": "9ca5a91",
-    "settlement_checkpoint_fix": "bd57d12"
+    "settlement_checkpoint_fix": "bd57d12",
+    "coordinator_exporter": "a6aee9f",
+    "scoring": "0e7c8b3",
+    "storage_adoption": "4827d46",
+    "joint_recovery": "35d043b",
+    "literature_review": "e783975",
+    "seaquest_source": "40786df",
+    "seaquest_reservation": "03d51eb",
+    "outer_qualification": "5845066",
+    "runtime_closure": "b50f509",
+    "natural_known_cleanup": "1c14c36",
+    "forced_finish_saved_identity_fix": "5bd5c55"
   },
   "latest_report_scope": {
-    "new_game_frames": 16764,
+    "new_game_frames": 104870,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
-    "new_seed_reservations": 5,
-    "diagnostic_exploration_seeds_used": 3,
+    "new_seed_reservations": 2,
+    "diagnostic_exploration_seeds_used": 2,
     "protected_seeds_reserved_unused": 2,
-    "qualification": "Report002 local-only cut; component checks do not close remaining full-plan scientific goals."
+    "protected_unused_seeds": [
+      100001794,
+      100001795
+    ],
+    "qualification": "Report003 local-only cut:12 scoped requirements verified. Seaquest cost has its own ledger entry; no learner, final-panel or superiority claim. O17/O18 and combined foundation remain in progress."
   },
   "execution_mode": {
     "mode": "local-tests-only",

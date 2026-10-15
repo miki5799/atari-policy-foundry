@@ -1,0 +1,31 @@
+{
+  "schema": "independent-seaquest-analysis-review-v1",
+  "reviewer": "plan_research",
+  "root_resolution": "both-specific-findings-corrected-and-full-retained-data-rechecked",
+  "findings": [
+    "Bind CLAIM/result identity directly to predeclared Binding seed/mode/pair/index/limit.",
+    "Recompute life losses, hide onsets,80-decision window counters and no early terminal from retained before/after traces."
+  ],
+  "independent_results": {
+    "native_frames": 104870,
+    "life_losses_case_order": [
+      7,
+      4,
+      7,
+      5
+    ],
+    "first_windows_life_losses": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "first_action_difference_decision": 85,
+    "between_seed_first_public_difference_decision": 103
+  },
+  "interpretation": "Both early mechanism observations are one common Shark configuration before seed variation, not two distinct threat situations. Firing component and avoidance benefit remain unproven.",
+  "analyzer_sha256": "92cbee88c38f7d127e5e19f8fcc0a2a84f9bf7153b9552bbd12fe9cf511b6eb3",
+  "reviewed_analysis_sha256": "0b1282fcbf3b41db54cca9b18ff82dec65e88ed6eeb425509317f834e9d32106",
+  "new_native_frames": 0,
+  "provider_requests": 0
+}

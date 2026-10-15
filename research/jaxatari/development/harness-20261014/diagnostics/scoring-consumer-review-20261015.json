@@ -2,7 +2,7 @@
   "schema": "foundry-scoring-consumer-review-v1",
   "reviewed_at": "2026-10-15T11:15:27.992424+00:00",
   "source_commit": "0e7c8b3a382503daec9ab9a6e9d1966e4a71bdec",
-  "status": "root-source-review-and-export-consumer-passed-dashboard-pending",
+  "status": "root-reviewed-source-export-and-isolated-dashboard-consumer-passed",
   "source_files": {
     "research/jaxatari/scaffolds/common/broker.py": "7ec82854a5602fe7ca1b99a4a4b5d7545bd6d1a97a78570d8a29b28163cd52a7",
     "research/jaxatari/scaffolds/common/evaluations.py": "47efccf2414b84f16627f63a89852c0ba3951186eeb6afeb1f8bddeffa6401d8",
@@ -33,9 +33,9 @@
   ],
   "limits": [
     "No production simulator or independent learner executed for this scoring revision.",
-    "Isolated dashboard consumer review is still in progress.",
     "No runtime-family merge; production source remains on its explicit scoring branch.",
-    "No change to historical run artifacts or pilot contract."
+    "No change to historical run artifacts or pilot contract.",
+    "Dashboard branch is isolated, not deployed; consumer consistency does not authenticate runtime source."
   ],
   "new_native_frames": 0,
   "provider_requests": 0,
@@ -47,5 +47,19 @@
       "Preserve separate Supervisor cleanup_errors in status."
     ],
     "null_primary_and_historical_snapshot_review": "passed"
+  },
+  "dashboard_consumer": {
+    "repository": "dashboard-atari-learner",
+    "branch": "work/harness-result-contract-20261014",
+    "commit": "6fd95ce26155bd8f87ddcdfe565d0313010ec838",
+    "server_sha256": "74effdfd025ce7dc4ce8b60293c696bf274cde8e26479c1546287adcc0a81b36",
+    "pipeline_primary_means": [
+      300,
+      null,
+      300
+    ],
+    "lifecycle_reporting_countercase": "successful false and explicit gameplay_score_eligible true; status remains failed",
+    "root_finding_corrected": "Actual summary/eligibility pipeline must retain complete gameplay despite post-gameplay reporting failure.",
+    "qualification_scope": "Actual pinned pure source scoring, actual exporter prepare_run/whitelists, dashboard scoring_stats and payload/final_data metadata scan on synthetic temporary records. No HTTP or direct artifact-discovery integration is asserted."
   }
 }

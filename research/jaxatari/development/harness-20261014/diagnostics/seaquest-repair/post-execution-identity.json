@@ -1,0 +1,21 @@
+{
+  "schema": "root-post-local-diagnosis-identity-v1",
+  "status": "passed",
+  "checked_at": "2026-10-15T11:29:54.257599+00:00",
+  "files_checked": 18074,
+  "runtime_freeze_sha256": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423",
+  "analysis_sha256": "acf9dbb947e99b9b878c2421e801de2ae78b4478a887c8cf432093570d5b2467",
+  "analyzer_sha256": "e473454482e0db5f8955ee9a3d8c0e8d48c63606ca7b7da77d7b60ff55249b0f",
+  "checks": {
+    "byte_mismatches": [],
+    "package_added": [],
+    "package_missing": [],
+    "source_added": [],
+    "source_missing": [],
+    "loader_alias_errors": [],
+    "source_dirty": false,
+    "source_head_mismatch": false
+  },
+  "native_frames": 0,
+  "provider_requests": 0
+}
