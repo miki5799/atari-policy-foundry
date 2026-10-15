@@ -19575,5 +19575,27 @@
     ],
     "consumption_record": "harness_kangaroo_seed_diagnosis_20261014",
     "limitations": "Report cut. All game frames are the separately recorded local diagnosis, not additional consumption. Real provider and independent learner evidence remain deferred by user; component conformance is not a full operational/scientific acceptance."
+  },
+  "seaquest_vertical_shark_local_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-existing-policy-mechanism-diagnosis",
+    "status": "reserved-unused",
+    "binding_sha256": "37d3f3ce5f2798736368386f7ca31e49ad049335ecaeb84b0fa2781ab7b4397a",
+    "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+    "seeds": [
+      100001796,
+      100001797
+    ],
+    "evaluation_seeds": [],
+    "maximum_total_native_frames": 131072,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "reservation_registry_record": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+    "reserved_at": "2026-10-15T11:23:10.551288+00:00",
+    "reservation_sha256": "b80350de61a3fef0843c9d5567f90159d0c728bc03792a67ebb9106e4da7c0f1",
+    "runtime_freeze_sha256": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423",
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair",
+    "limitations": "Two starts paired intentionally across original/candidate; four serial32768-frame maxima; no independent learner or superiority claim. All failures retained; no retry or seed substitution."
   }
 }
