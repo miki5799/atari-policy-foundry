@@ -1,0 +1,684 @@
+{
+  "schema": "foundry-telemetry-qualification-v2",
+  "status": "passed",
+  "source_commit": "bb9074e7244f0494706529cbd56c95258eba8e1d",
+  "countercases": {
+    "test_actual_loopback_retry_projection_usage_and_failure": {
+      "counts": {
+        "http_attempt:request_started": 4,
+        "http_attempt:request_completed": 3,
+        "http_attempt:failed_request_outcome": 2,
+        "http_attempt:retry": 2,
+        "explicit_projection:compaction_started": 1,
+        "explicit_projection:compaction": 1,
+        "http_attempt:request_failed": 1
+      },
+      "usage_by_origin": {
+        "transport_synthetic": {
+          "input_tokens": 13,
+          "uncached_input_tokens": null,
+          "cached_input_tokens": 5,
+          "cache_write_input_tokens": null,
+          "output_tokens": 2,
+          "reasoning_output_tokens": null,
+          "total_tokens": null
+        }
+      },
+      "usage_observation_counts": {
+        "transport_synthetic": {
+          "input_tokens": 1,
+          "uncached_input_tokens": 0,
+          "cached_input_tokens": 1,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "last_observed_broker_budget": null,
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 4,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_committed_reply_reopen_replays_without_new_charge": {
+      "counts": {
+        "broker_dispatch:broker_opened": 2,
+        "broker_dispatch:mailbox_request_received": 2,
+        "broker_dispatch:effect_started": 1,
+        "broker_dispatch:budget_settled": 1,
+        "broker_dispatch:effect_committed": 1,
+        "broker_dispatch:broker_closed": 2,
+        "broker_dispatch:effect_replayed": 1,
+        "broker_dispatch:response_published": 1
+      },
+      "usage_by_origin": {},
+      "usage_observation_counts": {},
+      "last_observed_broker_budget": {
+        "charged_native_frames": 4,
+        "completed_native_frames": 4,
+        "execution_observed_native_frames": 4,
+        "native_frame_budget": 120,
+        "public_history_bytes": 500,
+        "public_history_native_frames": 4,
+        "seconds_remaining": 59.96748614311218,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": 1792065513.715791
+      },
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_failed_projection_has_no_retry_and_completion_is_scoped": {
+      "counts": {
+        "http_attempt:request_started": 1,
+        "http_attempt:request_completed": 1,
+        "http_attempt:failed_request_outcome": 1,
+        "explicit_projection:compaction_started": 1,
+        "explicit_projection:compaction_failed": 1,
+        "coordinator_run:supervisor_finished": 1
+      },
+      "usage_by_origin": {
+        "transport_synthetic": {
+          "input_tokens": null,
+          "uncached_input_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "total_tokens": null
+        }
+      },
+      "usage_observation_counts": {
+        "transport_synthetic": {
+          "input_tokens": 0,
+          "uncached_input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "last_observed_broker_budget": null,
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 1,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_native_import_has_unknown_source_clock_and_no_contents": {
+      "counts": {
+        "native_cli:tool_completed": 1
+      },
+      "usage_by_origin": {},
+      "usage_observation_counts": {},
+      "last_observed_broker_budget": null,
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_once_failed_effect_start_poison_blocks_receipt_and_further_work": {
+      "counts": {
+        "broker_dispatch:broker_opened": 1,
+        "broker_dispatch:mailbox_request_received": 1
+      },
+      "usage_by_origin": {},
+      "usage_observation_counts": {},
+      "last_observed_broker_budget": {
+        "charged_native_frames": 0,
+        "completed_native_frames": 0,
+        "execution_observed_native_frames": 0,
+        "native_frame_budget": 120,
+        "public_history_bytes": 0,
+        "public_history_native_frames": 0,
+        "seconds_remaining": 59.991952896118164,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": 1792065513.837225
+      },
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_once_failed_settlement_log_preserves_known_effect_without_reply": {
+      "counts": {
+        "broker_dispatch:broker_opened": 2,
+        "broker_dispatch:mailbox_request_received": 2,
+        "broker_dispatch:effect_started": 1,
+        "broker_dispatch:effect_replayed": 1,
+        "broker_dispatch:response_published": 1,
+        "broker_dispatch:broker_closed": 1
+      },
+      "usage_by_origin": {},
+      "usage_observation_counts": {},
+      "last_observed_broker_budget": {
+        "charged_native_frames": 4,
+        "completed_native_frames": 4,
+        "execution_observed_native_frames": 4,
+        "native_frame_budget": 120,
+        "public_history_bytes": 500,
+        "public_history_native_frames": 4,
+        "seconds_remaining": 59.98178005218506,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": 1792065513.8735309
+      },
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_sdk_missing_completion_id_stays_unpaired": {
+      "counts": {
+        "sdk_call:request_started": 1,
+        "sdk_call:request_completed": 1,
+        "sdk_call:failed_request_outcome": 1,
+        "sdk_call:uncorrelated_request_end": 1
+      },
+      "usage_by_origin": {
+        "sdk_synthetic": {
+          "input_tokens": null,
+          "uncached_input_tokens": 7,
+          "cached_input_tokens": 2,
+          "cache_write_input_tokens": null,
+          "output_tokens": 1,
+          "reasoning_output_tokens": null,
+          "total_tokens": null
+        }
+      },
+      "usage_observation_counts": {
+        "sdk_synthetic": {
+          "input_tokens": 0,
+          "uncached_input_tokens": 1,
+          "cached_input_tokens": 1,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "last_observed_broker_budget": null,
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 1,
+      "starts_without_paired_end": 1,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_settlement_without_checkpoint_remains_uncertain_after_reopen": {
+      "counts": {
+        "broker_dispatch:broker_opened": 2,
+        "broker_dispatch:mailbox_request_received": 2,
+        "broker_dispatch:effect_started": 1,
+        "broker_dispatch:budget_settled": 1,
+        "broker_dispatch:effect_replayed": 1,
+        "broker_dispatch:response_published": 1,
+        "broker_dispatch:broker_closed": 1
+      },
+      "usage_by_origin": {},
+      "usage_observation_counts": {},
+      "last_observed_broker_budget": {
+        "charged_native_frames": 4,
+        "completed_native_frames": 0,
+        "execution_observed_native_frames": 4,
+        "native_frame_budget": 120,
+        "public_history_bytes": 0,
+        "public_history_native_frames": 0,
+        "seconds_remaining": 59.9829318523407,
+        "uncertain_charged_native_frames": 4,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 4,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": 1792065513.9017549
+      },
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    },
+    "test_unknown_fields_privacy_and_incomplete_event_prefix": {
+      "counts": {
+        "native_cli:turn_completed": 1
+      },
+      "usage_by_origin": {
+        "native_cli_turn": {
+          "input_tokens": 2,
+          "uncached_input_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "total_tokens": null
+        }
+      },
+      "usage_observation_counts": {
+        "native_cli_turn": {
+          "input_tokens": 1,
+          "uncached_input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "last_observed_broker_budget": null,
+      "provider_requests_total": null,
+      "hidden_retries": null,
+      "hidden_compactions": null,
+      "observed_http_attempts": 0,
+      "observed_sdk_calls": 0,
+      "starts_without_paired_end": 0,
+      "complete_provider_usage": null,
+      "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+    }
+  },
+  "countercase_accounting": {
+    "test_once_failed_settlement_log_preserves_known_effect_without_reply": {
+      "before_cleanup": {
+        "charged_native_frames": 4,
+        "completed_native_frames": 0,
+        "execution_observed_native_frames": 4,
+        "native_frame_budget": 120,
+        "public_history_bytes": 500,
+        "public_history_native_frames": 4,
+        "seconds_remaining": 59.98745775222778,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 4,
+        "wall_deadline_unix": null
+      },
+      "after_explicit_cleanup_and_reopen": {
+        "charged_native_frames": 4,
+        "completed_native_frames": 4,
+        "execution_observed_native_frames": 4,
+        "native_frame_budget": 120,
+        "public_history_bytes": 500,
+        "public_history_native_frames": 4,
+        "seconds_remaining": 59.98259377479553,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": null
+      },
+      "response_ok": false,
+      "receipt_after_reopen": "interrupted",
+      "actual_native_game_frames": 0,
+      "scope": "Four synthetic Toy units; telemetry log intentionally omits committed effect and settlement. Separate accounting is authoritative."
+    }
+  },
+  "native_cli": {
+    "committed": {
+      "reconstruction": {
+        "counts": {
+          "native_cli:session_started": 2,
+          "native_cli:context_item_observed": 3,
+          "native_cli:turn_started": 2,
+          "native_cli:tool_started": 3,
+          "native_cli:tool_completed": 2,
+          "native_cli:turn_completed": 1
+        },
+        "usage_by_origin": {
+          "native_cli_synthetic": {
+            "input_tokens": 0,
+            "uncached_input_tokens": null,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "total_tokens": null
+          }
+        },
+        "usage_observation_counts": {
+          "native_cli_synthetic": {
+            "input_tokens": 1,
+            "uncached_input_tokens": 0,
+            "cached_input_tokens": 1,
+            "cache_write_input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 0
+          }
+        },
+        "last_observed_broker_budget": null,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "hidden_compactions": null,
+        "observed_http_attempts": 0,
+        "observed_sdk_calls": 0,
+        "starts_without_paired_end": 0,
+        "complete_provider_usage": null,
+        "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+      },
+      "raw_event_counts": {
+        "thread.started": 2,
+        "item.completed": 5,
+        "turn.started": 2,
+        "item.started": 3,
+        "turn.completed": 1
+      },
+      "reported_usage_matches": true,
+      "paired_broker_budget": {
+        "charged_native_frames": 12,
+        "completed_native_frames": 12,
+        "execution_observed_native_frames": 12,
+        "native_frame_budget": 120,
+        "public_history_bytes": 800,
+        "public_history_native_frames": null,
+        "seconds_remaining": 86.72429609298706,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": null
+      },
+      "paired_ledger": {
+        "charged_native_frames": 12,
+        "execution_observed_native_frames": 12,
+        "completed_native_frames": 12,
+        "uncertain_charged_native_frames": 0
+      },
+      "ledger_snapshot_matches": true,
+      "budget_attribution": "Separate retained broker evidence; native CLI logs contain no frame-budget snapshots",
+      "usage_scope": "Scripted loopback receiver zero usage; no real provider usage or inference"
+    },
+    "settlement_gap": {
+      "reconstruction": {
+        "counts": {
+          "native_cli:session_started": 2,
+          "native_cli:context_item_observed": 3,
+          "native_cli:turn_started": 2,
+          "native_cli:tool_started": 3,
+          "native_cli:tool_completed": 2,
+          "native_cli:turn_completed": 1
+        },
+        "usage_by_origin": {
+          "native_cli_synthetic": {
+            "input_tokens": 0,
+            "uncached_input_tokens": null,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "total_tokens": null
+          }
+        },
+        "usage_observation_counts": {
+          "native_cli_synthetic": {
+            "input_tokens": 1,
+            "uncached_input_tokens": 0,
+            "cached_input_tokens": 1,
+            "cache_write_input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "total_tokens": 0
+          }
+        },
+        "last_observed_broker_budget": null,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "hidden_compactions": null,
+        "observed_http_attempts": 0,
+        "observed_sdk_calls": 0,
+        "starts_without_paired_end": 0,
+        "complete_provider_usage": null,
+        "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+      },
+      "raw_event_counts": {
+        "thread.started": 2,
+        "item.completed": 5,
+        "turn.started": 2,
+        "item.started": 3,
+        "turn.completed": 1
+      },
+      "reported_usage_matches": true,
+      "paired_broker_budget": {
+        "charged_native_frames": 12,
+        "completed_native_frames": 0,
+        "execution_observed_native_frames": 12,
+        "native_frame_budget": 120,
+        "public_history_bytes": 0,
+        "public_history_native_frames": null,
+        "seconds_remaining": 86.54673790931702,
+        "uncertain_charged_native_frames": 12,
+        "uncertain_reserved_native_frames": 0,
+        "uncertain_settled_native_frames": 12,
+        "uncheckpointed_settled_native_frames": 0,
+        "wall_deadline_unix": null
+      },
+      "paired_ledger": {
+        "charged_native_frames": 12,
+        "execution_observed_native_frames": 12,
+        "completed_native_frames": 0,
+        "uncertain_charged_native_frames": 12
+      },
+      "ledger_snapshot_matches": true,
+      "budget_attribution": "Separate retained broker evidence; native CLI logs contain no frame-budget snapshots",
+      "usage_scope": "Scripted loopback receiver zero usage; no real provider usage or inference"
+    }
+  },
+  "pi_sdk": {
+    "sdk-private": {
+      "reconstruction": {
+        "counts": {
+          "sdk_call:request_started": 2,
+          "sdk_call:request_completed": 2,
+          "sdk_call:uncorrelated_request_end": 2,
+          "sdk_call:tool_started": 4,
+          "sdk_call:tool_completed": 3,
+          "sdk_call:tool_failed": 1,
+          "sdk_call:agent_settled": 1
+        },
+        "usage_by_origin": {
+          "sdk_synthetic": {
+            "input_tokens": null,
+            "uncached_input_tokens": 562,
+            "cached_input_tokens": 148,
+            "cache_write_input_tokens": 563,
+            "output_tokens": 167,
+            "reasoning_output_tokens": null,
+            "total_tokens": 1440
+          }
+        },
+        "usage_observation_counts": {
+          "sdk_synthetic": {
+            "input_tokens": 0,
+            "uncached_input_tokens": 2,
+            "cached_input_tokens": 2,
+            "cache_write_input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 2
+          }
+        },
+        "last_observed_broker_budget": null,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "hidden_compactions": null,
+        "observed_http_attempts": 0,
+        "observed_sdk_calls": 2,
+        "starts_without_paired_end": 2,
+        "complete_provider_usage": null,
+        "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+      },
+      "raw_event_counts": {
+        "request_started": 2,
+        "request_completed": 2,
+        "tool_started": 4,
+        "tool_completed": 3,
+        "tool_failed": 1,
+        "agent_settled": 1
+      },
+      "reported_usage_matches": true,
+      "sdk_critical_files_match": true,
+      "node_binary_matches": true,
+      "retained_full_installation_tree_sha256": null,
+      "retained_adapter_source_commit": null,
+      "source_scope": "Actual retained SDK/OS fixture trace, including failed tool/abort outcomes; synthetic estimates only. Historical identity is Node plus22 SDK files, not the later full installation-tree closure."
+    },
+    "sdk-private-Pd9zbU": {
+      "reconstruction": {
+        "counts": {
+          "sdk_call:request_started": 4,
+          "sdk_call:request_completed": 4,
+          "sdk_call:uncorrelated_request_end": 4,
+          "sdk_call:tool_started": 5,
+          "sdk_call:tool_completed": 4,
+          "sdk_call:tool_failed": 1,
+          "sdk_call:agent_settled": 2,
+          "sdk_call:failed_request_outcome": 1
+        },
+        "usage_by_origin": {
+          "sdk_synthetic": {
+            "input_tokens": null,
+            "uncached_input_tokens": 577,
+            "cached_input_tokens": 710,
+            "cache_write_input_tokens": 578,
+            "output_tokens": 200,
+            "reasoning_output_tokens": null,
+            "total_tokens": 2065
+          }
+        },
+        "usage_observation_counts": {
+          "sdk_synthetic": {
+            "input_tokens": 0,
+            "uncached_input_tokens": 4,
+            "cached_input_tokens": 4,
+            "cache_write_input_tokens": 4,
+            "output_tokens": 4,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 4
+          }
+        },
+        "last_observed_broker_budget": null,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "hidden_compactions": null,
+        "observed_http_attempts": 0,
+        "observed_sdk_calls": 4,
+        "starts_without_paired_end": 4,
+        "complete_provider_usage": null,
+        "limitation": "Observed lower bounds; import clocks are not source duration; ledger remains authoritative."
+      },
+      "raw_event_counts": {
+        "request_started": 4,
+        "request_completed": 4,
+        "tool_started": 5,
+        "tool_completed": 4,
+        "tool_failed": 1,
+        "agent_settled": 2
+      },
+      "reported_usage_matches": true,
+      "sdk_critical_files_match": true,
+      "node_binary_matches": true,
+      "retained_full_installation_tree_sha256": null,
+      "retained_adapter_source_commit": null,
+      "source_scope": "Actual retained SDK/OS fixture trace, including failed tool/abort outcomes; synthetic estimates only. Historical identity is Node plus22 SDK files, not the later full installation-tree closure."
+    }
+  },
+  "input_files": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/research/jaxatari/scaffolds/context_maintenance_checks/integrated-recovery-evidence.json": "a2cb2d6fe799e369d1eba097119c8f9805e5a64195f020f229b6d75052376693",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/bootstrap-cli-events.jsonl": "5141d51d9d99ceec8306bb75175f4d974b1c6d3b67c7b7e979f743d17dfeb188",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resume-cli-events.jsonl": "72139640dc1a8c84409f227c46862bf0112a5d5c233a86abfceeecff8a4f8ff3",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/final-broker.json": "7484e85c5a9583c02988c65e7d82d2e5a66b351645e6613d35b8553778d6a1c2",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/budget-ledger.sqlite": "8915a865a3650a903a873c1d80b0d6d1766f0e531efcac8c9f540d862c4abb82",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/bootstrap-cli-events.jsonl": "30c5e098c4d9902a0e5aec9291bf83bbb67a5205d967b2c4e64ff8d851017451",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resume-cli-events.jsonl": "2c2c01e90bb9e9e61253849b0ac92fb7bdd8532dcca82404d4519e44fc0e930c",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/final-broker.json": "835601ae8724fcc35e18f4822e41b4c5b998ceed770f12e1876d194c3585daaf",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-recovery-integration-20261014/.local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/budget-ledger.sqlite": "ce5895106077a6cc959d73a22f59f0599424365c8ddd2c5c11ab0fa057bac85d",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pi-adapter-20261014/research/jaxatari/pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pi-adapter-20261014/.local/pi-os-qualification/sdk-private/pi-events.jsonl": "06985f1b4b672aabb4e71a0086e724d02050ddd9dced7ce2208e7fe01e91dc60",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pi-adapter-20261014/.local/pi-os-qualification/sdk-private/pi-adapter-manifest.json": "3656c67f4931944fb553a57803eebbf9308a7b3f6d2d3e7454eb076c3a40706d",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pi-adapter-20261014/.local/pi-os-qualification/sdk-private-Pd9zbU/pi-events.jsonl": "d5dad2a042c7b523b7a6413414eea3ef64f41a1c44071bf8598107e3df47d19b",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pi-adapter-20261014/.local/pi-os-qualification/sdk-private-Pd9zbU/pi-adapter-manifest.json": "89d3f857164f5970aef736630c2e7d69d7932d5e7fca4468ed9a08ebb1cbd99f"
+  },
+  "actual_native_game_frames": 0,
+  "new_simulator_resets": 0,
+  "provider_requests": 0,
+  "model_inferences": 0,
+  "authentication_imported": false,
+  "reservations_created": 0,
+  "targeted_test_exit_code": 0,
+  "recovery_gate_test_exit_code": 0,
+  "cli_qualification_identity": {
+    "version": "codex-cli 0.160.0",
+    "sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
+  },
+  "pi_runtime": {
+    "version": "1.0.2",
+    "node": {
+      "version": "v26.8.2",
+      "executable": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+      "sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253"
+    },
+    "installation_tree": {
+      "sha256": "b205c1e0cb1dbe98c3950883b42596778fd3942aee3a0b061fc29fd495d73cc1",
+      "entries": 15021,
+      "regular_file_bytes": 122177439,
+      "algorithm": "UTF8-byte-sorted relative path NUL SHA256 newline for regular files; symlink text only, not followed."
+    }
+  },
+  "source_files": {
+    "common/telemetry.py": "fa3be711e1eab16317f0a9bfc9930d09f3ebba818e937d798913d6265d9e5569",
+    "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+    "common/broker.py": "ac4f7dccd7753487febaf86b1584964073953484b0d0cb0f29ae76d65d840c36",
+    "common/evaluations.py": "ea7c2fd1c7212931825641f7827ceca248290a084fb1278d83bc842619d9a9ca",
+    "common/supervisor.py": "ce2acd4b36502e3656cd7a797bc0495197864c5117b10e972369dc86a276a341",
+    "telemetry_checks/qualify.py": "14a2c799e7ff123d347ba2eb64288cf85012c6527f76bcb9e5fcbcdb49bf6864",
+    "telemetry_checks/test_contract.py": "affc83b620547aa18df8f547f4b0caceceb21e5337b7ec822acffc7a97c98281"
+  },
+  "sanitized_event_secret_check_passed": true,
+  "limitations": [
+    "No complete provider HTTP/usage/cache/retry/compaction visibility; unknown fields remain null.",
+    "Native CLI source clocks absent; Pi v1 monotonic process origin unknown; import time is not duration.",
+    "Historical Pi request_completed events omit request IDs; uncorrelated ends and starts without paired ends remain explicit, never inferred from order.",
+    "Historical raw traces unchanged; no new native CLI/SDK model execution. New requests are stdlib loopback protocol fixtures only.",
+    "A3.2 live broker metadata hooks qualified; historical Pi v1 writer remains separately pinned. Productive Pi live-v2 adoption requires a new source closure.",
+    "Component qualification only: no selectable telemetry run revision or prepare/pre-auth storage-source closure added; explicit config/reservation/start/freeze integration remains required before production adoption.",
+    "Synthetic SQLite close/reopen countercases augment the retained actual SIGKILL proofs; they do not repeat a full process-loss qualification.",
+    "Telemetry is not atomically committed with broker DB effects; missing effect events are observation gaps, not evidence of no charge.",
+    "No history-capacity or runtime-overhead claim; telemetry disk growth must be accounted for by a future study resource contract."
+  ]
+}

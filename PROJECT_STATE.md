@@ -1,5 +1,28 @@
 # Current research state
 
+## Harness development local milestone004 — 15 October 2026
+
+The27-point program remains active;13 requirements are now verified in their
+explicit scope. O18's four declared local synthetic reconstruction criteria are
+accepted on bb9074e/evidence5540c491:13 exact sanitized streams,11 focused tests,
+5 recovery gates and independent failure/source review. Productive Foundation
+quota/source/freeze adoption and live Pi-v2 integration remain separate work.
+Controlled production learning resume db09e70 uses the actual shared coordinator
+with native CLI0.160/ToyRuntime: one CAS winner, unchanged UUID/home/history/
+deadline/folds, committed replay or12 charged/observed/uncertain gap units.
+Deadline-after-restore a690521 and exited-root exceptional cleanup920dda5 have
+separate zero-native guard tests; they do not change the native probe's source.
+This explicit learning-only revision forbids automatic finals. Full O17, real
+JAX game checkpoint and unknown/natural process closure remain unqualified.
+User mode remains local tests only, <=1M learning frames per learner-run.
+This report adds0 native game frames/models/learner auth imports/reservations.
+Telemetry adoption, an empty learner-authored capability capsule and a narrow
+KingKong runner are in preparation. New game-frame budgets are unreserved drafts.
+Report/evidence: research/jaxatari/development/harness-20261014/
+{reports/REPORT_004.md,diagnostics/telemetry/ROOT_REVIEW.json,
+diagnostics/production-resume/ROOT_REVIEW.json,status.json}.
+Older dated entries below retain their original scope and counts.
+
 ## A3.2 foundation local composition accepted — 15 October 2026
 
 Future explicit local contracts may select foundation1d7cc0a: mandatory bounded

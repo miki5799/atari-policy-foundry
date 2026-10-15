@@ -19636,5 +19636,29 @@
     "evaluation_seeds": [],
     "reservations_created": 0,
     "limitations": "Arithmetic synthetic counters only; existing capacity/CLI/dashboard evidence retain original pins. O03 stays open for exact study freeze; O17/O18 not integrated."
+  },
+  "harness_development_milestone_004_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-telemetry-acceptance-and-controlled-learning-resume-milestone",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_004.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 13,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "new_seed_reservations": 0,
+    "evaluation_seeds": [],
+    "protected_seeds_reserved_unused": [
+      100001794,
+      100001795
+    ],
+    "source_commits": {
+      "telemetry": "bb9074e7244f0494706529cbd56c95258eba8e1d",
+      "controlled_resume_native": "db09e70142e3e851641397db2c222a5c46c22796",
+      "controlled_resume_deadline_guard": "a690521319c5a9b83275a6810d5802486f43f3af",
+      "controlled_resume_cleanup_guard": "920dda54e92a7a20872360d350d851479ac91588"
+    },
+    "limitations": "O18 acceptance is the declared local synthetic reconstruction contract, not productive telemetry/provider completeness. O17 controlled learning-only resume is partial; native Toy execution and additive zero-native guards retain separate pins. Real inference remains deferred. Prior simulator costs are not recharged; variation drafts are not reservations."
   }
 }

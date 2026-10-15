@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-15T11:37:43.694518+00:00",
+  "updated_at": "2026-10-15T12:14:59.920192+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -20,7 +20,12 @@
     "scoring": "work/harness-scoring-20261015",
     "o14_qualification": "work/harness-o14-qualification-20261015",
     "natural_closure": "work/harness-natural-closure-20261015",
-    "telemetry": "work/harness-telemetry-20261015"
+    "telemetry": "work/harness-telemetry-20261015",
+    "foundation": "work/harness-foundation-20261015",
+    "production_resume": "work/harness-production-resume-20261015",
+    "telemetry_foundation": "work/harness-telemetry-foundation-20261015",
+    "capabilities": "work/harness-capabilities-20261015",
+    "kingkong_variation": "work/kingkong-variation-20261015"
   },
   "items": [
     {
@@ -113,13 +118,15 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "partial-two-games-local-evidence",
+      "status": "finite-kangaroo-seaquest-evidence-next-kingkong-preparation",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md",
-        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json"
       ],
-      "remaining": "Kangaroo finite traces are identical for three starts/two sequences; Seaquest differs between the two newly reserved starts at public decision103 with identical prior actions in each arm. Extend only to the final selected study games; no full determinism claim."
+      "remaining": "Retain finite Kangaroo equality and old-family Seaquest public variation; next narrow KingKong six-phase local diagnosis tests relevant bomb variation on Foundation. Draft24576-frame maximum is not reserved/executed; exact runner/native closure and Root reservation required. Decorative variation and learner variance stay separate."
     },
     {
       "id": "O08",
@@ -200,7 +207,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015"
       ],
-      "remaining": "Actual isolated packed Toy registry activation/reset/precondition/postcondition checks passed. Separate own empty-capability capsule revision and empirical within-run reuse/planning evidence remain."
+      "remaining": "Actual isolated packed Toy registry activation/reset/pre/postcondition checks passed. New empty learner-authored capability capsule revision is being prepared from Foundation with no historical controllers. Within-run reuse, composition, longer planning and learner utility remain empirical open questions."
     },
     {
       "id": "O14",
@@ -249,15 +256,18 @@
       "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "joint-crash-recovery-verified-production-ownership-resume-open",
+      "status": "controlled-production-learning-resume-qualified-full-recovery-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/joint-recovery",
         "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/NATURAL_RESULT.md",
         "work/harness-natural-closure-20261015@1c14c36",
-        "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/production-resume/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/production-resume/PRODUCTION_RESUME_RESULT.md",
+        "work/harness-production-resume-20261015@e90acd9"
       ],
-      "remaining": "Actual joint CLI/Broker SIGKILL recovery retains exact UUID/docs, folds, original deadline and committed replay; settle-gap remains charged/observed12, completed/public0, uncertain12. Native sandbox natural-exit known-child cleanup is qualified but full lineage is unavailable (kqueue TRACK ENOTSUP); a previously observed reparented survivor exposed a forced-finish gap, reproduced on65d7789 and corrected/qualified on5bd5c55 with evidence1c14c36. This closes only the known saved identity case. Full native state/lossless rest budget and production resume integration remain open."
+      "remaining": "Actual shared selected_learning/native CLI controlled-stop resume qualified on db09e70: exact UUID/home/history/mailbox/databases/deadline/folds, one CAS winner and one resumed CLI, committed replay versus consumed settlement uncertainty. Deadline-after-SQLite guard a690521 and exited-root exceptional cleanup920dda5 have separate four targeted zero-native checks. Learning-only revision forbids automatic finals. Unknown natural descendants, arbitrary dead coordinator takeover, full JAX startup/native game checkpoint, lossless remaining budget and powerloss/full-disk recovery remain open."
     },
     {
       "id": "O18",
@@ -265,12 +275,15 @@
       "intended_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "common-telemetry-v2-in-progress",
-      "completion_verified": false,
+      "status": "implemented-verified-local-event-v2-contract",
+      "completion_verified": true,
       "evidence": [
-        "work/harness-operations-20261014@b05b57f"
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/O18_COMPONENT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/evidence/manifest.json",
+        "work/harness-telemetry-20261015@5540c491"
       ],
-      "remaining": "Additive A3.2 writer and bounded native-CLI/Pi import/reconstruction are under local qualification. Native turns, SDK calls and observed HTTP attempts stay distinct; Pi uncached input is not CLI inclusive input. Productive hooks/consumer review and budget reconciliation acceptance remain."
+      "remaining": "All four declared local O18 reconstruction criteria accepted on sourcebb9074e with independent review:13 sanitized streams,11 targeted tests and5 recovery gates. Future Foundation telemetry quotas/pre-auth/start/freeze adoption and live Pi event-v2 integration remain separately tracked operational work; no full provider coverage or real-inference claim."
     },
     {
       "id": "O19",
@@ -347,10 +360,13 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "in-progress",
+      "status": "next-game-contract-designed-not-executed",
       "completion_verified": false,
-      "evidence": [],
-      "remaining": "Abnahme gegen den vollständigen Arbeitsauftrag; bestehende erledigte Teilumfänge erhalten."
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json"
+      ],
+      "remaining": "Narrow Foundation KingKong diagnosis preparation proceeds first. Pong reactive visible-start diagnosis has a14976-frame draft but still needs its own export/fold/action/sensor diagnostic revision and qualification. Neither budget is an active reservation or automatic execution authorization."
     },
     {
       "id": "O25",
@@ -389,18 +405,21 @@
       "intended_goal": "Eine kleine, aussagekräftige Spielauswahl trägt die Forschungsfrage und entsteht nicht bloß aus den vorhandenen Runhistorien.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "partial",
+      "status": "question-driven-provisional-core-awaiting-qualified-coverage",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json"
       ],
-      "remaining": "Provisional core-game matrix now has finite Kangaroo no-variation and Seaquest positive-variation evidence. Final game selection still needs the chosen study question, control/value coverage and frozen study protocol."
+      "remaining": "Question-driven matrix favors early KingKong bomb variation and a separate small Pong reactive mechanism case; no more Kangaroo repetition without a new question. Final core selection needs actual qualification and the frozen study question; drafts are not empirical coverage."
     }
   ],
   "reports": [
     "reports/REPORT_001.md",
     "reports/REPORT_002.md",
-    "reports/REPORT_003.md"
+    "reports/REPORT_003.md",
+    "reports/REPORT_004.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -449,20 +468,29 @@
     "natural_known_cleanup": "1c14c36",
     "forced_finish_saved_identity_fix": "5bd5c55",
     "foundation": "1d7cc0a",
-    "coordinator_metadata_exporter": "f9fd7c8"
+    "coordinator_metadata_exporter": "f9fd7c8",
+    "telemetry_source": "bb9074e7244f0494706529cbd56c95258eba8e1d",
+    "telemetry_evidence": "5540c4916f7a17f6486c2153efda887132934dd8",
+    "telemetry_peer_review": "c2433d1734ad55340a43ab698e2460976f72d427",
+    "production_resume_native_source": "db09e70142e3e851641397db2c222a5c46c22796",
+    "production_resume_deadline_guard": "a690521319c5a9b83275a6810d5802486f43f3af",
+    "production_resume_exception_cleanup": "920dda54e92a7a20872360d350d851479ac91588",
+    "production_resume_evidence": "e90acd90e2bbd1f9134382a5d09d43e93fc41929",
+    "local_variation_design": "a68475b9fe3176a9a22b2205ec082ed3ffa475d3"
   },
   "latest_report_scope": {
-    "new_game_frames": 104870,
+    "new_game_frames": 0,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
-    "new_seed_reservations": 2,
-    "diagnostic_exploration_seeds_used": 2,
-    "protected_seeds_reserved_unused": 2,
+    "new_seed_reservations": 0,
     "protected_unused_seeds": [
       100001794,
       100001795
     ],
-    "qualification": "Report003 local-only cut:12 scoped requirements verified. Seaquest cost has its own ledger entry; no learner, final-panel or superiority claim. O17/O18 and combined foundation remain in progress."
+    "verified_items_in_scope": 13,
+    "controlled_resume_attempt03_scripted_loopback_http_requests": 8,
+    "prior_attempt02_scripted_loopback_http_requests": 8,
+    "qualification": "Report004 local-only cut. O18 declared local component criteria accepted; productive telemetry adoption is separate operational work. Controlled learning resume remains partial O17. No additional Seaquest/Kangaroo costs or learners. Native db09e70 and additive zero-native guard sources remain distinct."
   },
   "execution_mode": {
     "mode": "local-tests-only",

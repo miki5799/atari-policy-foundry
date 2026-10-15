@@ -1,0 +1,25 @@
+{
+  "schema": "harness-next-variation-design-review-v1",
+  "reviewed_at": "2026-10-15T12:12:20.410284+00:00",
+  "source_commit": "a68475b9fe3176a9a22b2205ec082ed3ffa475d3",
+  "decision": "preparation-only-not-reserved-or-authorized-for-automatic-execution",
+  "files_equal_origin": {
+    "LOCAL_VARIATION_CONTRACT_DRAFT.md": {
+      "sha256": "a3244bc3a2dcba8d4d851c5e1390d61d2bff616571fa81ccd78974adb27258fa",
+      "bytes": 15190
+    },
+    "LOCAL_VARIATION_CONTRACT_DRAFT.json": {
+      "sha256": "57085aedc6bd90db71863c49647ee8afb2a1abe2f4d31224eb5b4f769c92844e",
+      "bytes": 15864
+    }
+  },
+  "maximum_native_frames_if_separately_qualified_and_reserved": {
+    "kingkong": 24576,
+    "pong": 14976
+  },
+  "new_native_frames": 0,
+  "real_reservations_created": 0,
+  "model_inferences": 0,
+  "auth_imported": false,
+  "next_step": "Only narrow KingKong runner preparation and zero-frame qualification now; Root runtime closure and reservation remain future gates. Pong needs its own diagnostic revision."
+}

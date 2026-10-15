@@ -1,0 +1,167 @@
+{
+  "schema": "harness-o18-root-acceptance-v1",
+  "reviewed_at": "2026-10-15T12:12:20.410284+00:00",
+  "decision": "scoped-local-component-accepted",
+  "qualified_source_commit": "bb9074e7244f0494706529cbd56c95258eba8e1d",
+  "evidence_commit": "5540c4916f7a17f6486c2153efda887132934dd8",
+  "peer_review_commit": "c2433d1734ad55340a43ab698e2460976f72d427",
+  "plan_scope": "O18 explicit local synthetic reconstruction completion; production adoption remains separate O03 integration work",
+  "plan_criteria": [
+    {
+      "criterion": "Synthetic flow including relevant failures reconstructs consistently",
+      "decision": "met",
+      "evidence": "13 retained normalized streams independently reconstructed exactly; 11 implementation countercases and five recovery gates passed. Two new transient log-failure cases independently rerun."
+    },
+    {
+      "criterion": "Retry, compaction/projection, tool effect and completion remain distinct",
+      "decision": "met",
+      "evidence": "Boundary-specific request/HTTP attempt, explicit context projection, dispatch/reply checkpoint, mailbox publication and supervisor end are separately typed. effect_committed does not complete asynchronous gameplay."
+    },
+    {
+      "criterion": "Reconstructed effort agrees with available budget and usage evidence",
+      "decision": "met_with_explicit_missingness",
+      "evidence": "Both retained CLI synthetic ledger pairs match charged/observed12: completed12 versus uncertain12/completed0. CLI/Pi usage totals match their observed source values; six historical Pi ends remain unpaired. Unknown provider usage/cost is null."
+    },
+    {
+      "criterion": "Secrets and private evaluation data do not enter public logs",
+      "decision": "met_in_tested_scope",
+      "evidence": "Whitelist writer/import strips commands, args, bodies, headers, text errors, source/output payloads and fold/evaluation data. Sentinel countercases and sanitized export checks pass. Normal instrumentation remains private; only sanitized metadata evidence is committed."
+    }
+  ],
+  "same_byte_source_files": {
+    "common/telemetry.py": "fa3be711e1eab16317f0a9bfc9930d09f3ebba818e937d798913d6265d9e5569",
+    "common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+    "common/broker.py": "ac4f7dccd7753487febaf86b1584964073953484b0d0cb0f29ae76d65d840c36",
+    "common/evaluations.py": "ea7c2fd1c7212931825641f7827ceca248290a084fb1278d83bc842619d9a9ca",
+    "common/supervisor.py": "ce2acd4b36502e3656cd7a797bc0495197864c5117b10e972369dc86a276a341",
+    "telemetry_checks/qualify.py": "14a2c799e7ff123d347ba2eb64288cf85012c6527f76bcb9e5fcbcdb49bf6864",
+    "telemetry_checks/test_contract.py": "affc83b620547aa18df8f547f4b0caceceb21e5337b7ec822acffc7a97c98281"
+  },
+  "original_manifest_sha256": "cd8388a54af08b9b6f0229926176db02ccc5b55c2651b8cffa9889d0187a9aaa",
+  "retained_reconstruction": {
+    "status": "passed",
+    "metadata_streams_verified": 13,
+    "scope": "Retained normalized metadata only; original source/ledger/provider identity is not requalified."
+  },
+  "portable_files_equal_origin": {
+    "RESULT.md": {
+      "sha256": "3fa119d8fa246036e8be72a5992fedcdad0bd0a2cbfe5df77252ae0804dba16c",
+      "bytes": 5404
+    },
+    "CONTRACT.md": {
+      "sha256": "6538d7410096a881e357888c53c5955df9324ffde9444c81ccfbe514721d17fd",
+      "bytes": 6789
+    },
+    "ADOPTION_PLAN.md": {
+      "sha256": "c334839ba1e9da784389b71084962f85e032a3df733d7d0ace53c4e342883c6f",
+      "bytes": 5586
+    },
+    "RETAINED_FAILURES.json": {
+      "sha256": "7f4439d0bd8d83aba6f3bb219b6a9e59c9401041e6177df152f60a6bc8c61c11",
+      "bytes": 2927
+    },
+    "evidence/attempt-01-result.json": {
+      "sha256": "f10ac89f4e2b7b03b84af14ed5bf82a7edd51065323df669188fd11a714916de",
+      "bytes": 17094
+    },
+    "evidence/before-fatal-fix.json": {
+      "sha256": "55f42bf08567cd23c92730384fdc010103713b12d3d323316855361fe59d0e1a",
+      "bytes": 986
+    },
+    "evidence/cli-committed.jsonl.gz": {
+      "sha256": "ce29fc602fde5fc39f16a2dd2b93db698cf8fede614273006af6e0886f76f1db",
+      "bytes": 1299
+    },
+    "evidence/cli-settlement_gap.jsonl.gz": {
+      "sha256": "8994ec77b05e4cc41092bdfcf6dfaf62be7522fa8545b39551759b696df24ec7",
+      "bytes": 1301
+    },
+    "evidence/countercases/test_actual_loopback_retry_projection_usage_and_failure/http.jsonl.gz": {
+      "sha256": "2376da68ea4c40fdbf4620a7388ded95b3a5a90bfe02c7108c14a45ae8a18cdd",
+      "bytes": 1319
+    },
+    "evidence/countercases/test_committed_reply_reopen_replays_without_new_charge/telemetry-v2.jsonl.gz": {
+      "sha256": "9f96331276f305a4a59bb822e2171cc2b48a80e31c94be50f957ca3908fb2ffa",
+      "bytes": 1268
+    },
+    "evidence/countercases/test_failed_projection_has_no_retry_and_completion_is_scoped/http.jsonl.gz": {
+      "sha256": "e8e08725c5b767d8f3daa67a14b83e9774affbd3fd88171cdeb6135d336d343a",
+      "bytes": 958
+    },
+    "evidence/countercases/test_native_import_has_unknown_source_clock_and_no_contents/import.jsonl.gz": {
+      "sha256": "b0f97233221fdba1152b053b2bc946a38cb59a9a4914a6b74dc272a6dd77e621",
+      "bytes": 692
+    },
+    "evidence/countercases/test_once_failed_effect_start_poison_blocks_receipt_and_further_work/telemetry-v2.jsonl.gz": {
+      "sha256": "c9e1c0bfc4bee82bc966eab65e67c2f4524e2da71285c3f27a168e26794d776e",
+      "bytes": 738
+    },
+    "evidence/countercases/test_once_failed_settlement_log_preserves_known_effect_without_reply/accounting.json": {
+      "sha256": "46a2b46c792ab44213e4183a2d13baa3974ad6273330c75cfcafe61a6785b707",
+      "bytes": 1126
+    },
+    "evidence/countercases/test_once_failed_settlement_log_preserves_known_effect_without_reply/telemetry-v2.jsonl.gz": {
+      "sha256": "58725e5a7cb34c22274cab36ddc4989bc6f8867e55d818980f459b7f8b252ff4",
+      "bytes": 1102
+    },
+    "evidence/countercases/test_sdk_missing_completion_id_stays_unpaired/import.jsonl.gz": {
+      "sha256": "0d00a646309132ba48baffc0506e78b336b0870d483504d836f8a65bfd3ea71b",
+      "bytes": 762
+    },
+    "evidence/countercases/test_settlement_without_checkpoint_remains_uncertain_after_reopen/telemetry-v2.jsonl.gz": {
+      "sha256": "ec563fe8bb97c7bea950b7d57b1a83657a2aac8a03017a1779d1d78ea2f1df4b",
+      "bytes": 1194
+    },
+    "evidence/countercases/test_unknown_fields_privacy_and_incomplete_event_prefix/metadata.jsonl.gz": {
+      "sha256": "4c9d962e248ebbc789fb79df7caba8b1b9940581f2a01e49a2a46aa553277e97",
+      "bytes": 592
+    },
+    "evidence/manifest.json": {
+      "sha256": "cd8388a54af08b9b6f0229926176db02ccc5b55c2651b8cffa9889d0187a9aaa",
+      "bytes": 5207
+    },
+    "evidence/qualification.json": {
+      "sha256": "12fe2a816bd3d6b1444251e2b7e2d5b3817d65e9497f8e5973ef7482937f9232",
+      "bytes": 29670
+    },
+    "evidence/recovery-gates.txt": {
+      "sha256": "3233c44a3f7a89eb283dacc32d6e24b397db561cee6d50b1f7239f5871a872f7",
+      "bytes": 103
+    },
+    "evidence/sdk-private-Pd9zbU.jsonl.gz": {
+      "sha256": "bbfeb8387ed445bdacaf45e0f50b07b1aa39fa77661f5077da1506132167e409",
+      "bytes": 1846
+    },
+    "evidence/sdk-private.jsonl.gz": {
+      "sha256": "558d1d1649c339a26f0900c0f2b8f4a549f64c39b883580779e6c313c10e2973",
+      "bytes": 1439
+    },
+    "evidence/targeted-tests.txt": {
+      "sha256": "bc2e5f75dbfaee3d7a1923eacbd58bf91222998f6f7bd0d3487c2d1fd2ba8220",
+      "bytes": 1858
+    },
+    "O18_COMPONENT_REVIEW.md": {
+      "sha256": "12d6d7a0d49895bbaef36f60e06f25fbde3e1a17c7cacfc1b707358dbf774692",
+      "bytes": 4865
+    },
+    "O18_COMPONENT_REVIEW.json": {
+      "sha256": "a52bbfcacf99857c5e6a6f75a9dead31618e30164cc3ea756a5ec4a12609f626",
+      "bytes": 7340
+    }
+  },
+  "raw_private_inputs_exported": false,
+  "new_execution_scope": {
+    "native_game_frames": 0,
+    "model_inferences": 0,
+    "provider_requests": 0,
+    "auth_imported": false,
+    "real_reservations": 0,
+    "root_verification": "Hashes and reconstruction only; peer independently executed two targeted fault cases"
+  },
+  "remaining_adoption": [
+    "Explicit Foundation composition and private quota/disk admission/source closure",
+    "Live Pi event-v2 adoption and its own callback correlation/source qualification",
+    "Native HTTP/provider visibility remains incomplete; real inference is deferred"
+  ],
+  "decision_note": "The implementation result retains a stricter productive-adoption TODO. Root separates that future operational integration from the four declared local O18 completion criteria; no complete provider/production claim follows."
+}
