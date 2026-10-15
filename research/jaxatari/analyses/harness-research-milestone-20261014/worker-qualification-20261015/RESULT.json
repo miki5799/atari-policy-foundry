@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+  "source_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+  "policy_process_sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+  "policy_worker_sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+  "python": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+  "qualifier_sha256": "b74124747d547e363b3793e654523a004a9d70347abc42eddabee859f7c06cbb",
+  "simulation_frames": 0,
+  "provider_requests": 0,
+  "policy_workers_started": 3,
+  "developer_synthetic_only": true,
+  "limitations": [
+    "No simulator, public transport/broker, model learner or capsule was exercised.",
+    "This is actual native worker execution, not an independent discovery or learned skill.",
+    "Seatbelt success is scoped to these programs and pinned workers; full OS/data closure is not asserted.",
+    "O08 effective-start variation/generalization and O13 own-learner utility remain open."
+  ],
+  "constructor_signature": "(source: str, *, python=None, timeout=2.0)",
+  "replay": {
+    "reference_actions": [
+      3,
+      3,
+      4
+    ],
+    "adaptive_actions": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "fixed_replay_actions": [
+      3,
+      3,
+      4,
+      0
+    ],
+    "padding_action": 0,
+    "reset_restarts_sequence": true,
+    "generated_policy_sha256": "ec99735f378c3b4cdaed419f883d95942fe54707aa19014ab0d4ffe653eb7bb1",
+    "scope": "Synthetic input sensitivity and same native process route; no game-performance comparison."
+  },
+  "capabilities": {
+    "actions": [
+      0,
+      1,
+      2,
+      4,
+      4,
+      1,
+      0,
+      0
+    ],
+    "actions_after_full_reset": [
+      1,
+      2,
+      4
+    ],
+    "packed_policy_sha256": "be62e2a1bcda38ccc1034372ab1fcd712b30f60feaada04aa1fe72b2f9143449",
+    "qualified_behaviors": [
+      "ineligible start returns declared fallback",
+      "observed postcondition advances plan",
+      "activation bound advances plan",
+      "reused stateful capability resets",
+      "completed plan returns fallback",
+      "full reset restarts plan",
+      "registered dataclass module and make_policy factory execute in Seatbelt"
+    ],
+    "scope": "Developer synthetic execution-interface evidence; zero empirical learned capabilities."
+  },
+  "artifact_sha256": {
+    "adaptive_policy.py": "a384cf37398d46f6cce20fa74f0eab88fa16351517df7cb9bbc4c06bf82cc732",
+    "frozen_replay_policy.py": "ec99735f378c3b4cdaed419f883d95942fe54707aa19014ab0d4ffe653eb7bb1",
+    "own_synthetic_registry/manifest.json": "60e54dcafa0f02f022e34a1236fb29000c0b113f72b0bc3529e827da6911de52",
+    "own_synthetic_registry/synthetic_bounded_stage-aeea39bf50ffe53c.py": "aeea39bf50ffe53c5cdf11c8e73244d31b61f0a98cd000bcf9cd6e690b0a9833",
+    "own_synthetic_registry/synthetic_observed_stage-03eb2c041fe0db35.py": "03eb2c041fe0db35db143569f6a7c67054c2f221df84a36508065dbf0180057b",
+    "packed_metadata.json": "c31448015079a264f48a2cf0ec86e8d23f114f816d5df467aaead83cbb893d2d",
+    "packed_policy.py": "be62e2a1bcda38ccc1034372ab1fcd712b30f60feaada04aa1fe72b2f9143449"
+  }
+}

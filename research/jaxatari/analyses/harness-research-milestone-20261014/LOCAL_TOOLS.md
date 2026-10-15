@@ -1,6 +1,6 @@
 # Lokale Werkzeuge für Replay, deterministische Auswertung und eigene Fähigkeiten
 
-Stand: 14. Oktober 2026. Koordinator-/Entwicklungsarbeit, kein unabhängiger Discovery-Kontext. Aktuelle Nutzersteuerung: nur lokale Tests, keine neuen Modell-Learner oder externen Providerrequests. Es wurden hier keine Simulatorframes ausgeführt und keine Seeds reserviert. Die Werkzeuge sind vorbereitet; ihre Existenz schließt die wissenschaftlichen Ziele O08/O09/O13 nicht ab.
+Stand: 15. Oktober 2026. Koordinator-/Entwicklungsarbeit, kein unabhängiger Discovery-Kontext. Aktuelle Nutzersteuerung: nur lokale Tests, keine neuen Modell-Learner oder externen Providerrequests. Es wurden hier keine Simulatorframes ausgeführt und keine Seeds reserviert. Die Werkzeuge sind vorbereitet; drei tatsächliche native Worker sind jetzt mit synthetischen öffentlichen Eingaben qualifiziert. Das schließt die wissenschaftlichen Ziele O08/O09/O13 nicht ab.
 
 ## O08: eingefrorene Policy gegen eingefrorenes Replay
 
@@ -9,6 +9,8 @@ Stand: 14. Oktober 2026. Koordinator-/Entwicklungsarbeit, kein unabhängiger Dis
 Beide Steuerungen benutzen denselben eingefrorenen nativen `PolicyProcess` mit Seatbelt-Isolation und denselben öffentlichen Beobachtungsweg. Policy, Process, Worker und tatsächlicher Pythoninterpreter sind gehasht. Der Rootnachweis bindet die vor Ausführung geprüfte Runtime/Broker-/Isolationidentität, während der öffentliche Runner keine laufende Betriebssystemgarantie aus seiner Receiptdatei ableitet. Fälle und unklare Toolwirkungen bleiben im Progressjournal erhalten.
 
 Der tatsächliche Konstruktor der ausgewählten Quelle `ee7fe74` wurde importiert und als `(source: str, *, python=None, timeout=2.0)` geprüft. Beide Arme übergeben denselben zuvor gehashten tatsächlichen Interpreter ausdrücklich mit `python=qualified_python`; der relative Defaultpfad des Source-Worktrees wird nicht benutzt. `O08_INTERPRETER_PIN.json` belegt Sourcehash, Signatur und beide Aufrufstellen bei null Konstruktor-, Simulator- und Provideraufrufen. Das qualifiziert die Schnittstelle, noch keine reale Sandbox-/Controllerausführung.
+
+Die anschließende tatsächliche Workerqualifikation ist in [worker-qualification-20261015/RESULT.json](worker-qualification-20261015/RESULT.json) separat erhalten. Zwei native Seatbelt-Worker führen adaptive Toypolicy und aus ihrer festgelegten Referenzfolge erzeugtes Replay aus. Auf denselben veränderten öffentlichen Toyeingaben sind die Aktionen `[3,4,3,4]` bzw. `[3,3,4,0]`; Padding und Reset sind geprüft. Das belegt diese Programme unter dem tatsächlichen Process-/Worker-/Pythonweg, keine erreichte Spielvariation oder Policyrobustheit. Kein Runtimeimport, Broker, Simulator oder Modell ist beteiligt.
 
 Kritisch verbleibt: relevante wirksame Startvariation zuerst belegen; eine Policy ohne Auswahl nach Testresultaten bestimmen; konkrete qualifizierte Capsule/Runtime und Sandboxroute pinnen; Rootlaufvertrag, Ledgerprüfung und frische Reservierung. Das Referenzstart-Replay ist ein Reproduktionskontrollfall und kein ungesehener Robustheitstest. Ohne Variation bleibt ein Generalisierungsvergleich offen. Ein solcher Diagnosevergleich untersucht einen vorhandenen Controller, keine unabhängigen Learner und keinen Architekturvorteil.
 
@@ -32,7 +34,17 @@ Kritisch verbleibt: vollständigen effektiven Start-/RNG- und Policybeweis auf e
 
 Eine ausdrücklich angegebene Folge wird in eine geschlossene Policydatei gepackt. Wiederholte Aktivierung setzt Driver zurück; öffentliche Beobachtungen steuern optionale Start-/Abschlussbedingungen, und jede Aktivierung ist begrenzt. Nach dem Plan folgt eine erklärte Fallbackaktion. Finalausführung liest keine Entwicklungsbibliothek oder historischen Artefakte. Das erzeugte Programm muss über den qualifizierten Sandboxworker ausgeführt werden.
 
-Kritisch verbleibt: eigene Runtime-/Capsulerevision mit garantiert leerem Ausgangszustand erstellen, gepackte Policy im tatsächlichen nativen Worker qualifizieren, konkrete innerhalb eines Runs entwickelte Fähigkeiten und ihren Wiederverwendungsnutzen untersuchen. Dieser Faktor wird separat vom Journal-Instruktionspilot deklariert. Es werden keine Koordinatorfähigkeiten, historischen Spielpläne oder Policies als ungeplanter Coachinput an unabhängige Learner geliefert.
+`qualify_local_workers.py` hat eine vollständig selbst verfasste synthetische Bibliothek in eine Policy gepackt und diese im dritten tatsächlichen Seatbelt-Worker ausgeführt. Die gespeicherte Aktionsfolge `[0,1,2,4,4,1,0,0]` belegt öffentliche Start-/Abschlussbedingungen, feste Aktivierungsgrenze, Reset bei Wiederverwendung und Fallback nach Planende. Vollreset liefert wieder `[1,2,4]`. Dataclass-Modulregistrierung und ein innerer `make_policy()`-Driver funktionieren im gepackten `Policy()`-Programm. Diese Toybibliothek ist als Entwicklerqualifikation markiert; sie ist keine gelernte Fähigkeit und kein späterer Discoveryinput.
+
+Kritisch verbleibt: eigene Runtime-/Capsulerevision mit garantiert leerem Ausgangszustand erstellen, konkrete innerhalb eines Runs entwickelte Fähigkeiten und ihren Wiederverwendungsnutzen untersuchen. Die qualifizierten Toyprogramme ersetzen weder das Einbinden in eine neue Capsule noch eine wissenschaftliche Nutzenevaluation. Dieser Faktor wird separat vom Journal-Instruktionspilot deklariert. Es werden keine Koordinatorfähigkeiten, historischen Spielpläne oder Policies als ungeplanter Coachinput an unabhängige Learner geliefert.
+
+Vor dem erfolgreichen lokalen Workerstart lehnte der Bytegate einen irrtümlich aus der älteren Seaquestquelle übernommenen Workerpin ab, noch vor Modulimport oder Workerstart. [WORKER_PREFLIGHT_CORRECTION.json](WORKER_PREFLIGHT_CORRECTION.json) erhält Fehler, Ursache und tatsächlichen A3.2-Workerhash. Die Sourcebytes wurden nicht geändert: Der A3.2-Worker verlangt außen `Policy()` und Integeraktionen; die ältere Seaquestquelle akzeptiert zusätzlich eine Factory und Aktionsnamen. Die getrennten Quellen bleiben getrennt.
+
+Die erfolgreiche Qualifikation ist abgeschlossen und muss nicht routinemäßig wiederholt werden. Bei einer relevanten Source- oder Programmänderung ist der gezielte Aufruf mit einem neuen, noch nicht existierenden Ausgabepfad:
+
+```sh
+/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python research/jaxatari/analyses/harness-research-milestone-20261014/qualify_local_workers.py --source-root /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014 --output /ABSOLUTER/NEUER/QUALIFIKATIONSPFAD
+```
 
 ## Gezielte lokale Prüfung und O07-Korrektur
 
