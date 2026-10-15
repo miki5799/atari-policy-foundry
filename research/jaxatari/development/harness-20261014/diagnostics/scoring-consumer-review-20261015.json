@@ -1,0 +1,41 @@
+{
+  "schema": "foundry-scoring-consumer-review-v1",
+  "reviewed_at": "2026-10-15T11:15:27.992424+00:00",
+  "source_commit": "0e7c8b3a382503daec9ab9a6e9d1966e4a71bdec",
+  "status": "root-source-review-and-export-consumer-passed-dashboard-pending",
+  "source_files": {
+    "research/jaxatari/scaffolds/common/broker.py": "7ec82854a5602fe7ca1b99a4a4b5d7545bd6d1a97a78570d8a29b28163cd52a7",
+    "research/jaxatari/scaffolds/common/evaluations.py": "47efccf2414b84f16627f63a89852c0ba3951186eeb6afeb1f8bddeffa6401d8",
+    "research/jaxatari/scaffolds/common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+    "research/jaxatari/scaffolds/common/supervisor.py": "0ca36cd8006cfefd7ce481b33eb7732249820f22a817659cf8a794bfae0a9374",
+    "research/jaxatari/scaffolds/common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "research/jaxatari/scaffolds/common/check_scoring_revision.py": "f761c955d9a7d872fab1d3cc320dc9aeb79d3e6ff1711961ee0c320a821cb6f5"
+  },
+  "portable_evidence": {
+    "research/jaxatari/analyses/scoring-revision-20261015/CHECKS.json": "07e733332bfa3b6a13d183aff67359fb1f61a1331b0aa84b76ce8b189d0d87cf",
+    "research/jaxatari/analyses/scoring-revision-20261015/CONSUMER_HANDOFF.json": "09e10d65544cc302f747703b7e5d057e2a49ee49b6f75dff3c2dcd0df34f07b2",
+    "research/jaxatari/analyses/scoring-revision-20261015/HISTORICAL_SCORING_DIAGNOSIS.json": "0490ae5765e22cefe9098364872c3830278a22d06ee790f5bb65968eac72e06f",
+    "research/jaxatari/analyses/scoring-revision-20261015/LINEAGE.json": "9cc7c6bf30b9fb55c52b57d5e867d2d807c822c3ca8cf07ddb7bdd5382d14dc5",
+    "research/jaxatari/analyses/scoring-revision-20261015/SCORING_REVISION.md": "0f545eb0bfe58726efed4e6b0b2ac9a45d692e26238010c74695dc05cbf06ab2"
+  },
+  "exporter_files": {
+    "tools/export_run_artifacts.py": "45d1a5843d53a069c8754e2db4a8f910aadbf24cbba81bcedfd8731ff38cff39",
+    "tools/test_export_result_contract.py": "b70a141f37b2e8b6ceb3f531793a0bd03f477e60d6c74db134a85be3bd07ab5d"
+  },
+  "checks": [
+    "Natural termination and exact common horizon eligible; no survival bonus or game-sacrifice prohibition.",
+    "Strict accounting, typed predeclared panel identity and unchanged policy gate complete primary.",
+    "Existing result-v1 normalization keeps reporting separate from gameplay.",
+    "Both synchronous and asynchronous Broker evaluation and Supervisor final path invoke stricter scoring.",
+    "Exporter preserves explicit contract/primary null/denominator/eligibility/error prefixes and storage/recovery counters.",
+    "2 focused exporter tests and immutable-snapshot integrity self-test passed."
+  ],
+  "limits": [
+    "No production simulator or independent learner executed for this scoring revision.",
+    "Isolated dashboard consumer review is still in progress.",
+    "No runtime-family merge; production source remains on its explicit scoring branch.",
+    "No change to historical run artifacts or pilot contract."
+  ],
+  "new_native_frames": 0,
+  "provider_requests": 0
+}

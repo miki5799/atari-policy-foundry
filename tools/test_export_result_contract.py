@@ -5,10 +5,45 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from export_run_artifacts import prepare_run
+from export_run_artifacts import BUDGET_KEYS, CONFIG_KEYS, FREEZE_KEYS, evaluation, picked, prepare_run, SourceRecords
 
 
 class ResultContractExport(unittest.TestCase):
+    def test_explicit_scoring_survives_complete_and_incomplete_panels(self):
+        """A large error prefix must not replace an unavailable panel primary."""
+        contract = dict(revision="jaxatari-bounded-raw-return-v1", native_frame_horizon=400,
+                        max_decisions=100, action_repeat=4)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            records = SourceRecords(root)
+            for complete in (True, False):
+                result = dict(scoring_contract=contract, completed_returns_mean=9000,
+                    completed_returns_mean_scope="descriptive available subset",
+                    scoring=dict(contract=contract, status="complete" if complete else "incomplete",
+                        primary_mean=300 if complete else None, available_case_mean=100,
+                        planned_denominator=2, valid_n=2 if complete else 1),
+                    episodes=[dict(seed=1, **{"return": 100}, scoring_contract=contract,
+                        scoring_eligible=True, bounded_return=100, observed_prefix_return=100,
+                        reporting_status="failed", cleanup_error="retained report failure"),
+                        dict(seed=2, **{"return": 500 if complete else 9000},
+                        scoring_contract=contract, scoring_eligible=complete,
+                        scoring_errors=[] if complete else ["no-natural-or-complete-horizon-end"],
+                        bounded_return=500 if complete else None,
+                        observed_prefix_return=500 if complete else 9000)])
+                exported = evaluation(result, dict(evaluation_seeds=[1, 2]), root, records)
+                actual = exported["recorded_aggregate"]
+                self.assertEqual(actual["scoring"], result["scoring"])
+                self.assertEqual(actual["scoring"]["primary_mean"], 300 if complete else None)
+                self.assertEqual(exported["aggregate_episodes"][1]["bounded_return"], 500 if complete else None)
+                self.assertEqual(exported["aggregate_episodes"][1]["scoring_eligible"], complete)
+                self.assertEqual(exported["aggregate_episodes"][0]["reporting_status"], "failed")
+            for keys in (CONFIG_KEYS, FREEZE_KEYS):
+                self.assertEqual(picked(dict(scoring_contract=contract), keys, root)["scoring_contract"], contract)
+            budget = dict(execution_observed_native_frames=12, completed_native_frames=0,
+                          uncertain_charged_native_frames=12, public_history_native_frames=0,
+                          durable_checkpoint_failed=True, storage_contract=dict(revision="foundry-bounded-storage-v1"))
+            self.assertEqual(picked(budget, BUDGET_KEYS, root), budget)
+
     def test_result_dimensions_and_denominators_survive_export(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()

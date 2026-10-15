@@ -32,6 +32,7 @@ CONFIG_KEYS = (
     "operations_contract", "maintenance_base_commit", "learner_runtime_identity",
     "model_provider", "provider", "study_id", "study_arm", "study_contract_sha256",
     "resource_contract", "final_episode_native_frames", "final_panel_size", "final_panel_native_frame_ceiling",
+    "scoring_contract", "storage_contract",
 )
 STATUS_KEYS = (
     "run_id", "run_kind", "state", "started_at", "learning_deadline",
@@ -44,7 +45,12 @@ STATUS_KEYS = (
     "result_schema", "gameplay_status", "learner_status", "reporting_status", "reporting_errors",
 )
 BUDGET_KEYS = ("seconds_remaining", "charged_native_frames", "completed_native_frames", "native_frame_budget",
-               "public_history_bytes", "public_history_byte_budget", "uncertain_reserved_native_frames")
+               "public_history_bytes", "public_history_byte_budget", "uncertain_reserved_native_frames",
+               "execution_observed_native_frames", "uncertain_settled_native_frames",
+               "uncheckpointed_settled_native_frames", "uncertain_charged_native_frames",
+               "public_history_native_frames", "resource_contract", "broker_state_contract",
+               "storage_contract", "durable_receipt_bytes", "durable_receipts",
+               "durable_checkpoint_failed", "broker_database_bytes", "broker_close_errors")
 FREEZE_KEYS = (
     "policy_sha256", "policy_manifest", "policy_manifest_sha256",
     "runtime_manifest_sha256", "frozen_at", "learner_exit_code", "run_kind",
@@ -53,6 +59,7 @@ FREEZE_KEYS = (
     "operations_contract", "learner_context_manifest_sha256",
     "resource_contract", "learning_safety_seconds", "final_episode_native_frames",
     "final_panel_size", "final_panel_native_frame_ceiling",
+    "scoring_contract", "storage_contract",
 )
 RESULT_KEYS = (
     "status", "run_kind", "full_natural_episodes", "guard_censored",
@@ -67,12 +74,15 @@ RESULT_KEYS = (
     "panel_identity_complete",
     "resource_contract", "learning_safety_seconds", "final_episode_native_frames", "final_panel_size",
     "bounded_returns", "natural_returns", "natural_subset_note",
+    "scoring_contract", "scoring", "completed_returns_mean_scope",
 )
 EPISODE_KEYS = (
     "seed", "status", "return", "decisions", "native_frames", "outcome", "seconds",
     "maximum_level", "conflicting_flag_decisions", "error", "cancelled_at", "progress_scope",
     "result_schema", "execution_status", "episode_end", "censor_reason", "return_scope",
     "valid_completed_return", "error_scope", "semantic_conflict", "cleanup_error",
+    "scoring_contract", "scoring_eligible", "scoring_errors", "bounded_return",
+    "observed_prefix_return", "prefix_accounting_complete", "prefix_scope", "reporting_status",
 )
 REVISION_KEYS = (
     "upstream_commit", "upstream_branch", "source_commit", "original_upstream_commit",
