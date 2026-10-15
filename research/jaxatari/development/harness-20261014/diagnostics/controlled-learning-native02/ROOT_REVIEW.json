@@ -1,0 +1,66 @@
+{
+  "status": "accepted-two-local-native-cli-toy-cases-only",
+  "reviewed_at": "2026-10-15T13:45:48.265349+00:00",
+  "evidence_commit": "d2eca6979e8acb0dbb9d8f439b19e242f5435741",
+  "native_probe_source": "c0866fcca6bcabd02beb4e2d51c352d170c278cc",
+  "runtime_change_pin": "f0e5becb40acae0c0b220988fdb60604eeae132e",
+  "later_diagnostic_fix_source": "89d7ed5362536f3e125c0218ac73cc007ab07b6f",
+  "manifest_sha256": "d5345f532a037b734214ae5c6011ad57423efb42e9cb57fbc669fcdac501d9a2",
+  "curated_records_verified": 6,
+  "historical_source_hashes_verified_by_read_only_verifier": 108,
+  "actual_raw_metadata_hashes_checked": 23,
+  "actual_new_loopback_requests": 8,
+  "actual_cli_launches": 4,
+  "model_inference": 0,
+  "native_gameframes": 0,
+  "auth_imports": 0,
+  "reservations_created": 0,
+  "native_probes_repeated_by_root": 0,
+  "cases": {
+    "committed": {
+      "budget": {
+        "charged_native_frames": 12,
+        "completed_native_frames": 12,
+        "execution_observed_native_frames": 12,
+        "native_frame_budget": 120,
+        "public_history_native_frames": 12,
+        "uncertain_charged_native_frames": 0,
+        "uncertain_settled_native_frames": 0,
+        "uncheckpointed_settled_native_frames": 0
+      },
+      "cas_winners": 1,
+      "cas_losers": 1,
+      "known_roots_exited": 13,
+      "streams": 2,
+      "admitted_slots": 32
+    },
+    "settlement_gap": {
+      "budget": {
+        "charged_native_frames": 12,
+        "completed_native_frames": 0,
+        "execution_observed_native_frames": 12,
+        "native_frame_budget": 120,
+        "public_history_native_frames": 0,
+        "uncertain_charged_native_frames": 12,
+        "uncertain_settled_native_frames": 12,
+        "uncheckpointed_settled_native_frames": 0
+      },
+      "cas_winners": 1,
+      "cas_losers": 1,
+      "known_roots_exited": 13,
+      "streams": 2,
+      "admitted_slots": 27
+    }
+  },
+  "historical_attempt01": "failed-partial, unknown triggering row and cause; not relabeled",
+  "limits": [
+    "Two bounded serial Loopback/Toy cases only, not model inference or an actual game checkpoint.",
+    "Known observed owned lineage only; no unknown/natural process closure or automatic final eligibility.",
+    "Interrupted raw capture prefix remains explicitly incomplete.",
+    "No exclusive host disk reservation, total private-byte closure or lossless uncertain rest-budget claim.",
+    "Native source c086 retains the subsequently corrected diagnostic depth/poll error paths; later zero-native guards are separate.",
+    "Transient UID0/null-kernel rows and setuid ps support an observer/race hypothesis; the historical attempt01 refusal cause remains unknown."
+  ],
+  "interpretation": "Current c086 narrow controlled-learning composition is accepted; actual game checkpoint, unknown/natural process closure, all O17 and any later kernel enumeration revision remain separate.",
+  "artifact_scripts": "Archived exact original scripts/paths; no new CLI execution by copying or readback."
+}

@@ -1,0 +1,50 @@
+{
+  "status": "accepted-finite-local-O14-plan-scope",
+  "reviewed_at": "2026-10-15T13:44:01.008436+00:00",
+  "evidence_commit": "2156b9219b52fea88434e1f3c8ab0491b26411b4",
+  "peer_commit": "aa1b4d3197f909eff0a94243e690b4e66eaeede7",
+  "manifest_sha256": "7eb7c1ea28ba328653dd46410c39fd6bb347f02744ec3f751a63e0f9c636a2a1",
+  "exact_committed_files_checked": 15,
+  "raw_results_byte_identical": 3,
+  "both_chronological_public_prefixes_checked": true,
+  "new_current_difference_inputs_each_path": [
+    86
+  ],
+  "independent_declared_geometry": {
+    "current": {
+      "action": 13,
+      "modeled_player_y": 75,
+      "declared_interval_gap": 9
+    },
+    "new": {
+      "action": 1,
+      "modeled_player_y": 71,
+      "declared_interval_gap": 13
+    }
+  },
+  "activated_stop_actions": {
+    "current": [
+      13,
+      13,
+      13
+    ],
+    "new": [
+      1,
+      13,
+      13
+    ]
+  },
+  "policy_sha256_unchanged_across_three_sources": "6317c8bfa03640ab9b625dd91ab9cc77e8654ea8f2667438c00e5f2129fddbd3",
+  "native_gameframes_added_by_root": 0,
+  "workers_started_by_root": 0,
+  "provider_requests": 0,
+  "auth_imports": 0,
+  "reservations_created": 0,
+  "decision": "O14 local before/after and relevant regressions satisfied; native successor trajectories and independent final performance remain separate unmeasured research.",
+  "limits": [
+    "Teacherforcing after divergence is not an actual new native trajectory.",
+    "Modeled gap/fireline behavior does not prove collisions, hits, survival or score benefit.",
+    "Copied qualification/audit scripts are archived at original hashes and reference their original worktree context; not rerun here.",
+    "One failed preconstructor attempt and the earlier weak all15 expiry case remain retained."
+  ]
+}

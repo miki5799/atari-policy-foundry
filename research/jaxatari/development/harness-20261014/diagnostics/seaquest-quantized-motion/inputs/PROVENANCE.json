@@ -1,0 +1,22 @@
+{
+  "original": {
+    "source_case": "case-0-original",
+    "source_full_trace_sha256": "aaf1e734960e6662239223fc0e433e6a15f2b9bbd7e0e94af9c25a1c28c88201",
+    "prefix_file": "prefix-original.jsonl.gz",
+    "prefix_sha256": "5c7c31148bf6e900cefc58b6024e209157fe8549216155de5660c9aaf7298cd9",
+    "uncompressed_sha256": "ba785ad1357b37b112c604052c3a897ae41ecf1ebec770df1400faf65cab6214",
+    "rows": 88,
+    "selection": "All chronological decisions0..87, no outcome-based row filtering",
+    "native_gameframes_added": 0
+  },
+  "current": {
+    "source_case": "case-1-candidate",
+    "source_full_trace_sha256": "91cf695d79daece2ba419c0eec100acc361f3c90ee96a430f6be318456951e69",
+    "prefix_file": "prefix-current.jsonl.gz",
+    "prefix_sha256": "77c7e33f648519c01868586d29d546c3855008248fcf88c9ca244efda099e027",
+    "uncompressed_sha256": "311b6bda0a90024ab545cab837a9ea7232d4ce88f42f2e165d7bdd495c2fab08",
+    "rows": 88,
+    "selection": "All chronological decisions0..87, no outcome-based row filtering",
+    "native_gameframes_added": 0
+  }
+}

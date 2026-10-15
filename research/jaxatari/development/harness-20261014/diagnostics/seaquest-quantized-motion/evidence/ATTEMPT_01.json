@@ -1,0 +1,200 @@
+{
+  "revision": "seaquest-quantized-motion-mechanics.1",
+  "status": "failed",
+  "source_commit": "5dd6fa81727b027755ea84e9f5db4d912e6165a5",
+  "base_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "native_gameframes": 0,
+  "models": 0,
+  "provider_requests": 0,
+  "auth_inspections_or_imports": 0,
+  "reservations": 0,
+  "final_evaluations": 0,
+  "workers_created": 0,
+  "checks": {
+    "unchanged_original_worker_and_public_prefix_identity": true,
+    "one_zero_uncertainty_stationary_sign_and_expiry": true,
+    "gap_reset_ambiguity_and_large_jump_clear_extension": true,
+    "fireline_uncertainty_never_promises_shot_discount": true
+  },
+  "teacher_forcing": {},
+  "controller_regressions": {},
+  "identities": {
+    "original": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+    "current": "4ae376c95e6131e2b7c93ca1d9bb17fdabcfb9dd7ae1dee8e83ef241aaf0f153",
+    "new": "6317c8bfa03640ab9b625dd91ab9cc77e8654ea8f2667438c00e5f2129fddbd3",
+    "process": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+    "worker": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+    "python": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+    "contract": "6e075b4c1de1d03f10b3db3c5749a4eb85c86e0fe058bd61bc00451d338b9550",
+    "driver": "6b3b267eefaad4f1e200431b862b9fa509de0de3650fc6bd6cbe862561026e4f"
+  },
+  "input_provenance": {
+    "original": {
+      "source_case": "case-0-original",
+      "source_full_trace_sha256": "aaf1e734960e6662239223fc0e433e6a15f2b9bbd7e0e94af9c25a1c28c88201",
+      "prefix_file": "prefix-original.jsonl.gz",
+      "prefix_sha256": "5c7c31148bf6e900cefc58b6024e209157fe8549216155de5660c9aaf7298cd9",
+      "uncompressed_sha256": "ba785ad1357b37b112c604052c3a897ae41ecf1ebec770df1400faf65cab6214",
+      "rows": 88,
+      "selection": "All chronological decisions0..87, no outcome-based row filtering",
+      "native_gameframes_added": 0
+    },
+    "current": {
+      "source_case": "case-1-candidate",
+      "source_full_trace_sha256": "91cf695d79daece2ba419c0eec100acc361f3c90ee96a430f6be318456951e69",
+      "prefix_file": "prefix-current.jsonl.gz",
+      "prefix_sha256": "77c7e33f648519c01868586d29d546c3855008248fcf88c9ca244efda099e027",
+      "uncompressed_sha256": "311b6bda0a90024ab545cab837a9ea7232d4ce88f42f2e165d7bdd495c2fab08",
+      "rows": 88,
+      "selection": "All chronological decisions0..87, no outcome-based row filtering",
+      "native_gameframes_added": 0
+    }
+  },
+  "motion_sequences": {
+    "up_quantized": [
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        false
+      ],
+      [
+        0,
+        -1,
+        0,
+        true
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        false
+      ]
+    ],
+    "down_quantized": [
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        1,
+        1,
+        1,
+        false
+      ],
+      [
+        0,
+        0,
+        1,
+        true
+      ],
+      [
+        1,
+        1,
+        1,
+        false
+      ]
+    ],
+    "stationary": [
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        0,
+        0,
+        0,
+        false
+      ]
+    ],
+    "reversal": [
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        false
+      ],
+      [
+        0,
+        -1,
+        0,
+        true
+      ],
+      [
+        1,
+        1,
+        1,
+        false
+      ]
+    ],
+    "hold_expires": [
+      [
+        0,
+        0,
+        0,
+        false
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        false
+      ],
+      [
+        0,
+        -1,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        0,
+        false
+      ]
+    ]
+  },
+  "firing_geometry": {
+    "held": {
+      "current": 0.45,
+      "new": 1
+    },
+    "stationary": {
+      "current": 0.45,
+      "new": 0.45
+    }
+  },
+  "error": {
+    "type": "PolicyError",
+    "message": "Sandboxed worker exited or sandbox initialization failed"
+  },
+  "worker_cleanup_errors": []
+}

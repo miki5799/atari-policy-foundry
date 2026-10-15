@@ -19720,5 +19720,38 @@
       "provider_requests": 0
     },
     "limitations": "Pi component only; actual SDK source57331b1 distinct from c322de3 cleanup guards. Controlled resume composition native attempt failed-partial, UID cause unknown; second case not started. KingKong historical120s OS preparation qualified, first byte freeze failed on directory alias;24576 frame draft remains unreserved. O20/independent real-inference goals deferred. Prior game costs unchanged."
+  },
+  "harness_development_milestone_007_20261015": {
+    "date": "2026-10-15",
+    "kind": "local-seaquest-mechanics-and-controlled-resume-milestone",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_007.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 16,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "new_learner_runs": 0,
+    "new_seed_reservations": 0,
+    "evaluation_seeds": [],
+    "protected_seeds_reserved_unused": [
+      100001794,
+      100001795
+    ],
+    "source_commits": {
+      "controlled_learning_native02_source": "c0866fcca6bcabd02beb4e2d51c352d170c278cc",
+      "controlled_learning_diagnostic_guards": "89d7ed5362536f3e125c0218ac73cc007ab07b6f",
+      "controlled_learning_native02_evidence": "d2eca6979e8acb0dbb9d8f439b19e242f5435741",
+      "seaquest_quantized_policy": "5dd6fa81727b027755ea84e9f5db4d912e6165a5",
+      "seaquest_quantized_evidence": "2156b9219b52fea88434e1f3c8ab0491b26411b4",
+      "seaquest_quantized_peer": "aa1b4d3197f909eff0a94243e690b4e66eaeede7"
+    },
+    "local_fixture_activity": {
+      "scripted_native_cli_loopback_requests": 8,
+      "actual_cli_launches": 4,
+      "successful_seatbelt_controller_workers": 5,
+      "retained_preconstructor_failure_attempts": 1,
+      "provider_requests": 0
+    },
+    "limitations": "O14 finite public-input/geometric mechanics only, no new native trajectory/performance. Controlled-learning actual CLI/Toy scope only, not full O17 or unknown lineage. Attempt01 remains failed-partial/unknowncause. New KingKong raw-alias fix not execution authority;24576-frame diagnosis still unreserved at cut. O20/independent model-inference goals deferred; historical game costs unchanged."
   }
 }

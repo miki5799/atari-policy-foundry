@@ -1,0 +1,591 @@
+{
+  "status": "passed",
+  "source_commit": "50cba2a1a74011e29aa1d582820aa36584367d13",
+  "policy_source": "5dd6fa81727b027755ea84e9f5db4d912e6165a5",
+  "prior_complete_checks_source": "a6d3e916d020f7416dcb68ed9452262d7f847b42",
+  "native_gameframes": 0,
+  "models": 0,
+  "provider_requests": 0,
+  "auth_inspections_or_imports": 0,
+  "reservations": 0,
+  "workers_created": 2,
+  "supplement": "STOP_SUPPLEMENT.md",
+  "identities": {
+    "current": "4ae376c95e6131e2b7c93ca1d9bb17fdabcfb9dd7ae1dee8e83ef241aaf0f153",
+    "new": "6317c8bfa03640ab9b625dd91ab9cc77e8654ea8f2667438c00e5f2129fddbd3",
+    "process": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+    "worker": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+    "python": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+    "contract": "ab187ee8dc0bd53e19a577b5f1569e0e2c2f9f2c905ffc953573ba59e3e8faa0",
+    "driver": "ad7ec1af68a5b813f6f74968e03ec801344f65dd58484d6e7783ca95027472ec",
+    "reused_utilities": "b30498868e7aaab764487a76ff5666c1c31df36e5f711904ff309a82452bf128"
+  },
+  "synthetic_suffix_inputs": [
+    {
+      "episode_step": 86,
+      "objects": [
+        {
+          "category": "Player",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 16,
+          "x": 48,
+          "y": 71
+        },
+        {
+          "category": "Diver",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 54,
+          "y": 93
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 96
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 120
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 133,
+          "y": 140
+        },
+        {
+          "category": "PlayerMissile",
+          "height": 1,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 141,
+          "y": 78
+        },
+        {
+          "category": "OxygenBar",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 58,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "PlayerScore",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 20,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "Lives",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 3,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "CollectedDivers",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 1,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "episode_step": 87,
+      "objects": [
+        {
+          "category": "Player",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 16,
+          "x": 48,
+          "y": 71
+        },
+        {
+          "category": "Diver",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 54,
+          "y": 93
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 96
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 120
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 133,
+          "y": 140
+        },
+        {
+          "category": "PlayerMissile",
+          "height": 1,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 141,
+          "y": 78
+        },
+        {
+          "category": "OxygenBar",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 58,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "PlayerScore",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 20,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "Lives",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 3,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "CollectedDivers",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 1,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "episode_step": 88,
+      "objects": [
+        {
+          "category": "Player",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 16,
+          "x": 48,
+          "y": 71
+        },
+        {
+          "category": "Diver",
+          "height": 11,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 54,
+          "y": 93
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 96
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 46,
+          "y": 120
+        },
+        {
+          "category": "Shark",
+          "height": 7,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 133,
+          "y": 140
+        },
+        {
+          "category": "PlayerMissile",
+          "height": 1,
+          "hud": false,
+          "orientation": null,
+          "value": null,
+          "width": 8,
+          "x": 141,
+          "y": 78
+        },
+        {
+          "category": "OxygenBar",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 58,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "PlayerScore",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 20,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "Lives",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 3,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "category": "CollectedDivers",
+          "height": 0,
+          "hud": true,
+          "orientation": null,
+          "value": 1,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "retained_input_count": 86,
+  "suffix_is_teacher_forcing_not_native_successor": true,
+  "current": {
+    "prefix_actions": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      1,
+      17,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      13,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      11,
+      13,
+      1,
+      1,
+      11,
+      1,
+      1,
+      11,
+      1,
+      1,
+      11,
+      10
+    ],
+    "suffix_actions": [
+      13,
+      13,
+      13
+    ]
+  },
+  "new": {
+    "prefix_actions": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      1,
+      17,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      13,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      11,
+      13,
+      1,
+      1,
+      11,
+      1,
+      1,
+      11,
+      1,
+      1,
+      11,
+      10
+    ],
+    "suffix_actions": [
+      1,
+      13,
+      13
+    ]
+  },
+  "geometry": [
+    {
+      "input_step": 86,
+      "interval": [
+        -1,
+        0
+      ],
+      "current": {
+        "action": 13,
+        "modeled_y": 75,
+        "gap": 9
+      },
+      "new": {
+        "action": 1,
+        "modeled_y": 71,
+        "gap": 13
+      }
+    },
+    {
+      "input_step": 87,
+      "interval": [
+        0,
+        0
+      ],
+      "current": {
+        "action": 13,
+        "modeled_y": 75,
+        "gap": 10
+      },
+      "new": {
+        "action": 13,
+        "modeled_y": 75,
+        "gap": 10
+      }
+    },
+    {
+      "input_step": 88,
+      "interval": [
+        0,
+        0
+      ],
+      "current": {
+        "action": 13,
+        "modeled_y": 75,
+        "gap": 10
+      },
+      "new": {
+        "action": 13,
+        "modeled_y": 75,
+        "gap": 10
+      }
+    }
+  ],
+  "conclusion": "Actual full-controller extension activates at first zero and expires by second zero on this declared stationary suffix; no continuing extra evasion on this finite case.",
+  "limits": [
+    "Synthetic suffix with fixed public player/objects; not native successors or dynamic rollout.",
+    "A true stop receives one conservative reaction before expiry by design; no hidden velocity or performance claim."
+  ],
+  "worker_cleanup_errors": []
+}

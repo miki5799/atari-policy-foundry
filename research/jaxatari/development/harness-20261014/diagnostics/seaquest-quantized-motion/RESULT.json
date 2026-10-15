@@ -1,0 +1,41 @@
+{
+  "revision": "seaquest-quantized-motion-mechanics.1",
+  "status": "local_mechanics_qualified",
+  "base_source": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "policy_source": "5dd6fa81727b027755ea84e9f5db4d912e6165a5",
+  "main_worker_source": "a6d3e916d020f7416dcb68ed9452262d7f847b42",
+  "activated_expiry_source": "50cba2a1a74011e29aa1d582820aa36584367d13",
+  "policy_sha256": "6317c8bfa03640ab9b625dd91ab9cc77e8654ea8f2667438c00e5f2129fddbd3",
+  "successful_workers": 5,
+  "retained_failed_start_attempts_before_successful_constructor": 1,
+  "native_gameframes_added": 0,
+  "models": 0,
+  "provider_requests": 0,
+  "auth_inspections_or_imports": 0,
+  "real_reservations": 0,
+  "final_evaluations": 0,
+  "checks": {
+    "declared_primary_gap_current9_new13": true,
+    "original_current_own88_actions_reproduced": true,
+    "new_current_difference_only_input86_each_prefix": true,
+    "motion_stationary_sign_reset_ambiguity_regressions": true,
+    "full_controller_activated_hold_expires_at_second_zero": true,
+    "policy_identical_across_all_qualification_sources": true,
+    "historical_worker_policy_sources_unchanged": true
+  },
+  "weak_case_retained": "Generic motion_then_stop returns action15 throughout all arms; it does not establish observable full-controller activation by itself.",
+  "observation_method": "Actual Seatbelt controllers under chronological public teacher forcing; separate authored pure geometry and metadata/Git/readback audit.",
+  "peer_review": "requested_pending",
+  "o14_scope": {
+    "qualified": "Finite declared controller and geometric before/after mechanics, including relevant regressions and activated expiry.",
+    "native_before_after_of_new_policy": "not_measured",
+    "collision_fire_hit_life_score_benefit": "not_established",
+    "independent_final_superiority": "not_measured_and_not_required_as_extra_local_fix_gate",
+    "overall_point": "No broader closure claim from this scoped mechanics milestone."
+  },
+  "raw_result_paths": {
+    "attempt01": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/seaquest-quantized-motion-20261015-01/RESULT.json",
+    "attempt02": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/seaquest-quantized-motion-20261015-02/RESULT.json",
+    "stop_suffix01": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/seaquest-quantized-stop-suffix-20261015-01/RESULT.json"
+  }
+}

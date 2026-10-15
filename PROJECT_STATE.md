@@ -1,5 +1,28 @@
 # Current research state
 
+## Harness development local milestone007 — 15 October 2026
+
+The27-point program remains active;16 requirements are verified in explicit
+scope. O14 now satisfies finite local before/after mechanics and relevant
+regressions: Seaquest5dd6fa8 retains one quantized-motion uncertainty interval,
+a6d3e91 qualifies three workers and50cba2a adds two activated-expiry workers.
+Root and independent aa1b4d3 verify exact public prefixes/geometry and15 files.
+No native new-policy trajectory, collision/fire-hit, survival or score benefit
+is measured; independent final superiority is a separate research question.
+Controlled learning c0866fc passes two actual local CLI/Loopback/Toy boundaries:
+8 requests/4 launches, same session/deadline/folds, committed12 or uncertain12
+Toyunits without duplicate effect; known observed roots exited. Actual game
+checkpoint/unknown lineage remain O17. Two reporting guards on89d7ed5 are separate.
+Attempt01 remains failed-partial with unknown cause. KingKong's first alias-
+capable bytefreeze passed its static scope but peer review found an unbound
+intermediate-link form; raw-component fix5eef312/Root8758595 is separate work.
+Native24576-frame diagnosis remains unreserved/unexecuted at this report cut.
+User mode remains local tests only, <=1M learning frames per learner-run.
+This report adds0 gameframes/models/auth/reservations; prior costs unchanged.
+Report/evidence: research/jaxatari/development/harness-20261014/
+{reports/REPORT_007.md,diagnostics/seaquest-quantized-motion,
+diagnostics/controlled-learning-native02,status.json}. Older snapshots retain scope.
+
 ## Harness development local milestone006 — 15 October 2026
 
 The27-point program remains active;15 requirements stay verified in explicit
