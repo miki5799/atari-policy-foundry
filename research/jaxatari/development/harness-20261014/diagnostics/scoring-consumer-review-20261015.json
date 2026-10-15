@@ -19,8 +19,8 @@
     "research/jaxatari/analyses/scoring-revision-20261015/SCORING_REVISION.md": "0f545eb0bfe58726efed4e6b0b2ac9a45d692e26238010c74695dc05cbf06ab2"
   },
   "exporter_files": {
-    "tools/export_run_artifacts.py": "1588486df34dc1f10b704756235fc5c026a878b66c9b275daa1b68f5bae8e038",
-    "tools/test_export_result_contract.py": "734b14031babdcbe5851d4c0068972d255054813cede8622330a68f7622df763"
+    "tools/export_run_artifacts.py": "51743d40633d24bfc83498a3963e7bf18e6dc1421d741e05f7d722d0a701453e",
+    "tools/test_export_result_contract.py": "b8b3c87cc147b02d8b00ba08109223e854f914d86ac1e2a36e0eacb4acc79d51"
   },
   "checks": [
     "Natural termination and exact common horizon eligible; no survival bonus or game-sacrifice prohibition.",
@@ -28,7 +28,8 @@
     "Existing result-v1 normalization keeps reporting separate from gameplay.",
     "Both synchronous and asynchronous Broker evaluation and Supervisor final path invoke stricter scoring.",
     "Exporter preserves explicit contract/primary null/denominator/eligibility/error prefixes and storage/recovery counters.",
-    "2 focused exporter tests and immutable-snapshot integrity self-test passed."
+    "2 focused exporter tests and immutable-snapshot integrity self-test passed.",
+    "Episode technical_status is preserved independently of normalized execution_status."
   ],
   "limits": [
     "No production simulator or independent learner executed for this scoring revision.",

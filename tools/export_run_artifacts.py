@@ -82,7 +82,7 @@ RESULT_KEYS = (
 EPISODE_KEYS = (
     "seed", "status", "return", "decisions", "native_frames", "outcome", "seconds",
     "maximum_level", "conflicting_flag_decisions", "error", "cancelled_at", "progress_scope",
-    "result_schema", "execution_status", "episode_end", "censor_reason", "return_scope",
+    "result_schema", "execution_status", "technical_status", "episode_end", "censor_reason", "return_scope",
     "valid_completed_return", "error_scope", "semantic_conflict", "cleanup_error",
     "scoring_contract", "scoring_eligible", "scoring_errors", "bounded_return",
     "observed_prefix_return", "prefix_accounting_complete", "prefix_scope", "reporting_status",

@@ -27,6 +27,7 @@ class ResultContractExport(unittest.TestCase):
                         reporting_status="failed", cleanup_error="retained report failure"),
                         dict(seed=2, **{"return": 500 if complete else 9000},
                         scoring_contract=contract, scoring_eligible=complete,
+                        technical_status="completed" if complete else "failed",
                         scoring_errors=[] if complete else ["no-natural-or-complete-horizon-end"],
                         bounded_return=500 if complete else None,
                         observed_prefix_return=500 if complete else 9000)])
@@ -36,6 +37,7 @@ class ResultContractExport(unittest.TestCase):
                 self.assertEqual(actual["scoring"]["primary_mean"], 300 if complete else None)
                 self.assertEqual(exported["aggregate_episodes"][1]["bounded_return"], 500 if complete else None)
                 self.assertEqual(exported["aggregate_episodes"][1]["scoring_eligible"], complete)
+                self.assertEqual(exported["aggregate_episodes"][1]["technical_status"], "completed" if complete else "failed")
                 self.assertEqual(exported["aggregate_episodes"][0]["reporting_status"], "failed")
             for keys in (CONFIG_KEYS, FREEZE_KEYS):
                 self.assertEqual(picked(dict(scoring_contract=contract), keys, root)["scoring_contract"], contract)
