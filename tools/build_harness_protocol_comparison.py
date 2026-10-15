@@ -92,7 +92,7 @@ def build(repo, destination):
     for row in retained:
         row["runtime_identity"] = runtime_identity(row["source_commit"])
     comparisons = []
-    required = ["simulator_version", "observation", "training_native_frames", "action_repeat",
+    required = ["simulator", "simulator_version", "observation", "training_native_frames", "action_repeat",
                 "sticky_probability", "start_regime", "evaluation_native_frame_horizon",
                 "checkpoint_selection", "reward", "action_set", "evaluation_measure"]
     for own in retained:
@@ -102,7 +102,9 @@ def build(repo, destination):
                 continue
             protocol = paper["protocol"]
             differences = []
-            if protocol.get("simulator") and protocol["simulator"] != "JAXAtari":
+            if protocol.get("simulator") is None:
+                differences.append("paper simulator is unknown; simulator-family equivalence cannot be assessed")
+            elif protocol["simulator"] != "JAXAtari":
                 differences.append("different simulator; ALE/JAXAtari fidelity equivalence is not established")
             else:
                 differences.append("same simulator family does not establish exact runtime/game-variant equivalence")

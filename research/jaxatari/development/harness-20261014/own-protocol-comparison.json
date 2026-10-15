@@ -14,7 +14,7 @@
     },
     {
       "path": "research/jaxatari/development/harness-20261014/literature-primary-additions.json",
-      "sha256": "e34498614bdfa2cbb5666b5c535ec9c4e1ae4541c3afede42716cc015327e0f0"
+      "sha256": "095c440d9c2423cf391cf0ea7b988f1b58dd0ed939c4ba246ce14fea9d56180e"
     },
     {
       "path": "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json",
@@ -770,11 +770,12 @@
       },
       "direct_ranking_supported": false,
       "differences": [
-        "same simulator family does not establish exact runtime/game-variant equivalence",
+        "paper simulator is unknown; simulator-family equivalence cannot be assessed",
         "paper training amount differs from measured own learning cost; model pretraining is not charged as game frames",
         "paper observation/access or selection/measurement is not the own frozen-policy public-object final contract"
       ],
       "missing_paper_protocol_fields": [
+        "simulator",
         "simulator_version",
         "sticky_probability",
         "start_regime",
@@ -1127,11 +1128,12 @@
       },
       "direct_ranking_supported": false,
       "differences": [
-        "same simulator family does not establish exact runtime/game-variant equivalence",
+        "paper simulator is unknown; simulator-family equivalence cannot be assessed",
         "paper training amount differs from measured own learning cost; model pretraining is not charged as game frames",
         "paper observation/access or selection/measurement is not the own frozen-policy public-object final contract"
       ],
       "missing_paper_protocol_fields": [
+        "simulator",
         "simulator_version",
         "sticky_probability",
         "start_regime",
@@ -1436,11 +1438,12 @@
       },
       "direct_ranking_supported": false,
       "differences": [
-        "same simulator family does not establish exact runtime/game-variant equivalence",
+        "paper simulator is unknown; simulator-family equivalence cannot be assessed",
         "paper training amount differs from measured own learning cost; model pretraining is not charged as game frames",
         "paper observation/access or selection/measurement is not the own frozen-policy public-object final contract"
       ],
       "missing_paper_protocol_fields": [
+        "simulator",
         "simulator_version",
         "sticky_probability",
         "start_regime",
@@ -1841,11 +1844,12 @@
       },
       "direct_ranking_supported": false,
       "differences": [
-        "same simulator family does not establish exact runtime/game-variant equivalence",
+        "paper simulator is unknown; simulator-family equivalence cannot be assessed",
         "paper training amount differs from measured own learning cost; model pretraining is not charged as game frames",
         "paper observation/access or selection/measurement is not the own frozen-policy public-object final contract"
       ],
       "missing_paper_protocol_fields": [
+        "simulator",
         "simulator_version",
         "sticky_probability",
         "start_regime",

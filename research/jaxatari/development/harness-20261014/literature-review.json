@@ -1,0 +1,51 @@
+{
+  "schema": "foundry-bounded-literature-review-v1",
+  "checked_at": "2026-10-15T10:53:46.160337+00:00",
+  "reviewer": "independent project agent /root/plan_research; targeted follow-up after coordinator correction",
+  "requirement": "O26",
+  "verdict": "verified-in-declared-scope",
+  "scope": "Nine checked primary sources and retained extraction, concrete twelve-run frozen comparison, provenance, search limits and explicit unknown fields. New studies require an updated comparison. No worldwide record or comparable performance ranking.",
+  "findings_corrected": [
+    {
+      "finding": "Null paper simulator was described as same simulator family.",
+      "correction": "Three-way known JAXAtari / known different / unknown; all four EfficientZero comparison rows explicitly unknown and simulator in missing-fields list."
+    },
+    {
+      "finding": "Agent57 comparison described all retained own learners as <=1M although six have20M caps.",
+      "correction": "Six20M-cap snapshots and six1M-cap A3.2 repetitions named, actual costs separate."
+    }
+  ],
+  "checks": {
+    "retained_learners": 12,
+    "policy_hashes_checked": 12,
+    "nominal_comparisons": 32,
+    "direct_rankings": 0,
+    "unknown_simulator_rows": 4,
+    "primary_sources": 9,
+    "added_primary_scores": 41,
+    "retained_raw_rows": 79,
+    "muesli_tables_visually_checked": [
+      4,
+      11
+    ],
+    "go_explore_tables_visually_checked": [
+      "1b",
+      3
+    ],
+    "go_explore_six_scores": "exploration archive, robustification cells empty",
+    "kangaroo_historical_selected_score": "one decision_guard horizon prefix, not a natural episode or20-final series"
+  },
+  "files": {
+    "tools/build_harness_literature_inventory.py": "e091ca700a1dbb156d5564abaac9faf57172fb8689981a9b7f01525e70d1fe2d",
+    "tools/build_harness_protocol_comparison.py": "8019ce3546af8c47c92f4633ecc0144592a3204b44c1fa0b5abe115040311bfb",
+    "research/jaxatari/development/harness-20261014/literature-primary-additions.json": "095c440d9c2423cf391cf0ea7b988f1b58dd0ed939c4ba246ce14fea9d56180e",
+    "research/jaxatari/development/harness-20261014/literature-inventory.json": "835db1e2fdb25699fa22973cda38aed97bd14e2167a8115fdfa379a64a59ef55",
+    "research/jaxatari/development/harness-20261014/LITERATURE.md": "d5a58bc67534a17762eabb05f76ad3326e27c7350a89b0597549808ff227cb90",
+    "research/jaxatari/development/harness-20261014/own-protocol-comparison.json": "f6c4ae5e4ae10eeda2d7ba218d43fdd35909576e9a20b176114d876103a4a21d",
+    "research/jaxatari/development/harness-20261014/OWN_PROTOCOL_COMPARISON.md": "a5182edccb37fb98df1083e13bf4f20afd863e847db3445db79c509185b68e4f",
+    "research/jaxatari/development/harness-20261014/literature-search-scope.json": "e5da445786d712fecc830ee2757263bc4ef1a4fdec36bd98cae1a44efe025353"
+  },
+  "new_native_frames": 0,
+  "provider_requests": 0,
+  "learner_runs": 0
+}

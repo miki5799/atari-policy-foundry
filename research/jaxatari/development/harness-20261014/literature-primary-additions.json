@@ -240,7 +240,7 @@
     "checked_at": "2026-10-14",
     "location": "Main section4/page5; supplement G.2/page12, G.3/page13, H.4/page16",
     "protocol_summary": "ALE; repeat4; sticky disabled; random NOOP range30;30-minute episode cap. Six-seed averaged50-episode window, maximum over training; evaluation epsilon0.01.",
-    "comparison_limit": "Best training-window selection and large training scale differ from our frozen <=1M-frame learners. Exact selected per-game training frames and meaning of printed +/- are not established here.",
+    "comparison_limit": "Best training-window selection and large training scale differ from the retained frozen-policy contracts: six20M-cap snapshots and six1M-cap A3.2 repetitions, with actual learning costs reported separately. Exact selected per-game training frames and meaning of printed +/- are not established here.",
     "source_files": [
       {
         "url": "https://proceedings.mlr.press/v119/badia20a/badia20a.pdf",
