@@ -17,6 +17,7 @@ import sys
 
 DRIVER_COMMIT = "87585956a85fe5298f0a2e0dcf86259b05bda6a0"
 CLIENT_COMMIT = "5eef3127f96284290db908b9bace1c65a1573987"
+DRAFT_SHA256 = "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc"
 DRIVER_RELATIVE = Path("research/jaxatari/diagnostics/kingkong_root")
 CLIENT_RELATIVE = Path("research/jaxatari/diagnostics/kingkong_variation")
 ARTIFACT_NAMES = {"runtime-manifest.json", "loading-manifest.json",
@@ -69,8 +70,10 @@ def qualify(args):
     qualifier_commit, qualifier_sha = git(coordinator, "rev-parse", "HEAD"), sha(own)
     draft_path = args.draft.resolve(strict=True)
     draft_raw = draft_path.read_bytes()
-    draft = json.loads(draft_raw)
     draft_sha = hashlib.sha256(draft_raw).hexdigest()
+    if draft_sha != DRAFT_SHA256:
+        raise ValueError("Only the exact reviewed complete Freeze03 draft is qualified")
+    draft = json.loads(draft_raw)
     if draft["status"] != "draft-unreserved" or draft["driver_source_commit"] != DRIVER_COMMIT or draft["client_source_commit"] != CLIENT_COMMIT:
         raise ValueError("Only exact reviewed alias-closure preparation")
     # The draft is data, never an authority for choosing Python to import.
