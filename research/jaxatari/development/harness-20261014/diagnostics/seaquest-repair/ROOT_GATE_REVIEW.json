@@ -1,0 +1,24 @@
+{
+  "schema": "foundry-root-local-case-gate-review-v1",
+  "checked_at": "2026-10-15T11:04:13.082327+00:00",
+  "reviewer": "independent project agent /root/implementation_operations",
+  "driver_sha256": "7a81e93c89c4839e45c77493f220b86ee9e0e2f0a089be9d28adf2a5405a8b4a",
+  "corrected_findings": [
+    "Terminal-file existence did not establish prior process closure; now require positive closure and authoritative predecessor receipt hash.",
+    "Alias or copied registry could acquire another lock; now resolve before lock/write and bind canonical registry/ledger paths in frozen authority.",
+    "Terminal update lacked in-flight claim CAS; now bind status and exact Root claim hash.",
+    "Initial claim now binds case index/seed/mode/frame limit.",
+    "Reporting failures preserve the original supervisor exception and retain the consumed claim."
+  ],
+  "actual_zero_frame_countercases": [
+    "Temporary symlink registry updates actual target through canonical lock; alias remains symlink.",
+    "Changed seed rejected without record mutation.",
+    "Foreign in-flight claim rejected without overwrite.",
+    "Missing registry rejected without initializing state."
+  ],
+  "scope": "Read-only source review plus temporary synthetic files; no real registry mutation, frames, provider, reservations or learner. Atomic process-loss claim protocol; no host power-loss durability guarantee.",
+  "status": "passed-reviewed-scope",
+  "native_frames": 0,
+  "provider_requests": 0,
+  "reservations": 0
+}
