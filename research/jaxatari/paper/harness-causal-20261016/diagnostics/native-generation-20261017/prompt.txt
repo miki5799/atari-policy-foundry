@@ -1,0 +1,7 @@
+This is a syntax-only generation diagnosis, with no game or discovery task.
+Do not call tools, read files, run commands, delegate, or inspect the environment.
+Return one final JSON object with exactly the key source and a string value.
+The source must define only this Python function, without imports or other statements:
+def add_one(value):
+    return value + 1
+Do not use Markdown fences. Finish the turn naturally.

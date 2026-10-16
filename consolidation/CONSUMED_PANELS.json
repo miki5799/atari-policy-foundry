@@ -4,10 +4,10 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper preparation only: new four-block S/B/R proposal, retained historical S/R plan, claim map and pending single-diagnosis plan. A/V mapping only partly accepted; no broker admission/charge/phase/information-isolation acceptance. This documentation starts no execution and adds zero frames/panels or registry changes. Historical synthetic counts are 4 CLI starts/6 loopback POSTs/0 real model calls. Separately Root reports one user-authorized real non-game generation run; HTTP/provider request counts remain unknown and detailed evidence follows separately. Similar small bounded non-game diagnoses are now Root-decided under the 17 October user instruction; no unlimited study/game authority. Resource decision and autonomous bridge remain open.",
+    "scope": "Paper preparation: four-block S/B/R proposal, retained historical S/R plan and claim map. One explicitly user-authorized native non-game generation completed; Root accepted bounded_diagnosis_completed from original receipt/capture/final/result. Zero gameplay frames/panels or reservations; registry unchanged. Historical synthetic checks remain 4 CLI starts/6 loopback POSTs/0 real model calls. Native generation count is 1; complete HTTP/provider request, hidden retry, total usage and money counts remain unknown. A/V mapping only partly accepted; no broker admission/charge/phase/information-isolation or complete controller acceptance. study_evaluator implementation is ongoing separately, without new acceptance. Similar small bounded non-game diagnoses are Root-decided under the 17 October user instruction; no unlimited study/game authority. This documentation executes nothing. Resource decision and autonomous bridge remain open.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "d9281b7dc98ac2a7ee5f569380eb027427445eca",
-    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_002.md",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_003.md",
     "synthetic_cli_starts": 4,
     "loopback_http_posts": 6,
     "real_model_calls": null,
@@ -18,7 +18,10 @@
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
     "diagnosis_plan_sha256": "2d27b4c1c04ef92ba97b8993fc598924a52f785870369a259b4c50bb272f0fe9",
     "diagnosis_plan_hash_scope": "Canonical plan content hash from plan_sha256 field; not file SHA256",
-    "study_proposal": "research/jaxatari/paper/harness-causal-20261016/SBR_EXPLORATORY_PROPOSAL.md"
+    "study_proposal": "research/jaxatari/paper/harness-causal-20261016/SBR_EXPLORATORY_PROPOSAL.md",
+    "diagnosis_evidence_commit": "832ec5ed4d76f1e13b729fbed7f8a8ec0b8b3b73",
+    "diagnosis_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/native-generation-20261017/MANIFEST.json",
+    "diagnosis_status": "bounded_diagnosis_completed"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

@@ -1,5 +1,20 @@
 # Current research state
 
+## Paper S/B/R proposal and native diagnosis — 17 October 2026
+
+This current cut supersedes the dated preparation status below. Four randomized
+S/B/R blocks (12 searches, 48 slots, maximum 20.4M native frames) remain a new
+proposal, with R−B primary exploratory; no study/gameplay series is authorized.
+One user-approved native non-game generation completed under the fixed plan:
+bounded_diagnosis_completed, natural exit0, one turn, complete drain. Root read
+and accepted the original receipt/capture/final/result. Full provider-request,
+hidden-retry, total-usage and money counts remain unknown; gameplay frames,
+panels and new reservations remain0. Evidence832ec5ed4d76f1e13b729fbed7f8a8ec0b8b3b73
+is archived below. Source code stays separate; study_evaluator is in progress
+without new acceptance. The autonomous-harness bridge remains open.
+Report: research/jaxatari/paper/harness-causal-20261016/REPORT_003.md.
+Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
+
 ## Paper harness causal study preparation — 16 October 2026
 
 The new Paper coordination branch work/paper-harness-research-20261016 is
