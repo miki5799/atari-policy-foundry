@@ -4,9 +4,9 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper preparation: four-block S/B/R proposal, retained historical S/R plan and claim map. One explicitly user-authorized native non-game generation completed; Root accepted bounded_diagnosis_completed from original receipt/capture/final/result. Zero gameplay frames/panels or reservations; registry unchanged. Historical synthetic checks remain 4 CLI starts/6 loopback POSTs/0 real model calls. Native generation count is 1; complete HTTP/provider request, hidden retry, total usage and money counts remain unknown. A/V mapping only partly accepted; no broker admission/charge/phase/information-isolation or complete controller acceptance. study_evaluator implementation is ongoing separately, without new acceptance. Similar small bounded non-game diagnoses are Root-decided under the 17 October user instruction; no unlimited study/game authority. This documentation executes nothing. Resource decision and autonomous bridge remain open.",
+    "scope": "Paper preparation: four-block S/B/R proposal, historical S/R plan and accepted protocol/results-pending manuscript at90b7d140. Root bounded source/toy acceptance at247edca8 covers prompt boundaries/slot closure and broker-call/phase logic: one private durable100K broker, four slots, maximum4A/4V panel calls, V after freeze, early freeze/select blocked, charged failures may continue, unresolved accounting/lifetime suspends. Runner a1c6df14 has byte-identical first-slot S/B/R prompts and no arm metadata in model input. Evidence reviewed: four new runner tests plus one targeted renderer case; eight evaluator toys plus two affected R-order tests; native poll_once method body with fake jobs. No real broker/game jobs, quota qualification, real charge/information-isolation or complete controller acceptance. Base briefing/pre-game admission is in progress, unaccepted. Code remains separate. One explicitly authorized native non-game diagnosis remains bounded_diagnosis_completed; no additional generation/game execution. Native generation count1; historical synthetic counts4CLI starts/6loopback POSTs/0real model calls. Full provider HTTP requests/retries/total usage/money unknown. Zero new gameplay frames/panels/reservations, registry unchanged. Resource decision and autonomous bridge remain open.",
     "implementation_branch": "work/paper-feedback-core-20261016",
-    "implementation_commit": "d9281b7dc98ac2a7ee5f569380eb027427445eca",
+    "implementation_commit": "247edca8015abd19a024200b0f4b82d4c88edad6",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_003.md",
     "synthetic_cli_starts": 4,
     "loopback_http_posts": 6,
@@ -21,7 +21,8 @@
     "study_proposal": "research/jaxatari/paper/harness-causal-20261016/SBR_EXPLORATORY_PROPOSAL.md",
     "diagnosis_evidence_commit": "832ec5ed4d76f1e13b729fbed7f8a8ec0b8b3b73",
     "diagnosis_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/native-generation-20261017/MANIFEST.json",
-    "diagnosis_status": "bounded_diagnosis_completed"
+    "diagnosis_status": "bounded_diagnosis_completed",
+    "generation_runner_commit": "a1c6df14f9f58af3c869bc1c877e68c306bb3c8c"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
