@@ -20143,5 +20143,40 @@
       14560
     ],
     "predeclared_mean_pair_delta": 4280
+  },
+  "harness_development_milestone_014_20261016": {
+    "recorded_at": "2026-10-16T16:36:44.917127+00:00",
+    "scope": "Selected-model O20 context diagnosis and local Completion/pilot preparation; no game or final panel consumption.",
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_014.md",
+    "o20_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/o20-foundation-native/ROOT_ACCEPTANCE.json",
+    "o20_execution_source": "a03f3cf77ee2642ea901cd7948af405ed6beebe8",
+    "o20_reconstruction": "60306f5dcd5f5040231c7b6cd194a9bdcb08df54",
+    "provider_http_attempts": 3,
+    "provider_usage": {
+      "input_tokens": 26871,
+      "cached_input_tokens": 7808,
+      "output_tokens": 354,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 27225
+    },
+    "private_auth_imports": 2,
+    "native_cli_sessions": {
+      "canned_loopback": 2,
+      "actual_provider_diagnostic": 2,
+      "independent_learners": 0
+    },
+    "toy_units": 20,
+    "new_game_frames": 0,
+    "new_final_episodes": 0,
+    "new_seed_reservations": 0,
+    "actual_pilot_capsules_prepared": 6,
+    "pilot_state": "prepared-unadmitted-not-launched",
+    "registry_state": "149 records, next_seed100001806 unchanged; proposed806..817 not allocated",
+    "program_verified": 25,
+    "program_open": [
+      "O01",
+      "O02"
+    ],
+    "limitations": "6.1/xhigh selected profile only;5.6/high guard-negative and unqualified; old summary and all historical reservations/results unchanged. No full game/Supervisor/final claim from local Toy or passive preparation."
   }
 }

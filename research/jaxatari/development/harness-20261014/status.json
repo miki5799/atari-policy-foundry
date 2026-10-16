@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T14:54:10.410566+00:00",
+  "updated_at": "2026-10-16T16:36:44.917127+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -56,7 +56,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
       ],
-      "remaining": "Execute all six assigned fresh independent learners after actual source/runtime/isolation, paired-panel reservation and O20 gates; retain every outcome and analyze at learner-pair level."
+      "remaining": "Execute all six fixed fresh learner slots after actual allocation, canonical reservation, runtime/evaluator freeze, concrete export review and Rootauthority; retain all outcomes and analyze at learner/pair level. Six actual local capsules are prepared, not admitted or started."
     },
     {
       "id": "O02",
@@ -69,7 +69,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py"
       ],
-      "remaining": "Run the isolated journal instruction comparison, establish actual intervention use and analyze all assigned learners including failures; no performance claim from synthetic or export evidence."
+      "remaining": "Execute the isolated journal instruction comparison on the same six fixed slots and common Completion runtime; establish actual instruction use and retain failure/nonuse/null/negative outcomes. Actual passive capsules are not learner results."
     },
     {
       "id": "O03",
@@ -86,9 +86,10 @@
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/EXPORT_PROJECTION.json",
         "research/jaxatari/analyses/journal-contract-qualification-20261016",
         "research/jaxatari/analyses/journal-contract-infrastructure-review-20261016",
-        "research/jaxatari/development/harness-20261014/diagnostics/O03_ACCEPTANCE.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/O03_ACCEPTANCE.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PREPARATION_REVIEW.json"
       ],
-      "remaining": "Original comparison-contract criterion satisfied. Actual12private starts,6runIDs,currentloading/runtime/provider evidence and canonical reservations are later execution gates; no actual independent learners. O17optional; O20 is now authorized but actual evidence is pending."
+      "remaining": "Original comparison-contract criterion remains satisfied. v3 thin builder selects6.1/xhigh,26 equal common fields and journal-only RUN intervention; six capsules prepared once. Actual allocation, source/evaluator/runtime freeze, canonical reservation, export review and Rootauthority remain separate; O17 resume is optional. O20 selected6.1 context is accepted, not5.6."
     },
     {
       "id": "O04",
@@ -132,7 +133,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard",
         "dashboard-atari-learner:6fd95ce"
       ],
-      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed. Study readiness requires the O03 study/runtime/panel freeze; controlled O17 resume is optional for the first No-Resume pilot. O20 real-model followup is separately authorized and remains unverified."
+      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed. Study readiness requires the O03 study/runtime/panel freeze; controlled O17 resume is optional for the first No-Resume pilot. O20 actual6.1/xhigh document follow-context is accepted;5.6 remains unqualified."
     },
     {
       "id": "O07",
@@ -383,7 +384,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/context-local/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md"
       ],
-      "remaining": "Maintain the exact qualified CLI0.160/catalog/two model-effort identities and historical source scope. Actual model-selected productive follow-up belongs to separately authorized, still unverified O20; later compositions need explicit source/start gates."
+      "remaining": "Maintain the pinned CLI0.160/catalog and separately scoped model-effort evidence. O20 actual productive document follow-context is accepted only for selected6.1/xhigh;5.6/high has initial inference but remains unqualified for productive use after guard refusal. Later compositions require explicit source/start gates."
     },
     {
       "id": "O20",
@@ -391,12 +392,14 @@
       "intended_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
       "audit_status": "partial",
       "owner": "plan_infrastructure",
-      "status": "authorized-pending-bounded-provider-diagnostic",
-      "completion_verified": false,
+      "status": "verified-actual-document-follow-context-selected-gpt61-xhigh",
+      "completion_verified": true,
       "evidence": [
-        "work/harness-context-20261014:research/jaxatari/scaffolds/context_maintenance_checks/PROVIDER_DIAGNOSTIC_CONTRACT.md"
+        "work/harness-context-20261014:research/jaxatari/scaffolds/context_maintenance_checks/PROVIDER_DIAGNOSTIC_CONTRACT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/o20-foundation-native/ROOT_ACCEPTANCE.json",
+        "work/harness-context-20261014@60306f5dcd5f5040231c7b6cd194a9bdcb08df54:research/jaxatari/analyses/o20-actual-reconstruction-20261016"
       ],
-      "remaining": "Execute the previously reviewed bounded two-model diagnostic under the new direct human authorization; actual post-document model follow-up remains unverified until execution."
+      "remaining": "Maintain the selected 6.1/xhigh CLI/catalog/Foundation context identity. The retained 5.6/high attempt is unqualified after literal-cat guard refusal and is not selected for productive use; no retries or general model/launcher qualification inferred."
     },
     {
       "id": "O21",
@@ -528,7 +531,8 @@
     "reports/REPORT_010.md",
     "reports/REPORT_011.md",
     "reports/REPORT_012.md",
-    "reports/REPORT_013.md"
+    "reports/REPORT_013.md",
+    "reports/REPORT_014.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -675,59 +679,83 @@
     "o13_interpretation_erratum": "5ce853d3e0ebae4262079e56b9b19a8379e28c12"
   },
   "latest_report_scope": {
-    "new_game_frames": 64425,
-    "charged_native_frames": 64425,
-    "observed_native_frames": 64425,
-    "completed_native_frames": 64425,
-    "uncertain_native_frames_upper_bound": 0,
-    "new_execution_reservations_reusing_starts": 1,
+    "report": "REPORT_014.md",
+    "new_game_frames": 0,
+    "charged_native_game_frames": 0,
+    "observed_native_game_frames": 0,
+    "completed_native_game_frames": 0,
+    "new_toy_units": 20,
     "new_seed_reservations": 0,
     "new_learning_learner_runs": 0,
-    "new_provider_inferences": 0,
-    "new_auth_imports": 0,
     "new_final_episodes": 0,
-    "new_learner_cli_launches": 0,
-    "new_real_sdk_faux_sessions": 0,
-    "adapter_synthetic_groups": 5,
-    "controller_synthetic_groups": 5,
-    "analyzer_synthetic_groups": 3,
-    "actual_native_series": 1,
-    "actual_native_cases": 4,
+    "actual_o20_provider_http_attempts": 3,
+    "actual_o20_native_cli_sessions": 2,
+    "actual_o20_private_auth_imports": 2,
+    "actual_canned_loopback_native_cli_sessions": 2,
+    "actual_canned_loopback_requests": 2,
+    "provider_usage": {
+      "input_tokens": 26871,
+      "cached_input_tokens": 7808,
+      "output_tokens": 354,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 27225
+    },
+    "gpt56_cli_usage": null,
+    "selected_qualified_model": "gpt-6.1-sol/xhigh",
+    "unqualified_model": "gpt-5.6-sol/high",
+    "actual_passive_exports": 6,
+    "actual_passive_public_files": 36,
+    "root_passive_file_hashes_checked": 59,
+    "separate_checks": {
+      "original_completion_pure_groups": 5,
+      "later_real_writer_ast_group": 1,
+      "actual_canned_cli_toy_cases": 2,
+      "original_o20_mock_groups": 4,
+      "later_targeted_o20_mock_groups": 3,
+      "v3_pure_groups": 3
+    },
     "joint_full_suite_claimed": false,
-    "verified_items_in_scope": 24,
-    "open_items": 3,
-    "protected_unused_seeds": [
-      100001794,
-      100001795,
-      100001801,
-      100001802,
-      100001804,
-      100001805
-    ],
-    "qualification": "Report013: finite O13 controlled historical learned-skill reuse/ablation accepted after precommitted4635 reservation, actual47d/051b one-shot run, Root actualexit/ACK/closure readback, e7f primary/d95 independent raw/298 criteria reviews. Mixed two-pair outcome,0model/auth/learner/finals. Current metadata annotation closes pending review without changing historical terminal snapshots."
+    "verified_items_in_scope": 25,
+    "open_items": 2,
+    "qualification": "Selected6.1/xhigh O20 actual initial inference, exact four-document read and inferred follow-context accepted after separate60306 reconstruction and Root72inputhash/7Gitfile review. Historical summary false flags retained;5.6 literal-cat guard negative remains unqualified. Component Completion and six passive exports do not claim full Supervisor/game/final qualification or independent learning."
   },
   "execution_mode": {
-    "mode": "bounded-model-and-learner-execution-authorized",
+    "mode": "full-plan-active-scoped-provider-export-gates",
     "decided_by": "user",
     "decision_date": "2026-10-16",
     "real_provider_requests_allowed": true,
     "independent_learner_inference_allowed": true,
     "authorization_record": "research/jaxatari/development/harness-20261014/diagnostics/EXECUTION_AUTHORIZATION_20261016.json",
-    "goal_scope": "Full development plan resumed; O01/O02/O20 remain incomplete until actual evidence. Existing contract, budget, isolation, freeze and reservation gates apply."
+    "goal_scope": "Full development plan resumed; O01/O02/O20 remain incomplete until actual evidence. Existing contract, budget, isolation, freeze and reservation gates apply.",
+    "broad_local_tests_only_restriction_lifted": true,
+    "latest_explicit_export_consent": "research/jaxatari/development/harness-20261014/diagnostics/O20_FOUNDATION_EXPLICIT_EXPORT_CONSENT_20261016.json",
+    "latest_explicit_export_scope": "Only bound O20 packet, now executed once; no further export or learner authority granted by this reply.",
+    "learner_export_review": "concrete-six-capsule-packet-in-preparation",
+    "automatic_o20_retry_allowed": false
   },
   "current_work": {
     "date": "2026-10-16",
-    "mode": "bounded-model-and-learner-execution-authorized",
+    "mode": "full-plan-active-six-capsules-prepared-unadmitted",
     "kingkong": "O08finitecomparisonaccepted276f/5eef/e030 after preexecution427.8192exact/0uncertain,2048settled/checkpointed;450/350 vs0/50. Independent8f0analysis; historicalterminaled06 preserved,latermetadata-onlyCAS0c4e snapshotannotation.0newseeds/guards.",
     "game_checkpoint": "PriorSeaquest725/e6af128exactframepair remains unchanged; protected804/805unused.",
     "workspace_seal": "O17priorfinitecomponentacceptance preserved;not made a mandatory pilot dependency.",
-    "journal_contract": "O03accepted7c9/edb8/9fc2 contract scope;6.1/xhigh,22equal fields,onlyRUNintervention,6slots/3pairs/100Klearning. Unallocated panels/futurefreeze/O20authorized-pending-actual-evidence;0model/learner.",
+    "journal_contract": "v3 source33f/pure699; common26-field Completion898ed; six actual local exports under RootSPECe7a7 completed once,59filesRootchecked. Six fixed slots/three pairs,12 proposed private starts, serial J/C,C/J,J/C. No actual allocation,authority,Auth,learner orframes from preparation.",
     "pong": "O24selectedsource/syntheticcontract4ce8/9771/080c accepted;0newPongnative orlearner/final.",
     "pi": "O15technicalcomponentaccepted.01preflightfailure,02parity+checkpointederror with incorrectfixture,03actualabort+fixturefailure,04targetedabort/strictstop/5originalASTfreeze passed. No successful full-series rerun;0model/auth/game.",
     "capabilities": "O13 finite selected historical return_position reuse versus return-x ablation accepted:47d/051b,4eligible cases/2fixed pairs,64425exact/0uncertain,mean4280 with opposite pair signs. e7f primary,d95 independent raw,298 original criteria; no general benefit/fresh/final inference.",
-    "latest_report": "REPORT_013.md",
-    "next_report": "REPORT_014.md",
+    "latest_report": "REPORT_014.md",
+    "next_report": "REPORT_015.md",
     "whole_plan_audit": "Independent6819 checks all27 originalcriteria,145inputs/229manifestmembers,9run-policy artifacts/4curatedLoopbackrequests;23scope-complete/4open confirmed,no functional reopen. CurrentO18/O27stale Remaining metadata corrected separately7ce9;4900cut preserved.",
-    "remaining_required_work": "O20 real model-selected document read and productive follow-up; then six fresh independent100K-frame learners in the fixed journal comparison after actual allocation/freeze/launch gates. Original24scoped completions preserved; no additional O13 run required."
+    "remaining_required_work": "O01/O02: actual freshness and EX/CAS/Main reservation, finite source/runtime/evaluator freeze, concrete learner export review and Rootauthority, then six serial fresh100K-frame learners and all-slot learner/pair analysis including failure/nonuse/null/negative outcomes. No automatic retry/replacement/extension;1M later ceiling per learner.",
+    "o20": "Actual one-shot a03f/EA04 under explicit4809/b4ba consent:6.1two inferred requests,all4docs exact in follow;60306 reconstruction explains historicalPlaintextfalseNegative.5.6one response proposed sed,guardrefused beforeeffect;unqualified/unused. Provider26871input/7808cached/354output,0game/reservations."
+  },
+  "report014_sources": {
+    "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
+    "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+    "o20_execution_source": "a03f3cf77ee2642ea901cd7948af405ed6beebe8",
+    "o20_actual_reconstruction": "60306f5dcd5f5040231c7b6cd194a9bdcb08df54",
+    "v3_study_source": "33f87a14622ade465a31c5c049758bb912c61026",
+    "v3_pure_evidence": "699fe9d81ed97e82922ac9bf27fb0a84a8c1b623",
+    "v3_passive_root_review": "f28e9841ed0bc8f979c804e1b1b9e1b191ac89f1"
   }
 }

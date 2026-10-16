@@ -1,5 +1,31 @@
 # Current research state
 
+## Actual selected-model context verified; 25 of 27 goals — 16 October 2026
+
+Report014 accepts O20 only for selected GPT-6.1-Sol/xhigh on the pinned
+Foundation Completion profile. One actual a03f/EA04 series under explicit
+4809/b4ba content-and-destination consent made two6.1 requests and one5.6 request.
+For6.1 all four full documents are byte-equal in the actual inferred follow-call;
+60306 independently reconstructs source/CLI/catalog/General/tools/usage.
+Historical collector false flags remain: its JSON-only reader missed plaintext.
+5.6 proposed sed, the unchanged literal-cat guard refused before tool effect;
+no follow-call, unqualified and not selected for pilot. Provider26871 input,
+7808 cached input,354 output; two private authimports,0gameframes/reservations.
+Two separate actual nativeCLI/canned-loopback/Toy completion cases on898ed pass;
+20Toy units are not gameframes or full Supervisor/final qualification. Earlier
+five Purechecks missed the real writer whitelist;8b plus one real Writer/AST
+check corrected it. O20 four original plus three targeted mocks remain distinct.
+Six actual v3 local capsules were prepared once on33f/898ed under RootSPECe7a7;
+26 common fields, only RUN journal append,59 files Rootchecked. Still unadmitted,
+0allocations/learners/frames; Registry149/next100001806 unchanged. O01/O02 remain
+open: actual reservation/freeze/concrete export review/authority, six serial100K
+learners and all-slot pair analysis. Later1M learningframe ceiling is per run.
+Broad local-only restriction is lifted; narrow O20 export consent grants no
+additional learner export/run authority. Readiness overstatement corrected.
+Report:research/jaxatari/development/harness-20261014/reports/REPORT_014.md.
+Older entries retain their historical scope; no main/runtime remote publication.
+
+
 ## Bounded model and independent learner work authorized —16 October2026
 
 The user explicitly lifts the previous local-tests-only restriction and clarifies
