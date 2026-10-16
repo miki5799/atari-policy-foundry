@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Metadata-only qualification. Never calls collect_case, a worker or a reset."""
+import argparse
+import copy
+import importlib.abc
+import importlib.util
+import inspect
+import json
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+
+
+class NoRuntimeImports(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split(".")[0] in {"environment", "lab", "policy_process", "policy_worker", "jax", "jaxatari", "numpy"}:
+            raise RuntimeError("Forbidden in metadata qualification: "+fullname)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--root-base", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists(): raise ValueError("Fresh qualification output required")
+    pin = subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
+    if subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain"],text=True).strip():
+        raise ValueError("Commit source before metadata qualification")
+    sys.meta_path.insert(0, NoRuntimeImports())
+    spec = importlib.util.spec_from_file_location("o08_followup_client",HERE/"client.py")
+    client = importlib.util.module_from_spec(spec); spec.loader.exec_module(client)
+    c = client.followup
+    for name in ("client.py","contract.py","qualify_metadata.py"):
+        client.tracked(HERE/name,ROOT,pin)
+    inputs, base = client.load_unchanged_bases(args.source_root,args.root_base)
+    signature = inspect.signature(base.collect_case)
+    assert signature.parameters["max_decisions"].default == 1024
+    assert base.c.MAX_FRAMES == 24576 and base.c.MAX_DECISIONS == 1024
+    assert len(base.c.PHASES) == 6  # No mutation of original global contract.
+    args.output.mkdir(parents=True,exist_ok=False)
+    checks = {}
+
+    # These dictionaries are schema fixtures, never execution reservations.
+    binding = dict(revision=c.REVISION,root_base_commit=c.ROOT_BASE,source_commit=c.CLIENT_BASE,
+        foundation_commit=c.FOUNDATION,game="kingkong",policy_sha256=c.POLICY_SHA,
+        prior_diagnostic_id=c.PRIOR_ID,start_class="deliberately-reused-diagnosed-development",
+        seeds=dict(c.SEEDS),action_repeat=4,sticky_probability=0,startup_noop_frames=0,
+        max_decisions=1024,case_native_frame_horizon=4096,max_native_frames=8192,
+        case_safety_seconds=120,series_safety_seconds=600,status="frozen",execution_authorized=True,
+        new_guard_reservations=0,final_episodes=0,diagnostic_id="metadata-schema-only-not-authority",
+        followup_source_commit=pin,client_sha256=c.sha((HERE/"client.py").read_bytes()),
+        contract_sha256=c.sha((HERE/"contract.py").read_bytes()),capsule_manifest_sha256="0"*64,
+        reservation_sha256="0"*64,source_files={n:c.sha((HERE/n).read_bytes()) for n in ("client.py","contract.py")},
+        **{key+"_sha256":value for key,value in c.PRIOR_HASHES.items()},
+        **{key+"_sha256":value for key,value in c.MANIFEST_HASHES.items()})
+    reservation = {key:copy.deepcopy(binding[key]) for key in
+        ("diagnostic_id","revision","source_commit","followup_source_commit","seeds","max_native_frames",
+         "prior_diagnostic_id","reference_result_sha256","start_class")}
+    reservation.update(state="reserved-unused",intentional_start_reuse=True,new_seeds=[],
+        new_guard_reservations=0,protected_calls_allowed=False,final_calls_allowed=False)
+    assert [x["seed"] for x in c.validate(binding,reservation)] == [100001799,100001800]
+    rejected=[]
+    for key,wrong in (("max_native_frames",8193),("policy_sha256","0"*64),("seeds",{"A":100001803,"B":100001800})):
+        changed=copy.deepcopy(binding); changed[key]=wrong
+        try: c.validate(changed,reservation)
+        except ValueError: rejected.append(key)
+        else: raise AssertionError("Accepted fixed field drift: "+key)
+    changed=copy.deepcopy(reservation); changed["intentional_start_reuse"]=False
+    try: c.validate(binding,changed)
+    except ValueError: rejected.append("implicit-start-reuse")
+    else: raise AssertionError("Implicit reused start accepted")
+    checks["fixed_schema_and_reuse_rejections"]=rejected
+
+    paired={label:{"case_id":"replay-"+label,"actions":[0,1],"bounded_return":value,"episode_end":"horizon"}
+            for label,value in (("A",0),("B",50))}
+    sentinel="metadata-only-source-never-executed"
+    called=[]
+    def forbidden(*a,**kw): raise AssertionError("No worker/environment in metadata qualification")
+    def metadata_collector(case,adapter_factory,process_factory,source,budget,journal):
+        assert adapter_factory is forbidden and process_factory is forbidden and source == sentinel
+        assert budget == {"known_native_frames":0,"inflight_native_upper":0,"maximum":8192}
+        called.append(copy.deepcopy(case)); journal.emit("metadata_case",case=case)
+        return ({**case,"status":"completed","cleanup_errors":[],"actions":[0,1],
+                 "bounded_return":paired[case["seed_label"]]["bounded_return"],"episode_end":"horizon"},None)
+    result=client.run_series(base,forbidden,forbidden,sentinel,args.output/"orchestration-complete",paired,
+                             collector=metadata_collector,guarded=False)
+    assert result["status"] == "completed" and result["missing_cases"] == []
+    assert [r["seed"] for r in called] == [100001799,100001800]
+    assert [r["mode"] for r in called] == ["policy","policy"]
+    assert [r["paired_return_difference"] for r in result["comparisons"]] == [0,0]
+    checks["two_case_order_same_source_zero_difference_accepted"] = True
+    called.clear()
+    def failing_collector(case,*rest):
+        called.append(case["case_id"])
+        return ({**case,"status":"failed","cleanup_errors":[],"error":{"type":"MetadataFailure"}},ValueError("metadata failure"))
+    failed=client.run_series(base,forbidden,forbidden,sentinel,args.output/"orchestration-failed",paired,
+                             collector=failing_collector,guarded=False)
+    assert failed["status"] == "failed" and called == ["original-policy-A"]
+    assert failed["missing_cases"] == ["original-policy-B"] and len(failed["cases"]) == 1
+    checks["failure_retained_no_second_case_or_retry"] = True
+    raw=b'{"metadata":1}\n'; drift=args.output/"hash-input.json"; drift.write_bytes(raw)
+    assert client.hashed_json(drift,c.sha(raw)) == {"metadata":1}
+    drift.write_bytes(b'{"metadata":2}\n')
+    try: client.hashed_json(drift,c.sha(raw))
+    except ValueError: checks["parse_same_hashed_bytes_drift_rejected"] = True
+    else: raise AssertionError("Accepted input drift")
+    pair=SimpleNamespace(binding=args.output/"binding-schema-fixture.json",
+                         reservation=args.output/"reservation-schema-fixture.json")
+    pair.binding.write_bytes(b'{"capsule_manifest_sha256":"original-A"}\n')
+    pair.reservation.write_bytes(b'{"revision":"original-A"}\n')
+    parsed_binding,parsed_reservation,buffers=client.read_input_buffers(pair)
+    client.check_input_buffers(pair,buffers)
+    original_binding_hash=c.sha(buffers['binding']); original_reservation_hash=c.sha(buffers['reservation'])
+    for key in ('binding','reservation'):
+        getattr(pair,key).write_bytes(b'{"substituted":"later-B"}\n')
+        try: client.check_input_buffers(pair,buffers)
+        except ValueError: pass
+        else: raise AssertionError("Accepted replaced parse/hash input: "+key)
+        assert parsed_binding == {'capsule_manifest_sha256':'original-A'}
+        assert parsed_reservation == {'revision':'original-A'}
+        assert (c.sha(buffers['binding']),c.sha(buffers['reservation'])) == (original_binding_hash,original_reservation_hash)
+        getattr(pair,key).write_bytes(buffers[key])
+    checks['binding_reservation_same_parse_hash_buffers_and_replacement_rejection']=True
+    paths=["research/jaxatari/scaffolds","research/jaxatari/policy_process.py","research/jaxatari/policy_worker.py"]
+    tree=lambda revision:subprocess.check_output(["git","-C",str(ROOT),"ls-tree","-r",revision,*paths],text=True)
+    foundation=tree(c.FOUNDATION)
+    assert len(foundation.splitlines()) == 138 and foundation == tree(c.ROOT_BASE) == tree(pin)
+    changed=subprocess.check_output(["git","-C",str(ROOT),"diff","--name-only",c.ROOT_BASE,pin],text=True).splitlines()
+    evidence_prefix='research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/'
+    assert changed and all(path.startswith(c.RELATIVE+"/") or path.startswith(evidence_prefix) for path in changed)
+    executable_changes=[path for path in changed if path.startswith(c.RELATIVE+'/')]
+    assert not any(name.split(".")[0] in {"environment","lab","policy_process","policy_worker","jax","jaxatari","numpy"}
+                   for name in sys.modules)
+    client.clean_source(ROOT,pin)
+    evidence={"status":"passed","source_commit":pin,"checks":checks,
+        "collector_signature":str(signature),"old_case_collector_called":False,
+        "source_files":{p.name:c.sha(p.read_bytes()) for p in HERE.glob("*") if p.is_file()},
+        "source_comparison":{"root_base":c.ROOT_BASE,"client_base":c.CLIENT_BASE,"changed_paths":changed,
+            "changed_preparation_paths":executable_changes,
+            "historical_evidence_paths":[path for path in changed if path.startswith(evidence_prefix)],
+            "foundation_commit":c.FOUNDATION,"foundation_git_blob_records_identical":138,
+            "foundation_git_records_sha256":c.sha(foundation.encode())},
+        "actual_native_frames":0,"actual_toy_frames":0,"actual_native_resets":0,
+        "policy_workers":0,"model_requests":0,"authentication_imported":False,
+        "reservations_created":0,"authority_created":False,
+        "limitations":["Metadata orchestration only; no actual collect_case, PolicyProcess or native interaction.",
+            "Original875/5eef runtime/OS/native evidence remains historical; new Root execution adaptor is still required."]}
+    base.exclusive_json(args.output/"QUALIFICATION.json",evidence)
+    print(json.dumps({"status":"passed","source_commit":pin,"output":str(args.output/"QUALIFICATION.json"),
+                      "actual_native_frames":0,"actual_toy_frames":0,"policy_workers":0}))
+
+
+if __name__ == "__main__": main()

@@ -1,0 +1,32 @@
+{
+  "actual_native_frames": 128,
+  "analysis_source_commit": "895a8f9304c1411a6a7adb1b609fe70522c68ed3",
+  "compressed_originals": {
+    "evidence/execution01--crash-resume--result.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/result.json",
+    "evidence/execution01--probe-result.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/probe-result.json",
+    "evidence/execution01--reference--result.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/result.json",
+    "evidence/execution01.attempt.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01.attempt.json",
+    "evidence/execution01.wrapper-report.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01.wrapper-report.json",
+    "evidence/frozen-inputs01--REGISTRY_TERMINAL_SYNC.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/REGISTRY_TERMINAL_SYNC.json",
+    "evidence/frozen-inputs01--ROOT_CLAIM.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/ROOT_CLAIM.json",
+    "evidence/frozen-inputs01--binding.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/binding.json",
+    "evidence/frozen-inputs01--reservation.json.gz": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/reservation.json"
+  },
+  "contains_pickle_or_auth_or_model_trace": false,
+  "files": {
+    "RESULT.md": "5ba2dd539b7f90e8d780a0b658539af54191428af879302f9a6597fe276e85d6",
+    "analysis-attempt01.log": "b1001105dbb65a8a9f8f0d22e8920ddd311e59de7b6c42c75c789e1f91626bb3",
+    "analysis.json": "732ef77e40d239b55d0ddea0c5c3a483c289081635859537263c409b931485e6",
+    "evidence/execution01--crash-resume--result.json.gz": "10f846886a10d1846da2ca7250dea771b1e85c7ea9a624e12528e8af5beac206",
+    "evidence/execution01--probe-result.json.gz": "873d156913bf70624ef21f1ceb73841a1eb884a545a959a4bac4640afb503723",
+    "evidence/execution01--reference--result.json.gz": "984d4fd2d7ab9cc2a603e6d5dfa44387c7539cd3151d2e7b7a2906f56c4b9a94",
+    "evidence/execution01.attempt.json.gz": "3b7e3d6da1ff0df365243c68b5d057bfecdce504aff2413a58594a4b5fb0ee72",
+    "evidence/execution01.wrapper-report.json.gz": "6d12d1429227c1447f5cf61598e6f484493cb834350a2681ec6679ad56941a7c",
+    "evidence/frozen-inputs01--REGISTRY_TERMINAL_SYNC.json.gz": "06ee1bc942fc5de0e748796fdcc803a390fdc1fe60bcdeb457cc8a0d382da137",
+    "evidence/frozen-inputs01--ROOT_CLAIM.json.gz": "148955765c676ff90d1328b91ea32293d8b6304c8bcfa140333355c64a6f9ac0",
+    "evidence/frozen-inputs01--binding.json.gz": "8fc300fddff928ddb44cadc729d502fd821e07bfa34da58bae6fd0501c0e570d",
+    "evidence/frozen-inputs01--reservation.json.gz": "2df6cffac9eec668ba177a047963998d7e606c0c072b38935835a7668bae25a3",
+    "verify_evidence.py": "da32ceecd9212b9acf66b49768a511029ce671530da11f759895a1286ece0732"
+  },
+  "new_frames": 0
+}

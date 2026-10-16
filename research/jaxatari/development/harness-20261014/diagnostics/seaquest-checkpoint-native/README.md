@@ -1,21 +1,29 @@
-# Seaquest committed-prefix checkpoint — reservation only
+# Seaquest committed-prefix checkpoint — completed finite pair
 
-One newly reserved pair on source7252985 (diagnostic code27e9056, unchanged
-c086 Runtime/Common/API). Exactly128 native-frame ceiling,64 per arm; fresh
-exploration100001803 intentionally reused, two protected seeds unused. No native
-run has started at this snapshot. The canonical allocation receipt is retained.
+Exactly one pre-reserved native pair on clean7252985/wrappere6af6f9 completed
+128 charged/observed/completed frames,0 uncertainty. Reference64 frames versus
+committed-prefix32+32 hardkill/resume reuse fresh exploration100001803;
+protected100001804/805 remain reserved-unused. Both arms have16 decisions,
+17 public historyrows and two32-frame stepsrequests. Full33-leaf private state
+and public histories match; original receipt replay adds no effect or charge.
+Five own Popen roots were reaped. Sessions remain live; no natural end claimed.
 
-The finite source/runtime/four-tree/loader bytefreeze and freshness analyses are
-under research/jaxatari/analyses/seaquest-checkpoint-{bytefreeze,freshness}-20261016.
-Root verified both portable manifests and their raw byte copies; Ops independently
-reviewed source/failure accounting and allocator. A concrete before-each-arm full
-file-set/alias gate is being bound in a narrow Root wrapper; existing725 probe
-alone checks only listed file bytes. No Common/runtime merge or new kernel scan.
+Canonical reservation24c6bf8 preceded native execution. Durable Intent ->
+claimed Registry8f8f1b85 -> Binding -> RootClaim -> exclusive Attempt -> one run.
+Source/loading gates before both arms and after run passed in the declared
+finite static scope. Main/Registry/Reservation remained sealed through the run;
+only after raw verification did terminal CAS advance Registry to b149eaa0.
+The Root review, independent c4e37a4 raw analysis and portable gzip records
+retain those boundaries. No private Pickle, full registry or auth is exported.
 
-Before execution: committed Main reservation, durable Root intent, registry
-consumed-before-attempt, final binding sealing that registry and committed ledger,
-and final claim sealing binding/wrapper/intent. These are ordered without a
-backwards hash cycle. Registry/ledger remain constant across both arms. A failure
-is retained, never automatically retried or replaced. This component tests actual
-game checkpoint continuation; full O17/CLI+game and unknown-lineage closure stay
-outside its claim.
+Reservation and preparatory receipts retain their original historical scope.
+REGISTRY_TERMINAL_SYNC.json records terminal mutation before subsequent Main
+terminal documentation. ROOT_ANALYSIS_ATTEMPT01_FAILURE.json is a read-only
+SQL-row-count assumption error; correcting the analyzer did not repeat gameplay.
+
+No models/auth/CLI/policyworkers/learner/finals/retry/fallback/extension.
+This proves the actual interactive game checkpoint component of O17. Current
+remaining O17 work binds mutable learner capsule files at pause and checks drift
+before resume. Generic combined CLI+game and universal process lineage are not
+added prerequisites; raw component records preserve their narrower claim.
+See ../../reports/REPORT_009.md and ../../status.json for current acceptance.

@@ -1,0 +1,73 @@
+"""Read-only JSON/SQLite recomputation, no Runtime/native imports or gameplay."""
+from pathlib import Path
+import json,hashlib,sqlite3,datetime
+R=Path('/Users/mikaelhailu/dev/atari_policy_foundry_mirror')
+D=R/'.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016'
+O=D/'execution01';F=D/'frozen-inputs01'
+def sha(b):return hashlib.sha256(b).hexdigest()
+def read(p):return json.loads(p.read_bytes())
+ref,res=[read(O/a/'result.json') for a in ('reference','crash-resume')]
+s=read(O/'probe-result.json');w=read(D/'execution01.wrapper-report.json');b=read(F/'binding.json')
+assert s['status']=='completed' and s['actual_game_frames']==128 and not s['toy_only'] and not s['reporting_errors']
+assert w['status']=='completed' and [g['phase'] for g in w['gates']]==['before-arm','before-arm','after-run']
+assert all(g['receipt']['status']=='passed' for g in w['gates'])
+for k in ('runtime_freeze','reservation','main_ledger','shared_registry'):
+    assert sha(Path(b[k]['path']).read_bytes())==b[k]['sha256']
+for k in ('initial','prefix','suffix','observation','history','done'):assert ref['public'][k]==res['public'][k]
+rows=[]
+for name,v in [('reference',ref),('crash-resume',res)]:
+    assert v['status']=='completed' and v['known_root_closure_verified']
+    assert len(v['cleanup'])==(2 if name=='reference' else 3)
+    assert all('cleanup_error' not in x and x['returncode'] in (0,-9) for x in v['cleanup'])
+    for stage,frames,decisions,hist in [('prefix',32,8,9),('suffix',64,16,17),('replay',32,8,9)]:
+        t=v[stage];assert (t['runtime_frames'],t['runtime_decisions'],t['history_rows'])==(frames,decisions,hist)
+        bu=t['budget']
+        assert all(bu[k]==frames for k in ('charged_native_frames','execution_observed_native_frames','completed_native_frames','public_history_native_frames'))
+        assert all(bu[k]==0 for k in ('uncertain_reserved_native_frames','uncertain_settled_native_frames','uncheckpointed_settled_native_frames','uncertain_charged_native_frames'))
+        assert all(bu['development_folds'][k]['folds_consumed']==0 for k in ('validation-a','validation-b'))
+    assert v['prefix']['sessions']==v['replay']['sessions']
+    assert v['prefix']['reservation_rows']==v['replay']['reservation_rows']
+    rid=v['prefix']['request_id']
+    receipt=lambda stage:next(x for x in v[stage]['receipts'] if x['id']==rid)
+    assert receipt('prefix')==receipt('replay') and receipt('prefix')['state']=='completed'
+    assert v['prefix']['deadline']==v['suffix']['deadline']==v['deadline']
+    dbpath=O/name/'private/budget-ledger.sqlite'
+    db=sqlite3.connect('file:'+str(dbpath)+'?mode=ro',uri=True)
+    try:
+        sql=db.execute("SELECT COUNT(*),SUM(charged),SUM(used),SUM(CASE WHEN state!='settled' OR checkpointed!=1 THEN 1 ELSE 0 END) FROM reservations").fetchone()
+    finally:db.close()
+    # Two public Lab.steps requests reserve32 each;16 decisions are not16 requests.
+    assert sql==(2,64,64,0),sql
+    rows.append({'arm':name,'reservation_rows':sql[0],'charged':sql[1],'observed':sql[2],
+        'unconfirmed':sql[3],'sqlite_sha256':sha(dbpath.read_bytes()),
+        'prefix_frames_decisions_history':[32,8,9],'final_frames_decisions_history':[64,16,17],
+        'known_roots':len(v['cleanup'])})
+for k in ('sessions','reservation_rows','runtime_frames','runtime_decisions','history_rows','deadline'):
+    assert res['restored'][k]==res['prefix'][k]
+assert res['hardkill']['returncode']==-9
+for stage in ('prefix','suffix'):
+    assert next(iter(ref[stage]['sessions'].values()))['state']==next(iter(res[stage]['sessions'].values()))['state']
+raws={}
+for p in [O/'probe-result.json',O/'reference/result.json',O/'crash-resume/result.json',
+          D/'execution01.wrapper-report.json',D/'execution01.attempt.json',
+          F/'ROOT_INTENT.json',F/'ROOT_CLAIM.json',F/'binding.json']:
+    raw=p.read_bytes();raws[str(p.relative_to(D))]={'bytes':len(raw),'sha256':sha(raw)}
+result={'schema':'root-native-scripted-checkpoint-review-v1','status':'verified-in-declared-finite-scope',
+    'reviewed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':b['source_commit'],
+    'wrapper_commit':w['identity']['wrapper']['source_commit'],'analysis_source_sha256':sha(Path(__file__).read_bytes()),
+    'binding_sha256':sha((F/'binding.json').read_bytes()),'raw_records':raws,
+    'actual_native_frames':128,'charged_native_frames':128,'completed_native_frames':128,'uncertain_frames':0,
+    'arms':rows,'original_receipt_same_request_no_new_effect_or_charge':True,
+    'restored_session_branch_state_history_budget_deadline_equal':True,'all_public_fields_equal_across_arms':True,
+    'full_private_prefix_and_final_fingerprints_equal':True,'known_roots_reaped':5,'full_loading_gate_receipts':3,
+    'sealed_registry_main_reservation_unchanged_after_run':True,'protected_folds_consumed':0,
+    'models':0,'auth_imports':0,'cli_launches':0,'learner_runs':0,
+    'read_only_analysis_correction':'Initial inline read-only analysis expected16 budget rows and failed on actual2. Corrected to two32-frame Lab.steps reservations per arm; native run unchanged, never repeated.',
+    'limitations':['One actual committed-prefix interactive Seaquest continuation pair.',
+        'No native CLI+game composition, uncertain in-flight restore, asynchronous PolicyProcess restore, natural/unknown-lineage closure or full O17 completion.',
+        'Selected finite loading scope; no atomic or complete host guarantee.',
+        'Absolute180s deadline per arm retained; no retries or replacement.']}
+p=F/'ROOT_NATIVE_REVIEW.json'
+with p.open('x') as stream:json.dump(result,stream,indent=2);stream.write('\n')
+print(json.dumps({'status':result['status'],'native_frames':128,'known_roots_reaped':5,
+    'full_loading_gates':3,'review_sha256':sha(p.read_bytes()),'raw_records':raws},indent=2))

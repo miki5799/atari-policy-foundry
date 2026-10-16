@@ -1,0 +1,12 @@
+{
+  "status": "canonical-reservation-committed-user-diff-preserved",
+  "main_commit": "24c6bf8b44c3ab4ede8a6bc005560eb80524a91b",
+  "main_before_commit": "b4aad387bde458fcac3ea48c76a7fd455ac377eb",
+  "ledger_sha256": "0aa12c79ad33138ce7bab3986c320ec87ba104b5a358361c5b91dc150bede45a",
+  "project_working_sha256": "56de216f2e05b5112cd68a8a23433fe7214ab56149c94aad7dfaa9b5384465bc",
+  "original_user_patch_preserved": true,
+  "untracked_preserved": true,
+  "index_clean": true,
+  "native_frames": 0,
+  "at": "2026-10-16T11:29:42.871734+00:00"
+}

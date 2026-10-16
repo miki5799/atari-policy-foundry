@@ -1,0 +1,125 @@
+# O08: Originalpolicy auf zwei ausdrücklich wiederverwendeten Entwicklungsstarts
+
+Neue additive Vorbereitung ab Rootdriver `87585956a85fe5298f0a2e0dcf86259b05bda6a0`.
+Main/AGENT_START wurden am 16. Oktober erneut gelesen (Bericht008,
+Main `b4aad387`). Alle bisherigen Root-/Client-/Foundationquellen bleiben
+unverändert. Der externe saubere Client bleibt exakt
+`5eef3127f96284290db908b9bace1c65a1573987`; Root875 und Client5eef haben
+Mergebase6883, werden hier weder zusammengeführt noch als identische Gitlinie
+ausgegeben. Der neue Code liegt ausschließlich in diesem Zusatzverzeichnis.
+
+**Status: Source-/Vertragsvorbereitung, nicht reserviert oder ausführbar
+freigegeben.** Kein Rootauthorityfile, Simulatorimport, Reset, Frame, Worker,
+Modell, CLI-, Provider- oder Authzugriff ist mit diesem Meilenstein beauftragt.
+Metadatenqualifikation nach Sourcecommit erzeugt ausschließlich Datenstrukturen.
+
+## Genau fehlende Frage
+
+Reagiert die unveränderte bestehende Originalpolicy auf den zwei bereits
+diagnostizierten Entwicklungsstarts anders und mit welchem gepaarten Return
+gegenüber ihrer eingefrorenen Aktionsfolge? Es gibt **genau zwei** neue Fälle:
+
+| Reihenfolge | Policy | Start | Maximaler Body |
+| --- | --- | ---: | ---: |
+|1|Original Rep1, geschlossen öffentlich laufend|A100001799|1.024 Entscheidungen /4.096 native Frames|
+|2|dieselbe Original Rep1, neuer Worker/Reset|B100001800|1.024 Entscheidungen /4.096 native Frames|
+
+Gesamtceiling **8.192 native Frames**, repeat4, sticky0, Startup-NOOP0.
+120 Sekunden je Fall und600 Sekunden insgesamt bleiben operative Grenzen.
+Natürliche Enden bleiben natürliche Enden; kein Auffüllen, Retry, Restart,
+Horizonwachstum oder zusätzliche Auswahl. Fehler in A stoppen B und bleiben
+mit angefallenen/unsicheren Kosten erhalten. Die Originalpolicy wird nicht
+verbessert, repariert, selektiert oder nach einem Zwischenbefund gewechselt.
+
+Es ist dieselbe vorab chronologisch erste A3.2-Replikation
+`jaxatari-kingkong-a32-sol61-xhigh-20261006-01`, SHA256
+`cea5150c7bb9d703e93fd4ef379796464296ba913a516b63063e30c163c612be`.
+PolicyProcess, Seatbeltworker, Python, KingKong-Nativequelle, Sensor,
+Aktionsdecoder, öffentlicher Serializer, Runtime/Broker/Storage/Scoring bleiben
+die bereits ausgewählten Bytes. `client.py` lädt den unveränderten externen
+5eef-Collector und sein Journal erst nach Git-/Byteprüfung. Es setzt keine
+globalen Budget-/Phasenvariablen der alten Implementierung um. Beide Arme
+verwenden den normalen PolicyProcess, niemals ein privilegiertes Policyobjekt.
+
+## Vorhandene Vergleichsfälle werden nicht neu ausgeführt
+
+Referenz ist die abgeschlossene Diagnose
+`harness-kingkong-public-variation-20261015`, Root875/Client5eef, mit
+24.576 vollständig abgerechneten Frames, exaktem R-Dreifachtrace und A-Repeat.
+Relevante Bomb/MagicBombvariation wurde mit gemeinsamer Folgebeobachtung bei
+336(A)/352(B) belegt; erste Princessvariation90 wird davon getrennt.
+
+`contract.py` bindet die **unveränderten Originalbytes** von altem
+`result.json`, `ROOT_RESULT.json`, `frozen-replay.json` und Binding über ihre
+vollständigen SHA256. Paare sind ausschließlich `original-policy-A` gegen das
+alte `replay-A` (nicht die günstigste Wiederholung) sowie
+`original-policy-B` gegen das alte `replay-B`. Replayreturns sind0 und50 bei
+je4.096 Frames. Die alten Referenzaktionen bleiben eingefroren und werden weder
+erneut evaluiert noch angepasst. Die Wiederholung A bleibt technischer
+Reproduktionsbeleg, kein weiterer unabhängiger Vergleichsfall.
+
+A/B sind **bereits verbrauchte diagnostizierte Entwicklungsstarts**. Ihre
+beabsichtigte Wiederverwendung wird in einer neuen Ledger-/Registryexecution
+explizit dokumentiert. Sie sind nicht frisch, unberührt, unseen oder Finals.
+Die Kenntnis der Diagnose bestimmt diese gezielte Anschlussfrage; daraus wird
+keine unabhängige Discovery oder nachträgliche Finalvalidierung gemacht.
+
+Die unveränderte Broker-Foldmaschine verlangt weiterhin zwei nichtleere
+Schutzfolds. Root hat ausdrücklich gestattet, bestehende `100001801/802` nur
+als **inert konfigurierte, bereits reservierte unbenutzte Metadaten** zu
+behalten. Die unveränderte Config kann deshalb R/A/B im Explorationfeld und
+die alten beiden Schutzfolds führen. Der neue Client erlaubt ausschließlich
+Reset/Step auf A/B. Keine neue Guardreservierung, geschützte Evaluation,
+Guardbeobachtung oder Finalepisode ist erlaubt; kein Foldport ist nötig.
+
+Der neue Broker erhält einen frischen privaten State, einen frischen statischen
+Sechs-Dateien-Export und ein neues leeres Mailboxverzeichnis. Alte History,
+Replays und Ergebnisse werden weder in die Capsule noch an die Policy gegeben.
+Nur der Koordinatorclient liest die Referenzen zur späteren Gegenüberstellung.
+Die Policy erhält unverändert nur `objects` und `episode_step`.
+
+## Root-Handoff und vorhandene Grenzen
+
+`client.py` zeigt ohne `--execute` nur den unreservierten Plan. Für die spätere
+Ausführung benötigt es einen eigenen source-/bytegebundenen Followup-Binding,
+eine neue reservierte Execution mit expliziter Startwiederverwendung, neuen
+committed Main-Ledgereintrag und einen bereits konsumierten Rootreceipt. Der
+alte875-`driver.py --execute` ist auf sechs Phasen/24.576 Frames festgelegt und
+ist **nicht unverändert für diesen Test verwendbar**. `ROOT_HANDOFF.json`
+beschreibt genau die kleinen erforderlichen Rootadapterdeltas. Hier wird keine
+Authority konstruiert und keine Registry mutiert.
+
+Binding und Reservation werden einmal als Rawbuffers gelesen und aus genau
+diesen Bytes geparst. Validierung, Reservationhash, Rootreceipt und Clientclaim
+verwenden dieselben Buffers; eine zwischenzeitliche Dateiänderung wird vor
+Wirkung und beim Nachidentitätscheck abgelehnt. Das ist keine atomare Garantie
+über das ganze Hostfilesystem.
+
+Die bestehenden Freeze03-Artefakte und Zwei-Worker-Qualifikation bleiben ihren
+ursprünglichen875/5eef-Quellen zugeordnet. Der neue Runner muss separat in der
+Rootsourceclosure stehen; seine Phasenumstellung ist kein neuer allgemeiner
+Runtime-/Seatbeltbeweis. Keine neue vollständige Mach-O-/Hostqualifikation wird
+als zusätzlicher Abschlussauftrag erfunden. Die bisherigen tatsächlichen
+Vor-/Nachidentitätsprüfungen und konservative Teilwirkungsabrechnung gelten im
+angepassten Rootpfad weiter. Statische Closure bleibt begrenzt: System/dyld,
+berechnetes dlopen, unbeobachtete Imports und unbekannte Prozesslinien sind
+weiterhin keine vollständige Hostgarantie.
+
+## Auswertung ohne vorweggenommenes Ergebnis
+
+Alle beiden geplanten Fälle, Kosten, Errors, Returns und Endklassen werden
+berichtet. Der neue Client bewahrt vollständige öffentliche Traces und erste
+Aktionsunterschiede; eine nachfolgende lesende Auswertung prüft diese Angaben
+unabhängig. Bis zum ersten Aktionsunterschied wird die tatsächlich gleiche
+Aktions-/Beobachtungspräfixkette geprüft; danach werden Pfade nicht mehr als
+gleiche-Aktions-Seedtest behandelt. Regeländerungen/geschlossene Reaktionen,
+öffentliche Hazardgeometrie und gepaarte bounded Returns werden gemeinsam
+interpretiert. Aktionsunterschied allein ist kein Nutzenbeweis.
+
+Mögliche gültige Ergebnisse sind bessere, gleiche oder schlechtere Policy-
+Returns sowie fehlende bzw. ungeeignete Reaktionen. Negative Ergebnisse werden
+nicht durch neue Starts oder Policyreparatur innerhalb dieses Tests ersetzt.
+Zwei gezielt wiederverwendete Entwicklungsfälle erlauben einen begrenzten
+O08-Befund, keine Learner-/Methodenüberlegenheit, statistische Populationseffekte,
+unabhängigen Finals oder ALE-Leistungsbehauptung. B war zuvor nur ein Replayfall;
+auch dieser Folgetest erzeugt keine zusätzliche Replikationsserie.

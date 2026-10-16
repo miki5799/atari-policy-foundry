@@ -1,0 +1,108 @@
+{
+  "allocator_source_review": {
+    "checks": [
+      "Existing regular registry and existing O_RDONLY lock only, exclusive lock; exact d976 registryhash/146runs/next803 and candidate absence across existing runrecords.",
+      "Current canonical Mainb4aad and committed ledgeraa666 must match byte-for-byte, with803..805 absent.",
+      "Source725clean and49 frozen source hashes, runtime-freezeb877, freshnessmanifest5d555 are bound.",
+      "Reserve803 exploration for the two-arm intentional repetition,804/805 protected-unused; cap128/64perarm/180seconds, no model/auth/CLI/final/automaticretry.",
+      "New preparation must be absent; exclusive new reservation/temp/receipt writes, fsync replacement and retained old runrecords; execution01 remains absent."
+    ],
+    "limit": "Source review only; reviewer did not execute allocator or reread/mutate registry.",
+    "path": "/private/tmp/reserve-seaquest-checkpoint-20261016.py",
+    "required_corrections": []
+  },
+  "assembly_checks": [
+    "Original reused input bytes are pinned before parsing; source/helper code bytes are compared to selected Git objects before stdlib-only execution.",
+    "The existing v2-raw-components helper rechecks selected tree contents and declared raw directory aliases; separate resolved-file-set and external canonical/loadpath comparisons are before/after.",
+    "Final metadata set has18127 unique paths, exactly FILE_INVENTORY members plus FILE_INVENTORY itself;49 source entries. No own actual file-tree or external-library rehash was performed.",
+    "Frozen actual Seaquest source belongs to the previously selected upstream snapshot; original venv invocation, resolved binary and pyvenv.cfg are distinct bound inputs.",
+    "No new Mach-O scan, OS qualification, simulator/JAX/Runtime import, reservation or execution authority is created by assembly."
+  ],
+  "authority_sequence_review": {
+    "decision": "proposed sequence avoids backward hash cycles",
+    "limit": "No actual intent/claim/finalbinding adapter existed in the reviewed inputs; these steps are a reviewed Root proposal, not an implemented or executed claim.",
+    "steps": [
+      "Reserve803..805 under existing registryEX/CAS.",
+      "Commit canonical Mainledger containing reservation/source/freeze, with no future finalBindingSHA.",
+      "Write durable immutable ROOT_INTENT without finalBindingSHA, outside absent probe.output_root.",
+      "Registry consumed-before-attempt refers to IntentSHA, not finalBindingSHA.",
+      "Final binding seals claimedRegistrySHA and committedMainledger.",
+      "Final ROOT_CLAIM seals BindingSHA/WrapperSHA/IntentSHA outside output_root.",
+      "Run actual bound readonlypreflight and per-arm selected closure gates; do not mutate registry/ledger between arms.",
+      "Preserve terminal evidence, actual observed/charged/completed/public/uncertain dimensions, and failures without retries."
+    ]
+  },
+  "concrete_open_integration": {
+    "id": "per-arm-selected-closure",
+    "owner_acknowledgement": "Infrastructure independently confirmed no other hook exists on725 and is preparing the bound wrapper.",
+    "problem": "Neither checks complete current selected file set nor invokes loading_helper.verify_manifest. Existing canonical frozen file bytes can remain valid while a new selected import file or directory alias changes the actual selected context.",
+    "required_action": "Bind a small trusted Root adapter/source that actually invokes the exact selected alias/tree-set gate at BOTH original run_arm entry points. No Common/Runtime rewrite or universal closure claim is requested.",
+    "reviewer_action": "Finding reported only; no foreign source was edited.",
+    "source": "probe725.check_binding/run_arm hash only individually listed paths",
+    "status": "required-by-selected-freeze-contract; Root and Infra informed"
+  },
+  "decision": "assembly-and-allocator-source-accepted; actual bound before-arm adapter still required before native execution",
+  "failure_and_cost_scope": [
+    "Two fixed arms cap64each, reference16 versus prefix8+suffix8; original180second deadline is reused on interrupted arm.",
+    "Prefix terminality is a failed continuation precondition, no reset fallback or replacement.",
+    "Known own roots use direct PID/UID/PPID/kernel-start checks; the failed libproc component is absent.",
+    "The prior f4d/27e guards retain primary/reporting errors and avoid exact total-cost claims without successful reconciled accounting/known-root end/confirmed ledgerrows.",
+    "This pair addresses committed-prefix interactive game restoration, not asynchronous policy restoration, uncertain in-flight effects, nativeCLI+game or unknown-lineage closure."
+  ],
+  "input_hashes": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/research/jaxatari/analyses/seaquest-checkpoint-bytefreeze-20261016/prepare_freeze.py": {
+      "bytes": 13072,
+      "sha256": "fc7db5db33c5d264003dcb75c962b9d3887eaa3eb9cf1ace958f726992b9f649"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/research/jaxatari/analyses/seaquest-checkpoint-freshness-20261016/MANIFEST.json": {
+      "bytes": 1535,
+      "sha256": "5d555d07e9bc840d6d6f9af81cb0ab77cc515b55becf4d688e4901c7d52ebf59"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/BYTE_RECHECK.json": {
+      "bytes": 6323,
+      "sha256": "5a64a281d24a064c1db4b6467d38f1a3fb5fcc3ac12bdf06e47a46efeba0a533"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/FILE_INVENTORY.json": {
+      "bytes": 3808371,
+      "sha256": "7aa0cfc0005c2956901442b9738b5b8ddf5955e7fd90c8c5632e10248cdcd105"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/INPUT_PINS.json": {
+      "bytes": 2613,
+      "sha256": "eafbb86d6d180be9b5690ac4624fa832cae9f4eba6b195fa5f719e6b7cd502d1"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/runtime-freeze.json": {
+      "bytes": 4510951,
+      "sha256": "b8771eb4f9f572a4184c56a3f971e57990647783137b8ac883f3469312d976e0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/source-manifest.json": {
+      "bytes": 7309,
+      "sha256": "64e53265e79110f710809d7d0a65c7dff3a294e6b338d1fb84bb1a5688a8379a"
+    },
+    "/private/tmp/reserve-seaquest-checkpoint-20261016.py": {
+      "bytes": 6323,
+      "sha256": "dc5618ee54d1070eb5e34307f50960cc25ff9cba4553160d7f3803904d205564"
+    }
+  },
+  "reviewed_at_utc": "2026-10-16T11:30:35.187845+00:00",
+  "reviewer_actions": {
+    "actual_tree_or_library_hash_runs": 0,
+    "auth_reads": 0,
+    "metadata_file_reads_and_hashes": true,
+    "model_requests": 0,
+    "native_frames": 0,
+    "registry_writes": 0,
+    "reservations": 0,
+    "root_edits": 0,
+    "runtime_imports": 0,
+    "tests": 0,
+    "workers": 0
+  },
+  "schema": "seaquest-checkpoint-preflight-readonly-review-v1",
+  "source_pins": {
+    "freeze_assembly": "14425aeb2e0405614e4466158aeb2cd24d4079bf",
+    "freeze_evidence": "f8dd400",
+    "freshness_evidence": "cebd0d32e47b38f12bc97c1665023cf613749e24",
+    "loading_helper": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+    "probe": "7252985f8f1aefed375e8a0d30fd37a66ad246f0"
+  }
+}

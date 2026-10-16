@@ -1,0 +1,18 @@
+{
+  "files": {
+    "EVIDENCE.json": "ead96d6793e0fce58613bff20fb4feb0ff1bf39d5057d3da7fec93f567c52b88",
+    "RESULT.md": "772d75ddb1ec43f390eb754f23254da88c9bb049f318b7eb3059ea141816e6cf",
+    "prepared-export/capsule-manifest.json": "2b89068cd11eaa4a3ee69c7b9a1340447513c31b360353e214c1fec2ed189379",
+    "prepared-export/capsule/AGENTS.md": "66fd9f3b0e7dfd3a0aa9161400f41b5ac5e6b83e882c2ff66ae1d288e7391307",
+    "prepared-export/capsule/GAME.md": "e56405a4876f4b1f0d8635d047ffc2094cc4add89fba1f09a286514b97b472ad",
+    "prepared-export/capsule/RUN.md": "cd20f6f1895acc1a65ac6e3979fd816e73b9a750b79249d36021b0828f302952",
+    "prepared-export/capsule/TOOLS.md": "e23a2bdcbf6c57c479680387e1f99385620ef80e7fd459d51dc4bd89940a8676",
+    "prepared-export/capsule/environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+    "prepared-export/capsule/lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+    "prepared-export/case-plan.json": "c03e8b5548e92e631880f164e4d1ee59b0ed96c8d5988263fbcb5f01b834a243",
+    "prepared-export/config.json": "90ec69fd0d62ed88ed31bb326d519a9479b5e6925e24a4bfbd5e30807d67c13c"
+  },
+  "schema": "pong-source-export-analysis-manifest-v1",
+  "scope": "Clean coordinator metadata and generated disabled export only; no raw model/session/auth/game-state content.",
+  "source_commit": "a295c79344fe7fbbf5290482a967f53173e17b27"
+}

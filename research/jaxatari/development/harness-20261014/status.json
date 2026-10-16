@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T11:18:42.473299+00:00",
+  "updated_at": "2026-10-16T11:54:24.092534+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -30,7 +30,12 @@
     "controlled_learning": "work/harness-controlled-learning-20261015",
     "kingkong_root_driver": "work/kingkong-root-driver-20261015",
     "seaquest_quantized_motion": "work/seaquest-quantized-motion-20261015",
-    "kingkong_alias_closure": "work/kingkong-alias-closure-20261015"
+    "kingkong_alias_closure": "work/kingkong-alias-closure-20261015",
+    "game_checkpoint": "work/harness-game-checkpoint-20261016",
+    "pong_preparation": "work/harness-pong-binding-20261016",
+    "kingkong_policy_followup": "work/kingkong-policy-followup-20261016",
+    "kingkong_followup_root": "work/kingkong-followup-root-20261016",
+    "workspace_seal": "work/harness-workspace-seal-20261016"
   },
   "items": [
     {
@@ -148,14 +153,16 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "isolated-toy-worker-qualified-native-comparison-open",
+      "status": "adaptive-original-policy-two-case-followup-prepared-native-comparison-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json",
+        "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/RESULT.md",
+        "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/ROOT_ADAPTER_PLAN.md"
       ],
-      "remaining": "Three actual isolated Toy policy workers qualify adaptive/replay/reset/padding behavior. A relevant predeclared native-game comparison and fresh Root reservation remain; no learner benefit follows."
+      "remaining": "Exactly two original-policy closed-loop cases on explicitly reused diagnosed A/B development starts are prepared on276f06f; source-bound0Frame metadata checks passed. Additive two-case Root adapter, its own execution reservation and one <=8192-frame paired comparison remain. No fresh/unseen/final or learner-benefit claim."
     },
     {
       "id": "O09",
@@ -280,7 +287,7 @@
       "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "controlled-learning-two-local-native-cases-qualified-full-recovery-open",
+      "status": "actual-game-checkpoint-qualified-mutable-workspace-seal-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/joint-recovery",
@@ -295,9 +302,12 @@
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning-native02/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kernel-snapshot-attempt01/ROOT_REVIEW.json",
         "research/jaxatari/scaffolds/game_checkpoint_checks/RESULT.md",
-        "research/jaxatari/analyses/game-checkpoint-source-review-20261016/REVIEW.json"
+        "research/jaxatari/analyses/game-checkpoint-source-review-20261016/REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/seaquest-checkpoint-native/ROOT_NATIVE_REVIEW.json",
+        "research/jaxatari/analyses/seaquest-committed-checkpoint-analysis-20261016/RESULT.md",
+        "research/jaxatari/analyses/o17-completion-review-20261016/RESULT.md"
       ],
-      "remaining": "Actual CLI/Toy controlled-learning cases c086 remain qualified; failed earlier attempt unchanged. Scripted genuine-game checkpoint implementation27e9056 with separate Toy/serializer/failure-metadata qualification and a31d24f source review is ready; exact <=128-frame native freeze/reservation/execution remain. New libproc actual OS attempt failed prelaunch EPERM and is parked. Full natural/unknown lineage remains open; no automatic finals."
+      "remaining": "Actual CLI/Loopback/Toy c086 cases plus unchanged-runtime Seaquest725 committed-prefix checkpoint pair are qualified in finite component scope:128charged/observed/completed frames,0uncertainty, exact33-leaf state/public history, original request no duplicate effect,5 known roots reaped. Concrete remaining gap: bind all mutable learner capsule files/types to pause state and refuse drift before takeover/launch. No additional universal lineage, private asyncworker restoration or generic CLI+game prerequisite is inferred. Earlier failed artifacts remain."
     },
     {
       "id": "O18",
@@ -394,7 +404,7 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "kingkong-native-public-binding-qualified-other-selected-preparation-open",
+      "status": "kingkong-native-qualified-pong-opt-in-source-export-prepared",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
@@ -404,9 +414,10 @@
         "research/jaxatari/development/harness-20261014/reports/REPORT_007.md",
         "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
         "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json",
+        "research/jaxatari/analyses/pong-source-export-20261016/RESULT.md"
       ],
-      "remaining": "Selected KingKong Foundation binding now completed six actual public-API phases with24576 exact frames and retained source/loading/isolation identity. Additional provisional Pong mechanism preparation and eventual explicitly commissioned learner/final contracts remain separate; this local diagnostic is no learner run."
+      "remaining": "KingKong selected native binding is qualified in prior24576-frame scope. Pong selected reactive extension now has disabled opt-in six-file export, corrected source-pinned public manual and4 targeted0Frame checks; native/public semantics or equivalent retained proof and narrow execution contract remain. Proposed192-frame semantics probe is unallocated,14976 reactive comparison separate; no learner/final qualification."
     },
     {
       "id": "O25",
@@ -465,7 +476,8 @@
     "reports/REPORT_005.md",
     "reports/REPORT_006.md",
     "reports/REPORT_007.md",
-    "reports/REPORT_008.md"
+    "reports/REPORT_008.md",
+    "reports/REPORT_009.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -556,28 +568,42 @@
     "kingkong_raw_analyzer": "95fd2d92151d2021a4550d75ef5c4e7fa0b73b2d",
     "game_checkpoint_source": "27e90567764d0ea3020076aa551c080d278df350",
     "game_checkpoint_source_review": "a31d24ff79cc28a479eb3402613f7f79a19c4c78",
-    "kingkong_native_analysis_evidence": "91ae644efc507d26d683d96d228bc564580ebed2"
+    "kingkong_native_analysis_evidence": "91ae644efc507d26d683d96d228bc564580ebed2",
+    "seaquest_checkpoint_native_source": "7252985f8f1aefed375e8a0d30fd37a66ad246f0",
+    "seaquest_checkpoint_wrapper": "e6af6f9853e72d1a7ff99d04febb0807610318e3",
+    "seaquest_checkpoint_wrapper_evidence": "19958a0296b1b46d8699ef0e14b15461534d4079",
+    "seaquest_checkpoint_canonical_reservation": "24c6bf8b44c3ab4ede8a6bc005560eb80524a91b",
+    "seaquest_checkpoint_independent_analysis": "c4e37a4940df38261d25ab3e24252c2ef32cce1f",
+    "o17_criteria_review": "ddb5632f93d9aa8b5dc75dfdae301c2f6cfad7be",
+    "kingkong_policy_followup_source": "276f06f2912f2b75162b366d07a514ad3391222d",
+    "kingkong_policy_followup_evidence": "37e3bc7946c64f7010b0b5f15852ae6856943343",
+    "pong_preparation_source": "a295c79344fe7fbbf5290482a967f53173e17b27",
+    "pong_preparation_evidence": "b442144d87c451dd7153e61a7a0b9fc6a716c44b"
   },
   "latest_report_scope": {
-    "new_game_frames": 24576,
+    "new_game_frames": 128,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
     "new_auth_imports": 0,
-    "new_seed_reservations": 5,
+    "new_seed_reservations": 3,
     "protected_unused_seeds": [
-      100001801,
-      100001802
+      100001804,
+      100001805
     ],
     "historical_protected_unused_seeds_retained": [
       100001794,
-      100001795
+      100001795,
+      100001801,
+      100001802
     ],
     "verified_items_in_scope": 18,
+    "open_items": 9,
     "new_loopback_requests": 0,
     "new_cli_launches": 0,
     "new_real_sdk_faux_calls": 0,
-    "new_successful_seatbelt_controller_workers": 8,
-    "qualification": "Report008 local-only cut: selected0Frame qualifier2workers + actual6-phase KingKong24576 nativeframes, exact cost/closure/postidentity and relevant fixed-action bomb variation. O07 finite versioned scope and O27 adopted planning matrix verified; O08 adaptiveA/B remains open. Seaquest128-frame diagnostic local source/Toy/failure-metadata preparation only. Kernel OS prelaunch EPERM failed/parked. No real model inference/auth/learner/finals."
+    "new_policy_workers": 0,
+    "known_native_probe_process_roots": 5,
+    "qualification": "Report009 local-only cut: one source-frozen reserved Seaquest128-frame committed-prefix pair, exact private/public states and original receipt, all known roots reaped. O17 mutable learner workspace identity remains open. O08 two-case client and Pong disabled source/export only; no runtime integration, model/auth/learner/finals."
   },
   "execution_mode": {
     "mode": "local-tests-only",
@@ -589,9 +615,11 @@
   "current_work": {
     "date": "2026-10-16",
     "mode": "local-tests-only",
-    "previous_goal_turn": "Development resumed after pause; no development or game execution during pause.",
-    "kingkong": "native six-phase diagnostic completed:24576charged/observed/completed,0uncertainty; relevant fixed-action bomb variation A/B, exact R triple/A repeat; independent analysis pending",
-    "game_checkpoint": "Implementation27e9056/Evidence7252985 and independentSourceReviewa31d24f accepted local scope. Two failure reporting fixes qualified; native128Frameattempt remains unreserved/unexecuted.",
-    "next_report": "REPORT_008.md"
+    "kingkong": "Six-phase24576-frame native diagnostic and independent raw recomputation complete; O08 additive original-policy two-case client276f prepared, <=8192 followup unreserved/unexecuted; narrow Root adapter in implementation.",
+    "game_checkpoint": "Seaquest725/wrappere6af native pair completed128 exact frames after canonical reservation24c; independentc4e portable analysis verified. Registryterminalb149; protected804/805 unused.",
+    "workspace_seal": "O17 concrete mutable capsule inventory/identity gap, isolated implementation on89d7 production-byte-equal c086 base; no new native/CLI run authorized by this report.",
+    "pong": "a295 source/b442 evidence: disabled opt-in export, corrected native-source manual,4 local0Frame checks. No native execution/reservation.",
+    "latest_report": "REPORT_009.md",
+    "next_report": "REPORT_010.md"
   }
 }

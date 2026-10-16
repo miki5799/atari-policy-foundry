@@ -1,5 +1,23 @@
 # Current research state
 
+## Seaquest finite checkpoint verified — 16 October 2026
+
+One reserved scripted native Seaquest pair completed exactly128 charged,
+observed and completed frames,0 uncertainty:64 frames/16 decisions/17 historyrows
+per arm. Committed-prefix hardkill/resume restores all33 private state leaves,
+public history/session/budget/deadline and original request without duplicate
+effect. Five known process roots reaped; both short sessions remain live.
+Source7252985/wrappere6af6f9, canonical preexecution reservation24c6bf8,
+terminal registryb149eaa0; nextseed100001806, guards804/805 reserved-unused.
+Independentc4e37a4 rechecks raw states, histories, SQLite and source receipts.
+Report009 retains18/27 verified;9 open. O17 now has its actual game component;
+the concrete remaining gap is mutable learner capsule identity at pause/resume.
+O08 two-case original-policy followup and Pong disabled export are prepared,
+unreserved/unexecuted.0 model/auth/CLI/learner/finals/retry; local tests only.
+Evidence/report: research/jaxatari/development/harness-20261014/
+{diagnostics/seaquest-checkpoint-native,reports/REPORT_009.md,status.json}.
+Older entries below retain their original report/reservation scope.
+
 ## Seaquest finite checkpoint diagnosis reserved — 16 October 2026
 
 Exactly one <=128-native-frame scripted pair is reserved on clean7252985:

@@ -1,0 +1,85 @@
+# O24 Pong: source and export preparation only
+
+Begin coordination at current main:AGENTS.md, AGENT_START.md and the relevant
+PROJECT_STATE.md entry. This working branch starts from Foundation
+1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc. Older journals do not override the
+current local-tests-only instruction. Seaquest725 and the Rootwrapper branch
+remain separate and unchanged; Root alone updates main and reserves executions.
+
+The opt-in revision `a3.2-pong-public-semantics-preparation.1` supplies a disabled
+coordinator export for the selected Pong extension. It does not add Pong to the
+normal Foundation game allowlist. Existing runtime.py, projection.py (including
+decode), Environment/Lab, folds, broker, storage, scoring and launcher bytes must
+equal the Foundation base. No new simulator adapter, learner, final or native
+runner is implemented. No O17/O18 or unrelated game-family merge.
+
+The preparation exports exactly six public files: AGENTS.md, RUN.md, GAME.md,
+TOOLS.md, environment.py and lab.py. The two Python clients are copied unchanged.
+Private config/case-plan/manifest files live outside the public capsule. Public
+instructions declare repeat4, sticky0, zero startup no-ops, the unallocated
+192-native-frame ceiling, current DevelopmentFolds role names and public source
+pins. Protected seed IDs stay private. No historical policy, raw state, findings,
+auth, session or model context is exported.
+
+DevelopmentFolds may remain unassigned (`null`) in a disabled export. Optional
+metadata assignments must contain exactly one uint32 exploration seed and one
+unused guard each for validation-a and validation-b, globally disjoint under
+unchanged normalize_folds. Their presence is explicitly not a reservation. Root
+must allocate/claim the actual seeds and provide the complete execution contract,
+runtime/package/asset/loader freeze and original safety deadline before frames.
+No code here reads, creates or writes the shared registry or canonical ledger.
+
+The old4.0.0 EXPERIMENT.json is preserved as historical source, never imported as
+this new configuration. `source_identity` hashes committed preparation/public
+files and unchanged Foundation Python sources, checks them against current Git
+bytes and records current branch/commit. Native source is bound to
+c805a3db961c9d1a503af5791b320965d337b02c and fixed hashes for jax_pong.py and
+environment.py. This is a selected source closure, not a full loading freeze.
+An unexpected source change refuses preparation before output creation. No source
+code under the upstream repository is imported or executed.
+
+The public manual is corrected using those exact native bytes: reset starts with
+nonzero ball velocity; step calls ball movement without waiting for FIRE. FIRE
+can boost player-contact ball speed. RIGHT/RIGHTFIRE move the player paddle up,
+LEFT/LEFTFIRE down; UP is mapped to NOOP by Runtime. Paddle inertia and clipping
+are visible source semantics. Direction aliases do not imply identical later
+ball-contact dynamics. These statements are source-reviewed, not a new native
+trajectory or cartridge-equivalence result.
+
+## Opt-in preparation interface
+
+```
+python3 -I -B <absolute pong_diagnostic/prepare.py> \
+  --opt-in-diagnostic-preparation --upstream <existing pinned upstream> \
+  --destination <new retained directory> [--development-folds <metadata.json>]
+```
+
+No launch/execute flag exists. The caller must choose a new destination; partial
+exports remain after failure. Config always declares execution_authorized=false,
+learner_enabled=false, final_evaluation_enabled=false, model=null, no reservation,
+no runtime freeze and no allocated deadline. It is not accepted by the ordinary
+Foundation start contract. A later runner cannot obtain execution authority merely
+by editing those flags; it needs its own reviewed source and Root authority.
+
+The metadata plan describes6 resets of the same intentionally reused exploration
+seed, actions NOOP/RIGHT/LEFT/UP/RIGHTFIRE/LEFTFIRE,8 decisions each. At repeat4
+this is <=192 total native frames, not192 new mandatory frames: adequate existing
+exact-source evidence can make a proposed probe redundant after Root review.
+Any eventual early end, failure or uncertainty retains all costs; no automatic
+retry, replacement, controller repair or extension. No independent panel mean.
+
+The14976-frame controller/replay draft and public-prefix isolation gate remain a
+different unallocated question. This source/export preparation neither establishes
+reactive adaptation nor completes O24's later selected binding/native/learner
+criteria. Root may choose the next smallest missing evidence rather than run the
+whole draft.
+
+## Targeted local qualification
+
+After committing the source, run only test_prepare.py. Tests use metadata exports,
+exact source ASTs and synthetic packed public objects. They do not import JAX,
+instantiate Runtime, call native game methods, reset/step any simulator, launch
+CLI/models or read auth. They check opt-in/default refusal, six-file public/private
+boundary, current folds, action translation, unchanged decoder output, plan budget
+and drift refusal before output creation. Native mechanics, loading closure,
+execution isolation, frame accounting and later comparative outcomes remain open.

@@ -1,0 +1,14 @@
+{
+  "changed_paths": [
+    "research/jaxatari/diagnostics/kingkong_followup/CONTRACT.md",
+    "research/jaxatari/diagnostics/kingkong_followup/ROOT_HANDOFF.json",
+    "research/jaxatari/diagnostics/kingkong_followup/client.py",
+    "research/jaxatari/diagnostics/kingkong_followup/contract.py",
+    "research/jaxatari/diagnostics/kingkong_followup/qualify_metadata.py"
+  ],
+  "client_base": "5eef3127f96284290db908b9bace1c65a1573987",
+  "foundation_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "foundation_git_blob_records_identical": 138,
+  "foundation_git_records_sha256": "8e7f5b087b43d4717eb7f5ed9559f57ba82bec629734bc658ed00a5e6df49e54",
+  "root_base": "87585956a85fe5298f0a2e0dcf86259b05bda6a0"
+}

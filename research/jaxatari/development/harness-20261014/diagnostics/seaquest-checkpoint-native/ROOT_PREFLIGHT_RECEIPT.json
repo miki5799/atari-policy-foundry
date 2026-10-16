@@ -1,0 +1,13 @@
+{
+  "scope": "Tool stdout captured for the single readonly --check invocation, no native execution",
+  "status": "readonly-check-passed",
+  "at_unix": 1792150542.935905,
+  "resolved_files": 18053,
+  "frozen_paths": 18127,
+  "external_files": 7,
+  "external_load_paths": 7,
+  "runtime_imports": 0,
+  "gameframes": 0,
+  "wrapper_source_commit": "e6af6f9853e72d1a7ff99d04febb0807610318e3",
+  "binding_sha256": "1a58a52574337adb56e1775aa524a67dd0ec26b3a7d055e33d966f0cff660704"
+}
