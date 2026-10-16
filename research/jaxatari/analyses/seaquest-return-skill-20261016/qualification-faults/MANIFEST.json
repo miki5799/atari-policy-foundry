@@ -1,0 +1,66 @@
+{
+  "schema": "o13-targeted-fault-manifest-v1",
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "files": {
+    "EVIDENCE.json": {
+      "bytes": 6464,
+      "sha256": "881c97b8f39adf932c906e1631b11801643f58e7841042af769a80eca537dcc9"
+    },
+    "RESULT.md": {
+      "bytes": 2531,
+      "sha256": "d1f1da6fcff679a049c23b593e54f1d43b2d97a2f268507c17e64af68a340df7"
+    },
+    "evidence/attempt01/INVOCATION.json": {
+      "bytes": 634,
+      "sha256": "76a8a312a97b70684b970a94aaf11b6b6f27650605c7510b4414107861943274"
+    },
+    "evidence/attempt01/RESULT.json": {
+      "bytes": 600,
+      "sha256": "005726de890d38620dbefe5f07e36d4adf5cc5e2ed530832ce097aa937a2ac4a"
+    },
+    "evidence/attempt01/stderr.txt": {
+      "bytes": 561,
+      "sha256": "37cb561b176646bf6993e38e0d73b447142667b37b4eaf69d13ec358dfcae40d"
+    },
+    "evidence/attempt01/stdout.txt": {
+      "bytes": 254,
+      "sha256": "5ed61c73ec2c029e3e130873526c47544ef911e86ae5e302efa16b161a1ba472"
+    },
+    "source-snapshot/CONTRACT.md": {
+      "bytes": 11261,
+      "sha256": "442714145974067794d74be843086920bc6fcf15438d674a21441eb92392df76"
+    },
+    "source-snapshot/SOURCE_CLOSURE.json": {
+      "bytes": 3477,
+      "sha256": "4e0f8f397a6d22a33ac0c55aad352e5adf088106657d5b4b233f24b5f10761a0"
+    },
+    "source-snapshot/bypass_policy.py": {
+      "bytes": 6139,
+      "sha256": "48c1d5b2c30fe1431105e848be5fb924b3d7bca997959b92a6f06c394b2462a8"
+    },
+    "source-snapshot/collector.py": {
+      "bytes": 25686,
+      "sha256": "f39a6c71ce9a874d12565e3d4bdde4e4de7d710d44b35971d5a21fcd8b2d9b3d"
+    },
+    "source-snapshot/contract.json": {
+      "bytes": 1979,
+      "sha256": "4b5b4885fa5e54e0a94b0343a11d0be9cc445f973312f75ef36b37223829c363"
+    },
+    "source-snapshot/observer.py": {
+      "bytes": 4932,
+      "sha256": "7e9cd23991078dbd67b1f1bf00ab3055d41dbee49a6e3339c8b039606f312411"
+    },
+    "source-snapshot/original_policy.py": {
+      "bytes": 6955,
+      "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3"
+    },
+    "source-snapshot/qualify_faults.py": {
+      "bytes": 7727,
+      "sha256": "75d3e1b8c576f2c87b00f92606de89deed6cd7bc782de8e94fecdd7883eaabd1"
+    },
+    "source-snapshot/qualify_pure.py": {
+      "bytes": 13414,
+      "sha256": "2eeb048a016069999676544e428af091018b59e685e987e97a83062fa1789319"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T13:13:55.886679+00:00",
+  "updated_at": "2026-10-16T13:51:10.242077+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -40,7 +40,8 @@
     "foundation_pi": "work/harness-foundation-pi-20261016",
     "pong_contract": "work/harness-pong-contract-20261016",
     "journal_contract": "work/harness-journal-contract-20261016",
-    "foundation_pi_conformance": "work/harness-foundation-pi-conformance-20261016"
+    "foundation_pi_conformance": "work/harness-foundation-pi-conformance-20261016",
+    "o13_return_skill": "work/harness-o13-return-20261016"
   },
   "items": [
     {
@@ -243,14 +244,23 @@
       "intended_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "empty-own-run-capability-capsule-qualified-benefit-open",
+      "status": "historical-learner-return-reuse-source-and-targeted-pure-components-accepted-native-comparison-pending",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
         "research/jaxatari/development/harness-20261014/diagnostics/own-capabilities/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md"
+        "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md",
+        "research/jaxatari/analyses/o13-return-planner-proposal-20261016",
+        "research/jaxatari/analyses/o13-return-planner-peer-review-20261016",
+        "research/jaxatari/analyses/o13-publictrace-oracle-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/ROOT_DESIGN_ADOPTION.json",
+        "research/jaxatari/analyses/seaquest-return-skill-20261016/qualification",
+        "research/jaxatari/analyses/seaquest-return-skill-20261016/qualification-faults",
+        "research/jaxatari/analyses/o13-return-skill-source-review-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/ROOT_COMPONENT_REVIEW.json",
+        "research/jaxatari/analyses/harness-27-completion-audit-20261016"
       ],
-      "remaining": "Technical opt-in eight-file empty capability capsule, finite canonical packing/static freeze, isolated workers and Toy broker are locally accepted. O13 still requires learner-authored reuse/composition/planning cost and controlled benefit comparison. The extra capsule files/TOOLS are a new context factor; full Supervisor lifecycle not qualified."
+      "remaining": "OriginalO13 remains open until actual executable return_position reuse/current-x ablation is bound and the fixed four-case comparison reports range,costs and possible null/negative benefit. Local source/pure basis47d/bf415/312 accepted: initial11checks remain1834/674 only, corrected3groups/4cannedcalls separately. Actual source/loading/alias/isolation/outer qualification, canonical declared-reuse reservation and Rootauthority still future; no native allocation/launch. No general skill architecture, fresh learners or finals are additional completion requirements."
     },
     {
       "id": "O14",
@@ -349,7 +359,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
       ],
-      "remaining": "Maintain accepted local v2 semantics and explicit unknown provider usage. Foundation telemetry9e4afc0 and separate Pi-v2 c322de3 have scoped local evidence; controlled resume composition native attempt failed and actual study selection remain separate. No full provider/runtime storage claim."
+      "remaining": "Maintain accepted finite local v2 semantics and explicit unknown provider usage. Foundation9e4 and Pi-v2c322 evidence retain their scopes; the earlier failed native resume composition is preserved historically, while later c086 actual localCLI/Toy,725 actualSeaquest128-frame checkpoint and792 controlled workspace seal are accepted separately underO17. Actual independent study selection/provider usage remain deferred. No full provider/runtime storage or new complete integration claim."
     },
     {
       "id": "O19",
@@ -493,7 +503,7 @@
         "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json"
       ],
-      "remaining": "Maintain the adopted nine-game question/readiness/cost/exclusion/revision matrix. KingKong is initial internal journal/component core; Pong reactive extension remains unready under O24; DonkeyKong optional learner replication. Old six-game cohort exploratory, no external ALE claim. This planning completion does not complete the actual pilot, O08 or future binding qualification."
+      "remaining": "Maintain the adopted nine-game question/readiness/cost/exclusion/revision matrix. KingKong is initial internal journal/component core; its finite O08 development policy/replay comparison is now accepted. Pong selected source/synthetic binding/sensor/run-contract preparation is now accepted underO24, without new native Pong or learner performance. Actual pilot remains unexecuted; later commissioned runs need their own runtime/loading/reservation gates. DonkeyKong optional learner replication; old six-game cohort exploratory, no external ALE claim."
     }
   ],
   "reports": [
@@ -507,7 +517,8 @@
     "reports/REPORT_008.md",
     "reports/REPORT_009.md",
     "reports/REPORT_010.md",
-    "reports/REPORT_011.md"
+    "reports/REPORT_011.md",
+    "reports/REPORT_012.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -627,26 +638,36 @@
     "foundation_pi_conformance_evidence": "d7b40cd8073aaecf1e843df5e5a06d7ad467899e",
     "pong_contract_source": "4ce8a1165861ee14df3a12caacbdf3889cc7e0db",
     "pong_contract_evidence": "9771b646d535be050cd9c18c0c6ade49cdc3cebf",
-    "pong_contract_peer": "080c3623afbb65ab95814a10e32a045857ea7eeb"
+    "pong_contract_peer": "080c3623afbb65ab95814a10e32a045857ea7eeb",
+    "o13_question_initial": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+    "o13_question_corrected": "bacdffb6f4c859b7cabc325ec2d7b6f1b854d5b3",
+    "o13_question_peer": "edfc46632ab6fd705c662370428325cd4fae3b2f",
+    "o13_historical_public_oracle_source": "2afa9c795874d0fd01f29065a4cbd3f8ad1ddf73",
+    "o13_historical_public_oracle_evidence": "2c9979a9fa36d96aaaf9c8ac8f6f307fe31c3a97",
+    "o13_collector_initial_source": "1834baccff7b59773f31e75e9b679150d639b499",
+    "o13_collector_initial_evidence": "67478ec451dc461ef10dd571f1ecb69cde5e3f03",
+    "o13_collector_initial_peer": "7539eadb5d81dfa84a4a0bb89534fb1776dddef8",
+    "o13_collector_corrected_source": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "o13_collector_corrected_evidence": "bf415e7c5f918cd21a7df25dcde99e9030cf6681",
+    "o13_collector_corrected_peer": "3124750ce578558bd572e33056afffb4c0ddc689",
+    "whole_27_original_criteria_audit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02"
   },
   "latest_report_scope": {
-    "new_game_frames": 8192,
+    "new_game_frames": 0,
     "new_seed_reservations": 0,
-    "new_execution_reservations_reusing_starts": 1,
+    "new_execution_reservations_reusing_starts": 0,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
     "new_auth_imports": 0,
     "new_final_episodes": 0,
     "new_learner_cli_launches": 0,
-    "pi_sandbox_python_preflights_including_first_failure": 11,
-    "new_real_sdk_faux_sessions": 4,
-    "new_real_sdk_faux_calls": 6,
-    "pi_sdk_stream_attempts": 8,
-    "toy_charged_units": 36,
-    "toy_execution_observed_units": 28,
-    "toy_completed_units": 28,
-    "toy_uncertain_charged_units": 0,
-    "toy_public_history_units": 24,
+    "new_real_sdk_faux_sessions": 0,
+    "initial_pure_checks_on_source1834": 11,
+    "corrected_targeted_groups_on_source47d": 3,
+    "corrected_canned_collector_calls": 4,
+    "joint_full_suite_on_corrected_source": false,
+    "whole_plan_read_only_inputs": 145,
+    "whole_plan_manifest_members_checked": 229,
     "verified_items_in_scope": 23,
     "open_items": 4,
     "protected_unused_seeds": [
@@ -657,7 +678,7 @@
       100001804,
       100001805
     ],
-    "qualification": "Report011 accepts O08finite8192-frame predeclared development comparison, O03explicit disabled study contract/7metadata checks, O24Pong10source-synthetic checks, O15technicalFoundationPi component chain with3failed-retained attempts and targeted4thabort/stop/selectedASTfreeze pass.0productive model/auth/learner/finals. Native original receipts and staged analyzer failures preserved."
+    "qualification": "Report012: all27 originalcriteria read-only audit confirms23scope-complete/4open; O13concrete learner provenance/design,independent17-event historicalPublicoracle,11initialpurechecks then3peerfindings and3targetedcorrectedgroups/4cannedcalls accepted only as local components.0actual Rootauthority/reservation/native/provider/auth/independentlearner/finals. Original failed-source limits and historical report cuts preserved."
   },
   "execution_mode": {
     "mode": "local-tests-only",
@@ -675,8 +696,9 @@
     "journal_contract": "O03accepted7c9/edb8/9fc2 contract scope;6.1/xhigh,22equal fields,onlyRUNintervention,6slots/3pairs/100Klearning. Unallocated panels/futurefreeze/O20deferred;0model/learner.",
     "pong": "O24selectedsource/syntheticcontract4ce8/9771/080c accepted;0newPongnative orlearner/final.",
     "pi": "O15technicalcomponentaccepted.01preflightfailure,02parity+checkpointederror with incorrectfixture,03actualabort+fixturefailure,04targetedabort/strictstop/5originalASTfreeze passed. No successful full-series rerun;0model/auth/game.",
-    "capabilities": "O13next:read-only concrete return_position learner-artifact reuse/ablation question; no native allocation/authority/launch authorized yet.",
-    "latest_report": "REPORT_011.md",
-    "next_report": "REPORT_012.md"
+    "capabilities": "O13historical learner return_position reuse/current-x ablation: local component47d/bf415/312 accepted; prior1834/674/753 preserved with3findings. Independent historicaloracle2c997,17events. Native source/loading/outer/authority preparation next;4fixed reused-development796/797 cases<=65536 prospective only,0allocation/launch/newutility.",
+    "latest_report": "REPORT_012.md",
+    "next_report": "REPORT_013.md",
+    "whole_plan_audit": "Independent6819 checks all27 originalcriteria,145inputs/229manifestmembers,9run-policy artifacts/4curatedLoopbackrequests;23scope-complete/4open confirmed,no functional reopen. CurrentO18/O27stale Remaining metadata corrected separately7ce9;4900cut preserved."
   }
 }

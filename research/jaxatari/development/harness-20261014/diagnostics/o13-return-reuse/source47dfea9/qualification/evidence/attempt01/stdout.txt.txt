@@ -1,0 +1,1 @@
+{"tests": 11, "failures": 0, "errors": 0, "actual_policy_calls": 0, "actual_runtime_imports": 0, "native_frames": 0, "models_auth_sdk_registry": 0, "forbidden_implementation_modules_loaded": [], "scope": "Pure source/observer/canned metadata callbacks only"}

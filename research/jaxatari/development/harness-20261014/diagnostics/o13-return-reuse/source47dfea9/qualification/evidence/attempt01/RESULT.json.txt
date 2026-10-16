@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "elapsed_seconds": 0.5120408535003662,
+  "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+  "native_frames": 0,
+  "sdk_models_auth_registry": 0,
+  "stdout_sha256": "89b9d10e4882bfb4c2a993146ebbb6210fa3f7e00561b2000b94b2f3267981f3",
+  "stderr_sha256": "a51f567d9d5dc89cedd3ec0541a537323a193031d1f0f18eb6ac90ba613a3cba"
+}

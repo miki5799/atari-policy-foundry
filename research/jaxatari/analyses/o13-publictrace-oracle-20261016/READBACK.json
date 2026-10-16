@@ -1,0 +1,41 @@
+{
+  "schema": "o13-publictrace-oracle-readback-v1",
+  "source_commit": "2afa9c795874d0fd01f29065a4cbd3f8ad1ddf73",
+  "source_sha256": "76e136565ab0627f9ad8af3ea37e5a8e25b4b4c86570b427bd7e1e071cfdcb09",
+  "proposal_commit": "bacdffb6f4c859b7cabc325ec2d7b6f1b854d5b3",
+  "execution": "Exactly one build_oracle.py invocation, exit0, historical-public-readback-only,17fixed activations and52golden rows",
+  "interpreter": {
+    "version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14"
+  },
+  "imports_scope": "Python standard library only; no implementation, observer or policy imports",
+  "fixed_activation_indices_not_selected_after_outcomes": true,
+  "direct_window_scan_not_full_stateful_observer_qualification": true,
+  "secondary_agreement": "Operations and Research agreed before source pin: visible after-Player.y<=46 until inclusive first success/loss or expiry/casecensor; no Oxygen/Surface filter; public AABB widths; absent objects N/A",
+  "actual_summary": {
+    "activations": 17,
+    "refill_success": 13,
+    "public_life_loss": 3,
+    "window_expired": 1,
+    "case_censor": 0,
+    "missing_player_samples": 0,
+    "life_increase_samples": 0
+  },
+  "declarative_boundary_cases": {
+    "count": 9,
+    "executed_by_observer_or_policy": false
+  },
+  "raw_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/o13-publictrace-oracle-20261016/attempt01",
+  "new_effects": {
+    "policy_or_observer_execution": 0,
+    "runtime_imports": 0,
+    "workers": 0,
+    "native_frames": 0,
+    "models": 0,
+    "auth": 0,
+    "registry_or_reservations": 0
+  },
+  "unchanged_design_or_seed_horizon_selection": true,
+  "O13_completion_or_new_utility_claim": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "o13-three-fault-fix-independent-peer-v1",
+  "date": "2026-10-16",
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "evidence_commit": "bf415e7c5f918cd21a7df25dcde99e9030cf6681",
+  "previous_source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+  "previous_review_commit": "7539eadb5d81dfa84a4a0bb89534fb1776dddef8",
+  "evidence_manifest_sha256": "b3fd705e11d1d139520835e3c7eb33f0ad8a1a8d5cfb66d129de8f325ff79484",
+  "evidence_record_sha256": "881c97b8f39adf932c906e1631b11801643f58e7841042af769a80eca537dcc9",
+  "evidence_file_readbacks": {
+    "EVIDENCE.json": {
+      "hash_and_size_match": true
+    },
+    "RESULT.md": {
+      "hash_and_size_match": true
+    },
+    "evidence/attempt01/INVOCATION.json": {
+      "hash_and_size_match": true
+    },
+    "evidence/attempt01/RESULT.json": {
+      "hash_and_size_match": true
+    },
+    "evidence/attempt01/stderr.txt": {
+      "hash_and_size_match": true
+    },
+    "evidence/attempt01/stdout.txt": {
+      "hash_and_size_match": true
+    },
+    "source-snapshot/CONTRACT.md": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/SOURCE_CLOSURE.json": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/bypass_policy.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/collector.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/contract.json": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/observer.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/original_policy.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/qualify_faults.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    },
+    "source-snapshot/qualify_pure.py": {
+      "hash_and_size_match": true,
+      "matches_qualified_source_git_bytes": true
+    }
+  },
+  "verdict": "The three concrete collector findings are closed within the declared local component scope; no additional required correction found",
+  "finding_disposition": {
+    "F1": {
+      "closed": true,
+      "source": "collector.py152-184,348-366",
+      "scope": "No positive leaf successor flag; ACK/hash after writer return; separate actual Root successful-exit/closure/result/postfreeze commit still necessary"
+    },
+    "F2": {
+      "closed": true,
+      "source": "collector.py338-366",
+      "scope": "technical/cleanup failure independent of preserved valid gameplay and pending/successful write ACK"
+    },
+    "F3": {
+      "closed": true,
+      "source": "collector.py123-149,326-328",
+      "scope": "Save original body exception before both stream closes, retain both extra errors"
+    }
+  },
+  "targeted_qualification": {
+    "groups": 3,
+    "canned_collector_calls": 4,
+    "exit_code": 0,
+    "healthy_gzip_and_ack_reference": true,
+    "synthetic_root_schema_not_real_authority": true,
+    "after_full_json_effect_failure": true,
+    "both_stream_close_attempts_asserted": true,
+    "nonzero_exit_and_changed_result_refused": true
+  },
+  "historical_11_checks_remain_only_at": "1834bacc/67478ec; not reexecuted or requalified on47d",
+  "unchanged_from_1834": [
+    "observer.py",
+    "original_policy.py",
+    "bypass_policy.py",
+    "seven selected family files"
+  ],
+  "new_own_review_actions": {
+    "tests": 0,
+    "implementation_imports": 0,
+    "workers": 0,
+    "native_frames": 0,
+    "SDK_models_auth": 0,
+    "registry_reservations_authority": 0
+  },
+  "remaining_scope": [
+    "Actual Root source/loading/runtime/outer/ledger/authority gate",
+    "Controlled4case gameplay and total costs/possible utility; O13 remains open"
+  ],
+  "no_universal_filesystem_powerloss_claim": true
+}

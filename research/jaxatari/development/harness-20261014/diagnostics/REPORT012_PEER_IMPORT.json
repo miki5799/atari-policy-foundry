@@ -1,0 +1,22 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T13:54:14.520070+00:00",
+  "imports": [
+    {
+      "commit": "2b9ca4dd83b5aa353394f145d248118494e4d83e",
+      "directory": "research/jaxatari/analyses/report012-operations-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "a0bd7cd030eb6a700ddce053cb3c723b3a43501d8ccc3eaa4b1c11dac8f230b7",
+          "bytes": 197
+        },
+        "REVIEW.json": {
+          "sha256": "4735832b089be88b61ccdf074f39167c36cdb14d4bf01da44227c6bba748695f",
+          "bytes": 3140
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

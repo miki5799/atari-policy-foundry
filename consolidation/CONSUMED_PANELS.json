@@ -20041,5 +20041,32 @@
     "toy_uncertain_units": 0,
     "toy_public_history_units": 24,
     "limits": "Publication adds no consumption.8192gameframes recorded exactly once in execution entry;Pi counters are synthetic Toyunits,not gameplay. O03planning/runconditions andO24preparation, O15technicalconformance scopes only. O01/O02/O20realmodels deferred;O13stillopen. Original execution receipts unchanged;terminal metadata-onlyCAS separately recorded."
+  },
+  "harness_development_milestone_012_20261016": {
+    "date": "2026-10-16",
+    "kind": "read-only-original-criteria-audit-and-local-o13-component-preparation",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_012.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 23,
+    "open_items": 4,
+    "newly_verified": [],
+    "native_frames_consumed": 0,
+    "new_seed_reservations": 0,
+    "new_execution_reservations": 0,
+    "model_inferences": 0,
+    "auth_imports": 0,
+    "new_learner_runs": 0,
+    "sdk_sessions": 0,
+    "initial_pure_checks_source1834": 11,
+    "corrected_targeted_groups_source47d": 3,
+    "corrected_canned_collector_calls": 4,
+    "joint_full_suite_on_corrected_source": false,
+    "original_criteria_audit_commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+    "o13_component_source": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "o13_component_evidence": "bf415e7c5f918cd21a7df25dcde99e9030cf6681",
+    "o13_component_peer": "3124750ce578558bd572e33056afffb4c0ddc689",
+    "prospective_native_ceiling_not_a_reservation": 65536,
+    "limits": "Historical17-event Publicoracle and pure callbacks are not new gameplay or measuredutility. Actual native source/loading/outer/Rootauthority and declared reuse reservation remain future. Original test pins and3peerfindings preserved; no new models/auth/learners/finals. O01/O02/O20user-deferred, O13stillopen; full goal active."
   }
 }

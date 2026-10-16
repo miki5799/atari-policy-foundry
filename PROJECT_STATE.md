@@ -1,5 +1,23 @@
 # Current research state
 
+## Original27 criteria audited; O13 local components prepared —16 October2026
+
+Report012 confirms23 scoped completions/four open:O01/O02/O13/O20. Independent
+6819 binds145inputs/229manifestmembers to originalcriteria; no functional reopen.
+CurrentO18/O27stale remaining metadata corrected separately; historical cuts kept.
+O13adopts historical learner return_position reuse versus exact current-x body
+ablation on40786/v412, unchanged family Runtime/Worker. Old Publicoracle2c997:
+17fixed windows/13successes/3losses/1expiry,not newutility. Initial1834/67411pure
+checks retained; peer7539 found3collector gaps. Corrected47d/bf4153targetedgroups/
+4cannedcalls and312peer close after-write successor/technical-status/stream-close
+primary gaps. Root accepts local components only. Four fixed reused-development
+796/797cases<=65536frames prospective,unreserved/unstarted; actual loading/outer/
+Rootauthority next.0newgameframes/models/auth/SDK/learners/finals. Localtests-only
+continues; no actual productive followup or independent study. Goal remains active.
+Report:research/jaxatari/development/harness-20261014/reports/REPORT_012.md.
+Older entries preserve their original pins,status cuts and limitations.
+
+
 ## Local comparison and adapter milestones accepted;23 of27 goals — 16 October 2026
 
 Report011 accepts O08fixed policy-vs-replay on diagnosed A/B799/800:450/350
