@@ -20549,5 +20549,18 @@
     "new_allocations": 0,
     "study_complete": false,
     "scope": "Closed B2 control coded with the same definitions; prior two rows unchanged. One complete pair descriptive, no usage filter or outcome feedback."
+  },
+  "harness_27_final_matrix_draft_review_20261016": {
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_27_MATRIX_DRAFT_REVIEW.json",
+    "record_sha256": "84111b6d16b6541e90ef3eeff6366233275f5900580ceb1994b6ff13cb2cf6f3",
+    "status": "INCOMPLETE-DRAFT",
+    "new_productive_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "accepted_original_items_in_existing_scope": 25,
+    "open_original_items": [
+      "O01",
+      "O02"
+    ]
   }
 }

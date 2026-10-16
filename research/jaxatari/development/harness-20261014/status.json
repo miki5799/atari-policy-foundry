@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:54:10.060551+00:00",
+  "updated_at": "2026-10-16T19:02:52.795506+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -770,5 +770,12 @@
     "root_acceptance_sha256": "35695ec3ef19eed5920488101992af4f6a617d7d4e5c1abbf0857150eac8f104",
     "coded_slots": 2,
     "scope": "Control retrospective report and concrete workflow verified; earlier note content timing and note reread unknown. Prior slot1 unchanged; no ITT exclusion or full-study effect claim."
+  },
+  "final_matrix_draft": {
+    "research_commit": "4011c6f756426ca27309db62615c5ce4fd4542bf",
+    "root_scope_review": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_27_MATRIX_DRAFT_REVIEW.json",
+    "root_scope_review_sha256": "84111b6d16b6541e90ef3eeff6366233275f5900580ceb1994b6ff13cb2cf6f3",
+    "status": "INCOMPLETE-DRAFT",
+    "all_items_complete": false
   }
 }
