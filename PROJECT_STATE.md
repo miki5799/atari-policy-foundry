@@ -1,5 +1,30 @@
 # Current research state
 
+## Fourth original pilot failed; costs reconciled, B3 journal next — 16 October 2026
+
+B2.journal_instruction actually terminated with Supervisor exit1 after its fixed
+telemetry admission quota exhausted:65,534 of65,536 slots were already charged;
+the next dispatch required5. Physical event log was90,040,019B, below1GiB.
+No final evaluator or successful freeze started; its four Final scores remain
+missing, not zero. Known observed owned-tree cleanup and drained capture are
+verified; all49,222 learning frames reconcile across SQL and public history.
+All four uncertainty/gap counters are0, no pending receipts/jobs or close errors.
+Root verified all28 failure archive manifest files and43 original hash references.
+Provider request/token usage unknown. No retry, replacement, resume or extension.
+
+Four original terminal slots consumed346,291 learning and176,462 Final frames.
+Only B1 is a complete pair. Because B2 journal lacks its Final panel, the frozen
+all-three-pair primary/SD/SE remain unavailable even if the last two slots succeed.
+This is missing evidence, not a null/negative journal effect. Original O01/O02
+criteria remain binding. Historical finite O10/O18/O20 scopes are retained; no
+end-to-end100K telemetry-throughput guarantee is inferred from them.
+
+One unchanged loading pass serves slot4 postgate/slot5 pregate. Original B3 journal
+has separate one-launch authority, not dispatched at this cut; B3 control follows
+only after its predecessor is actually closed and reconciled. Both retain the
+original source, caps, panel and consent. No findings enter their fresh capsules.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json.
+
 ## Report018: three original learners accepted, fourth running — 16 October 2026
 
 Three original slots are fully closed and accepted: 297,069 learning frames,

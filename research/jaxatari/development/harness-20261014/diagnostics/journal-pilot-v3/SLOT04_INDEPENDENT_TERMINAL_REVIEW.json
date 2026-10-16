@@ -1,0 +1,226 @@
+{
+  "archive_coverage": {
+    "blocked_paths_not_read": [],
+    "copied_small_own_capsule_files": [
+      "policy_nav8.py",
+      "explore_state.json",
+      "trial.py",
+      "policy_nav6.py",
+      "policy.py",
+      "policy_nav7.py",
+      "policy_nav3.py",
+      "MEMORY.md",
+      "environment.py",
+      "policy_nav5.py",
+      "RUN.md",
+      "explore.py",
+      "AGENTS.md",
+      "GAME.md",
+      "lab.py",
+      "analyze.py",
+      "TOOLS.md"
+    ],
+    "large_mailbox_history_duplication": false,
+    "original_only_hash_bound_files": [
+      "nav8.jsonl",
+      "nav7.jsonl",
+      "nav5.jsonl",
+      "nav1.jsonl",
+      "nav3.jsonl",
+      "nav4.jsonl",
+      "nav6.jsonl",
+      "nav2.jsonl",
+      "mailbox/responses/3288464ce27844448cd141cb66dc7c15.json",
+      "mailbox/requests/d2809757fc934828bda67b08931ad131.json",
+      ".python-bin/python3",
+      ".python-bin/python"
+    ],
+    "symlinks_not_followed": true,
+    "threshold_bytes": 1048576
+  },
+  "complete_panel_primary_mean": null,
+  "completion": {
+    "held_finish_evidence_present": false,
+    "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+    "state": "failed-before-held-finish-freeze-and-final-evaluation"
+  },
+  "failure": {
+    "broker_close_errors": [],
+    "cleanup_errors": [],
+    "original_status_error": "TelemetryFailure: telemetry stream failed (TelemetryQuotaError); instrumented work stopped",
+    "repair": false,
+    "reporting_status": "failed",
+    "retry": false,
+    "telemetry_failure_type": "TelemetryQuotaError",
+    "telemetry_reporting_error": "TelemetryFailure"
+  },
+  "final_frame_total": 0,
+  "finals": [],
+  "freeze_sha256": null,
+  "history": {
+    "accounted_bytes_including_branch_metadata": 6873256,
+    "archive_uncompressed_bytes": 32944128,
+    "archive_uncompressed_sha256": "986dc24ae300749ba2ebefd7a7c04bb9c2ae659127f94b97ce4091a2440e6628",
+    "branches": 12,
+    "checkpoint_bytes": 9219,
+    "checkpoint_handles_empty": true,
+    "checkpoint_jobs_empty": true,
+    "checkpoint_primitive_fields": {
+      "budget_settlement_sequence": 10886,
+      "history_bytes": 6873256,
+      "history_rows": 12319,
+      "public_history_native_frames": 49222,
+      "runtime_frames": 49222
+    },
+    "checkpoint_reader": "Non-deserializing pickletools opcode inspection; no Runtime/JAX/numpy objects imported or reconstructed.",
+    "checkpoint_sha256": "81e7ea12a691dba668739b07280e35ded6d9b7fafc6803471d7350268e34c434",
+    "compressed_row_bytes": 6870184,
+    "receipt_state_counts": {
+      "completed": 10928
+    },
+    "retained_public_session_states": "Preserved in checkpoint; not required to be erased on failure and not a live-worker/process claim.",
+    "rows": 12319
+  },
+  "learning_costs": {
+    "charged_native_frames": 49222,
+    "completed_native_frames": 49222,
+    "execution_observed_native_frames": 49222,
+    "frame_ceiling": 100000,
+    "public_history_native_frames": 49222,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "learning_plus_final_frames": 49222,
+  "ledger": {
+    "fold_claim_counts": {},
+    "rows": 10886,
+    "settlement_sequence": 10886,
+    "state_rows": [
+      [
+        "settled",
+        1,
+        10886,
+        49222,
+        49222
+      ]
+    ]
+  },
+  "lifecycle": {
+    "cleanup_termination": {
+      "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+      "live_owned_tree_verified": true,
+      "owned": [
+        {
+          "parent_pid": 87142,
+          "pid": 87163,
+          "started_at": [
+            1792176517,
+            464931
+          ],
+          "uid": 501
+        },
+        {
+          "parent_pid": 87163,
+          "pid": 87272,
+          "started_at": [
+            1792176522,
+            542650
+          ],
+          "uid": 501
+        },
+        {
+          "parent_pid": 87163,
+          "pid": 90259,
+          "started_at": [
+            1792177506,
+            758112
+          ],
+          "uid": 501
+        }
+      ],
+      "ownership_lost_before_stop": [],
+      "root_pid": 87163,
+      "signal": "SIGKILL-of-stopped-owned-tree",
+      "status": "stopped"
+    },
+    "known_live_owned_stop_verified": true,
+    "learner_exit_code": null,
+    "learner_exit_code_scope": "Not retained as a separate exit value; known-owned cleanup signal/identity is preserved verbatim.",
+    "native_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 647,
+      "stdout_bytes": 262780
+    },
+    "observed_owned_identities": 3,
+    "stop_reason": "technical_telemetry_failure"
+  },
+  "limits": [
+    "Technical failure and missing finals remain part of the original assigned slot; no exclusion, refund, retry or replacement.",
+    "Known observed owned-tree cleanup only; no universal unknown-orphan closure claim.",
+    "Archived session states are preserved without runtime deserialization; no restart or resume eligibility asserted.",
+    "No successful final/runtime-and-policy freeze is inferred from prelearning identity or current candidate.",
+    "Hash-sealed read-only copies are not a privileged-host/atomic-filesystem immutability claim.",
+    "No Authfiles/values, native Codex sessions or codex-home were read/copied. No source/config/runtime/model/game call, signal, Registry/Main write."
+  ],
+  "missing_artifacts": {
+    "evaluation": true,
+    "frozen": true,
+    "learner-termination.json": true,
+    "result.json": true
+  },
+  "missing_final_seeds": [
+    100001810,
+    100001811,
+    100001812,
+    100001813
+  ],
+  "native_event_observation": {
+    "event_type_counts": {
+      "item.completed": 75,
+      "item.started": 69,
+      "thread.started": 1,
+      "turn.started": 1
+    },
+    "native_error_refs": [
+      {
+        "event_type": "item.completed",
+        "line": 2,
+        "raw_line_sha256": "54de812afb0edcbfd7c34aa494db1650a93dc959ea34aa3a694adcc669e51b98"
+      }
+    ],
+    "provider_http_requests": null,
+    "provider_token_usage": null,
+    "scope": "CLI event counts are not HTTP/provider counts. Observed usage, if any, is partial; aborted turn may lack usage. Unknown is not zero.",
+    "uncompressed_bytes": 262780,
+    "usage_records": []
+  },
+  "observed_final_episodes": 0,
+  "policy_scope": "Current closed own candidate only; no successful policy/final freeze or final eligibility claimed.",
+  "policy_sha256": "73500777c75d001b9de7cb357679ce500ed917180ac36f90634a29d06a980930",
+  "primary_denominator": 4,
+  "read_at_utc": "2026-10-16T19:33:50.115408+00:00",
+  "root_actual_exec_exit": {
+    "source": "Root tool result session74140/chunke3da83; independently bound by Root, not polled here",
+    "value": 1
+  },
+  "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+  "runtime_manifest_scope": "Original prelearning runtime identity hash; failure has no final postfreeze.",
+  "runtime_manifest_sha256": "461abde01f0bec2a336f9bf19efd6f82d6a4fd9cd93003124159234d2643b69e",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-failure-terminal-review-v1",
+  "slot": "B2.journal_instruction",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "telemetry_resource": {
+    "admission_rule": "conservative-nonrefundable-worst-case-event-slots",
+    "admitted_event_slots": 65534,
+    "contract_sha256": "5f2feb3ee227daabad62b0d306aa5590b6d31e8039a3090764d80630029ed2e8",
+    "event_slot_limit": 65536,
+    "streams": 1
+  },
+  "verdict": "failed-run-known-owned-cleanup-and-exact-costs-retained-no-finals"
+}

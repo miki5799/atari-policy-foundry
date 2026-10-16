@@ -20562,5 +20562,35 @@
       "O01",
       "O02"
     ]
+  },
+  "harness_journal_v3_pilot_slot04_terminal_20261016": {
+    "status": "failed-known-owned-closed-and-reconciled",
+    "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+    "slot": "B2.journal_instruction",
+    "actual_supervisor_exit_code": 1,
+    "native_learner_exit_code": null,
+    "stop_reason": "technical_telemetry_failure",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+    "record_sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+    "learning_frames": 49222,
+    "learning_frame_ceiling": 100000,
+    "learning_uncertain_frames": 0,
+    "final_frames": 0,
+    "final_episodes": 0,
+    "assigned_evaluation_seeds": [
+      100001810,
+      100001811,
+      100001812,
+      100001813
+    ],
+    "evaluation_seed_status": "missing-for-this-arm-no-final-starts",
+    "final_returns": null,
+    "complete_panel_primary_mean": null,
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "additional_seeds": 0,
+    "registry_terminal_after_sha256": "cdb67d30602197f8ecd1f397e117c4d75ec4f2d2f04f554008a6f2ba1a2cd6ff",
+    "panel_scope": "Original failed B2 journal slot retained. No panel consumption or score inferred for this arm; no refund/retry/replacement.",
+    "all_six_slot_analysis_complete": false
   }
 }

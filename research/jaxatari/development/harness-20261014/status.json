@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T19:02:52.795506+00:00",
+  "updated_at": "2026-10-16T19:37:23.266416+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -57,7 +57,7 @@
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
         "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
       ],
-      "remaining": "Complete original slots4–6, retain all outcomes/missingness, code actual journal use by the same definitions and analyze all three pairs at learner level. Three original slots accepted; only B1 complete at this cut."
+      "remaining": "Execute original slots5–6 unchanged; retain all six outcomes and missingness; code actual use under unchanged definitions and run frozen reducer. B2 journal failed before Finals; all-three-pair primary is unavailable. Assess original O01/O02 completion separately; failure documentation does not answer the missing primary effect."
     },
     {
       "id": "O02",
@@ -71,7 +71,7 @@
         "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py",
         "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
       ],
-      "remaining": "Complete original slots4–6, retain all outcomes/missingness, code actual journal use by the same definitions and analyze all three pairs at learner level. Three original slots accepted; only B1 complete at this cut."
+      "remaining": "Execute original slots5–6 unchanged; retain all six outcomes and missingness; code actual use under unchanged definitions and run frozen reducer. B2 journal failed before Finals; all-three-pair primary is unavailable. Assess original O01/O02 completion separately; failure documentation does not answer the missing primary effect."
     },
     {
       "id": "O03",
@@ -721,7 +721,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Report018: three original slots accepted; original B2 journal actually learning as exec 74140; two later original slots unstarted. 25/27 accepted in scope; O01/O02 open until joint all-six analysis.",
+  "current_work": "Four original slots terminal: three successful and one technical telemetry failure, all native frame costs reconciled. Original B3 journal has one-launch authority, not dispatched. Original full-three-pair primary unavailable because B2 journal Finals missing; O01/O02 remain under original criteria.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -746,15 +746,18 @@
     "scope": "Concrete workflow and retrospective analysis logs verified; exact earlier prediction/patch text and persisted journal reuse unknown. Prior two rows unchanged; no assignment/use filter."
   },
   "pilot_progress": {
-    "terminal_slots": 3,
+    "terminal_slots": 4,
+    "successful_terminal_slots": 3,
+    "failed_terminal_slots": 1,
     "remaining_unstarted_slots": 2,
-    "accepted_terminal_learning_frames": 297069,
+    "accepted_terminal_learning_frames": 346291,
     "accepted_terminal_final_frames": 176462,
     "complete_pair_count": 1,
     "first_pair_difference_journal_minus_control": 412.5,
     "full_study_primary": null,
+    "full_study_primary_missing_reason": "B2 journal technical failure before Finals",
     "provider_usage": null,
-    "live_original_slot": "B2.journal_instruction"
+    "live_original_slot": null
   },
   "prior_slot01_process_coding": {
     "slot": "B1.journal_instruction",
