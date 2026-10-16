@@ -20592,5 +20592,45 @@
     "registry_terminal_after_sha256": "cdb67d30602197f8ecd1f397e117c4d75ec4f2d2f04f554008a6f2ba1a2cd6ff",
     "panel_scope": "Original failed B2 journal slot retained. No panel consumption or score inferred for this arm; no refund/retry/replacement.",
     "all_six_slot_analysis_complete": false
+  },
+  "harness_journal_v3_pilot_slot05_actual_start_20261016": {
+    "status": "actual-learning-started",
+    "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+    "slot": "B3.journal_instruction",
+    "actual_exec_session_id": 82581,
+    "supervisor_pid": 92879,
+    "learner_pid": 92989,
+    "started_at": "2026-10-16T19:38:23.656734+00:00",
+    "learning_deadline": "2026-10-16T21:38:23.656734+00:00",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_START.json",
+    "record_sha256": "0a533937dd1227f61e8dbd3bcd6c6599aabdf2fe903fc6b2599944d8bb9bf0f5",
+    "existing_reservation_key": "harness_journal_v3_pilot_reservation_20261016",
+    "additional_seeds": 0,
+    "actual_private_auth_imports": 1,
+    "provider_http_attempts": null,
+    "final_episodes_started": 0,
+    "scope": "Original fifth slot after reconciled failed predecessor. Nonterminal budget cut, no outcome feedback."
+  },
+  "harness_development_milestone_019_20261016": {
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_019.md",
+    "report_sha256": "33a95926939e1d995dee45b91d83b008424930b037a552c0d8cccc23fe5c1010",
+    "completed_original_items_in_scope": 25,
+    "open_original_items": [
+      "O01",
+      "O02"
+    ],
+    "cumulative_pilot_learner_starts": 5,
+    "terminal_original_slots": 4,
+    "successful_terminal_original_slots": 3,
+    "failed_terminal_original_slots": 1,
+    "accepted_terminal_learning_frames": 346291,
+    "accepted_terminal_final_frames": 176462,
+    "accepted_terminal_final_episodes": 12,
+    "complete_pair_count": 1,
+    "full_study_primary": null,
+    "full_study_primary_missing_reason": "B2 journal technical failure before Finals",
+    "live_original_slot": "B3.journal_instruction",
+    "provider_usage": null,
+    "scope": "Failure cost-retained, missing panel not imputed; original fifth slot running and sixth unstarted."
   }
 }

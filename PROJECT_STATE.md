@@ -1,5 +1,21 @@
 # Current research state
 
+## Report019: failed fourth slot retained; original fifth running — 16 October 2026
+
+Four original slots are terminal: three successes, one technical telemetry failure.
+346,291 learning and176,462 Final frames are reconciled. Slot4 has no Final
+starts/scores or successful freeze; missing is not zero. Known-owned cleanup and
+Capturedrain verified, no pending native charges. The full-three-pair primary is
+unavailable because B2 journal lacks its panel. O01/O02 remain open; original
+criteria apply, no substitution of failure documentation for a missing effect.
+
+Original fifth B3 journal runs as exec82581, Supervisor92879/native92989 since
+19:38:23UTC, deadline21:38:23UTC/23:38:23Berlin. Sixth remains unstarted.
+Same frozen source/caps/consent and fresh capsules; no retry/replacement/extension.
+Live fifth-slot costs are excluded from terminal totals. Report019 records
+quota diagnosis, exact failure costs, process scope and critical team assessment.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_019.md.
+
 ## Fourth original pilot failed; costs reconciled, B3 journal next — 16 October 2026
 
 B2.journal_instruction actually terminated with Supervisor exit1 after its fixed
