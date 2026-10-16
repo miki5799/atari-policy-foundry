@@ -1,5 +1,19 @@
 # Current research state
 
+## Report017: first pair accepted, third original learner running — 16 October 2026
+
+Two of six fixed slots are fully closed and accepted: 197,313 learning frames,
+131,471 separate final frames, eight nested natural episodes. The one B1 paired
+difference is 412.5 (journal 1087.5 minus control 675); full-study primary/uncertainty
+remain unavailable until all three pairs. 25/27 accepted in scope; O01/O02 open.
+Slot3 B2.control actually runs as exec 57211, Supervisor 82368/native 82396, since
+18:28:49 UTC; safety deadline 20:28:49 UTC (22:28:49 Berlin). Root follows its
+actual process handle. Current slot3 costs are excluded from terminal totals.
+Three later original slots remain unstarted. Same fixed order/caps/consent;
+no retry/replacement/resume/extension or prior-result feedback. Report017 retains
+actual frame/time costs, process limits and constructive team assessment.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_017.md.
+
 ## First original pilot pair completed; B2.control next — 16 October 2026
 
 B1.control actually ended with Supervisor exit 0, verified known-owned held stop,

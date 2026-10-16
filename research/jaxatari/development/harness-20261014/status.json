@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:27:53.713353+00:00",
+  "updated_at": "2026-10-16T18:31:59.047338+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -536,7 +536,8 @@
     "reports/REPORT_013.md",
     "reports/REPORT_014.md",
     "reports/REPORT_015.md",
-    "reports/REPORT_016.md"
+    "reports/REPORT_016.md",
+    "reports/REPORT_017.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -683,25 +684,27 @@
     "o13_interpretation_erratum": "5ce853d3e0ebae4262079e56b9b19a8379e28c12"
   },
   "latest_report_scope": {
-    "report": "REPORT_016.md",
-    "report_sha256": "1f585af226fc8d5d7b90d18befef0a085f90a8f898d5419acfab8cfc3f3634e4",
-    "actual_pilot_learner_starts": 2,
-    "terminal_pilot_learners": 1,
+    "report": "REPORT_017.md",
+    "report_sha256": "26249a1f32be912d154cfec86514e29ce16dce6029fddd84914bdb96f55af6bc",
+    "actual_pilot_learner_starts": 3,
+    "terminal_pilot_learners": 2,
     "live_pilot_learners_at_cut": 1,
-    "accepted_terminal_learning_frames": 99169,
-    "accepted_terminal_final_frames": 77843,
-    "accepted_terminal_final_episodes": 4,
-    "live_slot_costs": "Nonterminal status/ledger; not included in terminal totals",
+    "accepted_terminal_learning_frames": 197313,
+    "accepted_terminal_final_frames": 131471,
+    "accepted_terminal_final_episodes": 8,
+    "complete_pairs": 1,
+    "first_pair_difference_descriptive": 412.5,
+    "full_study_primary": null,
     "provider_requests": null,
     "provider_token_usage": null,
-    "auth_imports": 2,
-    "additional_registry_allocations": 0,
+    "private_auth_imports": 3,
+    "new_registry_allocations": 0,
     "verified_items_in_scope": 25,
     "open_items": [
       "O01",
       "O02"
     ],
-    "qualification": "One actual full Supervisor/learner/freeze/final path accepted, not all-six study completion."
+    "qualification": "First complete pair, not full three-pair study; current slot3 costs excluded from terminal totals."
   },
   "execution_mode": {
     "mode": "full-plan-active-scoped-provider-export-gates",
@@ -717,7 +720,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Two original B1 slots completed and accepted; original B2.control now has one-launch authority, not yet dispatched. Accepted terminal learning197313/final131471 frames. One paired difference412.5 is descriptive, not full-study result. O01/O02 open, four original slots remain.",
+  "current_work": "Report017: two original B1 slots fully accepted; one paired difference412.5descriptive. Original B2.control actually learning as exec57211; three later slots unstarted.25/27 accepted in scope, O01/O02 open until all-six analysis.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -742,12 +745,13 @@
   },
   "pilot_progress": {
     "terminal_slots": 2,
-    "remaining_unstarted_slots": 4,
+    "remaining_unstarted_slots": 3,
     "accepted_terminal_learning_frames": 197313,
     "accepted_terminal_final_frames": 131471,
     "complete_pair_count": 1,
     "first_pair_difference_journal_minus_control": 412.5,
     "full_study_primary": null,
-    "provider_usage": null
+    "provider_usage": null,
+    "live_original_slot": "B2.control"
   }
 }

@@ -1,0 +1,109 @@
+{
+  "cost_cut_from_status": {
+    "broker_close_errors": [],
+    "broker_database_bytes": 1916928,
+    "charged_native_frames": 1640,
+    "completed_native_frames": 1640,
+    "durable_checkpoint_failed": false,
+    "durable_receipt_bytes": 31711,
+    "durable_receipts": 10,
+    "execution_observed_native_frames": 1640,
+    "native_frame_budget": 100000,
+    "public_history_bytes": 203803,
+    "public_history_native_frames": 1640,
+    "seconds_remaining": 7157.621096134186,
+    "telemetry_failure_type": null,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "learner_context_public_metadata": {
+    "auth_file_copied": true,
+    "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+    "cli_version": "codex-cli 0.160.0",
+    "model": "gpt-6.1-sol",
+    "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+    "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+  },
+  "limits": [
+    "One metadata cut; recorded PIDs/state do not independently prove current OS liveness.",
+    "No Auth/codex-home/native-sessionfiles, eventlogs or capsule contents read.",
+    "No provider requests/usage inferred from CLI events; usage unknown."
+  ],
+  "model": "gpt-6.1-sol",
+  "protected_fold_status": {
+    "validation-a": null,
+    "validation-b": null
+  },
+  "provider_requests": null,
+  "provider_usage": null,
+  "read_at_utc": "2026-10-16T18:29:34.880640+00:00",
+  "reasoning_effort": "xhigh",
+  "references": {
+    "authority": {
+      "bytes": 3631,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SLOT03_EXECUTION_AUTHORITY.json",
+      "present_at_cut": true,
+      "sha256": "e64955fb2608bac9af57ab8c4cf55e23f13beba5315b0f601db0f60473cb2a91"
+    },
+    "context": {
+      "bytes": 1719,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/learner-context.json",
+      "present_at_cut": true,
+      "sha256": "2eaa66800b0bc9aacf2c5fe3680780e6c46f40f59798209b398c2e82daea72ce"
+    },
+    "root_claim": {
+      "bytes": 2409,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/root-claims/kingkong-journal-v3-b2-control-20261016-01.json",
+      "present_at_cut": true,
+      "sha256": "c6f3454f8bf8b25af5d1ea016b8e48e42029f5cbff281bc65bcd172c9c11edfd"
+    },
+    "run_config": {
+      "bytes": 9103,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/run-config.json",
+      "present_at_cut": true,
+      "sha256": "46358c5245719021bf129a8dc21c9285e46a4fb85e0d04a9e3fde3603348bc65"
+    },
+    "status": {
+      "bytes": 1766,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/status.json",
+      "present_at_cut": true,
+      "sha256": "8b8c5eefa33751ad377ade4606c180b0d24cd961dedbb516295627effb6181b5"
+    },
+    "supervisor_claim": {
+      "bytes": 5,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/supervisor.claim",
+      "present_at_cut": true,
+      "sha256": "fc2eaee17f126387da068e4753f2e3830e0660f2a356778758d833484a32b2b6"
+    }
+  },
+  "reviewer_effects": {
+    "game_execution": 0,
+    "main_writes": 0,
+    "model_or_cli_starts": 0,
+    "registry_writes": 0,
+    "root_session_polls": 0,
+    "signals": 0,
+    "tests": 0
+  },
+  "root_dispatch_reference": {
+    "exec_session": 57211,
+    "source": "Root dispatch statement; not polled by reviewer"
+  },
+  "root_main_commit": "3243f5cfb41526bb1d41263c10e85c9b0fe336a5",
+  "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-slot-start-receipt-v1",
+  "slot": "B2.control",
+  "status": {
+    "learner_pid": 82396,
+    "learning_deadline": "2026-10-16T20:28:49.074021+00:00",
+    "pid": 82368,
+    "started_at": "2026-10-16T18:28:49.074021+00:00",
+    "state": "learning",
+    "updated_at": "2026-10-16T18:29:31.453357+00:00"
+  },
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "supervisor_claim_pid": 82368
+}
