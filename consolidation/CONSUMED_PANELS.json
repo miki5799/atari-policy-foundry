@@ -20538,5 +20538,16 @@
     "live_original_slot": "B2.journal_instruction",
     "provider_usage": null,
     "scope": "Half of six original learners completed, only B1 pair complete. Slot4 live costs excluded from terminal totals."
+  },
+  "harness_journal_v3_pilot_slot03_process_coding_20261016": {
+    "status": "three-closed-slots-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
+    "research_commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
+    "new_productive_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "study_complete": false,
+    "scope": "Closed B2 control coded with the same definitions; prior two rows unchanged. One complete pair descriptive, no usage filter or outcome feedback."
   }
 }
