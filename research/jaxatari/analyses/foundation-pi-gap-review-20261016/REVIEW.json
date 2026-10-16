@@ -1,0 +1,16 @@
+{
+  "status": "read-only-concrete-gap-review",
+  "plan_commit": "f17c24c19e6d3a88a705e27da8771bd32818a673",
+  "plan_path": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
+  "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "plan_git_blob": "f84311d9d6947f35abd907d408786602f69254a6",
+  "coordination_read_commit": "c9513865c9223c3cfbe01bc6dd3d2df6ebbe01ce",
+  "foundation_source": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "pi_runtime_source": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+  "sdk_observation_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+  "pi_review_evidence": "87e8df5097cc5220bb3b664edbe36aadaabf78ec",
+  "sdk_or_runtime_executed": false,
+  "new_frames": 0,
+  "registry_writes": 0,
+  "authentication_inspected_or_imported": false
+}

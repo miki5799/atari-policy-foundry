@@ -1,5 +1,23 @@
 # Current research state
 
+## Controlled recovery accepted;19 of27 development goals — 16 October 2026
+
+O17 now satisfies its declared finite controlled in-place resume contract.
+Existing c086 actual localCLI/Toy recovery and725 actualSeaquest128-frame
+checkpoint evidence combine with792c2f5 mutable capsule identity admission.
+Seal includes policy/notes/mailbox/PATH entries after known-stop and verifies
+before OwnerCAS/Broker and after restore before launch; no repair/legacy
+migration/newdeadline/fold or automatic final. Source703d4d2 evidence retains
+9 first-pass cases+1 targeted fixture-corrected case; independent9285696 verifies
+16 artifacts/43 source comparisons. No new CLI/native run on792 is inferred.
+Report010 adds0 gameframes/reservations/SDK/model/auth/learner/finals.
+Eight goals remain:O01/O02/O03/O08/O13/O15/O20/O24. O08 original-policy8192
+followup remains unreserved/unstarted while its primary-reporting errors are
+fixed. Pong source/synthetic diagnostic contract and explicit FoundationPi
+backend integration are separate next work. User mode stays local tests only.
+Report:research/jaxatari/development/harness-20261014/reports/REPORT_010.md.
+Earlier report and reservation entries retain their original scope.
+
 ## Seaquest finite checkpoint verified — 16 October 2026
 
 One reserved scripted native Seaquest pair completed exactly128 charged,

@@ -1,0 +1,125 @@
+{
+  "assessments": {
+    "admission": "Under flock, full verify before old owner archive and CAS; repeat before Broker, then immediately before native Popen after restore/admission; absolute deadline checked again. No automatic repair/fresh budget/DB/session/home/folds or final transition.",
+    "binding": "Manifest bytes bounded/hash-bound/parsed from same buffer; run/generation/original authority/canonical capsule/private path pinned into stop and owner.",
+    "inventory": "Root plus every relative directory/regular file, hidden/journal/policy/data/mailbox/PATH/empty dirs; content size/hash, device/inode/uid/gid/mode/mtime/ctime, names/count; no prefix exemptions. Symlinks/special files refuse, hardlinks retain inode identity.",
+    "original_plan_127": "Non-resumable active failures retain terminal evidence in selected paths; pre-start gate refusal preserves the original checkpoint without pretending a new run occurred. No concrete additional artifact loss found in these reviewed distinctions.",
+    "post_cas_failure": "run finally closes admitted resources, marks failed owner best effort, retains original cause and cleanup classes; no Popen on detected drift.",
+    "pre_cas_drift": "No new owner/Broker/Popen/effect. The original interrupted owner, stop/manifest, session, telemetry, DB/fold evidence remain unchanged; refusal itself raises but writes no additional private terminal receipt. This is admission refusal, not a new terminalized learner run or repair/retry.",
+    "resources": "16384 entries, depth128,4096-byte paths,16MiB manifest,<=64KiB file reads bounded by initial length. These are stated resume-eligibility ceilings; no total workspace/private-disk quota claim.",
+    "selected_revision": "Explicit controlled-learning.2/workspace.1; legacy stops have no migration or invented seal.",
+    "source_closure": "Writer helper included in prepare storage closure, telemetry closure, resume closure and supervisor runtime list. Export describes eligibility limits and private disk separation.",
+    "stop_order": "Inside original lock: exact live owned CoordinatorPopen strict stop, saved identity absence, private session/telemetry seal, full workspace seal, immutable stop receipt, interrupted owner grant.",
+    "stop_seal_failure": "After known stop, failure writes workspace-seal-failed-terminal and failed owner best effort, preserves primary with reporting notes, grants no resumable stop. Partial/existing evidence is retained. Storage destruction or unwritability cannot guarantee new receipts."
+  },
+  "at_utc": "2026-10-16T12:05:05.977657+00:00",
+  "base": "89d7ed5362536f3e125c0218ac73cc007ab07b6f",
+  "curation": {
+    "all43_existing_source_comparisons_rehashed_against_four_commits": true,
+    "evidence_commit": "703d4d2493b44750ac0b3a3e649942dc9f7bb753",
+    "files_verified": {
+      "RESULT.json": "ea7b00b6c89fff420feebcbe21f4bdd09990e67feaf4c4d34066475adee59022",
+      "RESULT.md": "1f2f98eb0c1b967fa071d8261122fe117a7028f6b4c22db5dd227ae7d277385d",
+      "SOURCE_COMPARISON.json": "8809ccd4af053b018ff1bda783efbe82631cd9262b62ddf9aa6cd1853a36840e",
+      "evidence/attempt01/qualification.json": "543a852777d743203ff846cb899c170b474121134e0297e50f01293e9cd862bd",
+      "evidence/attempt01/unittest.log": "36e40de196b750633e0289725ca62905ab5c7de8c741a361897ccafd895df4e9",
+      "evidence/attempt02/qualification.json": "af42f1ccf2890a0fdea491015dfd9eb9aea44d636c30c86202bd6e1fa95e0efd",
+      "evidence/attempt02/unittest.log": "bcdb8efe7ef5d42a7893db2c92d9973949792f06883ccea0db47da961c276fbb",
+      "evidence/example-workspace-manifest.json": "7dcd4ec995f8fbe6c7978fc82c74757c3f6464bca1b3dec68db9e87a84b067bb",
+      "prepared-export/capsule-manifest.json": "21812b1980583d124f0f98b19c2718f258e306a6934a9395aba7212923acede7",
+      "prepared-export/capsule/AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "prepared-export/capsule/GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+      "prepared-export/capsule/RUN.md": "c16eb648bbf0ff906bda6a6b53b44017ee5f06752a77d7d968cf55919015f1af",
+      "prepared-export/capsule/TOOLS.md": "4aaf3617d42377c319f279329f3fd35326f77caf0b542882c0332249cf9a40a8",
+      "prepared-export/capsule/environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "prepared-export/capsule/lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "prepared-export/config.json": "58f2ccd1e58331a9d198f293a30a145aa90c879b7b1f786f3498d1667326a936"
+    },
+    "historic_three_equal": true,
+    "manifest_sha256": "03562d43ee65389815cfd13b9275294664788853c0fa3f2c523efacdaf823dfd",
+    "new_changed": [
+      "research/jaxatari/scaffolds/common/production_resume.py",
+      "research/jaxatari/scaffolds/common/supervisor.py",
+      "research/jaxatari/scaffolds/common/telemetry_contract.py",
+      "research/jaxatari/scaffolds/prepare.py"
+    ],
+    "new_helper": "research/jaxatari/scaffolds/common/workspace_seal.py",
+    "new_unchanged": 39,
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016/research/jaxatari/analyses/workspace-seal-20261016"
+  },
+  "fixture_corrected_source": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "input_bytes_stable": true,
+  "limits": [
+    "No tests, simulator/runtime/JAX import, native CLI/SDK/OS ownership/Loopback probe, models, auth, gameframes, reservation or shared registry read/write performed by this reviewer.",
+    "Production byte additions receive filesystem/metadata evidence only; historical c086 CLI/Toy and725 actual-game evidence retain original scopes and are reused only for explicitly unchanged components.",
+    "Non-atomic stopped-filesystem validation, known controlled process scope and separate private resources remain declared limits. No universal lineage, atomically frozen host, new combined CLI+game series, natural final or full private disk closure inferred.",
+    "Qualification attempt01 remains failed9/10;792 only adds the missing retained event-log fixture and selection support; affected attempt02 is1/1. This is not an unchanged full-suite rerun."
+  ],
+  "native_component_basis": "c0866fcca6bcabd02beb4e2d51c352d170c278cc",
+  "production_source": "63cea32dfb754c101c6fe07408f8b5eafd96113d",
+  "qualification_source": "d409be9838c068b3da1d0d8d46210f4d3378dca4",
+  "qualifications_read_not_repeated": {
+    "attempt01": {
+      "errors": 1,
+      "failures": 0,
+      "log_sha256": "36e40de196b750633e0289725ca62905ab5c7de8c741a361897ccafd895df4e9",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016/.local/workspace-seal-qualification-20261016/attempt01/qualification.json",
+      "selected_tests": null,
+      "sha256": "543a852777d743203ff846cb899c170b474121134e0297e50f01293e9cd862bd",
+      "source_commit": "d409be9838c068b3da1d0d8d46210f4d3378dca4",
+      "status": "failed",
+      "tests": 10
+    },
+    "attempt02": {
+      "errors": 0,
+      "failures": 0,
+      "log_sha256": "bcdb8efe7ef5d42a7893db2c92d9973949792f06883ccea0db47da961c276fbb",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016/.local/workspace-seal-qualification-20261016/attempt02/qualification.json",
+      "selected_tests": [
+        "test_postrestore_drift_no_popen_cleanup_preserves_primary"
+      ],
+      "sha256": "af42f1ccf2890a0fdea491015dfd9eb9aea44d636c30c86202bd6e1fa95e0efd",
+      "source_commit": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+      "status": "passed",
+      "tests": 1
+    }
+  },
+  "required_corrections": [],
+  "result": "No unresolved concrete required correction found in selected full-capsule seal component. Root decides O17 program acceptance using this review plus retained component evidence.",
+  "review_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016",
+  "reviewer": "plan_infrastructure",
+  "schema": "o17-workspace-seal-readonly-peer-v1",
+  "source_sha256": {
+    "research/jaxatari/scaffolds/common/production_resume.py": "8006f636cc32be195a7cdd401301c59a2de3615c9f2f786c6ed19132bc0de499",
+    "research/jaxatari/scaffolds/common/supervisor.py": "ea17b465b1028b42dbee04390f668b34e4fe037e0a8a617851aaf9352c9d92d6",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py": "fccc398fe9ba61832b1487a336409514c543f69b66f956cf74e19a5f246b7f5b",
+    "research/jaxatari/scaffolds/common/workspace_seal.py": "2d29156c2d5c775a5da887e49399fa52f51fe9bb169cbd019616fe0b30b3a36f",
+    "research/jaxatari/scaffolds/prepare.py": "68b49702d591ceb02e2189a05148a41d57cd4cc0532d2727b5e53b74e085c3c4",
+    "research/jaxatari/scaffolds/workspace_seal_checks/CONTRACT.md": "6d507958d541991ec61b5000e7fe242fa258908ae9e8553d6fe90e2de649858e",
+    "research/jaxatari/scaffolds/workspace_seal_checks/qualify_metadata.py": "09d44762689c045a727c073b326cfa2096af420502e46269018a585bd51b7bd2"
+  },
+  "unchanged_selected_component_sha256": {
+    "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+    "research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+    "research/jaxatari/scaffolds/common/broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+    "research/jaxatari/scaffolds/common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+    "research/jaxatari/scaffolds/common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+    "research/jaxatari/scaffolds/common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+    "research/jaxatari/scaffolds/common/folds.py": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+    "research/jaxatari/scaffolds/common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+    "research/jaxatari/scaffolds/common/learner_runtime.py": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+    "research/jaxatari/scaffolds/common/learner_session.py": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+    "research/jaxatari/scaffolds/common/natural_exit.py": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+    "research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "research/jaxatari/scaffolds/common/projection.py": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+    "research/jaxatari/scaffolds/common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "research/jaxatari/scaffolds/common/runtime.py": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+    "research/jaxatari/scaffolds/common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+    "research/jaxatari/scaffolds/common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+    "research/jaxatari/scaffolds/common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+    "research/jaxatari/scaffolds/common/telemetry_capture.py": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+    "research/jaxatari/scaffolds/common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+    "research/jaxatari/scaffolds/template/environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+    "research/jaxatari/scaffolds/template/lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91"
+  }
+}

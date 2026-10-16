@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T11:54:24.092534+00:00",
+  "updated_at": "2026-10-16T12:10:58.459941+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -35,7 +35,10 @@
     "pong_preparation": "work/harness-pong-binding-20261016",
     "kingkong_policy_followup": "work/kingkong-policy-followup-20261016",
     "kingkong_followup_root": "work/kingkong-followup-root-20261016",
-    "workspace_seal": "work/harness-workspace-seal-20261016"
+    "workspace_seal": "work/harness-workspace-seal-20261016",
+    "kingkong_followup_errors": "work/kingkong-followup-errors-20261016",
+    "foundation_pi": "work/harness-foundation-pi-20261016",
+    "pong_contract": "work/harness-pong-contract-20261016"
   },
   "items": [
     {
@@ -122,7 +125,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard",
         "dashboard-atari-learner:6fd95ce"
       ],
-      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed; operational study readiness still depends on O17/O20."
+      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed. Study readiness requires the O03 study/runtime/panel freeze; controlled O17 resume is optional for the first No-Resume pilot. O20 real-model followup is a separate user-deferred diagnosis."
     },
     {
       "id": "O07",
@@ -153,16 +156,18 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "adaptive-original-policy-two-case-followup-prepared-native-comparison-open",
+      "status": "two-case-root-adapter-completion-qualified-primary-error-fix-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json",
         "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/RESULT.md",
-        "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/ROOT_ADAPTER_PLAN.md"
+        "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/ROOT_ADAPTER_PLAN.md",
+        "research/jaxatari/analyses/kingkong-followup-root-preparation-20261016/completion-fix/RESULT.md",
+        "research/jaxatari/analyses/kingkong-followup-root-peer-review-20261016/RESULT.md"
       ],
-      "remaining": "Exactly two original-policy closed-loop cases on explicitly reused diagnosed A/B development starts are prepared on276f06f; source-bound0Frame metadata checks passed. Additive two-case Root adapter, its own execution reservation and one <=8192-frame paired comparison remain. No fresh/unseen/final or learner-benefit claim."
+      "remaining": "Original-policy276f two-case adaptive development followup and acd57 Root completion counters are source/metadataprepared, <=8192 frames unreserved/unexecuted. Independent dba794 peer found reporting/finalization can mask primary errors; narrow separate source fix and failure metadata qualification required before reservation/start. No new starts/guards or fresh/unseen/final claim."
     },
     {
       "id": "O09",
@@ -264,9 +269,10 @@
       "completion_verified": false,
       "evidence": [
         "work/harness-pi-adapter-20261014@16fa0bd",
-        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json",
+        "research/jaxatari/analyses/foundation-pi-gap-review-20261016/RESULT.md"
       ],
-      "remaining": "Pi event-v2 runtimec322de3 has bounded source-bound event admission and request identity with separate actual SDK evidence57331b1 and later0SDK cleanup guards. Root/peer reviewed; no productive provider, full final/natural lineage lifecycle, Foundation adoption or independent harness comparison accepted. Real inference remains deferred."
+      "remaining": "Pi SDK/Faux/tool/abort/freeze components remain scoped to earlier v4.1.2. Concrete missing step is explicit Foundation backend/context/source/runtime/event/freeze routing and a selected synthetic public-broker/abort/freeze conformance comparison. Independent efficiency/quality studies remain O01/O03 and user-deferred. Genuine finals or universal unknown-lineage closure are not added technical prerequisites."
     },
     {
       "id": "O16",
@@ -287,8 +293,8 @@
       "intended_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
       "audit_status": "partial",
       "owner": "implementation_operations",
-      "status": "actual-game-checkpoint-qualified-mutable-workspace-seal-open",
-      "completion_verified": false,
+      "status": "verified-finite-controlled-resume-with-mutable-workspace-identity",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/joint-recovery",
         "research/jaxatari/development/harness-20261014/diagnostics/natural-closure/NATURAL_RESULT.md",
@@ -305,9 +311,13 @@
         "research/jaxatari/analyses/game-checkpoint-source-review-20261016/REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/seaquest-checkpoint-native/ROOT_NATIVE_REVIEW.json",
         "research/jaxatari/analyses/seaquest-committed-checkpoint-analysis-20261016/RESULT.md",
-        "research/jaxatari/analyses/o17-completion-review-20261016/RESULT.md"
+        "research/jaxatari/analyses/o17-completion-review-20261016/RESULT.md",
+        "research/jaxatari/analyses/workspace-seal-20261016/RESULT.md",
+        "research/jaxatari/analyses/o17-workspace-seal-peer-review-20261016/RESULT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/O17_ACCEPTANCE.json"
       ],
-      "remaining": "Actual CLI/Loopback/Toy c086 cases plus unchanged-runtime Seaquest725 committed-prefix checkpoint pair are qualified in finite component scope:128charged/observed/completed frames,0uncertainty, exact33-leaf state/public history, original request no duplicate effect,5 known roots reaped. Concrete remaining gap: bind all mutable learner capsule files/types to pause state and refuse drift before takeover/launch. No additional universal lineage, private asyncworker restoration or generic CLI+game prerequisite is inferred. Earlier failed artifacts remain."
+      "remaining": "None within the declared controlled in-place recovery contract. Technical inventory eligibility, no legacy migration, no atomic/full-host guarantee; unknown lineage and real provider context are not silently claimed. O20 and independent model studies remain separate.",
+      "acceptance_scope": "Actual c086 CLI/Loopback/Toy recovery plus unchanged-core725 actual128-frame committed-prefix Seaquest pair plus792c2f5 stopped capsule filesystem/metadata seal and9285696 independent source review. Policy/notes/mailbox/PATH inventory drift refuses before CAS and immediately before launch. Stop-seal failures retain primary/terminal evidence; preCAS refusal preserves original checkpoint without a new terminal run. No new native execution attributed to792."
     },
     {
       "id": "O18",
@@ -404,7 +414,7 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "kingkong-native-qualified-pong-opt-in-source-export-prepared",
+      "status": "pong-source-export-buffer-integrity-qualified-selected-contract-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
@@ -415,9 +425,10 @@
         "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
         "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json",
-        "research/jaxatari/analyses/pong-source-export-20261016/RESULT.md"
+        "research/jaxatari/analyses/pong-source-export-20261016/RESULT.md",
+        "research/jaxatari/analyses/pong-source-export-20261016/rawbuffer-fix/RESULT.md"
       ],
-      "remaining": "KingKong selected native binding is qualified in prior24576-frame scope. Pong selected reactive extension now has disabled opt-in six-file export, corrected source-pinned public manual and4 targeted0Frame checks; native/public semantics or equivalent retained proof and narrow execution contract remain. Proposed192-frame semantics probe is unallocated,14976 reactive comparison separate; no learner/final qualification."
+      "remaining": "KingKong native binding qualified in prior finite scope; selected Pong9a8 opt-in disabled export/rawbuffer integrity and action/manual proofs have targeted0Frame evidence5c72. Exact native-getter->pack->decoder sensor mapping plus a selectable qualified diagnostic execution contract remain. Source/synthetic proof may answer semantics;192 native frames are not a mandatory expenditure. Learner/finals remain separate."
     },
     {
       "id": "O25",
@@ -477,7 +488,8 @@
     "reports/REPORT_006.md",
     "reports/REPORT_007.md",
     "reports/REPORT_008.md",
-    "reports/REPORT_009.md"
+    "reports/REPORT_009.md",
+    "reports/REPORT_010.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -578,32 +590,39 @@
     "kingkong_policy_followup_source": "276f06f2912f2b75162b366d07a514ad3391222d",
     "kingkong_policy_followup_evidence": "37e3bc7946c64f7010b0b5f15852ae6856943343",
     "pong_preparation_source": "a295c79344fe7fbbf5290482a967f53173e17b27",
-    "pong_preparation_evidence": "b442144d87c451dd7153e61a7a0b9fc6a716c44b"
+    "pong_preparation_evidence": "b442144d87c451dd7153e61a7a0b9fc6a716c44b",
+    "workspace_seal_source": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+    "workspace_seal_production": "63cea32dfb754c101c6fe07408f8b5eafd96113d",
+    "workspace_seal_evidence": "703d4d2493b44750ac0b3a3e649942dc9f7bb753",
+    "workspace_seal_peer_review": "928569614a25c5ec96d666979faf500aced74fbf",
+    "kingkong_followup_root_source": "acd57d76acdf38b60d4f0a3150d430bca640447c",
+    "kingkong_followup_root_evidence": "ba34e166e5ffba9128b0fe402f984cd6c6c97f4d",
+    "kingkong_followup_root_peer_review": "dba794fc833acdb5a9ace5c7f504fc466470fb8a",
+    "pong_rawbuffer_source": "9a8dbd232beed13e51c39b3be5d36c6f262353bc",
+    "pong_rawbuffer_evidence": "5c72a4f23c34df17c643c978a9e99b96fd50926a",
+    "foundation_pi_gap_review": "571b1c4d58f548289bcf1eee9c85df70303c7c13"
   },
   "latest_report_scope": {
-    "new_game_frames": 128,
+    "new_game_frames": 0,
+    "new_seed_reservations": 0,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
     "new_auth_imports": 0,
-    "new_seed_reservations": 3,
+    "new_cli_launches": 0,
+    "new_loopback_requests": 0,
+    "new_real_sdk_faux_calls": 0,
+    "new_policy_workers": 0,
+    "verified_items_in_scope": 19,
+    "open_items": 8,
     "protected_unused_seeds": [
-      100001804,
-      100001805
-    ],
-    "historical_protected_unused_seeds_retained": [
       100001794,
       100001795,
       100001801,
-      100001802
+      100001802,
+      100001804,
+      100001805
     ],
-    "verified_items_in_scope": 18,
-    "open_items": 9,
-    "new_loopback_requests": 0,
-    "new_cli_launches": 0,
-    "new_real_sdk_faux_calls": 0,
-    "new_policy_workers": 0,
-    "known_native_probe_process_roots": 5,
-    "qualification": "Report009 local-only cut: one source-frozen reserved Seaquest128-frame committed-prefix pair, exact private/public states and original receipt, all known roots reaped. O17 mutable learner workspace identity remains open. O08 two-case client and Pong disabled source/export only; no runtime integration, model/auth/learner/finals."
+    "qualification": "Report010:O17 finite controlled recovery accepted using original c086 actualCLI/Toy and725 actualSeaquest128 components plus792 filesystem/metadata workspace guard,9passed first+1targeted after fixture-only fix, independent928. Pong2targeted rawbuffer/exportchecks; O08 root pure completion metadata2pass7reject, reporting-error fix stillopen. No actualSDK/models/auth/CLI/worker/newnative/registryexecution."
   },
   "execution_mode": {
     "mode": "local-tests-only",
@@ -615,11 +634,12 @@
   "current_work": {
     "date": "2026-10-16",
     "mode": "local-tests-only",
-    "kingkong": "Six-phase24576-frame native diagnostic and independent raw recomputation complete; O08 additive original-policy two-case client276f prepared, <=8192 followup unreserved/unexecuted; narrow Root adapter in implementation.",
+    "kingkong": "Original native24576 and rawanalysis retained; two-case followup Rootacd57 completion2+7 qualified butdba peer primary-reporting failure fix is in separate source work before <=8192 reservation/start.",
     "game_checkpoint": "Seaquest725/wrappere6af native pair completed128 exact frames after canonical reservation24c; independentc4e portable analysis verified. Registryterminalb149; protected804/805 unused.",
-    "workspace_seal": "O17 concrete mutable capsule inventory/identity gap, isolated implementation on89d7 production-byte-equal c086 base; no new native/CLI run authorized by this report.",
-    "pong": "a295 source/b442 evidence: disabled opt-in export, corrected native-source manual,4 local0Frame checks. No native execution/reservation.",
-    "latest_report": "REPORT_009.md",
-    "next_report": "REPORT_010.md"
+    "workspace_seal": "O17 accepted finite component scope792/703/928;19of27. No actual native or CLI rerun on new workspace revision claimed.",
+    "pong": "Source9a8 rawbuffer integrity qualified5c72; selected source/synthetic public sensor mapping and strict diagnostic contract in isolated work,0 native/unallocated.",
+    "latest_report": "REPORT_010.md",
+    "next_report": "REPORT_011.md",
+    "pi": "Read-only571 gap assessment accepted; isolated Foundation backend integration source work only, no newSDK/Faux/Runtime/Auth."
   }
 }

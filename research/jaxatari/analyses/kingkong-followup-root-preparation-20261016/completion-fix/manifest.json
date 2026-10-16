@@ -1,0 +1,25 @@
+{
+  "files": {
+    "INPUT_HASHES.json": {
+      "bytes": 1537,
+      "sha256": "47a44642456361b52f16d23e975617256aa70e2fb97ad41a604b35875a54c9a6"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 5257,
+      "sha256": "6ca6ae471244801dec27d91bb65eb19e1ebf6f6b5eb178a6248351a0fef0f3ab"
+    },
+    "RESULT.md": {
+      "bytes": 1853,
+      "sha256": "90d8d060eb8bdc43f735a00b22a04d0e3ae94889fb866532138acb496c815a42"
+    },
+    "SOURCE_COMPARISON.json": {
+      "bytes": 747,
+      "sha256": "1f348ecb92b442871dc3d4d32d3bee14bee88891c921f55357e9ea5533018fe3"
+    },
+    "verify_evidence.py": {
+      "bytes": 1057,
+      "sha256": "33ca0ebabbc37675cb0036fd64f90d91a6bfe284e4ddf0084d7a576ac23d7dc6"
+    }
+  },
+  "source_commit": "acd57d76acdf38b60d4f0a3150d430bca640447c"
+}

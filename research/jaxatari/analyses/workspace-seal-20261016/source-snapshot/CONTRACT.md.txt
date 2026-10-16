@@ -1,0 +1,70 @@
+# Controlled learning with an in-place workspace seal
+
+This isolated revision starts from89d7ed5362536f3e125c0218ac73cc007ab07b6f.
+Before editing, the Common/prepare/policy-process/worker Git diff from c0866fc
+was empty. Main remains the canonical onboarding/coordination entry; current
+PROJECT_STATE/AGENT_START were read. Historical native c086 and actual725
+Seaquest128 records keep their source pins and original scopes. This extension
+runs no model, auth, JAX, game, nativeCLI, worker or real reservation.
+
+New selected scaffold `jaxatari-baseline-A3.2-foundation-controlled-learning.2`
+uses `a3.2-controlled-learning-workspace.1`. Earlier stops are not migrated.
+The existing learning-only supervisor/Coordinator is retained; it still returns
+without automatic final evaluation and preserves the original absolute deadline,
+frame budget, fold claims, ledger, session/home/UUID, public history and telemetry.
+The captured object is the same original capsule in place, not a reconstructed
+copy or rollback. Failure never earns frame/fold refunds or a new context.
+
+## What the new checkpoint binds
+
+After strict controlled tree stop and absence checks for saved known identities,
+`controlled_stop` records a private immutable generation-specific JSON manifest.
+It binds run, original authority, generation and canonical capsule path. All
+relative entries are inventoried, including hidden files, empty directories,
+policy/Journal/data, mailbox requests/responses/temporary files and .python-bin.
+Regular files carry size/SHA256 and device/inode/mode/owner/mtime/ctime identity;
+directories carry the sorted child-name digest/count and the same identity fields.
+Atime is excluded because reading may update it. Hard-link inode identity is
+recorded; symbolic links, sockets, FIFOs and other special types are refused.
+Directory-relative NOFOLLOW descriptors avoid following a changed parent while
+reading. File/directory metadata and entry sets are checked again after reading.
+This is bounded read validation, not an atomic filesystem snapshot/OS handle.
+
+Both stop and old owner pin exactly the private manifest path/bytecount/SHA and
+run/generation/capsule/authority. Takeover checks them and current workspace under
+the original run flock before Owner CAS/Broker. Resume checks again before Broker
+and after restore/admission immediately before Popen, then checks the original
+absolute deadline again. A loser or pre-CAS drift creates no new owner/Broker/
+CLI. A post-CAS drift leaves a failed generation and closes admitted resources;
+there is no implicit rollback, fresh attempt, automatic repair or final transition.
+
+There is no directory-prefix exemption. Broker construction only ensures existing
+mailbox/requests/responses; actual response publication begins in poll_once after
+native UUID attachment. Native capture/session/owner/DB/log resources are private
+outside the capsule and keep their separate existing contracts. Once the resumed
+CLI is started, ordinary workspace/mailbox mutations are allowed; the next stop
+creates a new generation manifest. The two bootstrap scripts are also independently
+pinned by the existing launcher gate. Added PATH tools cannot hide behind it.
+
+The inventory permits at most16,384 entries including root, depth128, relative
+path4096 filesystem bytes and16MiB manifest JSON. These explicit technical resume-
+eligibility ceilings may refuse a stop; they are not new learning-frame limits,
+Learner information filtering, workspace-byte quota or whole-private-disk promise.
+File hashing streams at most64KiB and stops at the initially observed length.
+A partial manifest is retained; an existing manifest is never overwritten.
+A seal failure records terminal metadata/known stop receipt best effort, marks
+owner failed, preserves original exception and grants no resume eligibility.
+Destroyed/unwritable storage remains an explained limit.
+
+## Small qualification after source pin
+
+Run only `qualify_metadata.py` with a new ignored output directory. Check unchanged
+nested content roundtrip and bounded reads; policy/Journal byte edits, additions,
+deletions, hidden/PATH/mailbox mutations and aliases/special files; manifest drift
+and legacy stop refusal; actual controlled_stop ordering with mocked ownership;
+pre-CAS no-start and one unchanged metadata takeover; post-restore drift with
+Popen not called and preserved cleanup; actual disabled six-file export/source
+closure. These are filesystem/metadata tests with explicit mocked OS/authority/
+Broker/native boundaries. No actual CLI/Toy/game/worker or new combined CLI+game
+series is authorized or claimed. Earlier c086/725 component evidence is reused
+only for unchanged production components; this manifest gets its own source pin.

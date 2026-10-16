@@ -1,0 +1,502 @@
+{
+  "base": "89d7ed5362536f3e125c0218ac73cc007ab07b6f",
+  "changed_existing_files": [
+    "research/jaxatari/scaffolds/common/production_resume.py",
+    "research/jaxatari/scaffolds/common/supervisor.py",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py",
+    "research/jaxatari/scaffolds/prepare.py"
+  ],
+  "compared_existing_files": 43,
+  "files": [
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": {
+        "historical_cli": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+        "historical_game": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+        "new_source": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+        "selected_base": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/check.py",
+      "sha256": {
+        "historical_cli": "a6e45e44789d01fee837b803347d198658d96137628669d85fa71fca130008e9",
+        "historical_game": "a6e45e44789d01fee837b803347d198658d96137628669d85fa71fca130008e9",
+        "new_source": "a6e45e44789d01fee837b803347d198658d96137628669d85fa71fca130008e9",
+        "selected_base": "a6e45e44789d01fee837b803347d198658d96137628669d85fa71fca130008e9"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/check_parallel.py",
+      "sha256": {
+        "historical_cli": "82e129eff8d95a4f02444453c9efe7bb23d316f3c8c66ae60693f83fcfaf61eb",
+        "historical_game": "82e129eff8d95a4f02444453c9efe7bb23d316f3c8c66ae60693f83fcfaf61eb",
+        "new_source": "82e129eff8d95a4f02444453c9efe7bb23d316f3c8c66ae60693f83fcfaf61eb",
+        "selected_base": "82e129eff8d95a4f02444453c9efe7bb23d316f3c8c66ae60693f83fcfaf61eb"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/check_public_python.py",
+      "sha256": {
+        "historical_cli": "cb4cb3dda11e92f196826e738e7f4d20b47c98da805f5b972ef64629fd3e9000",
+        "historical_game": "cb4cb3dda11e92f196826e738e7f4d20b47c98da805f5b972ef64629fd3e9000",
+        "new_source": "cb4cb3dda11e92f196826e738e7f4d20b47c98da805f5b972ef64629fd3e9000",
+        "selected_base": "cb4cb3dda11e92f196826e738e7f4d20b47c98da805f5b972ef64629fd3e9000"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/check_scoring_revision.py",
+      "sha256": {
+        "historical_cli": "5a83bd33be6719f6c9b2f6857c2c88beea1dc1934a8a35972332fbb8b5df5ad1",
+        "historical_game": "5a83bd33be6719f6c9b2f6857c2c88beea1dc1934a8a35972332fbb8b5df5ad1",
+        "new_source": "5a83bd33be6719f6c9b2f6857c2c88beea1dc1934a8a35972332fbb8b5df5ad1",
+        "selected_base": "5a83bd33be6719f6c9b2f6857c2c88beea1dc1934a8a35972332fbb8b5df5ad1"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/check_v3_native.py",
+      "sha256": {
+        "historical_cli": "3d866d3db36696f314930111270f292282c52721b4dd59b2e79a2e4b19f97ad0",
+        "historical_game": "3d866d3db36696f314930111270f292282c52721b4dd59b2e79a2e4b19f97ad0",
+        "new_source": "3d866d3db36696f314930111270f292282c52721b4dd59b2e79a2e4b19f97ad0",
+        "selected_base": "3d866d3db36696f314930111270f292282c52721b4dd59b2e79a2e4b19f97ad0"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/donkeykong_sensor.py",
+      "sha256": {
+        "historical_cli": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060",
+        "historical_game": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060",
+        "new_source": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060",
+        "selected_base": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/durable_broker.py",
+      "sha256": {
+        "historical_cli": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+        "historical_game": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+        "new_source": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+        "selected_base": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/evaluations.py",
+      "sha256": {
+        "historical_cli": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+        "historical_game": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+        "new_source": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+        "selected_base": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/experiments.py",
+      "sha256": {
+        "historical_cli": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+        "historical_game": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+        "new_source": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+        "selected_base": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/fixtures/v4_environment.py",
+      "sha256": {
+        "historical_cli": "dfe1788b20e3ff6ab312bc6053a03c2773746e27f3c5d35eb45c46c915bd81fb",
+        "historical_game": "dfe1788b20e3ff6ab312bc6053a03c2773746e27f3c5d35eb45c46c915bd81fb",
+        "new_source": "dfe1788b20e3ff6ab312bc6053a03c2773746e27f3c5d35eb45c46c915bd81fb",
+        "selected_base": "dfe1788b20e3ff6ab312bc6053a03c2773746e27f3c5d35eb45c46c915bd81fb"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/folds.py",
+      "sha256": {
+        "historical_cli": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+        "historical_game": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+        "new_source": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+        "selected_base": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/kingkong_sensor.py",
+      "sha256": {
+        "historical_cli": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "historical_game": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "new_source": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "selected_base": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/learner_context.py",
+      "sha256": {
+        "historical_cli": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "historical_game": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "new_source": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "selected_base": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/learner_runtime.py",
+      "sha256": {
+        "historical_cli": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+        "historical_game": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+        "new_source": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+        "selected_base": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/learner_session.py",
+      "sha256": {
+        "historical_cli": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+        "historical_game": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+        "new_source": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+        "selected_base": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/mspacman_sensor.py",
+      "sha256": {
+        "historical_cli": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+        "historical_game": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+        "new_source": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+        "selected_base": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/natural_exit.py",
+      "sha256": {
+        "historical_cli": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+        "historical_game": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+        "new_source": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+        "selected_base": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/process_tree.py",
+      "sha256": {
+        "historical_cli": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "historical_game": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "new_source": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "selected_base": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/production_resume.py",
+      "sha256": {
+        "historical_cli": "5adbc0c7e2cff7777375147d9f565f172f4a06c606a31af6476cc150e4bcacd3",
+        "historical_game": "5adbc0c7e2cff7777375147d9f565f172f4a06c606a31af6476cc150e4bcacd3",
+        "new_source": "8006f636cc32be195a7cdd401301c59a2de3615c9f2f786c6ed19132bc0de499",
+        "selected_base": "5adbc0c7e2cff7777375147d9f565f172f4a06c606a31af6476cc150e4bcacd3"
+      },
+      "unchanged_new": false
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/projection.py",
+      "sha256": {
+        "historical_cli": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "historical_game": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "new_source": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "selected_base": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/result_contract.py",
+      "sha256": {
+        "historical_cli": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "historical_game": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "new_source": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "selected_base": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/runtime.py",
+      "sha256": {
+        "historical_cli": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "historical_game": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "new_source": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "selected_base": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/scoring_contract.py",
+      "sha256": {
+        "historical_cli": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "historical_game": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "new_source": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "selected_base": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/storage_contract.py",
+      "sha256": {
+        "historical_cli": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "historical_game": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "new_source": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "selected_base": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": {
+        "historical_cli": "5279a7b3820873256b8a790bd9be52c55705d8d8de40b46b4ffa942204b1c271",
+        "historical_game": "5279a7b3820873256b8a790bd9be52c55705d8d8de40b46b4ffa942204b1c271",
+        "new_source": "ea17b465b1028b42dbee04390f668b34e4fe037e0a8a617851aaf9352c9d92d6",
+        "selected_base": "5279a7b3820873256b8a790bd9be52c55705d8d8de40b46b4ffa942204b1c271"
+      },
+      "unchanged_new": false
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/telemetry.py",
+      "sha256": {
+        "historical_cli": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+        "historical_game": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+        "new_source": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+        "selected_base": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/telemetry_capture.py",
+      "sha256": {
+        "historical_cli": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+        "historical_game": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+        "new_source": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+        "selected_base": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/telemetry_contract.py",
+      "sha256": {
+        "historical_cli": "b5136e67170492b78db58cacb93208608ce5f51881807b6d07b327f49f1bc121",
+        "historical_game": "b5136e67170492b78db58cacb93208608ce5f51881807b6d07b327f49f1bc121",
+        "new_source": "fccc398fe9ba61832b1487a336409514c543f69b66f956cf74e19a5f246b7f5b",
+        "selected_base": "b5136e67170492b78db58cacb93208608ce5f51881807b6d07b327f49f1bc121"
+      },
+      "unchanged_new": false
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_baseline_a.py",
+      "sha256": {
+        "historical_cli": "715951c485be2069f05ea450ca7e4e972ca8f94b8e50899bdf4393a4a1d57b3e",
+        "historical_game": "715951c485be2069f05ea450ca7e4e972ca8f94b8e50899bdf4393a4a1d57b3e",
+        "new_source": "715951c485be2069f05ea450ca7e4e972ca8f94b8e50899bdf4393a4a1d57b3e",
+        "selected_base": "715951c485be2069f05ea450ca7e4e972ca8f94b8e50899bdf4393a4a1d57b3e"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_broker_diagnostics.py",
+      "sha256": {
+        "historical_cli": "fab009ae150e6a98bd0f21dfaddbb4004b479059114911d0bb808aea16161412",
+        "historical_game": "fab009ae150e6a98bd0f21dfaddbb4004b479059114911d0bb808aea16161412",
+        "new_source": "fab009ae150e6a98bd0f21dfaddbb4004b479059114911d0bb808aea16161412",
+        "selected_base": "fab009ae150e6a98bd0f21dfaddbb4004b479059114911d0bb808aea16161412"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_evaluations.py",
+      "sha256": {
+        "historical_cli": "ea2000c5ea35f271709121bda987c239a5a35237272a204c5c51549dafe13000",
+        "historical_game": "ea2000c5ea35f271709121bda987c239a5a35237272a204c5c51549dafe13000",
+        "new_source": "ea2000c5ea35f271709121bda987c239a5a35237272a204c5c51549dafe13000",
+        "selected_base": "ea2000c5ea35f271709121bda987c239a5a35237272a204c5c51549dafe13000"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_experiments.py",
+      "sha256": {
+        "historical_cli": "fc7fad24a47f3abd1f21e337ca73cb6aee18afd963b92d5a5d1d33c5236d9690",
+        "historical_game": "fc7fad24a47f3abd1f21e337ca73cb6aee18afd963b92d5a5d1d33c5236d9690",
+        "new_source": "fc7fad24a47f3abd1f21e337ca73cb6aee18afd963b92d5a5d1d33c5236d9690",
+        "selected_base": "fc7fad24a47f3abd1f21e337ca73cb6aee18afd963b92d5a5d1d33c5236d9690"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_final_panel.py",
+      "sha256": {
+        "historical_cli": "8107b9cdc0791498f8f87fe15a1af125ad478dde5ab915e80678bf15304fc308",
+        "historical_game": "8107b9cdc0791498f8f87fe15a1af125ad478dde5ab915e80678bf15304fc308",
+        "new_source": "8107b9cdc0791498f8f87fe15a1af125ad478dde5ab915e80678bf15304fc308",
+        "selected_base": "8107b9cdc0791498f8f87fe15a1af125ad478dde5ab915e80678bf15304fc308"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_folds.py",
+      "sha256": {
+        "historical_cli": "cf5877cde6990894cbfa0b29df1a328766759f85be8890e81a788db776656846",
+        "historical_game": "cf5877cde6990894cbfa0b29df1a328766759f85be8890e81a788db776656846",
+        "new_source": "cf5877cde6990894cbfa0b29df1a328766759f85be8890e81a788db776656846",
+        "selected_base": "cf5877cde6990894cbfa0b29df1a328766759f85be8890e81a788db776656846"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_learner_context.py",
+      "sha256": {
+        "historical_cli": "a754cd966248a0143b0c00abd20938f9eec015a8fb0cff7880ba8428bf5771ef",
+        "historical_game": "a754cd966248a0143b0c00abd20938f9eec015a8fb0cff7880ba8428bf5771ef",
+        "new_source": "a754cd966248a0143b0c00abd20938f9eec015a8fb0cff7880ba8428bf5771ef",
+        "selected_base": "a754cd966248a0143b0c00abd20938f9eec015a8fb0cff7880ba8428bf5771ef"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_pilot_contract.py",
+      "sha256": {
+        "historical_cli": "ad156865632d40d3f04077cebe093a3943f9620a2443e3a4e1bcb46952194fab",
+        "historical_game": "ad156865632d40d3f04077cebe093a3943f9620a2443e3a4e1bcb46952194fab",
+        "new_source": "ad156865632d40d3f04077cebe093a3943f9620a2443e3a4e1bcb46952194fab",
+        "selected_base": "ad156865632d40d3f04077cebe093a3943f9620a2443e3a4e1bcb46952194fab"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_revision.py",
+      "sha256": {
+        "historical_cli": "19194aeabba167deb328ae465536281aab430893872a79e66eba7d5a7bb44a1a",
+        "historical_game": "19194aeabba167deb328ae465536281aab430893872a79e66eba7d5a7bb44a1a",
+        "new_source": "19194aeabba167deb328ae465536281aab430893872a79e66eba7d5a7bb44a1a",
+        "selected_base": "19194aeabba167deb328ae465536281aab430893872a79e66eba7d5a7bb44a1a"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/test_simplification.py",
+      "sha256": {
+        "historical_cli": "8effdf64344e9c57c2f6e795fe8b17a203277fb79d3b6f77144a7a8f1b15675f",
+        "historical_game": "8effdf64344e9c57c2f6e795fe8b17a203277fb79d3b6f77144a7a8f1b15675f",
+        "new_source": "8effdf64344e9c57c2f6e795fe8b17a203277fb79d3b6f77144a7a8f1b15675f",
+        "selected_base": "8effdf64344e9c57c2f6e795fe8b17a203277fb79d3b6f77144a7a8f1b15675f"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/common/transport_observer.py",
+      "sha256": {
+        "historical_cli": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+        "historical_game": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+        "new_source": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+        "selected_base": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/scaffolds/prepare.py",
+      "sha256": {
+        "historical_cli": "3df4bead99d30b8248fb9be0d0fe08746b1b29eb32900e80f7016911f1fa17e8",
+        "historical_game": "3df4bead99d30b8248fb9be0d0fe08746b1b29eb32900e80f7016911f1fa17e8",
+        "new_source": "68b49702d591ceb02e2189a05148a41d57cd4cc0532d2727b5e53b74e085c3c4",
+        "selected_base": "3df4bead99d30b8248fb9be0d0fe08746b1b29eb32900e80f7016911f1fa17e8"
+      },
+      "unchanged_new": false
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/policy_process.py",
+      "sha256": {
+        "historical_cli": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "historical_game": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "new_source": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "selected_base": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f"
+      },
+      "unchanged_new": true
+    },
+    {
+      "historic_three_identical": true,
+      "path": "research/jaxatari/policy_worker.py",
+      "sha256": {
+        "historical_cli": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "historical_game": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "new_source": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "selected_base": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+      },
+      "unchanged_new": true
+    }
+  ],
+  "historic_three_identical": true,
+  "historical_cli_source": "c0866fcca6bcabd02beb4e2d51c352d170c278cc",
+  "historical_game_source": "7252985f8f1aefed375e8a0d30fd37a66ad246f0",
+  "new_helper": "research/jaxatari/scaffolds/common/workspace_seal.py",
+  "production_code_source": "63cea32dfb754c101c6fe07408f8b5eafd96113d",
+  "qualified_source": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "schema": "workspace-seal-source-comparison-v1",
+  "scope": "Exact Git bytes. Historical native CLI and Seaquest probes retain original pins/scopes; no execution of the new composition is claimed.",
+  "syntax_only_parsed": [
+    "research/jaxatari/scaffolds/common/production_resume.py",
+    "research/jaxatari/scaffolds/common/supervisor.py",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py",
+    "research/jaxatari/scaffolds/prepare.py",
+    "research/jaxatari/scaffolds/common/workspace_seal.py",
+    "research/jaxatari/scaffolds/workspace_seal_checks/qualify_metadata.py"
+  ],
+  "unchanged_existing_files": 39
+}

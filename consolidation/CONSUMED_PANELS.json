@@ -19920,5 +19920,29 @@
       100001805
     ],
     "limitations": "Report publication adds0 consumption;128frames and3allocations counted exactly once in referenced execution entry. O17 mutable workspace identity, O08 <=8192 followup and selected Pong native contract remain open.0models/auth/learner/finals."
+  },
+  "harness_development_milestone_010_20261016": {
+    "date": "2026-10-16",
+    "kind": "local-filesystem-metadata-recovery-acceptance-and-review-only",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_010.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 19,
+    "open_items": 8,
+    "newly_verified": [
+      "O17"
+    ],
+    "native_frames_consumed": 0,
+    "new_seed_reservations": 0,
+    "model_inferences": 0,
+    "auth_imports": 0,
+    "new_learner_runs": 0,
+    "cli_launches": 0,
+    "sdk_faux_calls": 0,
+    "referenced_prior_execution_entries": [
+      "harness_seaquest_checkpoint_20261016",
+      "harness_kingkong_public_variation_20261015"
+    ],
+    "limits": "No new game/panel consumption. O17 accepted original CLI/Toy+actualSeaquest components plus independently reviewed filesystem identity guard. O08 primary-reporting error fix and actual two-case comparison remain open; Pong source/synthetic diagnostic contract and FoundationPi integration in progress. No model/auth/newSDK/learner/final execution."
   }
 }

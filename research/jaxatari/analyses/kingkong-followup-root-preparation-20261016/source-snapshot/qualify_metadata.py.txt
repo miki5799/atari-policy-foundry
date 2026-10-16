@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Fixed Root metadata/accounting qualification, no workers or Runtime imports."""
+import argparse
+import ast
+import copy
+import importlib.abc
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+sys.dont_write_bytecode=True
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+
+
+class NoRuntimeImports(importlib.abc.MetaPathFinder):
+    def find_spec(self,fullname,path=None,target=None):
+        if fullname.split('.')[0] in {'jax','jaxatari','numpy','runtime','broker','prepare','environment','lab',
+                                      'policy_process','policy_worker','openai','anthropic'}:
+            raise RuntimeError('Forbidden qualification import: '+fullname)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root-base',type=Path,required=True)
+    parser.add_argument('--followup-source',type=Path,required=True)
+    parser.add_argument('--client-source',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    if args.output.exists():raise ValueError('Fresh metadata output')
+    pin=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip():
+        raise ValueError('Commit clean source before qualification')
+    sys.meta_path.insert(0,NoRuntimeImports())
+    for name in ('driver.py','inputs.py','outer.py','qualify_metadata.py'):
+        if (HERE/name).read_bytes()!=subprocess.check_output(['git','-C',str(ROOT),'show',pin+':'+str((HERE/name).relative_to(ROOT))]):
+            raise ValueError('Exact tracked import/qualifier bytes')
+    spec=importlib.util.spec_from_file_location('kingkong_followup_root_driver_qualification',HERE/'driver.py')
+    driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+    inputs,outer=driver.inputs,driver.outer
+    args.output.mkdir(parents=True,exist_ok=False)
+    result={'status':'failed','source_commit':pin,'actual_native_frames':0,'actual_native_resets':0,
+        'actual_toy_frames':0,'workers':0,'model_requests':0,'authentication_imported':False,
+        'registry_writes':0,'reservations_created':0,'authority_files_created':0,'checks':{}}
+    try:
+        bridge=inputs.source_bridge(args.root_base,args.followup_source)
+        result['source_bridge_metadata']=bridge
+        base,client=inputs.bases(args.root_base,args.followup_source)
+        assert client.followup.PHASES == (('original-policy-A','A','policy'),('original-policy-B','B','policy'))
+        assert bridge['maximum_native_frames']==8192 and bridge['foundation_files']==138
+        rows=[]
+        for index,name in enumerate(inputs.PHASES):
+            rows.extend([{'sequence':index*2,'event':'case_started','case':{'case_id':name},'recorded_monotonic':float(index*2+1)},
+                         {'sequence':index*2+1,'event':'case_finished','case':{'case_id':name},'recorded_monotonic':float(index*2+2)}])
+        journal=args.output/'metadata-journal.jsonl'
+        journal.write_bytes(b''.join(inputs.encoded(row)+b'\n' for row in rows))
+        clock=outer.CaseClock();clock.read(journal)
+        assert clock.index==2 and clock.active is None and not clock.expired(200)
+        for wrong in ('reference-policy-R','third-case'):
+            altered=copy.deepcopy(rows[:1]);altered[0]['case']['case_id']=wrong
+            path=args.output/(wrong+'-metadata.jsonl');path.write_bytes(inputs.encoded(altered[0])+b'\n')
+            try:outer.CaseClock().read(path)
+            except ValueError:pass
+            else:raise AssertionError('Wrong phase accepted')
+        with journal.open('ab') as stream:stream.write(inputs.encoded(
+            {'sequence':4,'event':'case_started','case':{'case_id':'original-policy-A'},'recorded_monotonic':5.0})+b'\n')
+        try:clock.read(journal)
+        except ValueError:pass
+        else:raise AssertionError('Third case accepted')
+        result['checks']['two_fixed_cases_old_and_third_case_rejected']=True
+        source=inputs.clean_source(args.client_source,inputs.CLIENT)
+        storage_path=source/'research/jaxatari/scaffolds/common/storage_contract.py'
+        assert storage_path.read_bytes()==subprocess.check_output(['git','-C',str(source),'show',
+            inputs.CLIENT+':research/jaxatari/scaffolds/common/storage_contract.py'])
+        storage=inputs.load('kingkong_followup_profile_qualification',storage_path)
+        profile=storage.profile(8192)
+        config={'native_frame_budget':8192,'game':'kingkong','scaffold_revision':'jaxatari-baseline-A3.2-foundation.1',
+                'development_folds':client.followup.FOLDS,'storage_contract':profile}
+        inputs.validate_configuration(config,client.followup.FOLDS,profile)
+        changed={**config,'native_frame_budget':24576}
+        try:inputs.validate_configuration(changed,client.followup.FOLDS,profile)
+        except ValueError:pass
+        else:raise AssertionError('Old six-case budget accepted')
+        inputs.validate_hash_order({}, {})
+        for binding,reservation in (({'main_ledger_sha256':'0'*64},{}),({}, {'binding_sha256':'0'*64})):
+            try:inputs.validate_hash_order(binding,reservation)
+            except ValueError:pass
+            else:raise AssertionError('Circular hash edge accepted')
+        for header in ({'status':'source-only-plan','execution_authorized':False},
+                       {'status':'reviewed-frozen','execution_authorized':True,'revision':'old-six-phase'}):
+            try:driver.validate_authority_header(header)
+            except ValueError:pass
+            else:raise AssertionError('Unreviewed/old authority metadata accepted')
+        result['checks']['new_budget_family_authority_and_acyclic_hash_order']=True
+        a={'diagnostic_id':'metadata-only-execution','guard_owner_diagnostic_id':client.followup.PRIOR_ID,
+           'binding_sha256':'0'*64,'reservation_sha256':'1'*64}
+        binding={'seeds':client.followup.SEEDS}
+        item={'status':'reserved-unused','binding_sha256':a['binding_sha256'],
+              'reservation_sha256':a['reservation_sha256'],'intentional_start_reuse':True,'seeds':binding['seeds'],
+              'source_commit':inputs.CLIENT,'followup_source_commit':inputs.FOLLOWUP,'max_native_frames':8192,
+              'new_seeds':[],'new_guard_reservations':0,'protected_calls_allowed':False,'final_calls_allowed':False}
+        owner={'status':'consumed-terminal','source_commit':inputs.CLIENT,'protected_reserved_unused_seeds':[100001801,100001802]}
+        data={'runs':{a['diagnostic_id']:item,a['guard_owner_diagnostic_id']:owner}}
+        driver.validate_registry_claim(data,a,binding)
+        changed=copy.deepcopy(data);changed['runs'][a['guard_owner_diagnostic_id']]['protected_reserved_unused_seeds']=[]
+        try:driver.validate_registry_claim(changed,a,binding)
+        except ValueError:pass
+        else:raise AssertionError('Lost old guard ownership accepted')
+        result['checks']['old_unused_guard_ownership_and_own_reuse_claim_metadata']=True
+        complete=inputs.accounting_rows([(4,4,4,'settled',1)],closure=True)
+        partial=inputs.accounting_rows([(4,4,4,'settled',1),(4,4,0,'reserved',0)],closure=True)
+        uncertain=inputs.accounting_rows([(4,4,4,'settled',0)],closure=True)
+        no_closure=inputs.accounting_rows([],closure=False)
+        assert complete['completed_native_frames']==4 and complete['uncertainty_retained'] is False
+        assert partial['charged_native_frames']==8 and partial['execution_observed_native_frames']==4 and partial['completed_native_frames']==4
+        assert partial['uncertain_charged_native_frames']==4 and partial['actual_native_frame_upper_bound']==8
+        assert uncertain['completed_native_frames']==0 and uncertain['uncertain_charged_native_frames']==4
+        assert no_closure['completed_native_frames'] is None and no_closure['actual_native_frame_upper_bound']==8192
+        try:inputs.accounting_rows([(8193,8193,8193,'settled',1)],closure=True)
+        except ValueError:pass
+        else:raise AssertionError('Budget overflow accepted')
+        result['checks']['conservative_completed_partial_uncertain_and_unclosed_accounting']=True
+        result['accounting_metadata_fixtures']={'complete':complete,'partial':partial,'uncertain':uncertain,'unclosed':no_closure}
+        path=args.output/'parse-hash-metadata.json';path.write_bytes(b'{"version":"A"}\n')
+        frozen=driver.FrozenReads();value=frozen.read(path,inputs.sha(path))
+        path.write_bytes(b'{"version":"B"}\n')
+        try:frozen.check()
+        except ValueError:pass
+        else:raise AssertionError('Replaced parse/hash bytes accepted')
+        assert value=={'version':'A'}
+        result['checks']['same_byte_parse_hash_and_substitution_rejected']=True
+        functions=lambda path:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(path.read_text()).body
+                              if isinstance(n,ast.FunctionDef)}
+        old=functions(args.root_base/inputs.BASE_RELATIVE/'outer.py');new=functions(HERE/'outer.py')
+        preserved=('members','observe','kill_group','stop_unqualified_root','supervise')
+        assert all(old[name]==new[name] for name in preserved)
+        result['checks']['old_outer_os_function_asts_identical']=list(preserved)
+        forbidden={'jax','jaxatari','numpy','runtime','broker','prepare','environment','lab','policy_process','policy_worker','openai','anthropic'}
+        assert not any(name.split('.')[0] in forbidden for name in sys.modules)
+        inputs.clean_source(ROOT,pin)
+        result['status']='passed'
+    except BaseException as error:
+        result['error']={'type':type(error).__name__,'message':str(error)}
+        raise
+    finally:
+        result['limitations']=['Only metadata/row arithmetic; no actual OS probe, Broker/Runtime/game or worker execution.',
+            'Existing875/5eef/276f sources unchanged; historical OS/runtime proofs keep their source scope.',
+            'No real authority, registry reservation, loading freeze or execution gate has been created.']
+        inputs.save(args.output/'QUALIFICATION.json',result)
+    print(json.dumps({'status':result['status'],'source_commit':pin,'output':str(args.output/'QUALIFICATION.json'),
+                      'actual_native_frames':0,'workers':0,'authority_files_created':0}))
+
+
+if __name__=='__main__':main()

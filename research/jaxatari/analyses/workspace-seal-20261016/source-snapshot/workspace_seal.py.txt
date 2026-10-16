@@ -1,0 +1,200 @@
+"""Private in-place capsule identity at a controlled learning checkpoint.
+
+No Learner code or JSON is interpreted. Every capsule entry is covered, including
+mailbox envelopes and Python launchers. The seal detects stopped-state drift; it
+is neither a backup nor an atomic filesystem snapshot or a total disk quota.
+"""
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+
+REVISION = "controlled-capsule-inplace-seal-v1"
+MAX_ENTRIES = 16384
+MAX_DEPTH = 128
+MAX_PATH_BYTES = 4096
+MAX_MANIFEST_BYTES = 16 * 1024**2
+READ_BYTES = 65536
+
+
+def contract():
+    return {"revision": REVISION, "coverage": "all-capsule-entries-no-prefix-exclusions",
+            "types": ["directory", "regular-file"], "symlinks": "refuse",
+            "mode": "verify-in-place-no-repair", "max_entries": MAX_ENTRIES,
+            "max_depth": MAX_DEPTH, "max_relative_path_bytes": MAX_PATH_BYTES,
+            "max_manifest_bytes": MAX_MANIFEST_BYTES,
+            "limits": "resume-eligibility-not-workspace-or-total-private-disk-quota"}
+
+
+def encoded(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def canonical(path):
+    path = Path(path)
+    if not path.is_absolute() or path.is_symlink() or path.resolve(strict=True) != path:
+        raise ValueError("Original canonical workspace authority required")
+    return path
+
+
+@contextlib.contextmanager
+def opened(path, flags, *, dir_fd=None):
+    descriptor = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dir_fd)
+    try:
+        yield descriptor
+    finally:
+        original = sys.exc_info()[1]
+        try:
+            os.close(descriptor)
+        except BaseException as error:
+            if original is None:
+                raise
+            original.add_note("Workspace descriptor cleanup: " + type(error).__name__)
+
+
+def identity(row):
+    # Reading can update atime. It cannot change these stopped-state fields.
+    return (row.st_dev, row.st_ino, row.st_mode, row.st_uid, row.st_gid,
+            row.st_size, row.st_mtime_ns, row.st_ctime_ns)
+
+
+def metadata(row):
+    return {"device": row.st_dev, "inode": row.st_ino,
+            "mode": stat.S_IMODE(row.st_mode), "uid": row.st_uid, "gid": row.st_gid,
+            "mtime_ns": row.st_mtime_ns, "ctime_ns": row.st_ctime_ns}
+
+
+def file_value(parent, name, initial):
+    with opened(name, os.O_RDONLY, dir_fd=parent) as descriptor:
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode) or identity(initial) != identity(before):
+            raise ValueError("Workspace file identity changed before read")
+        digest = hashlib.sha256()
+        remaining = before.st_size
+        # A writer cannot prolong this loop by continually growing the file.
+        while remaining:
+            piece = os.read(descriptor, min(READ_BYTES, remaining))
+            if not piece:
+                raise ValueError("Workspace file shrank while reading")
+            digest.update(piece)
+            remaining -= len(piece)
+        extra = os.read(descriptor, 1)
+        after = os.fstat(descriptor)
+        current = os.stat(name, dir_fd=parent, follow_symlinks=False)
+        if extra or identity(before) != identity(after) or identity(after) != identity(current):
+            raise ValueError("Workspace file changed while reading")
+        return {"type": "regular-file", "size": before.st_size,
+                "sha256": digest.hexdigest(), **metadata(before)}
+
+
+def snapshot(capsule, *, run_id, generation, authority_sha256):
+    capsule = canonical(capsule)
+    if not isinstance(run_id, str) or not run_id or type(generation) is not int or generation < 0:
+        raise ValueError("Explicit workspace run and generation required")
+    if not isinstance(authority_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", authority_sha256):
+        raise ValueError("Original workspace authority hash required")
+    rows = []
+
+    def walk(descriptor, relative, depth):
+        if depth > MAX_DEPTH or len(os.fsencode(relative)) > MAX_PATH_BYTES:
+            raise ValueError("Workspace resume inventory path/depth limit")
+        before = os.fstat(descriptor)
+        if not stat.S_ISDIR(before.st_mode):
+            raise ValueError("Workspace directory required")
+        names = sorted(os.listdir(descriptor))
+        if len(rows) + len(names) + 1 > MAX_ENTRIES:
+            raise ValueError("Workspace resume inventory entry limit")
+        rows.append({"path": relative, "type": "directory", "size": len(names),
+                     "sha256": hashlib.sha256(encoded(names)).hexdigest(), **metadata(before)})
+        for name in names:
+            path = name if relative == "." else relative + "/" + name
+            if len(os.fsencode(path)) > MAX_PATH_BYTES or len(rows) >= MAX_ENTRIES:
+                raise ValueError("Workspace resume inventory path/entry limit")
+            initial = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+            if stat.S_ISDIR(initial.st_mode):
+                with opened(name, os.O_RDONLY | os.O_DIRECTORY, dir_fd=descriptor) as child:
+                    if identity(initial) != identity(os.fstat(child)):
+                        raise ValueError("Workspace directory changed before read")
+                    walk(child, path, depth + 1)
+                    if identity(initial) != identity(os.stat(name, dir_fd=descriptor, follow_symlinks=False)):
+                        raise ValueError("Workspace directory path changed while reading")
+            elif stat.S_ISREG(initial.st_mode):
+                rows.append({"path": path, **file_value(descriptor, name, initial)})
+            else:
+                raise ValueError("Workspace symlink or special file is not resumable")
+        if names != sorted(os.listdir(descriptor)) or identity(before) != identity(os.fstat(descriptor)):
+            raise ValueError("Workspace directory changed while reading")
+
+    with opened(capsule, os.O_RDONLY | os.O_DIRECTORY) as descriptor:
+        before = os.fstat(descriptor)
+        if identity(before) != identity(capsule.stat()):
+            raise ValueError("Workspace root changed before read")
+        walk(descriptor, ".", 0)
+        if canonical(capsule) != capsule or identity(before) != identity(capsule.stat()):
+            raise ValueError("Workspace root changed while reading")
+    value = {"revision": REVISION, "run_id": run_id, "generation": generation,
+             "authority_sha256": authority_sha256, "capsule": str(capsule),
+             "entries": sorted(rows, key=lambda row: row["path"])}
+    raw = encoded(value) + b"\n"
+    if len(raw) > MAX_MANIFEST_BYTES:
+        raise ValueError("Workspace resume manifest byte limit")
+    return value
+
+
+def seal(private, capsule, *, run_id, generation, authority_sha256):
+    private = canonical(private)
+    value = snapshot(capsule, run_id=run_id, generation=generation, authority_sha256=authority_sha256)
+    raw = encoded(value) + b"\n"
+    path = private / ("resume-workspace-%d.json" % generation)
+    # A partial or earlier attempt is evidence, never silently replaced.
+    with path.open("xb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    path.chmod(0o600)
+    with opened(private, os.O_RDONLY | os.O_DIRECTORY) as descriptor:
+        os.fsync(descriptor)
+    return {key: value[key] for key in ("revision", "run_id", "generation", "authority_sha256", "capsule")} | {
+        "path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def verify(private, capsule, binding, *, run_id, generation, authority_sha256):
+    private, capsule = canonical(private), canonical(capsule)
+    path = private / ("resume-workspace-%d.json" % generation)
+    fixed = {"revision": REVISION, "run_id": run_id, "generation": generation,
+             "authority_sha256": authority_sha256, "capsule": str(capsule), "path": str(path)}
+    if not isinstance(binding, dict) or set(binding) != set(fixed) | {"bytes", "sha256"}:
+        raise ValueError("Original sealed workspace required; no legacy stop migration")
+    if any(type(binding.get(key)) is not type(value) or binding[key] != value for key, value in fixed.items()):
+        raise ValueError("Original workspace run/generation/authority differs")
+    if type(binding["bytes"]) is not int or not 0 < binding["bytes"] <= MAX_MANIFEST_BYTES:
+        raise ValueError("Original bounded workspace manifest required")
+    if not isinstance(binding["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", binding["sha256"]):
+        raise ValueError("Original workspace manifest hash required")
+    canonical(path)
+    with opened(path, os.O_RDONLY) as descriptor:
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode) or before.st_size != binding["bytes"]:
+            raise ValueError("Workspace manifest size/type changed")
+        pieces, remaining = [], before.st_size
+        while remaining:
+            piece = os.read(descriptor, min(READ_BYTES, remaining))
+            if not piece:
+                raise ValueError("Workspace manifest shrank")
+            pieces.append(piece)
+            remaining -= len(piece)
+        raw = b"".join(pieces)
+        if os.read(descriptor, 1) or identity(before) != identity(os.fstat(descriptor)) or identity(before) != identity(path.lstat()):
+            raise ValueError("Workspace manifest changed while reading")
+    if hashlib.sha256(raw).hexdigest() != binding["sha256"]:
+        raise ValueError("Original workspace manifest bytes changed")
+    # Parse exactly the hashed bytes, then compare the complete current value.
+    recorded = json.loads(raw)
+    current = snapshot(capsule, run_id=run_id, generation=generation, authority_sha256=authority_sha256)
+    if recorded != current or raw != encoded(current) + b"\n":
+        raise ValueError("Stopped Learner workspace changed; resume refused")
+    return binding

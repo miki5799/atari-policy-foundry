@@ -1,0 +1,72 @@
+{
+  "actual_mechanisms": [
+    "complete local files and directory descriptor inventory",
+    "SHA256 streaming <=64KiB",
+    "fsync/exclusive immutable manifest",
+    "original run flock and owner-file CAS",
+    "disabled actual prepare.export six-file capsule",
+    "post-restore drift gate with no Popen and primary-error preservation"
+  ],
+  "attempts": [
+    {
+      "errors": 1,
+      "passed": 9,
+      "raw_output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016/.local/workspace-seal-qualification-20261016/attempt01",
+      "reason": "Post-restore fixture omitted the existing learner-events.jsonl; FileNotFoundError occurred before the intended workspace check.",
+      "source": "d409be9838c068b3da1d0d8d46210f4d3378dca4",
+      "state": "failed-retained",
+      "tests": 10
+    },
+    {
+      "change": "Only the missing existing event-file fixture and targeted selection were added; production hashes unchanged.",
+      "errors": 0,
+      "passed": 1,
+      "raw_output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-workspace-seal-20261016/.local/workspace-seal-qualification-20261016/attempt02",
+      "selected_tests": [
+        "test_postrestore_drift_no_popen_cleanup_preserves_primary"
+      ],
+      "source": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+      "state": "passed",
+      "tests": 1
+    }
+  ],
+  "base_commit": "89d7ed5362536f3e125c0218ac73cc007ab07b6f",
+  "claim": "Nine passed cases from attempt01 plus one affected-case pass from attempt02; no all-ten rerun or new native qualification.",
+  "component_revision": "a3.2-controlled-learning-workspace.1",
+  "cost": {
+    "auth_imports": 0,
+    "gameframes": 0,
+    "model_requests": 0,
+    "native_cli_launches": 0,
+    "real_reservations": 0,
+    "registry_writes": 0,
+    "runtime_imports": 0,
+    "toyframes": 0,
+    "workers": 0
+  },
+  "mock_boundaries": [
+    "OS identity/owned-tree closure",
+    "session/telemetry verification",
+    "Broker restoration/factory",
+    "native Popen/capture"
+  ],
+  "nonclaims": [
+    "atomic filesystem snapshot",
+    "host-wide or unknown-lineage closure",
+    "total workspace/private-disk quota",
+    "backup/reconstruction/automatic repair",
+    "legacy stop migration",
+    "new budget/fold/deadline/final phase",
+    "new native CLI+game integration execution",
+    "independent Learner utility"
+  ],
+  "original_history": "Existing c086 CLI/Loopback/Toy and725 Seaquest128 results remain historical component evidence. All existing Common/prepare/PolicyProcess/Worker files equal between c086/base/725; four existing files now changed additively and one helper added. No retroactive native identity claim.",
+  "prepared_export": "prepared-export",
+  "production_code_source": "63cea32dfb754c101c6fe07408f8b5eafd96113d",
+  "revision": "jaxatari-baseline-A3.2-foundation-controlled-learning.2",
+  "schema": "controlled-workspace-seal-result-v1",
+  "source_commit": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "source_comparison": "SOURCE_COMPARISON.json",
+  "status": "finite-filesystem-metadata-qualified-awaiting-independent-peer",
+  "workspace_revision": "controlled-capsule-inplace-seal-v1"
+}

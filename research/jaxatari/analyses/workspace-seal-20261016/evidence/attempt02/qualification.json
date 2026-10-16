@@ -1,0 +1,38 @@
+{
+  "auth_imports": 0,
+  "errors": 0,
+  "facts": {
+    "postrestore": {
+      "broker_closed": true,
+      "capture_close_attempted": true,
+      "native_starts": 0,
+      "primary": "ValueError",
+      "secondary_cleanup": "OSError"
+    }
+  },
+  "failures": 0,
+  "gameframes": 0,
+  "model_requests": 0,
+  "native_cli_launches": 0,
+  "real_reservations": 0,
+  "registry_writes": 0,
+  "runtime_imports": 0,
+  "schema": "controlled-workspace-local-qualification-v1",
+  "scope": "Actual local files/descriptors/fsync/flock/owner transitions and disabled export; OS ownership, private session/telemetry, Broker and Popen boundaries mocked. No native runtime imported.",
+  "selected_tests": [
+    "test_postrestore_drift_no_popen_cleanup_preserves_primary"
+  ],
+  "source_commit": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "source_hashes": {
+    "research/jaxatari/scaffolds/common/production_resume.py": "8006f636cc32be195a7cdd401301c59a2de3615c9f2f786c6ed19132bc0de499",
+    "research/jaxatari/scaffolds/common/supervisor.py": "ea17b465b1028b42dbee04390f668b34e4fe037e0a8a617851aaf9352c9d92d6",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py": "fccc398fe9ba61832b1487a336409514c543f69b66f956cf74e19a5f246b7f5b",
+    "research/jaxatari/scaffolds/common/workspace_seal.py": "2d29156c2d5c775a5da887e49399fa52f51fe9bb169cbd019616fe0b30b3a36f",
+    "research/jaxatari/scaffolds/prepare.py": "68b49702d591ceb02e2189a05148a41d57cd4cc0532d2727b5e53b74e085c3c4",
+    "research/jaxatari/scaffolds/workspace_seal_checks/qualify_metadata.py": "09d44762689c045a727c073b326cfa2096af420502e46269018a585bd51b7bd2"
+  },
+  "status": "passed",
+  "tests": 1,
+  "toyframes": 0,
+  "workers": 0
+}

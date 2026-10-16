@@ -1,0 +1,599 @@
+"""Run a fresh Codex learner, broker experiments, then freeze and validate.
+
+Launch only after reviewed configuration, reservations and substrate preflight.
+This process owns the lifecycle; it does not depend on the conversation staying
+open. The learner runs with a filesystem barrier around coordinator/source data.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime
+import hashlib
+import gzip
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+from broker import Broker, final_episode, write_json
+from folds import all_development_seeds, normalize_folds
+from runtime import ACTION_REPEAT, STICKY_PROBABILITY, LOCAL, ROOT
+import learner_runtime
+import learner_context
+import telemetry_contract as instrumentation
+import production_resume
+from result_contract import episode, reporting_failure
+from scoring_contract import scored_episode, scored_panel
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def runtime_identity():
+    upstream=LOCAL/"upstream"
+    source_paths=subprocess.check_output(["git","-C",str(upstream),"ls-files","-z"]).decode().split("\0")
+    files={str(upstream/p):sha(upstream/p) for p in source_paths if p and (upstream/p).is_file()}
+    research = ROOT / "research/jaxatari"
+    scaffold = research / "scaffolds"
+    # Explicit production closure; no old diagnostics, check capsules or reports.
+    sources = [research / name for name in ("policy_process.py", "policy_worker.py")]
+    sources += [scaffold / "common" / name for name in (
+        "production_resume.py", "workspace_seal.py", "natural_exit.py", "broker.py", "durable_broker.py", "storage_contract.py", "telemetry.py", "telemetry_contract.py", "telemetry_capture.py", "transport_observer.py", "process_tree.py", "evaluations.py", "experiments.py", "folds.py", "runtime.py", "projection.py", "donkeykong_sensor.py", "mspacman_sensor.py", "kingkong_sensor.py", "supervisor.py", "learner_runtime.py", "learner_context.py", "learner_session.py", "result_contract.py", "scoring_contract.py")]
+    sources += [scaffold / "prepare.py", scaffold / "MANUAL_PROVENANCE.json", scaffold / "learner-model-catalog.json", scaffold / "learner-context-qualification.json"]
+    sources += sorted((scaffold / "template").glob("*"))
+    sources += sorted((scaffold / "games").glob("*/*"))
+    for p in sources:
+        if p.is_file(): files[str(p)] = sha(p)
+    for p in sorted((LOCAL/"data/sprites").rglob("*")):
+        if p.is_file():files[str(p)]=sha(p)
+    return {"files":files,"packages":dict(sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions())),
+            "python":sys.version,"python_sha256":sha(Path(sys.executable).resolve()),
+            "upstream_commit":subprocess.check_output(["git","-C",str(upstream),"rev-parse","HEAD"]).decode().strip(),
+            "limitation":"Selected source/assets/interpreter hashes plus package metadata; not all dependency files or full OS image."}
+
+
+def compress_artifact(path):
+    """Lossless archival after writers close; keep the original if compression fails."""
+    path = Path(path)
+    if not path.is_file():
+        return
+    target = path.with_name(path.name + ".gz")
+    temporary = target.with_name(target.name + ".tmp")
+    try:
+        with path.open("rb") as source, gzip.open(temporary, "wb") as output:
+            shutil.copyfileobj(source, output)
+        temporary.replace(target)
+        path.unlink()
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def stop_group(proc):
+    from process_tree import stop
+    return stop(proc, force=True)
+
+
+
+def finish_learner(proc, ownership=None):
+    if ownership is not None and proc.poll() is not None:
+        return ownership.close_after_exit()
+    stopped = stop_group(proc)
+    if ownership is None:
+        return stopped
+    # A captured descendant can already have reparented while the root lives.
+    # The current connected tree alone cannot close these retained identities.
+    retained = ownership.close_after_exit()
+    known_closed = retained.get('known_owned_tree_closed') is True
+    verified = (stopped.get('status') == 'stopped'
+                and stopped.get('live_owned_tree_verified') is True and known_closed)
+    return {**stopped, 'retained_identity_cleanup': retained,
+            'known_saved_identities_closed': known_closed,
+            'live_owned_tree_verified': verified,
+            'status': stopped.get('status') if verified else 'retained-known-identity-cleanup-incomplete',
+            'ownership_coverage_complete': False,
+            'closure_scope': 'Frozen live connected tree plus earlier observed identities; unknown old orphans excluded.'}
+
+
+def write_failure_status(status_path, status):
+    """A failed evidence write must not replace the primary run exception."""
+    try:
+        write_json(status_path, status)
+        return True
+    except BaseException as reporting:
+        status["status_write_error"] = type(reporting).__name__
+        try:
+            # Error class only: never dump status, environment or credentials.
+            print("Failure status could not be persisted: "+type(reporting).__name__, file=sys.stderr)
+        except BaseException:
+            pass
+        return False
+
+
+def persist_run_failure(status, status_path, broker, child, error):
+    """Keep the original failure and persist cleanup/accounting failures too."""
+    status.update(state="failed", error=type(error).__name__+": "+str(error), finished_at=utc(time.time()))
+    if child is not None:
+        try:
+            status["cleanup_termination"] = stop_group(child)
+        except BaseException as cleanup:
+            status["cleanup_error"] = type(cleanup).__name__+": "+str(cleanup)
+    try:
+        status["budget"] = broker.status()
+    except BaseException as accounting:
+        status["budget_capture_error"] = type(accounting).__name__+": "+str(accounting)
+    write_failure_status(status_path, status)
+
+
+def archive_run(private, status, status_path):
+    """A reporting failure never relabels successful gameplay as failed."""
+    for name in ("learner-events.jsonl", "public-history.sqlite"):
+        if name == "learner-events.jsonl" and status.get("native_capture",{}).get("drain_threads_stopped") is False:
+            status.setdefault("reporting_errors",[]).append("native capture still open; archive refused")
+            status["reporting_status"]="failed"
+            continue
+        try:
+            compress_artifact(private/name)
+        except Exception as exc:
+            detail = "archival " + name + ": " + type(exc).__name__
+            status.setdefault("reporting_errors", []).append(detail)
+            status["reporting_status"] = "failed"
+            try:
+                result = private/"result.json"
+                if result.exists():
+                    write_json(result, reporting_failure(json.loads(result.read_text()), detail))
+                write_json(status_path, status)
+            except (OSError, ValueError):
+                pass
+
+
+def record_run_outcome(broker, status, status_path, *, primary_failure):
+    """Final coordinator observation; turn/SDK/tool completion cannot imply it."""
+    try:
+        broker.require_telemetry()
+        if broker.telemetry is None: return True
+        broker.telemetry.emit("supervisor_finished", boundary="coordinator_run",
+            state=status.get("state"), learner_status=status.get("learner_status"),
+            gameplay_status=status.get("gameplay_status"), reporting_status=status.get("reporting_status"),
+            primary_failure=primary_failure)
+        return True
+    except BaseException as error:
+        # Terminal observability is reporting, not a changed gameplay outcome.
+        # Preserve any primary failure, even if this status cannot be written.
+        status.update(telemetry_reporting_error=type(error).__name__, reporting_status="failed")
+        write_failure_status(status_path, status)
+        return False
+
+
+def utc(ts):
+    return datetime.datetime.fromtimestamp(ts,datetime.timezone.utc).isoformat()
+
+
+def continuation_metadata(config, capsule, private):
+    """Validate and privately preserve explicitly declared continuation inputs."""
+    continuation = config.get("continuation")
+    if continuation is None:
+        if config.get("run_kind", "independent") != "independent":
+            raise ValueError("non-independent run requires continuation metadata")
+        return None
+    if config.get("run_kind") != "cumulative-continuation":
+        raise ValueError("continuation metadata requires cumulative-continuation run kind")
+    required = {
+        "parent_run_id", "parent_policy_sha256", "inherited_policy_file",
+        "baseline_policy_file", "handoff_file", "handoff_sha256",
+        "parent_final_evaluation_excluded", "opaque_parent_history_imported",
+    }
+    if set(continuation) != required:
+        raise ValueError("continuation metadata fields mismatch")
+    if continuation["parent_final_evaluation_excluded"] is not True:
+        raise ValueError("parent final evaluation must be excluded")
+    if continuation["opaque_parent_history_imported"] is not False:
+        raise ValueError("opaque parent histories cannot enter a new broker")
+    if not isinstance(continuation["parent_run_id"], str) or not continuation["parent_run_id"]:
+        raise ValueError("invalid parent run ID")
+    for key in ("parent_policy_sha256", "handoff_sha256"):
+        value = continuation[key]
+        if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+            raise ValueError("invalid continuation digest")
+    selected = {}
+    for key in ("inherited_policy_file", "baseline_policy_file", "handoff_file"):
+        name = continuation[key]
+        if not isinstance(name, str) or Path(name).name != name:
+            raise ValueError("continuation inputs must be capsule-root files")
+        path = capsule / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("missing continuation input: " + key)
+        selected[key] = path
+    if sha(selected["inherited_policy_file"]) != continuation["parent_policy_sha256"]:
+        raise ValueError("inherited policy digest mismatch")
+    if sha(selected["baseline_policy_file"]) != continuation["parent_policy_sha256"]:
+        raise ValueError("baseline policy digest mismatch")
+    if sha(selected["handoff_file"]) != continuation["handoff_sha256"]:
+        raise ValueError("continuation handoff digest mismatch")
+    shutil.copyfile(selected["inherited_policy_file"], private / "inherited-policy.py")
+    return {**continuation, "new_learning_seconds": config["learning_seconds"],
+            "new_native_frame_budget": config["native_frame_budget"]}
+
+
+def stop_certificate_required(budget, learner_exit_code):
+    """Require reflection only for a voluntary stop with useful time and frames."""
+    remaining_frames = budget["native_frame_budget"] - budget["charged_native_frames"]
+    return (learner_exit_code == 0 and remaining_frames >= budget["native_frame_budget"] * .10
+            and budget["seconds_remaining"] >= 600)
+
+
+def validate_stop_certificate(path):
+    try:
+        certificate = json.loads(Path(path).read_text())
+    except (OSError, json.JSONDecodeError):
+        raise RuntimeError("early voluntary stop requires a valid STOP.json") from None
+    required = {"decision", "reason", "unresolved_high_value_uncertainties", "candidate_experiments"}
+    if not isinstance(certificate, dict) or not required.issubset(certificate):
+        raise RuntimeError("STOP.json is missing required fields")
+    if certificate["decision"] != "stop" or not isinstance(certificate["reason"], str) or len(certificate["reason"].strip()) < 80:
+        raise RuntimeError("STOP.json must explicitly justify the stop")
+    uncertainties = certificate["unresolved_high_value_uncertainties"]
+    experiments = certificate["candidate_experiments"]
+    if (not isinstance(uncertainties, list) or any(not isinstance(item, str) or not item.strip() for item in uncertainties)
+            or not isinstance(experiments, list)):
+        raise RuntimeError("STOP.json uncertainties and experiments must be structured lists")
+    fields = {"experiment", "estimated_native_frames", "expected_information", "reason_not_run"}
+    for experiment in experiments:
+        if not isinstance(experiment, dict) or not fields.issubset(experiment):
+            raise RuntimeError("each STOP.json experiment needs cost, value and reason-not-run fields")
+        if (not isinstance(experiment["experiment"], str) or not experiment["experiment"].strip()
+                or type(experiment["estimated_native_frames"]) is not int
+                or experiment["estimated_native_frames"] < 0
+                or not isinstance(experiment["expected_information"], str)
+                or not experiment["expected_information"].strip()
+                or not isinstance(experiment["reason_not_run"], str)
+                or not experiment["reason_not_run"].strip()):
+            raise RuntimeError("invalid STOP.json candidate experiment")
+    return certificate
+
+
+def validate_action_protocol(config):
+    required={"scaffold_version":production_resume.SCAFFOLD_REVISION if config.get('resume_contract') is not None else instrumentation.SCAFFOLD_REVISION if config.get("telemetry_contract") is not None else learner_context.REVISION, "action_repeat":ACTION_REPEAT,
+              "sticky_probability":STICKY_PROBABILITY, "startup_noop_frames":0}
+    for key,value in required.items():
+        if config.get(key) != value:
+            raise ValueError("A3 runtime/config mismatch: " + key)
+
+
+def validate_resources(config):
+    # The exporter and supervisor share exactly one published resource gate.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pilot_resource_contract", Path(__file__).resolve().parents[1] / "prepare.py")
+    prepare = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(prepare)
+    return prepare.contract_metadata(config)
+
+
+def validate_final_seeds(config, development_seeds):
+    """The Kangaroo/sticky0 final panel intentionally reuses deterministic seed0."""
+    seeds = config["evaluation_seeds"]
+    if config.get("game") == "kangaroo" and config.get("sticky_probability") == 0:
+        if not isinstance(seeds, list) or seeds != [0] or type(seeds[0]) is not int:
+            raise ValueError("Kangaroo without sticky actions requires final seeds [0]")
+        return
+    count = config["final_panel_size"]
+    if len(seeds) != count or len(set(seeds)) != count or any(
+            type(s) is not int or s < 0 or s in development_seeds for s in seeds):
+        raise ValueError("Declared distinct reserved held-out seeds outside every development fold required")
+
+
+def final_scoring(results, config, *, unchanged, learner_status):
+    return scored_panel(results, expected_seeds=config["evaluation_seeds"],
+                        native_frame_horizon=config["final_episode_native_frames"],
+                        max_decisions=config["evaluation_max_decisions"], action_repeat=config["action_repeat"],
+                        frozen_policy_unchanged=unchanged, learner_status=learner_status)
+
+
+def selected_learning(config_path,config,*,base,context=None,public_python=None,deadline=None,
+                      expected_owner_hash=None,prompt=None,fault=None,on_ready=None):
+    """Selected learning-only coordinator; never reaches the final evaluator."""
+    production_resume.validate(config)
+    if config.get('resume_contract') is None:raise ValueError('Explicit controlled learning composition required')
+    if expected_owner_hash:
+        inputs=production_resume.read(Path(config['private_dir'])/'resume-inputs.json')
+        if inputs['config']!=config or str(Path(config_path).resolve())!=inputs['config_path']:
+            raise ValueError('Original run config required before takeover')
+        coordinator=production_resume.Coordinator.takeover(config['private_dir'],expected_owner_hash,Broker,base=base)
+    else:
+        coordinator=production_resume.Coordinator.fresh(config_path,config,base,context,public_python,deadline,Broker)
+    return coordinator.run(resume=bool(expected_owner_hash),prompt=prompt,fault=fault,on_ready=on_ready)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--config",type=Path,required=True)
+    parser.add_argument('--resume-owner-sha256',help='Only this exact eligible controlled owner generation may resume learning')
+    args=parser.parse_args()
+    config=json.loads(args.config.read_text())
+    if config.get("status") != "reserved-ready":
+        raise RuntimeError("Preparation only: export a fresh capsule and reserve a new run before launch")
+    if not config.get("model") or not config.get("reasoning_effort"):
+        raise ValueError("Pin the learner model and effort before launch")
+    validate_action_protocol(config)
+    composition = validate_resources(config)
+    if config.get("shared_registry_path"):
+        registry = json.loads(Path(config["shared_registry_path"]).read_text())
+        entry = registry["runs"][config["run_id"]]
+        if entry["config_sha256"] != sha(args.config) or entry["evaluation_seeds"] != config["evaluation_seeds"]:
+            raise ValueError("shared reservation mismatch")
+        actual_commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        if actual_commit != config["source_commit"]:
+            raise ValueError("supervisor source revision mismatch")
+    if args.resume_owner_sha256:
+        result=selected_learning(args.config,config,base=runtime_identity(),expected_owner_hash=args.resume_owner_sha256)
+        write_json(Path(config['private_dir'])/'resume-learning-result.json',result)
+        return
+    reservation = Path(config["reservation_path"])
+    reserved = json.loads(reservation.read_text())
+    for key in ("game", "run_id", "development_folds", "evaluation_seeds", "learning_seconds", "native_frame_budget", "evaluation_max_decisions", "evaluation_episode_timeout_seconds", "scaffold_version", "scaffold_revision", "action_repeat", "sticky_probability", "startup_noop_frames", "final_episode_native_frames", "final_panel_size", "resource_contract", "scoring_contract"):
+        if reserved[key] != config[key]: raise ValueError("reservation/config mismatch: " + key)
+    for key in ('storage_revision','storage_contract','storage_contract_sha256','storage_source_closure','public_history_bytes','broker_state_contract') + instrumentation.FIELDS + production_resume.FIELDS:
+        if reserved.get(key)!=config.get(key):raise ValueError('reservation/config mismatch: '+key)
+    normalize_folds(config["development_folds"])
+    seeds = config["evaluation_seeds"]
+    development_seeds = all_development_seeds(config["development_folds"])
+    validate_final_seeds(config, development_seeds)
+    private=Path(config['private_dir']);capsule=Path(config['capsule_dir'])
+    if not capsule.is_dir() or private.exists(): raise ValueError("Fresh capsule and absent private output required")
+    actual_inputs={p.name:sha(p) for p in capsule.iterdir() if p.is_file()}
+    if actual_inputs != json.loads((capsule.parent / "capsule-manifest.json").read_text()):
+        raise ValueError("capsule differs from prepared manifest")
+    instrumentation.preflight(config,private)
+    private.mkdir(parents=True)
+
+    claim=private/"supervisor.claim"
+    with claim.open("x") as f:f.write(str(os.getpid()))
+    continuation = continuation_metadata(config, capsule, private)
+    write_json(private/"run-config.json", config)
+    status_path=private/"status.json"
+    base=runtime_identity();write_json(private/"runtime-before.json",base)
+    if base["upstream_commit"] != config["upstream_commit"]:
+        raise RuntimeError("Unexpected upstream revision")
+    try:
+        context = learner_context.prepare(config, private)
+        write_json(private/"learner-context.json", context["metadata"])
+        if Path(config["learner_python"]).absolute() != LOCAL / "venv/bin/python":
+            raise ValueError("Explicitly select the existing shared main-venv Python")
+        public_python = learner_runtime.prepare(capsule, config["learner_python"], config["codex_executable"], [
+            ROOT / "research/jaxatari/scaffolds/common/runtime.py", private / "runtime-before.json",
+            LOCAL / f"upstream/src/jaxatari/games/jax_{config['game']}.py",
+            LOCAL / "venv/lib/python3.12/site-packages/jax/__init__.py",
+            private / "codex-home/model-catalog.json",
+            *([private / "codex-home/auth.json"] if context["metadata"]["auth_file_copied"] else [])])
+        write_json(private/"learner-python-preflight.json", public_python)
+    except BaseException as exc:
+        write_json(status_path, {"run_id":config["run_id"], "state":"preflight_failed", "learner_started":False,
+                                "charged_native_frames":0, "error":type(exc).__name__+": "+str(exc)})
+        raise
+    subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    start=time.time();deadline=start+config['learning_seconds']
+    for name in ("RUN.md", "TOOLS.md"):
+        run=capsule/name
+        run.write_text(run.read_text().replace("{{LEARNING_START_UTC}}",utc(start)).replace("{{LEARNING_DEADLINE_UTC}}",utc(deadline)))
+    capsule_inputs={str(p.relative_to(capsule)):sha(p) for p in capsule.rglob('*') if p.is_file() and '.git' not in p.parts}
+    write_json(private/"capsule-inputs.json",capsule_inputs)
+    if config.get('resume_contract') is not None:
+        result=selected_learning(args.config,config,base=base,context=context,public_python=public_python,deadline=deadline)
+        write_json(private/'resume-learning-result.json',result)
+        return
+    broker=Broker(capsule,private,deadline,config['native_frame_budget'], game=config['game'],
+                  development_folds=config["development_folds"],
+                  durable=config.get('storage_contract') is not None,storage_contract=config.get('storage_contract'),
+                  telemetry_contract=config.get('telemetry_contract'),
+                  runtime_identity={**base,'source_commit':config['source_commit'],'model':config['model'],
+                                    'version':context['metadata']['cli_version'],
+                                    'config_sha256':sha(private/'run-config.json'),'learner_context':context['metadata'],
+                                    'public_python_identity':public_python['identity']})
+    status={"run_id":config['run_id'],"run_kind":config.get("run_kind", "independent"),
+            "state":"starting_learner","started_at":utc(start),
+            "learning_deadline":utc(deadline),"pid":os.getpid(),"capsule":str(capsule)}
+    write_json(status_path,status)
+    # Native Codex profile applies one Seatbelt sandbox to tools. Wrapping the
+    # entire CLI in sandbox-exec prevents nested sandbox application on macOS.
+    # Deny all reads except the capsule and minimal system/tool runtime paths.
+    # Disable automatic document injection; the fresh prompt reads capsule files.
+    command, learner_env = learner_context.launch(config, capsule, private, public_python, context)
+    prompt=learner_context.PROMPT
+    write_json(private/"learner-launch.json",{"command":command,"prompt":prompt,"model":config['model'],"reasoning_effort":config['reasoning_effort'],"started_at":utc(start),"cli_sha256":sha(config['codex_executable']),"learner_python":public_python,"learner_context":context["metadata"]})
+    child=None
+    log=stderr=None
+    capture=None
+    def check_capture():
+        if capture is not None:
+            try:capture.check()
+            except Exception as error:broker.poison_telemetry(error)
+    try:
+        if config.get("telemetry_contract") is not None:
+            from telemetry_capture import NativeCapture
+            capture=NativeCapture(private,config["telemetry_contract"])
+            broker._external_telemetry_check=capture.check
+            output_options=capture.popen_options()
+        else:
+            log=(private/"learner-events.jsonl").open("w")
+            stderr=(private/"learner-stderr.log").open("w")
+            output_options=dict(stdout=log,stderr=stderr,text=True)
+        child=subprocess.Popen(command,stdin=subprocess.PIPE,**output_options,
+                               cwd=capsule,env=learner_env,start_new_session=True)
+        if capture is not None:capture.attach(child)
+        child.stdin.write(prompt.encode() if capture is not None else prompt);child.stdin.close()
+        status.update(state="learning",learner_pid=child.pid);write_json(status_path,status)
+        last_update=0
+        while child.poll() is None and time.time()<deadline:
+            check_capture()
+            worked=broker.poll_once()
+            if time.time()-last_update>5:
+                status.update(budget=broker.status(),updated_at=utc(time.time()));write_json(status_path,status);last_update=time.time()
+            if not worked:time.sleep(0.005)
+        timed_out=child.poll() is None
+        termination = stop_group(child)
+        write_json(private/"learner-termination.json", termination)
+        from process_tree import require_verified
+        require_verified(termination)
+        if capture is not None:
+            capture.close();check_capture()
+            status['native_capture']=capture.snapshot()
+        else:log.close();stderr.close()
+        broker.close()
+        learning_budget = broker.status()
+        status.update(learner_exit_code=child.returncode,learning_budget_exhausted=timed_out,
+                      learning_finished_at=utc(time.time()),budget=learning_budget)
+        # Only the qualified live-owned-tree stop can authorize this revision's
+        # freeze. A naturally exited root needs a separately qualified closure
+        # protocol; unknown reparented descendants are never guessed or killed.
+        policy=capsule/"policy.py"
+        if not policy.is_file() or policy.is_symlink() or policy.stat().st_size>200_000:
+            raise RuntimeError("learner did not leave an eligible single-file policy.py")
+        fold_status = learning_budget["development_folds"]
+        if any(fold_status[name]["folds_consumed"] < 1 for name in ("validation-a", "validation-b")):
+            raise RuntimeError("final evaluation requires one consumed validation-a and validation-b fold")
+        if runtime_identity()!=base:raise RuntimeError("trusted runtime changed during learning; final evaluation refused")
+        if learner_runtime.python_identity(config["learner_python"]) != public_python["identity"]:
+            raise RuntimeError("selected learner Python changed during learning")
+        frozen=private/"frozen";frozen.mkdir(exist_ok=False)
+        shutil.copyfile(policy,frozen/"policy.py")
+        for name in ("MEMORY.md", "MODEL.md", "FRONTIERS.md", "STOP.json", "LEARNING_REPORT.md"):
+            if (capsule/name).is_file():shutil.copyfile(capsule/name,frozen/name)
+        source=(frozen/"policy.py").read_text()
+        freeze={**composition, "policy_sha256":sha(frozen/"policy.py"),"runtime_manifest":"../runtime-before.json", "runtime_manifest_sha256":sha(private/"runtime-before.json"),"frozen_at":utc(time.time()),
+                "learner_python":public_python["identity"],
+                "learning_budget":learning_budget,"learner_exit_code":child.returncode,
+                "telemetry_resource":broker.telemetry.resource.snapshot() if broker.telemetry is not None else None,
+                "native_capture":capture.snapshot() if capture is not None else None,
+                "learning_safety_seconds":config["learning_seconds"],
+                "final_panel_native_frame_ceiling":config["final_episode_native_frames"]*config["final_panel_size"],
+                "development_fold_protocol":fold_status,
+                "stop_certificate_required":False,
+                "stop_certificate_valid":None,
+                "research_artifacts":{name:sha(frozen/name) for name in ("MODEL.md", "FRONTIERS.md", "STOP.json") if (frozen/name).is_file()},
+                "run_kind":config.get("run_kind", "independent"),
+                "learner_context_manifest_sha256":sha(private/"learner-context.json"),
+                "information_contract":("public objects + own memory at evaluation; learning public reset/observe/step/evaluate/history, budget status and limits; fresh context; "
+                    + ("declared inherited policy and sanitized public-development handoff; parent final evaluation excluded"
+                       if continuation else "no prior policy"))}
+        if continuation:
+            freeze["continuation"] = {**continuation,
+                "baseline_policy_unchanged_at_freeze": (
+                    (capsule / continuation["baseline_policy_file"]).is_file()
+                    and sha(capsule / continuation["baseline_policy_file"]) == continuation["parent_policy_sha256"]),
+                "private_inherited_policy_sha256": sha(private / "inherited-policy.py")}
+        write_json(frozen/"freeze.json",freeze)
+        if child.returncode not in (0,-signal.SIGTERM,-signal.SIGKILL):
+            status['learner_nonzero_exit_note']='Last saved candidate evaluated as interrupted/failed learner artifact, not silently successful learning.'
+        status.update(state="evaluating",freeze_sha256=sha(frozen/"freeze.json"));write_json(status_path,status)
+        # Predeclared held-out seeds are coordinator-only and never broker inputs.
+        evaluation=private/"evaluation";evaluation.mkdir(exist_ok=False)
+        seeds=config['evaluation_seeds']
+        write_json(evaluation/"reservation.json",{"seeds":seeds,"status":"consumed-before-first-episode",
+                    "freeze_sha256":sha(frozen/"freeze.json"),"at":utc(time.time()),"max_decisions":config['evaluation_max_decisions']})
+        results=[]
+        # Two subprocesses, not fork of an initialized JAX runtime.
+        script=Path(__file__).resolve()
+        def launch_episode(seed):
+            target=evaluation/f"seed-{seed}.json"
+            cmd=[sys.executable,str(script),"--episode",str(frozen/"policy.py"),str(seed),str(target),str(config['evaluation_max_decisions']), config['game']]
+            with (evaluation/f"seed-{seed}.log").open('w') as out:
+                proc=subprocess.Popen(cmd,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+                try:proc.wait(timeout=config['evaluation_episode_timeout_seconds'])
+                except subprocess.TimeoutExpired:
+                    stop_group(proc)
+                    record=json.loads(target.read_text()) if target.exists() else {"seed":seed}
+                    record.update(status="censored",outcome="operational_timeout")
+                    write_json(target,episode(record))
+            if not target.exists():write_json(target,{"seed":seed,"status":"failed","error":"episode process failed before result"})
+            return json.loads(target.read_text())
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            futures={pool.submit(launch_episode,s):s for s in seeds}
+            for future in concurrent.futures.as_completed(futures):
+                results.append(future.result());status['evaluation_completed']=len(results);write_json(status_path,status)
+        results = [scored_episode(record, native_frame_horizon=config["final_episode_native_frames"],
+                                  max_decisions=config["evaluation_max_decisions"], action_repeat=config["action_repeat"])
+                   for record in results]
+        results.sort(key=lambda r:seeds.index(r.get('seed')) if r.get('seed') in seeds else len(seeds))
+        unchanged=runtime_identity()==base and sha(frozen/"policy.py")==freeze['policy_sha256']
+        values=sorted(r['return'] for r in results if r['valid_completed_return'])
+        summary={"status":"completed" if unchanged and len(values)==len(seeds) else "completed_with_limitations",
+                 "episodes":results,"runtime_and_policy_unchanged":unchanged,
+                 "run_kind":config.get("run_kind", "independent"),
+                 "full_natural_episodes":sum(r.get('outcome')=='game_over' for r in results),
+                 "guard_censored":sum(r.get('outcome')=='decision_guard' for r in results),
+                 "completed_returns_mean":sum(values)/len(values) if values else None,
+                 "completed_returns_median":(values[(len(values)-1)//2]+values[len(values)//2])/2 if values else None,
+                 "completed_returns_mean_scope":"Available valid bounded subset; only scoring.primary_mean is the complete-panel primary score.",
+                 "finished_at":utc(time.time()),
+                 "limitation":(("Single fresh-context cumulative continuation from a declared inherited public policy; "
+                                if continuation else "Single independent-context coding run; ")
+                               + "JAX-specific public observation; no ALE equivalence claim. Censored episodes and interrupted learner status remain explicit.")}
+        if continuation:
+            summary["continuation_parent_run_id"] = continuation["parent_run_id"]
+            summary["parent_policy_sha256"] = continuation["parent_policy_sha256"]
+        if len(values)==20:summary['completed_returns_iqm']=sum(values[5:15])/10
+        natural = [r["return"] for r in results if r['valid_completed_return'] and r['episode_end'] == 'natural']
+        hns_reference = {"mspacman": (307.3, 6951.6), "frostbite": (65.2, 4334.7), "seaquest": (68.4, 42054.7), "kangaroo": (52.0, 3035.0)}.get(config["game"])
+        summary.update(natural_returns_mean=sum(natural)/len(natural) if natural else None,
+                       natural_mean_scope="conditional subset if any episodes are censored or failed",
+                       failed_episodes=sum(r.get("status") == "failed" for r in results),
+                       operational_censored=sum(r.get("outcome") == "operational_timeout" for r in results))
+        summary["natural_hns_mean_percent"] = 100*(summary["natural_returns_mean"]-hns_reference[0])/(hns_reference[1]-hns_reference[0]) if natural and hns_reference else None
+        summary["hns_reference_status"] = "available" if hns_reference else "unavailable; raw return only"
+        summary.update(final_scoring(results, config, unchanged=unchanged,
+            learner_status="deadline_interrupted" if timed_out else "succeeded" if child.returncode == 0 else "failed"))
+        summary["status"] = summary["gameplay_status"]
+        summary["resource_contract"] = config["resource_contract"]
+        summary["scoring_contract"] = config["scoring_contract"]
+        summary["learning_safety_seconds"] = config["learning_seconds"]
+        summary["final_episode_native_frames"] = config["final_episode_native_frames"]
+        summary["final_panel_size"] = config["final_panel_size"]
+        write_json(private/"result.json",summary)
+        status.update(state=summary['status'],gameplay_status=summary['gameplay_status'],
+                      learner_status=summary['learner_status'],reporting_status=summary['reporting_status'],
+                      finished_at=summary['finished_at']);write_json(status_path,status)
+    except BaseException as exc:
+        persist_run_failure(status, status_path, broker, child, exc)
+        raise
+    finally:
+        # Also preserve a failed/interrupted run. A hard host/process kill can
+        # leave the latest uncommitted history batch; runs are not resumable.
+        primary_failure = sys.exc_info()[0] is not None
+        cleanup_failures = []
+        if capture is not None:
+            try:capture.close()
+            except BaseException as exc:
+                cleanup_failures.append("native capture: "+type(exc).__name__)
+            status['native_capture']=capture.snapshot()
+        for stream in (log, stderr):
+            if stream is not None:
+                try:
+                    stream.close()
+                except BaseException as exc:
+                    cleanup_failures.append("stream close: "+type(exc).__name__+": "+str(exc))
+        try:
+            broker.close()
+        except BaseException as exc:
+            cleanup_failures.append("broker close: "+type(exc).__name__+": "+str(exc))
+        if cleanup_failures:
+            status.setdefault("cleanup_errors", []).extend(cleanup_failures)
+            status.update(state="failed", finished_at=utc(time.time()))
+            write_failure_status(status_path, status)
+        archive_run(private, status, status_path)
+        record_run_outcome(broker, status, status_path, primary_failure=primary_failure)
+        if cleanup_failures and not primary_failure:
+            raise RuntimeError("Run shutdown failed; inspect persisted cleanup_errors")
+
+
+if __name__=='__main__':
+    if len(sys.argv)>1 and sys.argv[1]=='--episode':
+        _,_,policy,seed,output,limit,game=sys.argv
+        final_episode(Path(policy).read_text(),int(seed),Path(output),int(limit), game=game)
+    else:main()

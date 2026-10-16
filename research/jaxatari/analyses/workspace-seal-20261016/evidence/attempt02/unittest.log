@@ -1,0 +1,6 @@
+test_postrestore_drift_no_popen_cleanup_preserves_primary (__main__.WorkspaceTests.test_postrestore_drift_no_popen_cleanup_preserves_primary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+OK

@@ -1,0 +1,38 @@
+{
+  "schema": "root-o17-plan-acceptance-v1",
+  "at": "2026-10-16T12:10:58.535251+00:00",
+  "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "plan_lines": "121-129",
+  "point": "O17",
+  "disposition": "verified-in-declared-finite-controlled-resume-scope",
+  "source_commit": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "production_code_commit": "63cea32dfb754c101c6fe07408f8b5eafd96113d",
+  "evidence_commit": "703d4d2493b44750ac0b3a3e649942dc9f7bb753",
+  "peer_review_commit": "928569614a25c5ec96d666979faf500aced74fbf",
+  "peer_review_sha256": "808930ad9a508974c6334a9143b956394daffc9ea9d5fe3e56f3e0b087bbc225",
+  "workspace_manifest_sha256": "03562d43ee65389815cfd13b9275294664788853c0fa3f2c523efacdaf823dfd",
+  "component_evidence": [
+    "c086 actual local CLI/Loopback/Toy committed/uncertain cases; earlier source failure retained",
+    "725/e6af actual committed-prefix Seaquest128-frame pair; private/public fingerprints and exact cost; independent c4e raw review",
+    "792 complete stopped-state mutable capsule identity,9 first-pass cases plus1targeted fixture-corrected case;703 preservedlogs;928 source/manifest peer"
+  ],
+  "root_inspection": [
+    "Full helper streaming/no-follow/generation/run/source binding and quotas",
+    "Actual integration diff:stop before seal, pre-CAS flock verification, pre/postrestore launch checks and original deadline",
+    "Read-only actual Broker restore source touches existing capsule directories only until learner launch/poll",
+    "Independent peer scope and original plan distinction:pre-CAS refusal vs terminal post-stop seal failure",
+    "All16 retained metadata evidence members rehashed; passive source text curation, no runtime integration into main"
+  ],
+  "new_native_frames": 0,
+  "new_provider_requests": 0,
+  "new_auth_imports": 0,
+  "new_learner_runs": 0,
+  "new_seed_reservations": 0,
+  "limitations": [
+    "No new actualCLI/native run on792; original component pins/scopes retained",
+    "In-place controlled stopped-state inventory; no atomic filesystem or complete host/disk guarantee",
+    "Legacy stops without seal explicitly nonresumable; no auto repair/finals/new budgets",
+    "PreCAS refusal preserves original checkpoint and emits no extra private terminal runreceipt",
+    "Model context and independent learner inference remain separate deferred work"
+  ]
+}
