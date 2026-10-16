@@ -1,0 +1,38 @@
+{
+  "actual_authorities_created": 0,
+  "actual_native_frames": 0,
+  "actual_registry_calls": 0,
+  "actual_reservations": 0,
+  "actual_runtime_imports": 0,
+  "actual_toy_frames": 0,
+  "actual_workers": 0,
+  "auth_reads": 0,
+  "errors": 0,
+  "facts": {
+    "initial_cas_after_replacement": {
+      "actual_registry_calls": 0,
+      "automatic_retry": false,
+      "claim_state": "unknown-after-initial-cas-error",
+      "native_starts": 0,
+      "reservation_consumed": null,
+      "synthetic_entry_was_mutated": true,
+      "terminal_callback_calls": 0
+    }
+  },
+  "failures": 0,
+  "models": 0,
+  "schema": "kingkong-root-reporting-error-qualification-v1",
+  "scope": "Actual fresh local metadata files plus declared synthetic callbacks/mocks for HostBroker, process start, accounting/SQLite and RegistryCAS. No Runtime or real authority/registry imported or executed.",
+  "selected_tests": [
+    "test_initial_cas_after_write_error_is_unknown_never_unconsumed"
+  ],
+  "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+  "source_hashes": {
+    "driver.py": "11043a06fc3c366a2d930eede50fb979b7f54f6ce8c1269eebcb201f3ea166b9",
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+    "qualify_errors.py": "02ee0792ae2d4f70881bb7ecbaaff7b2553da80ac98929d6f46ce56ef924d6d7"
+  },
+  "status": "passed",
+  "tests": 1
+}

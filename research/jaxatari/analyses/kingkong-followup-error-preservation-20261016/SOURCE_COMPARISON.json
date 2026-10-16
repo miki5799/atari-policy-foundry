@@ -1,0 +1,30 @@
+{
+  "base": "acd57d76acdf38b60d4f0a3150d430bca640447c",
+  "base_unchanged_files": {
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a"
+  },
+  "changed_runtime_surface": "Only the new two-case driver reporting/terminal paths and explicit Rootauthority revisionv2. Existing Runtime/Broker/API/worker/loading/outer OS functions unchanged.",
+  "foundation_git_records_sha256": "8e7f5b087b43d4717eb7f5ed9559f57ba82bec629734bc658ed00a5e6df49e54",
+  "foundation_source": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "historical_completion_evidence": "ba34e166e5ffba9128b0fe402f984cd6c6c97f4d",
+  "historical_initial_evidence": "944ada4",
+  "historical_outer_base": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+  "production_source": "fe0cfd4299fb069aac7aa620c02e9eddbef608b3",
+  "source_commit": "267c6bff230df9f9fa8f4e096fafd6812e280ac1",
+  "source_hashes": {
+    "CONTRACT.md": "a642aa9779a5ab6f065f947985696bdb4e00180d5dc3368a6e5eacd56f1f0837",
+    "driver.py": "f284c10333de10f9d01e7643a7f64ec4be3792afb2ea1d8fdb779ff33e1aefb6",
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+    "qualify_errors.py": "336728430b1293da8510e92df0f8b34062849d3a01e26d74e3c02ae7dd63313c"
+  },
+  "unchanged_foundation_git_records": 138,
+  "unchanged_outer_function_asts": [
+    "members",
+    "observe",
+    "kill_group",
+    "stop_unqualified_root",
+    "supervise"
+  ]
+}

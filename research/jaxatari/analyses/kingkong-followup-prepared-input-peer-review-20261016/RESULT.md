@@ -1,0 +1,9 @@
+# Vorbereitete O08-Inputs: enger unabhängiger Readback
+
+Kein notwendiger Widerspruch gefunden. Binding `37ab3f9a…0375`, Sourcebridge `57d7377d…96f6`, Rootquelle e030, unveränderte276f/5eef/875-Bodies und138 Foundation-Gitrecords passen. Alle sechs Input-JSON-Bytes, die sechs öffentlichen Kapseldateien, vier Originalreferenzen, fünf geerbten Manifestdateien und die unveränderten Rep1-Policybytes wurden unabhängig gelesen/gehasht.
+
+Genau ursprüngliche Policy-A100001799 und Policy-B100001800 werden den bereits abgeschlossenen Replayfällen3/5 derselben Starts gegenübergestellt. Beide Starts sind ausdrücklich diagnostisch gesehen. Grenzen bleiben2×4096=8192 Frames,1024 Entscheidungen/Arm, repeat4/sticky0/NOOP0,120s/Fall und600s gesamt. Guards801/802 sowie der Referenzstart798 stehen nur in der alten inerten Foldkonfiguration; die feste Zwei-Fall-Phasenliste ruft sie nicht auf. Keine Modell-/Auth-/Finalaufrufe, Policyänderung oder Auswahl. Null-/Negativbefund ist zulässig.
+
+Der Hashgraph bleibt azyklisch: Reservation und Config werden vor Binding gehasht; Binding/Reservation enthalten keine späteren Main-/Registry-/Authorityhashes. Die spätere Mainzeile kann BindingSHA binden und Authority wiederum ihre committed Bytes. Das vorhandene `execution_authorized=true` ist allein eine feste Clientvertragsvoraussetzung, keine wirkliche Rootauthority; die vorbereitete Reservation sagt ausdrücklich, dass noch keine gemeinsame Registryallokation besteht.
+
+Verbleibende Startschritte liegen beim Root: aktueller kanonischer Reservierungsabgleich/committed Ledger, bestehende enge Runtime-/Ladeidentitätsprüfung und separate Authority/Claim. Dieser Readback führt diese Schritte nicht aus und erfindet keine neue Qualifikationssuite. Geerbte Manifestbytes ersetzen keine neue Baumprüfung; historische OS-/Worker-/Ladenachweise behalten ihren Quellumfang. Ausführungsoutput und lokale Rootauthority waren beim Readback abwesend.

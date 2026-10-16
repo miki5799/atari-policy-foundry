@@ -1,5 +1,21 @@
 # Current research state
 
+## King Kong original-policy followup reserved — 16 October 2026
+
+Exactly one fixed A/B followup is reserved, <=8192 native frames: original Rep1
+policy on already diagnosed development starts100001799/100001800, paired with
+the frozen chronological prior replay cases. No fresh-start/final/independent-
+learner claim. Client276f/collector5eef/Root e030; binding37ab3f9, bridge57d7377.
+Separate error-preservation8+1 and initial-CAS unknown1-case evidence is peer
+reviewed; source/loading inputs rechecked. Shared Registry has148 records,
+next_seed100001806 unchanged, no new seeds/guards. Original801/802 remain inert
+reserved-unused metadata. This commit records0 frames and no execution; separate
+Rootauthority/claim is required before the single <=120s/case,600s series.
+No model/auth/new learner/finals/retry/resume/replacement/extension. Local tests
+only; the27-point program stays19 verified/8 open. Evidence:
+research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native.
+Older entries preserve their original scope and status at the report cut.
+
 ## Controlled recovery accepted;19 of27 development goals — 16 October 2026
 
 O17 now satisfies its declared finite controlled in-place resume contract.

@@ -1,0 +1,167 @@
+"""Owned PGID deadline/closure for the fixed King Kong host/client/worker topology.
+
+Not a general CLI descendant supervisor. PolicyProcess inherits the client PGID;
+its Seatbelt denies process creation. No process names/commands/environments read.
+"""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+import kingkong_followup_root_inputs as inputs
+
+inputs.verify_base_bytes(inputs.ROOT/"research/jaxatari/scaffolds/common/process_tree.py")
+
+spec = importlib.util.spec_from_file_location("kingkong_kernel_tree",inputs.ROOT/"research/jaxatari/scaffolds/common/process_tree.py")
+tree = importlib.util.module_from_spec(spec);spec.loader.exec_module(tree)
+
+
+class CaseClock:
+    def __init__(self): self.offset=0;self.partial=b"";self.sequence=0;self.index=0;self.active=None
+    def read(self,path):
+        path=Path(path)
+        if not path.exists():return
+        with path.open("rb") as stream:
+            if path.stat().st_size < self.offset:raise ValueError("Client journal shrank")
+            stream.seek(self.offset);data=stream.read();self.offset+=len(data)
+        lines=(self.partial+data).split(b"\n");self.partial=lines.pop()
+        if len(self.partial)>1_000_000:raise ValueError("Incomplete journal row is unbounded")
+        for line in lines:
+            row=json.loads(line)
+            if row["sequence"]!=self.sequence:raise ValueError("Journal sequence changed")
+            self.sequence+=1
+            if row["event"]=="case_started":
+                if self.active is not None or self.index>=len(inputs.PHASES) or row["case"]["case_id"]!=inputs.PHASES[self.index]:
+                    raise ValueError("Unexpected fixed case order")
+                stamp=row["recorded_monotonic"]
+                if not inputs.finite_number(stamp):raise ValueError("Invalid case clock")
+                self.active=(row["case"]["case_id"],stamp)
+            elif row["event"]=="case_finished":
+                if self.active is None or row["case"]["case_id"]!=self.active[0]:raise ValueError("Mismatched case finish")
+                if not inputs.finite_number(row["recorded_monotonic"]) or row["recorded_monotonic"]>=self.active[1]+120:
+                    raise TimeoutError("Completed case exceeded its operational120seconds")
+                self.active=None;self.index+=1
+    def expired(self,now):return self.active is not None and now>=self.active[1]+120
+
+
+def members(pgid):
+    result={}
+    for pid,row in tree.process_snapshot().items():
+        if row["uid"]!=os.getuid() or row["state"].startswith("Z"):continue
+        try:group=os.getpgid(pid)
+        except ProcessLookupError:continue
+        if group==pgid:
+            current=tree.darwin_identity(pid)
+            if not tree.same_process(row,current):raise RuntimeError("Kernel lifetime changed during group observation")
+            result[pid]={**current,"pgid":group}
+    return result
+
+
+def observe(pgid,owned):
+    current=members(pgid)
+    pending=dict(current)
+    while pending:
+        added=False
+        for pid,row in list(pending.items()):
+            old=owned.get(pid)
+            if old is not None:
+                if not tree.same_process(old,row):raise RuntimeError("Observed PID lifetime reused")
+            elif row["parent_pid"] not in owned:
+                continue
+            owned[pid]=row;del pending[pid];added=True
+        if not added:raise RuntimeError("Unproven member joined the owned process group")
+    # Known observed processes must never migrate out of the selected PGID.
+    for row in owned.values():
+        live=tree.darwin_identity(row["pid"])
+        if tree.same_process(row,live):
+            try:group=os.getpgid(row["pid"])
+            except ProcessLookupError:continue
+            if group!=pgid:raise RuntimeError("Known process escaped its fixed group")
+    return current
+
+
+def kill_group(pgid,owned):
+    before=observe(pgid,owned)
+    killed=False
+    try:
+        if before:
+            # The known topology cannot create new sessions/processes after stopping.
+            os.killpg(pgid,signal.SIGSTOP)
+            observe(pgid,owned)
+            os.killpg(pgid,signal.SIGKILL);killed=True
+    finally:
+        if not killed:
+            # Do not leave known owners suspended after a failed identity check.
+            for row in owned.values():tree.signal_owned(row,signal.SIGCONT)
+    deadline=time.monotonic()+5
+    while members(pgid) and time.monotonic()<deadline:time.sleep(.02)
+    remaining=members(pgid)
+    if remaining:raise RuntimeError("Known process group has live survivors")
+    return {"signal":"SIGSTOP+SIGKILL-owned-PGID","observed_lifetimes":list(owned.values()),"remaining_live_members":[]}
+
+
+def stop_unqualified_root(process):
+    """Only our direct unreaped Popen child; never guess a group or descendant.
+
+    Popen holds ownership of its own child until poll/wait reaps it. If initial
+    kernel identity fails, that direct child can still be killed safely. This
+    cannot qualify descendants that might already have been created.
+    """
+    if process.poll() is None:process.kill()
+    return {"root_pid":process.pid,"root_exit_code":process.wait(timeout=5),
+            "direct_owned_root_reaped":True,"descendant_closure":"unknown",
+            "group_signal_sent":False}
+
+
+def supervise(command,directory,environment,*,journal,fixture=False):
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
+    record={"status":"failed","case_safety_seconds":120,"series_safety_seconds":600,
+            "fixture_only":fixture,"known_process_group_empty":False,"observed_lifetimes":[]}
+    process=None;owned={};watch=CaseClock();started=time.monotonic()
+    try:
+        inputs.save(directory/"OUTER_CLAIM.json",record)
+        with (directory/"stdout.log").open("xb") as stdout,(directory/"stderr.log").open("xb") as stderr:
+            process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+                env=environment,start_new_session=True,close_fds=True)
+            record["direct_owned_popen_pid"]=process.pid
+            root=tree.darwin_identity(process.pid)
+            if root is None or root["uid"]!=os.getuid() or os.getpgid(process.pid)!=process.pid:
+                raise RuntimeError("Cannot establish owned host root/new PGID")
+            owned[process.pid]={**root,"pgid":process.pid};record["root"]=owned[process.pid]
+            inputs.save(directory/"STARTED.json",record)
+            while process.poll() is None:
+                observe(process.pid,owned);watch.read(journal);now=time.monotonic()
+                if now>=started+600 or watch.expired(now):
+                    record["timeout"]="series" if now>=started+600 else "case"
+                    record["termination"]=kill_group(process.pid,owned);break
+                time.sleep(.02)
+            process.wait(timeout=5)
+            if time.monotonic()>=started+600:record["timeout"]="series"
+            remaining=observe(process.pid,owned)
+            if remaining:
+                record["natural_exit_survivor_cleanup"]=kill_group(process.pid,owned)
+                raise RuntimeError("Host exited with surviving known group; no later cases")
+            watch.read(journal)
+            record.update(status="deadline-stopped" if record.get("timeout") else "exited",
+                exit_code=process.returncode,known_process_group_empty=True,remaining_live_members=[],
+                observed_lifetimes=list(owned.values()),finished_cases=watch.index)
+    except BaseException as error:
+        record["error"]={"type":type(error).__name__,"message":str(error)}
+        if process is not None:
+            if owned:
+                try:
+                    record["failure_cleanup"]=kill_group(process.pid,owned)
+                    record.update(known_process_group_empty=True,remaining_live_members=[])
+                except BaseException as cleanup:
+                    record["cleanup_error"]={"type":type(cleanup).__name__,"message":str(cleanup)}
+            if not record["known_process_group_empty"]:
+                try:record["unqualified_root_cleanup"]=stop_unqualified_root(process)
+                except BaseException as cleanup:
+                    record["direct_root_cleanup_error"]={"type":type(cleanup).__name__,"message":str(cleanup)}
+    finally:
+        record["elapsed_seconds"]=time.monotonic()-started
+        inputs.save(directory/"OUTER_RESULT.json",record)
+    return record

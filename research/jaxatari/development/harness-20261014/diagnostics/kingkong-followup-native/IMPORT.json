@@ -1,0 +1,154 @@
+{
+  "status": "root-curated-static-inputs-and-allocation-only",
+  "files": [
+    {
+      "path": "frozen-inputs01/PREPARATION.json",
+      "sha256": "592b00189b5512d49825124622cc6c49127d57c38effe1f51413b7eaa9d0c263",
+      "bytes": 3735
+    },
+    {
+      "path": "frozen-inputs01/PRE_RESERVATION_RECHECK.json",
+      "sha256": "45da3364404413a4a47ede025b3238f1e96f4c2dc8f61c9b46381b57d196bd11",
+      "bytes": 1234
+    },
+    {
+      "path": "frozen-inputs01/REGISTRY_ALLOCATION_INTENT.json",
+      "sha256": "2f0a91c0a1ad54a825424c80ddc066c2a7ceee7f95b907bfac3c98c5e7791ebb",
+      "bytes": 589
+    },
+    {
+      "path": "frozen-inputs01/REGISTRY_RESERVATION.json",
+      "sha256": "1e902ea82b5e09881d52118a62ae0021666afd7e36063f02d8bbe38b08810253",
+      "bytes": 2907
+    },
+    {
+      "path": "frozen-inputs01/SOURCE_BRIDGE.json",
+      "sha256": "57d7377dd0d72be4316b0723ece6319ac35c9efb2b99d53bc6f6f24f1a4396f6",
+      "bytes": 1959
+    },
+    {
+      "path": "frozen-inputs01/binding.json",
+      "sha256": "37ab3f9a18b4b871fb71fdc276565e370e5d8c8712a55e87f81b99f438cb0375",
+      "bytes": 2629
+    },
+    {
+      "path": "frozen-inputs01/capsule/AGENTS.md",
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    {
+      "path": "frozen-inputs01/capsule/GAME.md",
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    {
+      "path": "frozen-inputs01/capsule/RUN.md",
+      "sha256": "d6c29a28a9597eb90b934f6b5da5d60dd19a655525205285f8534c4e80f8b53c",
+      "bytes": 1759
+    },
+    {
+      "path": "frozen-inputs01/capsule/TOOLS.md",
+      "sha256": "c05fb7d4e6fc52f2331437dafb96a593d0404fca731df791876035494dd74777",
+      "bytes": 10695
+    },
+    {
+      "path": "frozen-inputs01/capsule/environment.py",
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    {
+      "path": "frozen-inputs01/capsule/lab.py",
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    {
+      "path": "frozen-inputs01/capsule-manifest.json",
+      "sha256": "19e26e0a570ede0da4512a82b4d122d0c6fed10b5bc4bd783696c95428bd82c1",
+      "bytes": 497
+    },
+    {
+      "path": "frozen-inputs01/config.json",
+      "sha256": "41b699f533530c5ee498916a97fc84d0a1d234be1c47f0c05a050241c4b4ce72",
+      "bytes": 4541
+    },
+    {
+      "path": "frozen-inputs01/reservation.json",
+      "sha256": "8ba35140b83406e89bda122f1cde849adced7d0b0ebed0599915fcefa6392964",
+      "bytes": 920
+    },
+    {
+      "path": "root-tools/prepare-kingkong-followup-20261016.py.txt",
+      "sha256": "ca80521b543a580b4f5e17b2b1167c6e0a679ea7e73eef6edb96af851a2732ef",
+      "bytes": 6722
+    },
+    {
+      "path": "root-tools/recheck-kingkong-followup-20261016.py.txt",
+      "sha256": "0f51e78535ddfd1d00c585fc35e03be3a045261790b4ea56a00933b0d5b7c5f3",
+      "bytes": 4622
+    },
+    {
+      "path": "root-tools/reserve-kingkong-followup-20261016.py.txt",
+      "sha256": "63b224155286d4a628a136e21cf66013cb7a457cd2740e934d26cbfc4fa36d45",
+      "bytes": 5807
+    },
+    {
+      "path": "source-snapshot/CONTRACT.md.txt",
+      "sha256": "f4aaa6f3371a83f51f1d21cebb47971b1de9592a051c49a3df301a9b42f2dd56",
+      "bytes": 8313
+    },
+    {
+      "path": "source-snapshot/driver.py.txt",
+      "sha256": "11043a06fc3c366a2d930eede50fb979b7f54f6ce8c1269eebcb201f3ea166b9",
+      "bytes": 22975
+    },
+    {
+      "path": "source-snapshot/inputs.py.txt",
+      "sha256": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+      "bytes": 11851
+    },
+    {
+      "path": "source-snapshot/outer.py.txt",
+      "sha256": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+      "bytes": 8478
+    },
+    {
+      "path": "source-snapshot/qualify_completion.py.txt",
+      "sha256": "ff44173803342a37b6dee6a93bc0648a0a9f2627e64f4a6b427329e21e6cad4f",
+      "bytes": 6008
+    },
+    {
+      "path": "source-snapshot/qualify_metadata.py.txt",
+      "sha256": "42791d294bf5a5f3bae0529c95fce8a3e35820f171d1d7066e7a06ffa16ced07",
+      "bytes": 10489
+    },
+    {
+      "path": "source-snapshot/qualify_errors.py.txt",
+      "sha256": "02ee0792ae2d4f70881bb7ecbaaff7b2553da80ac98929d6f46ce56ef924d6d7",
+      "bytes": 19237
+    }
+  ],
+  "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+  "git_imports": [
+    {
+      "commit": "ee0c6c8aea4734c60b6b28754ebf55cae7243550",
+      "directory": "research/jaxatari/analyses/kingkong-followup-error-preservation-20261016"
+    },
+    {
+      "commit": "6d811309ad27697de127aa2b64d7d7dcbea6215b",
+      "directory": "research/jaxatari/analyses/kingkong-followup-error-peer-review-20261016"
+    },
+    {
+      "commit": "da236edcb1ccf9f090c77f1d28bc2b98602bd0a0",
+      "directory": "research/jaxatari/analyses/kingkong-initial-claim-peer-review-20261016"
+    },
+    {
+      "commit": "8c7e81b51745e406e060aff7a2e3254cc3cf2724",
+      "directory": "research/jaxatari/analyses/kingkong-followup-prepared-input-peer-review-20261016"
+    }
+  ],
+  "native_frames": 0,
+  "model_requests": 0,
+  "authentication_imported": false,
+  "authority_created": false,
+  "execution_started": false
+}

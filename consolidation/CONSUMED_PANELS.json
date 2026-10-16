@@ -19944,5 +19944,44 @@
       "harness_kingkong_public_variation_20261015"
     ],
     "limits": "No new game/panel consumption. O17 accepted original CLI/Toy+actualSeaquest components plus independently reviewed filesystem identity guard. O08 primary-reporting error fix and actual two-case comparison remain open; Pong source/synthetic diagnostic contract and FoundationPi integration in progress. No model/auth/newSDK/learner/final execution."
+  },
+  "harness_kingkong_policy_followup_20261016": {
+    "date": "2026-10-16",
+    "kind": "finite-local-native-original-policy-vs-frozen-replay-diagnostic",
+    "status": "reserved-unused",
+    "diagnostic_id": "harness-kingkong-policy-followup-20261016",
+    "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+    "followup_source_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
+    "root_adapter_source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+    "binding_sha256": "37ab3f9a18b4b871fb71fdc276565e370e5d8c8712a55e87f81b99f438cb0375",
+    "reservation_sha256": "8ba35140b83406e89bda122f1cde849adced7d0b0ebed0599915fcefa6392964",
+    "source_bridge_sha256": "57d7377dd0d72be4316b0723ece6319ac35c9efb2b99d53bc6f6f24f1a4396f6",
+    "allocation_receipt_sha256": "1e902ea82b5e09881d52118a62ae0021666afd7e36063f02d8bbe38b08810253",
+    "registry_reserved_at": "2026-10-16T12:26:44.259739+00:00",
+    "registry_after_reservation_sha256": "da6d8132eb064eb401c273650a35a83d7b33d6d0a9cd4a14ea4658e16a557d0a",
+    "intentional_start_reuse": true,
+    "seeds": {
+      "A": 100001799,
+      "B": 100001800
+    },
+    "start_class": "deliberately-reused-diagnosed-development",
+    "new_seeds": [],
+    "new_guard_reservations": 0,
+    "protected_calls_allowed": false,
+    "final_calls_allowed": false,
+    "prior_diagnostic_id": "harness-kingkong-public-variation-20261015",
+    "maximum_native_frames": 8192,
+    "native_frames_consumed": 0,
+    "maximum_cases": 2,
+    "maximum_resets": 2,
+    "maximum_decisions_per_case": 1024,
+    "case_native_frame_horizon": 4096,
+    "case_safety_seconds": 120,
+    "series_safety_seconds": 600,
+    "model_inferences": 0,
+    "auth_imports": 0,
+    "new_learner_runs": 0,
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native",
+    "limitations": "Reservation only. Original Rep1 policy on diagnosed A/B799/800 versus fixed chronological prior replay-A/B; no fresh/unseen/final or independent-learner claim. Original guards801/802 stay old reserved-unused metadata; next_seed100001806 unchanged. Historical875/5eef Freeze03/OS evidence retains original scope, new e030 bridge separate. Separate reviewed Rootauthority and exact current committed Main/Registry gates precede one execution. No retry/resume/replacement/repair/extension."
   }
 }

@@ -1,0 +1,135 @@
+# Additiver Zweifall-Rootadapter, Sourcevorbereitung
+
+Eigener Branch ab87585956a85fe5298f0a2e0dcf86259b05bda6a0.
+Aktuelle Main-/AGENT_START-Routingregeln ausdrücklich übernommen: Main ist
+Koordination, die exakten Runtimefamilien bleiben getrennt; bestehende Resultate,
+reservierte Folds und historische Qualifikationen behalten ihren Geltungsbereich.
+Dies ist Koordinatorarbeit, keine frische unabhängige Learnercapsule.
+
+**Keine reservierte oder autorisierte Ausführung.** Jetzt sind ausschließlich
+Source und separat gepinnte Metadaten-/Abrechnungsgegenfälle beauftragt.
+Keine Authoritydatei, echte Registrymutation/Reservation, Native-/Toyframes,
+Resets, Worker, CLI/Auth/Provider/Modelle oder Runtime-/JAXimporte.
+
+## Fester Body
+
+`original-policy-A` auf100001799, dann `original-policy-B` auf100001800.
+Beide sind bereits diagnostizierte Entwicklungsstarts. Unveränderte Rep1-Policy
+und öffentlicher Input, normaler PolicyProcess/Seatbelt/Python. Je1.024
+Entscheidungen/4.096Frames, totalmax8.192;120s jeFall/600s gesamt als operative
+Sicherungsgrenzen. Natürliche Enden verkürzen; kein Retry/Resume, Austausch,
+Padding, neue Seeds/Guards/Finals oder Horizonwachstum. Replayvergleich aus der
+abgeschlossenen Sechsphasendiagnose bleibt eingefroren; Returngleichheit oder
+schlechtere Reaktion ist ein gültiger Befund.
+
+Der externe Client ist exakt
+276f06f2912f2b75162b366d07a514ad3391222d, der Fall-Collector/Runtime exakt
+5eef3127f96284290db908b9bace1c65a1573987, Rootbasis875. Sourcebridge bindet den
+neuen Rootdateisatz getrennt von Freeze03-Draft12d4f5be… (weiterhin875/5eef).
+`inputs.source_bridge(root_base,followup_source)` liefert ausschließlich ein
+statisches Metadatendict; es schreibt keine Authority/Reservation und scannt
+keine Installation. Root muss später dessen exakte Bytes gesondert einfrieren.
+
+## Tatsächliche Quelldeltas und Wiederverwendung
+
+Neue Dateien ausschließlich in diesem Zusatzverzeichnis. `outer.py` ist eine
+Kopie der875-Quelle mit eigener Inputbindung, überprüftem unverändertem
+process_tree-Import und zwei expliziten CaseClocknamen. Die Funktionen members,
+observe, kill_group, stop_unqualified_root und supervise bleiben im AST exakt
+gleich. Ihre historischen OS-Proben werden nicht auf diesen Pin umetikettiert.
+138Foundation-Gitrecords,875-,5eef- und276f-Quellen bleiben unverändert.
+
+Der neue Driver spezialisiert Authorityprüfung, host(), Clientargumente und
+Abrechnung auf2/8192. Er importiert Broker/prepare ausschließlich im separaten
+Host nach konsumiertem Rootreceipt, Bridge und unverändertem vollständigem
+Clientpreflight. Der Broker erhält ein neues privates State und Storageprofile8192.
+Alte Folds R798/A799/B800 plus801/802 bleiben nur Konfiguration; nur A/B wird
+vom festen Client angesprochen. Keine O17/O18/Pi-/Capabilityintegration.
+
+FrozenReads hasht/geparst dieselben Bytes; Vor-/Nachchecks halten die
+eingefrorenen Inputs fest. Vor und nach echter späterer Ausführung werden die
+bisherigen Runtime-/Loading-/Aliasmanifeste geprüft; ein neuer vollständiger
+Host-/dynamischer-dlopen-/atomarer Filesystembeweis folgt daraus nicht.
+
+## Verbindliche Hashreihenfolge
+
+Statische Bridge/Capsule/Config zuerst, dann Reservation ohne Binding/Main/
+Registry/Authorityhash; Binding mit Reservation-/Capsule-/Source-/Freezehashes,
+ausdrücklich ohne Main-/Registry-/Authority-/Intent-/Executionreceipthash.
+Registryreservierung und committed Main dürfen deshalb BindingSHA binden.
+Danach separate Rootauthority mit Maincommit/-SHA und Registrybaseline.
+Ausführung schreibt dauerhaftes Intent → bestehender Lock/CAS consumed mit
+IntentSHA → finaler Executionreceipt mit Authority/Binding/Reservation/Intent/
+post-CAS-Registryhash. Registry bindet niemals diesen finalen Receipthash.
+Rootresult wird vor Terminal-CAS persistiert, Mainterminal folgt separat.
+
+Damit ist die vorhandene276f-Forderung `Mainentry.binding_sha256` zyklusfrei.
+Rootauthority muss außerdem `guard_owner_diagnostic_id` auf die frühere
+`harness-kingkong-public-variation-20261015` setzen; neue Execution ist kein
+neues Guard-Ownership oder Freshnessclaim.
+
+## Später von Root bereitzustellende Inputs
+
+`--execute` braucht eine eigene geprüfte Authority mit neuer Rootrevision
+`kingkong-original-policy-replay-followup-root-v2` und sauberem Rootpin,
+statischer Bridge, separatem alten875-Rootpfad,276f-Followuppfad,5eef-Runtimepfad,
+Originalpolicy/Python, sechs Capsuledateien, Config, unverändertem Freeze03 samt
+vier Artefakten/Runtime-Receipt sowie vier alten Replay-/Resultreferenzen.
+Binding/Reservation/Config/Capsulemanifest und Bridge werden ausdrücklich gehasht.
+Kanonsicher Mainentry/Commit/Ledger-SHA und bestehende Registrybaseline müssen
+eine eigene unused Execution mit `intentional_start_reuse=true` belegen.
+Die Guardmetadaten bleiben alt/unused. Root prüft und erzeugt diese Dateien
+erst in seinem getrennten aktuellen Startgate, nicht durch diesen Meilenstein.
+
+Jeder Teilfehler bleibt erhalten. Nach bekannter Prozessgruppenclosure liest
+die Abrechnung SQLite nur lesend; ungecheckpointte/unfinished Charges bleiben
+unsicher, fehlende DB oder unbekannte Closure bleibt0..8192 statt behaupteten
+Nullkosten. Kein automatisches Fortsetzen, Rechnen über Runtime oder Nachrun.
+`completed` verlangt zusätzlich null offene/ungecheckpointete Ledgerzeilen,
+null Unsicherheit und deckungsgleiche tatsächliche Zähler aus Ledger, Host,
+Clientbudget und beiden Fällen; der Client darf keine in-flight Wirkung halten.
+Ein lesbares Ledger allein genügt nicht. Natürlich verkürzte Fälle dürfen
+weniger als8.192Frames verbrauchen; Abweichungen bleiben `failed` mit den
+konservativen beobachteten/oberen Kosten im Resultat erhalten.
+
+## Enger lokaler Qualifikationsschnitt
+
+Nach Sourcecommit: echter stdlib-Import, neue Zwei-Fall-CaseClock mit alten/
+dritten Fällen als Ablehnung, tatsächlicher8192-Storagehelper ohne Runtime,
+Authority-Header-/Hashreihenfolge- und Rawbuffergegenfälle, konservative reine
+Ledgerrowarithmetik,138-Datei-/OS-Funktionsvergleich. Fixtures sind nur
+Metadaten, keine Simulatorentscheidungen/Frames oder echten Authorityfiles.
+Eine produktive Zweifall-/OS-/Seatbelt-/Nativequalifikation wird damit nicht
+behauptet. Rootreview und späteres aktuelles Reservierungs-/Loading-/Startgate
+bleiben erforderlich; O08 wird erst mit tatsächlichem gepaartem Vergleich eng
+beantwortet.
+
+## Additive reporting revision2
+
+Selected Rootauthority now names `kingkong-original-policy-replay-followup-root-v2`.
+The original host exception and earlier result.error stay primary when result
+persistence, accounting cleanup or Registry terminal CAS also fails. Secondary
+failures remain separate; unknown costs retain0..8192, not an actual-zero claim.
+Known observed snapshots are retained even when accounting closure fails.
+
+ROOT_RESULT is immutable execution evidence before terminal CAS and explicitly
+contains terminal_complete=false. A successful terminal CAS is sealed by a new
+ROOT_TERMINAL_RECEIPT binding the exact Rootresult/Intent and Registry hashes;
+only its successful persistence allows returned terminal_complete=true.
+A missing receipt, result sink failure or terminal CAS error is failed, consumed
+and no-auto-retry. If CAS succeeded but receipt write failed, its known returned
+Registry hash is retained; no second CAS or repair is attempted. Secondary
+ROOT_REPORTING_FAILURE and HOST_REPORTING_FAILURE receipts are best effort.
+If every sink fails, returned error/notes and remaining consumed state are the
+limit; no complete terminal artifact or power-loss durability is invented.
+Historical81de/acd57/944/ba34 records remain unchanged. New qualification is
+synthetic metadata/error injection only, never a real Registry or Runtime.
+
+Initial claim CAS can replace the Registry and then fail during directory fsync
+or final hashing. Before its return, no claimed baseline is confirmed. Such a
+failure records claim_attempted=true, reservation_consumed=null and
+claim_state=unknown-after-initial-cas-error, never an unused/fresh claim. Intent
+and output remain; no execution receipt, native start or terminalCAS may follow
+without a known claimed baseline. No automatic repair/retry or actual-zero cost
+is inferred. This is a separate source/countercase after the retained fe0/267
+reporting qualification.

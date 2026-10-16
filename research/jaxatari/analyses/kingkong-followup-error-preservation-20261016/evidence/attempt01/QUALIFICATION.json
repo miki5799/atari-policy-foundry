@@ -1,0 +1,54 @@
+{
+  "actual_authorities_created": 0,
+  "actual_native_frames": 0,
+  "actual_registry_calls": 0,
+  "actual_reservations": 0,
+  "actual_runtime_imports": 0,
+  "actual_toy_frames": 0,
+  "actual_workers": 0,
+  "auth_reads": 0,
+  "errors": 2,
+  "facts": {
+    "account_close": {
+      "actual_database_opened": false,
+      "known_actual_gameframes": 0,
+      "observed_synthetic_counter_retained": 20,
+      "uncertain_upper_bound": 8192
+    },
+    "host": {
+      "native_starts": 0,
+      "original_exception_object_retained": true,
+      "primary_and_fallback_write_faults": "synthetic"
+    },
+    "root_result_sink": {
+      "automatic_retry": false,
+      "consumed": true,
+      "fallback_also_failed": true,
+      "terminal_cas_after_failed_persistence": 0
+    },
+    "terminal_cas": {
+      "failed_even_after_reconciled_synthetic20": true,
+      "known_observation_preserved": true,
+      "real_registry_calls": 0
+    },
+    "terminal_roundtrip": {
+      "actual_native_frames": 0,
+      "immutable_preterminal_result_and_bound_receipt": true,
+      "registry_callback_only": true,
+      "synthetic_counter": 20
+    }
+  },
+  "failures": 0,
+  "models": 0,
+  "schema": "kingkong-root-reporting-error-qualification-v1",
+  "scope": "Actual fresh local metadata files plus declared synthetic callbacks/mocks for HostBroker, process start, accounting/SQLite and RegistryCAS. No Runtime or real authority/registry imported or executed.",
+  "source_commit": "fe0cfd4299fb069aac7aa620c02e9eddbef608b3",
+  "source_hashes": {
+    "driver.py": "f284c10333de10f9d01e7643a7f64ec4be3792afb2ea1d8fdb779ff33e1aefb6",
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+    "qualify_errors.py": "10bcb0c2ac3646fe3890b2578c64a25d71995e9617d09bfd926b03864ad7af86"
+  },
+  "status": "failed",
+  "tests": 9
+}

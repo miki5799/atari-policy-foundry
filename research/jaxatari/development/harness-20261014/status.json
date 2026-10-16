@@ -156,7 +156,7 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "two-case-root-adapter-completion-qualified-primary-error-fix-open",
+      "status": "reserved-unexecuted-two-case-diagnosed-development-followup",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
@@ -165,9 +165,12 @@
         "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/RESULT.md",
         "research/jaxatari/analyses/kingkong-policy-followup-preparation-20261016/ROOT_ADAPTER_PLAN.md",
         "research/jaxatari/analyses/kingkong-followup-root-preparation-20261016/completion-fix/RESULT.md",
-        "research/jaxatari/analyses/kingkong-followup-root-peer-review-20261016/RESULT.md"
+        "research/jaxatari/analyses/kingkong-followup-root-peer-review-20261016/RESULT.md",
+        "research/jaxatari/analyses/kingkong-followup-error-preservation-20261016",
+        "research/jaxatari/analyses/kingkong-initial-claim-peer-review-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native"
       ],
-      "remaining": "Original-policy276f two-case adaptive development followup and acd57 Root completion counters are source/metadataprepared, <=8192 frames unreserved/unexecuted. Independent dba794 peer found reporting/finalization can mask primary errors; narrow separate source fix and failure metadata qualification required before reservation/start. No new starts/guards or fresh/unseen/final claim."
+      "remaining": "Execute the single reserved <=8192-frame original-policy A/B followup only after separate Rootauthority/current claim; compare all declared cases with fixed chronological prior replays, retaining failures and costs. No fresh-start/final/independent-learner claim."
     },
     {
       "id": "O09",
@@ -634,7 +637,7 @@
   "current_work": {
     "date": "2026-10-16",
     "mode": "local-tests-only",
-    "kingkong": "Original native24576 and rawanalysis retained; two-case followup Rootacd57 completion2+7 qualified butdba peer primary-reporting failure fix is in separate source work before <=8192 reservation/start.",
+    "kingkong": "Two-case original-policy diagnosed A/B followup reserved-unused on276f/5eef/e030 after errorfix8+1 and initialCAS unknown1 peer review. Binding37ab/bridge57d7; max8192, no new seeds/guards, Registry148/next100001806.0 execution; separate Rootauthority/claim pending.",
     "game_checkpoint": "Seaquest725/wrappere6af native pair completed128 exact frames after canonical reservation24c; independentc4e portable analysis verified. Registryterminalb149; protected804/805 unused.",
     "workspace_seal": "O17 accepted finite component scope792/703/928;19of27. No actual native or CLI rerun on new workspace revision claimed.",
     "pong": "Source9a8 rawbuffer integrity qualified5c72; selected source/synthetic public sensor mapping and strict diagnostic contract in isolated work,0 native/unallocated.",
