@@ -20632,5 +20632,16 @@
     "live_original_slot": "B3.journal_instruction",
     "provider_usage": null,
     "scope": "Failure cost-retained, missing panel not imputed; original fifth slot running and sixth unstarted."
+  },
+  "harness_journal_v3_pilot_slot04_process_coding_20261016": {
+    "status": "four-closed-original-slots-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
+    "research_commit": "6fb4c8d36f2a599e8993805cefa0bd3ed2759706",
+    "new_productive_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "study_complete": false,
+    "scope": "Failed Journalarm retained, earlier3 unchanged, no missing score imputation or causal journal attribution."
   }
 }

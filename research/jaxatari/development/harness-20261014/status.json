@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T19:40:35.168889+00:00",
+  "updated_at": "2026-10-16T19:45:23.506714+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -737,12 +737,12 @@
     "root_admission_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ADMISSION_ACCEPTANCE.json"
   },
   "subsequent_process_coding": {
-    "slot": "B2.control",
-    "research_commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
-    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json",
-    "root_acceptance_sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
-    "coded_slots": 3,
-    "scope": "Concrete workflow and retrospective analysis logs verified; exact earlier prediction/patch text and persisted journal reuse unknown. Prior two rows unchanged; no assignment/use filter."
+    "slot": "B2.journal_instruction",
+    "research_commit": "6fb4c8d36f2a599e8993805cefa0bd3ed2759706",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
+    "coded_slots": 4,
+    "scope": "Failure archive eligible for same process coding after known-owned closure, no successful Freeze assumed. Earlier3 unchanged; same ITT, timing and unknown patch/read limits."
   },
   "pilot_progress": {
     "terminal_slots": 4,
@@ -779,5 +779,13 @@
     "root_scope_review_sha256": "84111b6d16b6541e90ef3eeff6366233275f5900580ceb1994b6ff13cb2cf6f3",
     "status": "INCOMPLETE-DRAFT",
     "all_items_complete": false
+  },
+  "prior_slot03_process_coding": {
+    "slot": "B2.control",
+    "research_commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
+    "coded_slots": 3,
+    "scope": "Concrete workflow and retrospective analysis logs verified; exact earlier prediction/patch text and persisted journal reuse unknown. Prior two rows unchanged; no assignment/use filter."
   }
 }
