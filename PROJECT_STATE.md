@@ -1,5 +1,19 @@
 # Current research state
 
+## Pilot metadata admission passed; productive export decision pending — 16 October 2026
+
+Report015 confirms 25 of 27 goals in their declared scope; O01/O02 remain open.
+The existing passive check-prepared completed once with actual exit 0 and all
+six Registry/Main/config bindings matched. Operations independently checked the
+six current entries and public files. Previous 149-row preservation is a primary
+executed-mutator proof; an independent complete before buffer was not retained.
+No new model, authentication, learner, learning frame or final was executed.
+The concrete productive six-Learner export question is awaiting the user's answer.
+Local Main reservation c231e1f remains valid; six slots and twelve private starts
+are reserved-unused. After consent, existing per-slot source/loading/disk gates,
+Root authority, actual Supervisor exit and terminal reconciliation apply.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_015.md.
+
 ## Six-run journal pilot reserved locally — 16 October 2026
 
 The fixed v3 pilot now has six reserved, unused run IDs and twelve private final

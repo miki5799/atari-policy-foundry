@@ -20254,5 +20254,18 @@
     "learning_frames": 0,
     "final_frames": 0,
     "no_automatic_retry_or_resume": true
+  },
+  "harness_development_milestone_015_20261016": {
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_015.md",
+    "status": "25-in-scope-accepted-O01-O02-open",
+    "scope": "Six reserved-unused learner slots, twelve paired-only private final starts, existing passive loading and actual metadata admission accepted. No productive export approval or learner/game run.",
+    "new_game_frames": 0,
+    "new_models": 0,
+    "new_auth_imports": 0,
+    "new_final_episodes": 0,
+    "reservation_record_key": "harness_journal_v3_pilot_reservation_20261016",
+    "additional_reservations_beyond_that_record": 0,
+    "root_admission_acceptance_sha256": "503296121e363390de89b7071a9dc12ef535bbec190bfc409d9dd46b59df70ef",
+    "prior_149_preservation_limit": "Executed pinned deepcopy/assert/CAS is the primary before/after proof; independent complete before buffer absent."
   }
 }
