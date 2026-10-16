@@ -8,8 +8,12 @@ Its charter, decisions, revised study draft, dated positioning/runtime reviews
 and STATUS entry prepare a causal study; they are not a frozen execution
 contract. The proposed R−S comparison matches candidate slots and selection;
 blind serial B and an empirical bridge to the autonomous harness remain required
-for the corresponding stronger claims. Horizon audit and concrete resource,
-runtime/evaluator and analysis decisions remain open.
+for the corresponding stronger claims. The completed horizon archive audit
+establishes early reward signal in twelve selected long learning traces, not
+selector ranking validity for fresh candidates; all twenty historical Finals
+exceed 5K. Concrete resource, runtime/evaluator and analysis decisions remain
+open. A pure selection/feedback function core is in development on a separate
+Runtime basis; no study execution is authorized.
 
 No new provider/gameplay execution, frames, panels, reservations or Registry
 changes. The original six-Learner development program remains closed; its
