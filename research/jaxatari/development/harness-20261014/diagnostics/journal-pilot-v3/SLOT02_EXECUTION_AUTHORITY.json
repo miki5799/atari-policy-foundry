@@ -1,0 +1,51 @@
+{
+  "schema": "root-journal-v3-one-slot-execution-authority-v1",
+  "issued_at": "2026-10-16T18:06:21.595191+00:00",
+  "state": "authorized-one-original-slot-awaiting-exclusive-dispatch-claim",
+  "execution_authorized": true,
+  "slot": "B1.control",
+  "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+  "one_launch_only": true,
+  "config_sha256": "968ab64845e3b81d1fd1c4ac36a43c88520cfe3065437a97407d04bb138a9f8b",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "consent_main_commit": "a1d0f059c0c661425b8924a53334a31df4912ad5",
+  "consent_sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+  "canonical_reservation_main_commit": "c231e1f9ac0c9167fe19ab71404ad5be1719d903",
+  "consent_ledger_sha256": "2f2a1d64176c1418791afd7d55d0e9f9be693f741268075bffe234d2054b1f1b",
+  "reservation_spec_sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+  "passive_admission_sha256": "8839a187a26ca350f362964c6634a67463434e05adea44dcab47c64a49ad7f5a",
+  "runtime_freeze_sha256": "da3a36b6db2fd32078d3c949aa2eb672d40deedbb3bf361ad8b1c9a68c8c0c6b",
+  "operational_pregate": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/RESULT.json",
+    "sha256": "8e2a3eb1dece6eda3c4251fcc8dd8749322a9473783942a148c7c2a7a084aed7",
+    "single_gate_also_postgate_for": "B1.journal_instruction"
+  },
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+    "--config",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/config.json"
+  ],
+  "cwd": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "learning_frames": 100000,
+  "learning_safety_seconds": 7200,
+  "separate_final_episodes": 4,
+  "final_episode_max_frames": 200000,
+  "provider_payload_scope": "Only exact a30f2ee7 review and direct user consent fa21fe16; no coordination history or private final feedback",
+  "advance_rule": "No successor until actual Supervisor exit, known owned closure/capture and native frame accounting reconciled plus unchanged finite loading postgate. Provider usage absent on aborted turn stays unknown, not zero; no fixed provider cap was declared.",
+  "retry_resume_replacement_extension": false,
+  "actual_models_at_issue": 1,
+  "actual_game_frames_at_issue": 177012,
+  "series_order_index": 2,
+  "accepted_predecessor_terminal": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+    "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05"
+  },
+  "terminal_main_commit": "539dc203d57a81a414225774474e7fd4b20a48c8",
+  "terminal_ledger_sha256": "b8a599bf19779126e547002011dc86285fc5951477716b376342ee1180ab247b",
+  "registry_sha256": "f4d8e423ed4cad80e0042af5adf9c997646aba8ee314d2383a3ec16effd6e9d3",
+  "previous_terminal_registry_receipt_sha256": "1fdc1306786ec43c9456c35d25e64ba431baccee3f801e478e141deba347c766"
+}
