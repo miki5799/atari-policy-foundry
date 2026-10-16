@@ -1,0 +1,11 @@
+{
+  "study_source_commit": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+  "runtime_base_commit": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "runtime_records": 145,
+  "runtime_records_sha256": "cde71caee14cc757a9a74365b5fad29751f364fb46ac030546b8f4363dcdddfe",
+  "contract_sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+  "execution_authorized": false,
+  "allocation_state": "unallocated",
+  "provider_requests": 0,
+  "registry_mutations": 0
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "o03-independent-infrastructure-review-v1",
+  "status": "recommend-accept-original-O03-contract-criteria-root-decision-reserved",
+  "review_method": "Read-only source, Git, same-byte hash/JSON and retained-output review. No qualifier/export/reducer/helper/test execution.",
+  "study_source_commit": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+  "evidence_commit": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+  "runtime_base_commit": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "manifest_sha256": "e83efd38ea89c3087dd3b88bb6f23dd478bb8d2ff44a123cd5991c500d635d62",
+  "qualification_sha256": "93d28d08be45fd0857331a99f262c977cf0be5f3a53c940b40f0b8b9ea125ac6",
+  "contract_sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+  "study_source_hashes": {
+    "COMPARISON_MATRIX.md": "ef9aa1401985bfec50c79a4d150e4b3deb4d0aee594b3424f6c78a32a2fac739",
+    "JOURNAL_INSTRUCTION.txt": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+    "README.md": "3b62d3044298e90b03228e04f43e7efed4265b4c268fc95a98ee34722152dccb",
+    "contract.json": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+    "qualify_metadata.py": "7d42deae040d05cd84ac866781b823f12bc9bf65988b02cb93fe5b45a1de7ddd",
+    "study.py": "df9e6146bf96485b46e4972f44ab495c406e4ea7a9020e651616af0d2432e30b"
+  },
+  "checks": {
+    "manifest_files_bound_to_bytes_and_git": 44,
+    "source_broad_inventory_records": 145,
+    "source_broad_listing_sha256": "cde71caee14cc757a9a74365b5fad29751f364fb46ac030546b8f4363dcdddfe",
+    "selected_declared_runtime_source_files": 24,
+    "source_inventory_is_not_extended_runtime_qualification": true,
+    "exact_common_composition_fields": 22,
+    "storage_closure_files": 14,
+    "only_public_difference": [
+      "RUN.md"
+    ],
+    "journal_is_exact_suffix": true,
+    "public_files_per_arm": 6,
+    "actual_preview_model_effort_verified": true,
+    "preview_configs_removed": true,
+    "raw_output_files_exactly_curated": 20,
+    "raw_output_bytes": 119969,
+    "retained_qualification_checks": [
+      "actual_two_arm_export_exact22_model_reasoning_and_only_RUN_delta",
+      "complete_six_learner_denominator",
+      "missing_entire_learner_no_study_primary_fallback",
+      "incomplete_panel_9000prefix_never_primary",
+      "complete300_preserved_with_failed_lifecycle_reporting",
+      "duplicate_learner_refused",
+      "unallocated_six_slots_remain_missing"
+    ],
+    "synthetic_reductions_readback_matches_declared_scope": true,
+    "old_contract_hash_preserved": true
+  },
+  "resolved_review_findings": [
+    {
+      "issue": "Study claimed6.1 although unchanged exporter default was5.6.",
+      "resolution": "7c source selects6.1/xhigh in actual written/read config; default and selected buffers have separate hashes, and first retained check verifies selection."
+    },
+    {
+      "issue": "Candidate wording implied earlier-valid fallback or normal natural-exit final.",
+      "resolution": "7c explicitly selects current policy.py, both consumed validation folds and existing verified known-owned stop; no new O17 requirement."
+    }
+  ],
+  "historical_attempts": [
+    {
+      "source": "3ca1309afa99d5f221be1d7d3991d3fa45455eb1",
+      "attempt": "01",
+      "result": "138-vs145 broad inventory assertion, before output/exports,0of7 checks."
+    },
+    {
+      "source": "4751bf27b7717c626347710c577f7fc7f295b664",
+      "attempt": "02",
+      "result": "145gate passed; actual14-vsdeclared9 storageclosure failed after first pure control export,0of7 checks."
+    },
+    {
+      "source": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+      "attempt": "03",
+      "result": "One retained local invocation,exit0,7of7 metadata checks,two disabled exports; no extra invocation by reviewer."
+    }
+  ],
+  "previews": {
+    "control": {
+      "selected_run_config": {
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "codex_executable": "/usr/bin/false"
+      },
+      "public_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "8dbeec3a331a8f1aa3d2393863b90442a0550d323aa228fe7cec837e23ac20fd",
+        "TOOLS.md": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+        "environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+        "lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91"
+      },
+      "default_config_sha256": "f658045e7c841a71a0f0ab2814c17b5a84423990994b4311d75c600e6cb5b204",
+      "selected_config_sha256": "4ea62fbb2dc42cd77834e794e115e128760e3eaf52d35be4cbac2a57edaa283b"
+    },
+    "journal_instruction": {
+      "selected_run_config": {
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "xhigh",
+        "codex_executable": "/usr/bin/false"
+      },
+      "public_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "60f4a415c64c5c7298e14c5babe3a8642522b78f5a940dc979e8e4cdd320bf21",
+        "TOOLS.md": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+        "environment.py": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+        "lab.py": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91"
+      },
+      "default_config_sha256": "9ea33597ace6da12998862250b6836e83b3e2364c2a02891cf63c36f73f5cb19",
+      "selected_config_sha256": "7cc7fec0b695b5c9115fbfb9b1c3c2d8b2ccd4356619b9168eadf2d266779772"
+    }
+  },
+  "required_remaining_corrections": [],
+  "scope_limits": [
+    "Original O03 asks a comparison matrix, testable common run conditions and same qualified evaluator, not a completed learner or superiority experiment.",
+    "Future Root source/CLI/Python/native/assets/loading/evaluator/capsule/allocation freeze and legitimate paired panel reservation remain required before real execution.",
+    "Twelve private panel starts/six run IDs remain unallocated; all six planned learners/missingness stay visible.",
+    "Provider defaults/effective requests/cache/complete usage remain unknown. O20 is user-deferred; no model/Auth/provider permission follows from this review.",
+    "O17 resume is optional and not adopted. Existing selected9e4 natural-stop limitation is declared, not a new universal acceptance gate.",
+    "O01/O02 actual independent learners/manipulation/performance and uncertainty remain separate later questions.",
+    "Broad source equality and disabled metadata checks do not extend native/OS/provider qualifications."
+  ],
+  "actual_reviewer_effects": {
+    "new_tests": 0,
+    "new_exports": 0,
+    "reducer_executions": 0,
+    "runtime_calls": 0,
+    "frames": 0,
+    "models_auth_provider": 0,
+    "registry_reservation_authority": 0
+  },
+  "inputs": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/MANIFEST.json": {
+      "sha256": "e83efd38ea89c3087dd3b88bb6f23dd478bb8d2ff44a123cd5991c500d635d62",
+      "bytes": 7655
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/RESULT.md": {
+      "sha256": "41dbf4059da7aa5b59e16c70d45456b3d4ba768f620f52dbe6494dd358760953",
+      "bytes": 5060
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/STORAGE_SOURCE_STATIC_READBACK.json": {
+      "sha256": "559d9cc42b3607e7aca54e2b5f9c0e1b350d6c669b2562095c312c572c3aed7e",
+      "bytes": 1837
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt01/PROCESS_RESULT.json": {
+      "sha256": "e38441595a3683bbe646dae1f3f47e07b2555b72e8be58f809f05be8b437aa3f",
+      "bytes": 1100
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt01/SOURCE_INVENTORY.json": {
+      "sha256": "af745e28efc8f51776408f5551501d6946b57c2de0d6ac1d258fe2a2b6f26965",
+      "bytes": 933
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt01/base-records.txt": {
+      "sha256": "cde71caee14cc757a9a74365b5fad29751f364fb46ac030546b8f4363dcdddfe",
+      "bytes": 16927
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt01/source-records.txt": {
+      "sha256": "cde71caee14cc757a9a74365b5fad29751f364fb46ac030546b8f4363dcdddfe",
+      "bytes": 16927
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt01/stderr.txt": {
+      "sha256": "e3fe6c297620f688ab66e7541491ec0e2b1db71faaf8a1be61255d102b33c002",
+      "bytes": 1326
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/EXPORTED_COMPOSITION.json": {
+      "sha256": "c88514fa9a04d5e76db5aea32fee6f6f3fbdd040e65b9458d686aca13803779e",
+      "bytes": 4876
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/PROCESS_RESULT.json": {
+      "sha256": "3456736bcc44dbd133f3e3466b60fdf8df911d5f05e9d16120cc763459a56a48",
+      "bytes": 661
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/QUALIFICATION.json": {
+      "sha256": "f41c04c6bc17ef0183e4063dde42eafe39edfcd7eb7ac91f8e0cb259c67f956c",
+      "bytes": 775
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/RAW_MANIFEST.json": {
+      "sha256": "bff71569b11a22eca7d1eae3d8b5a3ab353bc50f693c3a57471396c214e66bda",
+      "bytes": 2435
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/READBACK.json": {
+      "sha256": "a64176bb7f74faffc2a756f61120c6a424718bf5b5ad53221a2c9aba403b32cd",
+      "bytes": 2990
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/PREPARATION_INTENT.json": {
+      "sha256": "a568bb35a89f43e8811132888918893449c165a42fa8ca1288842f72e9be937f",
+      "bytes": 475
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/PREPARATION_RESULT.json": {
+      "sha256": "1821ec07e4a7b26fe6f93d74b12b0e107ec57fab7a77fb04d5e831a3c71a4483",
+      "bytes": 544
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/RUN.md": {
+      "sha256": "8dbeec3a331a8f1aa3d2393863b90442a0550d323aa228fe7cec837e23ac20fd",
+      "bytes": 1766
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/TOOLS.md": {
+      "sha256": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+      "bytes": 12087
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/disabled-previews/control/capsule-manifest.json": {
+      "sha256": "ca9265971d05ab35dc20c6435caa01330fe88c74fbe5eb75554754f324a3051c",
+      "bytes": 497
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt02/stderr.txt": {
+      "sha256": "02d082ffe21031d204d2145969a91ab67553394d04da51568bc1a03fc43eeaf3",
+      "bytes": 1321
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/AUDIT.json": {
+      "sha256": "4528d35591021bb719199048fc1fa7351d236a4eef9488fec48c9f9a4804c9e9",
+      "bytes": 2125
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/PROCESS_RESULT.json": {
+      "sha256": "089411ef253e38c027a481a55c5cbd6a70d53aff9bebb7bd8e31046f1d72768e",
+      "bytes": 565
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/QUALIFICATION.json": {
+      "sha256": "93d28d08be45fd0857331a99f262c977cf0be5f3a53c940b40f0b8b9ea125ac6",
+      "bytes": 1071
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/SYNTHETIC_REDUCTIONS.json": {
+      "sha256": "179f43d03ed4da5c5f784c8a53e0d6ccea99744c56aef04070be485687fc5709",
+      "bytes": 31598
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/PREPARATION_INTENT.json": {
+      "sha256": "eecb9f7f7aac8e044dda45959df823081560c7b0625cf55d7d3c7b9360f02b63",
+      "bytes": 475
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/PREPARATION_RESULT.json": {
+      "sha256": "43e96e0e8ad75a66d04da011d754525d3da044bca7bed36e1da687b4671253ca",
+      "bytes": 2351
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/DISABLED_PREVIEW.json": {
+      "sha256": "3a2bb15bce9d9aaf828f6dd656690ace593a1d685b65e60b65b0b498dce2f42a",
+      "bytes": 11165
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/RUN.md": {
+      "sha256": "8dbeec3a331a8f1aa3d2393863b90442a0550d323aa228fe7cec837e23ac20fd",
+      "bytes": 1766
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/TOOLS.md": {
+      "sha256": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+      "bytes": 12087
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/control/capsule-manifest.json": {
+      "sha256": "ca9265971d05ab35dc20c6435caa01330fe88c74fbe5eb75554754f324a3051c",
+      "bytes": 497
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/DISABLED_PREVIEW.json": {
+      "sha256": "88b98f2121b509897bfbbd4c3bcdb87a3bcd016c64260dbfc6c2e9d9c9cc953b",
+      "bytes": 11177
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/RUN.md": {
+      "sha256": "60f4a415c64c5c7298e14c5babe3a8642522b78f5a940dc979e8e4cdd320bf21",
+      "bytes": 2332
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/TOOLS.md": {
+      "sha256": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+      "bytes": 12087
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/disabled-previews/journal_instruction/capsule-manifest.json": {
+      "sha256": "d6f3a7e434629337b8260a38c0092c51a41738319128c11ce41a99db1c2a2ee3",
+      "bytes": 497
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/COMPARISON_MATRIX.md": {
+      "sha256": "ef9aa1401985bfec50c79a4d150e4b3deb4d0aee594b3424f6c78a32a2fac739",
+      "bytes": 7536
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/JOURNAL_INSTRUCTION.txt": {
+      "sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+      "bytes": 566
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/README.md": {
+      "sha256": "3b62d3044298e90b03228e04f43e7efed4265b4c268fc95a98ee34722152dccb",
+      "bytes": 3950
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/contract.json": {
+      "sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+      "bytes": 19548
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/qualify_metadata.py": {
+      "sha256": "7d42deae040d05cd84ac866781b823f12bc9bf65988b02cb93fe5b45a1de7ddd",
+      "bytes": 9624
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/studies/kingkong-journal-pilot-v2/study.py": {
+      "sha256": "df9e6146bf96485b46e4972f44ab495c406e4ea7a9020e651616af0d2432e30b",
+      "bytes": 17154
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/prepare.py": {
+      "sha256": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+      "bytes": 19519
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_context.py": {
+      "sha256": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+      "bytes": 7439
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/runtime.py": {
+      "sha256": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+      "bytes": 8593
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/projection.py": {
+      "sha256": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+      "bytes": 9129
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/kingkong_sensor.py": {
+      "sha256": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+      "bytes": 2835
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/evaluations.py": {
+      "sha256": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+      "bytes": 13496
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/result_contract.py": {
+      "sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "bytes": 5346
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/scoring_contract.py": {
+      "sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+      "bytes": 6709
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/SCHEMA.md": {
+      "sha256": "3f842a5637051c2912069dec1a63bbf06dbd2cf0dd2249030ebe83ca65526965",
+      "bytes": 1810
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/EXPERIMENT.json": {
+      "sha256": "7bf42c3fe16902eed99b4ab212b6210375d1572faa25ea06c230b043e3fa14b5",
+      "bytes": 1445
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/policy_process.py": {
+      "sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "bytes": 7931
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/policy_worker.py": {
+      "sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "bytes": 4001
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/learner-model-catalog.json": {
+      "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "bytes": 89987
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/learner-context-qualification.json": {
+      "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "bytes": 476
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/storage_contract.py": {
+      "sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "bytes": 3244
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/durable_broker.py": {
+      "sha256": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "bytes": 19548
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/broker.py": {
+      "sha256": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+      "bytes": 30426
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/experiments.py": {
+      "sha256": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+      "bytes": 16267
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py": {
+      "sha256": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+      "bytes": 34350
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry.py": {
+      "sha256": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+      "bytes": 15758
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py": {
+      "sha256": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+      "bytes": 15657
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/transport_observer.py": {
+      "sha256": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+      "bytes": 3016
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_capture.py": {
+      "sha256": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+      "bytes": 3640
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/QUALIFICATION.json": {
+      "sha256": "93d28d08be45fd0857331a99f262c977cf0be5f3a53c940b40f0b8b9ea125ac6",
+      "bytes": 1071
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/SYNTHETIC_REDUCTIONS.json": {
+      "sha256": "179f43d03ed4da5c5f784c8a53e0d6ccea99744c56aef04070be485687fc5709",
+      "bytes": 31598
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/PREPARATION_INTENT.json": {
+      "sha256": "eecb9f7f7aac8e044dda45959df823081560c7b0625cf55d7d3c7b9360f02b63",
+      "bytes": 475
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/PREPARATION_RESULT.json": {
+      "sha256": "43e96e0e8ad75a66d04da011d754525d3da044bca7bed36e1da687b4671253ca",
+      "bytes": 2351
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/DISABLED_PREVIEW.json": {
+      "sha256": "3a2bb15bce9d9aaf828f6dd656690ace593a1d685b65e60b65b0b498dce2f42a",
+      "bytes": 11165
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/RUN.md": {
+      "sha256": "8dbeec3a331a8f1aa3d2393863b90442a0550d323aa228fe7cec837e23ac20fd",
+      "bytes": 1766
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/TOOLS.md": {
+      "sha256": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+      "bytes": 12087
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/control/capsule-manifest.json": {
+      "sha256": "ca9265971d05ab35dc20c6435caa01330fe88c74fbe5eb75554754f324a3051c",
+      "bytes": 497
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/DISABLED_PREVIEW.json": {
+      "sha256": "88b98f2121b509897bfbbd4c3bcdb87a3bcd016c64260dbfc6c2e9d9c9cc953b",
+      "bytes": 11177
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/RUN.md": {
+      "sha256": "60f4a415c64c5c7298e14c5babe3a8642522b78f5a940dc979e8e4cdd320bf21",
+      "bytes": 2332
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/TOOLS.md": {
+      "sha256": "598e19741a2bbfa217cc76d0fa944520911b4c4a9739ee458dc5350d11178673",
+      "bytes": 12087
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/.local/journal-contract-qualification/attempt03/disabled-previews/journal_instruction/capsule-manifest.json": {
+      "sha256": "d6f3a7e434629337b8260a38c0092c51a41738319128c11ce41a99db1c2a2ee3",
+      "bytes": 497
+    }
+  },
+  "input_hashes_rechecked_before_review_commit": true
+}

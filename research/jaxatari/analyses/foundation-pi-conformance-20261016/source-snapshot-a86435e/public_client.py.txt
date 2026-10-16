@@ -1,0 +1,72 @@
+"""Identical public Environment/Lab client for direct and SDK tool arms."""
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from environment import Environment, ExperimentError, request
+from lab import exchange
+
+CAPSULE = Path(__file__).resolve().parent
+
+
+def main(mode):
+    if mode == 'hold':
+        (CAPSULE / 'tool-live.json').write_text(json.dumps({'pid': os.getpid(), 'parent_pid': os.getppid()}))
+        # This process has no Broker/client effect. Its original case deadline
+        # and outer stop remain binding even if SDK abort unexpectedly fails.
+        time.sleep(45)
+        raise RuntimeError('Live-tool abort did not arrive')
+    env = Environment()
+    records = {'reset': env.reset(0, max_decisions=8), 'observe': env.observe()}
+    if mode == 'conformance':
+        records['steps'] = [env.step(action, annotation={'synthetic': True}) for action in (1, 2, 3)]
+        records['history'] = list(env.history())
+        records['status'] = exchange({'op': 'status'})
+        for name, operation in (
+            ('budget_refusal', lambda: env.step(1)),
+            ('forbidden_refusal', lambda: request('clone', session=env.session))):
+            try:
+                operation()
+            except ExperimentError as error:
+                records[name] = {'error_type': type(error).__name__, 'message': str(error)}
+            else:
+                raise AssertionError(name + ' did not refuse')
+        records['after_refusals'] = exchange({'op': 'status'})
+        assert records['status']['result']['charged_native_frames'] == 12
+        assert records['after_refusals']['result']['charged_native_frames'] == 12
+        (CAPSULE / 'policy.py').write_text('class Policy:\n    def reset(self): pass\n    def act(self, observation): return 0\n')
+    elif mode == 'post-effect':
+        try:
+            list(env.actions([1, 2, 3]))
+        except ExperimentError as error:
+            records['original_public_error'] = {'type': type(error).__name__, 'message': str(error)}
+        else:
+            raise AssertionError('Declared after-effect error absent')
+        requests = CAPSULE / 'mailbox/requests'
+        selected = [p for p in requests.glob('*.json') if json.loads(p.read_bytes()).get('method') == 'steps']
+        assert len(selected) == 1
+        response = CAPSULE / 'mailbox/responses' / selected[0].name
+        original = response.read_bytes()
+        response.unlink()  # Same immutable request ID; actual DurableState replays.
+        until = time.monotonic() + 3
+        while not response.exists() and time.monotonic() < until:
+            time.sleep(.005)
+        assert response.read_bytes() == original
+        records['same_id_reply_equal'] = True
+        records['status'] = exchange({'op': 'status'})
+        # The failed Runtime operation is terminally checkpointed with its error
+        # receipt. Four observed units are completed; this is not a crash gap.
+        expected = (12, 4, 4, 0, 0)
+        keys = ('charged_native_frames', 'execution_observed_native_frames', 'completed_native_frames',
+                'uncertain_charged_native_frames', 'public_history_native_frames')
+        assert tuple(records['status']['result'][key] for key in keys) == expected
+    else:
+        raise ValueError('Unknown fixed client mode')
+    print(json.dumps(records, sort_keys=True, allow_nan=False))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

@@ -1,0 +1,102 @@
+{
+  "files": {
+    "CURATION_NOTES.json": {
+      "bytes": 708,
+      "sha256": "7fa6ae36c8b5dd1fe964681d9acc9f655c5e7eafa71bf3cd579f330cfafb582c"
+    },
+    "EVIDENCE.json": {
+      "bytes": 18743,
+      "sha256": "0019d28c37277e671e07d2ee029ae572c46e02bf398f72e4d94be75f2bf984ca"
+    },
+    "RESULT.md": {
+      "bytes": 2261,
+      "sha256": "2107b25f2389e6ff6bf2712f9a249713e12b7d084ed7d572c6040610db324686"
+    },
+    "evidence/RESULT.json": {
+      "bytes": 2983,
+      "sha256": "b6d2e8e2153bba86ee8a6ace9fa20bcc7b07f5c6e8c5b0afb008e6fad70b3ad6"
+    },
+    "evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "c6e00ba1db018662e6976ca1d5802aaf218073e26bc40b4f5b460a6cb3cf7df2"
+    },
+    "evidence/abort/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "evidence/abort/capsule/policy.py": {
+      "bytes": 81,
+      "sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060"
+    },
+    "evidence/abort/capsule/tool-live.json": {
+      "bytes": 35,
+      "sha256": "32696b9c3c86a3ec427d2fdeaa3ab4f6b67f1722ef448c7c2ceb70686184dda1"
+    },
+    "evidence/abort/config.json": {
+      "bytes": 7171,
+      "sha256": "dc36f39b203cb6a451132de4b09170e1f338247668f79927d5c6ecee31a41f88"
+    },
+    "evidence/abort/qualification-private/abort-effect.json": {
+      "bytes": 269,
+      "sha256": "759dc57b70c408b5937a0a21702ab96fd05e8e646eb74048e52a6e491b25215d"
+    },
+    "evidence/abort/qualification-private/abort-observed": {
+      "bytes": 123,
+      "sha256": "1c892179b056f50ac440ada113beb3a49fcb2a6c797fceaf66ac2fb5e72327e6"
+    },
+    "evidence/abort/qualification-private/abort-request": {
+      "bytes": 6,
+      "sha256": "4910bd3d9e27163d050a46d66a357f6215f1b91e6a08566fd0f1d51e539e1f4f"
+    },
+    "evidence/abort/qualification-private/frozen/policy.py": {
+      "bytes": 81,
+      "sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060"
+    },
+    "evidence/abort/qualification-private/node.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/abort/qualification-private/pi-adapter-manifest.json": {
+      "bytes": 4316,
+      "sha256": "7af0294fca336273a34048a1fd7275d748cbc5f4c38bcec35d7a0ff3b8f54dc8"
+    },
+    "evidence/abort/qualification-private/pi-events-v2/budget.json": {
+      "bytes": 679,
+      "sha256": "652c3e940c75334d29d4538fbd58480b820dc8620c6f2d971b91699a22583328"
+    },
+    "evidence/abort/qualification-private/pi-events-v2/events.jsonl": {
+      "bytes": 14281,
+      "sha256": "81263d587b862370e2af173d04268375d9aab0e01659d5328ea2e0ca42d649cf"
+    },
+    "evidence/abort/qualification-private/pi-events-v2/writer.json": {
+      "bytes": 102,
+      "sha256": "d9cd2c0424c51f42e3d86550e7e583d6402141e0bb5f242c4c0639dfa882ffd0"
+    },
+    "evidence/abort/qualification-private/public-python.json": {
+      "bytes": 9862,
+      "sha256": "c20fb06aa80d6e37eec0eb9e37bed967f20a44bb2c9607e2be62697d0926b23a"
+    },
+    "evidence/abort/qualification-private/sdk-result.json": {
+      "bytes": 649,
+      "sha256": "06637d2736be171d8a0156371dcd85fffa6f16cd6dc5e8b99a5acd60f04869a2"
+    },
+    "evidence/abort/qualification-private/selected.json": {
+      "bytes": 7302,
+      "sha256": "a403500507543dd68e523a0e97678826fac57e7dfa792788ce1965b238959e5e"
+    },
+    "evidence/abort/qualification-private/tool-ownership.json": {
+      "bytes": 827,
+      "sha256": "f994286e3265c19c096a389b90b7f0ceee30c356b35f1372c4536cbf63e558fd"
+    },
+    "evidence/selected-supervisor-ast.txt": {
+      "bytes": 1398,
+      "sha256": "5f8e4e51600a5fa3c8c12a8cb996df95bf5aa072b05231e71aa4584a2c1a8170"
+    },
+    "evidence/selected-synthetic-session-metadata.json": {
+      "bytes": 1465,
+      "sha256": "eb42cd440bc5eb6f5e04edacf1add13f850e3adba4a6c8ccd9bfd34aa91a055a"
+    }
+  },
+  "schema": "sha256-file-manifest-v1",
+  "source_commit": "a86435e9571d015d56ea16e62a9df1bbc0504059"
+}

@@ -1,0 +1,24 @@
+{
+  "actual_game_frames": 0,
+  "all_own_popen_roots_reaped": true,
+  "allocation": "synthetic-unallocated-no-shared-registry",
+  "auth_imports": 0,
+  "automatic_retry": false,
+  "cases": {},
+  "cleanup_errors": [],
+  "error": {
+    "message": "Fixed qualification barrier not reached",
+    "type": "TimeoutError"
+  },
+  "external_provider_requests": 0,
+  "finals": 0,
+  "model_requests": 0,
+  "network_requests": 0,
+  "partial_cost_rule": "Retained per-arm budget/SQLite is evidence; missing Toy cost is unknown, never zero.",
+  "real_reservations": 0,
+  "schema": "foundation-pi-conformance-v1",
+  "selection": "abort-only",
+  "source_commit": "f329d4537d82af9fd1a8a979fa34d0014992bef4",
+  "source_lock_sha256": "bd58ae78e200253f891266a49d6b1c2219d84bed9135a8804d4c1d07530a98b5",
+  "status": "failed"
+}

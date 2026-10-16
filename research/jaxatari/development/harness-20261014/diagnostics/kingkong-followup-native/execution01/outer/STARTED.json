@@ -1,0 +1,1 @@
+{"case_safety_seconds":120,"direct_owned_popen_pid":13792,"fixture_only":false,"known_process_group_empty":false,"observed_lifetimes":[],"root":{"parent_pid":13640,"pgid":13792,"pid":13792,"started_at":[1792153896,300828],"uid":501},"series_safety_seconds":600,"status":"failed"}

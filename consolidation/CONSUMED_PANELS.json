@@ -19948,7 +19948,7 @@
   "harness_kingkong_policy_followup_20261016": {
     "date": "2026-10-16",
     "kind": "finite-local-native-original-policy-vs-frozen-replay-diagnostic",
-    "status": "reserved-unused",
+    "status": "consumed-terminal",
     "diagnostic_id": "harness-kingkong-policy-followup-20261016",
     "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
     "followup_source_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
@@ -19971,7 +19971,7 @@
     "final_calls_allowed": false,
     "prior_diagnostic_id": "harness-kingkong-public-variation-20261015",
     "maximum_native_frames": 8192,
-    "native_frames_consumed": 0,
+    "native_frames_consumed": 8192,
     "maximum_cases": 2,
     "maximum_resets": 2,
     "maximum_decisions_per_case": 1024,
@@ -19982,6 +19982,64 @@
     "auth_imports": 0,
     "new_learner_runs": 0,
     "evidence": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native",
-    "limitations": "Reservation only. Original Rep1 policy on diagnosed A/B799/800 versus fixed chronological prior replay-A/B; no fresh/unseen/final or independent-learner claim. Original guards801/802 stay old reserved-unused metadata; next_seed100001806 unchanged. Historical875/5eef Freeze03/OS evidence retains original scope, new e030 bridge separate. Separate reviewed Rootauthority and exact current committed Main/Registry gates precede one execution. No retry/resume/replacement/repair/extension."
+    "limitations": "Exactly one completed local8192-frame development comparison on deliberately reused diagnosed A/B799/800. Frozen chronological replay cases3/5, no best-of; all accounting exact,0uncertainty. Guards801/802 untouched;148records/next100001806 unchanged. No new learner/model/auth/final/fresh-start/global causal claim. Original875/5eef finite loading/OS scope preserved, new e030 source bridge separate. Two retained analyzer failures followed by SQL-only correction; no native rerun. Historical Rootterminal ed06 and receipts unchanged; later metadata-onlyCAS fixes three stale allocation fields with explicit original snapshot.",
+    "charged_native_frames": 8192,
+    "execution_observed_native_frames": 8192,
+    "completed_native_frames": 8192,
+    "uncertain_native_frames": 0,
+    "reservation_rows": 2048,
+    "public_history_rows": 2050,
+    "public_receipts": 2054,
+    "canonical_preexecution_commit": "42767400f6b2e2895cc6b73d9fd1e5dbfad6f3d1",
+    "root_result_sha256": "a8bdaa74d469de654e2a4e540e9401b27bcf5a019318a8dcdfd372479ddfc64f",
+    "root_terminal_receipt_sha256": "a3dcb2af3c902d76ac1107015c34b01a341606011ac19c37326a0d7b768f492e",
+    "registry_terminal_execution_sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+    "registry_after_metadata_normalization_sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+    "metadata_normalization_receipt_sha256": "02e240122d24e48a2f27585a4a4af9443b7a97b8e278ebc6992ac609e192e31d",
+    "independent_analysis_commit": "8f0b5d2e3f9e41b6c03988be500e997d76418b0e",
+    "independent_analysis_manifest_sha256": "6d52fdce7ce60aff73cc10aa13f5f3f77e708052f1b41f067a873feb90275278",
+    "paired_returns": {
+      "policy": [
+        450,
+        350
+      ],
+      "prior_chronological_replay": [
+        0,
+        50
+      ],
+      "difference": [
+        450,
+        300
+      ]
+    }
+  },
+  "harness_development_milestone_011_20261016": {
+    "date": "2026-10-16",
+    "kind": "report-only-native-comparison-and-local-contract-adapter-acceptance",
+    "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_011.md",
+    "status_index": "research/jaxatari/development/harness-20261014/status.json",
+    "point_count": 27,
+    "verified_items_in_scope": 23,
+    "open_items": 4,
+    "newly_verified": [
+      "O03",
+      "O08",
+      "O15",
+      "O24"
+    ],
+    "native_frames_consumed": 0,
+    "referenced_native_frames": 8192,
+    "execution_entry": "harness_kingkong_policy_followup_20261016",
+    "new_seed_reservations": 0,
+    "model_inferences": 0,
+    "auth_imports": 0,
+    "new_learner_runs": 0,
+    "sdk_sessions": 4,
+    "sdk_faux_calls": 6,
+    "toy_charged_units": 36,
+    "toy_observed_completed_units": 28,
+    "toy_uncertain_units": 0,
+    "toy_public_history_units": 24,
+    "limits": "Publication adds no consumption.8192gameframes recorded exactly once in execution entry;Pi counters are synthetic Toyunits,not gameplay. O03planning/runconditions andO24preparation, O15technicalconformance scopes only. O01/O02/O20realmodels deferred;O13stillopen. Original execution receipts unchanged;terminal metadata-onlyCAS separately recorded."
   }
 }

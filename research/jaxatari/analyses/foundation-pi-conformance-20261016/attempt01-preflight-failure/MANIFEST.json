@@ -1,0 +1,30 @@
+{
+  "files": {
+    "EVIDENCE.json": {
+      "bytes": 10056,
+      "sha256": "80872a843e1376c476db78440916bff986b3162e51edbd229482b7e32fb3ad32"
+    },
+    "RESULT.md": {
+      "bytes": 1391,
+      "sha256": "130dab41de4d177af4815976abd200558f28edb4d619715a068866661e23bf2c"
+    },
+    "evidence/RESULT.json": {
+      "bytes": 1685,
+      "sha256": "9c88efe0e91ae23bf8b49cfbf19035bbd135754ed6d20f29480d79da0a3c2ee4"
+    },
+    "evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "9d3283ebd252fe8ece8b62a622ec99a3ea9d93396477ebc8e315136d010528ab"
+    },
+    "evidence/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "evidence/export-config.json": {
+      "bytes": 7152,
+      "sha256": "6d78b140ab9895fcc9ee7a5299c1a7cff9acb30fc0fec612a1cb8aa1d56b92c5"
+    }
+  },
+  "schema": "sha256-file-manifest-v1",
+  "source_commit": "1847a0642fbadf785eaadd8bb4c49385ff0595da"
+}

@@ -1,0 +1,90 @@
+{
+  "actual_faux_callbacks": 1,
+  "actual_game_frames": 0,
+  "actual_sdk_sessions": 1,
+  "all_own_popen_roots_reaped": true,
+  "allocation": "synthetic-unallocated-no-shared-registry",
+  "auth_imports": 0,
+  "automatic_retry": false,
+  "cases": {
+    "abort_then_artifact_freeze": {
+      "final_authorized": false,
+      "known_tool_identity": {
+        "parent_pid": 20829,
+        "pid": 20830,
+        "started_at": [
+          1792155704,
+          133718
+        ],
+        "state": "S",
+        "uid": 501
+      },
+      "owned_stop": {
+        "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+        "live_owned_tree_verified": true,
+        "owned": [
+          {
+            "parent_pid": 20750,
+            "pid": 20816,
+            "started_at": [
+              1792155698,
+              851707
+            ],
+            "uid": 501
+          }
+        ],
+        "ownership_lost_before_stop": [],
+        "root_pid": 20816,
+        "signal": "SIGKILL-of-stopped-owned-tree",
+        "status": "stopped"
+      },
+      "scope": "Actual known-live-root stop followed by exact selected Foundation singlefile eligibility/copy; not whole Supervisor/final qualification.",
+      "sdk": {
+        "actual_game_frames": 0,
+        "actual_sdk_abort": true,
+        "actual_tool_abort": true,
+        "auth_imports": 0,
+        "event_observation": {
+          "events": 9,
+          "faux_callbacks": 1,
+          "observed_http_attempts": false,
+          "provider_usage_claimed": false,
+          "request_ends": 2,
+          "request_starts": 2,
+          "sdk_stream_attempts": 2
+        },
+        "faux_callbacks": 1,
+        "mode": "abort",
+        "model_requests": 0,
+        "network_attempts": 0,
+        "provider_requests": 0,
+        "schema": "foundation-pi-local-conformance-case-v1",
+        "sdk_session_attempts": 1,
+        "sdk_sessions": 1,
+        "sdk_stream_attempts": 2,
+        "status": "abort-observed-awaiting-owned-stop",
+        "tool_calls": 1
+      },
+      "selected_supervisor_ast_sha256": "179d521e5bb47333ae9913ed424c0002959de518af3bce3c353a2d2cefa1e2f2",
+      "singlefile_sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060",
+      "tool_identity_absent_or_zombie": true
+    }
+  },
+  "charged_toy_units": 0,
+  "cleanup_errors": [],
+  "completed_toy_units": 0,
+  "execution_observed_toy_units": 0,
+  "external_provider_requests": 0,
+  "finals": 0,
+  "model_requests": 0,
+  "network_requests": 0,
+  "partial_cost_rule": "Retained per-arm budget/SQLite is evidence; missing Toy cost is unknown, never zero.",
+  "public_history_toy_units": 0,
+  "real_reservations": 0,
+  "schema": "foundation-pi-conformance-v1",
+  "selection": "abort-only",
+  "source_commit": "a86435e9571d015d56ea16e62a9df1bbc0504059",
+  "source_lock_sha256": "c6e00ba1db018662e6976ca1d5802aaf218073e26bc40b4f5b460a6cb3cf7df2",
+  "status": "passed",
+  "uncertain_charged_toy_units": 0
+}

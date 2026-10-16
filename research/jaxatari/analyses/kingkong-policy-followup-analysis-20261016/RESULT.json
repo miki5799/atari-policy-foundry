@@ -1,0 +1,242 @@
+{
+  "schema": "o08-independent-terminal-analysis-curation-v1",
+  "status": "finite-development-accounting-and-public-comparison-verified",
+  "source_commits": {
+    "full_analysis": "713483cd9d3e1d17db2c0c76bb76ddc757514fe0",
+    "decoder_sql_only": "5d541f5243b47aadb453eff724baf58cb792521c",
+    "method_sql_only": "1b2596d2a883e781e7db15279222b43139a4ab1f"
+  },
+  "attempts": [
+    {
+      "attempt": "attempt01",
+      "raw_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-binding-20261016/.local/kingkong-followup-analysis/attempt01/analysis.json",
+      "curated_path": "evidence/attempt01.json",
+      "sha256": "f7e699053b97554d8577e7b127ee3b60033aa15abd9ce710915de9d98d193b11",
+      "bytes": 10082,
+      "source_commit": "713483cd9d3e1d17db2c0c76bb76ddc757514fe0",
+      "status": "analysis-failed-retained",
+      "errors": [
+        {
+          "stage": "sql",
+          "type": "UnicodeDecodeError",
+          "message": "'utf-8' codec can't decode byte 0x9c in position 22: invalid start byte"
+        },
+        {
+          "stage": "reconciliation",
+          "type": "KeyError",
+          "message": "'sql'"
+        }
+      ],
+      "actual": {
+        "frames": 0,
+        "runtime_calls": 0,
+        "models": 0,
+        "auth": 0,
+        "registry_writes": 0,
+        "registry_hash_reads": 2,
+        "registry_json_parses": 0,
+        "tests": 0
+      },
+      "scope": "Original full terminal-data analysis; SQL and consequent reconciliation failed"
+    },
+    {
+      "attempt": "attempt02",
+      "raw_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-binding-20261016/.local/kingkong-followup-analysis/attempt02/analysis.json",
+      "curated_path": "evidence/attempt02.json",
+      "sha256": "e0524a75e0d88019715f2761c2acbed6c98de440f99028c517bba2ad48bad1a8",
+      "bytes": 11035,
+      "source_commit": "5d541f5243b47aadb453eff724baf58cb792521c",
+      "status": "analysis-failed-retained",
+      "errors": [
+        {
+          "stage": "sql",
+          "type": "ValueError",
+          "message": "Both selected public resets"
+        },
+        {
+          "stage": "reconciliation",
+          "type": "KeyError",
+          "message": "'sql'"
+        }
+      ],
+      "actual": {
+        "frames": 0,
+        "runtime_calls": 0,
+        "models": 0,
+        "auth": 0,
+        "registry_writes": 0,
+        "registry_hash_reads": 0,
+        "registry_json_parses": 0,
+        "tests": 0
+      },
+      "scope": "Only corrected SQL decoding/reconciliation plus raw-byte stability; other stages inherited by exact prior hash, not reexecuted together"
+    },
+    {
+      "attempt": "attempt03",
+      "raw_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-binding-20261016/.local/kingkong-followup-analysis/attempt03/analysis.json",
+      "curated_path": "evidence/attempt03.json",
+      "sha256": "067398c722f9c6362b510cd900b7845c5fb864e7a10c4db149a60e5eb83a8ed1",
+      "bytes": 12296,
+      "source_commit": "1b2596d2a883e781e7db15279222b43139a4ab1f",
+      "status": "validated-finite-development-comparison",
+      "errors": [],
+      "actual": {
+        "frames": 0,
+        "runtime_calls": 0,
+        "models": 0,
+        "auth": 0,
+        "registry_writes": 0,
+        "registry_hash_reads": 0,
+        "registry_json_parses": 0,
+        "tests": 0
+      },
+      "scope": "Only corrected SQL decoding/reconciliation plus raw-byte stability; other stages inherited by exact prior hash, not reexecuted together"
+    }
+  ],
+  "stage_assembly": {
+    "successful_prior_stages": [
+      "registry_before",
+      "identities",
+      "case_0",
+      "case_1",
+      "comparisons",
+      "journal",
+      "registry_after"
+    ],
+    "prior_record_sha256": "f7e699053b97554d8577e7b127ee3b60033aa15abd9ce710915de9d98d193b11",
+    "corrected_stages": [
+      "sql",
+      "reconciliation",
+      "inputs_stable_at_end"
+    ],
+    "corrected_record_sha256": "067398c722f9c6362b510cd900b7845c5fb864e7a10c4db149a60e5eb83a8ed1",
+    "joint_full_stage_rerun": false,
+    "both_prior_failures_retained": true,
+    "reconciliation_keyerror_is_consequence_of_failed_analysis_sql_not_gameplay_failure": true
+  },
+  "comparisons": [
+    {
+      "seed": 100001799,
+      "policy_case_id": "original-policy-A",
+      "replay_case_id": "replay-A",
+      "chronological_prior_index": 3,
+      "common_decisions": 1024,
+      "first_action_difference": 338,
+      "first_public_observation_difference": 340,
+      "same_public_prefix_through_first_different_action_input": true,
+      "policy_return": 450.0,
+      "replay_return": 0.0,
+      "paired_bounded_return_difference": 450.0,
+      "policy_end": "horizon",
+      "replay_end": "horizon"
+    },
+    {
+      "seed": 100001800,
+      "policy_case_id": "original-policy-B",
+      "replay_case_id": "replay-B",
+      "chronological_prior_index": 5,
+      "common_decisions": 1024,
+      "first_action_difference": 354,
+      "first_public_observation_difference": 356,
+      "same_public_prefix_through_first_different_action_input": true,
+      "policy_return": 350.0,
+      "replay_return": 50.0,
+      "paired_bounded_return_difference": 300.0,
+      "policy_end": "horizon",
+      "replay_end": "horizon"
+    }
+  ],
+  "native_accounting": {
+    "charged_native_frames": 8192,
+    "execution_observed_native_frames": 8192,
+    "completed_native_frames": 8192,
+    "uncertain_native_frames": 0,
+    "reservation_rows": 2048,
+    "known_process_group_empty": true,
+    "outer_observed_lifetimes": 8,
+    "terminal_complete": true,
+    "protected_guards_unused": [
+      100001801,
+      100001802
+    ]
+  },
+  "sql_evidence": {
+    "ledger": {
+      "rows": 2048,
+      "charged_native_frames": 8192,
+      "execution_observed_native_frames": 8192,
+      "completed_native_frames": 8192,
+      "uncertain_charged_native_frames": 0,
+      "pending_reservation_rows": 0,
+      "uncheckpointed_reservation_rows": 0,
+      "protected_fold_claims": 0,
+      "settlement_sequence_is_complete": true
+    },
+    "history": {
+      "receipt_operations": {
+        "open": 2,
+        "reset": 2,
+        "steps": 2048,
+        "close": 2
+      },
+      "receipts": 2054,
+      "history_rows": 2050,
+      "public_history_native_frames": 8192,
+      "cases": [
+        {
+          "case_id": "original-policy-A",
+          "history_rows": 1025,
+          "matching_client_rows": 1024
+        },
+        {
+          "case_id": "original-policy-B",
+          "history_rows": 1025,
+          "matching_client_rows": 1024
+        }
+      ],
+      "pickle_or_checkpoint_state_read": false
+    }
+  },
+  "journal_evidence": {
+    "rows": 4104,
+    "finished_cases": 2,
+    "known_native_frames_recomputed": 8192,
+    "pending_effect_ceiling": 0,
+    "case_wall_seconds": {
+      "original-policy-A": 20.455347250004706,
+      "original-policy-B": 15.241849792000721
+    }
+  },
+  "raw_inputs_stable_each_attempt": true,
+  "registry": {
+    "before_and_after_read_only_first_pass": true,
+    "sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+    "existing_lock": "LOCK_SH",
+    "first_pass_hash_reads": 2,
+    "targeted_hash_reads": 0,
+    "json_parses": 0,
+    "writes": 0,
+    "allocation_snapshot_caveat": "Root reports old state=reserved-unused/native_frames=0/runtime_started=false remain allocation snapshots. They are not interpreted as terminal costs. A later Root metadata CAS is separate from this historically ed06-bound result."
+  },
+  "actual_analysis": {
+    "invocations": 3,
+    "full_terminal_analysis": 1,
+    "separately_authorized_targeted_sql_only": 2,
+    "new_native_frames": 0,
+    "runtime_calls": 0,
+    "policy_workers": 0,
+    "models": 0,
+    "auth": 0,
+    "registry_writes": 0,
+    "tests": 0
+  },
+  "limitations": [
+    "Both development starts deliberately reused; prior replay phases were fixed chronological cases3 and5, never best-of.",
+    "Original existing policy versus fixed reference-R actions is an intervention on these two trajectories; no fresh-start, independent-learner or final superiority claim.",
+    "Action divergence plus paired return differences do not alone prove beneficial adaptation to bombs or identify which mechanism caused the gain.",
+    "Original and replay runs occurred at different times. Worker scheduling and wall-clock differences limit causal attribution.",
+    "Known process closure and eight lifetimes are reconstructed from retained Root/Host records, not a new OS proof.",
+    "Only SQLite copies of hash-bound closed originals were queried, public rows and receipts only. No pickle or private checkpoint state was deserialized.",
+    "Each targeted SQL run reused prior successful stages by exact hash; no newly passing whole-suite invocation is claimed."
+  ]
+}

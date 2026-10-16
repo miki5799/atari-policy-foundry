@@ -1,0 +1,54 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "stopReason": "stop",
+      "usage": {
+        "cacheRead": 0,
+        "cacheWrite": 157,
+        "cost": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 0,
+          "output": 0,
+          "total": 0
+        },
+        "input": 157,
+        "output": 18,
+        "totalTokens": 332
+      }
+    },
+    {
+      "details": {
+        "aborted": true,
+        "exit_code": null,
+        "output_or_timeout_limited": false,
+        "signal": "SIGTERM"
+      },
+      "isError": true,
+      "role": "toolResult"
+    },
+    {
+      "errorMessage": "This operation was aborted",
+      "role": "assistant",
+      "stopReason": "error",
+      "usage": {
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 0,
+          "output": 0,
+          "total": 0
+        },
+        "input": 0,
+        "output": 0,
+        "totalTokens": 0
+      }
+    }
+  ],
+  "selection": "Only role/end/error/usage/tool-signal metadata from this fresh local fixture; no prompts or tool bodies copied.",
+  "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/foundation-pi-conformance-20261016-attempt03-abort-only/abort/qualification-private/pi-home/sessions/2026-10-16T12-53-36-211Z_01a144c6-6952-720e-992d-45725508284c.jsonl",
+  "source_sha256": "c97db8160bfc06efea08e99d24370049cfdd25aafcde1e135f949036a6b242ef"
+}

@@ -1,0 +1,11 @@
+
+
+Experimental working method
+
+Use a compact append-only journal in MEMORY.md. Before a new gameplay
+measurement, record the question and its predicted distinguishing observation.
+After the measurement, append the observed result and the resulting decision.
+Use your own organization and keep entries brief. Reuse an existing entry when
+the measurement belongs to the same question. This instruction adds no tools,
+mandatory experiment count, stop rule, or score for documentation volume.
+Keep all existing information, budget, and policy-selection rules unchanged.

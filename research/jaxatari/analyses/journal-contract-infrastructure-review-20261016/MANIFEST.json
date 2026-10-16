@@ -1,0 +1,15 @@
+{
+  "schema": "o03-infrastructure-review-manifest-v1",
+  "study_source": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+  "evidence": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+  "files": {
+    "REVIEW.json": {
+      "sha256": "de574691bb0175428231df62500cc921af810bcca212ebbd3dba765b4c67752f",
+      "bytes": 35760
+    },
+    "REVIEW.md": {
+      "sha256": "3b7200f95dba73bf13c2e02a45e2480f0e49a4dc58a8a8f3a496fbf56f2f9f90",
+      "bytes": 3523
+    }
+  }
+}

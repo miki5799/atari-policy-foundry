@@ -1,0 +1,45 @@
+{
+  "collector_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+  "files": {
+    "research/jaxatari/scaffolds/template/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "research/jaxatari/scaffolds/template/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "research/jaxatari/scaffolds/common/broker.py": {
+      "sha256": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+      "bytes": 22689
+    },
+    "research/jaxatari/scaffolds/common/experiments.py": {
+      "sha256": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+      "bytes": 16174
+    },
+    "research/jaxatari/scaffolds/common/durable_broker.py": {
+      "sha256": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "bytes": 19548
+    },
+    "research/jaxatari/scaffolds/common/storage_contract.py": {
+      "sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "bytes": 3244
+    }
+  },
+  "method": "Read exact Git bytes only, no module execution, SQL or runtime call. Completed before attempt03.",
+  "checked": [
+    "Environment constructor/open, reset, step and close use op=experiment plus method=open/reset/steps/close.",
+    "Lab exchange preserves envelope; Broker.public_dispatch selects experiment methods.",
+    "Broker successful reply is ok=true/result and DurableState.complete persists exactly that reply.",
+    "Broker.public_result preserves history and rows, only renames history byte capacity keys and omits checkpoint keys.",
+    "Experiment reset appends initial_observation at depth0 and returns history=branch:depth.",
+    "Single-action steps returns one rows transition with observation,next_observation,action,reward,end flags,termination_reason,native_frames,episode_native_frames; annotations=None adds no field.",
+    "Public history body is zlib-compressed JSON. Durable receipt request/response is exact foundry-zlib-json-v1 NUL prefix plus zlib JSON under the selected storage profile.",
+    "Receipt request ID joins native ledger request; settle_sequence and checkpointed distinguish committed completion."
+  ],
+  "analysis_errors_preserved": [
+    "Attempt01 direct json.loads on compressed receipt was an analyzer error.",
+    "Attempt02 reset/steps lookup in op rather than method was an analyzer error."
+  ],
+  "conclusion": "The corrected SQL stage is consistent with selected source schemas; no runtime behavior changed."
+}

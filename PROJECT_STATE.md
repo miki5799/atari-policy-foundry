@@ -1,5 +1,27 @@
 # Current research state
 
+## Local comparison and adapter milestones accepted;23 of27 goals — 16 October 2026
+
+Report011 accepts O08fixed policy-vs-replay on diagnosed A/B799/800:450/350
+versus predeclared0/50,8192 charged=observed=completed,0uncertain. Canonical
+preexecution427, client276f/collector5eef/Root e030; independent8f0 SQL agrees.
+No fresh/final/independent claim. Guards801/802 untouched;148Registryrecords/
+next100001806 unchanged. Historical terminaled06/receipts preserved; separate
+metadata-onlyCAS0c4e corrects three stale allocation fields with originals kept.
+O03NoResume study7c9/edb8/9fc2:actual6.1/xhigh,22equal fields,onlyRUNjournal
+intervention,6slots/3pairs/100Klearning.7puremetadata checks;panel/actualloading/
+provider executiongates stillfuture. O17optional. O24Pong4ce8/9771/080c source/
+synthetic binding/sensor/strictcontract accepted,0newPongnative. O15explicit
+FoundationPi integration+publicBroker parity/errorreceipt+targetedactualSDKabort,
+known-live-rootstop and5original artifact-freezeASTstatements accepted. Four
+SDK/Fauxsessions,6callbacks;Toy36charged/28observed-completed/0uncertain/24public,
+0gameframes fromPi. Three failed-retained preparations plus fourthabort-only
+pass remain distinct;nojointfullsuite/fullSupervisor/final claim.
+Open4:O01/O02/O13/O20. Localtests-only remains:user-deferred realmodels/auth/
+independentlearners;no newfinals. O13concrete learnedabilityreuse design next.
+Report:research/jaxatari/development/harness-20261014/reports/REPORT_011.md
+Older entries retain original report cuts, pins and limitations.
+
 ## King Kong original-policy followup reserved — 16 October 2026
 
 Exactly one fixed A/B followup is reserved, <=8192 native frames: original Rep1

@@ -1,0 +1,65 @@
+{
+  "accounting": {
+    "actual_native_frame_lower_bound": 8192,
+    "actual_native_frame_upper_bound": 8192,
+    "charged_native_frames": 8192,
+    "completed_native_frames": 8192,
+    "execution_observed_native_frames": 8192,
+    "ledger_artifacts_after_sha256": {
+      "budget-ledger.sqlite": "18b4bead0f13b66a9ad8ed2dc50ea5356009c3d7456425c7809356d4bbf2e0d5"
+    },
+    "ledger_artifacts_before_sha256": {
+      "budget-ledger.sqlite": "18b4bead0f13b66a9ad8ed2dc50ea5356009c3d7456425c7809356d4bbf2e0d5"
+    },
+    "maximum_reserved_scope": 8192,
+    "pending_reservation_rows": 0,
+    "reservation_rows": 2048,
+    "resume_or_repeat": false,
+    "status": "read-only-ledger",
+    "uncertain_charged_native_frames": 0,
+    "uncertainty_retained": false,
+    "uncheckpointed_reservation_rows": 0
+  },
+  "binding_sha256": "37ab3f9a18b4b871fb71fdc276565e370e5d8c8712a55e87f81b99f438cb0375",
+  "closure_verified": true,
+  "config_sha256": "41b699f533530c5ee498916a97fc84d0a1d234be1c47f0c05a050241c4b4ce72",
+  "diagnostic_id": "harness-kingkong-policy-followup-20261016",
+  "final_calls_allowed": false,
+  "followup_source_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
+  "intentional_start_reuse": true,
+  "max_native_frames": 8192,
+  "native_frames": 8192,
+  "new_guard_reservations": 0,
+  "new_seeds": [],
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016",
+  "prepared_at": "2026-10-16T12:22:19.393156+00:00",
+  "prior_diagnostic_id": "harness-kingkong-public-variation-20261015",
+  "protected_calls_allowed": false,
+  "protected_guard_owner": "harness-kingkong-public-variation-20261015",
+  "reference_result_sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+  "registry_before_sha256": "b149eaa0ecfbd604140e4bd32010244c4f5f37172f82db2803c4a49a55a17908",
+  "registry_reserved_at": "2026-10-16T12:26:44.259739+00:00",
+  "reservation_sha256": "8ba35140b83406e89bda122f1cde849adced7d0b0ebed0599915fcefa6392964",
+  "revision": "kingkong-original-policy-replay-followup-v1",
+  "root_adapter_source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+  "root_intent_sha256": "5dbeeb3d16b69b85592e9c50b869e3d989e3544dc60cbaa5af4f8c66d86c7a18",
+  "root_result_sha256": "a8bdaa74d469de654e2a4e540e9401b27bcf5a019318a8dcdfd372479ddfc64f",
+  "runtime_started": true,
+  "scope": "Exactly one original-policy A/B followup on already diagnosed development starts, max8192 native frames. No new seeds/guards/finals/learner/model/auth/retry/resume/replacement/extension.",
+  "seeds": {
+    "A": 100001799,
+    "B": 100001800
+  },
+  "source_bridge_sha256": "57d7377dd0d72be4316b0723ece6319ac35c9efb2b99d53bc6f6f24f1a4396f6",
+  "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+  "start_class": "deliberately-reused-diagnosed-development",
+  "state": "consumed-terminal",
+  "status": "consumed-terminal",
+  "allocation_snapshot_fields": {
+    "state": "reserved-unused",
+    "native_frames": 0,
+    "runtime_started": false
+  },
+  "allocation_snapshot_scope": "Original reservation snapshot only; current terminal status/accounting supersede these three historical fields.",
+  "terminal_metadata_normalized_at": "2026-10-16T12:49:51.365448+00:00"
+}

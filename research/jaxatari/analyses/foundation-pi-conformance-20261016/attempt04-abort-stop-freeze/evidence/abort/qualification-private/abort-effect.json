@@ -1,0 +1,1 @@
+{"schema":"foundation-pi-actual-abort-effect-v1","actual_sdk_abort":true,"actual_tool_abort":true,"sdk_stream_attempts":2,"faux_callbacks":1,"tool_details":{"exit_code":null,"signal":"SIGTERM","aborted":true,"output_or_timeout_limited":false},"events_validated":false}

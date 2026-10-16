@@ -1,0 +1,9 @@
+# Attempt03: actual abort observed, fixture event comparison failed
+
+Exactly one authorized `--only-abort` invocation used clean source `f329d4537d82af9fd1a8a979fa34d0014992bef4`. One actual SDK session/Faux callback and one hold tool ran; no Broker or Toy was constructed. The actual SDK abort completed, streaming stopped, and the actual tool returned SIGTERM/aborted=true.
+
+The event fixture then asserted request starts equal Faux callbacks. Retained v2 events contain two actual SDK stream request spans with exactly paired result-object-correlated IDs; the second ends as a zero-usage setup error. The installed pinned SDK returns `lazyStream`, performs setup before invoking the provider delegate, and converts setup failure to an assistant error result. The retained native SDK metadata says “This operation was aborted”. Thus SDK spans2 and Faux callbacks1 are different measured quantities; neither implies HTTP/provider usage. Production telemetry is unchanged.
+
+The original SDK AssertionError (2 !=1) remains in sdk-result/node.log. Node exited before the validated abort ack; the outer wait subsequently timed out. Both remain failed and retained. There is no stop/Singlefile-freeze success. The pre-abort source reached UID/connected-parent identity checks, but it did not persist kernelstart values on this failed path. Those values and a later stop receipt are not invented. Generic cleanup reaped the naturally ended Node and reported no error; this is not a natural descendant closure proof.
+
+Actual added cost:1 SDK session,1 Faux callback,1 Node root,2 Python sandbox preflights,1 hold tool,0 Broker/Toy/native game/model/provider/network/auth/Registry/policy-worker/final effects. Original attempts01/02 keep their own sources, outcomes and36/28/28/0/24 Toy accounting. No series is retroactively called fully passed, and no automatic retry took place.

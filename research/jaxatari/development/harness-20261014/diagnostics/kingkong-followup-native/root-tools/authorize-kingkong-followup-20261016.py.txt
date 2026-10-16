@@ -1,0 +1,43 @@
+"""Seal the fixed Root authority after the committed reservation; no execution."""
+import datetime,hashlib,importlib.util,json,os,pathlib,subprocess,sys
+R=pathlib.Path('/Users/mikaelhailu/dev/atari_policy_foundry_mirror')
+F=R/'.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01'
+PIN='e0301d1328f5f87ec9ee33b39a8a82fe53483d61';SOURCE=R/'.local/jaxatari/sources'/PIN
+M=R/'.local/jaxatari/worktrees/coordination-main-v42';MAIN='42767400f6b2e2895cc6b73d9fd1e5dbfad6f3d1'
+H=lambda raw:hashlib.sha256(raw).hexdigest()
+def read(path):return json.loads(path.read_bytes())
+def save(path,value):
+ with path.open('xb') as f:f.write((json.dumps(value,indent=2,allow_nan=False)+'\n').encode());f.flush();os.fsync(f.fileno())
+ fd=os.open(path.parent,os.O_RDONLY)
+ try:os.fsync(fd)
+ finally:os.close(fd)
+pre=read(F/'PREPARATION.json');reg=read(F/'REGISTRY_RESERVATION.json')
+assert pre['driver_source_commit']==PIN and reg['registry_after_sha256']=='da6d8132eb064eb401c273650a35a83d7b33d6d0a9cd4a14ea4658e16a557d0a'
+assert H((R/'.local/jaxatari/run-registry.json').read_bytes())==reg['registry_after_sha256']
+ledger=M/'consolidation/CONSUMED_PANELS.json';raw=ledger.read_bytes()
+assert H(raw)=='4739285fa4276027a52ad266be37062f7740030462f286bbe24eac7a84f28db1'
+assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()==MAIN
+assert raw==subprocess.check_output(['git','-C',str(M),'show',MAIN+':consolidation/CONSUMED_PANELS.json'])
+entry=json.loads(raw)['harness_kingkong_policy_followup_20261016']
+assert entry['status']=='reserved-unused' and entry['binding_sha256']==pre['binding_sha256']
+assert not pathlib.Path(pre['output_must_remain_absent']).exists()
+authority={'status':'reviewed-frozen','execution_authorized':True,
+ 'revision':'kingkong-original-policy-replay-followup-root-v2','driver_source_commit':PIN,
+ 'source_bridge':str(F/'SOURCE_BRIDGE.json'),'source_bridge_sha256':pre['source_bridge_sha256'],
+ **{k:pre[k] for k in ('root_base','followup_source_root','source_root','policy','python_invocation')},
+ **pre['references'],**pre['inherited_manifests'],
+ **{k:str(F/(k+'.json')) for k in ('binding','reservation','config')},
+ **{k:pre[k] for k in ('binding_sha256','reservation_sha256','config_sha256','capsule_manifest_sha256')},
+ 'capsule_manifest':str(F/'capsule-manifest.json'),'capsule':str(F/'capsule'),
+ 'diagnostic_id':pre['diagnostic_id'],'guard_owner_diagnostic_id':'harness-kingkong-public-variation-20261015',
+ 'registry_path':str(R/'.local/jaxatari/run-registry.json'),'registry_reserved_sha256':reg['registry_after_sha256'],
+ 'canonical_ledger_path':str(ledger),'canonical_ledger_commit':MAIN,'canonical_ledger_sha256':H(raw),
+ 'canonical_entry_key':'harness_kingkong_policy_followup_20261016','output':pre['output_must_remain_absent'],
+ 'independent_source_peer_commit':'da236edcb1ccf9f090c77f1d28bc2b98602bd0a0',
+ 'independent_input_peer_commit':'8c7e81b51745e406e060aff7a2e3254cc3cf2724',
+ 'authority_preparer_sha256':H(pathlib.Path(__file__).read_bytes()),
+ 'reviewed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'scope':'Exactly one fixed original Rep1 policy A/B diagnosed-development followup. max8192 native frames,120s/case,600s series; no new seeds/guards/model/auth/learner/finals/retry/resume/replacement/extension. Source/loading scope inherited875/5eef and separate e030 source bridge; no dynamically complete host guarantee.'}
+save(F/'ROOT_AUTHORITY.json',authority)
+print(json.dumps({'status':'separate-root-authority-sealed','authority_sha256':H((F/'ROOT_AUTHORITY.json').read_bytes()),
+ 'canonical_commit':MAIN,'driver_source_commit':PIN,'native_frames':0,'registry_mutations':0}))

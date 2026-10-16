@@ -1,0 +1,20 @@
+{
+  "schema": "foundation-pi-local-conformance-case-v1",
+  "mode": "abort",
+  "status": "failed",
+  "sdk_sessions": 1,
+  "faux_callbacks": 1,
+  "network_attempts": 0,
+  "actual_game_frames": 0,
+  "provider_requests": 0,
+  "model_requests": 0,
+  "auth_imports": 0,
+  "sdk_session_attempts": 1,
+  "actual_sdk_abort": true,
+  "actual_tool_abort": true,
+  "tool_calls": 1,
+  "error": {
+    "type": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n2 !== 1\n"
+  }
+}

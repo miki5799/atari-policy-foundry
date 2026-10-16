@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T12:10:58.459941+00:00",
+  "updated_at": "2026-10-16T13:13:55.886679+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -38,7 +38,9 @@
     "workspace_seal": "work/harness-workspace-seal-20261016",
     "kingkong_followup_errors": "work/kingkong-followup-errors-20261016",
     "foundation_pi": "work/harness-foundation-pi-20261016",
-    "pong_contract": "work/harness-pong-contract-20261016"
+    "pong_contract": "work/harness-pong-contract-20261016",
+    "journal_contract": "work/harness-journal-contract-20261016",
+    "foundation_pi_conformance": "work/harness-foundation-pi-conformance-20261016"
   },
   "items": [
     {
@@ -73,15 +75,18 @@
       "intended_goal": "Ein beobachteter Unterschied lässt sich der untersuchten Intervention zuordnen, soweit das Studiendesign diese Aussage trägt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "foundation-telemetry-composition-qualified-study-freeze-open",
-      "completion_verified": false,
+      "status": "verified-comparison-matrix-and-testable-disabled-study-contract",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json",
         "research/jaxatari/development/harness-20261014/diagnostics/foundation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/EXPORT_PROJECTION.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/EXPORT_PROJECTION.json",
+        "research/jaxatari/analyses/journal-contract-qualification-20261016",
+        "research/jaxatari/analyses/journal-contract-infrastructure-review-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/O03_ACCEPTANCE.json"
       ],
-      "remaining": "Exact no-resume journal-pilot runtime/evaluator/context and paired panels remain to freeze; opt-in controlled resume is a separate O17 component, not an added pilot prerequisite. Actual config metadata preserves all26 controlled-composition fields. O20 actual provider evidence remains user-deferred."
+      "remaining": "Original comparison-contract criterion satisfied. Actual12private starts,6runIDs,currentloading/runtime/provider evidence and canonical reservations are later execution gates; no actual independent learners. O17optional, O20deferred."
     },
     {
       "id": "O04",
@@ -156,8 +161,8 @@
       "intended_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "reserved-unexecuted-two-case-diagnosed-development-followup",
-      "completion_verified": false,
+      "status": "verified-finite-predeclared-policy-versus-fixed-replay",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
@@ -168,9 +173,11 @@
         "research/jaxatari/analyses/kingkong-followup-root-peer-review-20261016/RESULT.md",
         "research/jaxatari/analyses/kingkong-followup-error-preservation-20261016",
         "research/jaxatari/analyses/kingkong-initial-claim-peer-review-20261016",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-followup-native",
+        "research/jaxatari/analyses/kingkong-policy-followup-analysis-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/O08_ACCEPTANCE.json"
       ],
-      "remaining": "Execute the single reserved <=8192-frame original-policy A/B followup only after separate Rootauthority/current claim; compare all declared cases with fixed chronological prior replays, retaining failures and costs. No fresh-start/final/independent-learner claim."
+      "remaining": "Finite two reused diagnosed development-start comparison complete:450/350 vs predeclared0/50,8192exactframes. No fresh/final/global mechanism or independent-learner claim; no further replay rerun required."
     },
     {
       "id": "O09",
@@ -268,14 +275,18 @@
       "intended_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
       "audit_status": "open",
       "owner": "implementation_operations",
-      "status": "local-pi-event-v2-component-qualified-full-comparison-open",
-      "completion_verified": false,
+      "status": "verified-technical-foundation-pi-conformance",
+      "completion_verified": true,
       "evidence": [
         "work/harness-pi-adapter-20261014@16fa0bd",
         "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json",
-        "research/jaxatari/analyses/foundation-pi-gap-review-20261016/RESULT.md"
+        "research/jaxatari/analyses/foundation-pi-gap-review-20261016/RESULT.md",
+        "research/jaxatari/analyses/foundation-pi-preparation-20261016",
+        "research/jaxatari/analyses/foundation-pi-preparation-peer-review-20261016",
+        "research/jaxatari/analyses/foundation-pi-conformance-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/O15_ACCEPTANCE.json"
       ],
-      "remaining": "Pi SDK/Faux/tool/abort/freeze components remain scoped to earlier v4.1.2. Concrete missing step is explicit Foundation backend/context/source/runtime/event/freeze routing and a selected synthetic public-broker/abort/freeze conformance comparison. Independent efficiency/quality studies remain O01/O03 and user-deferred. Genuine finals or universal unknown-lineage closure are not added technical prerequisites."
+      "remaining": "Technical adapter criterion satisfied by source integration,actual public Broker parity/error receipt and targeted SDKabort/known-stop/selected artifact-freeze. No joint full-series pass,whole Supervisor/final or real-model efficiency/quality claim; independent studies remain deferred."
     },
     {
       "id": "O16",
@@ -417,8 +428,8 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "pong-source-export-buffer-integrity-qualified-selected-contract-open",
-      "completion_verified": false,
+      "status": "verified-selected-game-binding-sensor-and-run-contract-preparation",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
@@ -429,9 +440,12 @@
         "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json",
         "research/jaxatari/analyses/pong-source-export-20261016/RESULT.md",
-        "research/jaxatari/analyses/pong-source-export-20261016/rawbuffer-fix/RESULT.md"
+        "research/jaxatari/analyses/pong-source-export-20261016/rawbuffer-fix/RESULT.md",
+        "research/jaxatari/analyses/pong-contract-20261016",
+        "research/jaxatari/analyses/pong-contract-peer-review-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/O24_ACCEPTANCE.json"
       ],
-      "remaining": "KingKong native binding qualified in prior finite scope; selected Pong9a8 opt-in disabled export/rawbuffer integrity and action/manual proofs have targeted0Frame evidence5c72. Exact native-getter->pack->decoder sensor mapping plus a selectable qualified diagnostic execution contract remain. Source/synthetic proof may answer semantics;192 native frames are not a mandatory expenditure. Learner/finals remain separate."
+      "remaining": "Selected Pong source/synthetic semantics and strict diagnostic contract prepared.0newPongnative/learners; any later commissioned native/learning/final run needs its own allocation,full runtime identity and costs.192frames not an added preparation requirement."
     },
     {
       "id": "O25",
@@ -492,7 +506,8 @@
     "reports/REPORT_007.md",
     "reports/REPORT_008.md",
     "reports/REPORT_009.md",
-    "reports/REPORT_010.md"
+    "reports/REPORT_010.md",
+    "reports/REPORT_011.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -603,20 +618,37 @@
     "kingkong_followup_root_peer_review": "dba794fc833acdb5a9ace5c7f504fc466470fb8a",
     "pong_rawbuffer_source": "9a8dbd232beed13e51c39b3be5d36c6f262353bc",
     "pong_rawbuffer_evidence": "5c72a4f23c34df17c643c978a9e99b96fd50926a",
-    "foundation_pi_gap_review": "571b1c4d58f548289bcf1eee9c85df70303c7c13"
+    "foundation_pi_gap_review": "571b1c4d58f548289bcf1eee9c85df70303c7c13",
+    "journal_contract_source": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+    "journal_contract_evidence": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+    "journal_contract_peer": "9fc2b025f45fad03eb4ed6b206feb523a32cb544",
+    "kingkong_followup_independent_analysis": "8f0b5d2e3f9e41b6c03988be500e997d76418b0e",
+    "foundation_pi_conformance_source": "a86435e9571d015d56ea16e62a9df1bbc0504059",
+    "foundation_pi_conformance_evidence": "d7b40cd8073aaecf1e843df5e5a06d7ad467899e",
+    "pong_contract_source": "4ce8a1165861ee14df3a12caacbdf3889cc7e0db",
+    "pong_contract_evidence": "9771b646d535be050cd9c18c0c6ade49cdc3cebf",
+    "pong_contract_peer": "080c3623afbb65ab95814a10e32a045857ea7eeb"
   },
   "latest_report_scope": {
-    "new_game_frames": 0,
+    "new_game_frames": 8192,
     "new_seed_reservations": 0,
+    "new_execution_reservations_reusing_starts": 1,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
     "new_auth_imports": 0,
-    "new_cli_launches": 0,
-    "new_loopback_requests": 0,
-    "new_real_sdk_faux_calls": 0,
-    "new_policy_workers": 0,
-    "verified_items_in_scope": 19,
-    "open_items": 8,
+    "new_final_episodes": 0,
+    "new_learner_cli_launches": 0,
+    "pi_sandbox_python_preflights_including_first_failure": 11,
+    "new_real_sdk_faux_sessions": 4,
+    "new_real_sdk_faux_calls": 6,
+    "pi_sdk_stream_attempts": 8,
+    "toy_charged_units": 36,
+    "toy_execution_observed_units": 28,
+    "toy_completed_units": 28,
+    "toy_uncertain_charged_units": 0,
+    "toy_public_history_units": 24,
+    "verified_items_in_scope": 23,
+    "open_items": 4,
     "protected_unused_seeds": [
       100001794,
       100001795,
@@ -625,7 +657,7 @@
       100001804,
       100001805
     ],
-    "qualification": "Report010:O17 finite controlled recovery accepted using original c086 actualCLI/Toy and725 actualSeaquest128 components plus792 filesystem/metadata workspace guard,9passed first+1targeted after fixture-only fix, independent928. Pong2targeted rawbuffer/exportchecks; O08 root pure completion metadata2pass7reject, reporting-error fix stillopen. No actualSDK/models/auth/CLI/worker/newnative/registryexecution."
+    "qualification": "Report011 accepts O08finite8192-frame predeclared development comparison, O03explicit disabled study contract/7metadata checks, O24Pong10source-synthetic checks, O15technicalFoundationPi component chain with3failed-retained attempts and targeted4thabort/stop/selectedASTfreeze pass.0productive model/auth/learner/finals. Native original receipts and staged analyzer failures preserved."
   },
   "execution_mode": {
     "mode": "local-tests-only",
@@ -637,12 +669,14 @@
   "current_work": {
     "date": "2026-10-16",
     "mode": "local-tests-only",
-    "kingkong": "Two-case original-policy diagnosed A/B followup reserved-unused on276f/5eef/e030 after errorfix8+1 and initialCAS unknown1 peer review. Binding37ab/bridge57d7; max8192, no new seeds/guards, Registry148/next100001806.0 execution; separate Rootauthority/claim pending.",
-    "game_checkpoint": "Seaquest725/wrappere6af native pair completed128 exact frames after canonical reservation24c; independentc4e portable analysis verified. Registryterminalb149; protected804/805 unused.",
-    "workspace_seal": "O17 accepted finite component scope792/703/928;19of27. No actual native or CLI rerun on new workspace revision claimed.",
-    "pong": "Source9a8 rawbuffer integrity qualified5c72; selected source/synthetic public sensor mapping and strict diagnostic contract in isolated work,0 native/unallocated.",
-    "latest_report": "REPORT_010.md",
-    "next_report": "REPORT_011.md",
-    "pi": "Read-only571 gap assessment accepted; isolated Foundation backend integration source work only, no newSDK/Faux/Runtime/Auth."
+    "kingkong": "O08finitecomparisonaccepted276f/5eef/e030 after preexecution427.8192exact/0uncertain,2048settled/checkpointed;450/350 vs0/50. Independent8f0analysis; historicalterminaled06 preserved,latermetadata-onlyCAS0c4e snapshotannotation.0newseeds/guards.",
+    "game_checkpoint": "PriorSeaquest725/e6af128exactframepair remains unchanged; protected804/805unused.",
+    "workspace_seal": "O17priorfinitecomponentacceptance preserved;not made a mandatory pilot dependency.",
+    "journal_contract": "O03accepted7c9/edb8/9fc2 contract scope;6.1/xhigh,22equal fields,onlyRUNintervention,6slots/3pairs/100Klearning. Unallocated panels/futurefreeze/O20deferred;0model/learner.",
+    "pong": "O24selectedsource/syntheticcontract4ce8/9771/080c accepted;0newPongnative orlearner/final.",
+    "pi": "O15technicalcomponentaccepted.01preflightfailure,02parity+checkpointederror with incorrectfixture,03actualabort+fixturefailure,04targetedabort/strictstop/5originalASTfreeze passed. No successful full-series rerun;0model/auth/game.",
+    "capabilities": "O13next:read-only concrete return_position learner-artifact reuse/ablation question; no native allocation/authority/launch authorized yet.",
+    "latest_report": "REPORT_011.md",
+    "next_report": "REPORT_012.md"
   }
 }

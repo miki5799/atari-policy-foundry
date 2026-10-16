@@ -1,0 +1,151 @@
+# O24 selected Pong public-semantics contract
+
+This is coordinated development. Read current `main:AGENTS.md`, `AGENT_START.md`
+and the relevant `PROJECT_STATE.md` before using this older implementation base.
+Root alone owns real allocations, registry/Main mutations and any eventual native
+execution. Current permission remains local tests only, with no real models,
+provider traffic or authentication. No native execution is authorized by this file.
+
+The isolated branch begins at9a8dbd2 (Foundation1d7cc0a). Select
+`pong-root-scripted-public-semantics-v1` explicitly to use `run_contract.py`.
+The ordinary Foundation launcher still rejects Pong; the preparation revision2
+still exports exactly six disabled public files. Runtime, Projector/decoder,
+Environment/Lab, DevelopmentFolds, Broker, storage, scoring and normal launcher
+remain byte-identical to Foundation. This adds three private stdlib-only modules
+and this contract, with a link from the preparation contract. It adds no native
+constructor, model/backend, policyworker, new OS mechanism or general game routing.
+
+The question is narrow: does the selected source expose the declared current
+Pong geometry/HUD, and can a separately chosen finite public diagnostic preserve
+its original allocation/deadline, source identity, costs and failures? Source plus
+synthetic evidence is an accepted route for this question. Neither192 actual
+frames nor the14976-frame reactive-controller draft is a mandatory next run.
+Independent learning, comparative performance and finals remain separate questions.
+
+## Public sensor proof
+
+`sensor_source.analyse(native_bytes, environment_bytes, projection_bytes)` parses
+only the already pinned source. It checks native getter reads of player_y,
+enemy_y, ball_x/y and the two scores; exact Player/Opponent/Ball construction;
+ObjectObservation.create's active default; exact obj/hud forwarding and the five
+Pong pack roles. The pure Python decoder is extracted unchanged and executed over
+explicit synthetic rows, including fractional geometry and an inactive object.
+The returned allowlist has exactly category, x/y/width/height, hud, orientation,
+value and episode_step. Geometry is converted to integers; orientation is None;
+only the two HUD rows have values. No velocity, object.state, RNG, future state,
+raw info or private slot identity crosses that path. The native getter, pack,
+JAX arrays and kernels are not executed. Reward is the public score-difference
+delta; natural end is either score>=21, checked against exact native ASTs.
+
+Manual/action facts retain9a8/5c72 and original a295/b442 provenance: ball movement
+starts without FIRE, FIRE affects player contact, RIGHT/LEFT move the player
+paddle up/down, UP maps to NOOP, with inertia/clipping. The current extension
+neither changes nor newly measures those native dynamics. Selected native source
+is c805a3db…/Pong241c40cc… and environment3ec59320…; this is not an ALE equivalence
+or new native trajectory claim.
+
+## Trusted Root input and callback interface
+
+There is deliberately no real authority/allocation generator or CLI execute flag.
+`Gate(authority_ref, clock=time.time)` accepts a Root-created immutable
+`{path,sha256}` reference. `run(gate, make_public, read_budget)` is the only effect
+entry point. `make_public(case_id)` must supply an unchanged Environment-compatible
+reset/step/close object; `read_budget()` supplies the authoritative public Broker
+status with its seven charged/observed/completed/uncertain dimensions. No simulator,
+Broker, worker or actual Environment is imported or constructed by these modules.
+The qualifier supplies synthetic callbacks only. The0Frame fixture JSONs are
+explicitly marked synthetic_non_authority and never touch a real control plane.
+
+A real Root authority must already bind the claimed immutable allocation and
+selection, same diagnostic ID, original deadline, new retained output and external
+once-only attempt path, plus sealed Main-ledger and claimed-registry bytes. The
+contract checks the references remain unchanged. Root remains responsible for
+canonical freshness/reservation/claim legitimacy; a declaration in an arbitrary
+local JSON is no independent proof of that authority. No registry is mutated.
+Root must select and freeze an actual outer supervisor and invocation before any
+native callback; merely pinning its source here does not prove that it was used.
+
+Selection schema is exactly the revision string. Authority schema is the revision
+plus `-authority`, with state consumed-before-attempt. Required private selection
+fields are source_identity, native_source_identity, capsule/capsule_manifest,
+runtime_base/loading_helper/runtime_reuse, outer_supervisor, DevelopmentFolds,
+action protocol/cases, output/attempt paths, original start/absolute deadline, ceilings and
+diagnostic-only zeros. Allocation repeats diagnostic ID, state, deadline, frame
+ceiling, exploration_seed, protected_unused and intentional_same_seed_reuse=true.
+Only one uint32 exploration and one distinct unused validation-a/validation-b guard
+are permitted, using unchanged normalize_folds. Guards are never passed to reset.
+
+The fixed ordered cases are NOOP0, RIGHT3, LEFT4, UP2, RIGHTFIRE11, LEFTFIRE12.
+Each opens one public session, resets the same intentionally reused exploration
+seed with max_decisions8, and calls at most eight single-action steps. Repeat4,
+sticky0 and zero startup no-ops imply a total ceiling192 native frames. A genuine
+natural match end may shorten a case. No pool mean, fresh-final or learner claim.
+Original series safety is<=600s and each case<=120s from its original case start;
+checks precede every public effect and follow returned steps. There is no deadline
+renewal, automatic retry, replacement seed, horizon extension or controller repair.
+A blocking callback requires the separately frozen Root outer hardkill supervisor;
+this in-process guard cannot preempt it and claims no new process-closure proof.
+
+## Byte identity, accounting and failure
+
+Before admission and every case, and after the complete run, full gates recheck
+current committed source/native identities, all six public bytes reconstructed
+from bound raw source buffers and exact revision2 placeholders, sealed inputs,
+the exact87585956 loading checker bytes against Git and its declared files/trees/
+raw directory aliases, historical base files and external load-path targets/bytes.
+Use `runtime_reuse=historical-loading-bytes-only-new-adapter-source-bridge`.
+Historical loading identity/scope stays historical; current adapter source is bound
+separately. A real runtime freeze still has to be chosen by Root. Synthetic checks
+use the actual old checker over a one-file synthetic closure, providing no new
+installation, static Mach-O, numeric or OS qualification. The selected old checker
+limits, system exclusions, dynamic dlopen and non-atomic filesystem limits remain.
+
+Before the first callback, a new external O_EXCL attempt receipt is written and
+fsynced with its directory, then a fresh retained output is created. Every step has
+a separately fsynced before-effect prefix record. Input JSONs are parsed from the
+same bounded bytes that are hashed; regular canonical files and stable descriptor/
+path identities are required. Metadata inputs are capped32MiB and output records
+2MiB; finite case/row counts bound this producer. These are diagnosis record limits,
+not a complete private-run disk quota or exclusive host disk guarantee.
+
+The gate validates five-role observations, action identity, before/after continuity,
+episode decision/native-frame clocks, finite reward/HUD delta, natural versus
+horizon end and frames1..4. Nonterminal decisions use exactly4frames. Returned
+producer counts are preserved before later parsing/gate failures. Completion
+requires authoritative charged=observed=completed=reported and no uncertainty,
+both per case and at final capture. Only a successful reconciled series has an
+exact actual-frame claim. Failed/throwing replies keep the pending<=4 effect
+ceiling, known reported prefix and separate authoritative budget snapshot; unknown
+native effects are not inferred from a failed producer response. No automatic replay.
+
+The first error remains primary. Close, post-gate, budget capture and result-write
+errors are secondary notes; a failed series stops later cases. No duplicate close
+is attempted after a close already failed. A failed result write can leave only
+the durable attempt and before-effect records; unavailable storage cannot promise
+a new result file. An outer process-loss receipt/closure remains Root-owned.
+This contract adds no final transition, native state cloning, O17/O18/Pi adoption,
+unknown-lineage requirement or whole-host guarantee.
+
+## Local qualification and handoff
+
+Commit source and give Root its pin before running only `qualify_contract.py`:
+
+```
+python3 -I -B <absolute pong_diagnostic/qualify_contract.py> --output <new retained attempt>
+```
+
+The ten checks are exact source/getter/pack/decoder proof with hidden-field negatives;
+actual source/helper identity plus six synthetic fixed cases; expired/unclaimed
+admission; source/public/control-plane drift; expiry after one synthetic effect;
+throwing step with close failure; unexpected public field; primary plus result-write
+failure; cost disagreement; and early natural completion below the ceiling.
+Actual imports of JAX/NumPy/Runtime/Broker/worker are prohibited. No actual authority,
+reservation, shared registry, native simulator/reset/step, CLI/SDK/model/auth or
+actual gameframes are used. Synthetic counts are explicitly not real game costs.
+The unchanged old preparation qualification is retained rather than rerun.
+
+Root reviews source, retained failures/results and independent peer findings.
+Only then may Root decide whether this source/synthetic evidence satisfies O24's
+selected binding/diagnostic-contract criteria, or whether a separately reserved
+native probe answers a still concrete question. Neither choice authorizes the
+reactive learner comparison, finals or additional games.

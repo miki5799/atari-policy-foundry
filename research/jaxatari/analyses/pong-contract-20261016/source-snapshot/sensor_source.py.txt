@@ -1,0 +1,71 @@
+"""Source/Synthetic Pong public-dataflow evidence; never import native modules."""
+import ast
+import hashlib
+
+ROLES=('Player','Opponent','Ball','PlayerScore','OpponentScore')
+FIELDS={'category','x','y','width','height','hud','orientation','value'}
+STATE_FIELDS={'player_y','enemy_y','ball_x','ball_y','player_score','enemy_score'}
+
+
+def method(tree,cls,name):
+    return next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls
+                for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+
+
+def analyse(native_raw,environment_raw,projection_raw):
+    """Exact source grammar + unchanged decoder on explicit synthetic rows.
+
+    This does not execute native getter, Projector.pack or JAX numeric kernels.
+    Their selected field flow is checked as source; decode is pure Python.
+    """
+    native,environment,projection=[ast.parse(raw) for raw in (native_raw,environment_raw,projection_raw)]
+    getter=method(native,'JaxPong','_get_observation')
+    used={n.attr for n in ast.walk(getter) if isinstance(n,ast.Attribute) and isinstance(n.value,ast.Name) and n.value.id=='state'}
+    if used!=STATE_FIELDS:raise ValueError('Native Pong public getter fields changed')
+    expected={
+      'player':{'x':'self.consts.PLAYER_X','y':'state.player_y','width':'self.consts.PLAYER_SIZE[0]','height':'self.consts.PLAYER_SIZE[1]'},
+      'enemy':{'x':'self.consts.ENEMY_X','y':'state.enemy_y','width':'self.consts.ENEMY_SIZE[0]','height':'self.consts.ENEMY_SIZE[1]'},
+      'ball':{'x':'state.ball_x','y':'state.ball_y','width':'self.consts.BALL_SIZE[0]','height':'self.consts.BALL_SIZE[1]'}}
+    actual={}
+    for node in getter.body:
+        if isinstance(node,ast.Assign) and isinstance(node.value,ast.Call):
+            if ast.unparse(node.value.func)!='ObjectObservation.create':raise ValueError('Native getter constructor changed')
+            actual[node.targets[0].id]={kw.arg:ast.unparse(kw.value.args[0]) if isinstance(kw.value,ast.Call) and ast.unparse(kw.value.func)=='jnp.array' else ast.unparse(kw.value) for kw in node.value.keywords}
+    if actual!=expected:raise ValueError('Native geometry field mapping changed')
+    returned=getter.body[-1].value
+    if ast.unparse(returned.func)!='PongObservation' or {kw.arg:ast.unparse(kw.value) for kw in returned.keywords}!={'player':'player','enemy':'enemy','ball':'ball','score_player':'state.player_score','score_enemy':'state.enemy_score'}:
+        raise ValueError('Native observation role mapping changed')
+    reward=method(native,'JaxPong','_get_reward');done=method(native,'JaxPong','_get_done')
+    if ast.unparse(reward.body[0].value)!='state.player_score - state.enemy_score - (previous_state.player_score - previous_state.enemy_score)':raise ValueError('Reward/HUD source mapping changed')
+    if ast.unparse(done.body[0].value)!='jnp.logical_or(jnp.greater_equal(state.player_score, 21), jnp.greater_equal(state.enemy_score, 21))':raise ValueError('Natural-end source mapping changed')
+    create=method(environment,'ObjectObservation','create')
+    active=next(n for n in create.body if isinstance(n,ast.If) and ast.unparse(n.test)=='active is None')
+    if ast.unparse(active.body[0].value)!='jnp.ones_like(x, dtype=jnp.int32)':raise ValueError('Object active default changed')
+    pack=method(projection,'Projector','pack')
+    branch=next(n for n in ast.walk(pack) if isinstance(n,ast.If) and ast.unparse(n.test)=="self.game == 'pong'")
+    wanted="[obj('Player', o.player), obj('Opponent', o.enemy), obj('Ball', o.ball), hud('PlayerScore', o.score_player), hud('OpponentScore', o.score_enemy)]"
+    if ast.unparse(branch.body[0].value)!=wanted:raise ValueError('Pong pack allowlist changed')
+    funcs={n.name:n for n in projection.body if isinstance(n,ast.FunctionDef)}
+    if ast.unparse(funcs['obj'].body[0].value)!="row(category, o.x, o.y + dy, o.width, o.height, o.active if active is None else active, o.orientation if orientation else -1)":
+        raise ValueError('Object public field forwarding changed')
+    if ast.unparse(funcs['hud'].body[0].value)!="row(category, 0, 0, 0, 0, value=jnp.maximum(value, 0), hud=1)":raise ValueError('HUD forwarding changed')
+    categories=ast.literal_eval(next(n.value for n in projection.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CATEGORIES' for t in n.targets)))
+    decode=method(projection,'Projector','decode');namespace={'CATEGORIES':categories}
+    exec(compile(ast.Module(body=[decode],type_ignores=[]),'<exact-source-pong-decode>','exec'),namespace)
+    class Packed:
+        def reshape(self,*args):
+            rows=[(name,x,y,w,h,1,-1,value,hud) for name,x,y,w,h,value,hud in (
+                ('Player',140,96.75,4,16,-1,0),('Opponent',16,115,4,16,-1,0),('Ball',78,115,2,4,-1,0),
+                ('PlayerScore',0,0,0,0,3,1),('OpponentScore',0,0,0,0,2,1))]
+            return [[categories.index(r[0]),*r[1:]] for r in rows]+[[categories.index('Ball'),0,0,2,4,0,-1,-1,0]]
+    class Sensor:game='pong'
+    public=namespace['decode'](Sensor(),Packed(),8)
+    if [o['category'] for o in public['objects']]!=list(ROLES) or public['episode_step']!=8:raise ValueError('Public role/clock mapping changed')
+    if any(set(o)!=FIELDS or o['orientation'] is not None for o in public['objects']):raise ValueError('Public field allowlist changed')
+    if public['objects'][0]['y']!=96 or [o['value'] for o in public['objects']]!=[None,None,None,3,2]:raise ValueError('Integer geometry/HUD mapping changed')
+    return {'schema':'pong-source-synthetic-sensor-v1','roles':list(ROLES),'public_fields':sorted(FIELDS),
+            'native_state_fields_read':sorted(used),'geometry_source_mapping':actual,'synthetic_decoded':public,
+            'source_sha256':{name:hashlib.sha256(raw).hexdigest() for name,raw in [('native',native_raw),('environment',environment_raw),('projection',projection_raw)]},
+            'reward_source':ast.unparse(reward.body[0].value),'natural_end_source':ast.unparse(done.body[0].value),
+            'native_getter_or_pack_executed':False,'native_game_calls':0,'gameframes':0,
+            'limit':'Selected source grammar and synthetic decoder only; no native/JAX numeric trajectory or cartridge-equivalence claim.'}
