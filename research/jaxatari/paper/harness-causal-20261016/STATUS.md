@@ -3,6 +3,7 @@
 Stand: 17. Oktober 2026. Aktive Studienvorbereitung; keine Studien-/Gameplayserie freigegeben. Neue Frames: 0. Neue Panels: 0. Keine Reservierung oder Registryänderung.
 
 - [CHARTER.md](CHARTER.md): wissenschaftlicher Koordinationsauftrag und Grenzen der Autorisierung.
+- [MANUSCRIPT_DRAFT.md](MANUSCRIPT_DRAFT.md): erster englischer Manuskriptentwurf als Protocol / Results Pending; S/B/R-Frage, explorative Analyse, historische Vorstudien und offene Ergebnis-/Brückenanforderungen.
 - [DECISIONS.md](DECISIONS.md): priorisierte Forschungsfragen, Koordinatorentscheidungen und noch fehlende Evidenz.
 - [STUDY_DRAFT.md](STUDY_DRAFT.md): revidierter explorativer Studienvorschlag, kein eingefrorener Ausführungsvertrag.
 - [POSITIONING.md](POSITIONING.md): datierter Literatur- und Positionsreview mit begrenztem Suchumfang.
