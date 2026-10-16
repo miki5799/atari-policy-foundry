@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:38:14.337697+00:00",
+  "updated_at": "2026-10-16T18:47:58.164803+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -720,7 +720,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Report017: two original B1 slots fully accepted; one paired difference412.5descriptive. Original B2.control actually learning as exec57211; three later slots unstarted.25/27 accepted in scope, O01/O02 open until all-six analysis.",
+  "current_work": "Three original slots completed and accepted; original B2 journal now has one-launch authority, not dispatched. Accepted terminal learning 297069/final 176462 frames; only first B1 pair complete. O01/O02 open until all-six analysis.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -745,15 +745,15 @@
     "scope": "Control retrospective report and concrete workflow verified; earlier note content timing and note reread unknown. Prior slot1 unchanged; no ITT exclusion or full-study effect claim."
   },
   "pilot_progress": {
-    "terminal_slots": 2,
+    "terminal_slots": 3,
     "remaining_unstarted_slots": 3,
-    "accepted_terminal_learning_frames": 197313,
-    "accepted_terminal_final_frames": 131471,
+    "accepted_terminal_learning_frames": 297069,
+    "accepted_terminal_final_frames": 176462,
     "complete_pair_count": 1,
     "first_pair_difference_journal_minus_control": 412.5,
     "full_study_primary": null,
     "provider_usage": null,
-    "live_original_slot": "B2.control"
+    "live_original_slot": null
   },
   "prior_slot01_process_coding": {
     "slot": "B1.journal_instruction",

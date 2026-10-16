@@ -20465,5 +20465,41 @@
     "new_allocations": 0,
     "study_complete": false,
     "scope": "Only closed B1 control process coding plus unchanged slot 1; one complete pair with descriptive difference 412.5, no usage filter. Slot 3 remains under its original running authority."
+  },
+  "harness_journal_v3_pilot_slot03_terminal_20261016": {
+    "status": "completed-known-owned-closed-and-reconciled",
+    "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+    "slot": "B2.control",
+    "actual_supervisor_exit_code": 0,
+    "native_learner_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+    "record_sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+    "learning_frames": 99756,
+    "learning_frame_ceiling": 100000,
+    "learning_uncertain_frames": 0,
+    "final_frames": 44991,
+    "final_episodes": 4,
+    "evaluation_seeds": [
+      100001810,
+      100001811,
+      100001812,
+      100001813
+    ],
+    "final_returns": [
+      1575.0,
+      1150.0,
+      1125.0,
+      725.0
+    ],
+    "complete_panel_primary_mean": 1143.75,
+    "final_frame_ceiling_each": 200000,
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "provider_usage_scope": "Unobserved aborted-turn usage remains unknown, not zero. Native frame costs complete.",
+    "additional_seeds": 0,
+    "registry_terminal_after_sha256": "7a236b6f44c78031ca46a852eea48f37f78fda24c40773018562c630ac40a9fd",
+    "panel_scope": "Original B2 control panel consumed; preassigned journal partner shares the same four starts. No allocation/refund/retry.",
+    "all_six_slot_analysis_complete": false
   }
 }

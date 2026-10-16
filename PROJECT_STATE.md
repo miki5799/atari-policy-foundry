@@ -1,5 +1,23 @@
 # Current research state
 
+## Three original pilot learners accepted; B2 journal next — 16 October 2026
+
+B2.control actually ended with Supervisor exit 0 and verified known-owned held
+stop. Its 99,756 learning frames reconcile across ledger/history; all uncertainty
+counters are zero. Four natural local finals used 44,991 frames and returned
+1575/1150/1125/725, complete-panel mean 1143.75. Ops independently checked SQL,
+24962 history rows, receipts, no pending work and frozen policy/runtime bytes;
+Root verified all 49 review-manifest files. Provider request/token usage unknown.
+
+The three accepted learners consumed 297,069 learning and 176,462 final frames.
+Only B1 is a complete pair; no full-study effect or uncertainty is available.
+An unchanged single loading pass serves slot3 postgate and slot4 pregate.
+Original B2.journal_instruction has separate one-launch authority and remains
+unstarted at this cut. It receives no prior findings, policy or final feedback.
+Three original slots remain, same fixed order and 100K/7200s caps; no retry,
+replacement, resume or extension. O01/O02 stay open; Main/runtime remain local.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json.
+
 ## Report017: first pair accepted, third original learner running — 16 October 2026
 
 Two of six fixed slots are fully closed and accepted: 197,313 learning frames,
