@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:31:59.047338+00:00",
+  "updated_at": "2026-10-16T18:38:14.337697+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -737,11 +737,12 @@
     "root_admission_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ADMISSION_ACCEPTANCE.json"
   },
   "subsequent_process_coding": {
-    "slot": "B1.journal_instruction",
-    "research_commit": "67b3420fe5b80d27d43fa173bad95addce20da8f",
-    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
-    "root_acceptance_sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
-    "scope": "Presence, repeated edits and concrete question/measurement/decision workflow verified. Intermediate content timing and explicit journal reread unknown; no ITT exclusion or journal-effect claim."
+    "slot": "B1.control",
+    "research_commit": "8b20b4b21ab848045f838b19c84703ab42fb2d3e",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "35695ec3ef19eed5920488101992af4f6a617d7d4e5c1abbf0857150eac8f104",
+    "coded_slots": 2,
+    "scope": "Control retrospective report and concrete workflow verified; earlier note content timing and note reread unknown. Prior slot1 unchanged; no ITT exclusion or full-study effect claim."
   },
   "pilot_progress": {
     "terminal_slots": 2,
@@ -753,5 +754,12 @@
     "full_study_primary": null,
     "provider_usage": null,
     "live_original_slot": "B2.control"
+  },
+  "prior_slot01_process_coding": {
+    "slot": "B1.journal_instruction",
+    "research_commit": "67b3420fe5b80d27d43fa173bad95addce20da8f",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
+    "scope": "Presence, repeated edits and concrete question/measurement/decision workflow verified. Intermediate content timing and explicit journal reread unknown; no ITT exclusion or journal-effect claim."
   }
 }

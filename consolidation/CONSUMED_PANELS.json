@@ -20454,5 +20454,16 @@
     "live_original_slot": "B2.control",
     "provider_usage": null,
     "scope": "First original pair, no full-study primary/uncertainty. Live slot3 costs not terminal totals."
+  },
+  "harness_journal_v3_pilot_slot02_process_coding_20261016": {
+    "status": "two-closed-slots-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "35695ec3ef19eed5920488101992af4f6a617d7d4e5c1abbf0857150eac8f104",
+    "research_commit": "8b20b4b21ab848045f838b19c84703ab42fb2d3e",
+    "new_productive_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "study_complete": false,
+    "scope": "Only closed B1 control process coding plus unchanged slot 1; one complete pair with descriptive difference 412.5, no usage filter. Slot 3 remains under its original running authority."
   }
 }
