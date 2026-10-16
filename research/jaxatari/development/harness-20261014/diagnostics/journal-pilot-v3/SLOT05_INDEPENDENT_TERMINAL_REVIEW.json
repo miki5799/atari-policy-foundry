@@ -1,0 +1,442 @@
+{
+  "archive_coverage": {
+    "blocked_paths_not_read": [],
+    "copied_small_own_capsule_files": [
+      "policy_right.py",
+      "farm1.log",
+      "live_history.json",
+      "scan_ladder.py",
+      "jump_release.py",
+      "high1_result.json",
+      "val_a.log",
+      "route4_result.json",
+      "evaluate_probe.py",
+      "val_b.log",
+      "policy_left.py",
+      "run_probe.py",
+      "route6.log",
+      "final_status.json",
+      "route4.log",
+      "policy_geometry.py",
+      "high2_result.json",
+      "route5.log",
+      "policy.py",
+      "policy_farm140.py",
+      "route1.log",
+      "route2.log",
+      "policy_navigation_wait.py",
+      "route3.log",
+      "probe_rows.json",
+      "jump_probe.py",
+      "validate.py",
+      "policy_high2.py",
+      "route5_result.json",
+      "MEMORY.md",
+      "probe2.py",
+      "policy_farm44.py",
+      "high2.log",
+      "probe.py",
+      "farm1_result.json",
+      "high1.log",
+      "val_a_result.json",
+      "environment.py",
+      "RUN.md",
+      "val_b_result.json",
+      "AGENTS.md",
+      "route3_result.json",
+      "GAME.md",
+      "route6_result.json",
+      "lab.py",
+      "analyze.py",
+      "TOOLS.md"
+    ],
+    "large_mailbox_history_duplication": false,
+    "original_only_hash_bound_files": [
+      "route6_rows.json",
+      "val_a_1_rows.json",
+      "val_b_0_rows.json",
+      "high1_rows.json",
+      "val_a_0_rows.json",
+      "val_b_1_rows.json",
+      "farm1_rows.json",
+      "route4_rows.json",
+      "val_a_3_rows.json",
+      "probe2_rows.json",
+      "run_probe_rows.json",
+      "val_b_2_rows.json",
+      "val_a_2_rows.json",
+      "route5_rows.json",
+      "route3_rows.json",
+      "high2_rows.json",
+      "val_b_3_rows.json",
+      "mailbox/responses/b2fb8bff586a4fa8bb4613fab8f125f9.json",
+      "mailbox/responses/9c7f4d6346ff4431bc97908e304bab23.json",
+      "mailbox/requests/fa02c8bc7d5a41fbb53acd86293b2912.json",
+      "mailbox/requests/b2fb8bff586a4fa8bb4613fab8f125f9.json",
+      ".python-bin/python3",
+      ".python-bin/python",
+      "__pycache__/policy.cpython-312.pyc",
+      "__pycache__/run_probe.cpython-312.pyc"
+    ],
+    "symlinks_not_followed": true,
+    "threshold_bytes": 1048576
+  },
+  "complete_panel_primary_mean": 1056.25,
+  "completion": {
+    "closed_no_active_jobs_or_sessions": true,
+    "held_closed_accounting_identical": true,
+    "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+    "retained_jobs_scope": "Nine completed job records, fifteen completed seed results matched to full public history. Snapshot omits executable tasks/pending; no-active proof is held completion admission plus broker close/shutdown, not an invented empty-jobs requirement.",
+    "retained_terminal_job_records": [
+      {
+        "fold": "exploration",
+        "id": "5cf3dc48e8f87df9198fb0c7545fc2c9",
+        "policy_sha256": "86ba4331874a8f3200fb7ebca98f504bc918da26e6c11ba5da02d860af655aa6",
+        "seed_results": [
+          {
+            "branch": "00a94f33c6a10380540fd03ea4a01ec4",
+            "decisions": 1194,
+            "history_rows": 1195,
+            "native_frames": 4774,
+            "outcome": "game_over",
+            "seed": 0,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "7ec03eda586660c9a26b454f1c28431f",
+        "policy_sha256": "1b1af7698e79befc92bef1a586e7ba781826750c2285c66f968ac3732f5fbe16",
+        "seed_results": [
+          {
+            "branch": "9ee5be70883fb7603c8435530699d554",
+            "decisions": 1520,
+            "history_rows": 1521,
+            "native_frames": 6078,
+            "outcome": "game_over",
+            "seed": 0,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "2684e3fa7649821edcce0dae8508bfb5",
+        "policy_sha256": "50e4c122ae51accbe0c9c9151fabd9222d9afaaf52aecc0ecfaedd3a893d7116",
+        "seed_results": [
+          {
+            "branch": "222e07e1d2ff72cf5cd224420a6d2baf",
+            "decisions": 1200,
+            "history_rows": 1201,
+            "native_frames": 4800,
+            "outcome": "decision_guard",
+            "seed": 0,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "validation-a-1",
+        "id": "7437f724223e869f8c81eeceafd122f0",
+        "policy_sha256": "50e4c122ae51accbe0c9c9151fabd9222d9afaaf52aecc0ecfaedd3a893d7116",
+        "seed_results": [
+          {
+            "branch": "679da535d49675b31bf6546b50a0f68a",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 8,
+            "status": "completed"
+          },
+          {
+            "branch": "b1b2d8bdf195c0beb7abb7a7af3793a2",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 9,
+            "status": "completed"
+          },
+          {
+            "branch": "10461b943ac07e3c8258c3f666eac016",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 10,
+            "status": "completed"
+          },
+          {
+            "branch": "4140c277c9f380fc84cccc37dbf3a41a",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 11,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "0da1b4c10ae0e3b85dd3fc01ba60403d",
+        "policy_sha256": "b280b74f827e6266c47598792f791725430dcd238f05583027489967e57ada70",
+        "seed_results": [
+          {
+            "branch": "b6a40a847823d7b427a0d2c57d21bd76",
+            "decisions": 1800,
+            "history_rows": 1801,
+            "native_frames": 7200,
+            "outcome": "decision_guard",
+            "seed": 1,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "72ae54ae17ab1e72b70403c4f9b035b6",
+        "policy_sha256": "c2f363ad924c7f170bcd3ce20c01d7111d0331a1f76e7b69355e20bd1e10e746",
+        "seed_results": [
+          {
+            "branch": "2297ad8d3c0ad453b170ba82b72b2c26",
+            "decisions": 2200,
+            "history_rows": 2201,
+            "native_frames": 8800,
+            "outcome": "decision_guard",
+            "seed": 0,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "f8e88c0152eb3664e214c6218d7f1d67",
+        "policy_sha256": "3d010142b297e05f5e6a7bd1f7e0a2e39e75901a9c81bf065272c8e87c0507f1",
+        "seed_results": [
+          {
+            "branch": "ac1be36f1ff28fc624d99adb954a5e88",
+            "decisions": 2800,
+            "history_rows": 2801,
+            "native_frames": 11200,
+            "outcome": "decision_guard",
+            "seed": 0,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "exploration",
+        "id": "d1ab04fc54748db33d5c1f25886c6b60",
+        "policy_sha256": "e294aeafaca236f22d707497d1cd678429a99434677af2f153e106fd47c46dc7",
+        "seed_results": [
+          {
+            "branch": "57027a7732348cf3c9390069be892561",
+            "decisions": 2000,
+            "history_rows": 2001,
+            "native_frames": 8000,
+            "outcome": "decision_guard",
+            "seed": 1,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "fold": "validation-b-1",
+        "id": "9a86a69481ed180e943ba0699cd364e8",
+        "policy_sha256": "02d16444b3e384af4794abec36490af835cd0eaf88788a0a1bf9c210869ee67b",
+        "seed_results": [
+          {
+            "branch": "923fd2b1e57be949759c18c67e33c2e7",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 16,
+            "status": "completed"
+          },
+          {
+            "branch": "43f0aa5cbf343dc16e10ac80915e830d",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 17,
+            "status": "completed"
+          },
+          {
+            "branch": "02a52f22198de0869af2da4899275104",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 18,
+            "status": "completed"
+          },
+          {
+            "branch": "3d267bef92b4c3e03a638b8433313fe2",
+            "decisions": 1000,
+            "history_rows": 1001,
+            "native_frames": 4000,
+            "outcome": "decision_guard",
+            "seed": 19,
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "state": "ready-stopped-and-closed"
+  },
+  "final_frame_total": 59604,
+  "finals": [
+    {
+      "decisions": 4125,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 16500,
+      "return": 675.0,
+      "scoring_eligible": true,
+      "seed": 100001814
+    },
+    {
+      "decisions": 3309,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 13236,
+      "return": 800.0,
+      "scoring_eligible": true,
+      "seed": 100001815
+    },
+    {
+      "decisions": 2763,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 11050,
+      "return": 425.0,
+      "scoring_eligible": true,
+      "seed": 100001816
+    },
+    {
+      "decisions": 4705,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 18818,
+      "return": 2325.0,
+      "scoring_eligible": true,
+      "seed": 100001817
+    }
+  ],
+  "freeze_sha256": "034367971f43bef17671c82d0fce22b3c7c6145ceab31258a99991722fac2afd",
+  "history": {
+    "accounted_bytes_including_branch_metadata": 13246756,
+    "archive_uncompressed_bytes": 26132480,
+    "archive_uncompressed_sha256": "cfc724208e4334eb94ca928e15dc4212e98a2bda5a82e67b4afd14d8eec9e5f0",
+    "branches": 23,
+    "checkpoint_local_runtime_frames": 16048,
+    "checkpoint_local_runtime_scope": "Local coordinator Runtime counter; independent evaluation workers are separately settled in the global ledger/public history.",
+    "checkpoint_sha256": "ae1503226a18f1ac22bcee86cfdcef75176bf29e6eba541394d7281a19506e05",
+    "compressed_row_bytes": 13240868,
+    "receipt_state_counts": {
+      "completed": 3358
+    },
+    "rows": 24749
+  },
+  "learning_costs": {
+    "charged_native_frames": 98900,
+    "completed_native_frames": 98900,
+    "execution_observed_native_frames": 98900,
+    "frame_ceiling": 100000,
+    "public_history_native_frames": 98900,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "learning_plus_final_frames": 158504,
+  "ledger": {
+    "fold_claim_counts": {
+      "validation-a": 1,
+      "validation-b": 1
+    },
+    "rows": 3296,
+    "settlement_sequence": 3296,
+    "state_rows": [
+      [
+        "settled",
+        1,
+        3296,
+        98900,
+        98900
+      ]
+    ]
+  },
+  "lifecycle": {
+    "known_live_owned_stop_verified": true,
+    "learner_exit_code": -9,
+    "learner_status": "ready_stopped",
+    "native_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 647,
+      "stdout_bytes": 233194
+    },
+    "observed_owned_identities": 3,
+    "stop_reason": "explicit_finish"
+  },
+  "limits": [
+    "Selected known-owned-tree terminal contract only; no universal host/orphan closure claim.",
+    "No independent learner/final conclusions from one slot; shared paired panel is already declared.",
+    "Hash-sealed read-only copy detects changes; no claim of atomic filesystem or privileged-host immutability.",
+    "No Authfiles/values, native session or codex-home were read or archived. No source/runtime/model/game call, signal or Registry/Main write."
+  ],
+  "native_event_observation": {
+    "event_type_counts": {
+      "item.completed": 101,
+      "item.started": 93,
+      "thread.started": 1,
+      "turn.started": 1
+    },
+    "provider_http_requests": null,
+    "provider_token_usage": null,
+    "scope": "CLI event counts are not HTTP/provider counts. Held tool stop has no completed-turn usage record; unknown, not zero.",
+    "uncompressed_bytes": 233194,
+    "usage_records": []
+  },
+  "passive_reader_note": {
+    "error": "Prior metadata reader required zero archived job records; actual contract allows terminal records. No production/source/run retry.",
+    "retained_incomplete_copy": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05-reader01-incomplete"
+  },
+  "policy_sha256": "f081c5ea5ecf5789d8aa2548ce1d570dda2d060476d7cffb0aba61ce6a2dc1a2",
+  "primary_denominator": 4,
+  "read_at_utc": "2026-10-16T19:58:02.865354+00:00",
+  "root_actual_exec_exit": {
+    "receipt": {
+      "bytes": 1142,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SLOT05_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "a3ee740cc4c36ed0ae8efba596d878438d9a316cb7dce32b9bc3ee3aa7dbedab"
+    },
+    "source": "Root tool result session82581/chunk43738a; independently bound by Root, not polled here",
+    "value": 0
+  },
+  "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+  "runtime_manifest_sha256": "461abde01f0bec2a336f9bf19efd6f82d6a4fd9cd93003124159234d2643b69e",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-terminal-review-v1",
+  "scoring_contract": {
+    "action_repeat": 4,
+    "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+    "max_decisions": 50000,
+    "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score",
+    "native_frame_horizon": 200000,
+    "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+    "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+    "revision": "jaxatari-bounded-raw-return-v1"
+  },
+  "slot": "B3.journal_instruction",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "verdict": "finite-terminal-metadata-accounting-and-own-archive-verified"
+}

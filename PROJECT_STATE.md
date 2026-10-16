@@ -1,5 +1,27 @@
 # Current research state
 
+## Fifth original pilot accepted; last control next — 16 October 2026
+
+B3 journal actually ended Supervisor exit0, native-9 via verified known-owned
+held finish and drained capture. 98,900 learning and59,604 Final frames reconcile;
+all four uncertainty/gap counters0, A/B each consumed once. Four natural eligible
+Finalreturns675/800/425/2325 yield1056.25. Root verified67Manifestfiles and99
+original references plus SQL. Nine retained completed Asyncjobrecords hold15
+seed results, each independently matched to history. Completion/close drain active
+work; nonempty archived results are permitted. Earlier strict reader assumption
+and its incomplete copy are retained; no runtime or Learner retry.
+
+Five terminal slots consumed445,191 learning and236,066 Final frames,681,257total.
+Four successful panels, one original technical failure; only B1 complete pair.
+B2 journal remains missing; no zero score, imputation or replacement. Full-three-
+pair primary unavailable; original O01/O02 criteria remain binding.
+
+One unchanged finite loading pass serves slot5 postgate/slot6 pregate. Only last
+original B3 control has separate one-launch authority, unstarted at this cut.
+Same source/caps/consent and preassigned shared B3 panel, no result feedback.
+After this sixth slot no additional Learner is authorized by the six-run consent.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json.
+
 ## Report019: failed fourth slot retained; original fifth running — 16 October 2026
 
 Four original slots are terminal: three successes, one technical telemetry failure.

@@ -1,0 +1,120 @@
+{
+  "schema": "root-journal-v3-slot05-terminal-acceptance-v1",
+  "accepted_at": "2026-10-16T19:59:22.352344+00:00",
+  "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+  "learner_slot": "B3.journal_instruction",
+  "registry_before_sha256": "cdb67d30602197f8ecd1f397e117c4d75ec4f2d2f04f554008a6f2ba1a2cd6ff",
+  "registry_status": "completed",
+  "actual_supervisor_exit_code": 0,
+  "native_learner_exit_code": -9,
+  "learning_stop_reason": "explicit_finish",
+  "terminal": {
+    "accounting": {
+      "learning": {
+        "charged_native_frames": 98900,
+        "observed_native_frames": 98900,
+        "completed_native_frames": 98900,
+        "uncertain_native_frames_upper_bound": 0
+      },
+      "final": {
+        "charged_native_frames": 59604,
+        "observed_native_frames": 59604,
+        "completed_native_frames": 59604,
+        "uncertain_native_frames_upper_bound": 0
+      }
+    },
+    "artifacts": [
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/TERMINAL_REVIEW.json",
+        "sha256": "8b12bc522b978074821aae5586ca9ed577e4eb0c0ef688ffb3af861659fcf44a"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/MANIFEST.json",
+        "sha256": "3b62a047dab70fe4b3386368a5d9a3f2eb5d4b9dc49f836339bb5867c01e22c9"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/OWN_ARTIFACTS.tar.gz",
+        "sha256": "386494cf91a681cd4f43ecc5a9fc4d4dd6838f444663c120422c349f8a717fe1"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/result.json",
+        "sha256": "79096f4028971a6473e805b506e211afd4dc9cc35ed56927cd2a421ec1a95191"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/frozen/freeze.json",
+        "sha256": "034367971f43bef17671c82d0fce22b3c7c6145ceab31258a99991722fac2afd"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/frozen/policy.py",
+        "sha256": "f081c5ea5ecf5789d8aa2548ce1d570dda2d060476d7cffb0aba61ce6a2dc1a2"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/learner-termination.json",
+        "sha256": "c62b6a07249962fbc08f0f908e841219e7bcdf12e170d3191edf423f64c4cce0"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/RESULT.json",
+        "sha256": "2a63ce4a008020378901da580d7306ce85fe6a7facde954387ef87eb9cb493a1"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "a3ee740cc4c36ed0ae8efba596d878438d9a316cb7dce32b9bc3ee3aa7dbedab"
+      }
+    ]
+  },
+  "root_verification": {
+    "all_manifest_files": 67,
+    "all_original_hash_references": 99,
+    "independent_sql": [
+      [
+        "settled",
+        1,
+        3296,
+        98900,
+        98900,
+        3296
+      ]
+    ],
+    "seven_mutator_helpers_identical": true
+  },
+  "complete_panel_primary_mean": 1056.25,
+  "final_returns": [
+    675.0,
+    800.0,
+    425.0,
+    2325.0
+  ],
+  "final_native_frames": [
+    16500,
+    13236,
+    11050,
+    18818
+  ],
+  "original_caps": {
+    "learning_native_frames": 100000,
+    "safety_seconds": 7200,
+    "separate_final_episodes": 4,
+    "final_max_frames_each": 200000
+  },
+  "provider_requests": null,
+  "provider_token_usage": null,
+  "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+  "provider_cost_limitation": "No completed-turn usage; provider requests/tokens remain unknown, not zero. No fixed provider cap declared; native frame costs fully reconciled.",
+  "retained_job_records": {
+    "count": 9,
+    "completed_seed_results": 15,
+    "source_scope": "Completion admits only _finished(no pending/tasks); Broker closes/drains workers and shuts down pool. Durable snapshot retains result rows, not executable tasks. Ops matched each of15 completed seed results to full public history. A nonempty archive is not evidence of active work.",
+    "reader_note": "Earlier zero-archived-jobs assumption refused valid retained state; original incomplete read copy preserved, then data-only reader corrected. No production/run retry."
+  },
+  "own_artifact_research_access": "Known-owned stop, drained capture and hash-sealed read-only copies accepted; Root verified67Manifestfiles/99originalrefs. Research may code bound closed own corpus; no privileged-host immutability claim.",
+  "paired_panel_scope": "B3 journal has consumed its four original starts; preassigned original B3 control shares exactly the same panel, without outcome feedback.",
+  "loading_gate_scope": "Exactly one unchanged finite pass serves slot5 postgate and slot6 pregate. No universal OS/dlopen or continuous filesystem guarantee.",
+  "verdict": "one-actual-full-supervisor-completion-freeze-and-four-finals-accepted",
+  "study_completion": false,
+  "original_open_points": [
+    "O01",
+    "O02"
+  ],
+  "full_three_pair_primary_available": false,
+  "successor": "Only original B3.control may receive separate one-launch authority. It is last of six; no retry, replacement, resume or extension."
+}
