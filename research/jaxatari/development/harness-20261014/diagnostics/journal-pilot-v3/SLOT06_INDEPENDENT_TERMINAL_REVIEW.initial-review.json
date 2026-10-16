@@ -1,0 +1,247 @@
+{
+  "archive_coverage": {
+    "blocked_paths_not_read": [],
+    "copied_small_own_capsule_files": [
+      "eval_farm1.json",
+      "eval_v2.json",
+      "validation_b.json",
+      "session.json",
+      "inspect_v2.txt",
+      "policy_climb.py",
+      "eval_v3.json",
+      "RUN_NOTES.md",
+      "research.py",
+      "eval_v4.json",
+      "policy_v0.py",
+      "policy_farm203.py",
+      "policy_v4.py",
+      "policy.py",
+      "policy_v5.py",
+      "policy_v1.py",
+      "eval_v5.json",
+      "policy_v6.py",
+      "eval_v6.json",
+      "policy_v2.py",
+      "policy_v3.py",
+      "eval_v7.json",
+      "environment.py",
+      "RUN.md",
+      "policy_farm1.py",
+      "inspect_validation_b.txt",
+      "AGENTS.md",
+      "eval_v1.json",
+      "inspect_eval.py",
+      "eval_farm155.json",
+      "GAME.md",
+      "validation_a.json",
+      "run_trace.py",
+      "lab.py",
+      "TOOLS.md"
+    ],
+    "large_mailbox_history_duplication": false,
+    "original_only_hash_bound_files": [
+      "eval_v6_seed0_history.json",
+      "trace.json",
+      "eval_v5_seed0_history.json",
+      "eval_farm1_seed0_history.json",
+      "eval_v3_seed0_history.json",
+      "validation_b_seed16_history.json",
+      "validation_a_seed11_history.json",
+      "validation_a_seed9_history.json",
+      "validation_b_seed17_history.json",
+      "validation_a_seed8_history.json",
+      "validation_a_seed10_history.json",
+      "eval_v1_seed0_history.json",
+      "eval_v2_seed0_history.json",
+      "eval_v1_seed1_history.json",
+      "validation_b_seed19_history.json",
+      "eval_v4_seed0_history.json",
+      "eval_farm155_seed0_history.json",
+      "eval_v7_seed0_history.json",
+      "validation_b_seed18_history.json",
+      "mailbox/requests/66bf46c2fd2248169587bd4ded72f87c.json",
+      ".python-bin/python3",
+      ".python-bin/python"
+    ],
+    "symlinks_not_followed": true,
+    "threshold_bytes": 1048576
+  },
+  "complete_panel_primary_mean": 1331.25,
+  "completion": {
+    "checkpoint_collection_regions": {
+      "checkpoints": {
+        "encoded_region_bytes": 16,
+        "encoded_region_sha256": "c80bbee2fe979d1add856cc40fce6c192d6264e8de24588255d49243f7a40431",
+        "interpreted_or_unpickled": false,
+        "static_empty_collection": true
+      },
+      "jobs": {
+        "encoded_region_bytes": 11,
+        "encoded_region_sha256": "01c62453044d96515ed22b0c8e18c0d0208840ed8eb6d35e0029d9bd02515ca5",
+        "interpreted_or_unpickled": false,
+        "static_empty_collection": true
+      },
+      "sessions": {
+        "encoded_region_bytes": 11026,
+        "encoded_region_sha256": "233714d4285f79460f81f0b08399326162f820d6f88198bb332f36d617306f49",
+        "interpreted_or_unpickled": false,
+        "static_empty_collection": false
+      }
+    },
+    "closed_producer_and_accounting_scope": "Held finish checks pending/tasks; Broker.close drains evaluation work and shuts down pool, DB and ledger. Retained session/job/checkpoint state is not a process, active work or automatic resume authority.",
+    "held_closed_accounting_identical": true,
+    "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+    "state": "ready-stopped-and-closed"
+  },
+  "final_frame_total": 75539,
+  "finals": [
+    {
+      "decisions": 4651,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 18602,
+      "return": 1475.0,
+      "scoring_eligible": true,
+      "seed": 100001814
+    },
+    {
+      "decisions": 4816,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 19262,
+      "return": 1325.0,
+      "scoring_eligible": true,
+      "seed": 100001815
+    },
+    {
+      "decisions": 5169,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 20673,
+      "return": 1125.0,
+      "scoring_eligible": true,
+      "seed": 100001816
+    },
+    {
+      "decisions": 4251,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 17002,
+      "return": 1400.0,
+      "scoring_eligible": true,
+      "seed": 100001817
+    }
+  ],
+  "freeze_sha256": "2af62b46795ae8c5700ef975670f9a18e9daa361bce258a8d619057dd9900471",
+  "history": {
+    "accounted_bytes_including_branch_metadata": 13307906,
+    "archive_uncompressed_bytes": 22761472,
+    "archive_uncompressed_sha256": "7961c6c5173a9e458863110eda35d57c929c0cd3a704a18dc51e20d67001f6db",
+    "branches": 21,
+    "checkpoint_local_runtime_frames": 99243,
+    "checkpoint_local_runtime_scope": "Local coordinator Runtime counter; independent evaluation workers are separately settled in the global ledger/public history.",
+    "checkpoint_read_method": "Static pickletools opcode scan only; no unpickle, Runtime class loading or reconstruction. Root session/job/handle regions are statically inventoried, without an empty-container eligibility requirement.",
+    "checkpoint_sha256": "cd85d81fb0cadc211a2c4b9a41dfc50a21313b78e1f4387e465b2976e8f9c09c",
+    "compressed_row_bytes": 13302530,
+    "receipt_state_counts": {
+      "completed": 1544
+    },
+    "rows": 24832
+  },
+  "learning_costs": {
+    "charged_native_frames": 99243,
+    "completed_native_frames": 99243,
+    "execution_observed_native_frames": 99243,
+    "frame_ceiling": 100000,
+    "public_history_native_frames": 99243,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "learning_plus_final_frames": 174782,
+  "ledger": {
+    "fold_claim_counts": {
+      "validation-a": 1,
+      "validation-b": 1
+    },
+    "rows": 1426,
+    "settlement_sequence": 1426,
+    "state_rows": [
+      [
+        "settled",
+        1,
+        1426,
+        99243,
+        99243
+      ]
+    ]
+  },
+  "lifecycle": {
+    "known_live_owned_stop_verified": true,
+    "learner_exit_code": -9,
+    "learner_status": "ready_stopped",
+    "native_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 647,
+      "stdout_bytes": 379640
+    },
+    "observed_owned_identities": 3,
+    "stop_reason": "explicit_finish"
+  },
+  "limits": [
+    "Selected known-owned-tree terminal contract only; no universal host/orphan closure claim.",
+    "No independent learner/final conclusions from one slot; shared paired panel is already declared.",
+    "Hash-sealed read-only copy detects changes; no claim of atomic filesystem or privileged-host immutability.",
+    "No Authfiles/values, native session or codex-home were read or archived. No source/runtime/model/game call, signal or Registry/Main write."
+  ],
+  "native_event_observation": {
+    "event_type_counts": {
+      "item.completed": 89,
+      "item.started": 80,
+      "thread.started": 1,
+      "turn.started": 1
+    },
+    "provider_http_requests": null,
+    "provider_token_usage": null,
+    "scope": "CLI event counts are not HTTP/provider counts. Held tool stop has no completed-turn usage record; unknown, not zero.",
+    "uncompressed_bytes": 379640,
+    "usage_records": []
+  },
+  "passive_reader_note": {
+    "error": "Prior reader expected empty sessions. Removed all three empty-container eligibility gates; no Unpickle, production/source change or run retry.",
+    "retained_incomplete_copy": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot06-reader01-incomplete"
+  },
+  "policy_sha256": "caf1a86e28edee2c99ce70dbb50dafd2f2ff975761a43f3d74703b5a6f3dc4cc",
+  "primary_denominator": 4,
+  "read_at_utc": "2026-10-16T20:19:05.332143+00:00",
+  "root_actual_exec_exit": {
+    "receipt": {
+      "bytes": 1207,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SLOT06_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "3677090a707a0984c49dbfed33ec8b0ad3acb783cd4da5cf34c156cc2474d212"
+    },
+    "source": "Root tool result session36276/chunkb88a49; independently bound by Root, not polled here",
+    "value": 0
+  },
+  "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+  "runtime_manifest_sha256": "461abde01f0bec2a336f9bf19efd6f82d6a4fd9cd93003124159234d2643b69e",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-terminal-review-v1",
+  "scoring_contract": {
+    "action_repeat": 4,
+    "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+    "max_decisions": 50000,
+    "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score",
+    "native_frame_horizon": 200000,
+    "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+    "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+    "revision": "jaxatari-bounded-raw-return-v1"
+  },
+  "slot": "B3.control",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "verdict": "finite-terminal-metadata-accounting-and-own-archive-verified"
+}

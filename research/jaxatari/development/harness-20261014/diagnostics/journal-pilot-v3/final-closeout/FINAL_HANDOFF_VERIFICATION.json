@@ -1,0 +1,73 @@
+{
+  "schema": "root-original-six-final-handoff-verification-v1",
+  "at": "2026-10-16T20:39:00.787051+00:00",
+  "decision": "pass",
+  "mode": "read-only-document-and-existing-data-verification",
+  "new_reducer_runtime_policy_or_provider_execution": false,
+  "research_manifest_bound_files_verified": 28,
+  "sealed_research_bytes_equal_original_checkout": true,
+  "historical25_object_equality_verified": true,
+  "historical_ledger_entries_unchanged": true,
+  "relative_markdown_links_verified": 39,
+  "json_files_parsed": 29,
+  "source_pins_still_clean": true,
+  "registry_terminal_sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5",
+  "amended_five_criteria_verified": true,
+  "accepted_original_criteria_in_scope": 26,
+  "unmet_original_O02": true,
+  "all_original_plan_goals_fulfilled": false,
+  "bound_final_files": [
+    {
+      "path": "research/jaxatari/development/harness-20261014/reports/REPORT_021.md",
+      "sha256": "3955428718bf1903c2439858491340c87f960cfcacf127a542e3755658255395",
+      "bytes": 18127
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.md",
+      "sha256": "88d051728df6e38961c8dc27e3809077c651d72b496e52787b4898bea83871c4",
+      "bytes": 8162
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.json",
+      "sha256": "20bea0f7eb73422d83b985f0a6205c49d2cf0db7714c93048ec883ddf66bd288",
+      "bytes": 6395
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/status.json",
+      "sha256": "5ed57d873982faa3971b1dacf59bd3bea6ccc714abe45c8d1a7e8235c71098e6",
+      "bytes": 57088
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "sha256": "8b6844c183e94e6f61056608adeb2b313933ebd753c69a2e5b7318580f31f791",
+      "bytes": 268442
+    },
+    {
+      "path": "consolidation/CONSUMED_PANELS.json",
+      "sha256": "a6f46637e65ec33ea023b0fa74983a43b5fdb87ec210e98ce74f8b845e212da7",
+      "bytes": 730363
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+      "sha256": "f9e886e1fbe912978491bb4c0e746b66fd076ba45cbd306faa7753bd07c54229",
+      "bytes": 8643
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_REDUCTION_ACCEPTANCE.json",
+      "sha256": "cfd3a18908c9e3649f78caa722d3a1dd90ffdc913992261ed811eb58c9eca348",
+      "bytes": 5399
+    }
+  ],
+  "post_review_editorial_update": {
+    "at": "2026-10-16T20:39:58.084180+00:00",
+    "original_report_sha256": "e7aab42ac7490d1a8ae6039e2940f31897623249ee97b98a97af88e7c6e6f40b",
+    "from": "vollständige sechsarmige Prozessrekonstruktion",
+    "to": "vollständige Prozessrekonstruktion aller sechs Learner",
+    "scope": "Six Learners across two assigned arms, not six arms. Only this prose phrase changed; report digest pointers updated in status/ledger."
+  },
+  "staged_whitespace_check": {
+    "result": "pass with inherited original EOF preserved",
+    "command": "git -c core.whitespace=-blank-at-eof diff --cached --check",
+    "default_check_exception": "Sealed original 33f_v2_pure.py bytecopy has an additional blank line at EOF, identical to its frozen source and Research manifest; preserved rather than edited. Other whitespace checks remain enabled."
+  }
+}

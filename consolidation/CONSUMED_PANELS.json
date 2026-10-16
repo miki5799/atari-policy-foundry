@@ -20728,5 +20728,103 @@
     "new_allocations": 0,
     "study_complete": false,
     "scope": "Earlier4 unchanged; explicit MEMORY read85 has bounded timing, validation/final policy distinction retained. Failed fourth arm remains in ITT; live sixth contents not read."
+  },
+  "harness_journal_v3_pilot_slot06_terminal_20261016": {
+    "status": "completed-known-owned-closed-and-reconciled",
+    "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+    "slot": "B3.control",
+    "actual_supervisor_exit_code": 0,
+    "native_learner_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+    "record_sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+    "learning_frames": 99243,
+    "learning_frame_ceiling": 100000,
+    "learning_uncertain_frames": 0,
+    "final_frames": 75539,
+    "final_episodes": 4,
+    "evaluation_seeds": [
+      100001814,
+      100001815,
+      100001816,
+      100001817
+    ],
+    "final_returns": [
+      1475.0,
+      1325.0,
+      1125.0,
+      1400.0
+    ],
+    "complete_panel_primary_mean": 1331.25,
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "registry_terminal_after_sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5",
+    "new_allocations": 0,
+    "panel_scope": "Original B3 panel shared only with original journal arm; six starts fully consumed, no successor.",
+    "series_close_gate_sha256": "6875377d2ca73b0cac249a690fea01959ebfc4388628fedf2c366a9e4ca0dc9f",
+    "historical_scope": "Terminal evidence at this cut; final all-six reducer/process handoff separately linked."
+  },
+  "harness_journal_v3_pilot_slot06_process_coding_20261016": {
+    "status": "all-six-closed-original-slots-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "7c1312cf48a35463cb71b10cb1a23a2f22b45b28fc36be427088ffd9d3afcdfe",
+    "research_commit": "708d045641016feecb5f3d47b64a83823f39b4d0",
+    "coded_slots": 6,
+    "new_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "scope": "Earlier5 unchanged; control retrospective notes not treatment reassignment. Unknown exact earlier patches/reread/utility retained. No extra runs or retrospective instrumentation."
+  },
+  "harness_journal_v3_original_six_program_closeout_20261016": {
+    "status": "complete-under-human-amended-closeout",
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_021.md",
+    "report_sha256": "3955428718bf1903c2439858491340c87f960cfcacf127a542e3755658255395",
+    "handoff": {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.json",
+      "sha256": "20bea0f7eb73422d83b985f0a6205c49d2cf0db7714c93048ec883ddf66bd288",
+      "bytes": 6395
+    },
+    "root_reduction_acceptance": {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_REDUCTION_ACCEPTANCE.json",
+      "sha256": "cfd3a18908c9e3649f78caa722d3a1dd90ffdc913992261ed811eb58c9eca348",
+      "bytes": 5399
+    },
+    "root_final_acceptance": {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+      "sha256": "f9e886e1fbe912978491bb4c0e746b66fd076ba45cbd306faa7753bd07c54229",
+      "bytes": 8643
+    },
+    "original_starts": 6,
+    "terminal_successes": 5,
+    "terminal_failures": 1,
+    "unexecuted_original_slots": 0,
+    "live_original_slots": 0,
+    "original_assigned_pairs": 3,
+    "complete_pairs": 2,
+    "learning_frames": 544434,
+    "separate_final_frames": 311605,
+    "total_native_frames": 856039,
+    "nested_final_episodes": 20,
+    "full_study_primary": null,
+    "missing_reason": "Original B2 journal TelemetryQuotaError before Finals",
+    "available_two_pair_mean": 68.75,
+    "available_mean_scope": "Two complete pairs only, selection warning; not full-study primary",
+    "provider_requests": null,
+    "provider_tokens": null,
+    "registry_sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5",
+    "registry_cursor": 100001818,
+    "registry_records": 155,
+    "all_twelve_reserved_starts_consumed_by_at_least_one_original_arm": true,
+    "additional_allocations": 0,
+    "additional_provider_requests_in_analysis": 0,
+    "additional_game_frames_in_analysis": 0,
+    "frozen_reducer_actual_calls": 1,
+    "all_six_slot_analysis_complete": true,
+    "O01_original_finite_completion_accepted": true,
+    "O02_original_effect_goal_unmet": true,
+    "accepted_original_items_in_scope": 26,
+    "all_original_plan_goals_fulfilled": false,
+    "further_program_execution_authorized": false,
+    "historical_entries_retain_their_original_cuts": true
   }
 }

@@ -1,5 +1,43 @@
 # Current research state
 
+## Report021: original six-series program closed — 16 October 2026
+
+This entry supersedes earlier live/pending continuation cuts below. The human
+amended the development goal to final accounting, unchanged frozen analysis and
+reproducible handoff of exactly the original six Learners. All five closeout
+criteria are fulfilled: six terminal statuses (five successes, one technical
+failure), all three original pairs retained, bounded process review, final
+research finding and consistent handoff. No original slot remains live/unstarted.
+
+544,434 learning plus311,605 separate Finalframes =856,039 native frames;20
+nested natural episodes across five valid panels, two complete pairs. Actual
+costs reconcile, four uncertainty/gap counters0. Provider requests/tokens/money
+unknown. Original B2 journal failed on telemetry admission before Finals, not
+a zero score or established journal-caused failure. Frozen reducer ran once,
+exit0, no new game/provider calls: B1+412.5, B2null, B3-275. Full-three-pair primary,
+SD/SE/min/max remain null;68.75 is only the selected two-complete-pair mean.
+
+O01's original finite all-Learner/failure-analysis criterion is accepted. O02's
+complete original journal-effect question remains unmet. The prior25 accepted
+scopes are unchanged;26 finite acceptances do not fulfill every broad original
+research goal. Assigned journal instruction, actual use, control spontaneous
+notes and unknown timing/reuse remain separate. No compliance filter/relabeling.
+
+Study33f87a14622ade465a31c5c049758bb912c61026; runtime898ed7484edd9293fc19c03b80a0ea1d693e78fb.
+Final Research8f9ccfb0842cd772e1a936ce0ad4568884d0c683; process708d045641016feecb5f3d47b64a83823f39b4d0.
+Registry155records/cursor100001818, SHA72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5.
+All12 reserved distinct starts consumed by at least one original arm; no new
+allocation/retry/resume/extension/replication. Historic implementation index and
+reports retain their dated scopes, with separate editorial/reissue records.
+
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_021.md.
+Handoff: research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.md and.json.
+Final decision: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json.
+The development program ends here under the human amendment. Further games,
+experiments, harnessintegration and general robustness are proposals only for a
+separate subsequent Paper task. Only the already approved private documentation
+branch is published; this step does not publish local main/runtime/dashboard.
+
 ## Report020: fifth accepted; last original control running — 16 October 2026
 
 Five original slots are terminal: four successes and one technical failure.

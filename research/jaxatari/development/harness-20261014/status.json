@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T20:03:07.606256+00:00",
-  "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
+  "updated_at": "2026-10-16T20:38:03.101617+00:00",
+  "goal": "Abschließende Bilanz, eingefrorene Auswertung und reproduzierbare Übergabe ausschließlich der ursprünglichen Sechs-Learner-Serie nach menschlichem Abschlussauftrag vom16Oktober2026.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
-  "status": "active",
+  "status": "complete-under-amended-original-six-closeout",
   "agents_max_including_coordinator": 4,
   "independent_discovery": "Only fresh sanitized capsules; this tracker and coordinator history are excluded.",
   "work_branches": {
@@ -51,13 +51,16 @@
       "intended_goal": "Streuung des Lernverfahrens und Unsicherheit eines Methodenunterschieds werden sichtbar.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "actual-six-slot-pilot-in-progress",
-      "completion_verified": false,
+      "status": "accepted-original-finite-all-six-assignment-analysis",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
-        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+        "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/RESULT.md",
+        "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCTION.json"
       ],
-      "remaining": "Execute original slots5–6 unchanged; retain all six outcomes and missingness; code actual use under unchanged definitions and run frozen reducer. B2 journal failed before Finals; all-three-pair primary is unavailable. Assess original O01/O02 completion separately; failure documentation does not answer the missing primary effect."
+      "remaining": "Original finite criterion fulfilled: all six outcomes and failure jointly analysed, Finals nested, pair-level uncertainty/missingness respected. Full three-pair effect remains unavailable; no further execution in this program."
     },
     {
       "id": "O02",
@@ -65,13 +68,16 @@
       "intended_goal": "Der Beitrag einer bestimmten Scaffold-Komponente zum Lernprozess und Ergebnis wird verständlich.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "actual-six-slot-pilot-in-progress",
+      "status": "unmet-original-effect-question-at-amended-program-closeout",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py",
-        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+        "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/RESULT.md",
+        "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCTION.json"
       ],
-      "remaining": "Execute original slots5–6 unchanged; retain all six outcomes and missingness; code actual use under unchanged definitions and run frozen reducer. B2 journal failed before Finals; all-three-pair primary is unavailable. Assess original O01/O02 completion separately; failure documentation does not answer the missing primary effect."
+      "remaining": "Original full journal-effect question remains unanswered because B2 journal Finalpanel is missing. Contract, assigned instruction and bounded actual use are evidenced. No zero imputation, use filter, replacement or further experiment; future Paper question only."
     },
     {
       "id": "O03",
@@ -538,7 +544,10 @@
     "reports/REPORT_015.md",
     "reports/REPORT_016.md",
     "reports/REPORT_017.md",
-    "reports/REPORT_018.md"
+    "reports/REPORT_018.md",
+    "reports/REPORT_019.md",
+    "reports/REPORT_020.md",
+    "reports/REPORT_021.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -685,42 +694,46 @@
     "o13_interpretation_erratum": "5ce853d3e0ebae4262079e56b9b19a8379e28c12"
   },
   "latest_report_scope": {
-    "report": "REPORT_020.md",
-    "report_sha256": "6a4a1d2666ebe29a4f29b1c4e88f8abc833a8b97f0b9e444abebc7f56d4a688e",
+    "report": "REPORT_021.md",
+    "report_sha256": "3955428718bf1903c2439858491340c87f960cfcacf127a542e3755658255395",
     "actual_pilot_learner_starts": 6,
-    "terminal_pilot_learners": 5,
-    "successful_terminal_pilot_learners": 4,
+    "terminal_pilot_learners": 6,
+    "successful_terminal_pilot_learners": 5,
     "failed_terminal_pilot_learners": 1,
-    "live_pilot_learners_at_cut": 1,
-    "accepted_terminal_learning_frames": 445191,
-    "accepted_terminal_final_frames": 236066,
-    "accepted_terminal_final_episodes": 16,
-    "complete_pairs": 1,
+    "live_pilot_learners_at_cut": 0,
+    "accepted_terminal_learning_frames": 544434,
+    "accepted_terminal_final_frames": 311605,
+    "accepted_terminal_total_frames": 856039,
+    "accepted_terminal_final_episodes": 20,
+    "complete_pairs": 2,
     "full_study_primary": null,
+    "available_two_complete_pair_mean": 68.75,
     "provider_requests": null,
     "provider_token_usage": null,
-    "verified_items_in_scope": 25,
-    "open_items": [
-      "O01",
+    "verified_items_in_scope": 26,
+    "unmet_original_items": [
       "O02"
     ],
-    "qualification": "Last original run live; retained terminal job records are permitted, missing B2 journal panel remains missing."
+    "amended_program_complete": true,
+    "all_original_plan_goals_fulfilled": false
   },
   "execution_mode": {
-    "mode": "full-plan-active-scoped-provider-export-gates",
+    "mode": "completed-original-six-program-no-further-execution",
     "decided_by": "user",
     "decision_date": "2026-10-16",
-    "real_provider_requests_allowed": true,
-    "independent_learner_inference_allowed": true,
+    "real_provider_requests_allowed": false,
+    "independent_learner_inference_allowed": false,
     "authorization_record": "research/jaxatari/development/harness-20261014/diagnostics/EXECUTION_AUTHORIZATION_20261016.json",
-    "goal_scope": "Full development plan active; O01/O02 remain incomplete until all-slot actual pilot evidence. O20 is accepted only for selected 6.1/xhigh. Existing contract, budget, isolation, freeze, content-export and reservation gates apply.",
+    "goal_scope": "Human amended closeout: terminal statuses, full original assignment, frozen reducer/missingness, observable process coding, research finding and consistent reproducible handoff. No extra experiments/integration/robustness work; unmet original goals remain visible.",
     "broad_local_tests_only_restriction_lifted": true,
     "latest_explicit_export_consent": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json",
     "latest_explicit_export_scope": "Exactly six fixed v3 pilot Learners and bound productive contents/target approved directly by the human; serial 6.1/xhigh, 100K/7200s each, separate local finals; no retry/replacement/extension.",
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
-    "automatic_o20_retry_allowed": false
+    "automatic_o20_retry_allowed": false,
+    "further_program_execution_allowed": false,
+    "scope_note": "Human amended closeout complete. Historic authorization evidence remains historical; it does not authorize additional runs, repetitions, integration or robustness work."
   },
-  "current_work": "Report020: five original slots terminal (four successes/one technical failure), last B3 control actually running. All six original starts used; no further Learners authorized. Original full-three-pair primary missing; O01/O02 open.",
+  "current_work": "None. Original six-series program ended after final frozen analysis and reproducible handoff. O02 remains an unmet original research question; future experiments/integration/robustness require a separate Paper task.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -737,26 +750,29 @@
     "root_admission_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ADMISSION_ACCEPTANCE.json"
   },
   "subsequent_process_coding": {
-    "slot": "B3.journal_instruction",
-    "research_commit": "3ae45482d29e43ebf5d9e7f6c3089e4ecd519e68",
-    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
-    "root_acceptance_sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
-    "coded_slots": 5,
-    "scope": "All190 projected events and28 manifest files verified; earlier4 unchanged; read85 after measurements and later Finalpolicy distinct from Bvalidation. No filter or overall effect claim."
+    "slot": "B3.control",
+    "research_commit": "708d045641016feecb5f3d47b64a83823f39b4d0",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "7c1312cf48a35463cb71b10cb1a23a2f22b45b28fc36be427088ffd9d3afcdfe",
+    "coded_slots": 6,
+    "scope": "All six assigned arms coded under unchanged worksheet, controls may have spontaneous notes and remain controls, unknowns retained. Final finding and Root closeout accepted; no new instrumentation/repeat."
   },
   "pilot_progress": {
-    "terminal_slots": 5,
-    "successful_terminal_slots": 4,
+    "terminal_slots": 6,
+    "successful_terminal_slots": 5,
     "failed_terminal_slots": 1,
     "remaining_unstarted_slots": 0,
-    "accepted_terminal_learning_frames": 445191,
-    "accepted_terminal_final_frames": 236066,
-    "complete_pair_count": 1,
+    "accepted_terminal_learning_frames": 544434,
+    "accepted_terminal_final_frames": 311605,
+    "complete_pair_count": 2,
     "first_pair_difference_journal_minus_control": 412.5,
     "full_study_primary": null,
     "full_study_primary_missing_reason": "B2 journal failed before Finals",
     "provider_usage": null,
-    "live_original_slot": "B3.control"
+    "live_original_slot": null,
+    "accepted_terminal_total_frames": 856039,
+    "accepted_terminal_final_episodes": 20,
+    "additional_learners_authorized": false
   },
   "prior_slot01_process_coding": {
     "slot": "B1.journal_instruction",
@@ -795,5 +811,40 @@
     "root_acceptance_sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
     "coded_slots": 4,
     "scope": "Failure archive eligible for same process coding after known-owned closure, no successful Freeze assumed. Earlier3 unchanged; same ITT, timing and unknown patch/read limits."
+  },
+  "previous_unbounded_goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
+  "closeout_contract": "research/jaxatari/development/harness-20261014/PROGRAM_CLOSEOUT_CONTRACT_20261016.md",
+  "prior_slot05_process_coding": {
+    "slot": "B3.journal_instruction",
+    "research_commit": "3ae45482d29e43ebf5d9e7f6c3089e4ecd519e68",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
+    "coded_slots": 5,
+    "scope": "All190 projected events and28 manifest files verified; earlier4 unchanged; read85 after measurements and later Finalpolicy distinct from Bvalidation. No filter or overall effect claim."
+  },
+  "final_program_closeout": {
+    "completed": true,
+    "all_five_human_criteria_fulfilled": true,
+    "acceptance": {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+      "sha256": "f9e886e1fbe912978491bb4c0e746b66fd076ba45cbd306faa7753bd07c54229",
+      "bytes": 8643
+    },
+    "handoff": {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.json",
+      "sha256": "20bea0f7eb73422d83b985f0a6205c49d2cf0db7714c93048ec883ddf66bd288",
+      "bytes": 6395
+    },
+    "research_manifest": {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/MANIFEST.json",
+      "sha256": "a90539e180d4e58bfe106b5a3963d7d3c381c7c545f5e0b5d4e655b361e6ff77",
+      "bytes": 4295
+    },
+    "O01_accepted_finite": true,
+    "O02_original_goal_unmet": true,
+    "other25_historical_scopes_unchanged": true,
+    "all_original_plan_goals_fulfilled": false,
+    "future_work_proposals_only": true,
+    "additional_program_runs_authorized": false
   }
 }

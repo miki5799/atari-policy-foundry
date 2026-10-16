@@ -1,0 +1,14 @@
+{
+  "schema": "root-research-wording-erratum-v1",
+  "at": "2026-10-16T20:36:14.775182+00:00",
+  "source": {
+    "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/RESULT.md",
+    "sha256": "6949a9c750e8f5fb3d426a0330b61e378d9a1ffc5623068d533d287aecd7b478",
+    "bytes": 9146
+  },
+  "original_phrase": "der feste freiwillige Journalanhang in RUN",
+  "clarification": "Fest zugewiesene Journalinstruktion im RUN-Dokument. Die Journalarmzuweisung war keine freiwillige Wahl. Tatsächliche Befolgung wurde beobachtet und mit Unknowns codiert, aber weder als Einschlussfilter noch zur Armneuzuordnung verwendet.",
+  "evidence": "The fixed 566-byte appendix starts with the imperative Use a compact append-only journal; assignment, observed use and spontaneous control notes remain distinct.",
+  "sealed_bundle_modified": false,
+  "new_compliance_gate": false
+}

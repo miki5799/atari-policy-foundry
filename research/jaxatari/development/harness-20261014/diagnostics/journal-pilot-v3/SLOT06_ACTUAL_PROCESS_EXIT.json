@@ -1,0 +1,21 @@
+{
+  "schema": "root-journal-v3-actual-supervisor-terminal-observation-v1",
+  "recorded_at": "2026-10-16T20:16:44.125275+00:00",
+  "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+  "slot": "B3.control",
+  "actual_exec_session_id": 36276,
+  "actual_supervisor_pid": 99055,
+  "actual_native_learner_pid": 99082,
+  "actual_tool_chunk_id": "b88a49",
+  "actual_supervisor_exit_code": 0,
+  "actual_tool_wait_wall_seconds": 35.445559459,
+  "actual_tool_output": "",
+  "actual_tool_session_continues": false,
+  "observation": "Root actual write_stdin of existing original exec36276 returned exit_code0 and no continued session_id. Not inferred from status; no restart/retry.",
+  "root_claim_sha256": "60dd926adf3953458f9dcf1379f620720940693d69e32b82f12ff41960f8f16e",
+  "execution_authority_sha256": "e3481f90ed21513a9523869271142a72b9b3ba4806bbef283f043170fade44e8",
+  "explicit_export_consent_sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+  "scope": "Actual process terminal observation only; independent known-owned closure/accounting/freeze/Finals and postgate pending or separately adopted.",
+  "functions_exec_observation_cell": "871",
+  "successors_authorized": false
+}

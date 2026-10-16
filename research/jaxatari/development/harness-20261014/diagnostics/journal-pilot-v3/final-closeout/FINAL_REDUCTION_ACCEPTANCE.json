@@ -1,0 +1,118 @@
+{
+  "schema": "root-original-six-final-reduction-acceptance-v1",
+  "at": "2026-10-16T20:36:14.775182+00:00",
+  "decision": "accepted-unchanged-full-original-assignment-and-missingness",
+  "original_study_source": "33f87a14622ade465a31c5c049758bb912c61026",
+  "runtime_source": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "inputs_and_actual_execution": [
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/RECORDS.json",
+      "sha256": "850ed6c187efbb345e415b879c7e739b7c71ea9930326c35b9bf30a1965f1155",
+      "bytes": 74863
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/ALLOCATION.json",
+      "sha256": "60ea5f4fd29ce867aa9b43fff79d500938acd7c76e95b7349ea302484cd25445",
+      "bytes": 1191
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/ASSEMBLY.json",
+      "sha256": "afd1bcc00c417dc3f1bedeb653e22f1dd31bb83d657fed2a1434f8a768b2f8aa",
+      "bytes": 3688
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCER_INVOCATION.json",
+      "sha256": "1e5d56fe1aefac29d0f202189a667be6758621cfec4c55485600c8fdf5e043bd",
+      "bytes": 2277
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCER_ACTUAL_EXIT.json",
+      "sha256": "eeb96d630251d28c08ba30fc91505dc57ea9f835e9d182854a712eae1f2e9a38",
+      "bytes": 1318
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCTION.json",
+      "sha256": "0385aa093bdc7def41a19bd016fa795417fa33e372187579c5d3ce0b1247942c",
+      "bytes": 10751
+    }
+  ],
+  "terminal_acceptances": [
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+      "bytes": 5612
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+      "bytes": 5513
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+      "bytes": 5551
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+      "bytes": 5894
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "babb458daecdbb2f943bb48aa9de13fa9a5d936427a53977b3003ac528c15dbb",
+      "bytes": 6059
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+      "bytes": 8162
+    }
+  ],
+  "resource_balance": {
+    "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/RESOURCES.json",
+    "sha256": "153aeb0ccb332ab919fe2069f900dc65405e0e0938760572ac6ac851ccea12ce",
+    "bytes": 7793
+  },
+  "actual_reducer_calls": 1,
+  "actual_exit_code": 0,
+  "actual_tool_chunk": "8792cb",
+  "source_or_reducer_modified": false,
+  "new_provider_calls": 0,
+  "new_game_frames": 0,
+  "new_allocations": 0,
+  "original_attempts": 6,
+  "terminal_successes": 5,
+  "terminal_failures": 1,
+  "permanently_unexecuted": 0,
+  "planned_pairs": 3,
+  "complete_pairs": 2,
+  "valid_learner_panels": 5,
+  "nested_final_episodes": 20,
+  "learning_native_frames": 544434,
+  "final_native_frames": 311605,
+  "total_native_frames": 856039,
+  "charged_observed_completed_reconciled": true,
+  "four_uncertainty_and_gap_counters_each_zero": true,
+  "provider_requests": null,
+  "provider_tokens": null,
+  "monetary_cost": null,
+  "full_study_primary": null,
+  "full_primary_min_max_sd_descriptive_se": null,
+  "pair_differences_journal_minus_control": {
+    "B1": 412.5,
+    "B2": null,
+    "B3": -275.0
+  },
+  "available_two_pair_mean": 68.75,
+  "available_mean_scope": "Selected two complete pairs only; not full-study primary or journal-effect proof.",
+  "missingness": "B2 journal technical TelemetryQuotaError before Final start; missing evidence, not zero score or null/negative effect. No causal journal attribution.",
+  "reducer_metadata_quirk": {
+    "explanation": {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/REDUCER_LIMITATION.json",
+      "sha256": "9cbef0c9842c516f5193d4633b7612089f25ca3c5159d771912ab31c4c3e2e2f",
+      "bytes": 2805
+    },
+    "interpretation": "final:null early return labels B2 journal unallocated and actual_run_id:null despite retained failed lifecycle/reported_actual_run_id and original allocation; keep output unchanged and explain."
+  },
+  "allocation_copy_scope": "Archival bytecopy only; actual invocation used existing analysis-inputs01/ALLOCATION.json unchanged. No new operational allocation."
+}
