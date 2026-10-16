@@ -1,5 +1,19 @@
 # Current research state
 
+## Seaquest finite checkpoint diagnosis reserved — 16 October 2026
+
+Exactly one <=128-native-frame scripted pair is reserved on clean7252985:
+reference16 decisions versus committed-prefix8+8 hardkill/resume, same fresh
+exploration100001803 intentionally reused. Protected100001804/100001805 remain
+reserved-unused. Existing shared registry EX/CAS advanced147 records/next100001806;
+selected retained-source freshness and current canonical ledger were checked.
+Freeze b8771eb binds18127 paths with the declared finite loading/alias scope.
+This reservation consumed0 gameframes. Source-bound before-arm loading gates,
+separate Root claim and final sealed inputs remain required before execution.
+No models/auth/CLI/policyworker/finals/retry/fallback/replacement/extension.
+Evidence: research/jaxatari/development/harness-20261014/diagnostics/seaquest-checkpoint-native.
+The27-point program remains active at18 verified; O17 is not yet complete.
+
 ## King Kong finite local variation measured — 16 October 2026
 
 One reserved six-phase native diagnostic completed on5eef312/8758595 after

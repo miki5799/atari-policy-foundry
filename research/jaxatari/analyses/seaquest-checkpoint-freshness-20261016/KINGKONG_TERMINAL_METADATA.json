@@ -1,0 +1,56 @@
+{
+  "candidate_overlap": [],
+  "committed_entry_native_frames": 0,
+  "committed_entry_reserved_seeds": [
+    100001798,
+    100001799,
+    100001800,
+    100001801,
+    100001802
+  ],
+  "committed_entry_status": "reserved-unused",
+  "interpretation": "Latest shared registry terminal accounts for actual KingKong work; stale reserved-only committed ledger must not be mistaken for fresh seeds. All KingKong reserved seeds end802, no overlap with these three candidates. Root will reconcile its terminal documentation separately.",
+  "main_commit": "5d193c7e75ff81c8bc1e4d22814aa8debe25f857",
+  "main_ledger_sha256": "1e021d2e40c984b7ed5542ee5990a3643f279be27ff80f53d73508b99a0deacf",
+  "registry_terminal_snapshot": {
+    "accounting": {
+      "actual_native_frame_lower_bound": 24576,
+      "actual_native_frame_upper_bound": 24576,
+      "charged_native_frames": 24576,
+      "completed_native_frames": 24576,
+      "execution_observed_native_frames": 24576,
+      "ledger_artifacts_after_sha256": {
+        "budget-ledger.sqlite": "0f08dbbc52af10cf2424dd5981e3ddc090a1c23b34e90c7b503a0d13b58ebc4f"
+      },
+      "ledger_artifacts_before_sha256": {
+        "budget-ledger.sqlite": "0f08dbbc52af10cf2424dd5981e3ddc090a1c23b34e90c7b503a0d13b58ebc4f"
+      },
+      "ledger_sha256": "0f08dbbc52af10cf2424dd5981e3ddc090a1c23b34e90c7b503a0d13b58ebc4f",
+      "maximum_reserved_scope": 24576,
+      "reservation_rows": 6144,
+      "resume_or_repeat": false,
+      "status": "read-only-ledger",
+      "uncertain_charged_native_frames": 0,
+      "uncertainty_retained": false
+    },
+    "all_reserved_seeds": [
+      100001798,
+      100001799,
+      100001800,
+      100001801,
+      100001802
+    ],
+    "closure_verified": true,
+    "lock_mode": "preexisting O_RDONLY + LOCK_SH",
+    "next_seed": 100001803,
+    "protected_reserved_unused_seeds": [
+      100001801,
+      100001802
+    ],
+    "root_result_sha256": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245",
+    "sha256": "d976d8bc87bfce2481f36efb01ef5af1cf34e30870d70d938d237a02f2ff2f26",
+    "state": "reserved-unused",
+    "status": "consumed-terminal"
+  },
+  "scope": "Latest KingKong terminal is not ignored while canonical committed Mainentry is still reservation-only."
+}
