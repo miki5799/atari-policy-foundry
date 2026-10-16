@@ -2,23 +2,28 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Four S/B/R blocks still
-request 12 serial searches / 48 opportunities, maximum 20.4M frames without Z,
-R−B primary exploratory. Root boundedly accepted driver a4b1a7413f33c0a676ea441d5449cdcfb30f912f,
-native zero-work broker diagnosis abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3, and read
-allocator 3a5605b50d057174f2d4e464ba85e16ddc3c66fd with seven synthetic tests.
-Exactly one Root-authorized pure reservation is complete: registry 155->167,
-cursor 100001818->100001870, SHA256 1b9d1681f55eda65a9a321186a80c3d9f1e76ef884f88011a8caf85a66456b88.
-All 52 starts 100001818–100001869 are reserved-unused, roles shared within block
-S/B/R only; no reallocation. Study models/frames/evaluation jobs remain 0; the
-historical non-game generation diagnosis remains 1. Source code stays separate.
-STOP before study launch: native CLI environment_context includes cwd and
-workspace_roots; planned generation roots disclose arm/slot. Equal user-prompt
-bytes do not mean equal full model contexts. Neutral opaque roots are being
-implemented, not accepted; source/contract revision and study authorization
-remain open. Preserve proposal01 and the 52 seeds. No study is authorized.
-Report: research/jaxatari/paper/harness-causal-20261016/REPORT_004.md.
-Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
+This current cut supersedes dated snapshots below. Four S/B/R blocks request
+12 serial searches / 48 opportunities, maximum 20.4M frames without Z,
+R−B primary exploratory. Root boundedly accepted source
+cb583b682239cee5f4c69c2fbc220aa628a99a1f including the neutral opaque cwd-root fix,
+one metadata-only reservation amendment and twelve real read-only prepares.
+All twelve returned exact_content_match; no study execution is authorized.
+The frozen scientific plan is f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d;
+readiness SHA256 335860f5b7971ea9acf8e13be496254aface060002a245b4a2e97d019eb0fc44.
+Registry remains 167 entries / cursor 100001870 after the amendment, SHA256
+d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324.
+The same 52 starts 100001818–100001869 remain reserved-unused, A2/V3/F8 shared
+within block S/B/R only; no reallocation. Study model generations, frames,
+broker starts and evaluation jobs remain 0; the historical non-game generation
+diagnosis remains 1. Source code stays separate. Opaque paths remove the
+concrete arm/slot labels; only first-slot user payloads are byte-identical,
+not complete native model contexts. Provider availability, quota capacity and
+study effects were not established by prepare. The remaining decision is the
+explicit resource/execution authorization for this exact frozen package.
+Portable review bundle: research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/READY.md
+and READINESS_MANIFEST.json (47 listed files plus the manifest, unchanged).
+REPORT_004.md preserves the historical pre-fix stop. Entry and current contract:
+research/jaxatari/paper/harness-causal-20261016/STATUS.md and STUDY_EXECUTION_CONTRACT_DRAFT.md.
 
 ## Paper harness causal study preparation — 16 October 2026
 

@@ -1,0 +1,67 @@
+{
+  "f_starts": [
+    {
+      "episode_id": "paper-sbr-v1-b4-f1",
+      "seed": 100001862
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f2",
+      "seed": 100001863
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f3",
+      "seed": 100001864
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f4",
+      "seed": 100001865
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f5",
+      "seed": 100001866
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f6",
+      "seed": 100001867
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f7",
+      "seed": 100001868
+    },
+    {
+      "episode_id": "paper-sbr-v1-b4-f8",
+      "seed": 100001869
+    }
+  ],
+  "panel_starts": {
+    "A": [
+      {
+        "episode_id": "paper-sbr-v1-b4-a1",
+        "seed": 100001857
+      },
+      {
+        "episode_id": "paper-sbr-v1-b4-a2",
+        "seed": 100001858
+      }
+    ],
+    "V": [
+      {
+        "episode_id": "paper-sbr-v1-b4-v1",
+        "seed": 100001859
+      },
+      {
+        "episode_id": "paper-sbr-v1-b4-v2",
+        "seed": 100001860
+      },
+      {
+        "episode_id": "paper-sbr-v1-b4-v3",
+        "seed": 100001861
+      }
+    ]
+  },
+  "reservation_id": "sbr:5db495dbbc3e84779ace347ed3be874b972e673a73f6e4ed293b7936c165ae8e:paper-sbr-v1-b4-b-20261017",
+  "schema_version": 1,
+  "search_id": "paper-sbr-v1-b4-b-20261017",
+  "status": "reserved",
+  "study_plan_sha256": "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d"
+}

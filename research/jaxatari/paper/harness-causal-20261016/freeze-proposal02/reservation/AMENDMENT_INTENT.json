@@ -1,0 +1,381 @@
+{
+  "amendment_plan": {
+    "blocks": [
+      {
+        "block_id": "B1",
+        "f_starts": [
+          {
+            "episode_id": "paper-sbr-v1-b1-f1",
+            "seed": 100001823
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f2",
+            "seed": 100001824
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f3",
+            "seed": 100001825
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f4",
+            "seed": 100001826
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f5",
+            "seed": 100001827
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f6",
+            "seed": 100001828
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f7",
+            "seed": 100001829
+          },
+          {
+            "episode_id": "paper-sbr-v1-b1-f8",
+            "seed": 100001830
+          }
+        ],
+        "panel_starts": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b1-a1",
+              "seed": 100001818
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-a2",
+              "seed": 100001819
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b1-v1",
+              "seed": 100001820
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-v2",
+              "seed": 100001821
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-v3",
+              "seed": 100001822
+            }
+          ]
+        },
+        "searches": [
+          {
+            "arm": "R",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-r-20261017",
+            "search_id": "paper-sbr-v1-b1-r-20261017"
+          },
+          {
+            "arm": "S",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-s-20261017",
+            "search_id": "paper-sbr-v1-b1-s-20261017"
+          },
+          {
+            "arm": "B",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-b-20261017",
+            "search_id": "paper-sbr-v1-b1-b-20261017"
+          }
+        ]
+      },
+      {
+        "block_id": "B2",
+        "f_starts": [
+          {
+            "episode_id": "paper-sbr-v1-b2-f1",
+            "seed": 100001836
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f2",
+            "seed": 100001837
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f3",
+            "seed": 100001838
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f4",
+            "seed": 100001839
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f5",
+            "seed": 100001840
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f6",
+            "seed": 100001841
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f7",
+            "seed": 100001842
+          },
+          {
+            "episode_id": "paper-sbr-v1-b2-f8",
+            "seed": 100001843
+          }
+        ],
+        "panel_starts": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b2-a1",
+              "seed": 100001831
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-a2",
+              "seed": 100001832
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b2-v1",
+              "seed": 100001833
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-v2",
+              "seed": 100001834
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-v3",
+              "seed": 100001835
+            }
+          ]
+        },
+        "searches": [
+          {
+            "arm": "R",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-r-20261017",
+            "search_id": "paper-sbr-v1-b2-r-20261017"
+          },
+          {
+            "arm": "S",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-s-20261017",
+            "search_id": "paper-sbr-v1-b2-s-20261017"
+          },
+          {
+            "arm": "B",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-b-20261017",
+            "search_id": "paper-sbr-v1-b2-b-20261017"
+          }
+        ]
+      },
+      {
+        "block_id": "B3",
+        "f_starts": [
+          {
+            "episode_id": "paper-sbr-v1-b3-f1",
+            "seed": 100001849
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f2",
+            "seed": 100001850
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f3",
+            "seed": 100001851
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f4",
+            "seed": 100001852
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f5",
+            "seed": 100001853
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f6",
+            "seed": 100001854
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f7",
+            "seed": 100001855
+          },
+          {
+            "episode_id": "paper-sbr-v1-b3-f8",
+            "seed": 100001856
+          }
+        ],
+        "panel_starts": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b3-a1",
+              "seed": 100001844
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-a2",
+              "seed": 100001845
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b3-v1",
+              "seed": 100001846
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-v2",
+              "seed": 100001847
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-v3",
+              "seed": 100001848
+            }
+          ]
+        },
+        "searches": [
+          {
+            "arm": "B",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-b-20261017",
+            "search_id": "paper-sbr-v1-b3-b-20261017"
+          },
+          {
+            "arm": "S",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-s-20261017",
+            "search_id": "paper-sbr-v1-b3-s-20261017"
+          },
+          {
+            "arm": "R",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-r-20261017",
+            "search_id": "paper-sbr-v1-b3-r-20261017"
+          }
+        ]
+      },
+      {
+        "block_id": "B4",
+        "f_starts": [
+          {
+            "episode_id": "paper-sbr-v1-b4-f1",
+            "seed": 100001862
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f2",
+            "seed": 100001863
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f3",
+            "seed": 100001864
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f4",
+            "seed": 100001865
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f5",
+            "seed": 100001866
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f6",
+            "seed": 100001867
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f7",
+            "seed": 100001868
+          },
+          {
+            "episode_id": "paper-sbr-v1-b4-f8",
+            "seed": 100001869
+          }
+        ],
+        "panel_starts": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b4-a1",
+              "seed": 100001857
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-a2",
+              "seed": 100001858
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b4-v1",
+              "seed": 100001859
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-v2",
+              "seed": 100001860
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-v3",
+              "seed": 100001861
+            }
+          ]
+        },
+        "searches": [
+          {
+            "arm": "S",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-s-20261017",
+            "search_id": "paper-sbr-v1-b4-s-20261017"
+          },
+          {
+            "arm": "R",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-r-20261017",
+            "search_id": "paper-sbr-v1-b4-r-20261017"
+          },
+          {
+            "arm": "B",
+            "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-b-20261017",
+            "search_id": "paper-sbr-v1-b4-b-20261017"
+          }
+        ]
+      }
+    ],
+    "coordination": {
+      "main_commit": "4ae5dd78e913ec4b99bfb781c3946930e2f60072",
+      "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror"
+    },
+    "original_allocation_plan": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/allocation-input.json",
+      "sha256": "5db495dbbc3e84779ace347ed3be874b972e673a73f6e4ed293b7936c165ae8e"
+    },
+    "original_allocation_receipt": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/REGISTRY_ALLOCATION.json",
+      "sha256": "5ad96766fc32a7b8b78a31445aa7f7809da3fe39ae8fe31737f6cacbce35ebbc"
+    },
+    "original_registry_before": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/REGISTRY_BEFORE_ALLOCATION.json",
+      "sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5"
+    },
+    "output_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal02/reservation",
+    "registry": {
+      "lock_identity": [
+        16777233,
+        256448974
+      ],
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+      "sha256": "1b9d1681f55eda65a9a321186a80c3d9f1e76ef884f88011a8caf85a66456b88"
+    },
+    "schema_version": 1,
+    "serial_search_order": [
+      "paper-sbr-v1-b1-r-20261017",
+      "paper-sbr-v1-b1-s-20261017",
+      "paper-sbr-v1-b1-b-20261017",
+      "paper-sbr-v1-b2-r-20261017",
+      "paper-sbr-v1-b2-s-20261017",
+      "paper-sbr-v1-b2-b-20261017",
+      "paper-sbr-v1-b3-b-20261017",
+      "paper-sbr-v1-b3-s-20261017",
+      "paper-sbr-v1-b3-r-20261017",
+      "paper-sbr-v1-b4-s-20261017",
+      "paper-sbr-v1-b4-r-20261017",
+      "paper-sbr-v1-b4-b-20261017"
+    ],
+    "source": {
+      "commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016"
+    },
+    "study_plan": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal02/scientific-plan.json",
+      "sha256": "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d"
+    }
+  },
+  "amendment_plan_sha256": "edb46b68b5214d9a01f83344145e38aeb67a2d23f9ffbb618a549ea32772f90c",
+  "approval_sha256": "32890771f8780e6d57ee1b967e7fda0b7114aa978b7cdf2e56dd420b40b90996",
+  "at": "2026-10-16T23:01:04.634478+00:00",
+  "intended_registry_after_sha256": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324",
+  "registry_before_sha256": "1b9d1681f55eda65a9a321186a80c3d9f1e76ef884f88011a8caf85a66456b88",
+  "schema_version": 1,
+  "state": "metadata-amendment-attempt-no-search-authority"
+}

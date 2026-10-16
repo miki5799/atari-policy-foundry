@@ -1,0 +1,8 @@
+{
+  "allocator_sha256": "67fdae5966ae0abf6b0c3df6bbaf5c1bd093b311cfb8586fdc7719745d7dff49",
+  "amender_sha256": "ca3f936352751f89d29594d904d91624485d0253eebb0d1066f03a5453b29420",
+  "amendment_execution_authorized": true,
+  "amendment_plan_sha256": "edb46b68b5214d9a01f83344145e38aeb67a2d23f9ffbb618a549ea32772f90c",
+  "approval_reference": "Rootentscheidung vom 2026-10-17 im Koordinationsauftrag /root an /root/runtime_readiness: genau EIN vorbereitendes Metadaten-Amendment dieses unveraenderten Plans nach cb583b68-Fix, Scientificplan f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d. Registry1b9d1681->d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324, weiterhin167Rows/Cursor100001870, nur source_commit/study_plan_sha256/reservation_file/reservation_sha256/reservation_amendment in denselben12Rows. Keine neue Zuweisung oder Studienausfuehrung, keine Mainaenderung, Driverstarts, Broker, Auth, Modelle oder Spiele; bei CASfehler/Unklarheit keine Wiederholung.",
+  "schema_version": 1
+}

@@ -1,0 +1,129 @@
+{
+  "amendment_plan_sha256": "edb46b68b5214d9a01f83344145e38aeb67a2d23f9ffbb618a549ea32772f90c",
+  "files": [
+    {
+      "bytes": 6718,
+      "path": "COMMAND_SEQUENCE.md",
+      "sha256": "7e0fb99698367b2eb71b5c2bdfa0d930e82192f84fa32533cbc9d1c7d370e26d"
+    },
+    {
+      "bytes": 7774,
+      "path": "REVIEW.md",
+      "sha256": "674ae7adbbff7bdfa8fa0a576c79bf953fa23e2fd7dec5b7fe0f04198960920d"
+    },
+    {
+      "bytes": 24342,
+      "path": "REVIEW_INDEX.json",
+      "sha256": "34ff5aac76502508fee2f155c09ad287691e4419d80ec928e63642417d3e58fb"
+    },
+    {
+      "bytes": 11270,
+      "path": "amendment-input.json",
+      "sha256": "edb46b68b5214d9a01f83344145e38aeb67a2d23f9ffbb618a549ea32772f90c"
+    },
+    {
+      "bytes": 21701,
+      "path": "amendment-preview.json",
+      "sha256": "6fa8703e1f3a262b4ad40d5819fcd6eba9b2f5db3f0fb3b499bf1c458292caab"
+    },
+    {
+      "bytes": 22328,
+      "path": "draft-bindings.json",
+      "sha256": "2caa855303dc38c5ccaa6b7150deb01d3ea963bc378cce74d9e0fa6d9ab5b580"
+    },
+    {
+      "bytes": 5159,
+      "path": "generation-roots.json",
+      "sha256": "771a6ce9895ef0daa6dfb4a23843b9d3ec6d060394cb3250bfa1022bc473dc8b"
+    },
+    {
+      "bytes": 5309,
+      "path": "inputs/KINGKONG_BASE_BRIEF.md",
+      "sha256": "710e2e9375062439aa58406b7215faf219030f7fcec4a500bffbfd091a590b25"
+    },
+    {
+      "bytes": 806829,
+      "path": "inputs/runtime-identity.json",
+      "sha256": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7"
+    },
+    {
+      "bytes": 13712,
+      "path": "predecessor-evidence.json",
+      "sha256": "283749baa0aad0b0a56c283916490304128e5c4e98f867162c9044c23e448317"
+    },
+    {
+      "bytes": 1857,
+      "path": "randomization.json",
+      "sha256": "4c7dd61a3107ecb81d9a14e4e9d5b00d96f00b4230f183d18a46cce29b5409c7"
+    },
+    {
+      "bytes": 28507,
+      "path": "scientific-plan.json",
+      "sha256": "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b1-b-20261017.draft.json",
+      "sha256": "c3281eae992faae9c143f0517f51a860cffad61c8fc54a72550474c6a05e4b41"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b1-r-20261017.draft.json",
+      "sha256": "fbedb501e36de54f0e90773a6761982318e4ef60f50930efd7d0f61541c3a0dd"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b1-s-20261017.draft.json",
+      "sha256": "94be100404308c0b44233180dd183b7cadeb828ef36f5f49d602489c2cea2463"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b2-b-20261017.draft.json",
+      "sha256": "4b308b8561ff57711f5e040756f7b4b048aa578cb17f4aa48760cebc527b58d8"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b2-r-20261017.draft.json",
+      "sha256": "870697cfc40c2e2a4fab40fff269e284963fa4675b755574d00b262200bfb328"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b2-s-20261017.draft.json",
+      "sha256": "8c233aa467a21717a35e79f30d4aaf055ebc4d2da7b768b9d03da68692f1443a"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b3-b-20261017.draft.json",
+      "sha256": "30afaa91301fb9d7ff89a3e44e1f5d7c87d4237752e5b13a94cb392d33c7fac1"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b3-r-20261017.draft.json",
+      "sha256": "9223b353cc07346c5646faf69e68a55e3e88e4b10418e11c3d4423d1395a2701"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b3-s-20261017.draft.json",
+      "sha256": "80ba46de4cffc86bd7d5ce32a4f0a4980e756fd9b8d9ac1d8cbafdbdd62fc436"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b4-b-20261017.draft.json",
+      "sha256": "f9232f255d0016dd2dc0f24958f9b3584c98e52719bf2b13bfeb7be7eeff2100"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b4-r-20261017.draft.json",
+      "sha256": "d9c3181b80d337311211586f35b2d826fc90c879ba02d6fff1163ad8a1256dc7"
+    },
+    {
+      "bytes": 830512,
+      "path": "search-plans/paper-sbr-v1-b4-s-20261017.draft.json",
+      "sha256": "767a0558b0ca8b4ec21e44507e992295d4a0edf903340e55fab757cc0b443552"
+    }
+  ],
+  "manifest_excludes_itself": true,
+  "schema_version": 1,
+  "scientific_plan_sha256": "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d",
+  "status": "private-review-only-metadata-amendment-and-study-execution-not-authorized"
+}
