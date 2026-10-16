@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T17:44:08.501393+00:00",
+  "updated_at": "2026-10-16T18:04:48.337524+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -51,12 +51,13 @@
       "intended_goal": "Streuung des Lernverfahrens und Unsicherheit eines Methodenunterschieds werden sichtbar.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "prepared-not-executed",
+      "status": "actual-six-slot-pilot-in-progress",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
       ],
-      "remaining": "Execute all six fixed fresh learner slots after actual allocation, canonical reservation, runtime/evaluator freeze, concrete export review and Rootauthority; retain all outcomes and analyze at learner/pair level. Six actual local capsules are prepared, not admitted or started."
+      "remaining": "Complete remaining five original fresh contexts, preserve all outcomes/missingness, code actual journal usage and analyze all three pairs at learner level. First actual slot alone is no method-effect estimate."
     },
     {
       "id": "O02",
@@ -64,12 +65,13 @@
       "intended_goal": "Der Beitrag einer bestimmten Scaffold-Komponente zum Lernprozess und Ergebnis wird verständlich.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "prepared-not-executed",
+      "status": "actual-six-slot-pilot-in-progress",
       "completion_verified": false,
       "evidence": [
-        "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py"
+        "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py",
+        "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json"
       ],
-      "remaining": "Execute the isolated journal instruction comparison on the same six fixed slots and common Completion runtime; establish actual instruction use and retain failure/nonuse/null/negative outcomes. Actual passive capsules are not learner results."
+      "remaining": "Complete remaining five original fresh contexts, preserve all outcomes/missingness, code actual journal usage and analyze all three pairs at learner level. First actual slot alone is no method-effect estimate."
     },
     {
       "id": "O03",
@@ -718,30 +720,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": {
-    "scope": "First original v3 journal Learner actually running; other five slots unstarted. Root tracks actual exec session, terminal reconciliation then successor.",
-    "reservation": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json",
-    "source": "33f87a14622ade465a31c5c049758bb912c61026",
-    "runtime": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
-    "registry_at_reservation_sha256": "88b8949e8d740c953cf3812503dce593f44d80fadeaffbe84b3da780567dbf69",
-    "provider_export_allowed_by_this_record": true,
-    "root_admission_acceptance_sha256": "503296121e363390de89b7071a9dc12ef535bbec190bfc409d9dd46b59df70ef",
-    "explicit_pilot_consent_sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
-    "actual_started_learner_runs": 1,
-    "active_slot": "B1.journal_instruction",
-    "active_exec_session_id": 77109,
-    "actual_first_learner_started_at": "2026-10-16T17:41:59.364222+00:00",
-    "actual_first_learner_safety_deadline": "2026-10-16T19:41:59.364222+00:00",
-    "latest_accounting_cut": {
-      "charged_native_frames": 5072,
-      "execution_observed_native_frames": 5072,
-      "completed_native_frames": 5072,
-      "public_history_native_frames": 5072,
-      "uncertain_charged_native_frames": 0
-    },
-    "actual_new_game_frames_at_cut": 5072,
-    "scope_note": "Live counters are a dated cut; actual current/terminal data stays in private run artifacts."
-  },
+  "current_work": "Actual slot1 accepted after Supervisor exit0, known-owned held stop, reconciled99169 learning/77843 final frames,4valid natural finals. Original slot2 control pending one-launch authority; five remaining fixed slots unstarted. O01/O02 remain open until all-six analysis.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",

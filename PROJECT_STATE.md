@@ -1,5 +1,27 @@
 # Current research state
 
+## First journal pilot completed; original control slot next — 16 October 2026
+
+B1.journal_instruction completed on the unchanged 898ed Supervisor. Root observed
+actual exec session 77109 terminate with exit 0. The held finish caused the
+verified owned-tree learner stop (-9); capture drained, pending jobs/receipts and
+all four uncertainty/gap counters are zero. Independent SQL/history/hash readback
+and Root review reconcile 99,169 learning frames, with A/B one fold consumed each.
+Four natural local finals used 77,843 actual frames and returned 875/1175/1325/975;
+complete-panel mean 1087.5. This is one learner with four nested final episodes,
+not four independent learners or a journal-effect estimate. Provider requests and
+tokens remain unknown because the stopped turn has no completed usage record.
+
+One unchanged finite loading pass serves both slot1 postgate and slot2 pregate;
+no second invocation is claimed. Root accepted a hash-sealed read-only copy of
+48 small own capsule files; large originals remain hash-bound for process coding.
+The next original B1.control remains subject to separate Root one-launch authority
+and exclusive claim, under the same explicit six-run consent and100K/7200s caps.
+No final score, prior policy or notes enter its fresh capsule. O01/O02 remain open
+until all six original slots and all three pairs have been analyzed. No retries,
+replacement, resume or budget extension; Main/runtime stay local.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json.
+
 ## First independent journal pilot Learner running — 16 October 2026
 
 The first original slot B1.journal_instruction has actually started on the pinned

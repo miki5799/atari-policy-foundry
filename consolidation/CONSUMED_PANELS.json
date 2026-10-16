@@ -20296,5 +20296,44 @@
     "final_episodes_started": 0,
     "scope": "First actual Learner is live; this is not a terminal result or final consumption record. Current costs are retained in private status/ledger/history; no retry/resume.",
     "actual_private_auth_imports": 1
+  },
+  "harness_journal_v3_pilot_slot01_terminal_20261016": {
+    "status": "completed-known-owned-closed-and-reconciled",
+    "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+    "slot": "B1.journal_instruction",
+    "actual_supervisor_exit_code": 0,
+    "native_learner_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+    "record_sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+    "learning_frames": 99169,
+    "learning_frame_ceiling": 100000,
+    "learning_uncertain_frames": 0,
+    "final_frames": 77843,
+    "final_episodes": 4,
+    "evaluation_seeds": [
+      100001806,
+      100001807,
+      100001808,
+      100001809
+    ],
+    "final_returns": [
+      875.0,
+      1175.0,
+      1325.0,
+      975.0
+    ],
+    "complete_panel_primary_mean": 1087.5,
+    "final_frame_ceiling_each": 200000,
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "provider_usage_scope": "Unobserved aborted turn may lack usage; unknown not zero. Native frame costs complete.",
+    "additional_seeds": 0,
+    "panel_scope": "Existing four starts shared with predeclared B1.control only; no allocation/refund/retry.",
+    "original_open_points": [
+      "O01",
+      "O02"
+    ],
+    "all_six_slot_analysis_complete": false
   }
 }
