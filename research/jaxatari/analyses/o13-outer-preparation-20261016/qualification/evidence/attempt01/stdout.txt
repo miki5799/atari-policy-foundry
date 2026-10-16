@@ -1,0 +1,1 @@
+{"tests": 5, "failures": 0, "errors": 0, "forbidden_implementation_modules_loaded": [], "native_frames": 0, "actual_popen_kernel_worker_cli_sdk_model_auth_registry_authority": 0, "scope": "Five synthetic metadata groups only, no real Root authority or execution"}

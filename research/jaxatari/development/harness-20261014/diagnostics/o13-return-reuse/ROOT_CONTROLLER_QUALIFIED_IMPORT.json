@@ -1,0 +1,154 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:32:32.809190+00:00",
+  "imports": [
+    {
+      "commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "directory": "research/jaxatari/analyses/o13-outer-preparation-20261016",
+      "files": {
+        "CONTRACT.md": {
+          "sha256": "1ef15f6c13393acac50e25829f105d0eb0ba57b1d656476dc98f4e1fc51f0172",
+          "bytes": 10067
+        },
+        "CONTROLLER_CONTRACT.md": {
+          "sha256": "54335b132c6c80cd7d1bd69702ee2051b4315ae2fb02b417a7ce12a20b26225e",
+          "bytes": 7282
+        },
+        "CONTROLLER_SOURCE_MAP.json": {
+          "sha256": "226bfdfb1710e47963e39e610bf4ef4be2cc46a87a0c3e303e6c7167aea0e1e3",
+          "bytes": 2900
+        },
+        "SOURCE_MAP.json": {
+          "sha256": "64aaee7de04b78de1ef0ae5fb93edc09424b2732e9b25e958eb5048eb8983604",
+          "bytes": 5889
+        },
+        "contract.json": {
+          "sha256": "9189efe850dfd129323ca807160a5f925a15b2952493b7dc13b86a86671ddadb",
+          "bytes": 3303
+        },
+        "controller-qualification/EVIDENCE.json": {
+          "sha256": "2d65b4141e3920461dd0e39a83e5fcc34723edb149b9d5f230a5cfa4ac833999",
+          "bytes": 5535
+        },
+        "controller-qualification/MANIFEST.json": {
+          "sha256": "1b1ef5bf1ab2ce90ffd9ed9e71e4437fc834e43c8ce6ba0625533a1d36c1e591",
+          "bytes": 1098
+        },
+        "controller-qualification/RESULT.md": {
+          "sha256": "4ba18bb33283d04bc6341e83cdc1f945913a7a656b6d1bd1f5894619aae1bdfb",
+          "bytes": 1619
+        },
+        "controller-qualification/evidence/attempt01/EXECUTION.json": {
+          "sha256": "9bdfef5f58c6b090dd7b40e99d098cf0a5f9f488c3255bd8624cf5211265f914",
+          "bytes": 162
+        },
+        "controller-qualification/evidence/attempt01/INVOCATION.json": {
+          "sha256": "25b7431adbc711c3aff4dc30e3ebbac6472733ed17c766c6241f107bc85b2faf",
+          "bytes": 893
+        },
+        "controller-qualification/evidence/attempt01/RESULT.json": {
+          "sha256": "7e3a5a8a1c51806a3c258c41e258c0ce98dbefbce1419c7d742d2f85f263ea0a",
+          "bytes": 1740
+        },
+        "controller-qualification/evidence/attempt01/stderr.txt": {
+          "sha256": "d3dce1d1bba368cf6d46d51a9527b81bb5d73c3bf4507ee69aabfac17574fc71",
+          "bytes": 1066
+        },
+        "controller-qualification/evidence/attempt01/stdout.txt": {
+          "sha256": "9a9a4efa8830b27a3c43568a6c5200163e46e01e0279e46940943d2a4b489932",
+          "bytes": 1586
+        },
+        "controller.py": {
+          "sha256": "fde128f77e88c8631da6043d3cf521462b3c0d63bed1ab3d40dd74f3137aae26",
+          "bytes": 16704
+        },
+        "cost_receipt.py": {
+          "sha256": "ea9a060b4ec4eb997fcd9988a616069e98f521b826b1c03b6aed92c6b174aa92",
+          "bytes": 9535
+        },
+        "outer_adapter.py": {
+          "sha256": "002db924be3ba5226669684d1906fda96ec572ae494fa85cf56d1e8754c5a895",
+          "bytes": 26467
+        },
+        "qualification/EVIDENCE.json": {
+          "sha256": "11e42cdeddccf03032e6c20f88088be2245d1e0c526dc656dbcd6220462c1bec",
+          "bytes": 2450
+        },
+        "qualification/MANIFEST.json": {
+          "sha256": "24d53edeb9e463c5e331d527356a3e806a80575e5aab58c418d5a259b3414d15",
+          "bytes": 995
+        },
+        "qualification/RESULT.md": {
+          "sha256": "26f4e6c306716715340f0d54e18f4a2bf3a9fc0144f19074bf17b1ec360c5930",
+          "bytes": 820
+        },
+        "qualification/evidence/attempt01/INVOCATION.json": {
+          "sha256": "5f5db16293a9079ce861e0ad99887b62fb7eb122310a6a3e69130139611d0f02",
+          "bytes": 712
+        },
+        "qualification/evidence/attempt01/RESULT.json": {
+          "sha256": "c562f07e3873ba9f2cbc9dc43e3403919776983eff52e1c9c09eda01808f3f5c",
+          "bytes": 1147
+        },
+        "qualification/evidence/attempt01/stderr.txt": {
+          "sha256": "d63651f8b4b2d9d8734559c1734970199e32033342bc722fe519fa649c8648df",
+          "bytes": 850
+        },
+        "qualification/evidence/attempt01/stdout.txt": {
+          "sha256": "981e7a9c012119d206d5ecf0f7f3944025693b4fb72f51bbcca93d82be4b4bf8",
+          "bytes": 264
+        },
+        "qualified/loading_closure.py.txt": {
+          "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4",
+          "bytes": 7081
+        },
+        "qualified/outer_supervisor.py.txt": {
+          "sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+          "bytes": 9581
+        },
+        "qualified/process_tree.py.txt": {
+          "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+          "bytes": 6729
+        },
+        "qualify_adapter.py": {
+          "sha256": "13bc986531d4f881582a493dd6098aef9f697cf6e8f3518ad6756fe62efbb2fc",
+          "bytes": 13295
+        },
+        "qualify_controller.py": {
+          "sha256": "e98a8f5ea1d8ce07a40317f6c552783dfc5097434292f1ad71a6393e1a69da7a",
+          "bytes": 12348
+        }
+      }
+    },
+    {
+      "commit": "be791c80b2d6fbd7eac4f7ce33226dc6a16e712a",
+      "directory": "research/jaxatari/analyses/o13-controller-source-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "506db88555921345071e0a1859ec06dc5e9a9d7e67cbc2673692304d7812d7bb",
+          "bytes": 197
+        },
+        "REVIEW.json": {
+          "sha256": "66df58f324fbb27b1083a9f116fa1a0715b67ea1be07aae72309de075255b3e7",
+          "bytes": 7347
+        }
+      }
+    },
+    {
+      "commit": "be791c80b2d6fbd7eac4f7ce33226dc6a16e712a",
+      "directory": "research/jaxatari/analyses/o13-four-case-analyzer-source-review-20261016/follow-up-57c3",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "5ee526a4fa1a6a491b6edde4eadb0771874dedffdc1fcd76ec611466467612ed",
+          "bytes": 197
+        },
+        "REVIEW.json": {
+          "sha256": "7ee9329460e56303d34a4d8b726b703c68707d48e6091613c29171145e73ae8f",
+          "bytes": 2040
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

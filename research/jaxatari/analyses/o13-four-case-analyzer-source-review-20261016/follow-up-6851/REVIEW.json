@@ -1,0 +1,73 @@
+{
+  "schema": "o13-four-case-analyzer-operations-source-follow-up-v1",
+  "at_utc": "2026-10-16T14:20:54.673536+00:00",
+  "source_commit": "6851d93b8a733e5f28e9080eb5603a15eed091af",
+  "prior_source_commit": "2d0b34c3e18918142ab521b3b5f3f61bc8e084ef",
+  "prior_review_commit": "badf8874e76c1d4b1a19e7ec1db67b830fe2e903",
+  "analysis_plan_commit": "c9de586a28fe6ce5f8041334bd539e4422ffdf31",
+  "verdict": "both-prior-findings-closed-no-additional-required-fix-from-narrow-source-reading",
+  "source_files": {
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/analyze.py": {
+      "bytes": 44142,
+      "sha256": "8459164fbedd337bfb097904b63d6a1df758e91722938525adef3b3530eb85a5",
+      "read_from_exact_git_commit": true
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/README.md": {
+      "bytes": 12098,
+      "sha256": "1e5d37b3ee79dcdfbac4c1c191730c76f4fe52f8c1b8b4bb6561dd94a6e0ab06",
+      "read_from_exact_git_commit": true
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/MANIFEST.json": {
+      "bytes": 1693,
+      "sha256": "ea81546dc55e484d42930c7e6f599aca2f4922ead7b9baaaf922dfc8790242e3",
+      "read_from_exact_git_commit": true
+    }
+  },
+  "source_read_boundary": "Working analyze.py changed during review to distinguish empty stdout from an ACK. Final source identities here are taken from exact6851Gitbytes. That subsequent delta is not attributed to6851 and requires its own pin.",
+  "closed_findings": [
+    {
+      "id": "F1",
+      "resolution": "Exact signed int HUD values now match the selected40786projection; bool and ambiguous HUD fields remain rejected.",
+      "scope": "Source compatibility only; no actual trace occurrence or executed test claimed."
+    },
+    {
+      "id": "F2",
+      "resolution": "Excess validated decisions and a positive actual endpoint with a different count/end independently invalidate eligibility. A shorter technically open Publicprefix alone preserves an otherwise confirmed complete return.",
+      "scope": "Static branch review; synthetic cases remain unexecuted."
+    }
+  ],
+  "cost_derivation_review": {
+    "receipt_schema": "o13-root-case-cost-v1",
+    "raw_roles": [
+      "outer",
+      "result",
+      "progress",
+      "stdout_ack"
+    ],
+    "same_buffer_binding": "Explicit raw inputs are cached once; reference size/hash, JSON parse and strict progress checks use the same bytes.",
+    "verified_prefix": "Exact alternating47d before/after JSONL, sequential decisions, admitted repeat4, confirmed increments1..4, optional result/ACK identity and counter checks, plus raw Outer known-group-empty declaration. Charged=confirmed+pending, observed=completed=confirmed, pending0or4, casecap16384.",
+    "unverifiable_start": "Conservative charged/uncertain16384, observed/completed null; partially readable evidence does not upgrade the declared state.",
+    "no_launch": "All raw roles and exits null plus explicit Root no-launch declaration produce zero; explicitly not independent OS absence proof.",
+    "reconciliation": "Derived dimensions are compared with receipt.accounting and the four-slot view; contradictory known costs are not accepted. Collector exit is compared with raw Outer; adapter exit stays separate.",
+    "time_and_missingness": "Outer time is independently read from bound raw Outer; unknown times are not inferred from case sums. Four slots and known partial sums remain explicit.",
+    "pending_delta": "The subsequently edited empty-stdout-as-no-ACK behavior is not present in6851 and is not credited here.",
+    "scope": "Checks the selected finite declared control-flow rule from bytes, not actual Root control flow, kernel ownership, Main/Registry authority or causal skill CPU usage."
+  },
+  "unchanged_scope": [
+    "Exactly4fixedslots/2pairs, primary mean only with both complete pairs, no fallback or reselection.",
+    "Own-trajectory public-window definitions and null/negative findings remain allowed.",
+    "Exactly3syntheticgroups are proposed, not implemented or run at reviewed source."
+  ],
+  "reviewer_effects": {
+    "analyzer_invocations": 0,
+    "syntax_import_or_tests": 0,
+    "public_or_native_dataset_reads": 0,
+    "runtime_policy_collector_observer_sdk_auth": 0,
+    "game_frames_registry_authority": 0
+  },
+  "limits": [
+    "No full analyzer correctness or runtime qualification from source reading.",
+    "No actual four-case output, O13 empirical completion or execution authority.",
+    "Original2d findings and untested source history remain unchanged."
+  ]
+}

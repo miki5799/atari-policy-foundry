@@ -1,0 +1,9 @@
+{
+  "schema": "operations-review-manifest-v1",
+  "files": {
+    "REVIEW.json": {
+      "bytes": 7347,
+      "sha256": "66df58f324fbb27b1083a9f116fa1a0715b67ea1be07aae72309de075255b3e7"
+    }
+  }
+}

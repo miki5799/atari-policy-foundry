@@ -1,0 +1,47 @@
+{
+  "groups_executed": 3,
+  "groups_passed": 3,
+  "limits": [
+    "One qualifier invocation; no repeated qualification",
+    "All generated files retained; group2 inputs and several branch variants existed only in memory and remain defined by exact source snapshots, not invented raw files",
+    "Fixture returns/frames/Outer times are invented test metadata, not actual gameplay or operating costs",
+    "No real four-case results or Root execution authority examined",
+    "No actual native comparison or O13 closure"
+  ],
+  "original_raw_file_n": 183,
+  "original_raw_total_bytes": 134674,
+  "post_source_gate": true,
+  "raw_archive": {
+    "bytes": 19415,
+    "path": "attempt01-all-synthetic-raw.tar.gz",
+    "sha256": "fe02a6cbcd48852342f8997f9abec3742d23c88a6be1c10e430734939b1fa7ed"
+  },
+  "raw_qualification_sha256": "0bae9b863f50135902475d30d4616b192afd130a95b27b7504e3848b87251ff2",
+  "runtime_native_policy_collector_observer_sdk_models_auth_registry": 0,
+  "schema": "o13-analyzer-synthetic-evidence-v1",
+  "source_bytes_unchanged_before_curation": true,
+  "source_commit": "57c3455cefadb4fa21dd11eb2edd6d4df7c874b3",
+  "source_files": {
+    "MANIFEST.json": {
+      "bytes": 2124,
+      "git_blob_sha1": "ee93abbc37979e3dc9a646beef0f1769027690aa",
+      "sha256": "425227a327fdd88bb420935467ed6addce2dd68c1d6bbd4be2442cff4981761e"
+    },
+    "README.md": {
+      "bytes": 13763,
+      "git_blob_sha1": "e29fb30831e97a2c63cc1e23ea068b3f6b5732b1",
+      "sha256": "21b4b6639923a6d6d90ef0531923f1ddf85917db031881caca843b89b0bb1610"
+    },
+    "analyze.py": {
+      "bytes": 45167,
+      "git_blob_sha1": "a0365a54e759b605936d1febb4f63b1056e4e306",
+      "sha256": "d3fccec8e0d6b953c516f41bd08e5527c8bdbe1b1e4244055898805a5fa39387"
+    },
+    "qualify_synthetic.py": {
+      "bytes": 25191,
+      "git_blob_sha1": "cf787763c9f156c9f1f0e9d5d857e0f83e9e79fa",
+      "sha256": "86eb67a0f693f41151aba65f500e4a0b3c5d175e1900889c0ea3101bf7a14f46"
+    }
+  },
+  "status": "passed-local-synthetic-only"
+}

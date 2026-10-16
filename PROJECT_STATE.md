@@ -1,5 +1,23 @@
 # Current research state
 
+## O13 learned-skill local comparison reserved — 16 October2026
+
+One fixed four-case original/return_position-body-ablation comparison on reused
+development starts100001796/797 is reserved, <=65536nativeframes/4096decisions
+per case<=16384frames,120s case/600s series. Collector47d, adapter/controller051b;
+18,044current file/loading paths checked. Root finite bridge binds unchanged
+v412 worker/isolation and historical120s trusted-group qualification, corrected
+Collector fault checks, separate adapter/controller5+5metadata groups and peers.
+Analyzer57c/149be has3synthetic groups; predeclared fixed4slots/2pairs, no fallback
+mean for incomplete pairs. Registry149/next100001806 unchanged; no newseeds/guards.
+This commit records0gameframes and no runtime/model/auth/learner/final execution.
+Separate actual canonical claim and Rootauthority are required before the single
+series. prep02 builder limitation retained; prep03+Root metadata readback adopted.
+Program23/27 accepted;O01/O02/O13/O20 remain open. Localtests-only applies.
+Evidence:research/jaxatari/development/harness-20261014/diagnostics/o13-return-native.
+Older entries retain their original cuts and limitations.
+
+
 ## Original27 criteria audited; O13 local components prepared —16 October2026
 
 Report012 confirms23 scoped completions/four open:O01/O02/O13/O20. Independent

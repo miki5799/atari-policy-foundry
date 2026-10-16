@@ -1,0 +1,33 @@
+{
+  "schema": "o13-controller-qualification-manifest-v1",
+  "files": {
+    "EVIDENCE.json": {
+      "sha256": "2d65b4141e3920461dd0e39a83e5fcc34723edb149b9d5f230a5cfa4ac833999",
+      "bytes": 5535
+    },
+    "RESULT.md": {
+      "sha256": "4ba18bb33283d04bc6341e83cdc1f945913a7a656b6d1bd1f5894619aae1bdfb",
+      "bytes": 1619
+    },
+    "evidence/attempt01/EXECUTION.json": {
+      "sha256": "9bdfef5f58c6b090dd7b40e99d098cf0a5f9f488c3255bd8624cf5211265f914",
+      "bytes": 162
+    },
+    "evidence/attempt01/INVOCATION.json": {
+      "sha256": "25b7431adbc711c3aff4dc30e3ebbac6472733ed17c766c6241f107bc85b2faf",
+      "bytes": 893
+    },
+    "evidence/attempt01/RESULT.json": {
+      "sha256": "7e3a5a8a1c51806a3c258c41e258c0ce98dbefbce1419c7d742d2f85f263ea0a",
+      "bytes": 1740
+    },
+    "evidence/attempt01/stderr.txt": {
+      "sha256": "d3dce1d1bba368cf6d46d51a9527b81bb5d73c3bf4507ee69aabfac17574fc71",
+      "bytes": 1066
+    },
+    "evidence/attempt01/stdout.txt": {
+      "sha256": "9a9a4efa8830b27a3c43568a6c5200163e46e01e0279e46940943d2a4b489932",
+      "bytes": 1586
+    }
+  }
+}

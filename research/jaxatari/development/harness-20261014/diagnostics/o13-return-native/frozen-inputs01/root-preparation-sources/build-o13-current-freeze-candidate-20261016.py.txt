@@ -1,0 +1,77 @@
+"""One explicit finite freeze candidate, no reservation, authority or imports of Runtime."""
+import argparse, datetime, hashlib, json, os, subprocess, types
+from pathlib import Path
+
+ROOT=Path('/Users/mikaelhailu/dev/atari_policy_foundry_mirror')
+SOURCE=Path('/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror')
+PIN='47dfea900c668865ccde4c707f4f4a5cf0b669a6'
+ADAPTER_ROOT=ROOT/'.local/harness-o13-outer-20261016'
+BASE=Path('research/jaxatari/analyses/o13-outer-preparation-20261016')
+OLD=ROOT/'.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015'
+PREP=ROOT/'.local/jaxatari/diagnostics/harness-o13-return-native-20261016/preparation01'
+TARGET=ROOT/'.local/jaxatari/diagnostics/harness-o13-return-native-20261016/preparation03'
+H=lambda raw:hashlib.sha256(raw).hexdigest()
+def git(root,*a):return subprocess.check_output(['/usr/bin/git','-C',str(root),*a])
+def write(name,value):
+ raw=(json.dumps(value,indent=2,allow_nan=False)+'\n').encode()
+ with (TARGET/name).open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ if (TARGET/name).read_bytes()!=raw:raise OSError('Freeze candidate readback differs')
+ return H(raw)
+def bound(path,expected=None):
+ raw=path.read_bytes()
+ if expected is not None:assert H(raw)==expected
+ return raw
+def add_source(files,root,pin,relative):
+ raw=bound(root/relative)
+ assert raw==git(root,'show',pin+':'+str(relative))
+ files[str(root/relative)]=H(raw)
+
+p=argparse.ArgumentParser();p.add_argument('--adapter-commit',required=True);a=p.parse_args()
+assert len(a.adapter_commit)==40
+for root,pin in ((SOURCE,PIN),(ADAPTER_ROOT,a.adapter_commit)):
+ assert git(root,'rev-parse','HEAD').decode().strip()==pin and not git(root,'status','--porcelain').strip()
+TARGET.mkdir(parents=True,exist_ok=False)
+old=json.loads(bound(OLD/'runtime-freeze.json','29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423'))
+snapshot=json.loads(bound(OLD/'dependency-byte-snapshot.json','ed15a53399977a0c917c255b170222cc3bc058fa360403fc8368273f92d178af'))
+closure=json.loads(bound(OLD/'external-library-closure-normalized.json','79686c413f5c38dd8791ac412acda00d92388b163497afb97e6be19e30ec26a5'))
+baseline=json.loads(bound(PREP/'BASELINE_RECHECK.json'))
+assert baseline['status']=='baseline-matches' and baseline['execution_authorized'] is False
+tree_raw=bound(PREP/'loading-tree-baseline.json',baseline['tree_record_sha256']);tree=json.loads(tree_raw)
+files={name:row['sha256'] for name,row in snapshot['files'].items()}
+files.update(closure['external_files'])
+files.update({name:row['sha256'] for name,row in closure['external_load_paths'].items()})
+for path in (Path(old['executable_invocation']),Path(old['binary_resolved_pin']['path']),Path(old['executable_invocation']).parent.parent/'pyvenv.cfg'):
+ files[str(path)]=H(path.read_bytes())
+assert files[old['binary_resolved_pin']['path']]==old['binary_resolved_pin']['sha256']
+cb=Path('research/jaxatari/analyses/seaquest-return-skill-20261016')
+source_map=json.loads((SOURCE/cb/'SOURCE_CLOSURE.json').read_bytes())
+for name in source_map['new_source_files']:add_source(files,SOURCE,PIN,cb/name)
+add_source(files,SOURCE,PIN,cb/'SOURCE_CLOSURE.json')
+for name in source_map['unchanged_selected_family_files']:add_source(files,SOURCE,PIN,Path(name))
+adapter_files=['outer_adapter.py','CONTRACT.md','contract.json','qualified/outer_supervisor.py.txt','qualified/process_tree.py.txt','qualified/loading_closure.py.txt']
+controller_files=['controller.py','cost_receipt.py','CONTROLLER_CONTRACT.md']
+for name in adapter_files+controller_files:add_source(files,ADAPTER_ROOT,a.adapter_commit,BASE/name)
+loading={**tree,'files':dict(sorted(files.items()))}
+candidate={'schema':'o13-current-runtime-freeze-candidate-v1','status':'candidate-awaiting-root-qualification-review',
+ 'source_root':str(SOURCE),'source_commit':PIN,'adapter_root':str(ADAPTER_ROOT),'adapter_commit':a.adapter_commit,
+ 'runtime_package_asset_closure_complete':False,'policy_isolation_verified':False,'outer_hardkill_supervisor_qualified':False,
+ 'native_game_path':old['native_game_path'],'files':loading['files'],'loading_manifest':loading,
+ 'executable_invocation':old['executable_invocation'],'binary_resolved_pin':old['binary_resolved_pin'],
+ 'package_asset_snapshot':old['package_asset_snapshot'],'external_library_closure':old['external_library_closure'],
+ 'package_root_resolutions':{str(Path(root)):str(Path(root).resolve(strict=True)) for root in snapshot['roots']},
+ 'package_directory_aliases':{str(path):str(path.resolve(strict=True)) for root in snapshot['roots'] for path in Path(root).rglob('*') if path.is_symlink() and path.is_dir()},
+ 'execution_authorized':False,'limitations':['Finite chosen package/data/source/alias byte closure; static selected-arm64 external load closure only. OS/dyldcache/computed dlopen excluded. No continuous filesystem or crash/powerloss guarantee. Historical120s trusted PG topology proof is a separate component, not a new universal host claim.'],
+ 'preparation':{'at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'builder_sha256':H(Path(__file__).read_bytes()),'baseline_sha256':H((PREP/'BASELINE_RECHECK.json').read_bytes()),'native_frames':0}}
+helper_path=ADAPTER_ROOT/BASE/'outer_adapter.py'
+module=types.ModuleType('o13_passive_adapter');module.__file__=str(helper_path)
+exec(compile(bound(helper_path,files[str(helper_path)]),str(helper_path),'exec'),module.__dict__)
+candidate_sha=write('runtime-freeze-candidate.json',candidate)
+try:
+ result=module.loading_gate(candidate)
+except BaseException as error:
+ write('LOADING_RECHECK_FAILURE.json',{'status':'failed-retained','type':type(error).__name__,'message':str(error),'candidate_sha256':candidate_sha,'native_frames':0})
+ raise
+for root,pin in ((SOURCE,PIN),(ADAPTER_ROOT,a.adapter_commit)):
+ assert git(root,'rev-parse','HEAD').decode().strip()==pin and not git(root,'status','--porcelain').strip()
+sha=write('LOADING_RECHECK.json',{'status':'finite-current-loading-check-passed','candidate_sha256':candidate_sha,'gate':result,'native_frames':0,'execution_authorized':False})
+print(json.dumps({'status':'candidate-loading-passed','candidate_sha256':candidate_sha,'recheck_sha256':sha,'frozen_paths':len(files),'native_frames':0}))

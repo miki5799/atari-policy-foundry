@@ -1,0 +1,61 @@
+{
+  "schema": "o13-four-case-analyzer-operations-source-review-v1",
+  "at_utc": "2026-10-16T14:09:23.819722+00:00",
+  "source_commit": "2d0b34c3e18918142ab521b3b5f3f61bc8e084ef",
+  "analysis_plan_commit": "c9de586a28fe6ce5f8041334bd539e4422ffdf31",
+  "verdict": "two-narrow-source-corrections-required-before-qualification",
+  "source_files": {
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/analyze.py": {
+      "bytes": 32372,
+      "sha256": "9d36c4073fdff7554a54ff1a5c7a745ebe85c2ae6ff5f27b4bc979cff18572cc"
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/README.md": {
+      "bytes": 8589,
+      "sha256": "3338ae0aed61e62edb43497941b9310813b1403a24257727668ba516e52e04cf"
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/MANIFEST.json": {
+      "bytes": 1421,
+      "sha256": "df96e3bd5c88f35a894308ee9e8f59b53ef96c93d48bc94f47d4125160ccf1e8"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "location": "analyze.py public_observation HUD validation",
+      "issue": "uint rejects negative public Lives/OxygenBar/CollectedDivers even though selected40786projection explicitly preserves raw signed Seaquest HUD scalars",
+      "required": "Accept exact signed int HUD values from chosen projection; retain finite/bool/type/schema checks and public O2<10 semantics",
+      "evidence_scope": "Source compatibility only; no claim that new actual traces contain negative HUD",
+      "producer_source": "40786dfbf43ae2ceb391d3915a3658a60e769469:research/jaxatari/scaffolds/common/projection.py seaquest pack and decode"
+    },
+    {
+      "id": "F2",
+      "location": "analyze.py403-419 trace/result reconciliation",
+      "issue": "More validated transitions than confirmed result decisions can escape when total frames match and the equality-only full-trace block is skipped",
+      "counterexample": "Eligible declared result1decision/2frames/game_over/return7; validated trace2transitions each1frame, rewards0+7, game_over. Frame/return sums equal yet decision counts contradict",
+      "required": "Independently reject excess validated transitions or positive complete-endpoint count contradiction; missing or short technically open Publicprefix alone must not erase otherwise confirmed eligible gameplay",
+      "evidence_scope": "Static counterexample, not executed"
+    }
+  ],
+  "aligned_scope": [
+    "Exactly4fixedslots/2pairs and no selection/replacement/fallback; primary mean only when both pairs complete",
+    "Own trajectory reconstruction after divergence, original Lives/Surface/cache order,256afterstate limit and agreed visible AABB gap",
+    "Historical17activation choices are background, not required count for new trajectories",
+    "Valid complete gameplay can survive later reporting/cleanup failure, while technical/closure dimensions remain separate",
+    "Same explicit raw buffers used for parse/hash; absent output required; disabled default reads no data",
+    "Three proposed synthetic groups not yet implemented/executed on reviewed source",
+    "Passive Rootframe fields are honestly declared raw-bound derivation, not yet independent progress reconciliation. Later concrete controller receipt mapping is a separate source revision, not silently credited here"
+  ],
+  "reviewer_effects": {
+    "analyzer_invocations": 0,
+    "syntax_import_or_tests": 0,
+    "public_or_native_dataset_reads": 0,
+    "runtime_policy_collector_observer_sdk_auth": 0,
+    "game_frames_registry_authority": 0
+  },
+  "next": "Research confirmed both findings and plans narrow fixes within existing3groups before new sourcepin/test; no execution authorized by this review",
+  "limits": [
+    "No full analyzer correctness claim from source-only reading",
+    "No O13 empirical completion or actual allocation/native/Rootauthority",
+    "No new framework, independent learner or final-superiority requirement"
+  ]
+}

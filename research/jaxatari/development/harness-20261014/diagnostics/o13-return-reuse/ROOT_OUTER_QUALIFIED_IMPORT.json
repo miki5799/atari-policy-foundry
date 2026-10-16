@@ -1,0 +1,88 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:09:20.298538+00:00",
+  "imports": [
+    {
+      "commit": "0e38b40f9c7d31f5a499c850516293462c6bf323",
+      "directory": "research/jaxatari/analyses/o13-outer-preparation-20261016",
+      "files": {
+        "CONTRACT.md": {
+          "sha256": "1ef15f6c13393acac50e25829f105d0eb0ba57b1d656476dc98f4e1fc51f0172",
+          "bytes": 10067
+        },
+        "SOURCE_MAP.json": {
+          "sha256": "64aaee7de04b78de1ef0ae5fb93edc09424b2732e9b25e958eb5048eb8983604",
+          "bytes": 5889
+        },
+        "contract.json": {
+          "sha256": "9189efe850dfd129323ca807160a5f925a15b2952493b7dc13b86a86671ddadb",
+          "bytes": 3303
+        },
+        "outer_adapter.py": {
+          "sha256": "002db924be3ba5226669684d1906fda96ec572ae494fa85cf56d1e8754c5a895",
+          "bytes": 26467
+        },
+        "qualification/EVIDENCE.json": {
+          "sha256": "11e42cdeddccf03032e6c20f88088be2245d1e0c526dc656dbcd6220462c1bec",
+          "bytes": 2450
+        },
+        "qualification/MANIFEST.json": {
+          "sha256": "24d53edeb9e463c5e331d527356a3e806a80575e5aab58c418d5a259b3414d15",
+          "bytes": 995
+        },
+        "qualification/RESULT.md": {
+          "sha256": "26f4e6c306716715340f0d54e18f4a2bf3a9fc0144f19074bf17b1ec360c5930",
+          "bytes": 820
+        },
+        "qualification/evidence/attempt01/INVOCATION.json": {
+          "sha256": "5f5db16293a9079ce861e0ad99887b62fb7eb122310a6a3e69130139611d0f02",
+          "bytes": 712
+        },
+        "qualification/evidence/attempt01/RESULT.json": {
+          "sha256": "c562f07e3873ba9f2cbc9dc43e3403919776983eff52e1c9c09eda01808f3f5c",
+          "bytes": 1147
+        },
+        "qualification/evidence/attempt01/stderr.txt": {
+          "sha256": "d63651f8b4b2d9d8734559c1734970199e32033342bc722fe519fa649c8648df",
+          "bytes": 850
+        },
+        "qualification/evidence/attempt01/stdout.txt": {
+          "sha256": "981e7a9c012119d206d5ecf0f7f3944025693b4fb72f51bbcca93d82be4b4bf8",
+          "bytes": 264
+        },
+        "qualified/loading_closure.py.txt": {
+          "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4",
+          "bytes": 7081
+        },
+        "qualified/outer_supervisor.py.txt": {
+          "sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+          "bytes": 9581
+        },
+        "qualified/process_tree.py.txt": {
+          "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+          "bytes": 6729
+        },
+        "qualify_adapter.py": {
+          "sha256": "13bc986531d4f881582a493dd6098aef9f697cf6e8f3518ad6756fe62efbb2fc",
+          "bytes": 13295
+        }
+      }
+    },
+    {
+      "commit": "5a7a042d790465bace8e1707085ad259f3ad8ea6",
+      "directory": "research/jaxatari/analyses/o13-outer-source-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "935664e61e7d04e85124cce5e582ecfe9cd2e4373afea6587b53286a9f186211",
+          "bytes": 197
+        },
+        "REVIEW.json": {
+          "sha256": "56d1643c0f80b872f234eba11b1f78d1eb9673e4d5653ca8c10657e0095ddc53",
+          "bytes": 9158
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

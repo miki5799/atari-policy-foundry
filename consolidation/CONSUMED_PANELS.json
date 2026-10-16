@@ -20068,5 +20068,62 @@
     "o13_component_peer": "3124750ce578558bd572e33056afffb4c0ddc689",
     "prospective_native_ceiling_not_a_reservation": 65536,
     "limits": "Historical17-event Publicoracle and pure callbacks are not new gameplay or measuredutility. Actual native source/loading/outer/Rootauthority and declared reuse reservation remain future. Original test pins and3peerfindings preserved; no new models/auth/learners/finals. O01/O02/O20user-deferred, O13stillopen; full goal active."
+  },
+  "harness_seaquest_return_skill_20261016": {
+    "status": "reserved-unused",
+    "game": "seaquest",
+    "reserved_at_utc": "2026-10-16T14:35:37.232807+00:00",
+    "diagnostic_id": "harness-seaquest-return-skill-20261016",
+    "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "adapter_controller_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+    "seeds": [
+      100001796,
+      100001797
+    ],
+    "cases": [
+      {
+        "index": 0,
+        "pair": 0,
+        "mode": "original",
+        "seed": 100001796
+      },
+      {
+        "index": 1,
+        "pair": 0,
+        "mode": "bypass",
+        "seed": 100001796
+      },
+      {
+        "index": 2,
+        "pair": 1,
+        "mode": "bypass",
+        "seed": 100001797
+      },
+      {
+        "index": 3,
+        "pair": 1,
+        "mode": "original",
+        "seed": 100001797
+      }
+    ],
+    "development_reuse_declared": true,
+    "fresh_final_independent_claim": false,
+    "maximum_total_native_frames": 65536,
+    "maximum_case_native_frames": 16384,
+    "maximum_case_decisions": 4096,
+    "case_safety_seconds": 120,
+    "series_safety_seconds": 600,
+    "native_frames_consumed": 0,
+    "runtime_freeze_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+    "root_qualification_sha256": "0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904",
+    "registry_after_reservation_sha256": "bb8c759d1ae551ef8a271666c2b79e0eaf603bdda567e6fc0356caa9e4784214",
+    "registry_record_count": 149,
+    "next_seed": 100001806,
+    "new_seeds": [],
+    "new_guards": 0,
+    "models_auth_learners_finals": 0,
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/o13-return-native/frozen-inputs01",
+    "root_execution_authority_issued": false,
+    "scope": "One fixed four-case scripted original-versus-return_position-body-ablation comparison on knowingly consumed development starts. No execution in this reservation. Source/loading checks, actual canonical commit and separate Root claim/authority required; no retry/resume/replacement/horizon extension."
   }
 }

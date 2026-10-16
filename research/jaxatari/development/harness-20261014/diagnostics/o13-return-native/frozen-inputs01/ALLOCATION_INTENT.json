@@ -1,0 +1,10 @@
+{
+  "status": "one-shot-allocation-intent",
+  "record_sha256": "aa1c9dd0ffaa834589bf023a77fbe9f0d0e338783b59986371c2c5063711f54d",
+  "diagnostic_id": "harness-seaquest-return-skill-20261016",
+  "registry_before_sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+  "canonical_commit_before_allocation": "6abebd068ad24baf4fab61bd85efdb4726ca7b0c",
+  "canonical_ledger_before_sha256": "6f117bb89c5846c8241f31448864006a3c6122d544fa9d339c65dcdd844b2950",
+  "script_sha256": "638ff8b4f5d9b7242e3ef7917223564dcd20ed0663a367950cb85b6d4cbd8270",
+  "native_frames": 0
+}
