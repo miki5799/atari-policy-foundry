@@ -1,6 +1,6 @@
 # Feedback and Serial Revision in Code-Generated JAXAtari Policies: An Exploratory Study Protocol
 
-**Working manuscript, 17 October 2026. PROTOCOL / RESULTS PENDING.** The proposed main study has not run. This draft reports no new treatment effects and is not an execution authorization.
+**Working manuscript, 17 October 2026. PROTOCOL / RESULTS PENDING.** The concrete execution package is frozen; the main study has not run and is not authorized. This draft reports no new treatment effects and grants no execution authority.
 
 ## Abstract — protocol, results pending
 
@@ -32,9 +32,9 @@ This positioning uses nine previously reviewed primary works and their recorded 
 
 **RQ3, subsequent:** Does the central information contrast transfer to autonomous development? Memory remains a separate question, outside this first tranche.
 
-## 4. Proposed method
+## 4. Frozen protocol, execution pending
 
-The [current proposal](SBR_EXPLORATORY_PROPOSAL.md) contains four blocks and twelve searches. Within each block, three serial execution positions are randomly assigned S/B/R before execution; assignments and order are archived. Each search has K=4 generation opportunities. Fresh generation contexts receive the same sanitized briefing, model route (proposed GPT-6.1-Sol, xhigh), and pinned sensor, action, runtime, and evaluator contracts. Historical policies, findings, and coordination conversations are excluded. The initial setting is proposed King Kong in JAXAtari with semantic object observations; the exact execution contract is not frozen.
+The [frozen proposal02 package](freeze-proposal02/READY.md) specifies four blocks and twelve serial searches, K=4 generation opportunities each, with archived randomized assignments/order. GPT-6.1-Sol/xhigh develops King Kong/JAXAtari policies on CPU using public semantic objects, action repeat four, sticky probability zero, and no initial NOOPs. Briefing, interfaces, runtime, evaluator, and search plans are pinned in the [execution contract](STUDY_EXECUTION_CONTRACT_DRAFT.md) and bundle. Historical policies, findings, and coordination conversations are excluded.
 
 | Arm | Information available when generating a candidate |
 | --- | --- |
@@ -42,19 +42,23 @@ The [current proposal](SBR_EXPLORATORY_PROPOSAL.md) contains four blocks and twe
 | B | Own previous code/generation history and fixed checks determined before gameplay; no A/V/F outcomes. |
 | R | Same type of own history as B, plus complete A-panel mean or defined availability/error status; no trajectories or V/F outcomes. |
 
-B and R develop their own histories. R−B identifies the effect of access to this A-information package, including its influence on later code, not a pure numeric-reward effect or mediation decomposition. S still belongs to a system with external selection; only its generation is feedback-free.
+Each opportunity starts a fresh context. First-opportunity user payloads are byte-identical across S/B/R. Neutral opaque working directories remove concrete arm/slot labels; native directory/date metadata can vary. This correction establishes neither identical complete contexts nor OS information isolation.
 
-Each candidate has two reusable A starts and three different reusable V starts, capped at 5,000 native frames per start. Panels are shared across arms within a block, disjoint between blocks, and separated across A/V/F. R receives A between opportunities. S/B receive no gameplay-derived status, and their A measurements occur only after candidate-bank freeze. V runs only after generation ends and remains private. Eligible candidates require a complete valid V panel; selection maximizes V mean, breaking ties by smallest slot index. The policy is then frozen before F. Short evaluation is part of the search method, not an established optimal ranking procedure.
+B and R develop their own histories. R−B targets access to the A-information package, including its influence on later code, not a pure numeric-reward effect or mediation decomposition. S belongs to a system with external selection; only its generation is feedback-free.
 
-Per search, prefinal maxima are 4×2×5K + 4×3×5K = 100K frames. F uses eight starts, each ending naturally or at 200K native frames, for at most 1.6M additional frames. Across twelve searches, maxima are 1.2M prefinal plus 19.2M final = **20.4M frames**, with 48 generation opportunities. Optional Z would evaluate only the first S candidate in each block, without replacement: at most 6.4M additional frames, 26.8M total, requiring a separate decision. It is neither an independent learner nor a measure of pretraining's share.
+Each block has A2/V3/F8: 52 reserved, unused starts across four blocks. Starts are reused across candidates/arms within a block; blocks and A/V/F roles are disjoint. A/V episodes are capped at 5,000 native frames. R receives A between opportunities; S/B receive no gameplay-derived status and measure A after candidate-bank freeze. V follows generation and remains private. Selection requires valid complete V3, maximizes mean return, and breaks ties by smallest slot. The selected source is frozen before F. Short selection is part of the method, not an established optimal ranking procedure.
 
-Start failures, invalid source, timeouts, and aborts consume opportunities; no extra repair, replacement, resume, or transferred quota is allowed. Charged failure frames remain counted. R can revise at its next regular opportunity. We retain failure stage and available diagnostics; unresolved policy-versus-infrastructure causes remain unknown and are not inferred from raw error labels. Gameplay failures must not reappear as syntax feedback to S/B. Incomplete V makes a candidate ineligible.
+Each search has one private persistent broker with a **100K charged A/V-frame budget**: 4×2×5K A plus 4×3×5K V. F uses eight starts ending naturally or at 200K native frames, explicitly limited to 50,000 decisions. Twelve-search maxima are **1.2M A/V charged plus 19.2M F frames, totaling 20.4M**, and 48 generation opportunities. A/V charges include accounted failures. F has no charged ledger: reports separate observed frames, exact-supported counts, started 200K episode limits, and unknowns after failures/timeouts. Caps do not imply measured totals. Z is excluded; any later reference study requires a separate decision.
 
-A proposed 300-second generation deadline per opportunity and capture/artifact limits still require execution-level qualification. Equal K/time/gameplay caps do not imply equal actual inference. Report observed wall time, charged learning/final frames, native usage and its coverage; unobserved provider requests, retries, total usage, and monetary cost remain unknown. Hard token/request/money caps are not claimed. Technical information, freeze, or accounting violations suspend execution independently of scores.
+Slots are durably debited before generation; failures, invalid source, timeouts, and aborts consume opportunities. No extra repair, replacement, resume, or transferred quota is allowed. R can revise at its next regular opportunity. We retain failure stage and available diagnostics; unresolved policy-versus-infrastructure causes remain unknown and are not inferred from raw error labels. Gameplay failures must not reappear as syntax feedback to S/B. Incomplete V makes a candidate ineligible.
+
+Generation begins stopping at 300 seconds; the prefinal search window is 7,200 seconds. A/V jobs use 600 seconds plus a 30-second cleanup deadline. F episodes begin stopping at 600 seconds within an outer F8 window of 8×(600+30) seconds; the per-F 30 seconds are planning reserve, not an individually enforced cleanup deadline. Planned serial windows total 40.8 hours, without a hard overall wall-time guarantee. Pinned input/capture/artifact and native storage/telemetry limits are retained; admission may fail terminally without replacement. Concrete unresolved identity, information, accounting, or process-lifetime violations suspend further starts independently of scores.
+
+Equal K/time/frame caps do not imply equal actual inference. Report observed wall time, A/V charges, separate F evidence, native usage and its coverage. Unobserved provider requests, retries, total usage, and monetary cost remain unknown; hard total token/request/money caps are not claimed.
 
 ## 5. Exploratory analysis and required results
 
-The independent experimental unit is a search, paired by block; its eight final episodes are nested measurements. Delivery means an eligible frozen end policy. Delivery and complete-final-panel rates use all four assignments per arm. For a complete panel, the outcome is mean unmodified raw return over eight starts through natural termination or the fixed horizon. A valid horizon prefix is an outcome, not a natural full-game return. A technically missing episode has no score and prevents a complete policy mean; no zero imputation is used.
+The independent experimental unit is a search, paired by block; its eight final episodes are nested measurements. Delivery means an eligible frozen end policy. Delivery and complete-final-panel rates use all four assignments per arm. For a complete panel, the outcome is mean unmodified raw return over eight starts through natural termination or the fixed horizon. A valid horizon prefix is an outcome, not a natural full-game return. A technically missing episode has no score and prevents a complete policy mean; no zero imputation is used. Eight valid episodes may support a complete mean despite a separate reporting failure; score completeness and reporting status are recorded separately.
 
 Report every assignment, candidate status, policy mean, and available paired difference. R−B is primary exploratory; R−S and B−S are secondary. Summarize available paired differences by count, mean, median, and observed spread. If outcomes are missing, these return comparisons are selected/conditional and cannot identify an all-assignment return effect without additional assumptions. Four blocks offer less precision than the historical six-pair proposal; no confirmation, power, equivalence, or reliable small-effect claim is warranted. No effects or confidence intervals are currently available.
 
@@ -62,7 +66,7 @@ Report every assignment, candidate status, policy mean, and available paired dif
 | --- | --- |
 | Table 1: assignment flow and resources | All twelve searches, 48 slots, eligibility/delivery/final completeness, failures, actual costs and coverage. |
 | Figure 1: intervention contrasts | All four block outcomes and available R−B, R−S, B−S differences, with missingness visible and episodes kept nested. |
-| Table 2: policy endpoints | Frozen hashes, eight episode returns/end classes, panel means, selection provenance; optional Z separate. |
+| Table 2: policy endpoints | Frozen hashes, eight episode returns/end classes, panel means, selection provenance, reporting status; F-frame evidence separate from A/V charges. |
 | Figure 2: autonomous bridge | Fresh controlled-versus-autonomous information contrasts; pending a separate study. |
 
 If B improves over S while R−B is small or uncertain, serial continuity becomes a plausible explanation of the package result; similarity is not equivalence. Negative R−B constrains this feedback method. Broad uncertainty leaves the question unresolved. The tranche ends after four blocks regardless of signs, without a score threshold or extension to significance. Subsequent planning uses delivery, variability, and scientific relevance, not a requirement for positive scores.
@@ -75,7 +79,7 @@ The [existing-evidence review](EXISTING_EVIDENCE.md) covers four historical coho
 
 The completed journal pilot assigned six learners in three pairs, produced five final panels, and had one telemetry-admission failure. Journal-minus-control differences were +412.5, missing, and −275 raw JAXAtari points. The two-complete-pair mean, 68.75, is selected description, not the unavailable three-pair primary or evidence of journal benefit. Controls could keep notes; assignment does not establish memory use.
 
-One successful non-game native generation diagnosis establishes only a bounded generation/capture/artifact path [REPORT_003](REPORT_003.md). It is not a research result, discovery replicate, or evidence of controller correctness, information isolation, or feedback efficacy. Its output is excluded from the study.
+One successful non-game native generation diagnosis establishes only a bounded generation/capture/artifact path [REPORT_003](REPORT_003.md); its output is excluded from the study. The frozen package additionally records twelve read-only preparations matching all concrete search plans exactly, without model generation, broker starts, or gameplay. These are technical feasibility checks, not research results or evidence of feedback efficacy. They establish neither provider availability, load/quota capacity, complete information isolation, nor successful policies. The package is frozen; resource/execution authorization remains pending.
 
 ## 7. Empirical bridge and limitations
 

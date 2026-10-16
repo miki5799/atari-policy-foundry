@@ -3,7 +3,7 @@
 Stand: 17. Oktober 2026. Konkretes proposal02-Freigabepaket eingefroren; Ausführung noch nicht genehmigt. Root nimmt den neutralen cwd-Fix, genau eine Metadatenrevision und zwölf echte read-only Prepares an; alle zwölf `exact_content_match`. Studie weiterhin: 0 Modellgenerierungen, 0 Frames, 0 Brokerstarts und 0 Evaluationsjobs; dieselben 52 Starts reserviert-unbenutzt. Dieser Dokumentationsauftrag ändert die Registry nicht.
 
 - [CHARTER.md](CHARTER.md): wissenschaftlicher Koordinationsauftrag und Grenzen der Autorisierung.
-- [MANUSCRIPT_DRAFT.md](MANUSCRIPT_DRAFT.md): englischer Manuskriptentwurf bei `90b7d14008a5f13a5c1f86f535e66291f76cf114`, Struktur/Claims als Protocol / Results Pending angenommen; Hauptstudie und empirische Brücke offen.
+- [MANUSCRIPT_DRAFT.md](MANUSCRIPT_DRAFT.md): englischer Protocol-/Results-Pending-Entwurf; Methodik, Ressourcen und technische Machbarkeit auf das eingefrorene proposal02-Paket synchronisiert. Ausführung unautorisiert, Ergebnisse und empirische Brücke offen; keine zusätzliche Qualifikationspflicht.
 - [DECISIONS.md](DECISIONS.md): priorisierte Forschungsfragen, Koordinatorentscheidungen und noch fehlende Evidenz.
 - [STUDY_DRAFT.md](STUDY_DRAFT.md): revidierter explorativer Studienvorschlag, kein eingefrorener Ausführungsvertrag.
 - [POSITIONING.md](POSITIONING.md): datierter Literatur- und Positionsreview mit begrenztem Suchumfang.
