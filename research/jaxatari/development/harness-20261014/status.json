@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T20:00:22.158790+00:00",
+  "updated_at": "2026-10-16T20:03:07.606256+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -685,16 +685,16 @@
     "o13_interpretation_erratum": "5ce853d3e0ebae4262079e56b9b19a8379e28c12"
   },
   "latest_report_scope": {
-    "report": "REPORT_019.md",
-    "report_sha256": "33a95926939e1d995dee45b91d83b008424930b037a552c0d8cccc23fe5c1010",
-    "actual_pilot_learner_starts": 5,
-    "terminal_pilot_learners": 4,
-    "successful_terminal_pilot_learners": 3,
+    "report": "REPORT_020.md",
+    "report_sha256": "6a4a1d2666ebe29a4f29b1c4e88f8abc833a8b97f0b9e444abebc7f56d4a688e",
+    "actual_pilot_learner_starts": 6,
+    "terminal_pilot_learners": 5,
+    "successful_terminal_pilot_learners": 4,
     "failed_terminal_pilot_learners": 1,
     "live_pilot_learners_at_cut": 1,
-    "accepted_terminal_learning_frames": 346291,
-    "accepted_terminal_final_frames": 176462,
-    "accepted_terminal_final_episodes": 12,
+    "accepted_terminal_learning_frames": 445191,
+    "accepted_terminal_final_frames": 236066,
+    "accepted_terminal_final_episodes": 16,
     "complete_pairs": 1,
     "full_study_primary": null,
     "provider_requests": null,
@@ -704,7 +704,7 @@
       "O01",
       "O02"
     ],
-    "qualification": "Missing B2 journal panel is not a null effect; original all-six analysis still required."
+    "qualification": "Last original run live; retained terminal job records are permitted, missing B2 journal panel remains missing."
   },
   "execution_mode": {
     "mode": "full-plan-active-scoped-provider-export-gates",
@@ -720,7 +720,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Five original slots terminal: four successes and one technical telemetry failure; all frame costs reconciled. Only last original B3 control now has one-launch authority, not dispatched. Full-three-pair primary remains missing because B2 journal failed before Finals; O01/O02 open.",
+  "current_work": "Report020: five original slots terminal (four successes/one technical failure), last B3 control actually running. All six original starts used; no further Learners authorized. Original full-three-pair primary missing; O01/O02 open.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -748,7 +748,7 @@
     "terminal_slots": 5,
     "successful_terminal_slots": 4,
     "failed_terminal_slots": 1,
-    "remaining_unstarted_slots": 1,
+    "remaining_unstarted_slots": 0,
     "accepted_terminal_learning_frames": 445191,
     "accepted_terminal_final_frames": 236066,
     "complete_pair_count": 1,
@@ -756,7 +756,7 @@
     "full_study_primary": null,
     "full_study_primary_missing_reason": "B2 journal failed before Finals",
     "provider_usage": null,
-    "live_original_slot": null
+    "live_original_slot": "B3.control"
   },
   "prior_slot01_process_coding": {
     "slot": "B1.journal_instruction",

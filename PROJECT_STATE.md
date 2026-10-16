@@ -1,5 +1,20 @@
 # Current research state
 
+## Report020: fifth accepted; last original control running — 16 October 2026
+
+Five original slots are terminal: four successes and one technical failure.
+445,191 learning plus236,066 separate Finalframes reconcile;16 nested Finals.
+B3 journal panelmean1056.25; B1 remains only complete pair until lastcontrol.
+B2 journal lacks Finals, so full-three-pair primary/SD/SE unavailable. O01/O02
+remain open under original criteria;25 other scoped acceptances preserved.
+
+Last original B3 control runs as exec36276, Supervisor99055/native99082 from
+20:00:57UTC, deadline22:00:57UTC/00:00:57Berlin on17October. No other original
+slot remains unstarted; no extra cohort/retry/resume/extension is authorized.
+Its live costs are excluded from terminal totals. Shared gate passed once;
+known-owned fifth closure and nine retained completed Jobrecords are reviewed.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_020.md.
+
 ## Fifth original pilot accepted; last control next — 16 October 2026
 
 B3 journal actually ended Supervisor exit0, native-9 via verified known-owned

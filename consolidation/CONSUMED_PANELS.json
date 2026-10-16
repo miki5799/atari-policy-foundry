@@ -20679,5 +20679,43 @@
     "retained_terminal_jobs": 9,
     "retained_completed_seed_results": 15,
     "all_six_slot_analysis_complete": false
+  },
+  "harness_journal_v3_pilot_slot06_actual_start_20261016": {
+    "status": "actual-learning-started",
+    "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+    "slot": "B3.control",
+    "actual_exec_session_id": 36276,
+    "supervisor_pid": 99055,
+    "learner_pid": 99082,
+    "started_at": "2026-10-16T20:00:57.184807+00:00",
+    "learning_deadline": "2026-10-16T22:00:57.184807+00:00",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ACTUAL_START.json",
+    "record_sha256": "faee253a340468b9513d3ead06afdf6b0c060caffb627d242db9b793db060dd5",
+    "additional_seeds": 0,
+    "actual_private_auth_imports": 1,
+    "provider_http_attempts": null,
+    "final_episodes_started": 0,
+    "scope": "Sixth/last original fresh Learner, nonterminal cut; no successor or replacement authorized."
+  },
+  "harness_development_milestone_020_20261016": {
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_020.md",
+    "report_sha256": "6a4a1d2666ebe29a4f29b1c4e88f8abc833a8b97f0b9e444abebc7f56d4a688e",
+    "completed_original_items_in_scope": 25,
+    "open_original_items": [
+      "O01",
+      "O02"
+    ],
+    "cumulative_pilot_learner_starts": 6,
+    "terminal_original_slots": 5,
+    "successful_terminal_original_slots": 4,
+    "failed_terminal_original_slots": 1,
+    "accepted_terminal_learning_frames": 445191,
+    "accepted_terminal_final_frames": 236066,
+    "accepted_terminal_final_episodes": 16,
+    "complete_pair_count": 1,
+    "full_study_primary": null,
+    "live_original_slot": "B3.control",
+    "provider_usage": null,
+    "scope": "Last original running. Missing B2 journal panel retained; no new cohort/extension."
   }
 }
