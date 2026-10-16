@@ -1,5 +1,17 @@
 # Current research state
 
+## Report016: first full pilot accepted, paired control running — 16 October 2026
+
+Report016 records the first actual full Supervisor/learner/freeze/final path,
+99,169 learning and 77,843 final frames, primary 1087.5 over four natural episodes.
+Slot2 B1.control has actually started: exec 59156, Supervisor 76676/native 76700,
+18:07:17 UTC, safety deadline 20:07:17 UTC (22:07:17 Berlin). Root follows the
+actual process handle; its live cost cut is not a terminal total. A fresh private
+context received only its own approved capsule. The remaining four original
+slots are unstarted. O01/O02 remain open; 25/27 remain accepted in declared scope.
+Original fixed caps/order and no retry/replacement/resume/extension continue.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_016.md.
+
 ## First journal pilot completed; original control slot next — 16 October 2026
 
 B1.journal_instruction completed on the unchanged 898ed Supervisor. Root observed

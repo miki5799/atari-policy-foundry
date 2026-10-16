@@ -20335,5 +20335,40 @@
       "O02"
     ],
     "all_six_slot_analysis_complete": false
+  },
+  "harness_journal_v3_pilot_slot02_start_20261016": {
+    "status": "actual-learning-nonterminal-cut",
+    "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+    "slot": "B1.control",
+    "actual_exec_session_id": 59156,
+    "supervisor_pid": 76676,
+    "learner_pid": 76700,
+    "started_at": "2026-10-16T18:07:17.638768+00:00",
+    "learning_deadline": "2026-10-16T20:07:17.638768+00:00",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_START.json",
+    "record_sha256": "5315c289580afbe5e8dcfbb7131e04a3ed41c8fec29e774aa9157f2011d8cd10",
+    "existing_reservation_key": "harness_journal_v3_pilot_reservation_20261016",
+    "additional_seeds": 0,
+    "actual_private_auth_imports": 1,
+    "provider_http_attempts": null,
+    "final_episodes_started": 0,
+    "scope": "Actual original paired control started after accepted predecessor closure. Nonterminal costs are not terminal consumption; no retry/resume. No predecessor final feedback enters this context."
+  },
+  "harness_development_milestone_016_20261016": {
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_016.md",
+    "report_sha256": "1f585af226fc8d5d7b90d18befef0a085f90a8f898d5419acfab8cfc3f3634e4",
+    "completed_original_items": 25,
+    "open_original_items": [
+      "O01",
+      "O02"
+    ],
+    "new_independent_learner_starts": 2,
+    "terminal_original_slots": 1,
+    "terminal_learning_frames": 99169,
+    "terminal_final_frames": 77843,
+    "terminal_final_episodes": 4,
+    "live_original_slot": "B1.control",
+    "provider_usage": null,
+    "scope": "Report cut excludes live slot2 costs from terminal totals. Initial allocation remains six slots/twelve distinct paired starts."
   }
 }

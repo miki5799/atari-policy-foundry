@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:04:48.337524+00:00",
+  "updated_at": "2026-10-16T18:09:54.120749+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -535,7 +535,8 @@
     "reports/REPORT_012.md",
     "reports/REPORT_013.md",
     "reports/REPORT_014.md",
-    "reports/REPORT_015.md"
+    "reports/REPORT_015.md",
+    "reports/REPORT_016.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -682,29 +683,25 @@
     "o13_interpretation_erratum": "5ce853d3e0ebae4262079e56b9b19a8379e28c12"
   },
   "latest_report_scope": {
-    "report": "REPORT_015.md",
-    "new_game_frames": 0,
-    "new_toy_units": 0,
-    "new_provider_requests": 0,
-    "new_auth_imports": 0,
-    "new_independent_learner_runs": 0,
-    "new_final_episodes": 0,
-    "new_registry_records": 6,
-    "new_distinct_private_start_reservations": 12,
-    "actual_allocator_invocations": 1,
-    "actual_allocator_exit": 0,
-    "actual_passive_loading_passes": 1,
-    "frozen_paths": 18251,
-    "production_source_files": 58,
-    "actual_check_prepared_invocations": 1,
-    "actual_check_prepared_exit": 0,
+    "report": "REPORT_016.md",
+    "report_sha256": "1f585af226fc8d5d7b90d18befef0a085f90a8f898d5419acfab8cfc3f3634e4",
+    "actual_pilot_learner_starts": 2,
+    "terminal_pilot_learners": 1,
+    "live_pilot_learners_at_cut": 1,
+    "accepted_terminal_learning_frames": 99169,
+    "accepted_terminal_final_frames": 77843,
+    "accepted_terminal_final_episodes": 4,
+    "live_slot_costs": "Nonterminal status/ledger; not included in terminal totals",
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "auth_imports": 2,
+    "additional_registry_allocations": 0,
     "verified_items_in_scope": 25,
     "open_items": [
       "O01",
       "O02"
     ],
-    "productive_export_decision": "awaiting-explicit-user-answer",
-    "qualification": "Local reservation and passive admission accepted. No full Supervisor/learner/game/final evidence or productive provider export authority."
+    "qualification": "One actual full Supervisor/learner/freeze/final path accepted, not all-six study completion."
   },
   "execution_mode": {
     "mode": "full-plan-active-scoped-provider-export-gates",
@@ -720,7 +717,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Actual slot1 accepted after Supervisor exit0, known-owned held stop, reconciled99169 learning/77843 final frames,4valid natural finals. Original slot2 control pending one-launch authority; five remaining fixed slots unstarted. O01/O02 remain open until all-six analysis.",
+  "current_work": "Report016: original slot1 terminal accepted (99,169 learning/77,843 final frames, complete primary1087.5); original B1.control actually running as exec59156, remaining4unstarted. Research codes slot1 closed own artifacts. O01/O02 remain open.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
