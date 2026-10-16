@@ -1,5 +1,22 @@
 # Current research state
 
+## Bounded model and independent learner work authorized —16 October2026
+
+The user explicitly lifts the previous local-tests-only restriction and clarifies
+that it was not intended as a project-wide model/learner ban. Resume the original
+full plan: first the already reviewed O20 document diagnostic (two declared models,
+<=3 requests/180s each,0gameframes), then the fixed six-learner journal pilot
+(100K learningframes each,600K total; separate4x200K finals per run,<=4.8M total).
+The later1M learningframe ceiling remains per learner. Existing isolation, source/
+loading/context freeze, unused paired-panel allocation, canonical reservation and
+Root authority gates remain required. The general launcher does not implement the
+study model/intervention/shared panels; a thin explicit study start is needed.
+At this authorization record:0newrequests/authimports/learners/frames/reservations;
+24of27goals remain accepted, O01/O02/O20 still incomplete. Historical restriction,
+failed approval and verification snapshots remain unchanged with original scopes.
+Record:research/jaxatari/development/harness-20261014/diagnostics/EXECUTION_AUTHORIZATION_20261016.json.
+
+
 ## Learned return-skill comparison accepted; 24 of 27 goals — 16 October 2026
 
 Report013 accepts the original finite O13 reuse criterion. Four fixed scripted

@@ -56,7 +56,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md"
       ],
-      "remaining": "Execute all assigned fresh learners after runtime and reservation gates. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
+      "remaining": "Execute all six assigned fresh independent learners after actual source/runtime/isolation, paired-panel reservation and O20 gates; retain every outcome and analyze at learner-pair level."
     },
     {
       "id": "O02",
@@ -69,7 +69,7 @@
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py"
       ],
-      "remaining": "Journal instruction is isolated; real manipulation check and learner comparison still missing. Real model comparisons are currently deferred by the user; local implementation and conformance continue."
+      "remaining": "Run the isolated journal instruction comparison, establish actual intervention use and analyze all assigned learners including failures; no performance claim from synthetic or export evidence."
     },
     {
       "id": "O03",
@@ -88,7 +88,7 @@
         "research/jaxatari/analyses/journal-contract-infrastructure-review-20261016",
         "research/jaxatari/development/harness-20261014/diagnostics/O03_ACCEPTANCE.json"
       ],
-      "remaining": "Original comparison-contract criterion satisfied. Actual12private starts,6runIDs,currentloading/runtime/provider evidence and canonical reservations are later execution gates; no actual independent learners. O17optional, O20deferred."
+      "remaining": "Original comparison-contract criterion satisfied. Actual12private starts,6runIDs,currentloading/runtime/provider evidence and canonical reservations are later execution gates; no actual independent learners. O17optional; O20 is now authorized but actual evidence is pending."
     },
     {
       "id": "O04",
@@ -132,7 +132,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard",
         "dashboard-atari-learner:6fd95ce"
       ],
-      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed. Study readiness requires the O03 study/runtime/panel freeze; controlled O17 resume is optional for the first No-Resume pilot. O20 real-model followup is a separate user-deferred diagnosis."
+      "remaining": "Maintain the explicitly selected result/scoring semantics and consumer gates. Dashboard is qualified on an isolated branch, not deployed. Study readiness requires the O03 study/runtime/panel freeze; controlled O17 resume is optional for the first No-Resume pilot. O20 real-model followup is separately authorized and remains unverified."
     },
     {
       "id": "O07",
@@ -305,7 +305,7 @@
         "research/jaxatari/analyses/foundation-pi-conformance-20261016",
         "research/jaxatari/development/harness-20261014/diagnostics/O15_ACCEPTANCE.json"
       ],
-      "remaining": "Technical adapter criterion satisfied by source integration,actual public Broker parity/error receipt and targeted SDKabort/known-stop/selected artifact-freeze. No joint full-series pass,whole Supervisor/final or real-model efficiency/quality claim; independent studies remain deferred."
+      "remaining": "Technical adapter criterion satisfied by source integration,actual public Broker parity/error receipt and targeted SDKabort/known-stop/selected artifact-freeze. No joint full-series pass,whole Supervisor/final or real-model efficiency/quality claim; independent study execution is now authorized subject to its own preexecution gates."
     },
     {
       "id": "O16",
@@ -368,7 +368,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
       ],
-      "remaining": "Maintain accepted finite local v2 semantics and explicit unknown provider usage. Foundation9e4 and Pi-v2c322 evidence retain their scopes; the earlier failed native resume composition is preserved historically, while later c086 actual localCLI/Toy,725 actualSeaquest128-frame checkpoint and792 controlled workspace seal are accepted separately underO17. Actual independent study selection/provider usage remain deferred. No full provider/runtime storage or new complete integration claim."
+      "remaining": "Maintain accepted finite local v2 semantics and explicit unknown provider usage. Foundation9e4 and Pi-v2c322 evidence retain their scopes; the earlier failed native resume composition is preserved historically, while later c086 actual localCLI/Toy,725 actualSeaquest128-frame checkpoint and792 controlled workspace seal are accepted separately underO17. Actual independent study selection/provider usage remain unverified; execution is now authorized subject to its own gates. No full provider/runtime storage or new complete integration claim."
     },
     {
       "id": "O19",
@@ -383,7 +383,7 @@
         "research/jaxatari/development/harness-20261014/diagnostics/context-local/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md"
       ],
-      "remaining": "Maintain the exact qualified CLI0.160/catalog/two model-effort identities and historical source scope. Actual model-selected productive follow-up belongs to user-deferred O20; later compositions need explicit source/start gates."
+      "remaining": "Maintain the exact qualified CLI0.160/catalog/two model-effort identities and historical source scope. Actual model-selected productive follow-up belongs to separately authorized, still unverified O20; later compositions need explicit source/start gates."
     },
     {
       "id": "O20",
@@ -391,12 +391,12 @@
       "intended_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
       "audit_status": "partial",
       "owner": "plan_infrastructure",
-      "status": "deferred-by-user-local-tests-only",
+      "status": "authorized-pending-bounded-provider-diagnostic",
       "completion_verified": false,
       "evidence": [
         "work/harness-context-20261014:research/jaxatari/scaffolds/context_maintenance_checks/PROVIDER_DIAGNOSTIC_CONTRACT.md"
       ],
-      "remaining": "Actual provider follow-up remains unverified. User selected local tests after reviewing the concrete payload explanation; no further egress attempt."
+      "remaining": "Execute the previously reviewed bounded two-model diagnostic under the new direct human authorization; actual post-document model follow-up remains unverified until execution."
     },
     {
       "id": "O21",
@@ -707,25 +707,27 @@
     "qualification": "Report013: finite O13 controlled historical learned-skill reuse/ablation accepted after precommitted4635 reservation, actual47d/051b one-shot run, Root actualexit/ACK/closure readback, e7f primary/d95 independent raw/298 criteria reviews. Mixed two-pair outcome,0model/auth/learner/finals. Current metadata annotation closes pending review without changing historical terminal snapshots."
   },
   "execution_mode": {
-    "mode": "local-tests-only",
+    "mode": "bounded-model-and-learner-execution-authorized",
     "decided_by": "user",
-    "real_provider_requests_allowed": false,
-    "independent_learner_inference_allowed": false,
-    "goal_scope": "Full plan remains active; deferred real-inference goals are not completed."
+    "decision_date": "2026-10-16",
+    "real_provider_requests_allowed": true,
+    "independent_learner_inference_allowed": true,
+    "authorization_record": "research/jaxatari/development/harness-20261014/diagnostics/EXECUTION_AUTHORIZATION_20261016.json",
+    "goal_scope": "Full development plan resumed; O01/O02/O20 remain incomplete until actual evidence. Existing contract, budget, isolation, freeze and reservation gates apply."
   },
   "current_work": {
     "date": "2026-10-16",
-    "mode": "local-tests-only",
+    "mode": "bounded-model-and-learner-execution-authorized",
     "kingkong": "O08finitecomparisonaccepted276f/5eef/e030 after preexecution427.8192exact/0uncertain,2048settled/checkpointed;450/350 vs0/50. Independent8f0analysis; historicalterminaled06 preserved,latermetadata-onlyCAS0c4e snapshotannotation.0newseeds/guards.",
     "game_checkpoint": "PriorSeaquest725/e6af128exactframepair remains unchanged; protected804/805unused.",
     "workspace_seal": "O17priorfinitecomponentacceptance preserved;not made a mandatory pilot dependency.",
-    "journal_contract": "O03accepted7c9/edb8/9fc2 contract scope;6.1/xhigh,22equal fields,onlyRUNintervention,6slots/3pairs/100Klearning. Unallocated panels/futurefreeze/O20deferred;0model/learner.",
+    "journal_contract": "O03accepted7c9/edb8/9fc2 contract scope;6.1/xhigh,22equal fields,onlyRUNintervention,6slots/3pairs/100Klearning. Unallocated panels/futurefreeze/O20authorized-pending-actual-evidence;0model/learner.",
     "pong": "O24selectedsource/syntheticcontract4ce8/9771/080c accepted;0newPongnative orlearner/final.",
     "pi": "O15technicalcomponentaccepted.01preflightfailure,02parity+checkpointederror with incorrectfixture,03actualabort+fixturefailure,04targetedabort/strictstop/5originalASTfreeze passed. No successful full-series rerun;0model/auth/game.",
     "capabilities": "O13 finite selected historical return_position reuse versus return-x ablation accepted:47d/051b,4eligible cases/2fixed pairs,64425exact/0uncertain,mean4280 with opposite pair signs. e7f primary,d95 independent raw,298 original criteria; no general benefit/fresh/final inference.",
     "latest_report": "REPORT_013.md",
     "next_report": "REPORT_014.md",
     "whole_plan_audit": "Independent6819 checks all27 originalcriteria,145inputs/229manifestmembers,9run-policy artifacts/4curatedLoopbackrequests;23scope-complete/4open confirmed,no functional reopen. CurrentO18/O27stale Remaining metadata corrected separately7ce9;4900cut preserved.",
-    "remaining_required_work": "O20 actual model post-document followup, then O01/O02 fresh independent small-budget learners and isolated intervention measurement. User local-tests-only currently defers all three; no additional O13 execution is required."
+    "remaining_required_work": "O20 real model-selected document read and productive follow-up; then six fresh independent100K-frame learners in the fixed journal comparison after actual allocation/freeze/launch gates. Original24scoped completions preserved; no additional O13 run required."
   }
 }
