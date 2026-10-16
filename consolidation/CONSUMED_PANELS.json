@@ -20267,5 +20267,16 @@
     "additional_reservations_beyond_that_record": 0,
     "root_admission_acceptance_sha256": "503296121e363390de89b7071a9dc12ef535bbec190bfc409d9dd46b59df70ef",
     "prior_149_preservation_limit": "Executed pinned deepcopy/assert/CAS is the primary before/after proof; independent complete before buffer absent."
+  },
+  "harness_journal_v3_pilot_explicit_export_authorization_20261016": {
+    "status": "six-existing-slots-explicitly-approved-unstarted-at-record",
+    "consent_record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json",
+    "consent_sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+    "scope": "Exactly the reserved six v3 Learners and productive contents bound in review a30f2ee7; target ChatGPT Codex responses, 6.1/xhigh, one at a time, 100K learningframes/7200s each; separate local 4x200K finals. No retry/replacement/extension.",
+    "new_reservations": 0,
+    "new_models": 0,
+    "new_auth_imports": 0,
+    "new_learning_frames": 0,
+    "new_final_frames": 0
   }
 }

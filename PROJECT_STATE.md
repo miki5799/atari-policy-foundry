@@ -1,5 +1,21 @@
 # Current research state
 
+## Explicit six-Learner pilot export approved — 16 October 2026
+
+The human answered the concrete productive export question with "Diese sechs
+Pilot-Learner freigeben". This approves exactly the six existing v3 slots and
+the reviewed contents to the ChatGPT Codex responses endpoint: GPT-6.1-Sol/xhigh,
+one Learner at a time, at most 100,000 learning frames and 7,200 seconds each,
+plus separate local four-start finals at most 200,000 frames per episode.
+No automatic retry, replacement, resume or budget extension is approved.
+
+Bound review a30f2ee7 and original capsule/config/source identities are unchanged.
+Root must still bind current per-slot source/loading/disk checks and exclusive
+launch authority, then retain actual Supervisor exit, owned closure, accounting
+and final outcomes. This consent record itself starts zero models/game frames.
+O01/O02 remain open until the full six-slot evidence and analysis are available.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json.
+
 ## Pilot metadata admission passed; productive export decision pending — 16 October 2026
 
 Report015 confirms 25 of 27 goals in their declared scope; O01/O02 remain open.
