@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:09:54.120749+00:00",
+  "updated_at": "2026-10-16T18:19:56.637814+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -732,5 +732,12 @@
     "loading_evidence_commit": "e9f861b202571a438fcd437ab188b442f0796559",
     "gate_handoff_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
     "root_admission_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ADMISSION_ACCEPTANCE.json"
+  },
+  "subsequent_process_coding": {
+    "slot": "B1.journal_instruction",
+    "research_commit": "67b3420fe5b80d27d43fa173bad95addce20da8f",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
+    "scope": "Presence, repeated edits and concrete question/measurement/decision workflow verified. Intermediate content timing and explicit journal reread unknown; no ITT exclusion or journal-effect claim."
   }
 }

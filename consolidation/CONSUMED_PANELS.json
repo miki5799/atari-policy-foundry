@@ -20370,5 +20370,16 @@
     "live_original_slot": "B1.control",
     "provider_usage": null,
     "scope": "Report cut excludes live slot2 costs from terminal totals. Initial allocation remains six slots/twelve distinct paired starts."
+  },
+  "harness_journal_v3_pilot_slot01_process_coding_20261016": {
+    "status": "one-closed-slot-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
+    "research_commit": "67b3420fe5b80d27d43fa173bad95addce20da8f",
+    "new_model_calls": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "study_complete": false,
+    "scope": "Only slot1 process coding; no journal-effect estimate and no compliance selection. Separate downstream allocation adoption changes only three already-reserved block states; no new reservation."
   }
 }
