@@ -1,0 +1,288 @@
+{
+  "schema": "journal-v3-final-read-only-freshness-v1",
+  "state": "passive-snapshot-before-root-allocation",
+  "main": "52a05084af50133f5294ef3add34926c50b0a390",
+  "ledger": {
+    "revision": "52a05084af50133f5294ef3add34926c50b0a390",
+    "path": "consolidation/CONSUMED_PANELS.json",
+    "bytes": 699923,
+    "sha256": "35e4c2dcdfff1aa5a56ee3370f0f64ffaac8365d58b7069365c1d693dc02d9e5"
+  },
+  "imported_refs": {
+    "revision": "52a05084af50133f5294ef3add34926c50b0a390",
+    "path": "consolidation/IMPORTED_REFS.json",
+    "bytes": 3303,
+    "sha256": "c88054f6744f11a6cfb7736a075c371a2ca6859383cf8d133cbb0922b32e2a78"
+  },
+  "main_delta_since_prior_cut": [
+    "52a05084af50133f5294ef3add34926c50b0a390 Accept actual GPT-6.1 document context and report pilot readiness limits",
+    "88bad07b84cbd535696809781047fa57fa40ec03 Fix six pilot slots and order before passive capsule preparation"
+  ],
+  "main_ledger_delta": "diff --git a/consolidation/CONSUMED_PANELS.json b/consolidation/CONSUMED_PANELS.json\nindex 7612c8ea..5ed93cf0 100644\n--- a/consolidation/CONSUMED_PANELS.json\n+++ b/consolidation/CONSUMED_PANELS.json\n@@ -20144,4 +20144,39 @@\n     ],\n     \"predeclared_mean_pair_delta\": 4280\n+  },\n+  \"harness_development_milestone_014_20261016\": {\n+    \"recorded_at\": \"2026-10-16T16:36:44.917127+00:00\",\n+    \"scope\": \"Selected-model O20 context diagnosis and local Completion/pilot preparation; no game or final panel consumption.\",\n+    \"report\": \"research/jaxatari/development/harness-20261014/reports/REPORT_014.md\",\n+    \"o20_acceptance\": \"research/jaxatari/development/harness-20261014/diagnostics/o20-foundation-native/ROOT_ACCEPTANCE.json\",\n+    \"o20_execution_source\": \"a03f3cf77ee2642ea901cd7948af405ed6beebe8\",\n+    \"o20_reconstruction\": \"60306f5dcd5f5040231c7b6cd194a9bdcb08df54\",\n+    \"provider_http_attempts\": 3,\n+    \"provider_usage\": {\n+      \"input_tokens\": 26871,\n+      \"cached_input_tokens\": 7808,\n+      \"output_tokens\": 354,\n+      \"reasoning_output_tokens\": 0,\n+      \"total_tokens\": 27225\n+    },\n+    \"private_auth_imports\": 2,\n+    \"native_cli_sessions\": {\n+      \"canned_loopback\": 2,\n+      \"actual_provider_diagnostic\": 2,\n+      \"independent_learners\": 0\n+    },\n+    \"toy_units\": 20,\n+    \"new_game_frames\": 0,\n+    \"new_final_episodes\": 0,\n+    \"new_seed_reservations\": 0,\n+    \"actual_pilot_capsules_prepared\": 6,\n+    \"pilot_state\": \"prepared-unadmitted-not-launched\",\n+    \"registry_state\": \"149 records, next_seed100001806 unchanged; proposed806..817 not allocated\",\n+    \"program_verified\": 25,\n+    \"program_open\": [\n+      \"O01\",\n+      \"O02\"\n+    ],\n+    \"limitations\": \"6.1/xhigh selected profile only;5.6/high guard-negative and unqualified; old summary and all historical reservations/results unchanged. No full game/Supervisor/final claim from local Toy or passive preparation.\"\n   }\n }\n",
+  "ledger_candidate_mentions": [
+    {
+      "path": [
+        "harness_kingkong_policy_followup_20261016",
+        "limitations"
+      ],
+      "value": "Exactly one completed local8192-frame development comparison on deliberately reused diagnosed A/B799/800. Frozen chronological replay cases3/5, no best-of; all accounting exact,0uncertainty. Guards801/802 untouched;148records/next100001806 unchanged. No new learner/model/auth/final/fresh-start/global causal claim. Original875/5eef finite loading/OS scope preserved, new e030 source bridge separate. Two retained analyzer failures followed by SQL-only correction; no native rerun. Historical Rootterminal ed06 and receipts unchanged; later metadata-onlyCAS fixes three stale allocation fields with explicit original snapshot.",
+      "interpretation": "Mention needs declared-field context; cursor/proposal text is not actual use."
+    },
+    {
+      "path": [
+        "harness_seaquest_return_skill_20261016",
+        "next_seed"
+      ],
+      "value": 100001806,
+      "interpretation": "Mention needs declared-field context; cursor/proposal text is not actual use."
+    },
+    {
+      "path": [
+        "harness_development_milestone_014_20261016",
+        "registry_state"
+      ],
+      "value": "149 records, next_seed100001806 unchanged; proposed806..817 not allocated",
+      "interpretation": "Mention needs declared-field context; cursor/proposal text is not actual use."
+    }
+  ],
+  "registry": {
+    "read_at_utc": "2026-10-16T16:42:23.501655+00:00",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+    "bytes": 167082,
+    "run_count": 149,
+    "next_seed": 100001806,
+    "lock": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+      "device": 16777233,
+      "inode": 256448974,
+      "mode": "existing O_RDONLY|O_NOFOLLOW, LOCK_SH"
+    },
+    "candidate_mentions_in_run_records": [],
+    "proposed_run_ids_present": [],
+    "readback_equal_under_lock": true
+  },
+  "prospective_candidates": [
+    100001806,
+    100001807,
+    100001808,
+    100001809,
+    100001810,
+    100001811,
+    100001812,
+    100001813,
+    100001814,
+    100001815,
+    100001816,
+    100001817
+  ],
+  "proposed_run_ids": {
+    "B1.control": "kingkong-journal-v3-b1-control-20261016-01",
+    "B1.journal_instruction": "kingkong-journal-v3-b1-journal-20261016-01",
+    "B2.control": "kingkong-journal-v3-b2-control-20261016-01",
+    "B2.journal_instruction": "kingkong-journal-v3-b2-journal-20261016-01",
+    "B3.control": "kingkong-journal-v3-b3-control-20261016-01",
+    "B3.journal_instruction": "kingkong-journal-v3-b3-journal-20261016-01"
+  },
+  "selected_branch_deltas": [
+    {
+      "branch": "work/harness-o13-outer-20261016",
+      "previous_head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "unchanged": true
+    },
+    {
+      "branch": "work/harness-journal-completion-20261016",
+      "previous_head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "unchanged": true
+    },
+    {
+      "branch": "work/harness-o20-foundation-20261016",
+      "previous_head": "a03f3cf77ee2642ea901cd7948af405ed6beebe8",
+      "head": "a03f3cf77ee2642ea901cd7948af405ed6beebe8",
+      "unchanged": true
+    },
+    {
+      "branch": "work/harness-research-20261014",
+      "previous_head": "f83bd6bbed16dedc5f7a79c3251d845a8c510eab",
+      "head": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "unchanged": false,
+      "delta_commits": [
+        "0ed124257effb5650e56c5cbbd774236d0ebcf8f Document the concrete six-capsule pilot export scope before authorization",
+        "f28e9841ed0bc8f979c804e1b1b9e1b191ac89f1 Review the passive paired-panel Root proposal without allocation"
+      ],
+      "changed_relevant_paths": [
+        "research/jaxatari/analyses/journal-v3-passive-root-review-20261016/MANIFEST.json",
+        "research/jaxatari/analyses/journal-v3-passive-root-review-20261016/REVIEW.json",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/COMMON_COMPOSITION.json",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/EXPORT_REVIEW.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/INPUTS.json",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/MANIFEST.json",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/REVIEW.json",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.control/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B1.journal_instruction/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.control/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B2.journal_instruction/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.control/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/AGENTS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/GAME.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/RUN.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/TOOLS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/environment.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/capsules/B3.journal_instruction/lab.py",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/intervention/JOURNAL_INSTRUCTION.txt",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/provider-static/GENERAL_MODEL_INSTRUCTIONS.md",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/provider-static/LEARNER_PROMPT.txt",
+        "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/provider-static/TOOL_DEFINITIONS.json"
+      ]
+    },
+    {
+      "branch": "work/kingkong-followup-root-20261016",
+      "previous_head": "ba34e166e5ffba9128b0fe402f984cd6c6c97f4d",
+      "head": "ba34e166e5ffba9128b0fe402f984cd6c6c97f4d",
+      "unchanged": true
+    },
+    {
+      "branch": "work/kingkong-followup-errors-20261016",
+      "previous_head": "ee0c6c8aea4734c60b6b28754ebf55cae7243550",
+      "head": "ee0c6c8aea4734c60b6b28754ebf55cae7243550",
+      "unchanged": true
+    }
+  ],
+  "new_relevant_record_pointers": [
+    {
+      "revision": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "path": "research/jaxatari/analyses/journal-v3-passive-root-review-20261016/REVIEW.json",
+      "bytes": 5025,
+      "sha256": "6df713bd8ea61fe32a095a9133b6b3cbcae6bfbf7b36a0bf3c59fa8b99db7f18",
+      "candidate_mentions": [],
+      "scope": "Passive proposal/pre-export-context review, not an actual seed allocation or learner result."
+    },
+    {
+      "revision": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "path": "research/jaxatari/analyses/journal-v3-passive-root-review-20261016/MANIFEST.json",
+      "bytes": 224,
+      "sha256": "3b8fd8b14eda0252e9eb2c2591d55261516b2dbbb8176f278a16c6050e01fb08",
+      "candidate_mentions": [],
+      "scope": "Passive proposal/pre-export-context review, not an actual seed allocation or learner result."
+    },
+    {
+      "revision": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "path": "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/REVIEW.json",
+      "bytes": 28692,
+      "sha256": "a30f2ee70306e67624e56a85829fa52559d68c1541ad8613533297a7925fef10",
+      "candidate_mentions": [],
+      "scope": "Passive proposal/pre-export-context review, not an actual seed allocation or learner result."
+    },
+    {
+      "revision": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "path": "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/INPUTS.json",
+      "bytes": 23540,
+      "sha256": "144f3a39e54fb507ffd6c1cb28ff0dedf4f5e1ded255f3bbbefe23a853a04b2b",
+      "candidate_mentions": [],
+      "scope": "Passive proposal/pre-export-context review, not an actual seed allocation or learner result."
+    },
+    {
+      "revision": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+      "path": "research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/MANIFEST.json",
+      "bytes": 7602,
+      "sha256": "845490e25c081655a97694486ba498d65c39949a54d915369df32bd5c084ef1b",
+      "candidate_mentions": [],
+      "scope": "Passive proposal/pre-export-context review, not an actual seed allocation or learner result."
+    },
+    {
+      "revision": "52a05084af50133f5294ef3add34926c50b0a390",
+      "path": "research/jaxatari/development/harness-20261014/reports/REPORT_014.md",
+      "bytes": 13235,
+      "sha256": "27052ca3040ceb983d936c1409d45b4de2a3e1cef67b2d6cb352588ce1d2d0ec",
+      "scope": "Committed O20/Completion/export report cut: zero new gameframes, final episodes or seed reservations."
+    },
+    {
+      "revision": "52a05084af50133f5294ef3add34926c50b0a390",
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/o20-foundation-native/ROOT_ACCEPTANCE.json",
+      "bytes": 6364,
+      "sha256": "1c1f10554bb5ec20c06602760ba0d2d6842390ab6b947b2fd3daa3b03fd166ff",
+      "scope": "Committed O20/Completion/export report cut: zero new gameframes, final episodes or seed reservations."
+    }
+  ],
+  "retained_originals": [
+    {
+      "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation",
+      "head": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "refs": [
+        "refs/heads/main 0d95aafc3ed415c65057d0b72097d030ef4105ae"
+      ],
+      "status": "",
+      "known_registry_paths": [
+        {
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/.local/jaxatari/run-registry.json",
+          "lexists": false,
+          "is_symlink": false
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/.local/run-registry.json",
+          "lexists": false,
+          "is_symlink": false
+        }
+      ],
+      "scope": "Current HEAD/refs/status and two known ignored Registry paths only; prior public-record catalogue retained."
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/asterix_discovery",
+      "head": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "refs": [
+        "refs/heads/main f541d666fb582df0c20a1a0e7346ec28611f81ee",
+        "refs/heads/pixels-only-discovery d9bd75696330b3f2430235058e97e61af74a92d3",
+        "refs/heads/privileged-oracle f541d666fb582df0c20a1a0e7346ec28611f81ee"
+      ],
+      "status": "",
+      "known_registry_paths": [
+        {
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/.local/jaxatari/run-registry.json",
+          "lexists": false,
+          "is_symlink": false
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/.local/run-registry.json",
+          "lexists": false,
+          "is_symlink": false
+        }
+      ],
+      "scope": "Current HEAD/refs/status and two known ignored Registry paths only; prior public-record catalogue retained."
+    }
+  ],
+  "disk_free_bytes": 19251200000,
+  "interpretation": "806 mentions in old next_seed/limitation fields and new Report014 registry_state are cursor/proposal statements, not allocation. Shared Registry contains none of12 candidate integers or6 proposed run IDs. New selected records describe passive reviews/O20 only.",
+  "limits": [
+    "No Registry/Main/authority writes, tests, Auth/session reads, model/provider/CLI/game activity.",
+    "No global ignored-data absence guarantee and no all-worktree inventory.",
+    "Selected unchanged refs reuse prior bounded record review; current retained HEAD/refs/status/known Registry-path checks are incremental.",
+    "This historical cut is not itself execution authority. Root must still use exact EX/CAS prerequisites at actual allocation."
+  ]
+}

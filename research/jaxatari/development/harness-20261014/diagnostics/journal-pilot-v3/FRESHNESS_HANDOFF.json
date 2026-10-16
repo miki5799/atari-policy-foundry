@@ -1,0 +1,33 @@
+{
+  "schema": "passive-final-freshness-handoff-v1",
+  "state": "read-only-historical-cut-before-root-allocation",
+  "snapshot": {
+    "path": "/private/tmp/journal-pilot-final-freshness-20261016/SNAPSHOT.json",
+    "bytes": 18092,
+    "sha256": "c0bab3109fe9fb24adc51fa358731e0a4954de3ef957efc1794885f9c9b91fad"
+  },
+  "main": "52a05084af50133f5294ef3add34926c50b0a390",
+  "ledger_sha256": "35e4c2dcdfff1aa5a56ee3370f0f64ffaac8365d58b7069365c1d693dc02d9e5",
+  "registry_sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+  "read_at_utc": "2026-10-16T16:42:23.501655+00:00",
+  "counts": {
+    "run_records": 149,
+    "next_seed": 100001806,
+    "candidate_run_mentions": 0,
+    "proposed_ids_present": 0
+  },
+  "branch_delta": "Only selected Research ref advanced since prior cut: passive Root review/export-review commits f28e984/0ed124. O13outer, Completion, O20execution and KingKongRoot/error refs unchanged. New committed Main records O20/Completion/local exports, zero new game/final/seed consumption.",
+  "retained_originals": "Both current heads/refs/status unchanged; Seaquest0d95/Asterixd9bd clean; both known Registry paths per original absent. No whole ignored-data absence claim.",
+  "actual_effects": {
+    "read_only_sh_snapshot": 1,
+    "tests": 0,
+    "registry_writes": 0,
+    "main_writes": 0,
+    "authorities": 0,
+    "auth_reads": 0,
+    "native_cli_launches": 0,
+    "provider_requests": 0,
+    "game_frames": 0
+  },
+  "limits": "Snapshot is passive and time bounded, not allocation authority or current/future EX/CAS proof. Historical cuts are preserved. Root alone may call reviewed mutator once with final current prerequisites."
+}
