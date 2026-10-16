@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T18:19:56.637814+00:00",
+  "updated_at": "2026-10-16T18:27:53.713353+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -717,7 +717,7 @@
     "learner_export_review": "explicitly-approved-bound-six-capsule-review-a30f2ee7",
     "automatic_o20_retry_allowed": false
   },
-  "current_work": "Report016: original slot1 terminal accepted (99,169 learning/77,843 final frames, complete primary1087.5); original B1.control actually running as exec59156, remaining4unstarted. Research codes slot1 closed own artifacts. O01/O02 remain open.",
+  "current_work": "Two original B1 slots completed and accepted; original B2.control now has one-launch authority, not yet dispatched. Accepted terminal learning197313/final131471 frames. One paired difference412.5 is descriptive, not full-study result. O01/O02 open, four original slots remain.",
   "report014_sources": {
     "completion_runtime": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
     "completion_native_evidence": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
@@ -739,5 +739,15 @@
     "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
     "root_acceptance_sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
     "scope": "Presence, repeated edits and concrete question/measurement/decision workflow verified. Intermediate content timing and explicit journal reread unknown; no ITT exclusion or journal-effect claim."
+  },
+  "pilot_progress": {
+    "terminal_slots": 2,
+    "remaining_unstarted_slots": 4,
+    "accepted_terminal_learning_frames": 197313,
+    "accepted_terminal_final_frames": 131471,
+    "complete_pair_count": 1,
+    "first_pair_difference_journal_minus_control": 412.5,
+    "full_study_primary": null,
+    "provider_usage": null
   }
 }

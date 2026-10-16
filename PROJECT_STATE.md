@@ -1,5 +1,24 @@
 # Current research state
 
+## First original pilot pair completed; B2.control next — 16 October 2026
+
+B1.control actually ended with Supervisor exit 0, verified known-owned held stop,
+drained capture and complete reconciled accounting: 98,144 learning frames,
+53,628 final frames, all uncertainty/gap counters 0. Four natural final returns
+625/150/1025/900 give the complete-panel primary 675.0. Together the original B1
+pair used 197,313 learning and 131,471 final frames. Journal 1087.5 minus control 675
+is 412.5 for this single pair; full-study primary and uncertainty stay unavailable
+until all three original pairs. Provider requests/tokens remain unknown.
+
+Ops independently reconciled SQL, full history, no pending jobs/receipts and
+freeze/policy bytes; Root verified all 51 review-manifest files. One unchanged finite
+loading pass serves slot2 postgate and slot3 pregate. The next original slot
+B2.control has separate one-launch authority; its private directory remains
+unstarted at this cut. Research may code only the closed bound control artifacts.
+The remaining four original slots keep their 100K/7200s caps and fixed order;
+no retry/replacement/resume/extension. O01/O02 remain open. Main/runtime stay local.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json.
+
 ## Report016: first full pilot accepted, paired control running — 16 October 2026
 
 Report016 records the first actual full Supervisor/learner/freeze/final path,

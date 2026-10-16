@@ -1,0 +1,102 @@
+{
+  "schema": "root-journal-v3-slot02-terminal-acceptance-v1",
+  "accepted_at": "2026-10-16T18:26:49.199120+00:00",
+  "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+  "learner_slot": "B1.control",
+  "registry_before_sha256": "f4d8e423ed4cad80e0042af5adf9c997646aba8ee314d2383a3ec16effd6e9d3",
+  "registry_status": "completed",
+  "actual_supervisor_exit_code": 0,
+  "native_learner_exit_code": -9,
+  "learning_stop_reason": "explicit_finish",
+  "terminal": {
+    "accounting": {
+      "learning": {
+        "charged_native_frames": 98144,
+        "observed_native_frames": 98144,
+        "completed_native_frames": 98144,
+        "uncertain_native_frames_upper_bound": 0
+      },
+      "final": {
+        "charged_native_frames": 53628,
+        "observed_native_frames": 53628,
+        "completed_native_frames": 53628,
+        "uncertain_native_frames_upper_bound": 0
+      }
+    },
+    "artifacts": [
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/TERMINAL_REVIEW.json",
+        "sha256": "f51db16c13e560c68dfd9493b2271e7f754d2483d91a4ad061a3ebabed30ee64"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/MANIFEST.json",
+        "sha256": "71c89e7d6ab29740ec6a7dffbe1575f5e1a6f6bcd680732f5ef806646999d991"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/result.json",
+        "sha256": "00cc63c5ad756f81c6852c33c112055ef471fb8d32065bbfb7c3cb84ce41e8e4"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/frozen/freeze.json",
+        "sha256": "e1ef0d622a60fb5c630cea38525487f22c327978a4b384794278cd0a21cc126f"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/frozen/policy.py",
+        "sha256": "16b51dc2dea88b7bce4ac7d0688f2980d8d8c0c5c35dcc7198ccc94ba05fba59"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/capsule/policy.py",
+        "sha256": "16b51dc2dea88b7bce4ac7d0688f2980d8d8c0c5c35dcc7198ccc94ba05fba59"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/learner-termination.json",
+        "sha256": "0b7f7a3f73da928c43f33a22e6df222c69793a1c02edef5e004c7fda0ab543ca"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/RESULT.json",
+        "sha256": "5d42adb4cb7e5e7165444b47553aeaf36f7970fd9210644aae065c738d729fd9"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "c2041d61318cce58c3b5475a483b26b95eea23f105edc6abad3da91655cbf7ea"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/OWN_ARTIFACTS.tar.gz",
+        "sha256": "7b06dbb6d0c71a6b89c59560c3bcebd8a907d14b96f3b231591353d0d7ca3c70"
+      }
+    ]
+  },
+  "complete_panel_primary_mean": 675.0,
+  "final_returns": [
+    625.0,
+    150.0,
+    1025.0,
+    900.0
+  ],
+  "final_native_frames": [
+    15944,
+    6710,
+    15431,
+    15543
+  ],
+  "original_caps": {
+    "learning_native_frames": 100000,
+    "safety_seconds": 7200,
+    "separate_final_episodes": 4,
+    "final_max_frames_each": 200000
+  },
+  "provider_requests": null,
+  "provider_token_usage": null,
+  "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+  "provider_cost_limitation": "Held-tool owned stop has no completed-turn usage; provider counts/tokens unknown, not zero. Native learning/final frame accounting is fully reconciled; no fixed provider request/token cap was declared.",
+  "own_artifact_research_access": "Accepted after actual owned stop and hash-sealed read-only copy.32small own capsulefiles copied;14large/operationalentries hashbound,51manifestfiles Rootverified. No universal privileged-host immutability claim. Research may code bound closed artifacts.",
+  "paired_panel_scope": "B1pair predefined shared final starts now both consumed. No final score, policy or notes enter successorB2 fresh capsule.",
+  "loading_gate_scope": "Exactly one unchanged finite loading pass accepted as slot2 postgate/slot3 pregate; no OS-wide or continuous filesystem proof.",
+  "verdict": "one-actual-full-supervisor-completion-freeze-and-four-finals-accepted",
+  "study_completion": false,
+  "original_open_points": [
+    "O01",
+    "O02"
+  ],
+  "successor": "Only original B2.control may receive separate one-launch authority; no retry/replacement/resume/extension."
+}

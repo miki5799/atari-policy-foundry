@@ -1,0 +1,19 @@
+{
+  "auth": 0,
+  "frames": 0,
+  "learner_slot": "B1.control",
+  "models": 0,
+  "mutator_sha256": "78bf29d2f8d602ffe0b7064fde75596756e4acefab4f5b9c861055ab688cdeb0",
+  "namespace_and_cursor_unchanged": true,
+  "new_allocations": 0,
+  "registry_after_sha256": "a4ae45420e101356558d12e3587c6e675f8fadac66af954103cb1230ae0ea1d2",
+  "registry_before_sha256": "f4d8e423ed4cad80e0042af5adf9c997646aba8ee314d2383a3ec16effd6e9d3",
+  "root_acceptance": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+    "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088"
+  },
+  "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+  "schema": "root-journal-v3-slot02-terminal-annotation-v1",
+  "status": "completed",
+  "unchanged_other_rows": 154
+}

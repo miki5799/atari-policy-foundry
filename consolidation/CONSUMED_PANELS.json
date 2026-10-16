@@ -20381,5 +20381,41 @@
     "new_allocations": 0,
     "study_complete": false,
     "scope": "Only slot1 process coding; no journal-effect estimate and no compliance selection. Separate downstream allocation adoption changes only three already-reserved block states; no new reservation."
+  },
+  "harness_journal_v3_pilot_slot02_terminal_20261016": {
+    "status": "completed-known-owned-closed-and-reconciled",
+    "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+    "slot": "B1.control",
+    "actual_supervisor_exit_code": 0,
+    "native_learner_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+    "record_sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+    "learning_frames": 98144,
+    "learning_frame_ceiling": 100000,
+    "learning_uncertain_frames": 0,
+    "final_frames": 53628,
+    "final_episodes": 4,
+    "evaluation_seeds": [
+      100001806,
+      100001807,
+      100001808,
+      100001809
+    ],
+    "final_returns": [
+      625.0,
+      150.0,
+      1025.0,
+      900.0
+    ],
+    "complete_panel_primary_mean": 675.0,
+    "final_frame_ceiling_each": 200000,
+    "provider_requests": null,
+    "provider_token_usage": null,
+    "provider_usage_scope": "Unobserved aborted turn may lack usage; unknown not zero. Native frame costs complete.",
+    "additional_seeds": 0,
+    "registry_terminal_after_sha256": "a4ae45420e101356558d12e3587c6e675f8fadac66af954103cb1230ae0ea1d2",
+    "panel_scope": "Original B1 paired panel now consumed by both assigned arms; no new allocation/refund/retry.",
+    "all_six_slot_analysis_complete": false
   }
 }
