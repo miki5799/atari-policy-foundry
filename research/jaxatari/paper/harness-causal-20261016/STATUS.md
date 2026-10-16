@@ -14,6 +14,7 @@ Stand: 17. Oktober 2026. Aktive Studienvorbereitung; keine Studien-/Gameplayseri
 - [EXPLORATORY_CONTRACT_DRAFT.md](EXPLORATORY_CONTRACT_DRAFT.md): historischer Sechs-Paar-S/R-Vorschlag, unverändert bewahrt; kein eingefrorener Ausführungsvertrag.
 - [CLAIM_EXPERIMENT_MAP.md](CLAIM_EXPERIMENT_MAP.md): angenommene Claim-/Alternativerklärungsmap auf dem historischen S/R-Planungsstand.
 - [SBR_EXPLORATORY_PROPOSAL.md](SBR_EXPLORATORY_PROPOSAL.md): ausdrücklich neuer Vorschlag mit vier randomisierten S/B/R-Blöcken; R−B primär explorativ, keine Ausführungsfreigabe.
+- [STUDY_EXECUTION_CONTRACT_DRAFT.md](STUDY_EXECUTION_CONTRACT_DRAFT.md): ausführungsnaher Zwölf-Suchlauf-Ressourcenantrag ohne Z, mit Zeitwerten, bestehenden 100K-Storage-/Telemetryprofilen und fünf konkreten Ausführungslücken; nicht eingefroren, keine Reservierung oder Startfreigabe.
 - [GENERATION_DIAGNOSIS_PLAN.json](GENERATION_DIAGNOSIS_PLAN.json): bytegleich gesicherter Einzeldiagnoseplan; keine Studienfreigabe.
 - [EVALUATION_ROUTE.md](EVALUATION_ROUTE.md): datierter Quellenreview des belasteten privaten A/V-Pfads; aktuelle begrenzte Phasenabnahme siehe unten.
 - [CORE_REVIEW.md](CORE_REVIEW.md): Quellenreview des reinen Auswahl-/Feedbackkerns.
