@@ -20278,5 +20278,23 @@
     "new_auth_imports": 0,
     "new_learning_frames": 0,
     "new_final_frames": 0
+  },
+  "harness_journal_v3_pilot_slot01_start_20261016": {
+    "status": "actual-learning-nonterminal-cut",
+    "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+    "slot": "B1.journal_instruction",
+    "actual_exec_session_id": 77109,
+    "supervisor_pid": 67516,
+    "learner_pid": 67540,
+    "started_at": "2026-10-16T17:41:59.364222+00:00",
+    "learning_deadline": "2026-10-16T19:41:59.364222+00:00",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_START.json",
+    "record_sha256": "f4da02c7ca89aab32105e82d165912ac989dd61d49c9dcb689252e19997be4c4",
+    "existing_reservation_key": "harness_journal_v3_pilot_reservation_20261016",
+    "additional_seeds": 0,
+    "provider_http_attempts": null,
+    "final_episodes_started": 0,
+    "scope": "First actual Learner is live; this is not a terminal result or final consumption record. Current costs are retained in private status/ledger/history; no retry/resume.",
+    "actual_private_auth_imports": 1
   }
 }

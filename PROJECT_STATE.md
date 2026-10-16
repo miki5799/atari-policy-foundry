@@ -1,5 +1,19 @@
 # Current research state
 
+## First independent journal pilot Learner running — 16 October 2026
+
+The first original slot B1.journal_instruction has actually started on the pinned
+898ed Supervisor: process 67516, native Learner 67540, Root exec session 77109.
+Learning began 17:41:59 UTC; safety deadline 19:41:59 UTC (21:41:59 Berlin).
+The explicit six-run productive consent, current finite loading/disk check and
+exclusive Root claim were bound before launch. Model is 6.1/xhigh, learning cap
+100,000 native frames. The next five slots remain unstarted. Root follows the
+actual process handle; dated cost cuts do not claim terminal losslessness.
+No final panel result exists at this cut. No successor may start until actual
+Supervisor exit, owned closure/capture/accounting and loading postgate are
+reconciled. O01/O02 remain open; the original all-six-slot analysis is required.
+Record: research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_START.json.
+
 ## Explicit six-Learner pilot export approved — 16 October 2026
 
 The human answered the concrete productive export question with "Diese sechs
