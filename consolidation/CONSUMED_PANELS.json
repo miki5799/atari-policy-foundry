@@ -20501,5 +20501,42 @@
     "registry_terminal_after_sha256": "7a236b6f44c78031ca46a852eea48f37f78fda24c40773018562c630ac40a9fd",
     "panel_scope": "Original B2 control panel consumed; preassigned journal partner shares the same four starts. No allocation/refund/retry.",
     "all_six_slot_analysis_complete": false
+  },
+  "harness_journal_v3_pilot_slot04_start_20261016": {
+    "status": "actual-learning-nonterminal-cut",
+    "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+    "slot": "B2.journal_instruction",
+    "actual_exec_session_id": 74140,
+    "supervisor_pid": 87142,
+    "learner_pid": 87163,
+    "started_at": "2026-10-16T18:48:35.805334+00:00",
+    "learning_deadline": "2026-10-16T20:48:35.805334+00:00",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ACTUAL_START.json",
+    "record_sha256": "a5820d2f35ec65a2b0a8c18617de598e142fda2b65f2892c1fcd788f5ab6402f",
+    "existing_reservation_key": "harness_journal_v3_pilot_reservation_20261016",
+    "additional_seeds": 0,
+    "actual_private_auth_imports": 1,
+    "provider_http_attempts": null,
+    "final_episodes_started": 0,
+    "scope": "Original fixed slot4 after accepted predecessor closure and one combined post/pre gate. Nonterminal cut; no prior results in fresh capsule."
+  },
+  "harness_development_milestone_018_20261016": {
+    "report": "research/jaxatari/development/harness-20261014/reports/REPORT_018.md",
+    "report_sha256": "8dec87f7867efed9c5d09f8a3dd67eef6372f5f9ab749ce019f3edff9a70632f",
+    "completed_original_items": 25,
+    "open_original_items": [
+      "O01",
+      "O02"
+    ],
+    "cumulative_pilot_learner_starts": 4,
+    "terminal_original_slots": 3,
+    "accepted_terminal_learning_frames": 297069,
+    "accepted_terminal_final_frames": 176462,
+    "accepted_terminal_final_episodes": 12,
+    "complete_pair_count": 1,
+    "full_study_primary": null,
+    "live_original_slot": "B2.journal_instruction",
+    "provider_usage": null,
+    "scope": "Half of six original learners completed, only B1 pair complete. Slot4 live costs excluded from terminal totals."
   }
 }

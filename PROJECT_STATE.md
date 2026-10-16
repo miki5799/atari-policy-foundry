@@ -1,5 +1,20 @@
 # Current research state
 
+## Report018: three original learners accepted, fourth running — 16 October 2026
+
+Three original slots are fully closed and accepted: 297,069 learning frames,
+176,462 separate final frames, twelve nested natural episodes. Latest B2 control
+primary is 1143.75; only B1 is a complete pair. Full-study primary and uncertainty
+remain unavailable. 25/27 accepted in declared scope; O01/O02 remain open.
+Original slot4 B2.journal_instruction actually runs as exec 74140, Supervisor
+87142/native 87163, since 18:48:35 UTC; safety deadline 20:48:35 UTC (22:48:35
+Berlin). Root follows the actual process handle. Its live costs are excluded
+from terminal totals. Two later original slots remain unstarted. Same fixed
+order, 100K/7200s limits and explicit consent; no retry/replacement/extension.
+Report018 preserves actual costs, process limits and critical team assessment;
+original audit 23 plus later O13/O20 account separately for the 25 accepted points.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_018.md.
+
 ## Three original pilot learners accepted; B2 journal next — 16 October 2026
 
 B2.control actually ended with Supervisor exit 0 and verified known-owned held
