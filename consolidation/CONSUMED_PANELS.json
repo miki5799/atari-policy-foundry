@@ -1,4 +1,11 @@
 {
+  "paper_harness_preparation_20261016": {
+    "branch": "work/paper-harness-research-20261016",
+    "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
+    "new_frames": 0,
+    "new_panels": 0,
+    "scope": "Dated paper-study coordination documents and proposals only; no execution, allocation, or registry change. Horizon audit pending."
+  },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
     "evidence": "output/pdf/paper-design-v2/source-manifest.json",
