@@ -1,0 +1,1 @@
+{"status": "read-only-four-case-analysis", "complete_pairs": 2, "native_frames_executed": 0}

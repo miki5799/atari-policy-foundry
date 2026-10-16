@@ -1,0 +1,1388 @@
+{
+  "schema": "o13-independent-operations-raw-review-v1",
+  "status": "verified-finite-retained-run",
+  "at_utc": "2026-10-16T14:49:27.901070+00:00",
+  "raw_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016",
+  "independence": "No Research native analysis read; no reviewed code imported or executed. Own stdlib scan of all four traces/progress journals.",
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "adapter_controller_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+  "authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+  "runtime_freeze_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+  "canonical_preexecution_main": "4635a4584f2c0197c9074db166009a29a921d69b",
+  "canonical_preexecution_ledger_sha256": "7c0e489e64d7b866ff3d8999c387ffd467424ad20cddb64ce18d41c6be56794b",
+  "cases": [
+    {
+      "index": 0,
+      "pair": 0,
+      "mode": "original",
+      "seed": 100001796,
+      "charged_native_frames": 16384,
+      "observed_native_frames": 16384,
+      "completed_native_frames": 16384,
+      "uncertain_native_frames_upper_bound": 0,
+      "decisions": 4096,
+      "return_eligible": true,
+      "bounded_return": 20060.0,
+      "episode_end": "decision_guard",
+      "repeat_histogram": {
+        "4": 4096
+      },
+      "partial_repeats": [],
+      "trace_rows_including_initial": 4097,
+      "progress_rows": 8192,
+      "compressed_trace_bytes": 266008,
+      "uncompressed_trace_bytes": 10638013,
+      "independently_reconstructed_public_events": [
+        {
+          "activation": 0,
+          "decision": 436,
+          "overlap_group": 0,
+          "outcome": "refill_success",
+          "transitions": 84,
+          "x": 32,
+          "y": 139,
+          "oxygen": 13,
+          "carried": 6,
+          "lives": 3,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 61,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 519
+        },
+        {
+          "activation": 1,
+          "decision": 953,
+          "overlap_group": 1,
+          "outcome": "window_expired",
+          "transitions": 256,
+          "x": 76,
+          "y": 114,
+          "oxygen": 9,
+          "carried": 3,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 29,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1208
+        },
+        {
+          "activation": 2,
+          "decision": 1418,
+          "overlap_group": 2,
+          "outcome": "life_loss",
+          "transitions": 196,
+          "x": 76,
+          "y": 129,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 42,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1613,
+          "life_loss": 1
+        },
+        {
+          "activation": 3,
+          "decision": 1842,
+          "overlap_group": 3,
+          "outcome": "refill_success",
+          "transitions": 91,
+          "x": 60,
+          "y": 112,
+          "oxygen": 40,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 75,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1932
+        },
+        {
+          "activation": 4,
+          "decision": 2543,
+          "overlap_group": 4,
+          "outcome": "refill_success",
+          "transitions": 79,
+          "x": 38,
+          "y": 113,
+          "oxygen": 16,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 63,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 2621
+        },
+        {
+          "activation": 5,
+          "decision": 2988,
+          "overlap_group": 5,
+          "outcome": "refill_success",
+          "transitions": 72,
+          "x": 34,
+          "y": 68,
+          "oxygen": 18,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 14,
+          "surface_patrol_visible_samples": 51,
+          "minimum_public_refill_patrol_gap": 24,
+          "end_decision": 3059
+        },
+        {
+          "activation": 6,
+          "decision": 3374,
+          "overlap_group": 6,
+          "outcome": "refill_success",
+          "transitions": 84,
+          "x": 42,
+          "y": 66,
+          "oxygen": 24,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 68,
+          "minimum_public_refill_patrol_gap": 31,
+          "end_decision": 3457
+        },
+        {
+          "activation": 7,
+          "decision": 3841,
+          "overlap_group": 7,
+          "outcome": "refill_success",
+          "transitions": 97,
+          "x": 31,
+          "y": 114,
+          "oxygen": 16,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 63,
+          "minimum_public_refill_patrol_gap": 16,
+          "end_decision": 3937
+        }
+      ],
+      "outcomes": {
+        "refill_success": 6,
+        "window_expired": 1,
+        "life_loss": 1
+      },
+      "outer_elapsed_seconds": 10.4511720829978,
+      "collector_stderr_bytes": 0,
+      "root_commit_sha256": "b70e5a5105643f13db745ad16d820c2994e0b7d99d9dfb879acd55ccc76217bd"
+    },
+    {
+      "index": 1,
+      "pair": 0,
+      "mode": "bypass",
+      "seed": 100001796,
+      "charged_native_frames": 16384,
+      "observed_native_frames": 16384,
+      "completed_native_frames": 16384,
+      "uncertain_native_frames_upper_bound": 0,
+      "decisions": 4096,
+      "return_eligible": true,
+      "bounded_return": 26060.0,
+      "episode_end": "decision_guard",
+      "repeat_histogram": {
+        "4": 4096
+      },
+      "partial_repeats": [],
+      "trace_rows_including_initial": 4097,
+      "progress_rows": 8192,
+      "compressed_trace_bytes": 261220,
+      "uncompressed_trace_bytes": 10427937,
+      "independently_reconstructed_public_events": [
+        {
+          "activation": 0,
+          "decision": 436,
+          "overlap_group": 0,
+          "outcome": "refill_success",
+          "transitions": 84,
+          "x": 32,
+          "y": 139,
+          "oxygen": 13,
+          "carried": 6,
+          "lives": 3,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 61,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 519
+        },
+        {
+          "activation": 1,
+          "decision": 953,
+          "overlap_group": 1,
+          "outcome": "window_expired",
+          "transitions": 256,
+          "x": 76,
+          "y": 114,
+          "oxygen": 9,
+          "carried": 3,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 29,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1208
+        },
+        {
+          "activation": 2,
+          "decision": 1418,
+          "overlap_group": 2,
+          "outcome": "life_loss",
+          "transitions": 196,
+          "x": 76,
+          "y": 129,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 42,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1613,
+          "life_loss": 1
+        },
+        {
+          "activation": 3,
+          "decision": 1842,
+          "overlap_group": 3,
+          "outcome": "refill_success",
+          "transitions": 91,
+          "x": 60,
+          "y": 112,
+          "oxygen": 40,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 75,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1932
+        },
+        {
+          "activation": 4,
+          "decision": 2543,
+          "overlap_group": 4,
+          "outcome": "refill_success",
+          "transitions": 79,
+          "x": 38,
+          "y": 113,
+          "oxygen": 16,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 63,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 2621
+        },
+        {
+          "activation": 5,
+          "decision": 2988,
+          "overlap_group": 5,
+          "outcome": "refill_success",
+          "transitions": 79,
+          "x": 34,
+          "y": 68,
+          "oxygen": 18,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 22,
+          "surface_patrol_visible_samples": 42,
+          "minimum_public_refill_patrol_gap": 24,
+          "end_decision": 3066
+        },
+        {
+          "activation": 6,
+          "decision": 3449,
+          "overlap_group": 6,
+          "outcome": "refill_success",
+          "transitions": 68,
+          "x": 34,
+          "y": 65,
+          "oxygen": 16,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 64,
+          "minimum_public_refill_patrol_gap": 44,
+          "end_decision": 3516
+        },
+        {
+          "activation": 7,
+          "decision": 3741,
+          "overlap_group": 7,
+          "outcome": "life_loss",
+          "transitions": 102,
+          "x": 34,
+          "y": 90,
+          "oxygen": 37,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 1,
+          "surface_patrol_visible_samples": 87,
+          "minimum_public_refill_patrol_gap": 0,
+          "end_decision": 3842,
+          "life_loss": 1
+        },
+        {
+          "activation": 8,
+          "decision": 4013,
+          "overlap_group": 8,
+          "outcome": "right_censored",
+          "transitions": 83,
+          "x": 124,
+          "y": 92,
+          "oxygen": 47,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 72,
+          "minimum_public_refill_patrol_gap": 74,
+          "censor": "decision_guard"
+        }
+      ],
+      "outcomes": {
+        "refill_success": 5,
+        "window_expired": 1,
+        "life_loss": 2,
+        "right_censored": 1
+      },
+      "outer_elapsed_seconds": 10.435324417005177,
+      "collector_stderr_bytes": 0,
+      "root_commit_sha256": "3723642b4a35765ca26a65c13401e30b479a719d6a22ccd4c5f0a194a6968093"
+    },
+    {
+      "index": 2,
+      "pair": 1,
+      "mode": "bypass",
+      "seed": 100001797,
+      "charged_native_frames": 15273,
+      "observed_native_frames": 15273,
+      "completed_native_frames": 15273,
+      "uncertain_native_frames_upper_bound": 0,
+      "decisions": 3819,
+      "return_eligible": true,
+      "bounded_return": 11450.0,
+      "episode_end": "game_over",
+      "repeat_histogram": {
+        "4": 3818,
+        "1": 1
+      },
+      "partial_repeats": [
+        {
+          "decision": 3818,
+          "native_frames": 1,
+          "terminated": true,
+          "termination_reason": "game_over"
+        }
+      ],
+      "trace_rows_including_initial": 3820,
+      "progress_rows": 7638,
+      "compressed_trace_bytes": 254477,
+      "uncompressed_trace_bytes": 10293025,
+      "independently_reconstructed_public_events": [
+        {
+          "activation": 0,
+          "decision": 465,
+          "overlap_group": 0,
+          "outcome": "life_loss",
+          "transitions": 87,
+          "x": 76,
+          "y": 119,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 1,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 551,
+          "life_loss": 1
+        },
+        {
+          "activation": 1,
+          "decision": 681,
+          "overlap_group": 1,
+          "outcome": "refill_success",
+          "transitions": 105,
+          "x": 124,
+          "y": 138,
+          "oxygen": 52,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 82,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 785
+        },
+        {
+          "activation": 2,
+          "decision": 1144,
+          "overlap_group": 2,
+          "outcome": "refill_success",
+          "transitions": 114,
+          "x": 124,
+          "y": 138,
+          "oxygen": 19,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 63,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1257
+        },
+        {
+          "activation": 3,
+          "decision": 1612,
+          "overlap_group": 3,
+          "outcome": "refill_success",
+          "transitions": 87,
+          "x": 122,
+          "y": 137,
+          "oxygen": 19,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 17,
+          "surface_patrol_visible_samples": 48,
+          "minimum_public_refill_patrol_gap": 107,
+          "end_decision": 1698
+        },
+        {
+          "activation": 4,
+          "decision": 2132,
+          "overlap_group": 4,
+          "outcome": "life_loss",
+          "transitions": 238,
+          "x": 34,
+          "y": 66,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 2,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 12,
+          "surface_patrol_visible_samples": 17,
+          "minimum_public_refill_patrol_gap": 26,
+          "end_decision": 2369,
+          "life_loss": 1
+        },
+        {
+          "activation": 5,
+          "decision": 3043,
+          "overlap_group": 5,
+          "outcome": "life_loss",
+          "transitions": 62,
+          "x": 76,
+          "y": 118,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 1,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 1,
+          "surface_patrol_visible_samples": 44,
+          "minimum_public_refill_patrol_gap": 0,
+          "end_decision": 3104,
+          "life_loss": 1
+        },
+        {
+          "activation": 6,
+          "decision": 3562,
+          "overlap_group": 6,
+          "outcome": "refill_success",
+          "transitions": 72,
+          "x": 34,
+          "y": 92,
+          "oxygen": 10,
+          "carried": 6,
+          "lives": 0,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 61,
+          "minimum_public_refill_patrol_gap": 29,
+          "end_decision": 3633
+        }
+      ],
+      "outcomes": {
+        "life_loss": 3,
+        "refill_success": 4
+      },
+      "outer_elapsed_seconds": 9.649255208001705,
+      "collector_stderr_bytes": 0,
+      "root_commit_sha256": "e1e9be3d3e2f4347070bdc7f1d205b5ff5d857baff607e2bce283bf47a6627ac"
+    },
+    {
+      "index": 3,
+      "pair": 1,
+      "mode": "original",
+      "seed": 100001797,
+      "charged_native_frames": 16384,
+      "observed_native_frames": 16384,
+      "completed_native_frames": 16384,
+      "uncertain_native_frames_upper_bound": 0,
+      "decisions": 4096,
+      "return_eligible": true,
+      "bounded_return": 26010.0,
+      "episode_end": "decision_guard",
+      "repeat_histogram": {
+        "4": 4096
+      },
+      "partial_repeats": [],
+      "trace_rows_including_initial": 4097,
+      "progress_rows": 8192,
+      "compressed_trace_bytes": 266871,
+      "uncompressed_trace_bytes": 10734083,
+      "independently_reconstructed_public_events": [
+        {
+          "activation": 0,
+          "decision": 465,
+          "overlap_group": 0,
+          "outcome": "life_loss",
+          "transitions": 87,
+          "x": 76,
+          "y": 119,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 1,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 551,
+          "life_loss": 1
+        },
+        {
+          "activation": 1,
+          "decision": 681,
+          "overlap_group": 1,
+          "outcome": "refill_success",
+          "transitions": 105,
+          "x": 124,
+          "y": 138,
+          "oxygen": 52,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 82,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 785
+        },
+        {
+          "activation": 2,
+          "decision": 1144,
+          "overlap_group": 2,
+          "outcome": "refill_success",
+          "transitions": 114,
+          "x": 124,
+          "y": 138,
+          "oxygen": 19,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 63,
+          "surface_patrol_visible_samples": 0,
+          "minimum_public_refill_patrol_gap": null,
+          "end_decision": 1257
+        },
+        {
+          "activation": 3,
+          "decision": 1612,
+          "overlap_group": 3,
+          "outcome": "refill_success",
+          "transitions": 87,
+          "x": 122,
+          "y": 137,
+          "oxygen": 19,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 17,
+          "surface_patrol_visible_samples": 48,
+          "minimum_public_refill_patrol_gap": 83,
+          "end_decision": 1698
+        },
+        {
+          "activation": 4,
+          "decision": 2132,
+          "overlap_group": 4,
+          "outcome": "refill_success",
+          "transitions": 65,
+          "x": 34,
+          "y": 66,
+          "oxygen": 9,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": true,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 61,
+          "minimum_public_refill_patrol_gap": 56,
+          "end_decision": 2196
+        },
+        {
+          "activation": 5,
+          "decision": 2471,
+          "overlap_group": 5,
+          "outcome": "refill_success",
+          "transitions": 86,
+          "x": 122,
+          "y": 113,
+          "oxygen": 29,
+          "carried": 6,
+          "lives": 2,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 70,
+          "minimum_public_refill_patrol_gap": 73,
+          "end_decision": 2556
+        },
+        {
+          "activation": 6,
+          "decision": 2990,
+          "overlap_group": 6,
+          "outcome": "life_loss",
+          "transitions": 174,
+          "x": 38,
+          "y": 114,
+          "oxygen": 9,
+          "carried": 5,
+          "lives": 2,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 11,
+          "surface_patrol_absent_samples": 1,
+          "surface_patrol_visible_samples": 29,
+          "minimum_public_refill_patrol_gap": 44,
+          "end_decision": 3163,
+          "life_loss": 1
+        },
+        {
+          "activation": 7,
+          "decision": 3277,
+          "overlap_group": 7,
+          "outcome": "refill_success",
+          "transitions": 108,
+          "x": 32,
+          "y": 112,
+          "oxygen": 54,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 82,
+          "minimum_public_refill_patrol_gap": 32,
+          "end_decision": 3384
+        },
+        {
+          "activation": 8,
+          "decision": 3895,
+          "overlap_group": 8,
+          "outcome": "refill_success",
+          "transitions": 67,
+          "x": 32,
+          "y": 67,
+          "oxygen": 12,
+          "carried": 6,
+          "lives": 1,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false,
+          "player_absent_samples": 0,
+          "player_hidden_x0_samples": 0,
+          "surface_patrol_absent_samples": 0,
+          "surface_patrol_visible_samples": 61,
+          "minimum_public_refill_patrol_gap": 77,
+          "end_decision": 3961
+        }
+      ],
+      "outcomes": {
+        "life_loss": 2,
+        "refill_success": 7
+      },
+      "outer_elapsed_seconds": 9.967727625000407,
+      "collector_stderr_bytes": 0,
+      "root_commit_sha256": "d3951076945e8d487ec1921dfe88cfecfb2377c90f47f1d258bd14c7af9841d9"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 0,
+      "seed": 100001796,
+      "original_case": 0,
+      "bypass_case": 1,
+      "original_return": 20060.0,
+      "bypass_return": 26060.0,
+      "original_minus_bypass": -6000.0,
+      "first_action_difference": 2988,
+      "first_public_input_difference": 2989,
+      "same_public_input_at_first_action_difference": true
+    },
+    {
+      "pair": 1,
+      "seed": 100001797,
+      "original_case": 3,
+      "bypass_case": 2,
+      "original_return": 26010.0,
+      "bypass_return": 11450.0,
+      "original_minus_bypass": 14560.0,
+      "first_action_difference": 1612,
+      "first_public_input_difference": 1613,
+      "same_public_input_at_first_action_difference": true
+    }
+  ],
+  "fixed_two_pair_mean_original_minus_bypass": 4280.0,
+  "total_native_frames": {
+    "charged": 64425,
+    "observed": 64425,
+    "completed": 64425,
+    "uncertain": 0,
+    "maximum": 65536
+  },
+  "total_decisions": 16107,
+  "total_progress_rows": 32214,
+  "total_trace_rows": 16111,
+  "terminal_controller_exit_code": 0,
+  "four_root_commits": true,
+  "known_process_groups_empty": true,
+  "controller_series_elapsed_seconds": 160.09374891599873,
+  "root_invocation_elapsed_seconds": 160.28733283300244,
+  "selected_source_comparisons": [
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/CONTRACT.md",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "442714145974067794d74be843086920bc6fcf15438d674a21441eb92392df76",
+      "bytes": 11261,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/bypass_policy.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "48c1d5b2c30fe1431105e848be5fb924b3d7bca997959b92a6f06c394b2462a8",
+      "bytes": 6139,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/collector.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "f39a6c71ce9a874d12565e3d4bdde4e4de7d710d44b35971d5a21fcd8b2d9b3d",
+      "bytes": 25686,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/contract.json",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "4b5b4885fa5e54e0a94b0343a11d0be9cc445f973312f75ef36b37223829c363",
+      "bytes": 1979,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/observer.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "7e9cd23991078dbd67b1f1bf00ab3055d41dbee49a6e3339c8b039606f312411",
+      "bytes": 4932,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/original_policy.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+      "bytes": 6955,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/qualify_pure.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "2eeb048a016069999676544e428af091018b59e685e987e97a83062fa1789319",
+      "bytes": 13414,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/qualify_faults.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "75d3e1b8c576f2c87b00f92606de89deed6cd7bc782de8e94fecdd7883eaabd1",
+      "bytes": 7727,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/policy_process.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "bytes": 7931,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/policy_worker.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+      "bytes": 4490,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/scaffolds/common/runtime.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "8d76764814da3d174597296ededf5b4e02c5c5082b2c152a523abfd68749c6e3",
+      "bytes": 7897,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/scaffolds/common/projection.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "c60d2097a2e64722a7896092912dc70b60c5f073d86b3a7fde440fd66ee9f400",
+      "bytes": 9035,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/scaffolds/common/broker.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "1908619b7a3b021197f0866f3a41e0096f217d983956758af66cebc4f6767a60",
+      "bytes": 6699,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/scaffolds/common/evaluations.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "bfdaf1144cb828a8385ff53ea75a1a57a2602ec8e327dd7247ae88ea97b764c5",
+      "bytes": 11410,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/scaffolds/common/supervisor.py",
+      "git_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "sha256": "0166999ae8405f9714a888b8f02a4dea71970449865a7f2e4d0524c7e67c73c4",
+      "bytes": 15955,
+      "equal_to_base": true
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/outer_adapter.py",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "002db924be3ba5226669684d1906fda96ec572ae494fa85cf56d1e8754c5a895",
+      "bytes": 26467,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/CONTRACT.md",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "1ef15f6c13393acac50e25829f105d0eb0ba57b1d656476dc98f4e1fc51f0172",
+      "bytes": 10067,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/contract.json",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "9189efe850dfd129323ca807160a5f925a15b2952493b7dc13b86a86671ddadb",
+      "bytes": 3303,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/qualified/outer_supervisor.py.txt",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+      "bytes": 9581,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/qualified/process_tree.py.txt",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "bytes": 6729,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/qualified/loading_closure.py.txt",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4",
+      "bytes": 7081,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/controller.py",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "fde128f77e88c8631da6043d3cf521462b3c0d63bed1ab3d40dd74f3137aae26",
+      "bytes": 16704,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/cost_receipt.py",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "ea9a060b4ec4eb997fcd9988a616069e98f521b826b1c03b6aed92c6b174aa92",
+      "bytes": 9535,
+      "equal_to_base": false
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/CONTROLLER_CONTRACT.md",
+      "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "sha256": "54335b132c6c80cd7d1bd69702ee2051b4315ae2fb02b417a7ce12a20b26225e",
+      "bytes": 7282,
+      "equal_to_base": false
+    }
+  ],
+  "raw_files": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_EXECUTION.json",
+      "bytes": 730,
+      "sha256": "97d6f5c4adebc0df9365c1b29b1bc179865dee80f70cc90e1109763c81b9dfec"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_INVOCATION.json",
+      "bytes": 1366,
+      "sha256": "b015de9cc73fbf7a482b230fa23f56d3f2c36a741a15b2112dcc13e660ff5ea8"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_QUALIFICATION.json",
+      "bytes": 514,
+      "sha256": "0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_REGISTRY_CLAIM.json",
+      "bytes": 3375,
+      "sha256": "a67b0af580d6b7b7b79d7d69f2eb29c0c6e0915a91913f05e7fa6d64dcd1562c"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/SERIES_CLAIM.json",
+      "bytes": 1183,
+      "sha256": "1018934e7225f7342bf833805d89d1d9a9b7ea585f036cd2b4219f3185863374"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/authority.json",
+      "bytes": 5476,
+      "sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/binding.json",
+      "bytes": 2409,
+      "sha256": "9482d4c502b4b6f67c26bd0c02e7371e19f9c90b945ed2623c267c20dbe6d67f"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/progress.jsonl",
+      "bytes": 985081,
+      "sha256": "7a2bc0a368b5dfc3bc4673adafd5b5323a3edc6823ac46da279f47ec82ac11a4"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/public_trace.jsonl.gz",
+      "bytes": 266008,
+      "sha256": "7401a3fcff7b9209d5a942f284e9a4e5bde3c307abcf6e2a1a5ff62634458c95"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/result.json",
+      "bytes": 6628,
+      "sha256": "426a5b51f84eef3728d09564093fdfb166855d035ce6eaf069abe8e87f483c07"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/progress.jsonl",
+      "bytes": 985103,
+      "sha256": "832c0017e1668c9be03408939c303360f6ef783e04bdf3a6d8500fd7eca960af"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/public_trace.jsonl.gz",
+      "bytes": 261220,
+      "sha256": "7eb84d7bb0a41f399278ed8246c57819f353a82867c1521eb08622d091fcde1a"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/result.json",
+      "bytes": 7257,
+      "sha256": "e09f2d8c90e581f058c403f3a9960525e0d446df253723c16160d34a6ecd1fd0"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/progress.jsonl",
+      "bytes": 917611,
+      "sha256": "391e694906788ff99ad45370f8d05ba7fbccdb5db5c3039468ebd617d132bf48"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/public_trace.jsonl.gz",
+      "bytes": 254477,
+      "sha256": "d64785e16f042469393be6d0b3c8cc78cf1d47d2c7a32f594c4a0a90375e3e51"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/result.json",
+      "bytes": 6052,
+      "sha256": "a096b7d72bed0b6d17407a5f92ef32a2bcda932c6337f1f1423f059588e008e3"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/progress.jsonl",
+      "bytes": 986120,
+      "sha256": "934ca05a8e8db1ac5cfa00264a783fc804f7f559f00fba97cfa58ff3ba5c6baf"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/public_trace.jsonl.gz",
+      "bytes": 266871,
+      "sha256": "64189b6d3e08854a990155cf4a6cbe8e5b53f114bbc85baad1f07e89f22bd88b"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/result.json",
+      "bytes": 7251,
+      "sha256": "d48de379c343c10e5709b3d999c09900da34b3859404ba913af7c4b90572a337"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/controller.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/controller.stdout.txt",
+      "bytes": 358,
+      "sha256": "b054a6770d8122171b7c69cb6c04f79440289afe8a1e078b8b79978aeb365ed2"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-0-COMMIT_CANDIDATE.json",
+      "bytes": 1348,
+      "sha256": "ef54c5072ed654ab0df72966e93a5aab410a7e0f23bdac7e0201782c72f29475"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-0-POSTFREEZE.json",
+      "bytes": 496,
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-COMMIT_CANDIDATE.json",
+      "bytes": 1346,
+      "sha256": "e07ec859b92d3d9ea7d8da7cdc319955e34e4f7ec03f2d3a34888bf4693a3741"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-POSTFREEZE.json",
+      "bytes": 496,
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-2-COMMIT_CANDIDATE.json",
+      "bytes": 1346,
+      "sha256": "f68e87a43d5c2d8aa4365dc976f5ebde991cebf49083fea715f91b4a2788b866"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-2-POSTFREEZE.json",
+      "bytes": 496,
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-3-COMMIT_CANDIDATE.json",
+      "bytes": 1348,
+      "sha256": "e669b8d20f6ef4c3345dd7e5830f35e008b0e02596775aa0d566b7407bdc04cc"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-3-POSTFREEZE.json",
+      "bytes": 496,
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/outer-result.json",
+      "bytes": 3070,
+      "sha256": "a92b5d7d4499c54ff51afcb4c1148efa49cd666e8cc8b0dba86ab93a3d89bf99"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/stdout.txt",
+      "bytes": 5298,
+      "sha256": "97285d654537b05b9d658abe40665197618bbc710aff321c8a2de8b1a13a6dd7"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/outer-result.json",
+      "bytes": 3072,
+      "sha256": "497300b2ddcaecce73a108f76092606f593a76e3a6c0307ab48353348b524544"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/stdout.txt",
+      "bytes": 5753,
+      "sha256": "2ae77d433027eda683bf3e0e4b0a5a134f7f7aed8754548173be2c002632c4d3"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/outer-result.json",
+      "bytes": 3071,
+      "sha256": "8bde9d467bbe11b3e43165aa893d5831f9ea4c5141c2e51925a0935ec60e71ba"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/stdout.txt",
+      "bytes": 4872,
+      "sha256": "132ab8ffe4f97e90c64484e9942512a3b0047236492cae4a4bd2958237c207f4"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/outer-result.json",
+      "bytes": 3071,
+      "sha256": "e84f010a02d99db3fd700ef45c928401ba1eb78c48d71fba35e198de116f93d1"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/stdout.txt",
+      "bytes": 5747,
+      "sha256": "02644c4bbcea1c236744134667d5fa29c44946ee2eaed29c1707804adafe8414"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/reservation.json",
+      "bytes": 1797,
+      "sha256": "97329ee342e00f822317c833101152e1e6ac4e4bcb760938fdbfcc6ce1d023f2"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-0-ROOT_COMMIT.json",
+      "bytes": 871,
+      "sha256": "b70e5a5105643f13db745ad16d820c2994e0b7d99d9dfb879acd55ccc76217bd"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-1-ROOT_COMMIT.json",
+      "bytes": 869,
+      "sha256": "3723642b4a35765ca26a65c13401e30b479a719d6a22ccd4c5f0a194a6968093"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-2-ROOT_COMMIT.json",
+      "bytes": 869,
+      "sha256": "e1e9be3d3e2f4347070bdc7f1d205b5ff5d857baff607e2bce283bf47a6627ac"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-3-ROOT_COMMIT.json",
+      "bytes": 871,
+      "sha256": "d3951076945e8d487ec1921dfe88cfecfb2377c90f47f1d258bd14c7af9841d9"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/OPERATION_COSTS.json",
+      "bytes": 2664,
+      "sha256": "367472ffab7457231fe89cf2d0885f88001fd6025270884c66b93df8e572ec55"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/ROOT_TERMINAL.json",
+      "bytes": 418,
+      "sha256": "12856fdadd96a8cd85f888d9b1bd24ac8974e97566d3637d5d981214617f3769"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-0.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-0.stdout.txt",
+      "bytes": 305,
+      "sha256": "d7a20df1e24af73cdcfb5be3b5505b195c046fe0ec333c3d3216a03f889cd7a7"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-1.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-1.stdout.txt",
+      "bytes": 305,
+      "sha256": "20d1a0e1008b765b88d392163569527d0c179f11a9eff150d41ba2361c28a0a6"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-2.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-2.stdout.txt",
+      "bytes": 305,
+      "sha256": "f00d1b608f8f5f98a1a064e49357bef6ea8d84d0917db230d7a8260b06d8f8c1"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-3.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-3.stdout.txt",
+      "bytes": 305,
+      "sha256": "aa3e9380da2541c66aef1ac28659dd431c215518a4da1f7da524a0617096e33e"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-0-COST.json",
+      "bytes": 1799,
+      "sha256": "bf234d642df9cdd2ab7fe9a6e2dcf23e7bbb87638bd00b4dc5bce830af8ea570"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-1-COST.json",
+      "bytes": 1797,
+      "sha256": "ea9f2f8c2781f9bd17b9821e0437a3cbee8417f2323ad9fc2419c761abf8ca89"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-2-COST.json",
+      "bytes": 1796,
+      "sha256": "a8a3dcaba085ac8e118b864764d737592e0020fd6cd2cdc89ee750aa8699be6d"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-3-COST.json",
+      "bytes": 1800,
+      "sha256": "1c52f5955183352e8775ad3d1e3b7519928b43cd1dd1f9bd80286d36143d5e8c"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/runtime-freeze.json",
+      "bytes": 7666821,
+      "sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369"
+    }
+  ],
+  "checks_passed": 129261,
+  "no_new_execution": {
+    "native_frames": 0,
+    "runtime": 0,
+    "policy_worker": 0,
+    "sdk": 0,
+    "models": 0,
+    "auth": 0,
+    "registry_writes": 0
+  },
+  "limitations": [
+    "Exactly two reused development starts, four fixed slots; no fresh/final/independent-learner inference.",
+    "Finite selected source/Git byte comparisons and existing postfreeze receipts; no repeated 18044-path package/runtime hash sweep or universal host claim.",
+    "Return difference is the declared bounded/natural descriptive paired diagnostic, not a causal estimate from matched states after trajectory divergence.",
+    "Reconstructed activations and nested windows are not method-call telemetry, independent replicates or learned-skill utility proof by themselves.",
+    "Leaf stored pending statuses are intentionally subordinate to successful actual ACK/Rootcommit; leaf charged=null is not zero.",
+    "Registry terminal settlement reported separately by Root after this run; no new Registry read or mutation in this review."
+  ]
+}

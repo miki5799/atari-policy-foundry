@@ -1,0 +1,16 @@
+{
+  "schema": "o13-outer-attempt-v1",
+  "index": 2,
+  "authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+  "precheck": {
+    "status": "passed",
+    "package_file_count": 18007,
+    "package_logical_bytes": 788214008,
+    "frozen_path_count": 18044,
+    "external_files": 5,
+    "external_load_paths": 6,
+    "snapshot_sha256": "ed15a53399977a0c917c255b170222cc3bc058fa360403fc8368273f92d178af",
+    "external_record_sha256": "79686c413f5c38dd8791ac412acda00d92388b163497afb97e6be19e30ec26a5",
+    "scope": "Finite selected set/byte/alias check; static LC_LOAD arm64; no atomic filesystem, OS/dlopen or universal descendant claim"
+  }
+}

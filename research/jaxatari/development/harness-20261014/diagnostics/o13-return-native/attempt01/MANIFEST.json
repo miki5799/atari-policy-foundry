@@ -1,0 +1,458 @@
+{
+  "schema": "o13-exact-terminal-evidence-curation-v1",
+  "at_utc": "2026-10-16T14:42:34.694172+00:00",
+  "files": {
+    "binding.json": {
+      "sha256": "9482d4c502b4b6f67c26bd0c02e7371e19f9c90b945ed2623c267c20dbe6d67f",
+      "bytes": 2409,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/binding.json",
+      "original_sha256": "9482d4c502b4b6f67c26bd0c02e7371e19f9c90b945ed2623c267c20dbe6d67f",
+      "original_bytes": 2409
+    },
+    "authority.json": {
+      "sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+      "bytes": 5476,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/authority.json",
+      "original_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+      "original_bytes": 5476
+    },
+    "ROOT_REGISTRY_CLAIM.json": {
+      "sha256": "a67b0af580d6b7b7b79d7d69f2eb29c0c6e0915a91913f05e7fa6d64dcd1562c",
+      "bytes": 3375,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_REGISTRY_CLAIM.json",
+      "original_sha256": "a67b0af580d6b7b7b79d7d69f2eb29c0c6e0915a91913f05e7fa6d64dcd1562c",
+      "original_bytes": 3375
+    },
+    "ROOT_INVOCATION.json": {
+      "sha256": "b015de9cc73fbf7a482b230fa23f56d3f2c36a741a15b2112dcc13e660ff5ea8",
+      "bytes": 1366,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_INVOCATION.json",
+      "original_sha256": "b015de9cc73fbf7a482b230fa23f56d3f2c36a741a15b2112dcc13e660ff5ea8",
+      "original_bytes": 1366
+    },
+    "ROOT_EXECUTION.json": {
+      "sha256": "97d6f5c4adebc0df9365c1b29b1bc179865dee80f70cc90e1109763c81b9dfec",
+      "bytes": 730,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_EXECUTION.json",
+      "original_sha256": "97d6f5c4adebc0df9365c1b29b1bc179865dee80f70cc90e1109763c81b9dfec",
+      "original_bytes": 730
+    },
+    "SERIES_CLAIM.json": {
+      "sha256": "1018934e7225f7342bf833805d89d1d9a9b7ea585f036cd2b4219f3185863374",
+      "bytes": 1183,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/SERIES_CLAIM.json",
+      "original_sha256": "1018934e7225f7342bf833805d89d1d9a9b7ea585f036cd2b4219f3185863374",
+      "original_bytes": 1183
+    },
+    "controller.stdout.txt": {
+      "sha256": "b054a6770d8122171b7c69cb6c04f79440289afe8a1e078b8b79978aeb365ed2",
+      "bytes": 358,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/controller.stdout.txt",
+      "original_sha256": "b054a6770d8122171b7c69cb6c04f79440289afe8a1e078b8b79978aeb365ed2",
+      "original_bytes": 358
+    },
+    "controller.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/controller.stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "root-series/ROOT_TERMINAL.json": {
+      "sha256": "12856fdadd96a8cd85f888d9b1bd24ac8974e97566d3637d5d981214617f3769",
+      "bytes": 418,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/ROOT_TERMINAL.json",
+      "original_sha256": "12856fdadd96a8cd85f888d9b1bd24ac8974e97566d3637d5d981214617f3769",
+      "original_bytes": 418
+    },
+    "root-series/OPERATION_COSTS.json": {
+      "sha256": "367472ffab7457231fe89cf2d0885f88001fd6025270884c66b93df8e572ec55",
+      "bytes": 2664,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/OPERATION_COSTS.json",
+      "original_sha256": "367472ffab7457231fe89cf2d0885f88001fd6025270884c66b93df8e572ec55",
+      "original_bytes": 2664
+    },
+    "cases/case-0-original/result.json": {
+      "sha256": "426a5b51f84eef3728d09564093fdfb166855d035ce6eaf069abe8e87f483c07",
+      "bytes": 6628,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/result.json",
+      "original_sha256": "426a5b51f84eef3728d09564093fdfb166855d035ce6eaf069abe8e87f483c07",
+      "original_bytes": 6628
+    },
+    "cases/case-0-original/progress.jsonl.gz": {
+      "sha256": "7ce94f042cdbb3ee8415e066cb0a061c84317c244b69b235ce472b9f0c24f39c",
+      "bytes": 49346,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/progress.jsonl",
+      "original_sha256": "7a2bc0a368b5dfc3bc4673adafd5b5323a3edc6823ac46da279f47ec82ac11a4",
+      "original_bytes": 985081
+    },
+    "cases/case-0-original/public_trace.jsonl.gz": {
+      "sha256": "7401a3fcff7b9209d5a942f284e9a4e5bde3c307abcf6e2a1a5ff62634458c95",
+      "bytes": 266008,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/public_trace.jsonl.gz",
+      "original_sha256": "7401a3fcff7b9209d5a942f284e9a4e5bde3c307abcf6e2a1a5ff62634458c95",
+      "original_bytes": 266008
+    },
+    "outer/outer-case-0/outer-result.json": {
+      "sha256": "a92b5d7d4499c54ff51afcb4c1148efa49cd666e8cc8b0dba86ab93a3d89bf99",
+      "bytes": 3070,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/outer-result.json",
+      "original_sha256": "a92b5d7d4499c54ff51afcb4c1148efa49cd666e8cc8b0dba86ab93a3d89bf99",
+      "original_bytes": 3070
+    },
+    "outer/outer-case-0/stdout.txt": {
+      "sha256": "97285d654537b05b9d658abe40665197618bbc710aff321c8a2de8b1a13a6dd7",
+      "bytes": 5298,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/stdout.txt",
+      "original_sha256": "97285d654537b05b9d658abe40665197618bbc710aff321c8a2de8b1a13a6dd7",
+      "original_bytes": 5298
+    },
+    "outer/outer-case-0/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-0/stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "outer/case-0-ATTEMPT.json": {
+      "sha256": "ea9fc53fae3ac79e8ad7f4e2f7fdf3178d2c12a7f4bb38b9345a34d1016912db",
+      "bytes": 674,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-0-ATTEMPT.json",
+      "original_sha256": "ea9fc53fae3ac79e8ad7f4e2f7fdf3178d2c12a7f4bb38b9345a34d1016912db",
+      "original_bytes": 674
+    },
+    "outer/case-0-POSTFREEZE.json": {
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "bytes": 496,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-0-POSTFREEZE.json",
+      "original_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "original_bytes": 496
+    },
+    "outer/case-0-COMMIT_CANDIDATE.json": {
+      "sha256": "ef54c5072ed654ab0df72966e93a5aab410a7e0f23bdac7e0201782c72f29475",
+      "bytes": 1348,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-0-COMMIT_CANDIDATE.json",
+      "original_sha256": "ef54c5072ed654ab0df72966e93a5aab410a7e0f23bdac7e0201782c72f29475",
+      "original_bytes": 1348
+    },
+    "root-commits/case-0-ROOT_COMMIT.json": {
+      "sha256": "b70e5a5105643f13db745ad16d820c2994e0b7d99d9dfb879acd55ccc76217bd",
+      "bytes": 871,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-0-ROOT_COMMIT.json",
+      "original_sha256": "b70e5a5105643f13db745ad16d820c2994e0b7d99d9dfb879acd55ccc76217bd",
+      "original_bytes": 871
+    },
+    "root-series/case-0-COST.json": {
+      "sha256": "bf234d642df9cdd2ab7fe9a6e2dcf23e7bbb87638bd00b4dc5bce830af8ea570",
+      "bytes": 1799,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-0-COST.json",
+      "original_sha256": "bf234d642df9cdd2ab7fe9a6e2dcf23e7bbb87638bd00b4dc5bce830af8ea570",
+      "original_bytes": 1799
+    },
+    "root-series/adapter-case-0.stdout.txt": {
+      "sha256": "d7a20df1e24af73cdcfb5be3b5505b195c046fe0ec333c3d3216a03f889cd7a7",
+      "bytes": 305,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-0.stdout.txt",
+      "original_sha256": "d7a20df1e24af73cdcfb5be3b5505b195c046fe0ec333c3d3216a03f889cd7a7",
+      "original_bytes": 305
+    },
+    "root-series/adapter-case-0.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-0.stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "cases/case-1-bypass/result.json": {
+      "sha256": "e09f2d8c90e581f058c403f3a9960525e0d446df253723c16160d34a6ecd1fd0",
+      "bytes": 7257,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/result.json",
+      "original_sha256": "e09f2d8c90e581f058c403f3a9960525e0d446df253723c16160d34a6ecd1fd0",
+      "original_bytes": 7257
+    },
+    "cases/case-1-bypass/progress.jsonl.gz": {
+      "sha256": "6558f855796c0183ff4ec5b0ac5bc0b712f7a5c35e6f0b77f37a28574776126f",
+      "bytes": 49508,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/progress.jsonl",
+      "original_sha256": "832c0017e1668c9be03408939c303360f6ef783e04bdf3a6d8500fd7eca960af",
+      "original_bytes": 985103
+    },
+    "cases/case-1-bypass/public_trace.jsonl.gz": {
+      "sha256": "7eb84d7bb0a41f399278ed8246c57819f353a82867c1521eb08622d091fcde1a",
+      "bytes": 261220,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/public_trace.jsonl.gz",
+      "original_sha256": "7eb84d7bb0a41f399278ed8246c57819f353a82867c1521eb08622d091fcde1a",
+      "original_bytes": 261220
+    },
+    "outer/outer-case-1/outer-result.json": {
+      "sha256": "497300b2ddcaecce73a108f76092606f593a76e3a6c0307ab48353348b524544",
+      "bytes": 3072,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/outer-result.json",
+      "original_sha256": "497300b2ddcaecce73a108f76092606f593a76e3a6c0307ab48353348b524544",
+      "original_bytes": 3072
+    },
+    "outer/outer-case-1/stdout.txt": {
+      "sha256": "2ae77d433027eda683bf3e0e4b0a5a134f7f7aed8754548173be2c002632c4d3",
+      "bytes": 5753,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/stdout.txt",
+      "original_sha256": "2ae77d433027eda683bf3e0e4b0a5a134f7f7aed8754548173be2c002632c4d3",
+      "original_bytes": 5753
+    },
+    "outer/outer-case-1/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-1/stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "outer/case-1-ATTEMPT.json": {
+      "sha256": "42fe2866da243c71264d7d30770d244003ddcb2cbb42d67714e643374cc6df87",
+      "bytes": 674,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-ATTEMPT.json",
+      "original_sha256": "42fe2866da243c71264d7d30770d244003ddcb2cbb42d67714e643374cc6df87",
+      "original_bytes": 674
+    },
+    "outer/case-1-POSTFREEZE.json": {
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "bytes": 496,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-POSTFREEZE.json",
+      "original_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "original_bytes": 496
+    },
+    "outer/case-1-COMMIT_CANDIDATE.json": {
+      "sha256": "e07ec859b92d3d9ea7d8da7cdc319955e34e4f7ec03f2d3a34888bf4693a3741",
+      "bytes": 1346,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-COMMIT_CANDIDATE.json",
+      "original_sha256": "e07ec859b92d3d9ea7d8da7cdc319955e34e4f7ec03f2d3a34888bf4693a3741",
+      "original_bytes": 1346
+    },
+    "root-commits/case-1-ROOT_COMMIT.json": {
+      "sha256": "3723642b4a35765ca26a65c13401e30b479a719d6a22ccd4c5f0a194a6968093",
+      "bytes": 869,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-1-ROOT_COMMIT.json",
+      "original_sha256": "3723642b4a35765ca26a65c13401e30b479a719d6a22ccd4c5f0a194a6968093",
+      "original_bytes": 869
+    },
+    "root-series/case-1-COST.json": {
+      "sha256": "ea9f2f8c2781f9bd17b9821e0437a3cbee8417f2323ad9fc2419c761abf8ca89",
+      "bytes": 1797,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-1-COST.json",
+      "original_sha256": "ea9f2f8c2781f9bd17b9821e0437a3cbee8417f2323ad9fc2419c761abf8ca89",
+      "original_bytes": 1797
+    },
+    "root-series/adapter-case-1.stdout.txt": {
+      "sha256": "20d1a0e1008b765b88d392163569527d0c179f11a9eff150d41ba2361c28a0a6",
+      "bytes": 305,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-1.stdout.txt",
+      "original_sha256": "20d1a0e1008b765b88d392163569527d0c179f11a9eff150d41ba2361c28a0a6",
+      "original_bytes": 305
+    },
+    "root-series/adapter-case-1.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-1.stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "cases/case-2-bypass/result.json": {
+      "sha256": "a096b7d72bed0b6d17407a5f92ef32a2bcda932c6337f1f1423f059588e008e3",
+      "bytes": 6052,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/result.json",
+      "original_sha256": "a096b7d72bed0b6d17407a5f92ef32a2bcda932c6337f1f1423f059588e008e3",
+      "original_bytes": 6052
+    },
+    "cases/case-2-bypass/progress.jsonl.gz": {
+      "sha256": "ebabc44cd425f1de9ac83fd8921a8259881dd06bdde69ee029730952cb1c6b67",
+      "bytes": 45696,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/progress.jsonl",
+      "original_sha256": "391e694906788ff99ad45370f8d05ba7fbccdb5db5c3039468ebd617d132bf48",
+      "original_bytes": 917611
+    },
+    "cases/case-2-bypass/public_trace.jsonl.gz": {
+      "sha256": "d64785e16f042469393be6d0b3c8cc78cf1d47d2c7a32f594c4a0a90375e3e51",
+      "bytes": 254477,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/public_trace.jsonl.gz",
+      "original_sha256": "d64785e16f042469393be6d0b3c8cc78cf1d47d2c7a32f594c4a0a90375e3e51",
+      "original_bytes": 254477
+    },
+    "outer/outer-case-2/outer-result.json": {
+      "sha256": "8bde9d467bbe11b3e43165aa893d5831f9ea4c5141c2e51925a0935ec60e71ba",
+      "bytes": 3071,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/outer-result.json",
+      "original_sha256": "8bde9d467bbe11b3e43165aa893d5831f9ea4c5141c2e51925a0935ec60e71ba",
+      "original_bytes": 3071
+    },
+    "outer/outer-case-2/stdout.txt": {
+      "sha256": "132ab8ffe4f97e90c64484e9942512a3b0047236492cae4a4bd2958237c207f4",
+      "bytes": 4872,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/stdout.txt",
+      "original_sha256": "132ab8ffe4f97e90c64484e9942512a3b0047236492cae4a4bd2958237c207f4",
+      "original_bytes": 4872
+    },
+    "outer/outer-case-2/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "outer/case-2-ATTEMPT.json": {
+      "sha256": "20aaeda74c3d929571879601612e3c58e3b82e62c7e9453b0e9661a9dedbbcca",
+      "bytes": 674,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-2-ATTEMPT.json",
+      "original_sha256": "20aaeda74c3d929571879601612e3c58e3b82e62c7e9453b0e9661a9dedbbcca",
+      "original_bytes": 674
+    },
+    "outer/case-2-POSTFREEZE.json": {
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "bytes": 496,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-2-POSTFREEZE.json",
+      "original_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "original_bytes": 496
+    },
+    "outer/case-2-COMMIT_CANDIDATE.json": {
+      "sha256": "f68e87a43d5c2d8aa4365dc976f5ebde991cebf49083fea715f91b4a2788b866",
+      "bytes": 1346,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-2-COMMIT_CANDIDATE.json",
+      "original_sha256": "f68e87a43d5c2d8aa4365dc976f5ebde991cebf49083fea715f91b4a2788b866",
+      "original_bytes": 1346
+    },
+    "root-commits/case-2-ROOT_COMMIT.json": {
+      "sha256": "e1e9be3d3e2f4347070bdc7f1d205b5ff5d857baff607e2bce283bf47a6627ac",
+      "bytes": 869,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-2-ROOT_COMMIT.json",
+      "original_sha256": "e1e9be3d3e2f4347070bdc7f1d205b5ff5d857baff607e2bce283bf47a6627ac",
+      "original_bytes": 869
+    },
+    "root-series/case-2-COST.json": {
+      "sha256": "a8a3dcaba085ac8e118b864764d737592e0020fd6cd2cdc89ee750aa8699be6d",
+      "bytes": 1796,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-2-COST.json",
+      "original_sha256": "a8a3dcaba085ac8e118b864764d737592e0020fd6cd2cdc89ee750aa8699be6d",
+      "original_bytes": 1796
+    },
+    "root-series/adapter-case-2.stdout.txt": {
+      "sha256": "f00d1b608f8f5f98a1a064e49357bef6ea8d84d0917db230d7a8260b06d8f8c1",
+      "bytes": 305,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-2.stdout.txt",
+      "original_sha256": "f00d1b608f8f5f98a1a064e49357bef6ea8d84d0917db230d7a8260b06d8f8c1",
+      "original_bytes": 305
+    },
+    "root-series/adapter-case-2.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-2.stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "cases/case-3-original/result.json": {
+      "sha256": "d48de379c343c10e5709b3d999c09900da34b3859404ba913af7c4b90572a337",
+      "bytes": 7251,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/result.json",
+      "original_sha256": "d48de379c343c10e5709b3d999c09900da34b3859404ba913af7c4b90572a337",
+      "original_bytes": 7251
+    },
+    "cases/case-3-original/progress.jsonl.gz": {
+      "sha256": "ef5bc33ca6f85533d784c3d6f1a12c08578870402e4ca3361f622308f8dad4a4",
+      "bytes": 49388,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/progress.jsonl",
+      "original_sha256": "934ca05a8e8db1ac5cfa00264a783fc804f7f559f00fba97cfa58ff3ba5c6baf",
+      "original_bytes": 986120
+    },
+    "cases/case-3-original/public_trace.jsonl.gz": {
+      "sha256": "64189b6d3e08854a990155cf4a6cbe8e5b53f114bbc85baad1f07e89f22bd88b",
+      "bytes": 266871,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/public_trace.jsonl.gz",
+      "original_sha256": "64189b6d3e08854a990155cf4a6cbe8e5b53f114bbc85baad1f07e89f22bd88b",
+      "original_bytes": 266871
+    },
+    "outer/outer-case-3/outer-result.json": {
+      "sha256": "e84f010a02d99db3fd700ef45c928401ba1eb78c48d71fba35e198de116f93d1",
+      "bytes": 3071,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/outer-result.json",
+      "original_sha256": "e84f010a02d99db3fd700ef45c928401ba1eb78c48d71fba35e198de116f93d1",
+      "original_bytes": 3071
+    },
+    "outer/outer-case-3/stdout.txt": {
+      "sha256": "02644c4bbcea1c236744134667d5fa29c44946ee2eaed29c1707804adafe8414",
+      "bytes": 5747,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/stdout.txt",
+      "original_sha256": "02644c4bbcea1c236744134667d5fa29c44946ee2eaed29c1707804adafe8414",
+      "original_bytes": 5747
+    },
+    "outer/outer-case-3/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "outer/case-3-ATTEMPT.json": {
+      "sha256": "0ee563e7bba6e4d0680a44dec3fde7e475194a372eb89b167a27f62dd40cfeb0",
+      "bytes": 674,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-3-ATTEMPT.json",
+      "original_sha256": "0ee563e7bba6e4d0680a44dec3fde7e475194a372eb89b167a27f62dd40cfeb0",
+      "original_bytes": 674
+    },
+    "outer/case-3-POSTFREEZE.json": {
+      "sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "bytes": 496,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-3-POSTFREEZE.json",
+      "original_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5",
+      "original_bytes": 496
+    },
+    "outer/case-3-COMMIT_CANDIDATE.json": {
+      "sha256": "e669b8d20f6ef4c3345dd7e5830f35e008b0e02596775aa0d566b7407bdc04cc",
+      "bytes": 1348,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-3-COMMIT_CANDIDATE.json",
+      "original_sha256": "e669b8d20f6ef4c3345dd7e5830f35e008b0e02596775aa0d566b7407bdc04cc",
+      "original_bytes": 1348
+    },
+    "root-commits/case-3-ROOT_COMMIT.json": {
+      "sha256": "d3951076945e8d487ec1921dfe88cfecfb2377c90f47f1d258bd14c7af9841d9",
+      "bytes": 871,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-commits/case-3-ROOT_COMMIT.json",
+      "original_sha256": "d3951076945e8d487ec1921dfe88cfecfb2377c90f47f1d258bd14c7af9841d9",
+      "original_bytes": 871
+    },
+    "root-series/case-3-COST.json": {
+      "sha256": "1c52f5955183352e8775ad3d1e3b7519928b43cd1dd1f9bd80286d36143d5e8c",
+      "bytes": 1800,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/case-3-COST.json",
+      "original_sha256": "1c52f5955183352e8775ad3d1e3b7519928b43cd1dd1f9bd80286d36143d5e8c",
+      "original_bytes": 1800
+    },
+    "root-series/adapter-case-3.stdout.txt": {
+      "sha256": "aa3e9380da2541c66aef1ac28659dd431c215518a4da1f7da524a0617096e33e",
+      "bytes": 305,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-3.stdout.txt",
+      "original_sha256": "aa3e9380da2541c66aef1ac28659dd431c215518a4da1f7da524a0617096e33e",
+      "original_bytes": 305
+    },
+    "root-series/adapter-case-3.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/adapter-case-3.stderr.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0
+    },
+    "root-sources/run-o13-authorized-once-20261016.py.txt": {
+      "sha256": "f7b9fbcaabe9e339fab78261a99623e52b0ac19371ed2a7f9f55bf9cfbc9e092",
+      "bytes": 8614,
+      "original_path": "/private/tmp/run-o13-authorized-once-20261016.py",
+      "original_sha256": "f7b9fbcaabe9e339fab78261a99623e52b0ac19371ed2a7f9f55bf9cfbc9e092",
+      "original_bytes": 8614
+    },
+    "root-sources/curate-o13-native-terminal-20261016.py.txt": {
+      "sha256": "4628b6e5e825a9aaf6e0959d6d5c55a12ce437baffce77a17fb1bd6f25d2ebd2",
+      "bytes": 3133,
+      "original_path": "/private/tmp/curate-o13-native-terminal-20261016.py",
+      "original_sha256": "4628b6e5e825a9aaf6e0959d6d5c55a12ce437baffce77a17fb1bd6f25d2ebd2",
+      "original_bytes": 3133
+    }
+  },
+  "missing_selected_paths": [],
+  "actual_controller_exit_code": 0,
+  "fixed_inputs": "../frozen-inputs01/MANIFEST.json",
+  "scope": "Byte-exact explicit selected raw evidence only. JSONL is compressed without altering original bytes. No private simulator states, home/temp contents or credentials collected. Missing selected outputs stay missing. No execution, retry or repair."
+}

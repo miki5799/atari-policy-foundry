@@ -1,0 +1,38 @@
+{
+  "actual_controller_series_seconds": 160.09374891599873,
+  "analysis_sha256": "8a8b803ed2d2970ebf825a1bcd758a0d23b072a19830f6009fca91d6352137d1",
+  "case_duration_sum_seconds": 40.50347933300509,
+  "complete_pair_n": 2,
+  "controller_evidence_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+  "evidence_base_commit": "149be8b73e9af85d728e0c7efbab34db264e60b1",
+  "execution_source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "expected_case_n": 4,
+  "expected_pair_n": 2,
+  "frames": {
+    "ceiling": 65536,
+    "charged": 64425,
+    "completed": 64425,
+    "observed": 64425,
+    "uncertain_upper": 0
+  },
+  "input_sha256": "7cecf4839a56e440c4f3f26641f9d26749d82ece6c7930f3c884314f2f68e2c0",
+  "mean_paired_delta": 4280.0,
+  "new_frames_by_analysis": 0,
+  "paired_deltas_original_minus_bypass": [
+    -6000.0,
+    14560.0
+  ],
+  "raw_index": "RAW_FILES.json",
+  "return_eligible_case_n": 4,
+  "schema": "o13-actual-analysis-evidence-v1",
+  "scope": [
+    "Finite local comparison on two preselected consumed development starts",
+    "Original learner-authored component versus coordinator-declared bypass; no training",
+    "Own-trajectory public reconstruction after divergence, no private call telemetry",
+    "No independent learner replication or general superiority claim",
+    "Authority/ownership/terminal ledger validation remains Root/Ops; no automatic O13 completion"
+  ],
+  "source_commit": "57c3455cefadb4fa21dd11eb2edd6d4df7c874b3",
+  "source_comparison": "SOURCE_COMPARISON.json",
+  "status": "one-retained-four-case-analysis-completed"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "o13-one-shot-series-claim-v1",
+  "status": "claimed-once",
+  "authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+  "root_controller": {
+    "source_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+    "files": {
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/controller.py": "fde128f77e88c8631da6043d3cf521462b3c0d63bed1ab3d40dd74f3137aae26",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/cost_receipt.py": "ea9a060b4ec4eb997fcd9988a616069e98f521b826b1c03b6aed92c6b174aa92",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/CONTROLLER_CONTRACT.md": "54335b132c6c80cd7d1bd69702ee2051b4315ae2fb02b417a7ce12a20b26225e"
+    }
+  },
+  "case_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases"
+}

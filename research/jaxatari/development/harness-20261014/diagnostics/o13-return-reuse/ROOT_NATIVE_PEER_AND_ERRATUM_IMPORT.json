@@ -1,0 +1,48 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:52:27.471034+00:00",
+  "imports": [
+    {
+      "commit": "d95bf311dbb73318fc3cd87da0d285af952ff515",
+      "directory": "research/jaxatari/analyses/o13-native-operations-review-20261016",
+      "files": {
+        "CALCULATION.json": {
+          "sha256": "ff21300417d7e606e1a47f370c2a3313ede2947e89b2a41c76e40f21efb93f99",
+          "bytes": 55135
+        },
+        "MANIFEST.json": {
+          "sha256": "a281753ade40deff16c06f732e607bcbe1df65bee279ba9dbd995065d4a9591c",
+          "bytes": 611
+        },
+        "RESULT.md": {
+          "sha256": "3c20e5d5c0700c9281e6edaa2d2fa2897351db49060bf35b2132c54996f05cee",
+          "bytes": 3363
+        },
+        "REVIEW.json": {
+          "sha256": "210d78a1b1bb603b7ad917857ebfceacdc2802422f137b06db6dd590cc1854c5",
+          "bytes": 7993
+        },
+        "verify_raw.py": {
+          "sha256": "c15b6761c90c95257534b5fd15cf2df87af537ebf82663c2339492f778d3a9a9",
+          "bytes": 23315
+        }
+      }
+    },
+    {
+      "commit": "5ce853d3e0ebae4262079e56b9b19a8379e28c12",
+      "directory": "research/jaxatari/analyses/o13-return-actual-analysis-20261016/interpretation-correction",
+      "files": {
+        "CORRECTION.md": {
+          "sha256": "607ee964b76f7aa89d0a05091793bd3d06ccb08993db48e2831df3b949058429",
+          "bytes": 1262
+        },
+        "MANIFEST.json": {
+          "sha256": "875f44d27899c92a6e2a1bed739d36cec8c9553bfe6dea9d00cc6c25078c4c14",
+          "bytes": 731
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

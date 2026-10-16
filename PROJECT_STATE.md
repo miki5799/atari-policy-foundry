@@ -1,5 +1,25 @@
 # Current research state
 
+## Learned return-skill comparison accepted; 24 of 27 goals — 16 October 2026
+
+Report013 accepts the original finite O13 reuse criterion. Four fixed scripted
+cases on reused development starts100001796/797 complete on Collector47d and
+adapter/controller051b, after canonical preexecution reservation4635 and actual
+Root claim/authority. Original/bypass returns20060/26060 and26010/11450 give mixed
+pair deltas-6000/+14560; predeclared mean4280, not general superiority.33 public
+own-trajectory windows;64425 charged=observed=completed frames,0uncertain. One
+natural endpoint includes an actual1-frame final repeat; three reach16384frames.
+Actual controller exit0/four Rootcommits/known empty groups/postgates confirmed.
+Primary e7f, independent full raw d95 and original-criteria298 reviews agree;
+dated5ce erratum separates measured indices from predeclared definitions.
+Registry149/next100001806 unchanged; no new seeds/guards/model/auth/learner/final.
+Historical reservation/terminal cuts kept; metadata annotation closes review.
+Open O01/O02/O20 require real model evidence and remain user-deferred under
+local-tests-only. The full goal remains active; no additional O13 run is needed.
+Report:research/jaxatari/development/harness-20261014/reports/REPORT_013.md.
+Older entries retain their original source/status/qualification scope.
+
+
 ## O13 learned-skill local comparison reserved — 16 October2026
 
 One fixed four-case original/return_position-body-ablation comparison on reused

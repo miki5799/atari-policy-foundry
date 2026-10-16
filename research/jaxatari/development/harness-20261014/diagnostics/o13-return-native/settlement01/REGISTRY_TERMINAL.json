@@ -1,0 +1,133 @@
+{
+  "schema": "o13-registry-terminal-v1",
+  "status": "completed",
+  "registry_before_sha256": "6adff891c9b0c97b24bb0a3b27f64bcfa01019c4ddd1649dc99ce78b31259a61",
+  "registry_after_sha256": "be4ddbc527e920a088045bd28359c8e3e01eb81e7fec5bbecf2da0f59b58d2f1",
+  "registry_count": 149,
+  "next_seed": 100001806,
+  "new_seeds": [],
+  "record": {
+    "contract_id": "seaquest-return-skill-v1",
+    "diagnostic_id": "harness-seaquest-return-skill-20261016",
+    "game": "seaquest",
+    "status": "completed",
+    "seeds": [
+      100001796,
+      100001797
+    ],
+    "modes": [
+      "original",
+      "bypass"
+    ],
+    "cases": [
+      {
+        "index": 0,
+        "pair": 0,
+        "mode": "original",
+        "seed": 100001796
+      },
+      {
+        "index": 1,
+        "pair": 0,
+        "mode": "bypass",
+        "seed": 100001796
+      },
+      {
+        "index": 2,
+        "pair": 1,
+        "mode": "bypass",
+        "seed": 100001797
+      },
+      {
+        "index": 3,
+        "pair": 1,
+        "mode": "original",
+        "seed": 100001797
+      }
+    ],
+    "maximum_total_native_frames": 65536,
+    "maximum_case_native_frames": 16384,
+    "maximum_case_decisions": 4096,
+    "case_safety_seconds": 120,
+    "series_safety_seconds": 600,
+    "development_reuse_declared": true,
+    "reserved_before_execution": true,
+    "canonical_ledger_revision": "6abebd068ad24baf4fab61bd85efdb4726ca7b0c",
+    "authoritative_registry_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json#runs/harness-seaquest-return-skill-20261016",
+    "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "adapter_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+    "runtime_freeze_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+    "root_qualification_sha256": "0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904",
+    "new_seeds": [],
+    "new_guard_reservations": 0,
+    "guards_or_finals": false,
+    "retry_replacement_seed_horizon_extension": false,
+    "scope": "Exactly four fixed local native scripted cases; deliberately reused development starts. No model, authentication, independent learner, fresh/final claim, replacement or repeat.",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016",
+    "registry_reserved_at": "2026-10-16T14:35:37.232807+00:00",
+    "registry_before_sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+    "reservation_sha256": "97329ee342e00f822317c833101152e1e6ac4e4bcb760938fdbfcc6ce1d023f2",
+    "runtime_started": true,
+    "native_frames_consumed": 64425,
+    "allocation_consumed": true,
+    "canonical_reservation_commit": "4635a4584f2c0197c9074db166009a29a921d69b",
+    "canonical_reservation_ledger_sha256": "7c0e489e64d7b866ff3d8999c387ffd467424ad20cddb64ce18d41c6be56794b",
+    "root_claim_at_utc": "2026-10-16T14:39:38.341615+00:00",
+    "automatic_retry_or_resume": false,
+    "seeds_consumed": true,
+    "charged_native_frames": 64425,
+    "observed_native_frames": 64425,
+    "completed_native_frames": 64425,
+    "uncertain_native_frames_upper_bound": 0,
+    "completed_at_utc": "2026-10-16T14:45:00.005852+00:00",
+    "actual_controller_exit_code": 0,
+    "root_terminal_verification_sha256": "64c9cdcda00b2a325fae5ad6e711c106a4a0d2e38025d62e1b11ce3c2c492fa7",
+    "root_execution_receipt": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_EXECUTION.json",
+      "sha256": "97d6f5c4adebc0df9365c1b29b1bc179865dee80f70cc90e1109763c81b9dfec",
+      "bytes": 730
+    },
+    "case_results": [
+      {
+        "index": 0,
+        "mode": "original",
+        "seed": 100001796,
+        "frames": 16384,
+        "decisions": 4096,
+        "bounded_return": 20060.0,
+        "episode_end": "decision_guard"
+      },
+      {
+        "index": 1,
+        "mode": "bypass",
+        "seed": 100001796,
+        "frames": 16384,
+        "decisions": 4096,
+        "bounded_return": 26060.0,
+        "episode_end": "decision_guard"
+      },
+      {
+        "index": 2,
+        "mode": "bypass",
+        "seed": 100001797,
+        "frames": 15273,
+        "decisions": 3819,
+        "bounded_return": 11450.0,
+        "episode_end": "game_over"
+      },
+      {
+        "index": 3,
+        "mode": "original",
+        "seed": 100001797,
+        "frames": 16384,
+        "decisions": 4096,
+        "bounded_return": 26010.0,
+        "episode_end": "decision_guard"
+      }
+    ],
+    "independent_scientific_analysis_pending": true,
+    "known_process_group_empty": true
+  },
+  "root_terminal_verification_sha256": "64c9cdcda00b2a325fae5ad6e711c106a4a0d2e38025d62e1b11ce3c2c492fa7",
+  "automatic_retry_or_resume": false
+}

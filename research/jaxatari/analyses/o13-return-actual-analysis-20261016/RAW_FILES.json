@@ -1,0 +1,229 @@
+{
+  "archive": {
+    "bytes": 2645588,
+    "path": "retained-explicit-inputs.tar.gz",
+    "sha256": "1459f745a7eeb749bddb36f03dac0fc40c555e2d97c74bad1fd1cf40ae414fad"
+  },
+  "files": {
+    "ANALYSIS_INPUTS.json": {
+      "bytes": 2332,
+      "roles": [
+        "input-inventory"
+      ],
+      "sha256": "7cecf4839a56e440c4f3f26641f9d26749d82ece6c7930f3c884314f2f68e2c0"
+    },
+    "binding.json": {
+      "bytes": 2409,
+      "roles": [
+        "binding_path"
+      ],
+      "sha256": "9482d4c502b4b6f67c26bd0c02e7371e19f9c90b945ed2623c267c20dbe6d67f"
+    },
+    "cases/case-0-original/progress.jsonl": {
+      "bytes": 985081,
+      "roles": [
+        "case0-cost-progress"
+      ],
+      "sha256": "7a2bc0a368b5dfc3bc4673adafd5b5323a3edc6823ac46da279f47ec82ac11a4"
+    },
+    "cases/case-0-original/public_trace.jsonl.gz": {
+      "bytes": 266008,
+      "roles": [
+        "case0-public-trace"
+      ],
+      "sha256": "7401a3fcff7b9209d5a942f284e9a4e5bde3c307abcf6e2a1a5ff62634458c95"
+    },
+    "cases/case-0-original/result.json": {
+      "bytes": 6628,
+      "roles": [
+        "case0-result",
+        "case0-cost-result"
+      ],
+      "sha256": "426a5b51f84eef3728d09564093fdfb166855d035ce6eaf069abe8e87f483c07"
+    },
+    "cases/case-1-bypass/progress.jsonl": {
+      "bytes": 985103,
+      "roles": [
+        "case1-cost-progress"
+      ],
+      "sha256": "832c0017e1668c9be03408939c303360f6ef783e04bdf3a6d8500fd7eca960af"
+    },
+    "cases/case-1-bypass/public_trace.jsonl.gz": {
+      "bytes": 261220,
+      "roles": [
+        "case1-public-trace"
+      ],
+      "sha256": "7eb84d7bb0a41f399278ed8246c57819f353a82867c1521eb08622d091fcde1a"
+    },
+    "cases/case-1-bypass/result.json": {
+      "bytes": 7257,
+      "roles": [
+        "case1-result",
+        "case1-cost-result"
+      ],
+      "sha256": "e09f2d8c90e581f058c403f3a9960525e0d446df253723c16160d34a6ecd1fd0"
+    },
+    "cases/case-2-bypass/progress.jsonl": {
+      "bytes": 917611,
+      "roles": [
+        "case2-cost-progress"
+      ],
+      "sha256": "391e694906788ff99ad45370f8d05ba7fbccdb5db5c3039468ebd617d132bf48"
+    },
+    "cases/case-2-bypass/public_trace.jsonl.gz": {
+      "bytes": 254477,
+      "roles": [
+        "case2-public-trace"
+      ],
+      "sha256": "d64785e16f042469393be6d0b3c8cc78cf1d47d2c7a32f594c4a0a90375e3e51"
+    },
+    "cases/case-2-bypass/result.json": {
+      "bytes": 6052,
+      "roles": [
+        "case2-result",
+        "case2-cost-result"
+      ],
+      "sha256": "a096b7d72bed0b6d17407a5f92ef32a2bcda932c6337f1f1423f059588e008e3"
+    },
+    "cases/case-3-original/progress.jsonl": {
+      "bytes": 986120,
+      "roles": [
+        "case3-cost-progress"
+      ],
+      "sha256": "934ca05a8e8db1ac5cfa00264a783fc804f7f559f00fba97cfa58ff3ba5c6baf"
+    },
+    "cases/case-3-original/public_trace.jsonl.gz": {
+      "bytes": 266871,
+      "roles": [
+        "case3-public-trace"
+      ],
+      "sha256": "64189b6d3e08854a990155cf4a6cbe8e5b53f114bbc85baad1f07e89f22bd88b"
+    },
+    "cases/case-3-original/result.json": {
+      "bytes": 7251,
+      "roles": [
+        "case3-result",
+        "case3-cost-result"
+      ],
+      "sha256": "d48de379c343c10e5709b3d999c09900da34b3859404ba913af7c4b90572a337"
+    },
+    "outer/outer-case-0/outer-result.json": {
+      "bytes": 3070,
+      "roles": [
+        "case0-cost-outer"
+      ],
+      "sha256": "a92b5d7d4499c54ff51afcb4c1148efa49cd666e8cc8b0dba86ab93a3d89bf99"
+    },
+    "outer/outer-case-0/stdout.txt": {
+      "bytes": 5298,
+      "roles": [
+        "case0-cost-stdout_ack"
+      ],
+      "sha256": "97285d654537b05b9d658abe40665197618bbc710aff321c8a2de8b1a13a6dd7"
+    },
+    "outer/outer-case-1/outer-result.json": {
+      "bytes": 3072,
+      "roles": [
+        "case1-cost-outer"
+      ],
+      "sha256": "497300b2ddcaecce73a108f76092606f593a76e3a6c0307ab48353348b524544"
+    },
+    "outer/outer-case-1/stdout.txt": {
+      "bytes": 5753,
+      "roles": [
+        "case1-cost-stdout_ack"
+      ],
+      "sha256": "2ae77d433027eda683bf3e0e4b0a5a134f7f7aed8754548173be2c002632c4d3"
+    },
+    "outer/outer-case-2/outer-result.json": {
+      "bytes": 3071,
+      "roles": [
+        "case2-cost-outer"
+      ],
+      "sha256": "8bde9d467bbe11b3e43165aa893d5831f9ea4c5141c2e51925a0935ec60e71ba"
+    },
+    "outer/outer-case-2/stdout.txt": {
+      "bytes": 4872,
+      "roles": [
+        "case2-cost-stdout_ack"
+      ],
+      "sha256": "132ab8ffe4f97e90c64484e9942512a3b0047236492cae4a4bd2958237c207f4"
+    },
+    "outer/outer-case-3/outer-result.json": {
+      "bytes": 3071,
+      "roles": [
+        "case3-cost-outer"
+      ],
+      "sha256": "e84f010a02d99db3fd700ef45c928401ba1eb78c48d71fba35e198de116f93d1"
+    },
+    "outer/outer-case-3/stdout.txt": {
+      "bytes": 5747,
+      "roles": [
+        "case3-cost-stdout_ack"
+      ],
+      "sha256": "02644c4bbcea1c236744134667d5fa29c44946ee2eaed29c1707804adafe8414"
+    },
+    "reservation.json": {
+      "bytes": 1797,
+      "roles": [
+        "reservation_path"
+      ],
+      "sha256": "97329ee342e00f822317c833101152e1e6ac4e4bcb760938fdbfcc6ce1d023f2"
+    },
+    "root-series/OPERATION_COSTS.json": {
+      "bytes": 2664,
+      "roles": [
+        "root-cost-readback"
+      ],
+      "sha256": "367472ffab7457231fe89cf2d0885f88001fd6025270884c66b93df8e572ec55"
+    },
+    "root-series/ROOT_TERMINAL.json": {
+      "bytes": 418,
+      "roles": [
+        "series-raw-root"
+      ],
+      "sha256": "12856fdadd96a8cd85f888d9b1bd24ac8974e97566d3637d5d981214617f3769"
+    },
+    "root-series/case-0-COST.json": {
+      "bytes": 1799,
+      "roles": [
+        "case0-raw-root"
+      ],
+      "sha256": "bf234d642df9cdd2ab7fe9a6e2dcf23e7bbb87638bd00b4dc5bce830af8ea570"
+    },
+    "root-series/case-1-COST.json": {
+      "bytes": 1797,
+      "roles": [
+        "case1-raw-root"
+      ],
+      "sha256": "ea9f2f8c2781f9bd17b9821e0437a3cbee8417f2323ad9fc2419c761abf8ca89"
+    },
+    "root-series/case-2-COST.json": {
+      "bytes": 1796,
+      "roles": [
+        "case2-raw-root"
+      ],
+      "sha256": "a8a3dcaba085ac8e118b864764d737592e0020fd6cd2cdc89ee750aa8699be6d"
+    },
+    "root-series/case-3-COST.json": {
+      "bytes": 1800,
+      "roles": [
+        "case3-raw-root"
+      ],
+      "sha256": "1c52f5955183352e8775ad3d1e3b7519928b43cd1dd1f9bd80286d36143d5e8c"
+    },
+    "runtime-freeze.json": {
+      "bytes": 7666821,
+      "roles": [
+        "runtime_freeze_path"
+      ],
+      "sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369"
+    }
+  },
+  "role_records_n": 34,
+  "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016",
+  "schema": "o13-actual-analysis-explicit-raw-files-v1",
+  "scope": "Only explicit analyzer input records; includes public traces, summaries, progress, receipt/ACK and metadata. No pickle/game-state snapshots, model logs or authentication files.",
+  "unique_file_n": 30,
+  "unique_total_bytes": 12667266
+}

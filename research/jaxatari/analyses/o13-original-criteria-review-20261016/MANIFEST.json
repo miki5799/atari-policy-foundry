@@ -1,0 +1,25 @@
+{
+  "schema": "o13-original-criteria-review-manifest-v1",
+  "files": {
+    "ORIGINAL_O13.md": {
+      "sha256": "d50c96a0746b5ea7b7faca77d6c30ca5f05efb5223899cd78793dbc988172dc4",
+      "bytes": 1303
+    },
+    "POLICY_DIFF.txt": {
+      "sha256": "1f97f53cd8e52a319e631cf308f766dd8ae2c800304af4de128c4cb7be93a476",
+      "bytes": 1140
+    },
+    "PREDECLARED_ANALYSIS_PLAN.md": {
+      "sha256": "792f456adc22399a30e3d8864ed0d4887ef1488c3bb5f49425a293eaa9ba4278",
+      "bytes": 7723
+    },
+    "REVIEW.json": {
+      "sha256": "cee488232cf6aa678a762f31f000c2ccba4fe6c8ae66f43c2e3ab36c712e0bfd",
+      "bytes": 10184
+    },
+    "REVIEW.md": {
+      "sha256": "59bd59599530c5293f6b9688ac2d8c8101fae147593fe249505c73ed03493257",
+      "bytes": 3149
+    }
+  }
+}

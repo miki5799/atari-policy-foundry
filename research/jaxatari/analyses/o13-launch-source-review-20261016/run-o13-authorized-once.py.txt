@@ -1,0 +1,121 @@
+"""Root's single local scripted four-case launch, no retry or provider use."""
+import datetime,fcntl,hashlib,json,os,stat,subprocess,sys,time
+from pathlib import Path
+R=Path('/Users/mikaelhailu/dev/atari_policy_foundry_mirror')
+M=R/'.local/jaxatari/worktrees/coordination-main-v42'
+RUN=R/'.local/jaxatari/diagnostics/harness-o13-return-native-20261016'
+A=R/'.local/harness-o13-outer-20261016';AB=Path('research/jaxatari/analyses/o13-outer-preparation-20261016')
+S=Path('/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror')
+PIN='47dfea900c668865ccde4c707f4f4a5cf0b669a6';APIN='051b250249eb275f169d4c21a6e5d9ac53b91ba9'
+CANON='4635a4584f2c0197c9074db166009a29a921d69b'
+REG=R/'.local/jaxatari/run-registry.json';LOCK=REG.with_name('run-registry.lock');ID='harness-seaquest-return-skill-20261016'
+BEFORE='bb8c759d1ae551ef8a271666c2b79e0eaf603bdda567e6fc0356caa9e4784214'
+H=lambda b:hashlib.sha256(b).hexdigest()
+def enc(v):return (json.dumps(v,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode()
+def git(root,*args):return subprocess.check_output(['/usr/bin/git','-C',str(root),*args])
+def save(path,v):
+ raw=enc(v)
+ with path.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ assert path.read_bytes()==raw;return H(raw)
+def ref(path,expected=None):
+ raw=path.read_bytes()
+ if expected:assert H(raw)==expected
+ return {'path':str(path),'sha256':H(raw)}
+for root,pin in ((S,PIN),(A,APIN)):
+ assert git(root,'rev-parse','HEAD').decode().strip()==pin and not git(root,'status','--porcelain').strip()
+assert git(M,'rev-parse','HEAD').decode().strip()==CANON
+lraw=(M/'consolidation/CONSUMED_PANELS.json').read_bytes()
+assert H(lraw)=='7c0e489e64d7b866ff3d8999c387ffd467424ad20cddb64ce18d41c6be56794b'
+assert lraw==git(M,'show','HEAD:consolidation/CONSUMED_PANELS.json')
+ledger=json.loads(lraw)['harness_seaquest_return_skill_20261016']
+assert ledger['status']=='reserved-unused' and ledger['native_frames_consumed']==0
+freeze_ref=ref(RUN/'runtime-freeze.json','5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369')
+reservation_ref=ref(RUN/'reservation.json')
+qref=ref(RUN/'ROOT_QUALIFICATION.json','0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904')
+freeze=json.loads((RUN/'runtime-freeze.json').read_bytes())
+assert freeze['source_commit']==PIN and freeze['adapter_commit']==APIN
+for name in ('cases','outer','root-commits','root-series','SERIES_CLAIM.json','binding.json','authority.json','ROOT_REGISTRY_CLAIM.json','ROOT_INVOCATION.json','ROOT_EXECUTION.json','controller.stdout.txt','controller.stderr.txt'):
+ assert not (RUN/name).exists(),name
+for path in (REG,LOCK):assert stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink()
+# Actual canonical allocation is claimed under the existing registry lock.
+with LOCK.open('rb') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX);raw=REG.read_bytes();assert H(raw)==BEFORE
+ doc=json.loads(raw);record=doc['runs'][ID]
+ assert len(doc['runs'])==149 and doc['next_seed']==100001806
+ assert record['status']=='reserved-unused' and record['runtime_started'] is False and record['native_frames_consumed']==0
+ assert record['runtime_freeze_sha256']==freeze_ref['sha256'] and record['reservation_sha256']==reservation_ref['sha256']
+ record.update(status='claimed-for-one-shot-execution',allocation_consumed=True,
+  canonical_reservation_commit=CANON,canonical_reservation_ledger_sha256=H(lraw),
+  root_claim_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),automatic_retry_or_resume=False)
+ after=enc(doc);tmp=REG.with_name('run-registry.o13-claim-20261016.tmp')
+ with tmp.open('xb') as f:f.write(after);f.flush();os.fsync(f.fileno())
+ assert H(REG.read_bytes())==BEFORE;os.replace(tmp,REG)
+ fd=os.open(REG.parent,os.O_RDONLY)
+ try:os.fsync(fd)
+ finally:os.close(fd)
+ assert REG.read_bytes()==after
+ claim_sha=save(RUN/'ROOT_REGISTRY_CLAIM.json',{'schema':'o13-actual-root-allocation-claim-v1',
+  'status':'claimed-before-one-shot-execution','registry_before_sha256':BEFORE,'registry_after_sha256':H(after),
+  'canonical_main_commit':CANON,'canonical_ledger_sha256':H(lraw),'record':record,
+  'registry_count':149,'next_seed':100001806,'new_seeds':[],'native_frames_before_execution':0,'root_script_sha256':H(Path(__file__).read_bytes())})
+for name in ('outer','root-commits','root-series'):(RUN/name).mkdir(exist_ok=False)
+adapter_names=('outer_adapter.py','CONTRACT.md','contract.json','qualified/outer_supervisor.py.txt','qualified/process_tree.py.txt','qualified/loading_closure.py.txt')
+controller_names=('controller.py','cost_receipt.py','CONTROLLER_CONTRACT.md')
+def identity(names):
+ files={}
+ for name in names:
+  path=A/AB/name;raw=path.read_bytes()
+  assert raw==git(A,'show',APIN+':'+str(AB/name)) and H(raw)==freeze['files'][str(path)]
+  files[str(path)]=H(raw)
+ return {'source_commit':APIN,'files':files}
+adapter_identity=identity(adapter_names);controller_identity=identity(controller_names)
+# All heavy preparation and the canonical commit precede the original clock.
+contract_path=S/'research/jaxatari/analyses/seaquest-return-skill-20261016/contract.json'
+craw=contract_path.read_bytes();assert H(craw)==freeze['files'][str(contract_path)]
+binding=json.loads(craw);started=time.time()
+binding.update(status='frozen',execution_authorized=True,
+ source={'execution_commit':PIN,'runtime_manifest_sha256':freeze_ref['sha256']},
+ series_started_unix=started,series_deadline_unix=started+600,
+ output_root=str(RUN/'cases'),root_case_commit_root=str(RUN/'root-commits'))
+bsha=save(RUN/'binding.json',binding)
+authority={'schema':'o13-root-series-authority-v1','execution_authorized':True,
+ 'source_commit':PIN,'case_indices':[0,1,2,3],'maximum_total_native_frames':65536,
+ 'binding':{'path':str(RUN/'binding.json'),'sha256':bsha},'reservation':reservation_ref,'runtime_freeze':freeze_ref,
+ 'output_root':binding['output_root'],'root_case_commit_root':binding['root_case_commit_root'],
+ 'series_started_unix':started,'series_deadline_unix':started+600,
+ 'outer_record_root':str(RUN/'outer'),'root_series_record_root':str(RUN/'root-series'),
+ 'root_series_claim_path':str(RUN/'SERIES_CLAIM.json'),'adapter':adapter_identity,'root_controller':controller_identity,
+ 'executable_invocation':freeze['executable_invocation'],'installation_root':str(R/'.local/jaxatari'),
+ 'canonical_allocation_claimed_before_execution':True,
+ 'canonical_allocation_evidence':{'claim':{'path':str(RUN/'ROOT_REGISTRY_CLAIM.json'),'sha256':claim_sha},
+  'canonical_main_commit':CANON,'canonical_ledger_sha256':H(lraw),'qualification':qref},
+ 'restrictions':['Local scripted native diagnostic only; zero providers, models, authentication, independent learners, finals or new seeds.','Exactly one live four-case series, no retry/resume/replacement/horizon extension.']}
+asha=save(RUN/'authority.json',authority)
+command=[freeze['executable_invocation'],'-I','-B',str(A/AB/'controller.py'),'--execute-series']
+for name in ('binding','reservation','runtime-freeze','authority'):command+=['--'+name,str(RUN/(name+'.json'))]
+command+=['--authority-sha256',asha]
+environment={'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LANG':'C'}
+save(RUN/'ROOT_INVOCATION.json',{'command':command,'environment':environment,'series_started_unix':started,
+ 'series_deadline_unix':started+600,'authority_sha256':asha,'native_budget':65536,'automatic_retry':False})
+code=None;error=None;primary=None;monotonic=time.monotonic()
+try:
+ with (RUN/'controller.stdout.txt').open('xb') as out,(RUN/'controller.stderr.txt').open('xb') as err:
+  code=subprocess.run(command,env=environment,stdin=subprocess.DEVNULL,stdout=out,stderr=err,close_fds=True).returncode
+except BaseException as exc:
+ primary=exc
+ error={'type':type(exc).__name__,'message':str(exc)}
+ raise
+finally:
+ try:
+  save(RUN/'ROOT_EXECUTION.json',{'actual_controller_exit_code':code,'launch_exception':error,
+   'elapsed_seconds':time.monotonic()-monotonic,'authority_sha256':asha,
+   'stdout':ref(RUN/'controller.stdout.txt') if (RUN/'controller.stdout.txt').exists() else None,
+   'stderr':ref(RUN/'controller.stderr.txt') if (RUN/'controller.stderr.txt').exists() else None,
+   'no_automatic_retry':True})
+ except BaseException as reporting:
+  if primary is not None:primary.add_note('Additional Root execution reporting error: '+type(reporting).__name__)
+  elif code in (None,0):raise
+  try:print('Root execution reporting failed separately: '+type(reporting).__name__,file=sys.stderr,flush=True)
+  except BaseException:pass
+print(json.dumps({'status':'controller-returned','exit_code':code,'authority_sha256':asha,'output':str(RUN)}))
+if code:raise SystemExit(code)

@@ -1,0 +1,11 @@
+{
+  "schema": "o13-root-qualification-v1",
+  "status": "root-accepted-finite-components-before-reservation",
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "adapter_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+  "runtime_freeze_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+  "root_component_bridge_sha256": "b1b36ddd8dd770ecf442ba7588a6fa15acc51889e644d253514792161937aaec",
+  "frozen_paths": 18044,
+  "execution_authorized": false,
+  "native_frames": 0
+}

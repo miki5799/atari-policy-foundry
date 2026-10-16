@@ -20070,7 +20070,7 @@
     "limits": "Historical17-event Publicoracle and pure callbacks are not new gameplay or measuredutility. Actual native source/loading/outer/Rootauthority and declared reuse reservation remain future. Original test pins and3peerfindings preserved; no new models/auth/learners/finals. O01/O02/O20user-deferred, O13stillopen; full goal active."
   },
   "harness_seaquest_return_skill_20261016": {
-    "status": "reserved-unused",
+    "status": "completed-consumed-development-diagnosis",
     "game": "seaquest",
     "reserved_at_utc": "2026-10-16T14:35:37.232807+00:00",
     "diagnostic_id": "harness-seaquest-return-skill-20261016",
@@ -20113,7 +20113,7 @@
     "maximum_case_decisions": 4096,
     "case_safety_seconds": 120,
     "series_safety_seconds": 600,
-    "native_frames_consumed": 0,
+    "native_frames_consumed": 64425,
     "runtime_freeze_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
     "root_qualification_sha256": "0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904",
     "registry_after_reservation_sha256": "bb8c759d1ae551ef8a271666c2b79e0eaf603bdda567e6fc0356caa9e4784214",
@@ -20123,7 +20123,25 @@
     "new_guards": 0,
     "models_auth_learners_finals": 0,
     "evidence": "research/jaxatari/development/harness-20261014/diagnostics/o13-return-native/frozen-inputs01",
-    "root_execution_authority_issued": false,
-    "scope": "One fixed four-case scripted original-versus-return_position-body-ablation comparison on knowingly consumed development starts. No execution in this reservation. Source/loading checks, actual canonical commit and separate Root claim/authority required; no retry/resume/replacement/horizon extension."
+    "root_execution_authority_issued": true,
+    "scope": "One fixed four-case scripted original-versus-return_position-body-ablation comparison completed on knowingly reused development starts.64425actual frames/0uncertainty; no retry/resume/replacement/extension/new seeds/guards/models/auth/independent learners/finals. Mixed descriptive paired effects; no general superiority or fresh validation claim.",
+    "completed_at_utc": "2026-10-16T14:54:10.410566+00:00",
+    "charged_native_frames": 64425,
+    "observed_native_frames": 64425,
+    "completed_native_frames": 64425,
+    "uncertain_native_frames_upper_bound": 0,
+    "canonical_preexecution_commit": "4635a4584f2c0197c9074db166009a29a921d69b",
+    "root_acceptance_sha256": "70710f22b8153474bf3f677733ce6d71a77930a74391db469d3c6922dda7b4cc",
+    "actual_controller_exit_code": 0,
+    "root_commits": 4,
+    "registry_after_terminal_sha256": "be4ddbc527e920a088045bd28359c8e3e01eb81e7fec5bbecf2da0f59b58d2f1",
+    "registry_after_scientific_annotation_sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+    "primary_analysis_commit": "e7f660480f41b029beebb15890fe1cd937aa8bef",
+    "independent_raw_review_commit": "d95bf311dbb73318fc3cd87da0d285af952ff515",
+    "paired_original_minus_bypass": [
+      -6000,
+      14560
+    ],
+    "predeclared_mean_pair_delta": 4280
   }
 }
