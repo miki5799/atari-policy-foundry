@@ -1,5 +1,30 @@
 # Current research state
 
+## Six-run journal pilot reserved locally — 16 October 2026
+
+The fixed v3 pilot now has six reserved, unused run IDs and twelve private final
+starts, four shared within each assigned pair. Registry allocation completed once
+with an actual exit 0: 155 records, next_seed 100001818, Registry SHA 88b8949e….
+The previous 149 records remain intact. Source 33f87a1 / Runtime 898ed74 and all
+six original configs are unchanged. A single passive current loading pass bound
+18,251 paths, including 58 production sources; freeze SHA da3a36b6…. This is a
+finite selected byte/alias closure, not continuous filesystem or whole-OS proof.
+
+Only GPT-6.1-Sol/xhigh is selected. The fixed order is journal/control,
+control/journal, journal/control; one Learner at a time, at most 100,000 learning
+frames and 7,200 seconds each. Separate local finals allow four starts × 200,000
+frames per run. The later 1M learning-frame ceiling remains per Learner and does
+not extend this pilot. Failures, missing finals and non-adherence stay in their
+original slots; no automatic retry, replacement or resume.
+
+This reservation consumes zero frames and authorizes no model or Learner run.
+O20-specific export consent remains limited to its completed diagnostic. The
+concrete six-capsule export review is local on Research commit 0ed1242; explicit
+approval for its productive dynamic contents and target is still required.
+O01/O02 remain open. Record:
+research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json.
+Main remains local; no runtime or Main remote publication.
+
 ## Actual selected-model context verified; 25 of 27 goals — 16 October 2026
 
 Report014 accepts O20 only for selected GPT-6.1-Sol/xhigh on the pinned

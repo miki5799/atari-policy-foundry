@@ -20178,5 +20178,81 @@
       "O02"
     ],
     "limitations": "6.1/xhigh selected profile only;5.6/high guard-negative and unqualified; old summary and all historical reservations/results unchanged. No full game/Supervisor/final claim from local Toy or passive preparation."
+  },
+  "harness_journal_v3_pilot_reservation_20261016": {
+    "status": "reserved-unused",
+    "game": "kingkong",
+    "scope": "Six fresh independent contexts, one serial learner at a time, fixed journal-instruction-versus-control study. Local reservation only; no model/game execution yet.",
+    "reservation_record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json",
+    "reservation_record_sha256": "30f7d33bea0d0bb6dc29ae46e1d8595c657069616e97abbe474d91821fef4cb4",
+    "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+    "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+    "run_ids": {
+      "B1.control": "kingkong-journal-v3-b1-control-20261016-01",
+      "B1.journal_instruction": "kingkong-journal-v3-b1-journal-20261016-01",
+      "B2.control": "kingkong-journal-v3-b2-control-20261016-01",
+      "B2.journal_instruction": "kingkong-journal-v3-b2-journal-20261016-01",
+      "B3.control": "kingkong-journal-v3-b3-control-20261016-01",
+      "B3.journal_instruction": "kingkong-journal-v3-b3-journal-20261016-01"
+    },
+    "serial_slot_order": [
+      "B1.journal_instruction",
+      "B1.control",
+      "B2.control",
+      "B2.journal_instruction",
+      "B3.journal_instruction",
+      "B3.control"
+    ],
+    "private_final_seeds_by_block": {
+      "B1": [
+        100001806,
+        100001807,
+        100001808,
+        100001809
+      ],
+      "B2": [
+        100001810,
+        100001811,
+        100001812,
+        100001813
+      ],
+      "B3": [
+        100001814,
+        100001815,
+        100001816,
+        100001817
+      ]
+    },
+    "all_reserved_seeds": [
+      100001806,
+      100001807,
+      100001808,
+      100001809,
+      100001810,
+      100001811,
+      100001812,
+      100001813,
+      100001814,
+      100001815,
+      100001816,
+      100001817
+    ],
+    "panel_sharing": "Two arms of the same block share exactly four starts; twelve distinct starts across three blocks. No reuse outside these pairs.",
+    "learning_frame_budget_each": 100000,
+    "learning_frame_budget_total": 600000,
+    "final_episode_native_frames": 200000,
+    "final_episode_count_each_run": 4,
+    "final_frame_ceiling_total": 4800000,
+    "registry_before_sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+    "registry_after_sha256": "88b8949e8d740c953cf3812503dce593f44d80fadeaffbe84b3da780567dbf69",
+    "registry_run_count": 155,
+    "registry_next_seed": 100001818,
+    "freshness_review": "Main52a/Ledger35e4 plus relevant newer branches, retained Seaquest/Asterix source metadata and SH Registry cut, followed by exact EX/CAS allocation. No universal ignored/external-data absence claim.",
+    "allocation_prerequisites_sha256": "0dda053e1f1ad5e93988d4e203383ee8ad1f1905b2700b62ac6c8ae8e54fc6d3",
+    "models": 0,
+    "auth_imports": 0,
+    "learning_frames": 0,
+    "final_frames": 0,
+    "no_automatic_retry_or_resume": true
   }
 }
