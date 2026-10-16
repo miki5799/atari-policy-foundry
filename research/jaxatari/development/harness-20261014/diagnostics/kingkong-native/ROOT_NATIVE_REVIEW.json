@@ -1,0 +1,156 @@
+{
+  "status": "completed",
+  "comparisons": [
+    {
+      "case_id": "replay-A",
+      "common_public_observations": 1025,
+      "end_or_length_differs": false,
+      "first_bomb_difference": 152,
+      "first_public_difference": 90,
+      "first_relevant_bomb_difference_with_following_observation": 336,
+      "limitation": "Finite public exposure proxy; not collision, feedback necessity or independent learner evidence.",
+      "relevant_variation_in_scope": true
+    },
+    {
+      "case_id": "replay-B",
+      "common_public_observations": 1025,
+      "end_or_length_differs": false,
+      "first_bomb_difference": 152,
+      "first_public_difference": 90,
+      "first_relevant_bomb_difference_with_following_observation": 352,
+      "limitation": "Finite public exposure proxy; not collision, feedback necessity or independent learner evidence.",
+      "relevant_variation_in_scope": true
+    }
+  ],
+  "relevant_variation_in_scope": true,
+  "registry_after_sha256": "d976d8bc87bfce2481f36efb01ef5af1cf34e30870d70d938d237a02f2ff2f26",
+  "registry_status": "consumed-terminal",
+  "case_hashes": [
+    {
+      "case": "reference-policy-R",
+      "trace": "a694446f78d10779ca473e70fad5d7fd3f8af525271ea14ff32b2e230eb9e32b",
+      "native_frames": 4096,
+      "bounded_return": 475.0
+    },
+    {
+      "case": "reset-policy-R",
+      "trace": "a694446f78d10779ca473e70fad5d7fd3f8af525271ea14ff32b2e230eb9e32b",
+      "native_frames": 4096,
+      "bounded_return": 475.0
+    },
+    {
+      "case": "replay-R",
+      "trace": "a694446f78d10779ca473e70fad5d7fd3f8af525271ea14ff32b2e230eb9e32b",
+      "native_frames": 4096,
+      "bounded_return": 475.0
+    },
+    {
+      "case": "replay-A",
+      "trace": "d4d6fcd1df1ea9d66f80fbffc90ead37297e482793f2e5efcbda1bbc0652dee8",
+      "native_frames": 4096,
+      "bounded_return": 0.0
+    },
+    {
+      "case": "repeat-replay-A",
+      "trace": "d4d6fcd1df1ea9d66f80fbffc90ead37297e482793f2e5efcbda1bbc0652dee8",
+      "native_frames": 4096,
+      "bounded_return": 0.0
+    },
+    {
+      "case": "replay-B",
+      "trace": "53a9ea2b99a9c94a9809bd5c24a2d4e26fc4800a829334b070c5aec429db20fd",
+      "native_frames": 4096,
+      "bounded_return": 50.0
+    }
+  ],
+  "journal_counts": {
+    "case_started": 6,
+    "before_reset": 6,
+    "after_reset": 6,
+    "before_step": 6144,
+    "after_step": 6144,
+    "case_finished": 6,
+    "reference_replay_frozen": 1
+  },
+  "root_result_sha256": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245",
+  "raw_files": {
+    "ROOT_RESULT.json": {
+      "sha256": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245",
+      "bytes": 2178
+    },
+    "HOST_RESULT.json": {
+      "sha256": "5dae93b35b3186d9cf9acf65f1c58ffbcaa9b0a274ed72ba35ae45fd6870b228",
+      "bytes": 1330
+    },
+    "ROOT_CLAIM.json": {
+      "sha256": "90042338745bd546961b13d3a0ef8d0812e3e40d14aed2e729e0cca95bf21654",
+      "bytes": 164
+    },
+    "execution-receipt.json": {
+      "sha256": "303f2fbaba30e1e122e97a23b789983b2362dcbf572fab716fade228c07d9867",
+      "bytes": 865
+    },
+    "client/result.json": {
+      "sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+      "bytes": 46108709
+    },
+    "client/journal.jsonl": {
+      "sha256": "c272e28d282e614f9ec10990a91d45a2e9805f25392a20f867759636b42420a3",
+      "bytes": 70669525
+    },
+    "client/frozen-replay.json": {
+      "sha256": "4a35509ffc1569837ccc33d65fae55d47363bd4bd0ef6e663e4a4cd35d1a6a95",
+      "bytes": 5726
+    }
+  },
+  "independent_root_recomputed_exposure_examples": [
+    {
+      "variant": "A",
+      "observation": 336,
+      "matches": [
+        {
+          "arm": "A",
+          "hazard": "Bomb",
+          "dx": 0,
+          "dy": 24
+        }
+      ],
+      "following_action": 0,
+      "common_following_observation": true
+    },
+    {
+      "variant": "B",
+      "observation": 352,
+      "matches": [
+        {
+          "arm": "B",
+          "hazard": "Bomb",
+          "dx": 0,
+          "dy": 24
+        }
+      ],
+      "following_action": 0,
+      "common_following_observation": true
+    }
+  ],
+  "actual_host_protected_fold_status": {
+    "exploration": {
+      "reusable": true,
+      "seeds": [
+        100001798,
+        100001799,
+        100001800
+      ]
+    },
+    "validation-a": {
+      "folds_consumed": 0,
+      "folds_remaining": 1,
+      "folds_total": 1
+    },
+    "validation-b": {
+      "folds_consumed": 0,
+      "folds_remaining": 1,
+      "folds_total": 1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "CONTRACT.md": "236696805a7372f069886701ca49898c9581f4dd5582d2ac893821aba9490d87",
+    "PLAN_IMPACT.json": "4f6ed840a7cb7f28016e8f085c578a016e14d8412db64f50ae54d121799e2074",
+    "RAW_MANIFEST.json": "1d30c667a1562e6f71d483a90c36dc8740261cb75011b5f2f1b4b09a65e4aa4c",
+    "RESULT.md": "b3f16782614021f3bc4730df32042b4589c632d39d6ee4211370ee9984ea7b69",
+    "SOURCE_COMPARISON.json": "ba97e69a4cfb456d7f54a812d883d3dd4420034f7c44763e06d809dba721ce51",
+    "analysis.json": "a7d001656a3062f7c7d1ca281f63cd1c76ad346ee653cfb5f1a27e1ec69113b9",
+    "evidence/analysis-01-analyzer-error.json": "13552f2f0422898576e3260ddafc849dfca590b7f01ffe57485c9f8321030920",
+    "evidence/binding.json": "c08c96bbdf91d90e79e7fa896bce41723c49a5a8de068707d22a9bb425c327e3",
+    "evidence/frozen-replay.json": "4a35509ffc1569837ccc33d65fae55d47363bd4bd0ef6e663e4a4cd35d1a6a95",
+    "evidence/journal.jsonl.gz": "0c5b9f82b2ee2923cf00d173e551f3fc9b3bff8f2b4ce04b8e56480a7f8529bc",
+    "evidence/result.json.gz": "22a77ffe47e37fe800344b0cade4b73cb067cf1ab8f72137476a21e028c864bd",
+    "evidence/root-result.json": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245",
+    "evidence/source-95fd2d9-metadata-qualification.json": "b0d0d882c564e9f4abc6965bbd66ce60fcb0be49cbb8b06a8d9b2ce864792729",
+    "evidence/source-cef8000-metadata-qualification.json": "7c07c559c5a232b03e02f216a0338c7d458a791c1e54a2af534d02713e4ffe66",
+    "qualify_metadata.py": "f475e802021617fa21f6fa5432717562fd7bc7cc323b2ef84125b640fd1965d2",
+    "verify_evidence.py": "c103c044fa09eaefd4a1f5499be7db744136fc85854d695643b4d97443ad9bdf"
+  },
+  "schema": 1,
+  "scope": "Portable retained public evidence, both analysis attempts and scoped plan assessment; verifier is byte-only."
+}

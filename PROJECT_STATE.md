@@ -1,5 +1,24 @@
 # Current research state
 
+## King Kong finite local variation measured — 16 October 2026
+
+One reserved six-phase native diagnostic completed on5eef312/8758595 after
+committed canonical reservation5d193c7 and separate Root authority. Exactly
+24576 frames charged/observed/completed,0 uncertainty,6144 settled steps; known
+process group empty and post-source/loading checks passed. All six phases
+reached1024 decisions/4096 frames: R policy/reset/replay returns475/475/475,
+A replay/repeat0/0, B replay50. R triple and A repeat public traces are exact.
+Fixed-action public variation reaches the predeclared bomb-nearness criterion
+at observations336(A) and352(B), each with a common following observation.
+This is no adaptive-policy A/B comparison, independent learner or final result.
+Guards100001801/100001802 remain reserved-unused.0 models/auth; no retry.
+Evidence: research/jaxatari/development/harness-20261014/diagnostics/kingkong-native.
+Independent raw recomputation confirms all six phases and relevant bomb variation.
+Report008 records18/27 verified points;9 remain open. O27 adopts the
+question-driven KingKong core/Pong extension matrix; the pilot itself is unrun. Seaquest128-frame
+checkpoint source/Toy preparation is qualified; its native test is unreserved.
+Report: research/jaxatari/development/harness-20261014/reports/REPORT_008.md.
+
 ## King Kong finite local diagnostic reserved — 16 October 2026
 
 Exactly one public-API six-phase diagnostic is reserved on client5eef312 and

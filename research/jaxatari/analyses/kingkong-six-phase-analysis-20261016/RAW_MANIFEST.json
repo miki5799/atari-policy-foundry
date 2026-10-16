@@ -1,0 +1,60 @@
+{
+  "raw_inputs_unchanged_between_both_analysis_attempts": true,
+  "records": [
+    {
+      "bytes": 10672,
+      "file": "evidence/source-cef8000-metadata-qualification.json",
+      "sha256": "7c07c559c5a232b03e02f216a0338c7d458a791c1e54a2af534d02713e4ffe66",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/kingkong-analysis-metadata-20261016-01/QUALIFICATION.json"
+    },
+    {
+      "bytes": 10738,
+      "file": "evidence/source-95fd2d9-metadata-qualification.json",
+      "sha256": "b0d0d882c564e9f4abc6965bbd66ce60fcb0be49cbb8b06a8d9b2ce864792729",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/kingkong-analysis-metadata-20261016-02/QUALIFICATION.json"
+    },
+    {
+      "bytes": 1687,
+      "file": "evidence/analysis-01-analyzer-error.json",
+      "sha256": "13552f2f0422898576e3260ddafc849dfca590b7f01ffe57485c9f8321030920",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/kingkong-six-phase-analysis-20261016-01/analysis.json"
+    },
+    {
+      "bytes": 5726,
+      "file": "evidence/frozen-replay.json",
+      "sha256": "4a35509ffc1569837ccc33d65fae55d47363bd4bd0ef6e663e4a4cd35d1a6a95",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/frozen-replay.json"
+    },
+    {
+      "bytes": 1964,
+      "file": "evidence/binding.json",
+      "sha256": "c08c96bbdf91d90e79e7fa896bce41723c49a5a8de068707d22a9bb425c327e3",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/frozen-inputs-01/binding.json"
+    },
+    {
+      "bytes": 2178,
+      "file": "evidence/root-result.json",
+      "sha256": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/ROOT_RESULT.json"
+    },
+    {
+      "compressed_bytes": 412401,
+      "compression": "gzip-mtime0",
+      "file": "evidence/result.json.gz",
+      "sha256": "22a77ffe47e37fe800344b0cade4b73cb067cf1ab8f72137476a21e028c864bd",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/result.json",
+      "uncompressed_bytes": 46108709,
+      "uncompressed_sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4"
+    },
+    {
+      "compressed_bytes": 785596,
+      "compression": "gzip-mtime0",
+      "file": "evidence/journal.jsonl.gz",
+      "sha256": "0c5b9f82b2ee2923cf00d173e551f3fc9b3bff8f2b4ce04b8e56480a7f8529bc",
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/journal.jsonl",
+      "uncompressed_bytes": 70669525,
+      "uncompressed_sha256": "c272e28d282e614f9ec10990a91d45a2e9805f25392a20f867759636b42420a3"
+    }
+  ],
+  "schema": 1
+}

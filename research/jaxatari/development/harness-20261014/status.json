@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-16T11:05:16.694154+00:00",
+  "updated_at": "2026-10-16T11:18:42.473299+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -125,8 +125,8 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "freeze03-and-two-worker-isolation-qualified-canonical-reservation-pending",
-      "completion_verified": false,
+      "status": "verified-finite-versioned-native-seed-variation-findings",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json",
@@ -137,9 +137,10 @@
         "research/jaxatari/development/harness-20261014/reports/REPORT_007.md",
         "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
         "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_NATIVE_REVIEW.json"
       ],
-      "remaining": "Current5eef/875 fullFreeze03 and exact7446 qualifier pass selected retained/static scope: two actual Seatbeltworkers, no game resets/frames. Frozen six-file capsule/config/binding reviewed; authoritative existing-registry allocation and committed main ledger remain before one <=24576-frame six-phase native diagnostic. Historical earlier failures/gaps remain unchanged; no actual native variation yet."
+      "remaining": "Maintain versioned finite scope: earlier Kangaroo diagnosis found identity in its reached horizon; selected KingKong Foundation5eef native six-phase run finds exact R/A reproduction and relevant fixed-action bomb variation at336/352. B singly observed; no global seed diversity or independent learner claim. Future games/runtime revisions need their own question-specific evidence."
     },
     {
       "id": "O08",
@@ -292,9 +293,11 @@
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/PRELIMINARY_ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/evidence/native-attempt01-failed.json",
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning-native02/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/kernel-snapshot-attempt01/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/kernel-snapshot-attempt01/ROOT_REVIEW.json",
+        "research/jaxatari/scaffolds/game_checkpoint_checks/RESULT.md",
+        "research/jaxatari/analyses/game-checkpoint-source-review-20261016/REVIEW.json"
       ],
-      "remaining": "c086 qualifies two actual local CLI/Loopback/Toy controlled-learning cases with8 requests/4 launches and exact quota/session/fold/deadline retention;89d7 separately qualifies two reporting guards. Attempt01 remains failed-partial/unknown cause. New libproc component actual OS attempt failed EPERM before any own child; parked, not productively qualified. Actual game checkpoint is now a specific <=128-frame Seaquest reference/crash-restore implementation on unchanged c086/f0e5. Full natural/unknown lineage remains open; no automatic finals."
+      "remaining": "Actual CLI/Toy controlled-learning cases c086 remain qualified; failed earlier attempt unchanged. Scripted genuine-game checkpoint implementation27e9056 with separate Toy/serializer/failure-metadata qualification and a31d24f source review is ready; exact <=128-frame native freeze/reservation/execution remain. New libproc actual OS attempt failed prelaunch EPERM and is parked. Full natural/unknown lineage remains open; no automatic finals."
     },
     {
       "id": "O18",
@@ -391,7 +394,7 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "freeze03-and-two-worker-isolation-qualified-canonical-reservation-pending",
+      "status": "kingkong-native-public-binding-qualified-other-selected-preparation-open",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
@@ -403,7 +406,7 @@
         "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json"
       ],
-      "remaining": "Current5eef/875 fullFreeze03 and exact7446 qualifier pass selected retained/static scope: two actual Seatbeltworkers, no game resets/frames. Frozen six-file capsule/config/binding reviewed; authoritative existing-registry allocation and committed main ledger remain before one <=24576-frame six-phase native diagnostic. Historical earlier failures/gaps remain unchanged; no actual native variation yet."
+      "remaining": "Selected KingKong Foundation binding now completed six actual public-API phases with24576 exact frames and retained source/loading/isolation identity. Additional provisional Pong mechanism preparation and eventual explicitly commissioned learner/final contracts remain separate; this local diagnostic is no learner run."
     },
     {
       "id": "O25",
@@ -442,14 +445,16 @@
       "intended_goal": "Eine kleine, aussagekräftige Spielauswahl trägt die Forschungsfrage und entsteht nicht bloß aus den vorhandenen Runhistorien.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "question-driven-provisional-core-awaiting-qualified-coverage",
-      "completion_verified": false,
+      "status": "verified-adopted-question-driven-core-selection",
+      "completion_verified": true,
       "evidence": [
         "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
-        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
+        "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json"
       ],
-      "remaining": "Question-driven matrix favors early KingKong bomb variation and a separate small Pong reactive mechanism case; no more Kangaroo repetition without a new question. Final core selection needs actual qualification and the frozen study question; drafts are not empirical coverage."
+      "remaining": "Maintain the adopted nine-game question/readiness/cost/exclusion/revision matrix. KingKong is initial internal journal/component core; Pong reactive extension remains unready under O24; DonkeyKong optional learner replication. Old six-game cohort exploratory, no external ALE claim. This planning completion does not complete the actual pilot, O08 or future binding qualification."
     }
   ],
   "reports": [
@@ -459,7 +464,8 @@
     "reports/REPORT_004.md",
     "reports/REPORT_005.md",
     "reports/REPORT_006.md",
-    "reports/REPORT_007.md"
+    "reports/REPORT_007.md",
+    "reports/REPORT_008.md"
   ],
   "budget_decision": {
     "pilot_learning_frames_per_learner": 100000,
@@ -542,25 +548,36 @@
     "seaquest_quantized_evidence": "2156b9219b52fea88434e1f3c8ab0491b26411b4",
     "seaquest_quantized_peer": "aa1b4d3197f909eff0a94243e690b4e66eaeede7",
     "kingkong_raw_alias_client": "5eef3127f96284290db908b9bace1c65a1573987",
-    "kingkong_raw_alias_root": "87585956a85fe5298f0a2e0dcf86259b05bda6a0"
+    "kingkong_raw_alias_root": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+    "kingkong_native_client": "5eef3127f96284290db908b9bace1c65a1573987",
+    "kingkong_native_root": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+    "kingkong_native_qualifier": "7446cfd3da6becec30be6728ae3109cf67288468",
+    "kingkong_native_reservation": "5d193c7e75ff81c8bc1e4d22814aa8debe25f857",
+    "kingkong_raw_analyzer": "95fd2d92151d2021a4550d75ef5c4e7fa0b73b2d",
+    "game_checkpoint_source": "27e90567764d0ea3020076aa551c080d278df350",
+    "game_checkpoint_source_review": "a31d24ff79cc28a479eb3402613f7f79a19c4c78",
+    "kingkong_native_analysis_evidence": "91ae644efc507d26d683d96d228bc564580ebed2"
   },
   "latest_report_scope": {
-    "new_game_frames": 0,
+    "new_game_frames": 24576,
     "new_learning_learner_runs": 0,
     "new_provider_inferences": 0,
     "new_auth_imports": 0,
-    "new_seed_reservations": 0,
+    "new_seed_reservations": 5,
     "protected_unused_seeds": [
+      100001801,
+      100001802
+    ],
+    "historical_protected_unused_seeds_retained": [
       100001794,
       100001795
     ],
-    "verified_items_in_scope": 16,
-    "new_loopback_requests": 8,
-    "new_cli_launches": 4,
+    "verified_items_in_scope": 18,
+    "new_loopback_requests": 0,
+    "new_cli_launches": 0,
     "new_real_sdk_faux_calls": 0,
-    "new_successful_seatbelt_controller_workers": 5,
-    "retained_preconstructor_failure_attempts": 1,
-    "qualification": "Report007 local-only cut. O14 accepted finite local before/after mechanics/regressions; native trajectory/performance unmeasured. c086 controlled-learning two CLI/Loopback/Toy cases accepted;89d7 reporting guards separate. KingKong raw-alias fix/newfreeze preparation not execution authority.0 new gameframes/models/auth/reservations."
+    "new_successful_seatbelt_controller_workers": 8,
+    "qualification": "Report008 local-only cut: selected0Frame qualifier2workers + actual6-phase KingKong24576 nativeframes, exact cost/closure/postidentity and relevant fixed-action bomb variation. O07 finite versioned scope and O27 adopted planning matrix verified; O08 adaptiveA/B remains open. Seaquest128-frame diagnostic local source/Toy/failure-metadata preparation only. Kernel OS prelaunch EPERM failed/parked. No real model inference/auth/learner/finals."
   },
   "execution_mode": {
     "mode": "local-tests-only",
@@ -573,8 +590,8 @@
     "date": "2026-10-16",
     "mode": "local-tests-only",
     "previous_goal_turn": "Development resumed after pause; no development or game execution during pause.",
-    "kingkong": "five seeds authoritatively reserved-unused at2026-10-16T11:05:35Z; canonical ledger commit and separate Root authority pending, no native attempt",
-    "game_checkpoint": "concrete128-frame probe implementation on clean c086 basis; no execution authorization yet",
-    "next_report": "REPORT_008 pending actual finite diagnostic outcomes"
+    "kingkong": "native six-phase diagnostic completed:24576charged/observed/completed,0uncertainty; relevant fixed-action bomb variation A/B, exact R triple/A repeat; independent analysis pending",
+    "game_checkpoint": "Implementation27e9056/Evidence7252985 and independentSourceReviewa31d24f accepted local scope. Two failure reporting fixes qualified; native128Frameattempt remains unreserved/unexecuted.",
+    "next_report": "REPORT_008.md"
   }
 }

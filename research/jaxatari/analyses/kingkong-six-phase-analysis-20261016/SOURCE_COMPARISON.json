@@ -1,0 +1,14 @@
+{
+  "analyzer_sha256": {
+    "95fd2d92151d2021a4550d75ef5c4e7fa0b73b2d": "f7ff3c99c7ba8015910828c1778f67e1b8458bac3317104ee347d6c3904f489b",
+    "cef80004b7ca7c18cf3460ccb2ec78e6feb27b01": "7d0b4bc649535983dc8c8e030da4db31dffe2e5d008d57396cc0c8e46a0b1ebf"
+  },
+  "changed_files": [
+    "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/CONTRACT.md",
+    "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/qualify_metadata.py",
+    "tools/analyze_kingkong_public_variation.py"
+  ],
+  "corrected_source": "95fd2d92151d2021a4550d75ef5c4e7fa0b73b2d",
+  "initial_source": "cef80004b7ca7c18cf3460ccb2ec78e6feb27b01",
+  "purpose": "Explicit old producer-field schema; metadata fixture now emits the actual old producer format. No runtime/policy/data/family changes."
+}

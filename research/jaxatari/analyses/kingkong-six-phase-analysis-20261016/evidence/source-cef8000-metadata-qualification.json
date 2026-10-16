@@ -1,0 +1,308 @@
+{
+  "actual_execution": {
+    "auth": 0,
+    "game_frames": 0,
+    "native_resets": 0,
+    "provider_requests": 0,
+    "reservations": 0,
+    "toy_frames": 0,
+    "workers": 0
+  },
+  "analyzer_sha256": "7d0b4bc649535983dc8c8e030da4db31dffe2e5d008d57396cc0c8e46a0b1ebf",
+  "cases": {
+    "excluded_dx41_and_terminal_only_difference": true,
+    "lost_reply_prefix_preserved": {
+      "all_six_case_evidence_valid": false,
+      "budget": {
+        "inflight_native_upper": 4,
+        "known_native_frames": 0,
+        "maximum": 24576
+      },
+      "case_reports": [
+        {
+          "bounded_return": null,
+          "case_id": "reference-policy-R",
+          "claimed_public_trace_sha256": null,
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "d025154f0633c7e977ef59c7aa45b0e515f24c6652a2a33d8f7fa8ca21e57a33",
+          "decisions": 0,
+          "episode_end": null,
+          "error": {
+            "message": "lost reply",
+            "type": "TimeoutError"
+          },
+          "journal_error": null,
+          "known_native_frames": 0,
+          "last_end_flags": null,
+          "mode": "policy",
+          "observed_prefix_return": 0,
+          "row_native_frames": 0,
+          "seed": 100001798,
+          "status": "failed"
+        }
+      ],
+      "case_validation_errors": [],
+      "comparisons": [],
+      "journal": {
+        "frozen_replay_record_index": null,
+        "records": 5,
+        "retained_rows_and_intents_agree": true
+      },
+      "missing_cases": [
+        "reset-policy-R",
+        "replay-R",
+        "replay-A",
+        "repeat-replay-A",
+        "replay-B"
+      ],
+      "reproduction": {},
+      "source_error": null,
+      "source_status": "failed",
+      "status": "prefix-preserved"
+    },
+    "six_phase_boundary_and_princess_only": {
+      "all_six_case_evidence_valid": true,
+      "budget": {
+        "inflight_native_upper": 0,
+        "known_native_frames": 48,
+        "maximum": 24576
+      },
+      "case_reports": [
+        {
+          "bounded_return": 30,
+          "case_id": "reference-policy-R",
+          "claimed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "policy",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001798,
+          "status": "completed"
+        },
+        {
+          "bounded_return": 30,
+          "case_id": "reset-policy-R",
+          "claimed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "policy",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001798,
+          "status": "completed"
+        },
+        {
+          "bounded_return": 30,
+          "case_id": "replay-R",
+          "claimed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "replay",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001798,
+          "status": "completed"
+        },
+        {
+          "bounded_return": 30,
+          "case_id": "replay-A",
+          "claimed_public_trace_sha256": "ff8ec44ed84750c33e3fd0ecd606cc70cbc6a26031f914dbf2c8ba102f37f766",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "ff8ec44ed84750c33e3fd0ecd606cc70cbc6a26031f914dbf2c8ba102f37f766",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "replay",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001799,
+          "status": "completed"
+        },
+        {
+          "bounded_return": 30,
+          "case_id": "repeat-replay-A",
+          "claimed_public_trace_sha256": "ff8ec44ed84750c33e3fd0ecd606cc70cbc6a26031f914dbf2c8ba102f37f766",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "ff8ec44ed84750c33e3fd0ecd606cc70cbc6a26031f914dbf2c8ba102f37f766",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "replay",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001799,
+          "status": "completed"
+        },
+        {
+          "bounded_return": 30,
+          "case_id": "replay-B",
+          "claimed_public_trace_sha256": "16d4369cdcca4c43154c42c44a2cbc78c3e1d562dcb945d4fd062630bf9519bd",
+          "cleanup_errors": [],
+          "computed_public_trace_sha256": "16d4369cdcca4c43154c42c44a2cbc78c3e1d562dcb945d4fd062630bf9519bd",
+          "decisions": 2,
+          "episode_end": "natural",
+          "error": null,
+          "journal_error": null,
+          "known_native_frames": 8,
+          "last_end_flags": {
+            "terminated": true,
+            "termination_reason": "game_over",
+            "truncated": false
+          },
+          "mode": "replay",
+          "observed_prefix_return": 30,
+          "row_native_frames": 8,
+          "seed": 100001800,
+          "status": "completed"
+        }
+      ],
+      "case_validation_errors": [],
+      "comparisons": [
+        {
+          "case_id": "replay-A",
+          "common_executed_actions": 2,
+          "common_executed_actions_equal": true,
+          "common_public_observations": 3,
+          "end_or_length_differs": false,
+          "first_bomb_difference": 1,
+          "first_public_difference": 1,
+          "first_public_difference_categories": [
+            "Bomb"
+          ],
+          "first_relevant_bomb_difference_with_following_observation": 1,
+          "relevant_variation_in_scope": true,
+          "relevant_witness": {
+            "following_common_action": 7,
+            "left_bombs": [],
+            "left_exposure": [],
+            "left_following_public_sha256": "ad73bd78d175872ea1a787a248bef8d6a0b5e02431077857c040ac8e20f6d655",
+            "observation_index": 1,
+            "right_bombs": [
+              [
+                "Bomb",
+                42,
+                26,
+                2,
+                2
+              ]
+            ],
+            "right_exposure": [
+              {
+                "dx": 40,
+                "dy": 24,
+                "hazard": [
+                  "Bomb",
+                  42,
+                  26,
+                  2,
+                  2
+                ],
+                "player": [
+                  "Player",
+                  0,
+                  0,
+                  2,
+                  2
+                ]
+              }
+            ],
+            "right_following_public_sha256": "ad73bd78d175872ea1a787a248bef8d6a0b5e02431077857c040ac8e20f6d655"
+          },
+          "variant_replay_repeated": true
+        },
+        {
+          "case_id": "replay-B",
+          "common_executed_actions": 2,
+          "common_executed_actions_equal": true,
+          "common_public_observations": 3,
+          "end_or_length_differs": false,
+          "first_bomb_difference": 2,
+          "first_public_difference": 0,
+          "first_public_difference_categories": [
+            "Princess"
+          ],
+          "first_relevant_bomb_difference_with_following_observation": null,
+          "relevant_variation_in_scope": false,
+          "relevant_witness": null,
+          "variant_replay_repeated": false
+        }
+      ],
+      "interpretation": {
+        "O07": "Relevant public hazard variation observed within this horizon.",
+        "O08": "Open: no closed-loop policy on A/B was compared with replay.",
+        "O24": "Evidence for this selected King Kong binding only; no new Pong/Asterix qualification or learner run.",
+        "O27": "King Kong is a candidate for a separately declared observation-dependence comparison.",
+        "extension": "No automatic additional starts, longer horizon, retries or policy changes."
+      },
+      "journal": {
+        "frozen_replay_record_index": 8,
+        "records": 49,
+        "retained_rows_and_intents_agree": true
+      },
+      "missing_cases": [],
+      "relevant_variation_in_scope": true,
+      "reproduction": {
+        "A_ordered_public_inputs_equal": true,
+        "A_replay_repeat_equal": true,
+        "A_trace_sha256": "ff8ec44ed84750c33e3fd0ecd606cc70cbc6a26031f914dbf2c8ba102f37f766",
+        "B_repetitions": 1,
+        "R_ordered_public_inputs_equal": true,
+        "R_policy_reset_replay_equal": true,
+        "R_trace_sha256": "234aee2e20e029a1378d512ac7e7b2999962dce024f1dd325389d7c24bc48d6b"
+      },
+      "source_error": null,
+      "source_status": "completed",
+      "status": "six-phase-evidence-validated"
+    },
+    "unequal_executed_actions_rejected": true,
+    "wrong_trace_hash_rejected": true
+  },
+  "qualification_sha256": "f664104f0dfc8247f0d4ea2ada8f0df5e07c37e7037f1796f9438241f40a237a",
+  "source_commit": "cef80004b7ca7c18cf3460ccb2ec78e6feb27b01",
+  "status": "passed"
+}
