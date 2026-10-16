@@ -12,14 +12,12 @@ for the corresponding stronger claims. The completed horizon archive audit
 establishes early reward signal in twelve selected long learning traces, not
 selector ranking validity for fresh candidates; all twenty historical Finals
 exceed 5K. Concrete resource, runtime/evaluator and analysis decisions remain
-open. Root accepted only the pure selection/feedback data functions on separate
-branch work/paper-feedback-core-20261016 at
-52f8347d9c693065ee31b182de9f5397d6954afd, based on Runtime
-898ed7484edd9293fc19c03b80a0ea1d693e78fb. The implementer reports eight
-passing focused tests after a completion/submission-status fix; Root read code
-and tests but did not repeat them. No executable study controller, OS isolation,
-evaluation integration or resource enforcement follows from this acceptance.
-The implementation code is not integrated into main.
+open. The pure data core and generation/artifact adapter are implemented on
+separate branch work/paper-feedback-core-20261016 at
+ec7d60c39921dafb2509dfd768c0dc90881990e7, based on Runtime
+898ed7484edd9293fc19c03b80a0ea1d693e78fb, with bounded partial Root acceptance.
+This is no complete study controller, OS-isolation or evaluation/resource
+integration acceptance. Implementation code is not integrated into main.
 
 The bounded existing-evidence review covers four historical cohorts with their
 JAX raw returns, costs, failures and claim limits. The native generation document
@@ -28,15 +26,19 @@ limits are described; hard total token, provider-request or money caps are not
 established. The concrete resource decision remains open. No study execution
 is authorized.
 
-No new provider/gameplay execution, frames, panels, reservations or Registry
-changes. The original six-Learner development program remains closed; its
+Four synthetic CLI starts and six loopback POSTs are archived separately from
+zero real model calls, gameplay frames or panels; no reservations or Registry
+changes. Export restrictions and an active codehost rejection were observed;
+the positive file control failed, cause remains open, no full fail-closed claim. The original six-Learner development program remains closed; its
 consumed starts grant no new launch authority. The consumption ledger records
 paper_harness_preparation_20261016 with new_frames=0 and new_panels=0.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 Decisions: research/jaxatari/paper/harness-causal-20261016/DECISIONS.md.
 Existing evidence: research/jaxatari/paper/harness-causal-20261016/EXISTING_EVIDENCE.md.
 Generation proposal: research/jaxatari/paper/harness-causal-20261016/GENERATION_PROPOSAL.md.
-Report: research/jaxatari/paper/harness-causal-20261016/REPORT_001.md.
+Report: research/jaxatari/paper/harness-causal-20261016/REPORT_002.md.
+Compact contract proposal: research/jaxatari/paper/harness-causal-20261016/EXPLORATORY_CONTRACT_DRAFT.md.
+Evaluation route: research/jaxatari/paper/harness-causal-20261016/EVALUATION_ROUTE.md.
 
 ## Report021: original six-series program closed — 16 October 2026
 

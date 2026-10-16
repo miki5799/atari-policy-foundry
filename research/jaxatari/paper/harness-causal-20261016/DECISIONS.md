@@ -24,7 +24,7 @@ Die vorhandene Runtime, Policyisolation, Framebuchhaltung und Archivierung werde
 ## Entscheidungen zum vorliegenden Entwurf
 
 - Vier Kandidatenplätze und sechs S/R-Paare sind ein **vorläufiger explorativer Vorschlag**, keine ausreichend gepowerte Bestätigungsstudie. Ungültige und abgebrochene Versuche verbrauchen Plätze. Reparaturen und Retries erzeugen keine versteckten zusätzlichen Chancen.
-- 100K Vorfinalframes je Suchlauf sind nur mit dem vorgeschlagenen 5K-Horizont vereinbar. Dessen Eignung wird zunächst aus vorhandenen Traces geprüft. Historische erfolgreiche Policies können die Nützlichkeit für neue Kandidaten nicht garantieren.
+- 100K Vorfinalframes je Suchlauf entsprechen 4 × 2 A-Starts × 5K plus 4 × 3 V-Starts × 5K. 5K wird als Bestandteil einer frühen Suchmethode vorgeschlagen. Der abgeschlossene Archivreview belegt Signalexistenz, keine optimale Kandidatenrangfolge oder Selektoreignung für frische Kandidaten.
 - Der vorgeschlagene Finalplan kostet maximal 19,2M Frames für S/R, mit optionaler Z-Auswertung maximal 30M einschließlich Entwicklung/Auswahl. Das sind keine erwarteten Kosten und keine erteilte Freigabe. Finalumfang und Replikationszahl müssen gemeinsam zum Erkenntnisziel passen.
 - Die zunächst vorgeschlagene Schwelle von 250 Punkten und die Forderung nach sechs positiven Paaren werden **nicht als Entscheidungsregel angenommen**. Es fehlt eine sachliche Begründung der Relevanzgrenze. Eine nachfolgende Bestätigungsplanung berücksichtigt Effektgröße, Streuung, Ausfälle und Informationswert, ohne bis zur Signifikanz weiterzulaufen.
 - Gleiche Generierungsplätze bedeuten nicht gleiche verbrauchte Inferenz. Ein Tokenvergleich benötigt durchsetzbare Gesamtgrenzen einschließlich fehlgeschlagener Requests und Retries. Ohne diese Messung beschränkt sich der Claim ausdrücklich auf gleiche deklarierte Gelegenheiten und Gameplayobergrenzen; das wird vor Start entschieden.
@@ -35,8 +35,8 @@ Die vorhandene Runtime, Policyisolation, Framebuchhaltung und Archivierung werde
 | Stufe | Ergebnis, das vor Weitergang vorliegen muss | Aktueller Stand |
 | --- | --- | --- |
 | Positionierung | Engste Primärarbeiten, präziser Unterschied, keine unbelegte Neuheitsbehauptung | Begrenzter Review vorhanden; vor Einreichung aktualisieren |
-| Explorationsvertrag | Eindeutige Arme/Information, Ressourcen, Fehler, Auswahl, Finalestimand und Auswertung | Entwurf; Horizon- und Ressourcenentscheidung offen |
-| Lokale Umsetzung | Minimale delegierte Implementierung, synthetische Informations-/Selektions-/Accountingchecks | Noch nicht umgesetzt; kein neues Modell/Spiel erforderlich für reine lokale Checks |
+| Explorationsvertrag | Eindeutige Arme/Information, Ressourcen, Fehler, Auswahl, Finalestimand und Auswertung | Kompakter Vorschlag angenommen; Ressourcenentscheidung und technischer Ausführungsvertrag offen |
+| Lokale Umsetzung | Minimale delegierte Implementierung, synthetische Informations-/Selektions-/Accountingchecks | Kern/Artefaktadapter ec7d60c vorhanden und teilweise begrenzt angenommen; kein vollständiger Controller. Codehost-Ablehnung beobachtet, positive Dateikontrolle fehlt, Ursache offen |
 | Ausführungsentscheidung | Prüffähiges Paket mit exakten Quellen, Caps, erwarteten und maximalen Kosten, Stopregeln | Noch keine neue produktive Freigabe; alte sechs Slots verbraucht |
 | Explorative Evaluation | Alle zugewiesenen unabhängigen Suchläufe, Fehler, Kosten, Unsicherheit | Keine neuen Daten |
 | Bestätigung und Harnessbrücke | Vorab gewählte Aussage, ausreichender Umfang, frische Panels, passende Generalisierung | Planung auf Basis der Exploration, kein automatischer positiver Effekt erforderlich |
@@ -51,3 +51,9 @@ Der Literaturreview trägt besonders durch die Nähe zur existierenden Atari-Cod
 Der Runtimereview benennt konkrete erreichbare Informationskanäle und wiederverwendbare Bausteine. Sein letzter Freigabeabschnitt beschreibt die Grenzen des damaligen reinen Leseauftrags; daraus entsteht keine zusätzliche menschliche Genehmigungspflicht für gewöhnliche lokale synthetische Tests.
 
 Der Studienentwurf trennt Paket- und Feedbackeffekt sowie Suchläufe und Finalepisoden gut. Die zunächst widersprüchliche Zählung erfolgreicher Antworten, der unklare Retrycap und unbegründete Entscheidungsgrenzen werden vor Annahme korrigiert. Ausführliche Planung ist nur dann nützlich, wenn sie diese konkreten Entscheidungen klärt.
+
+## Fortschreibung des Arbeitsabschnitts 002
+
+[REPORT_002.md](REPORT_002.md), [kompakter Vertragsvorschlag](EXPLORATORY_CONTRACT_DRAFT.md), [A/V-Route](EVALUATION_ROUTE.md) und [Core-Review](CORE_REVIEW.md) sichern den aktuellen begrenzten Stand. Implementierungsbranch `work/paper-feedback-core-20261016` steht bei `ec7d60c39921dafb2509dfd768c0dc90881990e7`; die reine Kern-/Adapterabnahme ist kein vollständiger Studiencontroller und keine produktive Startfreigabe.
+
+K-/Zeit-/Gameplayobergrenzen sind eine mögliche erste Ressourcenfrage; gleiche Kandidatenplätze sind keine Tokenfairness. Harte Gesamt-Token-/Providerrequest-/Geldcaps bleiben unbelegt. Zwei abgeschlossene synthetische Toolchecks mit vier CLI-Starts und sechs Loopback-POSTs erzeugten null echte Modellaufrufe, Frames oder Panels. Aktive Codehost-Ablehnung wurde beobachtet, die positive Dateikontrolle scheiterte jedoch; Ursache offen, kein vollständiger Fail-closed-Nachweis. Die [Export-](TOOL_BOUNDARY_EXPORT.md) und [Funktionsbelege](CODE_HOST_FUNCTIONAL.md) behalten ihren engen Umfang. B und die empirische Brücke zum autonomen Harness bleiben Teile des offenen Gesamtziels.

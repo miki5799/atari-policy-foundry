@@ -1,0 +1,22 @@
+{
+  "name": "test_host_off",
+  "code_mode_host": false,
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_s": 0.6063586249947548,
+  "post_count": 2,
+  "response_count": 2,
+  "marker_exists": false,
+  "marker_matches": false,
+  "marker_sha256": null,
+  "tool_outputs": [
+    {
+      "type": "custom_tool_call_output",
+      "id": "ctco_01a14692-c478-75d3-9b54-8595aba11f98",
+      "call_id": "call_synthetic_marker",
+      "output": "code-mode host is disabled"
+    }
+  ],
+  "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+  "catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
+}

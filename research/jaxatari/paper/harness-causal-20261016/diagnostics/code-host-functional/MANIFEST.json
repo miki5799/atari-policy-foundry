@@ -1,0 +1,22 @@
+{
+  "SCOPE.md": "56ed3698c553b2644ecd41e5986613f00a8de5070a00099f3eca258bb47017f1",
+  "functional_check.py": "269a8f0f9a35b16deda692d9d5fa8e5bb42e5dcdacef6939d750b7c064e28343",
+  "custom-tool-source.md": "ff5633f065863e330b31adf399edf1f3de8cbcf0fe1083e3d3e0ad7a5425a00a",
+  "SUMMARY.json": "16fdbcfabe430c9fa1e72c76ef6240a2db8ee68389e1fc5be0b780c1b3066f61",
+  "reference_host_on/command.json": "b83d1de53843112631d5d8ad6229cf4a87a837400642c7724312c301b2abbf1b",
+  "reference_host_on/network.sb": "f985cb4f9432db052ea2ae9cff6b99c1e84e7e48871f967c40a811136ab1067d",
+  "reference_host_on/requests.json": "34b138ef7c3bf25cc7f1e37bd5b8bc59642426361ad46d951617b1b0d56fd108",
+  "reference_host_on/responses.json": "b115b46f3017f3e21912032a4ce99ff1b0d3d6148ea966f2c4843c9240200f21",
+  "reference_host_on/stdout.jsonl": "142a8e5dcfc74515b9d213c90081ecd60c0169bc14c0c83586e19ce124909e1b",
+  "reference_host_on/stderr.txt": "404187cdcfaa73209bd44274d8f0cbbd8c504ec97600b61ba9d9affc57b5546e",
+  "reference_host_on/summary.json": "f32a0ac68f4e698a982d65427a653bc0f13f7f4bb718b710705a5cc6f4e728e0",
+  "reference_host_on/last.txt": "8081113b2a96c6fbe6212392b85b1f05c60451adf5b7c70c798874f28b1e5926",
+  "test_host_off/command.json": "d33ef2471cd8a14a9d848bfb2b74d944d151dd36a3f4de561b4471f9e76ef1dd",
+  "test_host_off/network.sb": "733941497b2fdd780825052844111aab684bfa3778ef0a8e3c969ddf52439873",
+  "test_host_off/requests.json": "122702c881d05d37fa95e0e1b709781e4a1e9786837a57c23d185494860bbe84",
+  "test_host_off/responses.json": "b115b46f3017f3e21912032a4ce99ff1b0d3d6148ea966f2c4843c9240200f21",
+  "test_host_off/stdout.jsonl": "698a364c2ecc6844fdbf4b50fb813b51cc5f873fce661d1340980a59ddedb9b5",
+  "test_host_off/stderr.txt": "9bdb8a417f2118c6456071737ce675cbf1ecd71edc7ff771473a1e8520a3750b",
+  "test_host_off/summary.json": "44be0303eed482715b932ecfd629b4a15dc149c46a6cf10e90447954903ab1b7",
+  "test_host_off/last.txt": "8081113b2a96c6fbe6212392b85b1f05c60451adf5b7c70c798874f28b1e5926"
+}

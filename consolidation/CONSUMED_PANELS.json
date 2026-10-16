@@ -4,10 +4,13 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Dated paper-study documents, historical evidence review and generation proposal; bounded Root acceptance of separate pure data functions only. Horizon audit establishes early signal, not selector ranking validity. No controller/OS-isolation acceptance, execution, allocation, or registry change; resource decision remains open.",
+    "scope": "Paper preparation and portable retained synthetic checks only; core/artifact adapter partly accepted, no complete controller/OS-isolation or productive execution acceptance. Four synthetic CLI starts and six loopback POSTs are separate from zero real model calls, new frames/panels and registry changes. Positive file control failed; cause, resource decision and full harness bridge remain open.",
     "implementation_branch": "work/paper-feedback-core-20261016",
-    "implementation_commit": "52f8347d9c693065ee31b182de9f5397d6954afd",
-    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_001.md"
+    "implementation_commit": "ec7d60c39921dafb2509dfd768c0dc90881990e7",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_002.md",
+    "synthetic_cli_starts": 4,
+    "loopback_http_posts": 6,
+    "real_model_calls": 0
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
