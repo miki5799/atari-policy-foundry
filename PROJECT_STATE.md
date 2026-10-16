@@ -3,15 +3,21 @@
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
 This current cut supersedes the dated preparation status below. Four randomized
-S/B/R blocks (12 searches, 48 slots, maximum 20.4M native frames) remain a new
-proposal, with R−B primary exploratory; no study/gameplay series is authorized.
-One user-approved native non-game generation completed under the fixed plan:
-bounded_diagnosis_completed, natural exit0, one turn, complete drain. Root read
-and accepted the original receipt/capture/final/result. Full provider-request,
-hidden-retry, total-usage and money counts remain unknown; gameplay frames,
-panels and new reservations remain0. Evidence832ec5ed4d76f1e13b729fbed7f8a8ec0b8b3b73
-is archived below. Source code stays separate; study_evaluator is in progress
-without new acceptance. The autonomous-harness bridge remains open.
+S/B/R blocks request12 serial searches/48 generation opportunities, at most1.2M
+A/V-charged plus96 bounded F episodes/19.2M frames, maximum20.4M total; no Z.
+R−B is primary exploratory. Proposed generation300s, prefinal7200s and job/episode
+600s+30s cleanup remain conditional, without a hard overall wall/token/money cap.
+Root boundedly accepted runner/A/V logic at247edca8, common brief/pre-game
+admission at39c11144c0fe0e77b6decfb60a894a704404a77a, and F8 at
+abd69928cdc3f153936eb4867c727441207223d0: explicit50000 decisions/200K frames,
+separate F reported/unknown costs, no Finalledger. Code remains separate; the
+searchdriver is still in progress, without complete integration acceptance.
+Concrete driver/process integration and pins, private roster/reservation, and
+resource/study authorization remain open; no study/gameplay series is authorized.
+The one accepted non-game diagnosis remains the only real generation run;
+gameplay frames/panels/new reservations remain0. Full provider requests/retries,
+total usage and money remain unknown. The autonomous-harness bridge remains open.
+Execution request: research/jaxatari/paper/harness-causal-20261016/STUDY_EXECUTION_CONTRACT_DRAFT.md.
 Report: research/jaxatari/paper/harness-causal-20261016/REPORT_003.md.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
