@@ -1,5 +1,23 @@
 # Current research state
 
+## Paper harness causal study preparation — 16 October 2026
+
+The new Paper coordination branch work/paper-harness-research-20261016 is
+preserved at 86c06deb88b5cafe92303698e40efeffe006664d and fast-forwarded locally into main.
+Its charter, decisions, revised study draft, dated positioning/runtime reviews
+and STATUS entry prepare a causal study; they are not a frozen execution
+contract. The proposed R−S comparison matches candidate slots and selection;
+blind serial B and an empirical bridge to the autonomous harness remain required
+for the corresponding stronger claims. Horizon audit and concrete resource,
+runtime/evaluator and analysis decisions remain open.
+
+No new provider/gameplay execution, frames, panels, reservations or Registry
+changes. The original six-Learner development program remains closed; its
+consumed starts grant no new launch authority. The consumption ledger records
+paper_harness_preparation_20261016 with new_frames=0 and new_panels=0.
+Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
+Decisions: research/jaxatari/paper/harness-causal-20261016/DECISIONS.md.
+
 ## Report021: original six-series program closed — 16 October 2026
 
 This entry supersedes earlier live/pending continuation cuts below. The human
