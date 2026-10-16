@@ -1,6 +1,10 @@
 # Forschungsentscheidungen und Evidenzbedarf
 
-Stand: 16. Oktober 2026. Koordinatorentscheidung zur Vorbereitung, kein eingefrorener Ausführungsvertrag. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
+Stand: 17. Oktober 2026. Koordinatorentscheidung zur Vorbereitung, kein eingefrorener Ausführungsvertrag. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
+
+## Aktuelle Rootentscheidung: zielgenauere erste Exploration
+
+[SBR_EXPLORATORY_PROPOSAL.md](SBR_EXPLORATORY_PROPOSAL.md) ist eine ausdrücklich neue Alternative: **vier randomisierte S/B/R-Blöcke**, weiterhin zwölf Suchläufe und 48 Versuchsplätze, höchstens 20,4M native Frames. **R−B ist primär explorativ**, R−S prüft das Paket und B−S blinde serielle Codekontinuität. Vier statt sechs Beobachtungen je Kontrast verringern Präzision; keine Power-/Bestätigungsbehauptung. Die [Claimmap](CLAIM_EXPERIMENT_MAP.md) begründet diese Priorisierung. Alter S/R-Entwurf bleibt historisch unverändert; weder Alternative noch Einzeldiagnose sind durch diese Dokumentensicherung zur Ausführung freigegeben. Negative Befunde begrenzen Verfahren, nicht das fortbestehende Forschungsziel.
 
 ## Beitrag und priorisierte Fragen
 
@@ -23,9 +27,9 @@ Die vorhandene Runtime, Policyisolation, Framebuchhaltung und Archivierung werde
 
 ## Entscheidungen zum vorliegenden Entwurf
 
-- Vier Kandidatenplätze und sechs S/R-Paare sind ein **vorläufiger explorativer Vorschlag**, keine ausreichend gepowerte Bestätigungsstudie. Ungültige und abgebrochene Versuche verbrauchen Plätze. Reparaturen und Retries erzeugen keine versteckten zusätzlichen Chancen.
+- Aktuell vorgeschlagen sind vier Kandidatenplätze und **vier S/B/R-Blöcke** mit gemeinsamem A/V/F innerhalb jedes Blocks. Ungültige und abgebrochene Versuche verbrauchen Plätze; keine zusätzlichen Repair-/Retrychancen. Dies ist keine ausreichend gepowerte Bestätigungsstudie; der ältere Sechs-Paar-S/R-Entwurf bleibt historisch.
 - 100K Vorfinalframes je Suchlauf entsprechen 4 × 2 A-Starts × 5K plus 4 × 3 V-Starts × 5K. 5K wird als Bestandteil einer frühen Suchmethode vorgeschlagen. Der abgeschlossene Archivreview belegt Signalexistenz, keine optimale Kandidatenrangfolge oder Selektoreignung für frische Kandidaten.
-- Der vorgeschlagene Finalplan kostet maximal 19,2M Frames für S/R, mit optionaler Z-Auswertung maximal 30M einschließlich Entwicklung/Auswahl. Das sind keine erwarteten Kosten und keine erteilte Freigabe. Finalumfang und Replikationszahl müssen gemeinsam zum Erkenntnisziel passen.
+- Der neue S/B/R-Vorschlag kostet höchstens 1,2M Vorfinal- plus 19,2M Finalframes = 20,4M. Optionales Z umfasst nun vier S-Erstkandidaten: höchstens 32 zusätzliche Episoden / 6,4M Frames, insgesamt 26,8M. Keine automatische Übernahme der alten 9,6M-Z-/30M-Grenze. Maxima sind keine erwarteten Kosten oder Freigabe.
 - Die zunächst vorgeschlagene Schwelle von 250 Punkten und die Forderung nach sechs positiven Paaren werden **nicht als Entscheidungsregel angenommen**. Es fehlt eine sachliche Begründung der Relevanzgrenze. Eine nachfolgende Bestätigungsplanung berücksichtigt Effektgröße, Streuung, Ausfälle und Informationswert, ohne bis zur Signifikanz weiterzulaufen.
 - Gleiche Generierungsplätze bedeuten nicht gleiche verbrauchte Inferenz. Ein Tokenvergleich benötigt durchsetzbare Gesamtgrenzen einschließlich fehlgeschlagener Requests und Retries. Ohne diese Messung beschränkt sich der Claim ausdrücklich auf gleiche deklarierte Gelegenheiten und Gameplayobergrenzen; das wird vor Start entschieden.
 - Für die lokale Protokollvorbereitung werden frische Generierungskontexte mit explizit exportierter eigener Vorgeschichte bevorzugt. Dies erleichtert die Informationsintervention, ist aber keine Reproduktion fortlaufender autonomer Chats. Diese Wahl darf die erforderliche Harnessbrücke nicht entfallen lassen.
@@ -36,7 +40,7 @@ Die vorhandene Runtime, Policyisolation, Framebuchhaltung und Archivierung werde
 | --- | --- | --- |
 | Positionierung | Engste Primärarbeiten, präziser Unterschied, keine unbelegte Neuheitsbehauptung | Begrenzter Review vorhanden; vor Einreichung aktualisieren |
 | Explorationsvertrag | Eindeutige Arme/Information, Ressourcen, Fehler, Auswahl, Finalestimand und Auswertung | Kompakter Vorschlag angenommen; Ressourcenentscheidung und technischer Ausführungsvertrag offen |
-| Lokale Umsetzung | Minimale delegierte Implementierung, synthetische Informations-/Selektions-/Accountingchecks | Kern/Artefaktadapter ec7d60c vorhanden und teilweise begrenzt angenommen; kein vollständiger Controller. Codehost-Ablehnung beobachtet, positive Dateikontrolle fehlt, Ursache offen |
+| Lokale Umsetzung | Minimale delegierte Implementierung, synthetische Informations-/Selektions-/Accountingchecks | Kern/Artefaktadapter und A/V-Mapping d9281b7 vorhanden; Mapping mit acht Toytests durch Rootquellenreview begrenzt angenommen. Keine Brokeradmission/Charges/Phasen-/Informationsisolation oder vollständiger Controller abgenommen |
 | Ausführungsentscheidung | Prüffähiges Paket mit exakten Quellen, Caps, erwarteten und maximalen Kosten, Stopregeln | Noch keine neue produktive Freigabe; alte sechs Slots verbraucht |
 | Explorative Evaluation | Alle zugewiesenen unabhängigen Suchläufe, Fehler, Kosten, Unsicherheit | Keine neuen Daten |
 | Bestätigung und Harnessbrücke | Vorab gewählte Aussage, ausreichender Umfang, frische Panels, passende Generalisierung | Planung auf Basis der Exploration, kein automatischer positiver Effekt erforderlich |
@@ -57,3 +61,7 @@ Der Studienentwurf trennt Paket- und Feedbackeffekt sowie Suchläufe und Finalep
 [REPORT_002.md](REPORT_002.md), [kompakter Vertragsvorschlag](EXPLORATORY_CONTRACT_DRAFT.md), [A/V-Route](EVALUATION_ROUTE.md) und [Core-Review](CORE_REVIEW.md) sichern den aktuellen begrenzten Stand. Implementierungsbranch `work/paper-feedback-core-20261016` steht bei `ec7d60c39921dafb2509dfd768c0dc90881990e7`; die reine Kern-/Adapterabnahme ist kein vollständiger Studiencontroller und keine produktive Startfreigabe.
 
 K-/Zeit-/Gameplayobergrenzen sind eine mögliche erste Ressourcenfrage; gleiche Kandidatenplätze sind keine Tokenfairness. Harte Gesamt-Token-/Providerrequest-/Geldcaps bleiben unbelegt. Zwei abgeschlossene synthetische Toolchecks mit vier CLI-Starts und sechs Loopback-POSTs erzeugten null echte Modellaufrufe, Frames oder Panels. Aktive Codehost-Ablehnung wurde beobachtet, die positive Dateikontrolle scheiterte jedoch; Ursache offen, kein vollständiger Fail-closed-Nachweis. Die [Export-](TOOL_BOUNDARY_EXPORT.md) und [Funktionsbelege](CODE_HOST_FUNCTIONAL.md) behalten ihren engen Umfang. B und die empirische Brücke zum autonomen Harness bleiben Teile des offenen Gesamtziels.
+
+## Diagnosestand und Ausführungsgrenze
+
+Aktueller separater Implementierungspin: `d9281b7dc98ac2a7ee5f569380eb027427445eca`; A/V-Mappingabnahme ist kein realer Broker-/Accountingnachweis. Einzeldiagnosepaket: `66ff7548d72b1408f5ef4d2c82ae207685cff9fb`, Vertrag `research/jaxatari/studies/feedback-pilot-v1/DIAGNOSIS_CONTRACT.md`; [gesicherter Plan](GENERATION_DIAGNOSIS_PLAN.json), Feld `plan_sha256=2d27b4c1c04ef92ba97b8993fc598924a52f785870369a259b4c50bb272f0fe9` (kanonischer Inhalt, nicht Dateihash). Nutzervorgabe vom 17. Oktober: die einzelne Nicht-Gameplay-Diagnose ist freigegeben; ähnlich kleine begrenzte Nicht-Gameplay-Diagnosen sind künftig Rootentscheid ohne erneute Rückfrage. Keine unbegrenzte Ausführung oder Studien-/Gameplayserie. Root meldet einen realen Generierungslauf; Ergebnisanhang getrennt. K-/Zeit-/Framevergleich bleibt vorgeschlagen, Tokenfairness unbelegt. Diese Dokumentensicherung startet keine CLI-/Provider-/Spielaufrufe; Frames, Panels und Reservierungen bleiben unverändert. Die historische Nullzählung der synthetischen Checks ist von einem inzwischen durch Root gemeldeten realen Generierungslauf und unbekannten HTTP-/Providerrequestzahlen getrennt.
