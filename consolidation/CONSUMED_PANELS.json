@@ -1,13 +1,448 @@
 {
+  "paper_sbr_exploration_v1_20261017": {
+    "status": "reserved_unused",
+    "study_execution_status": "blocked_before_start",
+    "game": "kingkong",
+    "new_frames": 0,
+    "new_panels": 0,
+    "study_model_generations": 0,
+    "study_evaluation_jobs": 0,
+    "reservation_executions": 1,
+    "reserved_search_count": 12,
+    "reserved_distinct_private_starts": 52,
+    "reserved_seed_min": 100001818,
+    "reserved_seed_max": 100001869,
+    "reuse_scope": "A2/V3/F8 shared only across S/B/R within each block; roles and blocks disjoint; retained unused, no reallocation",
+    "study_execution_authorized": false,
+    "source_commit": "abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3",
+    "reviewed_driver_commit": "a4b1a7413f33c0a676ea441d5449cdcfb30f912f",
+    "allocator_commit": "3a5605b50d057174f2d4e464ba85e16ddc3c66fd",
+    "allocator_sha256": "67fdae5966ae0abf6b0c3df6bbaf5c1bd093b311cfb8586fdc7719745d7dff49",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_004.md",
+    "allocation_readback": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/ALLOCATION_READBACK.json",
+    "allocation_readback_sha256": "885c56266a9ce895da68b108e898bdde22ca20b4b03fc7820926e3face8e36fa",
+    "aggregate_receipt": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/REGISTRY_ALLOCATION.json",
+    "aggregate_receipt_sha256": "5ad96766fc32a7b8b78a31445aa7f7809da3fe39ae8fe31737f6cacbce35ebbc",
+    "scientific_plan": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
+    "scientific_plan_sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f",
+    "allocation_plan": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/allocation-input.json",
+    "allocation_plan_sha256": "5db495dbbc3e84779ace347ed3be874b972e673a73f6e4ed293b7936c165ae8e",
+    "approval": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/ROOT_ALLOCATION_APPROVAL.json",
+    "approval_sha256": "4149c0150c0729807bc4871e7f61785d3e54d0ddc63dfdeb1d52732f61b68bb0",
+    "freshness_review_reference": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/freshness-review.json#sha256=7262faa9f2577fd035b490daf8f21ac0a205736ecb9b126c1317489150ec4a2f",
+    "randomization_reference": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/randomization.json#sha256=4c7dd61a3107ecb81d9a14e4e9d5b00d96f00b4230f183d18a46cce29b5409c7",
+    "registry_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "registry_before": {
+      "runs": 155,
+      "next_seed": 100001818,
+      "sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5"
+    },
+    "registry_after": {
+      "runs": 167,
+      "next_seed": 100001870,
+      "sha256": "1b9d1681f55eda65a9a321186a80c3d9f1e76ef884f88011a8caf85a66456b88"
+    },
+    "allocation_ledger_snapshots": [
+      {
+        "commit": "8c1beafbc62efefb21d77f6fa22db42fb1030e9f",
+        "path": "consolidation/CONSUMED_PANELS.json",
+        "ref": "main",
+        "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+        "sha256": "c34450eaf581112a5b3b1a1c879b344f606a62aedc3ce1523ea43e660c3b7c93"
+      },
+      {
+        "commit": "abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3",
+        "path": "consolidation/CONSUMED_PANELS.json",
+        "ref": "work/paper-feedback-core-20261016",
+        "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+        "sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2"
+      },
+      {
+        "commit": "057415ac05d34787fbd8215ae1639c2fff9f9f43",
+        "path": "consolidation/CONSUMED_PANELS.json",
+        "ref": "work/harness-open-points-audit-20261014",
+        "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+        "sha256": "a6f46637e65ec33ea023b0fa74983a43b5fdb87ec210e98ce74f8b845e212da7"
+      },
+      {
+        "commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "path": "consolidation/CONSUMED_PANELS.json",
+        "ref": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+        "sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2"
+      },
+      {
+        "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "path": "consolidation/CONSUMED_PANELS.json",
+        "ref": "33f87a14622ade465a31c5c049758bb912c61026",
+        "repo": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+        "sha256": "bd2dbd8000c1b72cc3342573fbfef9c8fa36ed9024233d9f3e6cc2fa9727804c"
+      }
+    ],
+    "serial_search_order": [
+      "paper-sbr-v1-b1-r-20261017",
+      "paper-sbr-v1-b1-s-20261017",
+      "paper-sbr-v1-b1-b-20261017",
+      "paper-sbr-v1-b2-r-20261017",
+      "paper-sbr-v1-b2-s-20261017",
+      "paper-sbr-v1-b2-b-20261017",
+      "paper-sbr-v1-b3-b-20261017",
+      "paper-sbr-v1-b3-s-20261017",
+      "paper-sbr-v1-b3-r-20261017",
+      "paper-sbr-v1-b4-s-20261017",
+      "paper-sbr-v1-b4-r-20261017",
+      "paper-sbr-v1-b4-b-20261017"
+    ],
+    "blocks": [
+      {
+        "block_id": "B1",
+        "status": "reserved_unused",
+        "roles": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b1-a1",
+              "seed": 100001818
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-a2",
+              "seed": 100001819
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b1-v1",
+              "seed": 100001820
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-v2",
+              "seed": 100001821
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-v3",
+              "seed": 100001822
+            }
+          ],
+          "F": [
+            {
+              "episode_id": "paper-sbr-v1-b1-f1",
+              "seed": 100001823
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f2",
+              "seed": 100001824
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f3",
+              "seed": 100001825
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f4",
+              "seed": 100001826
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f5",
+              "seed": 100001827
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f6",
+              "seed": 100001828
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f7",
+              "seed": 100001829
+            },
+            {
+              "episode_id": "paper-sbr-v1-b1-f8",
+              "seed": 100001830
+            }
+          ]
+        },
+        "searches": [
+          {
+            "search_id": "paper-sbr-v1-b1-b-20261017",
+            "arm": "B",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-b-20261017.reservation.json",
+            "reservation_sha256": "9091c3fec4addf9ff798a07e81f4ab1feba1a730de044ae66b3f6126402f6906"
+          },
+          {
+            "search_id": "paper-sbr-v1-b1-r-20261017",
+            "arm": "R",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-r-20261017.reservation.json",
+            "reservation_sha256": "0aabb4b72268f6cb3ff72ada27ba32a5c7ac9e06ee0080541d6319266c283f3d"
+          },
+          {
+            "search_id": "paper-sbr-v1-b1-s-20261017",
+            "arm": "S",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-s-20261017.reservation.json",
+            "reservation_sha256": "31398e8fe0c81bec4ad105ced5ee6cc4fca67377f2f72e2ba3df23d5936456aa"
+          }
+        ]
+      },
+      {
+        "block_id": "B2",
+        "status": "reserved_unused",
+        "roles": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b2-a1",
+              "seed": 100001831
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-a2",
+              "seed": 100001832
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b2-v1",
+              "seed": 100001833
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-v2",
+              "seed": 100001834
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-v3",
+              "seed": 100001835
+            }
+          ],
+          "F": [
+            {
+              "episode_id": "paper-sbr-v1-b2-f1",
+              "seed": 100001836
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f2",
+              "seed": 100001837
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f3",
+              "seed": 100001838
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f4",
+              "seed": 100001839
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f5",
+              "seed": 100001840
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f6",
+              "seed": 100001841
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f7",
+              "seed": 100001842
+            },
+            {
+              "episode_id": "paper-sbr-v1-b2-f8",
+              "seed": 100001843
+            }
+          ]
+        },
+        "searches": [
+          {
+            "search_id": "paper-sbr-v1-b2-b-20261017",
+            "arm": "B",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-b-20261017.reservation.json",
+            "reservation_sha256": "97a5c816d07cb8b1c5beb95659e3f715bebf887e59f480cd3559f0515b9bc2bc"
+          },
+          {
+            "search_id": "paper-sbr-v1-b2-r-20261017",
+            "arm": "R",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-r-20261017.reservation.json",
+            "reservation_sha256": "761a6d4c8d402280341dce251b3a906e4bff26b8bfebe16cdd8da497ac01393b"
+          },
+          {
+            "search_id": "paper-sbr-v1-b2-s-20261017",
+            "arm": "S",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-s-20261017.reservation.json",
+            "reservation_sha256": "581df95593b6880cf2d97da42ddbff66d2dc1bbf28d3ceae2791a5211594f59c"
+          }
+        ]
+      },
+      {
+        "block_id": "B3",
+        "status": "reserved_unused",
+        "roles": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b3-a1",
+              "seed": 100001844
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-a2",
+              "seed": 100001845
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b3-v1",
+              "seed": 100001846
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-v2",
+              "seed": 100001847
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-v3",
+              "seed": 100001848
+            }
+          ],
+          "F": [
+            {
+              "episode_id": "paper-sbr-v1-b3-f1",
+              "seed": 100001849
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f2",
+              "seed": 100001850
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f3",
+              "seed": 100001851
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f4",
+              "seed": 100001852
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f5",
+              "seed": 100001853
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f6",
+              "seed": 100001854
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f7",
+              "seed": 100001855
+            },
+            {
+              "episode_id": "paper-sbr-v1-b3-f8",
+              "seed": 100001856
+            }
+          ]
+        },
+        "searches": [
+          {
+            "search_id": "paper-sbr-v1-b3-b-20261017",
+            "arm": "B",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-b-20261017.reservation.json",
+            "reservation_sha256": "b4d0ddbc21e3584a898c9f12c1bb77436b0b445f878dbb175b190c71ab61257b"
+          },
+          {
+            "search_id": "paper-sbr-v1-b3-r-20261017",
+            "arm": "R",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-r-20261017.reservation.json",
+            "reservation_sha256": "62a8bdf7c0808e25129dd6ec5754a05f6641375a0d2f60d2efcbf950dc0cbcbb"
+          },
+          {
+            "search_id": "paper-sbr-v1-b3-s-20261017",
+            "arm": "S",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-s-20261017.reservation.json",
+            "reservation_sha256": "09170dd2509932d0525973c5af955b16d3f60cf4b39a8c9b191371bf7e78915d"
+          }
+        ]
+      },
+      {
+        "block_id": "B4",
+        "status": "reserved_unused",
+        "roles": {
+          "A": [
+            {
+              "episode_id": "paper-sbr-v1-b4-a1",
+              "seed": 100001857
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-a2",
+              "seed": 100001858
+            }
+          ],
+          "V": [
+            {
+              "episode_id": "paper-sbr-v1-b4-v1",
+              "seed": 100001859
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-v2",
+              "seed": 100001860
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-v3",
+              "seed": 100001861
+            }
+          ],
+          "F": [
+            {
+              "episode_id": "paper-sbr-v1-b4-f1",
+              "seed": 100001862
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f2",
+              "seed": 100001863
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f3",
+              "seed": 100001864
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f4",
+              "seed": 100001865
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f5",
+              "seed": 100001866
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f6",
+              "seed": 100001867
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f7",
+              "seed": 100001868
+            },
+            {
+              "episode_id": "paper-sbr-v1-b4-f8",
+              "seed": 100001869
+            }
+          ]
+        },
+        "searches": [
+          {
+            "search_id": "paper-sbr-v1-b4-b-20261017",
+            "arm": "B",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-b-20261017.reservation.json",
+            "reservation_sha256": "f5bee35e4fd8c94ebf1f2042cfa490ca684777bd9cde87d08d1a629c1842d231"
+          },
+          {
+            "search_id": "paper-sbr-v1-b4-r-20261017",
+            "arm": "R",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-r-20261017.reservation.json",
+            "reservation_sha256": "2133202bd228ae30aea3c6164d75e67efb540c83488b5227776e3a7b4dbeb5c2"
+          },
+          {
+            "search_id": "paper-sbr-v1-b4-s-20261017",
+            "arm": "S",
+            "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-s-20261017.reservation.json",
+            "reservation_sha256": "e9113ed95aee92b67ec1765303aaf6f5890b10b58ac6dd1fe5df39c5692784a0"
+          }
+        ]
+      }
+    ],
+    "stop_reason": "Native CLI environment_context includes cwd/workspace_roots; planned generation roots reveal arm/slot. Equal user-prompt bytes do not establish equal full model context. Neutral opaque generation roots and source/contract revision in progress, not accepted. Keep these52 unused starts, no new allocation or study execution.",
+    "stop_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/tool-boundary-export/builtin_off_candidate/requests.json:202"
+  },
   "paper_harness_preparation_20261016": {
     "branch": "work/paper-harness-research-20261016",
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper preparation: four-block S/B/R proposal, historical S/R plan and accepted protocol/results-pending manuscript at90b7d140. Root bounded source/toy acceptance at247edca8 covers prompt boundaries/slot closure and broker-call/phase logic: one private durable100K broker, four slots, maximum4A/4V panel calls, V after freeze, early freeze/select blocked, charged failures may continue, unresolved accounting/lifetime suspends. Runner a1c6df14 has byte-identical first-slot S/B/R prompts and no arm metadata in model input. Evidence reviewed: four new runner tests plus one targeted renderer case; eight evaluator toys plus two affected R-order tests; native poll_once method body with fake jobs. No real broker/game jobs, quota qualification, real charge/information-isolation or complete controller acceptance. Base briefing/pre-game admission is in progress, unaccepted. Code remains separate. One explicitly authorized native non-game diagnosis remains bounded_diagnosis_completed; no additional generation/game execution. Native generation count1; historical synthetic counts4CLI starts/6loopback POSTs/0real model calls. Full provider HTTP requests/retries/total usage/money unknown. Zero new gameplay frames/panels/reservations, registry unchanged. Resource decision and autonomous bridge remain open.",
+    "scope": "Paper preparation, not study execution. Root boundedly accepted driver a4b1a741 and native zero-work broker Open/Status/Close diagnosis abfb35d2; allocator3a5605b5 and seven synthetic tests read. Exactly one Root-authorized pure reservation created12 registry entries for52 unused private starts; see separate reserved-unused entry. Registry155->167/cursor100001818->100001870. Study model generations/gameplay frames/evaluation jobs remain0; historical native non-game generation diagnosis remains1, historical synthetic CLI starts4/loopbackPOSTs6. Complete provider HTTP/retry/usage/money counts remain unknown. New validity stop: native cwd/workspace_roots disclose planned arm/slot paths despite equal user-prompt bytes. Neutral opaque-root fix and source/contract revision are in progress, unaccepted; retain52seeds, no reallocation. Prior module/toy and zero-work acceptance do not establish whole-context equality, OS isolation, load quota capacity or study effects. Documentation changes no registry and executes nothing; no study authorization.",
     "implementation_branch": "work/paper-feedback-core-20261016",
-    "implementation_commit": "247edca8015abd19a024200b0f4b82d4c88edad6",
-    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_003.md",
+    "implementation_commit": "abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_004.md",
     "synthetic_cli_starts": 4,
     "loopback_http_posts": 6,
     "real_model_calls": null,
@@ -22,7 +457,12 @@
     "diagnosis_evidence_commit": "832ec5ed4d76f1e13b729fbed7f8a8ec0b8b3b73",
     "diagnosis_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/native-generation-20261017/MANIFEST.json",
     "diagnosis_status": "bounded_diagnosis_completed",
-    "generation_runner_commit": "a1c6df14f9f58af3c869bc1c877e68c306bb3c8c"
+    "generation_runner_commit": "a1c6df14f9f58af3c869bc1c877e68c306bb3c8c",
+    "reviewed_driver_commit": "a4b1a7413f33c0a676ea441d5449cdcfb30f912f",
+    "allocator_commit": "3a5605b50d057174f2d4e464ba85e16ddc3c66fd",
+    "native_broker_diagnosis_commit": "abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3",
+    "native_broker_diagnoses": 1,
+    "study_reservation_entry": "paper_sbr_exploration_v1_20261017"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

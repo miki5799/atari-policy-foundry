@@ -2,23 +2,22 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes the dated preparation status below. Four randomized
-S/B/R blocks request12 serial searches/48 generation opportunities, at most1.2M
-A/V-charged plus96 bounded F episodes/19.2M frames, maximum20.4M total; no Z.
-R−B is primary exploratory. Proposed generation300s, prefinal7200s and job/episode
-600s+30s cleanup remain conditional, without a hard overall wall/token/money cap.
-Root boundedly accepted runner/A/V logic at247edca8, common brief/pre-game
-admission at39c11144c0fe0e77b6decfb60a894a704404a77a, and F8 at
-abd69928cdc3f153936eb4867c727441207223d0: explicit50000 decisions/200K frames,
-separate F reported/unknown costs, no Finalledger. Code remains separate; the
-searchdriver is still in progress, without complete integration acceptance.
-Concrete driver/process integration and pins, private roster/reservation, and
-resource/study authorization remain open; no study/gameplay series is authorized.
-The one accepted non-game diagnosis remains the only real generation run;
-gameplay frames/panels/new reservations remain0. Full provider requests/retries,
-total usage and money remain unknown. The autonomous-harness bridge remains open.
-Execution request: research/jaxatari/paper/harness-causal-20261016/STUDY_EXECUTION_CONTRACT_DRAFT.md.
-Report: research/jaxatari/paper/harness-causal-20261016/REPORT_003.md.
+This current cut supersedes dated snapshots below. Four S/B/R blocks still
+request 12 serial searches / 48 opportunities, maximum 20.4M frames without Z,
+R−B primary exploratory. Root boundedly accepted driver a4b1a7413f33c0a676ea441d5449cdcfb30f912f,
+native zero-work broker diagnosis abfb35d2ff74589ba7fe60f67e4691dcc5fd73c3, and read
+allocator 3a5605b50d057174f2d4e464ba85e16ddc3c66fd with seven synthetic tests.
+Exactly one Root-authorized pure reservation is complete: registry 155->167,
+cursor 100001818->100001870, SHA256 1b9d1681f55eda65a9a321186a80c3d9f1e76ef884f88011a8caf85a66456b88.
+All 52 starts 100001818–100001869 are reserved-unused, roles shared within block
+S/B/R only; no reallocation. Study models/frames/evaluation jobs remain 0; the
+historical non-game generation diagnosis remains 1. Source code stays separate.
+STOP before study launch: native CLI environment_context includes cwd and
+workspace_roots; planned generation roots disclose arm/slot. Equal user-prompt
+bytes do not mean equal full model contexts. Neutral opaque roots are being
+implemented, not accepted; source/contract revision and study authorization
+remain open. Preserve proposal01 and the 52 seeds. No study is authorized.
+Report: research/jaxatari/paper/harness-causal-20261016/REPORT_004.md.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
