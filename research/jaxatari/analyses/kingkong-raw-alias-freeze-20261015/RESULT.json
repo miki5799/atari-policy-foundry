@@ -1,0 +1,82 @@
+{
+  "actual_native_game_frames": 0,
+  "actual_native_resets": 0,
+  "all_four_static_error_lists_empty": true,
+  "artifact_sha256": {
+    "loading-manifest.json": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac",
+    "loading-scan-input.json": "ffc5afd1a1821cbac69b7b5e17ee9f197eb320a661cee1607577baca3680653b",
+    "runtime-manifest.json": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112",
+    "static-macho.json": "bf87f7a5f80ab196afbdb90d972006a0c83b7a5de31aa052459d6c3f5f4187f7"
+  },
+  "automatic_retry_performed": false,
+  "client_source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+  "detached_client_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/5eef3127f96284290db908b9bace1c65a1573987",
+  "directory_aliases": {
+    "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages": {
+      "lstat": {
+        "ctime_ns": 1789326733549620574,
+        "device": 16777233,
+        "inode": 253293246,
+        "mode": 41453,
+        "mtime_ns": 1786543074000000000,
+        "size": 46
+      },
+      "readlink": "../../../../../../lib/python3.12/site-packages",
+      "resolved_target": "/opt/homebrew/Cellar/python@3.12/3.12.14/lib/python3.12/site-packages",
+      "target_lstat": {
+        "ctime_ns": 1789326738846121602,
+        "device": 16777233,
+        "inode": 253311651,
+        "mode": 16877,
+        "mtime_ns": 1786543074000000000,
+        "size": 192
+      },
+      "target_tree": {
+        "entries": 498,
+        "sha256": "7ade6df30e6bc15cebf9cad3e941e47f3b266b7a37cab3466b1f60b1a76dd933"
+      }
+    }
+  },
+  "draft_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+  "execution_authority_created": false,
+  "external_load_paths": 7,
+  "external_nonsystem_files": 7,
+  "foundation_files_identical": 138,
+  "historical_records_changed": false,
+  "limits": [
+    "Static selected arm64 LC_LOAD closure, not observed dynamic runtime imports.",
+    "System/dyld images, computed dlopen and atomic whole-host snapshot remain excluded.",
+    "Historical Toy/OS/120s evidence retains its exact source scope.",
+    "No game/replay/variation/cache/benefit or independent learner result."
+  ],
+  "loading_revision": "kingkong-declared-directory-alias-closure-v2-raw-components",
+  "macho_images": 409,
+  "macho_seeds": 404,
+  "provider_model_or_auth_actions": 0,
+  "raw_output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/.local/kingkong-root-byte-freeze-20261015-03",
+  "real_capsule_exported": false,
+  "real_reservations": 0,
+  "remaining": [
+    "Root acceptance of new draft and separate qualified runtime/isolation receipt.",
+    "Exact fresh sanitized capsule/binding, canonical ledger check/reservation and Rootauthority before any actual execution."
+  ],
+  "root_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015",
+  "root_driver_bytes_after_match_tracked_git": true,
+  "root_source_commit": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+  "runtime_or_jax_imports": 0,
+  "scan_input_files": 18053,
+  "source_clean_after_record": "evidence/POSTCHECK.json",
+  "source_clean_before_gate": true,
+  "source_comparison_from_commit": "34d50821a7f48b38c26206136a1a48102a5b0b03",
+  "source_comparison_sha256": "15e574ebd44a894a69e20f2572e9727a3c40a30458f3f8d262f8152fec031cf0",
+  "status": "draft_byte_freeze_completed_without_execution_authority",
+  "system_excluded_edges": 860,
+  "toy_frames": 0,
+  "tree_entries": {
+    "python_stdlib": 2694,
+    "site_packages": 10596,
+    "sprites": 3881,
+    "upstream": 385
+  },
+  "worker_or_cli_executions": 0
+}

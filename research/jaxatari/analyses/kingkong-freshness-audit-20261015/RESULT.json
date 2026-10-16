@@ -1,0 +1,160 @@
+{
+  "candidate_mapping": {
+    "A": 100001799,
+    "B": 100001800,
+    "R": 100001798,
+    "guard-a": 100001801,
+    "guard-b": 100001802
+  },
+  "classification": {
+    "actual_candidate_reservation_found": false,
+    "actual_candidate_use_found": false,
+    "allocation_pointer": "next_seed100001798 is a pointer, not a reservation or observed gameplay. Own audit target declarations are not usage.",
+    "draft_candidate_mentions_found": false
+  },
+  "committed_coordination": {
+    "consolidation/CONSUMED_PANELS.json": {
+      "bytes": 677335,
+      "candidate_occurrences": [],
+      "neighbor_numbers_present": [
+        100001790,
+        100001791,
+        100001792,
+        100001793,
+        100001794,
+        100001795,
+        100001796,
+        100001797
+      ],
+      "sha256": "8a5e21d43890592e7b5e2c31f46b5c121f936c5c4f90dfb5a0d83f77b34dc261"
+    },
+    "consolidation/IMPORTED_REFS.json": {
+      "bytes": 3303,
+      "candidate_occurrences": [],
+      "neighbor_numbers_present": [],
+      "sha256": "c88054f6744f11a6cfb7736a075c371a2ca6859383cf8d133cbb0922b32e2a78"
+    },
+    "coordination/local-ledger-snapshot-20261013.json": {
+      "bytes": 663116,
+      "candidate_occurrences": [],
+      "neighbor_numbers_present": [],
+      "sha256": "7f661267f3008ffeba1c8f0790aa36f9b1467124ee04b193df73d99cfc29a0bf"
+    },
+    "coordination/local-registry-snapshot-20261013.json": {
+      "bytes": 114186,
+      "candidate_occurrences": [],
+      "neighbor_numbers_present": [],
+      "sha256": "3a5da4bc84f0517780e6690e04963c7d94a0a14f15efd57e7832bc2a0227ea4a"
+    }
+  },
+  "effects": {
+    "auth_or_raw_sessions_read": false,
+    "models": 0,
+    "native_gameframes": 0,
+    "provider_requests": 0,
+    "reserved_seeds": 0,
+    "runtime_imports": 0
+  },
+  "finished_at_utc": "2026-10-15T13:46:58.210166+00:00",
+  "git_coverage": [
+    {
+      "head": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
+      "matching_blobs": 0,
+      "oversize_files": [],
+      "refs": 477,
+      "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+      "unique_eligible_blobs": 4057,
+      "unique_ref_commits": 151
+    },
+    {
+      "head": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "matching_blobs": 0,
+      "oversize_files": [],
+      "refs": 7,
+      "repository": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation",
+      "unique_eligible_blobs": 157,
+      "unique_ref_commits": 6
+    },
+    {
+      "head": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "matching_blobs": 0,
+      "oversize_files": [],
+      "refs": 3,
+      "repository": "/Users/mikaelhailu/dev/asterix_discovery",
+      "unique_eligible_blobs": 23,
+      "unique_ref_commits": 2
+    }
+  ],
+  "limits": [
+    "No worldwide or unknown external usage proof.",
+    "No freshness or execution authorization before Root atomically rechecks and reserves.",
+    "Numbers in prose/source/drafts are classified separately from seed use or reservation; snapshot may become stale after audit.",
+    "Literal numeric matches; arithmetic/generated/range-only seed declarations need separate semantic assessment."
+  ],
+  "local_coverage": {
+    "absent_roots": [
+      "/Users/mikaelhailu/dev/asterix_discovery/envs",
+      "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/artifacts"
+    ],
+    "excluded_files": 9139,
+    "inspected_files": 15164,
+    "inventory_sha256": "5ad1ea9b8eef40e44bf231514f635049aafb059b9bed20f85bc6c603852dabd8",
+    "matches": [],
+    "oversize_files": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/capsule/history_v6a_job.json.result.json_0.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kangaroo-a31-sol61-xhigh-20261004-01/capsule/eval_trajectory.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/capsule/farm0_eval_s2_history.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/capsule/farm1_eval_s3_history.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/capsule/jumpfix_eval_history.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/capsule/navfix_eval_s0_history.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/capsule/hunt2_result_0_history.json",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/capsule/hunt2_result_1_history.json"
+    ],
+    "roots": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/.local",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-alias-closure-20261015/.local",
+      "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs",
+      "/Users/mikaelhailu/dev/asterix_discovery/envs",
+      "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/artifacts",
+      "/Users/mikaelhailu/dev/asterix_discovery/artifacts"
+    ],
+    "symlink_files_not_followed": []
+  },
+  "main_commit": "fb404c4acba7d7543442e17ce69bb4b3987feba0",
+  "portable_full_audit": {
+    "bytes": 737531,
+    "file": "evidence/AUDIT.json.gz",
+    "original_bytes": 4760027,
+    "original_sha256": "d6ee0759ea7844d6675f143530dc743c11ea10ba7712fbba28804837ea40c553",
+    "raw_original": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-kingkong-freshness-20261015/.local/kingkong-freshness-audit-20261015/AUDIT.json",
+    "sha256": "cd718ed8ef4d56f5c5fe03cb7872339c2c5fef80d59f3c607faa233dc86a0e53"
+  },
+  "registry_after": {
+    "bytes": 149216,
+    "candidate_run_record_matches": [],
+    "lock": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+    "lock_mode": "LOCK_SH on preexisting O_RDONLY descriptor",
+    "next_seed": 100001798,
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "run_records": 145,
+    "sha256": "3cfccc22897b3c48771213e7a15d71d9c2316f823d7d2e4ddefa0c4d5db5d094",
+    "written_or_initialized": false
+  },
+  "registry_before": {
+    "bytes": 149216,
+    "candidate_run_record_matches": [],
+    "lock": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+    "lock_mode": "LOCK_SH on preexisting O_RDONLY descriptor",
+    "next_seed": 100001798,
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "run_records": 145,
+    "sha256": "3cfccc22897b3c48771213e7a15d71d9c2316f823d7d2e4ddefa0c4d5db5d094",
+    "written_or_initialized": false
+  },
+  "registry_unchanged_during_audit": true,
+  "started_at_utc": "2026-10-15T13:46:24.328735+00:00",
+  "status": "read_only_audit_not_reservation"
+}

@@ -1,0 +1,48 @@
+{
+  "driver_commit": "d293b587c049c6396dc0aab38c91b50cdb6ece50",
+  "files": {
+    "RESULT.md": {
+      "bytes": 2694,
+      "sha256": "95b1ea42b2dc19090d980eaf3f7a72d86e2068d7aa801d55f83fbb203a2ed289"
+    },
+    "evidence/EXPORT_REVIEW.json": {
+      "bytes": 22696,
+      "sha256": "ea82df170494b245953e3983774c96b71628126271c0d46054eb3e39c50ab2b8"
+    },
+    "evidence/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "60fcb24f9f0380419e5200c6fd9551b7237289fe4ac8884b2d1aac4ecd6a56d8"
+    },
+    "evidence/capsule/AGENTS.md": {
+      "bytes": 143,
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7"
+    },
+    "evidence/capsule/GAME.md": {
+      "bytes": 3391,
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88"
+    },
+    "evidence/capsule/RUN.md": {
+      "bytes": 1760,
+      "sha256": "c4295c4dcca22f181bb3c9eb7ac538097b749e2d3faaf65e267c76441c628a53"
+    },
+    "evidence/capsule/TOOLS.md": {
+      "bytes": 10698,
+      "sha256": "dca6fd07fc68993e56a1f595344531c6485970c5b953e43ebd4e84f04cf61d0c"
+    },
+    "evidence/capsule/environment.py": {
+      "bytes": 7178,
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7"
+    },
+    "evidence/capsule/lab.py": {
+      "bytes": 5721,
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91"
+    },
+    "evidence/config.json": {
+      "bytes": 4606,
+      "sha256": "86392253e3e6f5505c6982dcaa9077892278a958cdb35d58a9e348efc5703334"
+    }
+  },
+  "foundation_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "schema": "disabled-static-capsule-evidence-v1",
+  "source_commit": "5eef3127f96284290db908b9bace1c65a1573987"
+}

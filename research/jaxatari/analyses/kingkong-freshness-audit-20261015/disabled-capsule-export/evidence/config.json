@@ -1,0 +1,117 @@
+{
+  "schema": 2,
+  "status": "draft-disabled-unreserved",
+  "game": "kingkong",
+  "branch": null,
+  "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+  "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+  "backend": "cpu",
+  "diagnostic_access": "public-reset-step-evaluate-history",
+  "learning_seconds": 600,
+  "native_frame_budget": 24576,
+  "development_folds": {
+    "exploration": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "validation-a": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "validation-b": [
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ]
+    ]
+  },
+  "evaluation_seeds": [],
+  "evaluation_max_decisions": 1024,
+  "evaluation_episode_timeout_seconds": 7200,
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "xhigh",
+  "learner_started": false,
+  "note": "Budget defaults only. Reserve a fresh run/panel and pin model/runtime before launching. Never give this coordinator config to the learner.",
+  "scaffold_version": "jaxatari-baseline-A3.2-foundation.1",
+  "scaffold_base_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+  "baseline_parent_commit": "99dd6735ae0281ce947333bb7b6aec61be223afe",
+  "action_repeat": 4,
+  "sticky_probability": 0.0,
+  "startup_noop_frames": 0,
+  "scaffold_revision": "jaxatari-baseline-A3.2-foundation.1",
+  "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+  "maintenance_base_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+  "codex_executable": "/Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex",
+  "final_episode_native_frames": 4096,
+  "final_panel_size": 1,
+  "resource_contract": "native-frames-primary-wall-safety-v1",
+  "scoring_contract": {
+    "revision": "jaxatari-bounded-raw-return-v1",
+    "native_frame_horizon": 4096,
+    "max_decisions": 1024,
+    "action_repeat": 4,
+    "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+    "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+    "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+    "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+  },
+  "storage_revision": "a3.2-bounded-storage.1",
+  "storage_contract": {
+    "schema": "foundry-bounded-storage-v1",
+    "learning_frame_ceiling": 24576,
+    "history_bytes": 536870912,
+    "history_rows": 28672,
+    "history_branches": 4096,
+    "receipt_bytes": 1073741824,
+    "receipts": 40960,
+    "request_raw_bytes": 300000,
+    "response_raw_bytes": 314572800,
+    "checkpoint_bytes": 536870912,
+    "ledger_reservations": 24576,
+    "database_bytes": 3221225472
+  },
+  "storage_contract_sha256": "7a966ef8bb8444daf2d45e22454293b427eb92d30f3addfe6e605f07f256328c",
+  "storage_source_closure": {
+    "prepare.py": "ca03bf8ee59dbd08e2c8ba3e876301256e72bc0e2ac5519596652257ee30586b",
+    "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+    "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+    "common/broker.py": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+    "common/experiments.py": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+    "common/supervisor.py": "4159abfd35b205a46e49a2566c47f5c6681c3c68f68034923ea45c47698a3ccc",
+    "common/evaluations.py": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+    "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd"
+  },
+  "public_history_bytes": 536870912,
+  "broker_state_contract": "a3.2-durable-storage-v1",
+  "learner_python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "learner_auth_home": null,
+  "run_id": "harness-kingkong-public-variation-20261015",
+  "capsule_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/input-export-01/capsule",
+  "private_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/broker-private",
+  "reservation_path": null
+}

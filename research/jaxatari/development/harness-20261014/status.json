@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-15T13:49:03.379008+00:00",
+  "updated_at": "2026-10-16T11:05:16.694154+00:00",
   "goal": "Vollständige Umsetzung des DEVELOPMENT_PLAN; zurückgestellte Funktionen gelten nicht als implementiert.",
   "plan": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
   "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
@@ -125,7 +125,7 @@
       "intended_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
       "audit_status": "open",
       "owner": "plan_research",
-      "status": "raw-directory-alias-fix-reviewed-current-byte-freeze-preparation",
+      "status": "freeze03-and-two-worker-isolation-qualified-canonical-reservation-pending",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md",
@@ -134,9 +134,12 @@
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/reports/REPORT_007.md"
+        "research/jaxatari/development/harness-20261014/reports/REPORT_007.md",
+        "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
+        "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json"
       ],
-      "remaining": "Historical first byte freeze failed; later a0a/7fb static draft passed selected scope but peer found a hidden intermediate-alias gap. New5eef/875 raw-component source is reviewed; current full freeze, own0Frame isolation qualification, exact capsule and fresh canonical/registry reservation remain before one <=24576-frame native six-phase diagnostic.0 new native exposure or variation measured; no automatic game extension."
+      "remaining": "Current5eef/875 fullFreeze03 and exact7446 qualifier pass selected retained/static scope: two actual Seatbeltworkers, no game resets/frames. Frozen six-file capsule/config/binding reviewed; authoritative existing-registry allocation and committed main ledger remain before one <=24576-frame six-phase native diagnostic. Historical earlier failures/gaps remain unchanged; no actual native variation yet."
     },
     {
       "id": "O08",
@@ -288,9 +291,10 @@
         "work/harness-production-resume-20261015@e90acd9",
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/PRELIMINARY_ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning/evidence/native-attempt01-failed.json",
-        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning-native02/ROOT_REVIEW.json"
+        "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning-native02/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kernel-snapshot-attempt01/ROOT_REVIEW.json"
       ],
-      "remaining": "c086 qualifies two actual local CLI/Loopback/Toy controlled-learning cases with8 requests/4 launches and exact quota/session/fold/deadline retention;89d7 separately qualifies two reporting guards. Attempt01 remains failed-partial/unknown cause. Actual game checkpoint and natural/unknown lineage closure remain open. Proposed direct-kernel enumeration is a separate unexecuted revision; no automatic finals."
+      "remaining": "c086 qualifies two actual local CLI/Loopback/Toy controlled-learning cases with8 requests/4 launches and exact quota/session/fold/deadline retention;89d7 separately qualifies two reporting guards. Attempt01 remains failed-partial/unknown cause. New libproc component actual OS attempt failed EPERM before any own child; parked, not productively qualified. Actual game checkpoint is now a specific <=128-frame Seaquest reference/crash-restore implementation on unchanged c086/f0e5. Full natural/unknown lineage remains open; no automatic finals."
     },
     {
       "id": "O18",
@@ -387,16 +391,19 @@
       "intended_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
       "audit_status": "partial",
       "owner": "plan_research",
-      "status": "raw-directory-alias-fix-reviewed-current-byte-freeze-preparation",
+      "status": "freeze03-and-two-worker-isolation-qualified-canonical-reservation-pending",
       "completion_verified": false,
       "evidence": [
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
         "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-variation/ROOT_REVIEW.json",
         "research/jaxatari/development/harness-20261014/diagnostics/kingkong-root/ROOT_REVIEW.json",
-        "research/jaxatari/development/harness-20261014/reports/REPORT_007.md"
+        "research/jaxatari/development/harness-20261014/reports/REPORT_007.md",
+        "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
+        "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_PREEXECUTION_REVIEW.json"
       ],
-      "remaining": "Historical first byte freeze failed; later a0a/7fb static draft passed selected scope but peer found a hidden intermediate-alias gap. New5eef/875 raw-component source is reviewed; current full freeze, own0Frame isolation qualification, exact capsule and fresh canonical/registry reservation remain before one <=24576-frame native six-phase diagnostic.0 new native exposure or variation measured; no automatic game extension."
+      "remaining": "Current5eef/875 fullFreeze03 and exact7446 qualifier pass selected retained/static scope: two actual Seatbeltworkers, no game resets/frames. Frozen six-file capsule/config/binding reviewed; authoritative existing-registry allocation and committed main ledger remain before one <=24576-frame six-phase native diagnostic. Historical earlier failures/gaps remain unchanged; no actual native variation yet."
     },
     {
       "id": "O25",
@@ -561,5 +568,13 @@
     "real_provider_requests_allowed": false,
     "independent_learner_inference_allowed": false,
     "goal_scope": "Full plan remains active; deferred real-inference goals are not completed."
+  },
+  "current_work": {
+    "date": "2026-10-16",
+    "mode": "local-tests-only",
+    "previous_goal_turn": "Development resumed after pause; no development or game execution during pause.",
+    "kingkong": "five seeds authoritatively reserved-unused at2026-10-16T11:05:35Z; canonical ledger commit and separate Root authority pending, no native attempt",
+    "game_checkpoint": "concrete128-frame probe implementation on clean c086 basis; no execution authorization yet",
+    "next_report": "REPORT_008 pending actual finite diagnostic outcomes"
   }
 }

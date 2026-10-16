@@ -1,0 +1,296 @@
+{
+  "status": "prepared-not-executed",
+  "curated_at": "2026-10-16",
+  "new_gameframes": 0,
+  "registry_reservation_created": false,
+  "files": [
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "7d1ce30b9b42ff211854bb1b3b81e7622f2ef597a9b9e38ddb6a877b0c996957",
+      "bytes": 3722
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/RESULT.md",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "8dcbcfa23ad49e262d25ddc5b422fa192c73260a51e550339b20514780bde28e",
+      "bytes": 5103
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/SOURCE_COMPARISON.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "15e574ebd44a894a69e20f2572e9727a3c40a30458f3f8d262f8152fec031cf0",
+      "bytes": 20628
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/DRAFT_FREEZE.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+      "bytes": 4073
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/POSTCHECK.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "171cc7cae55bff252e99cec96fb7b00b2c2fc88264956141050a85080d06533d",
+      "bytes": 1194
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/loading-manifest.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac",
+      "bytes": 3130
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/loading-scan-input.json.gz",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "eeb1ce64ab174e65799a913c2db36aad65e27a4ddacb6ee7903b668242295c15",
+      "bytes": 816199
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/runtime-manifest.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112",
+      "bytes": 35660
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/evidence/static-macho.json.gz",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "c3f606e074fb7ff683fdb86746e6a5f7a0fc3de1ac662732d779307c004f2e0a",
+      "bytes": 72731
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/manifest.json",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "c5e46e9f68c1d7c79ffb3329dff12474d07f4b6c025140661981bd62dd1a3113",
+      "bytes": 2853
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-raw-alias-freeze-20261015/verify_evidence.py",
+      "source_commit": "e5a9545989aef20a3a096f578d176fea9bdb183b",
+      "sha256": "0c5103d456a8ac298360e40f14e530bb837a9932af1749c94b1e7409c187f59f",
+      "bytes": 2942
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/MANIFEST.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "0c4b92b742bb7576cfddfce3dbb9b384f40f9808f968b283efc9339d3e4d17e6",
+      "bytes": 920
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/ORIGINAL_RECORDS.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "55fd8d928d719b6758987219bf58d1bd2867e7a987b88fc61fbd46c463450bd1",
+      "bytes": 16890
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/REPORT_007_READONLY_REVIEW.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "33a55edd1907dccc7291d327fe68c85cf8ff5e379a58a9649d5217f3ea2d8743",
+      "bytes": 2624
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "8d43c74c0ea4071c63b1a97de2532cca6e48bb7e45f65e00ffa23ab817445a15",
+      "bytes": 7355
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/RESULT.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "10426802b129601ffbc19b9718b5bc06d50af9c96d56e5390d031e5e596e058a",
+      "bytes": 6129
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/audit.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "530e7ff547e312609aa37440d3e493ee1befa414d2370c2eb9cc76680f144898",
+      "bytes": 11083
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/MANIFEST.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "980865fab613d9b0b50c3bf2eb62c471cf5cdaa68646e4fe609e5f6066d196c2",
+      "bytes": 1712
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/RESULT.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "95b1ea42b2dc19090d980eaf3f7a72d86e2068d7aa801d55f83fbb203a2ed289",
+      "bytes": 2694
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/EXPORT_REVIEW.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "ea82df170494b245953e3983774c96b71628126271c0d46054eb3e39c50ab2b8",
+      "bytes": 22696
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule-manifest.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "60fcb24f9f0380419e5200c6fd9551b7237289fe4ac8884b2d1aac4ecd6a56d8",
+      "bytes": 497
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/AGENTS.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/GAME.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "bytes": 3391
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/RUN.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "c4295c4dcca22f181bb3c9eb7ac538097b749e2d3faaf65e267c76441c628a53",
+      "bytes": 1760
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/TOOLS.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "dca6fd07fc68993e56a1f595344531c6485970c5b953e43ebd4e84f04cf61d0c",
+      "bytes": 10698
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/environment.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/capsule/lab.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/disabled-capsule-export/evidence/config.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "86392253e3e6f5505c6982dcaa9077892278a958cdb35d58a9e348efc5703334",
+      "bytes": 4606
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/evidence/AUDIT.json.gz",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "cd718ed8ef4d56f5c5fe03cb7872339c2c5fef80d59f3c607faa233dc86a0e53",
+      "bytes": 737531
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/export_disabled_capsule.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "a542524c651ac173b15db60c6ee317ddd598620fe71e23266fbdcb3c348a0ff9",
+      "bytes": 6400
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/original_records.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "237e9615a7123c7a38701df9f3af020468326ad65c1b34cb68d1bacc8d393445",
+      "bytes": 2651
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/FORGED_DRAFT.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "ef42d9155ca6497ffa2a62dfb8b970f24a78b41c5d0849a4f24d060b828824e2",
+      "bytes": 4266
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/MANIFEST.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "7c03844bcaf4b92b7a691a43b47b97ca8d9e4259b5be55b8fd8d69c1b2a3952f",
+      "bytes": 1410
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/RESULT.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "7cc2b5f87c5a6fffa4cab6c67d70b7f1805da2c3ca24b4905a69a59c3e7c0c22",
+      "bytes": 3586
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/RESULT.md",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "c5a278fc94b80a4e7fb5c2aa51b8d3da4965642b53a6227363774c7fcea63da2",
+      "bytes": 2200
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/forged-loading-manifest.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "9af175e7b9c7b0e2b55131589949e5a0b53d9ba1843b12ea345dd3e0ffde73a4",
+      "bytes": 157
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/forged-runtime-manifest.json",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "83cbaec0425bead0f4bdeb61be00f7b2b09ed28f231057e9806f36e78784e4b1",
+      "bytes": 257
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/stderr.txt",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "18c3571856e3d7e0de4aa9e7cf4a12b0233d11404f01d1f1d11e3818cb231fae",
+      "bytes": 593
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier-subset-refusal/stdout.txt",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/qualifier_subset_probe.py",
+      "source_commit": "62d1d8d9e4c198dc5206c16bc44f23448eb1871b",
+      "sha256": "1879d63a4acae077179cfb447e845cabe35ea0ecd8bce4d53ffbfe5e3979f82a",
+      "bytes": 6804
+    },
+    {
+      "path": "research/jaxatari/scaffolds/kernel_snapshot_checks/OS_ATTEMPT01_RESULT.md",
+      "source_commit": "13e58775395bd7f5426e1d09756e5a8f3236d4ab",
+      "sha256": "452b0fc4d29fd413176184632a1490aa7457a3b74a7e94897eef4f85b917817f",
+      "bytes": 2672
+    },
+    {
+      "path": "research/jaxatari/scaffolds/kernel_snapshot_checks/evidence/os-attempt01-failed.json",
+      "source_commit": "13e58775395bd7f5426e1d09756e5a8f3236d4ab",
+      "sha256": "6def9df6b8018acc1625794816f312a02f46d4b301164f3f324b4b3bc0e14328",
+      "bytes": 1828
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/binding.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "c08c96bbdf91d90e79e7fa896bce41723c49a5a8de068707d22a9bb425c327e3",
+      "bytes": 1964
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/reservation.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "d33884648f42edbe152d50af4ad43f1d91bf8a09ab1fd44152103f77dc766422",
+      "bytes": 1347
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/config.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "9059669722cf5f53252480957edc8cc7f5e5c0375db4cf150aa1bb1f5d8e921a",
+      "bytes": 4656
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/capsule-manifest.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "60fcb24f9f0380419e5200c6fd9551b7237289fe4ac8884b2d1aac4ecd6a56d8",
+      "bytes": 497
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/RUNTIME_QUALIFICATION.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "a30d8803dd3f014334d75915306fb9d1fcc57e2bcfd25d64d7707aa207d6a8fd",
+      "bytes": 2242
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/PREPARATION.json",
+      "source": "actual-local-prepared-input",
+      "sha256": "0b01e6883c2f537a9ac7e1ea4d422dba1619428d192fbbf35a54a5e21aae78cf",
+      "bytes": 1595
+    }
+  ]
+}

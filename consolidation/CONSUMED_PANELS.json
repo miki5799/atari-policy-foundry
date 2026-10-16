@@ -19753,5 +19753,46 @@
       "provider_requests": 0
     },
     "limitations": "O14 finite public-input/geometric mechanics only, no new native trajectory/performance. Controlled-learning actual CLI/Toy scope only, not full O17 or unknown lineage. Attempt01 remains failed-partial/unknowncause. New KingKong raw-alias fix not execution authority;24576-frame diagnosis still unreserved at cut. O20/independent model-inference goals deferred; historical game costs unchanged."
+  },
+  "harness_kingkong_public_variation_20261015": {
+    "date": "2026-10-16",
+    "kind": "finite-local-native-public-api-variation-diagnostic",
+    "status": "reserved-unused",
+    "diagnostic_id": "harness-kingkong-public-variation-20261015",
+    "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+    "root_driver_commit": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+    "qualifier_source_commit": "7446cfd3da6becec30be6728ae3109cf67288468",
+    "binding_sha256": "c08c96bbdf91d90e79e7fa896bce41723c49a5a8de068707d22a9bb425c327e3",
+    "reservation_sha256": "d33884648f42edbe152d50af4ad43f1d91bf8a09ab1fd44152103f77dc766422",
+    "draft_freeze_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+    "runtime_qualification_sha256": "a30d8803dd3f014334d75915306fb9d1fcc57e2bcfd25d64d7707aa207d6a8fd",
+    "registry_reserved_at": "2026-10-16T11:05:35.516295+00:00",
+    "registry_after_reservation_sha256": "3e5745e36f8e9f8c0642e399c16317a17fe25583e5e314ec43543e9acdbf6ac6",
+    "allocation_receipt_sha256": "b5da3e6c6c2d7cea5a6b5aad0ad69794a856735a38aebb09859bd54f7694a7fa",
+    "seeds": {
+      "R": 100001798,
+      "A": 100001799,
+      "B": 100001800
+    },
+    "all_reserved_seeds": [
+      100001798,
+      100001799,
+      100001800,
+      100001801,
+      100001802
+    ],
+    "protected_seeds_reserved_unused": [
+      100001801,
+      100001802
+    ],
+    "evaluation_seeds": [],
+    "maximum_native_frames": 24576,
+    "native_frames_consumed": 0,
+    "model_inferences": 0,
+    "auth_imports": 0,
+    "new_learner_runs": 0,
+    "evidence": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native",
+    "freshness_audit_commit": "f85229804af471e868ec37d3fba1d124bf55d1ac",
+    "limitations": "Reserved only; no game execution yet. Fixed six phases policyR/resetR/replayR/replayA/repeatA/replayB. No adaptive policy A/B, performance or independent learner claim. Guards unused. No automatic replacement/retry/extension; <=120s/case,600s series. Separate exact Root authority required after this canonical commit."
   }
 }

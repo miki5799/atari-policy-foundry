@@ -1,0 +1,33 @@
+{
+  "allocator_sha256": "a7b70fb12038e859072367e912c5545a1f7ed6336b9613f57a7c1e3ab0c7b3e6",
+  "candidate_match_classification": {
+    "changed_git_matching_files": 4,
+    "changed_local_matching_files": 3,
+    "classification": "Prior audit targets/declarations only",
+    "local_classification": "Prepared draft binding/config/reservation, not observed use or prior authoritative allocation",
+    "local_files": [
+      "frozen-inputs-01/binding.json",
+      "frozen-inputs-01/config.json",
+      "frozen-inputs-01/reservation.json"
+    ]
+  },
+  "canonical_ledger_new_entry_committed_in_this_review": false,
+  "decision": "no-required-fix-for-exact-reviewed-inputs-and-allocator",
+  "execution_authorized_by_review": false,
+  "main_commit_at_preallocation_snapshot": "7446cfd3da6becec30be6728ae3109cf67288468",
+  "postallocation_registry_check_utc": "2026-10-16T11:06:48.400122+00:00",
+  "postallocation_source_check_utc": "2026-10-16T11:05:48.289955+00:00",
+  "preallocation_snapshot_utc": [
+    "2026-10-16T11:04:07.954390+00:00",
+    "2026-10-16T11:04:14.316185+00:00"
+  ],
+  "reviewer_effects": {
+    "auth_reads": 0,
+    "model_requests": 0,
+    "native_game_frames": 0,
+    "registry_writes": 0,
+    "reservations": 0,
+    "runtime_imports": 0,
+    "workers": 0
+  }
+}

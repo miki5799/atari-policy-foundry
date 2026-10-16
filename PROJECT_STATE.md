@@ -1,5 +1,20 @@
 # Current research state
 
+## King Kong finite local diagnostic reserved — 16 October 2026
+
+Exactly one public-API six-phase diagnostic is reserved on client5eef312 and
+Root8758595: R/A/B100001798..100001800, protected guards100001801/100001802
+reserved-unused. Existing shared registry was exclusively locked and atomically
+advanced to100001803 after current main/retained-source freshness checks.
+Full Freeze03Draft12d4f5b and two actual normal Seatbeltworkers on7446cfd qualify
+the declared static/loading/isolation scope; no dynamically complete host claim.
+Ceiling24576 native frames,120s/case,600s series; no models/auth/learner/finals,
+replacement, retry or extension. This entry records reservation only:0 new
+gameframes. Separate Root authority and committed canonical ledger are required
+before execution. O08 adaptive-policy comparison on A/B is not this six-phase
+replay diagnosis. Evidence: research/jaxatari/development/harness-20261014/
+diagnostics/kingkong-native and current raw-alias-freeze/freshness analyses.
+
 ## Harness development local milestone007 — 15 October 2026
 
 The27-point program remains active;16 requirements are verified in explicit
