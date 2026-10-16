@@ -737,12 +737,12 @@
     "root_admission_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ADMISSION_ACCEPTANCE.json"
   },
   "subsequent_process_coding": {
-    "slot": "B2.journal_instruction",
-    "research_commit": "6fb4c8d36f2a599e8993805cefa0bd3ed2759706",
-    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
-    "root_acceptance_sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
-    "coded_slots": 4,
-    "scope": "Failure archive eligible for same process coding after known-owned closure, no successful Freeze assumed. Earlier3 unchanged; same ITT, timing and unknown patch/read limits."
+    "slot": "B3.journal_instruction",
+    "research_commit": "3ae45482d29e43ebf5d9e7f6c3089e4ecd519e68",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
+    "coded_slots": 5,
+    "scope": "All190 projected events and28 manifest files verified; earlier4 unchanged; read85 after measurements and later Finalpolicy distinct from Bvalidation. No filter or overall effect claim."
   },
   "pilot_progress": {
     "terminal_slots": 5,
@@ -787,5 +787,13 @@
     "root_acceptance_sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
     "coded_slots": 3,
     "scope": "Concrete workflow and retrospective analysis logs verified; exact earlier prediction/patch text and persisted journal reuse unknown. Prior two rows unchanged; no assignment/use filter."
+  },
+  "prior_slot04_process_coding": {
+    "slot": "B2.journal_instruction",
+    "research_commit": "6fb4c8d36f2a599e8993805cefa0bd3ed2759706",
+    "root_acceptance": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "root_acceptance_sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
+    "coded_slots": 4,
+    "scope": "Failure archive eligible for same process coding after known-owned closure, no successful Freeze assumed. Earlier3 unchanged; same ITT, timing and unknown patch/read limits."
   }
 }

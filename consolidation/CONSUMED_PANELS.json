@@ -20717,5 +20717,16 @@
     "live_original_slot": "B3.control",
     "provider_usage": null,
     "scope": "Last original running. Missing B2 journal panel retained; no new cohort/extension."
+  },
+  "harness_journal_v3_pilot_slot05_process_coding_20261016": {
+    "status": "five-closed-original-slots-process-coding-accepted",
+    "record": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+    "record_sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
+    "research_commit": "3ae45482d29e43ebf5d9e7f6c3089e4ecd519e68",
+    "new_productive_provider_requests": 0,
+    "new_game_frames": 0,
+    "new_allocations": 0,
+    "study_complete": false,
+    "scope": "Earlier4 unchanged; explicit MEMORY read85 has bounded timing, validation/final policy distinction retained. Failed fourth arm remains in ITT; live sixth contents not read."
   }
 }
