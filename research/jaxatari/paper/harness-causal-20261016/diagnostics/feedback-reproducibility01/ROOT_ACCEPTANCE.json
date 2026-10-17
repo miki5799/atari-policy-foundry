@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-10-17T12:41:48.387335+00:00",
+  "root_chat": "01a1448c-2935-7b30-a251-ea6414fbd455",
+  "root_decision": "Root fully read CONTRACT.json/md and accepted exact contract SHA plus all6plan hashes; execute6serial starts and conditional common2start panel, max14episodes/70Kframes; no retries/expansion or old B2-B4",
+  "contract_sha256": "5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c",
+  "plan_sha256": {
+    "pair1-B": "912d8fc681ad30f97e8ccdfdb303ba738ac6748b214ffc302053d34e48baf21a",
+    "pair1-R": "3d687c7067c314fd3dd4fce889175932de08648b1452c480b561c4f03c815acb",
+    "pair2-B": "6457077895cb67c75d74c5419141afbace257780d92e99e83dc4685f5d531583",
+    "pair2-R": "5b333a5709ee4a91d42de446404407c96026b262977145f1070537645898d537",
+    "pair3-B": "5c1227ee4bb9463e0a0fe3f7c9cd0438ab30422360df86d12def4957e7cd8860",
+    "pair3-R": "5a93edc5ead52010297e69129fd55079a90288bb6e4e6cad623751c3801087b8"
+  },
+  "user_general_authority": {
+    "call": "call_6153d787303e429d8f6188c94b86e9e6",
+    "item": "Item0"
+  },
+  "previous_feasibility_separate_not_pooled": true,
+  "old_B2_B3_B4_blocked": true
+}

@@ -2,7 +2,22 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Ordinary Learner processes
+This current cut supersedes dated snapshots below. Separately accepted
+feedback-reproducibility01 is running under frozen contract SHA256
+5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c:
+6serial generation opportunities/900s stop initiation,3pairs with drawn orders
+B→R/B→R/R→B. All6 outputs or terminal failures freeze before any fresh panel;
+one unchanged parent and all admitted children share2new starts, at most
+14episodes/70000native frames; if no child is admitted, no reservation/gameplay.
+At the handed-over launch cut pair1-B was active (handle45152/PIDs39339,39342);
+no reservation yet and no outcome is reported here. The earlier25vs0 feasibility
+result remains separate, not pooled; old B2–4 remain halted. Contract, order,
+Root acceptance and6plans are archived at
+research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-reproducibility01/.
+The contract's prepared status is historical; ROOT_ACCEPTANCE records acceptance.
+The completed-result counts below exclude this running probe. No retry/expansion.
+
+Ordinary Learner processes
 and comparable bounded evaluations are generally user-authorized, independent
 of codex exec versus Responses, without repeated small-scope approval requests.
 The explicit old B2–4 stop persists; all remain unstarted. Original Block1
