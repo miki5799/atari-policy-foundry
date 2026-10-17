@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-17T00:57:28.001246+00:00",
+  "series_status": "suspended_after_first_search_slot1_unresolved_lifecycle",
+  "scientific_plan_sha256": "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d",
+  "authorization_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/USER_AUTHORIZATION.json",
+  "authorization_sha256": "12b66f5e7c7011f7e38e217d1a1c96edf5543bce263ecf22393f60da98d67ace",
+  "native_generation_start_attempts": 1,
+  "consumed_generation_slots": 1,
+  "terminal_search_attempts": 1,
+  "successful_searches": 0,
+  "remaining_unstarted_searches": 11,
+  "remaining_unstarted_generation_roots": 47,
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "source_pins_verified_after_stop": 31,
+  "frozen_proposal_files_verified_after_stop": 47,
+  "registry_sha256_after_stop": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324",
+  "registry_unchanged": true,
+  "handle": {
+    "session_id": 98535,
+    "driver_pid": 26186,
+    "child_pid": 26187,
+    "confirmed_exit_code": 1
+  },
+  "searches": [
+    {
+      "order": 1,
+      "search_id": "paper-sbr-v1-b1-r-20261017",
+      "plan_sha256": "b842ccae292ae750dbdda902445e071118ed907bf3f58b1b1fd8e5efa2d2451a",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-r-20261017",
+      "status": "suspended",
+      "consumed_slots": [
+        1
+      ],
+      "candidate_count": 0,
+      "selection": null,
+      "final": null,
+      "outer_receipt": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-r-20261017/outer-receipt.json",
+      "outer_receipt_sha256": "91914b92a5a51edcb2190c04dabb4e5ddffabfa2b515e9b1646223ca966daac2",
+      "state": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-r-20261017/search-state.json",
+      "state_sha256": "72aa327ee3208600caa02b3a22ab21969f84eaa3d78f5ab7823151d1dc966939"
+    },
+    {
+      "order": 2,
+      "search_id": "paper-sbr-v1-b1-s-20261017",
+      "plan_sha256": "6283adb6d6ef53f13788a8b4afff4d05c40793059b9003cb557f292a10be9096",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-s-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 3,
+      "search_id": "paper-sbr-v1-b1-b-20261017",
+      "plan_sha256": "2a6602c1029b5a7002004f106347beab75f640272a7398832f5b02b709701ec8",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-b-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 4,
+      "search_id": "paper-sbr-v1-b2-r-20261017",
+      "plan_sha256": "b4194f6456c5f866ec2a860e4afa5df10c6677a21b75dc888777e114bb8594ee",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-r-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 5,
+      "search_id": "paper-sbr-v1-b2-s-20261017",
+      "plan_sha256": "1aed13f64636079d3aac0618cdc2239ad2da2b3e146a8da63f6ea6aebac7e373",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-s-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 6,
+      "search_id": "paper-sbr-v1-b2-b-20261017",
+      "plan_sha256": "74ef30dd7949fec1cac86f5bbff4e7b7e3528965568825c6bc5d014cca15aef1",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b2-b-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 7,
+      "search_id": "paper-sbr-v1-b3-b-20261017",
+      "plan_sha256": "1c0bf04c78297190fe75fe0ae822f6b0d4d79603d53a685554dc5d012a4b35bc",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-b-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 8,
+      "search_id": "paper-sbr-v1-b3-s-20261017",
+      "plan_sha256": "53f69d2b42bf3c95d92a131afa58f8c3980b32ff0273872bf01bcee0be59cfec",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-s-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 9,
+      "search_id": "paper-sbr-v1-b3-r-20261017",
+      "plan_sha256": "be07fd0efc2396344107cc89b7de5b36cb70e10f36a424059a4ca87b9ab3e409",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b3-r-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 10,
+      "search_id": "paper-sbr-v1-b4-s-20261017",
+      "plan_sha256": "094fa43ebba406fdccbc9d787ba7cfdae6fddcfdc9d355a2ea8e1febe5f67047",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-s-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 11,
+      "search_id": "paper-sbr-v1-b4-r-20261017",
+      "plan_sha256": "6421eaa45e42c2aef70dc3d8ff5e9f21a51016f2710bf00d4d828108479863b8",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-r-20261017",
+      "status": "not_started"
+    },
+    {
+      "order": 12,
+      "search_id": "paper-sbr-v1-b4-b-20261017",
+      "plan_sha256": "49261da6b05a15876c21c6c658fc1a20177fb90f85e38a221cad5cf825f09e36",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b4-b-20261017",
+      "status": "not_started"
+    }
+  ],
+  "first_failure": {
+    "type": "ValueError",
+    "message": "generation has unresolved tool/stop/drain state"
+  },
+  "native_observation": {
+    "exit_code": null,
+    "stop_reason": "deadline",
+    "deadline_monotonic": 75784.701157791,
+    "observation_seconds": 308.9998530830053,
+    "stop_error_type": "PermissionError",
+    "drain_error_type": "TimeoutError",
+    "capture": {
+      "status": "failed_prefix_incomplete",
+      "error_type": "TimeoutError",
+      "stdout_bytes": 709,
+      "stderr_bytes": 0,
+      "complete_provider_transport": null,
+      "drain_threads_stopped": false
+    },
+    "process_tree_closure": "not_verified_here"
+  },
+  "native_usage": {
+    "origin": "unobserved",
+    "source_provenance": "native_cli_artifact",
+    "events": [],
+    "metrics": {},
+    "coverage_scope": "not parsed from incomplete/invalid capture",
+    "observed_retry_events": null,
+    "provider_requests_total": null,
+    "hidden_retries": null,
+    "complete_provider_usage": null
+  },
+  "tool_observation": {
+    "observed_tool_operation": null,
+    "complete_tool_absence_proved": false
+  },
+  "resources": {
+    "av_jobs_started": 0,
+    "f_episode_calls_started": 0,
+    "budget_ledger": {
+      "reservations": 0,
+      "reserved_frames": 0,
+      "charged_frames": 0,
+      "used_frames": 0
+    },
+    "native_provider_requests_total": null,
+    "native_token_usage": null,
+    "native_monetary_cost": null
+  },
+  "cleanup": {
+    "file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-01-cleanup-result.json",
+    "sha256": "91708ef3c2f6996a5453f22c61f608b71fdc1b00264fd083e2219941f9e3cedb",
+    "status": "observed_owned_processes_stopped",
+    "remaining_live_owned_pids": [],
+    "native_original_closure_retroactively_proved": false,
+    "unknown_previously_detached_orphans_not_covered": true
+  },
+  "raw_snapshots": {
+    "search-01.native-receipt.json": {
+      "original": "/private/tmp/native-contexts/f13eccfd502e4cb0913634a60dea5cbf/receipt.json",
+      "bytes": 3006,
+      "sha256": "93af066203dbf01004bd31d704e92fabbe32bc267964e5c53c1c2a9b7f8c047c"
+    },
+    "search-01.native-events.jsonl": {
+      "original": "/private/tmp/native-contexts/f13eccfd502e4cb0913634a60dea5cbf/private/learner-events.jsonl",
+      "bytes": 709,
+      "sha256": "ef6b2d4208c6b258ee1b24e2f3316fa69d234840d244ce021b936b0f3f3d12af"
+    },
+    "search-01.native-stderr.log": {
+      "original": "/private/tmp/native-contexts/f13eccfd502e4cb0913634a60dea5cbf/private/learner-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "auth_contents_exported": false,
+  "retries_resumes_replacement_new_reservations": 0,
+  "next_reversible_measure": "Read-only review of the managed launch profile and specific process-inspection/signal permissions that caused the preserved PermissionError. No restart or resume under this receipt; a changed execution route requires an explicit subsequent decision."
+}

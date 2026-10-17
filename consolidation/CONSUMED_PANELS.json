@@ -1,11 +1,11 @@
 {
   "paper_sbr_exploration_v1_20261017": {
     "status": "reserved_unused",
-    "study_execution_status": "prepared_not_executed_awaiting_authorization",
+    "study_execution_status": "suspended_after_first_search_slot1_unresolved_lifecycle",
     "game": "kingkong",
     "new_frames": 0,
     "new_panels": 0,
-    "study_model_generations": 0,
+    "study_model_generations": 1,
     "study_evaluation_jobs": 0,
     "reservation_executions": 1,
     "reserved_search_count": 12,
@@ -13,12 +13,12 @@
     "reserved_seed_min": 100001818,
     "reserved_seed_max": 100001869,
     "reuse_scope": "A2/V3/F8 shared only across S/B/R within each block; roles and blocks disjoint; retained unused, no reallocation",
-    "study_execution_authorized": false,
+    "study_execution_authorized": true,
     "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "reviewed_driver_commit": "a4b1a7413f33c0a676ea441d5449cdcfb30f912f",
     "allocator_commit": "3a5605b50d057174f2d4e464ba85e16ddc3c66fd",
     "allocator_sha256": "67fdae5966ae0abf6b0c3df6bbaf5c1bd093b311cfb8586fdc7719745d7dff49",
-    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_004.md",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
     "allocation_readback": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/ALLOCATION_READBACK.json",
     "allocation_readback_sha256": "885c56266a9ce895da68b108e898bdde22ca20b4b03fc7820926e3face8e36fa",
     "aggregate_receipt": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/REGISTRY_ALLOCATION.json",
@@ -164,7 +164,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b1-b-20261017.reservation.json",
             "reservation_sha256": "847b401aa570680698c1be0804b848d3fd97e050f9e67f46614895aa32cae224",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-b-20261017.reservation.json",
-            "original_reservation_sha256": "9091c3fec4addf9ff798a07e81f4ab1feba1a730de044ae66b3f6126402f6906"
+            "original_reservation_sha256": "9091c3fec4addf9ff798a07e81f4ab1feba1a730de044ae66b3f6126402f6906",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b1-r-20261017",
@@ -172,7 +173,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b1-r-20261017.reservation.json",
             "reservation_sha256": "f7e8cc8a5535f19aeaaee8d94308f5566a44895973e625b26d1ac216d11045aa",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-r-20261017.reservation.json",
-            "original_reservation_sha256": "0aabb4b72268f6cb3ff72ada27ba32a5c7ac9e06ee0080541d6319266c283f3d"
+            "original_reservation_sha256": "0aabb4b72268f6cb3ff72ada27ba32a5c7ac9e06ee0080541d6319266c283f3d",
+            "execution_status": "suspended"
           },
           {
             "search_id": "paper-sbr-v1-b1-s-20261017",
@@ -180,7 +182,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b1-s-20261017.reservation.json",
             "reservation_sha256": "9e676a339c6ab12ce89ac675d7408504dc384972b7841dcf6b36fb60985ad7e6",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-s-20261017.reservation.json",
-            "original_reservation_sha256": "31398e8fe0c81bec4ad105ced5ee6cc4fca67377f2f72e2ba3df23d5936456aa"
+            "original_reservation_sha256": "31398e8fe0c81bec4ad105ced5ee6cc4fca67377f2f72e2ba3df23d5936456aa",
+            "execution_status": "not_started"
           }
         ]
       },
@@ -254,7 +257,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b2-b-20261017.reservation.json",
             "reservation_sha256": "89569ffe72deca825f4217dcdcb368771ece668100065f2372eb9e2a67373ddd",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-b-20261017.reservation.json",
-            "original_reservation_sha256": "97a5c816d07cb8b1c5beb95659e3f715bebf887e59f480cd3559f0515b9bc2bc"
+            "original_reservation_sha256": "97a5c816d07cb8b1c5beb95659e3f715bebf887e59f480cd3559f0515b9bc2bc",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b2-r-20261017",
@@ -262,7 +266,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b2-r-20261017.reservation.json",
             "reservation_sha256": "6806ab984f9e7f8e16a1d1a6d7dc8abb2bf7cf1bd62f06186b79217eb68ef5ef",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-r-20261017.reservation.json",
-            "original_reservation_sha256": "761a6d4c8d402280341dce251b3a906e4bff26b8bfebe16cdd8da497ac01393b"
+            "original_reservation_sha256": "761a6d4c8d402280341dce251b3a906e4bff26b8bfebe16cdd8da497ac01393b",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b2-s-20261017",
@@ -270,7 +275,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b2-s-20261017.reservation.json",
             "reservation_sha256": "6296bff00001d184c350a5452a5dd15fccf9f3c3d9db9eb369dbe5ee735c64e4",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-s-20261017.reservation.json",
-            "original_reservation_sha256": "581df95593b6880cf2d97da42ddbff66d2dc1bbf28d3ceae2791a5211594f59c"
+            "original_reservation_sha256": "581df95593b6880cf2d97da42ddbff66d2dc1bbf28d3ceae2791a5211594f59c",
+            "execution_status": "not_started"
           }
         ]
       },
@@ -344,7 +350,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b3-b-20261017.reservation.json",
             "reservation_sha256": "3b22dbabf6255bcb92e018dc5544720db14362127eb4a398211db65dd3a93ae7",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-b-20261017.reservation.json",
-            "original_reservation_sha256": "b4d0ddbc21e3584a898c9f12c1bb77436b0b445f878dbb175b190c71ab61257b"
+            "original_reservation_sha256": "b4d0ddbc21e3584a898c9f12c1bb77436b0b445f878dbb175b190c71ab61257b",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b3-r-20261017",
@@ -352,7 +359,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b3-r-20261017.reservation.json",
             "reservation_sha256": "9ea4cd15e29e3ab1e8d42be1fd607130221da4854110b24b0b0eedbbf402494b",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-r-20261017.reservation.json",
-            "original_reservation_sha256": "62a8bdf7c0808e25129dd6ec5754a05f6641375a0d2f60d2efcbf950dc0cbcbb"
+            "original_reservation_sha256": "62a8bdf7c0808e25129dd6ec5754a05f6641375a0d2f60d2efcbf950dc0cbcbb",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b3-s-20261017",
@@ -360,7 +368,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b3-s-20261017.reservation.json",
             "reservation_sha256": "96ca26248e4bf3a7b2b450bce91bae7639c35f4bd402590636a24f5c3a70349b",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-s-20261017.reservation.json",
-            "original_reservation_sha256": "09170dd2509932d0525973c5af955b16d3f60cf4b39a8c9b191371bf7e78915d"
+            "original_reservation_sha256": "09170dd2509932d0525973c5af955b16d3f60cf4b39a8c9b191371bf7e78915d",
+            "execution_status": "not_started"
           }
         ]
       },
@@ -434,7 +443,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b4-b-20261017.reservation.json",
             "reservation_sha256": "e20401d257c49438e36aeae8342582c17d104ad07ed90f2b7e122ef38c713ff2",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-b-20261017.reservation.json",
-            "original_reservation_sha256": "f5bee35e4fd8c94ebf1f2042cfa490ca684777bd9cde87d08d1a629c1842d231"
+            "original_reservation_sha256": "f5bee35e4fd8c94ebf1f2042cfa490ca684777bd9cde87d08d1a629c1842d231",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b4-r-20261017",
@@ -442,7 +452,8 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b4-r-20261017.reservation.json",
             "reservation_sha256": "9cea56d07b3d35de113fab4154f913f0702d3f5ab3745e286a56265390fdb67a",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-r-20261017.reservation.json",
-            "original_reservation_sha256": "2133202bd228ae30aea3c6164d75e67efb540c83488b5227776e3a7b4dbeb5c2"
+            "original_reservation_sha256": "2133202bd228ae30aea3c6164d75e67efb540c83488b5227776e3a7b4dbeb5c2",
+            "execution_status": "not_started"
           },
           {
             "search_id": "paper-sbr-v1-b4-s-20261017",
@@ -450,12 +461,13 @@
             "reservation_file": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/reservation/paper-sbr-v1-b4-s-20261017.reservation.json",
             "reservation_sha256": "1d9f58114c154b0f7839bcfa419842bd54ff7535a4592fe03e085eb952f809e9",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-s-20261017.reservation.json",
-            "original_reservation_sha256": "e9113ed95aee92b67ec1765303aaf6f5890b10b58ac6dd1fe5df39c5692784a0"
+            "original_reservation_sha256": "e9113ed95aee92b67ec1765303aaf6f5890b10b58ac6dd1fe5df39c5692784a0",
+            "execution_status": "not_started"
           }
         ]
       }
     ],
-    "stop_reason": "Awaiting explicit study resource/execution authorization bound to current frozen readiness/scientific and twelve executeplan digests; no study execution authorized.",
+    "stop_reason": "B1R slot1: deadline300s followed by native stop PermissionError and drain TimeoutError; incomplete capture/unverified native process closure. Targeted external cleanup does not repair native receipt. No B1R resume/replacement. Eleven searches unstarted; continuation not ordered, read-only route review pending.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -481,22 +493,53 @@
     "exact_content_matches": 12,
     "context_fix_scope": "Neutral opaque roots remove concrete arm/slot path labels; first-slot user payload equality only. Native cwd/date metadata may vary; no full-context equality, OS isolation, quota/provider or study-effect claim.",
     "historical_stop_reason": "Native CLI environment_context includes cwd/workspace_roots; planned generation roots reveal arm/slot. Equal user-prompt bytes do not establish equal full model context. Neutral opaque generation roots and source/contract revision in progress, not accepted. Keep these52 unused starts, no new allocation or study execution.",
-    "historical_stop_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/tool-boundary-export/builtin_off_candidate/requests.json:202"
+    "historical_stop_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/tool-boundary-export/builtin_off_candidate/requests.json:202",
+    "study_model_generation_count_scope": "One native generation start attempt; no completed model turn and no complete provider-request/usage count established.",
+    "study_native_generation_start_attempts": 1,
+    "consumed_generation_slots": 1,
+    "successful_searches": 0,
+    "unstarted_searches": 11,
+    "unstarted_generation_roots": 47,
+    "av_jobs_started": 0,
+    "f_episode_calls_started": 0,
+    "charged_frames": 0,
+    "used_frames": 0,
+    "native_usage": null,
+    "provider_http_requests": null,
+    "monetary_cost": null,
+    "execution_result_index": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/RESULT_INDEX.json",
+    "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
+    "execution_evidence_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/MANIFEST.json",
+    "execution_authorization": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/USER_AUTHORIZATION.json",
+    "execution_authorization_sha256": "12b66f5e7c7011f7e38e217d1a1c96edf5543bce263ecf22393f60da98d67ace",
+    "first_attempt": {
+      "search_id": "paper-sbr-v1-b1-r-20261017",
+      "slot": 1,
+      "driver_session_id": 98535,
+      "driver_exit_code": 1,
+      "policy_submitted": false,
+      "native_exit_code": null,
+      "stop_error_type": "PermissionError",
+      "drain_error_type": "TimeoutError",
+      "native_process_tree_closure": "not_verified_here",
+      "external_cleanup": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/search-01-cleanup-result.json",
+      "original_native_closure_retroactively_proved": false
+    }
   },
   "paper_harness_preparation_20261016": {
     "branch": "work/paper-harness-research-20261016",
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper preparation, not study execution. Root boundedly accepts cb583b68 neutral opaque cwd-root fix, one metadata-only reservation amendment, and twelve actual read-only prepares with12 exact_content_match results. Frozen proposal02 sources and Registry unchanged during prepare; same52 starts reserved-unused,167 entries/cursor100001870, no new seeds. Study model generations/gameplay frames/broker starts/evaluation jobs remain0. Historical native non-game generation diagnosis remains1; synthetic CLI starts4/loopbackPOSTs6 and zero-work Broker diagnosis1 remain separate. Full provider HTTP/retry/usage/money counts unknown. Opaque roots remove concrete arm/slot labels but do not prove complete native model-context equality, OS isolation, load quota capacity or study effects. Current readiness requires explicit execution authorization. Documentation copies only47 whitelisted nonsecret files plus manifest, changes no Registry and executes nothing; REPORT004 remains historical pre-fix evidence.",
+    "scope": "Paper coordination cut after the only study start, B1R slot1: deadline300s, native stop PermissionError/drain TimeoutError, driver session98535 exit1, no policy,0 A/V or F jobs/charged/used gameplay frames. One consumed generation slot,11 unstarted searches; no B1R resume/replacement. Separate targeted external cleanup stopped PID26191 without retroactive native closure/drain proof. Complete native usage/provider requests/retries/costs unknown. Historical successful non-game native diagnosis1, synthetic CLI starts4/loopbackPOSTs6 and zero-work Broker diagnosis1 remain separate. Registry unchanged167/cursor100001870; all52 gameplay starts reserved-unused. Root read-only review of unchanged driver/process-access route pending; no continuation ordered. This archive copies14 explicitly whitelisted nonsecret evidence files plus manifest and changes no source/Registry or frozen plans.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
-    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_004.md",
+    "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
     "synthetic_cli_starts": 4,
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 1,
+    "real_generation_runs": 2,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -516,7 +559,12 @@
     "readiness_sha256": "335860f5b7971ea9acf8e13be496254aface060002a245b4a2e97d019eb0fc44",
     "readiness_manifest": "research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/READINESS_MANIFEST.json",
     "read_only_prepare_calls": 12,
-    "metadata_amendments": 1
+    "metadata_amendments": 1,
+    "execution_result_index": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/RESULT_INDEX.json",
+    "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
+    "historical_non_game_generation_runs": 1,
+    "study_native_generation_start_attempts": 1,
+    "real_generation_runs_scope": "Native starts total: one historical successful non-game diagnosis plus one study slot1 aborted start; not provider HTTP requests or completed turns."
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

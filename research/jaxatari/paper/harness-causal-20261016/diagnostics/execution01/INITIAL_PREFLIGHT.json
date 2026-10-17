@@ -1,0 +1,21 @@
+{
+  "auth_contents_read_by_this_preflight": false,
+  "authorization_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/USER_AUTHORIZATION.json",
+  "authorization_sha256": "12b66f5e7c7011f7e38e217d1a1c96edf5543bce263ecf22393f60da98d67ace",
+  "distinct_reserved_starts": 52,
+  "frozen_manifest_files_verified": 47,
+  "generation_roots_absent": 48,
+  "main_commit": "3568b997ec0fdf971d60cab818233009a354df59",
+  "next_seed": 100001870,
+  "readiness_manifest_sha256": "2c32164d373d2d37f422028c0795f8f8520688196fa0a2db1c20e78545f9c9c1",
+  "recorded_at": "2026-10-17T00:49:28.744624+00:00",
+  "registry_entries": 167,
+  "registry_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+  "registry_sha256": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324",
+  "schema_version": 1,
+  "search_roots_absent": 12,
+  "source_clean": true,
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "source_pins_verified": 31,
+  "status": "initial-pinned-inputs-and-reserved-unused-roots-verified"
+}

@@ -1,0 +1,13 @@
+# Bericht 005 — erster Ausführungsbefund, Serie suspendiert
+
+**17. Oktober 2026 · tatsächlicher technischer Fehlversuch, keine Feedbackwirkung messbar.** Quelle ist der unveränderte [Ausführungsindex](diagnostics/execution01/RESULT_INDEX.json), SHA256 `b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d`, zur genehmigten Scientific-Planbindung `f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d`.
+
+Nur **B1R, Slot 1** wurde nativ gestartet; ein Generierungsplatz ist verbraucht. Driver-Session 98535 endete mit Exit 1. Die Generation erreichte ihre 300-s-Stopgrenze; der native [Receipt](diagnostics/execution01/search-01.native-receipt.json) dokumentiert `stop_error_type=PermissionError`, anschließend `drain_error_type=TimeoutError`, unvollständige Capture und `drain_threads_stopped=false`. Native Exit-/Prozessbaumclosure bleiben unbelegt. Der äußere Driverexit oder dessen eigener Drain schließen diese native Lücke nicht.
+
+Keine Policy, Auswahl oder Endpolicy entstand; **0 A/V-Jobs, 0 F-Aufrufe, 0 charged/used Gameplayframes**. Native Usage, vollständige Providerrequests, Retries und Geldkosten sind unbekannt. Ein unvollständiger Stream beweist keine vollständige Toolabwesenheit. Die übrigen **elf Suchen und 47 Generierungsroots sind ungestartet**; darunter die drei ungestarteten B1R-Plätze. Die genehmigten 48 Gelegenheiten sind kein Ausführungszähler. B1R wird weder resumed noch ersetzt.
+
+Der getrennte, gezielte externe [Cleanup](diagnostics/execution01/search-01-cleanup-result.json) beendete den zugeordneten PID 26191 nach Identitätsprüfung. Er beweist nicht rückwirkend nativen Drain/Closure und erfasst keine zuvor unbekannt abgekoppelten Orphans. Der ursprüngliche Receipt bleibt unverändert. Die Registry blieb laut Index bei 167 Einträgen / Cursor 100001870 / SHA256 `d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324`; alle 52 Spielstarts bleiben reserviert und unbenutzt.
+
+**Wissenschaftlicher Schluss:** Dieser Befund misst einen technischen Liefer-/Lebenszyklusfehler, keine R−B-, R−S- oder B−S-Wirkung. Es gibt weder Returns noch ein gepaartes Ergebnis; keine Nullimputation oder nachträgliche Erfolgsaussage. Root prüft mit dem Runtimeverantwortlichen ausschließlich lesend, ob der unveränderte Driver unter geeignetem äußerem Prozesszugriff verwendet werden kann. **Noch keine Fortsetzung angeordnet**, kein Resume/Ersatz des ersten Suchlaufs.
+
+[Archivmanifest](diagnostics/execution01/MANIFEST.json): 14 ausdrücklich gelistete normale Belegdateien mit Originalpfaden und Hashes plus Manifest; keine Home-/Auth-/Sessiondumps, keine erneute Kopie der großen Freeze-Pläne. Dieser Sicherungsauftrag führt keine Starts, Tests, Bereinigungen oder Registryänderungen aus.

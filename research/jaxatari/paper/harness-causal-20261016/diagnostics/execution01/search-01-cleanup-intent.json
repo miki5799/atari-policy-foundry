@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "external cleanup of only B1R slot1 recorded native PID and currently attached descendants",
+  "created_at": "2026-10-17T00:56:40.979333+00:00",
+  "root_pid": 26191,
+  "original_receipt_sha256": "93af066203dbf01004bd31d704e92fabbe32bc267964e5c53c1c2a9b7f8c047c",
+  "original_driver_receipt_unchanged": true,
+  "original_tree_closure_retroactively_proved": false,
+  "unknown_already_detached_orphans_excluded": true,
+  "owned": [],
+  "signals": [],
+  "status": "pending",
+  "root_identity": {
+    "pid": 26191,
+    "parent_pid": 1,
+    "uid": 501,
+    "started_at": [
+      1792198236,
+      580717
+    ],
+    "state": "Ss"
+  },
+  "root_start_matches_launch_interval": true
+}
