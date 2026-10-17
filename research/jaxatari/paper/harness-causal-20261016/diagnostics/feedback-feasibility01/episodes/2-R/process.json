@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+    "--episode",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/R.policy.py",
+    "100001872",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/episodes/2-R/episode.json",
+    "1250",
+    "kingkong"
+  ],
+  "policy": "R",
+  "seed": 100001872,
+  "started": true,
+  "timed_out": false,
+  "returncode": 0,
+  "timeout_seconds_until_stop_begins": 600,
+  "pid": 38708,
+  "controller_pid": 38667,
+  "started_at_utc": "2026-10-17T12:35:41.926697+00:00",
+  "ended_at_utc": "2026-10-17T12:35:45.593124+00:00",
+  "wall_seconds": 3.6686201095581055,
+  "monotonic_seconds": 3.66878262499813
+}

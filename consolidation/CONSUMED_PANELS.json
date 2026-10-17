@@ -1,4 +1,133 @@
 {
+  "paper_feedback_feasibility01_20261017": {
+    "status": "consumed_completed",
+    "scope": "Separate fixed-order B/R feedback feasibility; one revision per condition, shared parent, no original SBR replacement/continuation, no causal effect inference.",
+    "game": "kingkong",
+    "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+    "run_id": "paper-feedback-feasibility01-20261017",
+    "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "generation_order": [
+      "B",
+      "R"
+    ],
+    "native_generation_starts": 2,
+    "admitted_revisions": 2,
+    "generation_controller_monotonic_seconds": {
+      "B": 609.0428382920072,
+      "R": 580.2892683340033
+    },
+    "feedback_to_R_only": {
+      "status": "complete",
+      "mean_return": 0.0,
+      "source": "Earlier standalone parent5K episode, not the new shared panel"
+    },
+    "frozen_policy_sha256": {
+      "parent": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+      "B": "4949ee7cce90fb72645d300a348d031b9c57e5a9693c5955b0de997f42085112",
+      "R": "42936a4eece04b56ac7564ed82c204fc88b801974771267d100d21f649868349"
+    },
+    "evaluation_seeds": [
+      100001871,
+      100001872
+    ],
+    "distinct_reserved_starts": 2,
+    "new_frames": 30000,
+    "new_panels": 1,
+    "panel_scope": "One common two-start panel reused across3 frozen policies;3 policy-panel measurements and6 episode calls, not independent Learner replications.",
+    "policy_panels_evaluated": 3,
+    "episode_calls_started": 6,
+    "valid_episodes": 6,
+    "native_frames_reported": 30000,
+    "frame_accounting_scope": "Exact completed native episodes; separate from original charged A/V study ledger.",
+    "returns_by_policy": {
+      "parent": [
+        0.0,
+        0.0
+      ],
+      "B": [
+        0.0,
+        0.0
+      ],
+      "R": [
+        25.0,
+        25.0
+      ]
+    },
+    "mean_returns": {
+      "parent": 0.0,
+      "B": 0.0,
+      "R": 25.0
+    },
+    "selection": null,
+    "repairs_retries_replacements": 0,
+    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/RESULT.json",
+    "result_sha256": "81b2c7d94a85faec585143c4413e50f7c51ece85de1e4ac55f1ecff8c2b41bbe",
+    "contract": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/CONTRACT.json",
+    "contract_sha256": "98792f46f4d1e1501c213c37150d4316d13d2809926fb09fd4e70d3d73277d38",
+    "root_acceptance": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/ROOT_ACCEPTANCE.json",
+    "frozen_policies": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/FROZEN_POLICIES.json",
+    "reservation": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/reservation.json",
+    "reservation_sha256": "5533b01d155004582717a1063dd92b39103548b96ed16e65170c5aa5e7505eb9",
+    "reservation_readback": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/RESERVATION_READBACK.json",
+    "freshness": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/FRESHNESS.json",
+    "registry_before": {
+      "runs": 168,
+      "next_seed": 100001871,
+      "sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88"
+    },
+    "registry_after": {
+      "runs": 169,
+      "next_seed": 100001873,
+      "sha256": "0c6886b826f0d2f344b452b86ead0321f3582f9f0375036e5f50ab3291d972f8"
+    },
+    "old52_study_starts_unused": true,
+    "old_B2_B3_B4_user_hold_unchanged": true,
+    "provider_requests_total": null,
+    "monetary_cost": null,
+    "claim_limit": "Functional generation/revision/evaluation and observed return difference only; n1 revision/condition, common parent and fixed order, episodes nested. No causal feedback, general performance, stability or automatic scaling claim. KingKong reset fixes visible initial fields; RNG acts later, so two seeds are not independent Learners.",
+    "archived_files": [
+      "CONTRACT.md",
+      "CONTRACT.json",
+      "ROOT_ACCEPTANCE.json",
+      "B.plan.json",
+      "R.plan.json",
+      "B.RESULT.json",
+      "R.RESULT.json",
+      "RESULT.json",
+      "FROZEN_POLICIES.json",
+      "FRESHNESS.json",
+      "RESERVATION_READBACK.json",
+      "reservation.json",
+      "episodes/1-parent/episode.json",
+      "episodes/1-parent/process.json",
+      "episodes/1-B/episode.json",
+      "episodes/1-B/process.json",
+      "episodes/1-R/episode.json",
+      "episodes/1-R/process.json",
+      "episodes/2-parent/episode.json",
+      "episodes/2-parent/process.json",
+      "episodes/2-B/episode.json",
+      "episodes/2-B/process.json",
+      "episodes/2-R/episode.json",
+      "episodes/2-R/process.json"
+    ],
+    "native_usage_observed": {
+      "B": {
+        "input_tokens": 14175,
+        "output_tokens": 27880,
+        "reasoning_tokens_subset_of_output": 18646,
+        "coverage": "one native turn.completed event; full provider usage unknown"
+      },
+      "R": {
+        "input_tokens": 14192,
+        "output_tokens": 25555,
+        "reasoning_tokens_subset_of_output": 16956,
+        "coverage": "one native turn.completed event; full provider usage unknown"
+      }
+    }
+  },
   "paper_feasibility_game01_20261017": {
     "status": "consumed_completed",
     "scope": "One standalone unchanged-policy feasibility episode; not SBR replacement/continuation or feedback experiment. Reported native frames, not A/V ledger-charged frames. A measured return0.0, no failure imputation.",
@@ -676,7 +805,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Preparation remains zero-consumption; study Block1 remains9 native starts/0 policies/A/V/F/gameplay, B2–4 explicitly held. Two separate non-game generation diagnoses remain unchanged. Standalone feasibility-game01 used exactly one fresh seed100001870 and5000 native frames, measured return0.0, no model/repair/retry; accounted only in its separate ledger entry. Old52 study starts remain unused. Ordinary Learner processes/comparable bounded evaluations generally user-authorized without repeated small-scope approvals, independent of codex exec versus Responses; explicit old B2–4 stop persists. No execution performed by this documentation.",
+    "scope": "Preparation stays zero-consumption. Original Block1 remains9 native starts/0 policies/A/V/F/gameplay; B2–4 explicitly held and52 original starts unused. Two earlier non-game diagnoses and standalone5K episode remain separate. Completed feedback-feasibility01 adds exactly2 revision generations and6 valid episodes/30000 native frames, accounted only in its separate ledger entry; parent0/0,B0/0,R25/25 is descriptive, not causal. Ordinary bounded Learner/evaluation authority remains, no automatic scaling. This documentation executed nothing.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -684,7 +813,7 @@
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 11,
+    "real_generation_runs": 13,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -709,7 +838,7 @@
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
     "study_native_generation_start_attempts": 9,
-    "real_generation_runs_scope": "9 study native start attempts plus2 separate non-game generation diagnoses, including historical4.66s toy and feasibility90001. Not completed turns or total HTTPrequests; study counts unchanged.",
+    "real_generation_runs_scope": "9 original study starts plus2 earlier non-game generation diagnoses plus2 feedback-feasibility revision starts. Not completed-turn or provider-HTTPrequest totals.",
     "process_only_diagnostic_children": 1,
     "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
     "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
@@ -755,11 +884,13 @@
     },
     "standalone_game_feasibility_entry": "paper_feasibility_game01_20261017",
     "current_registry_observation": {
-      "runs": 168,
-      "next_seed": 100001871,
-      "sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88",
-      "source": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/RESERVATION_READBACK.json"
-    }
+      "runs": 169,
+      "next_seed": 100001873,
+      "sha256": "0c6886b826f0d2f344b452b86ead0321f3582f9f0375036e5f50ab3291d972f8",
+      "source": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/RESERVATION_READBACK.json"
+    },
+    "feedback_feasibility_native_generation_starts": 2,
+    "feedback_feasibility_entry": "paper_feedback_feasibility01_20261017"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

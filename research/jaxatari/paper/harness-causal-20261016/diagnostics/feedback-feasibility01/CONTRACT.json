@@ -1,0 +1,150 @@
+{
+  "admission": {
+    "missing_or_rejected_child": "retain failure; complete second planned generation only if lifecycle settled; no gameplay and no replacement unless BOTH revisions admitted",
+    "no_act_or_game_before_final_freeze": true,
+    "pre_game": "policy_admission.admit_policy(source,candidate_sha,python=pinned_python,expected_worker_identity=worker_identity)",
+    "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "syntax": "generation_runner.syntax_status(source,candidate_sha)",
+    "valid_child": "naturally completed captured turn/source_received + syntax_valid + policy_status valid",
+    "worker_identity": {
+      "python_path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+      "source_pins": {
+        "policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "scaffolds/common/kingkong_sensor.py": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "scaffolds/common/projection.py": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "scaffolds/common/runtime.py": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead"
+      }
+    }
+  },
+  "brief": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/brief-v2.txt",
+    "seconds_in_text": 900,
+    "sha256": "29b9f60baa8ee4647116383eb7c4a0000eb9988dbb444bb35ffd11e88f48eb13",
+    "version": "paired-feedback-feasibility-v1-900s"
+  },
+  "claim_limit": "two one-off revisions and paired fresh-start evaluations only; fixed sequential order, no replication or general causal/performance claim",
+  "created_at_utc": "2026-10-17T12:11:58.216884+00:00",
+  "evaluation": {
+    "accounting": "actual native frames and controller wall/monotonic durations recorded separately; failure prefixes/unknowns preserved",
+    "admission_gate": "BOTH child revisions must pass existing syntax plus pre-game admission; otherwise ZERO new gameplay starts and no seed reservation",
+    "distinct_new_starts": 2,
+    "evaluator": "unchanged supervisor.py --episode <exact policy.py> <reserved seed> <episode.json> 1250 kingkong",
+    "freeze_all_generation_outputs_before_any_new_gameplay": true,
+    "freshness_recheck_immediately_before_reservation": true,
+    "max_decisions_per_episode": 1250,
+    "max_episode_calls": 6,
+    "max_native_frames_per_episode": 5000,
+    "max_native_frames_total": 30000,
+    "no_feedback_to_generators_after_evaluation": true,
+    "no_selection_or_final": true,
+    "old52_study_starts_unchanged_unused": true,
+    "order": "only after BOTH children admitted and all3policy hashes frozen: start1 parent,B,R; start2 parent,B,R",
+    "parent_and_child_code_bytes": "freeze exact source bytes/SHA; reject silent newline rewriting; no repairs or substitutions",
+    "policies_in_fixed_order": [
+      "parent",
+      "B",
+      "R"
+    ],
+    "process_supervision": "same owned Popen/start_new_session + wait600 + supervisor.stop_group/process_tree.require_verified on timeout; retain process receipt",
+    "prospective_starts_not_reserved": [
+      100001871,
+      100001872
+    ],
+    "reservation_api": "prepare.start(\"kingkong\",<this artifact>/reserved-input,\"paper-feedback-feasibility01-20261017\",launch=False,learning_frames=5000,safety_seconds=600,final_episode_frames=5000,final_episodes=2)",
+    "reserve_only_after_Root_acceptance": true,
+    "reserve_only_after_both_children_admitted": true,
+    "runtime_identity_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility-game01/RUNTIME_IDENTITY.json",
+    "runtime_identity_sha256": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7",
+    "scores": "raw bounded return only for valid completed episodes; failures/missingness kept separate, never0 imputation",
+    "seconds_until_stop_begins_each": 600,
+    "shared_by_all_available_policies": true
+  },
+  "freshness_at_preparation": {
+    "cursor": 100001871,
+    "game_starts": 0,
+    "generation_starts": 0,
+    "ledger_sha256": "9636ca5f13fe3cf9768aeab88ede690b3de04f51162ae7cfa77cf6aa5be028b2",
+    "main_commit": "f33162d3d3f033d1d0bc90b33b27130af0eff967",
+    "registry_entries": 168,
+    "registry_sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88",
+    "reservation_mutations": 0
+  },
+  "generation": {
+    "all_else_payload_equal_after_deleting_R_a_feedback": true,
+    "auth": "only existing runner copies explicit credential at execution; never archived/read by preparation",
+    "executor": "diagnose_generation.execute(plan, approved_plan_sha256=plan[\"plan_sha256\"], approval_reference=<Root acceptance of this exact contract>)",
+    "full_provider_retry_usage": "unknown",
+    "hard_money_cap": null,
+    "hard_provider_request_cap": null,
+    "hard_token_cap": null,
+    "input_limit_bytes": 2097152,
+    "max_native_starts": 2,
+    "model": "gpt-6.1-sol",
+    "no_parent_return_for_B": true,
+    "no_seeds_trajectories_other_child_outputs_or_coordination_history": true,
+    "only_R_feedback": {
+      "mean_return": 0.0,
+      "status": "complete"
+    },
+    "order": [
+      "B",
+      "R"
+    ],
+    "outer_execution_context": "require_escalated only outer controller; existing inner readonly/native flags retained",
+    "output_limits_each": {
+      "response_bytes": 1048576,
+      "source_bytes": 200000,
+      "stderr_bytes": 2097152,
+      "stdout_bytes": 33554432
+    },
+    "planned_native_start_opportunities": 2,
+    "plans": {
+      "B": {
+        "file_sha256": "099fcbd7e3aef72c3319fc51a06bb32b29dcb0da80c2ece8f67f30f9d6300392",
+        "opaque_root": "/private/tmp/native-contexts/807a52f0e4d547aa93717ad7bed58e82",
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/B.plan.json",
+        "plan_sha256": "278f6bce2704717ec1c3b19a5c81a780ab39552bb14ba704286be9c891163219",
+        "prompt_bytes": 29226,
+        "prompt_sha256": "557678d5c448f1ef32f88dabddad255875fb81f73874072d4b58354eb5057985"
+      },
+      "R": {
+        "file_sha256": "3082e3313782b4db7cfaf2af444d6dbc60a80b6730032634e2910c0d415b6f60",
+        "opaque_root": "/private/tmp/native-contexts/8edb5e81512341aebd951c37405c3d43",
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/R.plan.json",
+        "plan_sha256": "a874578ce7c68c959e834f45c6f3cf3908f8ec9bcd1845b8fca13e623d5b0580",
+        "prompt_bytes": 29279,
+        "prompt_sha256": "dab13114a0bf4c1ab0c3946db1d575f3cf645c7b56deb29748ec13435bbb3575"
+      }
+    },
+    "raw_diagnosis_task_match": "add_one toy check irrelevant; never policy-admission criterion",
+    "reasoning_effort": "xhigh",
+    "seconds_until_stop_begins_each": 900
+  },
+  "parent": {
+    "candidate_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+    "observed_prior_native_frames": 5000,
+    "observed_prior_return": 0.0,
+    "prior_game_result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility-game01/RESULT.json",
+    "prior_game_result_sha256": "4fe37e7e24eb05b5e40593cfe0cfba3c9cead1bbbb80a3fc56f865625ababb8b",
+    "prior_game_start_excluded_from_new_panel": true,
+    "source_bytes": 22293,
+    "source_result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility90001/RESULT.json",
+    "source_result_sha256": "5814dc52109f22d7b3aa06b5e2b89567cded9f7b87e9ef155dce282c030a1a97"
+  },
+  "runtime_base": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema_version": 1,
+  "scope": "separate paired feedback feasibility; no old B2-B4 continuation",
+  "source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016",
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "status": "prepared_not_authorized_not_reserved_not_started",
+  "stop_rules": {
+    "at_all_planned_terminal": "compact RESULT and STOP; no expansion or B2-B4 start",
+    "no_auto_retry_or_resume": true,
+    "settled_episode_failure": "attempt consumed; preserve native/error/charges evidence; continue planned remaining episodes",
+    "settled_generation_failure": "consume this opportunity; retain failure; second planned generation still proceeds with its precommitted independent payload when prior lifecycle is settled; if either child unavailable, no gameplay",
+    "suspend_remaining_starts": "concrete tool/information leak, changed policy/source/runtime pin, unclosed owned process/capture, unresolved reservation/accounting effect"
+  },
+  "success_criterion": "functional execution and interpretable missingness only; no minimum return, no performance-gated extension, no automatic scaling even with or without variation"
+}

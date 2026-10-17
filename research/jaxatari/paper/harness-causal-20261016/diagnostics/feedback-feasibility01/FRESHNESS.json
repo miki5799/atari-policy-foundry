@@ -1,0 +1,43 @@
+{
+  "checked_at_utc": "2026-10-17T12:34:38.320936+00:00",
+  "ledgers": [
+    {
+      "ref": "main",
+      "commit": "3bca52db1ef28441c053d86f8512060d79f87e3d",
+      "ledger_sha256": "9636ca5f13fe3cf9768aeab88ede690b3de04f51162ae7cfa77cf6aa5be028b2",
+      "both_prospective_starts_absent": true
+    },
+    {
+      "ref": "work/paper-feedback-core-20261016",
+      "commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+      "ledger_sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2",
+      "both_prospective_starts_absent": true
+    },
+    {
+      "ref": "work/harness-open-points-audit-20261014",
+      "commit": "057415ac05d34787fbd8215ae1639c2fff9f9f43",
+      "ledger_sha256": "a6f46637e65ec33ea023b0fa74983a43b5fdb87ec210e98ce74f8b845e212da7",
+      "both_prospective_starts_absent": true
+    },
+    {
+      "ref": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "ledger_sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2",
+      "both_prospective_starts_absent": true
+    },
+    {
+      "ref": "33f87a14622ade465a31c5c049758bb912c61026",
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "ledger_sha256": "bd2dbd8000c1b72cc3342573fbfef9c8fa36ed9024233d9f3e6cc2fa9727804c",
+      "both_prospective_starts_absent": true
+    }
+  ],
+  "registry_sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88",
+  "entries": 168,
+  "cursor": 100001871,
+  "two_new_starts": [
+    100001871,
+    100001872
+  ],
+  "old52_untouched": true
+}

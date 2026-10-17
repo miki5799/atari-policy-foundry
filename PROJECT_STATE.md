@@ -2,41 +2,45 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. The user generally authorizes
-ordinary Learner processes and comparable bounded evaluations, independent of
-codex exec versus Responses, without repeated small-scope approval requests.
-The explicit stop on the old B2–4 remains in force; those searches never started.
-Block1 is closed:9 study native starts,0 policies/A/V/F calls/gameplay frames;
-B1R1 terminal failure plus3 not_started, B1S/B1B4 timeouts each. No feedback
-effect or study return contrast is measurable; study usage and costs unknown.
-All52 original gameplay starts remain reserved-unused, with no slot replacement.
-Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and Scientific plan
+This current cut supersedes dated snapshots below. Ordinary Learner processes
+and comparable bounded evaluations are generally user-authorized, independent
+of codex exec versus Responses, without repeated small-scope approval requests.
+The explicit old B2–4 stop persists; all remain unstarted. Original Block1
+closed after9 native starts:0 study policies/A/V/F/gameplay frames, no feedback
+contrast. All52 original gameplay starts remain reserved-unused, no replacements.
+Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and original Scientific plan
 f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d are unchanged.
 
-Separately approved feasibility90001 delivered one policy after485.980s,
-natural exit0/one completed turn/capture drained; syntax and load/reset admitted.
-The5738-byte first-slot prompt/schema/declared native config were retained,
-with900s outer observation and a fresh neutral root, via diagnose_generation.execute.
-Raw diagnosis_failed/task_match=false is its unrelated add_one toy check.
-This is the strongest current indication that300s can be too short for this
-task, not a proved explanation of all nine prior failures or a stability claim.
-Native usage7694 input/24916 output including18585 reasoning; complete provider
-requests and monetary costs unknown. Counts stay separate:9 study native starts
-plus2 non-game generation diagnoses,11 generation starts overall, not HTTPrequests.
+Separate feasibility90001 delivered one policy after485.980s under900s outer
+observation; a subsequent standalone5K episode on100001870 measured return0.0.
+The initial4.66s trivial diagnosis is separate. These observations did not
+replace study slots or explain all nine earlier failures.
 
-On17 October2026 at12:07:47UTC, feasibility-game01 ran this unchanged policy
-6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c once on
-fresh seed100001870: exactly1250 decisions/5000 native frames, measured raw
-return0.0, horizon/decision_guard, exit0, controller4.468s. No model start,
-repair, repetition or study continuation. Generation and one game execution
-are demonstrated; useful performance and feedback effects are not.
-Registry is now168 entries/cursor100001871, SHA256
-44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88;
-the added start is consumed, all52 old study starts remain unused.
-Evidence: research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/RESULT.json,
-SHA2564fe37e7e24eb05b5e40593cfe0cfba3c9cead1bbbb80a3fc56f865625ababb8b;
-plan, approval, freshness, reservation/readback and native episode/process alongside.
-Generation evidence and historical Block1/REPORT005/006 cuts remain unchanged.
+Feedback-feasibility01 is now completed,17 October2026 12:35:45UTC. Two fresh
+GPT-6.1-Sol/xhigh contexts generated one admitted B revision and one admitted R
+revision in fixed B→R order, controller monotone609.043s and580.289s respectively.
+Both saw the same parent source and revised common900s brief; only R additionally
+received the parent's prior single-episode complete/mean_return0.0 feedback.
+Both revisions were frozen before new evaluation. Exactly2 fresh starts,
+100001871/100001872, were shared across parent/B/R:6/6 valid episodes, each
+1250 decisions/5000 native frames, total30000 reported frames. Raw returns:
+parent0/0, B0/0, R25/25; policy means0/0/25. No repairs/retries/replacements,
+selection or continuation of the original SBR series. One revision per
+condition, common parent, fixed order and nested episode measurements do not
+identify a causal feedback effect, useful general performance or stability.
+Provider-request totals and monetary costs remain unknown.
+
+Registry now169 entries/cursor100001873, SHA256
+0c6886b826f0d2f344b452b86ead0321f3582f9f0375036e5f50ab3291d972f8;
+old52 study starts unused. Generations remain separate:9 original-study starts,
+2 earlier non-game diagnoses and2 feedback-feasibility starts=13 starts overall,
+not13 completed turns or HTTPrequests. Standalone gameplay totals7 episodes /
+35000 frames, excluded from the original study. Evidence:
+research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/RESULT.json,
+SHA25681b2c7d94a85faec585143c4413e50f7c51ece85de1e4ac55f1ecff8c2b41bbe;
+contract/Root acceptance/plans/freeze/reservation and episode/process JSON alongside.
+The manuscript contains a descriptive table and explicit inference limits;
+historical closeouts and earlier evidence are preserved. No automatic scaling.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
