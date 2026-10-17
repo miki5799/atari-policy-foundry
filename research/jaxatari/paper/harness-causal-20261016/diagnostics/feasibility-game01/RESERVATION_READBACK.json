@@ -1,0 +1,35 @@
+{
+  "status": "reserved_unused",
+  "registry_before_sha256": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324",
+  "registry_after_sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88",
+  "runs_before": 167,
+  "runs_after": 168,
+  "next_seed_before": 100001870,
+  "next_seed_after": 100001871,
+  "evaluation_seeds": [
+    100001870
+  ],
+  "all167_previous_rows_unchanged": true,
+  "old52_reserved_unused_unchanged": true,
+  "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility-game01/reserved-input/reservation.json",
+  "reservation_sha256": "02cf38ff8e3edfac66e13f7db9b25f733fd0a0a1916f9f4fd1340324494ba5a7",
+  "prepared": {
+    "run_id": "paper-feasibility-game01-20261017",
+    "game": "kingkong",
+    "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "command": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/cb583b682239cee5f4c69c2fbc220aa628a99a1f/research/jaxatari/scaffolds/common/supervisor.py",
+      "--config",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility-game01/reserved-input/config.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "evaluation_seeds": [
+      100001870
+    ],
+    "status": "prepared-not-launched"
+  },
+  "no_model_or_game_started": true
+}

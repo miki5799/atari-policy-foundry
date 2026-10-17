@@ -1,4 +1,63 @@
 {
+  "paper_feasibility_game01_20261017": {
+    "status": "consumed_completed",
+    "scope": "One standalone unchanged-policy feasibility episode; not SBR replacement/continuation or feedback experiment. Reported native frames, not A/V ledger-charged frames. A measured return0.0, no failure imputation.",
+    "game": "kingkong",
+    "observation_version": "jaxatari-kingkong-semantic-objects-v1",
+    "run_id": "paper-feasibility-game01-20261017",
+    "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "policy_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+    "evaluation_seeds": [
+      100001870
+    ],
+    "new_frames": 5000,
+    "new_panels": 1,
+    "panel_scope": "Single predeclared start, one bounded episode; independent Learner replications0.",
+    "episode_calls_started": 1,
+    "model_starts": 0,
+    "decisions": 1250,
+    "native_frames_reported": 5000,
+    "bounded_raw_return": 0.0,
+    "outcome": "decision_guard",
+    "episode_end": "horizon",
+    "exit_code": 0,
+    "controller_monotonic_seconds": 4.46810241600906,
+    "episode_native_seconds": 3.9877917766571045,
+    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/RESULT.json",
+    "result_sha256": "4fe37e7e24eb05b5e40593cfe0cfba3c9cead1bbbb80a3fc56f865625ababb8b",
+    "authorization": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/AUTHORIZATION.json",
+    "plan": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/PLAN.json",
+    "freshness": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/FRESHNESS.json",
+    "reservation": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/reservation.json",
+    "reservation_sha256": "02cf38ff8e3edfac66e13f7db9b25f733fd0a0a1916f9f4fd1340324494ba5a7",
+    "reservation_readback": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/RESERVATION_READBACK.json",
+    "registry_before": {
+      "runs": 167,
+      "next_seed": 100001870,
+      "sha256": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324"
+    },
+    "registry_after": {
+      "runs": 168,
+      "next_seed": 100001871,
+      "sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88"
+    },
+    "old52_study_starts_unused": true,
+    "old_B2_B3_B4_user_hold_unchanged": true,
+    "policy_repair_or_retry": false,
+    "monetary_cost": null,
+    "claim_limit": "One generation and one game execution demonstrated, no useful-performance, stability or feedback-effect evidence.485.980s generation is a concrete indication300s may be too short, not proof of all9 earlier failure causes.",
+    "archived_files": [
+      "RESULT.json",
+      "PLAN.json",
+      "AUTHORIZATION.json",
+      "FRESHNESS.json",
+      "RESERVATION_READBACK.json",
+      "reservation.json",
+      "LAUNCH.json",
+      "PROCESS.json",
+      "episode.json"
+    ]
+  },
   "paper_sbr_exploration_v1_20261017": {
     "status": "reserved_unused",
     "study_execution_status": "BLOCK1_CLOSED_FURTHER_BLOCKS_DEFERRED_BY_USER",
@@ -617,7 +676,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Confirmed Block1 closeout remains9 study native starts,0 study policies/A/V/F/gameplay; B2–4 user-held, all52 gameplay starts reserved-unused, Registry unchanged. Separately approved feasibility90001 delivered one policy after485.980s natural exit0/completed turn/drained; syntax and load/reset admission passed, no act/games/seeds/Broker. Same5738-byte first-slot prompt/schema/declared native config,900s outer observation deadline and fresh neutral root; diagnose_generation.execute, not study runner. No quality/stability claim or cause proof for prior9 failures. Raw diagnosis_failed/task_match=false is irrelevant add_one check. Historical4.66s non-game diagnosis remains separate; no slot replacement or automatic extension. This documentation performed no execution.",
+    "scope": "Preparation remains zero-consumption; study Block1 remains9 native starts/0 policies/A/V/F/gameplay, B2–4 explicitly held. Two separate non-game generation diagnoses remain unchanged. Standalone feasibility-game01 used exactly one fresh seed100001870 and5000 native frames, measured return0.0, no model/repair/retry; accounted only in its separate ledger entry. Old52 study starts remain unused. Ordinary Learner processes/comparable bounded evaluations generally user-authorized without repeated small-scope approvals, independent of codex exec versus Responses; explicit old B2–4 stop persists. No execution performed by this documentation.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -693,6 +752,13 @@
       "complete_provider_requests": null,
       "monetary_cost": null,
       "not_evidence_of": "game quality, stability, or causes of previous9 study failures"
+    },
+    "standalone_game_feasibility_entry": "paper_feasibility_game01_20261017",
+    "current_registry_observation": {
+      "runs": 168,
+      "next_seed": 100001871,
+      "sha256": "44b972f33024345670920db8385036d09fe4c00a6d2e995fcfde74856eea2a88",
+      "source": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility-game01/RESERVATION_READBACK.json"
     }
   },
   "paper_design_v2_20261013": {
