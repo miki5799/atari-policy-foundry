@@ -1,6 +1,20 @@
 # Current research state
 
-## Paper regime bridge: exact pair reserved and execution authorized — 18 October 2026
+## Paper regime bridge: reserved, execution blocked by automatic review — 18 October 2026
+
+Root approved the exact pair and authentic plan/receipt bindings, as retained in
+research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/proposal01/EXECUTION_AUTHORIZATION.json;
+READY.md in the same directory describes the prepared route. This coordination
+approval is distinct from execution permission accepted by automatic review.
+Automatic approval review rejected the same launch twice before CreateProcess:
+first no trusted exact-run user authority was recognized; then the complete
+quoted general Learner authorization was judged untrusted transcript content.
+Both rejections cited potentially substantial GPT usage without hard token/money
+caps. Zero Learners/model starts/game frames; no session or launch artifacts.
+The two shared private Final starts100001877/100001878 remain reserved-unused.
+A new concrete human authorization question is pending; execution is blocked,
+with no alternate route or further start attempt. No runtime/model failure is
+inferred from the pre-process denial. The unchanged reserved contract follows.
 
 Separate one-pair contract269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6:
 controlledR4→autonomous, both from scratch, Sol6.1/xhigh and identical public facts.
