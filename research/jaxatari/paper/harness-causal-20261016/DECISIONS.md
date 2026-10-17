@@ -1,8 +1,18 @@
 # Forschungsentscheidungen und Evidenzbedarf
 
-Stand: 17. Oktober 2026. Koordinatorentscheidung zur Vorbereitung, kein eingefrorener Ausführungsvertrag. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
+Stand: 18. Oktober 2026. Koordinatorentscheidung zur Vorbereitung, kein eingefrorener Ausführungsvertrag. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
 
-## Aktuelle Priorität: isolierte Briefingablation — 17. Oktober 2026
+## Aktuelle Priorität: einmaliger Regimepilot — 18. Oktober 2026
+
+Nach Abschluss der zwei gezielten Replaydiagnosen ist der bestehende Regimepilot der nächste Studienkandidat. Er stellt den Rückbezug zur ursprünglichen autonomen Leistungsfähigkeit her, statt die Forschungsfrage weiter auf Revisionen einer einzelnen Elternpolicy zu verengen. Die Replays erklären ausschließlich das Verhalten zweier fixer Policies; positive Scores oder bestimmte Verhaltensbefunde sind kein Voraussetzungsgate.
+
+Grundlage bleibt [REGIME_BRIDGE.md](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/REGIME_BRIDGE.md) auf `work/paper-regime-bridge-20261017` bei `8d115e34253698ea6dd9a9c08d397adf44f5da93`: genau **ein kontrollierter R4-Learner gegen einen autonomen Learner**, beide from scratch mit gleichen öffentlichen Spielfakten, Policy-/Sensorschnittstelle und Sol6.1/xhigh. Kontrolliert ist nur C4 Endeinreichung, ohne V/Fallback; autonom gilt der vorhandene Finishpfad. Je 7200s Lernrahmen, kontrolliert höchstens 30K vorgesehene A-Frames, autonom 100K; gemeinsames F2 mit höchstens 200K Frames je Episode und Policy ergibt insgesamt **höchstens 930K geplante native Frames**. Tatsächliche Finalframes und Unknowns bleiben separat.
+
+Der einmalige Pilot prüft, ob diese beiden heutigen Regime unter gemeinsamem Briefing leistungsfähige Endprodukte liefern können. Er identifiziert keine einzelne Komponente, erklärt historische Scores nicht kausal und trägt keinen allgemeinen Überlegenheitsclaim. Beide guten, beide schwachen, asymmetrischen und fehlenden Ergebnisse bleiben berichtbar; kein nachträgliches Erfolgsgate und keine Wiederholung bis positiv.
+
+Noch liegen keine konkreten Brückenpläne oder Reservierungen vor; diese Priorität autorisiert keinen Start. Die genaue Exekutionsentscheidung folgt erst nach Lektüre des eingefrorenen Plan-/Reservierungspakets. Es folgt weder automatisch ein weiterer skalarer Feedback-Minipilot noch eine zusätzliche Seedserie; die alten B2–4 bleiben gestoppt.
+
+## Historische Priorität: isolierte Briefingablation — 17. Oktober 2026
 
 Quellenbefund: Gegenüber [KINGKONG_BASE_BRIEF.md](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/studies/feedback-pilot-v1/KINGKONG_BASE_BRIEF.md) und dem gemeinsamen [900s-Brief v2](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/brief-v2.txt) enthält das öffentliche [GAME.md, Zeilen 3/19/23/27](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/games/kingkong/GAME.md:3) zusätzliche Angaben zu Rettungsziel, stehenden/laufenden Sprüngen und Sprungverbot beim Klettern bzw. auf der obersten Etage, Bomben/MagicBombs einschließlich Etagenboost, 25/125 Punkten, Bonus 990 mit Abzug 10 pro Sekunde und Tod bei null sowie drei Leben. [SCHEMA.md, Zeilen 6/18](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/games/kingkong/SCHEMA.md:6) erläutert Platformsegmente/Lücken und den Singleplayerdefault mit MagicBombs. Das ist ein Befund über öffentliche Manual-/Schematexte, keine neu geprüfte Dynamikgarantie und kein Nachweis einer Ursache für Nullreturns.
 

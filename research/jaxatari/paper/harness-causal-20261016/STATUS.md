@@ -1,5 +1,7 @@
 # Paperstudie: aktueller Einstieg
 
+Nächster Studienkandidat nach Abschluss der zwei gezielten Replaydiagnosen ist der einmalige R4-vs-autonom-Regimepilot gemäß [Prioritätsentscheidung](DECISIONS.md), ohne positives Replay-Ergebnis als Voraussetzung und ohne konkrete Brückenpläne, Reservierung oder Startfreigabe.
+
 Stand: 18. Oktober 2026 (Berlin), begrenzte Briefingablation abgeschlossen. [RESUMED_RESULT](diagnostics/briefing-ablation01/RESUMED_RESULT.json), SHA256 `2179ec07a85e6ca361435bcc91d11cb03f4a6db13d967f9bd3a26033e8e83a8e`; [additives Archivmanifest](diagnostics/briefing-ablation01/RESUME_MANIFEST.json). **Sechs native Starts, fünf zugelassene Policies, ein erhaltener `operator_abort`; zehn von zehn Finalepisoden gültig, alle natürlich beendet. 60.012 tatsächliche native Frames gegenüber höchstens 2 Mio. gestarteten Episodenframes.** Gemeinsame frische Starts 100001875/100001876; alle sechs Terminalausgaben vor Freeze und Panelöffnung. Kein Lernspiel, Retry, Repair, Ersatz oder Selektion.
 
 | Paar | Kurz: Rohreturns | Voll: Rohreturns | Mittelwertdifferenz Voll−Kurz |
