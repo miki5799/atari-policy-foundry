@@ -1,5 +1,22 @@
 # Current research state
 
+## Paper posthoc public-history replays completed — 18 October 2026 (Berlin)
+
+Exactly two diagnostic calls reused seed100001875 with unchanged briefing-ablation01
+pair3 policies: Full300/6982native frames, Short0/6328, both natural ends.
+13310 actual frames versus400K upper bound; no models, new allocations, retries
+or independent finals. Existing Broker.evaluate/history retained every public
+observation/action/reward decision row. Four Full reward windows (+25/+125/+125/+25)
+show FIRE/NOOP/FIRE/NOOP; only one directly follows NOOP→FIRE. NOOP also accompanies
+horizontal displacement, and both policies initially request FIRE. This selected
+case supports temporal description, not a bomb/action cause or briefing-effect claim.
+Result: research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-replay01/RESULT.json,
+SHA256 5061962182f08f5559e061037953d63aaced8d67f6e774277161445a13580b3d.
+Four-native-frame decision resolution; matched Short indices have different states.
+Registry171/cursor100001877 unchanged. Paper totals now25native generation starts
+and33separate gameplay calls/174588frames (161278prior+13310replay). Old B2–4 and
+regime bridge remain off; replay task complete, no further starts.
+
 ## Paper briefing ablation completed — 18 October 2026 (Berlin)
 
 Briefing-ablation01 completed at 2026-10-17T22:16:58.826907+00:00 under the unchanged

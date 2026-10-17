@@ -1,0 +1,45 @@
+{
+  "handle": "c59c1774330c58d776409204589bc2ba:1582",
+  "rows": 1583,
+  "total": 1583,
+  "native_frames": 6328,
+  "reward_sum": 0.0,
+  "sha256": "7b07d3577aa5aa40b437355601ca27bccfa834bd8dbd2c0ea6235d55c482ae84",
+  "budget": {
+    "seconds_remaining": 595.935879945755,
+    "charged_native_frames": 6328,
+    "completed_native_frames": 6328,
+    "native_frame_budget": 200000,
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "public_history_bytes": 856047,
+    "public_history_byte_budget": 536870912,
+    "development_folds": {
+      "exploration": {
+        "seeds": [
+          100001875
+        ],
+        "reusable": true
+      },
+      "validation-a": {
+        "folds_total": 2,
+        "folds_consumed": 0,
+        "folds_remaining": 2
+      },
+      "validation-b": {
+        "folds_total": 2,
+        "folds_consumed": 0,
+        "folds_remaining": 2
+      }
+    },
+    "public_history_native_frames": 6328,
+    "storage_contract": null,
+    "durable_receipt_bytes": null,
+    "durable_receipts": null,
+    "durable_checkpoint_failed": false,
+    "broker_database_bytes": null,
+    "broker_close_errors": [],
+    "telemetry_failure_type": null,
+    "broker_state_contract": "volatile"
+  },
+  "export": "Existing Experiments.history API, all fields"
+}

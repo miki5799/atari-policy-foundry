@@ -1,4 +1,48 @@
 {
+  "paper_briefing_replay01_20261018": {
+    "status": "consumed_two_completed_reused_diagnostic_replays",
+    "scope": "explicitly reused diagnostic seed from completed briefing-ablation01, neither fresh final nor independent evidence",
+    "game": "kingkong",
+    "seed": 100001875,
+    "episode_calls_planned": 2,
+    "episode_calls_started": 2,
+    "native_frame_upper_bound": 400000,
+    "policies": [
+      {
+        "label": "pair3-full",
+        "policy_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/pair3-full.policy.py",
+        "policy_sha256": "f64c0351e0e037d834f6bbdc7aaa95d284535d2a7fbd4dbfd209941d8f4fca76",
+        "previous_return": 300.0
+      },
+      {
+        "label": "pair3-short",
+        "policy_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/pair3-short.policy.py",
+        "policy_sha256": "faaa1c58f8af7e9f51f00816529841fb4f6ce32d429906ecec3a7f68b0f10864",
+        "previous_return": 0.0
+      }
+    ],
+    "model_starts": 0,
+    "new_allocations": 0,
+    "registry_cursor_change": 0,
+    "registry_before_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+    "contract": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-replay01/CONTRACT.json",
+    "contract_sha256": "20cba1ef5034c40ec63024e988498940f780ddb61b6d28369d6535fa3281824e",
+    "route": "Broker.evaluate({source,fold:exploration,seeds:[100001875],max_decisions:50000}, request_id), then Experiments.history(history,start,count<=128,fields=None)",
+    "retry": false,
+    "old_B2_B4_and_bridge": "remain off",
+    "episode_calls_completed": 2,
+    "native_frames": 13310,
+    "returns": {
+      "pair3-full": 300.0,
+      "pair3-short": 0.0
+    },
+    "natural_ends": 2,
+    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-replay01/RESULT.json",
+    "result_sha256": "5061962182f08f5559e061037953d63aaced8d67f6e774277161445a13580b3d",
+    "registry_after_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+    "posthoc_not_independent_final": true,
+    "further_starts_planned": false
+  },
   "paper_briefing_ablation01_20261017": {
     "status": "consumed_completed_with_one_operator_aborted_delivery",
     "scope": "Separate from-scratch short/full public-documentation package ablation; one operator-aborted full delivery remains missing. No robust effect, inference, pooling or original SBR/bridge continuation.",

@@ -1,0 +1,16 @@
+{
+  "child_pid": 59534,
+  "identity": {
+    "pid": 59534,
+    "parent_pid": 59523,
+    "uid": 501,
+    "started_at": [
+      1792275996,
+      185916
+    ]
+  },
+  "controller_pid": 59523,
+  "started_at_utc": "2026-10-17T22:26:36.187705+00:00",
+  "policy_sha256": "f64c0351e0e037d834f6bbdc7aaa95d284535d2a7fbd4dbfd209941d8f4fca76",
+  "contract_sha256": "20cba1ef5034c40ec63024e988498940f780ddb61b6d28369d6535fa3281824e"
+}

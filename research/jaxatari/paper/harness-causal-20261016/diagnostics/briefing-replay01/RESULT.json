@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "status": "two_completed_descriptive_replays",
+  "ended_at_utc": "2026-10-17T22:28:06.842790+00:00",
+  "kind": "posthoc_case_analysis_not_independent_final",
+  "contract_sha256": "20cba1ef5034c40ec63024e988498940f780ddb61b6d28369d6535fa3281824e",
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "runtime_identity_sha256": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7",
+  "runtime_identity_scope": "Existing selected-source/assets/interpreter/package identity reused; targeted startup file checks, not full OS/environment qualification.",
+  "selected_startup_file_pins_unchanged_after": true,
+  "policy_bytes_unchanged": true,
+  "seed": 100001875,
+  "reused_seed": true,
+  "new_reservations": 0,
+  "registry_before_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+  "registry_after_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+  "registry_cursor_change": 0,
+  "episode_calls": 2,
+  "model_starts": 0,
+  "provider_requests": 0,
+  "provider_usage": "No provider/model invoked by these replays; previous generation usage unaffected.",
+  "actual_native_frames": 13310,
+  "started_call_frame_upper_bound": 400000,
+  "runs": [
+    {
+      "label": "pair3-full",
+      "policy_sha256": "f64c0351e0e037d834f6bbdc7aaa95d284535d2a7fbd4dbfd209941d8f4fca76",
+      "seed": 100001875,
+      "episode_status": "completed",
+      "episode_end": "natural",
+      "return_value": 300.0,
+      "native_frames": 6982,
+      "decisions": 1746,
+      "prior_return": 300.0,
+      "return_matches_prior": true,
+      "action_counts": {
+        "1": 47,
+        "0": 401,
+        "4": 347,
+        "2": 476,
+        "3": 475
+      },
+      "first_action": 1,
+      "history_rows_including_initial": 1747,
+      "outer_exit": {
+        "exit_code": 0,
+        "ended_at_utc": "2026-10-17T22:26:41.762099+00:00",
+        "monotonic_seconds": 5.576748041989049,
+        "wall_seconds": 5.576499938964844,
+        "kernel_identity_after_wait": null,
+        "stop_receipt": null
+      },
+      "child_end": {
+        "ended_at_utc": "2026-10-17T22:26:41.630667+00:00",
+        "pid": 59534,
+        "monotonic_seconds": 4.534904041996924,
+        "wall_seconds": 4.5347020626068115,
+        "error": null,
+        "close_error": null,
+        "broker_closed": true,
+        "broker_close_errors": []
+      },
+      "broker_budget": {
+        "seconds_remaining": 595.7578427791595,
+        "charged_native_frames": 6982,
+        "completed_native_frames": 6982,
+        "native_frame_budget": 200000,
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "public_history_bytes": 933550,
+        "public_history_byte_budget": 536870912,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              100001875
+            ],
+            "reusable": true
+          },
+          "validation-a": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "validation-b": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        },
+        "public_history_native_frames": 6982,
+        "storage_contract": null,
+        "durable_receipt_bytes": null,
+        "durable_receipts": null,
+        "durable_checkpoint_failed": false,
+        "broker_database_bytes": null,
+        "broker_close_errors": [],
+        "telemetry_failure_type": null,
+        "broker_state_contract": "volatile"
+      },
+      "raw_panel_sha256": "d9fb0702bba44d6ade4357a1e0739d186f449a244449b94e6a11b4d111c7ebb0",
+      "public_history_gzip_sha256": "2dda40dda365d089d4b00ff42a42b7049e770fcbf9a54cce58825da041e15e6c"
+    },
+    {
+      "label": "pair3-short",
+      "policy_sha256": "faaa1c58f8af7e9f51f00816529841fb4f6ce32d429906ecec3a7f68b0f10864",
+      "seed": 100001875,
+      "episode_status": "completed",
+      "episode_end": "natural",
+      "return_value": 0.0,
+      "native_frames": 6328,
+      "decisions": 1582,
+      "prior_return": 0.0,
+      "return_matches_prior": true,
+      "action_counts": {
+        "1": 266,
+        "0": 251,
+        "4": 293,
+        "2": 119,
+        "3": 653
+      },
+      "first_action": 1,
+      "history_rows_including_initial": 1583,
+      "outer_exit": {
+        "exit_code": 0,
+        "ended_at_utc": "2026-10-17T22:26:46.388748+00:00",
+        "monotonic_seconds": 4.6238715420040535,
+        "wall_seconds": 4.623666763305664,
+        "kernel_identity_after_wait": null,
+        "stop_receipt": null
+      },
+      "child_end": {
+        "ended_at_utc": "2026-10-17T22:26:46.184408+00:00",
+        "pid": 59544,
+        "monotonic_seconds": 4.065350375007256,
+        "wall_seconds": 4.065169811248779,
+        "error": null,
+        "close_error": null,
+        "broker_closed": true,
+        "broker_close_errors": []
+      },
+      "broker_budget": {
+        "seconds_remaining": 596.2058050632477,
+        "charged_native_frames": 6328,
+        "completed_native_frames": 6328,
+        "native_frame_budget": 200000,
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "public_history_bytes": 856047,
+        "public_history_byte_budget": 536870912,
+        "development_folds": {
+          "exploration": {
+            "seeds": [
+              100001875
+            ],
+            "reusable": true
+          },
+          "validation-a": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          },
+          "validation-b": {
+            "folds_total": 2,
+            "folds_consumed": 0,
+            "folds_remaining": 2
+          }
+        },
+        "public_history_native_frames": 6328,
+        "storage_contract": null,
+        "durable_receipt_bytes": null,
+        "durable_receipts": null,
+        "durable_checkpoint_failed": false,
+        "broker_database_bytes": null,
+        "broker_close_errors": [],
+        "telemetry_failure_type": null,
+        "broker_state_contract": "volatile"
+      },
+      "raw_panel_sha256": "bea80ad6023515934f7e2f770e11079e9cfded564b75db5e3dabac77f593743e",
+      "public_history_gzip_sha256": "7b07d3577aa5aa40b437355601ca27bccfa834bd8dbd2c0ea6235d55c482ae84"
+    }
+  ],
+  "full_positive_reward_events": [
+    {
+      "label": "pair3-full",
+      "decision_index": 943,
+      "native_frame_end": 3772,
+      "reward": 25.0,
+      "action": 1,
+      "previous_action": 3,
+      "last_fire_decision": 943
+    },
+    {
+      "label": "pair3-full",
+      "decision_index": 1141,
+      "native_frame_end": 4564,
+      "reward": 125.0,
+      "action": 0,
+      "previous_action": 0,
+      "last_fire_decision": 1138
+    },
+    {
+      "label": "pair3-full",
+      "decision_index": 1191,
+      "native_frame_end": 4764,
+      "reward": 125.0,
+      "action": 1,
+      "previous_action": 0,
+      "last_fire_decision": 1191
+    },
+    {
+      "label": "pair3-full",
+      "decision_index": 1213,
+      "native_frame_end": 4852,
+      "reward": 25.0,
+      "action": 0,
+      "previous_action": 0,
+      "last_fire_decision": 1191
+    }
+  ],
+  "windows_file": "SCORE_WINDOWS.json",
+  "window_count": 4,
+  "window_radius_decisions": 3,
+  "windows_sha256": "b3f50fcde798102bd455d26dae2bd991038218b23b1c882b4d091c41039caf97",
+  "observations": [
+    "Full and Short reproduce earlier same-policy/same-seed returns300/0 and exact episode frame counts6982/6328; reused-case check, not independent performance evidence.",
+    "Full positive increments at decisions943/1141/1191/1213 (native frame ends3772/4564/4764/4852):25/125/125/25. Current actions FIRE/NOOP/FIRE/NOOP; preceding actions RIGHT/NOOP/NOOP/NOOP.",
+    "At943 Full moves RIGHT before FIRE; Bomb(93,166), player(84,164) before action. At1191 a stationary pre-window at x107 precedes NOOP-to-FIRE; MagicBomb(115,94), player(107,92).",
+    "At1141 reward125 occurs under NOOP3decisions after FIRE; player x97→98. At1213 reward25 occurs under NOOP22decisions after FIRE; player x86→85. NOOP does not imply zero horizontal displacement.",
+    "Short at matched indices has no rewards and different states:943 RIGHT x121→122/y212;1141 FIRE without observed movement at(139,190);1191 UP y240→242/x140;1213 Player absent.",
+    "Both request FIRE on their first decision; simple first-action immediate-jump-versus-wait contrast does not hold. A public FIRE request alone does not prove an executed jump."
+  ],
+  "limits": [
+    "Decision rows aggregate up to4native frames; no native-frame event ordering, bomb collision identity, hidden velocities or reward cause labels exported.",
+    "Bomb proximity and player motion are temporal co-occurrences, not proof that a particular bomb or action caused reward.",
+    "Matched Short indices are descriptive passages, not matched states or controlled counterfactuals.",
+    "Posthoc successful Fullpair3 and already evaluated seed; no generalization, causal briefing effect, hypothesis test, retry or expansion.",
+    "Existing synchronous Broker with volatile frame accounting/public SQLite history; no new crash durability, telemetry quota or universal process-isolation claim."
+  ],
+  "continuation": "STOP: exactly two approved replays completed; no further studies/B2–4/bridge starts.",
+  "mechanism_interpretation": "H1 (specific waiting/pending-to-standing-jump mechanism) is neither established nor refuted. Decision1191 is compatible with NOOP-to-FIRE after position stasis;943 follows RIGHT;1141 follows FIRE1138 with continued horizontal motion;1213 occurs in an existing vertical phase. Internal pending activation is not observed. Public first-action FIRE equality does not refute an internal later waiting mechanism."
+}

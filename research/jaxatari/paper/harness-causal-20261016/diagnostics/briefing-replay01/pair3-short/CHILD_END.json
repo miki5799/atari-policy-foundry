@@ -1,0 +1,10 @@
+{
+  "ended_at_utc": "2026-10-17T22:26:46.184408+00:00",
+  "pid": 59544,
+  "monotonic_seconds": 4.065350375007256,
+  "wall_seconds": 4.065169811248779,
+  "error": null,
+  "close_error": null,
+  "broker_closed": true,
+  "broker_close_errors": []
+}
