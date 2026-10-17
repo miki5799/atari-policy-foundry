@@ -1,0 +1,440 @@
+{
+  "analysis": {
+    "exclusions": "Do not pool with parent-code 5K revisions, the short/full documentation ablation, historical high scores, or stopped original SBR runs. No confirmatory or isolated-feedback-effect claim.",
+    "interpretation": "Both useful: both feasible in this draw; both weak: historical performance unreplicated here; autonomous only: whole autonomous package candidate for a future single-component ablation; controlled only: autonomy unnecessary in this draw, future independent regime replications if scientifically warranted; missing: report delivery/cause and do not infer performance. No positive-score gate or automatic follow-on.",
+    "missingness": "No zero imputation, no replacement or selecting an earlier C. Separate policy/interface/action failure from service/infrastructure failure where evidenced; unknown cause stays unknown. Incomplete panels have no invented full-panel mean.",
+    "report": "Delivery/eligible final submission, all actual starts, runtime and source hashes, raw episode returns, mean only for complete valid F2, resource/timing coverage and technical failures. One descriptive autonomous-minus-controlled final mean difference only if both complete.",
+    "unit": "Two independent fresh learner searches in one fixed game/pair; the two common final seeds are nested measurements, not independent learner replications and not guaranteed distinct initial dynamics."
+  },
+  "approval": {
+    "remaining_decisions": [
+      "Root review of scientific plan, exact pair allocation hash and preview",
+      "Separate explicit reservation authorization before execute_pair",
+      "Readback-bound controlled search plan plus separate concrete learner/game execution decision after review"
+    ],
+    "scope": "Preparation and exactly one read-only preview only. Neither seed reservation nor learner/game execution is authorized."
+  },
+  "autonomous": {
+    "capsule_manifest": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/capsule-manifest.json",
+      "sha256": "081804ce127114573fe387aaddaac8bdf84f6fd609dc6643d3de557ecff56333"
+    },
+    "completion_contract": {
+      "admission": "reject-active-jobs-then-stop-new-learning-requests-and-reservations",
+      "automatic_retry_or_resume": false,
+      "closure": "existing-known-live-owned-tree-stop-only",
+      "freeze": "closed-stable-accounting-no-pending-or-uncertain-and-same-current-policy",
+      "natural_native_exit": "unqualified-fail-closed",
+      "policy": "current-single-file-policy.py-sha256",
+      "protocol": "held-finish-ready-v1",
+      "request": "hold-tool-without-success-response",
+      "voluntary_under_frame_ceiling": true
+    },
+    "declared_learning_frame_cap": 100000,
+    "exported_config": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/config.json",
+      "sha256": "05d2ee5dce0db018d3ea862f8f4623e1f11b274f557114c5f3f57ab63e57f6f6",
+      "status": "prepared-not-launched"
+    },
+    "final_submission": "Current policy at eligible held finish; native protected validation-a and validation-b obligations remain. Natural CLI exit is not a replacement for held-finish closure.",
+    "fresh_capsule_files": [
+      "AGENTS.md",
+      "GAME.md",
+      "RUN.md",
+      "TOOLS.md",
+      "environment.py",
+      "lab.py"
+    ],
+    "learning_seconds": 7200,
+    "mode": "Unchanged native held-finish autonomous supervisor, tools/trajectories, persistent context and free within-budget experimentation. One learner launch, no restart/resume or model switch.",
+    "protected_folds": {
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "public_exploration_starts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "run_id": "paper-regime-bridge-v1-autonomous-20261018",
+    "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous",
+    "storage_contract": {
+      "checkpoint_bytes": 536870912,
+      "database_bytes": 3221225472,
+      "history_branches": 4096,
+      "history_bytes": 536870912,
+      "history_rows": 104096,
+      "learning_frame_ceiling": 100000,
+      "ledger_reservations": 100000,
+      "receipt_bytes": 1073741824,
+      "receipts": 116384,
+      "request_raw_bytes": 300000,
+      "response_raw_bytes": 314572800,
+      "schema": "foundry-bounded-storage-v1"
+    },
+    "telemetry_contract": {
+      "admission": "conservative-nonrefundable-worst-case-event-slots",
+      "archive_reserve_bytes": 1595932672,
+      "control_bytes": 65536,
+      "disk_admission": "conservative-current-free-space-not-exclusive-reservation",
+      "event_slots": 65536,
+      "learning_frame_ceiling": 100000,
+      "log_bytes": 1073741824,
+      "max_event_bytes": 16384,
+      "native_stderr_bytes": 16777216,
+      "native_stdout_bytes": 268435456,
+      "schema": "foundry-bounded-telemetry-v1",
+      "streams": 32,
+      "write_failure": "terminal-poison-preserve-accounted-effects"
+    }
+  },
+  "common": {
+    "action_repeat": 4,
+    "cli": {
+      "path": "/Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex",
+      "sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+      "version_from_qualification_not_invoked": "codex-cli 0.160.0"
+    },
+    "game": "kingkong",
+    "initialization": "Both fresh from scratch, no parent policy or historical policies, results, strategy findings or coordination histories. No first-arm final results enter the second learner. Own within-run histories are allowed only by each declared regime.",
+    "model": "gpt-6.1-sol",
+    "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+    "objective": "Cumulative unclipped native return until natural end or the same final horizon.",
+    "policy_worker": {
+      "python_path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+      "source_pins": {
+        "policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "scaffolds/common/kingkong_sensor.py": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "scaffolds/common/projection.py": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "scaffolds/common/runtime.py": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead"
+      }
+    },
+    "public_facts": {
+      "binding": "Exact byte suffix of both controlled brief and exported autonomous RUN.md. Full prompts, tool instructions, cwd and timestamp contexts are not asserted identical.",
+      "bytes": 7428,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/BRIDGE_PUBLIC_FACTS.md",
+      "sha256": "12d11ce39b8484fa3c4b1da73d21aa776c9b62b167ee0a664bdcf8fc011a26d8"
+    },
+    "qualification": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/learner-context-qualification.json",
+      "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+    },
+    "reasoning_effort": "xhigh",
+    "runtime_identity": {
+      "comparison": "Same source/assets/interpreter hashes and package metadata after only replacing the core checkout path prefix with the bridge checkout prefix. Existing supervisor.runtime_identity read-only function was evaluated without importing its module or games; no Broker/environment constructed.",
+      "file_count": 4265,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/inputs/runtime-identity.json",
+      "prior_core_identity": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal02/inputs/runtime-identity.json",
+        "sha256": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7"
+      },
+      "scope": "Selected source/assets/interpreter hashes plus package metadata; not all dependency files or full OS image.",
+      "sha256": "f56b07d0f2056ae547bbf5572d444c6cd4fcab68fc91225a5386cf973f5e7639"
+    },
+    "startup_noop_frames": 0,
+    "sticky_probability": 0.0
+  },
+  "controlled": {
+    "arm": "R",
+    "brief": {
+      "bytes": 8828,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/KINGKONG_BRIDGE_BRIEF.md",
+      "sha256": "70201461c1f88d0fe4d1128f9f2a6612e072f2c07cdd730eacff73ddc704767e"
+    },
+    "declared_learning_frame_cap": 100000,
+    "final_submission": "C4 only, exact source/hash; no ranking or fallback if C4 unavailable.",
+    "generation": "Exactly four caller-consumed attempt slots, including invalid, timeout, aborted or unstarted terminal slots; fresh contexts, 900s until stop begins per attempted native turn, no repair/retry/resume/replacement. Completed without source remains completed/not_submitted. Final JSON exactly one string source; no fence repair.",
+    "generation_identity": {
+      "catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "cleanup_wait_seconds": 5,
+      "cli": {
+        "path": "/Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex",
+        "sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+        "version_from_qualification_not_invoked": "codex-cli 0.160.0"
+      },
+      "limits": {
+        "response_bytes": 1048576,
+        "source_bytes": 200000,
+        "stderr_bytes": 2097152,
+        "stdout_bytes": 33554432
+      },
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "seconds_until_stop_begins": 900,
+      "source_pins": {
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/completion.py": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry_contract.py": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/learner-context-qualification.json": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/learner-model-catalog.json": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/diagnose_generation.py": "4f6feaddbea6c15e27637de4357c7ddbd883291a623b1323db32ce0525d86afe",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/generation_adapter.py": "27b7634b4e251e392b146eba782d1a1046bd5484016888a52d17318d194181a0"
+      },
+      "tool_boundary": {
+        "disabled_features": [
+          "plugins",
+          "remote_plugin",
+          "apps",
+          "hooks",
+          "multi_agent",
+          "image_generation",
+          "computer_use",
+          "browser_use",
+          "goals",
+          "shell_tool",
+          "view_image",
+          "code_mode_host",
+          "sleep_tool",
+          "skill_search",
+          "tool_suggest",
+          "workspace_dependencies",
+          "shell_snapshot",
+          "enable_request_compression"
+        ],
+        "information_isolation_proven": false,
+        "positive_file_tool_control": "open"
+      }
+    },
+    "generation_roots": [
+      "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60",
+      "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb",
+      "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7",
+      "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5"
+    ],
+    "k": 4,
+    "learning": "Only admitted C1-C3 get A2, each at most 5000 native frames/1250 decisions; same public reusable exploration seeds 0,1. No A4 and no V panel.",
+    "learning_episode_calls_max": 6,
+    "model_input": "Frozen common controlled brief plus freshly constructed whitelist prior_attempts: own previous source/admission status, and only complete A scalar mean or permitted missing/error status. Assignment labels and private seeds/results excluded.",
+    "panel_starts": {
+      "A": [
+        {
+          "episode_id": "A1",
+          "seed": 0
+        },
+        {
+          "episode_id": "A2",
+          "seed": 1
+        }
+      ]
+    },
+    "prefinal_seconds_until_stop_begins": 7200,
+    "protected_folds_not_used": {
+      "validation-a": [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "validation-b": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          20,
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "run_id": "paper-regime-bridge-v1-controlled-20261018",
+    "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled",
+    "scheduled_learning_max_frames": 30000,
+    "timeouts": {
+      "cleanup_seconds": 30,
+      "final_episode_seconds": 600,
+      "generation_stop_seconds": 900,
+      "panel_seconds": 600,
+      "prefinal_seconds": 7200
+    }
+  },
+  "coordination": {
+    "latest_replay_added_reservations": 0,
+    "ledger_files": [
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42/consolidation/CONSUMED_PANELS.json",
+        "sha256": "5a4e535b2de3440b6ba375971b7b3144dd89ad76979e4d245a13478b9e70ed21"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/RESUMED_RESULT.json",
+        "sha256": "2179ec07a85e6ca361435bcc91d11cb03f4a6db13d967f9bd3a26033e8e83a8e"
+      },
+      {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-replay01/RESULT.json",
+        "sha256": "5061962182f08f5559e061037953d63aaced8d67f6e774277161445a13580b3d"
+      }
+    ],
+    "main_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42",
+    "main_commit_at_prepare": "cb49a52a16c351ef407a41ac95da5c9ea2331339",
+    "older_B2_B3_B4_remain_stopped": true,
+    "original_52_starts_retained_unused": true
+  },
+  "created_at_utc": "2026-10-17T22:30:43.273394+00:00",
+  "final_panel": {
+    "aggregate_final_frame_upper_bound": 800000,
+    "assignment_rule": "Exactly the current authoritative next_seed and next_seed+1, checked against canonical ledger and newer reservation/results. Shared only by these two regimes; execute_pair must later reserve both rows together.",
+    "decisions_each": 50000,
+    "episode_calls_max": 4,
+    "episode_seconds_until_stop_begins": 600,
+    "f_starts": [
+      {
+        "episode_id": "F1",
+        "seed": 100001877
+      },
+      {
+        "episode_id": "F2",
+        "seed": 100001878
+      }
+    ],
+    "native_frames_each": 200000,
+    "scoring": "Existing frozen native bounded-raw-return scorer, same runtime and F2. Report both raw episode returns, eligibility, complete-panel mean only when fully valid and unchanged.",
+    "selection": "No common score-based selection; controlled C4 only and autonomous current_policy_at_finish. No exposure of final scores to either learner.",
+    "status": "proposed_unreserved"
+  },
+  "order": {
+    "execution": "Separately supervised, controlled first then autonomous. No automatic two-run loop.",
+    "file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/BRIDGE_ORDER.json",
+    "learning_run_order": [
+      "controlled",
+      "autonomous"
+    ],
+    "method": "Reuse the archived one secrets.randbelow(2) draw; no redraw",
+    "sha256": "94394123e997e54702d0f0584923b62078593dfa9e2a0a5befed1ced28d26779"
+  },
+  "question": "In one fresh KingKong pair with identical public game facts and pinned model/runtime, can controlled R4 and the native autonomous learner each produce an eligible end policy and measured final returns under the historically pilot-motivated 100K/7200s declared learning budgets?",
+  "registry_before": {
+    "next_seed": 100001877,
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "runs": 171,
+    "sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f"
+  },
+  "resources": {
+    "autonomous_learner_launches_max": 1,
+    "autonomous_storage_and_telemetry": "The exact unchanged 100K native profiles in exported config, not enlarged.",
+    "controlled_generation_starts_max": 4,
+    "controlled_native_capture_limits": {
+      "response_bytes": 1048576,
+      "source_bytes": 200000,
+      "stderr_bytes": 2097152,
+      "stdout_bytes": 33554432
+    },
+    "external_execution_mode": "Later authorized require_escalated outer supervision only; unchanged inner learner sandbox and sanitized capsule. No auth read or launch in preparation.",
+    "final_charged_native_frames": null,
+    "frame_reporting": "Keep actual reported, exact-supported, unknown, and started-call upper bounds separate; final helpers do not have an authoritative charged ledger.",
+    "inference_scope": "No enforced equal token/money/provider-request cap. Explicit native launch/slot counts and wall/monotonic limits do not bound hidden provider retries or make compute identical.",
+    "money_cap": null,
+    "planned_learning_frame_upper_bound": 130000,
+    "planned_total_native_frame_upper_bound": 930000,
+    "provider_request_cap": null,
+    "sum_of_declared_broker_caps_plus_final_caps": 1000000,
+    "timing_scope": "Controlled outer monotonic7200s prefinal plus F2 window2*(600+30)s; autonomous existing wallclock7200s learning monitor plus concurrent F2 workers/600s episode wait. Cleanup30s is planning reserve, not a hard cleanup guarantee; no equal global hardwall or OS-wide orphan guarantee. Preserve wall and monotonic durations.",
+    "token_cap": null
+  },
+  "schema_version": 1,
+  "scope": "One bounded descriptive regime/mechanism-feasibility pilot, not identification of feedback, autonomy components, superiority, equivalence, or a population effect. No repeat-until-positive rule.",
+  "source": {
+    "clean_at_prepare": true,
+    "commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+    "contract": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/REGIME_BRIDGE.md",
+      "sha256": "5e3229c14bb0d5772ba432662a12b1894556b00aabee1ffdb7876450796948fd"
+    },
+    "native_runtime_base_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017",
+    "source_pins": {
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/broker.py": "8542dc0bc53df34545c7099a687b6dc516676bb7f45cf98b09038c70a1a88197",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/completion.py": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/folds.py": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/kingkong_sensor.py": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/projection.py": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/runtime.py": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/supervisor.py": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/telemetry_contract.py": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/games/kingkong/GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/games/kingkong/SCHEMA.md": "3f842a5637051c2912069dec1a63bbf06dbd2cf0dd2249030ebe83ca65526965",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/learner-context-qualification.json": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/learner-model-catalog.json": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/prepare.py": "0727a000f4686a84be004dae6a843308878bfcee5b4e25714dec6d35b5d89481",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/template/AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/template/RUN.md": "550f18db40101ea4562e6f343cbed0d4063c70156c9729f702fcd0076938375d",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/template/TOOLS.md": "8355858734002e7860c8b811705b76c516e54d7ff8da7ae2643bfb27474e261a",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/template/environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/template/lab.py": "1528b90fd181ec1c679241a689a3873656fde079a0530a5e4b023fed7043d8b1",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/BRIDGE_ORDER.json": "94394123e997e54702d0f0584923b62078593dfa9e2a0a5befed1ced28d26779",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/BRIDGE_PUBLIC_FACTS.md": "12d11ce39b8484fa3c4b1da73d21aa776c9b62b167ee0a664bdcf8fc011a26d8",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/KINGKONG_BRIDGE_BRIEF.md": "70201461c1f88d0fe4d1128f9f2a6612e072f2c07cdd730eacff73ddc704767e",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/diagnose_generation.py": "4f6feaddbea6c15e27637de4357c7ddbd883291a623b1323db32ce0525d86afe",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/evaluation_adapter.py": "b3c57280767afbab74be3be43735a61f43d11a190f15b0dd313dde0315e80f00",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/feedback_core.py": "a2625ae967e7931a7d85f0f52aa834fa6efa003be844b140e6697d2846695d99",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/generation_adapter.py": "27b7634b4e251e392b146eba782d1a1046bd5484016888a52d17318d194181a0",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/generation_runner.py": "9dd6393903b3197aa7cb4c4491382ceea0f1627cd8044b9f49bb6d555e3f5399",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/policy_admission.py": "83d8ef59abbaf867cccf8cb3baeffb04924203b35c4d3f16225fd427a15be261",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/regime_bridge.py": "65e463e87c0260fe646a6c67c42620f6c65821f4c1e441b5287a7ec10fd35b16",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/search_driver.py": "0ef60b99d1797c2dd1b460a861ffaa7cb1e2088ab71ef735c6b59fed232eedf1",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/study_evaluator.py": "7cd86ddf55c57791f1cbfc319792f7bdc90c06c4ed41a3b285d5b346662454f3",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/studies/feedback-pilot-v1/study_final.py": "2d353a56b1a09829878f4250ce806324b6b02e99b83ef48cf44664b1cbf36aa9"
+    }
+  },
+  "status": "prepared_not_reserved_not_executed",
+  "study_id": "paper-regime-bridge-v1-20261018"
+}

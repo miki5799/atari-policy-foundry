@@ -1,0 +1,74 @@
+{
+  "status": "reserved_unused_verified",
+  "registry_before_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+  "registry_after_sha256": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
+  "rows_before": 171,
+  "rows_after": 173,
+  "cursor_before": 100001877,
+  "cursor_after": 100001879,
+  "all_171_prior_rows_unchanged": true,
+  "assigned_ids": [
+    "paper-regime-bridge-v1-autonomous-20261018",
+    "paper-regime-bridge-v1-controlled-20261018"
+  ],
+  "shared_f_starts": [
+    {
+      "episode_id": "F1",
+      "seed": 100001877
+    },
+    {
+      "episode_id": "F2",
+      "seed": 100001878
+    }
+  ],
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "controlled_receipt_matches_preview": true,
+  "autonomous_config_matches_preview": true,
+  "controlled_root_absent": true,
+  "autonomous_private_absent": true,
+  "new_model_starts": 0,
+  "new_game_frames": 0,
+  "artifacts": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/PAIR_PLAN.json": {
+      "sha256": "c70ab72760907ac3074a6edc3175e58a80f5e4f1a84a84c731beb1c7fd324021",
+      "bytes": 11417
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/SCIENTIFIC_PLAN.json": {
+      "sha256": "269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6",
+      "bytes": 30681
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/CONTROLLED_SEARCH_PLAN_DRAFT.json": {
+      "sha256": "bd591e3a15a8f4a35b28340cce85b5351b4b531d338d00177837e87ae3c82137",
+      "bytes": 832836
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/ROOT_RESERVATION_APPROVAL.json": {
+      "sha256": "964114de8ddf50f8eb9318799ab22736e58cac5b5629b9f7616f86a338184ac6",
+      "bytes": 859
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/reservation/INTENT.json": {
+      "sha256": "9b30ee924aa0deb50096c1f274dad6ca07d921fa2647e1cfced56d525c3ee04a",
+      "bytes": 12192
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/reservation/registry-before.json": {
+      "sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+      "bytes": 305077
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/reservation/controlled-reservation.json": {
+      "sha256": "87f67ad412474d3c83460b96143f9ec4695740312272ea6fcb78f05eebe64e5c",
+      "bytes": 843
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/proposal01/reservation/RECEIPT.json": {
+      "sha256": "f5940cd4c19eb7c4f291736e1aea868ead4e934cd32cdd59e5759829d482b273",
+      "bytes": 28659
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/config.json": {
+      "sha256": "75fbe8fa6f48210b242ba91eafbdc9bf409ede3b7c75fb69beba3d47beaa6fbc",
+      "bytes": 9844
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/reservation.json": {
+      "sha256": "75fbe8fa6f48210b242ba91eafbdc9bf409ede3b7c75fb69beba3d47beaa6fbc",
+      "bytes": 9844
+    }
+  }
+}

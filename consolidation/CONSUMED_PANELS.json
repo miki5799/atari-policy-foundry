@@ -1,4 +1,34 @@
 {
+  "paper_regime_bridge_v1_20261018": {
+    "status": "reserved_unused_exact_pair_execution_authorized",
+    "game": "kingkong",
+    "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+    "scientific_plan_sha256": "269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6",
+    "controlled_plan_sha256": "e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11",
+    "autonomous_config_sha256": "75fbe8fa6f48210b242ba91eafbdc9bf409ede3b7c75fb69beba3d47beaa6fbc",
+    "evaluation_seeds": [
+      100001877,
+      100001878
+    ],
+    "shared_between": [
+      "controlled",
+      "autonomous"
+    ],
+    "registry_rows": 173,
+    "registry_cursor": 100001879,
+    "registry_sha256": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
+    "prior_171_rows_unchanged": true,
+    "starts_so_far": 0,
+    "game_frames_so_far": 0,
+    "planned_native_frames_max": 930000,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/proposal01/EXECUTION_AUTHORIZATION.json",
+    "record_sha256": "47c4141caaf1eb6e389e104d80e8e9ad9e1fe562e0e58208f97beb09cbfec4e7",
+    "approval_reference": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0.",
+    "old_B2_B4": "remain halted",
+    "retry_resume_replacement": false
+  },
   "paper_briefing_replay01_20261018": {
     "status": "consumed_two_completed_reused_diagnostic_replays",
     "scope": "explicitly reused diagnostic seed from completed briefing-ablation01, neither fresh final nor independent evidence",

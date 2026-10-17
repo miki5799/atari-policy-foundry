@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T22:34:54.009465+00:00",
+  "approval_reference": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0.",
+  "scope": "exactly one controlledR4 then one autonomous learner; no repeat/resume/repair/replacement or further pairs",
+  "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+  "approved_controlled_plan_sha256": "e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11",
+  "approved_controlled_file_sha256": "bd591e3a15a8f4a35b28340cce85b5351b4b531d338d00177837e87ae3c82137",
+  "scientific_plan_sha256": "269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6",
+  "autonomous_config_sha256": "75fbe8fa6f48210b242ba91eafbdc9bf409ede3b7c75fb69beba3d47beaa6fbc",
+  "registry_sha256": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
+  "f2": [
+    100001877,
+    100001878
+  ],
+  "order": [
+    "controlled",
+    "autonomous"
+  ],
+  "controlled": {
+    "max_generation_starts": 4,
+    "generation_stop_seconds": 900,
+    "prefinal_seconds": 7200,
+    "frame_cap": 100000,
+    "planned_A_frames_max": 30000,
+    "A2_only_slots": [
+      1,
+      2,
+      3
+    ],
+    "final_submission": "C4 only; no fallback or V selection"
+  },
+  "autonomous": {
+    "max_learner_starts": 1,
+    "learning_seconds": 7200,
+    "frame_cap": 100000,
+    "held_finish": true
+  },
+  "final": {
+    "episodes_max": 4,
+    "per_episode_frames": 200000,
+    "per_episode_stop_seconds": 600
+  },
+  "planned_native_frames_max": 930000,
+  "declared_caps_plus_finals": 1000000,
+  "hard_token_request_money_caps": false,
+  "temporary_operational_context": "Outer require_escalated, /usr/bin/caffeinate -i utility-bound around each unchanged supervisor lifecycle; no persistent settings or inner argv edits. Controlled monotonic deadlines and autonomous wall deadlines remain distinct.",
+  "lifecycle_rule": "After controlled terminal reconciliation, start autonomous once without score/policy eligibility gate unless concrete unresolved lifecycle/identity/information integrity error; no controlled history/finals into autonomous capsule.",
+  "old_B2_B4": "remain halted"
+}

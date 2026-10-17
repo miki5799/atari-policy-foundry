@@ -1,5 +1,21 @@
 # Current research state
 
+## Paper regime bridge: exact pair reserved and execution authorized — 18 October 2026
+
+Separate one-pair contract269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6:
+controlledR4→autonomous, both from scratch, Sol6.1/xhigh and identical public facts.
+Source8d115e34253698ea6dd9a9c08d397adf44f5da93; four controlled900s turns,
+A2 only C1–C3, C4-only/nofallback, then unchanged autonomous held-finish supervisor.
+Separate100K/7200s learning caps; shared F2=100001877/100001878, each200K/600s.
+Registry173/cursor100001879, a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235;
+all171prior rows unchanged. Planned≤930Kframes, no token/money hardcap.
+Prestart package+authentic receipts+Root execution reference:
+research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/PRESTART_MANIFEST.json.
+At this prestart archive: zero learner/game calls. No retries/resumes/replacement,
+no score gate before autonomous; concrete unresolved lifecycle/identity/info error
+suspends further start. Temporary utility-bound caffeinate-i for each supervisor,
+inner flags unchanged. Old B2–4 remain halted; earlier probes stay separate.
+
 ## Paper posthoc public-history replays completed — 18 October 2026 (Berlin)
 
 Exactly two diagnostic calls reused seed100001875 with unchanged briefing-ablation01
