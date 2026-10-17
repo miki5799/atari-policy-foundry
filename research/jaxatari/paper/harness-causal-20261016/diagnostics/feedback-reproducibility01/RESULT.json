@@ -1,0 +1,1625 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "scope": "separate3pair generation-variation probe; previous feasibility not pooled; old SBR blocked",
+  "contract_sha256": "5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c",
+  "order_draw_sha256": "074ecd84889089c0aa16606099fff92fd217c2f5edd5c7b4f840afde2d8bf464",
+  "serial_order": [
+    "pair1-B",
+    "pair1-R",
+    "pair2-B",
+    "pair2-R",
+    "pair3-R",
+    "pair3-B"
+  ],
+  "suspension_reason": null,
+  "generation_start_opportunities": 6,
+  "native_generation_starts": 6,
+  "admitted_children": 6,
+  "generation": {
+    "pair1-B": {
+      "pair": 1,
+      "arm": "B",
+      "status": "admitted",
+      "candidate_sha256": "44c330937cf4ca06cea5b209bd4da422e21d40d0256f46724cb089ee39733954",
+      "source_bytes": 33855,
+      "controller_wall_seconds": 684.8729610443115,
+      "controller_monotonic_seconds": 684.8980505000072,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "e0291d8279d75b8c0c7c114f3c73b490df00d09dd2b8b5ab8d0703281d9f2c12",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14175,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 29420,
+              "reasoning_output_tokens": 19620
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14175,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14175
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 29420,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 29420
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 19620,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 19620
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "36849b8fffaf35f818a342b726dfb56e0ae17ef54d9d9d496e38d173a4ec1c12"
+    },
+    "pair1-R": {
+      "pair": 1,
+      "arm": "R",
+      "status": "admitted",
+      "candidate_sha256": "bf73b2ab1b73e66e2976ac790f3d683e1f4b099c0f15e2d5094e83ef6338a570",
+      "source_bytes": 26059,
+      "controller_wall_seconds": 622.9725298881531,
+      "controller_monotonic_seconds": 622.9985432499961,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "0a67451a1895e4df27559bcc3701c46f343489f7240f89b9b721921cb6f2234a",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14192,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 30238,
+              "reasoning_output_tokens": 22497
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14192,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14192
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 30238,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 30238
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 22497,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 22497
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "06620b8d1f1b4aa7ebd99dce9264e2a4c797e5344df392527e3ad09180f594bc"
+    },
+    "pair2-B": {
+      "pair": 2,
+      "arm": "B",
+      "status": "admitted",
+      "candidate_sha256": "3834addbf6ab9246699f75ab7e3f28b77781e9b4611cf422d701e4b6a82b6395",
+      "source_bytes": 29170,
+      "controller_wall_seconds": 557.5653171539307,
+      "controller_monotonic_seconds": 557.5885980419989,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "594658e0967387e4787950a572fd346b5337b041529d777fc49275776f999811",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14169,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 25067,
+              "reasoning_output_tokens": 16574
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14169,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14169
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 25067,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 25067
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 16574,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 16574
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "c18016bc0af7374c7aea22471a346b840998e61ffe339e6380b649ad6ea04930"
+    },
+    "pair2-R": {
+      "pair": 2,
+      "arm": "R",
+      "status": "admitted",
+      "candidate_sha256": "15543a52fbf1aeb01e245f2c4f4bd67f4da7c6f73987fcac365fed21275e8772",
+      "source_bytes": 27033,
+      "controller_wall_seconds": 594.9199731349945,
+      "controller_monotonic_seconds": 594.9298829999898,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "3cfffb594041680f5756cb8e051408f0d40dde3ab1bb4da31e74045b4b85d6b5",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14188,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 28363,
+              "reasoning_output_tokens": 20360
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14188,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14188
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 28363,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 28363
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 20360,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 20360
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "b868978a919b025cda75ec1965251bc74daa544fc182326a072314c2dfaa2a9c"
+    },
+    "pair3-R": {
+      "pair": 3,
+      "arm": "R",
+      "status": "admitted",
+      "candidate_sha256": "958c9a9d0005c926c458fd94546ec6a7b515658332d6c994bf8f050c1b000b26",
+      "source_bytes": 28694,
+      "controller_wall_seconds": 616.5942978858948,
+      "controller_monotonic_seconds": 616.617193041995,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "d3312d4a66fa20230669b853a28cf6eabe1795e101e4319520019d34d224f02d",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14188,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 25982,
+              "reasoning_output_tokens": 17092
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14188,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14188
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 25982,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 25982
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 17092,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 17092
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "9a2c9c8ddc934695c7bd3a2bf2c946e22ca9b38c0846f4d74455d64650fca7c2"
+    },
+    "pair3-B": {
+      "pair": 3,
+      "arm": "B",
+      "status": "admitted",
+      "candidate_sha256": "e98898b9d5eeb4a55f1ed724eb4ee69fb99264c976d4c978da0f5f87b8fbd8d3",
+      "source_bytes": 34380,
+      "controller_wall_seconds": 679.5975427627563,
+      "controller_monotonic_seconds": 679.6227811249992,
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [
+          {
+            "source_ref": {
+              "sha256": "446b6d78e5002fc40448ad47996bea42383451bf7959ffd37de5b1e2dafcec00",
+              "line": 6
+            },
+            "raw_usage": {
+              "input_tokens": 14183,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 32496,
+              "reasoning_output_tokens": 22596
+            }
+          }
+        ],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": 14183,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 14183
+          },
+          "cached_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": 0,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 0
+          },
+          "output_tokens": {
+            "observed_sum": 32496,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 32496
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": 22596,
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": 22596
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "result_file_sha256": "dd7793fb6057ebc0de7ed49acc4e2e20287269c1e29eae2e625e793891ba26ff"
+    }
+  },
+  "frozen_policies": {
+    "parent": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/parent.policy.py",
+      "candidate_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+      "source_bytes": 22293
+    },
+    "pair1-B": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-B.policy.py",
+      "candidate_sha256": "44c330937cf4ca06cea5b209bd4da422e21d40d0256f46724cb089ee39733954",
+      "source_bytes": 33855,
+      "pair": 1,
+      "arm": "B"
+    },
+    "pair1-R": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-R.policy.py",
+      "candidate_sha256": "bf73b2ab1b73e66e2976ac790f3d683e1f4b099c0f15e2d5094e83ef6338a570",
+      "source_bytes": 26059,
+      "pair": 1,
+      "arm": "R"
+    },
+    "pair2-B": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-B.policy.py",
+      "candidate_sha256": "3834addbf6ab9246699f75ab7e3f28b77781e9b4611cf422d701e4b6a82b6395",
+      "source_bytes": 29170,
+      "pair": 2,
+      "arm": "B"
+    },
+    "pair2-R": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-R.policy.py",
+      "candidate_sha256": "15543a52fbf1aeb01e245f2c4f4bd67f4da7c6f73987fcac365fed21275e8772",
+      "source_bytes": 27033,
+      "pair": 2,
+      "arm": "R"
+    },
+    "pair3-R": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-R.policy.py",
+      "candidate_sha256": "958c9a9d0005c926c458fd94546ec6a7b515658332d6c994bf8f050c1b000b26",
+      "source_bytes": 28694,
+      "pair": 3,
+      "arm": "R"
+    },
+    "pair3-B": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-B.policy.py",
+      "candidate_sha256": "e98898b9d5eeb4a55f1ed724eb4ee69fb99264c976d4c978da0f5f87b8fbd8d3",
+      "source_bytes": 34380,
+      "pair": 3,
+      "arm": "B"
+    }
+  },
+  "new_common_panel_starts": [
+    100001873,
+    100001874
+  ],
+  "expected_episode_attempts_given_delivery": 14,
+  "episode_attempts": 14,
+  "valid_episodes": 14,
+  "actual_native_frames": 66266,
+  "reported_native_frame_prefix_sum": 66266,
+  "native_frame_upper_bound_started_calls": 70000,
+  "policy_panels": {
+    "parent": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    },
+    "pair1-B": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    },
+    "pair1-R": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    },
+    "pair2-B": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    },
+    "pair2-R": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        100.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 50.0
+    },
+    "pair3-R": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    },
+    "pair3-B": {
+      "expected_episodes_if_admitted": 2,
+      "admitted": true,
+      "episode_attempts": 2,
+      "valid_episodes": 2,
+      "returns_in_start_order": [
+        0.0,
+        0.0
+      ],
+      "complete_panel": true,
+      "mean_return": 0.0
+    }
+  },
+  "pair_denominator": 3,
+  "pairs": [
+    {
+      "pair": 1,
+      "B_mean_return": 0.0,
+      "R_mean_return": 0.0,
+      "R_minus_B": 0.0,
+      "complete_pair": true
+    },
+    {
+      "pair": 2,
+      "B_mean_return": 0.0,
+      "R_mean_return": 50.0,
+      "R_minus_B": 50.0,
+      "complete_pair": true
+    },
+    {
+      "pair": 3,
+      "B_mean_return": 0.0,
+      "R_mean_return": 0.0,
+      "R_minus_B": 0.0,
+      "complete_pair": true
+    }
+  ],
+  "full3pair_descriptive_mean_R_minus_B": 16.666666666666668,
+  "parent_baseline_episode_count": 2,
+  "episodes": [
+    {
+      "panel_index": 1,
+      "policy": "parent",
+      "candidate_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 4.044482231140137,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/parent.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-parent/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "parent",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42302,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:14.411393+00:00",
+        "ended_at_utc": "2026-10-17T13:47:18.980430+00:00",
+        "wall_seconds": 4.571766138076782,
+        "monotonic_seconds": 4.571938875000342
+      },
+      "error": null,
+      "episode_file_sha256": "4ff802c6a70f1e1e3a828da387c3340f86ee5c7367183e64d8fbbc3358550d3a",
+      "process_file_sha256": "edaa06916580736f24c6d718ea474dd27dd0f71d4ecd08547744d89b8d0ebed9"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair1-B",
+      "candidate_sha256": "44c330937cf4ca06cea5b209bd4da422e21d40d0256f46724cb089ee39733954",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.666749954223633,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-B.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair1-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair1-B",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42308,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:18.987907+00:00",
+        "ended_at_utc": "2026-10-17T13:47:23.174575+00:00",
+        "wall_seconds": 4.191091299057007,
+        "monotonic_seconds": 4.1912455830024555
+      },
+      "error": null,
+      "episode_file_sha256": "1dd991b27bd1f2bb9f38932e5f3ce046d0070fe9ed7ad6e85af9056c0f366e2c",
+      "process_file_sha256": "1208f47c4363c03e12c99389a3d409b46bd87cee520c43f329fd8c9845b02563"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair1-R",
+      "candidate_sha256": "bf73b2ab1b73e66e2976ac790f3d683e1f4b099c0f15e2d5094e83ef6338a570",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.162299871444702,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-R.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair1-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair1-R",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42312,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:23.181431+00:00",
+        "ended_at_utc": "2026-10-17T13:47:26.813771+00:00",
+        "wall_seconds": 3.6362240314483643,
+        "monotonic_seconds": 3.6363600000040606
+      },
+      "error": null,
+      "episode_file_sha256": "b6e508a1bf65d8c7725fe4cb01c9b8dd02e0a742dc83c150508efec72cc017ac",
+      "process_file_sha256": "8c242d9180841e51914c1e339fddec69af0549e228957d24680ab7336b903a7a"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair2-B",
+      "candidate_sha256": "3834addbf6ab9246699f75ab7e3f28b77781e9b4611cf422d701e4b6a82b6395",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.6710190773010254,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-B.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair2-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair2-B",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42318,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:26.818671+00:00",
+        "ended_at_utc": "2026-10-17T13:47:31.006740+00:00",
+        "wall_seconds": 4.190752029418945,
+        "monotonic_seconds": 4.190907791999052
+      },
+      "error": null,
+      "episode_file_sha256": "27be88c9a0d5704e205f0af2ea5621db64dd9daa17d0f7cd843eeb9ec5c38fec",
+      "process_file_sha256": "2890e283d14c24f3f3f59a4815134dbe862cfd1cbf3ec8bd150cf1a1fdcdb92a"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair2-R",
+      "candidate_sha256": "15543a52fbf1aeb01e245f2c4f4bd67f4da7c6f73987fcac365fed21275e8772",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 100.0,
+      "decisions": 1212,
+      "native_frames": 4846,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 100.0,
+        "decisions": 1212,
+        "native_frames": 4846,
+        "outcome": "game_over",
+        "seconds": 3.1800408363342285,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 100.0,
+        "observed_prefix_return": 100.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-R.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair2-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair2-R",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42322,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:31.012336+00:00",
+        "ended_at_utc": "2026-10-17T13:47:34.706391+00:00",
+        "wall_seconds": 3.697472095489502,
+        "monotonic_seconds": 3.6976140000042506
+      },
+      "error": null,
+      "episode_file_sha256": "8a208532e5707a62fa3848fb89a6b3c5c67679d50af94aa409106b6a46514a00",
+      "process_file_sha256": "56b55f8a43586ed9d66ac17262d78ca1ba18513338907beaa28e58b1c2a7e2d1"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair3-R",
+      "candidate_sha256": "958c9a9d0005c926c458fd94546ec6a7b515658332d6c994bf8f050c1b000b26",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1057,
+      "native_frames": 4228,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1057,
+        "native_frames": 4228,
+        "outcome": "game_over",
+        "seconds": 3.3118269443511963,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-R.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair3-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair3-R",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42329,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:34.710913+00:00",
+        "ended_at_utc": "2026-10-17T13:47:38.517258+00:00",
+        "wall_seconds": 3.8088788986206055,
+        "monotonic_seconds": 3.809023084002547
+      },
+      "error": null,
+      "episode_file_sha256": "b2035ce99a0bba1278a862ed6da1b089b582f1c0d3a5d8c40a63d3fcee3a380e",
+      "process_file_sha256": "d831a343d632ca7171e995e33f31b73d9c3979c363b3fdf2e4736dc2928dff24"
+    },
+    {
+      "panel_index": 1,
+      "policy": "pair3-B",
+      "candidate_sha256": "e98898b9d5eeb4a55f1ed724eb4ee69fb99264c976d4c978da0f5f87b8fbd8d3",
+      "seed": 100001873,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1129,
+      "native_frames": 4516,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001873,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1129,
+        "native_frames": 4516,
+        "outcome": "game_over",
+        "seconds": 3.151266098022461,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-B.policy.py",
+          "100001873",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/1-pair3-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair3-B",
+        "seed": 100001873,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42333,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:38.522255+00:00",
+        "ended_at_utc": "2026-10-17T13:47:42.168658+00:00",
+        "wall_seconds": 3.6494879722595215,
+        "monotonic_seconds": 3.6496236660022987
+      },
+      "error": null,
+      "episode_file_sha256": "459e072dd5e1c826a81a3ebe74b18f24a7fc1b92d8821a24f1e7a4d27ae3acaa",
+      "process_file_sha256": "8938c2c05398848302d018c69aa01f7fbc7ea7e46442a821ab96abc406ea521a"
+    },
+    {
+      "panel_index": 2,
+      "policy": "parent",
+      "candidate_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.727008104324341,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/parent.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-parent/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "parent",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42339,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:42.173410+00:00",
+        "ended_at_utc": "2026-10-17T13:47:46.409945+00:00",
+        "wall_seconds": 4.2395172119140625,
+        "monotonic_seconds": 4.239675167002133
+      },
+      "error": null,
+      "episode_file_sha256": "c316acfac6a7e151fd6348e42326dd67da9e80b9a921a6cfb7b9e7625c7870b4",
+      "process_file_sha256": "508cb5680be4d0557d0e80a8daf3f07950e12bd32ffbf1580e1dc0fd317f879f"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair1-B",
+      "candidate_sha256": "44c330937cf4ca06cea5b209bd4da422e21d40d0256f46724cb089ee39733954",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.6824607849121094,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-B.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair1-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair1-B",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42343,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:46.415150+00:00",
+        "ended_at_utc": "2026-10-17T13:47:50.609511+00:00",
+        "wall_seconds": 4.19717001914978,
+        "monotonic_seconds": 4.1973269160080235
+      },
+      "error": null,
+      "episode_file_sha256": "d1d8575e2ef331b532375c85ecf8ecbbe40cabaa5b926625beefbf246e40961a",
+      "process_file_sha256": "0d124c6a8756f43fb0e9445c82819606fb5ce2a0a950c24eaa85e0217e5a0ef5"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair1-R",
+      "candidate_sha256": "bf73b2ab1b73e66e2976ac790f3d683e1f4b099c0f15e2d5094e83ef6338a570",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.15146541595459,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair1-R.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair1-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair1-R",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42349,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:50.613512+00:00",
+        "ended_at_utc": "2026-10-17T13:47:54.297372+00:00",
+        "wall_seconds": 3.685746908187866,
+        "monotonic_seconds": 3.6858845000097062
+      },
+      "error": null,
+      "episode_file_sha256": "d3fb6f0218b78f8907d1a24c8875a5fc4489482ffcc1dfe2d52d960fe17a0f77",
+      "process_file_sha256": "9bb53dfd77eef4de5817347da09d1a80e4ef7f4a8dda018a2aeb15ec81d5a920"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair2-B",
+      "candidate_sha256": "3834addbf6ab9246699f75ab7e3f28b77781e9b4611cf422d701e4b6a82b6395",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1250,
+      "native_frames": 5000,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1250,
+        "native_frames": 5000,
+        "outcome": "decision_guard",
+        "seconds": 3.728132963180542,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "horizon",
+        "censor_reason": "declared_horizon",
+        "return_scope": "declared_horizon",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-B.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair2-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair2-B",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42353,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:54.302495+00:00",
+        "ended_at_utc": "2026-10-17T13:47:58.535575+00:00",
+        "wall_seconds": 4.23548698425293,
+        "monotonic_seconds": 4.235645124994335
+      },
+      "error": null,
+      "episode_file_sha256": "5222e5d94d233eeb36a7828d451cd253b2c0161adc9758a36e2e1b3b0c488088",
+      "process_file_sha256": "a7493425d2e44187c45f8ed9fd43c8619c17b24b405116d0397154f76b31addc"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair2-R",
+      "candidate_sha256": "15543a52fbf1aeb01e245f2c4f4bd67f4da7c6f73987fcac365fed21275e8772",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1120,
+      "native_frames": 4478,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1120,
+        "native_frames": 4478,
+        "outcome": "game_over",
+        "seconds": 3.1835711002349854,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair2-R.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair2-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair2-R",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42359,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:47:58.539967+00:00",
+        "ended_at_utc": "2026-10-17T13:48:02.231658+00:00",
+        "wall_seconds": 3.6938960552215576,
+        "monotonic_seconds": 3.6940331250079907
+      },
+      "error": null,
+      "episode_file_sha256": "735ecf1bbd377a71039a8680ba478ce7a9def5e923a64d9bc03c3a5ea8b1517a",
+      "process_file_sha256": "56b7095ce59f8f60e469c051a7d4b0a14b4239406ced732ea4174b9a95fcb4b3"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair3-R",
+      "candidate_sha256": "958c9a9d0005c926c458fd94546ec6a7b515658332d6c994bf8f050c1b000b26",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 1052,
+      "native_frames": 4207,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 1052,
+        "native_frames": 4207,
+        "outcome": "game_over",
+        "seconds": 3.2926180362701416,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-R.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair3-R/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair3-R",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42363,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:48:02.236361+00:00",
+        "ended_at_utc": "2026-10-17T13:48:06.037408+00:00",
+        "wall_seconds": 3.8034329414367676,
+        "monotonic_seconds": 3.80357458400249
+      },
+      "error": null,
+      "episode_file_sha256": "0b8f87bba4ed7ed201ffcc8a8a4629c04009a9659ffe9e2e0f3f07195df84413",
+      "process_file_sha256": "22abe3bdc99f35d92e9fa0d8df0d510c0551df82d07e9241587d59474e2d9b5f"
+    },
+    {
+      "panel_index": 2,
+      "policy": "pair3-B",
+      "candidate_sha256": "e98898b9d5eeb4a55f1ed724eb4ee69fb99264c976d4c978da0f5f87b8fbd8d3",
+      "seed": 100001874,
+      "status": "valid",
+      "valid_return": 0.0,
+      "decisions": 998,
+      "native_frames": 3991,
+      "frame_evidence": "exact completed native episode",
+      "native_frame_upper_bound": 5000,
+      "native_episode": {
+        "seed": 100001874,
+        "status": "completed",
+        "return": 0.0,
+        "decisions": 998,
+        "native_frames": 3991,
+        "outcome": "game_over",
+        "seconds": 3.2111809253692627,
+        "result_schema": "foundry-result-v1",
+        "execution_status": "succeeded",
+        "episode_end": "natural",
+        "censor_reason": null,
+        "return_scope": "natural_episode",
+        "valid_completed_return": true,
+        "semantic_conflict": false,
+        "error_scope": null,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 5000,
+          "max_decisions": 1250,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "scoring_eligible": true,
+        "scoring_errors": [],
+        "bounded_return": 0.0,
+        "observed_prefix_return": 0.0
+      },
+      "process": {
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+          "--episode",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/pair3-B.policy.py",
+          "100001874",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/episodes/2-pair3-B/episode.json",
+          "1250",
+          "kingkong"
+        ],
+        "policy": "pair3-B",
+        "seed": 100001874,
+        "started": true,
+        "timed_out": false,
+        "returncode": 0,
+        "timeout_seconds_until_stop_begins": 600,
+        "pid": 42373,
+        "controller_pid": 42297,
+        "started_at_utc": "2026-10-17T13:48:06.042008+00:00",
+        "ended_at_utc": "2026-10-17T13:48:09.800431+00:00",
+        "wall_seconds": 3.7609829902648926,
+        "monotonic_seconds": 3.761124832992209
+      },
+      "error": null,
+      "episode_file_sha256": "7b233bb538eb2d00bf06bc16877ec9990bf45166e51d89eb06c33f9ab7d05913",
+      "process_file_sha256": "ab6a7b04c8b900f5d792abd9b936797fbb9e745ba7ff4193e8e1d63d9c43a204"
+    }
+  ],
+  "runtime_identity_unchanged": true,
+  "source_pins_unchanged": true,
+  "registry_sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510",
+  "registry_unchanged_after_reservation": true,
+  "old52_study_starts_unused": true,
+  "old_B2_B3_B4_blocked": true,
+  "repairs_retries_replacements": 0,
+  "selection": null,
+  "limitations": "3generation pairs, one parent and one common2start panel; no pooling with prior feasibility and no general causal/performance confirmation. Native reported usage only; complete provider retries/requests/money unknown. No universal tool-freedom or general descendant-closure claim.",
+  "artifacts": {
+    "ROOT_ACCEPTANCE.json": "2823cb5d231e0c4d0918a7f5bb071df5aa3c8b5bca3d4b1985eedf304c015ca0",
+    "ORDER_DRAW.json": "074ecd84889089c0aa16606099fff92fd217c2f5edd5c7b4f840afde2d8bf464",
+    "FROZEN_POLICIES.json": "4239f4d4113d137383caff9491c589628c19562361beb502ebece188764388d9",
+    "FRESHNESS.json": "15f13f0bbbe5aa365839fa875a6b3214071b0b1174d9b14b10ced2ec878cfd5d",
+    "RESERVATION_READBACK.json": "a68d367cb99e76918b58bc46e768c123bd850e2119999b92e1ee0607e22b6004",
+    "EVALUATION_LAUNCH.json": "4a56a70d23cf0c801ebef3d36a4210fc8313a79519aa3f9db9e33ea7c998a6d0",
+    "RUNTIME_IDENTITY_BEFORE.json": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7",
+    "RUNTIME_IDENTITY_AFTER.json": "eb697a0caec70e3bc85bed2c7b54d864cd82d7b6c625bbfe529220f1827d95c7"
+  }
+}

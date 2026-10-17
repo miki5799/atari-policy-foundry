@@ -2,60 +2,45 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Separately accepted
-feedback-reproducibility01 is running under frozen contract SHA256
-5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c:
-6serial generation opportunities/900s stop initiation,3pairs with drawn orders
-B→R/B→R/R→B. All6 outputs or terminal failures freeze before any fresh panel;
-one unchanged parent and all admitted children share2new starts, at most
-14episodes/70000native frames; if no child is admitted, no reservation/gameplay.
-At the handed-over launch cut pair1-B was active (handle45152/PIDs39339,39342);
-no reservation yet and no outcome is reported here. The earlier25vs0 feasibility
-result remains separate, not pooled; old B2–4 remain halted. Contract, order,
-Root acceptance and6plans are archived at
-research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-reproducibility01/.
-The contract's prepared status is historical; ROOT_ACCEPTANCE records acceptance.
-The completed-result counts below exclude this running probe. No retry/expansion.
+This current cut supersedes dated snapshots below. Feedback-reproducibility01
+completed17 October2026 13:48:09UTC under the previously frozen contract
+5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c.
+6/6children admitted,14/14episodes valid,66266 actual native frames out of a
+70000 started-call upper bound. One parent and6children shared fresh starts
+100001873/100001874; parent0/0. Drawn pair orders B→R/B→R/R→B:
+B0/0 in every pair; R0/0,100/0,0/0. Paired mean differences0,50,0;
+full3pair descriptive mean16.6667, not pooled with the earlier25vs0 probe.
+All6 terminal generation outputs froze before evaluation, no selection/repair/
+retry/replacement. One parent, one common2start panel and3generation pairs do
+not establish a robust performance or causal feedback effect; episodes remain
+nested measurements. The parent was measured once per start, not3replications.
+Completed native episode/process evidence supports all scores, including zeros.
+Result: research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-reproducibility01/RESULT.json,
+SHA256884431e2ec165969c062752164baa4b39aac085799a38a31fe1810aea51d3837.
+Freeze, freshness, reservation/readback,6generation results and14native episode
+JSON added alongside unchanged contract/order/Root acceptance/6plans.
 
-Ordinary Learner processes
-and comparable bounded evaluations are generally user-authorized, independent
-of codex exec versus Responses, without repeated small-scope approval requests.
-The explicit old B2–4 stop persists; all remain unstarted. Original Block1
-closed after9 native starts:0 study policies/A/V/F/gameplay frames, no feedback
-contrast. All52 original gameplay starts remain reserved-unused, no replacements.
+Ordinary Learner processes and comparable bounded evaluations remain generally
+user-authorized, independent of codex exec versus Responses, without repeated
+small-scope approval requests. The explicit old B2–4 stop persists, all unstarted.
+Original Block1 remains9native starts,0policies/A/V/F/gameplay frames, no return
+contrast; all52 original gameplay starts reserved-unused, no replacements.
 Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and original Scientific plan
-f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d are unchanged.
+f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d unchanged.
 
-Separate feasibility90001 delivered one policy after485.980s under900s outer
-observation; a subsequent standalone5K episode on100001870 measured return0.0.
-The initial4.66s trivial diagnosis is separate. These observations did not
-replace study slots or explain all nine earlier failures.
+Earlier feasibility90001 delivered one policy after485.980s; its standalone5K
+episode on100001870 returned0.0. The earlier single fixed-order B/R probe used
+2generations/6valid episodes/30000frames, parent0/0,B0/0,R25/25. These retain
+their separate scopes and are not pooled with the3pair repetition. Native usage
+is only observed CLI telemetry; full provider requests and monetary costs unknown.
 
-Feedback-feasibility01 is now completed,17 October2026 12:35:45UTC. Two fresh
-GPT-6.1-Sol/xhigh contexts generated one admitted B revision and one admitted R
-revision in fixed B→R order, controller monotone609.043s and580.289s respectively.
-Both saw the same parent source and revised common900s brief; only R additionally
-received the parent's prior single-episode complete/mean_return0.0 feedback.
-Both revisions were frozen before new evaluation. Exactly2 fresh starts,
-100001871/100001872, were shared across parent/B/R:6/6 valid episodes, each
-1250 decisions/5000 native frames, total30000 reported frames. Raw returns:
-parent0/0, B0/0, R25/25; policy means0/0/25. No repairs/retries/replacements,
-selection or continuation of the original SBR series. One revision per
-condition, common parent, fixed order and nested episode measurements do not
-identify a causal feedback effect, useful general performance or stability.
-Provider-request totals and monetary costs remain unknown.
-
-Registry now169 entries/cursor100001873, SHA256
-0c6886b826f0d2f344b452b86ead0321f3582f9f0375036e5f50ab3291d972f8;
-old52 study starts unused. Generations remain separate:9 original-study starts,
-2 earlier non-game diagnoses and2 feedback-feasibility starts=13 starts overall,
-not13 completed turns or HTTPrequests. Standalone gameplay totals7 episodes /
-35000 frames, excluded from the original study. Evidence:
-research/jaxatari/paper/harness-causal-20261016/diagnostics/feedback-feasibility01/RESULT.json,
-SHA25681b2c7d94a85faec585143c4413e50f7c51ece85de1e4ac55f1ecff8c2b41bbe;
-contract/Root acceptance/plans/freeze/reservation and episode/process JSON alongside.
-The manuscript contains a descriptive table and explicit inference limits;
-historical closeouts and earlier evidence are preserved. No automatic scaling.
+Registry now170 entries/cursor100001875, SHA256
+459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510.
+Generations are separated:9original-study starts,2earlier non-game diagnoses,
+2feedback-feasibility starts and6reproducibility starts=19native starts, not
+completed-turn/HTTPrequest totals. Separate gameplay probes total21episodes /
+101266 reported frames, excluded from original SBR. Manuscript tables distinguish
+the one-pair and3pair observations and their limits. No automatic scaling.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
