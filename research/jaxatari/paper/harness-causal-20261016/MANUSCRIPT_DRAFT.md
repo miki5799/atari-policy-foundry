@@ -141,6 +141,16 @@ The full-three-pair mean difference is unavailable; the missing Full policy is n
 
 A fixed four-round controller changes the action space of an autonomous coding agent. To explain historical autonomous performance, a subsequent bridge must compare free development with versus without defined gameplay access, alongside controlled R−B, under common final evaluation and comparable total time/frame caps. Candidate counts in the free harness are measured outcomes, not forced equal K. This bridge remains unperformed; autonomous planning superiority would additionally require a suitable adaptive-search comparison. A free-versus-fixed development comparison measures a regime package, not feedback alone. Testing transfer of the feedback contrast requires defined feedback access versus withholding within the autonomous regime.
 
+The historical KingKong journal pilot provides descriptive context selected for protocol proximity, not score. Its six learner assignments yielded five final policies under Sol6.1/xhigh, native semantic observations, repeat4/sticky0, and 100K learning-frame/7200-second caps. Each final panel used four starts capped at 200K native frames each; all recorded finals ended naturally. Every assignment is retained below; means summarize four episodes within one learner. B2 Journal failed before policy freeze/finals and remains missing.
+
+| Historical pair | Control actual learning frames | Control raw mean | Journal actual learning frames | Journal raw mean |
+| --- | ---: | ---: | ---: | ---: |
+| B1 | 98,144 | 675 | 99,169 | 1087.5 |
+| B2 | 99,756 | 1143.75 | 49,222 | missing |
+| B3 | 99,243 | 1331.25 | 98,900 | 1056.25 |
+
+This cohort is closer in budget and final horizon than the historical 20M cohort, but is neither a baseline nor an effect benchmark for the new regime comparison: F2 rather than F4, different seeds, briefing and runtime pins, and unknown inference costs prevent matched interpretation. Controls allowed notes; Journal added an instruction. Sources: [raw result wrappers](../../analyses/journal-pilot-final-research-closeout-20261016/evidence/RECORDS.json) and [historical closeout](../../development/harness-20261014/reports/REPORT_021.md).
+
 The first-block failures occurred before a gameplay-informed revision could be evaluated, so they cannot rank the arms or show that feedback fails. The completed 486–609-second generations indicate that 300 seconds can be too short under these conditions, but do not identify the causes of all nine earlier failures. The changed observation window and diagnostic route prevent treating that policy as a missing study outcome. A single zero-return episode establishes execution, not useful capability.
 
 The B/R probes shared a brief that omitted public manual/schema details ([source review](DECISIONS.md#aktuelle-priorität-isolierte-briefingablation--17-oktober-2026)); this alone does not invalidate their internal contrast, but an information-matched autonomous bridge remains untested and the omissions are not established causes of low returns. The separate briefing comparison changes the supplied GAME/SCHEMA document package, including text length; it cannot isolate any individual fact. A missing partner cannot supply a paired difference.
