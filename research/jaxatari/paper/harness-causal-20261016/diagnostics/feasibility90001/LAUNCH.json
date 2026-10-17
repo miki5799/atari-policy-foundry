@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "controller_pid": 32879,
+  "started_utc": "2026-10-17T09:52:45.999608+00:00",
+  "started_monotonic": 80846.605132083,
+  "outer_exec_command_sandbox_permissions": "require_escalated",
+  "plan_sha256": "8dc07221291efdae2e47ef441375e47f9ca3a12ade8cd9c5314395f561c3a254",
+  "plan_file_sha256": "de1c97d0c501cd4bedf6037328ce82e24809cb25d24824db0f40546691f5d2e9",
+  "generation_root": "/private/tmp/native-contexts/748fd3268de14913a21f9bd27a93056a",
+  "max_native_start_attempts": 1,
+  "b2_b3_b4_blocked": true
+}

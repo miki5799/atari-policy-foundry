@@ -2,24 +2,37 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Block1 is closed, confirmed
-17 October2026 09:30:06UTC. The user explicitly halted B2–4; none started and
-no further starts are authorized. B1R is a terminal failure:1 consumed slot,
-3 not_started, no resume/replacement. B1S and B1B each consumed4 timeout slots,
-finished/no_eligible_policy; B1B session11352 officially exited0.
-Total:9 native generation starts,0 policies,0 A/V or F calls and0 gameplay
-frames. Native usage, complete provider requests and monetary costs remain
-unknown, not zero. No feedback effect or return contrast is measurable.
-All52 gameplay starts remain reserved-unused; Registry unchanged167 entries /
-cursor100001870, SHA256d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324.
+This current cut supersedes dated snapshots below. Block1 remains closed;
+B2–4 are explicitly halted by the user, with no further study starts authorized.
+The study consumed9 native starts: B1R1 terminal failure plus3 not_started,
+B1S/B1B4 timeouts each;0 study policies, A/V/F calls or gameplay frames.
+No feedback effect or return contrast is measurable; study usage and costs
+remain unknown. All52 gameplay starts remain reserved-unused; Registry
+unchanged167 entries/cursor100001870, SHA256
+d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324.
 Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and Scientific plan
 f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d remain unchanged.
-Closeout: research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/BLOCK1_CLOSEOUT.json,
-SHA256749c9a615c0c1d499705c04d842c4422877581b87dccb3a1927e2c3807394828.
-Earlier B1R/B1S evidence and REPORT005/006 retain their historical cuts.
-No new diagnosis, test, code, model, Registry mutation or automatic timeout
-extension follows from this documentation. Entry:
-research/jaxatari/paper/harness-causal-20261016/STATUS.md.
+
+Separately authorized feasibility90001 completed one non-game native generation
+on17 October2026 at10:00:52UTC: natural exit0 after485.980s, one completed turn,
+capture drained. Policy6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c
+passed syntax and load/reset admission; act was not called, no games/seeds/Broker.
+The5738-byte first-slot prompt, schema and declared native config were retained;
+only the outer observation deadline900s and fresh neutral root differed. Route:
+diagnose_generation.execute, not the study runner; no full-context identity claim.
+Raw diagnosis_failed/task_match=false is the unrelated add_one toy check,
+not a policy failure. This demonstrates one policy delivery between300 and900s,
+not game quality, stability or the cause of the nine earlier failures; it neither
+replaces a study slot nor amends its300s contract. Native observed usage:
+7694 input /24916 output, including18585 reasoning; complete provider requests
+and money unknown. Totals remain separate:9 study starts plus2 non-game
+generation diagnoses (including the earlier4.66s trivial diagnosis),11 native
+start attempts overall, not11 completed turns or HTTPrequests.
+Evidence: research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/RESULT.json,
+SHA2565814dc52109f22d7b3aa06b5e2b89567cded9f7b87e9ef155dce282c030a1a97;
+PLAN_BINDING.json, AUTHORIZATION.json and bounded raw completion evidence alongside.
+Earlier Block1 closeout and REPORT005/006 retain their historical cuts.
+Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
 

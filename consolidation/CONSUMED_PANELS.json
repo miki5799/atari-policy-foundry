@@ -600,6 +600,16 @@
       "phase": "finished",
       "selection": "no_eligible_policy",
       "native_starts": 4
+    },
+    "outside_study_feasibility900": {
+      "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/RESULT.json",
+      "result_sha256": "5814dc52109f22d7b3aa06b5e2b89567cded9f7b87e9ef155dce282c030a1a97",
+      "native_start_attempts": 1,
+      "status": "valid_policy_observed_300_to900s",
+      "study_slots_or_candidates_replaced": 0,
+      "gameplay_frames": 0,
+      "act_called": false,
+      "changes_study_authorization_or_contract": false
     }
   },
   "paper_harness_preparation_20261016": {
@@ -607,7 +617,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Confirmed Block1 closeout: B1R terminal failure1 consumed slot+3 not_started/no resume or replacement; B1S/B1B each4 timeout slots, both finished/no_eligible_policy and B1B session11352 exit0. Nine study native starts,0 policies/A/V/F jobs/charged/used gameplay frames; usage/provider requests/costs unknown. User explicitly halted all9 unstarted B2–4 searches; no further starts or tests. All52 gameplay starts remain reserved-unused, Registry unchanged167/cursor100001870. Historical non-game diagnosis1, synthetic CLI4/loopbackPOSTs6, zero-work Broker1 and trivial-child process probe1 remain separate. Exactly one unchanged CloseoutJSON added to existing archive; prior reports and evidence preserved. No new code/diagnosis/model/Registry execution by this documentation.",
+    "scope": "Confirmed Block1 closeout remains9 study native starts,0 study policies/A/V/F/gameplay; B2–4 user-held, all52 gameplay starts reserved-unused, Registry unchanged. Separately approved feasibility90001 delivered one policy after485.980s natural exit0/completed turn/drained; syntax and load/reset admission passed, no act/games/seeds/Broker. Same5738-byte first-slot prompt/schema/declared native config,900s outer observation deadline and fresh neutral root; diagnose_generation.execute, not study runner. No quality/stability claim or cause proof for prior9 failures. Raw diagnosis_failed/task_match=false is irrelevant add_one check. Historical4.66s non-game diagnosis remains separate; no slot replacement or automatic extension. This documentation performed no execution.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -615,7 +625,7 @@
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 10,
+    "real_generation_runs": 11,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -640,7 +650,7 @@
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
     "study_native_generation_start_attempts": 9,
-    "real_generation_runs_scope": "One historical non-game generation diagnosis plus9 study native starts through Block1 closeout; not completed turns or HTTPrequest totals.",
+    "real_generation_runs_scope": "9 study native start attempts plus2 separate non-game generation diagnoses, including historical4.66s toy and feasibility90001. Not completed turns or total HTTPrequests; study counts unchanged.",
     "process_only_diagnostic_children": 1,
     "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
     "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
@@ -650,7 +660,40 @@
     "block1_closeout": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/BLOCK1_CLOSEOUT.json",
     "block1_closeout_sha256": "749c9a615c0c1d499705c04d842c4422877581b87dccb3a1927e2c3807394828",
     "further_study_starts_authorized": 0,
-    "historical_last_driver_launch": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json"
+    "historical_last_driver_launch": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json",
+    "non_game_generation_diagnoses": 2,
+    "feasibility900_native_generation_starts": 1,
+    "feasibility900": {
+      "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/RESULT.json",
+      "result_sha256": "5814dc52109f22d7b3aa06b5e2b89567cded9f7b87e9ef155dce282c030a1a97",
+      "plan_binding": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/PLAN_BINDING.json",
+      "authorization": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/AUTHORIZATION.json",
+      "raw_receipt": "research/jaxatari/paper/harness-causal-20261016/diagnostics/feasibility90001/native-receipt.json",
+      "archived_files": [
+        "RESULT.json",
+        "PLAN_BINDING.json",
+        "AUTHORIZATION.json",
+        "CONSUMED_START.json",
+        "LAUNCH.json",
+        "native-receipt.json",
+        "native-events.jsonl",
+        "native-stderr.log",
+        "native-final.txt"
+      ],
+      "status": "valid_policy_observed_300_to900s",
+      "observed_native_seconds": 485.98007904100814,
+      "native_turn_completions": 1,
+      "policy_sha256": "6147586e4b6fa6814d39a0b92a919123c4b0f12b7f80cf82b4593a101c5f4f8c",
+      "admission": "syntax_and_load_reset_passed",
+      "act_called": false,
+      "gameplay_frames": 0,
+      "observed_input_tokens": 7694,
+      "observed_output_tokens": 24916,
+      "reasoning_output_tokens_subset": 18585,
+      "complete_provider_requests": null,
+      "monetary_cost": null,
+      "not_evidence_of": "game quality, stability, or causes of previous9 study failures"
+    }
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
