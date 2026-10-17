@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "excludes_itself": true,
+  "scope": "Additive B1S terminal cut and separately evidenced B1B outer driver launch. Exactly17 nonsecret whitelisted files; no configurations, homes, auth or session dumps. Historical B1R evidence unchanged.",
+  "terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
+  "native_starts_evidenced_through_B1S": 5,
+  "terminal_search_attempts": 2,
+  "B1B_driver_session_from_Root_and_Runtime": 11352,
+  "B1B_driver_pid": 28359,
+  "B1B_native_slot_count_not_inferred_from_driver_launch": true,
+  "files": [
+    {
+      "path": "search-02-terminal-review.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-terminal-review.json",
+      "bytes": 20507,
+      "sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554"
+    },
+    {
+      "path": "search-02.stdout.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02.stdout.json",
+      "bytes": 187,
+      "sha256": "c6a4f14ff40242c54213534389cb835e57b80537e6e70650bfd4394ecf497a23"
+    },
+    {
+      "path": "search-02.stderr.txt",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "search-02-launch.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-launch.json",
+      "bytes": 2345,
+      "sha256": "9aceb52272bcd48929a6473f12c6a8313dcf7549968dff1829a3763a1f7f69e8"
+    },
+    {
+      "path": "search-03-launch.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-03-launch.json",
+      "bytes": 2345,
+      "sha256": "6bf159b30a5760a2086e1324ec0adb1e7e429aa8b2d311a847964b95c052bf50"
+    },
+    {
+      "path": "search-02-slot-1.receipt.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-1.receipt.json",
+      "bytes": 5155,
+      "sha256": "c10e2daeb45957bf3e28b9170d2c99392b94fe20a51f64f7a2e0b5e850ddb878"
+    },
+    {
+      "path": "search-02-slot-1.events.jsonl",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-1.events.jsonl",
+      "bytes": 709,
+      "sha256": "d0bc5f12fa21dda48c69062733fc71341b0851e5758080cf97bd811f58871c35"
+    },
+    {
+      "path": "search-02-slot-1.stderr.log",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "search-02-slot-2.receipt.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-2.receipt.json",
+      "bytes": 5155,
+      "sha256": "4d1e16d4a352164ef9340165386272742c39984821b84b1a8d9fc4062599541d"
+    },
+    {
+      "path": "search-02-slot-2.events.jsonl",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-2.events.jsonl",
+      "bytes": 709,
+      "sha256": "ae71feefbe9bcea696b2fbfed7f03061e46a6ad14abbdd9807bfbe828e8c0565"
+    },
+    {
+      "path": "search-02-slot-2.stderr.log",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "search-02-slot-3.receipt.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-3.receipt.json",
+      "bytes": 5155,
+      "sha256": "2e25a8b58fa4784d75f3c92e39b65d414c202830e51f0fc01b2d2722cc5088b9"
+    },
+    {
+      "path": "search-02-slot-3.events.jsonl",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-3.events.jsonl",
+      "bytes": 709,
+      "sha256": "a7614499631350b2239396fa2dc952cb55791cc3d647ed17d3c900f7167d75fb"
+    },
+    {
+      "path": "search-02-slot-3.stderr.log",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "search-02-slot-4.receipt.json",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-4.receipt.json",
+      "bytes": 5156,
+      "sha256": "23d683b92c1f7fbf324758be9f1a7ea65fb687fb9ff85f68f3a4b09cec87b5a4"
+    },
+    {
+      "path": "search-02-slot-4.events.jsonl",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-4.events.jsonl",
+      "bytes": 709,
+      "sha256": "b7927bafb8508d04d2154bc97d1010e32ce87f6250d7ab7fc4545fa7cd10238c"
+    },
+    {
+      "path": "search-02-slot-4.stderr.log",
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02-slot-4.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

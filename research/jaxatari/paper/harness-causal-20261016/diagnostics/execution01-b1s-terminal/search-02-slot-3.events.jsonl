@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a1476a-1bd8-7f93-8dde-fe0ffd2b8b14"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /private/tmp/native-contexts/b7cfad52091f40ea824a8d01eb9595d0/codex-home/config.toml."}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}

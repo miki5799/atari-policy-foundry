@@ -2,29 +2,26 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Root accepted the bounded
-owned-child stop/drain diagnostic and ordered Runtime to continue only the
-11 original searches from B1S, serially with terminal review. The sole operational
-change is outer exec_command require_escalated for the unchanged driver;
-inner native readonly/tool contract, source pins and frozen plan bytes remain
-unchanged. Complete environment identity is not claimed. The probe tested one
-trivial owned Python child, no CLI/model/provider/game; the exact original
-PermissionError cause remains unknown, and B1R closure is not repaired.
-B1R remains one consumed slot plus three not_started slots, no resume/replacement.
-At most 44 further native starts /45 total,18.7M declared remaining frames;
-no new seeds or reassignment. No actual B1S start is asserted without Runtime
-evidence. Last evidenced study cut: one failed native start, no policy,
-0 A/V/F jobs or gameplay frames; provider requests/usage/costs unknown.
-Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and Scientific plan
-f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d remain bound.
-The 30s F allowance is planning reserve only; existing A/V cleanup deadline
-is unchanged. Runtime records actual operational acceptance/execution separately.
-CONTINUATION_ACCEPTANCE.md records Root acceptance; diagnostics/process-stop-20261017/
-archives seven original nonsecret files plus manifest. REPORT_005.md preserves
-the historical first-failure cut unchanged; no feedback effect is measurable there.
-Registry was unchanged at that cut:167/cursor100001870, same52 reserved-unused
-starts; this documentation changes no Registry. Entry:
-research/jaxatari/paper/harness-causal-20261016/STATUS.md.
+This current cut supersedes dated snapshots below. B1S is terminal: session22305
+exit0, finished/no_eligible_policy. Four300s generation timeouts consumed all
+slots (300.16–300.21 monotone seconds each); own-process stop receipts verified
+and captures drained. No policy, A/V or F evaluation, gameplay frames or observed
+usage/complete provider costs. Together with B1R, five native start attempts and
+two terminal searches are evidenced through this cut; no feedback effect is measurable.
+B1B outer driver has actually started, session11352/PID28359, under the accepted
+outer require_escalated route; no additional native slot count or results are
+inferred from the launch. B1R remains1 consumed slot+3 not_started, no resume/replacement.
+B1S UTC wall01:01:33–04:25:53 substantially exceeds about1204 active monotone
+seconds; host sleep/clock jump or another cause is unproven. Broker
+seconds_remaining=0 is retained, with no retrospective normalization.
+Additive archive: research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/;
+terminal index SHA256937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554.
+REPORT_005 and original B1R evidence remain unchanged. Scientific plan
+f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d and source
+cb583b682239cee5f4c69c2fbc220aa628a99a1f remain bound; no new seeds or code.
+Registry unchanged in B1S review:167/cursor100001870, SHA256
+d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324.
+Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
 

@@ -1,11 +1,11 @@
 {
   "paper_sbr_exploration_v1_20261017": {
     "status": "reserved_unused",
-    "study_execution_status": "B1R_suspended_remaining_11_operationally_authorized_no_further_start_evidence_at_this_cut",
+    "study_execution_status": "B1S_finished_no_eligible_policy_B1B_outer_driver_started",
     "game": "kingkong",
     "new_frames": 0,
     "new_panels": 0,
-    "study_model_generations": 1,
+    "study_model_generations": 5,
     "study_evaluation_jobs": 0,
     "reservation_executions": 1,
     "reserved_search_count": 12,
@@ -165,7 +165,7 @@
             "reservation_sha256": "847b401aa570680698c1be0804b848d3fd97e050f9e67f46614895aa32cae224",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-b-20261017.reservation.json",
             "original_reservation_sha256": "9091c3fec4addf9ff798a07e81f4ab1feba1a730de044ae66b3f6126402f6906",
-            "execution_status": "not_started"
+            "execution_status": "outer_driver_started"
           },
           {
             "search_id": "paper-sbr-v1-b1-r-20261017",
@@ -183,7 +183,7 @@
             "reservation_sha256": "9e676a339c6ab12ce89ac675d7408504dc384972b7841dcf6b36fb60985ad7e6",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-s-20261017.reservation.json",
             "original_reservation_sha256": "31398e8fe0c81bec4ad105ced5ee6cc4fca67377f2f72e2ba3df23d5936456aa",
-            "execution_status": "not_started"
+            "execution_status": "finished_no_eligible_policy"
           }
         ]
       },
@@ -467,7 +467,7 @@
         ]
       }
     ],
-    "stop_reason": "B1R remains terminal: stop PermissionError/drain TimeoutError, exact cause unknown; no resume/replacement. Root accepted one trivial-child stop/drain diagnostic and ordered only11 remaining original searches using outer require_escalated; no actual B1S start evidenced in this cut.",
+    "stop_reason": "B1R remains terminal/unrepaired. B1S finished without eligible policy after4 timeout slots, all owned stops verified/drained; wall-versus-monotone discrepancy cause unknown. B1B outer driver started under accepted route; no further native slot/result evidence in this cut.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -494,12 +494,12 @@
     "context_fix_scope": "Neutral opaque roots remove concrete arm/slot path labels; first-slot user payload equality only. Native cwd/date metadata may vary; no full-context equality, OS isolation, quota/provider or study-effect claim.",
     "historical_stop_reason": "Native CLI environment_context includes cwd/workspace_roots; planned generation roots reveal arm/slot. Equal user-prompt bytes do not establish equal full model context. Neutral opaque generation roots and source/contract revision in progress, not accepted. Keep these52 unused starts, no new allocation or study execution.",
     "historical_stop_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/tool-boundary-export/builtin_off_candidate/requests.json:202",
-    "study_model_generation_count_scope": "One native generation start attempt; no completed model turn and no complete provider-request/usage count established.",
-    "study_native_generation_start_attempts": 1,
-    "consumed_generation_slots": 1,
+    "study_model_generation_count_scope": "Five native start attempts evidenced through B1S terminal review; active B1B driver launch is separate, with no additional native slots inferred. No completed model turns/provider request total established.",
+    "study_native_generation_start_attempts": 5,
+    "consumed_generation_slots": 5,
     "successful_searches": 0,
-    "unstarted_searches": 11,
-    "unstarted_generation_roots": 47,
+    "unstarted_searches": 9,
+    "unstarted_generation_roots": 43,
     "av_jobs_started": 0,
     "f_episode_calls_started": 0,
     "charged_frames": 0,
@@ -540,6 +540,42 @@
       "complete_environment_identity_claimed": false,
       "further_native_starts_evidenced_here": 0,
       "original_stop_cause": "unknown"
+    },
+    "terminal_search_attempts": 2,
+    "study_driver_start_attempts": 3,
+    "unstarted_searches_scope": "12 assignments minus two terminal search attempts and one evidenced B1B outer driver launch.",
+    "unstarted_generation_roots_scope": "At B1S terminal cut, before B1B launch; includes3 retired B1R slots. No current B1B-root count inferred.",
+    "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
+    "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
+    "latest_cut_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/MANIFEST.json",
+    "B1S_terminal": {
+      "session_id": 22305,
+      "driver_exit_code": 0,
+      "phase": "finished",
+      "selection": "no_eligible_policy",
+      "native_starts": 4,
+      "slot_observation_seconds": [
+        300.1816513340018,
+        300.20998712501023,
+        300.1600052499998,
+        300.16566595800396
+      ],
+      "verified_owned_stops_and_drained": true,
+      "candidate_count": 0,
+      "av_f_calls_and_gameplay_frames": 0,
+      "native_usage": null,
+      "broker_seconds_remaining": 0,
+      "wall_started_at": "2026-10-17T01:01:33.591529+00:00",
+      "wall_terminal_observed_at": "2026-10-17T04:25:53.928296+00:00",
+      "wall_vs_monotonic_cause": "unknown"
+    },
+    "active_driver_launch": {
+      "search_id": "paper-sbr-v1-b1-b-20261017",
+      "session_id_from_Root_Runtime": 11352,
+      "pid": 28359,
+      "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json",
+      "sha256": "6bf159b30a5760a2086e1324ec0adb1e7e429aa8b2d311a847964b95c052bf50",
+      "extra_native_slot_count_inferred": false
     }
   },
   "paper_harness_preparation_20261016": {
@@ -547,7 +583,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper coordination cut after the only study start, B1R slot1: deadline300s, native stop PermissionError/drain TimeoutError, driver session98535 exit1, no policy,0 A/V or F jobs/charged/used gameplay frames. One consumed generation slot,11 unstarted searches; no B1R resume/replacement. Separate targeted external cleanup stopped PID26191 without retroactive native closure/drain proof. Complete native usage/provider requests/retries/costs unknown. Historical successful non-game native diagnosis1, synthetic CLI starts4/loopbackPOSTs6 and zero-work Broker diagnosis1 remain separate. Registry unchanged167/cursor100001870; all52 gameplay starts reserved-unused. Root now accepts one trivial owned-child stop/drain probe (no CLI/model/provider/game) and orders only11 original remaining searches via outer require_escalated; inner readonly/pins/plans unchanged, no full-environment identity, original stop cause unknown. No further study start evidenced here; B1R unchanged/no resume, max44 further native starts/45 total and18.7M future declared frames. This archive copies14 explicitly whitelisted nonsecret evidence files plus manifest and changes no source/Registry or frozen plans.",
+    "scope": "Current bounded cut: B1R consumed1 native slot and remains terminal with3 not_started/no resume or replacement; B1S completed driver exit0 with4 deadline-aborted slots, all own stops verified/captures drained, no eligible policy. Five study native starts evidenced through B1S,2 terminal search attempts,0 A/V/F jobs/charged/used gameplay frames and unknown token/provider/money usage. B1B outer driver launch evidenced session11352/PID28359, without inferred extra native slots or results. B1S wall01:01:33–04:25:53UTC exceeds~1204 active monotone seconds; cause unknown, broker seconds_remaining0 retained. Historical non-game native diagnosis1, synthetic CLI4/loopbackPOSTs6, zero-work Broker1 and trivial-child process probe1 remain separate. Additive17-file evidence whitelist plus manifest; no homes/configs/auth/session dumps, Registry/source/frozen plans or historical B1R evidence changed.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -555,7 +591,7 @@
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 2,
+    "real_generation_runs": 6,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -579,12 +615,15 @@
     "execution_result_index": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/RESULT_INDEX.json",
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
-    "study_native_generation_start_attempts": 1,
-    "real_generation_runs_scope": "Native starts total: one historical successful non-game diagnosis plus one study slot1 aborted start; not provider HTTP requests or completed turns.",
+    "study_native_generation_start_attempts": 5,
+    "real_generation_runs_scope": "Evidenced through B1S: one historical non-game diagnosis plus five study native starts. B1B outer launch adds no inferred native slot count; complete provider HTTP requests unknown.",
     "process_only_diagnostic_children": 1,
     "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
     "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
-    "operational_continuation_acceptance": "research/jaxatari/paper/harness-causal-20261016/CONTINUATION_ACCEPTANCE.md"
+    "operational_continuation_acceptance": "research/jaxatari/paper/harness-causal-20261016/CONTINUATION_ACCEPTANCE.md",
+    "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
+    "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
+    "active_driver_launch": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

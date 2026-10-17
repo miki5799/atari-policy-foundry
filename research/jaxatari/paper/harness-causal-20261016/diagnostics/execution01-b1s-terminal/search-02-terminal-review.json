@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "order": 2,
+  "search_id": "paper-sbr-v1-b1-s-20261017",
+  "observed_utc": "2026-10-17T04:25:53.928296+00:00",
+  "observed_monotonic": 77406.491492916,
+  "launch": {
+    "schema_version": 1,
+    "search_id": "paper-sbr-v1-b1-s-20261017",
+    "pid": 27068,
+    "started_at": "2026-10-17T01:01:33.591529+00:00",
+    "outer_exec_command_sandbox_permissions": "require_escalated",
+    "argv": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/studies/feedback-pilot-v1/search_driver.py",
+      "--plan",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal02/search-plans/paper-sbr-v1-b1-s-20261017.draft.json",
+      "--execute",
+      "--approved-plan-sha256",
+      "6283adb6d6ef53f13788a8b4afff4d05c40793059b9003cb557f292a10be9096",
+      "--authorized-study-plan-sha256",
+      "f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d",
+      "--approval-reference",
+      "Nutzerfreigabe 2026-10-17, Rootchat01a1448c-2935-7b30-a251-ea6414fbd455, request_user_input_async call_56db11160ec5453fb7fe31097fb6f3b0 questionItem0: Genau diese Serie freigeben; Beleg /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/USER_AUTHORIZATION.json; Rootentscheidung in Chat01a1448c-2935-7b30-a251-ea6414fbd455 am17.10.2026 nach Nutzerfreigabe call_56db11160ec5453fb7fe31097fb6f3b0; Annahme Prozessprobe ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044 und operativer Entwurf7da2c5fce0bd8bb8f9d18fce17fa6664bf689e2bcf35142f6bd9d2b65743a084; elf Originalsuche abB1S, keinB1RResume/Replacement; Beleg /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/CONTINUATION_ACCEPTANCE.json"
+    ],
+    "stdout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02.stdout.json",
+    "stderr": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/execution01/search-02.stderr.txt",
+    "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/runs/paper-sbr-v1-b1-s-20261017",
+    "continuation_acceptance_sha256": "7da0469dfc8ec2be67e8fb0abbb3214f0e483347f1d6db2217f799a67b9c1834"
+  },
+  "confirmed_handle": {
+    "session_id": 22305,
+    "exit_code": 0,
+    "last_wait_seconds": 10.757369458
+  },
+  "outer_receipt_sha256": "afe5755761482210f2f066794b8aa58520ad1ebeb0990dd3937767bd28c9e50d",
+  "outer_status": "search_completed",
+  "state_sha256": "8646989641b4838732c5a117954a13afdd406f17b593276f0dd5b80a7c277cdc",
+  "phase": "finished",
+  "consumed_slots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection": {
+    "schema_version": 1,
+    "status": "missing",
+    "reason": "no_eligible_policy",
+    "slot": null,
+    "candidate_sha": null,
+    "mean_return": null
+  },
+  "final": null,
+  "prefinal_budget": {
+    "seconds_remaining": 0,
+    "charged_native_frames": 0,
+    "completed_native_frames": 0,
+    "native_frame_budget": 100000,
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "public_history_bytes": 0,
+    "public_history_byte_budget": 536870912,
+    "development_folds": {
+      "exploration": {
+        "seeds": [
+          100001818,
+          100001819,
+          100001820,
+          100001821,
+          100001822
+        ],
+        "reusable": true
+      },
+      "validation-a": {
+        "folds_total": 1,
+        "folds_consumed": 0,
+        "folds_remaining": 1
+      },
+      "validation-b": {
+        "folds_total": 1,
+        "folds_consumed": 0,
+        "folds_remaining": 1
+      }
+    },
+    "execution_observed_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0,
+    "uncertain_charged_native_frames": 0,
+    "public_history_native_frames": 0,
+    "storage_contract": {
+      "checkpoint_bytes": 536870912,
+      "database_bytes": 3221225472,
+      "history_branches": 4096,
+      "history_bytes": 536870912,
+      "history_rows": 104096,
+      "learning_frame_ceiling": 100000,
+      "ledger_reservations": 100000,
+      "receipt_bytes": 1073741824,
+      "receipts": 116384,
+      "request_raw_bytes": 300000,
+      "response_raw_bytes": 314572800,
+      "schema": "foundry-bounded-storage-v1"
+    },
+    "durable_receipt_bytes": 0,
+    "durable_receipts": 0,
+    "durable_checkpoint_failed": false,
+    "broker_database_bytes": 856064,
+    "broker_close_errors": [],
+    "telemetry_failure_type": null,
+    "broker_state_contract": "a3.2-durable-storage-v1"
+  },
+  "native_slots": [
+    {
+      "slot": 1,
+      "receipt_path": "/private/tmp/native-contexts/576f0b3a2bf24982825fd1d94e5fa422/receipt.json",
+      "receipt_sha256": "c10e2daeb45957bf3e28b9170d2c99392b94fe20a51f64f7a2e0b5e850ddb878",
+      "native_start_attempted": true,
+      "record": {
+        "slot": 1,
+        "attempt_status": "aborted",
+        "policy_status": "not_submitted",
+        "code": null,
+        "candidate_sha": null
+      },
+      "observation": {
+        "exit_code": -9,
+        "stop_reason": "deadline",
+        "deadline_monotonic": 76445.589654458,
+        "observation_seconds": 300.1816513340018,
+        "stop_error_type": null,
+        "drain_error_type": null,
+        "capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 709,
+          "stderr_bytes": 0,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "process_tree_closure": "not_verified_here"
+      },
+      "stop_receipts": [
+        {
+          "root_pid": 27075,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "owned": [
+            {
+              "pid": 27075,
+              "parent_pid": 27070,
+              "uid": 501,
+              "started_at": [
+                1792198897,
+                439767
+              ]
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "status": "stopped",
+          "live_owned_tree_verified": true
+        }
+      ],
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "observed_tool_operation": null
+    },
+    {
+      "slot": 2,
+      "receipt_path": "/private/tmp/native-contexts/0ec1768ffd8447f8804951cd520523c9/receipt.json",
+      "receipt_sha256": "4d1e16d4a352164ef9340165386272742c39984821b84b1a8d9fc4062599541d",
+      "native_start_attempted": true,
+      "record": {
+        "slot": 2,
+        "attempt_status": "aborted",
+        "policy_status": "not_submitted",
+        "code": null,
+        "candidate_sha": null
+      },
+      "observation": {
+        "exit_code": -9,
+        "stop_reason": "deadline",
+        "deadline_monotonic": 76746.185601291,
+        "observation_seconds": 300.20998712501023,
+        "stop_error_type": null,
+        "drain_error_type": null,
+        "capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 709,
+          "stderr_bytes": 0,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "process_tree_closure": "not_verified_here"
+      },
+      "stop_receipts": [
+        {
+          "root_pid": 27369,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "owned": [
+            {
+              "pid": 27369,
+              "parent_pid": 27070,
+              "uid": 501,
+              "started_at": [
+                1792199198,
+                22341
+              ]
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "status": "stopped",
+          "live_owned_tree_verified": true
+        }
+      ],
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "observed_tool_operation": null
+    },
+    {
+      "slot": 3,
+      "receipt_path": "/private/tmp/native-contexts/b7cfad52091f40ea824a8d01eb9595d0/receipt.json",
+      "receipt_sha256": "2e25a8b58fa4784d75f3c92e39b65d414c202830e51f0fc01b2d2722cc5088b9",
+      "native_start_attempted": true,
+      "record": {
+        "slot": 3,
+        "attempt_status": "aborted",
+        "policy_status": "not_submitted",
+        "code": null,
+        "candidate_sha": null
+      },
+      "observation": {
+        "exit_code": -9,
+        "stop_reason": "deadline",
+        "deadline_monotonic": 77046.805917333,
+        "observation_seconds": 300.1600052499998,
+        "stop_error_type": null,
+        "drain_error_type": null,
+        "capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 709,
+          "stderr_bytes": 0,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "process_tree_closure": "not_verified_here"
+      },
+      "stop_receipts": [
+        {
+          "root_pid": 27521,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "owned": [
+            {
+              "pid": 27521,
+              "parent_pid": 27070,
+              "uid": 501,
+              "started_at": [
+                1792199498,
+                629304
+              ]
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "status": "stopped",
+          "live_owned_tree_verified": true
+        }
+      ],
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "observed_tool_operation": null
+    },
+    {
+      "slot": 4,
+      "receipt_path": "/private/tmp/native-contexts/4c2a4d38668547dca4fe79c1ac199fbe/receipt.json",
+      "receipt_sha256": "23d683b92c1f7fbf324758be9f1a7ea65fb687fb9ff85f68f3a4b09cec87b5a4",
+      "native_start_attempted": true,
+      "record": {
+        "slot": 4,
+        "attempt_status": "aborted",
+        "policy_status": "not_submitted",
+        "code": null,
+        "candidate_sha": null
+      },
+      "observation": {
+        "exit_code": -9,
+        "stop_reason": "deadline",
+        "deadline_monotonic": 77347.416422083,
+        "observation_seconds": 300.16566595800396,
+        "stop_error_type": null,
+        "drain_error_type": null,
+        "capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 709,
+          "stderr_bytes": 0,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "process_tree_closure": "not_verified_here"
+      },
+      "stop_receipts": [
+        {
+          "root_pid": 27809,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "owned": [
+            {
+              "pid": 27809,
+              "parent_pid": 27070,
+              "uid": 501,
+              "started_at": [
+                1792205298,
+                641425
+              ]
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "status": "stopped",
+          "live_owned_tree_verified": true
+        }
+      ],
+      "native_usage": {
+        "origin": "native_cli_turn",
+        "source_provenance": "native_cli_artifact",
+        "events": [],
+        "metrics": {
+          "input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "cache_write_input_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "observed_sum": null,
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "total_for_observed_turns": null
+          }
+        },
+        "coverage_scope": "observed turn.completed events only",
+        "observed_retry_events": 0,
+        "provider_requests_total": null,
+        "hidden_retries": null,
+        "complete_provider_usage": null
+      },
+      "observed_tool_operation": null
+    }
+  ],
+  "budget_ledger": {
+    "reservation_rows": 0,
+    "reserved_frames": 0,
+    "charged_frames": 0,
+    "used_frames": 0
+  },
+  "source_pins_verified": 31,
+  "registry_sha256": "d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324",
+  "evaluator_phase": "closed",
+  "av_panel_attempts": {},
+  "native_policy_count": 0,
+  "calendar_vs_monotonic": "Wall timestamps and per-slot monotone durations preserved independently; observed discrepancy cause unproven; no retrospective normalization. Broker seconds_remaining=0 preserved.",
+  "no_auth_home_contents_exported": true,
+  "snapshot_artifacts": {
+    "search-02-slot-1.receipt.json": {
+      "bytes": 5155,
+      "sha256": "c10e2daeb45957bf3e28b9170d2c99392b94fe20a51f64f7a2e0b5e850ddb878"
+    },
+    "search-02-slot-1.events.jsonl": {
+      "bytes": 709,
+      "sha256": "d0bc5f12fa21dda48c69062733fc71341b0851e5758080cf97bd811f58871c35"
+    },
+    "search-02-slot-1.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "search-02-slot-2.receipt.json": {
+      "bytes": 5155,
+      "sha256": "4d1e16d4a352164ef9340165386272742c39984821b84b1a8d9fc4062599541d"
+    },
+    "search-02-slot-2.events.jsonl": {
+      "bytes": 709,
+      "sha256": "ae71feefbe9bcea696b2fbfed7f03061e46a6ad14abbdd9807bfbe828e8c0565"
+    },
+    "search-02-slot-2.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "search-02-slot-3.receipt.json": {
+      "bytes": 5155,
+      "sha256": "2e25a8b58fa4784d75f3c92e39b65d414c202830e51f0fc01b2d2722cc5088b9"
+    },
+    "search-02-slot-3.events.jsonl": {
+      "bytes": 709,
+      "sha256": "a7614499631350b2239396fa2dc952cb55791cc3d647ed17d3c900f7167d75fb"
+    },
+    "search-02-slot-3.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "search-02-slot-4.receipt.json": {
+      "bytes": 5156,
+      "sha256": "23d683b92c1f7fbf324758be9f1a7ea65fb687fb9ff85f68f3a4b09cec87b5a4"
+    },
+    "search-02-slot-4.events.jsonl": {
+      "bytes": 709,
+      "sha256": "b7927bafb8508d04d2154bc97d1010e32ce87f6250d7ab7fc4545fa7cd10238c"
+    },
+    "search-02-slot-4.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "review_status": "settled_terminal_no_unresolved_pin_tool_accounting_or_lifecycle_failure_in_existing_receipts",
+  "total_series_native_start_attempts_so_far": 5,
+  "remaining_unstarted_searches": 10,
+  "remaining_max_generation_starts": 40
+}
