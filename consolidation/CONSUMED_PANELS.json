@@ -1,11 +1,11 @@
 {
   "paper_sbr_exploration_v1_20261017": {
     "status": "reserved_unused",
-    "study_execution_status": "B1S_finished_no_eligible_policy_B1B_outer_driver_started",
+    "study_execution_status": "BLOCK1_CLOSED_FURTHER_BLOCKS_DEFERRED_BY_USER",
     "game": "kingkong",
     "new_frames": 0,
     "new_panels": 0,
-    "study_model_generations": 5,
+    "study_model_generations": 9,
     "study_evaluation_jobs": 0,
     "reservation_executions": 1,
     "reserved_search_count": 12,
@@ -13,7 +13,7 @@
     "reserved_seed_min": 100001818,
     "reserved_seed_max": 100001869,
     "reuse_scope": "A2/V3/F8 shared only across S/B/R within each block; roles and blocks disjoint; retained unused, no reallocation",
-    "study_execution_authorized": true,
+    "study_execution_authorized": false,
     "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "reviewed_driver_commit": "a4b1a7413f33c0a676ea441d5449cdcfb30f912f",
     "allocator_commit": "3a5605b50d057174f2d4e464ba85e16ddc3c66fd",
@@ -165,7 +165,7 @@
             "reservation_sha256": "847b401aa570680698c1be0804b848d3fd97e050f9e67f46614895aa32cae224",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-b-20261017.reservation.json",
             "original_reservation_sha256": "9091c3fec4addf9ff798a07e81f4ab1feba1a730de044ae66b3f6126402f6906",
-            "execution_status": "outer_driver_started"
+            "execution_status": "finished_no_eligible_policy"
           },
           {
             "search_id": "paper-sbr-v1-b1-r-20261017",
@@ -174,7 +174,7 @@
             "reservation_sha256": "f7e8cc8a5535f19aeaaee8d94308f5566a44895973e625b26d1ac216d11045aa",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b1-r-20261017.reservation.json",
             "original_reservation_sha256": "0aabb4b72268f6cb3ff72ada27ba32a5c7ac9e06ee0080541d6319266c283f3d",
-            "execution_status": "suspended"
+            "execution_status": "terminal_failure_no_resume"
           },
           {
             "search_id": "paper-sbr-v1-b1-s-20261017",
@@ -185,7 +185,8 @@
             "original_reservation_sha256": "31398e8fe0c81bec4ad105ced5ee6cc4fca67377f2f72e2ba3df23d5936456aa",
             "execution_status": "finished_no_eligible_policy"
           }
-        ]
+        ],
+        "execution_status": "closed_no_policy"
       },
       {
         "block_id": "B2",
@@ -258,7 +259,7 @@
             "reservation_sha256": "89569ffe72deca825f4217dcdcb368771ece668100065f2372eb9e2a67373ddd",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-b-20261017.reservation.json",
             "original_reservation_sha256": "97a5c816d07cb8b1c5beb95659e3f715bebf887e59f480cd3559f0515b9bc2bc",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b2-r-20261017",
@@ -267,7 +268,7 @@
             "reservation_sha256": "6806ab984f9e7f8e16a1d1a6d7dc8abb2bf7cf1bd62f06186b79217eb68ef5ef",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-r-20261017.reservation.json",
             "original_reservation_sha256": "761a6d4c8d402280341dce251b3a906e4bff26b8bfebe16cdd8da497ac01393b",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b2-s-20261017",
@@ -276,9 +277,10 @@
             "reservation_sha256": "6296bff00001d184c350a5452a5dd15fccf9f3c3d9db9eb369dbe5ee735c64e4",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b2-s-20261017.reservation.json",
             "original_reservation_sha256": "581df95593b6880cf2d97da42ddbff66d2dc1bbf28d3ceae2791a5211594f59c",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           }
-        ]
+        ],
+        "execution_status": "not_started_user_hold"
       },
       {
         "block_id": "B3",
@@ -351,7 +353,7 @@
             "reservation_sha256": "3b22dbabf6255bcb92e018dc5544720db14362127eb4a398211db65dd3a93ae7",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-b-20261017.reservation.json",
             "original_reservation_sha256": "b4d0ddbc21e3584a898c9f12c1bb77436b0b445f878dbb175b190c71ab61257b",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b3-r-20261017",
@@ -360,7 +362,7 @@
             "reservation_sha256": "9ea4cd15e29e3ab1e8d42be1fd607130221da4854110b24b0b0eedbbf402494b",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-r-20261017.reservation.json",
             "original_reservation_sha256": "62a8bdf7c0808e25129dd6ec5754a05f6641375a0d2f60d2efcbf950dc0cbcbb",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b3-s-20261017",
@@ -369,9 +371,10 @@
             "reservation_sha256": "96ca26248e4bf3a7b2b450bce91bae7639c35f4bd402590636a24f5c3a70349b",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b3-s-20261017.reservation.json",
             "original_reservation_sha256": "09170dd2509932d0525973c5af955b16d3f60cf4b39a8c9b191371bf7e78915d",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           }
-        ]
+        ],
+        "execution_status": "not_started_user_hold"
       },
       {
         "block_id": "B4",
@@ -444,7 +447,7 @@
             "reservation_sha256": "e20401d257c49438e36aeae8342582c17d104ad07ed90f2b7e122ef38c713ff2",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-b-20261017.reservation.json",
             "original_reservation_sha256": "f5bee35e4fd8c94ebf1f2042cfa490ca684777bd9cde87d08d1a629c1842d231",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b4-r-20261017",
@@ -453,7 +456,7 @@
             "reservation_sha256": "9cea56d07b3d35de113fab4154f913f0702d3f5ab3745e286a56265390fdb67a",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-r-20261017.reservation.json",
             "original_reservation_sha256": "2133202bd228ae30aea3c6164d75e67efb540c83488b5227776e3a7b4dbeb5c2",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           },
           {
             "search_id": "paper-sbr-v1-b4-s-20261017",
@@ -462,12 +465,13 @@
             "reservation_sha256": "1d9f58114c154b0f7839bcfa419842bd54ff7535a4592fe03e085eb952f809e9",
             "original_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/reservation/paper-sbr-v1-b4-s-20261017.reservation.json",
             "original_reservation_sha256": "e9113ed95aee92b67ec1765303aaf6f5890b10b58ac6dd1fe5df39c5692784a0",
-            "execution_status": "not_started"
+            "execution_status": "not_started_user_hold"
           }
-        ]
+        ],
+        "execution_status": "not_started_user_hold"
       }
     ],
-    "stop_reason": "B1R remains terminal/unrepaired. B1S finished without eligible policy after4 timeout slots, all owned stops verified/drained; wall-versus-monotone discrepancy cause unknown. B1B outer driver started under accepted route; no further native slot/result evidence in this cut.",
+    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2–4, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -494,12 +498,12 @@
     "context_fix_scope": "Neutral opaque roots remove concrete arm/slot path labels; first-slot user payload equality only. Native cwd/date metadata may vary; no full-context equality, OS isolation, quota/provider or study-effect claim.",
     "historical_stop_reason": "Native CLI environment_context includes cwd/workspace_roots; planned generation roots reveal arm/slot. Equal user-prompt bytes do not establish equal full model context. Neutral opaque generation roots and source/contract revision in progress, not accepted. Keep these52 unused starts, no new allocation or study execution.",
     "historical_stop_evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/tool-boundary-export/builtin_off_candidate/requests.json:202",
-    "study_model_generation_count_scope": "Five native start attempts evidenced through B1S terminal review; active B1B driver launch is separate, with no additional native slots inferred. No completed model turns/provider request total established.",
-    "study_native_generation_start_attempts": 5,
-    "consumed_generation_slots": 5,
+    "study_model_generation_count_scope": "Nine native start attempts through confirmed Block1 closeout, all without observed completed model turns; complete provider requests/usage/costs unknown.",
+    "study_native_generation_start_attempts": 9,
+    "consumed_generation_slots": 9,
     "successful_searches": 0,
     "unstarted_searches": 9,
-    "unstarted_generation_roots": 43,
+    "unstarted_generation_roots": 39,
     "av_jobs_started": 0,
     "f_episode_calls_started": 0,
     "charged_frames": 0,
@@ -539,12 +543,13 @@
       "inner_readonly_pins_plans_unchanged": true,
       "complete_environment_identity_claimed": false,
       "further_native_starts_evidenced_here": 0,
-      "original_stop_cause": "unknown"
+      "original_stop_cause": "unknown",
+      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2–4 starts authorized."
     },
-    "terminal_search_attempts": 2,
+    "terminal_search_attempts": 3,
     "study_driver_start_attempts": 3,
-    "unstarted_searches_scope": "12 assignments minus two terminal search attempts and one evidenced B1B outer driver launch.",
-    "unstarted_generation_roots_scope": "At B1S terminal cut, before B1B launch; includes3 retired B1R slots. No current B1B-root count inferred.",
+    "unstarted_searches_scope": "B2/B3/B4: all9 original searches not started and explicitly held by user.",
+    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2–4; no reuse/reassignment.",
     "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
     "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
     "latest_cut_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/MANIFEST.json",
@@ -569,13 +574,32 @@
       "wall_terminal_observed_at": "2026-10-17T04:25:53.928296+00:00",
       "wall_vs_monotonic_cause": "unknown"
     },
-    "active_driver_launch": {
+    "original_study_execution_was_authorized": true,
+    "further_study_starts_authorized": 0,
+    "user_hold_blocks": [
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "active_study_searches": 0,
+    "policy_count": 0,
+    "block1_closeout": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/BLOCK1_CLOSEOUT.json",
+    "block1_closeout_sha256": "749c9a615c0c1d499705c04d842c4422877581b87dccb3a1927e2c3807394828",
+    "block1_closeout_observed_utc": "2026-10-17T09:30:06.939470+00:00",
+    "last_driver_launch": {
       "search_id": "paper-sbr-v1-b1-b-20261017",
       "session_id_from_Root_Runtime": 11352,
       "pid": 28359,
       "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json",
       "sha256": "6bf159b30a5760a2086e1324ec0adb1e7e429aa8b2d311a847964b95c052bf50",
       "extra_native_slot_count_inferred": false
+    },
+    "B1B_terminal": {
+      "session_id": 11352,
+      "driver_exit_code": 0,
+      "phase": "finished",
+      "selection": "no_eligible_policy",
+      "native_starts": 4
     }
   },
   "paper_harness_preparation_20261016": {
@@ -583,7 +607,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Current bounded cut: B1R consumed1 native slot and remains terminal with3 not_started/no resume or replacement; B1S completed driver exit0 with4 deadline-aborted slots, all own stops verified/captures drained, no eligible policy. Five study native starts evidenced through B1S,2 terminal search attempts,0 A/V/F jobs/charged/used gameplay frames and unknown token/provider/money usage. B1B outer driver launch evidenced session11352/PID28359, without inferred extra native slots or results. B1S wall01:01:33–04:25:53UTC exceeds~1204 active monotone seconds; cause unknown, broker seconds_remaining0 retained. Historical non-game native diagnosis1, synthetic CLI4/loopbackPOSTs6, zero-work Broker1 and trivial-child process probe1 remain separate. Additive17-file evidence whitelist plus manifest; no homes/configs/auth/session dumps, Registry/source/frozen plans or historical B1R evidence changed.",
+    "scope": "Confirmed Block1 closeout: B1R terminal failure1 consumed slot+3 not_started/no resume or replacement; B1S/B1B each4 timeout slots, both finished/no_eligible_policy and B1B session11352 exit0. Nine study native starts,0 policies/A/V/F jobs/charged/used gameplay frames; usage/provider requests/costs unknown. User explicitly halted all9 unstarted B2–4 searches; no further starts or tests. All52 gameplay starts remain reserved-unused, Registry unchanged167/cursor100001870. Historical non-game diagnosis1, synthetic CLI4/loopbackPOSTs6, zero-work Broker1 and trivial-child process probe1 remain separate. Exactly one unchanged CloseoutJSON added to existing archive; prior reports and evidence preserved. No new code/diagnosis/model/Registry execution by this documentation.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -591,7 +615,7 @@
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 6,
+    "real_generation_runs": 10,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -615,15 +639,18 @@
     "execution_result_index": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/RESULT_INDEX.json",
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
-    "study_native_generation_start_attempts": 5,
-    "real_generation_runs_scope": "Evidenced through B1S: one historical non-game diagnosis plus five study native starts. B1B outer launch adds no inferred native slot count; complete provider HTTP requests unknown.",
+    "study_native_generation_start_attempts": 9,
+    "real_generation_runs_scope": "One historical non-game generation diagnosis plus9 study native starts through Block1 closeout; not completed turns or HTTPrequest totals.",
     "process_only_diagnostic_children": 1,
     "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
     "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
     "operational_continuation_acceptance": "research/jaxatari/paper/harness-causal-20261016/CONTINUATION_ACCEPTANCE.md",
     "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
     "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
-    "active_driver_launch": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json"
+    "block1_closeout": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/BLOCK1_CLOSEOUT.json",
+    "block1_closeout_sha256": "749c9a615c0c1d499705c04d842c4422877581b87dccb3a1927e2c3807394828",
+    "further_study_starts_authorized": 0,
+    "historical_last_driver_launch": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-03-launch.json"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
