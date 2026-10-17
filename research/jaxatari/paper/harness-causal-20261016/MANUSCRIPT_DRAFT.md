@@ -111,6 +111,8 @@ A fixed four-round controller changes the action space of an autonomous coding a
 
 The first-block failures occurred before a gameplay-informed revision could be evaluated, so they cannot rank the arms or show that feedback fails. The completed 486–609-second generations indicate that 300 seconds can be too short under these conditions, but do not identify the causes of all nine earlier failures. The changed observation window and diagnostic route prevent treating that policy as a missing study outcome. A single zero-return episode establishes execution, not useful capability.
 
+The B/R probes shared a brief that omitted public manual/schema details ([source review](DECISIONS.md#aktuelle-priorität-isolierte-briefingablation--17-oktober-2026)); this alone does not invalidate their internal contrast, but an information-matched autonomous bridge remains untested and the omissions are not established causes of low returns.
+
 Current claims are local to the chosen JAXAtari implementation, semantic sensor, model, horizons, and start distribution. They do not imply ALE or pixel-based results, human-normalized scores, general intelligence, or removal of model priors. Short selection horizons, small replication, missing outcomes, model-service drift, and incomplete cost visibility limit interpretation. Generalization across games/models and independent confirmation remain future empirical requirements. Memory interventions require a separate defined contrast, not additional uncontrolled factors in this tranche.
 
 ## References — previously reviewed versions only

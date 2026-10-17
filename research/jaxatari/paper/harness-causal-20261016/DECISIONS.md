@@ -2,7 +2,13 @@
 
 Stand: 17. Oktober 2026. Koordinatorentscheidung zur Vorbereitung, kein eingefrorener Ausführungsvertrag. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
 
-## Aktuelle Rootentscheidung: zielgenauere erste Exploration
+## Aktuelle Priorität: isolierte Briefingablation — 17. Oktober 2026
+
+Quellenbefund: Gegenüber [KINGKONG_BASE_BRIEF.md](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/studies/feedback-pilot-v1/KINGKONG_BASE_BRIEF.md) und dem gemeinsamen [900s-Brief v2](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/brief-v2.txt) enthält das öffentliche [GAME.md, Zeilen 3/19/23/27](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/games/kingkong/GAME.md:3) zusätzliche Angaben zu Rettungsziel, stehenden/laufenden Sprüngen und Sprungverbot beim Klettern bzw. auf der obersten Etage, Bomben/MagicBombs einschließlich Etagenboost, 25/125 Punkten, Bonus 990 mit Abzug 10 pro Sekunde und Tod bei null sowie drei Leben. [SCHEMA.md, Zeilen 6/18](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/games/kingkong/SCHEMA.md:6) erläutert Platformsegmente/Lücken und den Singleplayerdefault mit MagicBombs. Das ist ein Befund über öffentliche Manual-/Schematexte, keine neu geprüfte Dynamikgarantie und kein Nachweis einer Ursache für Nullreturns.
+
+**Priorität vor einem breiten Regimevergleich:** isoliert alter Brief gegen alter Brief plus dieselben öffentlichen GAME-/SCHEMA-Angaben vergleichen, bei identischem Generierungspfad. Noch keine Briefingablation gestartet, kein konkreter Budgetvertrag fertig. Die isolierte Brückenimplementierung unter `.local/paper-regime-bridge-20261017` ist in Arbeit; keine Realstarts. Der ausdrückliche Stopp der alten B2–4 bleibt bestehen. Die früheren B/R-Arme hatten innerhalb ihrer jeweiligen Probe denselben Grundbrief; dieser Quellenbefund verletzt daher nicht deren internen Vergleich, stellt aber keine informationsgleiche Brücke zum autonomen Harness her.
+
+## Historische Rootentscheidung: zielgenauere erste Exploration
 
 [SBR_EXPLORATORY_PROPOSAL.md](SBR_EXPLORATORY_PROPOSAL.md) ist eine ausdrücklich neue Alternative: **vier randomisierte S/B/R-Blöcke**, weiterhin zwölf Suchläufe und 48 Versuchsplätze, höchstens 20,4M native Frames. **R−B ist primär explorativ**, R−S prüft das Paket und B−S blinde serielle Codekontinuität. Vier statt sechs Beobachtungen je Kontrast verringern Präzision; keine Power-/Bestätigungsbehauptung. Die [Claimmap](CLAIM_EXPERIMENT_MAP.md) begründet diese Priorisierung. Alter S/R-Entwurf bleibt historisch unverändert; weder Alternative noch Einzeldiagnose sind durch diese Dokumentensicherung zur Ausführung freigegeben. Negative Befunde begrenzen Verfahren, nicht das fortbestehende Forschungsziel.
 
