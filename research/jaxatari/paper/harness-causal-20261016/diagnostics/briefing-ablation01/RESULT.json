@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "halted_after_operator_abort",
+  "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+  "root_acceptance_sha256": "22e21c191c880121602e604d2e01bc5f9fca90f78bc80ded3f2ab560680ad03e",
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "source_pins_unchanged": true,
+  "delivery": [
+    {
+      "label": "pair1-full",
+      "pair": 1,
+      "condition": "full",
+      "status": "operator_abort",
+      "native_starts": 1,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    },
+    {
+      "label": "pair1-short",
+      "pair": 1,
+      "condition": "short",
+      "status": "not_started_root_hold",
+      "native_starts": 0,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    },
+    {
+      "label": "pair2-full",
+      "pair": 2,
+      "condition": "full",
+      "status": "not_started_root_hold",
+      "native_starts": 0,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    },
+    {
+      "label": "pair2-short",
+      "pair": 2,
+      "condition": "short",
+      "status": "not_started_root_hold",
+      "native_starts": 0,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    },
+    {
+      "label": "pair3-short",
+      "pair": 3,
+      "condition": "short",
+      "status": "not_started_root_hold",
+      "native_starts": 0,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    },
+    {
+      "label": "pair3-full",
+      "pair": 3,
+      "condition": "full",
+      "status": "not_started_root_hold",
+      "native_starts": 0,
+      "candidate_sha256": null,
+      "admitted": false,
+      "policy_mean_return": null
+    }
+  ],
+  "native_starts_total": 1,
+  "admitted_policies": 0,
+  "remaining_native_starts_not_started": 5,
+  "final_episode_calls": 0,
+  "actual_gameplay_native_frames": 0,
+  "new_reservations": 0,
+  "pair_differences_full_minus_short": [
+    {
+      "pair": 1,
+      "difference": null,
+      "reason": "paired_complete_panels_not_observed"
+    },
+    {
+      "pair": 2,
+      "difference": null,
+      "reason": "paired_complete_panels_not_observed"
+    },
+    {
+      "pair": 3,
+      "difference": null,
+      "reason": "paired_complete_panels_not_observed"
+    }
+  ],
+  "three_pair_summary": null,
+  "termination": {
+    "classification": "operator_abort",
+    "reason": "Root requested controlled abort after concrete websocket idle timeout/reconnect and long wall lifetime; no monotonic deadline violation established",
+    "observed_transport_error": "Reconnecting... 2/5 (stream disconnected before completion: idle timeout waiting for websocket)",
+    "outer_exec_session": 58848,
+    "controller_pid": 46490,
+    "controller_exit_code": 0,
+    "native_pid": 46493,
+    "native_exit_code": -9,
+    "native_error_type": "KeyboardInterrupt",
+    "native_top_level_raw_status": "pre_start_failure",
+    "raw_status_interpretation_override": "The unchanged runner leaves this initial label on its exception path. native_start_attempted=true and native_root_pid establish a real started attempt; it was operator-aborted, not a pre-start failure or900s timeout.",
+    "native_top_level_closure_label": "not_verified_here",
+    "actual_stop_receipt_status": "stopped",
+    "actual_live_owned_tree_verified": true,
+    "kernel_readback_after_handle_exit": {
+      "46490": null,
+      "46493": null
+    },
+    "capture_close": "Existing BaseException cleanup returned after NativeCapture.close; no drain_error_type emitted. Structured observe_started coverage receipt absent on interrupt path.",
+    "terminal_turn_captured": false
+  },
+  "timing": {
+    "controller_monotonic_seconds": 751.1460581249994,
+    "controller_wall_seconds": 11684.991701126099,
+    "seconds_until_scheduled_stop": 900,
+    "monotonic_deadline_violation_claimed": false,
+    "wall_monotonic_difference_cause": "unknown; no host-sleep claim or retrospective normalization"
+  },
+  "usage": {
+    "native_usage": null,
+    "coverage": "No completed-turn usage event captured; no final source response.",
+    "provider_requests_total": null,
+    "hidden_retry_usage": null,
+    "money_total": null
+  },
+  "raw_artifacts": {
+    "native-receipt.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/raw-pair1-full/native-receipt.json",
+      "sha256": "33a14f9afa4d55982b66570f32fe71cfddf8760dd101a3f3e9b82ca37aa4e480",
+      "bytes": 1224
+    },
+    "learner-events.jsonl": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/raw-pair1-full/learner-events.jsonl",
+      "sha256": "76af70f3e38f73443e224aa195f54dfafd7f5c1d149b4fcf16463c6e42371077",
+      "bytes": 834
+    },
+    "learner-stderr.log": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/raw-pair1-full/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "attempt_result": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/pair1-full.RESULT.json",
+    "sha256": "2ba1c0765edb30fae583d4f7359dab0dbd5405070b05ccc5457acc6e5da8b388"
+  },
+  "abort_request": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/pair1-full.ABORT_REQUEST.json",
+    "sha256": "87271b8f050c19e42724d73abfd63a5b16fa6cf194867ed59531176254ee5160"
+  },
+  "stopped_at_utc": "2026-10-17T21:24:18.472859+00:00",
+  "further_execution_authorized_now": false,
+  "old_B2_B3_B4_and_bridge_started": false
+}

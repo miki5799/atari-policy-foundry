@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "label": "pair1-full",
+  "pair": 1,
+  "condition": "full",
+  "serial_index": 1,
+  "status": "settled_unavailable",
+  "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+  "plan_sha256": "99e8e5beeb8351d8a2ffb221492c497fe75b18a72eac98c935ce16f176b07023",
+  "native_start_attempted": true,
+  "native_root_pid": 46493,
+  "controller_pid": 46490,
+  "candidate_sha256": null,
+  "source_bytes": null,
+  "native_receipt_path": "/private/tmp/native-contexts/4297386d0ff84393b825690c2f28e39b/receipt.json",
+  "native_receipt_sha256": "33a14f9afa4d55982b66570f32fe71cfddf8760dd101a3f3e9b82ca37aa4e480",
+  "generation": {},
+  "syntax": {
+    "status": "no_source",
+    "candidate_sha": null,
+    "policy_status": "not_submitted"
+  },
+  "admission": null,
+  "native_status": "pre_start_failure",
+  "observation": {},
+  "stop_receipts": [
+    {
+      "root_pid": 46493,
+      "signal": "SIGKILL-of-stopped-owned-tree",
+      "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+      "owned": [
+        {
+          "pid": 46493,
+          "parent_pid": 46490,
+          "uid": 501,
+          "started_at": [
+            1792260533,
+            589771
+          ]
+        }
+      ],
+      "ownership_lost_before_stop": [],
+      "status": "stopped",
+      "live_owned_tree_verified": true
+    }
+  ],
+  "error": null,
+  "source_pins_unchanged": true,
+  "controller_monotonic_seconds": 751.1460581249994,
+  "controller_wall_seconds": 11684.991701126099,
+  "ended_at_utc": "2026-10-17T21:23:38.578656+00:00",
+  "gameplay_calls": 0,
+  "new_reservations": 0,
+  "diagnosis_toy_task_match_not_policy_criterion": true
+}

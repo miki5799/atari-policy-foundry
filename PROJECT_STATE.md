@@ -2,20 +2,28 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Root has scientifically
-and operationally accepted briefing-ablation01 contract SHA256
-d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e.
-Exact prepared contract/6plans/order/public inputs/manifest are archived before
-starts, with separate ROOT_ACCEPTANCE.json, at
-research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/.
-Scope:6from-scratch generations/900s stop initiation,3short/full documentation
-pairs; all terminal outputs freeze before one common2fresh-start final panel,
-up to12episodes×200K native frames=2.4M. No learning games, retries, repairs,
-old B2–4 continuation or expansion. This archive step starts/reserves nothing
-and reports no result. Short/full differs by the appended public GAME/SCHEMA
-package including text length. Existing broad bounded-Learner authority applies.
-Separate regime-bridge commit8d115e34 is implementation only, no real starts
-or complete Root acceptance. Historical completed cuts follow below.
+This current cut supersedes dated snapshots below. Briefing-ablation01 is
+halted after a coordinator/operator abort, terminal cut17 October2026 21:24:18UTC.
+pair1-full actually started and consumed1opportunity;5remaining starts were not
+started and are held, no retry/replacement/continuation. The abort followed
+observed websocket idle-timeout/reconnect and unresolved long wall lifetime;
+controller751.146s monotonic<900scheduled stop versus11684.992s wall. This was
+NOT a900s model timeout; the wall/monotone discrepancy cause remains unknown.
+Native46493 exited−9; outer session58848 exited0. Actual stop receipt says
+stopped/live_owned_tree_verified=true; kernel readback of46490/46493 null.
+The raw initial label pre_start_failure is preserved but does not describe
+the actually started attempt. Structured observe_started drain coverage is
+absent on the interrupt path; no completed turn/source/usage captured.
+0policies/game calls/frames/reservations; all3paired differences null, no
+briefing-effect observation or zero-score imputation. Operator_abort is an
+explicit execution deviation, not a change to the frozen contract.
+Contract d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e,
+manifest/plans/inputs and prior acceptance remain byte-unchanged. Result:
+research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESULT.json,
+SHA2568cc256b15c1a23d2e1b8b50bbacee9787bf79fecfaf2e2505de3b793f440ce14;
+7small completion/abort/start/raw files added, no report or manuscript effects.
+Old B2–4 remain halted; regime-bridge has no real start in this cut.
+Historical completed results follow separately.
 
 Feedback-reproducibility01
 completed17 October2026 13:48:09UTC under the previously frozen contract
@@ -52,8 +60,8 @@ is only observed CLI telemetry; full provider requests and monetary costs unknow
 Registry now170 entries/cursor100001875, SHA256
 459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510.
 Generations are separated:9original-study starts,2earlier non-game diagnoses,
-2feedback-feasibility starts and6reproducibility starts=19native starts, not
-completed-turn/HTTPrequest totals. Separate gameplay probes total21episodes /
+2feedback-feasibility starts,6reproducibility starts and1operator-aborted
+briefing start=20native starts, not completed-turn/HTTPrequest totals. Separate gameplay probes total21episodes /
 101266 reported frames, excluded from original SBR. Manuscript tables distinguish
 the one-pair and3pair observations and their limits. No automatic scaling.
 Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.

@@ -1,4 +1,96 @@
 {
+  "paper_briefing_ablation01_20261017": {
+    "status": "halted_after_operator_abort",
+    "scope": "Frozen public-documentation ablation deviated by explicit Root/operator abort; no briefing-effect results and no old SBR/bridge continuation.",
+    "game": "kingkong",
+    "run_id": "paper-briefing-ablation01-20261017",
+    "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "planned_generation_opportunities": 6,
+    "native_generation_starts": 1,
+    "consumed_label": "pair1-full",
+    "remaining_not_started": 5,
+    "remaining_native_starts_authorized_now": 0,
+    "admitted_policies": 0,
+    "final_episode_calls": 0,
+    "new_reservations": 0,
+    "new_frames": 0,
+    "new_panels": 0,
+    "actual_gameplay_native_frames": 0,
+    "paired_differences": [
+      {
+        "pair": 1,
+        "difference": null,
+        "reason": "paired_complete_panels_not_observed"
+      },
+      {
+        "pair": 2,
+        "difference": null,
+        "reason": "paired_complete_panels_not_observed"
+      },
+      {
+        "pair": 3,
+        "difference": null,
+        "reason": "paired_complete_panels_not_observed"
+      }
+    ],
+    "full3pair_summary": null,
+    "termination_classification": "operator_abort",
+    "reason": "Root requested controlled abort after concrete websocket idle timeout/reconnect and long wall lifetime; no monotonic deadline violation established",
+    "observed_transport_error": "Reconnecting... 2/5 (stream disconnected before completion: idle timeout waiting for websocket)",
+    "controller_monotonic_seconds": 751.1460581249994,
+    "controller_wall_seconds": 11684.991701126099,
+    "scheduled_stop_seconds": 900,
+    "monotonic_deadline_violation_claimed": false,
+    "wall_monotonic_difference_cause": "unknown",
+    "native_exit_code": -9,
+    "outer_session_id": 58848,
+    "outer_exit_code": 0,
+    "actual_stop_receipt_status": "stopped",
+    "actual_live_owned_tree_verified": true,
+    "kernel_readback_after_handle_exit": {
+      "46490": null,
+      "46493": null
+    },
+    "raw_native_status": "pre_start_failure",
+    "raw_status_interpretation": "Historical runner initial label retained; native_start_attempted/PID prove a real start, operator-aborted before monotonic900s.",
+    "capture_limit": "Existing BaseException cleanup returned after NativeCapture.close; no drain_error_type emitted. Structured observe_started coverage receipt absent on interrupt path.",
+    "usage": {
+      "native_usage": null,
+      "coverage": "No completed-turn usage event captured; no final source response.",
+      "provider_requests_total": null,
+      "hidden_retry_usage": null,
+      "money_total": null
+    },
+    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESULT.json",
+    "result_sha256": "8cc256b15c1a23d2e1b8b50bbacee9787bf79fecfaf2e2505de3b793f440ce14",
+    "contract": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/CONTRACT.json",
+    "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+    "root_acceptance": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/ROOT_ACCEPTANCE.json",
+    "abort_request": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.ABORT_REQUEST.json",
+    "consumed_start": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.CONSUMED_START.json",
+    "native_receipt": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/raw-pair1-full/native-receipt.json",
+    "native_receipt_sha256": "33a14f9afa4d55982b66570f32fe71cfddf8760dd101a3f3e9b82ca37aa4e480",
+    "registry_unchanged": {
+      "runs": 170,
+      "next_seed": 100001875,
+      "sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510"
+    },
+    "old52_study_starts_unused": true,
+    "old_B2_B3_B4_user_hold_unchanged": true,
+    "retry_or_replacement": false,
+    "archived_completion_files": [
+      "RESULT.json",
+      "pair1-full.CONSUMED_START.json",
+      "pair1-full.ABORT_REQUEST.json",
+      "pair1-full.RESULT.json",
+      "raw-pair1-full/native-receipt.json",
+      "raw-pair1-full/learner-events.jsonl",
+      "raw-pair1-full/learner-stderr.log"
+    ],
+    "claim_limit": "No policy/game/briefing outcome. Explicit operator abort is not a900s model timeout; transport timing cause unknown, no host-sleep or provider-cause assertion."
+  },
   "paper_feedback_reproducibility01_20261017": {
     "status": "consumed_completed",
     "scope": "Separate descriptive3pair generation-variation probe; no pooling with earlier one-pair25vs0, no original SBR replacement/continuation.",
@@ -948,7 +1040,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Preparation stays zero-consumption. Original Block1 remains9native starts/0policies/A/V/F/gameplay, B2–4 explicitly held,52original starts unused. Earlier non-game diagnoses and standalone/one-pair probes stay separate. Reproducibility01 completed6admitted revisions/14valid episodes/66266native frames, accounted only in its separate entry; differences0,50,0, mean16.6667 descriptive n3, not pooled with earlier25vs0. No robust performance or causal feedback inference. No execution by this documentation.",
+    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2–4held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -956,7 +1048,7 @@
     "loopback_http_posts": 6,
     "real_model_calls": null,
     "historical_synthetic_checks_real_model_calls": 0,
-    "real_generation_runs": 19,
+    "real_generation_runs": 20,
     "provider_http_requests": null,
     "diagnosis_commit": "66ff7548d72b1408f5ef4d2c82ae207685cff9fb",
     "diagnosis_plan": "research/jaxatari/paper/harness-causal-20261016/GENERATION_DIAGNOSIS_PLAN.json",
@@ -981,7 +1073,7 @@
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
     "study_native_generation_start_attempts": 9,
-    "real_generation_runs_scope": "9original study starts+2earlier non-game diagnoses+2one-pair feasibility starts+6reproducibility starts. Not completed-turn or total provider-HTTPrequest counts.",
+    "real_generation_runs_scope": "9original study+2earlier non-game diagnoses+2one-pair+6reproducibility+1operator-aborted briefing native start. Not completed-turn or total provider-HTTPrequest counts.",
     "process_only_diagnostic_children": 1,
     "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
     "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
@@ -1035,7 +1127,9 @@
     "feedback_feasibility_native_generation_starts": 2,
     "feedback_feasibility_entry": "paper_feedback_feasibility01_20261017",
     "feedback_reproducibility_native_generation_starts": 6,
-    "feedback_reproducibility_entry": "paper_feedback_reproducibility01_20261017"
+    "feedback_reproducibility_entry": "paper_feedback_reproducibility01_20261017",
+    "briefing_ablation_native_generation_starts": 1,
+    "briefing_ablation_entry": "paper_briefing_ablation01_20261017"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",
