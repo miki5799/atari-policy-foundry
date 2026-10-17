@@ -2,24 +2,27 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Four S/B/R blocks request
+This current cut supersedes dated snapshots below. The user authorized exactly four S/B/R blocks:
 12 serial searches / 48 opportunities, maximum 20.4M frames without Z,
 R−B primary exploratory. Root boundedly accepted source
 cb583b682239cee5f4c69c2fbc220aa628a99a1f including the neutral opaque cwd-root fix,
 one metadata-only reservation amendment and twelve real read-only prepares.
-All twelve returned exact_content_match; no study execution is authorized.
+All twelve returned exact_content_match. User approval on 17 October 2026
+is recorded additively in STUDY_AUTHORIZATION.md; Root delegated execution
+to Runtime, without asserting any starts or results here.
 The frozen scientific plan is f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d;
 readiness SHA256 335860f5b7971ea9acf8e13be496254aface060002a245b4a2e97d019eb0fc44.
 Registry remains 167 entries / cursor 100001870 after the amendment, SHA256
 d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324.
-The same 52 starts 100001818–100001869 remain reserved-unused, A2/V3/F8 shared
-within block S/B/R only; no reallocation. Study model generations, frames,
-broker starts and evaluation jobs remain 0; the historical non-game generation
-diagnosis remains 1. Source code stays separate. Opaque paths remove the
+At the recorded readiness cut, the same 52 starts 100001818–100001869 were
+reserved-unused, A2/V3/F8 shared within block S/B/R only; no reallocation.
+Study model generations, frames, broker starts and evaluation jobs were 0;
+the historical non-game generation diagnosis remains 1. Actual execution
+authority and subsequent evidence are recorded separately by Runtime. Source code stays separate. Opaque paths remove the
 concrete arm/slot labels; only first-slot user payloads are byte-identical,
 not complete native model contexts. Provider availability, quota capacity and
-study effects were not established by prepare. The remaining decision is the
-explicit resource/execution authorization for this exact frozen package.
+study effects were not established by prepare. The exact resource/execution scope is now authorized, with no extra runs,
+seeds, replacements or Z; frozen methods and limits are unchanged.
 Portable review bundle: research/jaxatari/paper/harness-causal-20261016/freeze-proposal02/READY.md
 and READINESS_MANIFEST.json (47 listed files plus the manifest, unchanged).
 REPORT_004.md preserves the historical pre-fix stop. Entry and current contract:
