@@ -1,0 +1,10 @@
+{
+  "label": "pair3-full",
+  "serial_index": 6,
+  "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+  "plan_sha256": "f37532cd62d4356ca322ab218d2d7bbc7133cc6403f5c133ab9f6ed9217a56c1",
+  "start_opportunity_consumed": true,
+  "max_native_starts": 1,
+  "retry": false,
+  "controller_pid": 55056
+}

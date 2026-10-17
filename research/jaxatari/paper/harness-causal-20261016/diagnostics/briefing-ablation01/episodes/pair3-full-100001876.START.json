@@ -1,0 +1,19 @@
+{
+  "label": "pair3-full",
+  "seed": 100001876,
+  "candidate_sha256": "f64c0351e0e037d834f6bbdc7aaa95d284535d2a7fbd4dbfd209941d8f4fca76",
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+    "--episode",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/pair3-full.policy.py",
+    "100001876",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/episodes/pair3-full-100001876.json",
+    "50000",
+    "kingkong"
+  ],
+  "start_opportunity_consumed": true,
+  "max_native_frames": 200000,
+  "seconds_monotonic_until_stop_begins": 600,
+  "at_utc": "2026-10-17T22:16:05.385724+00:00"
+}

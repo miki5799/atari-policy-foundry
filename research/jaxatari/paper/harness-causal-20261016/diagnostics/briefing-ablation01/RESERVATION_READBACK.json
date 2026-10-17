@@ -1,0 +1,39 @@
+{
+  "status": "prepared_not_launched",
+  "run_id": "paper-briefing-ablation01-20261017",
+  "evaluation_seeds": [
+    100001875,
+    100001876
+  ],
+  "prepared": {
+    "run_id": "paper-briefing-ablation01-20261017",
+    "game": "kingkong",
+    "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+    "command": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/cb583b682239cee5f4c69c2fbc220aa628a99a1f/research/jaxatari/scaffolds/common/supervisor.py",
+      "--config",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/reserved-input/config.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "evaluation_seeds": [
+      100001875,
+      100001876
+    ],
+    "status": "prepared-not-launched"
+  },
+  "registry_before_sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510",
+  "registry_after_sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
+  "entries_before": 170,
+  "entries_after": 171,
+  "cursor_before": 100001875,
+  "cursor_after": 100001877,
+  "all_170_prior_rows_unchanged": true,
+  "old52_untouched": true,
+  "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/reserved-input/reservation.json",
+  "reservation_sha256": "cd9c437960a3550adbefdcb0bd29e767d1fb95585e4f66c781592d3cd3f5ae0f",
+  "gameplay_calls": 0,
+  "native_generation_starts": 0
+}

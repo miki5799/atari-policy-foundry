@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decision": "resume_only_five_unconsumed_original_plans",
+  "at_utc": "2026-10-17T21:25:53.781056+00:00",
+  "root_chat": "01a1448c-2935-7b30-a251-ea6414fbd455",
+  "authority_reference": "Root explicit continuation instruction2026-10-17; user ordinary bounded Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0",
+  "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+  "original_abort_snapshot": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/RESULT.json",
+    "sha256": "8cc256b15c1a23d2e1b8b50bbacee9787bf79fecfaf2e2505de3b793f440ce14",
+    "unchanged": true
+  },
+  "first_attempt": "pair1-full remains consumed operator_abort with no policy; no replacement",
+  "remaining_order": [
+    "pair1-short",
+    "pair2-full",
+    "pair2-short",
+    "pair3-short",
+    "pair3-full"
+  ],
+  "max_additional_native_starts": 5,
+  "seconds_monotonic_until_stop_begins_each": 900,
+  "operative_change": {
+    "utility": "/usr/bin/caffeinate",
+    "flags": [
+      "-i"
+    ],
+    "scope": "temporary idle-sleep assertion bound to each owned generation/evaluation controller utility lifetime; no persistent settings; terminates when utility exits",
+    "inner_native_argv_env_capsule_schema_pins_changed": false,
+    "full_outer_environment_identity_claimed": false
+  },
+  "root_reported_existing_power_evidence": {
+    "sleep_intervals": 14,
+    "summed_sleep_seconds": 10973,
+    "prior_wall_minus_monotonic_seconds": 10933.8456430011,
+    "scope": "largely explains wall/monotonic difference; no causal claim for websocket error"
+  },
+  "all_six_terminal_records_before_freeze_and_games": true,
+  "evaluation": "every admitted policy on same2fresh200Kstarts after freeze, even missing partner; max10episodes2Mframes",
+  "retries_repairs_replacements": 0,
+  "old_B2_B3_B4_and_bridge_blocked": true,
+  "new_final_result_file": "RESUMED_RESULT.json"
+}

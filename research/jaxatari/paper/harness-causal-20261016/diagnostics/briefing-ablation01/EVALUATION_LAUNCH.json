@@ -1,0 +1,22 @@
+{
+  "controller_pid": 57460,
+  "started_at_utc": "2026-10-17T22:15:30.097112+00:00",
+  "freeze_sha256": "fcb6c3f926b2f1a173f65fa0eaa1746da39955d1cdfc0cdaedc72c6177dc8401",
+  "seeds": [
+    100001875,
+    100001876
+  ],
+  "policy_order_per_seed": [
+    "pair1-short",
+    "pair2-full",
+    "pair2-short",
+    "pair3-short",
+    "pair3-full"
+  ],
+  "max_episode_starts": 10,
+  "max_native_frames_total": 2000000,
+  "max_decisions_each": 50000,
+  "seconds_monotonic_until_stop_each": 600,
+  "temporary_idle_sleep_assertion": "/usr/bin/caffeinate -i bound to this controller utility",
+  "new_model_starts": 0
+}

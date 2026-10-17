@@ -1,95 +1,299 @@
 {
   "paper_briefing_ablation01_20261017": {
-    "status": "halted_after_operator_abort",
-    "scope": "Frozen public-documentation ablation deviated by explicit Root/operator abort; no briefing-effect results and no old SBR/bridge continuation.",
+    "status": "consumed_completed_with_one_operator_aborted_delivery",
+    "scope": "Separate from-scratch short/full public-documentation package ablation; one operator-aborted full delivery remains missing. No robust effect, inference, pooling or original SBR/bridge continuation.",
+    "completed_at_utc": "2026-10-17T22:16:58.826907+00:00",
     "game": "kingkong",
     "run_id": "paper-briefing-ablation01-20261017",
     "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
     "planned_generation_opportunities": 6,
-    "native_generation_starts": 1,
-    "consumed_label": "pair1-full",
-    "remaining_not_started": 5,
-    "remaining_native_starts_authorized_now": 0,
-    "admitted_policies": 0,
-    "final_episode_calls": 0,
-    "new_reservations": 0,
-    "new_frames": 0,
-    "new_panels": 0,
-    "actual_gameplay_native_frames": 0,
+    "native_generation_starts": 6,
+    "admitted_policies": 5,
+    "operator_aborted_deliveries": 1,
+    "remaining_not_started": 0,
+    "further_starts_planned": false,
+    "generation_order": [
+      "pair1-full",
+      "pair1-short",
+      "pair2-full",
+      "pair2-short",
+      "pair3-short",
+      "pair3-full"
+    ],
+    "delivery": [
+      {
+        "label": "pair1-full",
+        "condition": "full",
+        "status": "operator_abort",
+        "candidate_sha256": null
+      },
+      {
+        "label": "pair1-short",
+        "condition": "short",
+        "status": "admitted",
+        "candidate_sha256": "d571fcdfe8c694516e0e17c646b3e03db1e9575675cdd00d774803872aeb8818"
+      },
+      {
+        "label": "pair2-full",
+        "condition": "full",
+        "status": "admitted",
+        "candidate_sha256": "d84646eb2de842e95ccf5410d377e162cd5f698507277f4ffcee6e05e74b4c60"
+      },
+      {
+        "label": "pair2-short",
+        "condition": "short",
+        "status": "admitted",
+        "candidate_sha256": "e11c5e7f8111894e3c91c6f2fcea8f98cf73c8899b16d90203c340fbe1ea7009"
+      },
+      {
+        "label": "pair3-short",
+        "condition": "short",
+        "status": "admitted",
+        "candidate_sha256": "faaa1c58f8af7e9f51f00816529841fb4f6ce32d429906ecec3a7f68b0f10864"
+      },
+      {
+        "label": "pair3-full",
+        "condition": "full",
+        "status": "admitted",
+        "candidate_sha256": "f64c0351e0e037d834f6bbdc7aaa95d284535d2a7fbd4dbfd209941d8f4fca76"
+      }
+    ],
+    "evaluation_seeds": [
+      100001875,
+      100001876
+    ],
+    "distinct_new_reserved_starts": 2,
+    "new_reservations": 1,
+    "new_panels": 1,
+    "policy_panels_evaluated": 5,
+    "final_episode_calls": 10,
+    "valid_episodes": 10,
+    "natural_episodes": 10,
+    "new_frames": 60012,
+    "actual_gameplay_native_frames": 60012,
+    "started_episode_frame_upper_bound": 2000000,
+    "learning_gameplay_frames": 0,
+    "returns_by_policy": {
+      "pair1-full": [],
+      "pair1-short": [
+        0.0,
+        0.0
+      ],
+      "pair2-full": [
+        0.0,
+        0.0
+      ],
+      "pair2-short": [
+        0.0,
+        0.0
+      ],
+      "pair3-short": [
+        0.0,
+        0.0
+      ],
+      "pair3-full": [
+        300.0,
+        75.0
+      ]
+    },
     "paired_differences": [
       {
         "pair": 1,
-        "difference": null,
-        "reason": "paired_complete_panels_not_observed"
+        "full_mean": null,
+        "short_mean": 0.0,
+        "full_minus_short": null,
+        "complete_pair": false
       },
       {
         "pair": 2,
-        "difference": null,
-        "reason": "paired_complete_panels_not_observed"
+        "full_mean": 0.0,
+        "short_mean": 0.0,
+        "full_minus_short": 0.0,
+        "complete_pair": true
       },
       {
         "pair": 3,
-        "difference": null,
-        "reason": "paired_complete_panels_not_observed"
+        "full_mean": 187.5,
+        "short_mean": 0.0,
+        "full_minus_short": 187.5,
+        "complete_pair": true
       }
     ],
     "full3pair_summary": null,
-    "termination_classification": "operator_abort",
-    "reason": "Root requested controlled abort after concrete websocket idle timeout/reconnect and long wall lifetime; no monotonic deadline violation established",
-    "observed_transport_error": "Reconnecting... 2/5 (stream disconnected before completion: idle timeout waiting for websocket)",
-    "controller_monotonic_seconds": 751.1460581249994,
-    "controller_wall_seconds": 11684.991701126099,
-    "scheduled_stop_seconds": 900,
-    "monotonic_deadline_violation_claimed": false,
-    "wall_monotonic_difference_cause": "unknown",
-    "native_exit_code": -9,
-    "outer_session_id": 58848,
-    "outer_exit_code": 0,
-    "actual_stop_receipt_status": "stopped",
-    "actual_live_owned_tree_verified": true,
-    "kernel_readback_after_handle_exit": {
-      "46490": null,
-      "46493": null
+    "available_pair_subset": {
+      "pairs": [
+        2,
+        3
+      ],
+      "n": 2,
+      "mean_difference": 93.75,
+      "scope": "Descriptive available complete pairs only; not full3pair summary, no imputation/pooling/inference"
     },
-    "raw_native_status": "pre_start_failure",
-    "raw_status_interpretation": "Historical runner initial label retained; native_start_attempted/PID prove a real start, operator-aborted before monotonic900s.",
-    "capture_limit": "Existing BaseException cleanup returned after NativeCapture.close; no drain_error_type emitted. Structured observe_started coverage receipt absent on interrupt path.",
-    "usage": {
-      "native_usage": null,
-      "coverage": "No completed-turn usage event captured; no final source response.",
-      "provider_requests_total": null,
-      "hidden_retry_usage": null,
-      "money_total": null
-    },
-    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESULT.json",
-    "result_sha256": "8cc256b15c1a23d2e1b8b50bbacee9787bf79fecfaf2e2505de3b793f440ce14",
+    "all_terminal_outputs_frozen_before_games": true,
+    "retry_repair_replacement_selection": false,
+    "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESUMED_RESULT.json",
+    "result_sha256": "2179ec07a85e6ca361435bcc91d11cb03f4a6db13d967f9bd3a26033e8e83a8e",
     "contract": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/CONTRACT.json",
     "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
-    "root_acceptance": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/ROOT_ACCEPTANCE.json",
-    "abort_request": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.ABORT_REQUEST.json",
-    "consumed_start": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.CONSUMED_START.json",
-    "native_receipt": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/raw-pair1-full/native-receipt.json",
-    "native_receipt_sha256": "33a14f9afa4d55982b66570f32fe71cfddf8760dd101a3f3e9b82ca37aa4e480",
-    "registry_unchanged": {
+    "resume_decision": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESUME_DECISION.json",
+    "resume_decision_sha256": "7600d315c69bd69ab65596cc6e35bd27fbeb474f87e900dc9a10d118bdc7c096",
+    "resume_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESUME_MANIFEST.json",
+    "freeze": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/FROZEN_POLICIES.json",
+    "freshness": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/FRESHNESS.json",
+    "reservation": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/reservation.json",
+    "reservation_readback": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESERVATION_READBACK.json",
+    "runtime_identity_unchanged": true,
+    "registry_before": {
       "runs": 170,
       "next_seed": 100001875,
       "sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510"
     },
+    "registry_after": {
+      "runs": 171,
+      "next_seed": 100001877,
+      "sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f"
+    },
+    "all170prior_rows_unchanged": true,
     "old52_study_starts_unused": true,
     "old_B2_B3_B4_user_hold_unchanged": true,
-    "retry_or_replacement": false,
-    "archived_completion_files": [
-      "RESULT.json",
-      "pair1-full.CONSUMED_START.json",
-      "pair1-full.ABORT_REQUEST.json",
-      "pair1-full.RESULT.json",
-      "raw-pair1-full/native-receipt.json",
-      "raw-pair1-full/learner-events.jsonl",
-      "raw-pair1-full/learner-stderr.log"
-    ],
-    "claim_limit": "No policy/game/briefing outcome. Explicit operator abort is not a900s model timeout; transport timing cause unknown, no host-sleep or provider-cause assertion."
+    "bridge_started": false,
+    "usage": {
+      "native_usage_covered_completed_turns": 5,
+      "native_starts_denominator": 6,
+      "observed_metric_sums_over_five_reported_turns": {
+        "input_tokens": 41170,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 157428,
+        "reasoning_output_tokens": 116522
+      },
+      "unreported_aborted_attempt_usage": null,
+      "total_tokens_native_field": null,
+      "reasoning_output_tokens_are_not_added_to_output_tokens": true,
+      "complete_provider_requests": null,
+      "hidden_retry_usage": null,
+      "monetary_total": null,
+      "scope": "Observed native turn.completed usage only; not whole-series full provider accounting"
+    },
+    "timing": {
+      "generation_controller_monotonic_seconds_sum": 3543.6114808749844,
+      "generation_controller_wall_seconds_sum": 14477.33038687706,
+      "first_attempt_power_gap_preserved": true,
+      "no_monotonic900s_timeout_claim_for_first_attempt": true,
+      "remaining_five_temporary_idle_sleep_assertion": "caffeinate -i utility lifetime, no persistent setting",
+      "no_websocket_sleep_causality_claim": true
+    },
+    "sleep_evidence_scope": "Root-reported filtered pmset output in coordination message:14intervals10973s. No separately retained raw powerlog; no sleep-to-websocket causal claim.",
+    "paper_scope_counts": {
+      "native_starts": 25,
+      "breakdown": {
+        "original_study": 9,
+        "earlier_diagnoses": 2,
+        "one_pair_feedback": 2,
+        "feedback_repetition": 6,
+        "briefing_ablation": 6
+      },
+      "separate_game_calls": 31,
+      "separate_actual_gameplay_frames": 161278,
+      "previous_actual_frames": 101266,
+      "new_actual_frames": 60012,
+      "provider_request_total": null
+    },
+    "historical_first_attempt_abort_snapshot": {
+      "status": "halted_after_operator_abort",
+      "scope": "Frozen public-documentation ablation deviated by explicit Root/operator abort; no briefing-effect results and no old SBR/bridge continuation.",
+      "game": "kingkong",
+      "run_id": "paper-briefing-ablation01-20261017",
+      "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "planned_generation_opportunities": 6,
+      "native_generation_starts": 1,
+      "consumed_label": "pair1-full",
+      "remaining_not_started": 5,
+      "remaining_native_starts_authorized_now": 0,
+      "admitted_policies": 0,
+      "final_episode_calls": 0,
+      "new_reservations": 0,
+      "new_frames": 0,
+      "new_panels": 0,
+      "actual_gameplay_native_frames": 0,
+      "paired_differences": [
+        {
+          "pair": 1,
+          "difference": null,
+          "reason": "paired_complete_panels_not_observed"
+        },
+        {
+          "pair": 2,
+          "difference": null,
+          "reason": "paired_complete_panels_not_observed"
+        },
+        {
+          "pair": 3,
+          "difference": null,
+          "reason": "paired_complete_panels_not_observed"
+        }
+      ],
+      "full3pair_summary": null,
+      "termination_classification": "operator_abort",
+      "reason": "Root requested controlled abort after concrete websocket idle timeout/reconnect and long wall lifetime; no monotonic deadline violation established",
+      "observed_transport_error": "Reconnecting... 2/5 (stream disconnected before completion: idle timeout waiting for websocket)",
+      "controller_monotonic_seconds": 751.1460581249994,
+      "controller_wall_seconds": 11684.991701126099,
+      "scheduled_stop_seconds": 900,
+      "monotonic_deadline_violation_claimed": false,
+      "wall_monotonic_difference_cause": "unknown",
+      "native_exit_code": -9,
+      "outer_session_id": 58848,
+      "outer_exit_code": 0,
+      "actual_stop_receipt_status": "stopped",
+      "actual_live_owned_tree_verified": true,
+      "kernel_readback_after_handle_exit": {
+        "46490": null,
+        "46493": null
+      },
+      "raw_native_status": "pre_start_failure",
+      "raw_status_interpretation": "Historical runner initial label retained; native_start_attempted/PID prove a real start, operator-aborted before monotonic900s.",
+      "capture_limit": "Existing BaseException cleanup returned after NativeCapture.close; no drain_error_type emitted. Structured observe_started coverage receipt absent on interrupt path.",
+      "usage": {
+        "native_usage": null,
+        "coverage": "No completed-turn usage event captured; no final source response.",
+        "provider_requests_total": null,
+        "hidden_retry_usage": null,
+        "money_total": null
+      },
+      "result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESULT.json",
+      "result_sha256": "8cc256b15c1a23d2e1b8b50bbacee9787bf79fecfaf2e2505de3b793f440ce14",
+      "contract": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/CONTRACT.json",
+      "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+      "root_acceptance": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/ROOT_ACCEPTANCE.json",
+      "abort_request": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.ABORT_REQUEST.json",
+      "consumed_start": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/pair1-full.CONSUMED_START.json",
+      "native_receipt": "research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/raw-pair1-full/native-receipt.json",
+      "native_receipt_sha256": "33a14f9afa4d55982b66570f32fe71cfddf8760dd101a3f3e9b82ca37aa4e480",
+      "registry_unchanged": {
+        "runs": 170,
+        "next_seed": 100001875,
+        "sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510"
+      },
+      "old52_study_starts_unused": true,
+      "old_B2_B3_B4_user_hold_unchanged": true,
+      "retry_or_replacement": false,
+      "archived_completion_files": [
+        "RESULT.json",
+        "pair1-full.CONSUMED_START.json",
+        "pair1-full.ABORT_REQUEST.json",
+        "pair1-full.RESULT.json",
+        "raw-pair1-full/native-receipt.json",
+        "raw-pair1-full/learner-events.jsonl",
+        "raw-pair1-full/learner-stderr.log"
+      ],
+      "claim_limit": "No policy/game/briefing outcome. Explicit operator abort is not a900s model timeout; transport timing cause unknown, no host-sleep or provider-cause assertion."
+    },
+    "claim_limit": "Missing first full policy never0; full3pair summary unavailable. One common2start panel, no significance/robust briefing effect, facts and length bundled, no pooling."
   },
   "paper_feedback_reproducibility01_20261017": {
     "status": "consumed_completed",

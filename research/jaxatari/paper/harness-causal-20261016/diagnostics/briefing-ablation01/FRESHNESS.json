@@ -1,0 +1,92 @@
+{
+  "checked_at_utc": "2026-10-17T22:14:41.267750+00:00",
+  "ledgers": [
+    {
+      "ref": "main",
+      "commit": "d4728c473d27c5111e68557e45fcba7578900778",
+      "ledger_sha256": "ae8a85f1f59a5913f14aa4fecc829756ae7211f99c4f0991df3c905c1040833c",
+      "prospective_starts_absent_from_assignments_and_results": true,
+      "cursor_metadata_matches_not_assignments": [
+        {
+          "path": [
+            "paper_briefing_ablation01_20261017",
+            "registry_unchanged",
+            "next_seed"
+          ],
+          "value": 100001875
+        },
+        {
+          "path": [
+            "paper_feedback_reproducibility01_20261017",
+            "registry_after",
+            "next_seed"
+          ],
+          "value": 100001875
+        },
+        {
+          "path": [
+            "paper_harness_preparation_20261016",
+            "current_registry_observation",
+            "next_seed"
+          ],
+          "value": 100001875
+        }
+      ]
+    },
+    {
+      "ref": "work/paper-feedback-core-20261016",
+      "commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+      "ledger_sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2",
+      "prospective_starts_absent_from_assignments_and_results": true,
+      "cursor_metadata_matches_not_assignments": []
+    },
+    {
+      "ref": "work/harness-open-points-audit-20261014",
+      "commit": "057415ac05d34787fbd8215ae1639c2fff9f9f43",
+      "ledger_sha256": "a6f46637e65ec33ea023b0fa74983a43b5fdb87ec210e98ce74f8b845e212da7",
+      "prospective_starts_absent_from_assignments_and_results": true,
+      "cursor_metadata_matches_not_assignments": []
+    },
+    {
+      "ref": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "ledger_sha256": "b1cf9e413f78ce5321ecbbf5fffe61dd0d09f6e7833ec82e0c971c6f2fb8c7d2",
+      "prospective_starts_absent_from_assignments_and_results": true,
+      "cursor_metadata_matches_not_assignments": []
+    },
+    {
+      "ref": "33f87a14622ade465a31c5c049758bb912c61026",
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "ledger_sha256": "bd2dbd8000c1b72cc3342573fbfef9c8fa36ed9024233d9f3e6cc2fa9727804c",
+      "prospective_starts_absent_from_assignments_and_results": true,
+      "cursor_metadata_matches_not_assignments": []
+    }
+  ],
+  "newer_retained_results": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feasibility-game01/RESULT.json",
+      "sha256": "4fe37e7e24eb05b5e40593cfe0cfba3c9cead1bbbb80a3fc56f865625ababb8b",
+      "prospective_starts_absent": true
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-feasibility01/RESULT.json",
+      "sha256": "81b2c7d94a85faec585143c4413e50f7c51ece85de1e4ac55f1ecff8c2b41bbe",
+      "prospective_starts_absent": true
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/feedback-reproducibility01/RESULT.json",
+      "sha256": "884431e2ec165969c062752164baa4b39aac085799a38a31fe1810aea51d3837",
+      "prospective_starts_absent": true
+    }
+  ],
+  "registry_sha256": "459b2f47b62cd62064a64fec4d74a9e8f73b0a97b06d2ceef6932457ee593510",
+  "entries": 170,
+  "cursor": 100001875,
+  "two_new_common_starts": [
+    100001875,
+    100001876
+  ],
+  "old52_untouched": true,
+  "all_prior_rows_preserved_required": true,
+  "read_only_precheck_note": "An initial generic scalar assertion matched Main next_seed metadata, not assigned/consumed starts. No prepare.start or registry mutation occurred in that check; exact matching paths reviewed above."
+}

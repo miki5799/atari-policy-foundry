@@ -1,0 +1,33 @@
+{
+  "plan_sha256": "99e8e5beeb8351d8a2ffb221492c497fe75b18a72eac98c935ce16f176b07023",
+  "approval_reference": "Root01a1448c-2935-7b30-a251-ea6414fbd455 accepted CONTRACT d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e; Mainarchive4464a86986d4e33b4de522124f076e55c83905be Acceptance22e21c191c880121602e604d2e01bc5f9fca90f78bc80ded3f2ab560680ad03e; user call_6153d787303e429d8f6188c94b86e9e6 Item0",
+  "start_opportunities_consumed": 1,
+  "native_start_attempted": true,
+  "status": "pre_start_failure",
+  "provider_requests_total": null,
+  "process_tree_closure": "not_verified_here",
+  "stop_receipts": [
+    {
+      "root_pid": 46493,
+      "signal": "SIGKILL-of-stopped-owned-tree",
+      "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+      "owned": [
+        {
+          "pid": 46493,
+          "parent_pid": 46490,
+          "uid": 501,
+          "started_at": [
+            1792260533,
+            589771
+          ]
+        }
+      ],
+      "ownership_lost_before_stop": [],
+      "status": "stopped",
+      "live_owned_tree_verified": true
+    }
+  ],
+  "native_root_pid": 46493,
+  "error_type": "KeyboardInterrupt",
+  "exit_code": -9
+}

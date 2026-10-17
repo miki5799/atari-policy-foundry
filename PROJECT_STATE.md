@@ -1,9 +1,48 @@
 # Current research state
 
-## Paper S/B/R proposal and native diagnosis — 17 October 2026
+## Paper briefing ablation completed — 18 October 2026 (Berlin)
 
-This current cut supersedes dated snapshots below. Briefing-ablation01 is
-halted after a coordinator/operator abort, terminal cut17 October2026 21:24:18UTC.
+Briefing-ablation01 completed at 2026-10-17T22:16:58.826907+00:00 under the unchanged
+contract d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e.
+Six native start opportunities consumed: five naturally completed policies
+admitted, first pair1-full retained as operator_abort without replacement.
+All six terminal outcomes froze before one shared fresh final panel,
+100001875/100001876. Ten of ten episodes valid, all natural ends: 60012 actual
+native frames versus a 2000000 started-call upper bound. No learning games,
+selection, repair, retry or replacement. Short returns: pair1 0/0, pair2 0/0,
+pair3 0/0. Full returns: pair1 missing, pair2 0/0, pair3 300/75. Paired mean
+full-minus-short differences: missing, 0, 187.5. No complete three-pair mean,
+zero imputation, significance or robust briefing-effect claim. Documentation
+and text length change together; one common two-start panel, not generalization.
+
+RESUMED_RESULT.json SHA256 2179ec07a85e6ca361435bcc91d11cb03f4a6db13d967f9bd3a26033e8e83a8e, with raw scores,
+policy/episode hashes, usage coverage and separate clocks:
+research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/RESUMED_RESULT.json.
+Original RESULT.json/manifest/plans/inputs and the first abort remain unchanged;
+RESUME_DECISION.json and RESUME_MANIFEST.json bind the additive continuation.
+Temporary caffeinate -i was bound to each remaining controller utility lifetime,
+no persistent settings. Root reported a read-only filtered pmset review with
+14 sleep intervals/10973s, largely explaining the first attempt's10933.845643s
+wall-minus-monotonic gap; no separate raw powerlog artifact was retained.
+This is reported temporal evidence, not sleep-to-websocket causality; the first
+abort at751.146s monotonic remains explicitly below the900s scheduled stop.
+
+Registry171 entries/cursor100001877, SHA256
+9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f;
+all170 prior rows and52 original reserved-unused starts unchanged. Current
+Paper accounting:25 native starts =9 original-study +2 earlier non-game
+diagnoses +2 one-pair revisions +6 feedback repetitions +6 briefing starts;
+not25 provider requests. Separate gameplay probes:31 episodes/161278 actual
+frames =101266 prior +60012 here, excluded from original SBR learning charges.
+Native usage covers only five completed briefing turns:41170 input/157428
+output, including116522 reasoning tokens; aborted usage/full provider retries
+and money unknown. No pooling with earlier feedback probes. Old B2–4 remain
+halted; regime bridge remains implementation only. No further starts planned.
+
+## Historical Paper S/B/R first-abort snapshot — 17 October 2026
+
+This historical cut is superseded by the resumed completion above.
+Briefing-ablation01 was halted after a coordinator/operator abort, terminal cut17 October2026 21:24:18UTC.
 pair1-full actually started and consumed1opportunity;5remaining starts were not
 started and are held, no retry/replacement/continuation. The abort followed
 observed websocket idle-timeout/reconnect and unresolved long wall lifetime;
