@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-17T00:59:46.727855+00:00",
+  "authorized_by": "Root bounded process diagnostic assignment after B1R terminal suspension; no further study launch authorized",
+  "outer_tool_sandbox_permissions": "require_escalated",
+  "source_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "source_pins": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-feedback-core-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e"
+  },
+  "python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "python_resolved": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+  "target_children": 1,
+  "target": "trivial Python child prints fixed stdout/stderr then sleeps45s",
+  "stop_begin_deadline_seconds": 5,
+  "capture_limits": {
+    "native_stdout_bytes": 1048576,
+    "native_stderr_bytes": 65536
+  },
+  "operations": [
+    "subprocess.Popen(start_new_session=True,NativeCapture.popen_options())",
+    "NativeCapture.attach",
+    "process_tree.stop(force=True)",
+    "process_tree.require_verified",
+    "NativeCapture.close",
+    "NativeCapture.snapshot"
+  ],
+  "no_cli_auth_provider_games_registry": true,
+  "no_retry": true,
+  "existing_evidence_boundary": "Earlier escalated cleanup lacked original unreaped Popen and NativeCapture; it is not this identical-mode positive check."
+}

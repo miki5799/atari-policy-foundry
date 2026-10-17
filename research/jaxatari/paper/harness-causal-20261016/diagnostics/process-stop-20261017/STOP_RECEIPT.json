@@ -1,0 +1,19 @@
+{
+  "root_pid": 26920,
+  "signal": "SIGKILL-of-stopped-owned-tree",
+  "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+  "owned": [
+    {
+      "pid": 26920,
+      "parent_pid": 26919,
+      "uid": 501,
+      "started_at": [
+        1792198802,
+        674662
+      ]
+    }
+  ],
+  "ownership_lost_before_stop": [],
+  "status": "stopped",
+  "live_owned_tree_verified": true
+}

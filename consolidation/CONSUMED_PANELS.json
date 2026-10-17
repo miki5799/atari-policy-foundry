@@ -1,7 +1,7 @@
 {
   "paper_sbr_exploration_v1_20261017": {
     "status": "reserved_unused",
-    "study_execution_status": "suspended_after_first_search_slot1_unresolved_lifecycle",
+    "study_execution_status": "B1R_suspended_remaining_11_operationally_authorized_no_further_start_evidence_at_this_cut",
     "game": "kingkong",
     "new_frames": 0,
     "new_panels": 0,
@@ -467,7 +467,7 @@
         ]
       }
     ],
-    "stop_reason": "B1R slot1: deadline300s followed by native stop PermissionError and drain TimeoutError; incomplete capture/unverified native process closure. Targeted external cleanup does not repair native receipt. No B1R resume/replacement. Eleven searches unstarted; continuation not ordered, read-only route review pending.",
+    "stop_reason": "B1R remains terminal: stop PermissionError/drain TimeoutError, exact cause unknown; no resume/replacement. Root accepted one trivial-child stop/drain diagnostic and ordered only11 remaining original searches using outer require_escalated; no actual B1S start evidenced in this cut.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -524,6 +524,22 @@
       "native_process_tree_closure": "not_verified_here",
       "external_cleanup": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01/search-01-cleanup-result.json",
       "original_native_closure_retroactively_proved": false
+    },
+    "operational_continuation": {
+      "acceptance": "research/jaxatari/paper/harness-causal-20261016/CONTINUATION_ACCEPTANCE.md",
+      "diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
+      "diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
+      "draft": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/CONTINUATION_DRAFT.md",
+      "draft_sha256": "e6cdb061f08e836e281f51bfa009f3cd8c8327f4947ea21c993abb6d216e8437",
+      "remaining_original_searches": 11,
+      "remaining_native_start_cap": 44,
+      "total_series_native_start_cap": 45,
+      "remaining_declared_frame_cap": 18700000,
+      "outer_exec_sandbox_permissions": "require_escalated",
+      "inner_readonly_pins_plans_unchanged": true,
+      "complete_environment_identity_claimed": false,
+      "further_native_starts_evidenced_here": 0,
+      "original_stop_cause": "unknown"
     }
   },
   "paper_harness_preparation_20261016": {
@@ -531,7 +547,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Paper coordination cut after the only study start, B1R slot1: deadline300s, native stop PermissionError/drain TimeoutError, driver session98535 exit1, no policy,0 A/V or F jobs/charged/used gameplay frames. One consumed generation slot,11 unstarted searches; no B1R resume/replacement. Separate targeted external cleanup stopped PID26191 without retroactive native closure/drain proof. Complete native usage/provider requests/retries/costs unknown. Historical successful non-game native diagnosis1, synthetic CLI starts4/loopbackPOSTs6 and zero-work Broker diagnosis1 remain separate. Registry unchanged167/cursor100001870; all52 gameplay starts reserved-unused. Root read-only review of unchanged driver/process-access route pending; no continuation ordered. This archive copies14 explicitly whitelisted nonsecret evidence files plus manifest and changes no source/Registry or frozen plans.",
+    "scope": "Paper coordination cut after the only study start, B1R slot1: deadline300s, native stop PermissionError/drain TimeoutError, driver session98535 exit1, no policy,0 A/V or F jobs/charged/used gameplay frames. One consumed generation slot,11 unstarted searches; no B1R resume/replacement. Separate targeted external cleanup stopped PID26191 without retroactive native closure/drain proof. Complete native usage/provider requests/retries/costs unknown. Historical successful non-game native diagnosis1, synthetic CLI starts4/loopbackPOSTs6 and zero-work Broker diagnosis1 remain separate. Registry unchanged167/cursor100001870; all52 gameplay starts reserved-unused. Root now accepts one trivial owned-child stop/drain probe (no CLI/model/provider/game) and orders only11 original remaining searches via outer require_escalated; inner readonly/pins/plans unchanged, no full-environment identity, original stop cause unknown. No further study start evidenced here; B1R unchanged/no resume, max44 further native starts/45 total and18.7M future declared frames. This archive copies14 explicitly whitelisted nonsecret evidence files plus manifest and changes no source/Registry or frozen plans.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -564,7 +580,11 @@
     "execution_result_index_sha256": "b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d",
     "historical_non_game_generation_runs": 1,
     "study_native_generation_start_attempts": 1,
-    "real_generation_runs_scope": "Native starts total: one historical successful non-game diagnosis plus one study slot1 aborted start; not provider HTTP requests or completed turns."
+    "real_generation_runs_scope": "Native starts total: one historical successful non-game diagnosis plus one study slot1 aborted start; not provider HTTP requests or completed turns.",
+    "process_only_diagnostic_children": 1,
+    "process_only_diagnostic_result": "research/jaxatari/paper/harness-causal-20261016/diagnostics/process-stop-20261017/RESULT.json",
+    "process_only_diagnostic_result_sha256": "ffd1ae34bda14f78e05ff9a83ae95dbca3242d2533f49a92353488af60db8044",
+    "operational_continuation_acceptance": "research/jaxatari/paper/harness-causal-20261016/CONTINUATION_ACCEPTANCE.md"
   },
   "paper_design_v2_20261013": {
     "branch_commit": "publication/supervisor-review-20261008@27effc9",

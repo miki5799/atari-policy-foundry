@@ -2,29 +2,29 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. The authorized frozen
-proposal02 S/B/R series is suspended after B1R slot 1, its only native generation
-start attempt / consumed opportunity. Driver session 98535 exited 1; no policy
-was submitted. At the 300s stop deadline, native stop reported PermissionError,
-then drain TimeoutError with incomplete capture and unverified native closure.
-Separate targeted external cleanup stopped the identified PID 26191; it does
-not retroactively prove native drain/closure or cover unknown detached orphans.
-A/V jobs, F calls and charged/used gameplay frames are 0; native usage and
-complete provider costs/requests remain unknown. Eleven searches and 47 native
-generation roots are unstarted; 48 authorized opportunities were not executed.
-B1R will not be resumed or replaced. Root is reviewing the unchanged driver and
-outer process-access route read-only; no continuation has been ordered.
-Source remains cb583b682239cee5f4c69c2fbc220aa628a99a1f; Scientific plan
-f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d.
-Registry at this cut is unchanged: 167 / cursor 100001870, SHA256
-d357ea256583773901da53c0d341ece2535586d17a827b515e2b75c033413324;
-the same 52 gameplay starts 100001818–100001869 remain reserved-unused.
-No R−B, R−S or B−S effect is measurable from this technical failure.
-REPORT_005.md and diagnostics/execution01/RESULT_INDEX.json preserve the actual
-cut (index SHA256 b94f0e63929b2be1f1fdf62e0471eb2b0d0101224eba765f77a023b5fbe74f2d).
-Entry: research/jaxatari/paper/harness-causal-20261016/STATUS.md.
-Frozen proposal02 bundle, prior authorization and historical reports remain
-unchanged; no source-code integration or new seeds.
+This current cut supersedes dated snapshots below. Root accepted the bounded
+owned-child stop/drain diagnostic and ordered Runtime to continue only the
+11 original searches from B1S, serially with terminal review. The sole operational
+change is outer exec_command require_escalated for the unchanged driver;
+inner native readonly/tool contract, source pins and frozen plan bytes remain
+unchanged. Complete environment identity is not claimed. The probe tested one
+trivial owned Python child, no CLI/model/provider/game; the exact original
+PermissionError cause remains unknown, and B1R closure is not repaired.
+B1R remains one consumed slot plus three not_started slots, no resume/replacement.
+At most 44 further native starts /45 total,18.7M declared remaining frames;
+no new seeds or reassignment. No actual B1S start is asserted without Runtime
+evidence. Last evidenced study cut: one failed native start, no policy,
+0 A/V/F jobs or gameplay frames; provider requests/usage/costs unknown.
+Source cb583b682239cee5f4c69c2fbc220aa628a99a1f and Scientific plan
+f6b6345e76d3d6cb89d0bf587faf3f15675ef6b924eb59ea21035ff5a384a96d remain bound.
+The 30s F allowance is planning reserve only; existing A/V cleanup deadline
+is unchanged. Runtime records actual operational acceptance/execution separately.
+CONTINUATION_ACCEPTANCE.md records Root acceptance; diagnostics/process-stop-20261017/
+archives seven original nonsecret files plus manifest. REPORT_005.md preserves
+the historical first-failure cut unchanged; no feedback effect is measurable there.
+Registry was unchanged at that cut:167/cursor100001870, same52 reserved-unused
+starts; this documentation changes no Registry. Entry:
+research/jaxatari/paper/harness-causal-20261016/STATUS.md.
 
 ## Paper harness causal study preparation — 16 October 2026
 
