@@ -1,0 +1,49 @@
+{
+  "F": "full",
+  "S": "short",
+  "admissible_sequences": [
+    [
+      "SF",
+      "SF",
+      "FS"
+    ],
+    [
+      "SF",
+      "FS",
+      "SF"
+    ],
+    [
+      "FS",
+      "SF",
+      "SF"
+    ],
+    [
+      "FS",
+      "FS",
+      "SF"
+    ],
+    [
+      "FS",
+      "SF",
+      "FS"
+    ],
+    [
+      "SF",
+      "FS",
+      "FS"
+    ]
+  ],
+  "created_at_utc": "2026-10-17T18:04:34.589954+00:00",
+  "draw_count": 1,
+  "method": "one random.Random(int(seed_hex,16)).randrange(6) draw over six listed 2:1-balanced pair-order sequences; no redraw",
+  "pair_condition_order": [
+    "FS",
+    "FS",
+    "SF"
+  ],
+  "python_version": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "redraw_permitted": false,
+  "schema_version": 1,
+  "seed_hex": "a7f4b286d0f130b3accc419864ba4495a237095b1882ddc3d1d6e8b20347f138",
+  "selected_zero_based_index": 3
+}

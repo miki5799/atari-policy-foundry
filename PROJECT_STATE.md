@@ -2,7 +2,22 @@
 
 ## Paper S/B/R proposal and native diagnosis — 17 October 2026
 
-This current cut supersedes dated snapshots below. Feedback-reproducibility01
+This current cut supersedes dated snapshots below. Root has scientifically
+and operationally accepted briefing-ablation01 contract SHA256
+d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e.
+Exact prepared contract/6plans/order/public inputs/manifest are archived before
+starts, with separate ROOT_ACCEPTANCE.json, at
+research/jaxatari/paper/harness-causal-20261016/diagnostics/briefing-ablation01/.
+Scope:6from-scratch generations/900s stop initiation,3short/full documentation
+pairs; all terminal outputs freeze before one common2fresh-start final panel,
+up to12episodes×200K native frames=2.4M. No learning games, retries, repairs,
+old B2–4 continuation or expansion. This archive step starts/reserves nothing
+and reports no result. Short/full differs by the appended public GAME/SCHEMA
+package including text length. Existing broad bounded-Learner authority applies.
+Separate regime-bridge commit8d115e34 is implementation only, no real starts
+or complete Root acceptance. Historical completed cuts follow below.
+
+Feedback-reproducibility01
 completed17 October2026 13:48:09UTC under the previously frozen contract
 5fefa973e3b97ddab4d1e0af36301a558e5240f8bcfdc2b3ef4801eeee690b8c.
 6/6children admitted,14/14episodes valid,66266 actual native frames out of a

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-10-17T18:08:19.764720+00:00",
+  "root_chat": "01a1448c-2935-7b30-a251-ea6414fbd455",
+  "root_decision_reference": "Parent /root instruction to research_position on2026-10-17: Root read briefing-ablation01 CONTRACT.json d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e and accepted it scientifically and operationally; archive exact package before starts and notify Runtime.",
+  "status": "accepted_exact_contract",
+  "contract_sha256": "d0e13f7424833d41a927c699e9c3e1a48058ee8d6b70bde4952e66605bd7f23e",
+  "original_manifest_sha256": "f58cdaf234ff711a6d25ddfc75b978a3c56f2f31805ff81131b4b1fef4c6876c",
+  "source_package": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01",
+  "user_general_authority_reference": {
+    "call": "call_6153d787303e429d8f6188c94b86e9e6",
+    "item": "Item0",
+    "scope": "ordinary bounded Learner processes and comparable evaluations; explicit old B2–4 stop remains"
+  },
+  "plan_sha256": {
+    "pair1-full": "99e8e5beeb8351d8a2ffb221492c497fe75b18a72eac98c935ce16f176b07023",
+    "pair1-short": "d54ebf04c1ed5a9e894cfd00336b97173a59712a21ee02635215261215a57030",
+    "pair2-full": "5f8737773f3952be8180dc8281cd9f4187c006293ea64e22f00ec50451f029fe",
+    "pair2-short": "fbf8b01fc8094ce621f470a8efc51dcb4668d25334ca56ebd1050bf2f8cc155e",
+    "pair3-full": "f37532cd62d4356ca322ab218d2d7bbc7133cc6403f5c133ab9f6ed9217a56c1",
+    "pair3-short": "e3ce93eab4bf57000e4927250560ccc35fda4e7f9b68c3ea8162ec244a9436e8"
+  },
+  "generation_start_cap": 6,
+  "generation_seconds_until_stop_begins": 900,
+  "final_episode_call_cap": 12,
+  "final_native_frame_cap_each": 200000,
+  "final_native_frame_cap_total": 2400000,
+  "learning_game_calls_authorized": 0,
+  "freeze_all6terminal_outputs_before_reservation_and_evaluation": true,
+  "retries_repairs_replacements": 0,
+  "old_B2_B3_B4_blocked": true,
+  "source_bridge_status": "8d115e34 implementation only; no real starts and no full Root acceptance",
+  "execution_or_reservation_performed_by_this_archiving_step": false,
+  "prepared_status_in_original_contract_is_historical": true
+}
