@@ -1,0 +1,1 @@
+{"root_pid":43996,"signal":"SIGKILL-of-stopped-owned-tree","identity":"PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained","owned":[],"status":"root-already-exited","live_owned_tree_verified":false}

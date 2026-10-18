@@ -1,19 +1,20 @@
 # Current research state
 
-## Blind/Scalar: ordinal4 Pair2Scalar closed, ordinal5 Blind started — 18 October 2026
+## Blind/Scalar suspended after ordinal5 native usage-limit failure — 18 October 2026
 
-Ordinal4 Scalar returned0/25 on shared F2=100001967/1968, both valid natural;
-61046learning+12080final=73126actual frames,0uncertain. Held-finish/owned3-tree
-stop/Capturedrain closed; policyadf81e5a…/runtime unchanged.
-[Ordinal4 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal04-scalar/RECONCILIATION.json)
-SHA9f463eab7f480828cf3c39c09108b2f7a922701618f501470b4830abe4103b79.
-Actual Scalarpanels13/21/22 match saved replies and private-result projection;
-Status7/26 only permitted budget fields,0history. Usage unknown; observed
-coverage is not a universal isolation proof. Pair2 S−B0/25,mean12.5 purely
-descriptive, no interim cohort aggregation/scoregate.4terminal arms329952frames;
-5native starts. Root started ordinal5 Blind once2026-10-18T10:10:01.570294+00:00,
-ownerSession76493/PIDs43964,43996, configcaa273f8…; Root owns polling.
-Remaining7contexts unstarted; no starts by archiver.
+Ordinal5 Pair3Blind ended nativeExit1/RootSession76493Exit1 before held-finish;
+NativeCapture reports usage limit and turn.failed. No Freeze/Final: the existing
+policy.py is an unqualified draft, delivery/returns missing, never0imputed.
+0Frames/evaluatejobs/ledgerReservations/foldclaims; one completed statusreceipt.
+[Failure reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json)
+SHA0b28c6d02aff3cb420236c16882289728c8586a1cb4f42adcfc1d3b42b9ed01a. Historical termination remains
+root-already-exited/unqualified. Current PID snapshot only establishes43964/43996
+absent, not absence of unknown orphans; no explicit Drainreceipt was persisted.
+Appusage ordinaryUsageAllowed=true/usedPercent0/credits0 conflicts with native
+rejection; no assured account availability or quota-probe start. **Ordinals6–12
+suspended and unstarted; no retry/repair/replacement.** Five native attempts:
+four complete policy/F2 results,one missing;329952actualFrames total,usageunknown.
+Pair3 incomplete; no imputation/interim cohort aggregation/scoregate.
 
 Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
 Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;

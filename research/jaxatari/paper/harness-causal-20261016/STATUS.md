@@ -1,24 +1,24 @@
 # Paperstudie: aktueller Einstieg
 
-Blind/Scalar ordinal4 Pair2Scalar abgeschlossen, ordinal5 Pair3Blind Root-gestartet.
-F2=100001967/1968: Scalar0/25,beide natürlich,mean12.5;61046learning+12080final
-=73126Frames,0unsicher. Pair2Blind0/0→S−B0/25,mean12.5 rein deskriptiv;
-keine Zwischenaggregation der sechs Paare/Scoregate. Held-finish/owned3-tree
-stop/Drain/64checkpointed Settlements geschlossen; Policyadf81e5a… unverändert.
-[Reconciliation/Rawbelege](diagnostics/blind-scalar-v1/execution01/ordinal04-scalar/RECONCILIATION.json),
-SHA9f463eab7f480828cf3c39c09108b2f7a922701618f501470b4830abe4103b79. Nativeitems13/21/22 entsprechen
-privater Scalarprojektion und gespeicherten Antworten; Status7/26 nur erlaubte
-Budgetfelder,0History,keine protectedSeedliterale beobachtet. Keine universelle
-Isolationsbehauptung; Token/Request/Retry/Geldusage unbekannt.
+**Blind/Scalar-Kohorte nach ordinal5 suspendiert; ordinal6–12 ungestartet.**
+Ordinal5 Pair3Blind: NativeCLI usage-limit error+turn.failed,Exit1; Rootsession76493
+Exit1. Kein held-finish/Freeze/Final. Vorhandener Entwurf ist keine gelieferte
+Policy; Returns/Score fehlen, keine0Imputation. [Reconciliation/Rohbelege](diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json),
+SHA0b28c6d02aff3cb420236c16882289728c8586a1cb4f42adcfc1d3b42b9ed01a.0Frames/Jobs/ledgerReservations/Foldclaims;
+1Statusreceipt abgeschlossen, tatsächliches Blinditem11 nur Zeit/Versuchzähler.
+Brokerclosed succeededtrue. Historische Prozessclosure bleibt unqualifiziert;
+aktueller Snapshot43964/43996abwesend schließt unbekannte Orphans nicht aus.
+Kein explizit persistierter Drainreceipt; keine nachträgliche Qualifizierung.
+Appusage ordinaryUsageAllowed=true/usedPercent0/credits0 widerspricht tatsächlicher
+Nativezurückweisung; keine allgemeine Kontoverfügbarkeit behauptet/Quotaprobe.
 
-Root startete ordinal5 genau einmal 2026-10-18T10:10:01.570294+00:00,
-Session76493/PIDs43964,43996,Configcaa273f8…; Root pollt.
-5nativeStarts/4Terminale,329952geschlossene Frames; laufender Verbrauch nicht
-vorweggenommen. Source441b6743 clean/Registry199/Cursor100002009/e58f5042…
-unverändert;60privateStartIDs,A4/B4/F2paarweise geteilt,Explore0/1reused.
-Sol6.1/xhigh,100K/7200sje,F2×200K/600s,6Mcap; kein harterToken/Geldcap,
-keinRetry/Repair/Ersatz. [Reservation/argv](diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
-Alte Kohorten separat; B2–4 bleiben gestoppt. Archiver startet nichts.
+5nativeStarts,5terminaleVersuche:4vollständigePolicy/F2-Ergebnisse+1fehlend.
+267228learning+62724final=329952Frames gesamt,0unsicher; token/request/retry/money
+unbekannt. Pair3 unvollständig; keineZwischenaggregation/Scoregates/Retry/Repair/
+Ersatz. Source441b6743 clean/Registry199/Cursor100002009/e58f5042… unverändert.
+60privateStartIDs,Explore0/1reused; reservierteFinalstarts1977/1978diesesVersuchs
+unbenutzt. [Reservation/argv](diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
+Alte Kohorten separat; B2–4 bleiben gestoppt. Keine Starts durch Archiver.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 

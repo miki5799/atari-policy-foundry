@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "status": "ordinal5_pair3blind_failed_quota_no_delivery_remaining_suspended",
+  "recorded_at": "2026-10-18T10:22:19.358786+00:00",
+  "ordinal": 5,
+  "pair": 3,
+  "arm": "blind",
+  "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+  "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+  "scientific_plan_sha256": "2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc",
+  "config_sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7",
+  "allocation_receipt_sha256": "e0d460345fefadbcd8d9675573ab30b8d1e046d779720f9ae399e4103b6ff418",
+  "registry_sha256": "e58f5042aabc15b7da772e4d0e333a34fdce5060f399847a0e8cee9f11efda48",
+  "source_clean_at_diagnosis": true,
+  "native_reservation_byteidentical": true,
+  "terminal": {
+    "root_owner_session": 76493,
+    "root_owner_session_exit_code": 1,
+    "session_owner": "Root",
+    "native_processes_started": 1,
+    "native_exit_code": 1,
+    "learning_stop_reason": "unqualified_natural_native_exit",
+    "finish_request_id": null,
+    "started_at": "2026-10-18T10:10:01.570294+00:00",
+    "finished_at": "2026-10-18T10:16:52.717016+00:00",
+    "primary_supervisor_error": "RuntimeError: Learner process closure is unqualified; policy freeze/final refused",
+    "native_error_evidence": [
+      {
+        "event_line_1_based": 30,
+        "type": "error",
+        "message": "You’ve hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 24th, 2026 11:16 PM."
+      },
+      {
+        "event_line_1_based": 31,
+        "type": "turn.failed",
+        "message": "You’ve hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 24th, 2026 11:16 PM."
+      }
+    ],
+    "cause_scope": "Native CLI explicitly reported usage limit and failed the open turn before held-finish. Exact account/product quota and discrepancy with App usage are unresolved; this is not a gameplay or policy-quality diagnosis.",
+    "held_finish_present": false,
+    "frozen_policy_present": false,
+    "final_result_present": false,
+    "unfrozen_policy_draft_present": true,
+    "policy_delivered": false,
+    "final_returns": null,
+    "primary_mean": null,
+    "learning_native_frames": 0,
+    "final_native_frames": 0,
+    "total_native_frames": 0,
+    "native_usage": null,
+    "native_usage_scope": "No turn.completed usage event; token/request/retry/money totals unknown, not zero."
+  },
+  "closure": {
+    "historical_termination_receipt": {
+      "root_pid": 43996,
+      "signal": "SIGKILL-of-stopped-owned-tree",
+      "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+      "owned": [],
+      "status": "root-already-exited",
+      "live_owned_tree_verified": false
+    },
+    "historical_closure_qualified": false,
+    "policy_freeze_final_refused": true,
+    "current_os_observation": {
+      "checked_at": "2026-10-18T10:18:47.119672+00:00",
+      "known_pids": [
+        43964,
+        43996
+      ],
+      "present_identities": {},
+      "direct_children_of_known_pids": [],
+      "method": "Read-only frozen process_tree.process_snapshot using PID/UID/kernel-start/parent/state; no commands/environments/signals.",
+      "source": "Retained tool return in coordinator execution history; not an earlier runtime-generated termination certificate.",
+      "limit": "Absent roots cannot establish identity/absence of unknown reparented orphans or retroactively qualify the original termination."
+    },
+    "native_tool_items_started": 11,
+    "native_tool_items_uncompleted": [],
+    "native_capture_drain_snapshot": null,
+    "capture_evidence_limit": "Failure status was persisted before finally. Finally invokes NativeCapture.close and broker.close; absence of cleanup_errors plus successful broker_closed event is supporting cleanup evidence, not an explicit persisted NativeCapture drain receipt. No drain proof or verified owned-tree stop is invented."
+  },
+  "accounting": {
+    "status_budget": {
+      "seconds_remaining": 6788.849002838135,
+      "charged_native_frames": 0,
+      "completed_native_frames": 0,
+      "native_frame_budget": 100000,
+      "resource_contract": "native-frames-primary-wall-safety-v1",
+      "public_history_bytes": 0,
+      "public_history_byte_budget": 536870912,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            0,
+            1
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 0,
+          "folds_remaining": 1
+        }
+      },
+      "execution_observed_native_frames": 0,
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0,
+      "public_history_native_frames": 0,
+      "storage_contract": {
+        "checkpoint_bytes": 536870912,
+        "database_bytes": 3221225472,
+        "history_branches": 4096,
+        "history_bytes": 536870912,
+        "history_rows": 104096,
+        "learning_frame_ceiling": 100000,
+        "ledger_reservations": 100000,
+        "receipt_bytes": 1073741824,
+        "receipts": 116384,
+        "request_raw_bytes": 300000,
+        "response_raw_bytes": 314572800,
+        "schema": "foundry-bounded-storage-v1"
+      },
+      "durable_receipt_bytes": 848,
+      "durable_receipts": 1,
+      "durable_checkpoint_failed": false,
+      "broker_database_bytes": 1646592,
+      "broker_close_errors": [],
+      "telemetry_failure_type": null,
+      "broker_state_contract": "a3.2-durable-storage-v1"
+    },
+    "budget_ledger_reservation_count": 0,
+    "budget_ledger_fold_claim_count": 0,
+    "budget_ledger_settlements_count": 0,
+    "durable_receipts_count": 1,
+    "durable_receipt_states": {
+      "completed": 1
+    },
+    "request_operation_counts": {
+      "status": 1
+    },
+    "evaluation_records": 0,
+    "history_rows": 0,
+    "plain_checkpoint_sha_verified": true,
+    "checkpoint_summary": {
+      "checkpoint_schema": "foundry-broker-checkpoint-storage-v3",
+      "budget_settlement_sequence": 0,
+      "runtime_frames": 0,
+      "runtime_decisions": 0,
+      "sessions": {},
+      "checkpoints": {},
+      "branches": {},
+      "jobs": [],
+      "history_rows": 0,
+      "public_history_native_frames": 0
+    },
+    "broker_closed_event": {
+      "sequence": 6,
+      "succeeded": true
+    },
+    "supervisor_finished_event": {
+      "sequence": 7,
+      "state": "failed",
+      "primary_failure": true
+    },
+    "scope": "No evaluate admission, broker job, reservation, fold claim or frame execution; no unsettled charges observed. No new game/seed reservation made."
+  },
+  "information_observation": {
+    "actual_status_item": "item_11",
+    "actual_status_result_fields": [
+      "seconds_remaining",
+      "attempts_consumed"
+    ],
+    "attempts_consumed": {
+      "exploration": 0,
+      "validation-a": 0,
+      "validation-b": 0
+    },
+    "history_calls": 0,
+    "evaluation_calls": 0,
+    "event_counts": {
+      "thread.started": 1,
+      "item.completed": 16,
+      "turn.started": 1,
+      "item.started": 11,
+      "error": 1,
+      "turn.failed": 1
+    },
+    "completed_turn_usage_events": 0,
+    "scope": "Only a Blind neutral status reply was observed; no gameplay response exists. This is not a general information-isolation proof."
+  },
+  "account_availability_limit": {
+    "source": "Root coordination review message; no account/Auth contents or raw App usage artifact exported",
+    "reported_app_values": {
+      "ordinaryUsageAllowed": true,
+      "usedPercent": 0,
+      "credits": 0
+    },
+    "comparison": "Conflicts with actual native usage-limit rejection; general account availability cannot be concluded. No launch as quota probe, reset or credit purchase."
+  },
+  "study_disposition": {
+    "native_starts": 5,
+    "terminal_attempts": 5,
+    "complete_policy_and_final_results": 4,
+    "missing_attempts": 1,
+    "remaining_ordinals": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "remaining_status": "suspended_unstarted",
+    "pair3_status": "Blind missing; Scalar unstarted/suspended; no paired score",
+    "next_start_clear": false,
+    "reason": "Concrete native usage-limit rejection unresolved; original closure remains unqualified.",
+    "no_retry_repair_replacement": true,
+    "terminal_actual_frame_total_for_five_attempts": 329952,
+    "final_starts_for_failed_attempt_reserved_unused": [
+      100001977,
+      100001978
+    ],
+    "no_zero_imputation": true
+  },
+  "source_references": {
+    "supervisor.py": [
+      "research/jaxatari/scaffolds/common/supervisor.py:84",
+      "research/jaxatari/scaffolds/common/supervisor.py:417",
+      "research/jaxatari/scaffolds/common/supervisor.py:557"
+    ],
+    "process_tree.py": [
+      "research/jaxatari/scaffolds/common/process_tree.py:79",
+      "research/jaxatari/scaffolds/common/process_tree.py:84"
+    ],
+    "telemetry_capture.py": [
+      "research/jaxatari/scaffolds/common/telemetry_capture.py:57"
+    ],
+    "broker.py": [
+      "research/jaxatari/scaffolds/common/broker.py:288"
+    ]
+  },
+  "no_additional_starts_by_archiver": true,
+  "auth_contents_recorded": false,
+  "artifacts": {
+    "status.json": {
+      "sha256": "d660fb12eb83cebb0f21dc64de699868ddd5a2a18e3bd60b19e5a4bb34d9c16f",
+      "bytes": 2214,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/status.json"
+    },
+    "learner-termination.json": {
+      "sha256": "bcf537d36fb8b599937d3f2690044dc7f2b4d59bfd0163920bfdb0fd9886f96c",
+      "bytes": 242,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-termination.json"
+    },
+    "learner-launch.json": {
+      "sha256": "c51ee570b6176820639d3e71c690783c5becab28ba67942cb99a76bb0a9470f0",
+      "bytes": 14746,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-launch.json"
+    },
+    "run-config.json": {
+      "sha256": "aae4ed958686f027c4d20674d1c1d428ce2825b808d75180518ec6d77121b71a",
+      "bytes": 9691,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/run-config.json"
+    },
+    "runtime-before.json": {
+      "sha256": "b38b48a1432cde395bdbb766b9ca70e1a2277fc5ef0947452e119be48460d005",
+      "bytes": 781028,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/runtime-before.json"
+    },
+    "budget-ledger.sqlite": {
+      "sha256": "15d20137ed064977c90790ce288433a030e7b798194c1de9bd4b66032016ad84",
+      "bytes": 28672,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/budget-ledger.sqlite"
+    },
+    "learner-events.jsonl.gz": {
+      "sha256": "71c62a45339f20ed5e41b0332acd50d16617344a0063b2ea569cce430def13db",
+      "bytes": 13699,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-events.jsonl.gz"
+    },
+    "learner-stderr.log": {
+      "sha256": "8b3b3a44e469e2061bdba4133a045f758c2dded683aa6101d0b61ba3149afe88",
+      "bytes": 315,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-stderr.log"
+    },
+    "public-history.sqlite.gz": {
+      "sha256": "118b91b3a104fab24733cd34a6f2359963e39712abb9a58b7343e04cd4148037",
+      "bytes": 383865,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/public-history.sqlite.gz"
+    },
+    "telemetry-v2/events.jsonl": {
+      "sha256": "18e6ac9757719cba6afba83d88b4d98aefbef4b3bfcc86e1a50d4cf975e23e03",
+      "bytes": 11271,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/telemetry-v2/events.jsonl"
+    },
+    "telemetry-v2/budget.json": {
+      "sha256": "9550e431026a1ce463466b97d66119702dfa3ba61d0e29653a7e6b6388dfaca1",
+      "bytes": 604,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/telemetry-v2/budget.json"
+    }
+  }
+}
