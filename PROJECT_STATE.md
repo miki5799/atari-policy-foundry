@@ -1,27 +1,28 @@
 # Current research state
 
-## Blind/Scalar: ordinal1 Scalar closed, ordinal2 Blind started — 18 October 2026
+## Blind/Scalar: pair1 closed, ordinal3 Pair2Blind started — 18 October 2026
 
-Ordinal1 Scalar returned825/450 on shared F2=100001957/1958, both natural;
-mean637.5,77973learning+25193final=103166actual frames,0uncertain.
-Explicit held-finish/owned3-tree stop/Capturedrain closed; frozen policy242722fb…,
-runtime unchanged. [Reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal01-scalar/RECONCILIATION.json)
-SHA1e332f200cdd31ed536fa2ecdc3faf8e8f7f51aa8d8063fac13a4561c5dc4921.
-Three actual Scalar replies match permitted private-receipt projections;0history,
-2restricted status outputs, no protected seed literals observed. Native usage unknown;
-no universal isolation claim. Pair1 incomplete: Blind pending, no imputation/cohortmean.
-After pin/closure/unused-target clear, Root started ordinal2 Blind once09:28:21UTC,
-ownerSession18182, supervisor34551/native34583; config1dcbc524… matches reservation.
-Root owns polling.2native starts/1terminal, remaining10contexts unstarted.
+Pair1 Scalar825/450 versus Blind300/25 on shared F2=100001957/1958;
+all4finals natural. Scalar−Blind525/425, run-mean difference475 is descriptive
+for this pair only; no complete-cohort estimate/significance/prior-cohort pooling.
+Ordinal2 Blind60459learning+11465final=71924frames; pair1total175090,
+0uncertain. Both held-finish/owned-tree stop/Capturedrain closed; runtime unchanged.
+[Ordinal2 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal02-blind/RECONCILIATION.json)
+SHAe4761655fcc27ce21f356c4a9c19554d7af02dce5f83449445833c33622eea37.
+Blind native result items17/22/24 show only neutral completion/role/sourceSHA/
+opaquejob/time/attempts; no outcome fields in observed replies,0history calls.
+Native usage unknown. Observation coverage is not universal isolation proof.
+Root started ordinal3 Pair2Blind once at2026-10-18T09:39:18.348175+00:00,
+ownerSession36727, supervisor37324/native37353; config406ee79e….
+Root owns polling.3native starts/2terminal, remaining9contexts unstarted.
 
 Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
 Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;
 Allocation3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f.
-Registry199/Cursor100002009/SHAe58f5042… unchanged;60private start-state IDs
-100001949–100002008, A4/B4/F2 shared within pair/disjoint betweenpairs;
-Explore0/1explicitly reused. Same public facts/brief, only TOOLS/projection differ.
+Registry199/Cursor100002009/SHAe58f5042… unchanged;60privateIDs,pairedA4/B4/F2;
+Explore0/1reused. Same publicfacts/brief, only TOOLS/projection differ.
 Sol6.1/xhigh,100K/7200s each,F2×200K/600s,≤6Mcap; no hardtoken/money cap.
-Held current-policy finish; no fallback/retry/repair/replacement or scoregate.
+Held current-policy finish; no fallback/retry/repair/replacement/scoregate.
 Initialization may consume attempt before fold claim; nondelivery remains possible.
 [Reservation/configs/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
 Archiver started none; prior cohorts separate, old B2–4remain stopped.
