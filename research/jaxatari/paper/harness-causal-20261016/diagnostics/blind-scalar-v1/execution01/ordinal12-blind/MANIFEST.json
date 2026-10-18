@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "Ordinal12 terminal raw evidence; no credentials/Home content",
+  "files": {
+    "RECONCILIATION.json": "6f4ba7c092e6d0cc655ac4c42918974307fefff63aeef7a06cc8ccde331dc25d",
+    "raw/result.json": "70aff8cc825036ddc6c6b661ec670e22319663eb7fbb2acdeeec271d281e7e66",
+    "raw/status.json": "258800d6bc155f5eea7523bafc133d09074185ac34d493e2865b31f8e344b482",
+    "raw/learner-termination.json": "76ec5c9ec3fd05bf9c09262e7fc101e08e4ba232a7e24c1e6ced70d0f76d2c4b",
+    "raw/learner-launch.json": "b1297545126d552502dc6ebe0f664a0de474cd5e162236cbc1e4c2c990017071",
+    "raw/runtime-before.json": "b38b48a1432cde395bdbb766b9ca70e1a2277fc5ef0947452e119be48460d005",
+    "raw/run-config.json": "67e13b50b2322ed851d0fe353ad6782ac55296200411e3d4d1e00b7b4a325999",
+    "raw/budget-ledger.sqlite": "80f0851f45fbd4a2d217b1f3f073884f670d7de25be3c97d39b6252de13625d6",
+    "raw/learner-events.jsonl.gz": "f6e4bb8a51d058fba04311ab9e8f410bc2c44267645bb24b80db78b384ff773f",
+    "raw/learner-stderr.log": "9b85f3a7043587a6996e313fd4cdf97ee6ec05cf663aba15edc9c657e9a56cbc",
+    "raw/public-history.sqlite.gz": "6e1a9952f3e97c70e0a675b94d206a7dc63a1b0de84ad6814d80d3973d8df635",
+    "raw/frozen/freeze.json": "1271c680cc5ad4c9acc3b33149e08d471c5b3fe195fc22a624c0e598c20d568c",
+    "raw/frozen/policy.py": "39586bb1b3f45b43329f0bf9760c9f996a4962effb66e416e7c8992f0ed30426",
+    "raw/evaluation/reservation.json": "6c07b7c3b69bc362cb27283c21c765b9c6cd020b402ebe308cafd38b5e6eb7ff",
+    "raw/evaluation/seed-100002007.json": "b91516c54083fb46518ec676d14fbfb82726209d14c1dae35526f59ddfe35d73",
+    "raw/evaluation/seed-100002008.json": "ff96bab1888df17e1cc0c20bddc1301f1732e3e8bb699b637fa105d8fcdf202c",
+    "raw/feedback/validation_a_result.json": "622b49fdcea7d2c0689422f87916b17f44f70c516228928b4171520fa4daa2aa",
+    "raw/feedback/validation_b_job.json": "2c2d4bc34b6159190e2c62e6f4e5cc4ea9efd8b603512533e94028470d31575b",
+    "raw/feedback/validation_b_result.json": "9b9ad7e7a371dfcfaab2c938da625351934969fa45c36260ee1dd2895bbde4dc",
+    "raw/feedback/exploration_result.json": "5fad60fc5958ed42244e42c84c45fbefee9d59673b2423bbb12b23737e867689",
+    "raw/feedback/validation_a_job.json": "7a02658fb86cd3f207dd728aca9cb928acd173d8e049fd6b441ae207b44a3f37",
+    "raw/feedback/exploration_job.json": "97149ef49df28489f62de7d5335256164930c6cfda2645ee7aef6d75fbb00b21"
+  }
+}
