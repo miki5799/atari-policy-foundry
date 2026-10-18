@@ -1,20 +1,21 @@
 # Current research state
 
-## Information replication: seven arms closed; pair4 Trajectory started — 18 October 2026
+## Information replication: four pairs closed; pair5 Trajectory started — 18 October 2026
 
-Ordinal7 / pair4 Scalar returned600/1225 (mean912.5) on F2 starts100001927/1928,
-both natural. 69354 learning +32091 final =101445 frames, zero uncertain;
-held-finish/owned3 stop/drain closed, policy1b5c0e96…/runtimee6090bd5… unchanged.
-Three saved scalar evaluation replies match actual NativeCapture JSON contents
-and permitted projection; one whitelisted status output, no history calls or
-protected seed identities observed. Native usage totals unknown; no universal
-channel-isolation or mechanism claim.
-[Ordinal7 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal07-scalar/RECONCILIATION.json).
-Root started ordinal8 / pair4 Trajectory once, owner session99582; actual native
-start recorded, no final values inferred. Seven completed arms:499229 learning
-+122255 final =621484 frames. Complete pair1/2/3 T−S means−100/+50/+712.5;
-pair4 and the six-pair estimate remain pending, no pilot pooling.
-Other4 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
+Ordinal8 / pair4 Trajectory returned450/950 (mean700) on F2 starts100001927/1928;
+Scalar600/1225 (mean912.5), all natural. Pair4 T−S−150/−275, mean−212.5.
+72815 learning +17910 final =90725 frames, zero uncertain; held-finish/owned3
+stop/drain closed, policye894f988…/runtimee6090bd5… unchanged.
+148 own-history calls on10episodes; saved replies/public history fields checked;
+full Native JSON match for Exploration/finalStatus, A/B not fully echoed.
+No protected seed identities observed; native usage totals unknown.
+No universal channel-isolation or mechanism claim.
+[Ordinal8 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal08-trajectory/RECONCILIATION.json).
+Root started ordinal9 / pair5 Trajectory once, owner session67206; actual native
+start recorded, no final values inferred. Eight completed arms:572044 learning
++140165 final =712209 frames. Pair1–4 T−S means−100/+50/+712.5/−212.5;
+two other pairs pending, no six-pair estimate or pilot pooling.
+Other3 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
 12contexts/6pairs≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
 60 reserved start-state IDs, paired A4/B4/F2 and disjoint private rosters;
 Explore0/1 reused. No retry/repair/replacement/score gate; old B2–4 stopped.

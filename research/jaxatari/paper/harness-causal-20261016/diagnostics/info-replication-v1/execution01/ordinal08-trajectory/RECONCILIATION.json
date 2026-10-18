@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "status": "pair4trajectory_completed_pair4_complete_next_trajectory_started_by_Root",
+  "recorded_at": "2026-10-18T07:33:13.613945+00:00",
+  "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+  "scientific_plan_sha256": "367cf0146e84efcdcba969d50c4e1efa8ae9105512cfaa09c5fe25d3de7ebd5e",
+  "ordinal": 8,
+  "pair": 4,
+  "arm": "trajectory",
+  "run_id": "paper-info-repl-v1-266e7c9165b7-20261018",
+  "terminal": {
+    "root_owner_session": 99582,
+    "root_owner_session_exit_code": 0,
+    "session_owner": "Root",
+    "native_processes_started": 1,
+    "native_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "lifecycle": "verified owned3-tree stop/no ownership loss; NativeCapture drained/threadsclosed; held-finish ready-stopped-and-closed",
+    "policy_sha256": "e894f988e35d8863d2d17c19382916eb33b8e82f2b6421790605114ace32f702",
+    "policy_bytes": 10394,
+    "config_sha256": "e2ac778a7863d44644ae1dc6ae038f99b2b17c7b59bc320b45bd917be7b8be3b",
+    "runtime_manifest_sha256": "e6090bd5d750b2360eb49eb7e1e4aea1f38a8c2ee33fa781ba5ad9b60d5c4533",
+    "runtime_and_policy_unchanged": true,
+    "learning_native_frames": 72815,
+    "final_native_frames": 17910,
+    "total_native_frames": 90725,
+    "uncertain_native_frames": {
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0
+    },
+    "final_seeds": [
+      100001927,
+      100001928
+    ],
+    "final_returns": [
+      450.0,
+      950.0
+    ],
+    "final_episode_native_frames": [
+      5922,
+      11988
+    ],
+    "final_episode_ends": [
+      "natural",
+      "natural"
+    ],
+    "primary_mean": 700.0,
+    "scoring_status": "complete",
+    "completed_at": "2026-10-18T07:31:13.780849+00:00",
+    "native_usage": null,
+    "native_usage_scope": "unobserved-aborted-turn-may-lack-usage",
+    "complete_provider_transport": null
+  },
+  "accounting": {
+    "closed_accounting": {
+      "charged_native_frames": 72815,
+      "execution_observed_native_frames": 72815,
+      "completed_native_frames": 72815,
+      "public_history_native_frames": 72815,
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0,
+      "native_frame_budget": 100000,
+      "public_history_bytes": 9839059,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            0,
+            1
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 1,
+          "folds_remaining": 0
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 1,
+          "folds_remaining": 0
+        }
+      },
+      "durable_receipt_bytes": 1434805,
+      "durable_receipts": 153
+    },
+    "receipt_states": {
+      "completed": 153
+    },
+    "durable_checkpoint_failed": false,
+    "broker_close_errors": [],
+    "telemetry_failure_type": null
+  },
+  "clocks": {
+    "started_at": "2026-10-18T07:18:46.465968+00:00",
+    "learning_finished_at": "2026-10-18T07:31:06.976620+00:00",
+    "finished_at": "2026-10-18T07:31:13.780849+00:00",
+    "wall_learning_seconds_from_UTC": 740.510652,
+    "wall_total_seconds_from_UTC": 747.314881,
+    "end_to_end_monotonic_seconds": null,
+    "scope": "UTC differences only; no monotonic reconstruction; existing clocks unchanged"
+  },
+  "information_observation": {
+    "request_operation_counts": {
+      "status": 2,
+      "evaluate": 3,
+      "experiment.history": 148
+    },
+    "roles_and_max_decisions": [
+      [
+        "exploration",
+        2500
+      ],
+      [
+        "validation-a",
+        2500
+      ],
+      [
+        "validation-b",
+        2500
+      ]
+    ],
+    "episode_counts": [
+      2,
+      4,
+      4
+    ],
+    "history_calls": 148,
+    "own_terminal_histories": 10,
+    "all_history_requests_own": true,
+    "saved_feedback_files": {
+      "exploration": "exploration.json",
+      "final-status.json": "final-status.json",
+      "validation-a": "validation-a.json",
+      "validation-b": "validation-b.json"
+    },
+    "saved_native_matches": {
+      "exploration.json": [
+        "item_14"
+      ],
+      "final-status.json": [
+        "item_47"
+      ],
+      "validation-a.json": [],
+      "validation-b.json": []
+    },
+    "native_status_reply_items": [
+      "item_11",
+      "item_47"
+    ],
+    "native_status_result_fields": [
+      "attempts_consumed",
+      "native_frame_budget",
+      "seconds_remaining"
+    ],
+    "receipt_states": {
+      "completed": 153
+    },
+    "event_counts": {
+      "thread.started": 1,
+      "item.completed": 50,
+      "turn.started": 1,
+      "item.started": 43
+    },
+    "protected_seed_literals_in_native_capture": false,
+    "three_saved_evaluation_replies_match_whitelist_projection_of_private_receipts": true,
+    "current_final_matches_last_measured_validation_b": true,
+    "history_db_rows": 18216,
+    "history_files": [
+      {
+        "file": "exploration-history-0.json.gz",
+        "rows": 1762,
+        "bytes": 125881
+      },
+      {
+        "file": "exploration-history-1.json.gz",
+        "rows": 1406,
+        "bytes": 99447
+      },
+      {
+        "file": "validation-a-history-0.json.gz",
+        "rows": 1581,
+        "bytes": 114191
+      },
+      {
+        "file": "validation-a-history-1.json.gz",
+        "rows": 1057,
+        "bytes": 71112
+      },
+      {
+        "file": "validation-a-history-2.json.gz",
+        "rows": 2088,
+        "bytes": 154028
+      },
+      {
+        "file": "validation-a-history-3.json.gz",
+        "rows": 1250,
+        "bytes": 89726
+      },
+      {
+        "file": "validation-b-history-0.json.gz",
+        "rows": 2501,
+        "bytes": 192097
+      },
+      {
+        "file": "validation-b-history-1.json.gz",
+        "rows": 2094,
+        "bytes": 153725
+      },
+      {
+        "file": "validation-b-history-2.json.gz",
+        "rows": 2501,
+        "bytes": 194041
+      },
+      {
+        "file": "validation-b-history-3.json.gz",
+        "rows": 1976,
+        "bytes": 145772
+      }
+    ],
+    "history_saved_rows": 18216,
+    "history_files_public_fields_only": true,
+    "completed_turn_usage_events": 0,
+    "scope": "three saved evaluation replies match whitelist projection of private receipts; full NativeCapture JSON match for exploration/item14 and final-status/item47; A/B not fully echoed. Two status outputs(item11/47) whitelist-only.148own history calls/10own episodes; saved history public fields/no protected seed literals. Private durable receipts are not Learner-visible. No universal replay/error/partialpoll/OS isolation or mechanism causality claim; policy-encoded return/error/timing residuals remain",
+    "freeze_metadata_limitation": "inherited freeze prose still broadly names reset/step/history; explicit experimental arm/hash remains pinned and actual observed service restricted"
+  },
+  "paired_result": {
+    "pair": 4,
+    "status": "complete",
+    "preassigned_order": [
+      "scalar",
+      "trajectory"
+    ],
+    "final_seeds": [
+      100001927,
+      100001928
+    ],
+    "trajectory_returns": [
+      450.0,
+      950.0
+    ],
+    "scalar_returns": [
+      600.0,
+      1225.0
+    ],
+    "trajectory_mean": 700.0,
+    "scalar_mean": 912.5,
+    "trajectory_minus_scalar_by_seed": [
+      -150.0,
+      -275.0
+    ],
+    "trajectory_minus_scalar_mean": -212.5,
+    "scope": "fourth of six preassigned pairs; episodes nested in Learner run; no complete-cohort estimate/significance/pilot pooling"
+  },
+  "next_start_readiness_before_Root_launch": {
+    "ordinal": 9,
+    "pair": 5,
+    "arm": "trajectory",
+    "decision": "next-start-clear",
+    "config_sha256": "97c4e32bfe4b48a6ff563f7813a6b0bf14a3334f928e112f053504e033f1d15e",
+    "native_reservation_byteidentical": true,
+    "six_public_files_match_original_plan": true,
+    "private_directory_absent_at_readiness_check": true,
+    "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+    "source_clean_at_readiness_check": true,
+    "registry_sha256": "3b8b4ffbcc53844191cb9d77560c290553d7d2276332c22254359ebf7f27a5aa",
+    "scope": "prelaunch check; no directory-absence claim after legitimate Root start"
+  },
+  "no_additional_starts_by_archiver": true,
+  "artifacts": {
+    "result.json": {
+      "sha256": "63105f49451b4967e20081ce37e4e5ca1a130fd7ac96f64b2e2506051685b4cb",
+      "bytes": 7072,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/result.json"
+    },
+    "status.json": {
+      "sha256": "d2ee03bef9db39c3ae4fc08aa6d69dc85af9317d55b144783aa10646c83afaa4",
+      "bytes": 4229,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/status.json"
+    },
+    "learner-termination.json": {
+      "sha256": "7c659238ac2c17925a8dada2dba75fc6919a26c355a3398a3f3e92c638c3ed34",
+      "bytes": 481,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/learner-termination.json"
+    },
+    "learner-events.jsonl.gz": {
+      "sha256": "1ff0edac6f84a6a0b92f823a212604a7dd35938e1a038eeb9fe148ff9cfd491f",
+      "bytes": 41163,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/learner-events.jsonl.gz"
+    },
+    "public-history.sqlite.gz": {
+      "sha256": "78e527f5a975e2240a0388fd52abd23b37bc3201ad2f7ebcdec473ed33aa9e65",
+      "bytes": 9299600,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/public-history.sqlite.gz"
+    },
+    "frozen/freeze.json": {
+      "sha256": "c6644dde7170f1c2a413f3f4a6ef202d9abac77de3194a427158c45f297c3744",
+      "bytes": 11604,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/frozen/freeze.json"
+    },
+    "frozen/policy.py": {
+      "sha256": "e894f988e35d8863d2d17c19382916eb33b8e82f2b6421790605114ace32f702",
+      "bytes": 10394,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/frozen/policy.py"
+    },
+    "evaluation/reservation.json": {
+      "sha256": "e1136235d1ae6c8dc09f6aa153ff57de199c67124d1638e97f4186956acd2ba5",
+      "bytes": 218,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/evaluation/reservation.json"
+    },
+    "evaluation/seed-100001927.json": {
+      "sha256": "4dd6b5b6c48c4a9b95c46b114ee72b853f5383f12a6b3dc47ed0e484747b6d6b",
+      "bytes": 1005,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/evaluation/seed-100001927.json"
+    },
+    "evaluation/seed-100001928.json": {
+      "sha256": "7a3bd08d991e529fa1df002c2bcc7dfd4c3ba6492b677a8f8927470ae4aaac4f",
+      "bytes": 1006,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/private/evaluation/seed-100001928.json"
+    },
+    "feedback/exploration.json": {
+      "sha256": "26b3de9852ae69702c81c8bf56500880fdf3b5349b75e480f4096da6e03431e2",
+      "bytes": 706,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/exploration.json"
+    },
+    "feedback/validation-a.json": {
+      "sha256": "ad9f4b8b9a0c1bd5c246393c8f354ba13b54cd8e625b054c5dad073c4d76743d",
+      "bytes": 1036,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-a.json"
+    },
+    "feedback/validation-b.json": {
+      "sha256": "1d796c6c59e73e64f2fde07309241841da1665ae20cd57894c300d03dd14a442",
+      "bytes": 1038,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-b.json"
+    },
+    "feedback/final-status.json": {
+      "sha256": "409d45af774b222f2e4a26b384f1640eba6137de15f0be5a25d985d746a03444",
+      "bytes": 162,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/final-status.json"
+    },
+    "feedback/exploration-history-0.json.gz": {
+      "sha256": "63122dc05c76e9009bc013fc49deac17d48073388c83b80e435622cdd8f3360f",
+      "bytes": 125881,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/exploration-history-0.json.gz"
+    },
+    "feedback/exploration-history-1.json.gz": {
+      "sha256": "83ff940bfac37602ad7880bbc017e40f9b50cabc8629501248398fcc957911e5",
+      "bytes": 99447,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/exploration-history-1.json.gz"
+    },
+    "feedback/validation-a-history-0.json.gz": {
+      "sha256": "e3c838ad954de61b16f4af397188ae1745d121f1a0ba22ee0624a02cf564482f",
+      "bytes": 114191,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-a-history-0.json.gz"
+    },
+    "feedback/validation-a-history-1.json.gz": {
+      "sha256": "0349593076653a8754d36923f52dac81ea54abfe91cb7bc38bd39308b7ea06f0",
+      "bytes": 71112,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-a-history-1.json.gz"
+    },
+    "feedback/validation-a-history-2.json.gz": {
+      "sha256": "3c8a9b67535e050dea54273aa9716192b602cc00fc7ac17262a0558a7077eaf3",
+      "bytes": 154028,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-a-history-2.json.gz"
+    },
+    "feedback/validation-a-history-3.json.gz": {
+      "sha256": "6e8e24ab0be3783a3dd1e5f5668f7925d58b84ff6b7aaf62e00481a9144e0f0b",
+      "bytes": 89726,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-a-history-3.json.gz"
+    },
+    "feedback/validation-b-history-0.json.gz": {
+      "sha256": "c6a650c3399d065ba53c5428562a9a554e1781d0c2119a95feb0bef11f650e2c",
+      "bytes": 192097,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-b-history-0.json.gz"
+    },
+    "feedback/validation-b-history-1.json.gz": {
+      "sha256": "0f8603ab73ce69066da2edd3cbc9f0aba84b0a408aceb2fc6b51b6e51a68e33f",
+      "bytes": 153725,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-b-history-1.json.gz"
+    },
+    "feedback/validation-b-history-2.json.gz": {
+      "sha256": "5f6885f34794779c9874cf47825719a1c495ca0a25d7870621b8472e239afb83",
+      "bytes": 194041,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-b-history-2.json.gz"
+    },
+    "feedback/validation-b-history-3.json.gz": {
+      "sha256": "5c8efec06cd2e3330a2bc4886b421471733002a7472e57d35366ab2865d1db09",
+      "bytes": 145772,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/capsule/validation-b-history-3.json.gz"
+    },
+    "NEXT_TRAJECTORY_STATUS_AT_START.json": {
+      "sha256": "a2464f5f2cc535a761ab6d9931bc1eae898d824925174602f161022472a1aed1",
+      "bytes": 1708,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/5a395c27be4c418cbe462978e62bf7bd/private/status.json"
+    }
+  },
+  "auth_contents_recorded": false,
+  "next_run": {
+    "ordinal": 9,
+    "pair": 5,
+    "arm": "trajectory",
+    "run_id": "paper-info-repl-v1-5a395c27be4c-20261018",
+    "root_owner_session": 67206,
+    "root_owner_report": "Root accepted exactly-once start; owner exec after1s live; Root owns polling",
+    "supervisor_pid": 11530,
+    "native_pid": 11555,
+    "started_at": "2026-10-18T07:32:41.487396+00:00",
+    "config_sha256": "97c4e32bfe4b48a6ff563f7813a6b0bf14a3334f928e112f053504e033f1d15e",
+    "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/5a395c27be4c418cbe462978e62bf7bd/private/learner-launch.json",
+    "learner_launch_sha256": "00b65e58f42e55a374150e7580701014223a3c3380be7a279fc4b1e86c59ef6e",
+    "status_snapshot_updated_at": "2026-10-18T07:33:13.166920+00:00",
+    "state_at_snapshot": "learning",
+    "scope": "actual native start only; no terminal/final values inferred"
+  },
+  "transition_decision": "No unresolved concrete lifecycle/accounting/pin/information defect; no score gate. Root accepted clear and launched ordinal9 once; no starts by archiver"
+}
