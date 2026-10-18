@@ -1,5 +1,20 @@
 # Current research state
 
+## Paper information ablation: Scalar started; Trajectory waiting — 18 October 2026
+
+Root started Scalar once at05:00:07UTC (session61415; supervisor77676,
+native Learner77708), GPT-6.1-Sol/xhigh on frozen source73f652fe.
+[Start evidence](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_START.json)
+binds Scientific39e3fc24…, confige953f0d3… and the authentic reservation readback.
+Ten fresh private starts100001879–1888 are shared A4/B4/F2 across two rows;
+Registry175/Cursor100001889, SHAbeadcc08…, old173rows unchanged.
+Explore0/1 are explicitly reused. Each arm:100K/7200s learning, then shared F2
+at200K/600s per episode; pair ceiling1Mframes, no hard token/money cap.
+The recorded05:02:21UTC cut has11848charged/observedframes,0uncertain
+frames and no finals; these are not end totals. Trajectory waits for Scalar terminal/lifecycle reconciliation,
+without a score gate. No retry, repair, replacement or additional pair;
+old B2–4 remain halted. Historical completed regimepair follows unchanged.
+
 ## Paper regime bridge: one ordered pair completed — 18 October 2026
 
 Controlled C4 returned150/50 (mean100); autonomous returned475/725 (mean600)

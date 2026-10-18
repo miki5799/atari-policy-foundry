@@ -1,4 +1,89 @@
 {
+  "paper_info_ablation_v1_20261018": {
+    "status": "scalar_native_process_started_trajectory_not_started",
+    "game": "kingkong",
+    "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+    "scientific_plan_sha256": "39e3fc2454ca32f63205ea42afdc91366c5ccf415bbdcdbdfff3fc43bd23e2d5",
+    "allocation_plan_sha256": "4a57effd11ea3b6987f8aaefc1e143772b4c0d78665e11c2a2d9b8e1b5a0a7cd",
+    "execution_order": [
+      "scalar",
+      "trajectory"
+    ],
+    "private_starts": [
+      100001879,
+      100001880,
+      100001881,
+      100001882,
+      100001883,
+      100001884,
+      100001885,
+      100001886,
+      100001887,
+      100001888
+    ],
+    "shared_between": [
+      "scalar",
+      "trajectory"
+    ],
+    "development_folds": {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "validation_a": [
+        100001879,
+        100001880,
+        100001881,
+        100001882
+      ],
+      "validation_b": [
+        100001883,
+        100001884,
+        100001885,
+        100001886
+      ]
+    },
+    "final_seeds": [
+      100001887,
+      100001888
+    ],
+    "registry_rows": 175,
+    "registry_cursor": 100001889,
+    "registry_sha256": "beadcc08357ddd064f8ad0ebe6a84faf2822f783ce0e13c2a280a2e6b2aceaaa",
+    "prior_173_rows_unchanged": true,
+    "native_starts_at_startcut": 1,
+    "native_starts_scope": "Actual Scalar Popen PID77708, not HTTP request count. Root owns live session61415.",
+    "planned_native_frames_max": 1000000,
+    "per_arm_learning_frames_max": 100000,
+    "per_arm_learning_seconds": 7200,
+    "per_final_episode_frames_max": 200000,
+    "per_arm_final_episodes": 2,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "scalar_config_sha256": "e953f0d31562f6e65b19e79dc276eb6f792cfef58b851d6824cd2b86f9a3a619",
+    "trajectory_config_sha256": "13175274a4e895a839f7d99a0aaf0396c8b2bf37bed56b09cac65660f3e7a0ce",
+    "scalar_startcut": {
+      "file": "SCALAR_STATUS_AT_START.json",
+      "sha256": "233626617ae88e3a492fd62dcfce9aa4cd46a660a951c6ee48d8854321713d92",
+      "updated_at": "2026-10-18T05:02:21.760991+00:00",
+      "charged_native_frames": 11848,
+      "execution_observed_native_frames": 11848,
+      "uncertain_charged_native_frames": 0,
+      "scope": "Observed startcut only; no final resource total."
+    },
+    "scalar_status": "learning_at_recorded_startcut",
+    "trajectory_status": "not_started_waiting_for_scalar_terminal_and_lifecycle_reconciliation",
+    "usage": null,
+    "usage_scope": "No complete native usage total at startcut; unknown is not zero.",
+    "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_START.json",
+    "record_sha256": "27650af60504e822a9583bdfaa5dbc776603e74b4be83ee099840dfc915025a9",
+    "reservation_readback": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/RESERVATION_READBACK.json",
+    "reservation_readback_sha256": "3aa44d2164020265a5c6e5a558143947239fbaf83c763d427e9ba6cecd0a8d4f",
+    "retry_resume_repair_replacement": false,
+    "old_B2_B4": "remain halted",
+    "positive_score_gate": false,
+    "information_scope": "Experimental evaluate-only supplied-history contrast; no universal observation-isolation claim."
+  },
   "paper_regime_bridge_v1_20261018": {
     "status": "both_arms_completed_no_further_starts",
     "game": "kingkong",
