@@ -1,29 +1,24 @@
 # Current research state
 
-## Blind/Scalar: user-authorized replacement running — 18 October 2026
+## Blind/Scalar: authorized replacement closed; ordinal6 Scalar running — 18 October 2026
 
-User: “Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch
-und und setze die verbleibenden Läufe fort.” Exactly one independent fresh Ord5
-Blind replacement is reserved, then originalOrd6–12 unchanged. Rootaccepted exact execution on18October;
-replacement started once2026-10-18T12:03:15.354542UTC, ownerSession84599,
-supervisor48511/native48543; runtime_readiness owns bounded polling.
-[Amendment](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json)
-SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
-[authentic configs/receipts/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
-Replacement b502061a… config8697a77f…, same six sanitized public files, no old
-policy/history/context. Pair3A4/B4/F2=1969–1978 explicitly rebound unexecuted IDs;
-Registry199→200, all199priorRows unchanged, cursor100002009unchanged/no new seeds,
-SHAeb1861aa…. Source441b6743 clean; originalScientific2bd35607… unchanged.
+Replacement Ord5Blind returned0/0, both valid natural;61510learning+14232final
+=75742Frames,0uncertain. Held-finish/owned3-tree stop/Drain/accounting closed;
+policy3f330e1f…/runtime unchanged. [Replacement reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind-replacement01/RECONCILIATION.json),
+SHAb1f249c938681792d6599552b43adc471aa4e1bf1117507ce0082e26bd57ed68. Actual Blinditems17/23/25 match neutral
+replies; Status13 only time/attempts,0history. Usageunknown, no isolation claim.
+Original quota failure remainsmissing/unqualified, not replaced in original12
+firstattempt delivery; amended6pair quality may use this explicitly labeled
+replacement. No13randomized-unit claim or cohort/interim score estimate.
 
-Original quota failure remains missing/unqualified with0Frames/noFreeze/Final,
-unchanged [failure archive](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json).
-6starts so far:4complete results+1historicalmissing+1running;329952closed
-actualFrames. Remaining7original contexts unstarted, sequential execution authorized. Max13all-attempt starts/6MgameFrames, unchanged100K/7200s+F2
-×200K/600s per Learner, Sol6.1/xhigh; no hardtoken/moneycap. Original12first-attempt
-delivery stays separate from amended6pair quality (replacement may fill Pair3),
-not13randomized units; no scoreselection/zeroimputation/further replacement.
-Temporary lifecycle-bound caffeinate-i and existing supervisor; concrete unresolved
-lifecycle/pin/accounting/information defects suspend further starts. OldB2–4 stopped.
+Ordinal6Scalar started once12:14:47.990451UTC, ownerSession63537,Supervisor49119/
+Native49141. runtime_readiness owns polling/serial continuation; no Rootwaitgate.
+7nativeStarts/6terminalAttempts:5complete+1originalfailure;405694closedFrames.
+Ord7–12unstarted; max13allattempts/6MFrames, unchanged100K7200/F2×200K600,
+Sol6.1/xhigh, no hardtoken/moneycap. [User amendment/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Source441b6743/Scientific2bd35607… unchanged; Registry200/eb1861aa…,cursor2009
+unchanged after explicit unexecutedPair3rebind. No further retry/repair/replacement/
+scoregate; unresolved integrity defects suspend next starts. OldB2–4remain stopped.
 
 ## Information replication: all six pairs completed — 18 October 2026
 

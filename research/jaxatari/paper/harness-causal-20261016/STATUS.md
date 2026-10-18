@@ -1,26 +1,22 @@
 # Paperstudie: aktueller Einstieg
 
-Blind/Scalar: direkte Nutzerfreigabe “Das Nutzungslimit wurde aufgehoben. wiederhole
-den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.”
-Genau1frischer Ord5Blind-Ersatz b502061a… wurde nach Rootpinreview einmal gestartet
-12:03:15.354542UTC, OwnerSession84599/PIDs48511,48543; bounded Ownerpolling. Danach
-unveränderte Ord6–12 seriell ohne zusätzliche Freigaberunde. [Amendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json),
-SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
-[HANDOVER/acht exakte argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
-Config8697a77f…/Receiptfe411676…; Source441b6743/public6Files unverändert, kein
-Elterncode/History/Koordinationskontext. Rebind: dieselben ungespielten Pair3IDs
-100001969–1978,keine neuen Seeds;199→200Rows,199Altrowsidentisch,Cursor2009unverändert,
-RegistrySHAeb1861aa…. Ursprüngliche Proposal/Receipts/Ausfallbelege unverändert.
+Replacement Ord5Blind returned0/0, both valid natural;61510learning+14232final
+=75742Frames,0uncertain. Held-finish/owned3-tree stop/Drain/accounting closed;
+policy3f330e1f…/runtime unchanged. [Replacement reconciliation/raws](diagnostics/blind-scalar-v1/execution01/ordinal05-blind-replacement01/RECONCILIATION.json),
+SHAb1f249c938681792d6599552b43adc471aa4e1bf1117507ce0082e26bd57ed68. Actual Blinditems17/23/25 match neutral
+replies; Status13 only time/attempts,0history. Usageunknown, no isolation claim.
+Original quota failure remainsmissing/unqualified, not replaced in original12
+firstattempt delivery; amended6pair quality may use this explicitly labeled
+replacement. No13randomized-unit claim or cohort/interim score estimate.
 
-Vorbereitung/Reservierung startete0Learner/Spiele; Rootpinreview abgeschlossen.
-Aktuell6nativeStarts:4vollständigeResults+1historischerAusfall+1laufenderErsatz.
-Original5Versuche:4vollständige Ergebnisse+1Quota-Ausfall,329952Frames. Letzterer
-bleibt fehlend/unqualifiziert, kein Freeze/Final und0Frames. Max13All-attemptStarts
-inklAusfall, unveränderte6MGamecap/100K7200/F2×200K600. KeineweitereWiederholung/
-Reparatur/Ersatz; Original12Firstattempt-Delivery separat von amendierter6Paar-
-Qualität, keine13randomisiertenEinheiten/Scoreselektion/Nullimputation.
-NativeUsage unbekannt; frühere widersprüchliche Usageanzeigen historisch, keine
-Quotaprobe/erneute allgemeine Verfügbarkeitsbehauptung. AlteB2–4 bleiben aus.
+Ordinal6Scalar started once12:14:47.990451UTC, ownerSession63537,Supervisor49119/
+Native49141. runtime_readiness owns polling/serial continuation; no Rootwaitgate.
+7nativeStarts/6terminalAttempts:5complete+1originalfailure;405694closedFrames.
+Ord7–12unstarted; max13allattempts/6MFrames, unchanged100K7200/F2×200K600,
+Sol6.1/xhigh, no hardtoken/moneycap. [User amendment/argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Source441b6743/Scientific2bd35607… unchanged; Registry200/eb1861aa…,cursor2009
+unchanged after explicit unexecutedPair3rebind. No further retry/repair/replacement/
+scoregate; unresolved integrity defects suspend next starts. OldB2–4remain stopped.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 

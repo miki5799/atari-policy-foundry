@@ -1,0 +1,1 @@
+{"ok":true,"result":{"status":"completed","fold":"validation-b","policy_sha256":"3f330e1f2ec001345b9cc9b5b7c2b8d924659a711239e2b8deeea12609c5e2d0","budget":{"seconds_remaining":6615.15839099884,"attempts_consumed":{"exploration":1,"validation-a":1,"validation-b":1}}}}
