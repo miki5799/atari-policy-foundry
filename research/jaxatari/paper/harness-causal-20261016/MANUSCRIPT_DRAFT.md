@@ -148,6 +148,17 @@ All five policies froze before one common fresh two-start evaluation, capped at 
 
 The full-three-pair mean difference is unavailable; the missing Full policy is not scored zero. The intervention changes the supplied public-document package including text length, not an isolated fact or token-length effect. Two complete pairs on one shared panel establish neither robust generalization nor a gameplay-feedback effect. These from-scratch results are not pooled with the earlier 5K parent-policy revisions.
 
+**Controlled regime-pilot learning trajectory (one run).** A single GPT-6.1-Sol/xhigh run produced the following trajectory. C1–C3 used the same A2 learning starts (seeds 0/1), each capped at 5K native frames. These development measurements preceded subsequent revisions; C4 has no A-panel measurement.
+
+| Candidate | Panel | Episode raw returns | Total native frames |
+| --- | --- | --- | ---: |
+| C1 | Learning A2 | 0, 0 | 10,000 |
+| C2 | Learning A2 | 75, 125 | 10,000 |
+| C3 | Learning A2 | 0, 0 | 10,000 |
+| C4 | Separate final F2 | 150, 50 | 14,624 |
+
+Learning consumed 30,000 charged, observed and completed native frames. Only C4 received the fresh F2 evaluation, capped at 200K frames per episode; both episodes ended naturally. The learning trajectory is not monotonic, and earlier candidates have no final-panel comparison. No improvement on independent data is established. The autonomous arm is running; no regime-comparison result is available. Sources: [learning measurements](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/study-evaluator/state.json), [C4 finals](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json).
+
 ## 7. Empirical bridge and limitations
 
 A fixed four-round controller changes the action space of an autonomous coding agent. To explain historical autonomous performance, a subsequent bridge must compare free development with versus without defined gameplay access, alongside controlled R−B, under common final evaluation and comparable total time/frame caps. Candidate counts in the free harness are measured outcomes, not forced equal K. This bridge remains unperformed; autonomous planning superiority would additionally require a suitable adaptive-search comparison. A free-versus-fixed development comparison measures a regime package, not feedback alone. Testing transfer of the feedback contrast requires defined feedback access versus withholding within the autonomous regime.
