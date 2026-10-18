@@ -1,23 +1,14 @@
 # Paperstudie: aktueller Einstieg
 
-All six policy-quality pairs complete: Scalar-minus-Blind paired F2 means
-475,+12.5,+312.5,+225,0,+100; descriptive mean187.5, sampleSD(n−1)186.077941,
-range0…475. Arm means235.416667Scalar/47.916667Blind. [RESULT: all raw values/pins/costs](diagnostics/blind-scalar-v1/RESULT.json), SHA0f1db2252f9ab461232458e289de9609ef6f9bbca844a2869ea98a4553920d61.
-12policies/24valid natural finals; no significance/equivalence/robust generalized
-or mechanism claim, prior cohorts separate.781083learning+171042final=952125actual
-Frames versus6Mcap,0uncertain. All delivered-policy held-finish/owned-tree stop/
-Drain/accounting closed; native token/request/retry/money totals unknown, not0.
-All12qualitylearners0history; per-arm actual-response evidence retained, no perfect
-isolation claim. Ord12 async3submit+3result exposed only opaque job/SHA plus neutral
-status/fold/time/attempts;F0/0natural,71510Frames.
+## Zwei abgeschlossene explorative Informationsvergleiche
 
-13nativeStarts include the original0Frame quota failure and exactly one fresh user-
-authorized replacement for Pair3Blind, same pins/budgets/unused panel, no old policy/
-history and no score choice. Original failure/closure evidence remains unchanged in
-methods/artifacts, no extra randomized unit. [Amendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json).
-Source441b6743/Scientific2bd35607…/Registry200/eb1861aa…/cursor100002009 unchanged.
-STOP:all assigned attempts terminal; no further starts/retries/repairs/replacements/
-reservations or automatic expansion. Old B2–4 remain stopped. Foreign work preserved.
+**Blind/Scalar:** sechs gepaarte Qualitätswerte, Scalar−Blind +475/+12,5/+312,5/+225/0/+100; Mittel **+187,5**, Stichproben-SD 186,08, Range 0…475, fünf positive Paare und eine Gleichheit. **Scalar/Trajectory:** sechs separate Paare, Trajectory−Scalar −100/+50/+712,5/−212,5/+562,5/+875; Mittel **+314,58**, SD 459,04, vier positive und zwei negative Paare. Beide Kohorten liefern je zwölf Policies und 24 gültige, natürlich beendete Finals; sie bilden keinen Dreiarmvergleich und werden nicht gepoolt. [Manuskript: Methoden, alle Paarwerte und Diskussion](MANUSCRIPT_DRAFT.md), [Blind/Scalar-RESULT](diagnostics/blind-scalar-v1/RESULT.json) (SHA `0f1db2252f9ab461232458e289de9609ef6f9bbca844a2869ea98a4553920d61`), [Scalar/Trajectory-RESULT](diagnostics/info-replication-v1/RESULT.json).
+
+Das Muster spricht im geprüften Regime für einen lokalen Zusatznutzen des bereitgestellten skalaren Pakets; zusätzliche History zeigte gemischte Paarergebnisse. Kein Signifikanz-, Mechanismus-, Äquivalenz- oder Generalisierungsclaim. Unabhängige Programmsuche sowie Übertragung auf weitere Spiele, Modelle und Budgets bleiben offen; alte Proben sind keine Kontrollhälfte. Alle berichteten Nullen sind Messwerte, keine Ausfallimputation.
+
+Blind/Scalar verbrauchte 781.083 Lern- und 171.042 Finalframes =952.125 gegenüber 6M Cap, Scalar/Trajectory 1.085.576 gegenüber 6M. Unbekannte Token-/Request-/Retry-/Geldtotals bleiben unbekannt. Zwölf Blind/Scalar-Qualitätslearner hatten keine Historycalls; Antwortabgleich und Restkanalgrenzen bleiben je Arm erhalten, ohne perfekten Isolationsclaim. Die Provenienz umfasst 13 native Starts: den erhaltenen 0-Frame-Quota-Ausfall und genau einen frischen, vorab nutzerautorisierten Ersatz für Pair3Blind mit gleichen Pins/Budgets/ungenutzten Panels, ohne Policy-/Historyübernahme oder Scoreauswahl. [Methodenamendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json). Originalausfall und unqualifizierter historischer Abschluss werden nicht nachträglich umgedeutet. Alle zwölf gelieferten Policies haben geschlossene Held-finish-/Stop-/Drain-/Accountingbelege, unveränderte Bindungen und null unsichere Lernframes. Source441b6743/Scientific2bd35607…/Registry200/eb1861aa…/cursor100002009 unverändert. Ord12-Detail: async3submit+3result nur erlaubte opaque job/SHA und neutrale Metadaten; F0/0 natürlich,71.510 Frames.
+
+**STOP:** alle zugewiesenen Versuche terminal; keine weiteren Starts, Reservierungen, Retries, Repairs, Ersatzläufe oder automatische Erweiterung. Alte B2–4 bleiben gestoppt. Nachstehende historische Ausführungsstände und ihre Originalprovenienz bleiben erhalten.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 
