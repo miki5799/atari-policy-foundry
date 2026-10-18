@@ -1,22 +1,22 @@
-# Feedback and Serial Revision in Code-Generated JAXAtari Policies: An Exploratory Study Protocol
+# Provided Gameplay Feedback in Evaluate-Only Policy Development: Exploratory JAXAtari Comparisons
 
-**Working manuscript, 18 October 2026. HALTED S/B/R PROTOCOL / EXPLORATORY INFORMATION-REPLICATION RESULTS; CONFIRMATION PENDING.** A separate six-pair autonomous information comparison is complete and reported descriptively below. The original frozen S/B/R study produced no policy in its first block; the user subsequently halted blocks 2–4. Its causal contrasts remain unavailable.
+**Working manuscript, 18 October 2026. EXPLORATORY INFORMATION COMPARISONS; CONFIRMATION PENDING.** The six-pair Scalar/Trajectory cohort is complete and reported descriptively; the separate six-pair Blind/Scalar cohort is ongoing, with no interim outcomes reported here. The halted historical S/B/R protocol and supporting diagnostics remain in Sections 4–6; its intended contrasts are unavailable.
 
-## Abstract — halted protocol and exploratory results, confirmation pending
+## Abstract — separate exploratory cohorts
 
-What does experimental feedback contribute beyond model priors and repeated program generation when coding agents develop executable game policies? We investigate this question in JAXAtari by distinguishing independent generation, blind serial revision, and revision informed by gameplay. The planned three-arm study was halted after its first block produced no policies; its causal contrasts remain unavailable. Separate diagnostics established policy generation and game execution, without establishing useful performance.
+We examine the incremental contribution of provided gameplay feedback when autonomous coding agents develop executable JAXAtari policies. Two comparisons use a fixed evaluate-only development regime: Scalar versus Blind, and Trajectory versus Scalar. Within each cohort, model, public briefing, policy interface, tools, memory opportunities and declared development caps are shared. Blind receives no provided gameplay outcomes; Scalar receives a defined scalar return/status package; Trajectory additionally receives access to its own evaluation histories. Timing, status and finish availability remain information channels, so Blind does not mean perfect feedback freedom.
 
-Three completed blind/feedback revision pairs shared one parent policy and one two-start evaluation panel. Their paired mean-return differences were 0, 50, and 0, describing variation conditional on that parent and panel rather than a robust feedback effect. In a separate regime pilot, one autonomous development run achieved mean final return 600 versus 100 for one controlled run on common held-out starts. Learning expenditure differed: 99,237 versus 30,000 native frames. Tools, persistence, experiment choice, and selection also differed, and inference resources were not matched. This comparison describes a regime gap, not an individual component's contribution.
+Six independent Scalar/Trajectory pairs completed all twelve policy submissions and 24 finals. Trajectory-minus-Scalar panel-mean differences averaged +314.58 raw points, ranging from −212.5 to +875, with four positive and two negative pairs. This descriptive result shows mixed outcomes under additional provided-history access; it establishes neither a guaranteed benefit nor a mechanism explaining historical autonomous performance.
 
-Six subsequent independent Scalar/Trajectory pairs completed all twelve policy submissions and 24 finals. Trajectory-minus-Scalar panel-mean differences averaged +314.58 raw points, ranging from −212.5 to +875, with four positive and two negative pairs. This exploratory comparison describes additional provided-history access under the fixed evaluate-only regime; it establishes neither a guaranteed benefit nor a mechanism explaining historical autonomous performance.
+A separate prospective six-pair Blind/Scalar exploration is ongoing; no interim results enter this manuscript. The cohorts are not a randomized three-arm experiment and are not pooled. Independent learner runs are experimental units; common final starts provide nested measurements. Delivery, missingness and resource coverage accompany raw returns. Earlier serial-revision, briefing and regime probes, together with the halted S/B/R study, provide bounded context rather than confirmatory evidence or substitute controls.
 
 ## 1. Introduction
 
-A language model may generate a useful policy from its briefing and prior knowledge. Repeated independent proposals followed by external selection may improve that policy without giving the generator experimental feedback. Serial revision adds another explanation: previous code can guide subsequent proposals even when gameplay measurements are hidden. Attributing a strong final score to an agent's experimentation therefore requires comparisons that separate these processes.
+A coding agent's final game score can reflect its pretrained knowledge, public task description, continuity of its own code, and information obtained through experiments. The current program asks two narrower questions: what a specified scalar feedback package adds beyond blind persistent development, and what access to evaluation trajectories adds beyond that scalar package. A comparison with independent program search remains open; neither current contrast decomposes model pretraining.
 
-We study executable policies rather than actions generated directly by a language model. A frozen policy can be evaluated independently of its development conversation. This permits a controlled information intervention while retaining a practical output: a program that acts through a declared observation/action interface.
+We study programs that act through a declared observation/action interface. Evaluate-only development permits policy revision and bounded panel requests while direct environment stepping is closed. The current submitted policy is frozen for separate final evaluation. This retains adaptive code development while varying the information supplied through the evaluator.
 
-The intended contribution is empirical identification of the incremental value of a specified feedback package under a fixed search protocol. It is not a new claim that code can be optimized from feedback, nor a decomposition of performance into pretraining and learning. Precisely estimated null or negative effects would constrain the specified method; broad uncertainty would leave its incremental value unresolved.
+The intervention concerns available feedback, not guaranteed use of it. Equal caps do not imply equal actual gameplay, inference or monetary expenditure. Residual information channels and failures limit interpretation, and separate cohorts cannot establish a transitive ranking of Blind, Scalar and Trajectory. The intended contribution remains an empirical account of these specified information packages; confirmatory analysis decisions are prospective (Section 5.1), and broader originality and transfer remain unresolved.
 
 ## 2. Related work and bounded positioning
 
@@ -30,11 +30,11 @@ This positioning uses nine previously reviewed primary works and their recorded 
 
 ## 3. Research questions
 
-**RQ1, primary exploratory:** Does R improve delivery and held-out return relative to B under the specified opportunities and gameplay caps?
+**RQ1, ongoing exploratory contrast:** What differences in delivery and held-out raw return arise between Scalar and Blind under the same evaluate-only regime and declared caps?
 
-**RQ2, secondary:** How do the combined R−S contrast and blind-serial B−S contrast compare?
+**RQ2, completed exploratory contrast:** What differences arise when Trajectory additionally receives its own evaluation histories, relative to Scalar under the same regime?
 
-**RQ3, subsequent:** Does the central information contrast transfer to autonomous development? Memory remains a separate question, outside this first tranche.
+**RQ3, unresolved boundary:** How does feedback-guided development compare with independent program search, and how far do these information contrasts transfer across games and resource regimes? The existing probes do not answer these questions or causally explain historical high scores.
 
 ## 4. Study protocols and execution status
 
