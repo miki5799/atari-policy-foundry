@@ -8,7 +8,7 @@ What does experimental feedback contribute beyond model priors and repeated prog
 
 Three completed blind/feedback revision pairs shared one parent policy and one two-start evaluation panel. Their paired mean-return differences were 0, 50, and 0, describing variation conditional on that parent and panel rather than a robust feedback effect. In a separate regime pilot, one autonomous development run achieved mean final return 600 versus 100 for one controlled run on common held-out starts. Learning expenditure differed: 99,237 versus 30,000 native frames. Tools, persistence, experiment choice, and selection also differed, and inference resources were not matched. This comparison describes a regime gap, not an individual component's contribution.
 
-The completed probes establish execution feasibility, without identifying why autonomous development scored higher. Independent learner replication and controlled information interventions within the autonomous regime remain necessary to estimate feedback effects and connect them to historical performance.
+The completed probes establish execution feasibility, without identifying why autonomous development scored higher. Independent learner replication of controlled information contrasts remains necessary to estimate feedback effects and connect them to historical performance.
 
 ## 1. Introduction
 
@@ -71,7 +71,7 @@ Report every assignment, candidate status, policy mean, and available paired dif
 | Table 1: assignment flow and resources | All twelve assignments and 48 planned slots, distinguishing executed, retired and user-held opportunities; eligibility/delivery/final completeness, failures, actual costs and coverage. |
 | Figure 1: intervention contrasts | All four block outcomes and available R−B, R−S, B−S differences, with missingness visible and episodes kept nested. |
 | Table 2: policy endpoints | Frozen hashes, eight episode returns/end classes, panel means, selection provenance, reporting status; F-frame evidence separate from A/V charges. |
-| Figure 2: autonomous information contrast | Regime pilot completed; causal transfer remains untested. |
+| Figure 2: autonomous information contrast | One evaluate-only Scalar/Trajectory pair completed; replicated information effects and transfer remain untested. |
 
 If B improves over S while R−B is small or uncertain, serial continuity becomes a plausible explanation of the package result; similarity is not equivalence. Negative R−B constrains this feedback method. Broad uncertainty leaves the question unresolved. The original plan fixed four blocks regardless of signs, without a score threshold or extension to significance; the user subsequently stopped this execution after block 1. Subsequent planning uses delivery, variability, and scientific relevance, not a requirement for positive scores.
 
@@ -105,6 +105,7 @@ These separate probes answer different questions; they are not pooled, and none 
 | Does the revision finding recur? | [Three fresh B/R context pairs](diagnostics/feedback-reproducibility01/RESULT.json); same parent, one shared two-start panel | All six delivered; mostly zeros, one positive paired gap | Generation variability conditional on this parent/panel; episodes are nested measurements. |
 | What changes with fuller public documentation? | [Three from-scratch Short/Full pairs](diagnostics/briefing-ablation01/RESUMED_RESULT.json); one common 200K two-start panel | Five policies, one operator abort; one Full policy scored | Documentation package includes text length; missing partner retained, no robust effect established. |
 | What happened in two fixed policies? | [Posthoc replay](diagnostics/briefing-replay01/RESULT.json): two reused episodes, zero new policies | Prior 300 versus zero returns reproduced | Selected temporal case description, not independent replication or action causality. |
+| What changes with provided trajectories? | One from-scratch Scalar/Trajectory pair in autonomous evaluate-only development; common F2 | Means 462.5 versus 162.5; all four natural | A local −300 Trajectory−Scalar difference, not a general information effect. |
 
 The [existing-evidence review](EXISTING_EVIDENCE.md) covers four historical cohorts. The four-game A2/v4.1.2 comparison has one learner per game/scaffold cell and confounded sticky dynamics, projections, access, and actual budgets. A3.2 has three learners per game and demonstrates observed between-learner variability. The three “20M” additions consumed less than their nominal caps and do not establish a scaling effect. None supplies S/B/R identification.
 
@@ -165,9 +166,18 @@ Two measurement/edit sequences document experiment use: a motion probe precedes 
 
 The 500-point final gap is descriptive. Frames and tokens are not matched; tools, persistence and selection differ. One run per arm establishes neither component effects nor generalization. Sources: [A2](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/study-evaluator/state.json), [controlled F2](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json), [autonomous F2](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/result.json).
 
+**Completed information-access pilot (one pair).** Two fresh GPT-6.1-Sol/xhigh learners developed policies autonomously through evaluation requests, in the pre-randomized order Scalar→Trajectory. Both received scalar outcomes; only Trajectory could retrieve its evaluation histories. Direct reset/observe/step was blocked in both. Each had a 100K-learning-frame/7,200-second cap and three evaluation opportunities: two exploration starts, then two private four-start panels, each episode capped at 10K frames. Current-policy submission used held finish, without external best-candidate selection.
+
+| Information condition | Common F2 raw returns | Mean | Charged learning frames | Reported final frames |
+| --- | --- | ---: | ---: | ---: |
+| Scalar | 675, 250 | 462.5 | 69,280 | 18,118 |
+| Trajectory | 50, 275 | 162.5 | 86,108 | 12,012 |
+
+All four finals ended naturally within the common 200K-frame horizon. Trajectory−Scalar was −625/+25 by start and −300 in panel means. The [Trajectory chronology](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/learner-events.jsonl.gz) records successful history retrieval and local analyses of positions, actions and jump/landing events: information was used, without demonstrating benefit. One learner per condition, one randomized order realization, common starts and unequal actual frames/inference cannot establish a general trajectory disadvantage or robust information effect. This intervention changes provided-history access, not perfect observational isolation; it is distinct from unrestricted interactive development. Sources: [Scalar raw result](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/result.json), [Trajectory raw result](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/result.json).
+
 ## 7. Empirical bridge and limitations
 
-The completed fixed-versus-autonomous pilot compares regime packages, not feedback alone. Candidate and experiment counts in free development are outcomes, not forced equal K. Explaining historical performance still requires the defined information contrast within autonomous development under common final evaluation and comparable resource rules. Autonomous planning superiority additionally requires comparison with suitable fixed adaptive search.
+The completed fixed-versus-autonomous pilot compares regime packages, not feedback alone. Candidate and experiment counts in free development are outcomes, not forced equal K. The completed evaluate-only information pair narrows this question, but independent replication and transfer to interactive autonomous development remain untested. Autonomous planning superiority additionally requires comparison with suitable fixed adaptive search.
 
 The historical KingKong journal pilot provides descriptive context selected for protocol proximity, not score. Its six learner assignments yielded five final policies under Sol6.1/xhigh, native semantic observations, repeat4/sticky0, and 100K learning-frame/7200-second caps. Each final panel used four starts capped at 200K native frames each; all recorded finals ended naturally. Every assignment is retained below; means summarize four episodes within one learner. B2 Journal failed before policy freeze/finals and remains missing.
 
