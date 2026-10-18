@@ -1,15 +1,14 @@
 # Paperstudie: aktueller Einstieg
 
-Pair4 complete: Scalar425/275 versus Blind75/175, S−B350/100,mean225,
-descriptive matched-panel quality. Ord8closed61921learning+15087final=77008Frames,
-0uncertain; explicit held-finish/owned3 stop/Drain,65settledcheckpointed reservations.
-Policy9b6200b1…/runtime unchanged. [Ordinal8 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal08-scalar/RECONCILIATION.json), SHA548fc742c6dbf65f77e3ec51f0a3d81d9f76c8bae1cdcefe6f7d5a32b8b2eab8.
-Actual Scalaritems15/20/25 match saved projected replies;Status11 neutral,0history.
-Native usage unknown; no universal isolation claim.
+Ordinal9 Scalar closed with0/0 valid natural finals;60936learning+12050final
+=72986Frames,0uncertain. Explicit held-finish/owned3 stop/Drain,64settledcheckpointed
+reservations;policy66364367…/runtime unchanged. [Ordinal9 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal09-scalar/RECONCILIATION.json), SHA82693ec305b0bb1ce878e9d814c5505a333114557c3380f328d39689c0e19a8b.
+Actual Scalaritems15/19/26 match saved projected replies;status time/cap/attempts only,
+0history. Native usage unknown; no universal isolation claim.
 
-Ordinal9 Scalar started once12:45:58.017997UTC, ownerSession41811,
-Supervisor50451/Native50474.10nativeStarts/9terminalAttempts:8complete+1failure;
-650839closedFrames. Ord10–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
+Ordinal10 Blind started once12:58:16.004349UTC, ownerSession91865,
+Supervisor50723/Native50746.11nativeStarts/10terminalAttempts:9complete+1failure;
+723825closedFrames. Ord11–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
 Registry200/eb1861aa…/cursor100002009 unchanged. Same Sol6.1/xhigh,100K7200/F2×200K600,
 max13allattempts/6M; no hardtoken/moneycap or further retry/repair/replacement.
 [User amendment/exact argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).

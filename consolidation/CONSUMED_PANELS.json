@@ -1,6 +1,6 @@
 {
   "paper_blind_scalar_v1_20261018": {
-    "status": "ordinal8_completed_ordinal9_running",
+    "status": "ordinal9_completed_ordinal10_running",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
@@ -345,9 +345,11 @@
         "config_sha256": "939d1ec1e0a1a8216833ce25d0186ac7118f274b8899c1c3eb06da8ddd813b9d",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-05777f34690a-20261018-allocation.json",
         "receipt_sha256": "0b179401688ea4dd3d07c1d3d3d8916c72723b81e1e490b6eadb97b24f933d4c",
-        "launch_status": "started",
+        "launch_status": "completed",
         "exec_session": 41811,
-        "started_at": "2026-10-18T12:45:58.017997+00:00"
+        "started_at": "2026-10-18T12:45:58.017997+00:00",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal09-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "82693ec305b0bb1ce878e9d814c5505a333114557c3380f328d39689c0e19a8b"
       },
       {
         "ordinal": 10,
@@ -360,7 +362,9 @@
         "config_sha256": "0414be763906983f50b27fc7c0844976aff527788730475af8cac6f822610b6b",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5fb27be48426-20261018-allocation.json",
         "receipt_sha256": "34f7312ad85741496959fbb0bb6870e5956a0885847b11b1a1c6c02a4b14c038",
-        "launch_status": "reserved-unused-awaiting-Root-launch-review"
+        "launch_status": "started",
+        "exec_session": 91865,
+        "started_at": "2026-10-18T12:58:16.004349+00:00"
       },
       {
         "ordinal": 11,
@@ -396,36 +400,36 @@
     ],
     "new_private_starts_reserved": 60,
     "planned_native_learner_starts": 12,
-    "native_learner_starts": 10,
-    "terminal_learner_results": 8,
+    "native_learner_starts": 11,
+    "terminal_learner_results": 9,
     "current_run": {
       "schema_version": 1,
-      "ordinal": 9,
+      "ordinal": 10,
       "pair": 5,
-      "arm": "scalar",
-      "run_id": "paper-blind-scalar-v1-05777f34690a-20261018",
+      "arm": "blind",
+      "run_id": "paper-blind-scalar-v1-5fb27be48426-20261018",
       "owner": "runtime_readiness",
-      "exec_session": 41811,
+      "exec_session": 91865,
       "exec_accepted_live_after_seconds": 1,
-      "recorded_at": "2026-10-18T12:46:02.205709+00:00",
-      "supervisor_pid": 50451,
-      "native_pid": 50474,
-      "started_at": "2026-10-18T12:45:58.017997+00:00",
+      "recorded_at": "2026-10-18T12:58:19.811878+00:00",
+      "supervisor_pid": 50723,
+      "native_pid": 50746,
+      "started_at": "2026-10-18T12:58:16.004349+00:00",
       "state_at_artifact_read": "learning",
-      "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/05777f34690a45288d0a8f245044f8bc/private/learner-launch.json",
-      "launch_sha256": "06a27d299e2144a0d24809710038262e869d7a20dd0fb815a77f0fff02e667db",
-      "config_sha256": "939d1ec1e0a1a8216833ce25d0186ac7118f274b8899c1c3eb06da8ddd813b9d",
+      "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5fb27be484264e959bf4c6dd977faf38/private/learner-launch.json",
+      "launch_sha256": "750a340f91f97809475195b88ecc1a769d985b5d52546d7bb015ab738169c2aa",
+      "config_sha256": "0414be763906983f50b27fc7c0844976aff527788730475af8cac6f822610b6b",
       "scope": "Actual launch artifact; liveness from owner ExecSession, not solely files. No duplicate start."
     },
-    "native_frames_consumed_terminal": 650839,
+    "native_frames_consumed_terminal": 723825,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "Ordinal8closed77008Frames/F425,275natural; Ord9running.10nativeStarts,9terminalAttempts/8complete/1originalquotaFailure0Frames.650839closedFrames/0uncertain,usageunknown. Six independent pair-quality values planned; one explicit fresh replacement, no score selection. No cohort estimate; max13allattempts/6M,no further retry/repair/replacement.",
-    "native_frame_total_final": 120201,
-    "completed_arm_learning_frames": 530638,
-    "completed_arm_final_frames": 120201,
-    "completed_arm_total_frames": 650839,
+    "scope": "Ordinal9closed72986Frames/F0,0natural; Ord10running.11nativeStarts,10terminalAttempts/9complete/1originalquotaFailure0Frames.723825closedFrames/0uncertain,usageunknown. Six independent pair-quality values planned; one explicit fresh replacement, no score selection. No cohort estimate; max13allattempts/6M,no further retry/repair/replacement.",
+    "native_frame_total_final": 132251,
+    "completed_arm_learning_frames": 591574,
+    "completed_arm_final_frames": 132251,
+    "completed_arm_total_frames": 723825,
     "completed_arms": [
       {
         "ordinal": 1,
@@ -579,6 +583,25 @@
         "uncertain_frames": 0,
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal08-scalar/RECONCILIATION.json",
         "reconciliation_sha256": "548fc742c6dbf65f77e3ec51f0a3d81d9f76c8bae1cdcefe6f7d5a32b8b2eab8"
+      },
+      {
+        "ordinal": 9,
+        "pair": 5,
+        "arm": "scalar",
+        "run_id": "paper-blind-scalar-v1-05777f34690a-20261018",
+        "returns": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "policy_sha256": "663643672fe8ec97e28101e1f1d5ff2a0fa6a814d7d9031bac5ef25e0ad99cac",
+        "learning_frames": 60936,
+        "final_frames": 12050,
+        "total_frames": 72986,
+        "completion": "ready-stopped-and-closed",
+        "uncertain_frames": 0,
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal09-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "82693ec305b0bb1ce878e9d814c5505a333114557c3380f328d39689c0e19a8b"
       }
     ],
     "completed_pairs": 4,
@@ -697,8 +720,8 @@
         "scope": "Descriptive matched predeclared panel; two episodes nested within each independent learner, no cohort estimate here."
       }
     ],
-    "terminal_learner_attempts": 9,
-    "complete_learner_results": 8,
+    "terminal_learner_attempts": 10,
+    "complete_learner_results": 9,
     "failed_learner_attempts": 1,
     "suspended_unstarted_ordinals": [],
     "failed_attempts": [
@@ -727,7 +750,6 @@
     "current_registry_sha256": "eb1861aaa9e046301b2d8b45c7b54f730c0c40f36858509c9021a49c0f99b371",
     "registry_rows_current": 200,
     "remaining_reserved_unstarted_ordinals": [
-      10,
       11,
       12
     ],
@@ -775,8 +797,8 @@
       "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind-replacement01/RECONCILIATION.json",
       "reconciliation_sha256": "b1f249c938681792d6599552b43adc471aa4e1bf1117507ce0082e26bd57ed68"
     },
-    "original_first_attempt_complete_results": 7,
-    "amended_quality_complete_results": 8
+    "original_first_attempt_complete_results": 8,
+    "amended_quality_complete_results": 9
   },
   "paper_info_replication_v1_20261018": {
     "status": "completed-all12arms-sixpairs",
