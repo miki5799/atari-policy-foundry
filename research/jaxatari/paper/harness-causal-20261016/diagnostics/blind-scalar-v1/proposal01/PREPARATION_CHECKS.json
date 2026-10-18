@@ -1,0 +1,30 @@
+{
+  "actual_exports": 12,
+  "allocation_sha256": "3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f",
+  "common_five_public_files_byteidentical": true,
+  "first_arm_counts": {
+    "blind": 3,
+    "scalar": 3
+  },
+  "ledger_unchanged_sha256": "aa14a0de8cf62313b16fe4cf544a8c7012a252aa1ddd1a0840022a91f26842df",
+  "model_selected_before_export": "gpt-6.1-sol/xhigh",
+  "new_learner_game_starts": 0,
+  "new_reservations": 0,
+  "only_tools_condition_note_differs": true,
+  "order_sha256": "495efbc44514a3e60c498f1a90b4671511b4dc65747a262e93154ce3f0af42c7",
+  "pair_count": 6,
+  "private_starts_unique": 60,
+  "private_state_policy_or_reservation_files_created": false,
+  "public_facts_annex_in_all_twelve_RUN_files": true,
+  "public_files_count": 72,
+  "registry_unchanged_sha256": "3b8b4ffbcc53844191cb9d77560c290553d7d2276332c22254359ebf7f27a5aa",
+  "rows_proposed": 12,
+  "schema_version": 1,
+  "scope": "existing actual local exports and static plan checks only; no learner/process/OS qualification or new test suite",
+  "shared_five_public_files_byteidentical_to_previous_brief": true,
+  "shared_game_schema_and_policy_facts": true,
+  "source_clean": true,
+  "status": "passed-proposal-only",
+  "storage_telemetry_completion_scoring_profiles_unchanged": true,
+  "study_plan_sha256": "2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc"
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "ALLOCATION_PROPOSAL.json": "3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f",
+    "ORDER.json": "495efbc44514a3e60c498f1a90b4671511b4dc65747a262e93154ce3f0af42c7",
+    "PREPARATION_CHECKS.json": "f4c11b43abf3eb0c9e6fb10733b79aa9e50acec2b8dc5eaea60398a8120b4cc0",
+    "SCIENTIFIC_PLAN.json": "2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc"
+  },
+  "schema_version": 1,
+  "scope": "proposal metadata hashes; science binds all12 config/manifests and72 public files"
+}

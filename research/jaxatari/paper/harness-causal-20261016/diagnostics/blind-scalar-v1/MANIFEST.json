@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "scope": "Accepted proposal plus one60-ID/12-row reservation and first Root-owned Scalar launch. Common public files plus one TOOLS per arm preserve all frozen exported capsule bytes. Runtime substitutes the actual UTC learning interval in TOOLS at launch. No credentials; archiver starts no model/game.",
+  "readback_sha256": "68c741614ddc5acd3286486e329c1c7685734e01d9301276cba972930ba197f8",
+  "registry_before_file": "reservation01/effect/registry-before.json",
+  "registry_before_sha256": "3b8b4ffbcc53844191cb9d77560c290553d7d2276332c22254359ebf7f27a5aa",
+  "files": [
+    {
+      "archive": "proposal01/READY.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/READY.md",
+      "sha256": "f799af426c39e7c95ced7af2a44c1391d5433f4eb8d1a1bb48b6613723425301"
+    },
+    {
+      "archive": "proposal01/SCIENTIFIC_PLAN.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/SCIENTIFIC_PLAN.json",
+      "sha256": "2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc"
+    },
+    {
+      "archive": "proposal01/COMMAND_SEQUENCE.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/COMMAND_SEQUENCE.md",
+      "sha256": "59de56fab5fbe638fcb80ee577590452093a247e8c3c8ae58147cd6d4bcd8e8d"
+    },
+    {
+      "archive": "proposal01/ALLOCATION_PROPOSAL.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/ALLOCATION_PROPOSAL.json",
+      "sha256": "3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f"
+    },
+    {
+      "archive": "proposal01/PREPARATION_CHECKS.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/PREPARATION_CHECKS.json",
+      "sha256": "f4c11b43abf3eb0c9e6fb10733b79aa9e50acec2b8dc5eaea60398a8120b4cc0"
+    },
+    {
+      "archive": "proposal01/MANIFEST.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/MANIFEST.json",
+      "sha256": "63e4b6b3593571663aed36ee6d93ec4bf0b50a2f356d9c35a39eb8a168993c66"
+    },
+    {
+      "archive": "proposal01/ORDER.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/ORDER.json",
+      "sha256": "495efbc44514a3e60c498f1a90b4671511b4dc65747a262e93154ce3f0af42c7"
+    },
+    {
+      "archive": "reservation01/allocate_replication.py",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/allocate_replication.py",
+      "sha256": "9fff12e6f3c51eb5e4c197b85b534eef81acdc4a369be26ee0e50b51855625e8"
+    },
+    {
+      "archive": "reservation01/ROOT_ALLOCATION_AUTHORIZATION.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/ROOT_ALLOCATION_AUTHORIZATION.json",
+      "sha256": "bb6aaf6ac7759ad6bf232c93d6f0261b636f8e83a642e05ecdb6b9cdeef80981"
+    },
+    {
+      "archive": "reservation01/PREVIEW.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/PREVIEW.json",
+      "sha256": "f316805b0c2b94a1422159fdc85ec58a635d1e3bc47bee5db874eaec9e7e8eda"
+    },
+    {
+      "archive": "reservation01/HANDOVER.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/HANDOVER.json",
+      "sha256": "90ad2ea0b3d327f9460d0b417dc0d9322a25ef30c452ae2cc96a677cfa746964"
+    },
+    {
+      "archive": "reservation01/COMMAND_SEQUENCE.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/COMMAND_SEQUENCE.md",
+      "sha256": "a497ea006a29655aa36d7e34d32cfc4411f5cfcac105b76fdefe238df09d7d29"
+    },
+    {
+      "archive": "reservation01/PAIR01_SCALAR_START.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/PAIR01_SCALAR_START.json",
+      "sha256": "2d4c1c18f7e462c39ddc7fe40373b0d9cbcec2f341b943f27bc1ee333f320629"
+    },
+    {
+      "archive": "reservation01/PAIR01_SCALAR_START_STATUS.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/PAIR01_SCALAR_START_STATUS.json",
+      "sha256": "debb43f008e64773c502ba16c6aa56fb7b0b346fb8420b0702cfd982de881a8a"
+    },
+    {
+      "archive": "reservation01/PAIR01_SCALAR_NATIVE_LAUNCH.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff/private/learner-launch.json",
+      "sha256": "9ad958dd31e1892575cfc04f8dd3c34bd7eda94b33fc4e656b92b9e8c54957eb"
+    },
+    {
+      "archive": "reservation01/effect/INTENT.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/INTENT.json",
+      "sha256": "1c4f8f5fecc92ccf55dbb89212e9b5449f6b913809d68bf8ef7010f09e93f233"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-05777f34690a-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-05777f34690a-20261018-allocation.json",
+      "sha256": "0b179401688ea4dd3d07c1d3d3d8916c72723b81e1e490b6eadb97b24f933d4c"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-05777f34690a-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-05777f34690a-20261018-config-before.json",
+      "sha256": "66d534269c24912ef561e8586b099c04c1c8198fb935416e558de082bd291c45"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-5dd78080d0da-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5dd78080d0da-20261018-allocation.json",
+      "sha256": "b80693a23ae55fc225f9c592cf138555be0b71f0f7b2fd3fdf1a873bd0cd1598"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-3207da7b5e19-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-3207da7b5e19-20261018-allocation.json",
+      "sha256": "dfff7241be6a96a33f31e2bef03e32b41c18f85e4be23f7e5ca102e4400122c5"
+    },
+    {
+      "archive": "reservation01/effect/registry-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/registry-before.json",
+      "sha256": "3b8b4ffbcc53844191cb9d77560c290553d7d2276332c22254359ebf7f27a5aa"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-3207da7b5e19-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-3207da7b5e19-20261018-config-before.json",
+      "sha256": "10da5a4a4cd5bb3159dda10f5c54d86ca4f3710ea32847cd8418642af7f6fdbd"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-5dd78080d0da-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5dd78080d0da-20261018-config-before.json",
+      "sha256": "b09ea9529b2b5ac966ef73dbc765d030bc9a86e4527f0824742525424d15d186"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-3da260efa58d-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-3da260efa58d-20261018-allocation.json",
+      "sha256": "6d82659b131af718daef9f74dd7aaf23fed1d7d0b3db852dc27d30cada142450"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-25b13df0e1d5-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-25b13df0e1d5-20261018-allocation.json",
+      "sha256": "e4308d3b1afb0954adcb9e703bd7cbdd8cc47581daef785ee6ad7d0ef1820bf9"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-b278c9804b30-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-b278c9804b30-20261018-allocation.json",
+      "sha256": "55696c986da1769f435f3a5a06631dc1d748063b74beab8e75df7f37be53c24b"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-3da260efa58d-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-3da260efa58d-20261018-config-before.json",
+      "sha256": "caa83795cb9d41d68baef86402bfb9aee204aff6148a90672b9060b907c3d39d"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-23a4560f2d3b-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-23a4560f2d3b-20261018-allocation.json",
+      "sha256": "e2d05ca23cc4b14c2023f6a3f3cae6f965c327569965fce9602e822696238e18"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-9e43fcb2771c-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-9e43fcb2771c-20261018-allocation.json",
+      "sha256": "d3276da604ea4b948669edd25785b9fa8e61ace31c866f3e5fc292d5d277dd8f"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-44c3271fc236-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-44c3271fc236-20261018-config-before.json",
+      "sha256": "7ebb72b07581566e34fe7c5114631f4fd16212b9ca065a19dd8e05372ff08002"
+    },
+    {
+      "archive": "reservation01/effect/READBACK.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/READBACK.json",
+      "sha256": "68c741614ddc5acd3286486e329c1c7685734e01d9301276cba972930ba197f8"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-9e43fcb2771c-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-9e43fcb2771c-20261018-config-before.json",
+      "sha256": "edd3976662db0342814edc61fdd85fa64599a0048ed36d3e60f3c5cf80da0aca"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-25b13df0e1d5-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-25b13df0e1d5-20261018-config-before.json",
+      "sha256": "bf6ca0603d43f3723e9afb32d590a16be1ec77005c9a4e3aac7e8e13036ce531"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-config-before.json",
+      "sha256": "169833e7965172d96d4b5310e6b23d1ded97be91392de27c9222fad09d96ef7e"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-23a4560f2d3b-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-23a4560f2d3b-20261018-config-before.json",
+      "sha256": "29319add0da6fe0ff129a102f521b7705b888ed14d664abf7cc3bb984e98a79e"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-f64641675517-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-f64641675517-20261018-allocation.json",
+      "sha256": "ebdac076f6bb26733ac7d53c4692298c8bec931445d09619123cb2b88be017a3"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-44c3271fc236-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-44c3271fc236-20261018-allocation.json",
+      "sha256": "04b896ea798102a4c7601bd2c2ba882b3b1ba3cb7304266a025c3ae54bcaec2d"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-5fb27be48426-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5fb27be48426-20261018-allocation.json",
+      "sha256": "34f7312ad85741496959fbb0bb6870e5956a0885847b11b1a1c6c02a4b14c038"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-b278c9804b30-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-b278c9804b30-20261018-config-before.json",
+      "sha256": "a48ca32812590a83e79619234301db9851165c4af591b1e8046fdc9c74d8cb30"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-5fb27be48426-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5fb27be48426-20261018-config-before.json",
+      "sha256": "bd4aa812ca56d96d32cb072a0513336d1e639c250b2ac25cf474bd1dc46f0650"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-allocation.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-allocation.json",
+      "sha256": "e0d460345fefadbcd8d9675573ab30b8d1e046d779720f9ae399e4103b6ff418"
+    },
+    {
+      "archive": "reservation01/effect/paper-blind-scalar-v1-f64641675517-20261018-config-before.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-f64641675517-20261018-config-before.json",
+      "sha256": "156a2d7d6fbceebac068e7e78b7d67606516fee2d7946abf0de1a54a40065382"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-44c3271fc236-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff/reservation.json",
+      "sha256": "0de3a88b0f098d017a783da012a17d4c2315cc4575b0c9c26b1f45079485381b"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-44c3271fc236-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-5dd78080d0da-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/reservation.json",
+      "sha256": "1dcbc524519ebc074550bb11c477df7fa7711f0b407234c8a6e9abb3707bf497"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-5dd78080d0da-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-25b13df0e1d5-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/25b13df0e1d54fcc980955a293ec0481/reservation.json",
+      "sha256": "406ee79e7d85f16231e45db40a7a1c2b6ca1374159fde7c262b36fb0c396b5f6"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-25b13df0e1d5-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/25b13df0e1d54fcc980955a293ec0481/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-23a4560f2d3b-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/reservation.json",
+      "sha256": "f7d64cd83913b095e9f8328fe68f443df5adb170b36f4b939d1850d296cca7e2"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-23a4560f2d3b-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-17f18824e0ff-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/reservation.json",
+      "sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-17f18824e0ff-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-f64641675517-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/f6464167551748e4be64f70f2e7f7bd5/reservation.json",
+      "sha256": "083cf21371b38732b07b791f1a2da11d39ad7b86fbe415eef015938ac1d6516d"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-f64641675517-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/f6464167551748e4be64f70f2e7f7bd5/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-3207da7b5e19-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3207da7b5e19432abd9df5923f16673f/reservation.json",
+      "sha256": "81e62ee6d3272d0d147dfb541b7f03d7568b89c5cf54fb4c4ab1f8300a217293"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-3207da7b5e19-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3207da7b5e19432abd9df5923f16673f/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-9e43fcb2771c-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/reservation.json",
+      "sha256": "56e9c809a904acf3bbd862acb84b463483a67958aa3cf77d540ae7e7800b6767"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-9e43fcb2771c-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-05777f34690a-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/05777f34690a45288d0a8f245044f8bc/reservation.json",
+      "sha256": "939d1ec1e0a1a8216833ce25d0186ac7118f274b8899c1c3eb06da8ddd813b9d"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-05777f34690a-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/05777f34690a45288d0a8f245044f8bc/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-5fb27be48426-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5fb27be484264e959bf4c6dd977faf38/reservation.json",
+      "sha256": "0414be763906983f50b27fc7c0844976aff527788730475af8cac6f822610b6b"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-5fb27be48426-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5fb27be484264e959bf4c6dd977faf38/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-3da260efa58d-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3da260efa58d4e91b57f7f445471f1cc/reservation.json",
+      "sha256": "e49ca25d24f0787eb498854126a9e9a2f883236800c4f762003f0a464fd6ea06"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-3da260efa58d-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3da260efa58d4e91b57f7f445471f1cc/capsule-manifest.json",
+      "sha256": "7dc0bf0da46a88660a8c88eb18306b24649aa622d3bd6c9dd44daf35b1e664c2"
+    },
+    {
+      "archive": "reserved-configs/paper-blind-scalar-v1-b278c9804b30-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/b278c9804b304c84a04420181b587010/reservation.json",
+      "sha256": "49db87d5caf7a373e0f7bf99b8cfa6ed8b0a505b38b3f4ef5202e8652ed82198"
+    },
+    {
+      "archive": "reserved-manifests/paper-blind-scalar-v1-b278c9804b30-20261018.json",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/b278c9804b304c84a04420181b587010/capsule-manifest.json",
+      "sha256": "6eca7fe8235cb94bb02e846d9afe82ba0f1f8a963ec1cfb87358b641cc3dc3a4"
+    },
+    {
+      "archive": "public-common/AGENTS.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/AGENTS.md",
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7"
+    },
+    {
+      "archive": "public-common/GAME.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/GAME.md",
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88"
+    },
+    {
+      "archive": "public-common/RUN.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/RUN.md",
+      "sha256": "a6ed3805f6ba1f4267c4935f08368609f77a90f8835e87feb4ba5f559bbb6a74"
+    },
+    {
+      "archive": "public-common/environment.py",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/environment.py",
+      "sha256": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11"
+    },
+    {
+      "archive": "public-common/lab.py",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/lab.py",
+      "sha256": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+    },
+    {
+      "archive": "public-arm-instructions/blind-TOOLS.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/capsule/TOOLS.md",
+      "sha256": "9fbe672d7229987387ba58f558d86bcc6c7d4810c7b65cf063882f2101c8d5e3"
+    },
+    {
+      "archive": "public-arm-instructions/scalar-TOOLS.md",
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/capsule/TOOLS.md",
+      "sha256": "c4361f6917df888acacd881bbbf064f5aa10e4184d28ede9f93f1b96f691f6fe"
+    }
+  ]
+}
