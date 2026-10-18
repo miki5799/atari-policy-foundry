@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at_utc": "2026-10-17T22:34:54.009465+00:00",
-  "approval_reference": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0.",
+  "approval_reference": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0. NEW direct exact human authorization send_user_message_question_reply [request_user_input_async,call_2fbc476c7aab46e6a07307720499a1ee,0] in Rootchat01a1448c-2935-7b30-a251-ea6414fbd455: solche vergleiche sind ok",
   "scope": "exactly one controlledR4 then one autonomous learner; no repeat/resume/repair/replacement or further pairs",
   "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
   "approved_controlled_plan_sha256": "e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11",
@@ -46,5 +46,16 @@
   "hard_token_request_money_caps": false,
   "temporary_operational_context": "Outer require_escalated, /usr/bin/caffeinate -i utility-bound around each unchanged supervisor lifecycle; no persistent settings or inner argv edits. Controlled monotonic deadlines and autonomous wall deadlines remain distinct.",
   "lifecycle_rule": "After controlled terminal reconciliation, start autonomous once without score/policy eligibility gate unless concrete unresolved lifecycle/identity/information integrity error; no controlled history/finals into autonomous capsule.",
-  "old_B2_B4": "remain halted"
+  "old_B2_B4": "remain halted",
+  "root_approval_reference_before_exact_human_reply": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0.",
+  "direct_exact_human_authorization": {
+    "source": "send_user_message_question_reply [request_user_input_async,call_2fbc476c7aab46e6a07307720499a1ee,0] in Rootchat01a1448c-2935-7b30-a251-ea6414fbd455",
+    "question": "Gibst du den vorbereiteten einmaligen Regimevergleich ausdrücklich frei: zuerst vier kontrollierte GPT-6.1-Sol/xhigh-Generierungen (je 900 Sekunden, Lernfenster 7.200 Sekunden), danach einen autonomen GPT-6.1-Sol/xhigh-Learner (100K Lernframes, 7.200 Sekunden), einschließlich gemeinsamer Finalevaluation? Insgesamt höchstens 930K geplante Spielframes, keine Wiederholung oder Ersatzläufe, kein harter Token-/Geldcap.",
+    "answer": "solche vergleiche sind ok",
+    "received_from": "Root verified original direct human reply in current Root transcript",
+    "recorded_at_utc": "2026-10-18T03:31:46.832891+00:00",
+    "prior_automatic_rejections": 2,
+    "prior_model_starts": 0,
+    "scope": "Same unchanged reserved exact pair, no oldB2–4; no token/money cap; no retries/replacements."
+  }
 }

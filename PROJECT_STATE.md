@@ -1,6 +1,6 @@
 # Current research state
 
-## Paper regime bridge: reserved, execution blocked by automatic review — 18 October 2026
+## Paper regime bridge: new exact human release received — 18 October 2026
 
 Root approved the exact pair and authentic plan/receipt bindings, as retained in
 research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/proposal01/EXECUTION_AUTHORIZATION.json;
@@ -12,9 +12,13 @@ quoted general Learner authorization was judged untrusted transcript content.
 Both rejections cited potentially substantial GPT usage without hard token/money
 caps. Zero Learners/model starts/game frames; no session or launch artifacts.
 The two shared private Final starts100001877/100001878 remain reserved-unused.
-A new concrete human authorization question is pending; execution is blocked,
-with no alternate route or further start attempt. No runtime/model failure is
-inferred from the pre-process denial. The unchanged reserved contract follows.
+The new exact human question call_2fbc476c7aab46e6a07307720499a1ee/Item0
+explicitly covered controlled4×900s/7200s then autonomous100K/7200s plus shared
+finals, planned≤930Kframes and no hard token/money cap. Direct answer:
+“solche vergleiche sind ok”. Recorded additively in EXECUTION_AUTHORIZATION.json.
+The same unchanged route is now submitted with this new specific authority;
+no alternate route/limit change. At this note:0starts; prior two denials remain.
+No runtime/model failure is inferred. The unchanged reserved contract follows.
 
 Separate one-pair contract269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6:
 controlledR4→autonomous, both from scratch, Sol6.1/xhigh and identical public facts.

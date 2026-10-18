@@ -24,10 +24,14 @@
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
     "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/proposal01/EXECUTION_AUTHORIZATION.json",
-    "record_sha256": "47c4141caaf1eb6e389e104d80e8e9ad9e1fe562e0e58208f97beb09cbfec4e7",
+    "record_sha256": "3a59dfc2c32fe9f41a6b097a9e7ce22e698718d7aab34f78b14a027e00c606e4",
     "approval_reference": "Root explicit exact one-pair execution decision in coordination chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18, after readback1ff8f90c and prepare1e4d596a: controlledR4 then autonomous, plan e182b69fb5d1da15eb2d38d350e5d0cc25856b84deeb7f3b49422dd87cc7cd11 / scientific269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6; ordinary Learner authorization call_6153d787303e429d8f6188c94b86e9e6 Item0.",
     "old_B2_B4": "remain halted",
-    "retry_resume_replacement": false
+    "retry_resume_replacement": false,
+    "direct_exact_human_authorization": {
+      "source": "send_user_message_question_reply [request_user_input_async,call_2fbc476c7aab46e6a07307720499a1ee,0] in Rootchat01a1448c-2935-7b30-a251-ea6414fbd455",
+      "answer": "solche vergleiche sind ok"
+    }
   },
   "paper_briefing_replay01_20261018": {
     "status": "consumed_two_completed_reused_diagnostic_replays",

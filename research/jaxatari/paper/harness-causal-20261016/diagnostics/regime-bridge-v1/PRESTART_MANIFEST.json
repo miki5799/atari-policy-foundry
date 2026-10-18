@@ -48,8 +48,8 @@
       "bytes": 832836
     },
     "proposal01/EXECUTION_AUTHORIZATION.json": {
-      "sha256": "47c4141caaf1eb6e389e104d80e8e9ad9e1fe562e0e58208f97beb09cbfec4e7",
-      "bytes": 2515
+      "sha256": "3a59dfc2c32fe9f41a6b097a9e7ce22e698718d7aab34f78b14a027e00c606e4",
+      "bytes": 4223
     },
     "proposal01/MANIFEST.json": {
       "sha256": "b9886ecdd113464b7befca689a7b91e1d8670db502a465506ce4aaf877aa31f5",
@@ -119,5 +119,10 @@
       "sha256": "9d33384b97219bc4cad73bdda3ccd48bd6587de08f888a2aa54365082ada0c3f",
       "bytes": 305077
     }
+  },
+  "additive_exact_human_authorization": {
+    "source": "send_user_message_question_reply [request_user_input_async,call_2fbc476c7aab46e6a07307720499a1ee,0] in Rootchat01a1448c-2935-7b30-a251-ea6414fbd455",
+    "answer": "solche vergleiche sind ok",
+    "previous_authorization_sha256": "47c4141caaf1eb6e389e104d80e8e9ad9e1fe562e0e58208f97beb09cbfec4e7"
   }
 }
