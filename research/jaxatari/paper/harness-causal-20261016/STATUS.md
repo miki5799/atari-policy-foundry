@@ -1,22 +1,20 @@
 # Paperstudie: aktueller Einstieg
 
-Pair5 complete: Scalar0/0 versus Blind0/0, all valid natural; S−B0/0,mean0.
-Ord10closed60976learning+14030final=75006Frames,0uncertain; explicit held-finish/
-owned3 stop/Drain,66settledcheckpointed reservations;policy5b33342e…/runtime unchanged.
-[Ordinal10 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal10-blind/RECONCILIATION.json), SHA9c08f1b4315f21a238edda1ca7b59247e08e15b6f5851d532c0f95bce99151f3.
-Actual Blinditems16/20/21 match neutral saved replies;status time/attempts only,
+Ordinal11 Scalar closed with50/150 natural finals;69641learning+12143final
+=81784Frames,0uncertain; explicit held-finish/owned3 stop/Drain,73settledcheckpointed
+reservations;policy639a4fc4…/runtime unchanged. [Ordinal11 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal11-scalar/RECONCILIATION.json), SHA0b078ad416d01c96f3517db57b45fb4fb5360c4b76de89fad9c5338b088851e8.
+Actual Scalaritems14/20/27 match saved projected replies;two status responses neutral,
 0history. Native usage unknown; no universal isolation claim.
 
-Ordinal11 Scalar started once13:05:07.041628UTC, ownerSession89417,
-Supervisor50974/Native50997.12nativeStarts/11terminalAttempts:10complete+1failure;
-798831closedFrames. Only Ord12unstarted, authorized. Source441b6743/Scientific2bd35607…,
-Registry200/eb1861aa…/cursor100002009 unchanged. Same Sol6.1/xhigh,100K7200/F2×200K600,
-max13allattempts/6M; no hardtoken/moneycap or further retry/repair/replacement.
-[User amendment/exact argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Last Ord12 Blind started once13:21:20.152690UTC, ownerSession4954,
+Supervisor51262/Native51287.13nativeStarts/12terminalAttempts:11complete+1failure;
+880615closedFrames. No remaining unstarted slots and no further start authorized.
+Source441b6743/Scientific2bd35607…/Registry200/eb1861aa…/cursor100002009 unchanged.
+Same Sol6.1/xhigh,100K7200/F2×200K600,max13allattempts/6M; no hardtoken/moneycap,
+retry/repair/replacement. [User amendment/exact argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
 Six independent pair-quality values are the analysis focus; original0Frame quota
 failure plus one explicitly authorized fresh replacement retained in methods/artifacts.
-No score selection/interim cohort estimate. Old B2–4 stopped; unresolved integrity
-defects suspend further starts.
+No score selection/interim cohort estimate. Old B2–4 remain stopped.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 
