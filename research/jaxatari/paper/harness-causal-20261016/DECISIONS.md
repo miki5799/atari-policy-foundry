@@ -2,6 +2,14 @@
 
 Stand: 18. Oktober 2026. Aktuelle Entscheidungen und historische Planungsstände; dieses Dokument autorisiert keine weiteren Starts. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
 
+## Aktuelle Priorität: Blind versus Scalar im nativen persistenten Regime — 18. Oktober 2026
+
+Die [abgeschlossene Sechs-Paar-Replikation](diagnostics/info-replication-v1/RESULT.json) lieferte zwölf gültige Policies und 24 natürliche Finals; Trajectory−Scalar betrug im Mittel +314,58 Rohpunkte (Stichproben-SD 459,04; vier positive, zwei negative Paare). Der frühere Einzelpilot bleibt separat. Beide Bedingungen erhielten Gameplayfeedback; der Zusatznutzen gegenüber blinder serieller Revision bleibt deshalb offen. Blind versus Scalar wird als nächste konkrete Vorbereitung priorisiert, die Allokationsinteraktion zurückgestellt. Das vertieft das ursprüngliche Erklärungsziel, statt es neu zu definieren.
+
+**Hypothese:** Bereitgestelltes skalares Leistungsfeedback verbessert die Endpolicy gegenüber blinder Revision. Gemeinsam vorgesehen sind aktueller Brief, GPT-6.1-Sol/xhigh, persistenter Kontext, drei Evaluationsgelegenheiten, 100K Lernframes/7200s, gemeinsame F2 und Einreichung der aktuellen Policy beim Held-finish. Gleiche Caps bedeuten keine gleichen tatsächlichen Proposalzahlen oder Inferenzkosten. Blind bezeichnet fehlendes bereitgestelltes Gameplayfeedback; Laufzeit-, Status-, Budget- und Fehlerrestkanäle bleiben zu berücksichtigen. Weder perfekte Isolation noch eine Zerlegung des Modellvorwissens oder eine unabhängige Programmsuche als Baseline werden behauptet.
+
+Der Kontrast erfordert frische gepaarte Zuweisungen; historische Scalar-Läufe bilden keine Kontrollhälfte. Es gibt kein positives Scoregate und keine automatische Erweiterung. Diese Entscheidung autorisiert nur Vorbereitung, noch keine Starts oder Ressourcenfestlegung. Finale Details folgen nach der Runtime-Machbarkeitsprüfung; alte B2–4 bleiben gestoppt.
+
 ## Abgeschlossener einmaliger Regimepilot — 18. Oktober 2026
 
 Der [Regimepilot](diagnostics/regime-bridge-v1/execution01/RESULT.json) ist abgeschlossen: genau ein geordnetes Paar kontrolliert R4 → autonom, beide from scratch mit gemeinsamen öffentlichen Spielfakten, Policy-/Sensorschnittstelle und Sol6.1/xhigh. Die gemeinsamen zwei Finalstarts ergaben **Mittelreturns 100 versus 600**; alle vier Episoden endeten natürlich. Tatsächlich verbrauchte Lernframes waren **30.000 versus 99.237**, insgesamt einschließlich Finals 165.181 gegenüber höchstens 930K geplanten Frames. Kontrolliert wurde ausschließlich C4 eingereicht, ohne V/Fallback; autonom galt der native Held-finish-Pfad.
