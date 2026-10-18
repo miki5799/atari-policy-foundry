@@ -1,20 +1,21 @@
 # Current research state
 
-## Information replication: reserved; first Trajectory learning — 18 October 2026
+## Information replication: first Trajectory completed; Scalar learning — 18 October 2026
 
-Twelve fresh Scalar/Trajectory contexts, unchanged source73f652fe,
-Scientific367cf014…/Orderb699d90e…. Once-drawn first-arm order T,S,T,S,T,S (3:3).
-Exactly60 private A4/B4/F2 starts100001889–100001948 reserved, shared within pair,
-disjoint across pairs; public exploration0/1 explicitly reused.
-Registry175→187/Cursor100001889→100001949/SHA3b8b4ffb…; all175old rows unchanged.
-[Plan, receipts, config hashes and commands](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/reservation01/HANDOVER.json),
-[readback](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/reservation01/effect/READBACK.json)
-SHA69f695e5…. Root started pair1Trajectory once at05:42:59UTC, owner session28338,
-supervisor87414/native87436; learning snapshot, no final/terminal result.
-Other11 reserved-unused; Root owns polling/next decisions. Per run100K/7200s,
-F2×200K/600s, total≤6Mframes; usage totals unknown. No starts by this archiving agent.
-No retry/repair/replacement or score gate; prior pilot separate, old B2–4 stopped.
-Shared seeds bind RNG initial conditions, not identical policy-dependent paths.
+Ordinal1/Pair1Trajectory completed: F2(100001897/1898)250/575, mean412.5,
+both natural;78063learning+17619final=95682frames,0uncertain.
+Policy175b4070…/runtimee6090bd5… unchanged; held-finish/owned3 stop/drain closed.
+159history calls on10own terminal handles observed; native usage totals unknown.
+[Reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal01-trajectory/RECONCILIATION.json).
+Root accepted next-start-clear and started ordinal2/Pair1Scalar once06:00:09UTC,
+owner session60779, supervisor91024/native91048; no Scalar final values inferred.
+Other10contexts reserved-unused. Twelve fresh contexts/source73f652fe,
+Scientific367cf014…/Orderb699d90e…, first-arm order T,S,T,S,T,S (3:3),≤6Mcap.
+Registry187/Cursor100001949/SHA3b8b4ffb… unchanged;60reserved start-state IDs,
+sharedA4/B4/F2withinpair/disjointbetweenpairs, Explore0/1reused. Sharedseeds bind
+RNGinitialconditions, not identical policy-dependent trajectories.
+No retry/repair/replacement/scoregate; pilot separate, oldB2–4 stopped.
+Root owns polling/nextstarts; archiver started none. No complete pair contrast yet.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
