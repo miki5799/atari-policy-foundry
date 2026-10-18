@@ -1,6 +1,6 @@
 {
   "paper_blind_scalar_v1_20261018": {
-    "status": "replacement_completed_ordinal6_running",
+    "status": "ordinal6_completed_ordinal7_running",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
@@ -296,7 +296,9 @@
         "config_sha256": "083cf21371b38732b07b791f1a2da11d39ad7b86fbe415eef015938ac1d6516d",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-f64641675517-20261018-allocation.json",
         "receipt_sha256": "ebdac076f6bb26733ac7d53c4692298c8bec931445d09619123cb2b88be017a3",
-        "launch_status": "started"
+        "launch_status": "completed",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal06-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "29f6d08270b0f2aaca3aa44f3e998ab941384e1b10b87b6c97e76d98de297ea6"
       },
       {
         "ordinal": 7,
@@ -309,7 +311,9 @@
         "config_sha256": "81e62ee6d3272d0d147dfb541b7f03d7568b89c5cf54fb4c4ab1f8300a217293",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-3207da7b5e19-20261018-allocation.json",
         "receipt_sha256": "dfff7241be6a96a33f31e2bef03e32b41c18f85e4be23f7e5ca102e4400122c5",
-        "launch_status": "reserved-unused-awaiting-Root-launch-review"
+        "launch_status": "started",
+        "exec_session": 33851,
+        "started_at": "2026-10-18T12:24:58.089820+00:00"
       },
       {
         "ordinal": 8,
@@ -384,36 +388,36 @@
     ],
     "new_private_starts_reserved": 60,
     "planned_native_learner_starts": 12,
-    "native_learner_starts": 7,
-    "terminal_learner_results": 5,
+    "native_learner_starts": 8,
+    "terminal_learner_results": 6,
     "current_run": {
       "schema_version": 1,
-      "ordinal": 6,
-      "pair": 3,
-      "arm": "scalar",
-      "run_id": "paper-blind-scalar-v1-f64641675517-20261018",
+      "ordinal": 7,
+      "pair": 4,
+      "arm": "blind",
+      "run_id": "paper-blind-scalar-v1-3207da7b5e19-20261018",
       "owner": "runtime_readiness",
-      "exec_session": 63537,
+      "exec_session": 33851,
       "exec_accepted_live_after_seconds": 1,
-      "recorded_at": "2026-10-18T12:14:53.829543+00:00",
-      "supervisor_pid": 49119,
-      "native_pid": 49141,
-      "started_at": "2026-10-18T12:14:47.990451+00:00",
+      "recorded_at": "2026-10-18T12:25:02.674095+00:00",
+      "supervisor_pid": 49853,
+      "native_pid": 49875,
+      "started_at": "2026-10-18T12:24:58.089820+00:00",
       "state_at_artifact_read": "learning",
-      "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/f6464167551748e4be64f70f2e7f7bd5/private/learner-launch.json",
-      "launch_sha256": "ebb2ecb74dd80aff7e51044347ab0c3ae8bedaf365bc7058b6786595f9983e01",
-      "config_sha256": "083cf21371b38732b07b791f1a2da11d39ad7b86fbe415eef015938ac1d6516d",
+      "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3207da7b5e19432abd9df5923f16673f/private/learner-launch.json",
+      "launch_sha256": "aa875059f19c1f1e01db72772253b75eb33aad094ac2a0d1ebbbea1d82157969",
+      "config_sha256": "81e62ee6d3272d0d147dfb541b7f03d7568b89c5cf54fb4c4ab1f8300a217293",
       "scope": "Actual launch artifact; liveness from owner ExecSession, not solely files. No duplicate start."
     },
-    "native_frames_consumed_terminal": 405694,
+    "native_frames_consumed_terminal": 494281,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "Authorizedreplacement closed75742Frames/F0,0natural; original quota failure remainsmissing in firstattempt analysis.7totalnativeStarts,6terminalAttempts/5completeResults/1failed, Ord6running.405694closed actualFrames,0uncertain; no live-frame/cohortscore inference. Original6–12unchanged, max13all-attempts/6M,no further retry/repair/replacement. Usageunknown.",
-    "native_frame_total_final": 76956,
-    "completed_arm_learning_frames": 328738,
-    "completed_arm_final_frames": 76956,
-    "completed_arm_total_frames": 405694,
+    "scope": "Six independent pair-quality values are planned; original zero-frame quota failure and one fresh authorized replacement retained in method/artifact trail, no score selection.8nativeStarts,7terminalAttempts/6completeResults/1failure; Ord7running.494281closedFrames/0uncertain; usage unknown, no cohort mean or live-frame extrapolation. Ord8–12 unchanged and authorized; max13allattempts/6M, no further retry/repair/replacement.",
+    "native_frame_total_final": 91508,
+    "completed_arm_learning_frames": 402773,
+    "completed_arm_final_frames": 91508,
+    "completed_arm_total_frames": 494281,
     "completed_arms": [
       {
         "ordinal": 1,
@@ -510,9 +514,28 @@
         "completion": "ready-stopped-and-closed",
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind-replacement01/RECONCILIATION.json",
         "reconciliation_sha256": "b1f249c938681792d6599552b43adc471aa4e1bf1117507ce0082e26bd57ed68"
+      },
+      {
+        "ordinal": 6,
+        "pair": 3,
+        "arm": "scalar",
+        "run_id": "paper-blind-scalar-v1-f64641675517-20261018",
+        "returns": [
+          150.0,
+          475.0
+        ],
+        "mean": 312.5,
+        "policy_sha256": "8dced95ea4b82b98d7c03cbf07def43c9b5d863ba89f8bbc3ade271721e25044",
+        "learning_frames": 74035,
+        "final_frames": 14552,
+        "total_frames": 88587,
+        "completion": "ready-stopped-and-closed",
+        "uncertain_frames": 0,
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal06-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "29f6d08270b0f2aaca3aa44f3e998ab941384e1b10b87b6c97e76d98de297ea6"
       }
     ],
-    "completed_pairs": 2,
+    "completed_pairs": 3,
     "paired_results": [
       {
         "pair": 1,
@@ -569,10 +592,39 @@
         ],
         "scalar_minus_blind_mean": 12.5,
         "scope": "Only second of six preassigned pairs; descriptive matched-panel contrast, episodes nested within Learner; no complete-cohort estimate, significance or prior-cohort pooling"
+      },
+      {
+        "pair": 3,
+        "status": "complete",
+        "preassigned_order": [
+          "blind",
+          "scalar"
+        ],
+        "final_seeds": [
+          100001977,
+          100001978
+        ],
+        "blind_attempt": "single_user_authorized_replacement",
+        "blind_returns": [
+          0.0,
+          0.0
+        ],
+        "scalar_returns": [
+          150.0,
+          475.0
+        ],
+        "blind_mean": 0.0,
+        "scalar_mean": 312.5,
+        "scalar_minus_blind_by_seed": [
+          150.0,
+          475.0
+        ],
+        "scalar_minus_blind_mean": 312.5,
+        "scope": "Descriptive within-pair quality; original quota failure zero frames remains in method/artifact record, not a score or extra randomized unit."
       }
     ],
-    "terminal_learner_attempts": 6,
-    "complete_learner_results": 5,
+    "terminal_learner_attempts": 7,
+    "complete_learner_results": 6,
     "failed_learner_attempts": 1,
     "suspended_unstarted_ordinals": [],
     "failed_attempts": [
@@ -601,7 +653,6 @@
     "current_registry_sha256": "eb1861aaa9e046301b2d8b45c7b54f730c0c40f36858509c9021a49c0f99b371",
     "registry_rows_current": 200,
     "remaining_reserved_unstarted_ordinals": [
-      7,
       8,
       9,
       10,
@@ -652,8 +703,8 @@
       "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind-replacement01/RECONCILIATION.json",
       "reconciliation_sha256": "b1f249c938681792d6599552b43adc471aa4e1bf1117507ce0082e26bd57ed68"
     },
-    "original_first_attempt_complete_results": 4,
-    "amended_quality_complete_results": 5
+    "original_first_attempt_complete_results": 5,
+    "amended_quality_complete_results": 6
   },
   "paper_info_replication_v1_20261018": {
     "status": "completed-all12arms-sixpairs",

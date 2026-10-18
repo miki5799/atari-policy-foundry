@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "ordinal": 7,
+  "pair": 4,
+  "arm": "blind",
+  "run_id": "paper-blind-scalar-v1-3207da7b5e19-20261018",
+  "recorded_at": "2026-10-18T12:24:45.333382+00:00",
+  "attempt_consumed_before_launch": true,
+  "authorization": "Direct user continuation after lifted usage limit; Root accepted HANDOVER and reconfirmed Ord7\u201312 after comparability check. One assigned attempt only, no score gate.",
+  "config_sha256": "81e62ee6d3272d0d147dfb541b7f03d7568b89c5cf54fb4c4ab1f8300a217293",
+  "receipt_sha256": "dfff7241be6a96a33f31e2bef03e32b41c18f85e4be23f7e5ca102e4400122c5",
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-blind-scalar-20261018/research/jaxatari/scaffolds/common/supervisor.py",
+    "--config",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3207da7b5e19432abd9df5923f16673f/config.json"
+  ],
+  "cwd": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-blind-scalar-20261018",
+  "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+  "amendment_sha256": "69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb"
+}
