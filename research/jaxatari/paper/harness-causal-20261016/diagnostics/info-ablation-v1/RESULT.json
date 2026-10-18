@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "study": "paper-info-ablation-v1-20261018",
+  "status": "both_arms_completed_stop",
+  "recorded_at": "2026-10-18T05:34:48.093775+00:00",
+  "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+  "scientific_plan_sha256": "39e3fc2454ca32f63205ea42afdc91366c5ccf415bbdcdbdfff3fc43bd23e2d5",
+  "allocation_plan_sha256": "4a57effd11ea3b6987f8aaefc1e143772b4c0d78665e11c2a2d9b8e1b5a0a7cd",
+  "execution_order": [
+    "scalar",
+    "trajectory"
+  ],
+  "order_scope": "Once randomized before launch; observed order Scalar then Trajectory.",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "arms": {
+    "scalar": {
+      "status": "completed",
+      "root_owner_session": 61415,
+      "root_owner_reported_exit_code": 0,
+      "native_processes_started": 1,
+      "config_sha256": "e953f0d31562f6e65b19e79dc276eb6f792cfef58b851d6824cd2b86f9a3a619",
+      "information_contract": {
+        "arm": "scalar",
+        "attempts_per_role": 1,
+        "episode_counts": {
+          "exploration": 2,
+          "validation-a": 4,
+          "validation-b": 4
+        },
+        "max_decisions": 2500,
+        "revision": "experimental-evaluate-only-information-v1"
+      },
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "result_file": "scalar/result.json",
+      "result_sha256": "941d6d16524a8a8ca3e0470e6344060a4df488ed0cac6731c392b2096ff5f1bd",
+      "policy_sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+      "policy_bytes": 12592,
+      "policy_source_read_directly": true,
+      "runtime_manifest_sha256": "e6090bd5d750b2360eb49eb7e1e4aea1f38a8c2ee33fa781ba5ad9b60d5c4533",
+      "finals": [
+        {
+          "seed": 100001887,
+          "return": 675.0,
+          "decisions": 2271,
+          "native_frames": 9082,
+          "episode_end": "natural",
+          "execution_status": "succeeded",
+          "scoring_eligible": true
+        },
+        {
+          "seed": 100001888,
+          "return": 250.0,
+          "decisions": 2259,
+          "native_frames": 9036,
+          "episode_end": "natural",
+          "execution_status": "succeeded",
+          "scoring_eligible": true
+        }
+      ],
+      "primary_mean": 462.5,
+      "learning_frames": 69280,
+      "final_frames": 18118,
+      "total_frames": 87398,
+      "uncertain_frames": 0,
+      "evaluations": [
+        {
+          "fold": "exploration",
+          "policy_sha256": "c2fa04f4321736da74f6c560659aa1ab070239a361cb71921e7cdae2c6a4cde3",
+          "returns": [
+            0.0,
+            0.0
+          ],
+          "episode_ends": [
+            "natural",
+            "natural"
+          ],
+          "primary_mean": 0.0,
+          "native_frames": 11848
+        },
+        {
+          "fold": "validation-a",
+          "policy_sha256": "1419d24e9223814905cac877c18146ab1bf04b1cc0d0a05885bb89c924c817b0",
+          "returns": [
+            750.0,
+            200.0,
+            225.0,
+            250.0
+          ],
+          "episode_ends": [
+            "natural",
+            "natural",
+            "natural",
+            "natural"
+          ],
+          "primary_mean": 356.25,
+          "native_frames": 29190
+        },
+        {
+          "fold": "validation-b",
+          "policy_sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+          "returns": [
+            75.0,
+            300.0,
+            225.0,
+            250.0
+          ],
+          "episode_ends": [
+            "natural",
+            "horizon",
+            "natural",
+            "natural"
+          ],
+          "primary_mean": 212.5,
+          "native_frames": 28242
+        }
+      ],
+      "broker_receipts": {
+        "total": 4,
+        "operation_counts": {
+          "evaluate": 3,
+          "status": 1
+        },
+        "states": {
+          "completed": 4
+        },
+        "technical_errors": []
+      },
+      "information_observation": {
+        "complete_responses_without_protected_seed_fields": true,
+        "history_handles_added": false,
+        "history_calls": 0,
+        "own_history_handles": 0,
+        "all_requested_handles_own": true,
+        "collected_history_files": [],
+        "collected_history_rows": 0,
+        "collected_transition_rows": 0,
+        "native_capture_history_analysis_commands": [],
+        "actual_history_analysis_and_recorded_observation_replay_observed": false,
+        "last_evaluated_policy_sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+        "final_differs_from_last_evaluated_policy": false,
+        "protected_seed_literals_in_native_capture": false
+      },
+      "lifecycle": {
+        "native_exit_code": -9,
+        "stop_reason": "explicit_finish",
+        "held_finish_state": "ready-stopped-and-closed",
+        "owned_tree_verified": true,
+        "captured_owned_processes": 3,
+        "native_capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 57456,
+          "stderr_bytes": 315,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "broker_close_errors": [],
+        "checkpoint_failed": false
+      },
+      "native_usage": null,
+      "native_usage_scope": "unobserved-aborted-turn-may-lack-usage",
+      "completed_turn_usage_events": 0,
+      "provider_requests_retry_costs_money": null,
+      "clocks": {
+        "started_at": "2026-10-18T05:00:07.632769+00:00",
+        "learning_finished_at": "2026-10-18T05:06:23.035194+00:00",
+        "finished_at": "2026-10-18T05:06:29.796316+00:00",
+        "learning_elapsed_wall_seconds": 375.402425,
+        "supervisor_elapsed_wall_seconds": 382.163547,
+        "independent_end_to_end_monotonic_seconds": null,
+        "scope": "Derived UTC wall durations; no unrecorded monotonic total inferred."
+      }
+    },
+    "trajectory": {
+      "status": "completed",
+      "root_owner_session": 17112,
+      "root_owner_reported_exit_code": 0,
+      "native_processes_started": 1,
+      "config_sha256": "13175274a4e895a839f7d99a0aaf0396c8b2bf37bed56b09cac65660f3e7a0ce",
+      "information_contract": {
+        "arm": "trajectory",
+        "attempts_per_role": 1,
+        "episode_counts": {
+          "exploration": 2,
+          "validation-a": 4,
+          "validation-b": 4
+        },
+        "max_decisions": 2500,
+        "revision": "experimental-evaluate-only-information-v1"
+      },
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "result_file": "trajectory/result.json",
+      "result_sha256": "949a09bff143d97343fcce45017e440d4056fe67e4942e799c11a64be9077586",
+      "policy_sha256": "163b57c24d40d793c6b0320fb333eefb61e8ed4977636eaa37cb187378dda2ab",
+      "policy_bytes": 14687,
+      "policy_source_read_directly": true,
+      "runtime_manifest_sha256": "e6090bd5d750b2360eb49eb7e1e4aea1f38a8c2ee33fa781ba5ad9b60d5c4533",
+      "finals": [
+        {
+          "seed": 100001887,
+          "return": 50.0,
+          "decisions": 1214,
+          "native_frames": 4856,
+          "episode_end": "natural",
+          "execution_status": "succeeded",
+          "scoring_eligible": true
+        },
+        {
+          "seed": 100001888,
+          "return": 275.0,
+          "decisions": 1789,
+          "native_frames": 7156,
+          "episode_end": "natural",
+          "execution_status": "succeeded",
+          "scoring_eligible": true
+        }
+      ],
+      "primary_mean": 162.5,
+      "learning_frames": 86108,
+      "final_frames": 12012,
+      "total_frames": 98120,
+      "uncertain_frames": 0,
+      "evaluations": [
+        {
+          "fold": "exploration",
+          "policy_sha256": "7d0eff10ae587849f6ea7df972401f265226055b20c6d724249625c1fb742041",
+          "returns": [
+            0.0,
+            0.0
+          ],
+          "episode_ends": [
+            "natural",
+            "natural"
+          ],
+          "primary_mean": 0.0,
+          "native_frames": 12662
+        },
+        {
+          "fold": "validation-a",
+          "policy_sha256": "7fec1fa4a62bd84cf21c3877e44d5231127c480b45bf963f229802acccd21b5b",
+          "returns": [
+            550.0,
+            475.0,
+            325.0,
+            525.0
+          ],
+          "episode_ends": [
+            "horizon",
+            "horizon",
+            "natural",
+            "horizon"
+          ],
+          "primary_mean": 468.75,
+          "native_frames": 36056
+        },
+        {
+          "fold": "validation-b",
+          "policy_sha256": "965c36b64cb561b15f5b316fbe5da1fa912d0b9c3a8cd6a7389b67ce47ab678c",
+          "returns": [
+            250.0,
+            400.0,
+            525.0,
+            800.0
+          ],
+          "episode_ends": [
+            "natural",
+            "horizon",
+            "horizon",
+            "horizon"
+          ],
+          "primary_mean": 493.75,
+          "native_frames": 37390
+        }
+      ],
+      "broker_receipts": {
+        "total": 178,
+        "operation_counts": {
+          "status": 2,
+          "evaluate": 3,
+          "experiment/history": 173
+        },
+        "states": {
+          "completed": 178
+        },
+        "technical_errors": []
+      },
+      "information_observation": {
+        "complete_responses_without_protected_seed_fields": true,
+        "history_handles_added": true,
+        "history_calls": 173,
+        "own_history_handles": 10,
+        "all_requested_handles_own": true,
+        "collected_history_files": [
+          {
+            "file": "exploration_history_0.json",
+            "rows": 1762,
+            "initial_rows": 1,
+            "sha256": "4eba7c09b430d300c88ea69338f13c5301172e5f21cb197dfc9982d18bb9030b"
+          },
+          {
+            "file": "exploration_history_1.json",
+            "rows": 1406,
+            "initial_rows": 1,
+            "sha256": "7a0d75b37cb2643e6a75335b091e2acac449f6dd7ae7b0d8f9ec6b9c45774fe4"
+          },
+          {
+            "file": "validation_a_history_0.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "e7e54c35ece14542da657d5419c2e9228e83d8ca85d99dcb643c52976ad09d1e"
+          },
+          {
+            "file": "validation_a_history_1.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "ee1d9fb0655a6158ccd6d7de8f62ffeefcbfaaeb53392790610306feb065ac8a"
+          },
+          {
+            "file": "validation_a_history_2.json",
+            "rows": 1515,
+            "initial_rows": 1,
+            "sha256": "330e125c9773fb72bbb0e778d64532496c68bd2a8fedb8792b06038fca4115fe"
+          },
+          {
+            "file": "validation_a_history_3.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "54eb13d9bdb3456e1141b308e9ba840de7f975dee611655bf639fb1ef694e51c"
+          },
+          {
+            "file": "validation_b_history_0.json",
+            "rows": 1849,
+            "initial_rows": 1,
+            "sha256": "cdd39868e7e5876442aa03f1c4b158eeb2629feb9d57403c3f26ee0c30736dc3"
+          },
+          {
+            "file": "validation_b_history_1.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "b4e36e19c91e8ce69d8e8c286a68b1f3098ee0ae1a9e89d1c2bb47923a8c5923"
+          },
+          {
+            "file": "validation_b_history_2.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "e1399a240e05b506e134651453bd8f95703cd052f0ebb826da9fd4987588f8fc"
+          },
+          {
+            "file": "validation_b_history_3.json",
+            "rows": 2501,
+            "initial_rows": 1,
+            "sha256": "0d7d1baeb00412cd0f94c89018d2a097fa5938df5da4a655ee1a5000b7e459da"
+          }
+        ],
+        "collected_history_rows": 21538,
+        "collected_transition_rows": 21528,
+        "native_capture_history_analysis_commands": [
+          {
+            "event_line": 25,
+            "command_sha256": "8c69d27b66a5bdcb48502f90466bb84038a61563f47a6a2d9413e26dbab68a39",
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_bytes": 0,
+            "exit_code": 0
+          },
+          {
+            "event_line": 40,
+            "command_sha256": "e5fb7a86e76c3e2dfd50c2513d8e822b77d220f4d3a0510ca996a79dc86e9938",
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_bytes": 0,
+            "exit_code": 0
+          },
+          {
+            "event_line": 44,
+            "command_sha256": "44be98d249d4345eae1b7b4631ffe9ceb1c7cde6d4712048ad50d791da868c1a",
+            "output_sha256": "561a6e3f60e44e36558fffdd6ddf6aef72ebdced3c5d9c228581144cdfced82c",
+            "output_bytes": 3991,
+            "exit_code": 0
+          },
+          {
+            "event_line": 48,
+            "command_sha256": "e7a3a63396c2a9796760efda2a70b44690cac7db4dd13659291656976a9180d6",
+            "output_sha256": "b1d05fcf476bbb0db28b312b21cd6743dc8c91cfdfce1286e6b67b6552b0ea4f",
+            "output_bytes": 9343,
+            "exit_code": 0
+          },
+          {
+            "event_line": 50,
+            "command_sha256": "2cb56ebb67a65e87aa31964d93da0ebee8c8d7225d4eb17be1555e5c9b5013e3",
+            "output_sha256": "6f3d16a23bf8736236f951b2625641d0478794aa28319d62d958dc8dc0090f53",
+            "output_bytes": 20955,
+            "exit_code": 0
+          },
+          {
+            "event_line": 53,
+            "command_sha256": "dc13c7a06f45962a4e7d0806e7757344aa1f7db77b28f6a09da613ece005bf9e",
+            "output_sha256": "f6f41b53a30bdc17b43d2d2c77aeb758571a8eb63996b181d40170d1f315046d",
+            "output_bytes": 7544,
+            "exit_code": 0
+          },
+          {
+            "event_line": 55,
+            "command_sha256": "38d1990b02f35b735cd431f46bc4d290ba299cd59574fa6f8dabae31ad001f31",
+            "output_sha256": "0f91db0cf81fb9d155c926e607915e6dab87993cac5e427bce5d3c40d2f7b1e8",
+            "output_bytes": 2448,
+            "exit_code": 0
+          },
+          {
+            "event_line": 59,
+            "command_sha256": "9aa90f61cd31d8ad5748e5a2ee53a3bae13224a7dd9927e81e9ac22ea700f05d",
+            "output_sha256": "26ea953f068f028e2e7ab4a8acce23036e5916ce5abe915507db772b85e7aa86",
+            "output_bytes": 99,
+            "exit_code": 0
+          },
+          {
+            "event_line": 61,
+            "command_sha256": "f6598caf0612358f0a5831d21ef1c7628273df0d4be59ff883811b2be39ca92f",
+            "output_sha256": "1c08d7e2e81bafda39424905333824f3dfefa68b3cb7afaa1e20006530a889b4",
+            "output_bytes": 833,
+            "exit_code": 0
+          },
+          {
+            "event_line": 69,
+            "command_sha256": "7a740e6519b228bd57d32485fb4d6eab4092ad49c70abc21c7b064f65b1def51",
+            "output_sha256": "a45f00ae1bac00fa07409e6a9350451c52b520a92fca3b8bdc646e064cd19c1a",
+            "output_bytes": 6645,
+            "exit_code": 0
+          },
+          {
+            "event_line": 70,
+            "command_sha256": "ba16fd31bedfcb2a08428d2e3bf17067e1f0ee71dccfa73a23a55754ca8a3c8a",
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_bytes": 0,
+            "exit_code": 0
+          },
+          {
+            "event_line": 72,
+            "command_sha256": "9951446a5dfc21e83408d92fe9cb36e0f75aec3fe7cdb6ce459644a8a4a85ad7",
+            "output_sha256": "7ce8eb7b58e593246a10e79e618cbbd3c58be425016a3edd91eb757fdcdb09f3",
+            "output_bytes": 18217,
+            "exit_code": 0
+          },
+          {
+            "event_line": 74,
+            "command_sha256": "93efbf1bcc402bbc7cbbd9d78ca0536bdf692ca324d7078c61893200cf14845b",
+            "output_sha256": "8a7a8d41257b131800ee9a587618a9857f4e45c91eb96e677999ac519f479a70",
+            "output_bytes": 7995,
+            "exit_code": 0
+          },
+          {
+            "event_line": 76,
+            "command_sha256": "9830bec62cc857582cae73ea46915c777534c26a6fd43e550cd4071296d8a914",
+            "output_sha256": "b22fe1595ba0ea0dd2c40232580f0bef784f500c3ddf066cce9bd44963df6d8e",
+            "output_bytes": 5891,
+            "exit_code": 0
+          },
+          {
+            "event_line": 78,
+            "command_sha256": "7559c79c0b6cb548f5cd548a24b1179c1629f330df23775821ad04a575358f64",
+            "output_sha256": "435086c9a77f00dc17abb7efc2d71a502d5555b6e964a087afe98ab0cb4aee5a",
+            "output_bytes": 235,
+            "exit_code": 0
+          },
+          {
+            "event_line": 80,
+            "command_sha256": "90f434917a82578014d714819e999e26fa1375c9029de9fce2828cae3116aa93",
+            "output_sha256": "ac5bcba5eca5da33dfed449a3960a88d805d7b2a7213abf64a0716a6abaa967b",
+            "output_bytes": 8366,
+            "exit_code": 0
+          },
+          {
+            "event_line": 82,
+            "command_sha256": "62feb77e3b37c5f8687c0971b02200564013eb9a53f2c62903d594ac29e893a1",
+            "output_sha256": "ffcde96684ee37111d284cb70d44e5f29e4e949f8a4b960d503fa148f778123e",
+            "output_bytes": 528,
+            "exit_code": 0
+          },
+          {
+            "event_line": 89,
+            "command_sha256": "2336c7e68dc475c7d75cd041f6db8e280b8dbde1afd534cf51b41595c2ac1482",
+            "output_sha256": "516177ab2c630ff4045a6833eed2257100e997b5ceececf0545f9903f4f88f84",
+            "output_bytes": 96,
+            "exit_code": 0
+          },
+          {
+            "event_line": 93,
+            "command_sha256": "cb6be831080c44ad722fcfc1c551fa16603d81383faf63f5dbd7a2bc7df92c6f",
+            "output_sha256": "d9d43497e1d71260e215bc150f114cfe564ba8a28a4992278f9ab8a0479c6169",
+            "output_bytes": 348,
+            "exit_code": 0
+          },
+          {
+            "event_line": 95,
+            "command_sha256": "2146e0aa530caaa6f17e89d077ba178d243efa00e55e0939f911ead2e2340b80",
+            "output_sha256": "6c3e910a7987b443ea3a6dfd7dd437b80e09d6b60382168c272ec1ce55d03e9a",
+            "output_bytes": 2041,
+            "exit_code": 0
+          },
+          {
+            "event_line": 99,
+            "command_sha256": "61b4aa278fbe77a6bede3190482012f06ef690e40e130610529f2aa324e7848e",
+            "output_sha256": "6f85b7c1a1ce1a2d0dedcd9476237cdef0ca6c79de1384ae7fc6f4dda7c76d08",
+            "output_bytes": 112,
+            "exit_code": 0
+          }
+        ],
+        "actual_history_analysis_and_recorded_observation_replay_observed": true,
+        "last_evaluated_policy_sha256": "965c36b64cb561b15f5b316fbe5da1fa912d0b9c3a8cd6a7389b67ce47ab678c",
+        "final_differs_from_last_evaluated_policy": true,
+        "protected_seed_literals_in_native_capture": false
+      },
+      "lifecycle": {
+        "native_exit_code": -9,
+        "stop_reason": "explicit_finish",
+        "held_finish_state": "ready-stopped-and-closed",
+        "owned_tree_verified": true,
+        "captured_owned_processes": 3,
+        "native_capture": {
+          "status": "drained",
+          "error_type": null,
+          "stdout_bytes": 307462,
+          "stderr_bytes": 620,
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true
+        },
+        "broker_close_errors": [],
+        "checkpoint_failed": false
+      },
+      "native_usage": null,
+      "native_usage_scope": "unobserved-aborted-turn-may-lack-usage",
+      "completed_turn_usage_events": 0,
+      "provider_requests_retry_costs_money": null,
+      "clocks": {
+        "started_at": "2026-10-18T05:08:59.736592+00:00",
+        "learning_finished_at": "2026-10-18T05:30:18.293149+00:00",
+        "finished_at": "2026-10-18T05:30:24.805663+00:00",
+        "learning_elapsed_wall_seconds": 1278.556557,
+        "supervisor_elapsed_wall_seconds": 1285.069071,
+        "independent_end_to_end_monotonic_seconds": null,
+        "scope": "Derived UTC wall durations; no unrecorded monotonic total inferred."
+      }
+    }
+  },
+  "paired_final_returns": [
+    {
+      "seed": 100001887,
+      "scalar_return": 675.0,
+      "trajectory_return": 50.0,
+      "trajectory_minus_scalar": -625.0
+    },
+    {
+      "seed": 100001888,
+      "scalar_return": 250.0,
+      "trajectory_return": 275.0,
+      "trajectory_minus_scalar": 25.0
+    }
+  ],
+  "primary_mean_trajectory_minus_scalar": -300.0,
+  "native_processes_started": 2,
+  "completed_final_episodes": 4,
+  "learning_frames": 155388,
+  "final_frames": 30130,
+  "total_native_frames": 185518,
+  "planned_native_frames_max": 1000000,
+  "uncertain_native_frames": 0,
+  "native_usage_totals": null,
+  "native_usage_scope": "Both open native turns stopped at held-finish, no completed-turn usage event. Unknown token/request/retry/money totals, never zero.",
+  "reservation": {
+    "registry_rows": 175,
+    "registry_cursor": 100001889,
+    "registry_sha256": "beadcc08357ddd064f8ad0ebe6a84faf2822f783ce0e13c2a280a2e6b2aceaaa",
+    "old173_rows_unchanged_at_reservation": true,
+    "private_starts_shared": [
+      100001879,
+      100001880,
+      100001881,
+      100001882,
+      100001883,
+      100001884,
+      100001885,
+      100001886,
+      100001887,
+      100001888
+    ],
+    "A4": [
+      100001879,
+      100001880,
+      100001881,
+      100001882
+    ],
+    "B4": [
+      100001883,
+      100001884,
+      100001885,
+      100001886
+    ],
+    "F2": [
+      100001887,
+      100001888
+    ],
+    "exploration_reused": [
+      0,
+      1
+    ],
+    "all_ten_private_starts_consumed_by_each_arm": true
+  },
+  "information_evidence_scope": "Actual saved complete responses, own-history request identities/pages and learner command outputs inspected. Not every error/replay/partialpoll route exercised. No universal observation/OS noninterference proof; policy-return/error/timing and other declared residual channels remain.",
+  "known_metadata_limitation": "Original freeze.json files retain inherited broad information_contract prose; explicit experimental arm/hash and source closure bind the operative evaluate-only contract. Original metadata preserved.",
+  "interpretation": [
+    "One once-randomized ordered feasibility pair, one independent learner per arm and two shared finals; no significance or robust efficacy/generalization claim.",
+    "Raw paired differences are descriptive; no mechanism causality or demonstrated benefit/harm of trajectories.",
+    "Actual learning frames, wall durations, local analysis and unknown inference use differ despite matched caps.",
+    "Trajectory final source changed after Validation B using recorded history; local act replay was not a game rollout/performance test.",
+    "No finals passed to second learner; no retry, repair, replacement or added run."
+  ],
+  "artifacts": {
+    "scalar/feedback/exploration.json": {
+      "sha256": "3d923ef11e7fe1381cca21802201354a9663de2ed2f10860c6c35a68d4706983",
+      "bytes": 606,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/capsule/exploration.json"
+    },
+    "scalar/feedback/validation-a.json": {
+      "sha256": "a50b0086fc5c0ba6c7b5425bf4e3184830c233d33710923c934af4dcb7043ca9",
+      "bytes": 836,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/capsule/validation-a.json"
+    },
+    "scalar/feedback/validation-b.json": {
+      "sha256": "235ec69e9053ed61830fac3d929f6cf4a0c711ec23989d32edb5c014f0f7ec1b",
+      "bytes": 837,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/capsule/validation-b.json"
+    },
+    "scalar/result.json": {
+      "sha256": "941d6d16524a8a8ca3e0470e6344060a4df488ed0cac6731c392b2096ff5f1bd",
+      "bytes": 7061,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/result.json"
+    },
+    "scalar/status.json": {
+      "sha256": "597d45917aac2274cfb26211b424db40fa1719d2b70887198da10f36c9f54e64",
+      "bytes": 4208,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/status.json"
+    },
+    "scalar/learner-termination.json": {
+      "sha256": "a49e2611515314d4b962d3859ddfcd2a0804cfbfce862362834d8fde6f83d393",
+      "bytes": 488,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/learner-termination.json"
+    },
+    "scalar/frozen/policy.py": {
+      "sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+      "bytes": 12592,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/frozen/policy.py"
+    },
+    "scalar/frozen/freeze.json": {
+      "sha256": "158d6c27e2de39de45c1c0b98f19a57b8e5863545c2fc8a17eb17a8bab3d0816",
+      "bytes": 11587,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/frozen/freeze.json"
+    },
+    "scalar/evaluation/reservation.json": {
+      "sha256": "fa21ff262c9122a5ff5c87aa4d024c509e625be92be019d8c600a7209fc443d2",
+      "bytes": 218,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/evaluation/reservation.json"
+    },
+    "scalar/learner-events.jsonl.gz": {
+      "sha256": "1f538fa56ed322d44c908d58e95d5ee7988d56c6c427eb7eaeedf23a8ba69f04",
+      "bytes": 14675,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/learner-events.jsonl.gz"
+    },
+    "scalar/public-history.sqlite.gz": {
+      "sha256": "9e8ef2bb279f26da38db50fe3e8ba652e10e8b2ce091477cecc43286c1f92411",
+      "bytes": 8009923,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/public-history.sqlite.gz"
+    },
+    "scalar/evaluation/seed-100001887.json": {
+      "sha256": "76257dc3228d5846f0fc29d399cf4e5107b6bbee9bd36e49e7148c9f224af73b",
+      "bytes": 1005,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/evaluation/seed-100001887.json"
+    },
+    "scalar/evaluation/seed-100001888.json": {
+      "sha256": "1450b8229f2568656cfde2c435d3be9bea06057ed5ebc1271e31ae29fc71f805",
+      "bytes": 1005,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/private/evaluation/seed-100001888.json"
+    },
+    "trajectory/feedback/exploration.json": {
+      "sha256": "e46e217c52ee3982183ebebc773345cd0a59b1b347c2a71198c3975faeae2cb6",
+      "bytes": 706,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/exploration.json"
+    },
+    "trajectory/feedback/validation_a.json": {
+      "sha256": "672d7e37b14dac652ec09c159556d617f9c646f848373e87f3adfaae748181c8",
+      "bytes": 1041,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_a.json"
+    },
+    "trajectory/feedback/validation_b.json": {
+      "sha256": "16ad1dad53ca0479ba5053aa36f047f2486a8778261d3582283df7828524bb7a",
+      "bytes": 1042,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_b.json"
+    },
+    "trajectory/history/exploration_history_0.json.gz": {
+      "sha256": "c1f3cbd588ce62609f32eee204428b1a732385808f7bbf7353469b5ecbb7d390",
+      "bytes": 106589,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/exploration_history_0.json",
+      "uncompressed_sha256": "4eba7c09b430d300c88ea69338f13c5301172e5f21cb197dfc9982d18bb9030b",
+      "uncompressed_bytes": 13164163
+    },
+    "trajectory/history/exploration_history_1.json.gz": {
+      "sha256": "876ee8a7a80c7ac2bf86e3c4dc580e1ea5035082bdeb3acbb45b50e67beca30a",
+      "bytes": 84350,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/exploration_history_1.json",
+      "uncompressed_sha256": "7a0d75b37cb2643e6a75335b091e2acac449f6dd7ae7b0d8f9ec6b9c45774fe4",
+      "uncompressed_bytes": 10534150
+    },
+    "trajectory/history/validation_a_history_0.json.gz": {
+      "sha256": "4726d59f04a650ffbb177fb6cdad2c01e09517c98127548ac00ebd707d77b09b",
+      "bytes": 166563,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_a_history_0.json",
+      "uncompressed_sha256": "e7e54c35ece14542da657d5419c2e9228e83d8ca85d99dcb643c52976ad09d1e",
+      "uncompressed_bytes": 18875827
+    },
+    "trajectory/history/validation_a_history_1.json.gz": {
+      "sha256": "fc1f57212c4ced27f05c5db925d43ceea222c705b20c5d2f1e2c4e183fff0dfb",
+      "bytes": 166404,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_a_history_1.json",
+      "uncompressed_sha256": "ee1d9fb0655a6158ccd6d7de8f62ffeefcbfaaeb53392790610306feb065ac8a",
+      "uncompressed_bytes": 18847210
+    },
+    "trajectory/history/validation_a_history_2.json.gz": {
+      "sha256": "803910331f6790f44e04862268a510f3ed9f6c910df4b70a7013a50d86468ef9",
+      "bytes": 91103,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_a_history_2.json",
+      "uncompressed_sha256": "330e125c9773fb72bbb0e778d64532496c68bd2a8fedb8792b06038fca4115fe",
+      "uncompressed_bytes": 10996234
+    },
+    "trajectory/history/validation_a_history_3.json.gz": {
+      "sha256": "18734d3c0a7ba284f336ef92fe7554b997dc06b97e624b077acfeea5095c7f9c",
+      "bytes": 169078,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_a_history_3.json",
+      "uncompressed_sha256": "54eb13d9bdb3456e1141b308e9ba840de7f975dee611655bf639fb1ef694e51c",
+      "uncompressed_bytes": 18969065
+    },
+    "trajectory/history/validation_b_history_0.json.gz": {
+      "sha256": "43481d85bbaab83751785ad6db3f966edb51d13a8a1f7c35c714266b9643e7c6",
+      "bytes": 116493,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_b_history_0.json",
+      "uncompressed_sha256": "cdd39868e7e5876442aa03f1c4b158eeb2629feb9d57403c3f26ee0c30736dc3",
+      "uncompressed_bytes": 13681787
+    },
+    "trajectory/history/validation_b_history_1.json.gz": {
+      "sha256": "69fc7a2bc90dc205e9e6599fa1696fce8d2a7aa39b5d4c8b8d80c53087a4f289",
+      "bytes": 164618,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_b_history_1.json",
+      "uncompressed_sha256": "b4e36e19c91e8ce69d8e8c286a68b1f3098ee0ae1a9e89d1c2bb47923a8c5923",
+      "uncompressed_bytes": 18837368
+    },
+    "trajectory/history/validation_b_history_2.json.gz": {
+      "sha256": "dc538061c5b0afe691dec0dd5d707241882f9ea64d4d95077fb63cb38c338d32",
+      "bytes": 162150,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_b_history_2.json",
+      "uncompressed_sha256": "e1399a240e05b506e134651453bd8f95703cd052f0ebb826da9fd4987588f8fc",
+      "uncompressed_bytes": 18869073
+    },
+    "trajectory/history/validation_b_history_3.json.gz": {
+      "sha256": "9466255215c0f6410f64658a5e227987a10bd7e182ba2a0a5e8af8a24dde8d0b",
+      "bytes": 167217,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/validation_b_history_3.json",
+      "uncompressed_sha256": "0d7d1baeb00412cd0f94c89018d2a097fa5938df5da4a655ee1a5000b7e459da",
+      "uncompressed_bytes": 19055186
+    },
+    "trajectory/analysis/read_history.py": {
+      "sha256": "1f717718f55f995c19dbe428c6086ff7038e1bc2f82c60a1047713f96d6ad462",
+      "bytes": 1431,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/read_history.py"
+    },
+    "trajectory/analysis/analyze_motion.py": {
+      "sha256": "851c2e42ff7330e89c4449b7722f76ab65924e856757797a791c733c7f795475",
+      "bytes": 1426,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/analyze_motion.py"
+    },
+    "trajectory/analysis/RESEARCH.md": {
+      "sha256": "6b4b89a98b7be40d44493df59b4962afcd9af9a1944f15357e3cba01395c5868",
+      "bytes": 2448,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/capsule/RESEARCH.md"
+    },
+    "trajectory/result.json": {
+      "sha256": "949a09bff143d97343fcce45017e440d4056fe67e4942e799c11a64be9077586",
+      "bytes": 7071,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/result.json"
+    },
+    "trajectory/status.json": {
+      "sha256": "772f6e298deae67a3d2585729e808b6992c969ec96317d4e50c173fc87c62189",
+      "bytes": 4226,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/status.json"
+    },
+    "trajectory/learner-termination.json": {
+      "sha256": "40e5a765c3fbb1a54150c297922d3a58915a3ba6c7e7cfe1c9c6e2934df23033",
+      "bytes": 488,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/learner-termination.json"
+    },
+    "trajectory/frozen/policy.py": {
+      "sha256": "163b57c24d40d793c6b0320fb333eefb61e8ed4977636eaa37cb187378dda2ab",
+      "bytes": 14687,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/frozen/policy.py"
+    },
+    "trajectory/frozen/freeze.json": {
+      "sha256": "9bbb4c366f2fce83713bef273dd980126b78b925aa133ca41ac71995ef5657a6",
+      "bytes": 11607,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/frozen/freeze.json"
+    },
+    "trajectory/evaluation/reservation.json": {
+      "sha256": "4c5089bb7476dc0115d73ad2efbf0f64e71e6c4e1d6ce5716b4ce9616fe77d71",
+      "bytes": 218,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/evaluation/reservation.json"
+    },
+    "trajectory/learner-events.jsonl.gz": {
+      "sha256": "91a74c9346f874e42dc14716353a8806c807b9890b5a2a6ae0c0deefa2156e83",
+      "bytes": 41141,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/learner-events.jsonl.gz"
+    },
+    "trajectory/public-history.sqlite.gz": {
+      "sha256": "662f1336e46dfa175c161f4e09dc4fde7044256f61a6d57efb4be413f67fe5ca",
+      "bytes": 11185116,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/public-history.sqlite.gz"
+    },
+    "trajectory/evaluation/seed-100001887.json": {
+      "sha256": "7311ce4cbfdc6ef011acc03d232b3f141e269b86b0352450a3044d721eb07362",
+      "bytes": 1003,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/evaluation/seed-100001887.json"
+    },
+    "trajectory/evaluation/seed-100001888.json": {
+      "sha256": "8037a0f869ab555988ecd8021f95682b639aec03c0a5ab5811162ec6f5199c3d",
+      "bytes": 1005,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/evaluation/seed-100001888.json"
+    }
+  },
+  "auth_contents_recorded": false,
+  "old_B2_B4": "remain halted",
+  "next_execution_authorized_here": false
+}

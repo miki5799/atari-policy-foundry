@@ -1,6 +1,6 @@
 {
   "paper_info_ablation_v1_20261018": {
-    "status": "scalar_completed_trajectory_started",
+    "status": "both_arms_completed_stop",
     "game": "kingkong",
     "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
     "scientific_plan_sha256": "39e3fc2454ca32f63205ea42afdc91366c5ccf415bbdcdbdfff3fc43bd23e2d5",
@@ -72,17 +72,17 @@
       "scope": "Observed startcut only; no final resource total."
     },
     "scalar_status": "completed",
-    "trajectory_status": "native_process_started_no_terminal_values",
+    "trajectory_status": "completed",
     "usage": null,
-    "usage_scope": "No complete native usage total at startcut; unknown is not zero.",
-    "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_START.json",
-    "record_sha256": "27650af60504e822a9583bdfaa5dbc776603e74b4be83ee099840dfc915025a9",
+    "usage_scope": "Both open native turns stopped at held-finish, no completed-turn usage event. Unknown token/request/retry/money totals, never zero.",
+    "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/RESULT.json",
+    "record_sha256": "c4234e95384478efcc3ee82e3083079b7c9a37d02a9784dbb2a5b61e7378f7b4",
     "reservation_readback": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/RESERVATION_READBACK.json",
     "reservation_readback_sha256": "3aa44d2164020265a5c6e5a558143947239fbaf83c763d427e9ba6cecd0a8d4f",
     "retry_resume_repair_replacement": false,
     "old_B2_B4": "remain halted",
     "positive_score_gate": false,
-    "information_scope": "Experimental evaluate-only supplied-history contrast; no universal observation-isolation claim.",
+    "information_scope": "Actual saved complete responses, own-history request identities/pages and learner command outputs inspected. Not every error/replay/partialpoll route exercised. No universal observation/OS noninterference proof; policy-return/error/timing and other declared residual channels remain.",
     "native_starts_so_far": 2,
     "scalar_consumption": {
       "root_owner_session_exit_code": 0,
@@ -130,7 +130,92 @@
     },
     "reconciliation_record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_RECONCILIATION.json",
     "reconciliation_sha256": "519ffd1f85737b5d73410c9fa35b9c67004838ac3a4c29179b77ea676b408d13",
-    "scalar_information_observation_scope": "Observed synchronous evaluate responses and one status reply only. Successful transient mailboxes were removed by existing client. No universal error/replay/partialpoll or OS/sidechannel noninterference claim; policy-encoded return/timing and other declared residual channels remain."
+    "scalar_information_observation_scope": "Observed synchronous evaluate responses and one status reply only. Successful transient mailboxes were removed by existing client. No universal error/replay/partialpoll or OS/sidechannel noninterference claim; policy-encoded return/timing and other declared residual channels remain.",
+    "game_frames_so_far": 185518,
+    "game_frames_scope": "Actual native frames:155388 learning plus30130 final; not reserved caps. Final frames separately reported, not learning ledger charges.",
+    "learning_native_frames": 155388,
+    "final_native_frames": 30130,
+    "uncertain_native_frames": 0,
+    "final_panel_status": "both complete, all four natural",
+    "final_paired_returns": [
+      {
+        "seed": 100001887,
+        "scalar_return": 675.0,
+        "trajectory_return": 50.0,
+        "trajectory_minus_scalar": -625.0
+      },
+      {
+        "seed": 100001888,
+        "scalar_return": 250.0,
+        "trajectory_return": 275.0,
+        "trajectory_minus_scalar": 25.0
+      }
+    ],
+    "primary_mean_trajectory_minus_scalar": -300.0,
+    "private_starts_status": "A4/B4/F2 consumed by both arms as predeclared shared roles",
+    "arms": {
+      "scalar": {
+        "config_sha256": "e953f0d31562f6e65b19e79dc276eb6f792cfef58b851d6824cd2b86f9a3a619",
+        "policy_sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+        "primary_mean": 462.5,
+        "learning_frames": 69280,
+        "final_frames": 18118,
+        "total_frames": 87398,
+        "uncertain_frames": 0,
+        "lifecycle": {
+          "native_exit_code": -9,
+          "stop_reason": "explicit_finish",
+          "held_finish_state": "ready-stopped-and-closed",
+          "owned_tree_verified": true,
+          "captured_owned_processes": 3,
+          "native_capture": {
+            "status": "drained",
+            "error_type": null,
+            "stdout_bytes": 57456,
+            "stderr_bytes": 315,
+            "complete_provider_transport": null,
+            "drain_threads_stopped": true
+          },
+          "broker_close_errors": [],
+          "checkpoint_failed": false
+        },
+        "native_usage": null,
+        "native_usage_scope": "unobserved-aborted-turn-may-lack-usage"
+      },
+      "trajectory": {
+        "config_sha256": "13175274a4e895a839f7d99a0aaf0396c8b2bf37bed56b09cac65660f3e7a0ce",
+        "policy_sha256": "163b57c24d40d793c6b0320fb333eefb61e8ed4977636eaa37cb187378dda2ab",
+        "primary_mean": 162.5,
+        "learning_frames": 86108,
+        "final_frames": 12012,
+        "total_frames": 98120,
+        "uncertain_frames": 0,
+        "lifecycle": {
+          "native_exit_code": -9,
+          "stop_reason": "explicit_finish",
+          "held_finish_state": "ready-stopped-and-closed",
+          "owned_tree_verified": true,
+          "captured_owned_processes": 3,
+          "native_capture": {
+            "status": "drained",
+            "error_type": null,
+            "stdout_bytes": 307462,
+            "stderr_bytes": 620,
+            "complete_provider_transport": null,
+            "drain_threads_stopped": true
+          },
+          "broker_close_errors": [],
+          "checkpoint_failed": false
+        },
+        "native_usage": null,
+        "native_usage_scope": "unobserved-aborted-turn-may-lack-usage"
+      }
+    },
+    "observed_history_calls": {
+      "scalar": 0,
+      "trajectory": 173
+    },
+    "interpretation_scope": "One once-randomized ordered feasibility pair, not robust efficacy, significance, mechanism or generalization evidence."
   },
   "paper_regime_bridge_v1_20261018": {
     "status": "both_arms_completed_no_further_starts",

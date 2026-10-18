@@ -1,21 +1,21 @@
 # Current research state
 
-## Paper information ablation: Scalar completed; Trajectory started — 18 October 2026
+## Paper information ablation: one feasibility pair completed — 18 October 2026
 
-Scalar finished at05:06:29UTC:675/250 on shared F2 starts100001887/1888,
-mean462.5, both natural;69280learning+18118final=87398actualframes.
-Held-finish, owned-tree stop and capture drain closed;0uncertainframes.
-Frozenpolicy50e94f27… matches held-request and final binding; native usage
-remains unknown after the stopped open turn. Three observed complete Scalar
-answers contained permitted final scalars/metadata, without observations,
-actions, history handles or protected seed identities; no universal isolation claim.
-[Reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_RECONCILIATION.json).
-Root then started Trajectory once at05:08:59UTC (session17112;
-supervisor79242/native79265), same source73f652fe/config13175274….
-Two native learner processes now recorded; no Trajectory end values. Shared A4/B4/F2
-100001879–1888, Registry175/Cursor100001889, SHAbeadcc08… unchanged.
-Per-arm100K/7200s plus F2×200K/600s, pair ceiling1M; no hard token/money cap.
-No retry/repair/replacement or score gate; old B2–4 remain halted.
+Scalar returned675/250 (mean462.5), Trajectory50/275 (mean162.5) on shared
+private F2 starts100001887/1888; all four finals ended naturally. Paired T−S
+values−625/+25, mean−300. Two fresh native GPT-6.1-Sol/xhigh learners,
+source73f652fe/Scientific39e3fc24…, once-randomized Scalar→Trajectory.
+Learning frames69280/86108, finals18118/12012:185518total versus1Mcap.
+Both held-finish/owned-tree stop/drain/accounting closed;0uncertainframes.
+Native token/request/retry/money totals remain unknown, not zero.
+Trajectory actually made173own-history calls on10episodes and analyzed
+21528recorded transitions; final code changed after ValidationB without
+another game rollout. Observed Scalar replies contain permitted scalars;
+no universal rest-channel isolation or robust trajectory effect claimed.
+[RESULT/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/RESULT.json),
+SHAc4234e95…; Registry175/Cursor100001889/SHAbeadcc08… unchanged.
+STOP for this pair; no retries/replacements. Old B2–4 remain halted.
 
 ## Paper regime bridge: one ordered pair completed — 18 October 2026
 
