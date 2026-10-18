@@ -1,5 +1,22 @@
 # Current research state
 
+## Blind/Scalar: six-pair package prepared, no reservations or starts — 18 October 2026
+
+Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7 adds opt-in Blind;
+17 synthetic checks passed, no universal isolation claim. Existing73f652fe preserved.
+[Local READY and exact plans](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/proposal01/READY.md).
+Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;
+Allocation3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f.
+Twelve actual fresh exports, same prior public brief/facts; only TOOLS/projection differ.
+One balanced draw fixes first arms Scalar/Blind/Blind/Blind/Scalar/Scalar.
+Proposed60private starts100001949–100002008 share A4/B4/F2 within pair;
+Explore0/1 deliberately reused. Registry187/cursor100001949 unchanged; no reservation.
+Sol6.1/xhigh,100K/7200s per learner, optional Explore2/required A4/B4;
+F2×200K/600s, total cap6M. Current-policy held finish, no fallback/retry/repair/replacement.
+Initialization may consume an attempt before fold claim, leaving possible nondelivery;
+Blind neutral completion never asserts functional policy. Prior cohorts separate.
+Preparation only:0learner/game starts; exact Root reservation/execution decisions pending.
+
 ## Information replication: all six pairs completed — 18 October 2026
 
 All12fresh GPT-6.1-Sol/xhigh Learners delivered current policies;24/24F2 finals
