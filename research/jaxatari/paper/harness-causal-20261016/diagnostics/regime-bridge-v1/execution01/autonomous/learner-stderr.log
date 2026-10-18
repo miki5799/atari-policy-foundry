@@ -1,0 +1,4 @@
+2026-10-18T04:14:59.351437Z  WARN codex_models_manager::model_info: Unknown model gpt-5.6-luna is used. This will use fallback model metadata.
+2026-10-18T04:15:16.309824Z  WARN codex_sandboxing::violation: recorded sandbox violation: resource=filesystem backend=seatbelt reason=operation_not_permitted path=unknown
+2026-10-18T04:22:09.391732Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid patch: multiple operations target /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/capsule/policy.py
+2026-10-18T04:27:54.953927Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (1/5 in 194ms)... turn_id=01a14d38-5322-7320-8d13-10a3c12f022b retries=1 max_retries=5 sampling_error=stream disconnected before completion: websocket closed by server before response.completed

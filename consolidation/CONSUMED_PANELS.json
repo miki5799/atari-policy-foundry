@@ -1,6 +1,6 @@
 {
   "paper_regime_bridge_v1_20261018": {
-    "status": "controlled_completed_autonomous_started_learning",
+    "status": "both_arms_completed_no_further_starts",
     "game": "kingkong",
     "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
     "scientific_plan_sha256": "269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6",
@@ -19,7 +19,7 @@
     "registry_sha256": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
     "prior_171_rows_unchanged": true,
     "starts_so_far": 5,
-    "game_frames_so_far": 44624,
+    "game_frames_so_far": 165181,
     "planned_native_frames_max": 930000,
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
@@ -37,7 +37,7 @@
       "game_frames": 0,
       "scope": "Historical committed prestart cut; not current execution."
     },
-    "game_frames_so_far_scope": "Confirmed controlled-only frames; ongoing autonomous usage excluded, not aggregate end-use.",
+    "game_frames_so_far_scope": "Actual matched-pair total:129237 learning plus35944 final native frames; final charges unledgered, actual frame reports retained.",
     "controlled_consumption": {
       "native_generation_starts": 4,
       "a_episode_calls": 6,
@@ -60,9 +60,9 @@
       ],
       "primary_mean": 100.0,
       "c4_policy_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
-      "outer_receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/outer-receipt.json",
+      "outer_receipt_path": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/controlled/outer-receipt.json",
       "outer_receipt_sha256": "72e7ad9b4a809f27197e9105757a6464e4c86958b60dbcd4feaa613d7c728b53",
-      "final_result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json",
+      "final_result_path": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/controlled/final/result.json",
       "final_result_sha256": "d0ba867f8a823805372ae7e80a86bdde569e60f2215c926072233782b8de2e86",
       "no_uncertain_charges": true,
       "broker_closed_and_checkpointed": true
@@ -72,16 +72,105 @@
       "started_at": "2026-10-18T04:14:57.523581+00:00",
       "native_learner_pid": 68078,
       "owner_session": 78518,
-      "status": "learning_at_cut",
-      "end_use_unknown_until_terminal": true,
-      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/AUTONOMOUS_LAUNCH.json",
+      "status": "completed_ready_stopped",
+      "end_use_unknown_until_terminal": false,
+      "launch_record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/AUTONOMOUS_LAUNCH.json",
       "launch_record_sha256": "96081a49406321b3d849ba320c162670aa65603cf9fbe7fb6199590246f8822b"
     },
     "agent_autonomous_launch_rejection": {
       "before_CreateProcess": true,
       "native_starts": 0,
       "scope": "Agent attempt rejected; Root accepted unchanged launch separately."
-    }
+    },
+    "historical_in_progress_cut": {
+      "controlled_actual_frames": 44624,
+      "autonomous_started_learning_end_use_unknown": true,
+      "main_commit": "fe2707651db9753e9677537522b755c6dc469a57"
+    },
+    "autonomous_consumption": {
+      "native_learner_starts": 1,
+      "owner_exit_code": 0,
+      "native_exit_code": -9,
+      "learning_stop_reason": "explicit_finish",
+      "completion_state": "ready-stopped-and-closed",
+      "learning_charged_native_frames": 99237,
+      "learning_observed_native_frames": 99237,
+      "learning_public_history_native_frames": 99237,
+      "interactive_steps_native_frames": 23390,
+      "evaluate_native_frames": 75847,
+      "evaluate_calls": 6,
+      "evaluate_episode_records": 14,
+      "interactive_resets": 7,
+      "interactive_steps_requests": 5139,
+      "archived_candidate_snapshots": 5,
+      "final_episode_calls": 2,
+      "final_actual_native_frames": 21320,
+      "actual_native_frames_total": 120557,
+      "final_returns": [
+        475.0,
+        725.0
+      ],
+      "final_episode_ends": [
+        "natural",
+        "natural"
+      ],
+      "primary_mean": 600.0,
+      "final_policy_sha256": "e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b",
+      "all_uncertainty_counters_zero": true,
+      "broker_closed_and_checkpointed": true,
+      "final_result_path": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/autonomous/result.json",
+      "final_result_sha256": "585225f4fd0b0c3aca476822d65bfcfec94c3fc2cd45fb0472e10fb53bf19632",
+      "freeze_path": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/autonomous/frozen/freeze.json",
+      "freeze_sha256": "56c04610d6abad295f61a9c52fdd20956ca44a78d0e54e328b9c70a82dd186bf",
+      "usage_totals": null,
+      "usage_scope": "Open native turn stopped by held finish; no observed turn.completed or non-null telemetry token metric; unknown, not zero."
+    },
+    "shared_final_starts_status": "Consumed by both frozen arms on matching F2; reservation Registry bytes unchanged.",
+    "resources": {
+      "controlled_learning_charged_and_observed": 30000,
+      "autonomous_learning_charged_and_observed": 99237,
+      "learning_total": 129237,
+      "controlled_final_actual_frames": 14624,
+      "autonomous_final_actual_frames": 21320,
+      "final_actual_frames_total": 35944,
+      "all_actual_native_frames": 165181,
+      "planned_frame_ceiling": 930000,
+      "allocated_learning_caps_sum": 200000,
+      "final_declared_ceiling": 800000,
+      "final_budget_ledger_charges": null,
+      "final_resource_scope": "Native final helper reports actual frames; no separate charged-frame ledger. Reported actuals and ceilings kept distinct.",
+      "native_learner_process_starts": 5,
+      "controlled_A_episode_calls": 6,
+      "autonomous_evaluate_calls": 6,
+      "autonomous_evaluate_episode_records": 14,
+      "autonomous_interactive_resets": 7,
+      "final_episode_calls": 4,
+      "no_retries_repairs_replacements": true,
+      "hard_token_request_money_caps": false
+    },
+    "controlled_native_usage": {
+      "scope": "Only4observed completed native turns; full provider/retry/money coverage unknown.",
+      "observed_completed_turns": 4,
+      "observed_sums": {
+        "input_tokens": 97929,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 126331,
+        "reasoning_output_tokens": 77194
+      },
+      "complete_provider_usage": null,
+      "provider_request_total": null,
+      "hidden_retry_usage": null,
+      "money": null
+    },
+    "result_record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/RESULT.json",
+    "result_sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478",
+    "raw_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/MANIFEST.json",
+    "raw_manifest_sha256": "cb645949d2fd0e8f7c5ecf1da67bf692e09b6f903e98996ef5a3df295f3d9cdd",
+    "scientific_limit": "One fixed-order pair/commonF2; actual learning, tools, contexts and inference allocation differ; no independent regime replication or isolated component effect.",
+    "paper_cumulative_native_process_starts_after_this_pair": 30,
+    "paper_cumulative_actual_native_frames_after_this_pair": 339769,
+    "cumulative_accounting_scope": "Historical paper cut25starts/174588frames plus this separate pair5starts/165181frames. Not pooled returns or provider request counts; interactive resets are listed separately."
   },
   "paper_briefing_replay01_20261018": {
     "status": "consumed_two_completed_reused_diagnostic_replays",

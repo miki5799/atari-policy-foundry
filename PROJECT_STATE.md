@@ -1,19 +1,25 @@
 # Current research state
 
-## Paper regime bridge: controlled complete; autonomous learning — 18 October 2026
+## Paper regime bridge: one ordered pair completed — 18 October 2026
 
-Controlled completed four native generation starts and six A episodes:30000 learning
-frames; C4-only shared finals150/50, both natural,14624 frames (44624 controlled total).
-[Outer receipt](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/outer-receipt.json) and
-[final raw/scoring](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json) retain exact hashes and costs.
-Autonomous started once at04:14:57UTC, Sol6.1/xhigh, nativePID68078.
-Root owns Session78518 and confirmed it live; native turn/tool events establish learner work.
-[Additive launch evidence](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/AUTONOMOUS_LAUNCH.json) distinguishes the
-agent's rejected pre-CreateProcess attempt from Root's accepted unchanged launch.
-Autonomous learning is ongoing; no autonomous final/end-use values are asserted here.
-Shared F2=100001877/1878 is consumed by controlled, not yet by autonomous at this cut.
-Source8d115e34/contracts unchanged; no inference from the controlled score,
-no replacement/retry, old B2–4 halted. Final consolidation follows terminal reconciliation.
+Controlled C4 returned150/50 (mean100); autonomous returned475/725 (mean600)
+on shared private starts100001877/1878. All four finals ended naturally.
+Learning frames:30000 controlled versus99237 autonomous; final frames35944,
+total165181 versus930000 planned ceiling. Five native learner processes started
+(4+1); no retry, repair, replacement or additional pair. Controlled used three
+fixed A2 panels; autonomous used seven interactive resets and six policy evaluations
+(14 episode records), then explicit held-finish/verified owned-tree stop.
+Both frozen policies/runtime bindings passed their existing final checks.
+
+[RESULT](research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/RESULT.json), SHA67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478,
+retains exact sources, policies, episode raws, lifecycle and separate clocks;
+[portable raw manifest](research/jaxatari/paper/harness-causal-20261016/diagnostics/regime-bridge-v1/execution01/MANIFEST.json) binds local paths to archived bytes.
+Four controlled completed turns report97929input/126331output (including77194reasoning).
+Autonomous held-finish stopped an open turn: token/request/retry/money totals remain
+unknown, not zero. Actual frame/tool/context/inference allocations differ;
+this single ordered pair is descriptive, not an isolated causal component effect.
+Agent AutoReview rejection consumed0starts; Root accepted the unchanged autonomous
+launch under direct exact human authorization. No further runs; old B2–4 halted.
 
 ## Historical prestart cut: exact human release received — 18 October 2026
 

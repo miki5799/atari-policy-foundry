@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "scope": "One completed ordered regime pair; exact whitelisted artifacts. Original prestart package remains unchanged. No auth/session/home files copied. Native CLI captures checked for credential-like token values before copying; no universal content/security claim.",
+  "result_sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478",
+  "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+  "files": [
+    {
+      "archive_path": "RESULT.json",
+      "archive_sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478",
+      "archive_bytes": 44015,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/RESULT.json",
+      "source_sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478",
+      "source_bytes": 44015,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "CONTROLLED_LAUNCH.json",
+      "archive_sha256": "373a18adf0fba3013f65bc2411dd387ef603e5b449198eb58e6094b5834b7d5d",
+      "archive_bytes": 1833,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/CONTROLLED_LAUNCH.json",
+      "source_sha256": "373a18adf0fba3013f65bc2411dd387ef603e5b449198eb58e6094b5834b7d5d",
+      "source_bytes": 1833,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "AUTONOMOUS_LAUNCH.json",
+      "archive_sha256": "96081a49406321b3d849ba320c162670aa65603cf9fbe7fb6199590246f8822b",
+      "archive_bytes": 2854,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/AUTONOMOUS_LAUNCH.json",
+      "source_sha256": "96081a49406321b3d849ba320c162670aa65603cf9fbe7fb6199590246f8822b",
+      "source_bytes": 2854,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/outer-receipt.json",
+      "archive_sha256": "72e7ad9b4a809f27197e9105757a6464e4c86958b60dbcd4feaa613d7c728b53",
+      "archive_bytes": 1156,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/outer-receipt.json",
+      "source_sha256": "72e7ad9b4a809f27197e9105757a6464e4c86958b60dbcd4feaa613d7c728b53",
+      "source_bytes": 1156,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/search-state.json",
+      "archive_sha256": "36621c570f7c3d07d8ff5cb59fa61dd32e125dfbc6069c9dad41569d7aae5155",
+      "archive_bytes": 955337,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/search-state.json",
+      "source_sha256": "36621c570f7c3d07d8ff5cb59fa61dd32e125dfbc6069c9dad41569d7aae5155",
+      "source_bytes": 955337,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/plan.json",
+      "archive_sha256": "71dedd3a4d856f7456ebf0e72abbe7a83f2d125ddc1e6357bdee3cf8152da752",
+      "archive_bytes": 796799,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/plan.json",
+      "source_sha256": "71dedd3a4d856f7456ebf0e72abbe7a83f2d125ddc1e6357bdee3cf8152da752",
+      "source_bytes": 796799,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/reservation.json",
+      "archive_sha256": "74db99d78de8a10a1fc6e138a07857ff71b934f6d7687eb9217e860c6321e1e9",
+      "archive_bytes": 652,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/reservation.json",
+      "source_sha256": "74db99d78de8a10a1fc6e138a07857ff71b934f6d7687eb9217e860c6321e1e9",
+      "source_bytes": 652,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/clock.json",
+      "archive_sha256": "b3aa6c276943b6b5f79785db9bd197696d6d22e19ab7dae2627827f10816039f",
+      "archive_bytes": 47,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/clock.json",
+      "source_sha256": "b3aa6c276943b6b5f79785db9bd197696d6d22e19ab7dae2627827f10816039f",
+      "source_bytes": 47,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/phase.json",
+      "archive_sha256": "0ec980673312b464c6237804f8a364102bc885e95046ed6471f2e436a8870013",
+      "archive_bytes": 182,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/phase.json",
+      "source_sha256": "0ec980673312b464c6237804f8a364102bc885e95046ed6471f2e436a8870013",
+      "source_bytes": 182,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/child-started.json",
+      "archive_sha256": "6d5ec9db0ba144b6ee7df8b8a61f8a935ef8a03612571baa1d310b7a24086788",
+      "archive_bytes": 97,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/child-started.json",
+      "source_sha256": "6d5ec9db0ba144b6ee7df8b8a61f8a935ef8a03612571baa1d310b7a24086788",
+      "source_bytes": 97,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/admission-slot-1.json",
+      "archive_sha256": "78d2eac3879bc9b7ae38d48ac2cc0b58bc1ad15ab300c644c0657f614abe539d",
+      "archive_bytes": 908,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/admission-slot-1.json",
+      "source_sha256": "78d2eac3879bc9b7ae38d48ac2cc0b58bc1ad15ab300c644c0657f614abe539d",
+      "source_bytes": 908,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/consumed-slot-1.json",
+      "archive_sha256": "36f9ca6da277f779c5c583263b1032ad7bc7d09e6b42b4e26b84e4a813a8f54b",
+      "archive_bytes": 288,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/consumed-slot-1.json",
+      "source_sha256": "36f9ca6da277f779c5c583263b1032ad7bc7d09e6b42b4e26b84e4a813a8f54b",
+      "source_bytes": 288,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/admission-slot-2.json",
+      "archive_sha256": "00e1ef1ef31367da90e71c3c5bd2df8605c2ccea75c8a5b9f03ee9456fe4a680",
+      "archive_bytes": 908,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/admission-slot-2.json",
+      "source_sha256": "00e1ef1ef31367da90e71c3c5bd2df8605c2ccea75c8a5b9f03ee9456fe4a680",
+      "source_bytes": 908,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/consumed-slot-2.json",
+      "archive_sha256": "5e0da79b63f4591519978e256c92994fcefd1af7ccda719f5d3060afb310f9bc",
+      "archive_bytes": 288,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/consumed-slot-2.json",
+      "source_sha256": "5e0da79b63f4591519978e256c92994fcefd1af7ccda719f5d3060afb310f9bc",
+      "source_bytes": 288,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/admission-slot-3.json",
+      "archive_sha256": "3dd2c8b00e0ae4e450a2be9e14faf7093e0278bec7c065557abcd65a94bd349b",
+      "archive_bytes": 908,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/admission-slot-3.json",
+      "source_sha256": "3dd2c8b00e0ae4e450a2be9e14faf7093e0278bec7c065557abcd65a94bd349b",
+      "source_bytes": 908,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/consumed-slot-3.json",
+      "archive_sha256": "cc391eee430d73ba699cd11aafc4d2dedae3bbda5c5b5e2deeb9fa573ca93866",
+      "archive_bytes": 288,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/consumed-slot-3.json",
+      "source_sha256": "cc391eee430d73ba699cd11aafc4d2dedae3bbda5c5b5e2deeb9fa573ca93866",
+      "source_bytes": 288,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/admission-slot-4.json",
+      "archive_sha256": "cd59f33034e4d6f78b59db5dea0d46bb68f618fc485968097ad3fc1dae9a27ab",
+      "archive_bytes": 908,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/admission-slot-4.json",
+      "source_sha256": "cd59f33034e4d6f78b59db5dea0d46bb68f618fc485968097ad3fc1dae9a27ab",
+      "source_bytes": 908,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/consumed-slot-4.json",
+      "archive_sha256": "61c1f108df18296c313f2a0b99463ff98e814cff5dddd591415d7a1ed08b3b9a",
+      "archive_bytes": 288,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/consumed-slot-4.json",
+      "source_sha256": "61c1f108df18296c313f2a0b99463ff98e814cff5dddd591415d7a1ed08b3b9a",
+      "source_bytes": 288,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/policy.py",
+      "archive_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
+      "archive_bytes": 47056,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/policy.py",
+      "source_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
+      "source_bytes": 47056,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/freeze.json",
+      "archive_sha256": "891f0fb6f10a123f98286f884b4a65207a4339c613010fa5fb0b7d2a3fd90abf",
+      "archive_bytes": 782934,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/freeze.json",
+      "source_sha256": "891f0fb6f10a123f98286f884b4a65207a4339c613010fa5fb0b7d2a3fd90abf",
+      "source_bytes": 782934,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/result.json",
+      "archive_sha256": "d0ba867f8a823805372ae7e80a86bdde569e60f2215c926072233782b8de2e86",
+      "archive_bytes": 788263,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json",
+      "source_sha256": "d0ba867f8a823805372ae7e80a86bdde569e60f2215c926072233782b8de2e86",
+      "source_bytes": 788263,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/state.json",
+      "archive_sha256": "569941c141b7e9585d6638580478dbf2dbe3a6f21a6cd9a563bc0ecd6c6c8dc2",
+      "archive_bytes": 784220,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/state.json",
+      "source_sha256": "569941c141b7e9585d6638580478dbf2dbe3a6f21a6cd9a563bc0ecd6c6c8dc2",
+      "source_bytes": 784220,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-1/episode.json",
+      "archive_sha256": "4dfb88df076c564ababe61c960dfebc933b236c87a1a3e54aeaea8c4810249a3",
+      "archive_bytes": 1005,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-1/episode.json",
+      "source_sha256": "4dfb88df076c564ababe61c960dfebc933b236c87a1a3e54aeaea8c4810249a3",
+      "source_bytes": 1005,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-1/process.json",
+      "archive_sha256": "780f30358c6f929f9d238598afd63c18da3fe545a0fc876b3816d176e2544619",
+      "archive_bytes": 635,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-1/process.json",
+      "source_sha256": "780f30358c6f929f9d238598afd63c18da3fe545a0fc876b3816d176e2544619",
+      "source_bytes": 635,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-1/episode.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-1/episode.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-2/episode.json",
+      "archive_sha256": "ac38555b75a72ecbe906e34c4e31cf923bb470674339c6e8188389f2343e73b8",
+      "archive_bytes": 1002,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-2/episode.json",
+      "source_sha256": "ac38555b75a72ecbe906e34c4e31cf923bb470674339c6e8188389f2343e73b8",
+      "source_bytes": 1002,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-2/process.json",
+      "archive_sha256": "83c03152929d46565e4264583fe9293b40baccf9f1e16cdd88717c74c352046b",
+      "archive_bytes": 635,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-2/process.json",
+      "source_sha256": "83c03152929d46565e4264583fe9293b40baccf9f1e16cdd88717c74c352046b",
+      "source_bytes": 635,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/final/episode-2/episode.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/episode-2/episode.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/evaluation/study-evaluator-state.json",
+      "archive_sha256": "0c026f8418f895197cea7b2360d33d5bf6d347447f65f91715c5a5fb3fa252ec",
+      "archive_bytes": 954168,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/study-evaluator/state.json",
+      "source_sha256": "0c026f8418f895197cea7b2360d33d5bf6d347447f65f91715c5a5fb3fa252ec",
+      "source_bytes": 954168,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/evaluation/budget-ledger.sqlite.gz",
+      "archive_sha256": "cd3f607900ab628f108dfdb2a8398247cc31c6d9bac2a6f993fca910761e9386",
+      "archive_bytes": 7366,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/budget-ledger.sqlite",
+      "source_sha256": "024ee8fe91aab96644e4c6fceb489a126acc1982ca287822b2a9160c89ef0ab0",
+      "source_bytes": 49152,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "controlled/evaluation/public-history.sqlite.gz",
+      "archive_sha256": "0e1ede50f285bafd4ec1cb316a8d05f8aaed3783dd7f802ee26ddd6034df1f4b",
+      "archive_bytes": 3607644,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/public-history.sqlite",
+      "source_sha256": "118588c230567af1edb33c435bfdded4098280d4cb7e1dc87072b42211051424",
+      "source_bytes": 6463488,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "controlled/evaluation/telemetry-events.jsonl.gz",
+      "archive_sha256": "f50fdc12784169966388dc4a032ac687a5f8fb52a2cc13152a3167be8562dba7",
+      "archive_bytes": 10726,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/telemetry-v2/events.jsonl",
+      "source_sha256": "686fd35ecf1c773551b85193bf66b173200c1a836ff6207b70b8f201a2d0e9de",
+      "source_bytes": 284573,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "controlled/evaluation/telemetry-budget.json",
+      "archive_sha256": "12c14cd6dcb6ff55b9e363e6f585ae24bc9d95e911622c7b5c1d52f2728dc389",
+      "archive_bytes": 606,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/evaluation/broker-private/telemetry-v2/budget.json",
+      "source_sha256": "12c14cd6dcb6ff55b9e363e6f585ae24bc9d95e911622c7b5c1d52f2728dc389",
+      "source_bytes": 606,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/plan.json",
+      "archive_sha256": "a616adb7537e98e5eb251678cb574ab5588d8d2e3351e94b803cbfbecad3943e",
+      "archive_bytes": 27581,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/plan.json",
+      "source_sha256": "a616adb7537e98e5eb251678cb574ab5588d8d2e3351e94b803cbfbecad3943e",
+      "source_bytes": 27581,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/prompt.txt",
+      "archive_sha256": "efb61c13bb6b68f1d02ba5c17ab191e72d90a85fb7e946ee1762d745bc770c62",
+      "archive_bytes": 9286,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/prompt.txt",
+      "source_sha256": "efb61c13bb6b68f1d02ba5c17ab191e72d90a85fb7e946ee1762d745bc770c62",
+      "source_bytes": 9286,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/schema.json",
+      "archive_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "archive_bytes": 158,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/schema.json",
+      "source_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "source_bytes": 158,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/receipt.json",
+      "archive_sha256": "098c35740eea3d8a3f9ab0946c0ea6a143d66772b8fe966cf98d10936f15f65e",
+      "archive_bytes": 58786,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/receipt.json",
+      "source_sha256": "098c35740eea3d8a3f9ab0946c0ea6a143d66772b8fe966cf98d10936f15f65e",
+      "source_bytes": 58786,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/received_source.py",
+      "archive_sha256": "e69173b73bf1e57925db8f40fa2ae69d8b41c4fe1e34b4da6918f6dcae887fa2",
+      "archive_bytes": 26185,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/received_source.py",
+      "source_sha256": "e69173b73bf1e57925db8f40fa2ae69d8b41c4fe1e34b4da6918f6dcae887fa2",
+      "source_bytes": 26185,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/learner-events.jsonl",
+      "archive_sha256": "95e00ac29d28f801cf6e94644fa5c3fb285bf7d87152c5176d086d6afd77eadd",
+      "archive_bytes": 28406,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/private/learner-events.jsonl",
+      "source_sha256": "95e00ac29d28f801cf6e94644fa5c3fb285bf7d87152c5176d086d6afd77eadd",
+      "source_bytes": 28406,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/learner-stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/private/learner-stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-1/learner-final.txt",
+      "archive_sha256": "9832952189c551db8df3de08223b822112819c3e96172f89ba3ddd27adf69d27",
+      "archive_bytes": 26823,
+      "source_path": "/private/tmp/native-contexts/115619da17ce416993ae57083471ec60/private/learner-final.txt",
+      "source_sha256": "9832952189c551db8df3de08223b822112819c3e96172f89ba3ddd27adf69d27",
+      "source_bytes": 26823,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/plan.json",
+      "archive_sha256": "8849f39f46a3626cf53ebe6907ac076e0178e19e4b2c5ff73accd8faf1c9e494",
+      "archive_bytes": 82383,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/plan.json",
+      "source_sha256": "8849f39f46a3626cf53ebe6907ac076e0178e19e4b2c5ff73accd8faf1c9e494",
+      "source_bytes": 82383,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/prompt.txt",
+      "archive_sha256": "961f248f2c3b4f37fb0278bf68ba8ca6ad320eee176235b209fe5dedf607de95",
+      "archive_bytes": 36305,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/prompt.txt",
+      "source_sha256": "961f248f2c3b4f37fb0278bf68ba8ca6ad320eee176235b209fe5dedf607de95",
+      "source_bytes": 36305,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/schema.json",
+      "archive_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "archive_bytes": 158,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/schema.json",
+      "source_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "source_bytes": 158,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/receipt.json",
+      "archive_sha256": "f56dbdeb4580dfdfb2bedc7f59ed9af4f2ddce97f9a99711dbb56497a2231e71",
+      "archive_bytes": 90687,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/receipt.json",
+      "source_sha256": "f56dbdeb4580dfdfb2bedc7f59ed9af4f2ddce97f9a99711dbb56497a2231e71",
+      "source_bytes": 90687,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/received_source.py",
+      "archive_sha256": "09e4ed3eeb450b0ac387cbfb121749d9f22415680c05787a4299ce5743e7c33b",
+      "archive_bytes": 41796,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/received_source.py",
+      "source_sha256": "09e4ed3eeb450b0ac387cbfb121749d9f22415680c05787a4299ce5743e7c33b",
+      "source_bytes": 41796,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/learner-events.jsonl",
+      "archive_sha256": "989c28f65a1ef13f9caee1fb75cd07fe34b99f7c7325b2d4a98759db7ba63e30",
+      "archive_bytes": 44694,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/private/learner-events.jsonl",
+      "source_sha256": "989c28f65a1ef13f9caee1fb75cd07fe34b99f7c7325b2d4a98759db7ba63e30",
+      "source_bytes": 44694,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/learner-stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/private/learner-stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-2/learner-final.txt",
+      "archive_sha256": "6873f0607ef4e625c98a5b594f06d5162e01ef30a43ed614d669ce4439d5bd17",
+      "archive_bytes": 42772,
+      "source_path": "/private/tmp/native-contexts/d6f396a3c7984d31a671d9a94a5017bb/private/learner-final.txt",
+      "source_sha256": "6873f0607ef4e625c98a5b594f06d5162e01ef30a43ed614d669ce4439d5bd17",
+      "source_bytes": 42772,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/plan.json",
+      "archive_sha256": "0c5e3e249ffd0365d64dcf49dc9d7fe5060abb48b683234d673775592f87d53b",
+      "archive_bytes": 169421,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/plan.json",
+      "source_sha256": "0c5e3e249ffd0365d64dcf49dc9d7fe5060abb48b683234d673775592f87d53b",
+      "source_bytes": 169421,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/prompt.txt",
+      "archive_sha256": "ba3658872ad5f6a094d8784f57c43c3e8fdd987e45f994a33fb4c5787ff29904",
+      "archive_bytes": 79276,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/prompt.txt",
+      "source_sha256": "ba3658872ad5f6a094d8784f57c43c3e8fdd987e45f994a33fb4c5787ff29904",
+      "source_bytes": 79276,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/schema.json",
+      "archive_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "archive_bytes": 158,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/schema.json",
+      "source_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "source_bytes": 158,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/receipt.json",
+      "archive_sha256": "38ff6c36072bd991d08603e84ec0e090e1f264a7095790efcf73c1b4a5d23b52",
+      "archive_bytes": 99225,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/receipt.json",
+      "source_sha256": "38ff6c36072bd991d08603e84ec0e090e1f264a7095790efcf73c1b4a5d23b52",
+      "source_bytes": 99225,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/received_source.py",
+      "archive_sha256": "4d5e47cf07977672bb392a2d8743c6dbbea2ff24d89a5034e1850d7fa8ab9f6d",
+      "archive_bytes": 45955,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/received_source.py",
+      "source_sha256": "4d5e47cf07977672bb392a2d8743c6dbbea2ff24d89a5034e1850d7fa8ab9f6d",
+      "source_bytes": 45955,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/learner-events.jsonl",
+      "archive_sha256": "ee2b3cc589b0f46882791a24f293fca263d2a2abbcf65b70be444a7d80e6d3a6",
+      "archive_bytes": 49073,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/private/learner-events.jsonl",
+      "source_sha256": "ee2b3cc589b0f46882791a24f293fca263d2a2abbcf65b70be444a7d80e6d3a6",
+      "source_bytes": 49073,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/learner-stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/private/learner-stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-3/learner-final.txt",
+      "archive_sha256": "72841622d36a4a5f0eaaced3d16ee9cdfce3489785c79d38d7fd4d6b84c7f556",
+      "archive_bytes": 47041,
+      "source_path": "/private/tmp/native-contexts/c2ad731201364afb84c103ccfe35e5b7/private/learner-final.txt",
+      "source_sha256": "72841622d36a4a5f0eaaced3d16ee9cdfce3489785c79d38d7fd4d6b84c7f556",
+      "source_bytes": 47041,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/plan.json",
+      "archive_sha256": "d27ae26e5fe8cbf5d466c679791e3ba56ea294f9e7864da49a82bdd88c8b1cf6",
+      "archive_bytes": 265104,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/plan.json",
+      "source_sha256": "d27ae26e5fe8cbf5d466c679791e3ba56ea294f9e7864da49a82bdd88c8b1cf6",
+      "source_bytes": 265104,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/prompt.txt",
+      "archive_sha256": "6481485835af1c9e7c20257acb36f34d4c2d3446c2d1a93e59df22ebec00849d",
+      "archive_bytes": 126514,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/prompt.txt",
+      "source_sha256": "6481485835af1c9e7c20257acb36f34d4c2d3446c2d1a93e59df22ebec00849d",
+      "source_bytes": 126514,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/schema.json",
+      "archive_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "archive_bytes": 158,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/schema.json",
+      "source_sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e",
+      "source_bytes": 158,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/receipt.json",
+      "archive_sha256": "2c3e5d9785a545b59010199a46c1b61ee38f141323d20e79bb632a5b1368ba5d",
+      "archive_bytes": 101415,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/receipt.json",
+      "source_sha256": "2c3e5d9785a545b59010199a46c1b61ee38f141323d20e79bb632a5b1368ba5d",
+      "source_bytes": 101415,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/received_source.py",
+      "archive_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
+      "archive_bytes": 47056,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/received_source.py",
+      "source_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
+      "source_bytes": 47056,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/learner-events.jsonl",
+      "archive_sha256": "188b3219d3c6af08ab209077e66b162e7399021d6133274207aed8777c420e52",
+      "archive_bytes": 50162,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/private/learner-events.jsonl",
+      "source_sha256": "188b3219d3c6af08ab209077e66b162e7399021d6133274207aed8777c420e52",
+      "source_bytes": 50162,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/learner-stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/private/learner-stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "controlled/generation/slot-4/learner-final.txt",
+      "archive_sha256": "b9392adfa5a67533861a1609734038456bbd9ce7910ac0b199ce09476eca147e",
+      "archive_bytes": 48136,
+      "source_path": "/private/tmp/native-contexts/0f002b0eb4e240dba57d46e4b2293db5/private/learner-final.txt",
+      "source_sha256": "b9392adfa5a67533861a1609734038456bbd9ce7910ac0b199ce09476eca147e",
+      "source_bytes": 48136,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/status.json",
+      "archive_sha256": "b04f9241076494a953c1f701e9376a9e9f442b6e5dd2a728244c39ae82ac6fea",
+      "archive_bytes": 4248,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/status.json",
+      "source_sha256": "b04f9241076494a953c1f701e9376a9e9f442b6e5dd2a728244c39ae82ac6fea",
+      "source_bytes": 4248,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/result.json",
+      "archive_sha256": "585225f4fd0b0c3aca476822d65bfcfec94c3fc2cd45fb0472e10fb53bf19632",
+      "archive_bytes": 7102,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/result.json",
+      "source_sha256": "585225f4fd0b0c3aca476822d65bfcfec94c3fc2cd45fb0472e10fb53bf19632",
+      "source_bytes": 7102,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/learner-termination.json",
+      "archive_sha256": "90d0de97a4531bb6d96cfd470241ba15879deeaddc555bcb5ba273b68fa0f8ab",
+      "archive_bytes": 488,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/learner-termination.json",
+      "source_sha256": "90d0de97a4531bb6d96cfd470241ba15879deeaddc555bcb5ba273b68fa0f8ab",
+      "source_bytes": 488,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/development-folds.json",
+      "archive_sha256": "430e15f4d90c04a560bec852de67bb2ff4ac317180378fd36c814ebc0828f53e",
+      "archive_bytes": 204,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/development-folds.json",
+      "source_sha256": "430e15f4d90c04a560bec852de67bb2ff4ac317180378fd36c814ebc0828f53e",
+      "source_bytes": 204,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/run-config.json",
+      "archive_sha256": "c9ac6f894fcba91b39d2d34d1a47e7ea49eff3629d416ba450210649ed1d0871",
+      "archive_bytes": 8778,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/run-config.json",
+      "source_sha256": "c9ac6f894fcba91b39d2d34d1a47e7ea49eff3629d416ba450210649ed1d0871",
+      "source_bytes": 8778,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/capsule-inputs.json",
+      "archive_sha256": "59b55895ba9eac7979242636209d62acb466e6a64a09332425023b6dbfe30cd3",
+      "archive_bytes": 649,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/capsule-inputs.json",
+      "source_sha256": "59b55895ba9eac7979242636209d62acb466e6a64a09332425023b6dbfe30cd3",
+      "source_bytes": 649,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/learner-events.jsonl.gz",
+      "archive_sha256": "16a0980976ba57ba614df508dd899526b6ee81c0e7fee71f3ca4aeacffe7c821",
+      "archive_bytes": 32811,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/learner-events.jsonl.gz",
+      "source_sha256": "16a0980976ba57ba614df508dd899526b6ee81c0e7fee71f3ca4aeacffe7c821",
+      "source_bytes": 32811,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/learner-stderr.log",
+      "archive_sha256": "63397a8d8938f4d20754418b89511aa6a9324661428d0631a47536a5e1aa5e6f",
+      "archive_bytes": 898,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/learner-stderr.log",
+      "source_sha256": "63397a8d8938f4d20754418b89511aa6a9324661428d0631a47536a5e1aa5e6f",
+      "source_bytes": 898,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/public-history.sqlite.gz",
+      "archive_sha256": "98199b1f085ccad2bc106bb1339b6d99a167315b472b656092c350fafb87ef5a",
+      "archive_bytes": 18307226,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/public-history.sqlite.gz",
+      "source_sha256": "98199b1f085ccad2bc106bb1339b6d99a167315b472b656092c350fafb87ef5a",
+      "source_bytes": 18307226,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/budget-ledger.sqlite.gz",
+      "archive_sha256": "f99dcab0e8f523c1c38c891a37a6c0d0e5e8b46e2e3b548107b63a39b2e68684",
+      "archive_bytes": 422631,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/budget-ledger.sqlite",
+      "source_sha256": "7646ddf800bd1613d503831d6b862272544ad12e3da9a6ad6ef65a91a8d0a75e",
+      "source_bytes": 794624,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "autonomous/runtime-before.json.gz",
+      "archive_sha256": "c3476d88364d47a38a394099cb73e9b170c56aad6430317950514902e2cb6748",
+      "archive_bytes": 188395,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/runtime-before.json",
+      "source_sha256": "7df97a40f3327b4d5b078cd5d0ccd2789e4f1bff3b68d94191b97db43167995f",
+      "source_bytes": 780872,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "autonomous/telemetry-events.jsonl.gz",
+      "archive_sha256": "6c304129e9cae25c9ddac407c25e117f6f6171ae23743de5c0520322763e4f0b",
+      "archive_bytes": 1172519,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/telemetry-v2/events.jsonl",
+      "source_sha256": "224242f525a9790eaec80187a85488da14760a8a8d90677f14ebc42b6a5cf5f6",
+      "source_bytes": 43359242,
+      "encoding": "gzip-original-bytes"
+    },
+    {
+      "archive_path": "autonomous/telemetry-budget.json",
+      "archive_sha256": "e10f681aa4846256be36c943a719a24407a8c94e41baa48e180e5e1ad871a711",
+      "archive_bytes": 608,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/telemetry-v2/budget.json",
+      "source_sha256": "e10f681aa4846256be36c943a719a24407a8c94e41baa48e180e5e1ad871a711",
+      "source_bytes": 608,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/candidates/285c3f98db43f6afb7694539409ca833a2c62bf9dcc03f1226cafaa6fda0f0bc.py",
+      "archive_sha256": "285c3f98db43f6afb7694539409ca833a2c62bf9dcc03f1226cafaa6fda0f0bc",
+      "archive_bytes": 8018,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/candidates/285c3f98db43f6afb7694539409ca833a2c62bf9dcc03f1226cafaa6fda0f0bc.py",
+      "source_sha256": "285c3f98db43f6afb7694539409ca833a2c62bf9dcc03f1226cafaa6fda0f0bc",
+      "source_bytes": 8018,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/candidates/807c6e4ceb496c6d92631f8048e3293ddb9e671ad511ca9eae8c1264f1e43a0d.py",
+      "archive_sha256": "807c6e4ceb496c6d92631f8048e3293ddb9e671ad511ca9eae8c1264f1e43a0d",
+      "archive_bytes": 9379,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/candidates/807c6e4ceb496c6d92631f8048e3293ddb9e671ad511ca9eae8c1264f1e43a0d.py",
+      "source_sha256": "807c6e4ceb496c6d92631f8048e3293ddb9e671ad511ca9eae8c1264f1e43a0d",
+      "source_bytes": 9379,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/candidates/bd1bb397c833ef8b60b0b16aa24d0ca5549f339a2f6278d306ea66469d56e996.py",
+      "archive_sha256": "bd1bb397c833ef8b60b0b16aa24d0ca5549f339a2f6278d306ea66469d56e996",
+      "archive_bytes": 6209,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/candidates/bd1bb397c833ef8b60b0b16aa24d0ca5549f339a2f6278d306ea66469d56e996.py",
+      "source_sha256": "bd1bb397c833ef8b60b0b16aa24d0ca5549f339a2f6278d306ea66469d56e996",
+      "source_bytes": 6209,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/candidates/db5eedde5972cb7f64ebd9c971ac162ecb88f44a1eb249ef273895efbd6be746.py",
+      "archive_sha256": "db5eedde5972cb7f64ebd9c971ac162ecb88f44a1eb249ef273895efbd6be746",
+      "archive_bytes": 7196,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/candidates/db5eedde5972cb7f64ebd9c971ac162ecb88f44a1eb249ef273895efbd6be746.py",
+      "source_sha256": "db5eedde5972cb7f64ebd9c971ac162ecb88f44a1eb249ef273895efbd6be746",
+      "source_bytes": 7196,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/candidates/e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b.py",
+      "archive_sha256": "e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b",
+      "archive_bytes": 9994,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/candidates/e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b.py",
+      "source_sha256": "e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b",
+      "source_bytes": 9994,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/frozen/policy.py",
+      "archive_sha256": "e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b",
+      "archive_bytes": 9994,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/frozen/policy.py",
+      "source_sha256": "e0a9b482a8884b1145756c522567b56719d321da063f265d13615f6ef0bd994b",
+      "source_bytes": 9994,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/frozen/freeze.json",
+      "archive_sha256": "56c04610d6abad295f61a9c52fdd20956ca44a78d0e54e328b9c70a82dd186bf",
+      "archive_bytes": 11181,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/frozen/freeze.json",
+      "source_sha256": "56c04610d6abad295f61a9c52fdd20956ca44a78d0e54e328b9c70a82dd186bf",
+      "source_bytes": 11181,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/evaluation/reservation.json",
+      "archive_sha256": "32f8eaf2d12c9fb9b208e73de902ff0edc2755e13aa929f313c3fb3cc1e01155",
+      "archive_bytes": 218,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/evaluation/reservation.json",
+      "source_sha256": "32f8eaf2d12c9fb9b208e73de902ff0edc2755e13aa929f313c3fb3cc1e01155",
+      "source_bytes": 218,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/evaluation/seed-100001877.json",
+      "archive_sha256": "3a6f622acc74bbd98e444527a3c427d2cca228c1808349e2f69cd6968095574e",
+      "archive_bytes": 1005,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/evaluation/seed-100001877.json",
+      "source_sha256": "3a6f622acc74bbd98e444527a3c427d2cca228c1808349e2f69cd6968095574e",
+      "source_bytes": 1005,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/evaluation/seed-100001878.json",
+      "archive_sha256": "76ce4a15651999ea5e15f22d94ed0ce44218df175362dee27aae46d36730a694",
+      "archive_bytes": 1005,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/evaluation/seed-100001878.json",
+      "source_sha256": "76ce4a15651999ea5e15f22d94ed0ce44218df175362dee27aae46d36730a694",
+      "source_bytes": 1005,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/evaluation/seed-100001877.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/evaluation/seed-100001877.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    },
+    {
+      "archive_path": "autonomous/evaluation/seed-100001878.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_bytes": 0,
+      "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/autonomous/private/evaluation/seed-100001878.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "encoding": "byte-identical"
+    }
+  ],
+  "limits": "Compressed SQLite copies retain exact original bytes on decompression, not independently rerun evidence. Local absolute references in RESULT resolve through source_path to portable archive_path in this manifest."
+}
