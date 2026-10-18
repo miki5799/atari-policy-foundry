@@ -1,25 +1,30 @@
 # Current research state
 
-## Blind/Scalar:60private IDs reserved, first Scalar started — 18 October 2026
+## Blind/Scalar: ordinal1 Scalar closed, ordinal2 Blind started — 18 October 2026
 
-Exactly one reviewed reservation completed: Registry187→199, cursor100001949→100002009;
-IDs100001949–100002008. All187prior rows unchanged;12reserved configs/receipts verified.
-[Readback](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/effect/READBACK.json)
-SHA68c741614ddc5acd3286486e329c1c7685734e01d9301276cba972930ba197f8;
-[authentic config hashes/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
-Root started ordinal1 Scalar once at09:08:34UTC, ownerSession73065; supervisor30976,
-nativeLearner31011, Sol6.1/xhigh. [Actual start](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/PAIR01_SCALAR_START.json).
-Root owns polling; no terminal result/finals yet. Eleven other contexts unstarted.
+Ordinal1 Scalar returned825/450 on shared F2=100001957/1958, both natural;
+mean637.5,77973learning+25193final=103166actual frames,0uncertain.
+Explicit held-finish/owned3-tree stop/Capturedrain closed; frozen policy242722fb…,
+runtime unchanged. [Reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal01-scalar/RECONCILIATION.json)
+SHA1e332f200cdd31ed536fa2ecdc3faf8e8f7f51aa8d8063fac13a4561c5dc4921.
+Three actual Scalar replies match permitted private-receipt projections;0history,
+2restricted status outputs, no protected seed literals observed. Native usage unknown;
+no universal isolation claim. Pair1 incomplete: Blind pending, no imputation/cohortmean.
+After pin/closure/unused-target clear, Root started ordinal2 Blind once09:28:21UTC,
+ownerSession18182, supervisor34551/native34583; config1dcbc524… matches reservation.
+Root owns polling.2native starts/1terminal, remaining10contexts unstarted.
+
 Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
 Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;
 Allocation3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f.
-Same prior public brief/facts; only TOOLS/projection differ. First arms fixed
-Scalar/Blind/Blind/Blind/Scalar/Scalar; private A4/B4/F2 shared within pair,
-disjoint across pairs; Explore0/1 reused.100K/7200s each, F2×200K/600s;6Mcap,
-no hardtoken/money cap. Current-policy held finish, no fallback/retry/repair/replacement.
-Initialization may consume an attempt before fold claim, leaving possible nondelivery;
-Blind neutral completion never asserts functional policy. No universal isolation claim.
-[Portable accepted package](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/MANIFEST.json).
+Registry199/Cursor100002009/SHAe58f5042… unchanged;60private start-state IDs
+100001949–100002008, A4/B4/F2 shared within pair/disjoint betweenpairs;
+Explore0/1explicitly reused. Same public facts/brief, only TOOLS/projection differ.
+Sol6.1/xhigh,100K/7200s each,F2×200K/600s,≤6Mcap; no hardtoken/money cap.
+Held current-policy finish; no fallback/retry/repair/replacement or scoregate.
+Initialization may consume attempt before fold claim; nondelivery remains possible.
+[Reservation/configs/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
+Archiver started none; prior cohorts separate, old B2–4remain stopped.
 
 ## Information replication: all six pairs completed — 18 October 2026
 

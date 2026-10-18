@@ -1,6 +1,6 @@
 {
   "paper_blind_scalar_v1_20261018": {
-    "status": "reserved-all12-first-scalar-started",
+    "status": "ordinal1_completed_ordinal2_started",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
@@ -231,7 +231,7 @@
         "config_sha256": "0de3a88b0f098d017a783da012a17d4c2315cc4575b0c9c26b1f45079485381b",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-44c3271fc236-20261018-allocation.json",
         "receipt_sha256": "04b896ea798102a4c7601bd2c2ba882b3b1ba3cb7304266a025c3ae54bcaec2d",
-        "launch_status": "started"
+        "launch_status": "completed"
       },
       {
         "ordinal": 2,
@@ -244,7 +244,7 @@
         "config_sha256": "1dcbc524519ebc074550bb11c477df7fa7711f0b407234c8a6e9abb3707bf497",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-5dd78080d0da-20261018-allocation.json",
         "receipt_sha256": "b80693a23ae55fc225f9c592cf138555be0b71f0f7b2fd3fdf1a873bd0cd1598",
-        "launch_status": "reserved-unused"
+        "launch_status": "started"
       },
       {
         "ordinal": 3,
@@ -384,37 +384,55 @@
     ],
     "new_private_starts_reserved": 60,
     "planned_native_learner_starts": 12,
-    "native_learner_starts": 1,
-    "terminal_learner_results": 0,
+    "native_learner_starts": 2,
+    "terminal_learner_results": 1,
     "current_run": {
-      "schema_version": 1,
-      "ordinal": 1,
+      "ordinal": 2,
       "pair": 1,
-      "arm": "scalar",
-      "run_id": "paper-blind-scalar-v1-44c3271fc236-20261018",
-      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff",
-      "owner": "Root",
-      "actual_exec_session_id": 73065,
-      "owner_evidence": "Root message: exact HANDOVER argv accepted once, Session73065 live; Root owns polling",
-      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff/config.json",
-      "config_sha256": "0de3a88b0f098d017a783da012a17d4c2315cc4575b0c9c26b1f45079485381b",
-      "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
-      "started_at": "2026-10-18T09:08:34.198744+00:00",
-      "supervisor_pid": 30976,
-      "learner_pid": 31011,
-      "model": "gpt-6.1-sol",
-      "reasoning_effort": "xhigh",
-      "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
-      "launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/44c3271fc2364454928f03deb35d09ff/private/learner-launch.json",
-      "launch_sha256": "9ad958dd31e1892575cfc04f8dd3c34bd7eda94b33fc4e656b92b9e8c54957eb",
-      "observed_status_updated_at": "2026-10-18T09:09:36.070323+00:00",
-      "scope": "Actual native launch, not just a reserved config; one Root-owned learner start, no additional start by archiver. No live claim solely from files."
+      "arm": "blind",
+      "run_id": "paper-blind-scalar-v1-5dd78080d0da-20261018",
+      "root_owner_session": 18182,
+      "root_owner_report": "Root accepted exactly-once start after clear; exec yield1000ms live with no stdout; Root owns polling",
+      "supervisor_pid": 34551,
+      "native_pid": 34583,
+      "started_at": "2026-10-18T09:28:21.145868+00:00",
+      "config_sha256": "1dcbc524519ebc074550bb11c477df7fa7711f0b407234c8a6e9abb3707bf497",
+      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/5dd78080d0da4dd4a09c4a4759ec17cb/private/learner-launch.json",
+      "learner_launch_sha256": "7bd59cdc6fa744192be7a0c072dbe3df897dcde0d6acd378a1d396bab912804d",
+      "status_snapshot_updated_at": "2026-10-18T09:29:53.156098+00:00",
+      "state_at_snapshot": "learning",
+      "scope": "Actual native start only; no terminal/final values inferred"
     },
-    "native_frames_consumed_terminal": 0,
+    "native_frames_consumed_terminal": 103166,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "One reviewed reservation; first Scalar then launched exactly once by Root, Session73065. No terminal result or live final-frame total inferred.11other learners unstarted; no retry/repair/replacement. Prior cohorts separate; old B2–4 stopped."
+    "scope": "One of12fixed learners terminal; second exactly-once Root launch accepted.2native starts/1terminal; remaining10unused. Closed terminal103166frames, no live/total-cohort estimate. Pair1Blindpending; no missing-arm imputation, score gate, retry/repair/replacement. Usage unknown, prior cohorts separate.",
+    "native_frame_total_final": 25193,
+    "completed_arm_learning_frames": 77973,
+    "completed_arm_final_frames": 25193,
+    "completed_arm_total_frames": 103166,
+    "completed_arms": [
+      {
+        "ordinal": 1,
+        "pair": 1,
+        "arm": "scalar",
+        "run_id": "paper-blind-scalar-v1-44c3271fc236-20261018",
+        "returns": [
+          825.0,
+          450.0
+        ],
+        "mean": 637.5,
+        "policy_sha256": "242722fb27f0e47b893f16680721c3be94981a1ebe300b6594078c3e823bef25",
+        "learning_frames": 77973,
+        "final_frames": 25193,
+        "total_frames": 103166,
+        "uncertain_frames": 0,
+        "completion": "ready-stopped-and-closed",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal01-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "1e332f200cdd31ed536fa2ecdc3faf8e8f7f51aa8d8063fac13a4561c5dc4921"
+      }
+    ]
   },
   "paper_info_replication_v1_20261018": {
     "status": "completed-all12arms-sixpairs",
