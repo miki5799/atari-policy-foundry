@@ -1,10 +1,18 @@
 > Datierter Fachreview / Vorschlag — 16. Oktober 2026.
 > Status: fachliche Einschätzung zur Studienvorbereitung; kein angenommener Vertrag und keine Startfreigabe.
-> Der ursprüngliche Reviewinhalt einschließlich Quellen und Grenzen ist unverändert übernommen; ausschließlich dieser Statuskopf wurde ergänzt.
+> Der Review vom 16. Oktober bleibt als historischer Planungsstand erhalten; der datierte Nachtrag vom 18. Oktober präzisiert ausschließlich die Vergleichslücke.
 
 # Paperposition: Lernen Coding-Agenten aus eigenen Experimenten?
 
 Stand: 16. Oktober 2026. Begrenzter Literaturvergleich für die Entscheidung über eine neue Studie, keine systematische oder vollständige Neuheitsprüfung. Neun gezielt gewählte Primärarbeiten wurden berücksichtigt; Schwerpunkt ist die engste Atari-Vorarbeit und die Trennung von adaptiver Entwicklung, unabhängiger Programmsuche und zusätzlicher Journalinstruktion. Keine neuen Spielstarts, Modellinferenz, Authentisierung, Reservierungen oder Änderungen am Repository wurden vorgenommen.
+
+## Nachtrag – K4-Suchkontrolle, 18. Oktober 2026
+
+Die konkrete Vergleichslücke ist **unabhängige Programmerzeugung gegen feedbackgestützte serielle Entwicklung bei gleicher Kandidatenzahl K4 und gemeinsamem externem Selektor**. Der Selektor bewertet beide Kandidatenmengen nach derselben Regel auf privaten Auswahldaten; seine Ergebnisse gelangen nicht in die Generierung. Damit wird die Erklärung geprüft, ein höherer Endscore entstehe bereits durch mehrere unabhängige Modellvorschläge und anschließende Auswahl. Gleiche K und Ressourcenobergrenzen bedeuten keine gleichen tatsächlichen Inferenzkosten oder Lernframes.
+
+Kuang et al. optimieren bereits Python-Atari-Policies iterativ mit Traces, Leistungsfeedback und Optimizer-Memory (§3). Ihre Pong-Ablation verändert zugleich vollständige Spielevaluation und gestuftes Feedback (§4.4). In den geprüften Methodenteilen **§§3–4.4 von v1** wurde kein Vergleich unabhängiger gegen adaptive Kandidaten mit gleichem K und gemeinsamem externem Selektor festgestellt. Dies ist eine begrenzte Abgrenzung dieser Fassung, keine vollständige Neuheitsprüfung oder Behauptung über sämtliche verwandten Arbeiten. [Kuang et al., v1, 27. August 2025](https://arxiv.org/html/2508.19506v1)
+
+Ein positiver Kontrast könnte den Zusatz des **Pakets aus Codekontinuität und Gameplayfeedback** gegenüber unabhängiger Suche mit Auswahl stützen. Er isoliert weder Feedback von serieller Revision noch Modellvorwissen und belegt keine Überlegenheit gegenüber anderen adaptiven Suchverfahren. Ein einzelnes Pilotpaar liefert zunächst explorative Evidenz, keine Generalisierung; hier wird kein Ergebnis vorweggenommen. Die folgenden S/B/R-Empfehlungen dokumentieren den historischen Planungsstand vom 16. Oktober, nicht eine Wiederaufnahme der gestoppten alten Serie oder einen Vertrag für den getrennten K4-Piloten.
 
 ## Entscheidung
 
