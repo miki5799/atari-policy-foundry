@@ -1,6 +1,6 @@
 {
   "paper_regime_bridge_v1_20261018": {
-    "status": "reserved_unused_exact_pair_execution_authorized",
+    "status": "controlled_completed_autonomous_started_learning",
     "game": "kingkong",
     "source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
     "scientific_plan_sha256": "269a13435b5ddb88706584b8a6c5d574b27e8ada09e5c5f0fa1808ee0445e0f6",
@@ -18,8 +18,8 @@
     "registry_cursor": 100001879,
     "registry_sha256": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
     "prior_171_rows_unchanged": true,
-    "starts_so_far": 0,
-    "game_frames_so_far": 0,
+    "starts_so_far": 5,
+    "game_frames_so_far": 44624,
     "planned_native_frames_max": 930000,
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
@@ -31,6 +31,56 @@
     "direct_exact_human_authorization": {
       "source": "send_user_message_question_reply [request_user_input_async,call_2fbc476c7aab46e6a07307720499a1ee,0] in Rootchat01a1448c-2935-7b30-a251-ea6414fbd455",
       "answer": "solche vergleiche sind ok"
+    },
+    "historical_prestart_counters": {
+      "native_starts": 0,
+      "game_frames": 0,
+      "scope": "Historical committed prestart cut; not current execution."
+    },
+    "game_frames_so_far_scope": "Confirmed controlled-only frames; ongoing autonomous usage excluded, not aggregate end-use.",
+    "controlled_consumption": {
+      "native_generation_starts": 4,
+      "a_episode_calls": 6,
+      "learning_charged_native_frames": 30000,
+      "learning_observed_native_frames": 30000,
+      "final_episode_calls": 2,
+      "final_actual_native_frames": 14624,
+      "actual_native_frames_total": 44624,
+      "f_seeds": [
+        100001877,
+        100001878
+      ],
+      "final_returns": [
+        150.0,
+        50.0
+      ],
+      "final_episode_ends": [
+        "natural",
+        "natural"
+      ],
+      "primary_mean": 100.0,
+      "c4_policy_sha256": "58ec96e963c48ca59186defbc98616b0468159ba08ecec3bfb412408eafe1134",
+      "outer_receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/outer-receipt.json",
+      "outer_receipt_sha256": "72e7ad9b4a809f27197e9105757a6464e4c86958b60dbcd4feaa613d7c728b53",
+      "final_result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/controlled/final/result.json",
+      "final_result_sha256": "d0ba867f8a823805372ae7e80a86bdde569e60f2215c926072233782b8de2e86",
+      "no_uncertain_charges": true,
+      "broker_closed_and_checkpointed": true
+    },
+    "autonomous_start": {
+      "native_learner_starts": 1,
+      "started_at": "2026-10-18T04:14:57.523581+00:00",
+      "native_learner_pid": 68078,
+      "owner_session": 78518,
+      "status": "learning_at_cut",
+      "end_use_unknown_until_terminal": true,
+      "launch_record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/AUTONOMOUS_LAUNCH.json",
+      "launch_record_sha256": "96081a49406321b3d849ba320c162670aa65603cf9fbe7fb6199590246f8822b"
+    },
+    "agent_autonomous_launch_rejection": {
+      "before_CreateProcess": true,
+      "native_starts": 0,
+      "scope": "Agent attempt rejected; Root accepted unchanged launch separately."
     }
   },
   "paper_briefing_replay01_20261018": {
