@@ -1,14 +1,15 @@
 # Paperstudie: aktueller Einstieg
 
-Ordinal9 Scalar closed with0/0 valid natural finals;60936learning+12050final
-=72986Frames,0uncertain. Explicit held-finish/owned3 stop/Drain,64settledcheckpointed
-reservations;policy66364367…/runtime unchanged. [Ordinal9 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal09-scalar/RECONCILIATION.json), SHA82693ec305b0bb1ce878e9d814c5505a333114557c3380f328d39689c0e19a8b.
-Actual Scalaritems15/19/26 match saved projected replies;status time/cap/attempts only,
+Pair5 complete: Scalar0/0 versus Blind0/0, all valid natural; S−B0/0,mean0.
+Ord10closed60976learning+14030final=75006Frames,0uncertain; explicit held-finish/
+owned3 stop/Drain,66settledcheckpointed reservations;policy5b33342e…/runtime unchanged.
+[Ordinal10 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal10-blind/RECONCILIATION.json), SHA9c08f1b4315f21a238edda1ca7b59247e08e15b6f5851d532c0f95bce99151f3.
+Actual Blinditems16/20/21 match neutral saved replies;status time/attempts only,
 0history. Native usage unknown; no universal isolation claim.
 
-Ordinal10 Blind started once12:58:16.004349UTC, ownerSession91865,
-Supervisor50723/Native50746.11nativeStarts/10terminalAttempts:9complete+1failure;
-723825closedFrames. Ord11–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
+Ordinal11 Scalar started once13:05:07.041628UTC, ownerSession89417,
+Supervisor50974/Native50997.12nativeStarts/11terminalAttempts:10complete+1failure;
+798831closedFrames. Only Ord12unstarted, authorized. Source441b6743/Scientific2bd35607…,
 Registry200/eb1861aa…/cursor100002009 unchanged. Same Sol6.1/xhigh,100K7200/F2×200K600,
 max13allattempts/6M; no hardtoken/moneycap or further retry/repair/replacement.
 [User amendment/exact argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
