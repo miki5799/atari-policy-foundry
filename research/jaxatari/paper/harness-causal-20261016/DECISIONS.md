@@ -2,6 +2,14 @@
 
 Stand: 18. Oktober 2026. Aktuelle Entscheidungen und historische Planungsstände; dieses Dokument autorisiert keine weiteren Starts. Der vollständige Auftrag steht in [CHARTER.md](CHARTER.md).
 
+## Zur Vorbereitung angenommen: ein unabhängige-Suche-vs-Revision-Pilot
+
+Der [wissenschaftliche Pilotvertrag](diagnostics/search-baseline-v1/proposal01/SCIENTIFIC_PLAN.json) (SHA `1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0`) fixiert genau ein frisches S/R-Paar: K=4 je Arm, Sol6.1/xhigh, vollständige gemeinsame öffentliche Fakten und PolicyAPI,900s je Generierung/7200s Vorfinal. S erzeugt unabhängige Kandidaten; R erhält eigenen Codeverlauf und skalare A-Rückmeldung. Der Kontrast bündelt Codekontinuität und Feedback. Frühere Blind/Scalar-Werte identifizieren keine transitive Zerlegung und werden nicht gepoolt.
+
+**A2/V3 mit je10K Frames pro Episode** ersetzen die vorgeschlagenen5K: Es fehlt ein ausreichender Rangsignalbeleg für5K; Altcode ist kein wissenschaftlicher Grund zur zusätzlichen Horizontverkürzung. Das gemeinsame V3-Best-of-K-Verfahren folgt erst nach Bankfreeze; vollständiges gültiges V3, höchstes Mittel, Tie kleinster Platz. Beide ausgewählten Policies erhalten gemeinsames privates F2 bis200K je Episode. Keine historischen Kandidaten, Panels oder Fallbacks. Pro Arm200K Entwicklung+400K Final, gesamt höchstens **8nativeStarts/44Episoden/1,2MFrames**. Gleiche Caps sind keine Token-/Kostenfairness.
+
+Ziel ist die neue vollständige Selektorroute und Delivery, keine weitere Generierungsdiagnose oder Effektbestätigung. Keine Scorefreigabeschwelle, Wiederholung, Reparatur, Retry oder Ersatz; fehlende Policy/Panel bleibt fehlend, nicht0. Ein Pilotpaardelta ist deskriptiv. **Keine automatische Sechs-Paar-Fortsetzung**: Umfang und Generalisierung werden später gemeinsam entschieden. Hier nur wissenschaftliche Vorbereitung; neue Source-/Briefpins, authentische Reservierung, ausführbare Pläne und konkrete Startentscheidung stehen noch aus. Diese Dokumente starten und reservieren nichts.
+
 ## Abgeschlossene Informationskohorten und aktuelle Interpretation — 18. Oktober 2026
 
 Die getrennten explorativen Kohorten sind abgeschlossen. [Blind/Scalar](diagnostics/blind-scalar-v1/RESULT.json) liefert sechs Qualitäts-Paardifferenzen Scalar−Blind +475/+12,5/+312,5/+225/0/+100: Mittel **+187,5**, fünf positive Paare, eine Gleichheit. [Scalar/Trajectory](diagnostics/info-replication-v1/RESULT.json) liefert −100/+50/+712,5/−212,5/+562,5/+875: Mittel **+314,58**, vier positive, zwei negative Paare. Je Kohorte zwölf Policies/24 gültige natürliche Finals; kein Pooling, keine gemeinsame Scalar-Kontrolle und kein Dreiarmranking. Der frühere Einzelpilot bleibt separat.

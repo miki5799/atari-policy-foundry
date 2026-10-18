@@ -1,5 +1,9 @@
 # Current research state
 
+## Independent search versus feedback revision: one-pair pilot preparation only — 18 October 2026
+
+[Scientific plan](research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/proposal01/SCIENTIFIC_PLAN.json), SHA `1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0`, and [READY](research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/proposal01/READY.md) specify K4 per arm, common best-of-K V3 selection, fresh A2/V3/F2,900s generation/7200s prefinal and10K A/V episodes. Two200K-development plus400K-final search caps give **8 native starts/44 episodes/1.2M frames maximum**. This is the code-continuity-plus-feedback package versus independent candidates, not an isolated feedback effect. Preparation only: no new reservations, models or games; source/brief/executable-plan pins remain pending the separate runtime revision. No score gate, pilot repetition or automatic six-pair continuation; follow-up size is a later generalization decision. Existing results and old SBR B2–4 remain separate/stopped.
+
 ## Blind/Scalar: six policy-quality pairs complete — 18 October 2026
 
 All six policy-quality pairs complete: Scalar-minus-Blind paired F2 means
