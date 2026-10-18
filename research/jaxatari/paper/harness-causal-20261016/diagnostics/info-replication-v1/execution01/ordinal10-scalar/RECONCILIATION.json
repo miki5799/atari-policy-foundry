@@ -203,17 +203,6 @@
   },
   "no_additional_starts_by_archiver": true,
   "auth_contents_recorded": false,
-  "pair4_result": {
-    "status": "scalar_complete_trajectory_pending",
-    "scalar_returns": [
-      600.0,
-      1225.0
-    ],
-    "scalar_mean": 912.5,
-    "trajectory_returns": null,
-    "trajectory_minus_scalar_mean": null,
-    "scope": "no missing-value imputation/interim cohort estimate/pilot pooling"
-  },
   "next_run": {
     "ordinal": 11,
     "pair": 6,

@@ -598,7 +598,7 @@
         "uncertain_frames": 0,
         "completion": "ready-stopped-and-closed",
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal10-scalar/RECONCILIATION.json",
-        "reconciliation_sha256": "51dd901031cbb2b5c73e1640052a4fd2b23d60b98f4d0b26f67ac4ebab21344e"
+        "reconciliation_sha256": "f94952f7243c8ab25a3d294d961eab0cfff844cca02c2b3bdb47c34aae55e94d"
       }
     ],
     "completed_pairs": 5,
