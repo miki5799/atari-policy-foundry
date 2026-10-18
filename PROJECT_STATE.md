@@ -1,25 +1,23 @@
 # Current research state
 
-## Information replication: four pairs closed; pair5 Trajectory started — 18 October 2026
+## Information replication: nine arms closed; pair5 Scalar started — 18 October 2026
 
-Ordinal8 / pair4 Trajectory returned450/950 (mean700) on F2 starts100001927/1928;
-Scalar600/1225 (mean912.5), all natural. Pair4 T−S−150/−275, mean−212.5.
-72815 learning +17910 final =90725 frames, zero uncertain; held-finish/owned3
-stop/drain closed, policye894f988…/runtimee6090bd5… unchanged.
-148 own-history calls on10episodes; saved replies/public history fields checked;
-full Native JSON match for Exploration/finalStatus, A/B not fully echoed.
-No protected seed identities observed; native usage totals unknown.
-No universal channel-isolation or mechanism claim.
-[Ordinal8 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal08-trajectory/RECONCILIATION.json).
-Root started ordinal9 / pair5 Trajectory once, owner session67206; actual native
-start recorded, no final values inferred. Eight completed arms:572044 learning
-+140165 final =712209 frames. Pair1–4 T−S means−100/+50/+712.5/−212.5;
-two other pairs pending, no six-pair estimate or pilot pooling.
-Other3 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
-12contexts/6pairs≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
-60 reserved start-state IDs, paired A4/B4/F2 and disjoint private rosters;
-Explore0/1 reused. No retry/repair/replacement/score gate; old B2–4 stopped.
-Root owns polling/next starts; archiver started none.
+Ordinal9 / pair5 Trajectory returned1775/750 (mean1262.5) on F2 starts100001937/1938,
+both natural.80874 learning +26500 final =107374 frames, zero uncertain;
+held-finish/owned3 stop/drain closed, policy098bab05…/runtimee6090bd5… unchanged.
+Three async panels, five result polls, three releases;163 own-history calls on10episodes.
+All three terminal replies content-match captured Native JSON and whitelist projection;
+observed running reply contains no episode prefix. Saved20231history rows use public fields;
+no protected seed identities observed. Usage unknown; no universal channel-isolation claim.
+[Ordinal9 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal09-trajectory/RECONCILIATION.json).
+Root started ordinal10 / pair5 Scalar once, owner session50275; supervisor15375/native15406,
+07:53:13.552891UTC. Startup TOOLS differs only by existing UTC-placeholder materialization.
+Nine completed arms:652918 learning +166665 final =819583 frames. Pair5 Scalar pending,
+no imputation or six-pair estimate; prior pilot separate. Other2contexts reserved-unused.
+Source73f652fe/Scientific367cf014… unchanged;12contexts/6pairs≤6Mframes;
+Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.60reserved start-state IDs,
+paired A4/B4/F2/disjoint private rosters; Explore0/1reused. No retry/repair/replacement/
+score gate; old B2–4 stopped. Root owns polling/next starts; archiver started none.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
