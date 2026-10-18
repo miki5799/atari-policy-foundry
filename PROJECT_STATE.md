@@ -1,20 +1,20 @@
 # Current research state
 
-## Blind/Scalar: pair1 closed, ordinal3 Pair2Blind started — 18 October 2026
+## Blind/Scalar: ordinal3 Pair2Blind closed, ordinal4 Scalar started — 18 October 2026
 
-Pair1 Scalar825/450 versus Blind300/25 on shared F2=100001957/1958;
-all4finals natural. Scalar−Blind525/425, run-mean difference475 is descriptive
-for this pair only; no complete-cohort estimate/significance/prior-cohort pooling.
-Ordinal2 Blind60459learning+11465final=71924frames; pair1total175090,
-0uncertain. Both held-finish/owned-tree stop/Capturedrain closed; runtime unchanged.
-[Ordinal2 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal02-blind/RECONCILIATION.json)
-SHAe4761655fcc27ce21f356c4a9c19554d7af02dce5f83449445833c33622eea37.
-Blind native result items17/22/24 show only neutral completion/role/sourceSHA/
-opaquejob/time/attempts; no outcome fields in observed replies,0history calls.
-Native usage unknown. Observation coverage is not universal isolation proof.
-Root started ordinal3 Pair2Blind once at2026-10-18T09:39:18.348175+00:00,
-ownerSession36727, supervisor37324/native37353; config406ee79e….
-Root owns polling.3native starts/2terminal, remaining9contexts unstarted.
+Ordinal3 Blind returned0/0 on shared F2=100001967/1968, both valid natural;
+67750learning+13986final=81736actual frames,0uncertain. Held-finish/owned3-tree
+stop/Capturedrain closed; policy3a89d1ba…/runtime unchanged.
+[Ordinal3 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal03-blind/RECONCILIATION.json)
+SHAf158a222337583877861247726ac77c2050dae1cca2e55e2b84d767b0791d1c8.
+Actual job acknowledgements15/27/30 and terminal results16/28/31 match saved
+replies; only neutral completion/role/sourceSHA/opaquejob/time/attempts,
+no observed outcome fields,0history/status calls. Native usage unknown;
+observation coverage is not a universal isolation proof. Pair2Scalar pending,
+no imputation/interim cohort aggregation/scoregate.3terminal arms256826frames;
+4native starts. Root started ordinal4 Scalar once2026-10-18T10:00:05.719646+00:00,
+ownerSession34132/PIDs41820,41847, configf7d64cd8…; Root owns polling.
+Remaining8contexts unstarted; no starts by archiver.
 
 Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
 Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;
