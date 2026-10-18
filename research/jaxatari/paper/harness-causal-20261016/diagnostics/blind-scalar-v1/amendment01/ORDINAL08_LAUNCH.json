@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ordinal": 8,
+  "pair": 4,
+  "arm": "scalar",
+  "run_id": "paper-blind-scalar-v1-9e43fcb2771c-20261018",
+  "owner": "runtime_readiness",
+  "exec_session": 56837,
+  "exec_accepted_live_after_seconds": 1,
+  "recorded_at": "2026-10-18T12:33:19.394405+00:00",
+  "supervisor_pid": 50121,
+  "native_pid": 50144,
+  "started_at": "2026-10-18T12:33:11.281350+00:00",
+  "state_at_artifact_read": "learning",
+  "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/private/learner-launch.json",
+  "launch_sha256": "4a1814aa95d9f78301fa856a18d3dc66916cb2ac200cf64f97bf51121e0d94f0",
+  "config_sha256": "56e9c809a904acf3bbd862acb84b463483a67958aa3cf77d540ae7e7800b6767",
+  "scope": "Actual launch artifact; liveness from owner ExecSession, not solely files. No duplicate start."
+}

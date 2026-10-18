@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-18T12:33:06.678700+00:00",
+  "attempt_consumed_before_launch": true,
+  "authorization": "Direct human continuation after quota lifted; Root exact HANDOVER acceptance and subsequent Ord7\u201312 comparability clearance.",
+  "start": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-blind-scalar-20261018/research/jaxatari/scaffolds/common/supervisor.py",
+      "--config",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/config.json"
+    ],
+    "arm": "scalar",
+    "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/config.json",
+    "config_sha256": "56e9c809a904acf3bbd862acb84b463483a67958aa3cf77d540ae7e7800b6767",
+    "continuation_position": 4,
+    "cwd": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-blind-scalar-20261018",
+    "native_reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e/reservation.json",
+    "native_reservation_sha256": "56e9c809a904acf3bbd862acb84b463483a67958aa3cf77d540ae7e7800b6767",
+    "ordinal": 8,
+    "pair": 4,
+    "position_within_pair": 2,
+    "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-9e43fcb2771c-20261018-allocation.json",
+    "receipt_sha256": "d3276da604ea4b948669edd25785b9fa8e61ace31c866f3e5fc292d5d277dd8f",
+    "run_id": "paper-blind-scalar-v1-9e43fcb2771c-20261018",
+    "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/9e43fcb2771c449c978ecb4c9c2b652e",
+    "status": "reserved-unused-awaiting-Root-launch-review"
+  }
+}

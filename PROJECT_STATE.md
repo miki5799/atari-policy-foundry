@@ -1,23 +1,23 @@
 # Current research state
 
-## Blind/Scalar: ordinal6 closed; ordinal7 Blind running — 18 October 2026
+## Blind/Scalar: ordinal7 closed; ordinal8 Scalar running — 18 October 2026
 
-Ordinal6 Scalar closed with150/475 natural finals;74035learning+14552final
-=88587Frames,0uncertain. Explicit held-finish/owned3 stop/Drain and76settled
-checkpointed reservations. Policy8dced95e…/runtime unchanged. [Ordinal6 raw evidence](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal06-scalar/RECONCILIATION.json), SHA29f6d08270b0f2aaca3aa44f3e998ab941384e1b10b87b6c97e76d98de297ea6.
-Actual Scalaritems12/17/21 match saved projected panels;Status23 neutral,0history.
-Native usage unknown; no universal isolation claim. Pair3 quality includes the one
-explicitly authorized fresh Blind replacement0/0; S−B150/475,mean312.5,descriptive.
-Original quota failure0Frames remains unchanged in methods/artifacts; no score choice.
+Ordinal7 Blind closed with75/175 natural finals;65944learning+13606final
+=79550Frames,0uncertain. Explicit held-finish/owned3 stop/Drain;68settled
+checkpointed reservations, policyc72993de…/runtime unchanged.
+[Ordinal7 raw evidence](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal07-blind/RECONCILIATION.json), SHAb92acfe2b254a0e9c58d6b17076c9ab897e9e4dbfa9514fd85eb91c211281144.
+Actual Blinditems15/20/21 match neutral replies,3evaluate/0history;usageunknown.
 
-Ordinal7 Blind started once12:24:58.089820UTC, ownerSession33851,
-Supervisor49853/Native49875.8nativeStarts/7terminalAttempts:6complete+1failure;
-494281closedFrames. Ord8–12 authorized, unstarted. Source441b6743/Scientific2bd35607…,
+Ordinal8 Scalar started once12:33:11.281350UTC, ownerSession56837,
+Supervisor50121/Native50144.9nativeStarts/8terminalAttempts:7complete+1failure;
+573831closedFrames. Ord9–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
 Registry200/eb1861aa…/cursor100002009 unchanged. Same Sol6.1/xhigh,100K7200/F2×200K600,
-max13allattempts/6M; no hardtoken/moneycap, further retry/repair/replacement or scoregate.
-[User amendment and exact argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
-Root accepted comparability and resumed Ord7–12; original evidence retained.
-Old B2–4 remain stopped; unresolved integrity defects suspend further starts.
+max13allattempts/6M; no hardtoken/moneycap or further retry/repair/replacement.
+[User amendment/exact argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Six independent pair-quality values remain the analysis focus; the original0Frame
+quota failure and one explicitly authorized fresh replacement stay in methods/artifacts.
+No score selection or interim cohort estimate. Old B2–4 stopped; unresolved
+integrity defects suspend further starts.
 
 ## Information replication: all six pairs completed — 18 October 2026
 
