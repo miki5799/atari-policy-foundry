@@ -33,6 +33,14 @@ Die historischen Scores motivieren die Frage, welche Bedingungen agentengestütz
 
 Eine vorab bestimmte erste S-Policy dient als Z-Referenz für Einmalgenerierung. Sie ist kein weiterer unabhängiger Learner und identifiziert keinen Anteil des Modellvorwissens. Ein späterer Modellvergleich ist eine zusätzliche Generalisierungsfrage, keine Voraussetzung für jeden lokalen Komponentenbefund.
 
+### Zukünftige Frage: Trajectory-versus-Scalar — unbeschlossen
+
+Kandidat: unabhängige autonome Learner im gleichen Evaluate-only-Regime randomisiert vergleichen. Werkzeuge, PolicyAPI, persistente Memorymöglichkeiten, Fakten und Budgets bleiben gleich; beide erhalten denselben skalaren Evaluationsbericht, nur eine Bedingung zusätzlich Evaluationstrajektorien. Direkte Reset/Observe/Step-Zugriffe wären in beiden gleich geschlossen. Der Claim beträfe zusätzliche bereitgestellte Trajektorien in diesem eingeschränkten Regime, weder Feedbackfreiheit noch den unveränderten Vollharness.
+
+Nötig wäre eine serverseitige Projektion sämtlicher öffentlicher Antworten vor Mailbox, Polling, History und lokalen Antwortkopien; eine CLI-Rewardmaske genügt nicht. Gemeinsame Status-, Budget-, Laufzeit- und Fehlerkanäle bleiben ausdrücklich erhalten. Vor einer Studienentscheidung sind Codeausgaben und gezielte Fehler als weitere potenzielle Trajektorienexfiltration zu berücksichtigen; deren Nutzbarkeit ist hier nicht nachgewiesen. Kein OS-Audit wird daraus abgeleitet.
+
+Quellen bei `8d115e…`: [Brokerantworten](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/broker.py:425), [History](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/scaffolds/common/experiments.py:270), [Workerantworten](/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-regime-bridge-20261017/research/jaxatari/policy_worker.py:69). Dies bleibt unbeschlossen, ändert die laufende Brücke nicht und ist kein Implementierungsauftrag.
+
 ## Was wir übernehmen
 
 Der ursprüngliche Journalpilot bleibt abgeschlossen: sechs Zuweisungen, fünf Finalpanels, ein technischer Ausfall; Paardifferenzen +412,5 / fehlend / −275. Das Zweipaarmittel +68,75 bleibt selektive Beschreibung. Er informiert Machbarkeit, Fehlerrichtlinie und die Unterscheidung von Instruktion und tatsächlicher Gedächtnisnutzung. Er bestätigt keine neue Hypothese unabhängig.
