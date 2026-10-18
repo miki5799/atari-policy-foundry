@@ -1,24 +1,25 @@
 # Current research state
 
-## Information replication: eleven arms closed; final Trajectory arm started — 18 October 2026
+## Information replication: all six pairs completed — 18 October 2026
 
-Ordinal11 / pair6 Scalar returned275/125 (mean200) on F2 starts100001947/1948,
-both natural.73114 learning +17002 final =90116 frames, zero uncertain;
-held-finish/owned3 stop/drain closed, policy73c26965…/runtimee6090bd5… unchanged.
-Three actual Scalar evaluation replies fully content-match Nativeitems16/25/37
-and whitelist projection; statusitem11 budget-only;0history requests.
-No protected seed identities observed; native usage totals unknown.
-No universal channel-isolation or mechanism claim.
-[Ordinal11 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal11-scalar/RECONCILIATION.json).
-Root started ordinal12 / pair6 Trajectory once, owner session85611;
-supervisor22386/native22418, 2026-10-18T08:20:58.445815+00:00. No final values inferred.
-Eleven completed arms:791291 learning +202799 final =994090 frames. Five pairs complete;
-pair6 Trajectory pending, no six-pair estimate/imputation/pilot pooling.
-All12contexts started; no retries/repair/replacement or other starts planned.
-Source73f652fe/Scientific367cf014…/6Mcap unchanged;
-Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.60reserved start-state IDs,
-paired A4/B4/F2/disjoint private rosters; Explore0/1reused. No score gate;
-old B2–4 stopped. Root owns final-arm polling; archiver started none.
+All12fresh GPT-6.1-Sol/xhigh Learners delivered current policies;24/24F2 finals
+ended naturally. Trajectory-minus-Scalar pair means:−100,+50,+712.5,−212.5,+562.5,+875;
+mean314.5833, sampleSD(n−1)459.0354, range−212.5…875. Arm means750Trajectory/
+435.4167Scalar. Descriptive six-pair result; prior pilot separate, no significance,
+equivalence, robust generalized effect or mechanism claim.
+[RESULT: all raw returns/pins/costs](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/RESULT.json).
+Learning865091 +final220485 =1085576actual frames versus6Mcap;0uncertain.
+All held-finish/owned-tree stop/drain closures verified. Native token/request/retry/
+money totals remain unknown, not zero. Trajectory historycalls159/162/136/148/163/149;
+Scalar0. Actual response-match coverage retained per arm; no universal isolation proof.
+Ordinal12 returned1950/200,73800learning+17686final=91486frames;
+149own-history calls/18462saved transitions, then permitted untested post-B revision.
+[Ordinal12 reconciliation](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal12-trajectory/RECONCILIATION.json).
+Source73f652fe/Scientific367cf014…/Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
+60reserved start-state IDs, private A4/B4/F2 shared within pair/disjoint across pairs;
+Explore0/1explicitly reused. Shared RNGinitialconditions are not identical trajectories.
+STOP:12preassigned attempts terminal, no retry/repair/replacement/additional start;
+old B2–4 remain stopped. Archiver started none; foreign coordination work preserved.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
