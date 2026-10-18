@@ -1,22 +1,23 @@
 # Current research state
 
-## Information replication: three arms closed; pair2 Trajectory started — 18 October 2026
+## Information replication: two pairs closed; pair3 Trajectory started — 18 October 2026
 
-Ordinal3 / pair2 Scalar returned 275/300 (mean287.5) on F2 starts100001907/1908,
-both natural. 73813 learning +14196 final =88009 frames, zero uncertain.
-Policy9f580aff…/runtimee6090bd5… unchanged; held-finish/owned3 stop/drain closed.
-Observed three scalar evaluation replies and two status outputs have permitted
-fields; no history calls. Native token/request/retry/money totals remain unknown.
-[Ordinal3 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal03-scalar/RECONCILIATION.json).
-Root accepted next-start-clear and started ordinal4 / pair2 Trajectory once,
-owner session26783; actual native start recorded, no final values inferred.
-Three completed arms consumed224002 learning +48807 final =272809 frames.
-Pair1 T−S remains−175/−25 (mean−100); pair2 and the six-pair contrast are pending.
-Other8 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged,
-12 contexts /6 pairs ≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
+Ordinal4 / pair2 Trajectory returned550/125 (mean337.5) on F2 starts100001907/1908,
+with Scalar275/300 (mean287.5); all natural. Pair2 T−S +275/−175 (mean+50).
+79906 learning +12599 final =92505 frames, zero uncertain; held-finish/owned3
+stop/drain closed, frozen policy3344555a…/runtimee6090bd5… unchanged.
+162 own-history calls on10episodes; saved rows contain public sensor fields,
+no protected seed identities observed. Native usage totals unknown. Scope:
+observed use/response projection, no universal channel isolation or mechanism claim.
+[Ordinal4 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal04-trajectory/RECONCILIATION.json).
+Root started ordinal5 / pair3 Trajectory once, owner session12467; actual native
+start recorded, no final values inferred. Four completed arms:303908 learning
++61406 final =365314 frames. Pair1 T−S mean−100; no six-pair estimate or pilot pooling.
+Other7 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
+12contexts/6pairs≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
 60 reserved start-state IDs, paired A4/B4/F2 and disjoint private rosters;
-Explore0/1 reused. No retry/repair/replacement/score gate; prior pilot separate.
-Old B2–4 stopped. Root owns polling/next starts; archiver started none.
+Explore0/1 reused. No retry/repair/replacement/score gate; old B2–4 stopped.
+Root owns polling/next starts; archiver started none.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
