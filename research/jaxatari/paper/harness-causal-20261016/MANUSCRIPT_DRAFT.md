@@ -91,6 +91,17 @@ Define practical relevance δ and target precision before observing confirmation
 
 ## 6. Historical evidence and current execution results
 
+These separate probes answer different questions; they are not pooled, and none identifies a causal feedback effect.
+
+| Question | Unit and scope | Observed finding | Supported interpretation |
+| --- | --- | --- | --- |
+| Can the original S/B/R block deliver? | [Stopped block](diagnostics/execution01/BLOCK1_CLOSEOUT.json): nine native starts, no gameplay | Zero policies | Delivery failed; arm performance remains unidentified. |
+| Can 900s permit end-to-end delivery? | [One generation](diagnostics/feasibility90001/RESULT.json), then one 5K episode | Admitted policy after 486s; measured return zero | Execution feasible in this case, without useful-performance evidence. |
+| Can feedback enter a revision cycle? | [One B/R pair](diagnostics/feedback-feasibility01/RESULT.json); shared parent and two-start 5K panel | Both delivered; R scored above B | Working cycle and local variation; fixed order and one pair limit interpretation. |
+| Does the revision finding recur? | [Three fresh B/R context pairs](diagnostics/feedback-reproducibility01/RESULT.json); same parent, one shared two-start panel | All six delivered; mostly zeros, one positive paired gap | Generation variability conditional on this parent/panel; episodes are nested measurements. |
+| What changes with fuller public documentation? | [Three from-scratch Short/Full pairs](diagnostics/briefing-ablation01/RESUMED_RESULT.json); one common 200K two-start panel | Five policies, one operator abort; one Full policy scored | Documentation package includes text length; missing partner retained, no robust effect established. |
+| What happened in two fixed policies? | [Posthoc replay](diagnostics/briefing-replay01/RESULT.json): two reused episodes, zero new policies | Prior 300 versus zero returns reproduced | Selected temporal case description, not independent replication or action causality. |
+
 The [existing-evidence review](EXISTING_EVIDENCE.md) covers four historical cohorts. The four-game A2/v4.1.2 comparison has one learner per game/scaffold cell and confounded sticky dynamics, projections, access, and actual budgets. A3.2 has three learners per game and demonstrates observed between-learner variability. The three “20M” additions consumed less than their nominal caps and do not establish a scaling effect. None supplies S/B/R identification.
 
 The completed journal pilot assigned six learners in three pairs, produced five final panels, and had one telemetry-admission failure. Journal-minus-control differences were +412.5, missing, and −275 raw JAXAtari points. The two-complete-pair mean, 68.75, is selected description, not the unavailable three-pair primary or evidence of journal benefit. Controls could keep notes; assignment does not establish memory use.
