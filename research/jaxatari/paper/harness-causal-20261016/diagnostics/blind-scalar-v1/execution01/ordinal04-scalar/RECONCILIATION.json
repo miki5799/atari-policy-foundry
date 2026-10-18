@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "status": "ordinal4_pair2scalar_completed_next_blind_started_by_Root",
+  "recorded_at": "2026-10-18T10:11:16.776422+00:00",
+  "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+  "scientific_plan_sha256": "2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc",
+  "ordinal": 4,
+  "pair": 2,
+  "arm": "scalar",
+  "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
+  "terminal": {
+    "root_owner_session": 34132,
+    "root_owner_session_exit_code": 0,
+    "session_owner": "Root",
+    "native_processes_started": 1,
+    "native_exit_code": -9,
+    "stop_reason": "explicit_finish",
+    "lifecycle": "verified owned3-tree stop/no ownership loss; NativeCapture drained/threadsclosed; held-finish ready-stopped-and-closed",
+    "policy_sha256": "adf81e5a5ab39b20d96e9469d8e9292889339bf0f3b04304d7e25254abd3f86e",
+    "policy_bytes": 14631,
+    "config_sha256": "f7d64cd83913b095e9f8328fe68f443df5adb170b36f4b939d1850d296cca7e2",
+    "runtime_manifest_sha256": "b38b48a1432cde395bdbb766b9ca70e1a2277fc5ef0947452e119be48460d005",
+    "runtime_and_policy_unchanged": true,
+    "learning_native_frames": 61046,
+    "final_native_frames": 12080,
+    "total_native_frames": 73126,
+    "uncertain_native_frames": {
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0
+    },
+    "final_seeds": [
+      100001967,
+      100001968
+    ],
+    "final_returns": [
+      0.0,
+      25.0
+    ],
+    "final_episode_native_frames": [
+      6136,
+      5944
+    ],
+    "final_episode_ends": [
+      "natural",
+      "natural"
+    ],
+    "primary_mean": 12.5,
+    "scoring_status": "complete",
+    "completed_at": "2026-10-18T10:07:29.551941+00:00",
+    "native_usage": null,
+    "native_usage_scope": "unobserved-aborted-turn-may-lack-usage",
+    "complete_provider_transport": null
+  },
+  "accounting": {
+    "closed_accounting": {
+      "charged_native_frames": 61046,
+      "execution_observed_native_frames": 61046,
+      "completed_native_frames": 61046,
+      "public_history_native_frames": 61046,
+      "uncertain_reserved_native_frames": 0,
+      "uncertain_settled_native_frames": 0,
+      "uncheckpointed_settled_native_frames": 0,
+      "uncertain_charged_native_frames": 0,
+      "native_frame_budget": 100000,
+      "public_history_bytes": 8157440,
+      "development_folds": {
+        "exploration": {
+          "seeds": [
+            0,
+            1
+          ],
+          "reusable": true
+        },
+        "validation-a": {
+          "folds_total": 1,
+          "folds_consumed": 1,
+          "folds_remaining": 0
+        },
+        "validation-b": {
+          "folds_total": 1,
+          "folds_consumed": 1,
+          "folds_remaining": 0
+        }
+      },
+      "durable_receipt_bytes": 18350,
+      "durable_receipts": 5
+    },
+    "ledger_reservation_states": {
+      "settled": 64
+    },
+    "ledger_settlements_count": 64,
+    "all_settlements_checkpointed": true,
+    "receipt_states": {
+      "completed": 5
+    },
+    "durable_checkpoint_failed": false,
+    "broker_close_errors": [],
+    "telemetry_failure_type": null
+  },
+  "clocks": {
+    "started_at": "2026-10-18T10:00:05.719646+00:00",
+    "learning_finished_at": "2026-10-18T10:07:19.237398+00:00",
+    "finished_at": "2026-10-18T10:07:29.551941+00:00",
+    "wall_learning_seconds_from_UTC": 433.517752,
+    "wall_total_seconds_from_UTC": 443.832295,
+    "end_to_end_monotonic_seconds": null,
+    "scope": "UTC differences only; no reconstructed monotonic duration"
+  },
+  "information_observation": {
+    "request_operation_counts": {
+      "status": 2,
+      "evaluate": 3
+    },
+    "receipt_states": {
+      "completed": 5
+    },
+    "actual_scalar_response_proofs": [
+      {
+        "role": "exploration",
+        "max_decisions": 2500,
+        "episode_count": 2,
+        "saved_reply_file": "exploration.json",
+        "native_items": [
+          "item_13"
+        ],
+        "policy_sha256": "b08f813ff1631bacacbd61ca3c5fda5cc7e8eac7f56f3aa54a5ed5ea8ce06b75",
+        "saved_reply_matches_native_capture": true,
+        "private_result_projection_content_matches_saved_reply": true,
+        "episode_fields": [
+          "decisions",
+          "episode",
+          "episode_end",
+          "native_frames",
+          "return",
+          "status"
+        ],
+        "scoring_fields": [
+          "status",
+          "primary_mean",
+          "planned_denominator"
+        ],
+        "budget_fields": [
+          "native_frame_budget",
+          "seconds_remaining",
+          "attempts_consumed"
+        ]
+      },
+      {
+        "role": "validation-a",
+        "max_decisions": 2500,
+        "episode_count": 4,
+        "saved_reply_file": "validation-a.json",
+        "native_items": [
+          "item_21"
+        ],
+        "policy_sha256": "adf81e5a5ab39b20d96e9469d8e9292889339bf0f3b04304d7e25254abd3f86e",
+        "saved_reply_matches_native_capture": true,
+        "private_result_projection_content_matches_saved_reply": true,
+        "episode_fields": [
+          "decisions",
+          "episode",
+          "episode_end",
+          "native_frames",
+          "return",
+          "status"
+        ],
+        "scoring_fields": [
+          "status",
+          "primary_mean",
+          "planned_denominator"
+        ],
+        "budget_fields": [
+          "native_frame_budget",
+          "seconds_remaining",
+          "attempts_consumed"
+        ]
+      },
+      {
+        "role": "validation-b",
+        "max_decisions": 2500,
+        "episode_count": 4,
+        "saved_reply_file": "validation-b.json",
+        "native_items": [
+          "item_22"
+        ],
+        "policy_sha256": "adf81e5a5ab39b20d96e9469d8e9292889339bf0f3b04304d7e25254abd3f86e",
+        "saved_reply_matches_native_capture": true,
+        "private_result_projection_content_matches_saved_reply": true,
+        "episode_fields": [
+          "decisions",
+          "episode",
+          "episode_end",
+          "native_frames",
+          "return",
+          "status"
+        ],
+        "scoring_fields": [
+          "status",
+          "primary_mean",
+          "planned_denominator"
+        ],
+        "budget_fields": [
+          "native_frame_budget",
+          "seconds_remaining",
+          "attempts_consumed"
+        ]
+      }
+    ],
+    "native_status_items": [
+      "item_7",
+      "item_26"
+    ],
+    "status_result_fields": [
+      "native_frame_budget",
+      "seconds_remaining",
+      "attempts_consumed"
+    ],
+    "history_calls": 0,
+    "status_calls": 2,
+    "protected_seed_literals_in_native_capture": false,
+    "event_counts": {
+      "thread.started": 1,
+      "item.completed": 28,
+      "turn.started": 1,
+      "item.started": 21
+    },
+    "completed_turn_usage_events": 0,
+    "current_final_matches_measured_validation_b": true,
+    "scope": "All3saved scalar results content-match Nativeitems13/21/22 and match the allowed projection of private durable results; Statusitems7/26 have only the3permitted budget fields. No history/observation/action/seed fields delivered in those replies; no protected seed literal observed. Private receipts/history are richer and not Learner-visible. No universal replay/error/partialpoll/OS/file/timing/encoded-policy isolation proof.",
+    "freeze_metadata_limitation": "Inherited broad reset/step/history freeze prose and generic null stop_certificate_valid are not treated as arm/closure evidence; explicit information_contract_sha256/source closure and actual held-finish/owned-tree/drain evidence apply."
+  },
+  "paired_result": {
+    "pair": 2,
+    "status": "complete",
+    "preassigned_order": [
+      "blind",
+      "scalar"
+    ],
+    "final_seeds": [
+      100001967,
+      100001968
+    ],
+    "blind_returns": [
+      0.0,
+      0.0
+    ],
+    "scalar_returns": [
+      0.0,
+      25.0
+    ],
+    "blind_mean": 0.0,
+    "scalar_mean": 12.5,
+    "scalar_minus_blind_by_seed": [
+      0.0,
+      25.0
+    ],
+    "scalar_minus_blind_mean": 12.5,
+    "scope": "Only second of six preassigned pairs; descriptive matched-panel contrast, episodes nested within Learner; no complete-cohort estimate, significance or prior-cohort pooling"
+  },
+  "next_start_readiness_before_Root_launch": {
+    "ordinal": 5,
+    "pair": 3,
+    "arm": "blind",
+    "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+    "decision": "next-start-clear",
+    "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/config.json",
+    "config_sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7",
+    "allocation_receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-allocation.json",
+    "allocation_receipt_sha256": "e0d460345fefadbcd8d9675573ab30b8d1e046d779720f9ae399e4103b6ff418",
+    "native_reservation_byteidentical": true,
+    "six_public_files_match_original_plan": true,
+    "private_directory_absent_at_readiness_check": true,
+    "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+    "source_clean_at_readiness_check": true,
+    "registry_sha256": "e58f5042aabc15b7da772e4d0e333a34fdce5060f399847a0e8cee9f11efda48",
+    "scope": "Frozen source/closure/config/receipt/roster/public-manifest/unused-target check performed before Root start; no postlaunch absence claim or score gate"
+  },
+  "next_run": {
+    "ordinal": 5,
+    "pair": 3,
+    "arm": "blind",
+    "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+    "root_owner_session": 76493,
+    "root_owner_report": "Root accepted exactly-once start after clear; execyield1000ms live; Root owns polling",
+    "supervisor_pid": 43964,
+    "native_pid": 43996,
+    "started_at": "2026-10-18T10:10:01.570294+00:00",
+    "config_sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7",
+    "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-launch.json",
+    "learner_launch_sha256": "c51ee570b6176820639d3e71c690783c5becab28ba67942cb99a76bb0a9470f0",
+    "status_snapshot_updated_at": "2026-10-18T10:11:13.347919+00:00",
+    "state_at_snapshot": "learning",
+    "scope": "Actual native launch only; no liveness claim solely from files or terminal values inferred"
+  },
+  "no_additional_starts_by_archiver": true,
+  "auth_contents_recorded": false,
+  "transition_decision": "No unresolved concrete lifecycle/accounting/pin/information defect; Root accepted clear and started ordinal5 once; no starts by archiver",
+  "artifacts": {
+    "result.json": {
+      "sha256": "eb447a796c271432d87ec5c9ef21fdd50e6741e15b13ae46a5010ae4950cf16c",
+      "bytes": 7043,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/result.json"
+    },
+    "status.json": {
+      "sha256": "3ee1cf6120b4680deb56fa742e91e6fd1f4aaf4888360bb2421e2391fdad3a78",
+      "bytes": 4215,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/status.json"
+    },
+    "learner-termination.json": {
+      "sha256": "2e502546a92111db7ea147580eb722828e9563fe44b04071cda7864e03f78b12",
+      "bytes": 488,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/learner-termination.json"
+    },
+    "learner-launch.json": {
+      "sha256": "723c0e6310e5db63ebf830ffd7bdd68239bca845cf30f91f8854e39a037f691b",
+      "bytes": 14746,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/learner-launch.json"
+    },
+    "runtime-before.json": {
+      "sha256": "b38b48a1432cde395bdbb766b9ca70e1a2277fc5ef0947452e119be48460d005",
+      "bytes": 781028,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/runtime-before.json"
+    },
+    "run-config.json": {
+      "sha256": "cd160a6e2ec882f250659f2072f432a53f0238b2afd52036cdf5e6fbdafc2018",
+      "bytes": 9698,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/run-config.json"
+    },
+    "budget-ledger.sqlite": {
+      "sha256": "1910ee9ddd21922ee4a3406761554c9861af1e6c9d9fad20df19f888c1845c89",
+      "bytes": 36864,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/budget-ledger.sqlite"
+    },
+    "learner-events.jsonl.gz": {
+      "sha256": "a3a0fe5f63e497e7e43a0192e865c735b05ed15a6a8743a637a51a886d26fcb5",
+      "bytes": 16510,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/learner-events.jsonl.gz"
+    },
+    "learner-stderr.log": {
+      "sha256": "c275d25b9bad8673caa6f53a017b2cf3ac9d3061c6aeda210b8ef8bbb45dacd6",
+      "bytes": 315,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/learner-stderr.log"
+    },
+    "public-history.sqlite.gz": {
+      "sha256": "0ad53db572b917312b98043b4cab1241b13295499609d94e3c0c36d2f2db4aa9",
+      "bytes": 6906801,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/public-history.sqlite.gz"
+    },
+    "frozen/freeze.json": {
+      "sha256": "512fc0fbebf6dd8115cc2b208e546a856001700a3eb50082ca2e866b3dd590d8",
+      "bytes": 11587,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/frozen/freeze.json"
+    },
+    "frozen/policy.py": {
+      "sha256": "adf81e5a5ab39b20d96e9469d8e9292889339bf0f3b04304d7e25254abd3f86e",
+      "bytes": 14631,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/frozen/policy.py"
+    },
+    "evaluation/reservation.json": {
+      "sha256": "151e007f35d65b4b4ef40972c146572fa47b0645a4fd7d7f3bfce29003a6a644",
+      "bytes": 218,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/evaluation/reservation.json"
+    },
+    "evaluation/seed-100001967.json": {
+      "sha256": "d34bb4926f14ed8d43f7eb902cd5185d5f56f1594e9bcef07277f128e43eafcb",
+      "bytes": 999,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/evaluation/seed-100001967.json"
+    },
+    "evaluation/seed-100001968.json": {
+      "sha256": "1fc4a98fd1f8e7accc2e3a6240fb5149a5c47fc43b0179042e3dea181e1a42bc",
+      "bytes": 1002,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/evaluation/seed-100001968.json"
+    },
+    "feedback/exploration.json": {
+      "sha256": "466816f4b92fbbd10a3a9e34fbaf1c4e7f225ebfc0de9ba398037a5ec52cffb4",
+      "bytes": 608,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/capsule/exploration.json"
+    },
+    "feedback/validation-a.json": {
+      "sha256": "157cfd94cd59fe479ef19536bfa152ab8ad9897617dcc1a877cf8c57c578ba7a",
+      "bytes": 837,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/capsule/validation-a.json"
+    },
+    "feedback/validation-b.json": {
+      "sha256": "b466f25e923a2860307f92204ab87a57fcfb38cab1f5b88a523073634a7ae8d4",
+      "bytes": 833,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/capsule/validation-b.json"
+    },
+    "NEXT_BLIND_STATUS_AT_START.json": {
+      "sha256": "bd00cefd81f67602233a125c4ac2789d2ae7b300d85fda0937f96805d7df3e80",
+      "bytes": 1706,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/status.json"
+    },
+    "NEXT_BLIND_LEARNER_LAUNCH.json": {
+      "sha256": "c51ee570b6176820639d3e71c690783c5becab28ba67942cb99a76bb0a9470f0",
+      "bytes": 14746,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-launch.json"
+    }
+  }
+}

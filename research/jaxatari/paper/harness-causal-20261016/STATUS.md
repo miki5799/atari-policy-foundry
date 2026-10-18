@@ -1,6 +1,24 @@
 # Paperstudie: aktueller Einstieg
 
-Stand18.10.2026: **Ordinal3 Pair2Blind abgeschlossen; Ordinal4 Scalar einmal Rootgestartet**. Blind F0/0 gültig/natürlich,67750Lern+13986Final=81736Frames,0unsicher. [Ordinal3Recon/Rohbelege](diagnostics/blind-scalar-v1/execution01/ordinal03-blind/RECONCILIATION.json) SHAf158a222337583877861247726ac77c2050dae1cca2e55e2b84d767b0791d1c8. Held-finish/owned3-treeStop/Capturedrain geschlossen; Policy3a89d1ba…/Runtimeunverändert. TatsächlicheJobacknowledgements15/27/30 und Resultitems16/28/31 stimmen mit gespeichertenAntworten; nurNeutralstatus/role/sourceSHA/opaquejob/time/attempts,keinebeobachtetenOutcome-Felder;0History/Status. Usageunknown,keinuniversellerIsolationsbeweis. Pair2Scalarpending,keineNullimputation/Interimaggregation/Scoregate.4Starts/3terminal/256826geschlosseneFrames; RootstartOrd4Scalar2026-10-18T10:00:05.719646+00:00,Session34132/PIDs41820,41847;Rootpollt,8Kontexteungestartet. Source441b6743/Scientific2bd35607…/Registry199/Cursor100002009/e58f5042… unverändert;60privateIDs,pairedA4/B4/F2,Explore0/1reused;100K/7200s,F2×200K/600s,≤6MCap,noRetry/Repair/Ersatz. ArchiverkeineStarts,alteB2–4gestoppt.
+Blind/Scalar ordinal4 Pair2Scalar abgeschlossen, ordinal5 Pair3Blind Root-gestartet.
+F2=100001967/1968: Scalar0/25,beide natürlich,mean12.5;61046learning+12080final
+=73126Frames,0unsicher. Pair2Blind0/0→S−B0/25,mean12.5 rein deskriptiv;
+keine Zwischenaggregation der sechs Paare/Scoregate. Held-finish/owned3-tree
+stop/Drain/64checkpointed Settlements geschlossen; Policyadf81e5a… unverändert.
+[Reconciliation/Rawbelege](diagnostics/blind-scalar-v1/execution01/ordinal04-scalar/RECONCILIATION.json),
+SHA9f463eab7f480828cf3c39c09108b2f7a922701618f501470b4830abe4103b79. Nativeitems13/21/22 entsprechen
+privater Scalarprojektion und gespeicherten Antworten; Status7/26 nur erlaubte
+Budgetfelder,0History,keine protectedSeedliterale beobachtet. Keine universelle
+Isolationsbehauptung; Token/Request/Retry/Geldusage unbekannt.
+
+Root startete ordinal5 genau einmal 2026-10-18T10:10:01.570294+00:00,
+Session76493/PIDs43964,43996,Configcaa273f8…; Root pollt.
+5nativeStarts/4Terminale,329952geschlossene Frames; laufender Verbrauch nicht
+vorweggenommen. Source441b6743 clean/Registry199/Cursor100002009/e58f5042…
+unverändert;60privateStartIDs,A4/B4/F2paarweise geteilt,Explore0/1reused.
+Sol6.1/xhigh,100K/7200sje,F2×200K/600s,6Mcap; kein harterToken/Geldcap,
+keinRetry/Repair/Ersatz. [Reservation/argv](diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
+Alte Kohorten separat; B2–4 bleiben gestoppt. Archiver startet nichts.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 

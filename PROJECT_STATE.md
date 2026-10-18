@@ -1,20 +1,19 @@
 # Current research state
 
-## Blind/Scalar: ordinal3 Pair2Blind closed, ordinal4 Scalar started — 18 October 2026
+## Blind/Scalar: ordinal4 Pair2Scalar closed, ordinal5 Blind started — 18 October 2026
 
-Ordinal3 Blind returned0/0 on shared F2=100001967/1968, both valid natural;
-67750learning+13986final=81736actual frames,0uncertain. Held-finish/owned3-tree
-stop/Capturedrain closed; policy3a89d1ba…/runtime unchanged.
-[Ordinal3 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal03-blind/RECONCILIATION.json)
-SHAf158a222337583877861247726ac77c2050dae1cca2e55e2b84d767b0791d1c8.
-Actual job acknowledgements15/27/30 and terminal results16/28/31 match saved
-replies; only neutral completion/role/sourceSHA/opaquejob/time/attempts,
-no observed outcome fields,0history/status calls. Native usage unknown;
-observation coverage is not a universal isolation proof. Pair2Scalar pending,
-no imputation/interim cohort aggregation/scoregate.3terminal arms256826frames;
-4native starts. Root started ordinal4 Scalar once2026-10-18T10:00:05.719646+00:00,
-ownerSession34132/PIDs41820,41847, configf7d64cd8…; Root owns polling.
-Remaining8contexts unstarted; no starts by archiver.
+Ordinal4 Scalar returned0/25 on shared F2=100001967/1968, both valid natural;
+61046learning+12080final=73126actual frames,0uncertain. Held-finish/owned3-tree
+stop/Capturedrain closed; policyadf81e5a…/runtime unchanged.
+[Ordinal4 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal04-scalar/RECONCILIATION.json)
+SHA9f463eab7f480828cf3c39c09108b2f7a922701618f501470b4830abe4103b79.
+Actual Scalarpanels13/21/22 match saved replies and private-result projection;
+Status7/26 only permitted budget fields,0history. Usage unknown; observed
+coverage is not a universal isolation proof. Pair2 S−B0/25,mean12.5 purely
+descriptive, no interim cohort aggregation/scoregate.4terminal arms329952frames;
+5native starts. Root started ordinal5 Blind once2026-10-18T10:10:01.570294+00:00,
+ownerSession76493/PIDs43964,43996, configcaa273f8…; Root owns polling.
+Remaining7contexts unstarted; no starts by archiver.
 
 Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
 Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;

@@ -1,6 +1,6 @@
 {
   "paper_blind_scalar_v1_20261018": {
-    "status": "ordinal3_completed_ordinal4_pair2scalar_started",
+    "status": "ordinal4_completed_ordinal5_started",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
@@ -270,7 +270,7 @@
         "config_sha256": "f7d64cd83913b095e9f8328fe68f443df5adb170b36f4b939d1850d296cca7e2",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-23a4560f2d3b-20261018-allocation.json",
         "receipt_sha256": "e2d05ca23cc4b14c2023f6a3f3cae6f965c327569965fce9602e822696238e18",
-        "launch_status": "started"
+        "launch_status": "completed"
       },
       {
         "ordinal": 5,
@@ -283,7 +283,7 @@
         "config_sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7",
         "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/reservation01/effect/paper-blind-scalar-v1-17f18824e0ff-20261018-allocation.json",
         "receipt_sha256": "e0d460345fefadbcd8d9675573ab30b8d1e046d779720f9ae399e4103b6ff418",
-        "launch_status": "reserved-unused"
+        "launch_status": "started"
       },
       {
         "ordinal": 6,
@@ -384,34 +384,34 @@
     ],
     "new_private_starts_reserved": 60,
     "planned_native_learner_starts": 12,
-    "native_learner_starts": 4,
-    "terminal_learner_results": 3,
+    "native_learner_starts": 5,
+    "terminal_learner_results": 4,
     "current_run": {
-      "ordinal": 4,
-      "pair": 2,
-      "arm": "scalar",
-      "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
-      "root_owner_session": 34132,
+      "ordinal": 5,
+      "pair": 3,
+      "arm": "blind",
+      "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+      "root_owner_session": 76493,
       "root_owner_report": "Root accepted exactly-once start after clear; execyield1000ms live; Root owns polling",
-      "supervisor_pid": 41820,
-      "native_pid": 41847,
-      "started_at": "2026-10-18T10:00:05.719646+00:00",
-      "config_sha256": "f7d64cd83913b095e9f8328fe68f443df5adb170b36f4b939d1850d296cca7e2",
-      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/23a4560f2d3b49e09aaffda501ef0fb3/private/learner-launch.json",
-      "learner_launch_sha256": "723c0e6310e5db63ebf830ffd7bdd68239bca845cf30f91f8854e39a037f691b",
-      "status_snapshot_updated_at": "2026-10-18T10:01:12.640031+00:00",
+      "supervisor_pid": 43964,
+      "native_pid": 43996,
+      "started_at": "2026-10-18T10:10:01.570294+00:00",
+      "config_sha256": "caa273f8190b35f9615f053e96cd654462b48926693c7aa98e0111ea39d486a7",
+      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/17f18824e0ff457e9b6950c50ed44458/private/learner-launch.json",
+      "learner_launch_sha256": "c51ee570b6176820639d3e71c690783c5becab28ba67942cb99a76bb0a9470f0",
+      "status_snapshot_updated_at": "2026-10-18T10:11:13.347919+00:00",
       "state_at_snapshot": "learning",
       "scope": "Actual native launch only; no liveness claim solely from files or terminal values inferred"
     },
-    "native_frames_consumed_terminal": 256826,
+    "native_frames_consumed_terminal": 329952,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "Ordinal3complete/ordinal4Rootstarted;4native starts/3terminals.256826closed actualframes,0uncertain; no live-frame inference or interim cohort score. Pair2Scalarpending; no imputation, score gate, retry/repair/replacement. Usage unknown; prior cohorts separate.",
-    "native_frame_total_final": 50644,
-    "completed_arm_learning_frames": 206182,
-    "completed_arm_final_frames": 50644,
-    "completed_arm_total_frames": 256826,
+    "scope": "Ordinal4complete/ordinal5Rootstarted;5native starts/4terminals.329952closed actualframes,0uncertain; no live-frame inference or interim cohort score. Pair2matched contrast descriptive only; no imputation, score gate, retry/repair/replacement. Usage unknown; prior cohorts separate.",
+    "native_frame_total_final": 62724,
+    "completed_arm_learning_frames": 267228,
+    "completed_arm_final_frames": 62724,
+    "completed_arm_total_frames": 329952,
     "completed_arms": [
       {
         "ordinal": 1,
@@ -469,9 +469,28 @@
         "completion": "ready-stopped-and-closed",
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal03-blind/RECONCILIATION.json",
         "reconciliation_sha256": "f158a222337583877861247726ac77c2050dae1cca2e55e2b84d767b0791d1c8"
+      },
+      {
+        "ordinal": 4,
+        "pair": 2,
+        "arm": "scalar",
+        "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
+        "returns": [
+          0.0,
+          25.0
+        ],
+        "mean": 12.5,
+        "policy_sha256": "adf81e5a5ab39b20d96e9469d8e9292889339bf0f3b04304d7e25254abd3f86e",
+        "learning_frames": 61046,
+        "final_frames": 12080,
+        "total_frames": 73126,
+        "uncertain_frames": 0,
+        "completion": "ready-stopped-and-closed",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal04-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "9f463eab7f480828cf3c39c09108b2f7a922701618f501470b4830abe4103b79"
       }
     ],
-    "completed_pairs": 1,
+    "completed_pairs": 2,
     "paired_results": [
       {
         "pair": 1,
@@ -500,6 +519,34 @@
         ],
         "scalar_minus_blind_mean": 475.0,
         "scope": "Only first of six preassigned pairs; descriptive matched-panel contrast, episodes nested within Learner; no complete-cohort estimate, significance or prior-cohort pooling"
+      },
+      {
+        "pair": 2,
+        "status": "complete",
+        "preassigned_order": [
+          "blind",
+          "scalar"
+        ],
+        "final_seeds": [
+          100001967,
+          100001968
+        ],
+        "blind_returns": [
+          0.0,
+          0.0
+        ],
+        "scalar_returns": [
+          0.0,
+          25.0
+        ],
+        "blind_mean": 0.0,
+        "scalar_mean": 12.5,
+        "scalar_minus_blind_by_seed": [
+          0.0,
+          25.0
+        ],
+        "scalar_minus_blind_mean": 12.5,
+        "scope": "Only second of six preassigned pairs; descriptive matched-panel contrast, episodes nested within Learner; no complete-cohort estimate, significance or prior-cohort pooling"
       }
     ]
   },
