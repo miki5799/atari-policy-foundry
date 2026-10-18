@@ -484,11 +484,86 @@
       "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/execution01/ORDINAL02_SCALAR_RECONCILIATION.json",
       "archive": "execution01/ordinal02-scalar/RECONCILIATION.json",
       "sha256": "97286e1703a781bb6f81ecacebab77ae10b17244ac8f6f36c584ecf7ab79b026"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/result.json",
+      "archive": "execution01/ordinal03-scalar/result.json",
+      "sha256": "bae554fca01126aa963f1110620f0e407a606b8e99b8d2b840d8b4a9decec498"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/status.json",
+      "archive": "execution01/ordinal03-scalar/status.json",
+      "sha256": "4595c396c7dbe2fee310c2c68cbe1765866096cc02889fd2d01d5ef96d5dcfb5"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/learner-termination.json",
+      "archive": "execution01/ordinal03-scalar/learner-termination.json",
+      "sha256": "6c7c47440ef5b5591eae6b30c172e9737f49adfd7bec9787e52a2f6a58715b8c"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/learner-events.jsonl.gz",
+      "archive": "execution01/ordinal03-scalar/learner-events.jsonl.gz",
+      "sha256": "6f7afb25602f81d0d6cbce9661279e9681b926304862657b3962bfc4571c6b0b"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/public-history.sqlite.gz",
+      "archive": "execution01/ordinal03-scalar/public-history.sqlite.gz",
+      "sha256": "5bd1bc1ce695dacd4d977104dc4d84c0ce47e2aeb43c243bcca9ec43f535b320"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/frozen/freeze.json",
+      "archive": "execution01/ordinal03-scalar/frozen/freeze.json",
+      "sha256": "3713d9f408051ff458f12d6522bfcf7eed91623602832c6e507133003a6eb44e"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/frozen/policy.py",
+      "archive": "execution01/ordinal03-scalar/frozen/policy.py",
+      "sha256": "9f580aff8b5d54e8ebc016b5da61a4783f8d83d5caa01ba53fb66d83287917ce"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/evaluation/reservation.json",
+      "archive": "execution01/ordinal03-scalar/evaluation/reservation.json",
+      "sha256": "ff8dceb23f80b8afce0e2d007019d569cfef5cad342c7b1e8d0167fc4f1d1aa2"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/evaluation/seed-100001907.json",
+      "archive": "execution01/ordinal03-scalar/evaluation/seed-100001907.json",
+      "sha256": "0add0d2b1346a7b8b16291e9ff1cbbbf709c9e15e934e4fc2e4635c9e5bdc1f1"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/private/evaluation/seed-100001908.json",
+      "archive": "execution01/ordinal03-scalar/evaluation/seed-100001908.json",
+      "sha256": "0d24fa6efe0263888a66cf1b07568041038243cd76cf5d2046216ca05e910156"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/capsule/exploration.json",
+      "archive": "execution01/ordinal03-scalar/feedback/exploration.json",
+      "sha256": "fb3c94099503b163186340382dff8778a7b835f95607e56e99a9cb7198a6c020"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/capsule/validation-a.json",
+      "archive": "execution01/ordinal03-scalar/feedback/validation-a.json",
+      "sha256": "675d78963024d9c145b4c07b1eb48769537e6b147493fb6b830f25bfb499ef8c"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/capsule/validation-b.json",
+      "archive": "execution01/ordinal03-scalar/feedback/validation-b.json",
+      "sha256": "839a0a072ca99432e51efae8e834e30617eb549329f6d2431ddf4b8dd638a6a0"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/917121a641ac4c90bf26cb248c9b83a3/private/status.json",
+      "archive": "execution01/ordinal03-scalar/NEXT_TRAJECTORY_STATUS_AT_START.json",
+      "sha256": "27aa2e4c435b0f5075819c46788aff4480ea85fd5fc8d714819c0bbe9bf58489"
+    },
+    {
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/execution01/ORDINAL03_SCALAR_RECONCILIATION.json",
+      "archive": "execution01/ordinal03-scalar/RECONCILIATION.json",
+      "sha256": "96656cd65bffd707ab7cc7df91fd702575e1b999c68f85a0ab69fe5fef68ffda"
     }
   ],
   "readback_sha256": "69f695e588329d81ac1f24987f663f2eef3289ce72b6462f63e86a191bc8a6b9",
   "registry_before_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/reservation01/effect/registry-before.json",
   "registry_before_sha256": "beadcc08357ddd064f8ad0ebe6a84faf2822f783ce0e13c2a280a2e6b2aceaaa",
   "schema_version": 1,
-  "scope": "frozen plan/reservation plus first pair terminal reconciliations and ordinal3RootScalar start; historical cuts preserved"
+  "scope": "frozen plan/reservation plus first three terminal arms and ordinal4RootTrajectory start; prior cuts preserved"
 }

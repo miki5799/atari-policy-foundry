@@ -1,23 +1,22 @@
 # Current research state
 
-## Information replication: pair1 completed; pair2 Scalar learning — 18 October 2026
+## Information replication: three arms closed; pair2 Trajectory started — 18 October 2026
 
-Pair1 on matched F2 starts100001897/1898: Trajectory250/575 (mean412.5),
-Scalar425/600 (mean512.5), all natural. Preassigned T−S−175/−25, mean−100.
-One of six pairs, no complete-cohort estimate or pilot pooling.
-Completed consumption:150189learning+34611final=184800frames,0uncertain;
-both held-finish/owned3 stop/drain closed, native usage totals unknown.
-Scalar actual3evaluate+2status replies match saved NativeCapture outputs,
-no observations/actions/historyhandles/protectedseedfields observed; no universal
-rest-channel isolation claim. [Ordinal2 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal02-scalar/RECONCILIATION.json).
-Root accepted next-start-clear and started ordinal3/Pair2Scalar once,
-owner session20233; actual native start recorded, no final values inferred.
-Other9contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged,
-12contexts/6pairs≤6Mframes; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
-60reserved start-state IDs; pair-shared A4/B4/F2, private-disjoint across pairs,
-Explore0/1reused. Shared seeds bind RNG starts, not identical trajectories.
-No retry/repair/replacement/scoregate; prior pilot separate, oldB2–4 stopped.
-Root owns polling/nextstarts; archiver started none.
+Ordinal3 / pair2 Scalar returned 275/300 (mean287.5) on F2 starts100001907/1908,
+both natural. 73813 learning +14196 final =88009 frames, zero uncertain.
+Policy9f580aff…/runtimee6090bd5… unchanged; held-finish/owned3 stop/drain closed.
+Observed three scalar evaluation replies and two status outputs have permitted
+fields; no history calls. Native token/request/retry/money totals remain unknown.
+[Ordinal3 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal03-scalar/RECONCILIATION.json).
+Root accepted next-start-clear and started ordinal4 / pair2 Trajectory once,
+owner session26783; actual native start recorded, no final values inferred.
+Three completed arms consumed224002 learning +48807 final =272809 frames.
+Pair1 T−S remains−175/−25 (mean−100); pair2 and the six-pair contrast are pending.
+Other8 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged,
+12 contexts /6 pairs ≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
+60 reserved start-state IDs, paired A4/B4/F2 and disjoint private rosters;
+Explore0/1 reused. No retry/repair/replacement/score gate; prior pilot separate.
+Old B2–4 stopped. Root owns polling/next starts; archiver started none.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
