@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "Ordinal8 terminal raw evidence; no credentials/Home content",
+  "files": {
+    "RECONCILIATION.json": "548fc742c6dbf65f77e3ec51f0a3d81d9f76c8bae1cdcefe6f7d5a32b8b2eab8",
+    "raw/result.json": "175f4673fcd88f8d8310a00d7e5e1fc83dd3f060c2089d82212399a7e7f21cd6",
+    "raw/status.json": "4c7e34cb2ebb2e39ffc9e050ee5a75e0ccd99610e72213e08dac4b9681e45e5b",
+    "raw/learner-termination.json": "29e818241ceae89f80946afb81fb9d3fe139c74ab39c6f8e230cc85fbb817dfd",
+    "raw/learner-launch.json": "4a1814aa95d9f78301fa856a18d3dc66916cb2ac200cf64f97bf51121e0d94f0",
+    "raw/runtime-before.json": "b38b48a1432cde395bdbb766b9ca70e1a2277fc5ef0947452e119be48460d005",
+    "raw/run-config.json": "a3d89c149aca95dc7efd323bf1b9f0f937cabb6505395cc82e0d8f64946eb833",
+    "raw/budget-ledger.sqlite": "a58a7c430d900f3a9ef6f99a312a75de0757e16c2fa0cbb4f232ded7b1d81659",
+    "raw/learner-events.jsonl.gz": "7c0fa9dd816267f932d28b9791aba975190c4fe93eb832283c66e6f4915ee49d",
+    "raw/learner-stderr.log": "13ee7cb4a1b0c703a7c63b112cf930e919b9a2326c34d9781ae27e461db3a171",
+    "raw/public-history.sqlite.gz": "f4c07031372f33c1419d77a54a49020092db21e744c3b6c6aa5066db218cfe34",
+    "raw/frozen/freeze.json": "25a6670decae887163d45e72a1b5de97c102469e67cbb35470190c297dcac517",
+    "raw/frozen/policy.py": "9b6200b1cf4572b0cc822592618f9da79256313d3f950bc78a16f5142cacbd57",
+    "raw/evaluation/reservation.json": "188150fcdf5e47da7a159fd5f8eae39c61d0f5eb7c861ab50661c7b77f7c2453",
+    "raw/evaluation/seed-100001987.json": "2a29abf364622be5442daf6846dd1ca10490bf869456a66ee07f7eecb8bcf9ed",
+    "raw/evaluation/seed-100001988.json": "3d59d87f9f7532feb8cffd05425e837c18846212a20b039c91621d1ff84df760",
+    "raw/feedback/exploration.json": "28deb3c18eb618ed77d4c2e1cb25b75a0971b40ee3b02d4618938230bcfe3b9d",
+    "raw/feedback/validation-a.json": "42e8b5816231cf4c7d0ec269c8716de8a200760de83a62187f571d02278c2bcc",
+    "raw/feedback/validation-b.json": "075588ade418e5730041e240ed24ed82e13bd347a4ecca7c23138414f673881d"
+  }
+}

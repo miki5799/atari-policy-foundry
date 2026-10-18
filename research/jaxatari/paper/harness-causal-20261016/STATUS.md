@@ -1,21 +1,22 @@
 # Paperstudie: aktueller Einstieg
 
-Ordinal7 Blind closed with75/175 natural finals;65944learning+13606final
-=79550Frames,0uncertain. Explicit held-finish/owned3 stop/Drain;68settled
-checkpointed reservations, policyc72993de…/runtime unchanged.
-[Ordinal7 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal07-blind/RECONCILIATION.json), SHAb92acfe2b254a0e9c58d6b17076c9ab897e9e4dbfa9514fd85eb91c211281144.
-Actual Blinditems15/20/21 match neutral replies,3evaluate/0history;usageunknown.
+Pair4 complete: Scalar425/275 versus Blind75/175, S−B350/100,mean225,
+descriptive matched-panel quality. Ord8closed61921learning+15087final=77008Frames,
+0uncertain; explicit held-finish/owned3 stop/Drain,65settledcheckpointed reservations.
+Policy9b6200b1…/runtime unchanged. [Ordinal8 raw evidence](diagnostics/blind-scalar-v1/execution01/ordinal08-scalar/RECONCILIATION.json), SHA548fc742c6dbf65f77e3ec51f0a3d81d9f76c8bae1cdcefe6f7d5a32b8b2eab8.
+Actual Scalaritems15/20/25 match saved projected replies;Status11 neutral,0history.
+Native usage unknown; no universal isolation claim.
 
-Ordinal8 Scalar started once12:33:11.281350UTC, ownerSession56837,
-Supervisor50121/Native50144.9nativeStarts/8terminalAttempts:7complete+1failure;
-573831closedFrames. Ord9–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
+Ordinal9 Scalar started once12:45:58.017997UTC, ownerSession41811,
+Supervisor50451/Native50474.10nativeStarts/9terminalAttempts:8complete+1failure;
+650839closedFrames. Ord10–12unstarted, authorized. Source441b6743/Scientific2bd35607…,
 Registry200/eb1861aa…/cursor100002009 unchanged. Same Sol6.1/xhigh,100K7200/F2×200K600,
 max13allattempts/6M; no hardtoken/moneycap or further retry/repair/replacement.
 [User amendment/exact argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
-Six independent pair-quality values remain the analysis focus; the original0Frame
-quota failure and one explicitly authorized fresh replacement stay in methods/artifacts.
-No score selection or interim cohort estimate. Old B2–4 stopped; unresolved
-integrity defects suspend further starts.
+Six independent pair-quality values are the analysis focus; original0Frame quota
+failure plus one explicitly authorized fresh replacement retained in methods/artifacts.
+No score selection/interim cohort estimate. Old B2–4 stopped; unresolved integrity
+defects suspend further starts.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 
