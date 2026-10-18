@@ -1,0 +1,14 @@
+{
+  "allocation_plan_sha256": "cc09fcb3432e20de66d57c9378817ea627a05bef4dd2654202528aa501a041d3",
+  "authority": "Root exact resource decision in coordinating chat01a1448c-2935-7b30-a251-ea6414fbd455,18October2026; within existing direct human bounded-Learner permission; this authorizes no Learner/game starts",
+  "authorizes": "exact sixty-start twelve-row reservation only",
+  "created_utc": "2026-10-18T05:42:29.436198+00:00",
+  "order_sha256": "b699d90e86be9dd2f4bfa92bf737fbefa9a6a335dde88b689dbd078b6fbee850",
+  "preview_sha256": "14ef29d217ec6575b1c258ad2512a9deffcf6313c72e1f27c2de9d84cb3049b6",
+  "root_decision_quote": "Root nimmtVorabpaketScientific367cf014…/Allocationcc09fcb3…/ORDERb699d90e…an: alle12configcaps/rosters/hash,72publicfiles,sourcefiles,freshnessregistry geprüft,0Mismatch,60eindeutigeprivateIDs. Autorisiert jetzt enge einmalige60Start/12RowReservierung100001889–1948 (175→187,cursor1949) mit vorhandenenUtilities außerhalbSource,Vorabbilder/intent/authentischeReceipts/readback,alte175Rowsunverändert.",
+  "schema_version": 1,
+  "scientific_plan_sha256": "367cf0146e84efcdcba969d50c4e1efa8ae9105512cfaa09c5fe25d3de7ebd5e",
+  "scope": "one exact reservation attempt only; no Learner/auth/provider/game/registry-reassignment on ambiguity; old175rows unchanged; stop after handover",
+  "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+  "transaction_source_sha256": "12818c0e28c3c07a114273da02a9aa363eea751b59f2c7dcd131e3f1e26ce478"
+}

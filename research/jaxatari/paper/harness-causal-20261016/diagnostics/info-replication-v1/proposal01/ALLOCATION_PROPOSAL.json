@@ -1,0 +1,866 @@
+{
+  "cursor_after_proposed": 100001949,
+  "cursor_before": 100001889,
+  "execution_route_gap": {
+    "approval": "no mutation here; CAS mismatch stops without redraw/retry",
+    "existing_one_pair_transaction": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/reservation01/allocate_pair.py",
+    "existing_prepare_start": "allocates separate panels and no paired A/B rosters",
+    "limitation": "consumed pilot script hard-bound to prior2rows/10starts; do not execute for this study",
+    "required_next_step": "after exact Root pin acceptance, narrow single60start/12row study transaction outside frozen source reusing regime_bridge lock/CAS/intent/atomic/receipt utilities; no runtime/controller change or generic allocator"
+  },
+  "freshness_files": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42/consolidation/CONSUMED_PANELS.json",
+      "sha256": "d4cad50f8bc1ba38f6d1eb14fae07e98791e24e595d365fe94f4ca4ec29f6c5c"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/reservation01/effect/READBACK.json",
+      "sha256": "3aa44d2164020265a5c6e5a558143947239fbaf83c763d427e9ba6cecd0a8d4f"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42/research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/RESULT.json",
+      "sha256": "c4234e95384478efcc3ee82e3083079b7c9a37d02a9784dbb2a5b61e7378f7b4"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/RESULT.json",
+      "sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478"
+    }
+  ],
+  "invariants": [
+    "all175 prior registry rows unchanged",
+    "exact12newrows/60newprivate starts; no extra seeds",
+    "two rows per pair identicalA4/B4/F2; pairs private-disjoint",
+    "typed existing registry/ledger/relevant latest result collision checks passed",
+    "no false reserved statuses or receipts; authentic plan/config/receipt binding required",
+    "public exports only, no private/policy/launch state"
+  ],
+  "lock_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+  "lock_identity": [
+    16777233,
+    256448974
+  ],
+  "new_private_starts": [
+    100001889,
+    100001890,
+    100001891,
+    100001892,
+    100001893,
+    100001894,
+    100001895,
+    100001896,
+    100001897,
+    100001898,
+    100001899,
+    100001900,
+    100001901,
+    100001902,
+    100001903,
+    100001904,
+    100001905,
+    100001906,
+    100001907,
+    100001908,
+    100001909,
+    100001910,
+    100001911,
+    100001912,
+    100001913,
+    100001914,
+    100001915,
+    100001916,
+    100001917,
+    100001918,
+    100001919,
+    100001920,
+    100001921,
+    100001922,
+    100001923,
+    100001924,
+    100001925,
+    100001926,
+    100001927,
+    100001928,
+    100001929,
+    100001930,
+    100001931,
+    100001932,
+    100001933,
+    100001934,
+    100001935,
+    100001936,
+    100001937,
+    100001938,
+    100001939,
+    100001940,
+    100001941,
+    100001942,
+    100001943,
+    100001944,
+    100001945,
+    100001946,
+    100001947,
+    100001948
+  ],
+  "pair_roles_shared_intentionally": [
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001897,
+        100001898
+      ],
+      "pair": 1,
+      "validation-a": [
+        100001889,
+        100001890,
+        100001891,
+        100001892
+      ],
+      "validation-b": [
+        100001893,
+        100001894,
+        100001895,
+        100001896
+      ]
+    },
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001907,
+        100001908
+      ],
+      "pair": 2,
+      "validation-a": [
+        100001899,
+        100001900,
+        100001901,
+        100001902
+      ],
+      "validation-b": [
+        100001903,
+        100001904,
+        100001905,
+        100001906
+      ]
+    },
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001917,
+        100001918
+      ],
+      "pair": 3,
+      "validation-a": [
+        100001909,
+        100001910,
+        100001911,
+        100001912
+      ],
+      "validation-b": [
+        100001913,
+        100001914,
+        100001915,
+        100001916
+      ]
+    },
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001927,
+        100001928
+      ],
+      "pair": 4,
+      "validation-a": [
+        100001919,
+        100001920,
+        100001921,
+        100001922
+      ],
+      "validation-b": [
+        100001923,
+        100001924,
+        100001925,
+        100001926
+      ]
+    },
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001937,
+        100001938
+      ],
+      "pair": 5,
+      "validation-a": [
+        100001929,
+        100001930,
+        100001931,
+        100001932
+      ],
+      "validation-b": [
+        100001933,
+        100001934,
+        100001935,
+        100001936
+      ]
+    },
+    {
+      "exploration_reused": [
+        0,
+        1
+      ],
+      "final": [
+        100001947,
+        100001948
+      ],
+      "pair": 6,
+      "validation-a": [
+        100001939,
+        100001940,
+        100001941,
+        100001942
+      ],
+      "validation-b": [
+        100001943,
+        100001944,
+        100001945,
+        100001946
+      ]
+    }
+  ],
+  "registry_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+  "registry_rows_after_proposed": 187,
+  "registry_rows_before": 175,
+  "registry_sha256_before": "beadcc08357ddd064f8ad0ebe6a84faf2822f783ce0e13c2a280a2e6b2aceaaa",
+  "rows": [
+    {
+      "all_reserved_seeds": [
+        100001889,
+        100001890,
+        100001891,
+        100001892,
+        100001893,
+        100001894,
+        100001895,
+        100001896,
+        100001897,
+        100001898
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/d306a33fadb44dc7a5f0b3f86a1b643e/config.json",
+      "config_sha256_before": "b66c8d6cc7a9f3263f25caab922d690971f0dc1353c1a55906b308548b29167c",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001889,
+            100001890,
+            100001891,
+            100001892
+          ]
+        ],
+        "validation-b": [
+          [
+            100001893,
+            100001894,
+            100001895,
+            100001896
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001897,
+        100001898
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 1,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-d306a33fadb4-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/d306a33fadb44dc7a5f0b3f86a1b643e",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001889,
+        100001890,
+        100001891,
+        100001892,
+        100001893,
+        100001894,
+        100001895,
+        100001896,
+        100001897,
+        100001898
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/0809cad0666947f09964bcb6456ecc3b/config.json",
+      "config_sha256_before": "b2bbf9ace17e7d47a462d7d49730e876a8261993559d1ab6e863878007d634d2",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001889,
+            100001890,
+            100001891,
+            100001892
+          ]
+        ],
+        "validation-b": [
+          [
+            100001893,
+            100001894,
+            100001895,
+            100001896
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001897,
+        100001898
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 1,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-0809cad06669-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/0809cad0666947f09964bcb6456ecc3b",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001899,
+        100001900,
+        100001901,
+        100001902,
+        100001903,
+        100001904,
+        100001905,
+        100001906,
+        100001907,
+        100001908
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf/config.json",
+      "config_sha256_before": "7c21114b568569b5499035d260e85fd99ab830aced83cf9891cc0a1d8d7e7d44",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001899,
+            100001900,
+            100001901,
+            100001902
+          ]
+        ],
+        "validation-b": [
+          [
+            100001903,
+            100001904,
+            100001905,
+            100001906
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001907,
+        100001908
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 2,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-a9bb524e8470-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/a9bb524e84704608a0d51e52c2cb0aaf",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001899,
+        100001900,
+        100001901,
+        100001902,
+        100001903,
+        100001904,
+        100001905,
+        100001906,
+        100001907,
+        100001908
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/917121a641ac4c90bf26cb248c9b83a3/config.json",
+      "config_sha256_before": "eb0e8990841dbc9194e8b247d70d68d5a298ead01f167baf0bf5a7a4f6712bbe",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001899,
+            100001900,
+            100001901,
+            100001902
+          ]
+        ],
+        "validation-b": [
+          [
+            100001903,
+            100001904,
+            100001905,
+            100001906
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001907,
+        100001908
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 2,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-917121a641ac-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/917121a641ac4c90bf26cb248c9b83a3",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001909,
+        100001910,
+        100001911,
+        100001912,
+        100001913,
+        100001914,
+        100001915,
+        100001916,
+        100001917,
+        100001918
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/4af321447c534f9c9c2c1af56c93a83d/config.json",
+      "config_sha256_before": "4c6ce5a9480410dc4fb1f70ce26771b08933c138ce9bb9f6f2e04a3074d63dff",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001909,
+            100001910,
+            100001911,
+            100001912
+          ]
+        ],
+        "validation-b": [
+          [
+            100001913,
+            100001914,
+            100001915,
+            100001916
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001917,
+        100001918
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 3,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-4af321447c53-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/4af321447c534f9c9c2c1af56c93a83d",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001909,
+        100001910,
+        100001911,
+        100001912,
+        100001913,
+        100001914,
+        100001915,
+        100001916,
+        100001917,
+        100001918
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/4aeaa61ddc9f46429c174088b889aa1b/config.json",
+      "config_sha256_before": "93eb2aece615a8e4faba362417f2f6354731d388b17535f1e53d260e76bc7327",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001909,
+            100001910,
+            100001911,
+            100001912
+          ]
+        ],
+        "validation-b": [
+          [
+            100001913,
+            100001914,
+            100001915,
+            100001916
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001917,
+        100001918
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 3,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-4aeaa61ddc9f-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/4aeaa61ddc9f46429c174088b889aa1b",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001919,
+        100001920,
+        100001921,
+        100001922,
+        100001923,
+        100001924,
+        100001925,
+        100001926,
+        100001927,
+        100001928
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/657132dca89d46f9ba6a15b87935aeae/config.json",
+      "config_sha256_before": "ccce4f7125b7c4377071d692671bbe12ebb3be18e0e000bf2fe618fb1a399cd5",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001919,
+            100001920,
+            100001921,
+            100001922
+          ]
+        ],
+        "validation-b": [
+          [
+            100001923,
+            100001924,
+            100001925,
+            100001926
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001927,
+        100001928
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 4,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-657132dca89d-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/657132dca89d46f9ba6a15b87935aeae",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001919,
+        100001920,
+        100001921,
+        100001922,
+        100001923,
+        100001924,
+        100001925,
+        100001926,
+        100001927,
+        100001928
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998/config.json",
+      "config_sha256_before": "6c1e2afa4e6bbe6c1f6d6d70416641393a433a66b1663116c4e08cb6881932fa",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001919,
+            100001920,
+            100001921,
+            100001922
+          ]
+        ],
+        "validation-b": [
+          [
+            100001923,
+            100001924,
+            100001925,
+            100001926
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001927,
+        100001928
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 4,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-266e7c9165b7-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/266e7c9165b740e9aaedc579b3620998",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001929,
+        100001930,
+        100001931,
+        100001932,
+        100001933,
+        100001934,
+        100001935,
+        100001936,
+        100001937,
+        100001938
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/5a395c27be4c418cbe462978e62bf7bd/config.json",
+      "config_sha256_before": "2fd28fe848fc2ca92e08cc69c0ad20eef34cfa8aadb6d5a7093041b9dec13c8a",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001929,
+            100001930,
+            100001931,
+            100001932
+          ]
+        ],
+        "validation-b": [
+          [
+            100001933,
+            100001934,
+            100001935,
+            100001936
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001937,
+        100001938
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 5,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-5a395c27be4c-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/5a395c27be4c418cbe462978e62bf7bd",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001929,
+        100001930,
+        100001931,
+        100001932,
+        100001933,
+        100001934,
+        100001935,
+        100001936,
+        100001937,
+        100001938
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/e5a45219b6314ac3abc725525b794ef7/config.json",
+      "config_sha256_before": "f430f1bda7248d5ca6a0e5073e8fad4d4754069495b8778e2de20e1075dee995",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001929,
+            100001930,
+            100001931,
+            100001932
+          ]
+        ],
+        "validation-b": [
+          [
+            100001933,
+            100001934,
+            100001935,
+            100001936
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001937,
+        100001938
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 5,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/e5a45219b6314ac3abc725525b794ef7",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001939,
+        100001940,
+        100001941,
+        100001942,
+        100001943,
+        100001944,
+        100001945,
+        100001946,
+        100001947,
+        100001948
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/686d2010c93b46cbb26168718d280c45/config.json",
+      "config_sha256_before": "7c54a9dd3c96a503366415c81496226042b37d5049468459c85b4cee4924122e",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001939,
+            100001940,
+            100001941,
+            100001942
+          ]
+        ],
+        "validation-b": [
+          [
+            100001943,
+            100001944,
+            100001945,
+            100001946
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001947,
+        100001948
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "pair": 6,
+      "position_within_pair": 1,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/686d2010c93b46cbb26168718d280c45",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001939,
+        100001940,
+        100001941,
+        100001942,
+        100001943,
+        100001944,
+        100001945,
+        100001946,
+        100001947,
+        100001948
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/3bb8d90d94644da6a373798d5f101b8f/config.json",
+      "config_sha256_before": "748ec705f0eb5af6c0236685d3c1cb7e74c9fb3253703aa6e471b166b257d533",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001939,
+            100001940,
+            100001941,
+            100001942
+          ]
+        ],
+        "validation-b": [
+          [
+            100001943,
+            100001944,
+            100001945,
+            100001946
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001947,
+        100001948
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "pair": 6,
+      "position_within_pair": 2,
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-repl-v1-3bb8d90d9464-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/3bb8d90d94644da6a373798d5f101b8f",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    }
+  ],
+  "schema_version": 1,
+  "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+  "status": "read-only-proposal-no-reservation",
+  "study_plan_sha256": "367cf0146e84efcdcba969d50c4e1efa8ae9105512cfaa09c5fe25d3de7ebd5e"
+}
