@@ -1,21 +1,21 @@
 # Current research state
 
-## Information replication: five arms closed; pair3 Scalar started — 18 October 2026
+## Information replication: three pairs closed; pair4 Scalar started — 18 October 2026
 
-Ordinal5 / pair3 Trajectory returned850/575 (mean712.5) on F2 starts100001917/1918,
-both natural. 67195 learning +18794 final =85989 frames, zero uncertain;
-held-finish/owned3 stop/drain closed, policy1f34eca9…/runtimee6090bd5… unchanged.
-136 own-history calls on10episodes; all three saved evaluation replies match
-actual NativeCapture JSON contents and permitted projection; no protected seed
-identities observed. Final policy changed after ValidationB: allowed untested
-revision, no fourth evaluation. Native usage totals unknown; no universal
-channel-isolation or mechanism claim.
-[Ordinal5 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal05-trajectory/RECONCILIATION.json).
-Root started ordinal6 / pair3 Scalar once, owner session93480; actual native
-start recorded, no final values inferred. Five completed arms:371103 learning
-+80200 final =451303 frames. Complete pair1/pair2 T−S means−100/+50;
-pair3 and the six-pair estimate remain pending, prior pilot separate.
-Other6 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
+Ordinal6 / pair3 Scalar returned0/0 on F2 starts100001917/1918, both valid
+natural outcomes, not imputed failures. Trajectory850/575; pair3 T−S +850/+575,
+mean+712.5. 58772 learning +9964 final =68736 frames, zero uncertain;
+held-finish/owned3 stop/drain closed, policy7eb29cea…/runtimee6090bd5… unchanged.
+All three saved scalar evaluation replies match actual NativeCapture JSON
+contents and permitted projection; two whitelisted status outputs, no history
+calls/protected seed identities observed. Native usage totals unknown;
+no universal channel-isolation or mechanism claim.
+[Ordinal6 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal06-scalar/RECONCILIATION.json).
+Root started ordinal7 / pair4 Scalar once, owner session86150; actual native
+start recorded, no final values inferred. Six completed arms:429875 learning
++90164 final =520039 frames. Complete pair1/2/3 T−S means−100/+50/+712.5;
+three other pairs pending, no six-pair estimate or pilot pooling.
+Other5 contexts reserved-unused. Source73f652fe/Scientific367cf014… unchanged;
 12contexts/6pairs≤6M frames; Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.
 60 reserved start-state IDs, paired A4/B4/F2 and disjoint private rosters;
 Explore0/1 reused. No retry/repair/replacement/score gate; old B2–4 stopped.
