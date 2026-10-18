@@ -1,6 +1,6 @@
 {
   "paper_info_replication_v1_20261018": {
-    "status": "9terminal-pairs1to4complete-ordinal10pair5scalar-learning-Root-owner",
+    "status": "10terminal-pairs1to5complete-ordinal11pair6scalar-learning-Root-owner",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
@@ -347,7 +347,7 @@
         "reserved_config_sha256": "5a320c9718ae7e125d9c0e01f2531a86f87ac41142fddd6732aa90c1f9e2a529",
         "allocation_receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/reservation01/effect/paper-info-repl-v1-e5a45219b631-20261018-allocation.json",
         "allocation_receipt_sha256": "80cb40fbea4dc43e0c973d28e2070f4ef7a58cd2aff5bd5d08d6881baaadd6a1",
-        "launch_status": "learning-Root-owner-session50275"
+        "launch_status": "completed"
       },
       {
         "arm": "scalar",
@@ -360,7 +360,7 @@
         "reserved_config_sha256": "69712b28728d4f1577f4c80df2bd6fbecb3a3442d56ced7d5d345aaac7b9290a",
         "allocation_receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/reservation01/effect/paper-info-repl-v1-686d2010c93b-20261018-allocation.json",
         "allocation_receipt_sha256": "9e3caee918a494ba96c207dce092dd74a39509c5aa0d2cfe1ca56211cb38c227",
-        "launch_status": "reserved-unused"
+        "launch_status": "learning-Root-owner-session12128"
       },
       {
         "arm": "trajectory",
@@ -381,36 +381,34 @@
       0,
       1
     ],
-    "native_learner_starts": 10,
-    "terminal_learner_results": 9,
+    "native_learner_starts": 11,
+    "terminal_learner_results": 10,
     "current_run": {
-      "ordinal": 10,
-      "pair": 5,
+      "ordinal": 11,
+      "pair": 6,
       "arm": "scalar",
-      "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
-      "root_owner_session": 50275,
+      "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+      "root_owner_session": 12128,
       "root_owner_report": "Root accepted exactly-once start; owner exec after1s live; Root owns polling",
-      "supervisor_pid": 15375,
-      "native_pid": 15406,
-      "started_at": "2026-10-18T07:53:13.552891+00:00",
-      "config_sha256": "5a320c9718ae7e125d9c0e01f2531a86f87ac41142fddd6732aa90c1f9e2a529",
-      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/e5a45219b6314ac3abc725525b794ef7/private/learner-launch.json",
-      "learner_launch_sha256": "4b915a171c71281244e90118cdab41c80cae699dc253bc6798df58ed2dcc1ae1",
-      "status_snapshot_updated_at": "2026-10-18T07:56:30.444634+00:00",
+      "supervisor_pid": 18879,
+      "native_pid": 18914,
+      "started_at": "2026-10-18T08:07:28.344260+00:00",
+      "config_sha256": "69712b28728d4f1577f4c80df2bd6fbecb3a3442d56ced7d5d345aaac7b9290a",
+      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/686d2010c93b46cbb26168718d280c45/private/learner-launch.json",
+      "learner_launch_sha256": "5a77d7a1f10657c38f079f3891aaa2d045a4877e3a545e25da80aaf4f04995f9",
+      "status_snapshot_updated_at": "2026-10-18T08:08:25.107014+00:00",
       "state_at_snapshot": "learning",
-      "scope": "actual native start only; no terminal/final values inferred",
-      "startup_tools_time_materialization_only": true,
-      "startup_capsule_inputs_sha256": "cbf4a6681a81377b84436bf9047041d27600588a6050dfd7464915531e0b72ef"
+      "scope": "actual native start only; no terminal/final values inferred"
     },
     "native_frame_total_final": null,
     "new_private_starts_reserved": 60,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "six independent pairs, prior pilot separate; nine arms/four pairs closed,ordinal10Rootstarted,other2unused; no retries/repairs/replacements; no archiver starts; no complete-cohort estimate",
-    "completed_arm_learning_frames": 652918,
-    "completed_arm_final_frames": 166665,
-    "completed_arm_total_frames": 819583,
+    "scope": "six independent pairs, prior pilot separate; ten arms/five pairs closed,ordinal11Rootstarted,other1unused; no retries/repairs/replacements; no archiver starts; no complete-cohort estimate",
+    "completed_arm_learning_frames": 718177,
+    "completed_arm_final_frames": 185797,
+    "completed_arm_total_frames": 903974,
     "completed_arms": [
       {
         "ordinal": 1,
@@ -582,9 +580,28 @@
         "completion": "ready-stopped-and-closed",
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal09-trajectory/RECONCILIATION.json",
         "reconciliation_sha256": "55db04b4a6f1d1aee731fc216d845d30430dd6e358f8abc30c609bbef624f028"
+      },
+      {
+        "ordinal": 10,
+        "pair": 5,
+        "arm": "scalar",
+        "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
+        "returns": [
+          725.0,
+          675.0
+        ],
+        "mean": 700.0,
+        "policy_sha256": "856c5f6fe54696986fb6cfea21d50e4ab24dadfe60850b0fbfe339e888fa2f59",
+        "learning_frames": 65259,
+        "final_frames": 19132,
+        "total_frames": 84391,
+        "uncertain_frames": 0,
+        "completion": "ready-stopped-and-closed",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal10-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "51dd901031cbb2b5c73e1640052a4fd2b23d60b98f4d0b26f67ac4ebab21344e"
       }
     ],
-    "completed_pairs": 4,
+    "completed_pairs": 5,
     "paired_results": [
       {
         "pair": 1,
@@ -697,6 +714,34 @@
         ],
         "trajectory_minus_scalar_mean": -212.5,
         "scope": "fourth of six preassigned pairs; episodes nested in Learner run; no complete-cohort estimate/significance/pilot pooling"
+      },
+      {
+        "pair": 5,
+        "status": "complete",
+        "preassigned_order": [
+          "trajectory",
+          "scalar"
+        ],
+        "final_seeds": [
+          100001937,
+          100001938
+        ],
+        "trajectory_returns": [
+          1775.0,
+          750.0
+        ],
+        "scalar_returns": [
+          725.0,
+          675.0
+        ],
+        "trajectory_mean": 1262.5,
+        "scalar_mean": 700.0,
+        "trajectory_minus_scalar_by_seed": [
+          1050.0,
+          75.0
+        ],
+        "trajectory_minus_scalar_mean": 562.5,
+        "scope": "fifth of six preassigned pairs; episodes nested in Learner run; no complete-cohort estimate/significance/pilot pooling"
       }
     ],
     "complete_six_pair_primary_mean": null
