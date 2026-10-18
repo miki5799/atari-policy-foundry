@@ -30,6 +30,16 @@
       "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/REBIND_INPUT.json",
       "sha256": "9896e35f3564c179ba04d7794dceda800944695e3eeb0bcfb7da881940b53754"
     },
+    "REPLACEMENT_LAUNCH.json": {
+      "bytes": 781,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/REPLACEMENT_LAUNCH.json",
+      "sha256": "102571e12f102679b0bd1709bfb615e627fef086e680b1d18fb0ee31572b0c1b"
+    },
+    "ROOT_EXECUTION_ACCEPTANCE.json": {
+      "bytes": 16343,
+      "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/ROOT_EXECUTION_ACCEPTANCE.json",
+      "sha256": "0dbda4855be34a63aaa6c33eb00a5f3a6641fc48949972173bae327c9c9b3cb3"
+    },
     "ROOT_RESERVATION_AUTHORIZATION.json": {
       "bytes": 637,
       "local_source": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/ROOT_RESERVATION_AUTHORIZATION.json",

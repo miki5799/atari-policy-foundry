@@ -2,8 +2,9 @@
 
 Blind/Scalar: direkte Nutzerfreigabe “Das Nutzungslimit wurde aufgehoben. wiederhole
 den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.”
-Genau1frischer Ord5Blind-Ersatz b502061a… ist vor Start reserviert, dann unveränderte
-Ord6–12. [Amendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json),
+Genau1frischer Ord5Blind-Ersatz b502061a… wurde nach Rootpinreview einmal gestartet
+12:03:15.354542UTC, OwnerSession84599/PIDs48511,48543; bounded Ownerpolling. Danach
+unveränderte Ord6–12 seriell ohne zusätzliche Freigaberunde. [Amendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json),
 SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
 [HANDOVER/acht exakte argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
 Config8697a77f…/Receiptfe411676…; Source441b6743/public6Files unverändert, kein
@@ -11,7 +12,8 @@ Elterncode/History/Koordinationskontext. Rebind: dieselben ungespielten Pair3IDs
 100001969–1978,keine neuen Seeds;199→200Rows,199Altrowsidentisch,Cursor2009unverändert,
 RegistrySHAeb1861aa…. Ursprüngliche Proposal/Receipts/Ausfallbelege unverändert.
 
-Vorbereitung/Reservierung startet0Learner/Spiele; Rootpinreview vor Ausführung.
+Vorbereitung/Reservierung startete0Learner/Spiele; Rootpinreview abgeschlossen.
+Aktuell6nativeStarts:4vollständigeResults+1historischerAusfall+1laufenderErsatz.
 Original5Versuche:4vollständige Ergebnisse+1Quota-Ausfall,329952Frames. Letzterer
 bleibt fehlend/unqualifiziert, kein Freeze/Final und0Frames. Max13All-attemptStarts
 inklAusfall, unveränderte6MGamecap/100K7200/F2×200K600. KeineweitereWiederholung/

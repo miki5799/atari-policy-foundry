@@ -1,6 +1,6 @@
 {
   "paper_blind_scalar_v1_20261018": {
-    "status": "single_replacement_reserved_continuation_pending_Root_launch_review",
+    "status": "ordinal5_user_authorized_replacement_running",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
@@ -384,14 +384,33 @@
     ],
     "new_private_starts_reserved": 60,
     "planned_native_learner_starts": 12,
-    "native_learner_starts": 5,
+    "native_learner_starts": 6,
     "terminal_learner_results": 4,
-    "current_run": null,
+    "current_run": {
+      "schema_version": 1,
+      "run_id": "paper-blind-scalar-v1-b502061a212f-20261018",
+      "owner": "runtime_readiness",
+      "exec_session": 84599,
+      "exec_accepted_live_after_seconds": 1,
+      "recorded_at": "2026-10-18T12:03:29.704976+00:00",
+      "supervisor_pid": 48511,
+      "native_pid": 48543,
+      "started_at": "2026-10-18T12:03:15.354542+00:00",
+      "state_at_artifact_read": "learning",
+      "actual_learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/b502061a212f417497f2dd3604cfb74a/private/learner-launch.json",
+      "launch_sha256": "c65a8988e1f0e61a08e8ddc8f6d4ea59d61af73876748755a92c3c7871523b4a",
+      "scope": "Actual launch artifact; liveness from owner ExecSession, not solely files. No duplicate start.",
+      "ordinal": 5,
+      "pair": 3,
+      "arm": "blind",
+      "attempt": "single_user_authorized_replacement",
+      "config_sha256": "8697a77f686b6a0fb4bc85bb4cb3c822a38172f4ca2b78f91370d80b740e1cf4"
+    },
     "native_frames_consumed_terminal": 329952,
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "Original5starts remain4complete+1quota-failed/missing,329952actualFrames. Direct user authorized exactly1fresh independent Ord5replacement and original6–12 continuation. Replacement rebind reuses unexecuted Pair3 private IDs, no new seed/cursor increment; all199rows preserved. New reserved target unstarted, Root launch-pin review pending; max13native attempts/6MgameFrames, no further retry/repair/replacement. Original-first-attempt delivery and amended-quality contrast kept separate; no13randomized-unit claim; usageunknown.",
+    "scope": "Amended exactly8serial starts authorized; first replacement started once by runtime_readiness, Session84599.6total starts inclpreservedquota failure,5terminal attempts/4complete,329952closed actualFrames; no live-frame inference.7originalremaining targets unstarted. Max13allattempts/6Mframes, no further replacement/repair/retry/scoregate; original-firstattempt delivery and amended-quality contrast separate; usageunknown.",
     "native_frame_total_final": 62724,
     "completed_arm_learning_frames": 267228,
     "completed_arm_final_frames": 62724,
@@ -607,7 +626,11 @@
       "attempt": "single_user_authorized_replacement",
       "original_failed_run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
       "continuation_position": 1,
-      "launch_status": "reserved-unused-awaiting-Root-launch-review"
+      "launch_status": "started",
+      "exec_session": 84599,
+      "supervisor_pid": 48511,
+      "native_pid": 48543,
+      "started_at": "2026-10-18T12:03:15.354542+00:00"
     }
   },
   "paper_info_replication_v1_20261018": {

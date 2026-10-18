@@ -1,10 +1,12 @@
 # Current research state
 
-## Blind/Scalar: user-authorized replacement reserved, launch review pending — 18 October 2026
+## Blind/Scalar: user-authorized replacement running — 18 October 2026
 
 User: “Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch
 und und setze die verbleibenden Läufe fort.” Exactly one independent fresh Ord5
-Blind replacement is reserved, then originalOrd6–12 unchanged; no learner started.
+Blind replacement is reserved, then originalOrd6–12 unchanged. Rootaccepted exact execution on18October;
+replacement started once2026-10-18T12:03:15.354542UTC, ownerSession84599,
+supervisor48511/native48543; runtime_readiness owns bounded polling.
 [Amendment](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json)
 SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
 [authentic configs/receipts/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
@@ -15,8 +17,8 @@ SHAeb1861aa…. Source441b6743 clean; originalScientific2bd35607… unchanged.
 
 Original quota failure remains missing/unqualified with0Frames/noFreeze/Final,
 unchanged [failure archive](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json).
-5starts so far:4complete results+1missing,329952actualFrames; remaining8pending
-Root launch review. Max13all-attempt starts/6MgameFrames, unchanged100K/7200s+F2
+6starts so far:4complete results+1historicalmissing+1running;329952closed
+actualFrames. Remaining7original contexts unstarted, sequential execution authorized. Max13all-attempt starts/6MgameFrames, unchanged100K/7200s+F2
 ×200K/600s per Learner, Sol6.1/xhigh; no hardtoken/moneycap. Original12first-attempt
 delivery stays separate from amended6pair quality (replacement may fill Pair3),
 not13randomized units; no scoreselection/zeroimputation/further replacement.
