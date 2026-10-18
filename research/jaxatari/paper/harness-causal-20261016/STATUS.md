@@ -1,24 +1,24 @@
 # Paperstudie: aktueller Einstieg
 
-**Blind/Scalar-Kohorte nach ordinal5 suspendiert; ordinal6–12 ungestartet.**
-Ordinal5 Pair3Blind: NativeCLI usage-limit error+turn.failed,Exit1; Rootsession76493
-Exit1. Kein held-finish/Freeze/Final. Vorhandener Entwurf ist keine gelieferte
-Policy; Returns/Score fehlen, keine0Imputation. [Reconciliation/Rohbelege](diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json),
-SHA0b28c6d02aff3cb420236c16882289728c8586a1cb4f42adcfc1d3b42b9ed01a.0Frames/Jobs/ledgerReservations/Foldclaims;
-1Statusreceipt abgeschlossen, tatsächliches Blinditem11 nur Zeit/Versuchzähler.
-Brokerclosed succeededtrue. Historische Prozessclosure bleibt unqualifiziert;
-aktueller Snapshot43964/43996abwesend schließt unbekannte Orphans nicht aus.
-Kein explizit persistierter Drainreceipt; keine nachträgliche Qualifizierung.
-Appusage ordinaryUsageAllowed=true/usedPercent0/credits0 widerspricht tatsächlicher
-Nativezurückweisung; keine allgemeine Kontoverfügbarkeit behauptet/Quotaprobe.
+Blind/Scalar: direkte Nutzerfreigabe “Das Nutzungslimit wurde aufgehoben. wiederhole
+den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.”
+Genau1frischer Ord5Blind-Ersatz b502061a… ist vor Start reserviert, dann unveränderte
+Ord6–12. [Amendment](diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json),
+SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
+[HANDOVER/acht exakte argv](diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Config8697a77f…/Receiptfe411676…; Source441b6743/public6Files unverändert, kein
+Elterncode/History/Koordinationskontext. Rebind: dieselben ungespielten Pair3IDs
+100001969–1978,keine neuen Seeds;199→200Rows,199Altrowsidentisch,Cursor2009unverändert,
+RegistrySHAeb1861aa…. Ursprüngliche Proposal/Receipts/Ausfallbelege unverändert.
 
-5nativeStarts,5terminaleVersuche:4vollständigePolicy/F2-Ergebnisse+1fehlend.
-267228learning+62724final=329952Frames gesamt,0unsicher; token/request/retry/money
-unbekannt. Pair3 unvollständig; keineZwischenaggregation/Scoregates/Retry/Repair/
-Ersatz. Source441b6743 clean/Registry199/Cursor100002009/e58f5042… unverändert.
-60privateStartIDs,Explore0/1reused; reservierteFinalstarts1977/1978diesesVersuchs
-unbenutzt. [Reservation/argv](diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
-Alte Kohorten separat; B2–4 bleiben gestoppt. Keine Starts durch Archiver.
+Vorbereitung/Reservierung startet0Learner/Spiele; Rootpinreview vor Ausführung.
+Original5Versuche:4vollständige Ergebnisse+1Quota-Ausfall,329952Frames. Letzterer
+bleibt fehlend/unqualifiziert, kein Freeze/Final und0Frames. Max13All-attemptStarts
+inklAusfall, unveränderte6MGamecap/100K7200/F2×200K600. KeineweitereWiederholung/
+Reparatur/Ersatz; Original12Firstattempt-Delivery separat von amendierter6Paar-
+Qualität, keine13randomisiertenEinheiten/Scoreselektion/Nullimputation.
+NativeUsage unbekannt; frühere widersprüchliche Usageanzeigen historisch, keine
+Quotaprobe/erneute allgemeine Verfügbarkeitsbehauptung. AlteB2–4 bleiben aus.
 
 Historischer abgeschlossener Informationsreplikationsstand:
 

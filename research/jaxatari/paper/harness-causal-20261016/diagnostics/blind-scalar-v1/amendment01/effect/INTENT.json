@@ -1,0 +1,43 @@
+{
+  "authorization_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/ROOT_RESERVATION_AUTHORIZATION.json",
+  "authorization_sha256": "fe0514c8726381981c28d2cbcd3609339d8a2c862d8b0245be621c7212106220",
+  "preview": {
+    "all199_previous_rows_unchanged": true,
+    "auth_reads": 0,
+    "config_before_sha256": "b3d6587811c6b6a11468f0f10abe5ad25c435c75f2ef7aa154207ee689a86c81",
+    "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/b502061a212f417497f2dd3604cfb74a/config.json",
+    "config_reserved_sha256": "8697a77f686b6a0fb4bc85bb4cb3c822a38172f4ca2b78f91370d80b740e1cf4",
+    "cursor_after": 100002009,
+    "cursor_before": 100002009,
+    "game_frames": 0,
+    "learner_starts": 0,
+    "new_run_id": "paper-blind-scalar-v1-b502061a212f-20261018",
+    "new_seed_ids": [],
+    "rebind_input_sha256": "9896e35f3564c179ba04d7794dceda800944695e3eeb0bcfb7da881940b53754",
+    "rebound_private_starts": [
+      100001969,
+      100001970,
+      100001971,
+      100001972,
+      100001973,
+      100001974,
+      100001975,
+      100001976,
+      100001977,
+      100001978
+    ],
+    "receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/amendment01/effect/paper-blind-scalar-v1-b502061a212f-20261018-allocation.json",
+    "receipt_sha256": "fe41167632061147f2d7e81ae55993fce642fdd272e818a5c25466651df8bd35",
+    "registry_after_sha256": "eb1861aaa9e046301b2d8b45c7b54f730c0c40f36858509c9021a49c0f99b371",
+    "registry_before_sha256": "e58f5042aabc15b7da772e4d0e333a34fdce5060f399847a0e8cee9f11efda48",
+    "registry_rows_after": 200,
+    "registry_rows_before": 199,
+    "six_public_files_byteidentical_to_original": true,
+    "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+    "status": "read-only-validated",
+    "study_amendment_sha256": "69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb",
+    "transaction_source_sha256": "06d18c91b542b10b7ff0e16f9c38213c8bd8b0886f8df3c8f743718565a510a0"
+  },
+  "preview_sha256": "83deed44ee40c8536106c208b194fd4de5eb8ba31b3d08fbe9d98f6c0eb4e1f5",
+  "scope": "one explicit reserved-panel rebind only; ambiguous mutation is never retried"
+}

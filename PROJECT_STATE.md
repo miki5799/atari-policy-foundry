@@ -1,31 +1,27 @@
 # Current research state
 
-## Blind/Scalar suspended after ordinal5 native usage-limit failure — 18 October 2026
+## Blind/Scalar: user-authorized replacement reserved, launch review pending — 18 October 2026
 
-Ordinal5 Pair3Blind ended nativeExit1/RootSession76493Exit1 before held-finish;
-NativeCapture reports usage limit and turn.failed. No Freeze/Final: the existing
-policy.py is an unqualified draft, delivery/returns missing, never0imputed.
-0Frames/evaluatejobs/ledgerReservations/foldclaims; one completed statusreceipt.
-[Failure reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json)
-SHA0b28c6d02aff3cb420236c16882289728c8586a1cb4f42adcfc1d3b42b9ed01a. Historical termination remains
-root-already-exited/unqualified. Current PID snapshot only establishes43964/43996
-absent, not absence of unknown orphans; no explicit Drainreceipt was persisted.
-Appusage ordinaryUsageAllowed=true/usedPercent0/credits0 conflicts with native
-rejection; no assured account availability or quota-probe start. **Ordinals6–12
-suspended and unstarted; no retry/repair/replacement.** Five native attempts:
-four complete policy/F2 results,one missing;329952actualFrames total,usageunknown.
-Pair3 incomplete; no imputation/interim cohort aggregation/scoregate.
+User: “Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch
+und und setze die verbleibenden Läufe fort.” Exactly one independent fresh Ord5
+Blind replacement is reserved, then originalOrd6–12 unchanged; no learner started.
+[Amendment](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/AMENDMENT.json)
+SHA69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb;
+[authentic configs/receipts/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/HANDOVER.json).
+Replacement b502061a… config8697a77f…, same six sanitized public files, no old
+policy/history/context. Pair3A4/B4/F2=1969–1978 explicitly rebound unexecuted IDs;
+Registry199→200, all199priorRows unchanged, cursor100002009unchanged/no new seeds,
+SHAeb1861aa…. Source441b6743 clean; originalScientific2bd35607… unchanged.
 
-Source441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7;
-Scientific2bd35607d5faeaae624ab9cf8b0e4595722353abbd5c9f4315ed2107f52d5dfc;
-Allocation3bcd66a543b7abaf027f19ad2a998781f73a31f745c1c8942fd9549b2b54a28f.
-Registry199/Cursor100002009/SHAe58f5042… unchanged;60privateIDs,pairedA4/B4/F2;
-Explore0/1reused. Same publicfacts/brief, only TOOLS/projection differ.
-Sol6.1/xhigh,100K/7200s each,F2×200K/600s,≤6Mcap; no hardtoken/money cap.
-Held current-policy finish; no fallback/retry/repair/replacement/scoregate.
-Initialization may consume attempt before fold claim; nondelivery remains possible.
-[Reservation/configs/argv](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/reservation01/HANDOVER.json).
-Archiver started none; prior cohorts separate, old B2–4remain stopped.
+Original quota failure remains missing/unqualified with0Frames/noFreeze/Final,
+unchanged [failure archive](research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/execution01/ordinal05-blind/RECONCILIATION.json).
+5starts so far:4complete results+1missing,329952actualFrames; remaining8pending
+Root launch review. Max13all-attempt starts/6MgameFrames, unchanged100K/7200s+F2
+×200K/600s per Learner, Sol6.1/xhigh; no hardtoken/moneycap. Original12first-attempt
+delivery stays separate from amended6pair quality (replacement may fill Pair3),
+not13randomized units; no scoreselection/zeroimputation/further replacement.
+Temporary lifecycle-bound caffeinate-i and existing supervisor; concrete unresolved
+lifecycle/pin/accounting/information defects suspend further starts. OldB2–4 stopped.
 
 ## Information replication: all six pairs completed — 18 October 2026
 

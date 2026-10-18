@@ -1,0 +1,9 @@
+{
+  "amendment_sha256": "69c373f381d36513109084466d546c3d4d20c296ad64c3c596d013fd73a872cb",
+  "authority": "Root preparation/reservation assignment after direct human replacement+continuation instruction, accepted route; 2026-10-18",
+  "authorizes": "exact one-row rebind reservation; no new seeds or learner start",
+  "rebind_input_sha256": "9896e35f3564c179ba04d7794dceda800944695e3eeb0bcfb7da881940b53754",
+  "schema_version": 1,
+  "source_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
+  "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort."
+}
