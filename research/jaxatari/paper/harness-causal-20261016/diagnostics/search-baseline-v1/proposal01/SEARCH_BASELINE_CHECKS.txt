@@ -1,0 +1,37 @@
+test_selection_tie_uses_slot_and_preserves_exact_hash (test_feedback_core.FeedbackCoreTests.test_selection_tie_uses_slot_and_preserves_exact_hash) ... ok
+test_missing_incomplete_invalid_and_technical_panels_cannot_win (test_feedback_core.FeedbackCoreTests.test_missing_incomplete_invalid_and_technical_panels_cannot_win) ... ok
+test_forbidden_markers_are_never_exported_for_any_arm (test_feedback_core.FeedbackCoreTests.test_forbidden_markers_are_never_exported_for_any_arm) ... ok
+test_prompt_is_only_frozen_brief_and_the_exported_arm_whitelist (test_generation_runner.GenerationRunnerTests.test_prompt_is_only_frozen_brief_and_the_exported_arm_whitelist) ... ok
+test_slot_one_prompts_identical_and_later_only_permitted_a_information (test_generation_runner.GenerationRunnerTests.test_slot_one_prompts_identical_and_later_only_permitted_a_information) ... ok
+test_complete_natural_and_horizon_scores_feed_core_without_summary_means (test_evaluation_adapter.EvaluationAdapterTests.test_complete_natural_and_horizon_scores_feed_core_without_summary_means) ... ok
+test_duplicate_unknown_or_ambiguous_native_episode_identity_is_rejected (test_evaluation_adapter.EvaluationAdapterTests.test_duplicate_unknown_or_ambiguous_native_episode_identity_is_rejected) ... ok
+test_failed_zero_prefix_and_cancelled_are_not_scores (test_evaluation_adapter.EvaluationAdapterTests.test_failed_zero_prefix_and_cancelled_are_not_scores) ... ok
+test_fixed_requests_use_explicit_a2_v3_plan_and_bound_source (test_evaluation_adapter.EvaluationAdapterTests.test_fixed_requests_use_explicit_a2_v3_plan_and_bound_source) ... ok
+test_incomplete_horizon_and_nonfinite_or_boolean_returns_are_technical (test_evaluation_adapter.EvaluationAdapterTests.test_incomplete_horizon_and_nonfinite_or_boolean_returns_are_technical) ... ok
+test_receipt_hash_roster_and_actual_job_parameters_are_checked (test_evaluation_adapter.EvaluationAdapterTests.test_receipt_hash_roster_and_actual_job_parameters_are_checked) ... ok
+test_reporting_and_terminal_job_failures_block_otherwise_good_rows (test_evaluation_adapter.EvaluationAdapterTests.test_reporting_and_terminal_job_failures_block_otherwise_good_rows) ... ok
+test_running_queued_or_missing_rows_never_promote_available_cases (test_evaluation_adapter.EvaluationAdapterTests.test_running_queued_or_missing_rows_never_promote_available_cases) ... ok
+test_factory_binds_one_real_interface_and_four_slots_cap_eight_jobs (test_study_evaluator.StudyEvaluatorTests.test_factory_binds_one_real_interface_and_four_slots_cap_eight_jobs) ... ok
+test_s_b_hide_a_until_freeze_and_completed_without_output_uses_slot (test_study_evaluator.StudyEvaluatorTests.test_s_b_hide_a_until_freeze_and_completed_without_output_uses_slot) ... ok
+test_no_early_bank_freeze_or_selection_after_a_favorable_prefix (test_study_evaluator.StudyEvaluatorTests.test_no_early_bank_freeze_or_selection_after_a_favorable_prefix) ... ok
+test_f2_uses_frozen_selection_valid_natural_and_horizon_scores (test_study_final.StudyFinalTests.test_f2_uses_frozen_selection_valid_natural_and_horizon_scores) ... ok
+test_failed_prefix_is_not_zero_or_a_complete_panel_score (test_study_final.StudyFinalTests.test_failed_prefix_is_not_zero_or_a_complete_panel_score) ... ok
+test_contract_mismatches_and_text_roundtrip_are_rejected_before_native_calls (test_study_final.StudyFinalTests.test_contract_mismatches_and_text_roundtrip_are_rejected_before_native_calls) ... ok
+test_native_binding_uses_50000_decisions_and_existing_timeout_stop (test_study_final.StudyFinalTests.test_native_binding_uses_50000_decisions_and_existing_timeout_stop) ... ok
+test_prepare_is_readonly_and_refuses_missing_pins_or_authorization (test_search_driver.SearchDriverTests.test_prepare_is_readonly_and_refuses_missing_pins_or_authorization) ... ok
+test_s_r_connect_four_debits_freeze_selection_and_exact_f2 (test_search_driver.SearchDriverTests.test_s_r_connect_four_debits_freeze_selection_and_exact_f2) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 15.144s
+
+OK
+
+Follow-up: neutral shared K4/A2/V3-selection/F2 protocol paragraph; only affected prompt/prepare checks rerun.
+test_prompt_is_only_frozen_brief_and_the_exported_arm_whitelist (test_generation_runner.GenerationRunnerTests.test_prompt_is_only_frozen_brief_and_the_exported_arm_whitelist) ... ok
+test_slot_one_prompts_identical_and_later_only_permitted_a_information (test_generation_runner.GenerationRunnerTests.test_slot_one_prompts_identical_and_later_only_permitted_a_information) ... ok
+test_prepare_is_readonly_and_refuses_missing_pins_or_authorization (test_search_driver.SearchDriverTests.test_prepare_is_readonly_and_refuses_missing_pins_or_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.041s
+
+OK

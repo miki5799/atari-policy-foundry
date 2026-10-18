@@ -1,4 +1,28 @@
 {
+  "paper_search_baseline_v1_preparation_20261018": {
+    "status": "source_prepared_pending_review_and_reservation",
+    "date": "2026-10-18",
+    "game": "kingkong",
+    "source_commit": "5987841aa962add3eb4d9b6241fdb6c7814889e5",
+    "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+    "contract_sha256": "90a2198e97500ea0ea72d4331e8748fbb2b6ffb25057f50f8eebd27056abfc17",
+    "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/proposal01/",
+    "new_frames": 0,
+    "new_panels": 0,
+    "new_reservations": 0,
+    "native_starts": 0,
+    "planned_only": {
+      "arms": [
+        "R",
+        "S"
+      ],
+      "k": 4,
+      "native_starts_max": 8,
+      "episodes_max": 44,
+      "native_frame_ceiling": 1200000
+    },
+    "limits": "22 focused synthetic checks plus3 affected prompt/prepare checks after neutral protocol clarification; no live qualification, reservation or execution authority. Prior cohorts unchanged."
+  },
   "paper_blind_scalar_v1_20261018": {
     "status": "completed_with_one_user_authorized_fresh_replacement",
     "date": "2026-10-18",
