@@ -1,0 +1,9 @@
+{
+  "allocation_plan_sha256": "115a326402e41d4ee92ff62f6f5f76f0a2ff532c86339138aa8e62c0125aa7e1",
+  "approval_reference": "Root /root decision in chat01a1448c-2935-7b30-a251-ea6414fbd455 on2026-10-18: reserve exactly7fresh private A2/V3/F2 starts, shared across R then S, retain all old rows. Subsequent Root instruction authorizes R→S after successful freshness/receipt/prepare; max8native starts/1.2Mframes, no retry/resume/replacement. Standing direct human authorization: such comparisons are okay; bounded learner processes allowed.",
+  "authorizes": "exact seven-start two-search reservation only",
+  "learner_or_game_execution_by_this_transaction": false,
+  "schema_version": 1,
+  "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+  "source_commit": "5987841aa962add3eb4d9b6241fdb6c7814889e5"
+}

@@ -1,5 +1,9 @@
 # Paperstudie: aktueller Einstieg
 
+Stand18.10.2026: **Search-baseline-v1 reserviert, vor Studienbeginn an Diskadmission angehalten.** [RESULT](diagnostics/search-baseline-v1/execution01/RESULT.json) SHA0a4796e14a6d049409171f6c337e51684e7895f5d8f0b1419a3bd97a7b7fa3d0. R-Controller/Child einmal gestartet, Session59919 Exit1 vorSlot1: TelemetryQuotaError verlangt22,024GiB, später14,801GiB frei.0nativeGenerierungen/verbrauchteSlots/Spiele/Frames; S ungestartet. Sieben private gemeinsame A2/V3/F2-Starts100002009–2015 reserviert-unbenutzt, Registry202/Cursor2016/SHA959ab031…;200Altrows unverändert. Beide readonlyPrepares bestanden; [HANDOVER](diagnostics/search-baseline-v1/HANDOVER.json). Capture drained; keine explizite Tree-Verifikation behauptet. Root entscheidet nach Diskbehebung über administrativen Start bei unverändertem Scientific1903fb2b/Source5987841a; kein Retry/Profilwechsel/Cleanup erfolgt, kein Learnerausfall oder Score erfunden.
+
+Historischer Vorbereitungsstand folgt:
+
 ## Zwei abgeschlossene explorative Informationsvergleiche
 
 **Blind/Scalar:** sechs gepaarte Qualitätswerte, Scalar−Blind +475/+12,5/+312,5/+225/0/+100; Mittel **+187,5**, Stichproben-SD 186,08, Range 0…475, fünf positive Paare und eine Gleichheit. **Scalar/Trajectory:** sechs separate Paare, Trajectory−Scalar −100/+50/+712,5/−212,5/+562,5/+875; Mittel **+314,58**, SD 459,04, vier positive und zwei negative Paare. Beide Kohorten liefern je zwölf Policies und 24 gültige, natürlich beendete Finals; sie bilden keinen Dreiarmvergleich und werden nicht gepoolt. [Manuskript: Methoden, alle Paarwerte und Diskussion](MANUSCRIPT_DRAFT.md), [Blind/Scalar-RESULT](diagnostics/blind-scalar-v1/RESULT.json) (SHA `0f1db2252f9ab461232458e289de9609ef6f9bbca844a2869ea98a4553920d61`), [Scalar/Trajectory-RESULT](diagnostics/info-replication-v1/RESULT.json).

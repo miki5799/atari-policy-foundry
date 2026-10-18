@@ -1,0 +1,15 @@
+{
+  "auth_reads": 0,
+  "execution_by_prepare": false,
+  "games": 0,
+  "generation_stop_seconds": 900,
+  "models": 0,
+  "plan_file_sha256": "8e198e9c0860ce6109be412a97d1149ef218a90e25a93ce35eadc0372672b246",
+  "plan_sha256": "9250d352d6d35df5a3f64c14b409f51d9fb779a823f503a06e6351582e69b8a9",
+  "prepared_via": "unchanged search_driver.prepare(body)",
+  "reservation_sha256": "9841adbd3796e6183823fff37cf3616ef0f7c17e585be61fdb67f6b8d436a581",
+  "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/a37c7506f08344f1bbaf43d6e99f5b26",
+  "search_id": "paper-search-baseline-v1-s-20261018",
+  "status": "prepared_only",
+  "study_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0"
+}

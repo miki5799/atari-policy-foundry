@@ -1,15 +1,15 @@
 {
   "paper_search_baseline_v1_preparation_20261018": {
-    "status": "source_prepared_pending_review_and_reservation",
+    "status": "reserved_admission_blocked_before_study",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "5987841aa962add3eb4d9b6241fdb6c7814889e5",
     "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
     "contract_sha256": "90a2198e97500ea0ea72d4331e8748fbb2b6ffb25057f50f8eebd27056abfc17",
-    "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/proposal01/",
+    "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/",
     "new_frames": 0,
     "new_panels": 0,
-    "new_reservations": 0,
+    "new_reservations": 7,
     "native_starts": 0,
     "planned_only": {
       "arms": [
@@ -21,7 +21,29 @@
       "episodes_max": 44,
       "native_frame_ceiling": 1200000
     },
-    "limits": "22 focused synthetic checks plus3 affected prompt/prepare checks after neutral protocol clarification; no live qualification, reservation or execution authority. Prior cohorts unchanged."
+    "limits": "Telemetry disk-headroom admission refused before first candidate slot; no failed learner or game result. Session59919 Exit1 and outer capture drained. S not started; no automatic retry/resume. Root administrative restart decision pending after disk remedy. No quota/profile change. Original evidence retained.",
+    "readback_sha256": "c156842bd1006587b7d6adfced295d579ae675024876a305297785cf77000a0d",
+    "handover_sha256": "50b1d4c48f678009a319e48718bd7327d4e9ef608f3727f3fa5d91da6863f47b",
+    "result_sha256": "0a4796e14a6d049409171f6c337e51684e7895f5d8f0b1419a3bd97a7b7fa3d0",
+    "reservation_assignments": 2,
+    "all_reserved_seeds": [
+      100002009,
+      100002010,
+      100002011,
+      100002012,
+      100002013,
+      100002014,
+      100002015
+    ],
+    "registry_rows_before": 200,
+    "registry_rows_after": 202,
+    "cursor_before": 100002009,
+    "cursor_after": 100002016,
+    "registry_after_sha256": "959ab0314edb1bedada6d467bd5f3bff0f68d1b0bf204617528734cb63c91200",
+    "outer_driver_starts": 1,
+    "search_child_starts": 1,
+    "consumed_candidate_slots": 0,
+    "panel_status": "reserved_unused"
   },
   "paper_blind_scalar_v1_20261018": {
     "status": "completed_with_one_user_authorized_fresh_replacement",
