@@ -1,6 +1,6 @@
 {
   "paper_info_replication_v1_20261018": {
-    "status": "10terminal-pairs1to5complete-ordinal11pair6scalar-learning-Root-owner",
+    "status": "11terminal-pairs1to5complete-ordinal12pair6trajectory-learning-Root-owner",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
@@ -360,7 +360,7 @@
         "reserved_config_sha256": "69712b28728d4f1577f4c80df2bd6fbecb3a3442d56ced7d5d345aaac7b9290a",
         "allocation_receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/reservation01/effect/paper-info-repl-v1-686d2010c93b-20261018-allocation.json",
         "allocation_receipt_sha256": "9e3caee918a494ba96c207dce092dd74a39509c5aa0d2cfe1ca56211cb38c227",
-        "launch_status": "learning-Root-owner-session12128"
+        "launch_status": "completed"
       },
       {
         "arm": "trajectory",
@@ -373,7 +373,7 @@
         "reserved_config_sha256": "aa9880efbabed4a61c72cd2680820c99bdc6a7d2b7956ccb15044e3d99b8b154",
         "allocation_receipt_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/reservation01/effect/paper-info-repl-v1-3bb8d90d9464-20261018-allocation.json",
         "allocation_receipt_sha256": "37a16f0438069cc7368351862290976b0ee4c4c2e370bc29291ab9e9f2b15c9a",
-        "launch_status": "reserved-unused"
+        "launch_status": "learning-Root-owner-session85611"
       }
     ],
     "old175_rows_preserved": true,
@@ -381,22 +381,22 @@
       0,
       1
     ],
-    "native_learner_starts": 11,
-    "terminal_learner_results": 10,
+    "native_learner_starts": 12,
+    "terminal_learner_results": 11,
     "current_run": {
-      "ordinal": 11,
+      "ordinal": 12,
       "pair": 6,
-      "arm": "scalar",
-      "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
-      "root_owner_session": 12128,
+      "arm": "trajectory",
+      "run_id": "paper-info-repl-v1-3bb8d90d9464-20261018",
+      "root_owner_session": 85611,
       "root_owner_report": "Root accepted exactly-once start; owner exec after1s live; Root owns polling",
-      "supervisor_pid": 18879,
-      "native_pid": 18914,
-      "started_at": "2026-10-18T08:07:28.344260+00:00",
-      "config_sha256": "69712b28728d4f1577f4c80df2bd6fbecb3a3442d56ced7d5d345aaac7b9290a",
-      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/686d2010c93b46cbb26168718d280c45/private/learner-launch.json",
-      "learner_launch_sha256": "5a77d7a1f10657c38f079f3891aaa2d045a4877e3a545e25da80aaf4f04995f9",
-      "status_snapshot_updated_at": "2026-10-18T08:08:25.107014+00:00",
+      "supervisor_pid": 22386,
+      "native_pid": 22418,
+      "started_at": "2026-10-18T08:20:58.445815+00:00",
+      "config_sha256": "aa9880efbabed4a61c72cd2680820c99bdc6a7d2b7956ccb15044e3d99b8b154",
+      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-replication-v1-20261018/runs/3bb8d90d94644da6a373798d5f101b8f/private/learner-launch.json",
+      "learner_launch_sha256": "abd009315abefc44e437847e93b5bb0253222d162e480c0747af77464a6b9e5f",
+      "status_snapshot_updated_at": "2026-10-18T08:21:45.214998+00:00",
       "state_at_snapshot": "learning",
       "scope": "actual native start only; no terminal/final values inferred"
     },
@@ -405,10 +405,10 @@
     "learning_frame_cap_total": 1200000,
     "final_frame_cap_total": 4800000,
     "total_frame_cap": 6000000,
-    "scope": "six independent pairs, prior pilot separate; ten arms/five pairs closed,ordinal11Rootstarted,other1unused; no retries/repairs/replacements; no archiver starts; no complete-cohort estimate",
-    "completed_arm_learning_frames": 718177,
-    "completed_arm_final_frames": 185797,
-    "completed_arm_total_frames": 903974,
+    "scope": "six independent pairs, prior pilot separate; eleven arms/five pairs closed,ordinal12Rootstarted,no other unused Learnercontexts; no retries/repairs/replacements; no archiver starts; no complete-cohort estimate",
+    "completed_arm_learning_frames": 791291,
+    "completed_arm_final_frames": 202799,
+    "completed_arm_total_frames": 994090,
     "completed_arms": [
       {
         "ordinal": 1,
@@ -599,6 +599,25 @@
         "completion": "ready-stopped-and-closed",
         "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal10-scalar/RECONCILIATION.json",
         "reconciliation_sha256": "f94952f7243c8ab25a3d294d961eab0cfff844cca02c2b3bdb47c34aae55e94d"
+      },
+      {
+        "ordinal": 11,
+        "pair": 6,
+        "arm": "scalar",
+        "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+        "returns": [
+          275.0,
+          125.0
+        ],
+        "mean": 200.0,
+        "policy_sha256": "73c269657f1add0e18f9476aea1f583c36074f336ac0cb2b8db51b6259cb5436",
+        "learning_frames": 73114,
+        "final_frames": 17002,
+        "total_frames": 90116,
+        "uncertain_frames": 0,
+        "completion": "ready-stopped-and-closed",
+        "reconciliation_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal11-scalar/RECONCILIATION.json",
+        "reconciliation_sha256": "b49869e1f7372a0e1ea66883edd8f7aa7c1dff0592baac9807f07d8c0afbfbd4"
       }
     ],
     "completed_pairs": 5,

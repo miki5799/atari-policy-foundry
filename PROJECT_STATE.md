@@ -1,24 +1,24 @@
 # Current research state
 
-## Information replication: five pairs closed; pair6 Scalar started — 18 October 2026
+## Information replication: eleven arms closed; final Trajectory arm started — 18 October 2026
 
-Ordinal10 / pair5 Scalar returned725/675 (mean700) on F2 starts100001937/1938;
-Trajectory1775/750 (mean1262.5), all natural. Pair5 T−S1050/75, mean562.5.
-65259 learning +19132 final =84391 frames, zero uncertain; held-finish/owned3
-stop/drain closed, policy856c5f6f…/runtimee6090bd5… unchanged.
-Three actual Scalar evaluation replies fully content-match Nativeitems19/29/35
-and whitelist projection; statusitems13/38 budget-only;0history requests.
+Ordinal11 / pair6 Scalar returned275/125 (mean200) on F2 starts100001947/1948,
+both natural.73114 learning +17002 final =90116 frames, zero uncertain;
+held-finish/owned3 stop/drain closed, policy73c26965…/runtimee6090bd5… unchanged.
+Three actual Scalar evaluation replies fully content-match Nativeitems16/25/37
+and whitelist projection; statusitem11 budget-only;0history requests.
 No protected seed identities observed; native usage totals unknown.
 No universal channel-isolation or mechanism claim.
-[Ordinal10 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal10-scalar/RECONCILIATION.json).
-Root started ordinal11 / pair6 Scalar once, owner session12128;
-supervisor18879/native18914, 2026-10-18T08:07:28.344260+00:00. No final values inferred.
-Ten completed arms:718177 learning +185797 final =903974 frames. Five pairs complete;
-pair6 pending, no six-pair estimate/imputation/pilot pooling. Other1context reserved-unused.
-Source73f652fe/Scientific367cf014… unchanged;12contexts/6pairs≤6Mframes;
+[Ordinal11 reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-replication-v1/execution01/ordinal11-scalar/RECONCILIATION.json).
+Root started ordinal12 / pair6 Trajectory once, owner session85611;
+supervisor22386/native22418, 2026-10-18T08:20:58.445815+00:00. No final values inferred.
+Eleven completed arms:791291 learning +202799 final =994090 frames. Five pairs complete;
+pair6 Trajectory pending, no six-pair estimate/imputation/pilot pooling.
+All12contexts started; no retries/repair/replacement or other starts planned.
+Source73f652fe/Scientific367cf014…/6Mcap unchanged;
 Registry187/Cursor100001949/SHA3b8b4ffb… unchanged.60reserved start-state IDs,
-paired A4/B4/F2/disjoint private rosters; Explore0/1reused. No retry/repair/replacement/
-score gate; old B2–4 stopped. Root owns polling/next starts; archiver started none.
+paired A4/B4/F2/disjoint private rosters; Explore0/1reused. No score gate;
+old B2–4 stopped. Root owns final-arm polling; archiver started none.
 
 ## Paper information ablation: one feasibility pair completed — 18 October 2026
 
