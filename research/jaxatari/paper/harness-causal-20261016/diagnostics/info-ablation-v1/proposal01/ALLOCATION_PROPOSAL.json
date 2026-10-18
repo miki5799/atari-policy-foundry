@@ -1,0 +1,182 @@
+{
+  "cursor_after_proposed": 100001889,
+  "cursor_before": 100001879,
+  "execution_route_gap": {
+    "approval": "separate Root acceptance of this exact proposal before any mutation; CAS mismatch stops, no redraw/retry",
+    "existing_prepare_start": "allocates separate final seeds per call and no paired A/B reservation",
+    "existing_regime_bridge": "specifically controlled+autonomous and only2newFseeds; cannot represent this10start/2autonomousrowpair",
+    "required_next_step": "one narrow study-specific transaction reusing existing lock/CAS/intent/atomic/receipt utilities; no runtime change; not implemented here"
+  },
+  "freshness_files": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42/consolidation/CONSUMED_PANELS.json",
+      "sha256": "fed786b3b49a0b03846859aa1fc78bd07cf2de6fdd98dc90ae97d670044107ab"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-regime-bridge-v1-20261018/execution01/RESULT.json",
+      "sha256": "67b39091a0ad013bf47a1d47cb7baf12771e7f4a0532311eb166bfb74b3df478"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-ablation01/RESUMED_RESULT.json",
+      "sha256": "2179ec07a85e6ca361435bcc91d11cb03f4a6db13d967f9bd3a26033e8e83a8e"
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/briefing-replay01/RESULT.json",
+      "sha256": "5061962182f08f5559e061037953d63aaced8d67f6e774277161445a13580b3d"
+    }
+  ],
+  "invariants": [
+    "all173 old registry rows byte-content unchanged",
+    "exactly2new rows sharing sameA4/B4/F2, no other newseeds",
+    "candidate starts absent from recognized existing ledger/registry/relevant-result seed roles",
+    "no cross-role overlap; paired duplication only between these2new rows with identical role maps",
+    "real reservation/config/receipt binding must pass existing prepare resource, fold and supervisor validators; no fake reserved-ready or receipts"
+  ],
+  "lock_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+  "lock_identity": [
+    16777233,
+    256448974
+  ],
+  "new_private_starts": [
+    100001879,
+    100001880,
+    100001881,
+    100001882,
+    100001883,
+    100001884,
+    100001885,
+    100001886,
+    100001887,
+    100001888
+  ],
+  "registry_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+  "registry_rows_after_proposed": 175,
+  "registry_rows_before": 173,
+  "registry_sha256_before": "a8c61e74cf0baae93298789f49a5002163f24d85f27a2fee4448855e6d71d235",
+  "roles_shared_intentionally": {
+    "exploration_reused": [
+      0,
+      1
+    ],
+    "final": [
+      100001887,
+      100001888
+    ],
+    "validation-a": [
+      100001879,
+      100001880,
+      100001881,
+      100001882
+    ],
+    "validation-b": [
+      100001883,
+      100001884,
+      100001885,
+      100001886
+    ]
+  },
+  "rows": [
+    {
+      "all_reserved_seeds": [
+        100001879,
+        100001880,
+        100001881,
+        100001882,
+        100001883,
+        100001884,
+        100001885,
+        100001886,
+        100001887,
+        100001888
+      ],
+      "arm": "scalar",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00/config.json",
+      "config_sha256_before": "494c3dca2276763043a749ff8774de8caa584271ca6cf2a844a1045877115861",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001879,
+            100001880,
+            100001881,
+            100001882
+          ]
+        ],
+        "validation-b": [
+          [
+            100001883,
+            100001884,
+            100001885,
+            100001886
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001887,
+        100001888
+      ],
+      "information_contract_sha256": "451481429d26d48242ced27fcd46d44c26a66f0d32dac0cf85999ba53c037313",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-v1-625574119936-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/625574119936450eba84e265e22c5b00",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    },
+    {
+      "all_reserved_seeds": [
+        100001879,
+        100001880,
+        100001881,
+        100001882,
+        100001883,
+        100001884,
+        100001885,
+        100001886,
+        100001887,
+        100001888
+      ],
+      "arm": "trajectory",
+      "config_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/config.json",
+      "config_sha256_before": "064db3ec9386f37e2cf6be60f296efd3a4c6b42b2842294162e8638d0ffb3642",
+      "development_folds": {
+        "exploration": [
+          0,
+          1
+        ],
+        "validation-a": [
+          [
+            100001879,
+            100001880,
+            100001881,
+            100001882
+          ]
+        ],
+        "validation-b": [
+          [
+            100001883,
+            100001884,
+            100001885,
+            100001886
+          ]
+        ]
+      },
+      "evaluation_seeds": [
+        100001887,
+        100001888
+      ],
+      "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "run_id": "paper-info-v1-d43a0727abe7-20261018",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3",
+      "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416"
+    }
+  ],
+  "schema_version": 1,
+  "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
+  "status": "read-only-proposal-no-reservation",
+  "study_plan_sha256": "39e3fc2454ca32f63205ea42afdc91366c5ccf415bbdcdbdfff3fc43bd23e2d5"
+}

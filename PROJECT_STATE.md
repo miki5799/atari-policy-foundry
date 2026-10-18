@@ -1,19 +1,21 @@
 # Current research state
 
-## Paper information ablation: Scalar started; Trajectory waiting — 18 October 2026
+## Paper information ablation: Scalar completed; Trajectory started — 18 October 2026
 
-Root started Scalar once at05:00:07UTC (session61415; supervisor77676,
-native Learner77708), GPT-6.1-Sol/xhigh on frozen source73f652fe.
-[Start evidence](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_START.json)
-binds Scientific39e3fc24…, confige953f0d3… and the authentic reservation readback.
-Ten fresh private starts100001879–1888 are shared A4/B4/F2 across two rows;
-Registry175/Cursor100001889, SHAbeadcc08…, old173rows unchanged.
-Explore0/1 are explicitly reused. Each arm:100K/7200s learning, then shared F2
-at200K/600s per episode; pair ceiling1Mframes, no hard token/money cap.
-The recorded05:02:21UTC cut has11848charged/observedframes,0uncertain
-frames and no finals; these are not end totals. Trajectory waits for Scalar terminal/lifecycle reconciliation,
-without a score gate. No retry, repair, replacement or additional pair;
-old B2–4 remain halted. Historical completed regimepair follows unchanged.
+Scalar finished at05:06:29UTC:675/250 on shared F2 starts100001887/1888,
+mean462.5, both natural;69280learning+18118final=87398actualframes.
+Held-finish, owned-tree stop and capture drain closed;0uncertainframes.
+Frozenpolicy50e94f27… matches held-request and final binding; native usage
+remains unknown after the stopped open turn. Three observed complete Scalar
+answers contained permitted final scalars/metadata, without observations,
+actions, history handles or protected seed identities; no universal isolation claim.
+[Reconciliation/raws](research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_RECONCILIATION.json).
+Root then started Trajectory once at05:08:59UTC (session17112;
+supervisor79242/native79265), same source73f652fe/config13175274….
+Two native learner processes now recorded; no Trajectory end values. Shared A4/B4/F2
+100001879–1888, Registry175/Cursor100001889, SHAbeadcc08… unchanged.
+Per-arm100K/7200s plus F2×200K/600s, pair ceiling1M; no hard token/money cap.
+No retry/repair/replacement or score gate; old B2–4 remain halted.
 
 ## Paper regime bridge: one ordered pair completed — 18 October 2026
 

@@ -1,0 +1,8 @@
+{
+  "drawn_at_utc": "2026-10-18T04:56:06.851044+00:00",
+  "learning_run_order": [
+    "scalar",
+    "trajectory"
+  ],
+  "method": "one SystemRandom.shuffle of [scalar, trajectory]; no redraw"
+}

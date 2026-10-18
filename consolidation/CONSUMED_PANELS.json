@@ -1,6 +1,6 @@
 {
   "paper_info_ablation_v1_20261018": {
-    "status": "scalar_native_process_started_trajectory_not_started",
+    "status": "scalar_completed_trajectory_started",
     "game": "kingkong",
     "source_commit": "73f652fe5193b23ebfb77e221e665cd110e66416",
     "scientific_plan_sha256": "39e3fc2454ca32f63205ea42afdc91366c5ccf415bbdcdbdfff3fc43bd23e2d5",
@@ -71,8 +71,8 @@
       "uncertain_charged_native_frames": 0,
       "scope": "Observed startcut only; no final resource total."
     },
-    "scalar_status": "learning_at_recorded_startcut",
-    "trajectory_status": "not_started_waiting_for_scalar_terminal_and_lifecycle_reconciliation",
+    "scalar_status": "completed",
+    "trajectory_status": "native_process_started_no_terminal_values",
     "usage": null,
     "usage_scope": "No complete native usage total at startcut; unknown is not zero.",
     "record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_START.json",
@@ -82,7 +82,55 @@
     "retry_resume_repair_replacement": false,
     "old_B2_B4": "remain halted",
     "positive_score_gate": false,
-    "information_scope": "Experimental evaluate-only supplied-history contrast; no universal observation-isolation claim."
+    "information_scope": "Experimental evaluate-only supplied-history contrast; no universal observation-isolation claim.",
+    "native_starts_so_far": 2,
+    "scalar_consumption": {
+      "root_owner_session_exit_code": 0,
+      "session_owner": "Root",
+      "native_processes_started": 1,
+      "native_exit_code": -9,
+      "stop_reason": "explicit_finish",
+      "lifecycle": "verified owned-tree stop; NativeCapture drained; held-finish ready-stopped-and-closed",
+      "policy_sha256": "50e94f27681afb3321f33838f44dff427c71cd6109d05d0cf7aeeda07b18d85d",
+      "policy_bytes": 12592,
+      "learning_native_frames": 69280,
+      "final_native_frames": 18118,
+      "total_native_frames": 87398,
+      "uncertain_native_frames": 0,
+      "final_seeds": [
+        100001887,
+        100001888
+      ],
+      "final_returns": [
+        675.0,
+        250.0
+      ],
+      "final_episode_ends": [
+        "natural",
+        "natural"
+      ],
+      "primary_mean": 462.5,
+      "scoring_status": "complete",
+      "completed_at": "2026-10-18T05:06:29.796316+00:00",
+      "native_usage": null,
+      "native_usage_scope": "unobserved-aborted-turn-may-lack-usage"
+    },
+    "trajectory_start": {
+      "root_owner_session": 17112,
+      "root_owner_report": "live after accepted unchanged start",
+      "supervisor_pid": 79242,
+      "native_pid": 79265,
+      "started_at": "2026-10-18T05:08:59.736592+00:00",
+      "config_sha256": "13175274a4e895a839f7d99a0aaf0396c8b2bf37bed56b09cac65660f3e7a0ce",
+      "learner_launch_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-info-ablation-v1-20261018/runs/d43a0727abe74779adae55c8b5c1bca3/private/learner-launch.json",
+      "learner_launch_sha256": "43bae4fde60cd7fee9b1fca7110eb8d8158345e044b87f64b86d441c40d32813",
+      "status_snapshot": "TRAJECTORY_STATUS_AT_START.json",
+      "status_snapshot_sha256": "5081ff6cfae69f8952f507e96720ca9f021ba6cb2d2850fa761d9f15686f5086",
+      "scope": "Startcut only; Root owns live/terminal session observation. No Trajectory end values inferred."
+    },
+    "reconciliation_record": "research/jaxatari/paper/harness-causal-20261016/diagnostics/info-ablation-v1/SCALAR_RECONCILIATION.json",
+    "reconciliation_sha256": "519ffd1f85737b5d73410c9fa35b9c67004838ac3a4c29179b77ea676b408d13",
+    "scalar_information_observation_scope": "Observed synchronous evaluate responses and one status reply only. Successful transient mailboxes were removed by existing client. No universal error/replay/partialpoll or OS/sidechannel noninterference claim; policy-encoded return/timing and other declared residual channels remain."
   },
   "paper_regime_bridge_v1_20261018": {
     "status": "both_arms_completed_no_further_starts",
