@@ -1,5 +1,17 @@
 # Current research state
 
+## Complete JAXAtari porting inventory — 19 October 2026
+
+[Porting matrix](research/jaxatari/coordination/scaffold-porting-matrix-20261019/MATRIX.md)
+accounts for 93 component/contract rows, 154 non-history local branches,
+506 locally available refs and 50 recorded run-source commits. It separates
+classical v1–v5.2, A–A3.2/Foundation, OpenCode/Pi and recent paper procedures,
+with per-row port targets and acceptance criteria. Current paper profiles are
+one research strand, not the canonical scientific method. Full implementation
+is pending; reference coverage is not a whole-history semantic equivalence proof.
+No runtime change, run, reservation, migration or archive move; Resume remains
+internal error handling and additional-learning continuations remain out of scope.
+
 ## Current paper scaffolds share one implementation — 19 October 2026
 
 [Implementation and checks](research/jaxatari/coordination/paper-scaffold-consolidation-20261019/RESULT.md)

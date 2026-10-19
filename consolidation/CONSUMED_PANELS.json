@@ -24526,5 +24526,13 @@
     "new_model_requests": 0,
     "new_game_frames": 0,
     "historical_records_unchanged": true
+  },
+  "jaxatari_porting_matrix_20261019": {
+    "status": "documentation-only-no-consumption",
+    "evidence": "research/jaxatari/coordination/scaffold-porting-matrix-20261019/MATRIX.md",
+    "model_inferences": 0,
+    "game_frames": 0,
+    "reservations": [],
+    "scope": "Source inventory and porting plan; no runtime, historical data or existing consumption-record changes."
   }
 }
