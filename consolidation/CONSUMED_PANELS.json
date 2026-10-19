@@ -1,4 +1,13 @@
 {
+  "core_early_a_family_ports_20261019": {
+    "source_commit": "8ec27c70",
+    "scope": "Minimal/session/A-family integration and A32 context",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Synthetic/source/mocked checks; full matrix and execution qualification pending"
+  },
   "core_natural_control_ports_20261019": {
     "source_commit": "6a01b4a6",
     "scope": "Natural-control integration, minimal/session component ports",

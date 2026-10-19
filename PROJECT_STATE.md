@@ -1,5 +1,21 @@
 # Current research state
 
+## Early methods and A-family integrated — 19 October 2026
+
+Implementation `8ec27c70` (including `60a40c61`) on
+`work/jaxatari-core-consolidation-20261019` registers twenty Frostbite development
+profiles. Minimal v1/dense/v2, sessions v3/v301/v302 and A/A3/A31/A32 now share
+execution with enforced public API differences, source budgets and completion
+contracts. A32 adds its exact version/catalog-bound isolated Codex context.
+Targeted synthetic lifecycle/API checks and source/mocked adapter checks passed;
+no native model launch or game qualification is claimed. Remaining game bindings,
+OpenCode/Pi/journal and paper-controller integration and final cutover remain open.
+Details: implementation `docs/CORE_CONSOLIDATION.md`; live session plan
+`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No seed reservation, game frames,
+model request or productive routing change. User terminated an unidentified
+large Python process; subsequent live process inspection and all agents showed
+no running test or interrupted evidence. Nothing was automatically restarted.
+
 ## Natural-control integration and early-method ports — 19 October 2026
 
 Implementation `6a01b4a6` (including `bde5c9c9`) on
