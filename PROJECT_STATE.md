@@ -4210,3 +4210,7 @@ before execution and rechecked afterward. Evidence and live path:
 `research/jaxatari/evaluations/kangaroo-a3-180k-20261001/`,
 `.local/jaxatari/evaluations/kangaroo-a3-180k-20261001/`. No policy adaptation;
 report horizon return and natural/horizon terminations separately.
+
+## Run storage redesign handover — 19 October 2026
+
+[Design requirements and session handover](research/jaxatari/coordination/run-storage-redesign-20261019/HANDOVER.md) records the user-selected central `.runs/<game>/<run-id>` layout, complete migration before switching new starts, compact run overview, verified post-completion JSON compression, and worktrees as development tools only. Analysis/documentation scope; no migration, runtime changes, cleanup or new experiments authorized by this handover. Next step is a complete run inventory distinguishing originals, exports and diagnostics.
