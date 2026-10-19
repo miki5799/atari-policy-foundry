@@ -1,5 +1,10 @@
 # Current research state
 
+## Seaquest v4.1.4 100M records removed by user — 19 October 2026
+
+The three 100M attempts (20260916-01/02/03) and their continuation have had their four complete local run trees, four named research exports, and three coordination directories removed at the user’s explicit request. This includes local policies/results, not only history databases. [Deletion manifest](research/jaxatari/coordination/seaquest-v414-deletion-20261019/DELETION.json) records every removed path, size and SHA-256. Historical entries below retain their original scope; references into these directories are no longer live evidence links. Git history is retained. Reservations and consumed panels remain unchanged; no resume is available from the removed local runs. Local run availability is recorded separately in `.local/jaxatari/run-availability.json`.
+
+
 ## Search-baseline pilot: one S/R K4 pair completed — 19 October 2026
 
 Adaptive R selectedSlot2(SHAa825c67d…) and returned75/575 on matched F2; independent S selectedSlot4(SHA330016bb…) and returned175/275. All4finals natural/valid; means325R/225S, descriptive R−S differences−100/+300,mean+100. **One ordered pilot pair, not a robust effect/generalization claim.** [RESULT/all raw pins](research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/RESULT.json), SHA26f96e2109a705c5d15d29e99afd936cff1449c77aca82d8721bf71446e86a02.

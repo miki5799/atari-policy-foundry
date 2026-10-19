@@ -1,4 +1,15 @@
 {
+  "seaquest_v414_local_removal_20261019": {
+    "status": "local_artifacts_removed_by_user",
+    "run_ids": [
+      "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-01",
+      "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-02",
+      "jaxatari-seaquest-v414-100m-sol-xhigh-20260916-03",
+      "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01"
+    ],
+    "evidence": "research/jaxatari/coordination/seaquest-v414-deletion-20261019/DELETION.json",
+    "note": "Availability annotation only. All pre-existing consumption/reservation records are unchanged. Four full run trees, four named research exports and three coordination directories removed; Git history retained."
+  },
   "paper_search_baseline_v1_storage_continuation_20261019": {
     "status": "completed_all_eight_assigned_attempts",
     "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
