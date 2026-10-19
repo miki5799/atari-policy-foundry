@@ -1,4 +1,13 @@
 {
+  "core_journal_integration_20261019": {
+    "source_commit": "33f1b8ef",
+    "scope": "Journal broker receipts, accepted freeze and completion",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Synthetic/source/mocked checks; profile admission and production qualification pending"
+  },
   "core_opencode_game_ports_20261019": {
     "source_commit": "013e28f9",
     "scope": "OpenCode shared lifecycle/bridge and DK/Asterix adapters",

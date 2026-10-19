@@ -1,5 +1,19 @@
 # Current research state
 
+## Journal evidence and accepted-policy freeze — 19 October 2026
+
+Implementation `33f1b8ef` wires the explicit OpenCode journal to common broker
+measurements, receipts and acceptance closure. The lifecycle freezes verified
+accepted bytes; an unaccepted current policy is evaluated only descriptively and
+marked completed_with_limitations, preserving original source rules. OpenCode
+stops its owned learner after the source response-delivery grace. Two synthetic
+integration checks, a mocked acceptance/cleanup check and affected byte-preserving
+freeze check passed. No real model/game or reservation. Journal/Pi profiles,
+additional game admission, full qualification and cutover remain open.
+Evidence: implementation `docs/CORE_CONSOLIDATION.md`, session working plan
+`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+
+
 ## OpenCode profiles and game adapters — 19 October 2026
 
 Implementation `013e28f9` on `work/jaxatari-core-consolidation-20261019`
