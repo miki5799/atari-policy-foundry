@@ -1,4 +1,20 @@
 {
+  "project_entry_main_20261019": {
+    "status": "primary_checkout_main_shared_pinned_starter",
+    "report": "research/jaxatari/coordination/project-entry-20261019/RESULT.json",
+    "report_sha256": "3664ecdf5b4a148424805c21798912a35bc7eeefc9248e2a85006d8507bf82f4",
+    "guide": "AGENT_START.md",
+    "coordination_base_commit": "dbe5f475c3451f6650fff33d4bc7957241e2965c",
+    "foreign_work_preserved": true,
+    "runtime_code_changed": false,
+    "run_data_moved_deleted_or_compressed": false,
+    "new_reservations": 0,
+    "new_model_requests": 0,
+    "new_evaluations": 0,
+    "new_game_frames": 0,
+    "new_replays": 0,
+    "all_preexisting_ledger_values_unchanged": true
+  },
   "run_storage_corrective_audit_20261019": {
     "status": "data_migration_complete_consumer_defects_fixed_future_supervisor_compression_deferred",
     "report": "research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.json",

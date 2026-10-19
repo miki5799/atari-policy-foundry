@@ -1,5 +1,24 @@
 # Current research state
 
+## Main directory is the project entry point — 19 October 2026
+
+The installation's main repository directory now checks out `main`, with current
+coordination, overview documents and the common `tools/run_scaffold.py` starter.
+[Session routing](AGENT_START.md) leads from current state to the separate exact
+installed implementations and shared `.runs/` evidence. No scaffold was merged.
+README's result preview remains explicitly dated; current studies live here.
+
+[Change and targeted checks](research/jaxatari/coordination/project-entry-20261019/RESULT.md)
+record the safe checkout handoff. The old `coordination-main-v42` worktree remains
+detached at `dbe5f475` with its unrelated PROJECT_STATE edit and untracked analysis;
+the maintenance branch remains at `a5a6f762`. All 210 preexisting root untracked
+entries retain their contents, including 47 files identical to `main` whose
+originals are also preserved locally. Three worktrees resolve the same storage;
+all six supported family CLIs passed read-only `--help` at the recorded pins.
+Registry, availability, catalog and relocation bytes are unchanged. No run,
+reservation, evaluation, replay, data migration or process stop occurred.
+This entry change is local and does not publish branches or authorize experiments.
+
 ## Run storage independently rechecked and corrected — 19 October 2026
 
 [Independent audit and direct fixes](research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.md)

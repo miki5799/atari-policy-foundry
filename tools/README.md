@@ -1,7 +1,12 @@
 # Research-record maintenance
 
-These tools operate on retained files and metadata. They do not launch learners
-or evaluate policies.
+The shared local starter is `run_scaffold.py`. Use `--list` to inspect exact
+installed routes and `<family> --help` for their CLIs.
+An authorized start dispatches to its pinned implementation; see
+[RUN_STORAGE.md](../docs/RUN_STORAGE.md).
+
+The maintenance tools below operate on retained files and metadata. They do not
+launch learners or evaluate policies.
 
 - `prepare_results.py` reads the existing central run records to export compact
   result data, game pages and figures. Run it only on the research checkout with

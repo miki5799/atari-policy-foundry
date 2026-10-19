@@ -6,6 +6,10 @@ branch records and evidence relevant to the user's task. [AGENT_START.md](AGENT_
 explains how to choose a run contract. These instructions also apply when the
 user asks for repository maintenance rather than a game experiment.
 
+The primary installation checkout stays on `main` for normal project entry.
+Use a separate matching worktree for implementation work; the common starter
+dispatches to exact installed source pins without merging scaffolds into `main`.
+
 - Inspect the current branch, working-tree status and registered worktrees
   before changing checkouts. Preserve unrelated work.
 - Coordinators may inspect branches, source histories, archives and results.

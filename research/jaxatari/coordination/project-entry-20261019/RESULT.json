@@ -1,0 +1,154 @@
+{
+  "schema": "foundry-project-entry-change-v1",
+  "date": "2026-10-19",
+  "status": "complete_local_main_entry_preserved_foreign_work",
+  "coordination_base_commit": "dbe5f475c3451f6650fff33d4bc7957241e2965c",
+  "primary_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+  "primary_branch": "main",
+  "prior_primary_branch": "maintenance/jaxatari-system-assets-20260928",
+  "prior_primary_commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
+  "prior_main_worktree": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42",
+    "head": "dbe5f475c3451f6650fff33d4bc7957241e2965c",
+    "state": "detached",
+    "foreign_project_state_edit_preserved": true,
+    "foreign_untracked_analysis_preserved": true
+  },
+  "preservation": {
+    "root_branch": "main",
+    "old_main_branch": "detached",
+    "original_root_untracked_entries_verified": 210,
+    "collision_originals_mode_mtime_and_sha256_verified": 47,
+    "foreign_main_working_state_preserved": true,
+    "registry_availability_index_relocations_unchanged": true,
+    "maintenance_branch_unchanged": true
+  },
+  "local_preservation_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/project-entry-20261019",
+  "local_evidence_sha256": {
+    "before.json": "aff60dc4ec53e18cee7334e5faddede874c474ebc0f2549fa063eb8537929d3c",
+    "old-main-foreign.patch": "79bd5d08494345a4172c79cbab6e6572b1235326e338cbf0f8d4de914c74e3a6",
+    "checkout-verification.json": "9a04c1537b1fb58e501d9714fbb791bd7344ebe0865420df339e2500c6a40ef1",
+    "read-only-starter-verification.json": "90a69b75d10d93081641e101217f1c2af06488bd7474e93486452e132f702a54"
+  },
+  "authority_hashes_unchanged": {
+    ".local/jaxatari/run-registry.json": "a30a2be107c2db7e48cbcc0a3471408670437c25b9ea8508b71b82b7763e63e3",
+    ".local/jaxatari/run-availability.json": "e93e1759fe72eedb9a76d0be766963e2d48d1d154adae2988594d3b554bdb64b",
+    ".runs/index.json": "b8f6541b49b91f34bad518fc5bdb350f4ed4ec4a30f6d3c438f68403ba3e806d",
+    ".runs/_control/relocations.json": "121ad5cc2df6bcd64ea6393e86aeb691d815b5d6bca4db69c04ec100fb80e430"
+  },
+  "verification_scope": {
+    "kind": "read_only_cli_and_worktree_resolution_at_recorded_source_pins",
+    "supported_sources": {
+      "standard": {
+        "commit": "62443a57e0db7ae84f8b264f6fe524afe0f4f736",
+        "entrypoint": "research/jaxatari/scaffolds/prepare.py"
+      },
+      "foundation": {
+        "commit": "b45e7ffe65f676d323707912541d02d54e2b57ea",
+        "entrypoint": "research/jaxatari/scaffolds/prepare.py"
+      },
+      "information": {
+        "commit": "9269083b0d16589c8acad8916a3a4882dce93a24",
+        "entrypoint": "research/jaxatari/scaffolds/prepare.py"
+      },
+      "search": {
+        "commit": "b45e7ffe65f676d323707912541d02d54e2b57ea",
+        "entrypoint": "research/jaxatari/studies/feedback-pilot-v1/search_driver.py"
+      },
+      "search-information": {
+        "commit": "9269083b0d16589c8acad8916a3a4882dce93a24",
+        "entrypoint": "research/jaxatari/studies/feedback-pilot-v1/search_driver.py"
+      },
+      "native-closure": {
+        "commit": "b45e7ffe65f676d323707912541d02d54e2b57ea",
+        "entrypoint": "research/jaxatari/scaffolds/common/native_context_lifecycle.py"
+      }
+    },
+    "details": {
+      "worktrees": [
+        {
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs",
+          "routes_match": true,
+          "historical_prefix_resolves": true
+        },
+        {
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42",
+          "installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs",
+          "routes_match": true,
+          "historical_prefix_resolves": true
+        },
+        {
+          "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/62443a57e0db7ae84f8b264f6fe524afe0f4f736",
+          "installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs",
+          "routes_match": true,
+          "historical_prefix_resolves": true
+        }
+      ],
+      "families_help": [
+        {
+          "family": "standard",
+          "exit_code": 0,
+          "stdout_sha256": "5d7e96a45a718eeccb23399414577405cc6bdda11b34f95b9dfc7212f3969525",
+          "first_line": "usage: prepare.py [-h] {status,start,continue} ..."
+        },
+        {
+          "family": "foundation",
+          "exit_code": 0,
+          "stdout_sha256": "aebdf5f2bbee6936f6c93b41e019be411d08311d7e57b26ac7600bd9ae48ff49",
+          "first_line": "usage: prepare.py [-h] --game"
+        },
+        {
+          "family": "information",
+          "exit_code": 0,
+          "stdout_sha256": "aebdf5f2bbee6936f6c93b41e019be411d08311d7e57b26ac7600bd9ae48ff49",
+          "first_line": "usage: prepare.py [-h] --game"
+        },
+        {
+          "family": "search",
+          "exit_code": 0,
+          "stdout_sha256": "e8e46338e94e889ef25da12a4a3f1c4237f7d5134e404f4cda428912fe8cd221",
+          "first_line": "usage: search_driver.py [-h] --plan PLAN [--prepare | --execute]"
+        },
+        {
+          "family": "search-information",
+          "exit_code": 0,
+          "stdout_sha256": "13c8f6ae22c83e8be8f6b7af90b98140f8dd55a5a9bf7eae4c529ca08d5a8b64",
+          "first_line": "usage: search_driver.py [-h] --plan PLAN [--prepare | --execute]"
+        },
+        {
+          "family": "native-closure",
+          "exit_code": 0,
+          "stdout_sha256": "6fb5ed68eb30302b86b3ec11bd03089a67e864afee4510f68204020a454b2783",
+          "first_line": "usage: native_context_lifecycle.py [-h] --run RUN [--repository REPOSITORY]"
+        }
+      ],
+      "sample_relocation": {
+        "original_prefix": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+        "target_prefix": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+        "owner_record_id": "record-58001c82e665ccdc"
+      },
+      "new_run_directory_created": false,
+      "mutating_commands_executed": false
+    },
+    "full_suite_required": false,
+    "runtime_code_changed": false
+  },
+  "new_reservations": 0,
+  "new_model_requests": 0,
+  "new_evaluations": 0,
+  "new_game_frames": 0,
+  "new_replays": 0,
+  "run_data_moved_deleted_or_compressed": false,
+  "processes_stopped": false,
+  "published": false,
+  "limitations": [
+    "This is a project-entry change; recorded scientific STOPs and run contracts remain in force.",
+    "Read-only CLI checks apply to the exact recorded pins, not later runtime successors.",
+    "Foreign edits remain uncommitted in the retained detached worktree; they were not incorporated into main.",
+    "The 47 previously untracked collision files are identical to tracked main files. Their original file modes and mtimes remain preserved locally."
+  ]
+}

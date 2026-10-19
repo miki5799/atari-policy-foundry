@@ -2,12 +2,26 @@
 
 **Learning executable game policies through experiments, models and code.**
 
+Start in the repository's main directory on `main`. Read
+[PROJECT_STATE.md](PROJECT_STATE.md) for current decisions and
+[AGENT_START.md](AGENT_START.md) for the task-specific route. The common local
+starter lists the exact installed implementations without starting a run:
+
+```sh
+python3 tools/run_scaffold.py --list
+python3 tools/run_scaffold.py standard --help
+```
+
+The [run-storage guide](docs/RUN_STORAGE.md) covers all supported families and
+the shared `.runs/` evidence store. Implementations remain on separate branches;
+the starter dispatches to exact clean source pins.
+
 An agent observes a game, proposes a policy, probes its mistakes and revises its
 Python code. This research explores how far that loop can go with a limited
 interaction budget, and where the simulator or evaluation contract changes the
 answer.
 
-> **Private research workspace · 13 October 2026.** Results are exploratory placeholders
+> **Retained overview snapshot · 13 October 2026.** Results are exploratory placeholders
 > for the final scientific protocols. The figures describe retained runs;
 > they do not establish a controlled comparison or ALE benchmark performance.
 
@@ -52,6 +66,5 @@ preserve Foundry-related author material with exact source manifests.
 Experiments run on the designated local research machine. Other environments
 can review code, propose changes and inspect the [retained run artifacts](results/runs/README.md).
 
-The next scientific milestone is a fixed protocol with independent replicates,
-matched conditions and explicit simulator-fidelity checks. This first release
-prioritises a clear, inspectable account of the work already done.
+These result previews retain their dated selection criteria. Current studies,
+scientific limits and decisions are recorded in [PROJECT_STATE.md](PROJECT_STATE.md).

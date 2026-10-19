@@ -1,13 +1,27 @@
 # Start a session
 
-Read [AGENTS.md](AGENTS.md), then [PROJECT_STATE.md](PROJECT_STATE.md).
-Local and GitHub `main` are the same coordination entry point.
+Start in the installation's main directory on `main`. Read
+[PROJECT_STATE.md](PROJECT_STATE.md), then [AGENTS.md](AGENTS.md) and only the
+records relevant to the task. Local and GitHub `main` have the same coordination
+role; local maintenance commits may be unpublished.
+
+Inspect the installed run routes without reserving or executing anything:
+
+```sh
+python3 tools/run_scaffold.py --list
+python3 tools/run_scaffold.py standard --help
+```
+
+Use the same starter for `foundation`, `information`, `search`,
+`search-information` and `native-closure`; each family has its own `--help`.
+It validates and dispatches to the exact clean installed source commit.
+The command's presence does not authorize a new experiment.
 
 | Task | Starting point |
 |---|---|
 | Understand the project | [README.md](README.md), then the relevant result, method or manuscript guide |
 | Review or consolidate work | `main`; use [BRANCHES.md](BRANCHES.md) and relevant evidence |
-| Change an implementation | Its published implementation branch, pinned to an exact commit; create a working branch |
+| Change an implementation | Its matching implementation branch or current local maintenance successor, pinned to an exact commit; use a separate worktree and working branch |
 | Continue a policy or run an experiment | Local research machine only; current coordination, original run contract and authoritative local registry |
 | Inspect historical work | Immutable `history/`, `history-local/` or `source/` refs and their dated contracts |
 | Independent discovery | Fresh sanitized capsule from the local coordinator; no project overview or historical findings |
@@ -16,8 +30,11 @@ Local and GitHub `main` are the same coordination entry point.
 [Storage routing](docs/STORAGE.md) separates shared artifacts and local state.
 [Run storage and supported starts](docs/RUN_STORAGE.md) defines the shared
 `.runs/` catalog, historical path resolution and installed runtime successors.
-Use `tools/run_scaffold.py --list` before choosing a supported local start;
-the older runtime on `main` and dated launch scripts are historical sources.
+The installation's Git common directory determines the shared `.runs/` root,
+registry and installed runtime, independently of the current worktree. Opening
+another worktree does not create a separate run store. Older worktrees can use
+the installed dispatcher described in the guide without porting a scaffold.
+The older runtime on `main` and dated launch scripts are historical sources.
 Frozen reading selections under `implementations/` are incomplete installations.
 
 When starting from an older branch, carry this routing into the new working

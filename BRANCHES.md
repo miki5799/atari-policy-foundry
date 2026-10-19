@@ -4,6 +4,12 @@
 maintenance successors are published only when explicitly requested. `main` is
 the canonical coordination and overview branch in every clone.
 
+On the designated local installation, the main repository directory checks out
+`main`. The former `coordination-main-v42` worktree is retained detached with
+its unrelated working state; the historical
+`maintenance/jaxatari-system-assets-20260928` branch remains unchanged.
+[Project-entry record](research/jaxatari/coordination/project-entry-20261019/RESULT.md).
+
 | Branch family | Role | Where to continue |
 |---|---|---|
 | `main` | Current coordination, overview, result artifacts and evidence routing | Documentation or coordination branch from `main` |
