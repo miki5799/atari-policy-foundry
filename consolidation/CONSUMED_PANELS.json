@@ -1,4 +1,13 @@
 {
+  "core_natural_control_ports_20261019": {
+    "source_commit": "6a01b4a6",
+    "scope": "Natural-control integration, minimal/session component ports",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Source/synthetic checks only; full matrix and real qualification pending"
+  },
   "core_classic_discovery_ports_20261019": {
     "source_commit": "4032c9dd",
     "scope": "Shared classic and discovery development profiles",

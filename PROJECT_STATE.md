@@ -1,5 +1,20 @@
 # Current research state
 
+## Natural-control integration and early-method ports — 19 October 2026
+
+Implementation `6a01b4a6` (including `bde5c9c9`) on
+`work/jaxatari-core-consolidation-20261019` registers ten Frostbite development
+profiles, adding v4.2/v5/v5.1.2/v5.2. Natural startup, actual frame settlement,
+startup termination and distinct natural-only scoring match pinned source
+contracts in targeted synthetic/source-differential checks. The starter now uses
+a backend factory and generic executable reservation fields. Minimal capability
+ports and legacy snapshots are implemented; v3/v301/v302 exact profiles are
+prepared but not catalog-enabled. Four A-family profiles remain agent work.
+Details: implementation `docs/CORE_CONSOLIDATION.md`; live plan
+`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No model call, native game,
+authoritative reservation or production routing change. Full matrix and real
+qualification remain open; preparation is not claimed as full method acceptance.
+
 ## Six development profiles integrated into shared core — 19 October 2026
 
 Implementation `4032c9dd` (including `ac88b6d7`) on
