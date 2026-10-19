@@ -1,5 +1,33 @@
 # Current research state
 
+## Shared run storage migration completed — 19 October 2026
+
+The user subsequently authorized and the migration now completes the earlier
+inventory/plan below. [Completion and acceptance](research/jaxatari/coordination/run-storage-migration-20261019/RESULT.md)
+and [storage/start contract](docs/RUN_STORAGE.md) define the active local setup.
+The shared installation's private `.runs/` owns 229 catalog records, 179 technical
+packages and eight studies, including all 166 existing scientific physical
+records / 163 authentic IDs and 36 native attempts. Four deleted tombstones,
+ten never-created scientific paths and 47 unopened native slots remain absent.
+All 403 owner manifests passed; 886 historical Gitexport locations remain intact.
+388 closed, accepted large JSON/JSONL files were losslessly compressed with full
+read-back checks, reducing stored file bytes by 5,860,236,404 (about 5.86 GB;
+not a claim of exclusive APFS space). Existing gzip transports remain unchanged.
+
+Supported starts now use `tools/run_scaffold.py` and three separate exact local
+successor pins in the guide; installed clean sources, stable runtime, dashboard
+and exporters use the shared catalog. Maintenance is released after acceptance.
+Historical entry points are retired for production; native session resume is
+explicitly unsupported. Neutral native contexts have parent ownership and an
+implemented explicit, externally attested closure/archive path. Historical
+absolute config/plan/source bindings remain unchanged; unknown pins and missing
+results remain unknown/missing. Registry (202 rows, next seed 100002016),
+availability and all preexisting consumption entries are unchanged. No new
+reservation, model request, evaluation or game frame occurred. Earlier scientific
+STOPs and run contracts remain in force; technical routing enables no experiment
+by itself. Changes are locally committed, not pushed. The earlier inventory and
+all historical verification snapshots retain their dated scopes.
+
 ## Complete local run inventory and storage migration plan — 19 October 2026
 
 [Inventory](research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md),
