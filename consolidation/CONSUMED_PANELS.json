@@ -1,6 +1,6 @@
 {
   "paper_search_baseline_v1_storage_continuation_20261019": {
-    "status": "r_slot1_native_running_s_unstarted",
+    "status": "r_completed_s_slot1_native_running",
     "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
     "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
     "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/execution02/",
@@ -18,13 +18,25 @@
       100002014,
       100002015
     ],
-    "native_starts_confirmed": 1,
-    "consumed_candidate_slots_confirmed": 1,
+    "native_starts_confirmed": 5,
+    "consumed_candidate_slots_confirmed": 5,
     "exec_session": 71449,
     "search_child_pid": 63894,
     "native_slot1_pid": 63903,
-    "actual_terminal_frames": null,
-    "limits": "Current run not terminal. Same scientific budgets and panels; original pre-study admission cut preserved, no learner retry/replacement. Token/request/retry/money totals unknown."
+    "actual_terminal_frames": 160524,
+    "limits": "R terminal actual costs only; S running without R information, no interim score gate. Full provider/hidden retry/money totals unknown; final charges unknown separately from supported actual frames. Original0model admission cut preserved.",
+    "development_terminal_frames": 147908,
+    "final_terminal_frames": 12616,
+    "terminal_uncertain_frames": 0,
+    "r_reconciliation_sha256": "fd906463f446a8b57af92a827f5c954d32d820e11a32a471457169599cba43b5",
+    "r_final_returns": [
+      75,
+      575
+    ],
+    "r_selected_slot": 2,
+    "s_exec_session": 79630,
+    "s_search_child_pid": 67513,
+    "s_native_slot1_pid": 67595
   },
   "paper_search_baseline_v1_preparation_20261018": {
     "status": "historical_admission_cut_preserved",

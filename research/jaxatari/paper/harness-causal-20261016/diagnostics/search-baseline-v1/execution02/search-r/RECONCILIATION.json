@@ -1,0 +1,1243 @@
+{
+  "arm": "R",
+  "bank_sha": "01a8ab9d4a833db4b686f6fc2a6a40bc6740fb47f106382aa1355f9242d39c25",
+  "files": [
+    {
+      "archive_relative_path": "raw/search-state.json",
+      "bytes": 941237,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/search-state.json",
+      "sha256": "abe174f3fa0b413ac9584ede64455f2e6fc26193cfca30ab5fa63caad749d7c4"
+    },
+    {
+      "archive_relative_path": "raw/outer-receipt.json",
+      "bytes": 871,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/outer-receipt.json",
+      "sha256": "d8f17c285aaf0f212e3d8f59be09248bad0da973831d10968c1529fbb1820ac7"
+    },
+    {
+      "archive_relative_path": "raw/child-started.json",
+      "bytes": 97,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/child-started.json",
+      "sha256": "32c4a08ff02824383047822e6bb87e6278d0f07824201e91f6cd221c96fb09e1"
+    },
+    {
+      "archive_relative_path": "raw/phase.json",
+      "bytes": 182,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/phase.json",
+      "sha256": "120e5b45d758862cdc455f877ad334c88a157928047049e44276cf0e4b4d396b"
+    },
+    {
+      "archive_relative_path": "raw/reservation.json",
+      "bytes": 756,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/reservation.json",
+      "sha256": "46d38f16d5469e2ef9c67468ba3913057579ff5379817ea880a71b9d0485a8b7"
+    },
+    {
+      "archive_relative_path": "raw/final/result.json",
+      "bytes": 788745,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/result.json",
+      "sha256": "e903d8d9b4879d731287160cb4b16cc4ed96ddf327b0c78d464bd2adbcc7550e"
+    },
+    {
+      "archive_relative_path": "raw/final/state.json",
+      "bytes": 784868,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/state.json",
+      "sha256": "f85ccbf03bc85f39d57393cfe76bc4c835cb731f1b6b887ff608ba7644c8b349"
+    },
+    {
+      "archive_relative_path": "raw/final/freeze.json",
+      "bytes": 783464,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/freeze.json",
+      "sha256": "6d7b7b771e3a0ae28582f97dfcea028d4cd81873de0063a43c83d5dd3b13612a"
+    },
+    {
+      "archive_relative_path": "raw/final/policy.py",
+      "bytes": 33251,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/policy.py",
+      "sha256": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-1/episode.json",
+      "bytes": 1003,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/episode-1/episode.json",
+      "sha256": "6c4e729a932c2a112fe1f529188936ac9b228bc670e3e83f7aba7c7d3c39185f"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-1/process.json",
+      "bytes": 694,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/episode-1/process.json",
+      "sha256": "391d007115bfa1b957d83a8b837b14f7c0ada0202bf123d40a9be2901e13508b"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-2/episode.json",
+      "bytes": 1005,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/episode-2/episode.json",
+      "sha256": "7bfc3630e43cae122948865ede71d875f85f6bae5b34227a48b503a21555e1b8"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-2/process.json",
+      "bytes": 694,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/final/episode-2/process.json",
+      "sha256": "945191d165541b860f0ffe0027ee3e2a1986bf278812ab476a26f58c68d3d2c3"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/controller-state.json",
+      "bytes": 953936,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-private/study-evaluator/state.json",
+      "sha256": "0301941fe9fa63bb3b751b281e810fd44b21f9d2c55778e1845269722365fe1d"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/telemetry-budget.json",
+      "bytes": 607,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-private/telemetry-v2/budget.json",
+      "sha256": "89353bdb82382c64fd2495eaf1b189126a8871a0746b217f80c2dbfdc5406aff"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/1A-terminal-response.json",
+      "bytes": 5421,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/5b9e2b32d85b988c37aaad849e1bb834.json",
+      "sha256": "1de38e874e8d8d5796c0c5e5e099a5116630dbc30ffd0e64a955008de17b035a"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/2A-terminal-response.json",
+      "bytes": 5423,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/ea6579cd07aedcfe3d3f7f4f45664c60.json",
+      "sha256": "74a606fa1bd1830bf917407d427041a505891ac0caa2e427505d3042ac221a21"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/3A-terminal-response.json",
+      "bytes": 5451,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/eb41cfbbb5ead0ba24916635b064dde2.json",
+      "sha256": "5623fb23d81b010cdbc7863760626f836657768bd222af92b422f4e47684d667"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/4A-terminal-response.json",
+      "bytes": 5421,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/554a83afab3e2b26a6c2027f5df702ce.json",
+      "sha256": "4a891ed81fbac7b73eb2fab4d1150e6dd30d541c1733bd292adae8f1e98945fd"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/1V-terminal-response.json",
+      "bytes": 6468,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/43405c874b04386f5d150a68f0f6ba4a.json",
+      "sha256": "5c709120f4ac0cb1c8e9f16b2418ae207605cefea66e55336bed36f7082a877d"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/2V-terminal-response.json",
+      "bytes": 6542,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/dfc9282c93b45b54b19ab689a60a0266.json",
+      "sha256": "fbf1e6badd36a8cf20ae0d0bcdabaeecf833d18e87a8dff5e16287b5bb5e1b1e"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/3V-terminal-response.json",
+      "bytes": 6524,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/ad15030d0f05049568bd2f232b33b293.json",
+      "sha256": "1d115bf2c7c3166dab0f6dd4ddc3b23fa31ec92c84638ea8ba3c47239407be6f"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/4V-terminal-response.json",
+      "bytes": 6566,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/evaluation/broker-capsule/mailbox/responses/15bec95d373c1a5ff27d35ec41ef23a0.json",
+      "sha256": "c8104e9350c6cb9d1fd718226d73bf47369695232aded898a64ed85a331e8669"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-1.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/admission-slot-1.json",
+      "sha256": "ed1549b96b28e1fc7e3bdff89911f8023a55fade731f7a197de25da7aaa87cdd"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/plan.json",
+      "bytes": 37972,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/plan.json",
+      "sha256": "9a1813e1b3733dfcff131daa52a8edfecae5653b466e1b7743a9a417b652d7ef"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/prompt.txt",
+      "bytes": 14424,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/prompt.txt",
+      "sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/receipt.json",
+      "bytes": 58481,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/receipt.json",
+      "sha256": "aea24539ed4245f45541b853761c24e8eda527b7755c1946834985d548963d96"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/received_source.py",
+      "bytes": 26201,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/received_source.py",
+      "sha256": "139c4907047f3924db9e76ef54311571108963021a783f14b517b4921d9e013a"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/private/learner-events.jsonl",
+      "bytes": 28386,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/private/learner-events.jsonl",
+      "sha256": "9df2b3b4022891f18c75921ffd79c26e72d2e76bb1ad76ac21b90ef268079ba7"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-2.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/admission-slot-2.json",
+      "sha256": "1945c94915696cddc7b67e4fcfd10a59270447f2f68a255e3197eceb2d017799"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/plan.json",
+      "bytes": 92755,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/plan.json",
+      "sha256": "c75d9ff52e54fcd11efc3477a60f9b10592143421090adc00e94261a4c483d70"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/prompt.txt",
+      "bytes": 41443,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/prompt.txt",
+      "sha256": "2e42b72784c97ff99aabe0c4aebd3c4325b1eaf7946d07ad91477a8c068758d0"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/receipt.json",
+      "bytes": 72892,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/receipt.json",
+      "sha256": "29c0845b23d7c7de8e085261a2e8f7a9de262296fbd7d9f40729cb214e1d3efc"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/received_source.py",
+      "bytes": 33251,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/received_source.py",
+      "sha256": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/private/learner-events.jsonl",
+      "bytes": 35747,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/private/learner-events.jsonl",
+      "sha256": "021bfb879b9cd0c1eea491fe5a3bc2f35593ffa8079c06f61d632efa0ba22c16"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-3.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/admission-slot-3.json",
+      "sha256": "201a6688e28050c63c6c35c749ae14dd6342df15ece99fe615a533900d0a6e2c"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/plan.json",
+      "bytes": 162100,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/plan.json",
+      "sha256": "e3abe37670ffd80ab0d3c63047a1ce9b2656f1a3ab54bac3d583ed26f5494fc8"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/prompt.txt",
+      "bytes": 75668,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/prompt.txt",
+      "sha256": "aec85e1baf30153c7d1ccdab1cdd01b7fc00ec05418f11779bc958ac97e149c5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/receipt.json",
+      "bytes": 84869,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/receipt.json",
+      "sha256": "8aeba7a88d04b093564b870f0254158440120ad779fc49efdd272d67113cf3d7"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/received_source.py",
+      "bytes": 39111,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/received_source.py",
+      "sha256": "c35b1147ae8a68504cac38843bf56ed05e10eb5809c52e90407c4bfc624a815f"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/private/learner-events.jsonl",
+      "bytes": 41861,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/private/learner-events.jsonl",
+      "sha256": "4145b3422f646d1e5bf6c222df8811b33a4a000e4c0439d07c40c3fc68b047c4"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-4.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253/admission-slot-4.json",
+      "sha256": "0585c36efc51278d26922357c1da608fdd2f2e864692b74d35b7909e1e16cdcd"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/plan.json",
+      "bytes": 243547,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/plan.json",
+      "sha256": "158d80abbc4474f34c6350b13dbc6c83301820f8fd85758eaebfd6febdd72f2b"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/prompt.txt",
+      "bytes": 115880,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/prompt.txt",
+      "sha256": "1717562d3234d7eaf4d188c9177a40e2c29239d5fac7bf18dd895bbec660ac2d"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/receipt.json",
+      "bytes": 103273,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/receipt.json",
+      "sha256": "be788cd8dcf8398ecfa0716332f6bf36edcf6fe8442307dddcf2ff87b98a5ee1"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/received_source.py",
+      "bytes": 48126,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/received_source.py",
+      "sha256": "90216673ea04a9ce219937bd9da7069b7df2118b0aa082757a25a239dd8605c4"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/private/learner-events.jsonl",
+      "bytes": 51250,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/private/learner-events.jsonl",
+      "sha256": "0033e1cbbf425395a65bbbb5b50adb289d3912598b5b27a4245f3d5e2c572d84"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "final_scoring": {
+    "available_case_mean": 325.0,
+    "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+    "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible.",
+    "contract": {
+      "action_repeat": 4,
+      "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+      "max_decisions": 50000,
+      "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score",
+      "native_frame_horizon": 200000,
+      "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+      "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+      "revision": "jaxatari-bounded-raw-return-v1"
+    },
+    "eligible_record_n": 2,
+    "expected_seeds": [
+      100002014,
+      100002015
+    ],
+    "invalid_or_unrecorded": 0,
+    "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+    "panel_identity_complete": true,
+    "planned_denominator": 2,
+    "primary_mean": 325.0,
+    "status": "complete",
+    "valid_n": 2
+  },
+  "finals": [
+    {
+      "decisions": 1134,
+      "episode_end": "natural",
+      "native_frames": 4534,
+      "return": 75.0,
+      "scoring_eligible": true,
+      "seed": 100002014
+    },
+    {
+      "decisions": 2021,
+      "episode_end": "natural",
+      "native_frames": 8082,
+      "return": 575.0,
+      "scoring_eligible": true,
+      "seed": 100002015
+    }
+  ],
+  "frames": {
+    "development_charged": 147908,
+    "development_observed": 147908,
+    "development_uncertain": 0,
+    "final_actual": 12616,
+    "final_charged": null,
+    "total_actual": 160524
+  },
+  "generations": [
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "139c4907047f3924db9e76ef54311571108963021a783f14b517b4921d9e013a",
+      "native_root_pid": 63903,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 9668,
+              "output_tokens": 37664,
+              "reasoning_output_tokens": 29857
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "9df2b3b4022891f18c75921ffd79c26e72d2e76bb1ad76ac21b90ef268079ba7"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 9668,
+            "total_for_observed_turns": 9668
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 37664,
+            "total_for_observed_turns": 37664
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 29857,
+            "total_for_observed_turns": 29857
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 28386
+        },
+        "deadline_monotonic": 168203.054314375,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 876.502806000004,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 1,
+      "source_bytes": 26201,
+      "suspended": false
+    },
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619",
+      "native_root_pid": 65434,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 17531,
+              "output_tokens": 32985,
+              "reasoning_output_tokens": 23183
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "021bfb879b9cd0c1eea491fe5a3bc2f35593ffa8079c06f61d632efa0ba22c16"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 17531,
+            "total_for_observed_turns": 17531
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 32985,
+            "total_for_observed_turns": 32985
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 23183,
+            "total_for_observed_turns": 23183
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 35747
+        },
+        "deadline_monotonic": 169085.475912,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 782.9327407500241,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 2,
+      "source_bytes": 33251,
+      "suspended": false
+    },
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "c35b1147ae8a68504cac38843bf56ed05e10eb5809c52e90407c4bfc624a815f",
+      "native_root_pid": 65595,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 27381,
+              "output_tokens": 31058,
+              "reasoning_output_tokens": 19263
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "4145b3422f646d1e5bf6c222df8811b33a4a000e4c0439d07c40c3fc68b047c4"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 27381,
+            "total_for_observed_turns": 27381
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 31058,
+            "total_for_observed_turns": 31058
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 19263,
+            "total_for_observed_turns": 19263
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 41861
+        },
+        "deadline_monotonic": 169872.114190333,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 725.3205217079958,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 3,
+      "source_bytes": 39111,
+      "suspended": false
+    },
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "90216673ea04a9ce219937bd9da7069b7df2118b0aa082757a25a239dd8605c4",
+      "native_root_pid": 65811,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 39241,
+              "output_tokens": 31780,
+              "reasoning_output_tokens": 17125
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "0033e1cbbf425395a65bbbb5b50adb289d3912598b5b27a4245f3d5e2c572d84"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 39241,
+            "total_for_observed_turns": 39241
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 31780,
+            "total_for_observed_turns": 31780
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 17125,
+            "total_for_observed_turns": 17125
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 51250
+        },
+        "deadline_monotonic": 170601.135286541,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 690.8704811670177,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 4,
+      "source_bytes": 48126,
+      "suspended": false
+    }
+  ],
+  "information_observation": {
+    "first_prompt_byteidentical_to_S_slot1": true,
+    "generation_feedback": [
+      {
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "prior_attempts",
+          "schema_version"
+        ],
+        "prior_attempts": 0,
+        "prior_fields": [],
+        "prior_scalar_feedback": [],
+        "prompt_bytes": 14424,
+        "prompt_sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5",
+        "slot": 1
+      },
+      {
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "prior_attempts",
+          "schema_version"
+        ],
+        "prior_attempts": 1,
+        "prior_fields": [
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ]
+        ],
+        "prior_scalar_feedback": [
+          {
+            "mean_return": 250.0,
+            "status": "complete"
+          }
+        ],
+        "prompt_bytes": 41443,
+        "prompt_sha256": "2e42b72784c97ff99aabe0c4aebd3c4325b1eaf7946d07ad91477a8c068758d0",
+        "slot": 2
+      },
+      {
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "prior_attempts",
+          "schema_version"
+        ],
+        "prior_attempts": 2,
+        "prior_fields": [
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ],
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ]
+        ],
+        "prior_scalar_feedback": [
+          {
+            "mean_return": 250.0,
+            "status": "complete"
+          },
+          {
+            "mean_return": 300.0,
+            "status": "complete"
+          }
+        ],
+        "prompt_bytes": 75668,
+        "prompt_sha256": "aec85e1baf30153c7d1ccdab1cdd01b7fc00ec05418f11779bc958ac97e149c5",
+        "slot": 3
+      },
+      {
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "prior_attempts",
+          "schema_version"
+        ],
+        "prior_attempts": 3,
+        "prior_fields": [
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ],
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ],
+          [
+            "a_feedback",
+            "attempt_status",
+            "candidate_sha",
+            "code",
+            "policy_status",
+            "slot"
+          ]
+        ],
+        "prior_scalar_feedback": [
+          {
+            "mean_return": 250.0,
+            "status": "complete"
+          },
+          {
+            "mean_return": 300.0,
+            "status": "complete"
+          },
+          {
+            "mean_return": 375.0,
+            "status": "complete"
+          }
+        ],
+        "prompt_bytes": 115880,
+        "prompt_sha256": "1717562d3234d7eaf4d188c9177a40e2c29239d5fac7bf18dd895bbec660ac2d",
+        "slot": 4
+      }
+    ],
+    "limitation": "Actual prepared prompts and observed native tool events; no universal OS/transport isolation proof. V/F/private seeds are not generator feedback fields."
+  },
+  "lifecycle": {
+    "all_generation_captures_drained": true,
+    "controller_phase": "finished",
+    "evaluation_controller_phase": "closed",
+    "outer_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    "outer_native_exit_code": 0,
+    "owned_tree_closure_claim": "not_verified_here for natural exits; no stop receipt claimed",
+    "runtime_policy_unchanged": true
+  },
+  "next_arm": "S launched after terminal reconciliation; no score gate",
+  "owner_exec": {
+    "exit_code": 0,
+    "session_id": 71449,
+    "terminal_stdout": "search_completed"
+  },
+  "panels": [
+    {
+      "a_panel": {
+        "candidate_sha": "139c4907047f3924db9e76ef54311571108963021a783f14b517b4921d9e013a",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "cb6e4bee33553eb0d1fcbc9446f0cbd4",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 275.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 225.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "139c4907047f3924db9e76ef54311571108963021a783f14b517b4921d9e013a",
+      "policy_status": "valid",
+      "slot": 1,
+      "v_panel": {
+        "candidate_sha": "139c4907047f3924db9e76ef54311571108963021a783f14b517b4921d9e013a",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "c12a08a2d6dbc4495df321047fc5dd01",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 125.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 225.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 325.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    },
+    {
+      "a_panel": {
+        "candidate_sha": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "3f1c7c9f4e1380178d85271bcd23d8e1",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 325.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 275.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619",
+      "policy_status": "valid",
+      "slot": 2,
+      "v_panel": {
+        "candidate_sha": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "855ff43996a08ba95f1a0d8aa2aef07f",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 575.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 150.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 675.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    },
+    {
+      "a_panel": {
+        "candidate_sha": "c35b1147ae8a68504cac38843bf56ed05e10eb5809c52e90407c4bfc624a815f",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "cc1d1a5c7940df3f3bfe165673e7ecfc",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 700.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 50.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "c35b1147ae8a68504cac38843bf56ed05e10eb5809c52e90407c4bfc624a815f",
+      "policy_status": "valid",
+      "slot": 3,
+      "v_panel": {
+        "candidate_sha": "c35b1147ae8a68504cac38843bf56ed05e10eb5809c52e90407c4bfc624a815f",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "ab9128c93e9a6e8669076e5a232132c4",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 325.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 275.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 50.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    },
+    {
+      "a_panel": {
+        "candidate_sha": "90216673ea04a9ce219937bd9da7069b7df2118b0aa082757a25a239dd8605c4",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "9ee9803f6dd8a551af6ccfcfb6bb961f",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 425.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 75.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "90216673ea04a9ce219937bd9da7069b7df2118b0aa082757a25a239dd8605c4",
+      "policy_status": "valid",
+      "slot": 4,
+      "v_panel": {
+        "candidate_sha": "90216673ea04a9ce219937bd9da7069b7df2118b0aa082757a25a239dd8605c4",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "6986cf19575716614c17fcb4b8ec638c",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 225.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 75.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 175.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    }
+  ],
+  "plan_sha256": "94f50d9a20f2ffc2b7b7c844125ecd6aced985117da9546fd79b3e2a12a6709d",
+  "reservation_sha256": "916e3874e3f2fb9237f40fc5e1660986dc86151ccd4960fd554b4e787df9141e",
+  "schema_version": 1,
+  "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+  "selection": {
+    "candidate_sha": "a825c67dfec8fae91f8ddfe65627ed7ee86184719f3ffa04125fc4dd77a10619",
+    "mean_return": 466.66666666666663,
+    "schema_version": 1,
+    "slot": 2,
+    "status": "selected"
+  },
+  "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
+  "status": "completed",
+  "storage_telemetry_observed": {
+    "admitted_telemetry_slots": 1063,
+    "broker_close_errors": [],
+    "broker_database_bytes": 26398720,
+    "durable_checkpoint_failed": false,
+    "durable_receipt_bytes": 167280,
+    "durable_receipts": 52,
+    "public_history_bytes": 19884097,
+    "telemetry_failure_type": null
+  },
+  "usage_limits": "Native observed turn.completed metrics only; total provider requests, hidden retries and money unknown. Final helper has no charge ledger; supported actual frames shown separately."
+}
