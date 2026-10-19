@@ -1,4 +1,13 @@
 {
+  "core_consolidation_contracts_20261019": {
+    "source_commit": "f8d7d496",
+    "scope": "Core consolidation profile contracts and venv reservation correction",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Fixture checks only; productive routes unchanged; real execution qualification pending"
+  },
   "project_entry_main_20261019": {
     "status": "primary_checkout_main_shared_pinned_starter",
     "report": "research/jaxatari/coordination/project-entry-20261019/RESULT.json",

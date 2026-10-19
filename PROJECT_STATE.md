@@ -1,5 +1,19 @@
 # Current research state
 
+## Core profile contracts and launcher correction — 19 October 2026
+
+Implementation `f8d7d496` (including `6eece9b9`) on
+`work/jaxatari-core-consolidation-20261019` adds a declarative profile catalog,
+source/file identity checks and rejection of unsupported execution contracts.
+Exact public capsule export parity remains checked. Launcher review found and
+fixed loss of virtualenv semantics during reservation: keep the selected Python
+path, separately pin its target and bytes. Two focused catalog/contract checks
+and the updated isolated reservation check passed. No real reservation, model
+request or game frames; production routing is unchanged. Steps 1/2 remain
+implemented but not fully execution-qualified. Separate later-stage agent ports
+are not yet integrated profiles. Evidence: implementation branch
+`docs/CORE_CONSOLIDATION.md`; live plan `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+
 ## Shared A2/v4.1.2 core implementation started — 19 October 2026
 
 Implementation `0590989a` on `work/jaxatari-core-consolidation-20261019`
