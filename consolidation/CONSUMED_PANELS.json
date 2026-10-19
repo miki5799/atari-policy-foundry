@@ -1,4 +1,13 @@
 {
+  "core_journal_contexts_20261019": {
+    "source_commit": "d0df3a2f",
+    "scope": "Three distinct journal context profiles and shared lifecycle",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Source/synthetic/mocked evidence, not native runtime qualification"
+  },
   "core_game_bindings_20261019": {
     "source_commit": "a86d0f90",
     "scope": "Source-specific development game bindings",

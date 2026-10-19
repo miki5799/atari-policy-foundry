@@ -1,5 +1,18 @@
 # Current research state
 
+## Distinct OpenCode journal contexts — 19 October 2026
+
+Implementation `d0df3a2f` registers integrated/full/compact journal treatments
+(102 development profiles). Original integrated dynamic context is preserved
+separately from later tool-result snapshot contexts. All three registered recipes
+passed accepted/unaccepted synthetic lifecycle and broker-contract checks;
+source/pure Node/mocked adapter evidence covers their context differences.
+No native backend/game/model qualification or production route change.
+Foundation resource/storage/scoring, Pi admission, later source variants and
+full cutover remain open. See implementation `docs/CORE_CONSOLIDATION.md`
+and `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+
+
 ## Source-specific game bindings — 19 October 2026
 
 Implementation `a86d0f90` registers77 additional fresh-panel game bindings,99
