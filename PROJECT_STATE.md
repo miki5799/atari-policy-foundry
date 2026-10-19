@@ -1,5 +1,20 @@
 # Current research state
 
+## OpenCode profiles and game adapters — 19 October 2026
+
+Implementation `013e28f9` on `work/jaxatari-core-consolidation-20261019`
+adds OpenCode shell/native profiles to the shared core (22 development profiles),
+explicit OpenCode auth-file reservation, and DonkeyKong/Asterix adapters.
+Both profiles complete the synthetic common lifecycle; native bridge evaluation,
+history and release were checked against the real broker with synthetic runtime.
+Game adapters have NumPy-only source checks. No real backend/game qualification
+or production cutover is claimed. Game-profile admission, historical fixed final
+panels, journal/Pi/controllers and full matrix qualification remain open.
+Evidence: implementation `docs/CORE_CONSOLIDATION.md`; working plan
+`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No model calls, native frames or
+new authoritative seed reservations.
+
+
 ## Early methods and A-family integrated — 19 October 2026
 
 Implementation `8ec27c70` (including `60a40c61`) on
