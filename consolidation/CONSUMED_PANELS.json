@@ -1,4 +1,19 @@
 {
+  "run_storage_inventory_plan_20261019": {
+    "status": "inventory_and_migration_plan_only_no_execution",
+    "inventory": "research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.json",
+    "inventory_sha256": "4ea1901475bb3214dc59e7089c5688b2bb2dcbc5710aa9d38027c7940632954d",
+    "plan": "research/jaxatari/coordination/run-storage-inventory-20261019/MIGRATION_PLAN.md",
+    "scientific_storage_records": 166,
+    "distinct_existing_run_ids": 163,
+    "registry_rows_reconciled": 202,
+    "new_allocations": 0,
+    "new_game_frames": 0,
+    "new_provider_requests": 0,
+    "data_moved_or_deleted": false,
+    "runtime_code_changed": false,
+    "limitations": "Non-atomic local observation; missing source/results retained. No full raw-file manifest, migration, compression, new run, continuation or universal resume authorized. All existing ledger and registry entries unchanged."
+  },
   "seaquest_v414_local_removal_20261019": {
     "status": "local_artifacts_removed_by_user",
     "run_ids": [
