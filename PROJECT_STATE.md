@@ -1,5 +1,22 @@
 # Current research state
 
+## Shared A2/v4.1.2 core implementation started — 19 October 2026
+
+Implementation `0590989a` on `work/jaxatari-core-consolidation-20261019`
+provides shared recipes, Broker/history/evaluation, parameterized dynamics,
+policy contracts, exact capsules, Codex backend and autonomous lifecycle for
+first A2/Frostbite and v4.1.2/Frostbite profiles. Source record:
+`.local/jaxatari-core-consolidation-20261019/docs/CORE_CONSOLIDATION.md`
+(branch file `docs/CORE_CONSOLIDATION.md`). Approved four design decisions are
+recorded there; the live session plan is `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+25 targeted checks passed, including actual trivial Seatbelt workers and
+synthetic transition/assembly tests. No model inference, Atari frames or real
+reservation. Existing production routes remain unchanged. New reserve/execute
+refuses without clean exact-source installation and explicit core routing.
+Steps 1/2 are not yet fully accepted: final launcher/prepared-run integration
+review and minimal real end-to-end qualification remain. This is not a port of
+all matrix/game variants and not a productive successor selection.
+
 ## Complete JAXAtari porting inventory — 19 October 2026
 
 [Porting matrix](research/jaxatari/coordination/scaffold-porting-matrix-20261019/MATRIX.md)

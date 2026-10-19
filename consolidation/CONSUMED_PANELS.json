@@ -24534,5 +24534,16 @@
     "game_frames": 0,
     "reservations": [],
     "scope": "Source inventory and porting plan; no runtime, historical data or existing consumption-record changes."
+  },
+  "jaxatari_core_consolidation_20261019": {
+    "status": "implementation-no-model-or-atari-consumption",
+    "source_commit": "0590989a",
+    "source_branch": "work/jaxatari-core-consolidation-20261019",
+    "evidence": "docs/CORE_CONSOLIDATION.md on implementation branch",
+    "targeted_checks": 25,
+    "model_inferences": 0,
+    "atari_frames": 0,
+    "real_reservations": [],
+    "limitations": "First two Frostbite development assemblies only; productive routes unchanged; steps 1/2 acceptance remains incomplete."
   }
 }
