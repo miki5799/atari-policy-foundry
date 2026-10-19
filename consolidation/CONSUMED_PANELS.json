@@ -1,8 +1,8 @@
 {
   "run_storage_migration_20261019": {
-    "status": "verified_awaiting_routing_activation",
+    "status": "complete",
     "report": "research/jaxatari/coordination/run-storage-migration-20261019/RESULT.json",
-    "report_sha256": "542a04e1d903285c9ee8e8623dc3eb93a36495249c84aa888c71c3ecba5d82e7",
+    "report_sha256": "65d04f817f0d57e9072e3c97973c437319db4f70dd5bb522cca89cba5c99c9cd",
     "guide": "docs/RUN_STORAGE.md",
     "catalog_records": 229,
     "scientific_storage_records": 166,

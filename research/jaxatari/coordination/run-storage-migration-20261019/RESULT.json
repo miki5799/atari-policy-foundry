@@ -1,7 +1,7 @@
 {
   "schema": "foundry-run-storage-migration-result-v1",
-  "status": "verified_awaiting_routing_activation",
-  "updated_at_utc": "2026-10-19T16:49:55.310714+00:00",
+  "status": "complete",
+  "updated_at_utc": "2026-10-19T16:51:18.138110+00:00",
   "migration_id": "run-storage-20261019",
   "inventory_sha256": "4ea1901475bb3214dc59e7089c5688b2bb2dcbc5710aa9d38027c7940632954d",
   "data_root": ".runs",
@@ -58,18 +58,21 @@
       "commit": "60eabd239d10c8b106b4c73245e2b78750ed93e2",
       "base_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
       "offline_tests_passed": 14,
+      "offline_tests_skipped": 6,
       "clean": true
     },
     "foundation": {
       "commit": "6a1567d32abc6666fe369c08e0d3487a79f87342",
       "base_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
       "offline_tests_passed": 19,
+      "offline_tests_skipped": 3,
       "clean": true
     },
     "information": {
       "commit": "97e813e76078de75f088190a978ab0a3c0f3a5b7",
       "base_commit": "441b67431bd9b4a7e9b0e1ca7599f4551e5bdac7",
       "offline_tests_passed": 20,
+      "offline_tests_skipped": 2,
       "clean": true
     }
   },
@@ -86,13 +89,18 @@
     "old_and_stable_video_range_aliases_verified": true
   },
   "cutover": {
-    "completed": false
+    "completed": true,
+    "activated_at_utc": "2026-10-19T16:50:21.834965+00:00",
+    "coordination_commit": "8c3937b8704f05f793157cc83394f7ef9d06979e",
+    "acceptance": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-storage-migration-20261019/acceptance-final-closed.json",
+    "dashboard_acceptance": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-storage-migration-20261019/dashboard-cutover-acceptance-final.json",
+    "scientific_executions_authorized": false
   },
   "acceptance": {
     "complete_original_owner_manifests_verified": 403,
     "index_reconstruction_complete": true,
     "shared_installation_roots_checked": 6,
-    "start_admission_open": false,
+    "start_admission_open": true,
     "storage_offline_fixtures_passed": 11,
     "future_native_lifecycle_offline_fixtures_passed": 9,
     "dashboard_python_tests_passed": 46,
@@ -186,8 +194,20 @@
       "sha256": "87ad3d30405c03b934944646d77c4f44f9b75d22ab8e76ba9f3fca1ad8f22d71"
     },
     {
-      "path": ".local/jaxatari/run-storage-migration-20261019/acceptance-final-closed.json",
-      "sha256": "7ec7cbf3f003a29ef96dd58f1f1632223858ba38d3bf61f252ae0a1df84a48eb"
+      "path": ".local/jaxatari/run-storage-migration-20261019/acceptance-after-cutover.json",
+      "sha256": "97b35f3e3263555aeec80835f4eb53572c97d75f25ad50549c726a116c6df5d7"
+    },
+    {
+      "path": ".local/jaxatari/run-storage-migration-20261019/routing-release-acceptance.json",
+      "sha256": "cfb2dd4f9a34dc7f1a916d8db8584932da10f2ef1fbcceb49113f3434c4d09df"
+    },
+    {
+      "path": ".local/jaxatari/run-storage-routing.json",
+      "sha256": "5f66822827a2d2f07b7b6809e98abc8cf55529d561c86dc20e5dc10ede093404"
+    },
+    {
+      "path": ".local/jaxatari/run-storage-maintenance.json",
+      "sha256": "36e59e72ec599b346c0f6cbb7a175efe1571116deae170e94d9936da6dd6c37c"
     }
   ],
   "limitations": [

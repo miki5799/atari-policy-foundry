@@ -1,6 +1,6 @@
 # Run-Speichermigration vom 19. Oktober 2026
 
-Datenmigration und Konsumentenabnahme abgeschlossen; technische Routingfreigabe steht noch aus. [Maschinenlesbarer Abschluss](RESULT.json), [Betriebsvertrag](../../../../docs/RUN_STORAGE.md).
+Vollständig umgesetzt und freigegeben. [Maschinenlesbarer Abschluss](RESULT.json), [Betriebsvertrag](../../../../docs/RUN_STORAGE.md).
 
 Die gemeinsam autorisierte Umstellung ersetzt die verteilten Originalstores durch den installationsweiten privaten `.runs/`-Root. Implementierung und Evidenz bleiben getrennt: Standard, Foundation/Search und Information haben eigene lokale Nachfolgerbranches. Historische Quellen, Originalfoundries und 886 Gitexportorte bleiben erhalten. Es gab **keine neue Reservation, keinen Modellaufruf und keinen Spielframe**.
 
@@ -23,7 +23,7 @@ Die vollständige Übernahme erfolgte auf demselben Volume durch journalisierte 
 | 4 – Transaktion | Keine aktiven Forschungsschreiber festgestellt; reservierungsweite Wartungssperre, Besitzergraph, Vor-/Nachprüfung und Wiederaufnahmejournal umgesetzt. |
 | 5 – Originalübernahme | Sämtliche 403 Besitzer und 416 Katalogübersichten übernommen; Splitrun, retained-Vorbereitungen, Admissionfehler, Studienreste und 36 Native-Kontexte geprüft. Keine Wiederherstellung gelöschter Runs. |
 | 6 – Abnahme | Vollmanifest, Quellen-/Policy-/Support-/Resultatreader, Missing-Fälle, gemeinsame Roots, 886 Exporte, Indexrekonstruktion und echtes lokales HTTP-Dashboard bestanden. |
-| 7 – Gesammelter Cutover | Verifizierte Routen vorbereitet; Maintenance bleibt bis zum abschließenden Cutover aktiv. Keine wissenschaftliche Ausführung als Test. |
+| 7 – Gesammelter Cutover | Routing aktiv, Maintenance beendet, Startadmission unter echtem Registrylock lesend bestätigt. Keine wissenschaftliche Ausführung als Test. |
 | 8 – Kompression | Eigene journalisierte Transaktion mit vollständigem Dekompressions-/Hashvergleich;388 Dateien aus 45 streng qualifizierten geschlossenen Ownern. |
 
 ## Integrität und Abnahme
@@ -34,7 +34,7 @@ Registry (202 Zeilen, nächster Seed 100002016) und Verfügbarkeit sind byteglei
 
 Das laufende Dashboard unter `http://127.0.0.1:8765` entdeckt alle 229 Zeilen. Die tatsächliche HTTP-Abnahme umfasst 26 GETs, fünf Runfamilien, exakte Policy-/Support-/Resultatbytes einschließlich OCAtari-Hilfsdatei und alte/stabile Links. Ein vorhandenes Video liefert über beide Schlüssel denselben korrekten 206-Range. Alle 341 ursprünglichen Medien-/Präferenzdateien sind unverändert; kein Rerender, keine Dismissal-Löschung. Geschlossene alte `learning`/`evaluating`-Einträge erscheinen als `archived_incomplete`, mit erhaltenem Originalstatus.
 
-Offlineprüfungen: elf Speicherfixtures, neun Native-Lebenszyklusfixtures, 14 Standard-, 19 Foundation- und 20 Information-Nachfolgerprüfungen; Dashboard 46 Python-Tests und 19 Workspaceprüfungen sowie JS-/Spiel-/Classicprüfungen; Exporter-/Resultatvertragsfixtures. Die sechs produktiven Dispatchrouten bestehen echte `--help`-Aufrufe ohne Simulator-/Modellimporte. Diese Nachweise ersetzen keinen neuen wissenschaftlichen Runvertrag.
+Offlineprüfungen: elf Speicherfixtures, neun Native-Lebenszyklusfixtures, 14 Standard-, 19 Foundation- und 20 Information-Nachfolgerprüfungen; Dashboard 46 Python-Tests und 19 Workspaceprüfungen sowie JS-/Spiel-/Classicprüfungen; Exporter-/Resultatvertragsfixtures. Familienabhängig nicht anwendbare Fälle sind mit sechs/drei/zwei Skips ausdrücklich ausgewiesen; W prüft die gemeinsame ID-Logik mit vier bestandenen und drei nicht anwendbaren Runtimefällen. Die sechs produktiven Dispatchrouten bestehen echte `--help`-Aufrufe ohne Simulator-/Modellimporte. Diese Nachweise ersetzen keinen neuen wissenschaftlichen Runvertrag.
 
 ## Verlustfreie Kompression
 
