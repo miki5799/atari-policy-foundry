@@ -1,0 +1,12 @@
+{
+  "direct_user_quote": "Dann passe das Speicherprofil sinnvoll an den tats\u00e4chlichen Bedarf an und setze den Pilot fort. Die wissenschaftlichen Budgets sollen unver\u00e4ndert bleiben. Bitte keine weitere Infrastruktur- oder Freigabeschleife.",
+  "handover_sha256": "2621dc8d5d06e0df2ad4f3bacfa09d4a35deb43f7383ca356ab25ca0834d16ec",
+  "plan_hashes": [
+    "94f50d9a20f2ffc2b7b7c844125ecd6aced985117da9546fd79b3e2a12a6709d",
+    "21b652c1abbf10bdf94c673fa2134c4d9bf085ad339837a650f07aa51bcc1e4d"
+  ],
+  "recorded_at_utc": "2026-10-19T11:17:27.916733+00:00",
+  "reference": "Root chat 01a1448c-2935-7b30-a251-ea6414fbd455, new direct user instruction 2026-10-19; Root explicit execute R then S without further gate, accepted source 3df505d5",
+  "schema_version": 1,
+  "scope": "8 native starts / 1.2M native frames maximum; no learner retries, resumes or replacement; same 7 reserved starts; original admission cut preserved; no hard token or money cap claimed"
+}

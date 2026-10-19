@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "study": "search-baseline-v1",
+  "status": "implementation_preparation_no_reservation_or_execution",
+  "base_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
+  "generation_binding_from": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+  "arms": [
+    "S",
+    "R"
+  ],
+  "pairs": 1,
+  "k_per_arm": 4,
+  "native_start_ceiling": 8,
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "generation_stop_seconds": 900,
+  "prefinal_seconds_per_arm": 7200,
+  "generation_context": "new exclusive opaque root/home per candidate",
+  "feedback": {
+    "S": "base_brief plus empty prior_attempts every turn",
+    "R": "base_brief plus own prior source/status and complete A scalar mean or defined missing/error status"
+  },
+  "panel_counts": {
+    "A": 2,
+    "V": 3,
+    "F": 2
+  },
+  "panel_sharing": "same A/V/F within the one S/R pair; A,V,F mutually disjoint",
+  "development": {
+    "max_decisions_per_episode": 2500,
+    "native_frame_horizon_per_episode": 10000,
+    "workers": 1,
+    "jobs_per_candidate": {
+      "A": 1,
+      "V": 1
+    },
+    "native_frame_cap_per_arm": 200000,
+    "A_timing": {
+      "R": "after each admitted candidate before next generation; C4 also measured",
+      "S": "only after all four terminal slots and bank freeze"
+    },
+    "V_timing": "all eligible candidates after bank freeze; never supplied to generator"
+  },
+  "selection": {
+    "rule": "highest complete V3 mean; ties lowest slot",
+    "identical_both_arms": true,
+    "all_scheduled_A_V_attempts_required": true,
+    "technical_error": "missing panel, never Return0",
+    "no_eligible_policy": "no final, no fallback"
+  },
+  "final": {
+    "episodes_per_arm": 2,
+    "max_decisions_per_episode": 50000,
+    "native_frame_horizon_per_episode": 200000,
+    "stop_begin_seconds_per_episode": 600,
+    "outer_window_seconds": 1260,
+    "outer_window_derivation": "2*(600+30), starting at timely final marker",
+    "cleanup_reserve_seconds_per_episode": 30,
+    "cleanup_reserve_is_enforced_per_episode_deadline": false,
+    "charged_frames": "unknown: existing native final helper has no budget ledger; reported/exact-supported/unknown separate"
+  },
+  "planned_frame_ceiling": 1200000,
+  "retries": 0,
+  "repairs": 0,
+  "resumes": 0,
+  "replacement": 0,
+  "automatic_expansion": false,
+  "brief": {
+    "path": "KINGKONG_BASE_BRIEF.md",
+    "sha256": "533bd4701a694865336aa3074bc84990e3fdf474d0600a1c926facadd7ebf391",
+    "shared_public_facts_sha256": "12d11ce39b8484fa3c4b1da73d21aa776c9b62b167ee0a664bdcf8fc011a26d8"
+  },
+  "reservation_status": "none; real caller reservation receipts required before search_driver.prepare",
+  "limits": [
+    "7200s may leave later slots unstarted; planned K is not a guaranteed delivered count",
+    "matching K and stop deadlines do not equalize actual token/request/money usage",
+    "no hard total walltime or universal information/OS isolation claim",
+    "S versus R changes both supplied prior source/history and A scalar feedback",
+    "native 200K storage/telemetry profiles are binding admission quotas, not guaranteed capacity for arbitrary payloads",
+    "fresh seeds preserve shared initial RNG conditions, not identical policy-dependent trajectories"
+  ],
+  "unchanged_runtime": false,
+  "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+  "learning_run_order": [
+    "R",
+    "S"
+  ],
+  "native_game_episode_call_ceiling": 44,
+  "runtime_change": "Explicit opt-in pilot-local byte quotas only; historical/default storage profiles and policy/game dynamics unchanged.",
+  "storage_profile": {
+    "resource_profile": "search-baseline-pilot-v1",
+    "learning_frame_ceiling": 200000,
+    "database_bytes": 3221225472,
+    "history_bytes": 536870912,
+    "receipt_bytes": 1073741824,
+    "frame_count_quotas": "200K defaults retained",
+    "telemetry_log_bytes": 1073741824,
+    "telemetry_event_slots": 65536,
+    "startup_headroom_bytes": 7138967637,
+    "limitation": "Binding storage/event quotas; not a guarantee for arbitrary payloads. Direct user requested adjustment before first native model start; both arms identical."
+  }
+}

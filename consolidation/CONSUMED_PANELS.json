@@ -1,6 +1,33 @@
 {
+  "paper_search_baseline_v1_storage_continuation_20261019": {
+    "status": "r_slot1_native_running_s_unstarted",
+    "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
+    "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+    "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/execution02/",
+    "handover_sha256": "2621dc8d5d06e0df2ad4f3bacfa09d4a35deb43f7383ca356ab25ca0834d16ec",
+    "registry_rows": 202,
+    "next_seed": 100002016,
+    "registry_after_sha256": "a30a2be107c2db7e48cbcc0a3471408670437c25b9ea8508b71b82b7763e63e3",
+    "new_reserved_starts": 0,
+    "same_seven_reserved_starts": [
+      100002009,
+      100002010,
+      100002011,
+      100002012,
+      100002013,
+      100002014,
+      100002015
+    ],
+    "native_starts_confirmed": 1,
+    "consumed_candidate_slots_confirmed": 1,
+    "exec_session": 71449,
+    "search_child_pid": 63894,
+    "native_slot1_pid": 63903,
+    "actual_terminal_frames": null,
+    "limits": "Current run not terminal. Same scientific budgets and panels; original pre-study admission cut preserved, no learner retry/replacement. Token/request/retry/money totals unknown."
+  },
   "paper_search_baseline_v1_preparation_20261018": {
-    "status": "reserved_admission_blocked_before_study",
+    "status": "historical_admission_cut_preserved",
     "date": "2026-10-18",
     "game": "kingkong",
     "source_commit": "5987841aa962add3eb4d9b6241fdb6c7814889e5",
@@ -21,7 +48,7 @@
       "episodes_max": 44,
       "native_frame_ceiling": 1200000
     },
-    "limits": "Telemetry disk-headroom admission refused before first candidate slot; no failed learner or game result. Session59919 Exit1 and outer capture drained. S not started; no automatic retry/resume. Root administrative restart decision pending after disk remedy. No quota/profile change. Original evidence retained.",
+    "limits": "Historical admission cut unchanged; 0 native starts/slots/frames. Subsequent explicitly user-authorized pilot-local storage continuation is recorded separately.",
     "readback_sha256": "c156842bd1006587b7d6adfced295d579ae675024876a305297785cf77000a0d",
     "handover_sha256": "50b1d4c48f678009a319e48718bd7327d4e9ef608f3727f3fa5d91da6863f47b",
     "result_sha256": "0a4796e14a6d049409171f6c337e51684e7895f5d8f0b1419a3bd97a7b7fa3d0",

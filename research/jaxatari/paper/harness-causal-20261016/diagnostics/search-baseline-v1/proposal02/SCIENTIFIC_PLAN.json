@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "study_id": "paper-search-baseline-v1-20261018",
+  "created_date": "2026-10-18",
+  "status": "scientific_preparation_only_not_reserved_not_authorized_to_start",
+  "question": "With common candidate opportunities and external selection, what final-policy quality is obtained by independent program generation versus feedback-adapted serial revision?",
+  "claim_scope": "R minus S compares the package of own-code continuity plus scalar development feedback against independent candidates; it is not an isolated feedback effect. The earlier Blind/Scalar and Scalar/Trajectory cohorts are neither controls nor a transitive decomposition.",
+  "pilot": {
+    "independent_search_pairs": 1,
+    "searches": 2,
+    "purpose": "Exercise end-to-end candidate delivery, bank freeze, common V selection and F2 through the established native 900-second generation route; not a new generation diagnosis or effect-confirmation cohort.",
+    "followup_pairs_authorized": 0,
+    "followup_scope": "Any replication count is decided separately with the generalization question; no automatic six-pair follow-up, repetition until positive or score gate."
+  },
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "shared_public_facts": {
+    "reference_source_commit": "8d115e34253698ea6dd9a9c08d397adf44f5da93",
+    "reference_path": "research/jaxatari/studies/feedback-pilot-v1/BRIDGE_PUBLIC_FACTS.md",
+    "sha256": "12d11ce39b8484fa3c4b1da73d21aa776c9b62b167ee0a664bdcf8fc011a26d8",
+    "scope": "Same complete public King Kong GAME/SCHEMA facts and semantic observation/action/policy API in both arms. No historical policies, findings or coordination histories.",
+    "briefing_rule": "One common generation brief must transparently state this K4 A2/V3/F2 protocol, 10K development horizon, external selection and final horizon. Its exact bytes/hash are fixed in the later execution package; the older C4-only bridge brief is not silently reused."
+  },
+  "arms": {
+    "S": {
+      "name": "independent_program_generation",
+      "candidate_context": "Each of four candidates starts from scratch with only common brief/schema; no previous candidates, generation outcomes, evaluator status, A/V/F scores or history."
+    },
+    "R": {
+      "name": "feedback_adapted_serial_revision",
+      "candidate_context": "Each of four candidates starts in a fresh context; later slots additionally receive only whitelisted own previous code/generation and public pre-game admission status, plus complete A-panel scalar mean or defined availability/error status. No trajectory, V or F information."
+    }
+  },
+  "generation": {
+    "k_per_search": 4,
+    "max_native_starts_per_slot": 1,
+    "stop_begin_seconds_per_attempt": 900,
+    "source_route": "Existing native diagnose_generation/learner_context.launch/NativeCapture/artifact-adapter path; no alternative SDK or model fallback.",
+    "input_rule": "Common brief plus strict constructed whitelist export_feedback(S/R); private assignment labels, seed rosters, reservations and V/F data remain outside. First-slot user payloads match; neutral opaque contexts may still differ in native directory/date metadata.",
+    "byte_and_context_limits": "Identical concrete enforced input/source/capture limits must be bound in both execution plans; no context-length, token-usage or monetary equality is asserted.",
+    "slot_accounting": "Exactly four allocated slots per arm, including invalid, aborted and not-started terminal records. No successful-answer counter, repair, retry, resume, replacement or quota transfer. Remaining slots stay explicit if the global deadline prevents start."
+  },
+  "assignment": {
+    "pair_id": "pair-01",
+    "arms": [
+      "S",
+      "R"
+    ],
+    "order_randomization": {
+      "algorithm": "random.Random(20261018).shuffle(['S','R'])",
+      "seed": 20261018,
+      "result": [
+        "R",
+        "S"
+      ]
+    },
+    "order_scope": "Fixed once before either search; no redraw based on scores or service outcomes. Eight fresh neutral generation roots and two private search roots will be preallocated and pinned in the execution package, not allocated during a run."
+  },
+  "panels": {
+    "A": {
+      "starts": 2,
+      "native_frames_per_episode": 10000,
+      "max_decisions_per_episode": 2500,
+      "episodes_per_search_max": 8,
+      "native_frames_per_search_max": 80000
+    },
+    "V": {
+      "starts": 3,
+      "native_frames_per_episode": 10000,
+      "max_decisions_per_episode": 2500,
+      "episodes_per_search_max": 12,
+      "native_frames_per_search_max": 120000
+    },
+    "F": {
+      "starts": 2,
+      "native_frames_per_episode": 200000,
+      "max_decisions_per_episode": 50000,
+      "episodes_per_search_max": 2,
+      "native_frames_per_search_max": 400000
+    },
+    "freshness": "Seven new private start-state IDs: A2, V3 and F2 mutually disjoint, shared across both arms and their candidates within this pair, with no historical starts or candidate controls. Reserve only under a later explicit action; no seed IDs are assigned here.",
+    "rng_scope": "Common starts match native RNG initial conditions, not identical policy-dependent realized trajectories or guaranteed distinct scores.",
+    "horizon_rationale": "No adequate 5K candidate-ranking evidence justifies shortening the current 10K development regime. Use 10K for both A and V rather than privileging a legacy 100K implementation. This still does not establish that V3 ranking predicts long-horizon optimality."
+  },
+  "development": {
+    "charged_native_frames_per_search_cap": 200000,
+    "prefinal_stop_begin_seconds": 7200,
+    "episode_stop_begin_seconds": 600,
+    "episode_cleanup_seconds": 30,
+    "sequence": "R evaluates A after each eligible candidate; only candidates 1-3 can inform a later generation. S generates its full bank before any A measurement. Each candidate bank freezes before any V measurement. All eligible candidates receive the same planned A2 and V3 panels, subject to terminal failure/deadline. A for R candidate4 cannot enter another generation.",
+    "scheduling_scope": "The 7200-second window includes generation, admission and A/V selection work. No extra time or candidate is granted for early episode end; deadlines may leave slots/panels missing. Native stop/drain is not a hardwall guarantee."
+  },
+  "selection": {
+    "same_rule_both_arms": true,
+    "eligible": "Completed pre-game admitted candidate with exact source hash and complete valid V3 panel; pre-game admission alone does not prove gameplay functionality.",
+    "rule": "Maximize arithmetic V3 mean; break ties by smallest slot index. A is never a selection input. Freeze exact selected candidate bytes/hash without repair.",
+    "missing": "No eligible complete V3 candidate means no selected policy or F2; retain missing, never use C4, historical candidate, partial mean or invented zero as fallback."
+  },
+  "final": {
+    "policies_per_search_max": 1,
+    "episodes_per_selected_policy": 2,
+    "native_frames_per_episode": 200000,
+    "max_decisions_per_episode": 50000,
+    "stop_begin_seconds_per_episode": 600,
+    "route": "Existing native final_episode/scored_panel route configured explicitly for F2; no final feedback to any generator.",
+    "outcome": "Mean unmodified raw return over both complete valid final episodes; natural ends or fully observed horizon are eligible, with end classes retained."
+  },
+  "analysis": {
+    "unit": "Complete independent search, paired by the one pilot block; four candidates and two finals are nested, not eight or four learner replications.",
+    "primary_descriptive_quality_contrast": "Delta = mean_F2(selected_R) - mean_F2(selected_S), defined only when both frozen selected policies have complete valid F2 panels.",
+    "delivery": "Report all two search assignments and eight allocated candidate slots, selected-policy delivery and final-panel evaluability, with original errors/statuses.",
+    "missingness": "No zero imputation. Distinguish verified policy failure from provider/service/evaluator interruption and unknown causes. A missing partner leaves the paired quality contrast unavailable.",
+    "interpretation": "One pilot gap is descriptive feasibility evidence, not a population effect or significance/power/equivalence test. Endogenous later code and realized candidate/evaluation counts are part of the package. Short-panel selection can limit either arm; a small or negative result constrains this method, not feedback in general.",
+    "prior_cohorts": "All previous policies, scores, panels and cohorts remain separate; no pooling, historical control or three-arm ranking."
+  },
+  "resources": {
+    "max_native_model_starts": 8,
+    "development_episode_calls_max": 40,
+    "final_episode_calls_max": 4,
+    "total_episode_calls_max": 44,
+    "development_native_frames_per_search_max": 200000,
+    "final_native_frames_per_search_max": 400000,
+    "total_native_frames_per_search_max": 600000,
+    "development_native_frame_cap_total": 400000,
+    "final_native_frame_cap_total": 800000,
+    "total_native_frame_cap": 1200000,
+    "hard_token_money_or_provider_request_cap": false,
+    "usage_scope": "Eight is a cap on native generation starts, not provider HTTP requests. Hidden transport retries, complete token totals and money are not invented; measured native usage and its coverage are retained.",
+    "equal_cap_scope": "Matched declared K, generation limits, panels and selector, not equal actual context lengths, inference, successful candidates or frames."
+  },
+  "implementation_readiness": {
+    "status": "separate_runtime_revision_in_preparation",
+    "execution_source_commit": null,
+    "reservation_status": "none_requested_or_performed",
+    "launch_authorized": false,
+    "required_before_execution": [
+      "Reviewed new implementation commit/file hashes and common brief hash binding the 900s/200K/A2V3/F2 adaptation",
+      "Exact runtime/model/CLI/catalog/interpreter identity and enforced input/output/storage/time configuration",
+      "Two private search roots and eight globally unique neutral generation roots, with fixed S/R slot binding",
+      "Authentic fresh A2/V3/F2 reservation receipts and exact execution-plan hashes",
+      "Separate explicit execution decision after the concrete prepared package is read"
+    ]
+  },
+  "stop_rules": [
+    "This document authorizes preparation only: no reservations, models or games.",
+    "No positive-score gate, no pilot repetition, no automatic replication cohort.",
+    "A settled invalid candidate consumes its slot; no repair/retry/replacement.",
+    "Concrete unresolved source/runtime/information/accounting/process-lifetime faults suspend further starts without a restart.",
+    "After the one pair is terminal, stop; report missingness and all costs rather than continuing until favorable."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "f_starts": [
+    {
+      "episode_id": "search-baseline-v1-f1",
+      "seed": 100002014
+    },
+    {
+      "episode_id": "search-baseline-v1-f2",
+      "seed": 100002015
+    }
+  ],
+  "panel_starts": {
+    "A": [
+      {
+        "episode_id": "search-baseline-v1-a1",
+        "seed": 100002009
+      },
+      {
+        "episode_id": "search-baseline-v1-a2",
+        "seed": 100002010
+      }
+    ],
+    "V": [
+      {
+        "episode_id": "search-baseline-v1-v1",
+        "seed": 100002011
+      },
+      {
+        "episode_id": "search-baseline-v1-v2",
+        "seed": 100002012
+      },
+      {
+        "episode_id": "search-baseline-v1-v3",
+        "seed": 100002013
+      }
+    ]
+  },
+  "reservation_id": "search-baseline-storage:95bc7923f438880e31c7b38de9680501c520f5ee52e9a9b954d311826e32866b:paper-search-baseline-v1-s-20261018",
+  "schema_version": 1,
+  "search_id": "paper-search-baseline-v1-s-20261018",
+  "status": "reserved",
+  "study_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0"
+}

@@ -1,0 +1,57 @@
+{
+  "arm": "R",
+  "exec_session_id": 71449,
+  "handover_sha256": "2621dc8d5d06e0df2ad4f3bacfa09d4a35deb43f7383ca356ab25ca0834d16ec",
+  "native_events_file": "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec/private/learner-events.jsonl",
+  "native_slot1_pgid": 63903,
+  "native_slot1_pid": 63903,
+  "native_slot1_ppid": 63894,
+  "native_start_evidence": [
+    "private/learner-events.jsonl:thread.started",
+    "private/learner-events.jsonl:turn.started",
+    "targeted ps identity for own PIDs63894,63903"
+  ],
+  "native_start_local_ps": "Mon Oct 19 13:17:49 2026",
+  "outer_exec_accepted": true,
+  "owner_handle_live_confirmed": true,
+  "recorded_at_utc": "2026-10-19T11:18:34.925830+00:00",
+  "schema_version": 1,
+  "search_child_pid": 63894,
+  "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
+  "start": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-search-storage-20261019/research/jaxatari/studies/feedback-pilot-v1/search_driver.py",
+      "--plan",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/proposal02/plans/search-r.json",
+      "--execute",
+      "--approved-plan-sha256",
+      "94f50d9a20f2ffc2b7b7c844125ecd6aced985117da9546fd79b3e2a12a6709d",
+      "--authorized-study-plan-sha256",
+      "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+      "--approval-reference",
+      "Direct user 2026-10-19: Dann passe das Speicherprofil sinnvoll an den tats\u00e4chlichen Bedarf an und setze den Pilot fort. Die wissenschaftlichen Budgets sollen unver\u00e4ndert bleiben. Bitte keine weitere Infrastruktur- oder Freigabeschleife. Root accepted source 3df505d5; R then S only, 8 native starts and 1.2M frames maximum; no retry."
+    ],
+    "arm": "R",
+    "cwd": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/paper-search-storage-20261019/research/jaxatari/studies/feedback-pilot-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "generation_roots": [
+      "/private/tmp/native-contexts/a41c07184af246678729f19a1f47baec",
+      "/private/tmp/native-contexts/d39b47c875be4ce7a3130ba57950463d",
+      "/private/tmp/native-contexts/632530db730441c48406f6bab1ede213",
+      "/private/tmp/native-contexts/ad0fdb8f86b84e27abad8e06ff5a031e"
+    ],
+    "plan_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/proposal02/plans/search-r.json",
+    "plan_file_sha256": "7ea2f4ce6b44f7ea4945ad22177b58e84d5a619297d255a4bcb6cf4321de8f40",
+    "plan_sha256": "94f50d9a20f2ffc2b7b7c844125ecd6aced985117da9546fd79b3e2a12a6709d",
+    "reservation_file": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/reservation02/effect/paper-search-baseline-v1-r-20261018.reservation.json",
+    "reservation_sha256": "916e3874e3f2fb9237f40fc5e1660986dc86151ccd4960fd554b4e787df9141e",
+    "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/ee143fdaf3f447c2ba1919f131fca253",
+    "search_id": "paper-search-baseline-v1-r-20261018"
+  },
+  "warning_scope": "Initial outer-receipt suspended/not_verified_here is initialized before observation; not a terminal judgment."
+}
