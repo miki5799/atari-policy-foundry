@@ -1,5 +1,34 @@
 # Current research state
 
+## Run storage independently rechecked and corrected — 19 October 2026
+
+[Independent audit and direct fixes](research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.md)
+correct the earlier blanket completion claim. All 403 owners, 75,536 original
+manifest entries, 416 metadata hashes, 886 retained export locations and exact
+229-record / 179-package / eight-study reconstruction passed. Large unchanged
+raw files reuse previous complete hash evidence with current stat checks.
+Registry/availability and original executed plan/index bytes remain unchanged;
+all 341 original media/preference files retain their hashes.
+
+Nine defects or stale dependencies were addressed: OCAtari source/support/result
+export, gzip dashboard stat, two lost technical media aliases, relocated video
+export inputs, historical JAXAtari export scope, native child admission proof,
+durable inventory input, one stale main-worktree registration, and unsafe
+supervisor compression eligibility. Updated exact source pins and dashboard
+are active; [current operating contract](docs/RUN_STORAGE.md) lists them.
+The dashboard shows 229 catalog records plus two explicit media evaluations,
+which are excluded from scientific successful comparisons.
+
+**Remaining feature limit:** automatic compression in all three supervisor
+successors is disabled because known-process closure cannot prove absence of
+unknown/reparented writers. Successful data remain plain with an explicit
+deferred status; a generic externally attested ordinary-owner compression CLI
+is still missing. Explicit native closure/archive/compression works with
+hash-bound actual parent admission. Historic compression remains verified.
+No experiment, reservation, evaluation, model request, game frame or replay
+was started. Missing results/policies/source pins and scientific STOPs remain;
+changes are locally committed, not pushed. Earlier reports keep dated scopes.
+
 ## Shared run storage migration completed — 19 October 2026
 
 The user subsequently authorized and the migration now completes the earlier
