@@ -2,7 +2,8 @@
 
 Seit dem Cutover vom 19. Oktober 2026 gehört Forschungsevidenz zur gemeinsamen
 Git-Installation, nicht zu einem Entwicklungsworktree. Aktuelle Durchführung
-und Prüfbelege: [Migration](../research/jaxatari/coordination/run-storage-migration-20261019/RESULT.md).
+und Prüfbelege: [Migration](../research/jaxatari/coordination/run-storage-migration-20261019/RESULT.md)
+und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.md).
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
@@ -100,9 +101,9 @@ getrennt. Diese neuen Wartungsbranches sind lokal committed.
 
 | Familie | Installierter Commit |
 | --- | --- |
-| Standard v4.1.4 | `60eabd239d10c8b106b4c73245e2b78750ed93e2` |
-| Foundation und S/R-Suche | `6a1567d32abc6666fe369c08e0d3487a79f87342` |
-| Information und Information-R | `97e813e76078de75f088190a978ab0a3c0f3a5b7` |
+| Standard v4.1.4 | `62443a57e0db7ae84f8b264f6fe524afe0f4f736` |
+| Foundation und S/R-Suche | `b45e7ffe65f676d323707912541d02d54e2b57ea` |
+| Information und Information-R | `9269083b0d16589c8acad8916a3a4882dce93a24` |
 
 Neue wissenschaftliche Parent-IDs werden spielübergreifend gegen Registry und
 authentische Run-IDs im Katalog geprüft, erneut unter dem Reservierungslock.
@@ -147,8 +148,20 @@ Explizite Kohorten bleiben erforderlich; Learning-Notes verlangt `--run-id`
 oder eine vorhandene Collection-Kohorte. Ergebnispräparation verlangt ein
 frisches Ausgabeziel. Historische Exporte werden nicht neu erzeugt.
 Das lokale Dashboard verwendet stabile Datensatzkennungen und erhält die alten
-Pfadkennungs-Aliase für Links, Dismissals und Videos. Große JSON-/gzip-Dateien
-werden bei normalen Detailabfragen begrenzt gelesen.
+Pfadkennungs-Aliase für Links, Dismissals und Videos. Zusätzlich zu den 229
+Katalogrecords zeigt es zwei ausdrücklich mediengebundene technische
+Evaluationspakete; diese zählen nicht als erfolgreiche wissenschaftliche Runs.
+Große JSON-/gzip-Dateien werden bei normalen Detailabfragen begrenzt gelesen.
+
+Der aktuelle optionale Videoexporter liegt unter
+`tools/run_dashboard/export_videos.py`. Er löst die unveränderten alten
+Medienmanifestpfade über eindeutige Katalogbesitzer und den hashgepinnten
+installierten Adapter auf; plain/gzip und OCAtari-Supportdateien werden geprüft.
+Gelöschte Runs bleiben gesperrt. Ein später ausdrücklich beauftragter
+Viewing-Export benötigt weiterhin seinen bestehenden separaten
+Reservation-/Ledgervertrag. Im Rahmen dieser Nachprüfung wurde kein Replay
+ausgeführt. Das historische Werkzeug auf `feat/run-dashboard-20261001` bleibt
+ein unveränderter Quellenbeleg.
 
 Der Index ist rekonstruierbar, ohne ihn zuerst zu löschen:
 
@@ -180,11 +193,15 @@ schließen, vollständig dekomprimieren und Originalhash vergleichen, atomar
 publizieren, Transporthash/Modus/Zeit prüfen, Original erneut prüfen und erst
 dann entfernen. Das Kompressionsmanifest hält logischen und Transporthash,
 Größen und Zustand getrennt. Wiederaufnahme und Rückweg sind getestet.
-Die Standard-/Foundation-Nachfolger archivieren automatisch nur bei jeweils
-belegtem erfolgreichem Abschluss aller erforderlichen Phasen und geschlossenen
-Schreibern. Für Search reicht ein beendeter Rootprozess nicht als Nachweis einer
-geschlossenen Prozessgruppe; ein expliziter Abschluss verlangt zusätzliche
-Closure-Evidenz.
+Die unabhängige Nachprüfung hat die automatische Abschlusskompression in allen
+drei Nachfolgern stillgelegt: Prozessgruppenende und bekannte geschlossene
+Streams beweisen keine vollständige Schreiberfreiheit, etwa nach Reparenting.
+Erfolgreiche Runs bleiben verlustfrei plain; der Status nennt
+`deferred_external_writer_attestation_required`. Für Standard-, Foundation- und
+Information-Supervisor-Runs ist eine generische extern attestierte
+Kompressionsroute noch nicht implementiert. Das ist eine verbleibende
+Funktionsgrenze, keine Erlaubnis, Abschlussbelege zu umgehen. Die bereits
+abgenommene historische Kompression ist davon getrennt und unverändert.
 
 Der explizite künftige Native-Abschluss ist implementiert: `native-closure`
 exportiert mit `--run <runroot>` lesend die hashgebundenen Plan-, Ownership-,
@@ -195,7 +212,11 @@ explizitem SHA256 an. Es prüft aktuelle Kernel-Prozessidentitäten und offene
 Schreibdeskriptoren erneut, journalisiert die UUID-Übernahme nach
 `<run>/generations/<UUID>` und kann mit `--compress` separat verifizierte,
 erfolgreiche Historys komprimieren. Fehlgeschlagene Native-Kinder werden nicht
-durch Parent-Erfolg zu Kompressionskandidaten. Details und CLI-Hilfe liegen bei
+durch Parent-Erfolg zu Kompressionskandidaten. Ein echtes Native-Receipt mit
+`policy_status=not_checked` benötigt zusätzlich die exakt gehashte spätere
+Admission und den Search-State seines tatsächlichen Parents, jeweils gebunden
+an Slot und Candidate-Codehash. Syntaxgültigkeit allein genügt nicht.
+Details und CLI-Hilfe liegen bei
 `tools/archive_run.py --help` und am jeweiligen Sourcepin. Ein natürlich
 beendeter Rootprozess ersetzt diesen Nachweis nicht.
 
@@ -203,7 +224,12 @@ beendeter Rootprozess ersetzt diesen Nachweis nicht.
 
 Die durchgeführte historische Transaktion heißt `run-storage-20261019`.
 Ihr lokales Vollmanifest und Journal liegen unter
-`.runs/_control/migrations/run-storage-20261019/`, Autoritätssicherungen unter
+`.runs/_control/migrations/run-storage-20261019/`, einschließlich eines
+bytegleichen, hashgebundenen `inventory.json` unabhängig vom Entwicklungsworktree.
+Der historische `inventory_path` im ausgeführten Plan bleibt Herkunftsbeleg;
+Leser bevorzugen den lokalen Snapshot. Für ältere Pläne ist
+`migrate_run_storage.py pin-inventory <plan.json>` verfügbar.
+Autoritätssicherungen liegen unter
 `.local/jaxatari/run-storage-migration-20261019/authority-before/`.
 Reguläre Originalbytes, Dateimodi/-zeiten, Verzeichniseinträge/-modi, Symlinkzielstrings
 und Spezialdateitypen sind geprüft. Verzeichniszeiten ändern sich durch das

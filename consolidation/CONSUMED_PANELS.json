@@ -1,4 +1,22 @@
 {
+  "run_storage_corrective_audit_20261019": {
+    "status": "data_migration_complete_consumer_defects_fixed_future_supervisor_compression_deferred",
+    "report": "research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.json",
+    "report_sha256": "af88a93363bc3fed1cdc175e0b565f3d30ed84c1dac1499097aa71e973060a3d",
+    "reviewers": 3,
+    "confirmed_owner_transfers": 403,
+    "findings_addressed": 9,
+    "automatic_supervisor_compression_enabled": false,
+    "generic_attested_supervisor_compression_implemented": false,
+    "new_reservations": 0,
+    "new_model_requests": 0,
+    "new_evaluations": 0,
+    "new_game_frames": 0,
+    "new_replays": 0,
+    "all_preexisting_ledger_values_unchanged": true,
+    "registry_sha256_unchanged": "a30a2be107c2db7e48cbcc0a3471408670437c25b9ea8508b71b82b7763e63e3",
+    "availability_sha256_unchanged": "e93e1759fe72eedb9a76d0be766963e2d48d1d154adae2988594d3b554bdb64b"
+  },
   "run_storage_migration_20261019": {
     "status": "complete",
     "report": "research/jaxatari/coordination/run-storage-migration-20261019/RESULT.json",

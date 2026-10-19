@@ -448,7 +448,58 @@ def _compress_one(path, item, state, state_path):
             temporary.unlink(missing_ok=True)
 
 
-def _success(proof, allowed, contexts, parent=False):
+def _context_success(proof, receipt, source, contexts, run_root):
+    """Bind immutable generation output to its parent's later policy admission."""
+    slot = receipt.get('slot_record') or {}
+    consumed = receipt.get('consumed_slot') or {}
+    number = consumed.get('slot')
+    context = [c for c in contexts if c.get('path') == str(source.parent) and c.get('slot') == number]
+    if run_root is None or len(context) != 1 or type(number) is not int or slot.get('slot') != number:
+        return False
+    run_root = S._absolute(run_root)
+    plan = _json(run_root / 'plan.json')
+    study = plan.get('study_plan_sha256')
+    if (not isinstance(study, str) or not re.fullmatch('[a-f0-9]{64}', study)
+            or plan.get('run_root') != str(run_root) or plan.get('search_id') != run_root.name
+            or consumed.get('receipt_id') != f'{run_root.name}:slot:{number}'
+            or consumed.get('run_directory') != str(source.parent) or consumed.get('consumed') is not True
+            or receipt.get('study_plan_sha256') != plan.get('study_plan_sha256')
+            or consumed.get('study_plan_sha256') != plan.get('study_plan_sha256')):
+        return False
+    def bound(name, expected):
+        evidence = proof.get(name)
+        if (not isinstance(evidence, dict) or evidence.get('path') != str(expected)
+                or not isinstance(evidence.get('sha256'), str)
+                or not re.fullmatch('[a-f0-9]{64}', evidence['sha256'])
+                or expected.is_symlink() or digest(expected) != evidence['sha256']):
+            raise S.StorageError('Native compression requires hash-bound evidence from its actual parent')
+        return _json(expected)
+    admission = bound('parent_admission', run_root / f'admission-slot-{number}.json')
+    state = bound('parent_search_state', run_root / 'search-state.json')
+    records = state.get('records')
+    records = [row for row in records if isinstance(row, dict) and row.get('slot') == number] if isinstance(records, list) else []
+    generation = receipt.get('generation') or {}
+    syntax = receipt.get('syntax') or {}
+    candidate = slot.get('candidate_sha')
+    code = slot.get('code')
+    received_source = _mapped(source.parent / 'received_source.py', contexts)
+    return (isinstance(code, str) and bool(code.strip()) and hashlib.sha256(code.encode()).hexdigest() == candidate
+            and received_source.is_file() and not received_source.is_symlink() and digest(received_source) == candidate
+            and slot.get('attempt_status') == 'completed' and slot.get('policy_status') == 'not_checked'
+            and receipt.get('suspended') is False and receipt.get('observed_tool_operation') is None
+            and not any(receipt.get(k) for k in ('error_type', 'stop_error_type', 'drain_error_type'))
+            and generation.get('attempt_status') == 'completed' and generation.get('submission_status') == 'source_received'
+            and generation.get('candidate_sha') == candidate and generation.get('code') == code
+            and generation.get('capture_complete') is True and generation.get('exit_code') == 0
+            and generation.get('stop_reason') == 'natural_exit'
+            and syntax.get('status') == 'syntax_valid' and syntax.get('candidate_sha') == candidate
+            and admission.get('candidate_sha') == candidate and admission.get('policy_status') == 'valid'
+            and admission.get('admission_status') == 'admitted' and admission.get('failure_stage') is None
+            and state.get('plan_sha256') == plan.get('plan_sha256') and len(records) == 1
+            and records[0] == {**slot, 'policy_status': 'valid'})
+
+
+def _success(proof, allowed, contexts, parent=False, run_root=None):
     if not isinstance(proof, dict) or proof.get('accepted') is not True:
         raise S.StorageError('Compression requires explicit accepted success evidence')
     source = S._absolute(proof.get('result_path', ''))
@@ -468,13 +519,12 @@ def _success(proof, allowed, contexts, parent=False):
         if value.get('research_contract_status') in ('not_accepted', 'rejected'):
             okay = False
     else:
-        slot = value.get('slot_record') or {}
-        okay = slot.get('attempt_status') == 'completed' and slot.get('policy_status') == 'valid'
+        okay = _context_success(proof, value, source, contexts, run_root)
     if not okay:
         raise S.StorageError('Actual owner result does not establish accepted successful completion')
 
 
-def _apply_compression(state, state_path):
+def _compression_owners(state):
     attest, run_root = state['attestation'], Path(state['run_root'])
     contexts = state['contexts']
     owners = []
@@ -486,10 +536,15 @@ def _apply_compression(state, state_path):
         found = [c for c in contexts if c['path'] == str(source) and c['manifest'] is not None]
         if len(found) != 1:
             raise S.StorageError('Context compression proof has no owned physical context')
-        _success(proof, source / 'receipt.json', contexts)
+        _success(proof, source / 'receipt.json', contexts, run_root=run_root)
         owners.append((Path(found[0]['archive_path']), found[0]['manifest']))
     if not owners:
         raise S.StorageError('--compress requires owner-specific accepted success evidence')
+    return owners
+
+
+def _apply_compression(state, state_path):
+    owners = _compression_owners(state)
     for owner, entries in owners:
         for item in entries:
             relative = Path(item['path'])
@@ -603,6 +658,8 @@ def finalize_native_contexts(run_root, attestation_path, attestation_sha256, rep
         _recover_compression(state, state_path)
         for context in state['contexts']:
             _verify_context(context, state)
+        if compress:
+            _compression_owners(state)  # Reject invalid success proofs before moving any original tree.
         S.atomic_json(state_path, state)
         for context in state['contexts']:
             source, target = Path(context['path']), Path(context['archive_path'])

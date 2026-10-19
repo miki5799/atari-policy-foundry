@@ -49,6 +49,13 @@ def ordinary(path):
     return path.read_bytes()
 
 
+def verify_inventory(value):
+    home = Path(value["plan_path"]).parent if "plan_path" in value else Path(value["journal"]).parent
+    snapshot = home / "inventory.json"
+    path = snapshot if snapshot.exists() else Path(value["inventory_path"])
+    require(sha(ordinary(path)) == value["inventory_sha256"], "Frozen inventory hash mismatch")
+
+
 def logical(path, expected, root):
     require(isinstance(expected, str) and len(expected) == 64, f"Missing evidence hash: {path}")
     with S.open_logical(path, mode="rb", repository=root, expected_sha256=expected) as stream:
@@ -113,7 +120,7 @@ def prepare(plan_path):
     require(plan.get("schema") == "foundry-storage-migration-v1" and plan.get("state") == "complete",
             "Requires a completed migration plan")
     root = S.install_root(Path(plan["root"]))
-    require(sha(ordinary(plan["inventory_path"])) == plan["inventory_sha256"], "Frozen inventory hash mismatch")
+    verify_inventory(plan)
     index_path = root / ".runs/index.json"
     index_bytes = ordinary(index_path)
     index = json.loads(index_bytes)
@@ -185,7 +192,7 @@ def install_intent(journal_path):
     intent = json.loads(ordinary(journal_path))
     require(intent.get("schema") == "foundry-catalog-enrichment-intent-v1", "Unsupported enrichment intent")
     root = Path(intent["root"])
-    require(sha(ordinary(intent["inventory_path"])) == intent["inventory_sha256"], "Frozen inventory changed during enrichment")
+    verify_inventory(intent)
     plan_path = Path(intent["plan_path"])
     current_plan = json.loads(ordinary(plan_path))
     require(sha(encoded(current_plan["operations"])) == intent["original_operations_sha256"], "Original operation manifests changed")

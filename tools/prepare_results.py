@@ -82,6 +82,13 @@ def category(state):
     return "recorded-active-or-unknown"
 
 
+def supervisor_snapshot_runs(runs, storage_rows):
+    """Keep the historical JAXAtari snapshot separate from other families."""
+    return {rid: path for rid, path in runs.items() if not storage_rows[rid] or
+            (storage_rows[rid].get("kind") in {"research_run", "archived_research_run"}
+             and storage_rows[rid].get("family") != "ocatari-v0")}
+
+
 def provenance(root: Path, source: Path):
     result = {}
     for name in ("config.json", "private/status.json", "private/result.json",
@@ -417,11 +424,10 @@ def main():
     if (output / "results").is_dir() and any((output / "results").iterdir()):
         raise ValueError("Existing results are historical snapshots; choose a fresh --output directory")
     runs, storage_rows = discover_runs(source)
-    # This reading catalog remains the supervisor cohort. Controlled searches
-    # are selected separately via export_run_artifacts --run-id, never folded
-    # into the fixed six-game comparison below.
-    runs = {rid: path for rid, path in runs.items() if not storage_rows[rid] or
-            storage_rows[rid].get("kind") in {"research_run", "archived_research_run"}}
+    # This reading catalog remains the JAXAtari supervisor cohort. Controlled
+    # searches and OCAtari are selected separately via export_run_artifacts
+    # --run-id, never folded into the fixed six-game comparison below.
+    runs = supervisor_snapshot_runs(runs, storage_rows)
     catalog = [catalog_row(path, source) for rid, path in sorted(runs.items())
                if logical_exists(path / "private/status.json", source)]
     assert catalog, "No retained central-run records found"

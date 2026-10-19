@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import stat
 import sys
+import tempfile
 import uuid
 
 MODULE = Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common/run_storage.py"
@@ -40,6 +41,47 @@ def digest(path):
 def read(path):
     with Path(path).open(encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def inventory_source(plan):
+    """Prefer durable transaction evidence over a disposable code worktree."""
+    snapshot = Path(plan["journal"]).parent / "inventory.json"
+    path = snapshot if snapshot.exists() else Path(plan["inventory_path"])
+    no_symlink_ancestors(path, Path(plan["root"]))
+    if not path.is_file() or digest(path) != plan["inventory_sha256"]:
+        raise S.StorageError(f"Frozen migration inventory is missing or changed: {path}")
+    return path
+
+
+def pin_inventory(plan_path):
+    """Retain exact input bytes without changing the executed plan or owners."""
+    plan_path = absolute(plan_path)
+    plan = read(plan_path)
+    home = plan_path.parent
+    root = Path(plan["root"])
+    if (home != Path(plan["journal"]).parent or not within(home, root / ".runs/_control/migrations")
+            or plan_path.name != "plan.json"):
+        raise S.StorageError("Inventory snapshots belong to their migration control directory")
+    no_symlink_ancestors(home, root)
+    source = inventory_source(plan)
+    target = home / "inventory.json"
+    if source != target:
+        content = source.read_bytes()
+        if hashlib.sha256(content).hexdigest() != plan["inventory_sha256"]:
+            raise S.StorageError("Frozen inventory changed while retaining its snapshot")
+        fd, temporary = tempfile.mkstemp(prefix=".inventory-", dir=home)
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            # Do not replace a concurrently created, possibly foreign snapshot.
+            os.link(temporary, target)
+            S._fsync_directory(home)
+        finally:
+            Path(temporary).unlink(missing_ok=True)
+    return {"inventory_snapshot": str(inventory_source(plan)), "sha256": plan["inventory_sha256"]}
 
 
 def within(path, parent):
@@ -146,7 +188,8 @@ def _rows(inventory):
 def create_plan(inventory_path, repository, plan_id=None):
     root = S.install_root(repository)
     inventory_path = absolute(inventory_path)
-    inventory = read(inventory_path)
+    inventory_bytes = inventory_path.read_bytes()
+    inventory = json.loads(inventory_bytes)
     identifier = plan_id or (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8])
     if Path(identifier).name != identifier or identifier in (".", ".."):
         raise S.StorageError("Invalid migration identifier")
@@ -217,7 +260,13 @@ def create_plan(inventory_path, repository, plan_id=None):
         operation["manifest"] = manifest(src, children)
     source_order = [o["operation_id"] for o in sorted(operations, key=lambda o: (-len(Path(o["source"]).parts), o["source"]))]
     target_order = [o["operation_id"] for o in sorted(operations, key=lambda o: (len(Path(o["target"]).parts), o["target"]))]
-    plan = {"schema": "foundry-storage-migration-v1", "migration_id": identifier, "root": str(root), "created_at": now(), "inventory_path": str(inventory_path), "inventory_sha256": digest(inventory_path), "operations": operations, "stage_order": source_order, "install_order": target_order, "records": catalog, "state": "planned", "journal": str(home / "journal.jsonl"), "generated_metadata": [], "previous_controls": {}}
+    plan = {"schema": "foundry-storage-migration-v1", "migration_id": identifier, "root": str(root), "created_at": now(), "inventory_path": str(inventory_path), "inventory_sha256": hashlib.sha256(inventory_bytes).hexdigest(), "operations": operations, "stage_order": source_order, "install_order": target_order, "records": catalog, "state": "planned", "journal": str(home / "journal.jsonl"), "generated_metadata": [], "previous_controls": {}}
+    with (home / "inventory.json").open("xb") as stream:
+        os.fchmod(stream.fileno(), 0o600)
+        stream.write(inventory_bytes)
+        stream.flush()
+        os.fsync(stream.fileno())
+    S._fsync_directory(home)
     path = home / "plan.json"
     S.atomic_json(path, plan)
     return path
@@ -378,9 +427,7 @@ def publish(plan, plan_path):
 
 def publish_planned_slots(plan, plan_path):
     """Retain never-opened slot evidence without inventing run containers."""
-    inventory = Path(plan["inventory_path"])
-    if digest(inventory) != plan["inventory_sha256"]:
-        raise S.StorageError("Frozen inventory changed before catalog completion")
+    inventory = inventory_source(plan)
     slots = read(inventory).get("planned_generation_slots", [])
     if not slots:
         return
@@ -809,6 +856,8 @@ def main():
     p = sub.add_parser("complete-catalog")
     p.add_argument("plan")
     p.add_argument("--confirm-closed", action="store_true")
+    p = sub.add_parser("pin-inventory")
+    p.add_argument("plan")
     p = sub.add_parser("compress")
     p.add_argument("plan")
     p.add_argument("--closed-records", required=True)
@@ -823,13 +872,15 @@ def main():
             result = compress(args.plan, args.closed_records)
         elif args.command == "verify":
             result = verify(args.plan)
+        elif args.command == "pin-inventory":
+            result = pin_inventory(args.plan)
         elif args.command == "complete-catalog":
             plan = read(args.plan)
             check_maintenance(Path(plan["root"]), args.confirm_closed)
             if plan["state"] != "complete":
                 raise S.StorageError("Catalog completion requires completed migration")
             publish_planned_slots(plan, Path(args.plan))
-            result = {"planned_slots_catalogued": len(read(plan["inventory_path"]).get("planned_generation_slots", []))}
+            result = {"planned_slots_catalogued": len(read(inventory_source(plan)).get("planned_generation_slots", []))}
         elif args.command == "rebuild-index":
             rebuilt = S.rebuild_index(args.repository, args.output)
             result = {"counts": {key: len(rebuilt[key]) for key in ("records", "technical_packages", "studies")}, "output": args.output}

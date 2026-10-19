@@ -41,11 +41,26 @@ class LifecycleTests(unittest.TestCase):
         self.owner = S.register_run({'record_id': 'parent-fixture', 'run_id': self.run.name, 'game': 'kingkong',
                                      'status': {'value': 'original-scientific-label'}, 'source_commit': 'original-pin'}, self.repo)
         self.contexts = []
+        code = 'def act(observation):\n    return 0\n'
+        candidate = hashlib.sha256(code.encode()).hexdigest()
+        records = []
         for slot in (1, 2):
             path = self.neutral / uuid.uuid4().hex
             path.mkdir()
-            put(path / 'receipt.json', {'slot_record': {'attempt_status': 'completed' if slot == 1 else 'failed', 'policy_status': 'valid' if slot == 1 else 'invalid'}})
+            record = dict(slot=slot, code=code, candidate_sha=candidate,
+                          attempt_status='completed' if slot == 1 else 'failed', policy_status='not_checked')
+            put(path / 'receipt.json', dict(slot_record=record, study_plan_sha256='1' * 64, suspended=False,
+                consumed_slot=dict(slot=slot, consumed=True, study_plan_sha256='1' * 64,
+                    receipt_id=f'{self.run.name}:slot:{slot}', run_directory=str(path)),
+                generation=dict(attempt_status=record['attempt_status'], submission_status='source_received',
+                    code=code, candidate_sha=candidate, capture_complete=True, exit_code=0, stop_reason='natural_exit'),
+                syntax=dict(status='syntax_valid', candidate_sha=candidate)))
+            records.append({**record, 'policy_status': 'valid' if slot == 1 else 'invalid'})
+            put(self.run / f'admission-slot-{slot}.json', dict(candidate_sha=candidate,
+                policy_status='valid' if slot == 1 else 'invalid', admission_status='admitted' if slot == 1 else 'rejected',
+                failure_stage=None))
             (path / 'policy.py').write_text('original source identity\n')
+            (path / 'received_source.py').write_text(code)
             (path / 'alias.py').symlink_to('policy.py')
             (path / 'history.jsonl').write_bytes(b'{"value":42}\n' * 100000)
             self.contexts.append({'slot': slot, 'path': str(path), 'archive_path': str(self.run / 'generations' / path.name)})
@@ -54,11 +69,12 @@ class LifecycleTests(unittest.TestCase):
         self.original_modes = {c['path']: 0o500 for c in self.contexts[:2]}
         for source, mode in self.original_modes.items():
             Path(source).chmod(mode)
-        put(self.run / 'plan.json', {'run_root': str(self.run), 'search_id': self.run.name, 'plan_sha256': 'original-plan-pin', 'generation_roots': [c['path'] for c in self.contexts]})
+        put(self.run / 'plan.json', {'run_root': str(self.run), 'search_id': self.run.name, 'plan_sha256': 'original-plan-pin',
+            'study_plan_sha256': '1' * 64, 'generation_roots': [c['path'] for c in self.contexts]})
         put(self.run / 'native-contexts.json', {'schema': L.OWNERSHIP, 'run_root': str(self.run), 'run_id': self.run.name,
              'game': 'kingkong', 'plan_sha256': 'original-plan-pin', 'contexts': self.contexts, 'parent_process_identity': None})
         put(self.run / 'outer-receipt.json', {'status': 'finished'})
-        put(self.run / 'search-state.json', {'phase': 'finished'})
+        put(self.run / 'search-state.json', {'phase': 'finished', 'plan_sha256': 'original-plan-pin', 'records': records})
         put(self.run / 'final/result.json', {'gameplay_status': 'completed', 'reporting_status': 'succeeded',
             'learner_status': 'frozen_selected_policy', 'runtime_and_policy_unchanged': True, 'controller_phase': 'finished',
             'scoring': {'status': 'complete', 'panel_identity_complete': True, 'valid_n': 2, 'planned_denominator': 2}})
@@ -100,6 +116,14 @@ class LifecycleTests(unittest.TestCase):
 
     def finalize(self, compress=False):
         return L.finalize_native_contexts(self.run, self.attest, L.digest(self.attest), self.repo, compress)
+
+    def context_proof(self, context):
+        admission = self.run / f"admission-slot-{context['slot']}.json"
+        state = self.run / 'search-state.json'
+        receipt = Path(context['path']) / 'receipt.json'
+        return dict(path=context['path'], accepted=True, result_path=str(receipt), logical_sha256=L.digest(receipt),
+            parent_admission=dict(path=str(admission), sha256=L.digest(admission)),
+            parent_search_state=dict(path=str(state), sha256=L.digest(state)))
 
     def test_move_modes_symlinks_specials_catalog_idempotence(self):
         source = Path(self.contexts[0]['path'])
@@ -161,7 +185,7 @@ class LifecycleTests(unittest.TestCase):
         attest = json.loads(self.attest.read_text())
         attest['compression_success'] = {'accepted': True, 'result_path': str(self.run / 'final/result.json'), 'logical_sha256': L.digest(self.run / 'final/result.json')}
         context = self.contexts[0]
-        attest['compression_context_success'] = [{'path': context['path'], 'accepted': True, 'result_path': str(Path(context['path']) / 'receipt.json'), 'logical_sha256': L.digest(Path(context['path']) / 'receipt.json')}]
+        attest['compression_context_success'] = [self.context_proof(context)]
         put(self.attest, attest)
         root_history = (self.run / 'history.jsonl').read_bytes()
         original_stat = (self.run / 'history.jsonl').stat()
@@ -178,11 +202,12 @@ class LifecycleTests(unittest.TestCase):
     def test_failed_context_success_claim_and_unaccepted_parent_refused(self):
         attest = json.loads(self.attest.read_text())
         context = self.contexts[1]
-        attest['compression_context_success'] = [{'path': context['path'], 'accepted': True, 'result_path': str(Path(context['path']) / 'receipt.json'), 'logical_sha256': L.digest(Path(context['path']) / 'receipt.json')}]
+        attest['compression_context_success'] = [self.context_proof(context)]
         put(self.attest, attest)
         with self.assertRaisesRegex(S.StorageError, 'accepted successful'):
             self.finalize(compress=True)
-        self.assertTrue((Path(context['archive_path']) / 'history.jsonl').exists())
+        self.assertTrue((Path(context['path']) / 'history.jsonl').exists())
+        self.assertFalse(Path(context['archive_path']).exists())
         # Failed contexts were preserved with all their bytes; scientific status never changes.
         self.assertEqual(json.loads((self.run / 'run.json').read_text())['record']['status'], {'value': 'original-scientific-label'})
 
@@ -217,9 +242,7 @@ class LifecycleTests(unittest.TestCase):
     def test_compression_publication_and_unlink_interruptions_resume(self):
         attest = json.loads(self.attest.read_text())
         context = self.contexts[0]
-        attest['compression_context_success'] = [{'path': context['path'], 'accepted': True,
-            'result_path': str(Path(context['path']) / 'receipt.json'),
-            'logical_sha256': L.digest(Path(context['path']) / 'receipt.json')}]
+        attest['compression_context_success'] = [self.context_proof(context)]
         put(self.attest, attest)
         original_link = os.link
         def interrupted_link(source, target):

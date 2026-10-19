@@ -50,6 +50,43 @@ class StorageFixtures(unittest.TestCase):
     def assert_registry_preserved(self):
         self.assertEqual(self.registry_hash, M.digest(self.root / ".local/jaxatari/run-registry.json"))
 
+    def test_inventory_snapshot_outlives_code_worktree_and_rejects_drift(self):
+        source = self.root / "original"
+        source.mkdir()
+        (source / "evidence.txt").write_bytes(b"original")
+        slots = [{"record_id": "unopened", "path": str(self.root / "absent-native")}]
+        plan_path = self.plan([self.row("parent", source, self.root / ".runs/pong/parent")],
+                              planned_generation_slots=slots)
+        plan = M.read(plan_path)
+        original = Path(plan["inventory_path"])
+        snapshot = M.inventory_source(plan)
+        self.assertNotEqual(original, snapshot)
+        self.assertEqual(original.read_bytes(), snapshot.read_bytes())
+        plan_bytes = plan_path.read_bytes()
+        original.unlink()  # isolated fixture: simulate retired code worktree
+        self.assertEqual(str(snapshot), M.pin_inventory(plan_path)["inventory_snapshot"])
+        self.assertEqual(plan_bytes, plan_path.read_bytes())
+        M.migrate(plan_path, True)
+        self.assertEqual(slots, M.read(self.root / ".runs/index.json")["planned_generation_slots"])
+        snapshot.write_bytes(b"changed")
+        with self.assertRaisesRegex(S.StorageError, "missing or changed"):
+            M.pin_inventory(plan_path)
+        self.assert_registry_preserved()
+
+    def test_legacy_plan_inventory_can_be_pinned_without_changing_plan(self):
+        source = self.root / "original"
+        source.mkdir()
+        plan_path = self.plan([self.row("parent", source, self.root / ".runs/pong/parent")])
+        plan = M.read(plan_path)
+        snapshot = M.inventory_source(plan)
+        expected = snapshot.read_bytes()
+        snapshot.unlink()  # isolated fixture: legacy plan did not retain input
+        plan_bytes = plan_path.read_bytes()
+        self.assertEqual(str(snapshot), M.pin_inventory(plan_path)["inventory_snapshot"])
+        self.assertEqual(expected, snapshot.read_bytes())
+        self.assertEqual(plan_bytes, plan_path.read_bytes())
+        self.assert_registry_preserved()
+
     def test_planned_slots_reconstruct_without_creating_runs_or_index(self):
         slots = [{"record_id": "planned-slot", "path": str(self.root / "absent-native"),
                   "status": {"value": "planned_unstarted"}}]

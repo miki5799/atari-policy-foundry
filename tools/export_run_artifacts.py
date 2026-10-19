@@ -309,8 +309,64 @@ class SourceRecords:
         return json.loads(self.bytes(path)) if logical_exists(path, self.source) else {}
 
 
-def policy_sources(run, freeze, records):
+def catalog_policy_sources(run, record, freeze, records):
+    """Preserve a family's selected source set under its original hash bindings."""
+    selected = record.get("selected_policy_references", [])
+    if not selected:
+        return "no-selected-policy-record", [], None
+    references = [*selected, *record.get("support_policy_references", [])]
+    paths = []
+    for entry in references:
+        path = logical_path(Path(entry["path"]), records.source)
+        if not path.resolve().is_relative_to(run.resolve()):
+            raise ValueError(f"Selected policy source escapes its run: {run.name}")
+        paths.append(path.with_name(path.name.removesuffix(".gz")))
+    manifest = freeze.get("source_manifest")
+    if not isinstance(manifest, dict) or not manifest:
+        raise ValueError(f"Missing selected source manifest: {run.name}")
+    capsule = run / "capsule"
+    if not all(path.is_relative_to(capsule) for path in paths):
+        raise ValueError(f"Selected source is outside the frozen capsule: {run.name}")
+    names = [path.relative_to(capsule).as_posix() for path in paths]
+    if set(names) != set(manifest) or any(manifest[name] != entry.get("sha256")
+                                          for name, entry in zip(names, references)):
+        raise ValueError(f"Selected/support sources do not match the frozen manifest: {run.name}")
+    frozen_policy = Path(freeze.get("policy", ""))
+    if not frozen_policy.is_absolute():
+        frozen_policy = capsule / frozen_policy
+    if (logical_path(frozen_policy, records.source).resolve() != logical_path(paths[0], records.source).resolve()
+            or freeze.get("sha256") != selected[0].get("sha256")):
+        raise ValueError(f"Selected policy does not match the frozen entrypoint: {run.name}")
+    for entry in references:
+        evidence = entry.get("evidence", {})
+        if evidence.get("sha256") and digest(records.bytes(Path(evidence["path"]))) != evidence["sha256"]:
+            raise ValueError(f"Selected source manifest hash mismatch: {run.name}")
+    base = paths[0].parent
+    if not all(path.is_relative_to(base) for path in paths):
+        base = run
+    files, seen = [], set()
+    for entry, path in zip(references, paths):
+        relative = safe_relative(path.relative_to(base).as_posix())
+        if relative in seen:
+            raise ValueError(f"Duplicate selected policy source: {run.name}/{relative}")
+        seen.add(relative)
+        expected = entry.get("sha256")
+        if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
+            raise ValueError(f"Missing/invalid selected policy hash: {run.name}/{relative}")
+        content = records.bytes(path)
+        if digest(content) != expected:
+            raise ValueError(f"Selected policy source hash mismatch: {run.name}/{relative}")
+        if SECRET.search(content.decode("utf-8")):
+            raise ValueError(f"Credential-like token in selected source: {run.name}/{relative}; exact source withheld")
+        files.append({"relative_path": relative.as_posix(), "source_path": path.relative_to(records.source).as_posix(),
+                      "sha256": expected, "bytes": len(content), "content": content})
+    return "verified-selected-source", files, None
+
+
+def policy_sources(run, freeze, records, storage_record=None):
     """Verify original exact source bytes; never import or normalize code."""
+    if (storage_record or {}).get("family") == "ocatari-v0":
+        return catalog_policy_sources(run, storage_record, freeze, records)
     frozen = run / "private/frozen"
     if not logical_exists(frozen / "freeze.json", records.source) and logical_exists(run / "final/freeze.json", records.source):
         frozen = run / "final"
@@ -378,11 +434,22 @@ def prepare_run(run, source, catalog_row, snapshot_date, storage_record=None, ex
     result = records.json(run / "private/result.json") or records.json(run / "final/result.json")
     freeze = records.json(run / "private/frozen/freeze.json") or records.json(run / "final/freeze.json")
     identity = records.json(run / "private/run-identity.json")
+    ocatari = (storage_record or {}).get("family") == "ocatari-v0"
+    if ocatari:
+        if storage_record.get("result_path"):
+            path = logical_path(Path(storage_record["result_path"]), source)
+            if not path.resolve().is_relative_to(run.resolve()):
+                raise ValueError(f"Selected final result escapes its run: {run.name}")
+            result = records.json(path.with_name(path.name.removesuffix(".gz")))
+        game = storage_record.get("game")
+        if not isinstance(game, str) or not SAFE_ID.fullmatch(game):
+            raise ValueError(f"Missing/invalid OCAtari game: {run.name}")
+        freeze = records.json(run / "capsule/envs" / game / "frozen/supervisor-final.json")
     if isinstance(config.get("f_starts"), list):
         config = {**config, "evaluation_seeds": [r["seed"] for r in config["f_starts"] if isinstance(r, dict) and "seed" in r]}
     if "state" not in status and storage_record:
         status = {**status, "state": storage_record.get("status", {}).get("value")}
-    availability, policies, packed = policy_sources(run, freeze, records)
+    availability, policies, packed = policy_sources(run, freeze, records, storage_record)
     compact_status = picked(status, STATUS_KEYS, source)
     compact_status["budget"] = picked(status.get("budget", {}), BUDGET_KEYS, source)
     compact_freeze = picked(freeze, FREEZE_KEYS, source)
@@ -404,6 +471,14 @@ def prepare_run(run, source, catalog_row, snapshot_date, storage_record=None, ex
         "evaluation_revision": picked(result.get("evaluation_revision", {}), REVISION_KEYS, source),
         "excluded_content": EXCLUSIONS,
     }
+    if ocatari:
+        # Preserve the recorded family vocabulary; do not translate its return
+        # summary into supervisor lifecycle or scoring claims.
+        data["freeze"] = picked(freeze, ("name", "game", "policy", "sha256", "source_manifest",
+                                         "source_manifest_version", "git_commit", "frozen_at"), source)
+        data["final_evaluation"]["recorded_family_summary"] = picked(result, (
+            "regime", "return", "deaths_per_episode", "completion_rate", "guard_censoring_rate",
+            "capabilities", "counters", "outcomes", "noise", "artifact"), source)
     if storage_record:
         data["storage_identity"] = picked(storage_record, ("record_id", "catalog_id", "run_id", "kind", "study_id", "path", "source_commit"), source)
     for revision in sorted((run / "private/evaluation-revisions").glob("*")):
@@ -606,7 +681,55 @@ never overwritten. No game or policy is imported or executed.
             "files_written": writer.written, "identical_files_preserved": writer.preserved}
 
 
+def check_ocatari_family():
+    """Small offline check of selected nested source/support and gzip results."""
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp).resolve()
+        run = source / ".runs/kingkong/ocatari-fixture"
+        policy = run / "capsule/envs/kingkong/policies/policy.py"
+        support = policy.with_name("jump_arc.py")
+        policy.parent.mkdir(parents=True)
+        policy.write_bytes(b"from jump_arc import Policy\n")
+        support.write_bytes(b"class Policy: pass\n")
+        result = run / "capsule/envs/kingkong/out/held_out_selected.summary.json"
+        result.parent.mkdir()
+        result.with_name(result.name + ".gz").write_bytes(gzip.compress(encoded({
+            "regime": {"game": "kingkong", "seed_role": "held_out", "n": 1, "seeds": [7]},
+            "return": {"values": [3], "mean": 3}, "episodes": [{"seed": 7, "return": 3, "outcome": "terminated"}]})))
+        manifest = run / "capsule/envs/kingkong/frozen/supervisor-final.json"
+        manifest.parent.mkdir()
+        manifest.write_bytes(encoded({"policy": "envs/kingkong/policies/policy.py", "sha256": digest(policy.read_bytes()), "source_manifest": {
+            "envs/kingkong/policies/policy.py": digest(policy.read_bytes()),
+            "envs/kingkong/policies/jump_arc.py": digest(support.read_bytes())}}))
+        record = {"family": "ocatari-v0", "game": "kingkong", "status": {"value": "completed"},
+                  "selected_policy_references": [{"path": str(policy), "sha256": digest(policy.read_bytes())}],
+                  "support_policy_references": [{"path": str(support), "sha256": digest(support.read_bytes())}],
+                  "result_path": str(result)}
+        data, files = prepare_run(run, source, None, "2000-01-01", record)
+        assert {p["relative_path"]: p["content"] for p in files} == {
+            "policy.py": policy.read_bytes(), "jump_arc.py": support.read_bytes()}
+        assert data["policy_availability"] == "verified-selected-source"
+        assert data["freeze"]["sha256"] == record["selected_policy_references"][0]["sha256"]
+        assert data["final_evaluation"]["recorded_family_summary"]["return"]["mean"] == 3
+        assert data["final_evaluation"]["aggregate_episodes"][0]["seed"] == 7
+        unbound = {**record, "support_policy_references": []}
+        try:
+            prepare_run(run, source, None, "2000-01-01", unbound)
+        except ValueError as error:
+            assert "do not match the frozen manifest" in str(error)
+        else:
+            raise AssertionError("An incomplete OCAtari source set was accepted")
+        support.write_bytes(b"changed\n")
+        try:
+            prepare_run(run, source, None, "2000-01-01", record)
+        except ValueError as error:
+            assert "Selected policy source hash mismatch" in str(error)
+        else:
+            raise AssertionError("Changed OCAtari support source was accepted")
+
+
 def self_test():
+    check_ocatari_family()
     """Integrity failures, bundle bytes, redaction and preservation; no runtime."""
     with tempfile.TemporaryDirectory(prefix="foundry-run-export-") as tmp:
         root = Path(tmp).resolve()

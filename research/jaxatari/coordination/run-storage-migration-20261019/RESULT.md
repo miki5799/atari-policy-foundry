@@ -1,6 +1,11 @@
 # Run-Speichermigration vom 19. Oktober 2026
 
-Vollständig umgesetzt und freigegeben. [Maschinenlesbarer Abschluss](RESULT.json), [Betriebsvertrag](../../../../docs/RUN_STORAGE.md).
+Historischer Bericht der ersten Abnahme und des Cutovers. Die spätere
+[unabhängige Nachprüfung](AUDIT.md) korrigiert übersehene Konsumenten- und
+Laufzeitlücken, aktualisiert die Sourcepins und schränkt die automatische
+Kompressionsfreigabe ein. Die ursprünglichen Daten-/Hashbelege in
+[RESULT.json](RESULT.json) bleiben unverändert; den aktuellen Betrieb beschreibt
+der [Betriebsvertrag](../../../../docs/RUN_STORAGE.md).
 
 Die gemeinsam autorisierte Umstellung ersetzt die verteilten Originalstores durch den installationsweiten privaten `.runs/`-Root. Implementierung und Evidenz bleiben getrennt: Standard, Foundation/Search und Information haben eigene lokale Nachfolgerbranches. Historische Quellen, Originalfoundries und 886 Gitexportorte bleiben erhalten. Es gab **keine neue Reservation, keinen Modellaufruf und keinen Spielframe**.
 
