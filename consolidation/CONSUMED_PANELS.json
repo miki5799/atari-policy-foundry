@@ -1,4 +1,24 @@
 {
+  "run_storage_migration_20261019": {
+    "status": "verified_awaiting_routing_activation",
+    "report": "research/jaxatari/coordination/run-storage-migration-20261019/RESULT.json",
+    "report_sha256": "542a04e1d903285c9ee8e8623dc3eb93a36495249c84aa888c71c3ecba5d82e7",
+    "guide": "docs/RUN_STORAGE.md",
+    "catalog_records": 229,
+    "scientific_storage_records": 166,
+    "authentic_existing_run_ids": 163,
+    "migration_owners_verified": 403,
+    "compressed_files_verified": 388,
+    "file_bytes_removed": 5860236404,
+    "registry_sha256_unchanged": "a30a2be107c2db7e48cbcc0a3471408670437c25b9ea8508b71b82b7763e63e3",
+    "availability_sha256_unchanged": "e93e1759fe72eedb9a76d0be766963e2d48d1d154adae2988594d3b554bdb64b",
+    "new_allocations": 0,
+    "new_model_requests": 0,
+    "new_game_frames": 0,
+    "all_preexisting_ledger_values_unchanged": true,
+    "historical_sources_and_exports_preserved": true,
+    "scientific_stops_remain_in_force": true
+  },
   "run_storage_inventory_plan_20261019": {
     "status": "inventory_and_migration_plan_only_no_execution",
     "inventory": "research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.json",

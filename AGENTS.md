@@ -29,8 +29,12 @@ user asks for repository maintenance rather than a game experiment.
   newer reservations/results on relevant branches and in retained source repos.
   Branch-local empty state does not prove freshness. Reserve before execution,
   freeze code, data, evaluator and runtime identity, and preserve failures.
-- Standard JAXAtari v4.1.4 starts use `research/jaxatari/scaffolds/prepare.py`
-  (`start`, `continue`, `status`). The shared Git installation's
+- Supported local starts use `tools/run_scaffold.py` and the exact installed
+  successor pins in [docs/RUN_STORAGE.md](docs/RUN_STORAGE.md). Run evidence
+  lives in the shared installation's `.runs/`, independently of the worktree.
+  Historical entry points and arbitrary output directories are retired for
+  production. Do not resume an old run merely because its status says learning.
+  The shared Git installation's
   `.local/jaxatari/run-registry.json` is authoritative for new reservations in
   the exclusive seed namespace >=100000000; `flock` protects allocation.
   Legacy records remain in main's ledger, with path-only registry entries.
@@ -53,7 +57,8 @@ context; they do not override the user's current scope or a newly declared run
 contract. Carry this onboarding routing explicitly when starting work on an
 older branch that predates these files.
 
-Local and GitHub `main` have the same role. All Foundry branches are published;
+Local and GitHub `main` have the same role. Historical Foundry branches are published;
+new maintenance successors remain local until explicitly published.
 `history/` and the formerly local-only `history-local/` refs are immutable
 historical snapshots. See CONTRIBUTING.md and BRANCHES.md before opening a
 new implementation branch. Run execution is restricted to the designated local

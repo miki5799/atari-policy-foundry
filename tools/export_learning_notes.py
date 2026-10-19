@@ -12,11 +12,14 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
+
+from export_run_artifacts import discover_runs, logical_bytes, logical_exists, source_root
 
 
 ALLOWED = ("MODEL.md", "FRONTIERS.md", "MEMORY.md", "LEARNING_REPORT.md", "STOP.json")
@@ -52,22 +55,22 @@ def selected(data, keys):
 
 class Sources:
     def __init__(self, root):
-        self.root, self.records = root.resolve(), {}
+        self.root, self.records = source_root(root), {}
 
     def bytes(self, path):
         if path.is_symlink() or not path.resolve().is_relative_to(self.root):
             raise ValueError("Frozen learning-note source escapes the selected repository")
-        content = path.read_bytes()
+        content = logical_bytes(path, self.root)
         relative = path.relative_to(self.root).as_posix()
         self.records[relative] = {"source_path": relative, "sha256": sha(content), "bytes": len(content)}
         return content
 
     def json(self, path):
-        return json.loads(self.bytes(path)) if path.is_file() else {}
+        return json.loads(self.bytes(path)) if logical_exists(path, self.root) else {}
 
     def verify(self):
         for rel, record in self.records.items():
-            content = (self.root / rel).read_bytes()
+            content = logical_bytes(self.root / rel, self.root)
             if sha(content) != record["sha256"] or len(content) != record["bytes"]:
                 raise ValueError(f"Source changed during export: {rel}")
 
@@ -99,17 +102,30 @@ class Writer:
         self.written += 1
 
 
-def collect(source, date):
+def collect(source, date, run_ids=None):
+    source = source_root(source)
     sources, plans, absent = Sources(source), [], []
     store = source / ".local/jaxatari/runs"
-    if not source.is_dir() or not store.is_dir() or not store.resolve().is_relative_to(source):
+    indexed = (source / ".runs/index.json").is_file()
+    if not source.is_dir() or (not indexed and (not store.is_dir() or not store.resolve().is_relative_to(source))):
         raise ValueError("Source repository must contain its local .local/jaxatari/runs store")
-    freezes = sorted(store.glob("*/private/frozen/freeze.json"))
-    if not freezes:
+    if indexed and run_ids is None:
+        raise ValueError("Select an explicit --run-id cohort before publishing learning notes from the shared catalog")
+    paths, storage_rows = discover_runs(source, run_ids)
+    if not indexed:
+        paths = {p.parents[2].name: p.parents[2] for p in store.glob("*/private/frozen/freeze.json*")
+                 if run_ids is None or p.parents[2].name in run_ids}
+    freezes = []
+    for rid, run in sorted(paths.items()):
+        for relative in ("private/frozen/freeze.json", "final/freeze.json"):
+            path = run / relative
+            if logical_exists(path, source):
+                freezes.append((rid, run, path))
+                break
+    if not freezes and not indexed:
         raise ValueError("No actual freezes found; refusing to replace the collection index")
-    for freeze_path in freezes:
-        run = freeze_path.parents[2]
-        if not SAFE_ID.fullmatch(run.name):
+    for rid, run, freeze_path in freezes:
+        if not SAFE_ID.fullmatch(rid):
             raise ValueError("Unsafe central-run directory name")
         freeze = sources.json(freeze_path)
         registered = freeze.get("research_artifacts") or {}
@@ -119,7 +135,7 @@ def collect(source, date):
         for name in ALLOWED:
             path = freeze_path.parent / name
             expected = registered.get(name)
-            if not path.is_file():
+            if not logical_exists(path, source):
                 if expected is not None:
                     raise ValueError(f"Registered frozen note is missing: {run.name}/{name}")
                 continue
@@ -129,25 +145,27 @@ def collect(source, date):
                 raise ValueError(f"Registered frozen note hash mismatch: {run.name}/{name}")
             if SECRET.search(content):
                 raise ValueError(f"Credential-pattern match: {run.name}/{name}; exact content withheld; no values printed")
-            notes.append({"run_id": run.name, "name": name,
+            notes.append({"run_id": rid, "name": name,
                           "source_path": path.relative_to(source).as_posix(), "bytes": len(content), "sha256": actual,
                           "registered_freeze_sha256": expected,
                           "registration_scope": "Original research_artifacts hash verified" if expected is not None else "Unregistered frozen file; checksum computed during preservation",
                           "content": content})
         if not notes:
-            absent.append(run.name)
+            absent.append(rid)
             continue
         config = sources.json(run / "config.json")
         status = sources.json(run / "private/status.json")
         identity = sources.json(run / "private/run-identity.json")
         context_paths = [run / "config.json", freeze_path, run / "private/status.json", run / "private/run-identity.json"]
         context_records = {p.relative_to(source).as_posix(): sources.records[p.relative_to(source).as_posix()]
-                           for p in context_paths if p.is_file()}
-        metadata = {"schema": 1, "run_id": run.name, "export_snapshot_date": date,
+                           for p in context_paths if logical_exists(p, source)}
+        metadata = {"schema": 1, "run_id": rid, "export_snapshot_date": date,
                     "interpretation": LABEL, "configuration_identity": selected(config, CONFIG_KEYS),
                     "freeze_identity": selected(freeze, FREEZE_KEYS), "recorded_status": selected(status, STATUS_KEYS),
                     "runtime_source_identity": selected(identity, IDENTITY_KEYS), "source_records": context_records,
                     "files": [{k: v for k, v in n.items() if k != "content"} for n in notes]}
+        if storage_rows.get(rid):
+            metadata["storage_identity"] = selected(storage_rows[rid], ("record_id", "catalog_id", "run_id", "kind", "study_id"))
         metadata["snapshot_sha256"] = sha(encoded(metadata))
         plans.append((metadata, notes))
     sources.verify()
@@ -179,19 +197,28 @@ runtime installations are excluded. No learning, game or policy was executed.
 """.encode()
 
 
-def export(source, output, date):
-    source, output = source.resolve(), output.resolve()
+def export(source, output, date, run_ids=None):
+    source, output = source_root(source), output.resolve()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         raise ValueError("Snapshot date must be YYYY-MM-DD")
-    sources, plans, absent, examined = collect(source, date)
+    previous_index = output / "results/learning-notes.json"
+    previous = json.loads(previous_index.read_bytes()) if previous_index.is_file() else {}
+    selection = run_ids
+    if selection is None and (source / ".runs/index.json").is_file() and previous:
+        selection = [r["run_id"] for r in previous["runs"]]
+    sources, plans, absent, examined = collect(source, date, selection)
     writer, files, runs = Writer(output), [], []
     previous_index = output / "results/learning-notes.json"
     writer.validate(previous_index)
     writer.validate(output / "results/learning-notes/README.md")
     if previous_index.exists():
-        previous = json.loads(previous_index.read_bytes())
         old_run_ids = {r["run_id"] for r in previous["runs"]}
-        if not old_run_ids.issubset({metadata["run_id"] for metadata, _ in plans}):
+        unavailable = set()
+        if (source / ".runs/index.json").is_file():
+            for row in json.loads((source / ".runs/index.json").read_bytes())["records"]:
+                if not row.get("available"):
+                    unavailable.update(x for x in (row.get("catalog_id"), row.get("run_id"), row.get("record_id")) if x)
+        if not old_run_ids.issubset({metadata["run_id"] for metadata, _ in plans} | unavailable):
             raise ValueError("Selected source omits previously indexed runs; refusing to drop their collection entries")
     for metadata, notes in plans:
         home = output / "results/learning-notes" / metadata["run_id"]
@@ -221,8 +248,13 @@ def export(source, output, date):
                      "source_records": metadata["source_records"],
                      "retained_snapshot_paths": [p.relative_to(output).as_posix() for p in
                          [home / "metadata.json", *sorted((home / "snapshots").glob("*/metadata.json"))] if p.is_file()]})
+    seen = {r["run_id"] for r in runs}
+    for old in previous.get("runs", []):
+        if old["run_id"] not in seen:
+            runs.append({**old, "source_available_at_export": False})
+            files.extend(f for f in previous.get("files", []) if f["run_id"] == old["run_id"])
     index = {"schema": 1, "export_snapshot_date": date, "interpretation": LABEL,
-             "scope": "Allowlisted finalized files beside actual central-store freeze.json records only. This is not a complete development history.",
+             "scope": "Explicit cohort of allowlisted finalized files beside actual freeze.json records. Catalog discovery does not authorize publishing additional private notes. This is not a complete development history.",
              "allowed_names": list(ALLOWED),
              "preservation": "Exact original note bytes, including historical paths, are never rewritten. Changed records create a new immutable snapshot. Generated collection index/overview may be refreshed; existing run artifacts and all other documents are untouched.",
              "credential_pattern_issue_count": 0,
@@ -344,6 +376,32 @@ def self_test():
             assert "hash mismatch" in str(error)
         else:
             raise AssertionError("Registered hash mismatch was not rejected")
+        migrated, portable = root / "migrated", root / "portable"
+        archived = migrated / ".runs/kingkong/catalog-run"
+        archived.joinpath("private/frozen").mkdir(parents=True)
+        archived.joinpath("config.json.gz").write_bytes(gzip.compress(encoded({"run_id": "authentic-run"})))
+        archived.joinpath("private/frozen/freeze.json.gz").write_bytes(gzip.compress(encoded({
+            "research_artifacts": {"MODEL.md": sha(model)}})))
+        archived.joinpath("private/frozen/MODEL.md").write_bytes(model)
+        index_path = migrated / ".runs/index.json"
+        row = {"record_id": "r1", "catalog_id": "catalog-run", "run_id": "authentic-run", "kind": "research_run",
+               "available": True, "current_path": str(archived)}
+        index_path.write_bytes(encoded({"schema": "foundry-run-index-v1", "records": [row]}))
+        try:
+            export(migrated, portable, "2000-01-02")
+        except ValueError as error:
+            assert "explicit" in str(error)
+        else:
+            raise AssertionError("A catalog silently authorized publishing private learning notes")
+        export(migrated, portable, "2000-01-02", ["catalog-run"])
+        kept = portable / "results/learning-notes/catalog-run/MODEL.md"
+        assert kept.read_bytes() == model
+        index_path.write_bytes(encoded({"schema": "foundry-run-index-v1", "records": [{**row,
+            "available": False, "current_path": None, "kind": "deleted"}]}))
+        export(migrated, portable, "2000-01-02")
+        retained = json.loads(portable.joinpath("results/learning-notes.json").read_bytes())
+        assert retained["runs"][0]["source_available_at_export"] is False
+        assert retained["files"][0]["sha256"] == sha(model) and kept.read_bytes() == model
     return "Integrity checks passed: exact bytes, allowlist, registered hashes, idempotence, immutable snapshots, missing/empty/partial-source refusal and symlink output boundaries."
 
 
@@ -352,6 +410,7 @@ def main():
     parser.add_argument("--source-repo", type=Path)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--snapshot-date", default="2026-10-13")
+    parser.add_argument("--run-id", action="append", help="Catalog/authentic run ID (primary) or exact retained record_id; repeat for a cohort")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -359,7 +418,7 @@ def main():
     elif args.source_repo is None:
         parser.error("--source-repo is required for export")
     else:
-        print(json.dumps(export(args.source_repo, args.output, args.snapshot_date), indent=2))
+        print(json.dumps(export(args.source_repo, args.output, args.snapshot_date, args.run_id), indent=2))
 
 
 if __name__ == "__main__":

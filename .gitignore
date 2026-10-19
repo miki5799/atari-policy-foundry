@@ -17,3 +17,6 @@ scratch/
 
 # Review views are generated from retained metadata, never fresh gameplay.
 *.tmp
+
+# Private research runs are separate from source and curated Git exports.
+.runs/

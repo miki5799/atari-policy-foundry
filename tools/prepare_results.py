@@ -9,11 +9,14 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
 import re
 import statistics
+
+from export_run_artifacts import discover_runs, logical_bytes, logical_exists, source_root
 
 
 SNAPSHOT_DATE = "2026-10-08"
@@ -45,11 +48,11 @@ STATUS_KEYS = ("state", "started_at", "learning_deadline", "learning_finished_at
 
 
 def read(path: Path):
-    return json.loads(path.read_text()) if path.exists() else {}
+    return json.loads(logical_bytes(path, path.parent)) if logical_exists(path, path.parent) else {}
 
 
 def sha(path: Path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(logical_bytes(path, path.parent)).hexdigest()
 
 
 def write_json(path: Path, data):
@@ -84,7 +87,7 @@ def provenance(root: Path, source: Path):
     for name in ("config.json", "private/status.json", "private/result.json",
                  "private/frozen/freeze.json", "private/run-identity.json"):
         path = root / name
-        if path.exists():
+        if logical_exists(path, source):
             result[name] = {"path": path.relative_to(source).as_posix(), "sha256": sha(path)}
     return result
 
@@ -95,7 +98,7 @@ def catalog_row(root: Path, source: Path):
     freeze = read(root / "private/frozen/freeze.json")
     episodes = result.get("episodes", [])
     row = {
-        "run_id": root.name,
+        "run_id": config.get("run_id") or root.name,
         "configuration": selected_fields(config, CONFIG_KEYS),
         "recorded_status": selected_fields(status, STATUS_KEYS),
         "status_category": category(status.get("state")),
@@ -132,14 +135,14 @@ def export_cohort(root: Path, source: Path, output: Path, game: str):
         relative = Path(name)
         assert not relative.is_absolute() and ".." not in relative.parts
         policy = root / "private/frozen/policy-sources" / relative
-        if not policy.exists():
+        if not logical_exists(policy, source):
             policy = root / "private/frozen" / relative
         assert sha(policy) == expected, policy
-        content = policy.read_text()
+        content = logical_bytes(policy, source).decode("utf-8")
         assert_no_personal_paths(content)
         target = output / "results" / game / "policy" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(policy.read_bytes())
+        target.write_bytes(logical_bytes(policy, source))
         copied[name] = {"path": target.relative_to(output).as_posix(), "sha256": expected}
     notes = ["One independent learner run; evaluation episodes are not independent learner replications.",
              "JAXAtari semantic observations; no ALE equivalence or published-method ranking."]
@@ -351,7 +354,7 @@ replications. No best replication is selected.
 def montezuma_diagnostic(source: Path, output: Path):
     report_path = Path("research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md")
     retained = source / ".local/montezuma-no-sticky-20260924" / report_path
-    if not retained.exists():
+    if not logical_exists(retained, source):
         return
     target = output / "results/montezumarevenge"
     target.mkdir(parents=True, exist_ok=True)
@@ -400,25 +403,39 @@ These are individual diagnostic trajectories, not a fresh held-out comparison.
 
 
 def main():
+    global SNAPSHOT_DATE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--no-plots", action="store_true")
+    parser.add_argument("--snapshot-date", default=date.today().isoformat())
     args = parser.parse_args()
-    source, output = args.source_repo.resolve(), args.output.resolve()
-    runs = source / ".local/jaxatari/runs"
-    catalog = [catalog_row(p.parent, source) for p in sorted(runs.glob("*/config.json"))
-               if (p.parent / "private/status.json").exists()]
+    source, output = source_root(args.source_repo), args.output.resolve()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.snapshot_date):
+        raise ValueError("Snapshot date must be YYYY-MM-DD")
+    SNAPSHOT_DATE = args.snapshot_date
+    if (output / "results").is_dir() and any((output / "results").iterdir()):
+        raise ValueError("Existing results are historical snapshots; choose a fresh --output directory")
+    runs, storage_rows = discover_runs(source)
+    # This reading catalog remains the supervisor cohort. Controlled searches
+    # are selected separately via export_run_artifacts --run-id, never folded
+    # into the fixed six-game comparison below.
+    runs = {rid: path for rid, path in runs.items() if not storage_rows[rid] or
+            storage_rows[rid].get("kind") in {"research_run", "archived_research_run"}}
+    catalog = [catalog_row(path, source) for rid, path in sorted(runs.items())
+               if logical_exists(path / "private/status.json", source)]
     assert catalog, "No retained central-run records found"
+    if not set(COHORT.values()).issubset(runs):
+        raise ValueError("The fixed scientific cohort is incomplete in the selected source")
     write_json(output / "results/catalog.json", {
         "schema": 1, "snapshot_date": SNAPSHOT_DATE,
-        "scope": "Central .local/jaxatari/runs only; historical branches and archives are additional evidence.",
+        "scope": "Available supervisor research runs discovered in the shared catalog; child attempts, controlled searches and diagnostics are separate evidence.",
         "status_interpretation": "Recorded status only; active labels may be stale. No process inspection performed.",
         "null_interpretation": "Not recorded in selected metadata; no contract equivalence inferred.",
         "status_counts": dict(Counter(r["status_category"] for r in catalog)),
         "runs": catalog,
     })
-    cohort = {game: export_cohort(runs / run, source, output, game) for game, run in COHORT.items()}
+    cohort = {game: export_cohort(runs[run], source, output, game) for game, run in COHORT.items()}
     context = [r for r in catalog if r["configuration"]["scaffold_version"] == "jaxatari-baseline-A3.2"
                and r["configuration"]["model"] == "gpt-6.1-sol"
                and r["configuration"]["reasoning_effort"] == "xhigh"

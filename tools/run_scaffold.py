@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Dispatch a supported scaffold from its pinned installation source snapshot.
+
+Use --list to inspect routes. Remaining arguments are passed unchanged to the
+chosen entry point; no source checkout, reservation or run is created here.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
+def installation(repository):
+    common = Path(subprocess.check_output(
+        ["git", "-C", str(repository), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        text=True).strip()).resolve()
+    if common.name != ".git":
+        raise RuntimeError("A conventional shared Git installation is required")
+    return common.parent
+
+
+def route(repository, family):
+    root = installation(repository)
+    routing = json.loads((root / ".local/jaxatari/run-storage-routing.json").read_text())
+    entries = routing.get("supported_sources", {})
+    if not isinstance(entries, dict) or family not in entries:
+        raise RuntimeError(f"Unsupported scaffold {family!r}; inspect --list")
+    entry = entries[family]
+    commit = entry["commit"]
+    source = root / ".local/jaxatari/sources" / commit
+    if not source.is_dir():
+        raise RuntimeError(f"Pinned installation source is unavailable: {commit}")
+    actual = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
+    if actual != commit:
+        raise RuntimeError("Pinned installation checkout has the wrong commit")
+    dirty = subprocess.check_output(["git", "-C", str(source), "status", "--porcelain"], text=True)
+    if dirty.strip():
+        raise RuntimeError("Pinned installation source was modified; restore its recorded bytes before starting")
+    relative = Path(entry["entrypoint"])
+    if relative.is_absolute() or ".." in relative.parts:
+        raise RuntimeError("Invalid configured scaffold entry point")
+    entrypoint = source / relative
+    if not entrypoint.is_file():
+        raise RuntimeError("Configured scaffold entry point is unavailable")
+    return root, source, entrypoint
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", default=str(Path(__file__).resolve().parents[1]))
+    parser.add_argument("--list", action="store_true", help="List installed supported routes without starting anything")
+    parser.add_argument("family", nargs="?")
+    parser.add_argument("arguments", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    try:
+        root = installation(args.repository)
+        routing = json.loads((root / ".local/jaxatari/run-storage-routing.json").read_text())
+        if args.list:
+            print(json.dumps({"enabled": routing.get("enabled"),
+                              "supported_sources": routing.get("supported_sources", {})}, indent=2))
+            return 0
+        if not args.family:
+            parser.error("Choose a scaffold family or use --list")
+        root, source, entrypoint = route(root, args.family)
+        library = root / ".local/jaxatari/run-storage-runtime/run_storage.py"
+        expected = routing.get("storage_runtime_sha256")
+        if not isinstance(expected, str) or hashlib.sha256(library.read_bytes()).hexdigest() != expected:
+            raise RuntimeError("Installed storage runtime differs from its routing hash")
+        spec = importlib.util.spec_from_file_location("installed_run_storage", library)
+        storage = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(storage)
+        arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
+        # Help/status are read-only; mutation entry points also check admission
+        # inside their existing reservation lock, atomically with maintenance.
+        if not any(value in ("--help", "-h") for value in arguments) and arguments[:1] != ["status"]:
+            storage.require_starts_allowed(root)
+        python = root / ".local/jaxatari/venv/bin/python"
+        executable = str(python) if python.is_file() else sys.executable
+        return subprocess.run([executable, str(entrypoint), *arguments], cwd=source).returncode
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

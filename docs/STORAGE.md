@@ -17,13 +17,18 @@ retains execution state and large raw evidence.**
 
 ## Preserve locally
 
-`.local/jaxatari/runs`, `evaluations`, `archives` and the authoritative registry
-contain research evidence. They are **not disposable caches**. Retention ZIPs
+The installation-wide `.runs/` root contains the migrated original run,
+study and diagnostic evidence. It is **not a disposable cache** and is ignored
+by Git. See [RUN_STORAGE.md](RUN_STORAGE.md) for its catalog, resolver,
+supported writers and migration evidence. Old recorded `.local/` and temporary
+paths resolve through the relocation sidecar; do not recreate those stores.
+The authoritative registry remains under `.local/jaxatari`. Retention ZIPs
 and `.retention/manifest.json` must be preserved together; a manifest alone
 cannot restore excluded files. Portable exports supplement these stores.
 
-`capsules`, `worktrees`, `sources` and `upstream` support specific versions and
-runs. Preserve their Git branches and identities instead of versioning duplicate
+Worktrees, pinned `sources` and `upstream` support specific versions and
+runs. Worktrees are temporary code checkouts, not run owners. Preserve their
+Git branches and identities instead of versioning duplicate
 working directories. Capture unique external source changes separately.
 
 ## Development-specific installations
@@ -38,7 +43,7 @@ Imports are pinned snapshots, not automatic synchronization.
 
 ## Ignore policy
 
-Shared main excludes `.local/`, environments, caches, credentials, temporary
+Shared main excludes `.runs/`, `.local/`, environments, caches, credentials, temporary
 files and bulk generated output. Essential artifacts are exported outside them.
 Historical ignore rules keep their old scope. New working branches should adopt
 current machine-local exclusions alongside their implementation-specific rules.

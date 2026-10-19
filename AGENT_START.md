@@ -14,6 +14,10 @@ Local and GitHub `main` are the same coordination entry point.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains branch changes and result publication.
 [Storage routing](docs/STORAGE.md) separates shared artifacts and local state.
+[Run storage and supported starts](docs/RUN_STORAGE.md) defines the shared
+`.runs/` catalog, historical path resolution and installed runtime successors.
+Use `tools/run_scaffold.py --list` before choosing a supported local start;
+the older runtime on `main` and dated launch scripts are historical sources.
 Frozen reading selections under `implementations/` are incomplete installations.
 
 When starting from an older branch, carry this routing into the new working

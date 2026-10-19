@@ -11,11 +11,137 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common"))
+import run_storage
+
+
+def source_root(source):
+    """The installation owns .runs even when the reader is a Git worktree."""
+    source = Path(source).resolve()
+    # Standalone synthetic fixture directories deliberately have no Git state.
+    if not any((p / ".git").exists() for p in [source, *source.parents]):
+        return source
+    anchor = next(p for p in [source, *source.parents] if p.is_dir())
+    return run_storage.install_root(anchor)
+
+
+def logical_path(path, repository):
+    repository = source_root(repository)
+    path = Path(path)
+    if (repository / ".git").exists():
+        return run_storage.resolve_path(path, repository=repository)
+    if path.is_file():
+        return path
+    compressed = path.with_name(path.name + ".gz")
+    if compressed.is_file():
+        return compressed
+    raise FileNotFoundError(str(path))
+
+
+def logical_exists(path, repository):
+    try:
+        return logical_path(path, repository).is_file()
+    except (FileNotFoundError, run_storage.StorageError):
+        return False
+
+
+def logical_bytes(path, repository):
+    actual = logical_path(path, repository)
+    if actual.is_symlink() or not actual.resolve().is_relative_to(source_root(repository)):
+        raise ValueError("Source file escapes the selected installation")
+    with (gzip.open if actual.suffix == ".gz" else open)(actual, "rb") as handle:
+        return handle.read()
+
+
+def discover_runs(source, selected_ids=None):
+    """Return scientific runs; generation contexts and diagnostics stay children.
+
+    Bare authentic IDs select the unique primary run container. Retained copies
+    remain available through explicit record_id selection, under that distinct
+    export key. Two real primaries (or an unclassified collision) remain errors.
+    A caller supplies its export cohort explicitly; discovery is not publication.
+    """
+    source = source_root(source)
+    index = source / ".runs/index.json"
+    selected_ids = None if selected_ids is None else set(selected_ids)
+    paths, rows = {}, {}
+    if index.is_file():
+        catalog = json.loads(index.read_bytes())
+        if catalog.get("schema") != "foundry-run-index-v1" or not isinstance(catalog.get("records"), list):
+            raise ValueError("Unsupported shared run catalog")
+        eligible = [r for r in catalog["records"] if (r.get("catalog_id") or r.get("run_id"))
+                    and r.get("kind") in {"research_run", "archived_research_run", "controlled_search"}]
+        groups = {}
+        for row in eligible:
+            groups.setdefault(row.get("run_id") or row["catalog_id"], []).append(row)
+
+        def primary(matches, identity):
+            if len(matches) == 1:
+                return matches[0]
+            canonical = []
+            # A superseded reservation can retain the same *planned* target as
+            # an executed run. Only actual containers compete with each other;
+            # planned targets are a fallback when no primary container exists.
+            for field in ("current_path", "planned_target"):
+                for row in matches:
+                    target = row.get("current_path") if field == "current_path" else row.get("migration", {}).get("target")
+                    if not target:
+                        continue
+                    path = Path(target)
+                    if path.is_relative_to(source / ".runs"):
+                        parts = path.relative_to(source / ".runs").parts
+                        if len(parts) == 2 and parts[1] == identity and (not row.get("game") or parts[0] == row["game"]):
+                            canonical.append(row)
+                if canonical:
+                    break
+            if len(canonical) != 1:
+                raise ValueError(f"Ambiguous catalog identity: {identity}; select a unique record_id explicitly")
+            return canonical[0]
+
+        chosen = []
+        if selected_ids is None:
+            chosen = [(row.get("catalog_id") or identity, row)
+                      for identity, matches in groups.items() for row in [primary(matches, identity)]]
+        else:
+            # Alias selections first: requesting the same physical row again by
+            # record_id must not produce a second scientific/export unit.
+            exact = {token: [r for r in eligible if r.get("record_id") == token] for token in selected_ids}
+            for token in sorted(selected_ids, key=lambda value: (bool(exact[value]), value)):
+                if exact[token]:
+                    if len(exact[token]) != 1:
+                        raise ValueError(f"Ambiguous record identity: {token}")
+                    row, key = exact[token][0], token
+                else:
+                    matches = [r for r in eligible if token in (r.get("catalog_id"), r.get("run_id"))]
+                    if not matches:
+                        continue
+                    row = primary(matches, token)
+                    key = row.get("catalog_id") or row["run_id"]
+                if not any(previous is row for _, previous in chosen):
+                    chosen.append((key, row))
+        for rid, row in chosen:
+            if rid in rows:
+                raise ValueError(f"Ambiguous catalog export identity: {rid}")
+            rows[rid] = row
+            if row.get("available") and row.get("current_path"):
+                path = Path(row["current_path"])
+                if not path.resolve().is_relative_to(source / ".runs") or not path.is_dir():
+                    raise ValueError(f"Catalog path is outside the shared run store or missing: {rid}")
+                paths[rid] = path
+        return paths, rows
+    for path in sorted((source / ".local/jaxatari/runs").glob("*/config.json")):
+        rid = path.parent.name
+        if selected_ids is None or rid in selected_ids:
+            paths[rid], rows[rid] = path.parent, {}
+    return paths, rows
 
 
 CONFIG_KEYS = (
@@ -171,29 +297,29 @@ def picked(value, keys, source):
 
 class SourceRecords:
     def __init__(self, source):
-        self.source, self.records = source.resolve(), {}
+        self.source, self.records = source_root(source), {}
 
     def bytes(self, path):
-        if not path.resolve().is_relative_to(self.source):
-            raise ValueError("Source file escapes the selected source repository")
-        content = path.read_bytes()
+        content = logical_bytes(path, self.source)
         name = path.relative_to(self.source).as_posix()
         self.records[name] = {"source_path": name, "sha256": digest(content), "bytes": len(content)}
         return content
 
     def json(self, path):
-        return json.loads(self.bytes(path)) if path.is_file() else {}
+        return json.loads(self.bytes(path)) if logical_exists(path, self.source) else {}
 
 
 def policy_sources(run, freeze, records):
     """Verify original exact source bytes; never import or normalize code."""
     frozen = run / "private/frozen"
+    if not logical_exists(frozen / "freeze.json", records.source) and logical_exists(run / "final/freeze.json", records.source):
+        frozen = run / "final"
     if not freeze:
         return "no-freeze-record", [], None
     manifest = freeze.get("policy_manifest")
     expected = manifest.get("files") if isinstance(manifest, dict) else None
     if expected is None:
-        expected = {"policy.py": freeze.get("policy_sha256")}
+        expected = {"policy.py": freeze.get("policy_sha256") or freeze.get("candidate_sha")}
     if not isinstance(expected, dict) or not expected:
         raise ValueError(f"Empty/invalid frozen policy manifest: {run.name}")
     files = []
@@ -202,7 +328,7 @@ def policy_sources(run, freeze, records):
         if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha):
             raise ValueError(f"Missing/invalid expected policy hash: {run.name}/{name}")
         candidates = [frozen / "policy-sources" / relative, frozen / relative]
-        selected = next((p for p in candidates if p.is_file()), None)
+        selected = next((p for p in candidates if logical_exists(p, records.source)), None)
         if selected is None:
             raise ValueError(f"Missing frozen source: {run.name}/{name}")
         content = records.bytes(selected)
@@ -214,13 +340,13 @@ def policy_sources(run, freeze, records):
                       "sha256": sha, "bytes": len(content), "content": content})
     packed_record = None
     packed = frozen / "policy.py"
-    if packed.is_file():
+    if logical_exists(packed, records.source):
         content = records.bytes(packed)
-        if digest(content) != freeze.get("policy_sha256"):
+        if digest(content) != (freeze.get("policy_sha256") or freeze.get("candidate_sha")):
             raise ValueError(f"Frozen entrypoint hash mismatch: {run.name}")
         packed_record = records.records[packed.relative_to(records.source).as_posix()]
     mf = frozen / "policy-manifest.json"
-    if mf.is_file():
+    if logical_exists(mf, records.source):
         content = records.bytes(mf)
         if freeze.get("policy_manifest_sha256") and digest(content) != freeze["policy_manifest_sha256"]:
             raise ValueError(f"Frozen manifest hash mismatch: {run.name}")
@@ -230,7 +356,7 @@ def policy_sources(run, freeze, records):
 def episode_files(directory, records):
     return [{"source_path": p.relative_to(records.source).as_posix(),
              "episode": picked(records.json(p), EPISODE_KEYS, records.source)}
-            for p in sorted(directory.glob("seed-*.json"))]
+            for p in sorted({p.with_name(p.name.removesuffix(".gz")) for p in directory.glob("seed-*.json*")})]
 
 
 def evaluation(result, config, directory, records):
@@ -245,13 +371,17 @@ def evaluation(result, config, directory, records):
             "scope": "Recorded final evaluation only. Missing records are not inferred successes; error/cancelled progress is not a complete return."}
 
 
-def prepare_run(run, source, catalog_row, snapshot_date):
+def prepare_run(run, source, catalog_row, snapshot_date, storage_record=None, export_id=None):
     records = SourceRecords(source)
-    config = records.json(run / "config.json")
-    status = records.json(run / "private/status.json")
-    result = records.json(run / "private/result.json")
-    freeze = records.json(run / "private/frozen/freeze.json")
+    config = records.json(run / "config.json") or records.json(run / "plan.json")
+    status = records.json(run / "private/status.json") or records.json(run / "search-state.json")
+    result = records.json(run / "private/result.json") or records.json(run / "final/result.json")
+    freeze = records.json(run / "private/frozen/freeze.json") or records.json(run / "final/freeze.json")
     identity = records.json(run / "private/run-identity.json")
+    if isinstance(config.get("f_starts"), list):
+        config = {**config, "evaluation_seeds": [r["seed"] for r in config["f_starts"] if isinstance(r, dict) and "seed" in r]}
+    if "state" not in status and storage_record:
+        status = {**status, "state": storage_record.get("status", {}).get("value")}
     availability, policies, packed = policy_sources(run, freeze, records)
     compact_status = picked(status, STATUS_KEYS, source)
     compact_status["budget"] = picked(status.get("budget", {}), BUDGET_KEYS, source)
@@ -261,7 +391,7 @@ def prepare_run(run, source, catalog_row, snapshot_date):
         if isinstance(freeze.get("runtime_manifest"), (dict, list)):
             compact_freeze["runtime_manifest_file_count"] = len(freeze["runtime_manifest"])
     data = {
-        "schema": 1, "run_id": run.name, "export_snapshot_date": snapshot_date,
+        "schema": 1, "run_id": export_id or (storage_record or {}).get("catalog_id") or run.name, "export_snapshot_date": snapshot_date,
         "scope": "Portable essential records from the central run store; historical status snapshot, no live process inspection or new execution.",
         "configuration": picked(config, CONFIG_KEYS, source), "recorded_status": compact_status,
         "status_category": category(status.get("state")),
@@ -274,6 +404,8 @@ def prepare_run(run, source, catalog_row, snapshot_date):
         "evaluation_revision": picked(result.get("evaluation_revision", {}), REVISION_KEYS, source),
         "excluded_content": EXCLUSIONS,
     }
+    if storage_record:
+        data["storage_identity"] = picked(storage_record, ("record_id", "catalog_id", "run_id", "kind", "study_id", "path", "source_commit"), source)
     for revision in sorted((run / "private/evaluation-revisions").glob("*")):
         if not revision.is_dir() or not SAFE_ID.fullmatch(revision.name):
             continue
@@ -367,16 +499,18 @@ runtime installations. [Artifact index and any later snapshots]({index}).
 """.encode()
 
 
-def export(source, output, catalog_path, snapshot_date):
-    source, output = source.resolve(), output.resolve()
+def export(source, output, catalog_path, snapshot_date, run_ids=None):
+    source, output = source_root(source), output.resolve()
     catalog_path = catalog_path.resolve()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", snapshot_date):
         raise ValueError("Snapshot date must be YYYY-MM-DD")
     catalog_bytes = catalog_path.read_bytes()
     catalog = json.loads(catalog_bytes)
     catalog_rows = {r["run_id"]: r for r in catalog["runs"]}
-    central = source / ".local/jaxatari/runs"
-    paths = {p.parent.name: p.parent for p in central.glob("*/config.json")}
+    # An existing reading catalog is the default publication cohort. Explicit
+    # --run-id extends/replaces that selection; index discovery alone never does.
+    selection = run_ids if run_ids is not None else (catalog_rows if (source / ".runs/index.json").is_file() else None)
+    paths, storage_rows = discover_runs(source, selection)
     plans = []
     for rid, run in sorted(paths.items()):
         if not SAFE_ID.fullmatch(rid):
@@ -384,7 +518,7 @@ def export(source, output, catalog_path, snapshot_date):
         row = catalog_rows.get(rid)
         captured = None if row is None else {"snapshot_date": catalog.get("snapshot_date"),
             "recorded_state": row.get("recorded_status", {}).get("state"), "status_category": row.get("status_category")}
-        plans.append(prepare_run(run, source, captured, snapshot_date))
+        plans.append(prepare_run(run, source, captured, snapshot_date, storage_rows.get(rid), export_id=rid))
     writer, entries = Writer(), []
     index_path = output / "results/run-artifacts.json"
     previous = json.loads(index_path.read_text()) if index_path.is_file() else {}
@@ -419,7 +553,7 @@ def export(source, output, catalog_path, snapshot_date):
     policies = [p for e in entries for p in e["policy_files"]]
     index = {
         "schema": 1, "export_snapshot_date": snapshot_date,
-        "scope": "Essential central .local/jaxatari/runs artifacts; no claim to cover all historical branches or source repositories.",
+        "scope": "Explicit reading-catalog or --run-id cohort discovered through the shared run catalog; children and diagnostics are not automatically published.",
         "status_interpretation": "Recorded source metadata only; active/unknown labels are historical snapshots, not live process checks.",
         "preservation": "Existing per-run artifact/policy/README bytes are never overwritten. Changed source records create content-addressed snapshots; the index points to the selected latest export. Game/cohort/context READMEs and catalog are never modified.",
         "catalog_snapshot": {"path": catalog_path.relative_to(output).as_posix(), "sha256": digest(catalog_bytes),
@@ -528,6 +662,31 @@ def self_test():
         records = SourceRecords(source)
         availability, files, _ = policy_sources(legacy.parents[1], {"policy_sha256": digest(contents["policy.py"])}, records)
         assert availability == "verified-frozen-source" and files[0]["content"] == contents["policy.py"]
+        migrated, portable = root / "migrated", root / "portable"
+        controlled = migrated / ".runs/kingkong/controlled"
+        controlled.joinpath("final").mkdir(parents=True)
+        controlled.joinpath("plan.json").write_bytes(encoded({"f_starts": [{"seed": 1}]}))
+        controlled.joinpath("search-state.json.gz").write_bytes(gzip.compress(encoded({"phase": "finished"})))
+        controlled.joinpath("final/freeze.json.gz").write_bytes(gzip.compress(encoded({"candidate_sha": digest(contents["policy.py"])})))
+        controlled.joinpath("final/result.json.gz").write_bytes(gzip.compress(encoded({"gameplay_status": "completed", "episodes": [
+            {"seed": 1, "status": "completed", "return": 3}]})))
+        controlled.joinpath("final/policy.py").write_bytes(contents["policy.py"])
+        migrated.joinpath(".runs/index.json").write_bytes(encoded({"schema": "foundry-run-index-v1", "records": [
+            {"record_id": "r1", "catalog_id": "controlled", "run_id": "authentic-controlled", "kind": "controlled_search",
+             "available": True, "current_path": str(controlled), "status": {"value": "finished"}},
+            {"record_id": "child", "catalog_id": "child", "kind": "generation_attempt", "available": True,
+             "current_path": str(controlled / "generations/child"), "parent_id": "r1"}]}))
+        portable.joinpath("results").mkdir(parents=True)
+        cohort = portable / "results/catalog.json"
+        cohort.write_bytes(encoded({"runs": [{"run_id": "controlled"}]}))
+        report = export(migrated, portable, cohort, "2000-01-03")
+        assert report["source_runs_at_export"] == report["policy_source_files"] == 1
+        data = json.loads(portable.joinpath("results/runs/controlled/artifact.json").read_bytes())
+        assert data["storage_identity"]["run_id"] == "authentic-controlled"
+        assert data["final_evaluation"]["effective_seeds"] == [1]
+        assert data["final_evaluation"]["aggregate_episodes"][0]["return"] == 3
+        assert portable.joinpath("results/runs/controlled/policy/policy.py").read_bytes() == contents["policy.py"]
+        assert export(migrated, portable, cohort, "2000-01-03")["files_written"] == 0
     return "Synthetic integrity checks passed: bundle/legacy bytes, credential/path filtering, immutable snapshots, authored-page preservation, hash mismatch and traversal rejection."
 
 
@@ -536,6 +695,7 @@ def main():
     parser.add_argument("--source-repo", type=Path)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--snapshot-date", default="2026-10-13")
+    parser.add_argument("--run-id", action="append", help="Catalog/authentic run ID (primary) or exact retained record_id; repeat for a cohort")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -543,7 +703,7 @@ def main():
         return
     if args.source_repo is None:
         parser.error("--source-repo is required for export")
-    print(json.dumps(export(args.source_repo, args.output, args.output / "results/catalog.json", args.snapshot_date), indent=2))
+    print(json.dumps(export(args.source_repo, args.output, args.output / "results/catalog.json", args.snapshot_date, args.run_id), indent=2))
 
 
 if __name__ == "__main__":
