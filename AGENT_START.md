@@ -12,6 +12,9 @@ python3 tools/run_scaffold.py --list
 python3 tools/run_scaffold.py standard --help
 ```
 
+Current paper work starts with `python3 tools/run_scaffold.py paper --profiles`;
+see [explicit profiles and recipes](docs/PAPER_SCAFFOLDS.md).
+
 Use the same starter for `foundation`, `information`, `search`,
 `search-information` and `native-closure`; each family has its own `--help`.
 It validates and dispatches to the exact clean installed source commit.

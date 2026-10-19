@@ -1,5 +1,19 @@
 # Current research state
 
+## Current paper scaffolds share one implementation — 19 October 2026
+
+[Implementation and checks](research/jaxatari/coordination/paper-scaffold-consolidation-20261019/RESULT.md)
+record source `393103ab`: autonomous Blind/Scalar/Trajectory and controlled S/R
+Best-of-K share Foundation/Broker/evaluation/storage while retaining distinct
+controllers and selection rules. [Profiles and recipes](docs/PAPER_SCAFFOLDS.md)
+are inspectable via `python3 tools/run_scaffold.py paper --profiles`; check is
+read-only by default. Foundation, information and search now route to this same
+source. Standard and historical fixed-C4 search-information remain separate.
+28 targeted tests passed; no model/game/reservation, historical rewrite or push.
+No forkguard integrated. Scientific completion remains Broker/Supervisor-owned;
+automatic archival remains a separate unresolved operational limitation.
+
+
 ## Main directory is the project entry point — 19 October 2026
 
 The installation's main repository directory now checks out `main`, with current

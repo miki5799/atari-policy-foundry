@@ -24517,5 +24517,14 @@
     "all_original_plan_goals_fulfilled": false,
     "further_program_execution_authorized": false,
     "historical_entries_retain_their_original_cuts": true
+  },
+  "paper_scaffold_consolidation_20261019": {
+    "report": "research/jaxatari/coordination/paper-scaffold-consolidation-20261019/RESULT.md",
+    "report_sha256": "91dfd7e07a68b2da95ae3aea1e2c38285439a464ea26df80cdfdaef6d3d46b9e",
+    "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+    "new_reservations": 0,
+    "new_model_requests": 0,
+    "new_game_frames": 0,
+    "historical_records_unchanged": true
   }
 }

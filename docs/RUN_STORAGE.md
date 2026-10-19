@@ -68,6 +68,11 @@ Registry niemals als leer initialisieren.
 
 ## Unterstützte neue Starts
 
+Die aktuellen Paperverfahren teilen inzwischen einen Quellstand und explizite
+[Paperprofile](PAPER_SCAFFOLDS.md). `python3 tools/run_scaffold.py paper --profiles`
+zeigt sie ohne Ausführung. Die frühere Aufteilung der Wartungsbranches unten
+beschreibt die Migrationsherkunft; maßgeblich ist die aktualisierte Routingtabelle.
+
 Vom aktuellen `main` oder einem Koordinationsworktree:
 
 ```sh
@@ -102,8 +107,9 @@ getrennt. Diese neuen Wartungsbranches sind lokal committed.
 | Familie | Installierter Commit |
 | --- | --- |
 | Standard v4.1.4 | `62443a57e0db7ae84f8b264f6fe524afe0f4f736` |
-| Foundation und S/R-Suche | `b45e7ffe65f676d323707912541d02d54e2b57ea` |
-| Information und Information-R | `9269083b0d16589c8acad8916a3a4882dce93a24` |
+| Foundation, autonome Information, S/R-Suche und Paperprofile | `393103abec904160477d7af1774167aa7024caa6` |
+| Historischer C4-Regimevergleich (`search-information`) | `9269083b0d16589c8acad8916a3a4882dce93a24` |
+| Bestehender Native-Closure-Helfer | `b45e7ffe65f676d323707912541d02d54e2b57ea` |
 
 Neue wissenschaftliche Parent-IDs werden spielübergreifend gegen Registry und
 authentische Run-IDs im Katalog geprüft, erneut unter dem Reservierungslock.
