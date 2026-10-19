@@ -1,4 +1,13 @@
 {
+  "core_game_bindings_20261019": {
+    "source_commit": "a86d0f90",
+    "scope": "Source-specific development game bindings",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:configs/scaffolds/bindings/game-profile-bindings-20261019.json",
+    "limitation": "Source/export/resolver checks only; production qualification incomplete"
+  },
   "core_journal_integration_20261019": {
     "source_commit": "33f1b8ef",
     "scope": "Journal broker receipts, accepted freeze and completion",

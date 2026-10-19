@@ -1,5 +1,17 @@
 # Current research state
 
+## Source-specific game bindings — 19 October 2026
+
+Implementation `a86d0f90` registers77 additional fresh-panel game bindings,99
+catalog development profiles total. All77 resolve;7 retained historical fixed-[0]
+Kangaroo bindings explicitly fail admission pending reservation support. Source
+export evidence covers all84 generated bindings. Excluded source combinations
+were not invented. No games/models/reservations; no production routing change.
+Later game branches, Foundation variants, Pi/journal/controllers and full runtime
+qualification remain open. Evidence: implementation `docs/CORE_CONSOLIDATION.md`
+and `configs/scaffolds/bindings/game-profile-bindings-20261019.json`.
+
+
 ## Journal evidence and accepted-policy freeze — 19 October 2026
 
 Implementation `33f1b8ef` wires the explicit OpenCode journal to common broker
