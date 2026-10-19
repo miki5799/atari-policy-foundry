@@ -1,6 +1,6 @@
 {
   "paper_search_baseline_v1_storage_continuation_20261019": {
-    "status": "r_completed_s_slot1_native_running",
+    "status": "completed_all_eight_assigned_attempts",
     "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
     "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
     "evidence": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/execution02/",
@@ -18,15 +18,15 @@
       100002014,
       100002015
     ],
-    "native_starts_confirmed": 5,
-    "consumed_candidate_slots_confirmed": 5,
+    "native_starts_confirmed": 8,
+    "consumed_candidate_slots_confirmed": 8,
     "exec_session": 71449,
     "search_child_pid": 63894,
     "native_slot1_pid": 63903,
-    "actual_terminal_frames": 160524,
-    "limits": "R terminal actual costs only; S running without R information, no interim score gate. Full provider/hidden retry/money totals unknown; final charges unknown separately from supported actual frames. Original0model admission cut preserved.",
-    "development_terminal_frames": 147908,
-    "final_terminal_frames": 12616,
+    "actual_terminal_frames": 227644,
+    "limits": "One ordered pilot pair;4valid R versus2valid S, missing policies never0.8starts/no retries/repairs/replacements, all assigned attempts terminal.6of8native turn usage observed; timed-out attempts/provider requests/hidden retries/money unknown; final charge ledger absent, supported actual final frames separate. Original0model admission cut preserved. STOP; no automatic expansion.",
+    "development_terminal_frames": 204805,
+    "final_terminal_frames": 22839,
     "terminal_uncertain_frames": 0,
     "r_reconciliation_sha256": "fd906463f446a8b57af92a827f5c954d32d820e11a32a471457169599cba43b5",
     "r_final_returns": [
@@ -36,7 +36,46 @@
     "r_selected_slot": 2,
     "s_exec_session": 79630,
     "s_search_child_pid": 67513,
-    "s_native_slot1_pid": 67595
+    "s_native_slot1_pid": 67595,
+    "valid_policies": 6,
+    "delivery_by_arm": {
+      "R": {
+        "valid": 4,
+        "attempts": 4
+      },
+      "S": {
+        "valid": 2,
+        "attempts": 4
+      }
+    },
+    "missing_deadline_attempts": [
+      {
+        "arm": "S",
+        "slot": 1
+      },
+      {
+        "arm": "S",
+        "slot": 2
+      }
+    ],
+    "final_charged_frames": null,
+    "episode_calls": 34,
+    "final_episode_calls": 4,
+    "final_valid_natural_episodes": 4,
+    "s_reconciliation_sha256": "d9925528d00755d457f63bb694e33778a96566daf7a33d70df89324e00910c10",
+    "s_final_returns": [
+      175,
+      275
+    ],
+    "s_selected_slot": 4,
+    "paired_R_minus_S_by_seed": [
+      -100,
+      300
+    ],
+    "paired_R_minus_S_mean": 100,
+    "result_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/search-baseline-v1/RESULT.json",
+    "result_sha256": "26f96e2109a705c5d15d29e99afd936cff1449c77aca82d8721bf71446e86a02",
+    "panel_status": "same_seven_starts_consumed_by_both_arms"
   },
   "paper_search_baseline_v1_preparation_20261018": {
     "status": "historical_admission_cut_preserved",

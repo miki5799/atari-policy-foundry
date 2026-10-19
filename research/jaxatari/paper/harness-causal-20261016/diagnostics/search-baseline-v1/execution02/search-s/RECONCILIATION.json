@@ -1,0 +1,1015 @@
+{
+  "arm": "S",
+  "bank_sha": "350a12dc71ba243f2022cf89ccd15fb91ef3a86c4a7cb8471264e49611f62741",
+  "files": [
+    {
+      "archive_relative_path": "raw/search-state.json",
+      "bytes": 843441,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/search-state.json",
+      "sha256": "b06b0391e6b7605912d72c29d938a1543c3e7613d9dda5bcc2c3ed43b78ad4b5"
+    },
+    {
+      "archive_relative_path": "raw/outer-receipt.json",
+      "bytes": 871,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/outer-receipt.json",
+      "sha256": "6c04bc19213118a961428d1e03deae2eab4927cb61ecc135f54efd2b096efc93"
+    },
+    {
+      "archive_relative_path": "raw/child-started.json",
+      "bytes": 97,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/child-started.json",
+      "sha256": "873304782ae393d73fee7dac4628d64db82533d81a45376a028bea39aca0ff78"
+    },
+    {
+      "archive_relative_path": "raw/phase.json",
+      "bytes": 182,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/phase.json",
+      "sha256": "0b6724a5cac24ca45ba415a7d771eb6b098b35da32646a293b29c12e983b9147"
+    },
+    {
+      "archive_relative_path": "raw/reservation.json",
+      "bytes": 756,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/reservation.json",
+      "sha256": "16788ea4a95abd8ffae9e04f16d8cddb2a660c0b2cba952c04a68dda5f9fac8e"
+    },
+    {
+      "archive_relative_path": "raw/final/result.json",
+      "bytes": 788742,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/result.json",
+      "sha256": "29892946b6f1057c170399b6c91b858efc739c503bf19a3cc201316cd9292c6f"
+    },
+    {
+      "archive_relative_path": "raw/final/state.json",
+      "bytes": 784861,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/state.json",
+      "sha256": "1fb9533080b1a1e53cdab7964412dfb56868401c4416ff1839f1448ae218c316"
+    },
+    {
+      "archive_relative_path": "raw/final/freeze.json",
+      "bytes": 783457,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/freeze.json",
+      "sha256": "97db0b0f36a96b08d55158d2b0dddcdbf58bce8a901719574e5e94ba70594187"
+    },
+    {
+      "archive_relative_path": "raw/final/policy.py",
+      "bytes": 28539,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/policy.py",
+      "sha256": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-1/episode.json",
+      "bytes": 1006,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/episode-1/episode.json",
+      "sha256": "fddd39b42d2f74b78d561c1fb0d6575b23bd43cd29e39ac7ae5083df4b867d36"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-1/process.json",
+      "bytes": 694,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/episode-1/process.json",
+      "sha256": "41c0f06553b60162b5d3d5a16eb27cdf3650c4a6e9485c51d803d9e351635ad6"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-2/episode.json",
+      "bytes": 1006,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/episode-2/episode.json",
+      "sha256": "46a8f5373a967ece186717151937fce4dc623008ecbbf4056a4d16ff997ea34f"
+    },
+    {
+      "archive_relative_path": "raw/final/episode-2/process.json",
+      "bytes": 694,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/final/episode-2/process.json",
+      "sha256": "9dd7f4fa075bf88fee43eb1670ba4854eb41d1e0668da44629e8835c5da3a1a5"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/controller-state.json",
+      "bytes": 845280,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-private/study-evaluator/state.json",
+      "sha256": "7f4a3d61a74a56dd9bae4fa57b6731c7c947dedfc0eafd9f9f98452f39cf1cf6"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/telemetry-budget.json",
+      "bytes": 606,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-private/telemetry-v2/budget.json",
+      "sha256": "7ab318b59484201e7c68044bfa2b2443d5b1f853e7073fcf75ab50f110de1dd0"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/3A-terminal-response.json",
+      "bytes": 5422,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-capsule/mailbox/responses/d99395e39535f1bf78d92b68d59a2336.json",
+      "sha256": "82ed22498732e8a1aaa6f4a6a1523bfc069365ad8991a03045c91b1edbcfa24c"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/4A-terminal-response.json",
+      "bytes": 5423,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-capsule/mailbox/responses/5222360244e74745a1417d4e3c818d5e.json",
+      "sha256": "3c359fe04c9e05fc25c14d75070de9a0e11530071739f0a12b37a021dd99ecc0"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/3V-terminal-response.json",
+      "bytes": 6510,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-capsule/mailbox/responses/40ea6e0d33e61ad09fb9cace29a50a9b.json",
+      "sha256": "d7e5e2bad9f591d2cd344be975d5e65134f972d25352a0d0482e7880d73261f0"
+    },
+    {
+      "archive_relative_path": "raw/evaluation/4V-terminal-response.json",
+      "bytes": 6519,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/evaluation/broker-capsule/mailbox/responses/abeba84451eb92e50917b925e6590cd6.json",
+      "sha256": "70f665916849b6f91a6142d01b97585e8b43d138fb8814af069f02c87df9c9e3"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-1.json",
+      "bytes": 105,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/admission-slot-1.json",
+      "sha256": "083b2ecec0333a0666f886e3226c61b20942c456fd9121573c528704d6a5ea83"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/plan.json",
+      "bytes": 37946,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/plan.json",
+      "sha256": "4616287371ad9b7a32d97133699c4689bbe9432623e23929d0f4ac56eb22a87f"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/prompt.txt",
+      "bytes": 14424,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/prompt.txt",
+      "sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/receipt.json",
+      "bytes": 4654,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/receipt.json",
+      "sha256": "2bc83a2ac947cb048c68b20ff8c73f7b5b9c20b390cf368ad8bacf22fbe26de0"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/private/learner-events.jsonl",
+      "bytes": 709,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/private/learner-events.jsonl",
+      "sha256": "4d6238356859d743eeb08d5e6f22db697a1506febb9ba1eb22294ea763265f4e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-1/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/c8317849ac0b47ca8c55a65a464c06f2/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-2.json",
+      "bytes": 105,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/admission-slot-2.json",
+      "sha256": "083b2ecec0333a0666f886e3226c61b20942c456fd9121573c528704d6a5ea83"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/plan.json",
+      "bytes": 37946,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/plan.json",
+      "sha256": "ab6fb5ea12240a9a8e38ccc74a0942e74843c1595e8f90796e1e7cc71b7f7e51"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/prompt.txt",
+      "bytes": 14424,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/prompt.txt",
+      "sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/receipt.json",
+      "bytes": 4654,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/receipt.json",
+      "sha256": "2684f0532a17e5ff106110954ec62eacb94d7f9e988a8d9ddb6ffc9a32d8877c"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/private/learner-events.jsonl",
+      "bytes": 709,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/private/learner-events.jsonl",
+      "sha256": "dc694ea34a6fcded6e803f092fe4fbcebbca2a97da31e881d68a61575bc7b95c"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-2/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/c36a40449c164c508de02bc011239e22/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-3.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/admission-slot-3.json",
+      "sha256": "7bf58a4af537d2a42b6120000030308bb0a47a5c2e451d70f336910273d644d5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/plan.json",
+      "bytes": 37946,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/plan.json",
+      "sha256": "69f5f3c36f2421049d6ce7fad531fc4c9da20436d5a238035982fb15aab88d5f"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/prompt.txt",
+      "bytes": 14424,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/prompt.txt",
+      "sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/receipt.json",
+      "bytes": 51102,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/receipt.json",
+      "sha256": "c25b08116c4026b63fe79215c86757c5b118427267d239e10b288f5a4c5a5337"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/received_source.py",
+      "bytes": 22592,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/received_source.py",
+      "sha256": "53dd3c7fd586f8af438acc067a97f95f9570730f724620254d2da125e8efd023"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/private/learner-events.jsonl",
+      "bytes": 24615,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/private/learner-events.jsonl",
+      "sha256": "61fca7a4cba917bcee6d3931b93c901ac2ec3f6e3f51ee1243d38fe9a7a14a93"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-3/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/99c07da7bacd4a6f92d43e415a27353c/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_relative_path": "raw/admission-slot-4.json",
+      "bytes": 908,
+      "local_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-search-baseline-v1-20261018/runs/8067b2e02cd740e0833effeb19e109a4/admission-slot-4.json",
+      "sha256": "9c8964bedef39d7aa9c9c5d250084a3a444ab115c372235d26940d1eb6a0d67a"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/plan.json",
+      "bytes": 37946,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/plan.json",
+      "sha256": "de563c36292ed26d75d139c354926552a8a40f2dd6f816284b5dfa6bfdb995d5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/prompt.txt",
+      "bytes": 14424,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/prompt.txt",
+      "sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/schema.json",
+      "bytes": 158,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/schema.json",
+      "sha256": "64885925a4a8025235c74d40b920eaac5bb2bd21d5bb1ebe5f0dd992be1e538e"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/receipt.json",
+      "bytes": 63319,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/receipt.json",
+      "sha256": "4e808097714c39eeac737966bb8fd6e8992558faf1e1d8b477c6253c425daa27"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/received_source.py",
+      "bytes": 28539,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/received_source.py",
+      "sha256": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/private/learner-events.jsonl",
+      "bytes": 30886,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/private/learner-events.jsonl",
+      "sha256": "f8c50f79d0ceeff67a21fe316381401408caea4cc7894a695c8e39bebcd48d1a"
+    },
+    {
+      "archive_relative_path": "raw/generation-slot-4/private/learner-stderr.log",
+      "bytes": 0,
+      "local_path": "/private/tmp/native-contexts/5a1702ccce454fd9991db0e847890741/private/learner-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "final_scoring": {
+    "available_case_mean": 225.0,
+    "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+    "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible.",
+    "contract": {
+      "action_repeat": 4,
+      "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+      "max_decisions": 50000,
+      "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score",
+      "native_frame_horizon": 200000,
+      "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+      "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+      "revision": "jaxatari-bounded-raw-return-v1"
+    },
+    "eligible_record_n": 2,
+    "expected_seeds": [
+      100002014,
+      100002015
+    ],
+    "invalid_or_unrecorded": 0,
+    "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+    "panel_identity_complete": true,
+    "planned_denominator": 2,
+    "primary_mean": 225.0,
+    "status": "complete",
+    "valid_n": 2
+  },
+  "finals": [
+    {
+      "decisions": 1144,
+      "episode_end": "natural",
+      "native_frames": 4573,
+      "return": 175.0,
+      "scoring_eligible": true,
+      "seed": 100002014
+    },
+    {
+      "decisions": 1413,
+      "episode_end": "natural",
+      "native_frames": 5650,
+      "return": 275.0,
+      "scoring_eligible": true,
+      "seed": 100002015
+    }
+  ],
+  "frames": {
+    "development_charged": 56897,
+    "development_observed": 56897,
+    "development_uncertain": 0,
+    "final_actual": 10223,
+    "final_charged": null,
+    "total_actual": 67120
+  },
+  "generations": [
+    {
+      "attempt_status": "aborted",
+      "candidate_sha": null,
+      "native_root_pid": 67595,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 709
+        },
+        "deadline_monotonic": 171371.309358583,
+        "drain_error_type": null,
+        "exit_code": -9,
+        "observation_seconds": 900.1780913750117,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "deadline"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "not_submitted",
+      "slot": 1,
+      "source_bytes": null,
+      "stop_receipts": [
+        {
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "live_owned_tree_verified": true,
+          "owned": [
+            {
+              "parent_pid": 67513,
+              "pid": 67595,
+              "started_at": [
+                1792411837,
+                833981
+              ],
+              "uid": 501
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "root_pid": 67595,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "status": "stopped"
+        }
+      ],
+      "suspended": false
+    },
+    {
+      "attempt_status": "aborted",
+      "candidate_sha": null,
+      "native_root_pid": 69311,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "cached_input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "input_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "output_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 0,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 709
+        },
+        "deadline_monotonic": 172271.941369083,
+        "drain_error_type": null,
+        "exit_code": -9,
+        "observation_seconds": 900.3093230419909,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "deadline"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "not_submitted",
+      "slot": 2,
+      "source_bytes": null,
+      "stop_receipts": [
+        {
+          "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+          "live_owned_tree_verified": true,
+          "owned": [
+            {
+              "parent_pid": 67513,
+              "pid": 69311,
+              "started_at": [
+                1792412738,
+                430065
+              ],
+              "uid": 501
+            }
+          ],
+          "ownership_lost_before_stop": [],
+          "root_pid": 69311,
+          "signal": "SIGKILL-of-stopped-owned-tree",
+          "status": "stopped"
+        }
+      ],
+      "suspended": false
+    },
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "53dd3c7fd586f8af438acc067a97f95f9570730f724620254d2da125e8efd023",
+      "native_root_pid": 70067,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 9676,
+              "output_tokens": 24550,
+              "reasoning_output_tokens": 17610
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "61fca7a4cba917bcee6d3931b93c901ac2ec3f6e3f51ee1243d38fe9a7a14a93"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 9676,
+            "total_for_observed_turns": 9676
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 24550,
+            "total_for_observed_turns": 24550
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 17610,
+            "total_for_observed_turns": 17610
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 24615
+        },
+        "deadline_monotonic": 173172.677034708,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 601.4174733340042,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 3,
+      "source_bytes": 22592,
+      "stop_receipts": [],
+      "suspended": false
+    },
+    {
+      "attempt_status": "completed",
+      "candidate_sha": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9",
+      "native_root_pid": 70479,
+      "native_usage": {
+        "complete_provider_usage": null,
+        "coverage_scope": "observed turn.completed events only",
+        "events": [
+          {
+            "raw_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 9668,
+              "output_tokens": 33211,
+              "reasoning_output_tokens": 24806
+            },
+            "source_ref": {
+              "line": 6,
+              "sha256": "f8c50f79d0ceeff67a21fe316381401408caea4cc7894a695c8e39bebcd48d1a"
+            }
+          }
+        ],
+        "hidden_retries": null,
+        "metrics": {
+          "cache_write_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "cached_input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 0,
+            "total_for_observed_turns": 0
+          },
+          "input_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 9668,
+            "total_for_observed_turns": 9668
+          },
+          "output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 33211,
+            "total_for_observed_turns": 33211
+          },
+          "reasoning_output_tokens": {
+            "covered_turns": 1,
+            "observed_completed_turns": 1,
+            "observed_sum": 24806,
+            "total_for_observed_turns": 24806
+          },
+          "total_tokens": {
+            "covered_turns": 0,
+            "observed_completed_turns": 1,
+            "observed_sum": null,
+            "total_for_observed_turns": null
+          }
+        },
+        "observed_retry_events": 0,
+        "origin": "native_cli_turn",
+        "provider_requests_total": null,
+        "source_provenance": "native_cli_artifact"
+      },
+      "observation": {
+        "capture": {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "status": "drained",
+          "stderr_bytes": 0,
+          "stdout_bytes": 30886
+        },
+        "deadline_monotonic": 173774.66561425,
+        "drain_error_type": null,
+        "exit_code": 0,
+        "observation_seconds": 794.6091575419996,
+        "process_tree_closure": "not_verified_here",
+        "stop_error_type": null,
+        "stop_reason": "natural_exit"
+      },
+      "observed_tool_operation": null,
+      "pre_game": "valid",
+      "slot": 4,
+      "source_bytes": 28539,
+      "stop_receipts": [],
+      "suspended": false
+    }
+  ],
+  "information_observation": {
+    "actual_prompt_projection": [
+      {
+        "actual_prior_attempts": 0,
+        "actual_prompt_keys": [
+          "base_brief",
+          "prior_attempts"
+        ],
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "schema_version"
+        ],
+        "prior_fields": [],
+        "prompt_bytes": 14424,
+        "prompt_sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5",
+        "slot": 1
+      },
+      {
+        "actual_prior_attempts": 0,
+        "actual_prompt_keys": [
+          "base_brief",
+          "prior_attempts"
+        ],
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "schema_version"
+        ],
+        "prior_fields": [],
+        "prompt_bytes": 14424,
+        "prompt_sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5",
+        "slot": 2
+      },
+      {
+        "actual_prior_attempts": 0,
+        "actual_prompt_keys": [
+          "base_brief",
+          "prior_attempts"
+        ],
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "schema_version"
+        ],
+        "prior_fields": [],
+        "prompt_bytes": 14424,
+        "prompt_sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5",
+        "slot": 3
+      },
+      {
+        "actual_prior_attempts": 0,
+        "actual_prompt_keys": [
+          "base_brief",
+          "prior_attempts"
+        ],
+        "feedback_fields": [
+          "arm",
+          "next_slot",
+          "schema_version"
+        ],
+        "prior_fields": [],
+        "prompt_bytes": 14424,
+        "prompt_sha256": "811d426e4fc7264762f56e030283f04998048c0f224a7b6b317deba27f2b8bb5",
+        "slot": 4
+      }
+    ],
+    "all_prior_attempts_empty": true,
+    "all_prompts_byteidentical_to_R_slot1": true,
+    "limitation": "Observed prepared/delivered stdin and tool events; no universal OS/context/transport isolation proof."
+  },
+  "lifecycle": {
+    "all_generation_captures_drained": true,
+    "controller_phase": "finished",
+    "deadline_owned_stop_verified_slots": [
+      1,
+      2
+    ],
+    "evaluation_controller_phase": "closed",
+    "natural_exit_tree_verification": "not_verified_here; no stronger claim",
+    "outer_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    "runtime_policy_unchanged": true
+  },
+  "next_arm": null,
+  "owner_exec": {
+    "exit_code": 0,
+    "session_id": 79630,
+    "terminal_stdout": "search_completed"
+  },
+  "panels": [
+    {
+      "attempt_status": "aborted",
+      "candidate_sha": null,
+      "policy_status": "not_submitted",
+      "slot": 1
+    },
+    {
+      "attempt_status": "aborted",
+      "candidate_sha": null,
+      "policy_status": "not_submitted",
+      "slot": 2
+    },
+    {
+      "a_panel": {
+        "candidate_sha": "53dd3c7fd586f8af438acc067a97f95f9570730f724620254d2da125e8efd023",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "b25140dde3dcafb5ac41afe2d3c84f89",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 150.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 200.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "53dd3c7fd586f8af438acc067a97f95f9570730f724620254d2da125e8efd023",
+      "policy_status": "valid",
+      "slot": 3,
+      "v_panel": {
+        "candidate_sha": "53dd3c7fd586f8af438acc067a97f95f9570730f724620254d2da125e8efd023",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "8f5c24a1981f811a31a4efcbd192ebd6",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 50.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 25.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 25.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    },
+    {
+      "a_panel": {
+        "candidate_sha": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "seed": 100002009
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "seed": 100002010
+          }
+        ],
+        "job": "3a616861977bb87920b15c3ba8719b47",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "A",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-a1",
+            "return": 575.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-a2",
+            "return": 200.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      },
+      "attempt_status": "completed",
+      "candidate_sha": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9",
+      "policy_status": "valid",
+      "slot": 4,
+      "v_panel": {
+        "candidate_sha": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9",
+        "expected_starts": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "seed": 100002011
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "seed": 100002012
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "seed": 100002013
+          }
+        ],
+        "job": "25235a18f7434b118aa64a78bfc1381f",
+        "max_decisions": 2500,
+        "native_frame_horizon": 10000,
+        "panel_role": "V",
+        "results": [
+          {
+            "episode_id": "search-baseline-v1-v1",
+            "return": 75.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v2",
+            "return": 125.0,
+            "status": "valid"
+          },
+          {
+            "episode_id": "search-baseline-v1-v3",
+            "return": 275.0,
+            "status": "valid"
+          }
+        ],
+        "status": "complete",
+        "workers": 1
+      }
+    }
+  ],
+  "plan_sha256": "21b652c1abbf10bdf94c673fa2134c4d9bf085ad339837a650f07aa51bcc1e4d",
+  "reservation_sha256": "fa359bedcf40ace4529f99ca45a1845252f3c324f3617b844b4351d007c4b761",
+  "schema_version": 1,
+  "scientific_plan_sha256": "1903fb2b39e6e82aa555c90abf947a4f7409379d2074d30d1e0b4e750b9c11b0",
+  "selection": {
+    "candidate_sha": "330016bb93e864e76d1f1e758361af6e01c4e724f9de952e1325436522c488b9",
+    "mean_return": 158.33333333333334,
+    "schema_version": 1,
+    "slot": 4,
+    "status": "selected"
+  },
+  "source_commit": "3df505d55ba827fb0ff406ce35d6badd3af533e5",
+  "status": "completed",
+  "storage_telemetry_observed": {
+    "admitted_telemetry_slots": 498,
+    "broker_close_errors": [],
+    "broker_database_bytes": 11055104,
+    "durable_checkpoint_failed": false,
+    "durable_receipt_bytes": 60172,
+    "durable_receipts": 19,
+    "public_history_bytes": 7531888,
+    "telemetry_failure_type": null
+  },
+  "usage_limits": "Only native turn.completed metrics; timed-out attempts unknown, not zero. Full provider requests/hidden retries/money and final charged frames unknown."
+}
