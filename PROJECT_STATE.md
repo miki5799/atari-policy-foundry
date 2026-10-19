@@ -1,5 +1,21 @@
 # Current research state
 
+## Pi methods and Foundation export/scoring — 19 October 2026
+
+Implementation `ab22da7b` includes Pi reservation/factory commit `7a00e8c4`,
+registers Pi v1/events-v2 (104 development profiles), and connects source-exact
+Foundation capsule rendering and complete-panel scoring. Pi binary/source pins
+and model metadata are checked before allocation; fixture failures preserve the
+registry. Synthetic assemblies and actual broker hook checks pass. Foundation
+scoring withholds primary_mean on missing starts or runtime/policy identity drift;
+learner/reporting status remains independent. Source-differential export/scoring
+and focused common-evaluator checks passed. No actual SDK/model/game or registry
+reservation. Foundation durable storage, telemetry and owned termination remain
+in progress; Foundation admission, later matrix variants and productive cutover
+remain open. Evidence: implementation `docs/CORE_CONSOLIDATION.md` and session
+plan `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+
+
 ## Distinct OpenCode journal contexts — 19 October 2026
 
 Implementation `d0df3a2f` registers integrated/full/compact journal treatments
