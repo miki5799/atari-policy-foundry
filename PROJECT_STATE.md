@@ -1,5 +1,31 @@
 # Current research state
 
+## Complete local run inventory and storage migration plan — 19 October 2026
+
+[Inventory](research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md),
+[machine-readable records](research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.json)
+and [concrete migration plan](research/jaxatari/coordination/run-storage-inventory-20261019/MIGRATION_PLAN.md)
+cover 166 existing scientific storage records / 163 authentic IDs, eight studies,
+36 native generation attempts, 13 study diagnostics, 179 additional technical
+packages and 886 export locations. All 202 registry rows and 328 discovered
+config-shaped roots are reconciled. Ten never-created scientific plan paths,
+47 unstarted generation slots and four previously deleted Seaquest tombstones
+remain distinct. Thirty primary runs lack final results (33 physical records
+including retained preparations/admission failure); unknown source pins remain
+unknown. 4,994 existing file/embedded hash references passed; this is not a full
+raw-byte manifest or a reproducibility/resume claim.
+
+**Analysis and documentation only:** no run moved, deleted or compressed, no
+runtime code changed, no new reservations, model requests or game frames.
+The plan preserves original config/plan/hash bindings, maps family-specific
+layouts, requires a coordinated old-start/reservation freeze and file/mode
+verification before a later migration, and switches supported new starts only
+after complete migration and acceptance. Neither migration nor implementation
+is authorized by this inventory. Original foundries and historical exports
+remain separate. Registry/availability and all pre-existing ledger records are
+unchanged; the ledger adds only this documentation pointer. The 17:36 MESZ
+no-writer observation is a historical snapshot and must be renewed before moves.
+
 ## Seaquest v4.1.4 100M records removed by user — 19 October 2026
 
 The three 100M attempts (20260916-01/02/03) and their continuation have had their four complete local run trees, four named research exports, and three coordination directories removed at the user’s explicit request. This includes local policies/results, not only history databases. [Deletion manifest](research/jaxatari/coordination/seaquest-v414-deletion-20261019/DELETION.json) records every removed path, size and SHA-256. Historical entries below retain their original scope; references into these directories are no longer live evidence links. Git history is retained. Reservations and consumed panels remain unchanged; no resume is available from the removed local runs. Local run availability is recorded separately in `.local/jaxatari/run-availability.json`.
