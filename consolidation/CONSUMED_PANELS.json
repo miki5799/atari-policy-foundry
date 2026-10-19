@@ -1,4 +1,13 @@
 {
+  "core_classic_discovery_ports_20261019": {
+    "source_commit": "4032c9dd",
+    "scope": "Shared classic and discovery development profiles",
+    "model_requests": 0,
+    "game_frames": 0,
+    "reservations": 0,
+    "evidence": "work/jaxatari-core-consolidation-20261019:docs/CORE_CONSOLIDATION.md",
+    "limitation": "Synthetic/source parity evidence; no production cutover; full matrix remains incomplete"
+  },
   "core_consolidation_contracts_20261019": {
     "source_commit": "f8d7d496",
     "scope": "Core consolidation profile contracts and venv reservation correction",

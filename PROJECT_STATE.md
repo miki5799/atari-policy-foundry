@@ -1,5 +1,21 @@
 # Current research state
 
+## Six development profiles integrated into shared core — 19 October 2026
+
+Implementation `4032c9dd` (including `ac88b6d7`) on
+`work/jaxatari-core-consolidation-20261019` integrates common declared panels and
+completion gates, classic v4/early-v4.1 and v4.1.3 Discovery/v4.1.4 Hypotheses
+alongside A2/v4.1.2. All six Frostbite bindings passed the synthetic shared
+lifecycle. Exact capsule exports, classic session/probe accounting, sticky
+reseed, history-capacity rules and completion boundaries have targeted evidence.
+Classic upstream pin and frozen research artifacts are enforced; historical
+post-final identity-drift classification is explicit. OpenCode adapters/factory
+are implemented and tested separately, without enabling an OpenCode profile.
+See implementation `docs/CORE_CONSOLIDATION.md` and the live plan at
+`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. Full matrix, other game bindings,
+remaining backends/controllers and real qualification are still open. No model
+request, real reservation, Atari frame or production routing change.
+
 ## Core profile contracts and launcher correction — 19 October 2026
 
 Implementation `f8d7d496` (including `6eece9b9`) on
