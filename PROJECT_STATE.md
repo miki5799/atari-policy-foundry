@@ -1,5 +1,22 @@
 # Current research state
 
+## Paired frozen-rollout NOOP perturbations — 20 October 2026
+
+[Reserved panel and full results](research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-20261020/RESULTS.json)
+cover20unique native NOOP counts from1..30, drawn once and paired across the
+unchanged DonkeyKong/Kangaroo rollout policies. Forty episodes, exact100Ktotal
+native-framecap including startup; 2,541,500actual frames, no learning or
+model calls. Original397cb59f runtime and policy identities verified pre/post.
+DK NOOPs follow the original first FIRE/repeat4; pre-FIRE NOOPs are inert.
+Kangaroo NOOPs follow reset. Native seed is fixed/reused within each game.
+DK mean57625,median500,range400–229100;
+5/20reach the cap, all on tested counts divisible by4. Other15
+end at400–500points. Kangaroo mean118530,range117900–119700,
+20/20reach the cap. Existing zero-NOOP100Kreturns229100/119700.
+These are startup perturbations, not learner replications or varied native seeds.
+Two complete trace audits verify NOOP placement/count, reward/frame sums and
+the exact framecap, including a shortened final action. Other study runs untouched.
+
 ## Deterministic Pong successors installed — 20 October 2026
 
 New deterministic Pong starts use exact source `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`
