@@ -1,0 +1,29 @@
+[
+  {
+    "execution_source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+    "immutable_execution_evidence_unchanged": true,
+    "legacy_learner_exit_code": null,
+    "native_learner_exit_code": -9,
+    "registry_unchanged": true,
+    "run_id": "core-qual-autonomous-20261020-01",
+    "storage_state": "terminal_compressed"
+  },
+  {
+    "execution_source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+    "immutable_execution_evidence_unchanged": true,
+    "legacy_learner_exit_code": null,
+    "native_learner_exit_code": null,
+    "registry_unchanged": true,
+    "run_id": "core-qual-search-s-20261020-01",
+    "storage_state": "terminal_compressed"
+  },
+  {
+    "execution_source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+    "immutable_execution_evidence_unchanged": true,
+    "legacy_learner_exit_code": null,
+    "native_learner_exit_code": null,
+    "registry_unchanged": true,
+    "run_id": "core-qual-search-r-20261020-01",
+    "storage_state": "terminal_compressed"
+  }
+]

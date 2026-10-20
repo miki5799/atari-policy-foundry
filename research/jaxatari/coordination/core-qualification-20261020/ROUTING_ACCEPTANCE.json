@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "profile_inspections": [
+    {
+      "profile": "autonomous-blind",
+      "resolved": "paper-autonomous-blind-kingkong-v1"
+    },
+    {
+      "profile": "autonomous-scalar",
+      "resolved": "paper-autonomous-scalar-kingkong-v1"
+    },
+    {
+      "profile": "autonomous-trajectory",
+      "resolved": "paper-autonomous-trajectory-kingkong-v1"
+    },
+    {
+      "profile": "search-independent",
+      "resolved": "current-search-independent-kingkong-v1"
+    },
+    {
+      "profile": "search-revision",
+      "resolved": "current-search-revision-kingkong-v1"
+    }
+  ],
+  "main_and_worktree_same_route": true,
+  "installed_commit": "ee4e6b104ac7847b9aa736435be2a7ac457ca6a6",
+  "shared_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+  "scope": "Read-only CLI and exact installed routing; no new reservation or learner/game execution."
+}

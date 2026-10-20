@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "cli_version": "codex-cli 0.160.0",
+  "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+  "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+  "models": [
+    "gpt-6.1-sol",
+    "gpt-5.6-sol"
+  ],
+  "evidence": "context_maintenance_checks/summary.json",
+  "scope": "Preserved CLI; local initial and scripted follow-request qualification. No provider inference or gameplay."
+}

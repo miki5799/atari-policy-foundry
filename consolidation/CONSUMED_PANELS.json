@@ -1,4 +1,22 @@
 {
+  "core_live_qualification_20261020": {
+    "source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+    "installed_successor": "ee4e6b104ac7847b9aa736435be2a7ac457ca6a6",
+    "run_ids": [
+      "core-qual-autonomous-20261020-01",
+      "core-qual-search-s-20261020-01",
+      "core-qual-search-r-20261020-01"
+    ],
+    "reserved_seed_range_inclusive": [
+      100002016,
+      100002031
+    ],
+    "reserved_starts": 16,
+    "actual_native_frames": 5600,
+    "technical_only": true,
+    "evidence": "research/jaxatari/coordination/core-qualification-20261020/ACCEPTANCE.json",
+    "authority": "Existing shared local run registry; this record is not a replacement"
+  },
   "core_pi_foundation_boundaries_20261019": {
     "source_commit": "ab22da7b",
     "scope": "Pi reservation/method admission, Foundation capsule/scoring boundaries",

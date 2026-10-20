@@ -13,8 +13,10 @@ python3 tools/run_scaffold.py standard --help
 ```
 
 The [run-storage guide](docs/RUN_STORAGE.md) covers all supported families and
-the shared `.runs/` evidence store. Implementations remain on separate branches;
-the starter dispatches to exact clean source pins.
+the shared `.runs/` evidence store. The current common research implementation
+lives on main; the starter dispatches to exact clean installed pins. Start with
+[the five current research profiles](docs/PAPER_SCAFFOLDS.md). Historical foundries
+remain separate.
 
 An agent observes a game, proposes a policy, probes its mistakes and revises its
 Python code. This research explores how far that loop can go with a limited

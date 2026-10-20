@@ -1,0 +1,43 @@
+[
+  {
+    "path": "runtime.py",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "source_sha256": "51bb41817ecbc6d1994635676c5178107c4427c70a0d766e1ccc311df9eb6535",
+    "adaptations": [
+      "relative package imports",
+      "shared installation resolver; current platformdirs asset path",
+      "parameterized sticky probability; sticky0 takes v412 direct-action path, retaining external seed split"
+    ],
+    "ported_sha256": "d7c186bb621db54a1a083b5a35892835788441a0640cc8dc4c5bf8d733130e32",
+    "natural_control_provenance": "../NATURAL_PROVENANCE.json",
+    "legacy_snapshot_provenance": "legacy_snapshots.py:SOURCE_PROVENANCE"
+  },
+  {
+    "path": "projection.py",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "source_sha256": "cfa0ced8be2ea63b34cb313ce1fce8a5e701a7810afa621a4c0e5d3e66f9e978",
+    "adaptations": [
+      "relative package imports"
+    ]
+  },
+  {
+    "path": "mspacman_sensor.py",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "source_path": "research/jaxatari/scaffolds/common/mspacman_sensor.py",
+    "source_sha256": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+    "adaptations": [
+      "relative package imports"
+    ]
+  },
+  {
+    "path": "kingkong_sensor.py",
+    "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+    "source_path": "research/jaxatari/scaffolds/common/kingkong_sensor.py",
+    "source_sha256": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+    "adaptations": [
+      "relative package imports"
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+  "files": [
+    {
+      "destination": "search.py",
+      "ported_sha256": "5e2ebfa30fb91aae40cfab7896c3eb94401763038e2d972f5a9fe20b6c93b019",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/search_driver.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "dc25e07df47545f32f366ddcac1936244b6da148d3e58487253a9c0981aa3765"
+        },
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/study_final.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "4fb3088b1056ee34dd15aac39bffc5e781f39059327e008afcdc54bec1a606ff"
+        }
+      ]
+    },
+    {
+      "destination": "search_rules.py",
+      "ported_sha256": "4e77482252d5b9192ba54188cc2bf04fd9d5a9167377c71168f658f454d06161",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/feedback_core.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "a2625ae967e7931a7d85f0f52aa834fa6efa003be844b140e6697d2846695d99"
+        }
+      ]
+    },
+    {
+      "destination": "search_panels.py",
+      "ported_sha256": "c4ba3b7b5a601f3e5a3202353071a84b4cc504f3027b6466b51cf41ed3f383f5",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/evaluation_adapter.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "6ff8c8fe6c384642660abaa56b3695c36feafc136f4f77e1949e42d058a96426"
+        }
+      ]
+    },
+    {
+      "destination": "search_evaluator.py",
+      "ported_sha256": "02b13c503b132d080804a866f062af8612068eccc8a72914efd4da99ca1e10c8",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/study_evaluator.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "e1a6cc1a5b7b35bf716a26cbea35d8af7bdd3a81a38835ef5d4bd83e4fb66612"
+        }
+      ]
+    },
+    {
+      "destination": "search_generation.py",
+      "ported_sha256": "da6aa656db609cf6cf7aeb82685eca27e71188237503f20fd0b8c75ba70a0986",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/generation_runner.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "01458b2d5e275780eeaa56d196b3e52f1a7b598f341dcb9ca7228c586cc3b524"
+        },
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/diagnose_generation.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "36d15e8a464dc6c6c59e42e59635ceaeb49cc8f94bd9ad69d1255e4fc5a88dd0"
+        }
+      ]
+    },
+    {
+      "destination": "search_generation_artifacts.py",
+      "ported_sha256": "27b7634b4e251e392b146eba782d1a1046bd5484016888a52d17318d194181a0",
+      "sources": [
+        {
+          "path": "research/jaxatari/studies/feedback-pilot-v1/generation_adapter.py",
+          "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+          "sha256": "27b7634b4e251e392b146eba782d1a1046bd5484016888a52d17318d194181a0"
+        }
+      ]
+    }
+  ],
+  "profile_contract_sources": [
+    "research/jaxatari/scaffolds/common/paper_profiles.py",
+    "research/jaxatari/scaffolds/common/storage_contract.py",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py"
+  ],
+  "adaptations": [
+    "Current S and R only; older B/C4 branches are not admitted.",
+    "The common reservation and .runs directory replace study-local manifests/seed allocation. There is no controller registry.",
+    "SearchRun uses the common RunAdapter lifecycle and existing durable Broker, isolated policy worker, pure bounded scorer, NativeCapture, owned process stop and final evaluator.",
+    "Generation uses the exact source prompt whitelist and intake. Central per-slot generation roots replace source neutral UUID roots; no OS or provider-metadata isolation is claimed.",
+    "Private panel scoring is recomputed from native episode evidence because common Evaluations.result does not pre-label source scoring/reporting fields. Missing or technical episodes cannot provide a complete mean.",
+    "The source driver outer process shell is replaced by injected synchronous package orchestration. Owned generator stop receipts are persisted before verification; control-flow interruptions propagate.",
+    "All four slot failures are retained without refill; bank freeze precedes V; current S measures A after freeze, R measures A before subsequent generation.",
+    "The common final evaluator may run F2 concurrently rather than the original sequential study subprocess. Reserved starts, bound policy, per-episode horizon/deadline and complete-panel scoring are preserved.",
+    "No actual model/CLI/JAX/game runtime qualification is included in the focused tests.",
+    "Explicit named technical qualification profiles use 4000 frames, 900 seconds, K4 and 25-decision A/V/F. Scientific profile declarations and defaults remain unchanged. Final episode subprocesses now run serially to limit compilation memory."
+  ]
+}

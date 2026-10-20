@@ -7,14 +7,16 @@ same work locally and on GitHub. Experiments currently run on one local machine.
 
 1. Read [PROJECT_STATE.md](PROJECT_STATE.md) and [BRANCHES.md](BRANCHES.md).
 2. For documentation, evidence indexing or coordination, branch from `main`.
-3. For runtime or policy changes, branch from the matching implementation tip,
+3. For common-core changes, branch from main in a separate worktree. For historical
+   runtime or policy changes, branch from the matching implementation tip,
    pin that commit and record the inherited contract. Use `work/<topic>`. Carry
    current onboarding into a branch whose base predates it.
 4. Commit code and relevant artifacts, then push for review. Merge overview and
-   coordination updates into `main`; runtime changes belong on the matching
-   implementation branch.
+   coordination and qualified common-core updates into `main`; historical runtime
+   changes belong on their matching implementation branch.
 
-Keep distinct scaffolds and the two original foundries separate. `history/`
+Keep the two original foundries and historical source contracts separate. The
+adopted current scaffolds share the core on main. `history/`
 and `history-local/` preserve exact old states; create new branches from them.
 
 ## Local execution

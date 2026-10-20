@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "profile_id": "pi-v1-frostbite-source-v1",
+  "source_commit": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+  "matrix_rows": [
+    "operations/pi-adapter"
+  ],
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/EXPERIMENT.json",
+    "sha256": "51f25a276434876d55b7c11259f9c8af495d794bc5517573f95b462f03851aa9"
+  },
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "2383623bd7efbaf71f4d652590da1e4414688f79ecf4d37b89357661a145488a"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "MODEL.md",
+    "FRONTIERS.md",
+    "STOP.json",
+    "lab.py",
+    "environment.py",
+    "policy_bundle.py",
+    "instruments.py",
+    "INSTRUMENTS.md",
+    "repair.py",
+    "REPAIR.md"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "c11542c6069cff5dc02fe0df16c46d1cb3812b4cbccfb4569c3676dde9a89a42"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "06b1d59bdef792caad52980a98f80e33970ff0c600e70f210d626f36fea106a1"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/GAME.md",
+      "sha256": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "ac9cb0839bbe86b7d2e2e1dc58cb6ceff5846e6feae3362e95b2f032132a23f9"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MODEL.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MODEL.md",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a"
+    },
+    "FRONTIERS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/FRONTIERS.md",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70"
+    },
+    "STOP.json": {
+      "source_path": "research/jaxatari/scaffolds/template/STOP.json",
+      "sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "e0feb00336c24604f4aa178e1ab16f202ca8641c3e73ba325d346740e1b1ba15"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "ec3ed00054e380d7bc872095e4d233dc6a46b773527787a3fe5839054391f228"
+    },
+    "policy_bundle.py": {
+      "source_path": "research/jaxatari/scaffolds/template/policy_bundle.py",
+      "sha256": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a"
+    },
+    "instruments.py": {
+      "source_path": "research/jaxatari/scaffolds/template/instruments.py",
+      "sha256": "9b10a9812bdc4b917d217ae71670f1375086d532b5acb12cec31c2a34f988358"
+    },
+    "INSTRUMENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/INSTRUMENTS.md",
+      "sha256": "ecbfb57a246983cded6b93f02406fe4d399f11508beb513d4f168f8464676c69"
+    },
+    "repair.py": {
+      "source_path": "research/jaxatari/scaffolds/template/repair.py",
+      "sha256": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+    },
+    "REPAIR.md": {
+      "source_path": "research/jaxatari/scaffolds/template/REPAIR.md",
+      "sha256": "af7afcda36c4eb60bdf1edc123c3bfb97dfc6f312d517327369f152f2b853747"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/SCHEMA.md",
+      "sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c"
+    }
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "8d76764814da3d174597296ededf5b4e02c5c5082b2c152a523abfd68749c6e3"
+  },
+  "source_broker": {
+    "source_path": "research/jaxatari/scaffolds/common/broker.py",
+    "sha256": "be8d33e5a4fa33bd0bca7ed1f0746a0b6d6447260c4bf05ab85e50f5c0a5600f"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "539cec1ae00038978f11370930920841a2768a157bc474935379f3fb4e5799fd"
+  },
+  "source_panels": {
+    "source_path": "research/jaxatari/scaffolds/common/broker.py",
+    "sha256": "be8d33e5a4fa33bd0bca7ed1f0746a0b6d6447260c4bf05ab85e50f5c0a5600f"
+  },
+  "source_experiments": {
+    "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+    "sha256": "0926337d37e83e776b96941732ccea6c7e24df12840ad4a23c93ba321a96c52c"
+  },
+  "source_evaluations": {
+    "source_path": "research/jaxatari/scaffolds/common/evaluations.py",
+    "sha256": "646cd87ce649cab9d65d45577b2c37354feef35c850e3bc01d598a95e9746607"
+  },
+  "source_pi_adapter": {
+    "source_path": "research/jaxatari/pi-adapter/adapter.mjs",
+    "sha256": "5cf608f1c548ab8cb8c619e96102c30bf20ffe647fd9c9aec9f7dcc58aeefa96"
+  },
+  "source_pi_runner": {
+    "source_path": "research/jaxatari/pi-adapter/runner.mjs",
+    "sha256": "115ff4d38370a784829492d4ea4a20a43a2614392b8bedb23565b878d99394a8"
+  },
+  "source_pi_closure": {
+    "source_path": "research/jaxatari/pi-adapter/source_closure.py",
+    "sha256": "1f7474f1e8dbeea8dcbe676e1ba145f26d4b292ef08909c77838610cb8bb7998"
+  },
+  "source_pi_runtime_pin": {
+    "source_path": "research/jaxatari/pi-adapter/runtime-pin.json",
+    "sha256": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086"
+  },
+  "source_pi_os_qualification": {
+    "source_path": "research/jaxatari/pi-adapter/os-qualification.json",
+    "sha256": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924"
+  },
+  "method_contract": {
+    "source_scaffold_version": "4.1.2-20M",
+    "source_export_learning_frames_default": 100000,
+    "source_export_learning_frames_ceiling": 1000000,
+    "provider": "openai-codex",
+    "model_and_reasoning_effort": "explicit recipe selection; no static model or fallback",
+    "pre_reservation_identity": "host-dependent; inspect and freeze before allocation, never a static profile fixture",
+    "process_closure": "source-owned-live-tree-only; naturally exited root refuses freeze",
+    "credential_provisioning": "explicit optional pi_auth_source, private exclusive auth.json copy 0600",
+    "public_tool_names": [
+      "exec_command"
+    ],
+    "builtin_sdk_tools": false,
+    "resource_discovery": false,
+    "auto_retry": false,
+    "auto_compaction": false,
+    "cache_warming": "off",
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    },
+    "public_history_bytes": 536870912,
+    "private_event_scope": "source v1 raw private SDK events; not v2 bounded metadata",
+    "source_export_options": {
+      "learner_backend": "pi",
+      "provider": "openai-codex"
+    },
+    "required_shared_integrations": [
+      "PUBLIC_HISTORY_BYTES template substitution from public_history_bytes"
+    ]
+  }
+}

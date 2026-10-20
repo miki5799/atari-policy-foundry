@@ -7,6 +7,20 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Aktueller gemeinsamer Forschungskern — 20. Oktober 2026
+
+`paper` und `core` zeigen auf `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` / `tools/run_core.py`.
+Die fünf aktuellen Profile und drei technischen Qualifikationsprofile sind
+explizit zugelassen; andere Entwicklungsprofile sind nicht automatisch freigegeben.
+[Standardbefehle](PAPER_SCAFFOLDS.md) und
+[Abnahmebelege](../research/jaxatari/coordination/core-qualification-20261020/README.md).
+
+Für diesen Kern ist Abschlusskompression nach bestätigtem Ende der eigenen
+Schreiber aktiv. Die folgenden älteren Pins und Migrationsbelege beschreiben
+ihren damaligen Umfang; insbesondere ist die alte paper-Zuordnung 393103ab
+ersetzt. Andere historische Routen bleiben unverändert. Diese Aktivierung
+behauptet keine automatische Kompression fremder historischer Laufprozesse.
+
 ## Ablage und Autorität
 
 ```text

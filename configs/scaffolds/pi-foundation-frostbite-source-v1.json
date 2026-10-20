@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "id": "pi-foundation-frostbite-source-v1",
+  "source_commit": "fd486b4123f311013165729f5a72da6d80f045a0",
+  "source_config": "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json",
+  "game": "frostbite",
+  "controller": "autonomous",
+  "backend": "pi",
+  "action_repeat": 4,
+  "sticky_probability": 0.0,
+  "startup_noops": null,
+  "native_seed_mapping": "v4-split-first",
+  "learning_seconds": 7200,
+  "learning_native_frames": 100000,
+  "final_max_decisions": 50000,
+  "final_timeout_seconds": 7200,
+  "final_panel_size": 4,
+  "panels": {
+    "exploration": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "validation-a": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "validation-b": [
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ]
+    ]
+  },
+  "policy_format": "single-file",
+  "selection": "learner-submitted",
+  "research_artifacts_required": false,
+  "readiness": "development-assembly-not-production-qualified",
+  "source_exporter_contract": "foundation-v1",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history"
+  ],
+  "public_api": "baseline-a2",
+  "capsule": {
+    "assets": "pi-foundation-frostbite-source-v1",
+    "public_files": [
+      "AGENTS.md",
+      "RUN.md",
+      "GAME.md",
+      "TOOLS.md",
+      "lab.py",
+      "environment.py"
+    ]
+  },
+  "panel_contract": {
+    "reusable_kind": "exploration",
+    "max_reusable_seeds": 8,
+    "max_selection_seeds": 8,
+    "max_protected_seeds": 8,
+    "prerequisites": {
+      "validation-b": [
+        "validation-a"
+      ]
+    }
+  },
+  "completion": {
+    "required_artifacts": [],
+    "required_folds": {
+      "validation-a": 1,
+      "validation-b": 1
+    },
+    "stop_certificate": "none"
+  },
+  "history_capacity": "bounded-durable-foundation",
+  "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+  "frozen_research_artifacts": [
+    "MEMORY.md",
+    "MODEL.md",
+    "FRONTIERS.md",
+    "STOP.json",
+    "LEARNING_REPORT.md"
+  ],
+  "post_final_identity_drift": "report-limitations",
+  "hns_reference_status_field": true,
+  "public_history_bytes": 536870912,
+  "backend_options": {
+    "provider": "openai-codex",
+    "pi_adapter_revision": "foundry-pi-adapter-event-v2.1",
+    "broker_contract": {
+      "public_api": "baseline-a2",
+      "policy_format": "single-file",
+      "capabilities": [
+        "evaluation",
+        "sessions",
+        "public-history"
+      ]
+    },
+    "pi_event_revision": "foundry-pi-events-v2.1",
+    "pi_event_contract": {
+      "schema": "foundry-pi-event-storage-v1",
+      "log_bytes": 67108864,
+      "event_slots": 4096,
+      "streams": 16,
+      "max_event_bytes": 16384,
+      "control_bytes": 65536,
+      "archive_reserve_bytes": 76546048,
+      "admission": "nonrefundable-worst-case-event-slots",
+      "reopen": "orderly-closed-writer-only-crash-owner-unknown-refused",
+      "scope": "metadata-only-SDK-session-tool-output-and-other-run-storage-excluded"
+    },
+    "pi_event_contract_sha256": "9a8e368eba4b024852e787eafaf78ff2e29d2dbbc58d001314ec7648ed03d4be"
+  },
+  "scaffold_version": "jaxatari-baseline-A3.2-foundation.1",
+  "scaffold_revision": "jaxatari-baseline-A3.2-foundation-pi.1",
+  "pi_foundation_revision": "jaxatari-foundation-pi.1",
+  "resource_contract": "native-frames-primary-wall-safety-v1",
+  "final_episode_native_frames": 200000,
+  "storage_revision": "a3.2-bounded-storage.1",
+  "storage_contract": {
+    "schema": "foundry-bounded-storage-v1",
+    "learning_frame_ceiling": 100000,
+    "history_bytes": 536870912,
+    "history_rows": 104096,
+    "history_branches": 4096,
+    "receipt_bytes": 1073741824,
+    "receipts": 116384,
+    "request_raw_bytes": 300000,
+    "response_raw_bytes": 314572800,
+    "checkpoint_bytes": 536870912,
+    "ledger_reservations": 100000,
+    "database_bytes": 3221225472
+  },
+  "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+  "broker_state_contract": "a3.2-durable-storage-v1",
+  "scoring_contract": {
+    "revision": "jaxatari-bounded-raw-return-v1",
+    "native_frame_horizon": 200000,
+    "max_decisions": 50000,
+    "action_repeat": 4,
+    "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+    "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+    "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+    "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+  },
+  "return_aggregation": "bounded-complete-panel-primary"
+}

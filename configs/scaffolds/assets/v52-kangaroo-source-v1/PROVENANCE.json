@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "profile_id": "v52-kangaroo-source-v1",
+  "source_commit": "6b16431706f7fd5aa723be18794ed5010e074ea0",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "9ac210357eeabf5744cc4c834489e977aa9d899567b0bdcfcbb6dafd9e2ff0e8"
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/kangaroo/EXPERIMENT.json",
+    "sha256": "d7e04f7c6dd06c271d4562c351906bee3a9ba8db4632dc9eb1f60545115bba73",
+    "asset": "SOURCE_CONFIG.json"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "901fffe9968390e6e8102e6c925fe2f391aae72f3673f0e2717384f7b1f7e22b"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "1a835395445d673b85175187130295e80602516ee0d926c6f54c36d00f3e91e2"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/kangaroo/GAME.md",
+      "sha256": "841a6a4b680ad8bd5d9a9768fb7a6f6513e852ff1cb3af14050c76c9b767dd89"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "c747444dbfd112ba954a38c60a234ccf892dd15ad0edb2ed6dc7fb2a89d1023e"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "7cb017589a4aef900b31d6b288ea849eb3ce652a90a429e86d060941c1d82c23"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "54eefbdb7923d7085567d14a9658a9b7d45537457bac58242a64bacdeb4ebcd9"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/kangaroo/SCHEMA.md",
+      "sha256": "c360a2601d7a8870200af25cf17f5f4c11bff234c22a370ddfa09a245d048338"
+    }
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "e7610dfa8529778ed09e53432ea59891f99af2d780dbdebef1a0b2d0b962eefa"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "c7fb9081c0c15e836eede7b5eaf9c5e80e3d07fe578751fa1b89daecde0d73c7"
+  },
+  "source_projection": {
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "sha256": "4f3c4361ba78cf620b95579f72ea191a7134f26032394424154f9274d56b96c9"
+  },
+  "method_contract": {
+    "source_game": "kangaroo",
+    "observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    }
+  },
+  "binding": {
+    "parent_profile": "v52-frostbite-source-v1",
+    "source_exporter_game_allowed": true,
+    "source_config_scope": "per-game",
+    "source_projector_branch_ast_sha256": "f5f1ff4ec8cb6fe5ec61d7c4494764cb5d1bc14ce12f8639330ec0a3bfdadd4f",
+    "source_observation_version": "jaxatari-kangaroo-semantic-objects-v1",
+    "public_18_to_native": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "admission": "candidate-pending-root-review"
+  }
+}

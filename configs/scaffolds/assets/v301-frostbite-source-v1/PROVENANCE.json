@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "profile_id": "v301-frostbite-source-v1",
+  "source_commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "5027afe7aef99dcee6fe0a190541294d9ebd5641d52953f87a1b04b12f37dbdf"
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json",
+    "sha256": "00d1442b27a3a1461dbab68ce082d163adaf92031a5290cf877ffb6ae96fd27b"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "d22d606b51f0f25108862f7bba15b353398f0d29f29b4cbbee7996855c2cdb9a"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "8e4eb9587d69b89342f548e96cf953f65ed3d1d153329ebde134087b670665e7"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/GAME.md",
+      "sha256": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "e06c26fa1bcd3f05a27d84a4b2057b34723e6f6fc3b7855c0a5bdd15b90f4eae"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "8a770bb854ba76c3559655f2cb33af1898f05abe80d3fc2dbcc3aa202e95ff72"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "c461d2910283edc17704477da5a3c06c8ec4486b71ab3b96b9197ef0897e3b20"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/SCHEMA.md",
+      "sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c"
+    }
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "81478bbf3a838140f87ce4769a8c273593eb6d20eb44a5add92d81c24dfafea5"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "4873fb99c997534e2c37f582da8334ce49ec7719d1e5b49f5aa768565ff96862"
+  },
+  "source_broker": {
+    "source_path": "research/jaxatari/scaffolds/common/broker.py",
+    "sha256": "5dd8c07691dfe1f5b84c06a3005d8bed25301c0fe779593313fd6365907fbfc1"
+  },
+  "source_experiments": {
+    "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+    "sha256": "e2d0d8be731dd94f13329f04498e4eedc63a3625cc6a834b9da3bbaf14059f3e"
+  },
+  "source_evaluations": {
+    "source_path": "research/jaxatari/scaffolds/common/evaluations.py",
+    "sha256": "1aadd6cbdfe0dcc42cda4fb2e80ee7996a41828a7ca81719ca3ab18b6d5f4409"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "prepared-not-launched",
+  "game": "montezumarevenge",
+  "branch": "montezuma-v3.0.1",
+  "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+  "observation_version": "jaxatari-montezumarevenge-semantic-objects-v1",
+  "backend": "cpu",
+  "diagnostic_access": "public-observations-and-opaque-clones",
+  "learning_seconds": 7200,
+  "native_frame_budget": 1000000,
+  "development_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "evaluation_seeds": null,
+  "evaluation_max_decisions": 200000,
+  "evaluation_episode_timeout_seconds": 7200,
+  "model": null,
+  "reasoning_effort": null,
+  "learner_started": false,
+  "note": "Budget defaults only. Reserve a fresh run/panel and pin model/runtime before launching. Never give this coordinator config to the learner.",
+  "scaffold_version": "3.0.1",
+  "scaffold_base_commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
+  "entrypoint": "JAXATARI.md"
+}

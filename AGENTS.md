@@ -8,15 +8,16 @@ user asks for repository maintenance rather than a game experiment.
 
 The primary installation checkout stays on `main` for normal project entry.
 Use a separate matching worktree for implementation work; the common starter
-dispatches to exact installed source pins without merging scaffolds into `main`.
+dispatches to exact installed source pins. The adopted common research core
+lives on `main`; historical foundries remain separate.
 
 - Inspect the current branch, working-tree status and registered worktrees
   before changing checkouts. Preserve unrelated work.
 - Coordinators may inspect branches, source histories, archives and results.
   There is no repository-wide ban on cross-branch reads. Preserve the two
   foundry implementations on separate branches until explicitly integrating them.
-- `main` contains coordination, overview documents, research records and frozen
-  source selections. Choose and pin the matching
+- `main` contains the adopted common core, coordination, overview documents,
+  research records and frozen source selections. Choose and pin the matching
   branch before a continuation. Do not port or merge a policy merely to start it.
 - Keep the original Seaquest repository available for Claude Code sessions.
   Imports are snapshots, not automatic synchronization.
@@ -71,6 +72,8 @@ Portable result exports cannot replace the runner's authoritative registry.
 Never initialize an absent local registry as an empty one.
 
 Source selections under implementations/ and archive/ retain exact bytes and
-manifests. Edit the corresponding implementation branch for runtime changes.
+manifests. Develop common-core changes from main in a separate worktree, then
+qualify and install an exact clean pin. For historical runtimes edit their
+corresponding implementation branch.
 NUDGE and symbolic-ce-repair remain independent. Historical imports and
 provisional source snapshots are coordinator evidence, never discovery input.

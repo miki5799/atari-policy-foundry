@@ -1,0 +1,142 @@
+{
+  "authoritative_index_sha256": "818ec17acfa3a3b72b064de11fd77c3bd73e7c180b7eef48cae89f0c091b31f4",
+  "authoritative_registry_sha256": "356b2810ed2288909ae132367fc7802d6ce2c6873258196e71e4055db3d5ad29",
+  "ok": true,
+  "read_evidence_unchanged": true,
+  "runs": [
+    {
+      "compressed_files": 21,
+      "controller": "autonomous",
+      "dashboard_state": "completed",
+      "exporter_policy_files": 1,
+      "learner_exit_code_projection": {
+        "native_evidence": "Unchanged private/learner-status.json and private/frozen/freeze.json",
+        "native_exit_field": "native_learner_exit_code",
+        "reason": "verified-held-finish-owned-stop",
+        "scope": "Legacy reader classifier only; null is not a native exit code"
+      },
+      "legacy_learner_exit_code": null,
+      "model": "gpt-6.1-sol",
+      "native_learner_exit_code": -9,
+      "ok": true,
+      "ownership_scope": "Adapter-owned writers only; receipt makes no host-wide process claim.",
+      "parent_profile": "paper-autonomous-trajectory-kingkong-v1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-autonomous-20261020-01",
+      "policy_sha256": "f428b5f6700b9c5381f3d583a98b5275e607e32448ae0cae3971e96fa6941b05",
+      "profile": "qualification-autonomous-trajectory-kingkong-v1",
+      "raw_returns": [
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002016
+        },
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002017
+        }
+      ],
+      "reasoning_effort": "xhigh",
+      "result_status": "completed",
+      "run_id": "core-qual-autonomous-20261020-01",
+      "score_scope": "Technical path qualification only; raw horizon returns are not paper scores.",
+      "source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+      "technical_boundary": {
+        "absence_scope": "Immediate recorded public status reports zero consumed evaluation attempts; no wider frame-effect claim.",
+        "attempts_consumed_after_refusal": {
+          "exploration": 0,
+          "validation-a": 0,
+          "validation-b": 0
+        },
+        "path": ".runs/kingkong/core-qual-autonomous-20261020-01/capsule/technical-boundary-check.json",
+        "retained_broker_evidence": {
+          "error": "request_rejected_or_technical_error",
+          "request_path": ".runs/kingkong/core-qual-autonomous-20261020-01/capsule/mailbox/requests/a82f17eb519147b18967b0ee75aaaa6b.json",
+          "request_sha256": "22adf0c6ce079fd79aaff1f9f062d1af0eb35e7eb5bd2f944053e6c5f9603fc5",
+          "response_path": ".runs/kingkong/core-qual-autonomous-20261020-01/capsule/mailbox/responses/a82f17eb519147b18967b0ee75aaaa6b.json",
+          "response_sha256": "a3a93d4ce9a610cedc95eecdfd87286c6ac050368498749acf5e6f533d5d9c8f"
+        },
+        "sha256": "bc07cbc48585c187a094d878f3d3894aa2e8728fc688ca7868b5a8a1debcf9f3",
+        "status": "verified"
+      },
+      "technical_only": true
+    },
+    {
+      "compressed_files": 68,
+      "controller": "controlled-search",
+      "dashboard_state": "completed",
+      "exporter_policy_files": 1,
+      "learner_exit_code_projection": null,
+      "legacy_learner_exit_code": null,
+      "model": "gpt-6.1-sol",
+      "native_learner_exit_code": null,
+      "ok": true,
+      "ownership_scope": "Adapter-owned writers only; receipt makes no host-wide process claim.",
+      "parent_profile": "current-search-independent-kingkong-v1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-search-s-20261020-01",
+      "policy_sha256": "c03e9118f7238ff616995c342028dc3440f5d9fe4692a6a8ece53926cec99930",
+      "profile": "qualification-search-independent-kingkong-v1",
+      "raw_returns": [
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002023
+        },
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002024
+        }
+      ],
+      "reasoning_effort": "xhigh",
+      "result_status": "completed",
+      "run_id": "core-qual-search-s-20261020-01",
+      "score_scope": "Technical path qualification only; raw horizon returns are not paper scores.",
+      "source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+      "technical_boundary": {
+        "status": "not-applicable"
+      },
+      "technical_only": true
+    },
+    {
+      "compressed_files": 68,
+      "controller": "controlled-search",
+      "dashboard_state": "completed",
+      "exporter_policy_files": 1,
+      "learner_exit_code_projection": null,
+      "legacy_learner_exit_code": null,
+      "model": "gpt-6.1-sol",
+      "native_learner_exit_code": null,
+      "ok": true,
+      "ownership_scope": "Adapter-owned writers only; receipt makes no host-wide process claim.",
+      "parent_profile": "current-search-revision-kingkong-v1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-search-r-20261020-01",
+      "policy_sha256": "c03e9118f7238ff616995c342028dc3440f5d9fe4692a6a8ece53926cec99930",
+      "profile": "qualification-search-revision-kingkong-v1",
+      "raw_returns": [
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002030
+        },
+        {
+          "outcome": "decision_guard",
+          "return": 0.0,
+          "seed": 100002031
+        }
+      ],
+      "reasoning_effort": "xhigh",
+      "result_status": "completed",
+      "run_id": "core-qual-search-r-20261020-01",
+      "score_scope": "Technical path qualification only; raw horizon returns are not paper scores.",
+      "source_commit": "c67ed5a91070c231ec1da1f34a0ac76cdc47331f",
+      "technical_boundary": {
+        "status": "not-applicable"
+      },
+      "technical_only": true
+    }
+  ],
+  "schema": "technical-live-readback-v1",
+  "scope": "Read-only technical path acceptance; no scientific paper score, model/game execution, reservation or file publication.",
+  "technical_only": true
+}

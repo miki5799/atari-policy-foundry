@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_ref": "jaxatari-scaffold-v4.1.2",
+  "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+  "purpose": "Shared A2/v412 engine; source provenance plus explicit profile adaptations.",
+  "files": [
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+      "source_sha256": "acd918d35157f8089aac6391066711667c7b80d68ecf72288e04020b4562a1ac",
+      "ported_path": "src/jaxatari_harness/capabilities/experiments.py",
+      "ported_sha256": "3f72047240c419d70c31f4fa07ff6bcba58fdc47f10bbde356f3e5924c3b3e9e",
+      "changes": [],
+      "integration_changes": [
+        "A2 protected reset selection and trusted synchronous worker support; profile-specific max_decisions field",
+        "Classic max_decisions/decisions and learning-only sticky reseed restore; exact v414 per-million-frame history capacity"
+      ],
+      "additional_source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "additional_source_sha256": "f82e6dcd9af5d3259480f4b97a336788cb6455600fa2d13372c4fc3a061e252b",
+      "additional_sources": [
+        {
+          "commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+          "path": "research/jaxatari/scaffolds/common/experiments.py",
+          "sha256": "f82e6dcd9af5d3259480f4b97a336788cb6455600fa2d13372c4fc3a061e252b"
+        },
+        {
+          "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+          "path": "research/jaxatari/scaffolds/common/experiments.py",
+          "sha256": "04b8bcf639e63629a635806b83d46e39fbff90a3f565fb91b05a44d91fb03f2c"
+        }
+      ]
+    },
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/scaffolds/common/evaluations.py",
+      "source_sha256": "bfdaf1144cb828a8385ff53ea75a1a57a2602ec8e327dd7247ae88ea97b764c5",
+      "ported_path": "src/jaxatari_harness/capabilities/evaluations.py",
+      "ported_sha256": "93f77b7a4324fa643d515e4206a23b5cd8235479d53ce4777b4932c7f698731b",
+      "changes": [
+        {
+          "before": "from experiments import ExperimentError, integer",
+          "after": "from .experiments import ExperimentError, integer"
+        }
+      ],
+      "integration_changes": [
+        "A2 protected preflight/claim, retained job quota/release and field names; v412 pool/persisted jobs; one shared scheduler and worker loop"
+      ],
+      "additional_source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "additional_source_sha256": "b656bbd41aa3d0eae6f816109b2a24637c4f1aca7a67b409fafe7c829b84a9f0"
+    }
+  ],
+  "added_files": [
+    "src/jaxatari_harness/capabilities/__init__.py"
+  ],
+  "history": {
+    "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+    "implementation": "Embedded in Experiments; upstream has no separate history.py.",
+    "changes": []
+  },
+  "natural_control_provenance": "../NATURAL_PROVENANCE.json",
+  "session_profile_sources": [
+    "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
+    "c3175adb24a8c14735f7804d7ffbfb933db88634",
+    "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851"
+  ]
+}

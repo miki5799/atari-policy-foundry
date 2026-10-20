@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "source_ref": "jaxatari-scaffold-v4.1.2",
+  "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+  "purpose": "One shared policy process and capture implementation, with explicit A2 and v4.1.2 policy contracts.",
+  "files": [
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/policy_process.py",
+      "source_sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "ported_path": "src/jaxatari_harness/policies/policy_process.py",
+      "ported_sha256": "d6ea3dac542405b958d45a89f88f09a8ed0fe666a23d13691a67081f7e560790",
+      "changes": [
+        {
+          "before": "\"\"\"Fail-closed macOS Seatbelt isolation for public-observation policies.\n\nPolicyProcess(source).act({\"objects\": [...], \"episode_step\": n}) -> int.\nCall reset() between episodes and close() when done, or use a context manager.\nThe worker receives source over stdin and can read only the trusted worker,\nPython runtime and system libraries. It cannot read the repo, write files,\n",
+          "after": "\"\"\"Fail-closed macOS Seatbelt isolation for public-observation policies.\n\nPolicyProcess(source).act({\"objects\": [...], \"episode_step\": n}) -> int.\nThe trusted caller selects single-file (Policy/int) or python-bundle\n(make_policy or Policy/action names) before the worker reads submitted source.\nCall reset() between episodes and close() when done, or use a context manager.\nThe worker receives source over stdin and can read only the trusted worker,\nPython runtime and system libraries. It cannot read the repo, write files,\n"
+        },
+        {
+          "before": "import sys\nimport time\n\nROOT = Path(__file__).resolve().parents[2]\nDEFAULT_PYTHON = ROOT / \".local/jaxatari/venv/bin/python\"\n\n\nclass PolicyError(RuntimeError):\n",
+          "after": "import sys\nimport time\n\nfrom ..installation import local_root\n\nROOT = Path(__file__).resolve().parents[3]\nDEFAULT_PYTHON = local_root() / \"venv/bin/python\"\n\n\nclass PolicyError(RuntimeError):\n"
+        },
+        {
+          "before": "\n\nclass PolicyProcess:\n    def __init__(self, source: str, *, python=None, timeout=2.0):\n        self.process = None\n        self.selector = None\n        self.buffer = bytearray()\n        self.timeout = float(timeout)\n        if not 0 < self.timeout <= 30:\n            raise ValueError(\"Invalid policy response timeout\")\n        if not isinstance(source, str) or len(source.encode()) > 1024**2:\n",
+          "after": "\n\nclass PolicyProcess:\n    def __init__(self, source: str, *, python=None, timeout=2.0,\n                 policy_contract=\"python-bundle\"):\n        self.process = None\n        self.selector = None\n        self.buffer = bytearray()\n        self.timeout = float(timeout)\n        if policy_contract not in (\"single-file\", \"python-bundle\"):\n            raise ValueError(\"Invalid policy contract\")\n        if not 0 < self.timeout <= 30:\n            raise ValueError(\"Invalid policy response timeout\")\n        if not isinstance(source, str) or len(source.encode()) > 1024**2:\n"
+        },
+        {
+          "before": "        profile = sandbox_profile(executable, prefix, worker)\n        try:\n            self.process = subprocess.Popen(\n                [str(executable), \"-I\", \"-S\", \"-B\", str(worker), profile],\n                stdin=subprocess.PIPE, stdout=subprocess.PIPE,\n                stderr=subprocess.DEVNULL, cwd=str(prefix),\n                env={\"PATH\": \"/usr/bin:/bin\", \"LANG\": \"C\"},\n",
+          "after": "        profile = sandbox_profile(executable, prefix, worker)\n        try:\n            self.process = subprocess.Popen(\n                [str(executable), \"-I\", \"-S\", \"-B\", str(worker), profile, policy_contract],\n                stdin=subprocess.PIPE, stdout=subprocess.PIPE,\n                stderr=subprocess.DEVNULL, cwd=str(prefix),\n                env={\"PATH\": \"/usr/bin:/bin\", \"LANG\": \"C\"},\n"
+        }
+      ]
+    },
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/policy_worker.py",
+      "source_sha256": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+      "ported_path": "src/jaxatari_harness/policies/policy_worker.py",
+      "ported_sha256": "676a2b485aaa723b50cccddc20808e7dae174bb4fd517f6d5284cca3fc27a50f",
+      "changes": [
+        {
+          "before": "\"\"\"Private JSONL worker for policy_process; run only behind its OS sandbox.\n\nA frozen source file/bundle defines make_policy() or Policy(), act(observation)\nand optionally reset(). The observation contains objects and episode_step only.\nNo simulator, episode seed, clone handle or evaluation metadata is transferred.\n\"\"\"\nimport contextlib\n",
+          "after": "\"\"\"Private JSONL worker for policy_process; run only behind its OS sandbox.\n\nA trusted argv contract selects Policy()/integer actions or the richer\nmake_policy()/Policy()/action-name interface. Both optionally define reset().\nThe observation contains objects and episode_step only.\nNo simulator, episode seed, clone handle or evaluation metadata is transferred.\n\"\"\"\nimport contextlib\n"
+        },
+        {
+          "before": "    library.sandbox_init.restype = ctypes.c_int\n    error = ctypes.c_char_p()\n    profile = sys.argv[1].encode()\n    if library.sandbox_init(profile, 0, ctypes.byref(error)) != 0:\n        raise RuntimeError(\"Cannot seal worker process permissions\")\n    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n",
+          "after": "    library.sandbox_init.restype = ctypes.c_int\n    error = ctypes.c_char_p()\n    profile = sys.argv[1].encode()\n    policy_contract = sys.argv[2]\n    if policy_contract not in (\"single-file\", \"python-bundle\"):\n        raise ValueError(\"Invalid policy contract\")\n    if library.sandbox_init(profile, 0, ctypes.byref(error)) != 0:\n        raise RuntimeError(\"Cannot seal worker process permissions\")\n    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n"
+        },
+        {
+          "before": "                    category = \"initialization\"\n                    exec(code, namespace)\n                    category = \"interface\"\n                    factory = namespace.get(\"make_policy\")\n                    if not callable(factory):\n                        factory = namespace.get(\"Policy\")\n                    if not callable(factory):\n                        raise TypeError(\"A callable make_policy() or Policy() is required\")\n                    category = \"initialization\"\n                    policy = factory()\n                    category = \"interface\"\n",
+          "after": "                    category = \"initialization\"\n                    exec(code, namespace)\n                    category = \"interface\"\n                    factory = namespace.get(\"Policy\")\n                    if policy_contract == \"python-bundle\" and callable(namespace.get(\"make_policy\")):\n                        factory = namespace[\"make_policy\"]\n                    if not callable(factory):\n                        message = (\"A callable Policy() is required\" if policy_contract == \"single-file\"\n                                   else \"A callable make_policy() or Policy() is required\")\n                        raise TypeError(message)\n                    category = \"initialization\"\n                    policy = factory()\n                    category = \"interface\"\n"
+        },
+        {
+          "before": "                    response = {\"ok\": True}\n                elif request[\"op\"] == \"act\" and policy is not None:\n                    action = policy.act(request[\"observation\"])\n                    if isinstance(action, str):\n                        names = (\"NOOP\", \"FIRE\", \"UP\", \"RIGHT\", \"LEFT\", \"DOWN\", \"UPRIGHT\", \"UPLEFT\", \"DOWNRIGHT\", \"DOWNLEFT\", \"UPFIRE\", \"RIGHTFIRE\", \"LEFTFIRE\", \"DOWNFIRE\", \"UPRIGHTFIRE\", \"UPLEFTFIRE\", \"DOWNRIGHTFIRE\", \"DOWNLEFTFIRE\")\n                        action = names.index(action)\n                    if type(action) is not int or not 0 <= action <= 17:\n",
+          "after": "                    response = {\"ok\": True}\n                elif request[\"op\"] == \"act\" and policy is not None:\n                    action = policy.act(request[\"observation\"])\n                    if policy_contract == \"python-bundle\" and isinstance(action, str):\n                        names = (\"NOOP\", \"FIRE\", \"UP\", \"RIGHT\", \"LEFT\", \"DOWN\", \"UPRIGHT\", \"UPLEFT\", \"DOWNRIGHT\", \"DOWNLEFT\", \"UPFIRE\", \"RIGHTFIRE\", \"LEFTFIRE\", \"DOWNFIRE\", \"UPRIGHTFIRE\", \"UPLEFTFIRE\", \"DOWNRIGHTFIRE\", \"DOWNLEFTFIRE\")\n                        action = names.index(action)\n                    if type(action) is not int or not 0 <= action <= 17:\n"
+        }
+      ]
+    },
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/scaffolds/template/policy_bundle.py",
+      "source_sha256": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+      "ported_path": "src/jaxatari_harness/policies/policy_bundle.py",
+      "ported_sha256": "c3d4de0fe06fba9006f7ec7a211f089034a7dab8d1de9cd40305f0ec768e19b6",
+      "changes": [
+        {
+          "before": "    return capture_policy(path)[0]\n\n\ndef freeze_policy(capsule, destination):\n    \"\"\"Select exactly one final entry and persist its captured source closure.\"\"\"\n    capsule, destination = Path(capsule), Path(destination)\n    options = [capsule / 'policy.py', capsule / 'policy']\n    selected = [p for p in options if p.exists() or p.is_symlink()]\n    if len(selected) != 1:\n",
+          "after": "    return capture_policy(path)[0]\n\n\ndef freeze_policy(capsule, destination, *, policy_contract=\"python-bundle\"):\n    \"\"\"Freeze the selected profile's final entry without executing its code.\n\n    A2 selects only policy.py and copies its exact bytes. The richer contract\n    selects exactly one policy.py or policy/ and persists its source closure.\n    \"\"\"\n    capsule, destination = Path(capsule), Path(destination)\n    if policy_contract not in (\"single-file\", \"python-bundle\"):\n        raise ValueError('invalid policy contract')\n    if policy_contract == \"single-file\":\n        policy = capsule / 'policy.py'\n        if policy.is_symlink() or not policy.is_file():\n            raise ValueError('leave a non-symlink policy.py')\n        source = policy.read_bytes()\n        if len(source) > MAX_SOURCE_BYTES:\n            raise ValueError('policy source budget exceeded')\n        digest = hashlib.sha256(source).hexdigest()\n        manifest = {'format': 'single-file', 'entrypoint': 'policy.py',\n                    'files': {'policy.py': digest}, 'packed_sha256': digest}\n        destination.mkdir(exist_ok=False)\n        (destination / 'policy.py').write_bytes(source)\n        (destination / 'policy-manifest.json').write_text(json.dumps(manifest, indent=2) + '\\n')\n        return manifest\n    options = [capsule / 'policy.py', capsule / 'policy']\n    selected = [p for p in options if p.exists() or p.is_symlink()]\n    if len(selected) != 1:\n"
+        },
+        {
+          "before": "            return False\n        if hashlib.sha256((destination / 'policy.py').read_bytes()).hexdigest() != manifest['packed_sha256']:\n            return False\n        root = destination / 'policy-sources'\n        actual = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()\n                  for p in root.rglob('*') if p.is_file()}\n",
+          "after": "            return False\n        if hashlib.sha256((destination / 'policy.py').read_bytes()).hexdigest() != manifest['packed_sha256']:\n            return False\n        if manifest['format'] == 'single-file':\n            return (manifest['entrypoint'] == 'policy.py'\n                    and manifest['files'] == {'policy.py': manifest['packed_sha256']}\n                    and not (destination / 'policy.py').is_symlink())\n        root = destination / 'policy-sources'\n        actual = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()\n                  for p in root.rglob('*') if p.is_file()}\n"
+        }
+      ]
+    }
+  ],
+  "added_files": [
+    "src/jaxatari_harness/policies/__init__.py"
+  ],
+  "additional_sources": [
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/policy_worker.py",
+      "source_sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "semantics": "A2 requires callable Policy() and strict Python integer actions 0..17."
+    },
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "source_sha256": "ad7b7ca89ccde1fb7ee59edc1efede8626645c6fb88edf9bb8e856d4aa512575",
+      "semantics": "A2 freezes only a non-symlink policy.py of at most 200000 bytes, copying exact source bytes."
+    }
+  ],
+  "contract_changes": [
+    "PolicyProcess defaults to python-bundle and validates explicit single-file/python-bundle selection before launch. The trusted selection is forwarded through worker argv, captured before submitted source, and does not depend on a learner environment variable.",
+    "The shared worker uses Policy only and strict integer actions for single-file; python-bundle retains make_policy precedence and exact action-name conversion.",
+    "freeze_policy defaults to original rich bundle selection. single-file copies only policy.py exact bytes, permits an unrelated policy directory, writes a hash manifest without executing source, and does not add a nonempty/syntax preflight absent from the original freeze gate.",
+    "verify_frozen_policy verifies the single-file hash/manifest and rejects a frozen policy symlink, while retaining existing rich bundle verification."
+  ],
+  "verification": {
+    "command": "PYTHONPATH=src python3 -m unittest discover -s tests/consolidation -p test_policy_contracts.py -v",
+    "result": "6 passed; actual macOS Seatbelt policy subprocesses, no simulator/model imports or execution.",
+    "environment": "Initial outer tool sandbox prevented nested Seatbelt initialization. Retried with approved outer-sandbox escalation while retaining the policy worker Seatbelt. No unsandboxed policy fallback.",
+    "scope": "New contract differences only; reuses unchanged policy process/security and bundle semantics evidence, not an environment or game-equivalence certification."
+  }
+}

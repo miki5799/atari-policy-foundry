@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+  "assets": [
+    {
+      "asset": "KINGKONG_BASE_BRIEF.md",
+      "origin": "frozen-technical-lifecycle-brief-v1",
+      "sha256": "bb929b32b26bba61b1b3291c519ac9827b4bb4b97093653d7335558d45fb4bba",
+      "technical_only": true,
+      "parent_profile": "current-search-revision-kingkong-v1"
+    },
+    {
+      "asset": "trusted/learner-model-catalog.json",
+      "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json",
+      "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+      "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
+    },
+    {
+      "asset": "trusted/learner-context-qualification.json",
+      "source_path": "research/jaxatari/scaffolds/learner-context-qualification.json",
+      "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+      "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+    }
+  ],
+  "adaptations": [
+    "Technical lifecycle qualification only; constant NOOP policy requested, not research strategy.",
+    "K4, A2/V3/F2, selection and input visibility retain the scientific parent contract; numeric bounds are the fixed named technical contract.",
+    "Qualified model catalog, CLI qualification, tool-free generation schema and sandboxed policy interface retain exact parent source bytes."
+  ],
+  "technical_only": true,
+  "parent_profile": "current-search-revision-kingkong-v1"
+}

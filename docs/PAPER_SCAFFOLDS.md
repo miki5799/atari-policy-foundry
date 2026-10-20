@@ -1,86 +1,63 @@
-# Current paper scaffolds on one source
+# Aktuelle Forschungsverfahren im gemeinsamen Kern
 
-Installed entry: `python3 tools/run_scaffold.py paper --profiles`.
-The `paper.py` commands below can be passed after `tools/run_scaffold.py paper`.
-Source commit: `393103abec904160477d7af1774167aa7024caa6`. Paths below are relative to its scaffold source.
+Seit 20. Oktober 2026 liegen Implementierung und Profile auf `main` unter
+`src/jaxatari_harness/` und `configs/scaffolds/`. Der Standardstarter führt die
+saubere installierte Version `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` aus. Diese fünf Verfahren sind der aktuelle
+Forschungsumfang, keine kanonische Festlegung aller zukünftigen Methoden.
 
-This implementation combines the current autonomous information experiments and
-controlled S/R search on the existing Foundation Broker/runtime. It does not
-merge the original foundries, rich v4 tooling, OpenCode, or the older fixed-C4
-regime bridge. Historical run files and source pins remain unchanged.
+| Kurzname | Verfahren |
+|---|---|
+| autonomous-blind | Autonom, kein Leistungsfeedback |
+| autonomous-scalar | Autonom, skalares Feedback |
+| autonomous-trajectory | Autonom, Leistungsfeedback und eigene History |
+| search-independent | Vier unabhängige Kandidaten, externe Auswahl |
+| search-revision | Vier Kandidaten mit eigener vorheriger Policy und Feedback |
 
-## Components
+Alle aktuellen Profile verwenden King Kong und GPT-6.1-Sol/xhigh. Exakte Budgets,
+Werkzeuge, Auswahl- und Finalregeln stehen im aufgelösten Rezept:
 
-- Shared execution: `common/broker.py`, durable storage, evaluation workers,
-  scoring, telemetry and run storage. InformationBoundary is optional and enforced
-  at request admission and final public response projection, not just in prompts.
-- Autonomous controller: `prepare.py` and `common/supervisor.py`.
-- Controlled search: `../studies/feedback-pilot-v1/search_driver.py` and its existing
-  StudyEvaluator. The generator receives no tools. A/V/F and selection stay private.
-- Named contracts: `common/paper_profiles.py`; user-facing recipe entry: `paper.py`.
+```sh
+python3 tools/run_scaffold.py paper --profiles
+python3 tools/run_scaffold.py paper inspect autonomous-trajectory --model gpt-6.1-sol --reasoning-effort xhigh
+python3 tools/run_scaffold.py paper start --help
+```
 
-The five current profiles are deliberately King Kong / Codex GPT-6.1-Sol xhigh.
-They are not a claim that historical results used identical regimes.
+Ein vollständiger Start auf der bezeichneten Forschungsmaschine:
 
-| Profile | Development | Information and selection |
-| --- | --- | --- |
-| autonomous-blind | 100K frames, 7200s, exploration2/A4/B4 | Neutral evaluation response, no history; submitted current policy |
-| autonomous-scalar | same | Scalar evaluation response, no history; submitted current policy |
-| autonomous-trajectory | same | Evaluation response plus own allowed history; submitted current policy |
-| search-independent | K4, 200K frames, 7200s, A2/V3 | Fresh independent generation inputs; private best V mean, lowest-slot tie |
-| search-revision | same | Own previous code and A mean; same private selection |
+```sh
+python3 tools/run_scaffold.py paper start autonomous-trajectory \
+  --run-id kingkong-trajectory-UNIQUE-ID \
+  --model gpt-6.1-sol --reasoning-effort xhigh \
+  --learner /Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex \
+  --python /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python \
+  --learner-auth-home /Users/mikaelhailu/.codex
+```
 
-All profiles use F2 with 200K frames per final episode. Existing exact deadlines,
-invalid-candidate handling, fold admission and accounting remain in their original
-controllers. Autonomous current-policy submission is not best-of-history. Search
-revision input is an experimental distinction, not operational Resume.
+`UNIQUE-ID` vor dem Start ersetzen. Für Search `search-independent` oder
+`search-revision` wählen und statt `--learner-auth-home` die Option
+`--auth-file /Users/mikaelhailu/.codex/auth.json` verwenden. Authentifizierungsdaten
+gehören weder in Git noch in öffentliche Exporte. `core` ist derselbe Einstieg.
 
-## Recipe interface
+`start` reserviert atomar, bereitet die Capsule vor, lernt, wählt die Policy,
+evaluiert auf separaten reservierten Starts und schließt ab. `reserve` und
+`execute <absoluter Runpfad>` trennen Vorbereitung und Ausführung bei Bedarf;
+`execute` ist keine allgemeine Wiederaufnahme abgeschlossener Runs.
+Der frühere `paper --recipe`-Aufruf ist kein aktueller Standardbefehl mehr.
 
-`paper.py --profiles` and `--describe <profile>` only inspect contracts.
-`paper.py --recipe <file> --check` validates without creating a run, reserving
-panels, reading provider credentials or starting a model/game. Check is default.
+Runs liegen ausschließlich in der gemeinsamen `.runs/<spiel>/<run-id>/`-Ablage.
+`run.json`, `config.json`, `private/status.json`, `private/result.json` und
+Katalogverweise bilden den Überblick; der ausgewählte Policy-Verweis wird vom
+Metadatenadapter veröffentlicht. Bulk-JSON/JSONL wird erst nach bestätigtem Ende
+der eigenen Schreiber verlustfrei komprimiert und geprüft. Kleine Metadaten
+bleiben lesbar. Abschlussfehler und wissenschaftliches Ergebnis sind getrennt.
 
-Autonomous JSON fields (no additional keys): `schema_version` (1), `profile`,
-`game` (kingkong), `run_id`, `development_folds`. Folds must be explicitly assigned
-by the study coordinator; recipes do not choose them. Model, reasoning, time,
-frames, telemetry and held finish are set by the profile, not inherited from the
-old game defaults. `--reserve` uses the existing reservation path without launch;
-`--start` uses the existing supervisor. These actions require the normal study
-contract and fresh-start checks; profile selection is not experiment authorization.
+Die drei `qualification-*`-Profile sind explizit technische Kleinstläufe mit
+reduzierten Budgets, keine Paperbedingungen. Andere Entwicklungsprofile im
+Resolver sind ohne gesonderte Aufnahme in die installierte Zulassungsliste
+nicht produktiv startbar. Historische `search-information`-/Foundation-/Backend-
+Varianten behalten ihre bisherigen Pins und sind keine nachträglich vereinheitlichten
+Methoden. Ihre Daten bleiben über die vorhandenen Leser zugänglich.
 
-Search fields: `schema_version` (1), `profile`, `plan` (a file path, relative to
-recipe if not absolute). The full existing private plan/receipt/source pins are
-still required. Profile and frozen arm must match. `--start` additionally passes
-`--approved-plan-sha256`, `--authorized-study-plan-sha256`, `--approval-reference`
-to the existing exact plan guard. No new seed allocator or weakened approval path
-is introduced. No `--reserve` for search.
-
-Autonomous configs bind the resolved paper profile and its hash, checked after
-JSON serialization and at supervisor reservation matching. Other supported legacy
-configurations retain their existing contract and are not falsely labelled as one
-of these exact profiles. Search writes `experiment-recipe.json` next to its frozen
-plan before child execution. Shared source closures include the profile code.
-
-## Completion is not archival
-
-The Broker's finish handshake and supervisor evaluation/result determine scientific
-completion; the Search controller's finished state determines search completion.
-Archive readiness is separate. This consolidation introduces no kernel fork guard,
-no global process baseline, no Resume option and no new definition of success.
-Existing deferred automatic compression remains a known operational limitation;
-it must not turn a valid scientific result into a failure or manufacture closure.
-
-## Compatibility
-
-Current Foundation and autonomous Information can share this source; current S/R
-search shares it as well. The old `search-information` route selects C4 with a
-100K budget and has different briefs/panels, so it deliberately keeps its separate
-historical successor. Standard v4 remains separate. A source consolidation requires
-fresh source-bound plans for future runs, never rewriting an old executed plan.
-
-No model calls or game episodes are needed to validate this refactor: boundary
-fixtures verify tool admission and feedback projection; controlled search fixtures
-verify slot order, feedback availability and selection; profile fixtures verify
-configuration and read-only checking. Historical source qualification is not
-retroactively assigned to this new commit.
+[Abnahme](RESEARCH_ENVIRONMENT_ACCEPTANCE.md) ·
+[Echte Pfadnachweise](../research/jaxatari/coordination/core-qualification-20261020/README.md) ·
+[Speicherung](RUN_STORAGE.md)

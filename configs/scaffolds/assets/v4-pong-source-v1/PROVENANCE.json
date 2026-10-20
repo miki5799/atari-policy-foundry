@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "profile_id": "v4-pong-source-v1",
+  "source_commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "62e0bbacf253966214e5556c6e933fb982c92d84c0b6f925e5108bd36dfe913e"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "MODEL.md",
+    "FRONTIERS.md",
+    "STOP.json",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "08d3825c168bca6b1c559d3d62aaa4c5f9d45be018212857362093c0b427974b"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "a1abf90fb41b482bdd63c29ea066b1f424ae5a060957e3b46ec5d429bdaa8336"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/pong/GAME.md",
+      "sha256": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "04df49b57d652a37a168b61c083f4e0f80a935130c25dfd257d153cbecedea67"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MODEL.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MODEL.md",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a"
+    },
+    "FRONTIERS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/FRONTIERS.md",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70"
+    },
+    "STOP.json": {
+      "source_path": "research/jaxatari/scaffolds/template/STOP.json",
+      "sha256": "d0b1f36648250e7691a5d6fc50094c713e271a974f77cc440941113599a0bcdb"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "8c7f36a86470ea015b12944889c057110612288b1ae110c0440dec40acce525e"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "7794de7c03e7b1c7b2758da8054bcb2941b93b0703bf98ce4b3563882813fe06"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/pong/SCHEMA.md",
+      "sha256": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc"
+    }
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json",
+    "sha256": "5cfcc21befdd80eb95cad134edd8897768790e3f3b7129456731a9dbb8ffd27d",
+    "asset": "SOURCE_CONFIG.json"
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "3c1dd0cae95a3d9408199a584619fbb67d1cbe5d6a222e21fc154d2234270c29"
+  },
+  "source_projection": {
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "sha256": "4f3c4361ba78cf620b95579f72ea191a7134f26032394424154f9274d56b96c9"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "d8426bbf5343af2a8e809c51348628c240b525075adb497622076d378b1f030f"
+  },
+  "method_contract": {
+    "source_game": "pong",
+    "observation_version": "jaxatari-pong-semantic-objects-v1",
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    }
+  },
+  "binding": {
+    "parent_profile": "v4-frostbite-source-v1",
+    "source_exporter_game_allowed": true,
+    "source_config_scope": "per-game",
+    "source_projector_branch_ast_sha256": "1005cb668775f78e5f6dbdac97f6b78ccb6c091a58e4d050682c4d7382aa20d0",
+    "source_observation_version": "jaxatari-pong-semantic-objects-v1",
+    "public_18_to_native": [
+      0,
+      1,
+      0,
+      2,
+      3,
+      0,
+      2,
+      3,
+      2,
+      3,
+      1,
+      4,
+      5,
+      1,
+      4,
+      5,
+      4,
+      5
+    ],
+    "admission": "candidate-pending-root-review"
+  }
+}

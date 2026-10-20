@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Public v4.1.3 discovery/coverage and v4.1.4 active hypotheses/repair ports. Distinct algorithms remain independently selectable.",
+  "files": {
+    "discovery.py": {
+      "source_commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
+      "source_path": "research/jaxatari/scaffolds/template/discovery.py",
+      "source_sha256": "b9d8d1f49715f7691e8376eb02d000275e82bd660b2a8afacc060d217fa13bca",
+      "port_changes": [
+        "Package-relative imports only."
+      ],
+      "verification": "Algorithm AST identical after normalizing imports and the explicit source-path binding."
+    },
+    "hypotheses.py": {
+      "source_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "source_path": "research/jaxatari/scaffolds/template/hypotheses.py",
+      "source_sha256": "f826d3a190188302b3b970f18e2c4bb476648104bf5e7da2633ac506d5fc95dd",
+      "port_changes": [
+        "Package-relative imports only.",
+        "capture_policy(env.local_path(sources)) replaces implicit local_path(sources); source capture reuses existing policies.policy_bundle.capture_policy."
+      ],
+      "verification": "Algorithm AST identical after normalizing imports and the explicit source-path binding."
+    },
+    "repair.py": {
+      "source_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "source_path": "research/jaxatari/scaffolds/template/repair.py",
+      "source_sha256": "c3cd184a31b8877fc19e3d02afd6bd8b73951a20d37795baabd410dbf159fe13",
+      "port_changes": [
+        "Package-relative imports only."
+      ],
+      "verification": "Algorithm AST identical after normalizing imports and the explicit source-path binding."
+    },
+    "instruments.py": {
+      "source_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "source_path": "research/jaxatari/scaffolds/template/instruments.py",
+      "source_sha256": "9b10a9812bdc4b917d217ae71670f1375086d532b5acb12cec31c2a34f988358",
+      "port_changes": [
+        "Package-relative imports only."
+      ],
+      "verification": "Algorithm AST identical after normalizing imports and the explicit source-path binding."
+    },
+    "environment.py": {
+      "source_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "source_sha256": "ec3ed00054e380d7bc872095e4d233dc6a46b773527787a3fe5839054391f228",
+      "port_changes": [
+        "Replace implicit module-directory CAPSULE with explicit MailboxClient(capsule, transport=None).",
+        "Environment, Checkpoint and Evaluation retain their owning client for RPC; status/limits/submit_evaluation require a client.",
+        "Environment.local_path delegates to its client; algorithms use this explicit capsule binding.",
+        "Package-relative policy bundle import; otherwise preserve transport envelope, path, session, history and evaluation behavior."
+      ],
+      "verification": "Three focused package/client checks use shared Broker and synthetic runtime; no real mailbox polling or Atari/model execution."
+    },
+    "__init__.py": {
+      "origin": "New consolidation package interface; no historical implementation claimed.",
+      "port_changes": [
+        "Export Environment and MailboxClient; leave module capability selection to profiles."
+      ]
+    }
+  },
+  "reused_evidence": [
+    {
+      "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
+      "path": "research/jaxatari/scaffolds/revision_v413_checks/suite.log",
+      "scope": "Historical 35-test suite only; unchanged discovery/coverage algorithms."
+    },
+    {
+      "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "path": "research/jaxatari/scaffolds/V4_1_4.md",
+      "scope": "Historical source reports 39 contract tests and v414-verification.json; not repeated as current broad acceptance."
+    }
+  ],
+  "current_verification": {
+    "command": "PYTHONPATH=src python3 -m unittest discover -s tests/consolidation -p test_discovery_hypotheses_port.py -v",
+    "tests_passed": 3,
+    "scope": "Changed package imports, explicit client source/RPC binding, and handles composed through synthetic shared Broker. No models, Atari frames, production reservations or broad scientific equivalence proof."
+  }
+}

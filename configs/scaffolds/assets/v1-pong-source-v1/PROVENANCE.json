@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "profile_id": "v1-pong-source-v1",
+  "source_commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "3c06b01f29af79fe49e0798eaefdd42dd75a670c8d9b3ec4012b54d52cdeb497"
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json",
+    "sha256": "fcecbafa67b0a02e658f3e4906faabef7866bfbe092d14013a70044893bdb4c4",
+    "asset": "SOURCE_CONFIG.json"
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "defecc4f93cee5f41ce52e62f935cba86f057f7781f014cde8a7576c495e95e9"
+  },
+  "source_projection": {
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "sha256": "89033b57f53e2813592bd54506b1c4eab798cc939283828777fca69fb9882f27"
+  },
+  "source_broker": {
+    "source_path": "research/jaxatari/scaffolds/common/broker.py",
+    "sha256": "154781fb00eaea88d5eb4ead33de9dff2cb07beb5aa18faa2dfc4e05f871fbdc"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "e99321dc4c24a78a7be685b499fe48c761ae60daf9f295d21e1024680224e35c"
+  },
+  "source_policy_process": {
+    "source_path": "research/jaxatari/policy_process.py",
+    "sha256": "fb50134cd467e5da3b2542d058523a926a0c270a6987559524f8407be6ad10b6"
+  },
+  "source_policy_worker": {
+    "source_path": "research/jaxatari/policy_worker.py",
+    "sha256": "eedc307b5b106e4554136cf34382e02e913345cb0bde83cc5eb0d199efff9044"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "lab.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "787e1513f5bda19f93c52d90c77a7f5d8d947c807b73809677f9c77c79c43fcf"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "f549edd840c0baf145a0ac169f74f78c235cde6e06355e27519a0deb1d418546"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/pong/GAME.md",
+      "sha256": "752a9f0405627034947ee44d45914346acbc553daba2296398b10c17a965bc4c"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "8eb29f722eddd545f42a3127021f62a4a2882c0a5651722a9fafb2b610d77b2b"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "eaf18c1132aa03627b54a4d9a4a86c52ced1ce455e34ae3f9bfb349d96df3c11"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/pong/SCHEMA.md",
+      "sha256": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc"
+    }
+  },
+  "method_contract": {
+    "source_family": "v1",
+    "observation_version": "jaxatari-pong-semantic-objects-v1",
+    "diagnostic_access": "public-observations-and-opaque-clones",
+    "runtime_limits": {
+      "learning_max_decisions": 27000,
+      "snapshot_capacity": 256,
+      "max_evaluation_seeds": 2,
+      "max_probe_branches": 8,
+      "max_probe_actions": 128,
+      "max_trace_transitions": 256,
+      "window_transitions": 16,
+      "recent_checkpoints": 4,
+      "life_loss_windows": 8,
+      "event_windows": 8
+    },
+    "final_policy": {
+      "factory": "Policy",
+      "optional_reset": true,
+      "actions": "python-integer-0..17",
+      "max_source_bytes": 200000,
+      "imports": "standard-library",
+      "memory_reset": "per-episode",
+      "access": "public-observation-and-own-memory-only"
+    },
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    },
+    "scoring": {
+      "return_aggregation": "completed-including-decision-guards",
+      "mean": true,
+      "median": true,
+      "iqm_completed_count": 20,
+      "iqm_slice": [
+        5,
+        15
+      ],
+      "human_normalization": false,
+      "native_rewards": "unclipped-sum",
+      "termination": "game-over-or-separate-decision-guard"
+    },
+    "required_trusted_adapters": [
+      "isolated-policy-process"
+    ],
+    "source_game": "pong"
+  },
+  "binding": {
+    "parent_profile": "v1-frostbite-source-v1",
+    "source_exporter_game_allowed": true,
+    "source_config_scope": "per-game",
+    "source_projector_branch_ast_sha256": "1005cb668775f78e5f6dbdac97f6b78ccb6c091a58e4d050682c4d7382aa20d0",
+    "source_observation_version": "jaxatari-pong-semantic-objects-v1",
+    "public_18_to_native": [
+      0,
+      1,
+      0,
+      2,
+      3,
+      0,
+      2,
+      3,
+      2,
+      3,
+      1,
+      4,
+      5,
+      1,
+      4,
+      5,
+      4,
+      5
+    ],
+    "admission": "candidate-pending-root-review"
+  }
+}

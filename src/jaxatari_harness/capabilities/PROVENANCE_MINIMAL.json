@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ported_path": "src/jaxatari_harness/capabilities/minimal.py",
+  "ported_sha256": "7cf36afffb0b1fbf1f9f84c62f1e62745f72e817570be89669d8bb2078641a9d",
+  "sources": [
+    {
+      "family": "v1",
+      "commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "154781fb00eaea88d5eb4ead33de9dff2cb07beb5aa18faa2dfc4e05f871fbdc",
+      "scope": "life_value, snapshot, evaluate, probe; excludes mailbox, lifecycle, final evaluator"
+    },
+    {
+      "family": "v1-dense",
+      "commit": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "26476c828c0762ef881ec121393a650d3593c47ba9a4930bb887c32ecc6ef37b",
+      "scope": "life_value, snapshot, evaluate, probe; excludes mailbox, lifecycle, final evaluator"
+    },
+    {
+      "family": "v2",
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "be21b2e19a78a8258dcfc3722565b011339ae0c4e02220fcf8e43488b2db0adb",
+      "scope": "life_value, snapshot, evaluate, probe; excludes mailbox, lifecycle, final evaluator"
+    }
+  ],
+  "adapter_requirements": [
+    {
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "path": "research/jaxatari/scaffolds/common/runtime.py",
+      "sha256": "defecc4f93cee5f41ce52e62f935cba86f057f7781f014cde8a7576c495e95e9",
+      "scope": "trusted runtime/isolated worker/launcher adapter requirement; not implemented by minimal capability"
+    },
+    {
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "path": "research/jaxatari/scaffolds/common/learner_runtime.py",
+      "sha256": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scope": "trusted runtime/isolated worker/launcher adapter requirement; not implemented by minimal capability"
+    },
+    {
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "path": "research/jaxatari/policy_process.py",
+      "sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "scope": "trusted runtime/isolated worker/launcher adapter requirement; not implemented by minimal capability"
+    },
+    {
+      "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
+      "path": "research/jaxatari/policy_worker.py",
+      "sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "scope": "trusted runtime/isolated worker/launcher adapter requirement; not implemented by minimal capability"
+    }
+  ],
+  "parameters": {
+    "checkpoint_windows": {
+      "fixed": "v1 checkpoint stride50, first eight event windows",
+      "selectable": "dense/v2 request checkpoint_stride1..50 and event_retention first/latest"
+    },
+    "isolated_preflight": {
+      "false": "v1/dense: reserve before isolated episode worker creation",
+      "true": "v2: disposable isolated load/reset preflight before reservation/checkpoint expiration"
+    }
+  },
+  "integration_changes": [
+    "inject shared Broker runtime, policy_factory, private path, deadline, reserve/reconcile/event/status",
+    "minimal public budget projects exactly historical four fields",
+    "PolicyValidationError inherits shared ExperimentError for fixed public-message projection",
+    "caller owns qualified process isolation and selected learner Python; no in-host submitted exec",
+    "runtime clone/restore/release required; no private native-state access here",
+    "public dispatch exposes status/evaluate/probe only; no sessions/history/jobs/predict",
+    "failed requests retain full reservation and skip success reconciliation, exactly as pinned source"
+  ],
+  "verification": {
+    "test": "tests/consolidation/test_minimal_port.py",
+    "tests_passed": 3,
+    "scope": "synthetic public responses/window/checkpoint/accounting/failure/preflight equality against exact source; public bound extension checked separately",
+    "models": 0,
+    "game_frames": 0,
+    "registry_access": false,
+    "production_qualified": false
+  }
+}

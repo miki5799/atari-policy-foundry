@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "source_commit": "87e8df5097cc5220bb3b664edbe36aadaabf78ec",
+  "matrix_rows": [
+    "operations/pi-adapter",
+    "operations/pi-events"
+  ],
+  "original_adapter_commit": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+  "files": {
+    "adapter.mjs": {
+      "source_path": "research/jaxatari/pi-adapter/adapter.mjs",
+      "sha256": "48e571c8c46edb20271c2b9ccbd29ffae488d5cdf04507cdb7db1e530817c208",
+      "adapted": true,
+      "adaptations": [
+        "Replace the old scaffold source closure with the fixed shared package closure, checked before each SDK request.",
+        "Record the explicitly declared public Broker contract instead of hard-coding the old v4.1.2 capsule label."
+      ]
+    },
+    "runner.mjs": {
+      "source_path": "research/jaxatari/pi-adapter/runner.mjs",
+      "sha256": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "adapted": true,
+      "adaptations": [
+        "Read shared learner-status.json budget metadata instead of old status.json.",
+        "Reject synthetic qualification mode and unsupported custom model registries at the production entry point."
+      ]
+    },
+    "event-bridge.mjs": {
+      "source_path": "research/jaxatari/pi-adapter/event-bridge.mjs",
+      "sha256": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "adapted": false
+    },
+    "events-v2.mjs": {
+      "source_path": "research/jaxatari/pi-adapter/events-v2.mjs",
+      "sha256": "03322222b9c8dc3ed81c3568f9059493edeef5688019b90784c2986f79db0e70",
+      "adapted": false
+    },
+    "event_contract.py": {
+      "source_path": "research/jaxatari/pi-adapter/event_contract.py",
+      "sha256": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af",
+      "adapted": false
+    },
+    "inspect_model.mjs": {
+      "source_path": "research/jaxatari/pi-adapter/inspect_model.mjs",
+      "sha256": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "adapted": false
+    },
+    "runtime-pin.json": {
+      "source_path": "research/jaxatari/pi-adapter/runtime-pin.json",
+      "sha256": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "adapted": false
+    },
+    "os-qualification.json": {
+      "source_path": "research/jaxatari/pi-adapter/os-qualification.json",
+      "sha256": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "adapted": false
+    },
+    "process_tree.py": {
+      "source_path": "research/jaxatari/scaffolds/common/process_tree.py",
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "adapted": false
+    }
+  },
+  "shared_integration": {
+    "backend.py": "LearnerBackend prepare/run lifecycle, explicit executable/Python/sandbox/SDK/auth paths, private metadata, Broker servicing and source-owned live-tree closure.",
+    "contracts.py": "Explicit adapter/event revisions and exact public API/policy format/capabilities declaration; missing Broker hooks fail before launch.",
+    "runtime.py": "Fixed shared source closure and source-pinned metadata-only pre-reservation runtime/model identity checks.",
+    "__init__.py": "PiBackend export only; no factory or profile admission."
+  },
+  "runtime": {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "1.0.2",
+    "node_version": "v26.8.2",
+    "qualification": "Exact executable, SDK critical files and complete dependency tree remain authoritative in runtime-pin.json; exact sandbox executable in os-qualification.json."
+  },
+  "scope": "Selected pinned Pi SDK transport/events/owned-tree closure, adapted to the shared backend lifecycle; no legacy Broker/Supervisor/Foundation copy. Scientific completion remains Broker-owned and is separate from archival readiness."
+}

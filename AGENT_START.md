@@ -37,7 +37,8 @@ The installation's Git common directory determines the shared `.runs/` root,
 registry and installed runtime, independently of the current worktree. Opening
 another worktree does not create a separate run store. Older worktrees can use
 the installed dispatcher described in the guide without porting a scaffold.
-The older runtime on `main` and dated launch scripts are historical sources.
+The current common runtime is under `src/jaxatari_harness/` on main. Other older
+runtime files and dated launch scripts are historical sources.
 Frozen reading selections under `implementations/` are incomplete installations.
 
 When starting from an older branch, carry this routing into the new working

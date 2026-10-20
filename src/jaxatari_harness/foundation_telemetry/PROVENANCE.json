@@ -1,0 +1,40 @@
+{
+  "source_commit": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "profile": "foundation-voluntary-journal-frostbite-source-v1",
+  "scope": "Private telemetry kernels only; complete core lifecycle/source admission remains caller-owned.",
+  "files": {
+    "telemetry.py": {
+      "source_path": "research/jaxatari/scaffolds/common/telemetry.py",
+      "source_sha256": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+      "ported_sha256": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+      "adaptations": [
+        "Exact original bytes."
+      ]
+    },
+    "telemetry_contract.py": {
+      "source_path": "research/jaxatari/scaffolds/common/telemetry_contract.py",
+      "source_sha256": "8a93fde4eab221faba96aa654ee2903e871b9a45cea0d71e44f270556cd6f8d6",
+      "ported_sha256": "69f4218762821e868111fbcf0b9b953f8410126b2acc51273767a485ad08a3b0",
+      "adaptations": [
+        "Relative package imports; shared Foundation storage_contract dependency.",
+        "Omitted legacy BASE/SOURCES/sources/validate_config/preflight complete-scaffold filesystem wrappers; caller owns full composition admission."
+      ]
+    },
+    "telemetry_capture.py": {
+      "source_path": "research/jaxatari/scaffolds/common/telemetry_capture.py",
+      "source_sha256": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+      "ported_sha256": "ebbfb14446d6002cfc89540ae067fcc29528a98fd6aa67009a75d426ca75400d",
+      "adaptations": [
+        "Relative package import only."
+      ]
+    },
+    "transport_observer.py": {
+      "source_path": "research/jaxatari/scaffolds/common/transport_observer.py",
+      "source_sha256": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+      "ported_sha256": "569efb7668be7e92813b5f33856fafef53179035d1b350c8f6f13fce03eb5730",
+      "adaptations": [
+        "Relative package import only."
+      ]
+    }
+  }
+}

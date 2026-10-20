@@ -9,16 +9,20 @@ Eine reine Codeübernahme ohne nutzbaren Forschungsablauf genügt nicht.
 Können wir unsere gegenwärtige Forschung vollständig im neuen Framework
 betreiben und dabei auf ihre bisherigen Ergebnisse zugreifen?
 
-| Bereich | Erforderlicher Zustand | Aktuelle Evidenz / offene Arbeit |
-|---|---|---|
-| Bestehende relevante Runs | Zentral auffindbar; Policy, Ergebnisse, Konfiguration, Herkunft und funktionierende Leser | Bestehende .runs-Migration; begrenzte reale Leserprüfung abgeschlossener und fehlender Ergebnisse sowie Tombstone bestanden. Neuer Kern-Metadatenadapter synthetisch geprüft; finale Readback-Abnahme neuer echter Runs offen |
-| Neue Runs | Aktuell benötigte Verfahren über dokumentierten Standardbefehl | Bestehender Einstieg tools/run_scaffold.py paper; gemeinsamer neuer Kern noch nicht produktiv angeschlossen |
-| Vollständiger Ablauf | Vorbereitung, Lernen, Budgets, Auswahl, Finalevaluation, Abschluss zusammen | Aktuelle autonome Informationsbedingungen und S/R-K4-Suche synthetisch bis Abschluss verbunden; echte Pfadnachweise offen |
-| Speicherung | Keine neuen Daten in Worktrees; Übersicht und Abschlusskompression funktionieren | Zentrale Registry einschließlich sieben Suchstarts verbunden; Abschlusskompression nach eigenem close implementiert, gezielte Prüfungen. Produktive Umschaltung und echter Abschlussnachweis offen |
-| Praktischer Nachweis | Kleine echte Durchläufe aller benötigten Pfadklassen plus relevanter Fehlerfall | Noch keine entsprechende Gesamtabnahme des neuen Kerns belegt |
+| Bereich | Abnahmezustand |
+|---|---|
+| Bestehende relevante Runs | Zentrale Migration und begrenzte historische Leserprüfung bestanden; Originalmethoden und Fehlstellen bleiben erhalten |
+| Neue Runs | `tools/run_scaffold.py paper start` und `core start`; fünf aktuelle Profile, dokumentierte Befehle |
+| Vollständiger Ablauf | Drei echte Durchläufe: autonom, S-K4 und R-K4, einschließlich Auswahl und jeweils F2 |
+| Speicherung | Alle drei unter gemeinsamer `.runs/`; Katalog, bestätigter eigener Abschluss und geprüfte gzip-Kompression bestanden |
+| Praktischer Nachweis | 5.600 echte Frames, sechs Finalepisoden; verbotener interaktiver Zugriff abgewiesen ohne konsumierte Evaluationsversuche; echte Leser bestanden |
 
-Alle Zeilen sind noch offen, bis konkrete aktuelle Evidenz ihren vollständigen
-Umfang bestätigt. Profilanzahl und isolierte Quellenparität ersetzen sie nicht.
+**Abnahme für diesen aktuellen Umfang bestanden.** Details und Grenzen:
+[versionierte Evidenz](../research/jaxatari/coordination/core-qualification-20261020/README.md).
+Die Laufquelle ist c67ed5a9; der installierte Nachfolger ee4e6b10 korrigiert
+Lesemetadaten und ergänzt CLI-Aliase. Blind/Scalar haben gezielte Gateprüfungen;
+der gemeinsame autonome Ablauf wurde mit Trajectory real ausgeführt. Keine
+Aussage über hohe Scores, lange Lastläufe oder historische Vollständigkeit.
 
 ## Forschungsumfang als belegter Ausgangspunkt
 

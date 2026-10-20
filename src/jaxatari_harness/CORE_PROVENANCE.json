@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+      "source_sha256": "51bb41817ecbc6d1994635676c5178107c4427c70a0d766e1ccc311df9eb6535"
+    },
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/scaffolds/common/folds.py",
+      "source_sha256": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61"
+    },
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/scaffolds/common/broker.py",
+      "source_sha256": "50c1dd3dbf3e2d8a7ebb0e328ed234886f086ca1d492632667859a1ac0b7784c"
+    },
+    {
+      "source_commit": "8076d878afac0b2b0fd94cd443bf46dfef293943",
+      "source_path": "research/jaxatari/scaffolds/common/broker.py",
+      "source_sha256": "81d29e9a5c4797de54eb0bee5bbb33946da723347efee76d7d10ce5a07b64eac"
+    },
+    {
+      "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+      "source_sha256": "f82e6dcd9af5d3259480f4b97a336788cb6455600fa2d13372c4fc3a061e252b"
+    },
+    {
+      "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+      "source_path": "research/jaxatari/scaffolds/common/run_storage.py",
+      "ported_path": "src/jaxatari_harness/storage.py",
+      "source_sha256": "a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0",
+      "adaptations": []
+    }
+  ],
+  "adaptations": [
+    "one Broker/Experiments with protected-fold vs pool routing",
+    "same budget/history engine for both profiles",
+    "sticky probability selected by profile",
+    "package-relative imports and current shared installation assets"
+  ]
+}

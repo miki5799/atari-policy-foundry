@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ported_path": "src/jaxatari_harness/capabilities/journal.py",
+  "ported_sha256": "1246cfd094d56916524b7e130de85cd4ae152cb071bdc53f17e7db965d4ec11f",
+  "sources": [
+    {
+      "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
+      "path": "research/jaxatari/scaffolds/common/research_contract.py",
+      "sha256": "3691c63e3dfe6254f5a0525613d057bb52f059ec0055017ff93c8cfaa87fd876",
+      "scope": "enforced journal declarations/results/event provenance/receipts/context/exact-source submission"
+    },
+    {
+      "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
+      "path": "research/jaxatari/scaffolds/common/research_contract.py",
+      "sha256": "3691c63e3dfe6254f5a0525613d057bb52f059ec0055017ff93c8cfaa87fd876",
+      "scope": "byte-identical enforced journal at context-optimization pin; no semantic variant flattened"
+    },
+    {
+      "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
+      "path": "research/jaxatari/scaffolds/opencode_integration/context_projection.mjs",
+      "sha256": "d47d61756ee8df8704a9b0a0eafc03b90e5c2f933e350efc871ae477a73f3335",
+      "scope": "full/compact structural public projection ported to Python"
+    },
+    {
+      "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
+      "path": "research/jaxatari/scaffolds/opencode_integration/plugin.mjs",
+      "sha256": "d2b0f0fc9a01b7709222e6e453777c482d7e7d652556a332681359e07b6488a5",
+      "scope": "context consumer integration requirement: static prefix/tool-result/compaction boundaries, not reimplemented lifecycle"
+    },
+    {
+      "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "d6630a8a215fe508256d88a0ececb97c92d2e5821d8b3a46675c14f8a3eceb85",
+      "scope": "event/receipt/accepted-access closure integration requirements"
+    },
+    {
+      "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "1661c0aecb07ae80caafe0a1f9d612f54c3ce33bef9ed7f3f9f1816aa3bbb7b8",
+      "scope": "accepted private-source freeze/stop and descriptive-not-accepted distinction integration requirements"
+    },
+    {
+      "commit": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v2/JOURNAL_INSTRUCTION.txt",
+      "sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+      "scope": "exact voluntary Foundation instruction bytes, sole public RUN.md append"
+    },
+    {
+      "commit": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v2/contract.json",
+      "sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+      "scope": "separate instruction-only method; tools/context/enforcement/stopping/selection unchanged"
+    },
+    {
+      "commit": "edb8e4fbd39d0423b96964a44922a1d8d286f0d1",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v2/study.py",
+      "sha256": "df9e6146bf96485b46e4972f44ab495c406e4ea7a9020e651616af0d2432e30b",
+      "scope": "source exporter appends only exact instruction bytes to RUN.md; no runtime import/launch port"
+    }
+  ],
+  "variants": {
+    "opencode-reimagined-v1": {
+      "interface": "Journal(broker, variant=...)",
+      "enforced": true,
+      "required_completed_exact_source_folds": [
+        "model-validation",
+        "promotion"
+      ],
+      "resolved_predeclaration_required": true,
+      "context_profiles": [
+        "full",
+        "compact"
+      ]
+    },
+    "foundation-voluntary-journal-v2": {
+      "interface": "append_foundation_instruction(RUN.md bytes, variant=...)",
+      "enforced": false,
+      "adds_public_tools": false,
+      "adds_automatic_context": false,
+      "changes_policy_selection": false
+    }
+  },
+  "integration_changes": [
+    "Journal injects shared broker.private/status; evaluator/folds/accounting remain caller-owned",
+    "ResearchError inherits shared ExperimentError for public message projection",
+    "accepted_submission/accepted return deep copies; accepted_event set only after source durable publication and ledger record",
+    "accepted_policy supplies hash-verified durable bytes/path/sha256; no mutable current-policy fallback",
+    "full/compact context Python selector mirrors pinned JS for valid public journal envelopes; unknown profile rejected explicitly",
+    "Foundation voluntary source remains a separate pure export helper, not an enforced journal mode",
+    "no Broker/lifecycle/profile edits, recovery/replay, blanket process monitoring, model/game execution or registry access"
+  ],
+  "verification": {
+    "test": "tests/consolidation/test_journal_port.py",
+    "tests_passed": 4,
+    "scope": "exact source differential ledger/ordering/receipt/acceptance; accepted freeze input/persistence failure; Node source projection parity; Foundation exact append and non-enforcement distinction",
+    "models": 0,
+    "game_frames": 0,
+    "registry_access": false,
+    "production_qualified": false
+  }
+}

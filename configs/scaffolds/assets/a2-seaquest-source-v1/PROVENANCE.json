@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "profile_id": "a2-seaquest-source-v1",
+  "source_commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "efa763ee8289d99d7798750a468e1bcf01b36e04d6ab855e1c6994c03b023925"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "0a1b06af49e6f2c91a8cdf1428e3a788e585be9c90368d044be1e98849f301fe"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/seaquest/GAME.md",
+      "sha256": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "a1663433b69de564f99860bbf521a792f4d9955cd88b215efbf724f0246b7fac"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "eb5924815c3e554bac7eb90a57a3a36021985ddc106a2c2a5f80bc70666bd957"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/seaquest/SCHEMA.md",
+      "sha256": "47baffb4943ed70f9dafbe03e095058c1c3750b665accb0234ba6aef021db33a"
+    }
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/seaquest/EXPERIMENT.json",
+    "sha256": "53622fc35fe4b744b9351dc7bead61bf11d1d606da371d1d4054677aa9c4cef1",
+    "asset": "SOURCE_CONFIG.json"
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "51bb41817ecbc6d1994635676c5178107c4427c70a0d766e1ccc311df9eb6535"
+  },
+  "source_projection": {
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "sha256": "cfa0ced8be2ea63b34cb313ce1fce8a5e701a7810afa621a4c0e5d3e66f9e978"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "ad7b7ca89ccde1fb7ee59edc1efede8626645c6fb88edf9bb8e856d4aa512575"
+  },
+  "method_contract": {
+    "source_game": "seaquest",
+    "observation_version": "jaxatari-seaquest-objects-v1",
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    }
+  },
+  "binding": {
+    "parent_profile": "a2-frostbite-source-v1",
+    "source_exporter_game_allowed": true,
+    "source_config_scope": "per-game",
+    "source_projector_branch_ast_sha256": "20806290657aa43136c59e662a84d9e5f93f157f2e1f1d3cdf635b729db5fbcf",
+    "source_observation_version": "jaxatari-seaquest-objects-v1",
+    "public_18_to_native": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "admission": "candidate-pending-root-review"
+  }
+}

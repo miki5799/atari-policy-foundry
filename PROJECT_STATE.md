@@ -1,40 +1,30 @@
 # Current research state
 
-## Current-method integration checkpoint — 20 October 2026
+## Current research environment adopted on main — 20 October 2026
 
-Implementation `bea886b7` connects the three current autonomous information
-profiles and independent/revision K4 search to the common lifecycle. Resolver,
-source-derived capsules, shared durable Broker, held current-policy completion,
-search A2/V3/F2 reservation and controller selection are connected. Targeted
-synthetic assemblies cover actual adapters/Broker, invalid slots, incomplete V,
-ties and confirmed owned stop. No real model/game run or production cutover.
+The common implementation, profiles, targeted tests and standard entry point are
+now on main. Installed execution pin: `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6`.
+`tools/run_scaffold.py paper` (alias `core`) starts current autonomous
+blind/scalar/trajectory and independent/revision K4 search. See
+[commands](docs/PAPER_SCAFFOLDS.md) and [acceptance](docs/RESEARCH_ENVIRONMENT_ACCEPTANCE.md).
 
-Reader metadata and terminal gzip operate after owned closure, with scientific
-results kept separate from reporting errors. Existing readers were checked on
-bounded historical completed/missing-result/unavailable samples without changing
-run data or the authoritative registry. Main adoption still requires real small
-path/failure checks, standard routing and new-result readback. Historical C4,
-backend/context variants and historical replay are not transfer blockers.
-Evidence: implementation docs/CORE_CONSOLIDATION.md and targeted current-method,
-metadata and terminal tests; session plan /tmp/jaxatari-konsolidierung/ARBEITSPLAN.md.
+Three real technical runs completed: autonomous trajectory, search S and search R;
+5,600 actual frames including six bounded final episodes. Policy/result readers,
+dashboard, central catalog and verified terminal gzip pass. A prohibited interactive
+request was rejected without consumed evaluation attempts. A discovered legacy
+status-projection bug was corrected without changing native stop/result evidence.
+[Evidence and limitations](research/jaxatari/coordination/core-qualification-20261020/README.md).
+These are technical qualification runs, not paper scores. Blind/scalar gate tests
+supplement the shared real autonomous path. Original runs retain source c67ed5a9.
 
-## Current priority: usable research environment on main — 20 October 2026
+Historical data remains centrally readable with original identities; no historical
+replay is required. Production admission is limited to five current profiles and
+three explicit technical profiles. Historical C4/backend/context variants and
+foundries are retained separately, awaiting concrete research need. Worktrees
+remain development tools; all new run evidence goes to shared `.runs/`.
 
-The user superseded historical-completeness-first sequencing. Main adoption must
-deliver usable current research, not loose code: relevant historical run data and
-readers, standard starts for current methods, full execution/selection/finalization,
-central storage and automatic completion compression, plus small real path checks
-and a relevant failure case. Historical runs need preserved data access, not new
-semantic replay. Historical variants follow only concrete research need.
-
-Authoritative acceptance: [RESEARCH_ENVIRONMENT_ACCEPTANCE.md](docs/RESEARCH_ENVIRONMENT_ACCEPTANCE.md).
-Existing paper docs identify autonomous blind/scalar/trajectory and controlled
-independent/revision search as the initial current-method inventory. Actual path
-and data access audit is underway. All acceptance rows remain open. Existing
-Foundation ports are preserved; further historical-detail expansion is deferred.
-Earlier full-matrix-before-main progress entries below retain historical scope
-and do not override this new priority.
-
+Earlier progress entries below describe their dated scope and are superseded by
+this acceptance for current methods only. No remote publication was performed.
 
 ## Pi methods and Foundation export/scoring — 19 October 2026
 

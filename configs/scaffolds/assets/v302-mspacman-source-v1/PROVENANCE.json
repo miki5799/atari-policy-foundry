@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "profile_id": "v302-mspacman-source-v1",
+  "source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "8e2c3eef79aaba5a9caa6cccca9204cb8e372159eb6a9e413a06bc650bbd74ba"
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json",
+    "sha256": "f9457977084108628a20ffca1d4344725adedd9d298976c4cb5a73859f41f469",
+    "asset": "SOURCE_CONFIG.json"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "d22d606b51f0f25108862f7bba15b353398f0d29f29b4cbbee7996855c2cdb9a"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "b1995b4d6b616928885115ef983a02d42f16cacd3b2475254a733bce59c9e2ef"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/mspacman/GAME.md",
+      "sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "acdf3978dd07ab40212aecc957de4972b3558c562dd0a03f5fc6970d330fe40e"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "8a770bb854ba76c3559655f2cb33af1898f05abe80d3fc2dbcc3aa202e95ff72"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "c461d2910283edc17704477da5a3c06c8ec4486b71ab3b96b9197ef0897e3b20"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/mspacman/SCHEMA.md",
+      "sha256": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839"
+    }
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "3c1dd0cae95a3d9408199a584619fbb67d1cbe5d6a222e21fc154d2234270c29"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "4a2dd73fdce19902ca21ed8e6e283d35af75d7eb3597b1e3a835edeff3c69bba"
+  },
+  "source_broker": {
+    "source_path": "research/jaxatari/scaffolds/common/broker.py",
+    "sha256": "5dd8c07691dfe1f5b84c06a3005d8bed25301c0fe779593313fd6365907fbfc1"
+  },
+  "source_experiments": {
+    "source_path": "research/jaxatari/scaffolds/common/experiments.py",
+    "sha256": "f283528f4989cbbddeeaa6402685ecc4537164ea3238eccaee7eb25263254a38"
+  },
+  "source_evaluations": {
+    "source_path": "research/jaxatari/scaffolds/common/evaluations.py",
+    "sha256": "1aadd6cbdfe0dcc42cda4fb2e80ee7996a41828a7ca81719ca3ab18b6d5f4409"
+  },
+  "source_projection": {
+    "source_path": "research/jaxatari/scaffolds/common/projection.py",
+    "sha256": "4f3c4361ba78cf620b95579f72ea191a7134f26032394424154f9274d56b96c9"
+  },
+  "source_sensor": {
+    "source_path": "research/jaxatari/scaffolds/common/mspacman_sensor.py",
+    "sha256": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+    "normalized_ast_sha256": "497b15d981478ff894c8e40c9fdbb6f62fc446c1e3bcadbb2642bd9b31771a63"
+  },
+  "method_contract": {
+    "source_game": "mspacman",
+    "observation_version": "jaxatari-mspacman-semantic-objects-v1",
+    "final_seed_rule": {
+      "count": 20,
+      "distinct": true,
+      "development_overlap": false
+    }
+  },
+  "binding": {
+    "parent_profile": "v302-frostbite-source-v1",
+    "source_exporter_game_allowed": true,
+    "source_config_scope": "per-game",
+    "source_projector_branch_ast_sha256": "8c7aee85d45f739d9c6eeeaea5565d9242b0927904ca927084615e1f3778ad53",
+    "source_observation_version": "jaxatari-mspacman-semantic-objects-v1",
+    "public_18_to_native": [
+      0,
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "admission": "candidate-pending-root-review"
+  }
+}

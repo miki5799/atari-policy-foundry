@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "profile_id": "v5-frostbite-source-v1",
+  "source_commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
+  "source_exporter": {
+    "source_path": "research/jaxatari/scaffolds/prepare.py",
+    "sha256": "62e0bbacf253966214e5556c6e933fb982c92d84c0b6f925e5108bd36dfe913e"
+  },
+  "source_config": {
+    "source_path": "research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json",
+    "sha256": "e1a0d392d43dbd69261983cdb87f18adcd2537c47de7b084fbb3781e14faa677"
+  },
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "MEMORY.md",
+    "MODEL.md",
+    "FRONTIERS.md",
+    "STOP.json",
+    "lab.py",
+    "environment.py"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/AGENTS.md",
+      "sha256": "08d3825c168bca6b1c559d3d62aaa4c5f9d45be018212857362093c0b427974b"
+    },
+    "RUN.md": {
+      "source_path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "7d16e634613b2c12384d6dbbc666e6dd02abca5389ff4530925eca032553a78d"
+    },
+    "GAME.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/GAME.md",
+      "sha256": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49"
+    },
+    "TOOLS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/TOOLS.md",
+      "sha256": "c0c74ac59dafc869af32c54de3a5d4a1817e757169cbbf2ba159a7625cfd5fcb"
+    },
+    "MEMORY.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MEMORY.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MODEL.md": {
+      "source_path": "research/jaxatari/scaffolds/template/MODEL.md",
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a"
+    },
+    "FRONTIERS.md": {
+      "source_path": "research/jaxatari/scaffolds/template/FRONTIERS.md",
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70"
+    },
+    "STOP.json": {
+      "source_path": "research/jaxatari/scaffolds/template/STOP.json",
+      "sha256": "d0b1f36648250e7691a5d6fc50094c713e271a974f77cc440941113599a0bcdb"
+    },
+    "lab.py": {
+      "source_path": "research/jaxatari/scaffolds/template/lab.py",
+      "sha256": "815a63b25f8d79ef2e61cb1a94218d0cb50e1ebbe12ccd4b56faf291326f6bcd"
+    },
+    "environment.py": {
+      "source_path": "research/jaxatari/scaffolds/template/environment.py",
+      "sha256": "54eefbdb7923d7085567d14a9658a9b7d45537457bac58242a64bacdeb4ebcd9"
+    },
+    "SCHEMA.md": {
+      "source_path": "research/jaxatari/scaffolds/games/frostbite/SCHEMA.md",
+      "sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c"
+    }
+  },
+  "source_runtime": {
+    "source_path": "research/jaxatari/scaffolds/common/runtime.py",
+    "sha256": "e7610dfa8529778ed09e53432ea59891f99af2d780dbdebef1a0b2d0b962eefa"
+  },
+  "source_supervisor": {
+    "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
+    "sha256": "bded98ab23f41b55f630955b765e8bed000927b933ed0f5edf1a088da61d2dc8"
+  }
+}
