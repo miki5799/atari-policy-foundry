@@ -1,5 +1,23 @@
 # Current research state
 
+## Current-method integration checkpoint — 20 October 2026
+
+Implementation `bea886b7` connects the three current autonomous information
+profiles and independent/revision K4 search to the common lifecycle. Resolver,
+source-derived capsules, shared durable Broker, held current-policy completion,
+search A2/V3/F2 reservation and controller selection are connected. Targeted
+synthetic assemblies cover actual adapters/Broker, invalid slots, incomplete V,
+ties and confirmed owned stop. No real model/game run or production cutover.
+
+Reader metadata and terminal gzip operate after owned closure, with scientific
+results kept separate from reporting errors. Existing readers were checked on
+bounded historical completed/missing-result/unavailable samples without changing
+run data or the authoritative registry. Main adoption still requires real small
+path/failure checks, standard routing and new-result readback. Historical C4,
+backend/context variants and historical replay are not transfer blockers.
+Evidence: implementation docs/CORE_CONSOLIDATION.md and targeted current-method,
+metadata and terminal tests; session plan /tmp/jaxatari-konsolidierung/ARBEITSPLAN.md.
+
 ## Current priority: usable research environment on main — 20 October 2026
 
 The user superseded historical-completeness-first sequencing. Main adoption must
