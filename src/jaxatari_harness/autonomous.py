@@ -179,6 +179,7 @@ class AutonomousRun:
             raise ValueError('frozen policy changed before evaluation')
         write_json(self.private/'status.json', {'state':'evaluating'})
         result = self.evaluator.evaluate(self.recipe, policy, self.final_seeds, self.private/'evaluation')
+        development_diagnostic = result.get('development_seed_diagnostic')
         unchanged = (verify_frozen_policy(self.frozen, self.policy_manifest)
                      and self.identity_provider() == self.runtime_identity)
         if self.profile.get('post_final_identity_drift') == 'report-limitations':
@@ -193,6 +194,8 @@ class AutonomousRun:
                 expected_seeds=list(self.final_seeds), frozen_policy_unchanged=unchanged,
                 learner_status='ready_stopped' if getattr(self, 'held_finish_evidence', None) is not None else 'deadline_interrupted' if self.outcome.deadline_reached else 'succeeded' if self.outcome.exit_code == 0 else 'failed',
                 reporting_errors=result.get('reporting_errors',()))
+        if development_diagnostic is not None:
+            result['development_seed_diagnostic'] = development_diagnostic
         if self.broker.journal is not None:
             result['research_contract'] = self.completion_evidence
             if self.completion_evidence['status'] != 'accepted':

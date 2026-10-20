@@ -54,6 +54,7 @@ def validate_profile(profile):
         name=profile.get('id','')
         allowed={f'study-experiment-{arm}-{game}-v1'
                  for arm in ('free','rollout') for game in ('kangaroo','donkeykong','kingkong')}
+        allowed |= {f'study-experiment-{arm}-kingkong-fixed0-v1' for arm in ('free','rollout')}
         allowed |= {f'study-experiment-{arm}-{game}-deterministic-v1'
                     for arm in ('free','rollout') for game in ('kangaroo','donkeykong')}
         if name not in allowed or profile != json.loads((PROFILE_ROOT/(name+'.json')).read_text()):
@@ -174,6 +175,21 @@ def validate_profile(profile):
                 or profile.get('return_aggregation') != 'natural-only'
                 or profile.get('iqm_required_count') not in (20,100,'at-least-four-natural')):
             raise ValueError('unsupported natural-control contract')
+    if profile.get('fixed_development_kingkong_contract') is not None:
+        allowed = {f'study-experiment-{arm}-kingkong-fixed0-v1' for arm in ('free','rollout')}
+        if (profile.get('id') not in allowed
+                or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())
+                or profile['game'] != 'kingkong' or profile['sticky_probability'] != 0
+                or profile['startup_noops'] is not None
+                or profile['fixed_development_kingkong_contract'] != 'seed0-with-fresh-final-v1'
+                or profile['final_panel_size'] != 20
+                or profile['panels'] != {'exploration': [0]}
+                or profile['completion']['required_folds']
+                or profile.get('supplemental_final_development_seeds') != [0]):
+            raise ValueError('unsupported fixed-development King Kong contract')
+        panels = {'exploration'}
+    elif profile.get('supplemental_final_development_seeds') is not None:
+        raise ValueError('supplemental development evaluation requires an explicit contract')
     if profile.get('deterministic_kangaroo_contract') is not None:
         allowed = {'a32-kangaroo-deterministic-v1',
                    'study-experiment-free-kangaroo-deterministic-v1',

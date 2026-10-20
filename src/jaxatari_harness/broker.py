@@ -469,6 +469,8 @@ class Broker:
             raise ExperimentError('deterministic Kangaroo has no generalization folds')
         if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
             raise ExperimentError('deterministic Donkey Kong has no generalization folds')
+        if self.profile.get('fixed_development_kingkong_contract') and kind != 'exploration':
+            raise ExperimentError('fixed-seed King Kong has no protected development folds')
         if self.profile.get('deterministic_pong_contract') and kind not in ('exploration', 'development_pool'):
             raise ExperimentError('deterministic Pong has no generalization folds')
         if not self.protected_folds:
@@ -557,6 +559,8 @@ class Broker:
             raise ExperimentError('deterministic Kangaroo has no generalization folds')
         if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
             raise ExperimentError('deterministic Donkey Kong has no generalization folds')
+        if self.profile.get('fixed_development_kingkong_contract') and kind != 'exploration':
+            raise ExperimentError('fixed-seed King Kong has no protected development folds')
         if self.profile.get('deterministic_pong_contract') and kind not in ('exploration', 'development_pool'):
             raise ExperimentError('deterministic Pong has no generalization folds')
         self.development_selection(kind, requested_seeds)

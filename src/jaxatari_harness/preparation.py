@@ -23,7 +23,7 @@ def qualified_source():
         raise ValueError('core starts require an exact clean installed source')
     routes=json.loads((root/'.local/jaxatari/run-storage-routing.json').read_text())
     entries = routes.get('supported_sources', {})
-    if not any(entries.get(name, {}).get('commit') == commit for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong')):
+    if not any(entries.get(name, {}).get('commit') == commit for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0')):
         raise ValueError('core is not an explicitly selected installed route')
     return root,commit
 
@@ -44,6 +44,11 @@ def require_profile_route(root, commit, profile):
     if successor.get('commit') == commit:
         if profile.get('id') not in successor.get('admitted_profiles', []):
             raise ValueError('Profile is not admitted by the deterministic Pong route')
+        return
+    successor = entries.get('kingkong-fixed0', {})
+    if successor.get('commit') == commit:
+        if profile.get('id') not in successor.get('admitted_profiles', []):
+            raise ValueError('Profile is not admitted by the fixed-seed King Kong route')
         return
     production = entries.get('core', {})
     if production.get('commit') == commit:
@@ -152,6 +157,9 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, pi_sandbox_ex
                               'V': [episode('V', i, seed) for i, seed in enumerate(allocated[2:5])]},
                 f_starts=[episode('F', i, seed) for i, seed in enumerate(seeds)],
                 generation_roots=[str(directory/'generations'/f'slot-{i:02d}') for i in range(1,5)])
+        if profile.get('supplemental_final_development_seeds') is not None:
+            record['supplemental_final_development_seeds'] = list(profile['supplemental_final_development_seeds'])
+            record['supplemental_scope'] = 'Consumed development starts, separate from fresh final primary score; outside learning budget'
         record.update(pi_fields)
         if foundation_config is not None: record['foundation_config']=foundation_config
         if auth_file is not None: record['auth_file']=str(auth_file)
