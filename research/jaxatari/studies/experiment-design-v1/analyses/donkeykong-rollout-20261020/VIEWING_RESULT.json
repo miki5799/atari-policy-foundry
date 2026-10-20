@@ -1,0 +1,151 @@
+{
+  "schema": "donkeykong-viewing-result-v1",
+  "at": "2026-10-20T16:17:14.345245+00:00",
+  "replay_id": "donkeykong-rollout-viewing-20261020-01",
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/donkeykong-rollout-viewing-20261020-01",
+  "verification": {
+    "kind": "viewing_replay",
+    "parity": {
+      "seed": true,
+      "status": true,
+      "return": true,
+      "decisions": true,
+      "native_frames": true,
+      "outcome": true
+    },
+    "result": {
+      "seed": 100002032,
+      "status": "completed",
+      "return": 981900.0,
+      "decisions": 110567,
+      "native_frames": 442268,
+      "outcome": "game_over",
+      "seconds": 542.7511911392212
+    },
+    "counters": {
+      "decisions": 110567,
+      "return": 981900.0,
+      "native_frames": 442268,
+      "barrel_clears": 89,
+      "rivet_clears": 88
+    },
+    "last_native": {
+      "level": 2,
+      "game_round": 89,
+      "game_score": 981900,
+      "lives": -1,
+      "game_remaining_time": 5000,
+      "mario_got_hit": false,
+      "mario_reached_goal": false,
+      "mario_x": 32.0,
+      "mario_y": 155.0
+    },
+    "elapsed_seconds": 544.3726742267609,
+    "sampling": "Initial RGB and one frame per repeat-four decision at15fps;8xversion samples every8decisions. No intermediate native RGB frames.",
+    "original_run_evidence_unchanged": true,
+    "files": {
+      "replay-1x.mp4": {
+        "bytes": 112540829,
+        "sha256": "74ea3dd31bc9493c670427ec0585c4b212d49559d491d6935b5db942a79f5cc9"
+      },
+      "replay-8x.mp4": {
+        "bytes": 30121297,
+        "sha256": "189087c649d9b707397fe473c5cee463ddde4e84163a70be56794278e707dd2f"
+      },
+      "trajectory.jsonl.gz": {
+        "bytes": 28443774,
+        "sha256": "59e5fd9ef442289a1a9b6f860fd8eab0b66789a6f6bac568494554a2068c8b56"
+      }
+    }
+  },
+  "development_prefix_parity": {
+    "kind": "existing-development-versus-viewing-prefix",
+    "original_frozen_policy_sha256": "80e96f3ba8cdd774fb27beda4f9df08a7042beed6835472d2ec4ff82948da02c",
+    "original_development_seed": 20,
+    "original_history": "dbc25ad38d34e06354a34f64695a6d47:25000",
+    "replay_seed": 100002032,
+    "compared_decisions": 25000,
+    "native_frames": 100000,
+    "return": 229100.0,
+    "mismatch_examples": [],
+    "all_equal": true,
+    "compared_fields": [
+      "index",
+      "action",
+      "reward",
+      "observation",
+      "native_frames",
+      "episode_native_frames",
+      "terminated"
+    ],
+    "replay_prefix_canonical_sha256": "157ad430cb6ac0db9972534c160b0de3e42e04d555286e375318cec4bd4d5163",
+    "no_additional_simulation": true
+  },
+  "source_commit": "397cb59ffe9e809e841400998f7707bdec0efa1b",
+  "model": {
+    "learner": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "model_calls_during_policy_execution": 0
+  },
+  "protocols": {
+    "development_b2": {
+      "episodes": 4,
+      "seeds": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "return_each": 229100,
+      "max_native_frames": 100000,
+      "actual_native_frames_each": 100000,
+      "outcome": "decision_guard"
+    },
+    "original_final": {
+      "episodes": 20,
+      "seeds_inclusive": [
+        100002032,
+        100002051
+      ],
+      "return_each": 981900,
+      "max_native_frames": 800000,
+      "actual_native_frames_each": 442268,
+      "outcome": "game_over"
+    },
+    "viewing": {
+      "episodes": 1,
+      "reused_seed": 100002032,
+      "new_seeds": 0,
+      "learning": false
+    }
+  },
+  "mechanism": {
+    "barrel_clears": 89,
+    "rivet_clears": 88,
+    "completion_bonus_points": 672900,
+    "completion_bonus_share": 0.6853040024442407,
+    "explicit_farming_branch_decisions": 0,
+    "first_life_lost_native_frame": 429324,
+    "death_evidence": "All three hit-flag rises coincide with native remaining_time=0; upstream step sets got_hit when remaining_time reaches zero.",
+    "analysis": "VIEWING_ANALYSIS.json"
+  },
+  "video_checks": {
+    "fps": 15,
+    "width": 480,
+    "height": 732,
+    "1x_duration_seconds": 7371.2,
+    "8x_duration_seconds": 921.466667,
+    "visual_samples_checked_seconds_8x": [
+      210,
+      920
+    ],
+    "sampling": "One image per repeat-four decision; 8x subsamples same simulation, no intermediate native RGB frames."
+  },
+  "limits": [
+    "One existing consumed final seed replayed, not a fresh evaluation.",
+    "Deterministic starts do not provide independent learner replication or diverse initial-state evidence.",
+    "A single successful rollout learner does not establish a causal advantage of restricted access.",
+    "Intermediate farming strategies must not be attributed to the selected final policy: its explicit farming branch never activated.",
+    "Historical background reports remain unread."
+  ]
+}

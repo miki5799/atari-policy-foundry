@@ -1,5 +1,26 @@
 # Current research state
 
+## DonkeyKong frozen-policy viewing replay verified — 20 October 2026
+
+One explicitly authorized replay on consumed final seed100002032 reproduces
+981,900return,110,567decisions/442,268native frames and natural game-over exactly,
+using the original397cb59f evaluator/runtime and unchanged80e96f3b policy.
+Its first25,000actions/rewards/observations exactly match the stored100K-frame
+development episode (229,100); the two scores are different horizons of the
+same frozen policy. Learner model: GPT-6.1-Sol/xhigh; no model calls in playback.
+
+[Verification, protocol comparison and media pointers](research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/VIEWING_RESULT.json)
+and [full offline event analysis](research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/VIEWING_ANALYSIS.json)
+resolve the earlier final-trace gap:89barrel+88rivet clears;672,900completion
+bonus points (68.53%); zero decisions in the explicit farming branch. First
+life loss is at429,324frames; all three hit events coincide with timer expiry.
+1x/8xvideos and complete trace reside in
+`.runs/_diagnostics/donkeykong-rollout-viewing-20261020-01/`.
+Two videos sample one simulation; total additional consumption442,268frames,
+zero new seeds and no learning. Deterministic starts/one learner still preclude
+replication or causal treatment claims. Historical background reports remain
+unread. Earlier analysis entries below retain their original evidence scope.
+
 ## DonkeyKong rollout development reconstructed — 20 October 2026
 
 The pilot's rollout learner completed with981,900raw return on all20final

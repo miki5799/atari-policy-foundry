@@ -1,0 +1,1498 @@
+{
+  "scope": "Offline shadow-policy memory replay over recorded public observations only; no environment steps or learning.",
+  "policy_sha256": "80e96f3ba8cdd774fb27beda4f9df08a7042beed6835472d2ec4ff82948da02c",
+  "all_recorded_actions_match": true,
+  "matched_decisions": 110567,
+  "native_frames": 442268,
+  "return": 981900.0,
+  "clear_counts": {
+    "barrel": 89,
+    "rivet": 88
+  },
+  "life_changes": [
+    {
+      "decision": 107331,
+      "native_frame": 429324,
+      "return": 979100.0,
+      "before": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 979100,
+        "lives": 2,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.36997985839844,
+        "mario_y": 93.6729965209961
+      },
+      "after": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 979100,
+        "lives": 1,
+        "game_remaining_time": 5000,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 32.0,
+        "mario_y": 155.0
+      }
+    },
+    {
+      "decision": 108949,
+      "native_frame": 435796,
+      "return": 980500.0,
+      "before": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 980500,
+        "lives": 1,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.704978942871094,
+        "mario_y": 93.6729965209961
+      },
+      "after": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 980500,
+        "lives": 0,
+        "game_remaining_time": 5000,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 32.0,
+        "mario_y": 155.0
+      }
+    },
+    {
+      "decision": 110567,
+      "native_frame": 442268,
+      "return": 981900.0,
+      "before": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 981900,
+        "lives": 0,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.704978942871094,
+        "mario_y": 93.6729965209961
+      },
+      "after": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 981900,
+        "lives": -1,
+        "game_remaining_time": 5000,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 32.0,
+        "mario_y": 155.0
+      }
+    }
+  ],
+  "hit_flag_rises": [
+    {
+      "decision": 107313,
+      "native_frame": 429252,
+      "return": 979100.0,
+      "native": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 979100,
+        "lives": 2,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.36997985839844,
+        "mario_y": 93.6729965209961
+      }
+    },
+    {
+      "decision": 108932,
+      "native_frame": 435728,
+      "return": 980500.0,
+      "native": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 980500,
+        "lives": 1,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.704978942871094,
+        "mario_y": 93.6729965209961
+      }
+    },
+    {
+      "decision": 110550,
+      "native_frame": 442200,
+      "return": 981900.0,
+      "native": {
+        "level": 2,
+        "game_round": 89,
+        "game_score": 981900,
+        "lives": 0,
+        "game_remaining_time": 0,
+        "mario_got_hit": true,
+        "mario_reached_goal": false,
+        "mario_x": 39.704978942871094,
+        "mario_y": 93.6729965209961
+      }
+    }
+  ],
+  "native_frame_milestones": {
+    "100000": {
+      "decision": 25000,
+      "native_frame": 100000,
+      "return": 229100.0,
+      "clears": {
+        "barrel": 21,
+        "rivet": 21
+      },
+      "native": {
+        "level": 1,
+        "game_round": 22,
+        "game_score": 229100,
+        "lives": 2,
+        "game_remaining_time": 4100,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 95.24986267089844,
+        "mario_y": 66.0
+      }
+    },
+    "old_best_exceeded": {
+      "decision": 28347,
+      "native_frame": 113388,
+      "return": 265500.0
+    },
+    "200000": {
+      "decision": 50000,
+      "native_frame": 200000,
+      "return": 474600.0,
+      "clears": {
+        "barrel": 43,
+        "rivet": 43
+      },
+      "native": {
+        "level": 1,
+        "game_round": 44,
+        "game_score": 474600,
+        "lives": 2,
+        "game_remaining_time": 4200,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 77.82991027832031,
+        "mario_y": 67.0
+      }
+    },
+    "300000": {
+      "decision": 75000,
+      "native_frame": 300000,
+      "return": 703200.0,
+      "clears": {
+        "barrel": 64,
+        "rivet": 63
+      },
+      "native": {
+        "level": 2,
+        "game_round": 64,
+        "game_score": 703200,
+        "lives": 2,
+        "game_remaining_time": 3100,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 115.07977294921875,
+        "mario_y": 71.0
+      }
+    },
+    "400000": {
+      "decision": 100000,
+      "native_frame": 400000,
+      "return": 931300.0,
+      "clears": {
+        "barrel": 84,
+        "rivet": 84
+      },
+      "native": {
+        "level": 1,
+        "game_round": 85,
+        "game_score": 931300,
+        "lives": 2,
+        "game_remaining_time": 3800,
+        "mario_got_hit": false,
+        "mario_reached_goal": false,
+        "mario_x": 82.5198974609375,
+        "mario_y": 43.0
+      }
+    }
+  },
+  "explicit_farming_branch": {
+    "decisions": 0,
+    "reward": 0.0,
+    "intervals": []
+  },
+  "reward_frequencies": {
+    "0.0": 107531,
+    "100.0": 2826,
+    "4100.0": 89,
+    "3500.0": 88,
+    "800.0": 33
+  },
+  "reward_note": "100-point events include both enemy jumps and rivet removal; frequency alone does not identify farming.",
+  "completion_bonus_points": 672900,
+  "completed_screens": [
+    {
+      "decision": 367,
+      "native_frame": 1468,
+      "return": 4400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 837,
+      "native_frame": 3348,
+      "return": 9500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 1223,
+      "native_frame": 4892,
+      "return": 14000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 1807,
+      "native_frame": 7228,
+      "return": 20100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 2226,
+      "native_frame": 8904,
+      "return": 24700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 2705,
+      "native_frame": 10820,
+      "return": 30200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 3091,
+      "native_frame": 12364,
+      "return": 34700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 3718,
+      "native_frame": 14872,
+      "return": 41000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 4137,
+      "native_frame": 16548,
+      "return": 45600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 4876,
+      "native_frame": 19504,
+      "return": 51500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 5295,
+      "native_frame": 21180,
+      "return": 56100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 6110,
+      "native_frame": 24440,
+      "return": 64100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 6496,
+      "native_frame": 25984,
+      "return": 68600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 7452,
+      "native_frame": 29808,
+      "return": 75300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 7871,
+      "native_frame": 31484,
+      "return": 79900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 8839,
+      "native_frame": 35356,
+      "return": 86700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 9225,
+      "native_frame": 36900,
+      "return": 91200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 9870,
+      "native_frame": 39480,
+      "return": 96800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 10289,
+      "native_frame": 41156,
+      "return": 101400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 10851,
+      "native_frame": 43404,
+      "return": 107500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 11270,
+      "native_frame": 45080,
+      "return": 112100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 12036,
+      "native_frame": 48144,
+      "return": 118600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 12422,
+      "native_frame": 49688,
+      "return": 123100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 13581,
+      "native_frame": 54324,
+      "return": 130300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 13967,
+      "native_frame": 55868,
+      "return": 134800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 15365,
+      "native_frame": 61460,
+      "return": 141000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 15751,
+      "native_frame": 63004,
+      "return": 145500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 16532,
+      "native_frame": 66128,
+      "return": 152000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 16951,
+      "native_frame": 67804,
+      "return": 156600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 17766,
+      "native_frame": 71064,
+      "return": 163500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 18152,
+      "native_frame": 72608,
+      "return": 168000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 19027,
+      "native_frame": 76108,
+      "return": 174200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 19446,
+      "native_frame": 77784,
+      "return": 178800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 20181,
+      "native_frame": 80724,
+      "return": 185200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 20600,
+      "native_frame": 82400,
+      "return": 189800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 21246,
+      "native_frame": 84984,
+      "return": 196100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 21665,
+      "native_frame": 86660,
+      "return": 200700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 22400,
+      "native_frame": 89600,
+      "return": 207000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 22819,
+      "native_frame": 91276,
+      "return": 211600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 23554,
+      "native_frame": 94216,
+      "return": 217900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 23973,
+      "native_frame": 95892,
+      "return": 222500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 24708,
+      "native_frame": 98832,
+      "return": 228800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 25127,
+      "native_frame": 100508,
+      "return": 233400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 25862,
+      "native_frame": 103448,
+      "return": 239700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 26281,
+      "native_frame": 105124,
+      "return": 244300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 26928,
+      "native_frame": 107712,
+      "return": 250400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 27314,
+      "native_frame": 109256,
+      "return": 254900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 27961,
+      "native_frame": 111844,
+      "return": 261000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 28347,
+      "native_frame": 113388,
+      "return": 265500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 28993,
+      "native_frame": 115972,
+      "return": 271700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 29412,
+      "native_frame": 117648,
+      "return": 276300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 30058,
+      "native_frame": 120232,
+      "return": 282500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 30477,
+      "native_frame": 121908,
+      "return": 287100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 31123,
+      "native_frame": 124492,
+      "return": 293300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 31542,
+      "native_frame": 126168,
+      "return": 297900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 32279,
+      "native_frame": 129116,
+      "return": 304200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 32665,
+      "native_frame": 130660,
+      "return": 308700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 33422,
+      "native_frame": 133688,
+      "return": 315200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 33808,
+      "native_frame": 135232,
+      "return": 319700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 34565,
+      "native_frame": 138260,
+      "return": 326700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 34951,
+      "native_frame": 139804,
+      "return": 331200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 35708,
+      "native_frame": 142832,
+      "return": 338200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 36094,
+      "native_frame": 144376,
+      "return": 342700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 36919,
+      "native_frame": 147676,
+      "return": 349400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 37338,
+      "native_frame": 149352,
+      "return": 354000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 37984,
+      "native_frame": 151936,
+      "return": 359800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 38403,
+      "native_frame": 153612,
+      "return": 364400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 39049,
+      "native_frame": 156196,
+      "return": 370200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 39468,
+      "native_frame": 157872,
+      "return": 374800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 40114,
+      "native_frame": 160456,
+      "return": 380600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 40533,
+      "native_frame": 162132,
+      "return": 385200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 41179,
+      "native_frame": 164716,
+      "return": 391000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 41598,
+      "native_frame": 166392,
+      "return": 395600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 42265,
+      "native_frame": 169060,
+      "return": 402000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 42651,
+      "native_frame": 170604,
+      "return": 406500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 43476,
+      "native_frame": 173904,
+      "return": 413100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 43895,
+      "native_frame": 175580,
+      "return": 417700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 44721,
+      "native_frame": 178884,
+      "return": 425300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 45107,
+      "native_frame": 180428,
+      "return": 429800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 45933,
+      "native_frame": 183732,
+      "return": 437400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 46319,
+      "native_frame": 185276,
+      "return": 441900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 47233,
+      "native_frame": 188932,
+      "return": 450100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 47652,
+      "native_frame": 190608,
+      "return": 454700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 48477,
+      "native_frame": 193908,
+      "return": 462200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 48896,
+      "native_frame": 195584,
+      "return": 466800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 49721,
+      "native_frame": 198884,
+      "return": 474300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 50140,
+      "native_frame": 200560,
+      "return": 478900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 50895,
+      "native_frame": 203580,
+      "return": 485700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 51314,
+      "native_frame": 205256,
+      "return": 490300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 52049,
+      "native_frame": 208196,
+      "return": 496700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 52468,
+      "native_frame": 209872,
+      "return": 501300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 53384,
+      "native_frame": 213536,
+      "return": 507800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 53770,
+      "native_frame": 215080,
+      "return": 512300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 54595,
+      "native_frame": 218380,
+      "return": 519500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 55014,
+      "native_frame": 220056,
+      "return": 524100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 55840,
+      "native_frame": 223360,
+      "return": 530700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 56226,
+      "native_frame": 224904,
+      "return": 535200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 57052,
+      "native_frame": 228208,
+      "return": 541800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 57438,
+      "native_frame": 229752,
+      "return": 546300.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 58264,
+      "native_frame": 233056,
+      "return": 552900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 58650,
+      "native_frame": 234600,
+      "return": 557400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 59475,
+      "native_frame": 237900,
+      "return": 564200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 59894,
+      "native_frame": 239576,
+      "return": 568800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 60720,
+      "native_frame": 242880,
+      "return": 575900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 61106,
+      "native_frame": 244424,
+      "return": 580400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 61843,
+      "native_frame": 247372,
+      "return": 586900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 62229,
+      "native_frame": 248916,
+      "return": 591400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 63055,
+      "native_frame": 252220,
+      "return": 597400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 63441,
+      "native_frame": 253764,
+      "return": 601900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 64266,
+      "native_frame": 257064,
+      "return": 607900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 64685,
+      "native_frame": 258740,
+      "return": 612500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 65510,
+      "native_frame": 262040,
+      "return": 618500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 65929,
+      "native_frame": 263716,
+      "return": 623100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 66664,
+      "native_frame": 266656,
+      "return": 629600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 67083,
+      "native_frame": 268332,
+      "return": 634200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 67840,
+      "native_frame": 271360,
+      "return": 640700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 68226,
+      "native_frame": 272904,
+      "return": 645200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 68983,
+      "native_frame": 275932,
+      "return": 651700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 69369,
+      "native_frame": 277476,
+      "return": 656200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 70285,
+      "native_frame": 281140,
+      "return": 662200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 70671,
+      "native_frame": 282684,
+      "return": 666700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 71496,
+      "native_frame": 285984,
+      "return": 673400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 71915,
+      "native_frame": 287660,
+      "return": 678000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 72741,
+      "native_frame": 290964,
+      "return": 684600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 73127,
+      "native_frame": 292508,
+      "return": 689100.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 73952,
+      "native_frame": 295808,
+      "return": 696300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 74371,
+      "native_frame": 297484,
+      "return": 700900.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 75197,
+      "native_frame": 300788,
+      "return": 707300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 75583,
+      "native_frame": 302332,
+      "return": 711800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 76318,
+      "native_frame": 305272,
+      "return": 718200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 76737,
+      "native_frame": 306948,
+      "return": 722800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 77472,
+      "native_frame": 309888,
+      "return": 729400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 77891,
+      "native_frame": 311564,
+      "return": 734000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 78626,
+      "native_frame": 314504,
+      "return": 740600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 79045,
+      "native_frame": 316180,
+      "return": 745200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 79780,
+      "native_frame": 319120,
+      "return": 751800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 80199,
+      "native_frame": 320796,
+      "return": 756400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 81115,
+      "native_frame": 324460,
+      "return": 763300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 81501,
+      "native_frame": 326004,
+      "return": 767800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 82147,
+      "native_frame": 328588,
+      "return": 773800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 82566,
+      "native_frame": 330264,
+      "return": 778400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 83480,
+      "native_frame": 333920,
+      "return": 784400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 83899,
+      "native_frame": 335596,
+      "return": 789000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 84724,
+      "native_frame": 338896,
+      "return": 796100.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 85143,
+      "native_frame": 340572,
+      "return": 800700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 85880,
+      "native_frame": 343520,
+      "return": 807500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 86266,
+      "native_frame": 345064,
+      "return": 812000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 87003,
+      "native_frame": 348012,
+      "return": 818200.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 87389,
+      "native_frame": 349556,
+      "return": 822700.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 88214,
+      "native_frame": 352856,
+      "return": 831000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 88633,
+      "native_frame": 354532,
+      "return": 835600.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 89280,
+      "native_frame": 357120,
+      "return": 841900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 89666,
+      "native_frame": 358664,
+      "return": 846400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 90313,
+      "native_frame": 361252,
+      "return": 852700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 90699,
+      "native_frame": 362796,
+      "return": 857200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 91255,
+      "native_frame": 365020,
+      "return": 862800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 91674,
+      "native_frame": 366696,
+      "return": 867400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 92409,
+      "native_frame": 369636,
+      "return": 874400.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 92828,
+      "native_frame": 371312,
+      "return": 879000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 93744,
+      "native_frame": 374976,
+      "return": 886700.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 94130,
+      "native_frame": 376520,
+      "return": 891200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 95044,
+      "native_frame": 380176,
+      "return": 897600.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 95463,
+      "native_frame": 381852,
+      "return": 902200.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 96379,
+      "native_frame": 385516,
+      "return": 909000.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 96765,
+      "native_frame": 387060,
+      "return": 913500.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 98218,
+      "native_frame": 392872,
+      "return": 919900.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 98604,
+      "native_frame": 394416,
+      "return": 924400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 99608,
+      "native_frame": 398432,
+      "return": 930800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 100027,
+      "native_frame": 400108,
+      "return": 935400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 100941,
+      "native_frame": 403764,
+      "return": 941800.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 101360,
+      "native_frame": 405440,
+      "return": 946400.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 102365,
+      "native_frame": 409460,
+      "return": 952300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 102751,
+      "native_frame": 411004,
+      "return": 956800.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 103488,
+      "native_frame": 413952,
+      "return": 962500.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 103874,
+      "native_frame": 415496,
+      "return": 967000.0,
+      "completed": "barrel",
+      "lives": 2
+    },
+    {
+      "decision": 105327,
+      "native_frame": 421308,
+      "return": 973300.0,
+      "completed": "rivet",
+      "lives": 2
+    },
+    {
+      "decision": 105713,
+      "native_frame": 422852,
+      "return": 977800.0,
+      "completed": "barrel",
+      "lives": 2
+    }
+  ],
+  "last_native": {
+    "level": 2,
+    "game_round": 89,
+    "game_score": 981900,
+    "lives": -1,
+    "game_remaining_time": 5000,
+    "mario_got_hit": false,
+    "mario_reached_goal": false,
+    "mario_x": 32.0,
+    "mario_y": 155.0
+  }
+}
