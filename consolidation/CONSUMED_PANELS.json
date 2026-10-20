@@ -1,4 +1,14 @@
 {
+  "donkeykong_rollout_viewing_20261020": {
+    "replay_id": "donkeykong-rollout-viewing-20261020-01",
+    "reservation_sha256": "ddbcc3010365722dc226c448530b932ece512a79a9ab0f502998d72fbb1474b4",
+    "evidence": "research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/VIEWING_RESERVATION.json",
+    "reused_final_seed": 100002032,
+    "new_seed_reservations": 0,
+    "max_native_frames": 800000,
+    "observer_commit": "a21d14fa",
+    "scope": "User-authorized viewing replay of the unchanged frozen rollout policy, original397cb59f evaluator and previously consumed final seed. One episode, no learner or new held-out evidence; failures retained. Native trace and1x/8xvideos observe the same simulation."
+  },
   "experiment_design_donkeykong_rollout_analysis_20261020": {
     "run_id": "expdesign-donkeykong-rollout-20261020-01",
     "evidence": "research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/SYNTHESIS.json",

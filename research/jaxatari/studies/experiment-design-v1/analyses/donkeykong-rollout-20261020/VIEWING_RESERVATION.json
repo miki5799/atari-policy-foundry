@@ -1,0 +1,13 @@
+{
+  "reservation_sha256": "ddbcc3010365722dc226c448530b932ece512a79a9ab0f502998d72fbb1474b4",
+  "replay_id": "donkeykong-rollout-viewing-20261020-01",
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/donkeykong-rollout-viewing-20261020-01",
+  "seed": 100002032,
+  "observer_sha256": "df53e5c7212814571cfa0141d255037a11f76f00ef9c960314aba178973b24f9",
+  "observer_commit": "a21d14fa",
+  "source_commit": "397cb59ffe9e809e841400998f7707bdec0efa1b",
+  "policy_sha256": "80e96f3ba8cdd774fb27beda4f9df08a7042beed6835472d2ec4ff82948da02c",
+  "max_native_frames": 800000,
+  "new_seeds": 0,
+  "scope": "User-requested recording and diagnostic trace of exact frozen final policy on one previously consumed final seed. Same recipe/evaluator/runtime; no learning or new heldout claim. Maximum one full episode; failures retained. Two video exports are samples of the same simulation."
+}
