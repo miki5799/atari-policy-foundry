@@ -1,5 +1,23 @@
 # Current research state
 
+## Current priority: usable research environment on main — 20 October 2026
+
+The user superseded historical-completeness-first sequencing. Main adoption must
+deliver usable current research, not loose code: relevant historical run data and
+readers, standard starts for current methods, full execution/selection/finalization,
+central storage and automatic completion compression, plus small real path checks
+and a relevant failure case. Historical runs need preserved data access, not new
+semantic replay. Historical variants follow only concrete research need.
+
+Authoritative acceptance: [RESEARCH_ENVIRONMENT_ACCEPTANCE.md](docs/RESEARCH_ENVIRONMENT_ACCEPTANCE.md).
+Existing paper docs identify autonomous blind/scalar/trajectory and controlled
+independent/revision search as the initial current-method inventory. Actual path
+and data access audit is underway. All acceptance rows remain open. Existing
+Foundation ports are preserved; further historical-detail expansion is deferred.
+Earlier full-matrix-before-main progress entries below retain historical scope
+and do not override this new priority.
+
+
 ## Pi methods and Foundation export/scoring — 19 October 2026
 
 Implementation `ab22da7b` includes Pi reservation/factory commit `7a00e8c4`,
