@@ -45,6 +45,8 @@ class Evaluations:
             raise ExperimentError(message)
         if self.broker.profile.get('deterministic_kangaroo_contract') and req.get('fold', 'exploration') != 'exploration':
             raise ExperimentError('deterministic Kangaroo has no generalization folds')
+        if self.broker.profile.get('deterministic_donkeykong_contract') and req.get('fold', 'exploration') != 'exploration':
+            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
         if self.protected_folds:
             kind, requested_seeds = req.get("fold", "exploration"), req.get("seeds")
             self.broker.development_selection(kind, requested_seeds)

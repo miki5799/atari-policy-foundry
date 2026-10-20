@@ -467,6 +467,8 @@ class Broker:
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
         if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
             raise ExperimentError('deterministic Kangaroo has no generalization folds')
+        if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
+            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
         if not self.protected_folds:
             kind = self.development_folds.reusable_kind
             requested_seeds = request.get("seeds", [0])
@@ -551,6 +553,8 @@ class Broker:
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
         if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
             raise ExperimentError('deterministic Kangaroo has no generalization folds')
+        if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
+            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
         self.development_selection(kind, requested_seeds)
         limit = request.get("max_decisions", 3000)
         if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:

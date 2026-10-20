@@ -14,6 +14,9 @@ from jaxatari_harness.preparation import reserve, load_reserved
 
 
 PROFILE_ALIASES = {
+    'donkeykong':'a32-donkeykong-deterministic-v1',
+    'donkeykong-free':'study-experiment-free-donkeykong-deterministic-v1',
+    'donkeykong-rollout':'study-experiment-rollout-donkeykong-deterministic-v1',
     'kangaroo':'a32-kangaroo-deterministic-v1',
     'kangaroo-free':'study-experiment-free-kangaroo-deterministic-v1',
     'kangaroo-rollout':'study-experiment-rollout-kangaroo-deterministic-v1',

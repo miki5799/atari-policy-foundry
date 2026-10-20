@@ -58,6 +58,14 @@ KANGAROO_SUCCESSORS = {
 KANGAROO_ALIASES = {'kangaroo', 'kangaroo-free', 'kangaroo-rollout'}
 
 
+DONKEYKONG_SUCCESSORS = {
+    'a32-donkeykong-source-v1': 'a32-donkeykong-deterministic-v1',
+    'study-experiment-free-donkeykong-v1': 'study-experiment-free-donkeykong-deterministic-v1',
+    'study-experiment-rollout-donkeykong-v1': 'study-experiment-rollout-donkeykong-deterministic-v1',
+}
+DONKEYKONG_ALIASES = {'donkeykong', 'donkeykong-free', 'donkeykong-rollout'}
+
+
 def future_start_route(family, arguments):
     """Select successors only for new recipes; retained execute/status is exact."""
     arguments = list(arguments)
@@ -74,6 +82,21 @@ def future_start_route(family, arguments):
                 arguments[i:i+2] == ['--game', 'kangaroo'] for i in range(len(arguments))))):
         raise ValueError('New deterministic Kangaroo starts use the single-start successor: '
                          'run_scaffold.py kangaroo start kangaroo --model MODEL '
+                         '--reasoning-effort EFFORT --run-id ID --learner PATH --python PATH. '
+                         'The historical standard route remains available for existing continuations.')
+    if (family in ('core', 'paper', 'donkeykong') and len(arguments) >= 2
+            and arguments[0] in ('inspect', 'reserve', 'start')):
+        profile = arguments[1]
+        if profile in DONKEYKONG_SUCCESSORS:
+            arguments[1] = DONKEYKONG_SUCCESSORS[profile]
+            return 'donkeykong', arguments
+        if profile in DONKEYKONG_SUCCESSORS.values() or profile in DONKEYKONG_ALIASES:
+            return 'donkeykong', arguments
+    if (family == 'standard' and arguments[:1] == ['start']
+            and ('--game=donkeykong' in arguments or any(
+                arguments[i:i+2] == ['--game', 'donkeykong'] for i in range(len(arguments))))):
+        raise ValueError('New deterministic Donkey Kong starts use the single-start successor: '
+                         'run_scaffold.py donkeykong start donkeykong --model MODEL '
                          '--reasoning-effort EFFORT --run-id ID --learner PATH --python PATH. '
                          'The historical standard route remains available for existing continuations.')
     return family, arguments

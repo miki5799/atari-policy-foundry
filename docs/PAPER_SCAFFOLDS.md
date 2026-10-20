@@ -100,3 +100,22 @@ aus; ihre Queue, Quellpins und Resultate bleiben unverändert. Varianten mit
 Sticky Actions oder zufälligen Start-NOOPs behalten ihre bisherigen Regeln.
 
 [Änderung und Prüfbelege](../research/jaxatari/coordination/kangaroo-deterministic-20261020/README.md).
+
+## Deterministisches Donkey Kong: neue Starts
+
+Analog zu Kangaroo: ein wiederverwendbarer Entwicklungsstart `[0]`, keine
+seedbasierten Generalisierungs-/Pflichtvalidierungsfolds und ein Finaldurchlauf
+mit unveränderter800K-Frame-Grenze. Sticky Actions und Start-NOOPs bleiben aus.
+Der reservierte Final-Seed dient ausschließlich der Buchführung.
+
+```sh
+python3 tools/run_scaffold.py donkeykong inspect donkeykong --model gpt-6.1-sol --reasoning-effort xhigh
+python3 tools/run_scaffold.py donkeykong inspect donkeykong-free --model gpt-6.1-sol --reasoning-effort xhigh
+python3 tools/run_scaffold.py donkeykong inspect donkeykong-rollout --model gpt-6.1-sol --reasoning-effort xhigh
+```
+
+Neue `core`/`paper inspect|reserve|start`-Aufrufe mit alten Donkey-Kong-Studiennamen
+wählen die versionierten Nachfolger. Für separat reservierte Nachfolger
+`donkeykong execute <Runpfad>` verwenden. Bestehende Experimente, Reservierungen,
+Ergebnisse und deren ursprüngliche20 Finalepisoden/Folds bleiben unverändert.
+[Änderung und Prüfbelege](../research/jaxatari/coordination/donkeykong-deterministic-20261020/README.md).
