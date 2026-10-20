@@ -1,0 +1,202 @@
+{
+  "schema": "fixed-seed0-study-launch-v1",
+  "snapshot_at": "2026-10-20T17:20:41.948403+00:00",
+  "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+  "queue_launch": {
+    "schema": "fixed-seed0-launch-v1",
+    "pid": 47694,
+    "started_at": "2026-10-20T17:18:48.577414+00:00",
+    "command": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951/research/jaxatari/studies/fixed-seed0-v1/queue.py",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020/plan.json"
+    ],
+    "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+    "plan_sha256": "6009e882c77a94f3afa5adc92012461f0fdfdec4feb15ff03d501f05ce095f04",
+    "scope": "Finite three-run queue; two parallel King Kong learners followed by free Donkey Kong. No implicit retry or score-based decisions."
+  },
+  "queue_status_at_snapshot": {
+    "schema": "fixed-seed0-queue-v1",
+    "state": "running",
+    "pid": 47694,
+    "started_at": "2026-10-20T17:18:48.638957+00:00",
+    "runs": [
+      {
+        "run_id": "fixed0-kingkong-free-20261020-01",
+        "state": "running",
+        "pid": 47696,
+        "started_at": "2026-10-20T17:18:48.642167+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "kingkong-fixed0",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01"
+        ]
+      },
+      {
+        "run_id": "fixed0-kingkong-rollout-20261020-01",
+        "state": "running",
+        "pid": 47697,
+        "started_at": "2026-10-20T17:18:48.647047+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "kingkong-fixed0",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01"
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "6009e882c77a94f3afa5adc92012461f0fdfdec4feb15ff03d501f05ce095f04",
+  "contract_sha256": "0a37e57a50773bdbcd3e45313f79a9e52ff600a77b8a8bd7ccf094c46d65c154",
+  "study_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020",
+  "live_queue_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020/queue-status.json",
+  "runs": {
+    "fixed0-kingkong-free-20261020-01": {
+      "run_id": "fixed0-kingkong-free-20261020-01",
+      "game": "kingkong",
+      "arm": "free",
+      "family": "kingkong-fixed0",
+      "profile": "study-experiment-free-kingkong-fixed0-v1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01",
+      "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+      "recipe_sha256": "f66adcb7de56a8f60c81fc7978ed32c9122bb8e6daf5f4cc65c007f48b3ead12",
+      "reservation_sha256": "78b2631609549abedfff59e5039917ea6688bb113152a19a40f713d654cb6894",
+      "evaluation_seeds": [
+        100002152,
+        100002153,
+        100002154,
+        100002155,
+        100002156,
+        100002157,
+        100002158,
+        100002159,
+        100002160,
+        100002161,
+        100002162,
+        100002163,
+        100002164,
+        100002165,
+        100002166,
+        100002167,
+        100002168,
+        100002169,
+        100002170,
+        100002171
+      ],
+      "supplemental_final_development_seeds": [
+        0
+      ]
+    },
+    "fixed0-kingkong-rollout-20261020-01": {
+      "run_id": "fixed0-kingkong-rollout-20261020-01",
+      "game": "kingkong",
+      "arm": "rollout",
+      "family": "kingkong-fixed0",
+      "profile": "study-experiment-rollout-kingkong-fixed0-v1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01",
+      "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+      "recipe_sha256": "1bb7a701e78c23e077bf027b01ac76977a180ac0b63b589a17430aeea8129ec0",
+      "reservation_sha256": "d6ecdf5d2fdc5f5c5b3159f3e73ace36977d32dba07402f9918efd639ebf1584",
+      "evaluation_seeds": [
+        100002172,
+        100002173,
+        100002174,
+        100002175,
+        100002176,
+        100002177,
+        100002178,
+        100002179,
+        100002180,
+        100002181,
+        100002182,
+        100002183,
+        100002184,
+        100002185,
+        100002186,
+        100002187,
+        100002188,
+        100002189,
+        100002190,
+        100002191
+      ],
+      "supplemental_final_development_seeds": [
+        0
+      ]
+    },
+    "nofolds-donkeykong-free-20261020-01": {
+      "run_id": "nofolds-donkeykong-free-20261020-01",
+      "game": "donkeykong",
+      "arm": "free",
+      "family": "donkeykong",
+      "profile": "study-experiment-free-donkeykong-deterministic-v1",
+      "installed_source": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/nofolds-donkeykong-free-20261020-01",
+      "source_commit": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
+      "recipe_sha256": "a5747564c25885ce91b773896bf2993d361818db0184fc2d35b526490450d135",
+      "reservation_sha256": "acba1302e54e2252539f0387e134d96652e90e1f30a363a1a89ed44994f145d6",
+      "evaluation_seeds": [
+        100002192
+      ],
+      "supplemental_final_development_seeds": []
+    }
+  },
+  "fresh_final_seed_range": [
+    100002152,
+    100002192
+  ],
+  "reused_consumed_development_final_starts": {
+    "kingkong": [
+      0
+    ]
+  },
+  "no_outcomes_available_at_snapshot": true,
+  "qualification": "ACCEPTANCE.json",
+  "installation": "INSTALLATION.json",
+  "limitations": "One learner per condition; fixed seed breadth and no mandatory fold change jointly for King Kong; seed0 diagnostic excluded from fresh primary mean. Donkey Kong final seed accounting only.",
+  "exclusive_final_seed_ids_reserved": 41,
+  "fresh_kingkong_final_starts_reserved": 40,
+  "donkeykong_accounting_final_seed_ids_reserved": 1,
+  "supplemental_development_episodes": 2,
+  "run_status_at_snapshot": {
+    "fixed0-kingkong-free-20261020-01": {
+      "state": "learning",
+      "learner_pid": 47811,
+      "started_at": "2026-10-20T17:18:53.530012+00:00",
+      "learning_deadline": "2026-10-20T19:18:53.530012+00:00",
+      "budget": {
+        "seconds_remaining": 7096.166923046112,
+        "charged_native_frames": 3956,
+        "completed_native_frames": 3956,
+        "native_frame_budget": 1000000,
+        "development_seeds": [
+          0
+        ]
+      },
+      "updated_at": "2026-10-20T17:20:37.363104+00:00"
+    },
+    "fixed0-kingkong-rollout-20261020-01": {
+      "state": "learning",
+      "learner_pid": 47812,
+      "started_at": "2026-10-20T17:18:53.529975+00:00",
+      "learning_deadline": "2026-10-20T19:18:53.529975+00:00",
+      "budget": {
+        "seconds_remaining": 7095.71369099617,
+        "charged_native_frames": 17879,
+        "completed_native_frames": 17879,
+        "native_frame_budget": 1000000,
+        "development_seeds": [
+          0
+        ]
+      },
+      "updated_at": "2026-10-20T17:20:37.816292+00:00"
+    },
+    "nofolds-donkeykong-free-20261020-01": {
+      "state": "queued-reserved"
+    }
+  }
+}

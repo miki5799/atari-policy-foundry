@@ -1,4 +1,36 @@
 {
+  "fixed_seed0_learning_20261020": {
+    "status": "kingkong-pair-learning-donkeykong-queued",
+    "evidence": "research/jaxatari/studies/fixed-seed0-v1/LAUNCH.json",
+    "contract": "research/jaxatari/studies/fixed-seed0-v1/CONTRACT.json",
+    "kingkong_source": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+    "donkeykong_source": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
+    "run_ids": [
+      "fixed0-kingkong-free-20261020-01",
+      "fixed0-kingkong-rollout-20261020-01",
+      "nofolds-donkeykong-free-20261020-01"
+    ],
+    "fresh_final_seed_range": [
+      100002152,
+      100002192
+    ],
+    "kingkong_supplemental_consumed_development_seed": [
+      0
+    ],
+    "development_seeds": [
+      0
+    ],
+    "required_folds": {},
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learning_native_frames_per_run": 1000000,
+    "learning_safety_seconds_per_run": 7200,
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020/queue-status.json",
+    "scope": "Separate authorized follow-up cohort; one learner per condition, no implicit retry or outcome-based replacement. Two King Kong arms first, then free Donkey Kong. Supplemental seed0 post-freeze performance is not fresh generalization; DK final accounting seed is not new gameplay. Existing reservations/results retained.",
+    "exclusive_final_seed_ids_reserved": 41,
+    "fresh_kingkong_final_starts_reserved": 40,
+    "donkeykong_accounting_final_seed_ids_reserved": 1
+  },
   "pong_deterministic_scaffold_20261020": {
     "status": "maintenance-no-consumption",
     "source_commit": "e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9",
@@ -24777,7 +24809,7 @@
   },
   "frozen_free_noops_20261020": {
     "id": "frozen-free-noops-20261020-01",
-    "status": "reserved-unused",
+    "status": "completed",
     "reservation_sha256": "fe9a088ed1a11d2239030bf6ca7824fc30a74e15f0d2a298642f5a22aac29fa2",
     "evidence": "research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-free-20261020/RESERVATION.json",
     "noops": [
@@ -24810,6 +24842,11 @@
       "donkeykong": 100002032,
       "kangaroo": 100002092
     },
-    "scope": "User-authorized post-training robustness evaluation of two frozen free-access policies, paired against completed frozen-rollout-noops-20261020-01.20unique native NOOP lengths1..30drawn once, paired across games;40episodes. Original native seed fixed within each game to isolate startup perturbation. DK delay follows first unchanged policy FIRE/repeat4, since pre-FIRE NOOPs have no effect; Kangaroo delay follows reset. All startup actions and NOOPs count within100Ktotal native frames; last action shortened only to enforce exact cap. Rewards include startup. No learning, policy edits, retries, fresh native seeds or claims of independent learner replication."
+    "scope": "User-authorized post-training robustness evaluation of two frozen free-access policies, paired against completed frozen-rollout-noops-20261020-01.20unique native NOOP lengths1..30drawn once, paired across games;40episodes. Original native seed fixed within each game to isolate startup perturbation. DK delay follows first unchanged policy FIRE/repeat4, since pre-FIRE NOOPs have no effect; Kangaroo delay follows reset. All startup actions and NOOPs count within100Ktotal native frames; last action shortened only to enforce exact cap. Rewards include startup. No learning, policy edits, retries, fresh native seeds or claims of independent learner replication.",
+    "actual_native_frames": 2058157,
+    "recorded_episodes": 40,
+    "result_evidence": "research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-free-20261020/RESULTS.json",
+    "policies_and_runtime_unchanged": true,
+    "model_calls": 0
   }
 }

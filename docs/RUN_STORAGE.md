@@ -7,6 +7,18 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## King Kong mit festem Entwicklungsseed — neue Starts ab 20. Oktober 2026
+
+Separater Pin: `c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951`, Familie
+`kingkong-fixed0`; Profile `kingkong-fixed0-free` und `kingkong-fixed0-rollout`.
+Entwicklung nur auf Seed 0, keine Pflichtfolds; native Spielzufälligkeit bleibt
+aktiv. Final: 20 frische reservierte Starts und ein separat berichteter Seed-0-
+Durchlauf, der nicht in deren Mittelwert eingeht. Alte King-Kong-Profile behalten
+ihren mehrseedigen Vertrag und ihre Quellpins. Neue Profilnamen können über
+core/paper gewählt werden; getrenntes reserve/execute verwendet die neue Familie.
+[Vertrag](../research/jaxatari/studies/fixed-seed0-v1/CONTRACT.json) und
+[Startbelege](../research/jaxatari/studies/fixed-seed0-v1/LAUNCH.json).
+
 ## Deterministisches Pong — neue Starts ab 20. Oktober 2026
 
 Separater Pin: `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`, Familie `pong`.
