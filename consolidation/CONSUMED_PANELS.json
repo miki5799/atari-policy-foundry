@@ -1254,8 +1254,8 @@
       "handover_sha256": "9feb27e8729bd5eaa6f55128089fc74b2b23bbe5ea9ec9ba4ec897ed178a056b",
       "readback_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/effect/READBACK.json",
       "readback_sha256": "d864ba60d79dbe06e2610356695ae4b886196c2f8d96205396dc38f5e96781b5",
-      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.",
-      "scope": "Exactly one independent Ord5 replacement and original6–12 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
+      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden L\u00e4ufe fort.",
+      "scope": "Exactly one independent Ord5 replacement and original6\u201312 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
     },
     "replacement_attempt": {
       "argv": [
@@ -3630,7 +3630,7 @@
         "execution_status": "not_started_user_hold"
       }
     ],
-    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2–4, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
+    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2\u20134, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -3703,12 +3703,12 @@
       "complete_environment_identity_claimed": false,
       "further_native_starts_evidenced_here": 0,
       "original_stop_cause": "unknown",
-      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2–4 starts authorized."
+      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2\u20134 starts authorized."
     },
     "terminal_search_attempts": 3,
     "study_driver_start_attempts": 3,
     "unstarted_searches_scope": "B2/B3/B4: all9 original searches not started and explicitly held by user.",
-    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2–4; no reuse/reassignment.",
+    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2\u20134; no reuse/reassignment.",
     "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
     "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
     "latest_cut_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/MANIFEST.json",
@@ -3776,7 +3776,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2–4held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
+    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2\u20134held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -8145,7 +8145,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -21565,7 +21565,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
@@ -22798,7 +22798,7 @@
     ],
     "new_seeds": [],
     "frame_cap": 5000,
-    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0–160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
+    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
     "completed_at": "2026-10-13T20:05:22.232260+00:00",
     "native_frames_charged": 480,
     "new_policy_decisions": 0,
@@ -24732,5 +24732,42 @@
     "additional_reservations": 0,
     "registry_unchanged": true,
     "historical_background_reports_reviewed": false
+  },
+  "frozen_rollout_noops_20261020": {
+    "id": "frozen-rollout-noops-20261020-01",
+    "status": "reserved-unused",
+    "reservation_sha256": "814f380f02904ebb19230b740784fca5fceb1486ca07fbe4cbe546195cc19e18",
+    "evidence": "research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-20261020/RESERVATION.json",
+    "noops": [
+      19,
+      21,
+      16,
+      22,
+      25,
+      8,
+      12,
+      10,
+      23,
+      30,
+      29,
+      3,
+      2,
+      24,
+      7,
+      17,
+      9,
+      27,
+      28,
+      18
+    ],
+    "frame_cap": 100000,
+    "planned_episodes": 40,
+    "max_native_frames": 4000000,
+    "new_seed_reservations": 0,
+    "reused_native_seeds": {
+      "donkeykong": 100002032,
+      "kangaroo": 100002092
+    },
+    "scope": "User-authorized post-training robustness evaluation of two frozen rollout policies.20unique native NOOP lengths1..30drawn once, paired across games;40episodes. Original native seed fixed within each game to isolate startup perturbation. DK delay follows first unchanged policy FIRE/repeat4, since pre-FIRE NOOPs have no effect; Kangaroo delay follows reset. All startup actions and NOOPs count within100Ktotal native frames; last action shortened only to enforce exact cap. Rewards include startup. No learning, policy edits, retries, fresh native seeds or claims of independent learner replication."
   }
 }
