@@ -118,6 +118,13 @@ def future_start_route(family, arguments):
         raise ValueError('New deterministic Pong starts use run_scaffold.py pong start pong '
                          '(or pong-instruments, pong-discovery, pong-hypotheses), with explicit '
                          'model, reasoning-effort, run-id, learner and python. Existing continuations retain their source.')
+    if (family in ('core', 'paper', 'kingkong-fixed0') and len(arguments) >= 2
+            and arguments[0] in ('inspect', 'reserve', 'start')
+            and arguments[1] in {
+                'kingkong-fixed0-free', 'kingkong-fixed0-rollout',
+                'study-experiment-free-kingkong-fixed0-v1',
+                'study-experiment-rollout-kingkong-fixed0-v1'}):
+        return 'kingkong-fixed0', arguments
     return family, arguments
 
 

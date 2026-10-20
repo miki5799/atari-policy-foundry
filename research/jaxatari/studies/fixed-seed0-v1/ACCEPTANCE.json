@@ -1,0 +1,14 @@
+{
+  "schema": "fixed-seed0-qualification-v1",
+  "scope": "Synthetic checks of new differences; no model calls, simulator episodes or fresh seed consumption. Existing original study native/runtime/sandbox qualification retained unchanged.",
+  "command": "PYTHONPATH=src:tests/consolidation .local/jaxatari/venv/bin/python -B -m unittest test_kingkong_fixed0 test_experiment_profiles -v",
+  "tests_passed": 5,
+  "checks": [
+    "Reject nonzero development seeds through synchronous, interactive reset and asynchronous entry points.",
+    "Reject absent protected folds explicitly; preserve retained asynchronous max_decisions interface.",
+    "Both arms complete freeze/evaluate lifecycle without mandatory folds.",
+    "Actual final subprocess driver launches20fresh plus one0 and excludes0 from fresh mean; post-final result preserves diagnostic.",
+    "Original study profiles, game instructions and source-route isolation preserved."
+  ],
+  "initial_failure": "Synthetic test caught absent-fold fallback to exploration; new-contract guards fixed before any scientific starts."
+}

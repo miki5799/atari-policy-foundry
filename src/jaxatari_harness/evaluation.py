@@ -126,6 +126,10 @@ class SubprocessFinalEvaluator:
         if profile.get('startup_noops') is not None:
             panel.update(action_repeat=profile['action_repeat'],sticky_probability=profile['sticky_probability'],
                          startup_noops=profile['startup_noops'],native_seed_mapping=profile['native_seed_mapping'])
+        supplemental = profile.get('supplemental_final_development_seeds', [])
+        if supplemental:
+            panel['supplemental_development_seeds'] = list(supplemental)
+            panel['supplemental_scope'] = 'Excluded from fresh-start primary summary'
         write_json(output/'panel.json',panel)
         def launch(seed):
             target=output/f'seed-{seed}.json'
@@ -151,7 +155,13 @@ class SubprocessFinalEvaluator:
             return row
         # Sequential owned episodes avoid multiplying JAX compilation memory.
         rows = [launch(seed) for seed in seeds]
-        return summarize(rows,profile=profile,expected_seeds=seeds)
+        result = summarize(rows,profile=profile,expected_seeds=seeds)
+        if supplemental:
+            result['development_seed_diagnostic'] = {
+                'scope': 'Frozen policy on consumed development seed; excluded from fresh-start primary mean',
+                'expected_seeds': list(supplemental),
+                'episodes': [launch(seed) for seed in supplemental]}
+        return result
 
 
 if __name__=='__main__':
