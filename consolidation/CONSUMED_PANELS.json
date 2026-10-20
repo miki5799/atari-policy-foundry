@@ -1,4 +1,14 @@
 {
+  "experiment_design_donkeykong_rollout_analysis_20261020": {
+    "run_id": "expdesign-donkeykong-rollout-20261020-01",
+    "evidence": "research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/SYNTHESIS.json",
+    "scope": "Retrospective artifact analysis; intermediate farming does not establish final farming contribution. Selected100Kdevelopment trace clears42screens without life loss; final981900ends at442268frames. Single learner, deterministic starts, no causal treatment claim.",
+    "additional_reservations": 0,
+    "additional_evaluations": 0,
+    "additional_native_frames": 0,
+    "existing_registry_and_run_evidence_unchanged": true,
+    "historical_background_reports_reviewed": false
+  },
   "experiment_design_pilot_20261020": {
     "source_commit": "397cb59ffe9e809e841400998f7707bdec0efa1b",
     "run_ids": [

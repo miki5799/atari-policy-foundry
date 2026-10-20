@@ -1,5 +1,24 @@
 # Current research state
 
+## DonkeyKong rollout development reconstructed — 20 October 2026
+
+The pilot's rollout learner completed with981,900raw return on all20final
+episodes, each naturally ending at442,268native frames. Retained commands and
+broker records support40synchronous requests/51episodes, fixed100Kdevelopment
+ceilings and completed-history analysis; no observed alternate simulator or
+interactive access. Learning consumed918,336frames in34m52s.
+
+[Evidence and corrected interpretation](research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/SYNTHESIS.json)
+separate intermediate jump farming from the selected policy's demonstrated
+progression:229,100at100Kframes,21barrel+21rivet clears and no lives lost.
+Final episode records lack transition histories, so later farming contribution
+and death mechanism remain unknown. The old A3.2best261,700ended at99,501frames:
+3.752xreturn accompanies4.445xepisode duration, under the same800Kfinal ceiling.
+Identical deterministic starts provide no effective seed variation or learner
+replication; no causal rollout advantage is established. No new simulator steps,
+evaluations, learner launches or reservations; historical background reports
+remain unread. Earlier launch snapshots below retain their dated scope.
+
 ## Experimental access pilot started — 20 October 2026
 
 Installed common-core successor: `397cb59ffe9e809e841400998f7707bdec0efa1b`.

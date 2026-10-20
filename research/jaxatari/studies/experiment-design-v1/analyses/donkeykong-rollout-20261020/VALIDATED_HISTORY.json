@@ -1,0 +1,876 @@
+{
+  "branch": "dbc25ad38d34e06354a34f64695a6d47",
+  "total_reward": 229100.0,
+  "reward_frequencies": {
+    "0.0": 24277,
+    "100.0": 679,
+    "4100.0": 21,
+    "3500.0": 21,
+    "800.0": 2
+  },
+  "reward_by_action": {
+    "1": 188600.0,
+    "3": 16500.0,
+    "2": 0.0,
+    "4": 22500.0,
+    "0": 1500.0
+  },
+  "segments": [
+    {
+      "mode": "barrel",
+      "first_decision": 1,
+      "first_native": 0,
+      "score_before": 0,
+      "reward": 4400.0,
+      "decisions": 367,
+      "action_counts": {
+        "1": 22,
+        "3": 103,
+        "2": 130,
+        "4": 65,
+        "0": 47
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 368,
+      "first_native": 1468,
+      "score_before": 4400.0,
+      "reward": 5100.0,
+      "decisions": 470,
+      "action_counts": {
+        "3": 142,
+        "0": 35,
+        "2": 84,
+        "1": 88,
+        "4": 121
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 838,
+      "first_native": 3348,
+      "score_before": 9500.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 1224,
+      "first_native": 4892,
+      "score_before": 14000.0,
+      "reward": 6100.0,
+      "decisions": 584,
+      "action_counts": {
+        "3": 144,
+        "0": 75,
+        "2": 149,
+        "1": 95,
+        "4": 121
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 1808,
+      "first_native": 7228,
+      "score_before": 20100.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 2227,
+      "first_native": 8904,
+      "score_before": 24700.0,
+      "reward": 5500.0,
+      "decisions": 479,
+      "action_counts": {
+        "3": 138,
+        "0": 28,
+        "2": 84,
+        "1": 102,
+        "4": 127
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 2706,
+      "first_native": 10820,
+      "score_before": 30200.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 3092,
+      "first_native": 12364,
+      "score_before": 34700.0,
+      "reward": 6300.0,
+      "decisions": 627,
+      "action_counts": {
+        "3": 154,
+        "0": 107,
+        "2": 84,
+        "1": 157,
+        "4": 125
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 3719,
+      "first_native": 14872,
+      "score_before": 41000.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 4138,
+      "first_native": 16548,
+      "score_before": 45600.0,
+      "reward": 5900.0,
+      "decisions": 739,
+      "action_counts": {
+        "3": 151,
+        "0": 235,
+        "2": 84,
+        "1": 137,
+        "4": 132
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 4877,
+      "first_native": 19504,
+      "score_before": 51500.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 5296,
+      "first_native": 21180,
+      "score_before": 56100.0,
+      "reward": 8000.0,
+      "decisions": 815,
+      "action_counts": {
+        "3": 153,
+        "0": 179,
+        "2": 118,
+        "1": 221,
+        "4": 144
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 6111,
+      "first_native": 24440,
+      "score_before": 64100.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 6497,
+      "first_native": 25984,
+      "score_before": 68600.0,
+      "reward": 6700.0,
+      "decisions": 956,
+      "action_counts": {
+        "3": 154,
+        "0": 408,
+        "2": 84,
+        "1": 179,
+        "4": 131
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 7453,
+      "first_native": 29808,
+      "score_before": 75300.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 7872,
+      "first_native": 31484,
+      "score_before": 79900.0,
+      "reward": 6800.0,
+      "decisions": 968,
+      "action_counts": {
+        "3": 155,
+        "0": 414,
+        "2": 84,
+        "1": 189,
+        "4": 126
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 8840,
+      "first_native": 35356,
+      "score_before": 86700.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 9226,
+      "first_native": 36900,
+      "score_before": 91200.0,
+      "reward": 5600.0,
+      "decisions": 645,
+      "action_counts": {
+        "3": 154,
+        "0": 184,
+        "2": 84,
+        "1": 109,
+        "4": 114
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 9871,
+      "first_native": 39480,
+      "score_before": 96800.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 10290,
+      "first_native": 41156,
+      "score_before": 101400.0,
+      "reward": 6100.0,
+      "decisions": 562,
+      "action_counts": {
+        "3": 154,
+        "0": 69,
+        "2": 84,
+        "1": 138,
+        "4": 117
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 10852,
+      "first_native": 43404,
+      "score_before": 107500.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 11271,
+      "first_native": 45080,
+      "score_before": 112100.0,
+      "reward": 6500.0,
+      "decisions": 766,
+      "action_counts": {
+        "3": 153,
+        "0": 206,
+        "2": 84,
+        "1": 178,
+        "4": 145
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 12037,
+      "first_native": 48144,
+      "score_before": 118600.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 12423,
+      "first_native": 49688,
+      "score_before": 123100.0,
+      "reward": 7200.0,
+      "decisions": 1159,
+      "action_counts": {
+        "3": 151,
+        "0": 550,
+        "2": 92,
+        "1": 214,
+        "4": 152
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 13582,
+      "first_native": 54324,
+      "score_before": 130300.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 13968,
+      "first_native": 55868,
+      "score_before": 134800.0,
+      "reward": 6200.0,
+      "decisions": 1398,
+      "action_counts": {
+        "3": 157,
+        "0": 882,
+        "2": 84,
+        "1": 153,
+        "4": 122
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 15366,
+      "first_native": 61460,
+      "score_before": 141000.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 15752,
+      "first_native": 63004,
+      "score_before": 145500.0,
+      "reward": 6500.0,
+      "decisions": 781,
+      "action_counts": {
+        "3": 153,
+        "0": 238,
+        "2": 84,
+        "1": 179,
+        "4": 127
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 16533,
+      "first_native": 66128,
+      "score_before": 152000.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 16952,
+      "first_native": 67804,
+      "score_before": 156600.0,
+      "reward": 6900.0,
+      "decisions": 815,
+      "action_counts": {
+        "3": 153,
+        "0": 243,
+        "2": 84,
+        "1": 212,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 17767,
+      "first_native": 71064,
+      "score_before": 163500.0,
+      "reward": 4500.0,
+      "decisions": 386,
+      "action_counts": {
+        "3": 109,
+        "2": 130,
+        "4": 93,
+        "0": 32,
+        "1": 22
+      },
+      "first_p": [
+        45,
+        171
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 18153,
+      "first_native": 72608,
+      "score_before": 168000.0,
+      "reward": 6200.0,
+      "decisions": 875,
+      "action_counts": {
+        "3": 153,
+        "0": 368,
+        "2": 84,
+        "1": 148,
+        "4": 122
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 19028,
+      "first_native": 76108,
+      "score_before": 174200.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 19447,
+      "first_native": 77784,
+      "score_before": 178800.0,
+      "reward": 6400.0,
+      "decisions": 735,
+      "action_counts": {
+        "3": 153,
+        "0": 219,
+        "2": 84,
+        "1": 156,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 20182,
+      "first_native": 80724,
+      "score_before": 185200.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 20601,
+      "first_native": 82400,
+      "score_before": 189800.0,
+      "reward": 6300.0,
+      "decisions": 646,
+      "action_counts": {
+        "3": 153,
+        "0": 135,
+        "2": 84,
+        "1": 151,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 21247,
+      "first_native": 84984,
+      "score_before": 196100.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 21666,
+      "first_native": 86660,
+      "score_before": 200700.0,
+      "reward": 6300.0,
+      "decisions": 735,
+      "action_counts": {
+        "3": 154,
+        "0": 224,
+        "2": 84,
+        "1": 150,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 22401,
+      "first_native": 89600,
+      "score_before": 207000.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 22820,
+      "first_native": 91276,
+      "score_before": 211600.0,
+      "reward": 6300.0,
+      "decisions": 735,
+      "action_counts": {
+        "3": 154,
+        "0": 224,
+        "2": 84,
+        "1": 150,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 23555,
+      "first_native": 94216,
+      "score_before": 217900.0,
+      "reward": 4600.0,
+      "decisions": 419,
+      "action_counts": {
+        "3": 111,
+        "2": 130,
+        "4": 118,
+        "0": 36,
+        "1": 24
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    },
+    {
+      "mode": "rivet",
+      "first_decision": 23974,
+      "first_native": 95892,
+      "score_before": 222500.0,
+      "reward": 6300.0,
+      "decisions": 735,
+      "action_counts": {
+        "3": 154,
+        "0": 224,
+        "2": 84,
+        "1": 150,
+        "4": 123
+      },
+      "first_p": [
+        32,
+        150
+      ]
+    },
+    {
+      "mode": "barrel",
+      "first_decision": 24709,
+      "first_native": 98832,
+      "score_before": 228800.0,
+      "reward": 300.0,
+      "decisions": 292,
+      "action_counts": {
+        "3": 90,
+        "2": 103,
+        "4": 60,
+        "0": 36,
+        "1": 3
+      },
+      "first_p": [
+        45,
+        176
+      ]
+    }
+  ],
+  "life_changes": [
+    [
+      1,
+      2,
+      0.0
+    ]
+  ],
+  "left_middle_rivet_region": {
+    "decisions": 906,
+    "reward": 0.0,
+    "predicate": "rivet geometry, player.x<=42,80<=player.y<=105"
+  },
+  "last": {
+    "depth": 25000,
+    "episode_native_frames": 100000,
+    "terminated": false,
+    "truncated": true,
+    "termination_reason": "decision_guard",
+    "visible": [
+      {
+        "category": "BonusPoints",
+        "x": 0,
+        "y": 0,
+        "value": 4100
+      },
+      {
+        "category": "Lives",
+        "x": 0,
+        "y": 0,
+        "value": 2
+      },
+      {
+        "category": "Player",
+        "x": 95,
+        "y": 66,
+        "value": null
+      }
+    ]
+  }
+}
