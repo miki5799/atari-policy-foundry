@@ -1,4 +1,14 @@
 {
+  "donkeykong_deterministic_scaffold_20261020": {
+    "status": "maintenance-no-consumption",
+    "source_commit": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
+    "evidence": "research/jaxatari/coordination/donkeykong-deterministic-20261020/ACCEPTANCE.json",
+    "new_seed_reservations": 0,
+    "native_frames": 0,
+    "model_calls": 0,
+    "existing_reservations_and_results_unchanged": true,
+    "scope": "Future deterministic Donkey Kong only: one final episode, no seed-generalization folds; original study and Kangaroo routes preserved."
+  },
   "kangaroo_deterministic_scaffold_20261020": {
     "status": "maintenance-no-consumption",
     "source_commit": "d88f9f967d83a7ca5a246667ebb35b91075138f1",

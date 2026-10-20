@@ -1,5 +1,19 @@
 # Current research state
 
+## Deterministic Donkey Kong successors installed — 20 October 2026
+
+New deterministic Donkey Kong starts use exact source `77d383dc566dc5c9ecf59d5932f362ed4658517a`
+through separate route `donkeykong`: reusable development start[0], no protected
+or required seed-generalization folds, exactly one final episode capped at800K
+native frames. A3.2/free/rollout successors are separate contracts; the original
+study cohort, reservations, execution pins, results and Kangaroo route remain
+unchanged. New core/paper inspect/reserve/start with old Donkey Kong study IDs
+select these successors. Final seed reservation is accounting, not unseen gameplay.
+
+[Usage and ten targeted synthetic checks](research/jaxatari/coordination/donkeykong-deterministic-20261020/README.md)
+and [preservation/admission evidence](research/jaxatari/coordination/donkeykong-deterministic-20261020/ACCEPTANCE.json).
+Zero real frames, seed reservations or model calls. No remote publication.
+
 ## Deterministic Kangaroo successors installed — 20 October 2026
 
 New deterministic Kangaroo starts use exact source `d88f9f967d83a7ca5a246667ebb35b91075138f1`

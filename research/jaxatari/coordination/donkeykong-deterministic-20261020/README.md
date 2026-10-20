@@ -31,3 +31,7 @@ synchronous development/asynchronous submission, future-only routing,
 source admission, original study contracts, and the existing Kangaroo tests.
 No real game frames, model calls or seed reservations. No new experiment is
 launched or authorized by this maintenance.
+
+Installed exact pin: `77d383dc566dc5c9ecf59d5932f362ed4658517a`.
+[Acceptance evidence](ACCEPTANCE.json). Original study and Kangaroo installed
+source admission remains valid; parent profiles/assets are byte-identical.

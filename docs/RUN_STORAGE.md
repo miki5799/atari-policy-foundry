@@ -7,6 +7,15 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Deterministisches Donkey Kong — neue Starts ab 20. Oktober 2026
+
+Separater Pin: `77d383dc566dc5c9ecf59d5932f362ed4658517a`, Familie `donkeykong`.
+Ein Finaldurchlauf, Entwicklungsstart[0], keine seedbasierten Pflicht-/
+Generalisierungsfolds. Alte Studienstarts und die Kangaroo-Route behalten ihre
+Pins. Neue Donkey-Kong-Studiennamen-Aufrufe über core/paper werden auf die
+Nachfolger geleitet. [Verwendung](PAPER_SCAFFOLDS.md) und
+[Abnahme](../research/jaxatari/coordination/donkeykong-deterministic-20261020/ACCEPTANCE.json).
+
 ## Deterministisches Kangaroo — neue Starts ab 20. Oktober 2026
 
 Separater installierter Nachfolger: `d88f9f967d83a7ca5a246667ebb35b91075138f1`, Familie `kangaroo`.
