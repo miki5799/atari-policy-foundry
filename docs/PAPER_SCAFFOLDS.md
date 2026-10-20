@@ -2,7 +2,7 @@
 
 Seit 20. Oktober 2026 liegen Implementierung und Profile auf `main` unter
 `src/jaxatari_harness/` und `configs/scaffolds/`. Der Standardstarter führt die
-saubere installierte Version `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` aus. Diese fünf Verfahren sind der aktuelle
+saubere installierte Version `397cb59ffe9e809e841400998f7707bdec0efa1b` aus. Diese fünf Verfahren sind der aktuelle
 Forschungsumfang, keine kanonische Festlegung aller zukünftigen Methoden.
 
 | Kurzname | Verfahren |
@@ -61,3 +61,16 @@ Methoden. Ihre Daten bleiben über die vorhandenen Leser zugänglich.
 [Abnahme](RESEARCH_ENVIRONMENT_ACCEPTANCE.md) ·
 [Echte Pfadnachweise](../research/jaxatari/coordination/core-qualification-20261020/README.md) ·
 [Speicherung](RUN_STORAGE.md)
+
+## Explorative Experimentgestaltung —20.Oktober2026
+
+Sechs ausdrücklich zugelassene Nachfolger heißen
+`study-experiment-{free,rollout}-{kangaroo,donkeykong,kingkong}-v1` (Klammern
+vor Aufruf auflösen). Sie verwenden in beiden Armen den isolierten A3.2-Kontext.
+Free behält freie Interaktionen und Evaluationslängen; rollout erlaubt nur
+synchrone25K-Decision-Rollouts und abgeschlossene eigene Histories.
+1M Lernframes/7200s,20 frische Finalstarts/800K Frames. Die erste Kohorte
+ist über die endliche Studienqueue bereits gestartet; keine doppelten Starts.
+Die fünf oben aufgeführten Paperverfahren behalten ihre jeweiligen Verträge.
+[Studienvertrag](../research/jaxatari/studies/experiment-design-v1/STUDY.md) und
+[Startbeleg](../research/jaxatari/studies/experiment-design-v1/LAUNCH.json).

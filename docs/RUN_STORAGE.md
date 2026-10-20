@@ -9,7 +9,18 @@ und der damalige Plan bleiben historische Bestandsaufnahmen.
 
 ## Aktueller gemeinsamer Forschungskern — 20. Oktober 2026
 
-`paper` und `core` zeigen auf `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` / `tools/run_core.py`.
+Aktueller installierter Nachfolger für `paper`/`core`:
+`397cb59ffe9e809e841400998f7707bdec0efa1b`. Er erhält die fünf bisherigen
+Verträge und nimmt sechs explizite A3.2-abgeleitete Profile für den
+[Experimentzugriffs-Pilot](../research/jaxatari/studies/experiment-design-v1/STUDY.md)
+auf.18 gezielte Prüfungen und unabhängige Quellprüfung sind dokumentiert;
+die ersten beiden wissenschaftlichen Pilotlearner laufen. Die folgende
+ee4e6b10-Abnahme bleibt der frühere technische Pfadnachweis, keine Behauptung
+bereits abgeschlossener Ergebnisse der neuen Kohorte. Die drei technischen
+Profil-IDs bleiben ausschließlich technische Prüfprofile.
+
+
+Der vorherige `paper`/`core`-Pin war `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` / `tools/run_core.py`.
 Die fünf aktuellen Profile und drei technischen Qualifikationsprofile sind
 explizit zugelassen; andere Entwicklungsprofile sind nicht automatisch freigegeben.
 [Standardbefehle](PAPER_SCAFFOLDS.md) und

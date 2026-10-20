@@ -1,5 +1,28 @@
 # Current research state
 
+## Experimental access pilot started — 20 October 2026
+
+Installed common-core successor: `397cb59ffe9e809e841400998f7707bdec0efa1b`.
+Six explicitly authorized GPT-6.1-Sol/xhigh A3.2-derived runs compare free
+interaction against synchronous fixed100K-frame policy rollouts, both with
+completed histories. Two DonkeyKong learners started at14:21UTC; Kangaroo and
+KingKong follow as bounded pairs in the durable queue. Fresh120 final starts
+reserved in100002032–100002151. Each run has1M learning frames/7200s and20
+fresh final episodes capped at800K frames. No outcome claim yet; one learner
+per arm/game is exploratory. Kangaroo is a fresh-panel successor, not the
+historical overlapping final[0] contract. Failed starts remain retained; no
+automatic retry or score-triggered replacement.
+
+[Preregistered contract](research/jaxatari/studies/experiment-design-v1/STUDY.md),
+[18 targeted checks and independent review](research/jaxatari/studies/experiment-design-v1/ACCEPTANCE.json),
+[dated launch snapshot](research/jaxatari/studies/experiment-design-v1/LAUNCH.json).
+Live queue: `.runs/_studies/experiment-design-v1-20261020/queue-status.json`;
+per-run manifests, broker ledger and results remain authoritative. Main stays
+the coordination entry; exact source executes from `.local/jaxatari/sources/`.
+Historical Frostbite/DonkeyKong and Seaquest/Kangaroo reports are complete under
+their `/tmp/historical-*-20261020/` paths and deliberately not reviewed yet.
+No remote publication. Earlier adoption entries below retain their dated scope.
+
 ## Current research environment adopted on main — 20 October 2026
 
 The common implementation, profiles, targeted tests and standard entry point are
