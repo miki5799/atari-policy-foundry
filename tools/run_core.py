@@ -14,6 +14,10 @@ from jaxatari_harness.preparation import reserve, load_reserved
 
 
 PROFILE_ALIASES = {
+    'pong':'v42-pong-deterministic-v1',
+    'pong-instruments':'v412-pong-deterministic-v1',
+    'pong-discovery':'v413-pong-deterministic-v1',
+    'pong-hypotheses':'v414-pong-deterministic-v1',
     'donkeykong':'a32-donkeykong-deterministic-v1',
     'donkeykong-free':'study-experiment-free-donkeykong-deterministic-v1',
     'donkeykong-rollout':'study-experiment-rollout-donkeykong-deterministic-v1',

@@ -202,6 +202,19 @@ def validate_profile(profile):
                 or profile['completion']['required_folds']):
             raise ValueError('unsupported deterministic Donkey Kong contract')
         panels = {'exploration'}
+    if profile.get('deterministic_pong_contract') is not None:
+        allowed = {f'{family}-pong-deterministic-v1' for family in ('v42','v412','v413','v414')}
+        kind = 'exploration' if profile.get('public_api') == 'classic-v4' else 'development_pool'
+        if (profile.get('id') not in allowed
+                or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())
+                or profile['game'] != 'pong' or profile['sticky_probability'] != 0
+                or profile['startup_noops'] is not None
+                or profile['deterministic_pong_contract'] != 'single-start-v1'
+                or profile['final_panel_size'] != 1
+                or profile['panels'] != {kind: [0]}
+                or profile['completion']['required_folds']):
+            raise ValueError('unsupported deterministic Pong contract')
+        panels = {kind}
     if (profile.get("policy_format") != policy or set(profile.get("panels", {})) != panels
             or set(profile.get("capabilities", [])) != capabilities):
         raise ValueError("inconsistent API, policy, panels or capabilities")

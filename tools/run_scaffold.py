@@ -66,6 +66,11 @@ DONKEYKONG_SUCCESSORS = {
 DONKEYKONG_ALIASES = {'donkeykong', 'donkeykong-free', 'donkeykong-rollout'}
 
 
+PONG_SUCCESSORS = {f'{family}-pong-source-v1': f'{family}-pong-deterministic-v1'
+                   for family in ('v42', 'v412', 'v413', 'v414')}
+PONG_ALIASES = {'pong', 'pong-instruments', 'pong-discovery', 'pong-hypotheses'}
+
+
 def future_start_route(family, arguments):
     """Select successors only for new recipes; retained execute/status is exact."""
     arguments = list(arguments)
@@ -99,6 +104,20 @@ def future_start_route(family, arguments):
                          'run_scaffold.py donkeykong start donkeykong --model MODEL '
                          '--reasoning-effort EFFORT --run-id ID --learner PATH --python PATH. '
                          'The historical standard route remains available for existing continuations.')
+    if (family in ('core', 'paper', 'pong') and len(arguments) >= 2
+            and arguments[0] in ('inspect', 'reserve', 'start')):
+        profile = arguments[1]
+        if profile in PONG_SUCCESSORS:
+            arguments[1] = PONG_SUCCESSORS[profile]
+            return 'pong', arguments
+        if profile in PONG_SUCCESSORS.values() or profile in PONG_ALIASES:
+            return 'pong', arguments
+    if (family == 'standard' and arguments[:1] == ['start']
+            and ('--game=pong' in arguments or any(
+                arguments[i:i+2] == ['--game', 'pong'] for i in range(len(arguments))))):
+        raise ValueError('New deterministic Pong starts use run_scaffold.py pong start pong '
+                         '(or pong-instruments, pong-discovery, pong-hypotheses), with explicit '
+                         'model, reasoning-effort, run-id, learner and python. Existing continuations retain their source.')
     return family, arguments
 
 
