@@ -1,5 +1,23 @@
 # Current research state
 
+## Deterministic Kangaroo successors installed — 20 October 2026
+
+New deterministic Kangaroo starts use exact source `d88f9f967d83a7ca5a246667ebb35b91075138f1`
+through the separate `kangaroo` route: one reusable development start, no
+seed-generalization/protected folds, one final episode capped at800K native
+frames. Three explicit successors cover A3.2 and the free/rollout interaction
+conditions. The reserved final seed is accounting only, not unseen gameplay.
+Old study names on new core/paper inspect/reserve/start calls select the successors;
+the historical standard start explains the new entry point. Existing execute,
+continuations, queue reservations, all original source pins and results stay
+unchanged. The original six-run cohort retains20 final starts and its original
+folds; the successor conditions are a separate contract, not a cohort amendment.
+Sticky-action/random-NOOP profiles are unchanged.
+
+[Change, usage and six targeted checks](research/jaxatari/coordination/kangaroo-deterministic-20261020/README.md)
+and [installed-source/admission preservation](research/jaxatari/coordination/kangaroo-deterministic-20261020/ACCEPTANCE.json).
+No real frames, model calls or seed reservations; no remote publication.
+
 ## DonkeyKong frozen-policy viewing replay verified — 20 October 2026
 
 One explicitly authorized replay on consumed final seed100002032 reproduces

@@ -1,4 +1,14 @@
 {
+  "kangaroo_deterministic_scaffold_20261020": {
+    "status": "maintenance-no-consumption",
+    "source_commit": "d88f9f967d83a7ca5a246667ebb35b91075138f1",
+    "evidence": "research/jaxatari/coordination/kangaroo-deterministic-20261020/ACCEPTANCE.json",
+    "new_seed_reservations": 0,
+    "native_frames": 0,
+    "model_calls": 0,
+    "existing_reservations_and_results_unchanged": true,
+    "scope": "New deterministic starts only: one final episode, no seed-generalization folds. Historical queue/source contracts preserved."
+  },
   "donkeykong_rollout_viewing_20261020": {
     "replay_id": "donkeykong-rollout-viewing-20261020-01",
     "reservation_sha256": "ddbcc3010365722dc226c448530b932ece512a79a9ab0f502998d72fbb1474b4",

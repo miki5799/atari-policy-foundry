@@ -7,6 +7,17 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Deterministisches Kangaroo — neue Starts ab 20. Oktober 2026
+
+Separater installierter Nachfolger: `d88f9f967d83a7ca5a246667ebb35b91075138f1`, Familie `kangaroo`.
+Ein Finaldurchlauf und keine seedbasierten Generalisierungsfolds. Die bisherigen
+`core`/`paper`-Pins bleiben für bestehende Reservierungen und die Studienqueue
+unverändert. Neue Kangaroo-Studienstarts über den gemeinsamen Starter werden
+auf die expliziten Nachfolger geleitet; für getrenntes reserve/execute die
+Familie `kangaroo` verwenden. Sticky-/NOOP-Varianten bleiben unverändert.
+[Verwendung](PAPER_SCAFFOLDS.md#deterministisches-kangaroo-neue-starts) und
+[Abnahme](../research/jaxatari/coordination/kangaroo-deterministic-20261020/ACCEPTANCE.json).
+
 ## Aktueller gemeinsamer Forschungskern — 20. Oktober 2026
 
 Aktueller installierter Nachfolger für `paper`/`core`:

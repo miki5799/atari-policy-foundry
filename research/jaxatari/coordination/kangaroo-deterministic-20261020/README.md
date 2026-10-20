@@ -31,6 +31,9 @@ passing their original source admission. The separate `kangaroo` route admits
 only the three successors. Use that family also for `execute` of a newly
 reserved successor.
 
+Installed exact successor source: `d88f9f967d83a7ca5a246667ebb35b91075138f1`, separate route `kangaroo`.
+[Acceptance evidence](ACCEPTANCE.json).
+
 Validation: six targeted unittest cases cover capsule exports, exact contract
 validation, synchronous development and asynchronous submission, rejection of
 protected folds, complete freeze/final lifecycle for all three successors,
