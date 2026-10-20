@@ -43,6 +43,8 @@ class Evaluations:
             message = ("nonempty single-file policy at most 200 KB required" if self.protected_folds
                        else "nonempty packed policy source at most 200 KB required")
             raise ExperimentError(message)
+        if self.broker.profile.get('deterministic_kangaroo_contract') and req.get('fold', 'exploration') != 'exploration':
+            raise ExperimentError('deterministic Kangaroo has no generalization folds')
         if self.protected_folds:
             kind, requested_seeds = req.get("fold", "exploration"), req.get("seeds")
             self.broker.development_selection(kind, requested_seeds)

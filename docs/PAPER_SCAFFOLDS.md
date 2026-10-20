@@ -74,3 +74,29 @@ ist über die endliche Studienqueue bereits gestartet; keine doppelten Starts.
 Die fünf oben aufgeführten Paperverfahren behalten ihre jeweiligen Verträge.
 [Studienvertrag](../research/jaxatari/studies/experiment-design-v1/STUDY.md) und
 [Startbeleg](../research/jaxatari/studies/experiment-design-v1/LAUNCH.json).
+
+## Deterministisches Kangaroo: neue Starts
+
+Für künftige deterministische Kangaroo-Läufe gelten ein Finaldurchlauf und ein
+wiederverwendbarer Entwicklungsstart `[0]`, ohne seedbasierte Generalisierungs-
+oder Pflichtvalidierungsfolds. Sticky Actions und Start-NOOPs sind deaktiviert.
+Der Final-Seed bleibt nur für die Registry-Buchführung reserviert. Das Ergebnis
+misst Leistung auf dem deterministischen Start, keine Seedgeneralisierung.
+
+```sh
+python3 tools/run_scaffold.py kangaroo inspect kangaroo --model gpt-6.1-sol --reasoning-effort xhigh
+python3 tools/run_scaffold.py kangaroo inspect kangaroo-free --model gpt-6.1-sol --reasoning-effort xhigh
+python3 tools/run_scaffold.py kangaroo inspect kangaroo-rollout --model gpt-6.1-sol --reasoning-effort xhigh
+```
+
+`kangaroo` ist der freie A3.2-Nachfolger; `kangaroo-free` und `kangaroo-rollout`
+sind neue Versionen der beiden Interaktionsbedingungen. Für Start/Reservierung
+dieselben expliziten Modell-, Lauf-ID-, Learner- und Python-Argumente wie oben
+verwenden. Separat reservierte Nachfolger mit der Familie `kangaroo execute`
+starten. Die alten Kangaroo-Studiennamen bei `core`/`paper inspect|reserve|start`
+werden auf diese Nachfolger geleitet. Die bereits reservierte sechsteilige
+Studienkohorte führt weiterhin ihre ursprünglichen 20 Finalepisoden und Folds
+aus; ihre Queue, Quellpins und Resultate bleiben unverändert. Varianten mit
+Sticky Actions oder zufälligen Start-NOOPs behalten ihre bisherigen Regeln.
+
+[Änderung und Prüfbelege](../research/jaxatari/coordination/kangaroo-deterministic-20261020/README.md).

@@ -465,6 +465,8 @@ class Broker:
         if not isinstance(source, str) or len(source.encode()) > 200_000:
             raise ValueError("single-file policy must be at most 200 KB")
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
+        if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
+            raise ExperimentError('deterministic Kangaroo has no generalization folds')
         if not self.protected_folds:
             kind = self.development_folds.reusable_kind
             requested_seeds = request.get("seeds", [0])
@@ -547,6 +549,8 @@ class Broker:
         if not isinstance(source, str) or len(source.encode()) > 200_000:
             raise ValueError("single-file policy must be at most 200 KB")
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
+        if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
+            raise ExperimentError('deterministic Kangaroo has no generalization folds')
         self.development_selection(kind, requested_seeds)
         limit = request.get("max_decisions", 3000)
         if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:

@@ -14,6 +14,9 @@ from jaxatari_harness.preparation import reserve, load_reserved
 
 
 PROFILE_ALIASES = {
+    'kangaroo':'a32-kangaroo-deterministic-v1',
+    'kangaroo-free':'study-experiment-free-kangaroo-deterministic-v1',
+    'kangaroo-rollout':'study-experiment-rollout-kangaroo-deterministic-v1',
     'autonomous-blind':'paper-autonomous-blind-kingkong-v1',
     'autonomous-scalar':'paper-autonomous-scalar-kingkong-v1',
     'autonomous-trajectory':'paper-autonomous-trajectory-kingkong-v1',

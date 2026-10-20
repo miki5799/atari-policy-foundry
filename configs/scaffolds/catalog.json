@@ -472,6 +472,18 @@
     "study-experiment-rollout-kingkong-v1": {
       "file": "study-experiment-rollout-kingkong-v1.json",
       "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "a32-kangaroo-deterministic-v1": {
+      "source_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "file": "a32-kangaroo-deterministic-v1.json"
+    },
+    "study-experiment-free-kangaroo-deterministic-v1": {
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac",
+      "file": "study-experiment-free-kangaroo-deterministic-v1.json"
+    },
+    "study-experiment-rollout-kangaroo-deterministic-v1": {
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac",
+      "file": "study-experiment-rollout-kangaroo-deterministic-v1.json"
     }
   }
 }

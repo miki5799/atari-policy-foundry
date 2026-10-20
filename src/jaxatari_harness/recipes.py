@@ -54,6 +54,7 @@ def validate_profile(profile):
         name=profile.get('id','')
         allowed={f'study-experiment-{arm}-{game}-v1'
                  for arm in ('free','rollout') for game in ('kangaroo','donkeykong','kingkong')}
+        allowed |= {f'study-experiment-{arm}-kangaroo-deterministic-v1' for arm in ('free','rollout')}
         if name not in allowed or profile != json.loads((PROFILE_ROOT/(name+'.json')).read_text()):
             raise ValueError('Experiment study requires its complete named profile')
         expected={'kind':'experiment-design-v1','arm':name.split('-')[2], 'rollout_max_decisions':25000}
@@ -172,6 +173,20 @@ def validate_profile(profile):
                 or profile.get('return_aggregation') != 'natural-only'
                 or profile.get('iqm_required_count') not in (20,100,'at-least-four-natural')):
             raise ValueError('unsupported natural-control contract')
+    if profile.get('deterministic_kangaroo_contract') is not None:
+        allowed = {'a32-kangaroo-deterministic-v1',
+                   'study-experiment-free-kangaroo-deterministic-v1',
+                   'study-experiment-rollout-kangaroo-deterministic-v1'}
+        if (profile.get('id') not in allowed
+                or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())
+                or profile['game'] != 'kangaroo' or profile['sticky_probability'] != 0
+                or profile['startup_noops'] is not None
+                or profile['deterministic_kangaroo_contract'] != 'single-start-v1'
+                or profile['final_panel_size'] != 1
+                or profile['panels'] != {'exploration': [0]}
+                or profile['completion']['required_folds']):
+            raise ValueError('unsupported deterministic Kangaroo contract')
+        panels = {'exploration'}
     if (profile.get("policy_format") != policy or set(profile.get("panels", {})) != panels
             or set(profile.get("capabilities", [])) != capabilities):
         raise ValueError("inconsistent API, policy, panels or capabilities")

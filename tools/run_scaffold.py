@@ -50,6 +50,35 @@ def route(repository, family):
     return root, source, entrypoint
 
 
+KANGAROO_SUCCESSORS = {
+    'a32-kangaroo-source-v1': 'a32-kangaroo-deterministic-v1',
+    'study-experiment-free-kangaroo-v1': 'study-experiment-free-kangaroo-deterministic-v1',
+    'study-experiment-rollout-kangaroo-v1': 'study-experiment-rollout-kangaroo-deterministic-v1',
+}
+KANGAROO_ALIASES = {'kangaroo', 'kangaroo-free', 'kangaroo-rollout'}
+
+
+def future_start_route(family, arguments):
+    """Select successors only for new recipes; retained execute/status is exact."""
+    arguments = list(arguments)
+    if (family in ('core', 'paper', 'kangaroo') and len(arguments) >= 2
+            and arguments[0] in ('inspect', 'reserve', 'start')):
+        profile = arguments[1]
+        if profile in KANGAROO_SUCCESSORS:
+            arguments[1] = KANGAROO_SUCCESSORS[profile]
+            return 'kangaroo', arguments
+        if profile in KANGAROO_SUCCESSORS.values() or profile in KANGAROO_ALIASES:
+            return 'kangaroo', arguments
+    if (family == 'standard' and arguments[:1] == ['start']
+            and ('--game=kangaroo' in arguments or any(
+                arguments[i:i+2] == ['--game', 'kangaroo'] for i in range(len(arguments))))):
+        raise ValueError('New deterministic Kangaroo starts use the single-start successor: '
+                         'run_scaffold.py kangaroo start kangaroo --model MODEL '
+                         '--reasoning-effort EFFORT --run-id ID --learner PATH --python PATH. '
+                         'The historical standard route remains available for existing continuations.')
+    return family, arguments
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default=str(Path(__file__).resolve().parents[1]))
@@ -66,7 +95,9 @@ def main():
             return 0
         if not args.family:
             parser.error("Choose a scaffold family or use --list")
-        root, source, entrypoint = route(root, args.family)
+        arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
+        family, arguments = future_start_route(args.family, arguments)
+        root, source, entrypoint = route(root, family)
         library = root / ".local/jaxatari/run-storage-runtime/run_storage.py"
         expected = routing.get("storage_runtime_sha256")
         if not isinstance(expected, str) or hashlib.sha256(library.read_bytes()).hexdigest() != expected:
@@ -74,7 +105,6 @@ def main():
         spec = importlib.util.spec_from_file_location("installed_run_storage", library)
         storage = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(storage)
-        arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
         # Help/status are read-only; mutation entry points also check admission
         # inside their existing reservation lock, atomically with maintenance.
         if not any(value in ("--help", "-h") for value in arguments) and arguments[:1] != ["status"]:
