@@ -21,6 +21,7 @@ from .foundation_storage import BudgetLedger, DurableState, storage_contract as 
 from .foundation_telemetry import BoundedEventWriter, TelemetryFailure, telemetry_contract as instrumentation
 from . import completion
 from .capabilities.information import InformationBoundary
+from .capabilities.interaction import InteractionBoundary
 from .evaluation_foundation import scored_episode, scored_panel
 import hashlib
 
@@ -93,6 +94,10 @@ class Broker:
         self.information = (InformationBoundary(selected_information, self.profile["panels"],
                                                self.profile["learning_native_frames"], profile=self.profile)
                             if selected_information is not None else None)
+        selected_interaction = self.profile.get("interaction_contract")
+        if selected_interaction is not None and selected_information is not None:
+            raise ValueError("Interaction and information contracts are distinct treatments")
+        self.interaction = InteractionBoundary(selected_interaction) if selected_interaction is not None else None
         self.telemetry = telemetry
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
@@ -231,6 +236,9 @@ class Broker:
     def public_contract(self):
         """Advertise implemented RPC only; journal hooks require their own port."""
         capabilities = set(self.profile['capabilities'])
+        if self.interaction is not None and self.interaction.arm == "rollout":
+            return {"folds": list(self.profile["panels"]), "rpc": {"status": [None],
+                "evaluate": [None], "experiment": ["history"]}, "journal_hooks": []}
         if self.information is not None:
             rpc = {"status": [None], "evaluate": [None], "evaluation": ["submit", "result", "cancel", "release"],
                    "finish": [None]}
@@ -451,7 +459,7 @@ class Broker:
 
 
     def evaluate(self, request, request_id):
-        if self.information is not None:
+        if self.information is not None or (self.interaction is not None and self.interaction.arm == "rollout"):
             return self._evaluate_information(request, request_id)
         source = request["source"]
         if not isinstance(source, str) or len(source.encode()) > 200_000:
@@ -664,6 +672,8 @@ class Broker:
             raise ExperimentError("learning finish already held; no new requests")
         if self.information is not None:
             request = self.information.admit(self, request, rid)
+        if self.interaction is not None:
+            request = self.interaction.admit(self, request, rid)
         if self.journal is not None:
             if request.get('op') == 'research':
                 return self.journal.dispatch(request)
@@ -771,6 +781,8 @@ class Broker:
                     succeeded=response["ok"], commit_scope="dispatch_reply_checkpoint")
             if self.information is not None:
                 response = self.information.project(self, request, response, request_id=rid)
+            if self.interaction is not None:
+                response = self.interaction.project(self, request, response)
             write_json(self.mailbox/"responses"/(rid+".json"),response)
             self._telemetry_event("response_published", boundary="broker_dispatch", correlation={"request_id": rid}, succeeded=response["ok"])
             if not any(job["request"] == rid and not self.evaluations._finished(job) for job in self.evaluations.jobs.values()):

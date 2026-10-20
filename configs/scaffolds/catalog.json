@@ -448,6 +448,30 @@
     "qualification-search-revision-kingkong-v1": {
       "file": "qualification-search-revision-kingkong-v1.json",
       "source_commit": "393103abec904160477d7af1774167aa7024caa6"
+    },
+    "study-experiment-free-kangaroo-v1": {
+      "file": "study-experiment-free-kangaroo-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "study-experiment-rollout-kangaroo-v1": {
+      "file": "study-experiment-rollout-kangaroo-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "study-experiment-free-donkeykong-v1": {
+      "file": "study-experiment-free-donkeykong-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "study-experiment-rollout-donkeykong-v1": {
+      "file": "study-experiment-rollout-donkeykong-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "study-experiment-free-kingkong-v1": {
+      "file": "study-experiment-free-kingkong-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
+    },
+    "study-experiment-rollout-kingkong-v1": {
+      "file": "study-experiment-rollout-kingkong-v1.json",
+      "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac"
     }
   }
 }

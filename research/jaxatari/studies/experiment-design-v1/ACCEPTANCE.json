@@ -1,0 +1,31 @@
+{
+  "schema": "experiment-design-source-acceptance-v1",
+  "date": "2026-10-20",
+  "base_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac",
+  "test_scope": {
+    "test_interaction_boundary": 7,
+    "test_shared_broker": 3,
+    "test_current_information": 6,
+    "test_experiment_profiles": 2
+  },
+  "checks_passed": 18,
+  "independent_review": "study_admission_review (GPT-6.1-Sol/xhigh); no material blocker; source/synthetic scope only",
+  "native_qualification": "No additional technical model/game runs before scientific pilot. First live starts preserve all failures.",
+  "source_fidelity": {
+    "historical_A32": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+    "upstream": "c805a3db961c9d1a503af5791b320965d337b02c",
+    "sensor_AST_identical": [
+      "kingkong_sensor.py",
+      "donkeykong_sensor.py"
+    ],
+    "runtime_review": "Same split-first native seed mapping, repeat4, sticky0 requested-action mapping; core bypasses unused sticky RNG at probability0 and preserves native transitions.",
+    "projection_review": "Kangaroo visible branch unchanged; DK/KingKong sensor functions unchanged. Category indices translated back to same names; visible DK object sort unchanged. Additional Asterix branch irrelevant."
+  },
+  "limitations": [
+    "One learner per arm/game, exploratory only",
+    "Rollout horizon100K versus freely chosen experimental lengths is the treatment",
+    "Kangaroo fresh20 final replaces historical overlapping fixed0",
+    "Not a full OS/dependency bytes freeze",
+    "No dollar estimates from token counts"
+  ]
+}

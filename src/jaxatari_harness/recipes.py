@@ -49,6 +49,16 @@ def validate_profile(profile):
         from .controllers.search import validate_profile as validate_search
         validate_search(profile)
         return
+    study_interaction = profile.get('interaction_contract')
+    if study_interaction is not None:
+        name=profile.get('id','')
+        allowed={f'study-experiment-{arm}-{game}-v1'
+                 for arm in ('free','rollout') for game in ('kangaroo','donkeykong','kingkong')}
+        if name not in allowed or profile != json.loads((PROFILE_ROOT/(name+'.json')).read_text()):
+            raise ValueError('Experiment study requires its complete named profile')
+        expected={'kind':'experiment-design-v1','arm':name.split('-')[2], 'rollout_max_decisions':25000}
+        if study_interaction != expected:
+            raise ValueError('unsupported experiment interaction contract')
     current_information = profile.get('id') in {
         'paper-autonomous-blind-kingkong-v1', 'paper-autonomous-scalar-kingkong-v1',
         'paper-autonomous-trajectory-kingkong-v1', 'qualification-autonomous-trajectory-kingkong-v1'}
@@ -198,7 +208,7 @@ def resolve(profile_id, *, model, reasoning_effort, profile_root=None):
     if profile["source_commit"] != entries[profile_id]["source_commit"]:
         raise ValueError("profile requires an exact source commit")
     validate_profile(profile)
-    if (profile_id.startswith('paper-autonomous-') or profile_id.startswith('current-search-') or profile_id.startswith('qualification-')) and (
+    if (profile_id.startswith('paper-autonomous-') or profile_id.startswith('current-search-') or profile_id.startswith('qualification-') or profile_id.startswith('study-experiment-')) and (
             model != 'gpt-6.1-sol' or reasoning_effort != 'xhigh'):
         raise ValueError('Named current paper profiles require gpt-6.1-sol/xhigh')
     return ResolvedRecipe(canonical({"schema_version": 1, "profile": profile,
