@@ -3,46 +3,23 @@
 ## Free versus rollout: matched NOOP perturbations — 20 October 2026
 
 [Matched final-policy comparison](research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-free-20261020/RESULTS.json)
-adds40episodes for the unchanged free-access policies, reusing the exact20NOOP
-lengths, order, simulator seeds, placements, source397cb59f and evaluator of the
-rollout diagnostic below.100Ktotal native-framecap;2,058,157new native
-frames; zero learning/model calls or retries. All40paired native states and
-public observations match at policy resume; policies/runtime verified pre/post.
-DK free mean180,median100,range100–1700,
-0/20cap ends; rollout mean57625,
-5/20cap ends. Paired free/tie/rollout wins:
-1/0/19.
-Kangaroo free mean127085,range126100–127600,
-20/20cap ends; rollout mean118530,
-20/20cap ends. Paired free/tie/rollout wins:
-20/0/0.
-Two full trace audits verify frames/rewards/NOOP placement. These compare selected
-final policies under startup perturbations, not replicated learner conditions;
-no causal effect of experimental access identified. Other study runs untouched.
+adds 40 episodes for the unchanged free-access policies, reusing the exact 20 NOOP
+lengths, order, simulator seeds, placements, source `397cb59f` and evaluator of the
+rollout diagnostic below. The 100K total native-frame cap includes startup;
+2,058,157 new native frames, zero learning/model calls or retries. All 40 paired
+native states and public observations match at policy resume; policy and runtime
+identities verified before and after execution.
 
-## Fixed development seed0 / no-fold follow-up — 20 October 2026
+Donkey Kong: free mean 180, median 100, range 100–1,700, all 20 natural endings;
+rollout mean 57,625, median 500, range 400–229,100, five cap endings. Paired
+free/tie/rollout wins: 1/0/19. Kangaroo: free mean 127,085, range 126,100–127,600;
+rollout mean 118,530, range 117,900–119,700. Both reach the cap in all 20
+conditions; free wins all 20 pairs (mean difference +8,555, approximately 7.2%).
 
-[Contract](research/jaxatari/studies/fixed-seed0-v1/CONTRACT.json) and
-[launch/reservation snapshot](research/jaxatari/studies/fixed-seed0-v1/LAUNCH.json):
-three explicitly authorized fresh GPT-6.1-Sol/xhigh learners, each1M native
-learning frames /7200s. King Kong free and rollout-only learn exclusively on
-native seed0 with no protected/required folds; unchanged native RNG, sensor,
-action-repeat4 and zero sticky/startup NOOPs. Each frozen policy receives20
-fresh final starts plus one seed0 diagnostic, reported separately from the fresh
-primary mean. Donkey Kong free uses the installed deterministic no-fold successor,
-one final accounting seed. Queue dispatches King Kong pair first, then Donkey Kong;
-max2 learners and no automatic retries. Live status is in
-`.runs/_studies/fixed-seed0-v1-20261020/queue-status.json`.
-
-King Kong exact installed source `c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951`,
-separate route `kingkong-fixed0`; Donkey Kong source remains `77d383dc`.
-Registry reserves41 fresh final IDs100002152–100002192; development seed0 reuse
-is explicit and not a fresh allocation. Five targeted synthetic checks and
-[installed admission](research/jaxatari/studies/fixed-seed0-v1/INSTALLATION.json)
-preserve all old routes/profiles. No outcomes at launch. Against prior King Kong,
-seed breadth and fold obligations change jointly; one learner per condition does
-not establish a causal method effect. Historical background reports remain unread.
-
+Two full trace audits verify frame/reward sums and NOOP placement. These compare
+selected final policies under startup perturbations, not replicated learner
+conditions; no causal effect of experimental access identified. Other study
+runs untouched.
 
 ## Paired frozen-rollout NOOP perturbations — 20 October 2026
 
