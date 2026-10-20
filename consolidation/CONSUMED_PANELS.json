@@ -1,4 +1,14 @@
 {
+  "pong_deterministic_scaffold_20261020": {
+    "status": "maintenance-no-consumption",
+    "source_commit": "e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9",
+    "evidence": "research/jaxatari/coordination/pong-deterministic-20261020/ACCEPTANCE.json",
+    "new_seed_reservations": 0,
+    "native_frames": 0,
+    "model_calls": 0,
+    "existing_reservations_and_results_unchanged": true,
+    "scope": "Future deterministic Pong only: four source-specific successors with one final episode and no seed-generalization folds; prior routes preserved."
+  },
   "donkeykong_deterministic_scaffold_20261020": {
     "status": "maintenance-no-consumption",
     "source_commit": "77d383dc566dc5c9ecf59d5932f362ed4658517a",

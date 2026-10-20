@@ -1,5 +1,22 @@
 # Current research state
 
+## Deterministic Pong successors installed — 20 October 2026
+
+New deterministic Pong starts use exact source `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`
+through separate route `pong`: development start[0], no protected or required
+seed-generalization folds, exactly one final episode capped at800K native frames.
+Four successors preserve classic v4.2/instruments/discovery/hypotheses APIs; v4.2
+keeps its research-artifact and conditional stop-certificate rules. Final seed
+reservation is accounting only. New core/paper inspect/reserve/start with the four
+old deterministic IDs selects successors; historical standard new starts explain
+the new entry point. Existing execute/status/continuations, reservations, results,
+queues and all original/Kangaroo/Donkey Kong route pins remain unchanged.
+Sticky-action/random-NOOP variants retain their contracts.
+
+[Usage and thirteen targeted synthetic checks](research/jaxatari/coordination/pong-deterministic-20261020/README.md)
+and [preservation/installed admission](research/jaxatari/coordination/pong-deterministic-20261020/ACCEPTANCE.json).
+Zero real frames, seed reservations or model calls; no remote publication.
+
 ## Deterministic Donkey Kong successors installed — 20 October 2026
 
 New deterministic Donkey Kong starts use exact source `77d383dc566dc5c9ecf59d5932f362ed4658517a`

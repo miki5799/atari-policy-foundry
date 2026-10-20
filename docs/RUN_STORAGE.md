@@ -7,6 +7,17 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Deterministisches Pong — neue Starts ab 20. Oktober 2026
+
+Separater Pin: `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`, Familie `pong`.
+Vier Nachfolger für v4.2/instruments/discovery/hypotheses: ein Finaldurchlauf,
+Entwicklungsstart[0], keine seedbasierten Generalisierungs-/Pflichtfolds.
+Alle bisherigen Laufpins, Reservierungen und Ergebnisse bleiben erhalten.
+Neue core/paper-Aufrufe der vier alten deterministischen Pong-Profilnamen
+wählen ihre Nachfolger. Sticky-/NOOP-Varianten bleiben unverändert.
+[Verwendung](PAPER_SCAFFOLDS.md) und
+[Abnahme](../research/jaxatari/coordination/pong-deterministic-20261020/ACCEPTANCE.json).
+
 ## Deterministisches Donkey Kong — neue Starts ab 20. Oktober 2026
 
 Separater Pin: `77d383dc566dc5c9ecf59d5932f362ed4658517a`, Familie `donkeykong`.

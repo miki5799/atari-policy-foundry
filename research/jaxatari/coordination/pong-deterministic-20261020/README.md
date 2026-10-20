@@ -32,3 +32,7 @@ unchanged manuals/public Python clients, strict profiles, future-only routing,
 separate admission, historical/randomized Pong profiles, and the existing
 Kangaroo/Donkey Kong/original study checks. No real game frames, model calls or
 seed reservations. Single-start results do not estimate stochastic policy variance.
+
+Installed exact source: `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`.
+[Acceptance evidence](ACCEPTANCE.json). Dispatcher inspection and all four installed
+profile admissions passed. Original parent profiles/assets are byte-identical.
