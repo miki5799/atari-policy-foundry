@@ -1,5 +1,23 @@
 # Current research state
 
+## DonkeyKong strategy and old A3.2 bottleneck reconstructed — 20 October 2026
+
+[Source/feedback reconstruction](research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/STRATEGY_RECONSTRUCTION.json)
+and [exact-action offline tracing](research/jaxatari/studies/experiment-design-v1/analyses/donkeykong-rollout-20261020/STRATEGY_AUDIT.json)
+compare the named261,700A3.2learner with the new981,900rollout learner.
+Final pocket2→pocket3 changed late close-fire jumping and lower/all-floor ladder
+waiting together:86,200natural→229,100at100Kwith all lives. Separate rule credit
+is not identified. The selected policy executes22,430lower-ladder waits and
+5,172pre-rivet-removal waits in the recorded final episode; explicit farm0.
+OldA3.2already tested ladder safety; a general pause regressed to8,700, then a
+stage3-only pause improved to261,700. Terminal stage2climb remains unprotected.
+Old first life loss31,048frames versus new429,324. Early old required validation
+cost315,156frames versus new51,224; new later spends400Kfinal validation.
+Old post-breakthrough confirmations cost2×99,501frames, leaving5,564.
+No capability barrier or causal rollout benefit established; one learner each,
+different interfaces/prompt details and deterministic starts. No new simulator
+steps, policy evaluation, reservation or background-report review this analysis.
+
 ## DonkeyKong frozen-policy viewing replay verified — 20 October 2026
 
 One explicitly authorized replay on consumed final seed100002032 reproduces
