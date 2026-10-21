@@ -1,5 +1,39 @@
 # Current research state
 
+## Seed breadth × experimental access: twelve learners — 21 October 2026
+
+[Contract](research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json),
+[qualification](research/jaxatari/studies/seedbreadth-access-v1/ACCEPTANCE.json) and
+[launch/registry snapshot](research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json).
+Seaquest, Frostbite and Donkey Kong each have four fresh GPT-6.1-Sol/xhigh
+learners: development seed0 versus reusable0..7 pool × free versus rollout-only.
+All use1M native learning frames /7200s, no compulsory/protected folds, unchanged
+native dynamics/sensor, repeat4, zero sticky and no startup NOOPs. Broad means
+available pool; actual sampled seeds must be reported, no forced cycling.
+Donkey Kong native seeds produce identical gameplay: its broad condition is a
+negative control for redundant starts/pool labels, not diverse environments.
+The optional startup-NOOP alternative was not selected before launch.
+
+All12 source/registry loads passed after reservation. Exact installed pin
+`982285a531413d42244d3e86e0b4866d99390ea0`, route `seedbreadth-access`, admits
+only these12new profiles and preserves earlier source routes. Finite queue
+starts the Seaquest fixed0 pair, then counterbalances breadth order across games;
+at most2learners concurrently. No automatic retries or score-based replacements;
+later batches stop on failure/disk floor for inspection. Live status:
+`.runs/_studies/seedbreadth-access-v1-20261021/queue-status.json`.
+
+Finals: Seaquest/Frostbite each20fresh starts plus a separately reported seed0
+episode; DK one accounting-seed episode, all at800K native-frame cap. Registry
+reserves164IDs100002193–100002356:160stochastic fresh starts and4deterministic
+accounting starts;8consumed-seed0 diagnostic episodes add no fresh allocation.
+One learner per factorial cell; evaluation seeds do not establish a replicated
+learning-method effect. Historical background reports remain unread.
+
+Status reconciliation: the prior three-run follow-up is now complete. Its original
+queue recorded a DK launch failure, but DK was later run separately and completed
+at2026-10-20T19:42:25Z. The prior launch snapshot below is historical, not live status.
+
+
 ## Free versus rollout: matched NOOP perturbations — 20 October 2026
 
 [Matched final-policy comparison](research/jaxatari/studies/experiment-design-v1/analyses/startup-noops-free-20261020/RESULTS.json)

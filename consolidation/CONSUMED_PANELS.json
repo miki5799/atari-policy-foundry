@@ -1,6 +1,55 @@
 {
+  "seedbreadth_access_learning_20261021": {
+    "status": "twelve-reserved-queue-dispatched",
+    "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
+    "evidence": "research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json",
+    "contract": "research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learners": 12,
+    "run_ids": [
+      "seedaccess-seaquest-fixed0-free-20261021-01",
+      "seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "seedaccess-seaquest-broad8-free-20261021-01",
+      "seedaccess-seaquest-broad8-rollout-20261021-01",
+      "seedaccess-frostbite-fixed0-free-20261021-01",
+      "seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "seedaccess-frostbite-broad8-free-20261021-01",
+      "seedaccess-frostbite-broad8-rollout-20261021-01",
+      "seedaccess-donkeykong-fixed0-free-20261021-01",
+      "seedaccess-donkeykong-fixed0-rollout-20261021-01",
+      "seedaccess-donkeykong-broad8-free-20261021-01",
+      "seedaccess-donkeykong-broad8-rollout-20261021-01"
+    ],
+    "exclusive_final_seed_ids_reserved": 164,
+    "exclusive_seed_range": [
+      100002193,
+      100002356
+    ],
+    "fresh_stochastic_final_starts": 160,
+    "donkeykong_accounting_final_starts": 4,
+    "supplemental_consumed_seed0_episodes": 8,
+    "development": {
+      "fixed0": [
+        0
+      ],
+      "broad8": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "required_folds": {}
+    },
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-v1-20261021/queue-status.json",
+    "scope": "User-authorized fresh12-cell cohort. At most2concurrent learners, no retries/replacements,1M frames/7200s each. DK native breadth is deterministic negative control; no NOOP perturbation. One learner per cell; final seeds do not constitute learner replications."
+  },
   "fixed_seed0_learning_20261020": {
-    "status": "kingkong-pair-learning-donkeykong-queued",
+    "status": "all-three-runs-completed-status-reconciled-20261021",
     "evidence": "research/jaxatari/studies/fixed-seed0-v1/LAUNCH.json",
     "contract": "research/jaxatari/studies/fixed-seed0-v1/CONTRACT.json",
     "kingkong_source": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
@@ -29,7 +78,13 @@
     "scope": "Separate authorized follow-up cohort; one learner per condition, no implicit retry or outcome-based replacement. Two King Kong arms first, then free Donkey Kong. Supplemental seed0 post-freeze performance is not fresh generalization; DK final accounting seed is not new gameplay. Existing reservations/results retained.",
     "exclusive_final_seed_ids_reserved": 41,
     "fresh_kingkong_final_starts_reserved": 40,
-    "donkeykong_accounting_final_seed_ids_reserved": 1
+    "donkeykong_accounting_final_seed_ids_reserved": 1,
+    "status_reconciliation": {
+      "evidence": "research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json",
+      "initial_queue_status": "stopped_after_failure",
+      "later_donkeykong_completed_at": "2026-10-20T19:42:25.915869+00:00",
+      "scope": "Per-run private/status.json takes precedence over stale original queue snapshot; no changes to prior result/reservation bytes."
+    }
   },
   "pong_deterministic_scaffold_20261020": {
     "status": "maintenance-no-consumption",

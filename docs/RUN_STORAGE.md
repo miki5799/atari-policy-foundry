@@ -7,6 +7,18 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Seedbreite × Experimentzugriff — zwölf Starts vom 21. Oktober 2026
+
+Exakter Pin `982285a531413d42244d3e86e0b4866d99390ea0`, Familie
+`seedbreadth-access`. Zwölf Profile folgen dem Namen
+`study-experiment-{free|rollout}-{seaquest|frostbite|donkeykong}-{fixed0|broad8}-v2`.
+Seed 0 beziehungsweise Pool 0–7, keine Pflichtfolds, gleiche Lernbudgets.
+Donkey Kong bleibt nativ deterministisch; dessen breiter Pool ist eine Kontrolle
+für redundante Starts. Seaquest/Frostbite final je 20 frische Seeds und separat
+Seed 0, DK ein Finaldurchlauf. Alte Profile und Reservierungen bleiben erhalten.
+[Vertrag](../research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json) und
+[Startbelege](../research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json).
+
 ## King Kong mit festem Entwicklungsseed — neue Starts ab 20. Oktober 2026
 
 Separater Pin: `c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951`, Familie
