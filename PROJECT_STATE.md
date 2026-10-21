@@ -1,5 +1,41 @@
 # Current research state
 
+## Game correction: Ms. Pac-Man replaces unstarted Donkey Kong cells — 21 October 2026
+
+The user intended Ms. Pac-Man, not Donkey Kong, in the twelve-run factorial.
+[Amendment](research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_AMENDMENT.json)
+and [cancellation, new reservations and status](research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json).
+All4 mistaken DK learners were cancelled before start:0model calls/0native
+frames. Their reservation IDs and seeds100002353–100002356 are retired, never
+reused; original receipts and registry entries retained. Per-run cancellation status and
+catalog metadata identify the withdrawal. The original queue dispatcher alone
+was stopped; running Frostbite evaluator children were preserved.
+
+Effective cohort remains12learners: Seaquest/Frostbite/MsPacman × native seed0
+or pool0..7 × free/rollout-only, all GPT-6.1-Sol/xhigh,1M learning frames/7200s,
+no mandatory folds and no startup NOOPs. MsPacman retains native seeded ghost
+variation. Four new profiles use separate installed source/route
+`b98468cfe80aae55d08a5be758a205c757390788` / `seedbreadth-mspacman`;
+all8 Seaquest/Frostbite reservations, profiles and execution pins stay at982285a5.
+New MsPacman final IDs100002357–100002436 supply80fresh starts plus4separate
+seed0 diagnostic episodes; all12 intended policies receive20fresh +1seed0.
+
+The amended queue adopts existing process identities and requires terminal
+closure receipts before marking them complete; no learner is restarted. Next
+batches: MsPacman fixed0, Seaquest broad8, Frostbite fixed0, MsPacman broad8.
+At most2active executions; no automatic retries. Live status:
+`.runs/_studies/seedbreadth-access-mspacman-20261021/queue-status.json`.
+Two targeted synthetic tests cover4new exports/lifecycles and monitor adoption.
+
+First complete current-cohort results: Seaquest fixed0 free mean304873.5,
+rollout520936.5 on20fresh seeds each (all natural endings, identities unchanged).
+Separate seed0 results346130/575240. Broad-seed Seaquest still queued; no
+learning-method advantage inferred from one learner per condition. Frostbite
+broad8 final evaluation was ongoing at the amendment snapshot; partial episode
+records are not a complete primary score. Earlier launch section below records
+the original mistaken game name and is superseded by this amendment.
+
+
 ## Seed breadth × experimental access: twelve learners — 21 October 2026
 
 [Contract](research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json),

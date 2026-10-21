@@ -7,6 +7,18 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Korrigiertes drittes Spiel: Ms. Pac-Man — 21. Oktober 2026
+
+Vier neue Ms.-Pac-Man-Profile verwenden Pin
+`b98468cfe80aae55d08a5be758a205c757390788`, Familie `seedbreadth-mspacman`:
+`study-experiment-{free|rollout}-mspacman-{fixed0|broad8}-v2`.
+Sie ersetzen vier vor Start zurückgezogene Donkey-Kong-Learner. Deren IDs/Seeds
+bleiben unbenutzt reserviert und werden nicht wiederverwendet. Die acht bereits
+reservierten Seaquest-/Frostbite-Verträge behalten ihren exakten ursprünglichen
+Pin; laufende Auswertungen werden nur beobachtet. Alle zwölf gewünschten
+Policies erhalten 20 frische Finalstarts plus separat Seed 0.
+[Korrektur und aktuelle Queue](../research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json).
+
 ## Seedbreite × Experimentzugriff — zwölf Starts vom 21. Oktober 2026
 
 Exakter Pin `982285a531413d42244d3e86e0b4866d99390ea0`, Familie

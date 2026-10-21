@@ -1,0 +1,13 @@
+{
+  "schema": "mspacman-installed-admission-v1",
+  "source_commit": "b98468cfe80aae55d08a5be758a205c757390788",
+  "installed_at": "2026-10-21T10:43:07.242050+00:00",
+  "admitted_profiles": [
+    "study-experiment-free-mspacman-fixed0-v2",
+    "study-experiment-rollout-mspacman-fixed0-v2",
+    "study-experiment-free-mspacman-broad8-v2",
+    "study-experiment-rollout-mspacman-broad8-v2"
+  ],
+  "previous_routes_preserved": true,
+  "dispatcher_sha256": "68f754b1fbfb1a5712b027de6d9b975e368bb5514e7642f787446ef29f91eeb6"
+}

@@ -1,6 +1,42 @@
 {
+  "seedbreadth_mspacman_correction_20261021": {
+    "status": "corrected-queue-running",
+    "evidence": "research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json",
+    "new_source_commit": "b98468cfe80aae55d08a5be758a205c757390788",
+    "preserved_source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
+    "cancelled_donkeykong_ids": [
+      "seedaccess-donkeykong-fixed0-free-20261021-01",
+      "seedaccess-donkeykong-fixed0-rollout-20261021-01",
+      "seedaccess-donkeykong-broad8-free-20261021-01",
+      "seedaccess-donkeykong-broad8-rollout-20261021-01"
+    ],
+    "cancelled_model_calls": 0,
+    "cancelled_native_frames": 0,
+    "retired_donkeykong_final_seeds": [
+      100002353,
+      100002354,
+      100002355,
+      100002356
+    ],
+    "new_mspacman_run_ids": [
+      "seedaccess-mspacman-fixed0-free-20261021-01",
+      "seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-free-20261021-01",
+      "seedaccess-mspacman-broad8-rollout-20261021-01"
+    ],
+    "new_final_seed_ids_reserved": 80,
+    "new_final_seed_range": [
+      100002357,
+      100002436
+    ],
+    "new_supplemental_consumed_seed0_episodes": 4,
+    "active_stochastic_final_starts_total": 240,
+    "active_learner_count": 12,
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-mspacman-20261021/queue-status.json",
+    "scope": "Direct user correction before4DK learners started. Eight original SF recipes/results/pins preserved;4new independent MsPacman learners, native0vs0..7 x access. No original reservations/seeds reused and no running learner restarted."
+  },
   "seedbreadth_access_learning_20261021": {
-    "status": "twelve-reserved-queue-dispatched",
+    "status": "amended-donkeykong-cancelled-mspacman-replacement",
     "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json",
     "contract": "research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json",
@@ -45,8 +81,9 @@
       ],
       "required_folds": {}
     },
-    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-v1-20261021/queue-status.json",
-    "scope": "User-authorized fresh12-cell cohort. At most2concurrent learners, no retries/replacements,1M frames/7200s each. DK native breadth is deterministic negative control; no NOOP perturbation. One learner per cell; final seeds do not constitute learner replications."
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-mspacman-20261021/queue-status.json",
+    "scope": "User-authorized fresh12-cell cohort. At most2concurrent learners, no retries/replacements,1M frames/7200s each. DK native breadth is deterministic negative control; no NOOP perturbation. One learner per cell; final seeds do not constitute learner replications.",
+    "amendment": "research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json"
   },
   "fixed_seed0_learning_20261020": {
     "status": "all-three-runs-completed-status-reconciled-20261021",
