@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profile_id": "study-experiment-free-mspacman-broad8-v2",
+  "source_commit": "3e43057bdd227d2a81351201afdda9ff551d8158",
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "derived_from": {
+    "profile": "study-experiment-free-seaquest-broad8-v2",
+    "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
+    "game_assets": "a32-mspacman-source-v1"
+  },
+  "derivation": "User correction of intended third game to MsPacman; original A3.2 MsPacman manual/schema, unchanged experimental-access/pool contracts.",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "parent_sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "parent_asset": "configs/scaffolds/assets/a32-mspacman-source-v1/AGENTS.md",
+      "modified": false
+    },
+    "RUN.md": {
+      "sha256": "63616bd9701323ed8a935f15ba0fba77594e414e61b5d5bf838a6d07515b8078",
+      "parent_sha256": "63616bd9701323ed8a935f15ba0fba77594e414e61b5d5bf838a6d07515b8078",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-seaquest-broad8-v2/RUN.md",
+      "modified": false
+    },
+    "GAME.md": {
+      "sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+      "parent_sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+      "parent_asset": "configs/scaffolds/assets/a32-mspacman-source-v1/GAME.md",
+      "modified": false
+    },
+    "TOOLS.md": {
+      "sha256": "839c30077a2b1bef288329d7d7d881e7b02fd28ae494f300d986777d3a4f36b4",
+      "parent_sha256": "8c8f4ed603bdd90a1a83d9092301147d0a8351371b45d840192be9cf162d7f6c",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-seaquest-broad8-v2/TOOLS.md",
+      "modified": true
+    },
+    "lab.py": {
+      "sha256": "eb5924815c3e554bac7eb90a57a3a36021985ddc106a2c2a5f80bc70666bd957",
+      "parent_sha256": "eb5924815c3e554bac7eb90a57a3a36021985ddc106a2c2a5f80bc70666bd957",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-seaquest-broad8-v2/lab.py",
+      "modified": false
+    },
+    "environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "parent_sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-seaquest-broad8-v2/environment.py",
+      "modified": false
+    },
+    "SCHEMA.md": {
+      "sha256": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839",
+      "parent_sha256": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839",
+      "parent_asset": "configs/scaffolds/assets/a32-mspacman-source-v1/SCHEMA.md",
+      "modified": false
+    }
+  }
+}

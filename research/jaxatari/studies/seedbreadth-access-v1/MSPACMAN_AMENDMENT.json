@@ -1,0 +1,114 @@
+{
+  "schema": "seedbreadth-game-amendment-v1",
+  "amendment_id": "seedbreadth-access-mspacman-20261021",
+  "user_correction": "Donkey Kong was a mistaken name; intended MsPacman. Replace only the four unstarted Donkey Kong cells.",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "learning_native_frames": 1000000,
+  "learning_safety_seconds": 7200,
+  "development": {
+    "fixed0": [
+      0
+    ],
+    "broad8": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "required_folds": {},
+    "native_seed_variation": true,
+    "startup_noops": null,
+    "sticky_probability": 0
+  },
+  "new_runs": [
+    {
+      "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+      "profile": "study-experiment-free-mspacman-fixed0-v2",
+      "family": "seedbreadth-mspacman",
+      "game": "mspacman",
+      "seed_condition": "fixed0",
+      "arm": "free"
+    },
+    {
+      "run_id": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "profile": "study-experiment-rollout-mspacman-fixed0-v2",
+      "family": "seedbreadth-mspacman",
+      "game": "mspacman",
+      "seed_condition": "fixed0",
+      "arm": "rollout"
+    },
+    {
+      "run_id": "seedaccess-mspacman-broad8-free-20261021-01",
+      "profile": "study-experiment-free-mspacman-broad8-v2",
+      "family": "seedbreadth-mspacman",
+      "game": "mspacman",
+      "seed_condition": "broad8",
+      "arm": "free"
+    },
+    {
+      "run_id": "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "profile": "study-experiment-rollout-mspacman-broad8-v2",
+      "family": "seedbreadth-mspacman",
+      "game": "mspacman",
+      "seed_condition": "broad8",
+      "arm": "rollout"
+    }
+  ],
+  "final": {
+    "fresh_starts_per_policy": 20,
+    "separate_development_seed": [
+      0
+    ],
+    "native_frame_cap": 800000,
+    "same_existing_scoring": true
+  },
+  "cancellation": {
+    "donkeykong_runs": 4,
+    "model_calls": 0,
+    "native_frames": 0,
+    "retired_exclusive_seed_ids": [
+      100002353,
+      100002354,
+      100002355,
+      100002356
+    ],
+    "scope": "Preserve original reservations; never reuse these IDs/seeds. Add explicit cancellation status to unstarted owners."
+  },
+  "continuation": {
+    "seaquest_and_frostbite": "Keep all8 original recipes, reservations, source pins, policies and outputs unchanged. Monitor the2 running Frostbite evaluator processes without restarting them. Completed runs are included once.",
+    "remaining_batches": [
+      [
+        "seedaccess-mspacman-fixed0-free-20261021-01",
+        "seedaccess-mspacman-fixed0-rollout-20261021-01"
+      ],
+      [
+        "seedaccess-seaquest-broad8-free-20261021-01",
+        "seedaccess-seaquest-broad8-rollout-20261021-01"
+      ],
+      [
+        "seedaccess-frostbite-fixed0-free-20261021-01",
+        "seedaccess-frostbite-fixed0-rollout-20261021-01"
+      ],
+      [
+        "seedaccess-mspacman-broad8-rollout-20261021-01",
+        "seedaccess-mspacman-broad8-free-20261021-01"
+      ]
+    ],
+    "max_concurrent_learners": 2,
+    "automatic_retries": false,
+    "new_independent_learners_after_amendment": 4,
+    "total_intended_learners": 12
+  },
+  "native_rng_evidence": "Unchanged c805a3db upstream jax_pacman.py: reset stores supplied key; step splits state.key; ghost direction selection uses derived random keys.",
+  "qualification": "MSPACMAN_ACCEPTANCE.json",
+  "limitations": [
+    "One learner per cell; final seeds are not independent learner replications.",
+    "Broad pool is available0..7 without compulsory cycling; report actual sampling.",
+    "Source successor changes new game assets/admission only; existing eight launches remain pinned to982285a5."
+  ]
+}

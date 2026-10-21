@@ -56,7 +56,7 @@ def validate_profile(profile):
                  for arm in ('free','rollout') for game in ('kangaroo','donkeykong','kingkong')}
         allowed |= {f'study-experiment-{arm}-kingkong-fixed0-v1' for arm in ('free','rollout')}
         allowed |= {f'study-experiment-{arm}-{game}-{condition}-v2'
-                    for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong')
+                    for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong','mspacman')
                     for condition in ('fixed0','broad8')}
         allowed |= {f'study-experiment-{arm}-{game}-deterministic-v1'
                     for arm in ('free','rollout') for game in ('kangaroo','donkeykong')}
@@ -181,7 +181,7 @@ def validate_profile(profile):
     if profile.get('seedbreadth_contract') is not None:
         selected = profile['seedbreadth_contract']
         allowed = {f'study-experiment-{arm}-{game}-{condition}-v2'
-                   for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong')
+                   for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong','mspacman')
                    for condition in ('fixed0','broad8')}
         if (profile.get('id') not in allowed
                 or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())

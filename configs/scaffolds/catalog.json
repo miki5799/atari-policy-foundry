@@ -568,6 +568,22 @@
     "study-experiment-rollout-donkeykong-broad8-v2": {
       "file": "study-experiment-rollout-donkeykong-broad8-v2.json",
       "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-mspacman-fixed0-v2": {
+      "file": "study-experiment-free-mspacman-fixed0-v2.json",
+      "source_commit": "3e43057bdd227d2a81351201afdda9ff551d8158"
+    },
+    "study-experiment-rollout-mspacman-fixed0-v2": {
+      "file": "study-experiment-rollout-mspacman-fixed0-v2.json",
+      "source_commit": "3e43057bdd227d2a81351201afdda9ff551d8158"
+    },
+    "study-experiment-free-mspacman-broad8-v2": {
+      "file": "study-experiment-free-mspacman-broad8-v2.json",
+      "source_commit": "3e43057bdd227d2a81351201afdda9ff551d8158"
+    },
+    "study-experiment-rollout-mspacman-broad8-v2": {
+      "file": "study-experiment-rollout-mspacman-broad8-v2.json",
+      "source_commit": "3e43057bdd227d2a81351201afdda9ff551d8158"
     }
   }
 }
