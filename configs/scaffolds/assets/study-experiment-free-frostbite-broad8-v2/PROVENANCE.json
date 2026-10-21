@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profile_id": "study-experiment-free-frostbite-broad8-v2",
+  "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5",
+  "public_files": [
+    "AGENTS.md",
+    "RUN.md",
+    "GAME.md",
+    "TOOLS.md",
+    "lab.py",
+    "environment.py"
+  ],
+  "derived_from": {
+    "profile": "study-experiment-free-kingkong-fixed0-v1",
+    "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
+    "game_assets": "a32-frostbite-source-v1"
+  },
+  "derivation": "Factorial native-development seed breadth x existing experimental-access boundary; no compulsory folds; unchanged game manual/schema/native runtime.",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "parent_sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "parent_asset": "configs/scaffolds/assets/a32-frostbite-source-v1/AGENTS.md",
+      "modified": false
+    },
+    "RUN.md": {
+      "sha256": "63616bd9701323ed8a935f15ba0fba77594e414e61b5d5bf838a6d07515b8078",
+      "parent_sha256": "ac91ff98e3c21a5c9528cb7ffb550901fcc30f4d0a75da97870f01b5e726980e",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-kingkong-fixed0-v1/RUN.md",
+      "modified": true
+    },
+    "GAME.md": {
+      "sha256": "3ee869e631f80078f141132a408ac787c94ad8a85daee353c2c7df77e8d986cc",
+      "parent_sha256": "3ee869e631f80078f141132a408ac787c94ad8a85daee353c2c7df77e8d986cc",
+      "parent_asset": "configs/scaffolds/assets/a32-frostbite-source-v1/GAME.md",
+      "modified": false
+    },
+    "TOOLS.md": {
+      "sha256": "56829c1a8060af687133f040fea368b94a32e71bae7f3e99932df4b023680510",
+      "parent_sha256": "a721370152db493b088ee52e421f60e30a33746e180143f3d5e029668c5beb84",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-kingkong-fixed0-v1/TOOLS.md",
+      "modified": true
+    },
+    "lab.py": {
+      "sha256": "eb5924815c3e554bac7eb90a57a3a36021985ddc106a2c2a5f80bc70666bd957",
+      "parent_sha256": "eb5924815c3e554bac7eb90a57a3a36021985ddc106a2c2a5f80bc70666bd957",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-kingkong-fixed0-v1/lab.py",
+      "modified": false
+    },
+    "environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "parent_sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "parent_asset": "configs/scaffolds/assets/study-experiment-free-kingkong-fixed0-v1/environment.py",
+      "modified": false
+    },
+    "SCHEMA.md": {
+      "sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c",
+      "parent_sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c",
+      "parent_asset": "configs/scaffolds/assets/a32-frostbite-source-v1/SCHEMA.md",
+      "modified": false
+    }
+  }
+}

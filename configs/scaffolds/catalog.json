@@ -520,6 +520,54 @@
     "study-experiment-rollout-kingkong-fixed0-v1": {
       "source_commit": "48b3597db4f9a29e26b76b75d2b781b595a8dcac",
       "file": "study-experiment-rollout-kingkong-fixed0-v1.json"
+    },
+    "study-experiment-free-seaquest-fixed0-v2": {
+      "file": "study-experiment-free-seaquest-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-seaquest-fixed0-v2": {
+      "file": "study-experiment-rollout-seaquest-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-seaquest-broad8-v2": {
+      "file": "study-experiment-free-seaquest-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-seaquest-broad8-v2": {
+      "file": "study-experiment-rollout-seaquest-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-frostbite-fixed0-v2": {
+      "file": "study-experiment-free-frostbite-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-frostbite-fixed0-v2": {
+      "file": "study-experiment-rollout-frostbite-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-frostbite-broad8-v2": {
+      "file": "study-experiment-free-frostbite-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-frostbite-broad8-v2": {
+      "file": "study-experiment-rollout-frostbite-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-donkeykong-fixed0-v2": {
+      "file": "study-experiment-free-donkeykong-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-donkeykong-fixed0-v2": {
+      "file": "study-experiment-rollout-donkeykong-fixed0-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-free-donkeykong-broad8-v2": {
+      "file": "study-experiment-free-donkeykong-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
+    },
+    "study-experiment-rollout-donkeykong-broad8-v2": {
+      "file": "study-experiment-rollout-donkeykong-broad8-v2.json",
+      "source_commit": "4d5b2f355c0dea6a99ea914e4df36310be8137a5"
     }
   }
 }

@@ -138,7 +138,7 @@ def _config(resolved, profile, reservation):
     }
     # Explicit selected scientific/resource contracts only; never copy auth or
     # native launch configuration out of the private reservation.
-    for key in ("fixed_development_kingkong_contract", "supplemental_final_development_seeds",
+    for key in ("seedbreadth_contract", "fixed_development_kingkong_contract", "supplemental_final_development_seeds",
                 "information_contract", "information", "public_api", "policy_format",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
                 "storage_contract", "telemetry_contract", "public_history_bytes", "study_id",

@@ -23,7 +23,7 @@ def qualified_source():
         raise ValueError('core starts require an exact clean installed source')
     routes=json.loads((root/'.local/jaxatari/run-storage-routing.json').read_text())
     entries = routes.get('supported_sources', {})
-    if not any(entries.get(name, {}).get('commit') == commit for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0')):
+    if not any(entries.get(name, {}).get('commit') == commit for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0', 'seedbreadth-access')):
         raise ValueError('core is not an explicitly selected installed route')
     return root,commit
 
@@ -49,6 +49,11 @@ def require_profile_route(root, commit, profile):
     if successor.get('commit') == commit:
         if profile.get('id') not in successor.get('admitted_profiles', []):
             raise ValueError('Profile is not admitted by the fixed-seed King Kong route')
+        return
+    successor = entries.get('seedbreadth-access', {})
+    if successor.get('commit') == commit:
+        if profile.get('id') not in successor.get('admitted_profiles', []):
+            raise ValueError('Profile is not admitted by the seed-breadth/access route')
         return
     production = entries.get('core', {})
     if production.get('commit') == commit:

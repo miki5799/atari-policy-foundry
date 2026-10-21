@@ -125,6 +125,12 @@ def future_start_route(family, arguments):
                 'study-experiment-free-kingkong-fixed0-v1',
                 'study-experiment-rollout-kingkong-fixed0-v1'}):
         return 'kingkong-fixed0', arguments
+    if (family in ('core', 'paper', 'seedbreadth-access') and len(arguments) >= 2
+            and arguments[0] in ('inspect', 'reserve', 'start')
+            and arguments[1] in {f'study-experiment-{arm}-{game}-{condition}-v2'
+                for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong')
+                for condition in ('fixed0','broad8')}):
+        return 'seedbreadth-access', arguments
     return family, arguments
 
 

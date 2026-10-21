@@ -55,6 +55,9 @@ def validate_profile(profile):
         allowed={f'study-experiment-{arm}-{game}-v1'
                  for arm in ('free','rollout') for game in ('kangaroo','donkeykong','kingkong')}
         allowed |= {f'study-experiment-{arm}-kingkong-fixed0-v1' for arm in ('free','rollout')}
+        allowed |= {f'study-experiment-{arm}-{game}-{condition}-v2'
+                    for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong')
+                    for condition in ('fixed0','broad8')}
         allowed |= {f'study-experiment-{arm}-{game}-deterministic-v1'
                     for arm in ('free','rollout') for game in ('kangaroo','donkeykong')}
         if name not in allowed or profile != json.loads((PROFILE_ROOT/(name+'.json')).read_text()):
@@ -175,6 +178,21 @@ def validate_profile(profile):
                 or profile.get('return_aggregation') != 'natural-only'
                 or profile.get('iqm_required_count') not in (20,100,'at-least-four-natural')):
             raise ValueError('unsupported natural-control contract')
+    if profile.get('seedbreadth_contract') is not None:
+        selected = profile['seedbreadth_contract']
+        allowed = {f'study-experiment-{arm}-{game}-{condition}-v2'
+                   for arm in ('free','rollout') for game in ('seaquest','frostbite','donkeykong')
+                   for condition in ('fixed0','broad8')}
+        if (profile.get('id') not in allowed
+                or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())
+                or selected.get('kind') != 'seedbreadth-access-v1'
+                or profile['panels'] != {'exploration': [0] if selected['condition']=='fixed0' else list(range(8))}
+                or profile['completion']['required_folds']
+                or profile['sticky_probability'] != 0 or profile['startup_noops'] is not None
+                or profile['final_panel_size'] != (1 if profile['game']=='donkeykong' else 20)
+                or profile.get('supplemental_final_development_seeds') != (None if profile['game']=='donkeykong' else [0])):
+            raise ValueError('unsupported seed-breadth/access contract')
+        panels = {'exploration'}
     if profile.get('fixed_development_kingkong_contract') is not None:
         allowed = {f'study-experiment-{arm}-kingkong-fixed0-v1' for arm in ('free','rollout')}
         if (profile.get('id') not in allowed
@@ -188,7 +206,7 @@ def validate_profile(profile):
                 or profile.get('supplemental_final_development_seeds') != [0]):
             raise ValueError('unsupported fixed-development King Kong contract')
         panels = {'exploration'}
-    elif profile.get('supplemental_final_development_seeds') is not None:
+    elif profile.get('supplemental_final_development_seeds') is not None and not profile.get('seedbreadth_contract'):
         raise ValueError('supplemental development evaluation requires an explicit contract')
     if profile.get('deterministic_kangaroo_contract') is not None:
         allowed = {'a32-kangaroo-deterministic-v1',
