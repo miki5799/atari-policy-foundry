@@ -1,5 +1,22 @@
 # Current research state
 
+## Dashboard live learner heartbeat adapter — 22 October 2026
+
+Adjacent dashboard `fix/learner-status-adapter-20261022@52fba54` consumes
+`private/learner-status.json` during learning for start time, live budget
+counters and freshness. Lifecycle remains authoritative in `private/status.json`;
+evaluating, terminal and verified archived runs cannot inherit the learner
+phase or PID. Learner PID is a fallback to legacy supervisor PID, retaining
+the process-command/run-path identity check. Both designs use generic run-process
+wording. The old static phase file no longer creates false stale warnings.
+Seven targeted synthetic checks cover the new heartbeat, real stale detection,
+PID identity, terminal/evaluation/archive precedence and legacy status behavior;
+JS syntax checks passed. Live API verified both Seaquest learners alive with
+start times/frame counters and fresh status; Classic browser shows no warnings.
+No learner restart, policy evaluation, game frames, panel reservation, run-data
+change or new dependency. Only dashboard service restarted (PID21543 on8765);
+previously dismissed overview entries remain hidden.
+
 ## Frostbite free broad8: accepted closure and explicit final repeat — 22 October 2026
 
 The user explicitly accepts `seedaccess-frostbite-broad8-free-20261021-01`
