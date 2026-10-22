@@ -1,5 +1,17 @@
 # Current research state
 
+## SQLite completion archives and on-demand reading — 22 October 2026
+
+Implementation 80df7574: closed public-history/budget-ledger databases now have
+verified gzip archival and scoped read-only inflation (2 GiB default cache limit).
+The standard starter postprocesses finished start/execute calls without changing
+installed execution pins; already running queues remain unchanged.
+[Backfill evidence](research/jaxatari/coordination/sqlite-archive-20261022/README.md):
+52 files across 51 closed records, 5.239 to 2.117 GiB, 3.123 GiB saved. Nine records
+were skipped for missing terminal closure or SQLite sidecars. No game frames,
+model calls, reservations or changes to active run files. Use
+tools/sqlite_runs.py query for archived DB access; see docs/RUN_STORAGE.md.
+
 ## Dashboard live learner heartbeat adapter — 22 October 2026
 
 Adjacent dashboard `fix/learner-status-adapter-20261022@52fba54` consumes

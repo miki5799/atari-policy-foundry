@@ -1,0 +1,841 @@
+{
+  "schema": "sqlite-maintenance-v1",
+  "applied": true,
+  "runs": [
+    {
+      "run_id": "core-qual-autonomous-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-autonomous-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "99f6cc9122d5b3e2e8d5663ab24bf963f8703558aba8be930090fdb2290db471",
+          "original_bytes": 2461696,
+          "compressed_bytes": 481420
+        },
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "e24fdb2a9b05ceb04b44efbc9c1298ebea64af8334b40a5fe6d1701ac86ad222",
+          "original_bytes": 28672,
+          "compressed_bytes": 1244
+        }
+      ]
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-luna-max-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-frostbite-v3-sol-high-20260907-02-continuation",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v3-sol-high-20260907-02-continuation",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "paper-info-repl-v1-3bb8d90d9464-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-3bb8d90d9464-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "60dc67ce0f3282624acd5902d809ef8d531d313c56a0f4cbed3dd46bd223ad3d",
+          "original_bytes": 36864,
+          "compressed_bytes": 4376
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-44c3271fc236-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-44c3271fc236-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "47f065647159976752f516c53a8cd8942669fc40b14f4216095d3022176e09be",
+          "original_bytes": 36864,
+          "compressed_bytes": 4534
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-control-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "5e6dcb6722cf6bc37e6ac7daa7d57973d30b4107963d16646dc9a4797cf40e97",
+          "original_bytes": 237568,
+          "compressed_bytes": 112054
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-25b13df0e1d5-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-25b13df0e1d5-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "718af9065b6684092f3f4a08f644d7766b7368e8d80727e8629f116c4f76af0c",
+          "original_bytes": 69632,
+          "compressed_bytes": 14160
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-journal-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "4a8d37fde6e9d6a10e1c5336243ffbd08d3e533467e6a25f7628666a87d172ba",
+          "original_bytes": 512000,
+          "compressed_bytes": 259977
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-journal-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "82be4f158a8ca7f138ce9bfa536d3c6dd6ba84fdb003719b050e24d7bd50d0a4",
+          "original_bytes": 1642496,
+          "compressed_bytes": 897235
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-e5a45219b631-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "366ded9067a1797095c55cd992544af581f2ad8354200620c91c60bd52b2e46c",
+          "original_bytes": 36864,
+          "compressed_bytes": 4042
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-5dd78080d0da-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5dd78080d0da-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "07f38725ab311dfead11f5df6ac1f6dfc8dbf374e1ac88c7c3da862d5116ebd0",
+          "original_bytes": 65536,
+          "compressed_bytes": 13076
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-05777f34690a-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-05777f34690a-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "181ae7ce8cdbc96cac607301bcf88f08df58695eef98f3f917a1d79e2bd91f9f",
+          "original_bytes": 36864,
+          "compressed_bytes": 3852
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-4af321447c53-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4af321447c53-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "6d1a4048c27ae758ed7f2bd991255836aafaac15eb002820243d843a3e58ebd9",
+          "original_bytes": 36864,
+          "compressed_bytes": 4126
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-a9bb524e8470-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-a9bb524e8470-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "19091fb7adc26f90261fe45ed058a78f0f5170a1c50b3d1fd75e80b59f45bad1",
+          "original_bytes": 36864,
+          "compressed_bytes": 4383
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-d306a33fadb4-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-d306a33fadb4-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "eda0e3e95e3e00dfca94bfb2ee23ba4832304416ca0d70f81af4a7dde164b15e",
+          "original_bytes": 36864,
+          "compressed_bytes": 4720
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-journal-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "4f283fdf1856e47c33a3c0f3562a2235a5118f7a1c9c6691846c5655dee56a99",
+          "original_bytes": 561152,
+          "compressed_bytes": 285767
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-5fb27be48426-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5fb27be48426-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "0e6bdec82233d89440b7a925745683f73375234be40173466fe19843151b5283",
+          "original_bytes": 36864,
+          "compressed_bytes": 3946
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-3207da7b5e19-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3207da7b5e19-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "431eb74937a5c91d9f1aa265c5da4af652989a98ab9e61d50480d55d9649957d",
+          "original_bytes": 36864,
+          "compressed_bytes": 4025
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-686d2010c93b-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "7c0c0829e031821093a5b32932bd6543d8d09a123194971add992a58617a6da9",
+          "original_bytes": 36864,
+          "compressed_bytes": 4354
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-9e43fcb2771c-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-9e43fcb2771c-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "a58a7c430d900f3a9ef6f99a312a75de0757e16c2fa0cbb4f232ded7b1d81659",
+          "original_bytes": 36864,
+          "compressed_bytes": 3901
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-control-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "131db38a121367acac6cde300c08cdf902296f3a63af42e2b191b83266ba3877",
+          "original_bytes": 782336,
+          "compressed_bytes": 412717
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-17f18824e0ff-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "15d20137ed064977c90790ce288433a030e7b798194c1de9bd4b66032016ad84",
+          "original_bytes": 28672,
+          "compressed_bytes": 614
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-4aeaa61ddc9f-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4aeaa61ddc9f-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "a75632517b6e9d10943e137d5d31a74d8e8f82c2272aea79e3408dc422b7edb6",
+          "original_bytes": 36864,
+          "compressed_bytes": 3816
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-b278c9804b30-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b278c9804b30-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "80f0851f45fbd4a2d217b1f3f073884f670d7de25be3c97d39b6252de13625d6",
+          "original_bytes": 65536,
+          "compressed_bytes": 12750
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-3da260efa58d-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3da260efa58d-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "1826c3ce0e38dcfeca454a2d936dc3a542ae3add4097edd941e53bce39cdc0e0",
+          "original_bytes": 36864,
+          "compressed_bytes": 4297
+        }
+      ]
+    },
+    {
+      "run_id": "paper-regime-bridge-v1-autonomous-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-regime-bridge-v1-autonomous-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "7646ddf800bd1613d503831d6b862272544ad12e3da9a6ad6ef65a91a8d0a75e",
+          "original_bytes": 794624,
+          "compressed_bytes": 422828
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-v1-625574119936-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-625574119936-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "9a4d56d709b9e6ab7a5620d025d687d49cdb8b592ae0d969be2ee53c07861c4f",
+          "original_bytes": 36864,
+          "compressed_bytes": 4312
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-b502061a212f-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b502061a212f-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "b32c199faadce88248c11ab4a7d483f8f530cb42a4204917381d8b8dfff7d997",
+          "original_bytes": 36864,
+          "compressed_bytes": 3968
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-0809cad06669-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-0809cad06669-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "581f06c761c75efbf93e2e4593614b4528fddf19f0c327f98cf64337e489b2dd",
+          "original_bytes": 36864,
+          "compressed_bytes": 4302
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-v1-d43a0727abe7-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-d43a0727abe7-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "2e205dfac176fea0c1a61d928ef42f497e753a560610926e1a4cd0cff061d025",
+          "original_bytes": 36864,
+          "compressed_bytes": 4936
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-5a395c27be4c-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-5a395c27be4c-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "b4265a66fe41aead94a0ba02fc82dd73ad75f1d3f9997307230238fb3a1ff4ed",
+          "original_bytes": 77824,
+          "compressed_bytes": 16835
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-917121a641ac-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-917121a641ac-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "2f982c9f0b51e7ce20a21c07f9602fb059ad0748d272ba77e3a7a219e0638aaa",
+          "original_bytes": 36864,
+          "compressed_bytes": 4747
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-657132dca89d-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-657132dca89d-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "20ef14d64ed581648a8923d34721965588a4864589d2ae3f17084ad0388b945f",
+          "original_bytes": 36864,
+          "compressed_bytes": 4213
+        }
+      ]
+    },
+    {
+      "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-control-20261016-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "63445aa77d8ff7ff49a36573fd572aec92a4a8310bd064bebde3d47543b30140",
+          "original_bytes": 237568,
+          "compressed_bytes": 112088
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-f64641675517-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-f64641675517-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "f9bdec0000360e4a32cf7efb4d5ccebc1da7c71d26506430aba1361e9618a8ac",
+          "original_bytes": 36864,
+          "compressed_bytes": 4462
+        }
+      ]
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-23a4560f2d3b-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "1910ee9ddd21922ee4a3406761554c9861af1e6c9d9fad20df19f888c1845c89",
+          "original_bytes": 36864,
+          "compressed_bytes": 3853
+        }
+      ]
+    },
+    {
+      "run_id": "paper-info-repl-v1-266e7c9165b7-20261018",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-266e7c9165b7-20261018",
+      "closure": "migration-closed-terminal-record",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/budget-ledger.sqlite",
+          "sha256": "994542c30421cb36f80f922d5b36a6d7417d15d3c8cb48d0f55117e68cabb383",
+          "original_bytes": 36864,
+          "compressed_bytes": 4383
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-donkeykong-rollout-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-rollout-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "b7b99dcb8d4446d968c154ca8108f05560f9b4bc63d6108f8d4a317559311333",
+          "original_bytes": 511840256,
+          "compressed_bytes": 133517608
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-donkeykong-free-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-free-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "2fdf7a8fbb84d59e17051984aac9f332304ada0337b668206236089dda8a471c",
+          "original_bytes": 650309632,
+          "compressed_bytes": 158133218
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-kangaroo-rollout-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-rollout-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "bdb07cad8d3e52cca4659ae7941c859afdff54fb7c08501bd7f9694a8ddb22d7",
+          "original_bytes": 143351808,
+          "compressed_bytes": 104102070
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-kangaroo-free-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-free-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "2ec1afee221f80ea8f457915925884563a4f65b18a72ae9bd425c9ad5117c39a",
+          "original_bytes": 151334912,
+          "compressed_bytes": 107088287
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-kingkong-free-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-free-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "849f236fcb895fda60e861987d45dc1a35307e566bcf4f98889a045868afec54",
+          "original_bytes": 150761472,
+          "compressed_bytes": 105694802
+        }
+      ]
+    },
+    {
+      "run_id": "expdesign-kingkong-rollout-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-rollout-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "fd2203f80e14c3a087098644937e996ff05b68391ab210b2683115b0625f512a",
+          "original_bytes": 165408768,
+          "compressed_bytes": 117247615
+        }
+      ]
+    },
+    {
+      "run_id": "fixed0-kingkong-free-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "512a381eddf4f2ca8d7e4e04a9f4f408d25241bd5dcf1ac1263cf62d58e7557d",
+          "original_bytes": 167075840,
+          "compressed_bytes": 117816520
+        }
+      ]
+    },
+    {
+      "run_id": "fixed0-kingkong-rollout-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "3db6b6b793ed4e654ca8f1babdbfb73fa5addec8ebbd932a6e6cd3e5bb4d800b",
+          "original_bytes": 161673216,
+          "compressed_bytes": 113650819
+        }
+      ]
+    },
+    {
+      "run_id": "nofolds-donkeykong-free-20261020-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/nofolds-donkeykong-free-20261020-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "8fb30956aaa3aa30e27b2bef0187ab1f00db1a3da1a06342a2ce77cc0fb7c75b",
+          "original_bytes": 610144256,
+          "compressed_bytes": 166282791
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-seaquest-broad8-rollout-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "a7f3cb6c1257c052b6b6c57500c4af7a6463d1a2312a93de0619ec62b20e5f28",
+          "original_bytes": 98496512,
+          "compressed_bytes": 78463233
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "e8f2d78bed58458dc99193dfa7dddb3f3039ab1496bb1d519e4b393da9aa647a",
+          "original_bytes": 107032576,
+          "compressed_bytes": 85821263
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "69a69d575bb84f386cb3a5f522bc54611f97575a44896a44dcb6e58c744607bb",
+          "original_bytes": 164155392,
+          "compressed_bytes": 139642888
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "c4dd8cc5fa67af8ee1f276d3152b206264e6a913fe3075022658e748aab6e8b3",
+          "original_bytes": 1125707776,
+          "compressed_bytes": 299242586
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "c4740572bd5d1f5e800add855068385476ea8721c4ff1644f799d7998681ec0e",
+          "original_bytes": 1125580800,
+          "compressed_bytes": 306061647
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "f4bcc0661e8ba8702eff91298cbd39015218cf69a8476268f7377e6b5ae3a18b",
+          "original_bytes": 176508928,
+          "compressed_bytes": 150579654
+        }
+      ]
+    },
+    {
+      "run_id": "seedaccess-seaquest-broad8-free-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "archived",
+      "files": [
+        {
+          "schema": "sqlite-gzip-v1",
+          "path": "private/public-history.sqlite",
+          "sha256": "f2d5df7bb24e012150f0e8be4f122bc8bc790bfb3b945ab46fbc058a9cd0e513",
+          "original_bytes": 107855872,
+          "compressed_bytes": 86313271
+        }
+      ]
+    }
+  ]
+}

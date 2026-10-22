@@ -1,0 +1,12 @@
+{
+  "implementation_commit": "80df7574",
+  "archived_runs": 51,
+  "files": 52,
+  "original_bytes": 5625614336,
+  "compressed_bytes": 2272794585,
+  "skipped_runs": 9,
+  "model_calls": 0,
+  "native_frames": 0,
+  "reservations": 0,
+  "scope": "Closed-run lossless archival only; existing execution pins, recipes, results and active run files unchanged"
+}
