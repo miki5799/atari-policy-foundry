@@ -359,3 +359,56 @@ Originalcontainer wurden auf demselben Volume journalisiert umbenannt; eine
 ungeprüfte vollständige Zweitkopie wäre beim verfügbaren Platz nicht tragbar.
 Die Kompressionsersparnis wird als Dateibytes gemessen, nicht als exklusiv
 freigegebener APFS-Platz behauptet.
+
+## SQLite-Abschlussarchivierung — 22. Oktober 2026
+
+Der gemeinsame Kern archiviert nach bestätigtem eigenen Abschluss zusätzlich
+`private/public-history.sqlite` und `private/budget-ledger.sqlite`. Der äußere
+Standardstarter führt denselben Schritt nach `start`/`execute` für bereits
+installierte Quellpins aus, ohne deren Methoden oder Reservierungen zu ändern.
+Bereits gestartete Queues erhalten diese Änderung nicht rückwirkend.
+
+Die Datei wird gestreamt als gzip geschrieben, vollständig zurückgelesen und per
+SHA-256 geprüft. Erst nach dauerhaftem Archiv und separatem Manifest wird das
+Original entfernt. Originale terminal-report/result/recipe-Dateien bleiben
+unverändert. `sqlite-archive-report.json` und die nebenliegenden
+`*.sqlite.gz.manifest.json` dokumentieren die zusätzliche Archivierung.
+Auth-/Codex-Datenbanken werden nicht angefasst.
+
+Nacharchivierung (erst Vorschau, dann Anwendung):
+
+```sh
+python3 tools/sqlite_runs.py archive
+python3 tools/sqlite_runs.py archive --apply --report /tmp/sqlite-archive-report.json
+```
+
+Ein Erfolgsstatus allein genügt nicht: erforderlich sind ein passender
+Terminalbeleg mit bestätigtem owned close oder ein historischer
+Migrationsabschluss mit terminalem Status. Offene Dateizugriffe sowie
+SQLite-WAL/SHM/Journal-Dateien führen zum Überspringen. Es findet kein
+Checkpoint, VACUUM oder Schemaumbau an Originaldaten statt. Unklare historische
+„learning“-Einträge bleiben unberührt. Ein erneuter Aufruf ist idempotent.
+
+Bedarfsgesteuerter Zugriff:
+
+```sh
+python3 tools/sqlite_runs.py query .runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite 'SELECT count(*) FROM history'
+```
+
+Python: `from jaxatari_harness.sqlite_archive import open_sqlite`, dann
+`with open_sqlite(path, repository=repo) as connection: ...`.
+Der logische Originalpfad funktioniert auch nach Kompression und über die
+bestehenden Relocations. Unkomprimierte Datenbanken werden read-only geöffnet.
+Archive werden nur während des Zugriffs unter
+`.local/jaxatari/sqlite-read-cache/` entpackt und danach entfernt, auch bei
+Abfragefehlern. Eine globale Lease serialisiert archivierte Leser; standardmäßig
+höchstens 2 GiB entpackte Daten plus 128 MiB Freiplatzreserve. Verwaiste
+Cachekopien nach Prozessabbruch werden beim nächsten Zugriff entfernt.
+Neue Archive werden anhand ihres SHA-256-Manifests geprüft; alte Archive ohne
+Manifest bleiben mit gzip-CRC-Prüfung lesbar.
+
+Direkte externe `sqlite3.connect`-Aufrufe auf den alten Dateinamen müssen auf
+diesen Leser umgestellt werden. Historische Ausführungssnapshots bleiben
+unverändert. Das Dashboard entpackt Histories nicht bei jeder Aktualisierung;
+seine vorhandene Kennzeichnung „archived“ bleibt bestehen. Vollständige
+History-Abfragen erfolgen explizit über den bedarfsgesteuerten Leser.
