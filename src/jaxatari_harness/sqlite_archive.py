@@ -116,7 +116,7 @@ def open_sqlite(path, *, repository=None, cache_root=None, max_bytes=2 * 1024**3
     One cache lease at a time bounds disk occupancy. No retained database copy.
     Old gzip archives without receipts remain readable (gzip CRC verified).
     """
-    resolved = storage.resolve_path(path, repository)
+    resolved = storage.resolve_path(path, repository, allow_remote=True)
     if resolved.suffix != '.gz':
         connection = sqlite3.connect(resolved.as_uri() + '?mode=ro', uri=True)
         try:
@@ -141,14 +141,18 @@ def open_sqlite(path, *, repository=None, cache_root=None, max_bytes=2 * 1024**3
             manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
             available = shutil.disk_usage(cache).free - 128 * CHUNK
             limit = min(max_bytes, available)
-            if manifest and manifest['original_bytes'] > limit:
+            download_bytes = manifest['compressed_bytes'] if not resolved.exists() and manifest else 0
+            if manifest and manifest['original_bytes'] + download_bytes > limit:
                 raise ValueError('SQLite exceeds read-cache or available-disk limit')
+            if not resolved.exists():
+                from .hf_archive import download_verified
+                resolved = download_verified(manifest, Path(folder) / 'download')
             digest = hashlib.sha256()
             size = 0
             with gzip.open(resolved, 'rb') as source, target.open('wb') as out:
                 for block in iter(lambda: source.read(CHUNK), b''):
                     size += len(block)
-                    if size > limit:
+                    if size + download_bytes > limit:
                         raise ValueError('SQLite exceeds read-cache or available-disk limit')
                     digest.update(block)
                     out.write(block)

@@ -112,7 +112,7 @@ def _logical_hash(path):
     return digest.hexdigest()
 
 
-def resolve_path(path, repository=None, expected_sha256=None):
+def resolve_path(path, repository=None, expected_sha256=None, *, allow_remote=False):
     original = _absolute(path)
     current = original
     root = install_root(repository)
@@ -142,6 +142,11 @@ def resolve_path(path, repository=None, expected_sha256=None):
     if not current.exists() and not current.is_symlink():
         compressed = Path(str(current) + ".gz")
         if compressed.is_file():
+            current = compressed
+        elif allow_remote and Path(str(compressed) + ".manifest.json").is_file():
+            marker = _load(Path(str(compressed) + ".manifest.json"), {})
+            if marker.get("remote", {}).get("verified") is not True:
+                raise FileNotFoundError(str(current))
             current = compressed
         else:
             raise FileNotFoundError(str(current))

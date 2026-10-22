@@ -19,13 +19,15 @@ def main():
     a.add_argument('--apply', action='store_true')
     a.add_argument('--run-id')
     a.add_argument('--report', type=Path)
+    a.add_argument('--run-list', type=Path, help='Frozen JSON list of eligible run IDs')
     q = sub.add_parser('query')
     q.add_argument('database', type=Path)
     q.add_argument('sql')
     q.add_argument('--max-rows', type=int, default=100)
     args = p.parse_args()
     if args.command == 'archive':
-        result = archive_closed(args.repository, run_id=args.run_id, apply=args.apply)
+        result = archive_closed(args.repository, run_id=args.run_id, apply=args.apply,
+                                run_ids=json.loads(args.run_list.read_text()) if args.run_list else None)
         if args.report:
             storage.atomic_json(args.report, result)
         print(json.dumps(result, indent=2))
