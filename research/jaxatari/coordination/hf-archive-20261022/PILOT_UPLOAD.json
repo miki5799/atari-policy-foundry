@@ -1,0 +1,26 @@
+{
+  "schema": "sqlite-maintenance-v1",
+  "applied": true,
+  "runs": [
+    {
+      "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01",
+      "closure": "terminal-report-owned-close",
+      "status": "offloaded",
+      "files": [],
+      "remote": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite.gz",
+        "remote": {
+          "repo_id": "miki5799/jaxatari-run-histories",
+          "path": "runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/c4dd8cc5fa67af8ee1f276d3152b206264e6a913fe3075022658e748aab6e8b3/public-history.sqlite.gz",
+          "revision": "5712985858d806271abe66d814d157d769a3384b",
+          "verified": true
+        },
+        "original_bytes": 1125707776,
+        "compressed_bytes": 299242586,
+        "compressed_sha256": "ecc7f317a513c193826b57133cb5beb3a775a687815ed355ca43deee679c2916"
+      },
+      "freed_allocated_bytes": 299245568
+    }
+  ]
+}

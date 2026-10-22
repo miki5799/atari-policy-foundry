@@ -1,0 +1,1939 @@
+[
+  {
+    "run_id": "core-qual-autonomous-20261020-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-autonomous-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "99f6cc9122d5b3e2e8d5663ab24bf963f8703558aba8be930090fdb2290db471",
+    "compressed_sha256": "c98a4b249f4a7446b131b3b8c98e4cc0ec82b40083543f2eb71bc7c849a6efd7",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/core-qual-autonomous-20261020-01/99f6cc9122d5b3e2e8d5663ab24bf963f8703558aba8be930090fdb2290db471/public-history.sqlite.gz",
+      "revision": "669f01dd75579daffc6c29949937de71f1dbce08",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v3-sol-high-20260907-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v3-sol-high-20260907-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "fee7c1cb97245d4f121bb84fb1e26086653c35b3f5b7c87674c9391b4f65ead0",
+    "compressed_sha256": "ab5af7f9b89576b45bb3cce45502288facd5d6a06245f8853c70f87d80a1fddc",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v3-sol-high-20260907-01/fee7c1cb97245d4f121bb84fb1e26086653c35b3f5b7c87674c9391b4f65ead0/public-history.sqlite.gz",
+      "revision": "09be7b663f0e1024b47900977b1603d3a2ed1961",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "cbb2495847f0a0998d9f728011bcc916483cf570c8d85d7c79a81d0701e89fa0",
+    "compressed_sha256": "f9d161bce0eb8dd6506b564164cee4a10e2b7cc211d8591b667b1a094db6941e",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/cbb2495847f0a0998d9f728011bcc916483cf570c8d85d7c79a81d0701e89fa0/public-history.sqlite.gz",
+      "revision": "0486a3422ee70532e1a6eefb23a93ed9e74921cd",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "847f37201270c8b4b85938b258ad7b820d9e3cbde02f37b2f6819733877a76f7",
+    "compressed_sha256": "35ea78e33b9292b15e13e1aa6d8f181de1b662b9f7d679128672c01f9d1d01f6",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/847f37201270c8b4b85938b258ad7b820d9e3cbde02f37b2f6819733877a76f7/public-history.sqlite.gz",
+      "revision": "c1f3324ccd188f897898d0ff6e91a0d85cd5f92a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "f853e0c1968e342523f529d2deac5ba179c4a9547f1ef7e47c58ac3b4577041d",
+    "compressed_sha256": "947e9375b42b46d4040694321a580e9af8c7bc89a7403c2d4fd3ea22775dd487",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/f853e0c1968e342523f529d2deac5ba179c4a9547f1ef7e47c58ac3b4577041d/public-history.sqlite.gz",
+      "revision": "45c3ba6bef83da29f9efd90385d6864f44f4b8f0",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a32-sol56-high-20261005-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a32-sol56-high-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e7ae96fc93a6feab38d4a92f8f0a03d5a9d2245d85bfeff55818e130aa17dd88",
+    "compressed_sha256": "8852cf31efad368aad1fc2d5426ce784cf81b62697247b2795f62162ce0e50d4",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a32-sol56-high-20261005-01/e7ae96fc93a6feab38d4a92f8f0a03d5a9d2245d85bfeff55818e130aa17dd88/public-history.sqlite.gz",
+      "revision": "d3c205dc943114a228c1cccb51de79c1dbc0912b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "5f70077262736e879c957539863909024faec3bd6e3209e63b3f92d9eeb6fd43",
+    "compressed_sha256": "9c9362bc65154b5a2020d020d6818f6615051ee8454d50df50fe42de14b33179",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01/5f70077262736e879c957539863909024faec3bd6e3209e63b3f92d9eeb6fd43/public-history.sqlite.gz",
+      "revision": "eb9042941ccfe461b800ac50ae0f937c72055d38",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "633102461329733375386e12b56f4c83570d5b8e6441af0df824bcad0ffc89b1",
+    "compressed_sha256": "6010f25348bc0945bc20fbb6a8316e6baa7ce1a76bdd81c33c7064f7546817f5",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/633102461329733375386e12b56f4c83570d5b8e6441af0df824bcad0ffc89b1/public-history.sqlite.gz",
+      "revision": "81e1774e87938cb7369b9193f603648bceeb3ba5",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3be938af8270f957072a53b7a975a56e6ad74b5f375ff490c23521a20fb9d3c6",
+    "compressed_sha256": "e8ab215a33eda1a1ea5ab80d300c927960ebbee7e764d1f67eae0db000cf3268",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01/3be938af8270f957072a53b7a975a56e6ad74b5f375ff490c23521a20fb9d3c6/public-history.sqlite.gz",
+      "revision": "ed8fbd8e2b76b78afe5283562c90db1072f51566",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "eda92928f28fd43f518ff8b2a1d74b81c088b71f6ebd06ca39325aa808a6765e",
+    "compressed_sha256": "8ab79e6d4153d83de54b1fcf87fc8cdff13de4e3c57d5091e798b9e6b67746b0",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/eda92928f28fd43f518ff8b2a1d74b81c088b71f6ebd06ca39325aa808a6765e/public-history.sqlite.gz",
+      "revision": "a92235f34ddb9a51b60aabb3213500ce229a4ac4",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7a92d436d28a058265b77211ac65acdb3b68931577b89da80619ad0bed8e426a",
+    "compressed_sha256": "f8340b14dcec2e8e13e5dfe18324bc0be6424814edd70601f25ce8214392dafb",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/7a92d436d28a058265b77211ac65acdb3b68931577b89da80619ad0bed8e426a/public-history.sqlite.gz",
+      "revision": "1f6e930495bca981d7d699d4d31192ea8cd23808",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1d66efc5c53caa2b026c4894d54c158f7134d9286cb7d5116f534f4a0462a2eb",
+    "compressed_sha256": "1429ef5fee7aeec8a3cfcf079d0ad86577389befde8c998a450181e0b64a5e4e",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/1d66efc5c53caa2b026c4894d54c158f7134d9286cb7d5116f534f4a0462a2eb/public-history.sqlite.gz",
+      "revision": "d7321ba2cbe6f9278b5ff8d917c400cffe3d75b7",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "6dcf02f9c876aece3f75f28d2c8725d7aff74e9c85b59941c3f763dc8d207961",
+    "compressed_sha256": "1b4c93ae0eae424b3d72959aa2e34635aa01717ec6de47382b15fb7fbec4d210",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/6dcf02f9c876aece3f75f28d2c8725d7aff74e9c85b59941c3f763dc8d207961/public-history.sqlite.gz",
+      "revision": "5fec011e5d6ce5832481496408a8bafc04b96c99",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v52-sol-high-20260908-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v52-sol-high-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "f6223f97eda255871cc3f7ac63184631cc05b377afb4ee51cb69cc0b553a003c",
+    "compressed_sha256": "394bab46f176a6fe0a85d5e5062cdbeadcc3909764724f76ed654e4e854c6265",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v52-sol-high-20260908-01/f6223f97eda255871cc3f7ac63184631cc05b377afb4ee51cb69cc0b553a003c/public-history.sqlite.gz",
+      "revision": "9c6d1f1ac3246fd4296add241dea004a5b4d94d6",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v4-sol-high-20260908-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v4-sol-high-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "27ca3643d1bd0c80921bcdaee5e4a2568ddb4fd145911b3bf244397609124c97",
+    "compressed_sha256": "873a1bbb2975ddf3640d1219664b775e88f69842ce4db7210eb5d7fff3c0f34b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v4-sol-high-20260908-01/27ca3643d1bd0c80921bcdaee5e4a2568ddb4fd145911b3bf244397609124c97/public-history.sqlite.gz",
+      "revision": "4ba391698bb3427584b88073e4d9455e9e285e96",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "519c75064e977f4833bb4477738cea3b72c2c66c24ff9a7510a43242ff21ed88",
+    "compressed_sha256": "d175bef5f6c5e71e2e25659eb0684c20506dfa36617ebef675e4a36fced5fc20",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/519c75064e977f4833bb4477738cea3b72c2c66c24ff9a7510a43242ff21ed88/public-history.sqlite.gz",
+      "revision": "53f9e8e0c5546064547ff9067767502f1b433f1f",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a8e2132f61cb09b3169649d77d7af84cc759fc590046a6326268fa5a2dc19251",
+    "compressed_sha256": "580c5958badaec41fe7d8d09173b610084837cb112f538763d2e8b322031de6b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/a8e2132f61cb09b3169649d77d7af84cc759fc590046a6326268fa5a2dc19251/public-history.sqlite.gz",
+      "revision": "ff9056d51b7db6dc9afdc16921b79d9fbc1f3a7c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "953b8f701e671287bcfd29b97384b38bcff50e9663f40954e1f131ce0e4ef6c4",
+    "compressed_sha256": "aacde6fe2541882be0b7467258a5fe19e06766c4f331ffa78d9e6213c19668ea",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-v4-sol-xhigh-20260924-01/953b8f701e671287bcfd29b97384b38bcff50e9663f40954e1f131ce0e4ef6c4/public-history.sqlite.gz",
+      "revision": "6a235871f4dc1c23a9dbfd4739e0c894b36d0da3",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "de7d3f01083f3b3661d382b25e7c2d9d23f45957c8809b3a2b292471ab4db531",
+    "compressed_sha256": "b7c81947e66d4a1198cbdfd7e4c7ea843fbcfc180f5a32665e26d507124fcc32",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/de7d3f01083f3b3661d382b25e7c2d9d23f45957c8809b3a2b292471ab4db531/public-history.sqlite.gz",
+      "revision": "e57528a8571fba3c076950d9c57b58ee0045df0e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r1",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "84d4106ea407b656116ce48051b942a74a9055ba4f16ca50c941af07652c38ac",
+    "compressed_sha256": "deb04a386108a05c5f01dee736baf221b4f48dc9225697a9fbeaa29e27362b76",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/84d4106ea407b656116ce48051b942a74a9055ba4f16ca50c941af07652c38ac/public-history.sqlite.gz",
+      "revision": "a0552cdf76e2a6b6357e27fe974ed7bbc151a4ad",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "12c62e8eb26bd80dd1213d63dfc42bf6419d8a89748e05639a408513c24f5175",
+    "compressed_sha256": "54ce58c10e702be0e206219228648fc8030169d36f652d3afa1b978fc948a6d3",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01/12c62e8eb26bd80dd1213d63dfc42bf6419d8a89748e05639a408513c24f5175/public-history.sqlite.gz",
+      "revision": "e07d31dcfdd58a26726df0c874b2bee8c5b70971",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "dab5e55e39881afabf6f9902f02f3566bec447d99745880ae684278da58e83f5",
+    "compressed_sha256": "57e5e167d20b0b511d60dcfc377cc28ca0f537554544d3920002cdec23adaf88",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/dab5e55e39881afabf6f9902f02f3566bec447d99745880ae684278da58e83f5/public-history.sqlite.gz",
+      "revision": "7e88d8ee5968598237c488d2c149f14d2d301b16",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "98d7670d52ccade615dcaae48f7d1c37500c2b9eb4086b81e0afd434cd8a73ab",
+    "compressed_sha256": "f92f6a7d3b1e57750a673728e752e2945c6edd4e0c6ffc7219e0a07471ce3aba",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/98d7670d52ccade615dcaae48f7d1c37500c2b9eb4086b81e0afd434cd8a73ab/public-history.sqlite.gz",
+      "revision": "3c0a71542b2bcc1a6426e66d22adb3429f294c28",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "0072309d9b4945347ca095b17aa4bb46461a5dc43e18b080c6f83fc3bdcea95a",
+    "compressed_sha256": "6c908e5b8f86d8b4ff3222f38e5ccc4ef188f0144256a08c5e4d85dc7d1fa0bd",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01/0072309d9b4945347ca095b17aa4bb46461a5dc43e18b080c6f83fc3bdcea95a/public-history.sqlite.gz",
+      "revision": "09bc2ad200b76a0b2d7e7ce2fe84cc6788b8dce1",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a2-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "04b077d6ee2e1a6b1ced19080412b755833683f86f56099f2f98b65b75c1441a",
+    "compressed_sha256": "98f47606d2715ce6a6b4d3cbcfa3f5300379aea6b9ba7c20052707b387246925",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a2-sol-xhigh-20261001-01/04b077d6ee2e1a6b1ced19080412b755833683f86f56099f2f98b65b75c1441a/public-history.sqlite.gz",
+      "revision": "11676edf2e83945281da3e81cf73376505986708",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d5f928f39644169ec507ecc5b33dd430af0317a1ee00310815e5a6e73a2c1ead",
+    "compressed_sha256": "e9dc357b6d157c2fb136c2ca95993eb2c9177eb44697282e6889c41ff644d434",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01/d5f928f39644169ec507ecc5b33dd430af0317a1ee00310815e5a6e73a2c1ead/public-history.sqlite.gz",
+      "revision": "52a17f78b01f7ed2a1f7d8ac55269a4e180c97ca",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a3-sol61-xhigh-20261002-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "b91b984d996d430b84f7880b7e3daaa080c8f68a532a28007df77b9058d17706",
+    "compressed_sha256": "21c2aef1a894151d832ca4168b41e212770a6eaefc08d16ac89bc92337a865be",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a3-sol61-xhigh-20261002-01/b91b984d996d430b84f7880b7e3daaa080c8f68a532a28007df77b9058d17706/public-history.sqlite.gz",
+      "revision": "2d3a11e37c3f76f328e4ac6e8673709379df081a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "5a51df07a99da3cd7b03438f14c60ab9f2afd91c85d9fe92d319e29150cf2015",
+    "compressed_sha256": "0621f1725eec20046cf250da0e0c99217cd207fa47cbb709af13bd0cc00fda35",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/5a51df07a99da3cd7b03438f14c60ab9f2afd91c85d9fe92d319e29150cf2015/public-history.sqlite.gz",
+      "revision": "f71d903c56a95df3c5e623336f8dc3519080c3cd",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a32-sol56-xhigh-20261005-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a32-sol56-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e9cc5147eb8a2986bb78676c5fdef98b46b767d1024205435e64a29d80d03e36",
+    "compressed_sha256": "bdca5ff3b903e63d3c1123d68160707fe3fbdcfffcdaa0c1a16f7aa8ec80d77a",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a32-sol56-xhigh-20261005-01/e9cc5147eb8a2986bb78676c5fdef98b46b767d1024205435e64a29d80d03e36/public-history.sqlite.gz",
+      "revision": "29f092a19deaf26ff3e64d2e36917bafac5fc99a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "85afd9288e19288d7b8d6a4d9766294be4f39f2db52d8020b51e35be9a4cd5de",
+    "compressed_sha256": "be3135b6912386d6cb250540f6f2759a1ad01aa9c180c82595b766b3f4beb874",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a2-sol-xhigh-20261001-01/85afd9288e19288d7b8d6a4d9766294be4f39f2db52d8020b51e35be9a4cd5de/public-history.sqlite.gz",
+      "revision": "cd40f9a85843cae8dcad8f35a2aa365489ac10ef",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "bcbd8e22b06d359c8bb1cd04c687949294c0a8fdce8f6b099034ac5e10227fcc",
+    "compressed_sha256": "4dae8c943f09cb5a5738c750e39e98d4948845f57910ae6e80b83d79229ea7f6",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01/bcbd8e22b06d359c8bb1cd04c687949294c0a8fdce8f6b099034ac5e10227fcc/public-history.sqlite.gz",
+      "revision": "e582980d0dcbeadab6ec7afc3dc3dce50ec3e171",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "65b750836f1919ebb0223edcda1b916ea68a1fb4080121beb28399177c3f22b8",
+    "compressed_sha256": "2396c27ad28e15368e1f217981074f5ca6775f1d7d269b079778b267aba157a7",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/65b750836f1919ebb0223edcda1b916ea68a1fb4080121beb28399177c3f22b8/public-history.sqlite.gz",
+      "revision": "d21c99c86ab0d566617d674b2523ac1576253317",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "77ab375c0fd44b287c28b7279d86ef85dd6df790e8434caec462299a5e63c27e",
+    "compressed_sha256": "eee661037f2d9ec0d2c848f33b26f9961141e3ca7a9128bbf3626c81eff58fbf",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01/77ab375c0fd44b287c28b7279d86ef85dd6df790e8434caec462299a5e63c27e/public-history.sqlite.gz",
+      "revision": "0201a539d8414f15307daadc850913d8da71fcd4",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a32-sol61-xhigh-20261005-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "0885dd950a8f68ec708fab4b3f444fc851d347675eda32fc1de153404d2eb182",
+    "compressed_sha256": "7d1a58fd68389ebdb109699a060b43ab319d8cb02ac0118cd79ab25cd93fa227",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/0885dd950a8f68ec708fab4b3f444fc851d347675eda32fc1de153404d2eb182/public-history.sqlite.gz",
+      "revision": "3cd5854a7c9fdcc46b56fbd8f3a693f29bc9453b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-a31-sol61-xhigh-20261004-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "8808f3a9f6a2dddc7d01316b36440d179e02c7ac7cd484d708faae5de3044d66",
+    "compressed_sha256": "295c0128936acc232d92f23d84b839bd22279f5c616b26d475e9a0bd3cf98539",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-a31-sol61-xhigh-20261004-01/8808f3a9f6a2dddc7d01316b36440d179e02c7ac7cd484d708faae5de3044d66/public-history.sqlite.gz",
+      "revision": "d41b96105360f75dd38e0618173a098eb0d11862",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1e0f61b4b62eaf882edf7cebda6edb3059c181c112cc14356d58348d893a31ba",
+    "compressed_sha256": "299bda4c63c128cd09edc5bc3bff12c85a70957b6fcd40817235c84ca2302189",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01/1e0f61b4b62eaf882edf7cebda6edb3059c181c112cc14356d58348d893a31ba/public-history.sqlite.gz",
+      "revision": "477c701d302c064273a0ff18c9f6292ae20b306a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "0d5f3bc87d2217a1487fad4ec0bdc92da2aea316ebfd3568027388d12ed8c9ba",
+    "compressed_sha256": "97e8d4e9f764996436ab1ab19caef749cd7e59d88745d78a925c2798e3386ba3",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/0d5f3bc87d2217a1487fad4ec0bdc92da2aea316ebfd3568027388d12ed8c9ba/public-history.sqlite.gz",
+      "revision": "48f2b8a4a8859116dfb5f8bb42b109f6928ae899",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-montezuma-v301-sol-xhigh-20260908-01",
+    "game": "montezumarevenge",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/montezumarevenge/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "809ad42c68b931a7d8261f799ef5b76a106b3c072f09ca207497011da8d2de3b",
+    "compressed_sha256": "36525759a6b635a0bcbe9bd37bf07a4ddac65f44da38c530d75bf981e707cf9b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/montezumarevenge/jaxatari-montezuma-v301-sol-xhigh-20260908-01/809ad42c68b931a7d8261f799ef5b76a106b3c072f09ca207497011da8d2de3b/public-history.sqlite.gz",
+      "revision": "10bbd145354e325148439d6ca357f645d0d9b8a4",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a3-sol61-xhigh-20261002-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "16b3138e327d64cfc4eb5bc6786a6d1e3506abed2e1cf9b22f4b60c75b6d160b",
+    "compressed_sha256": "79e5bb29baaea3e63def95c412ef27621ebe8b80f15defe20d4c6592e98c385c",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a3-sol61-xhigh-20261002-01/16b3138e327d64cfc4eb5bc6786a6d1e3506abed2e1cf9b22f4b60c75b6d160b/public-history.sqlite.gz",
+      "revision": "778ea15b9e80b58c7a23145d576d8a1896defd7d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3c9b03773d9637411316b9fa700f925cd9eb0d7bb2070d05ca86c7fa749f0642",
+    "compressed_sha256": "5bfc0538992ef801fc1c5f5a8b2bda4e5a00a2f75adafd76cde0aaaf336cb815",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v301-sol-xhigh-20260908-01/3c9b03773d9637411316b9fa700f925cd9eb0d7bb2070d05ca86c7fa749f0642/public-history.sqlite.gz",
+      "revision": "8186d43b67bba4622a5949715043bff79377bc1f",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v512-sol-high-20260908-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v512-sol-high-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "df60a9ca1886205676ff1bcbc93e9b9ab7532466431d24e71da8da5811b24297",
+    "compressed_sha256": "93c39e9c5cb9d0dd2c5bfe5cd201d04a0b1482fc5f7f8ccd592f632fe13a4cc6",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v512-sol-high-20260908-01/df60a9ca1886205676ff1bcbc93e9b9ab7532466431d24e71da8da5811b24297/public-history.sqlite.gz",
+      "revision": "ec51adf7ca7bba791d75497832d0d4ad014e69b1",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "034e226358ebfdced619fb354c14bddd10a817e2f329b3c9cdce55250fbb2fbb",
+    "compressed_sha256": "43ca7338e891bc5eed108871460b3c573ac84e67474c15ce9ee9befae6763890",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-01/034e226358ebfdced619fb354c14bddd10a817e2f329b3c9cdce55250fbb2fbb/public-history.sqlite.gz",
+      "revision": "824e81ce46a44b21e95b54857c4fb9b736a79f2d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "888a0440ad9701260fffb21781e6f6b5eb6cf315ba2fd40e9481d53ff7eb30d4",
+    "compressed_sha256": "64957b8e9c1a672fcfbcab49eb2378c0e2193e175f7a46a56c0b0f53c47e3719",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/888a0440ad9701260fffb21781e6f6b5eb6cf315ba2fd40e9481d53ff7eb30d4/public-history.sqlite.gz",
+      "revision": "0119893980615e6ac0a7ff31c9b161cbb0db9a37",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v414-sol-xhigh-20260915-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v414-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "0c70024fa1c942781d892e08dabd8fdf8bc87b110e24a7f5b9a5c7d985236866",
+    "compressed_sha256": "cb622d87d426371196c942416e380c1424369b3977b6e964b085980ce8b1ed80",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v414-sol-xhigh-20260915-01/0c70024fa1c942781d892e08dabd8fdf8bc87b110e24a7f5b9a5c7d985236866/public-history.sqlite.gz",
+      "revision": "0e44f07a375076b5430ecfe18b703fe164c513e0",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a2-sol-xhigh-20260928-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-sol-xhigh-20260928-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d146e6de4799ca69546a260826dbd60f5c5ac87598798c2dc6c451e6a47130e5",
+    "compressed_sha256": "707d178c13c472f8a46d33b4e673bb115a0bd942c42c7653ea6fdd7093fa35e1",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a2-sol-xhigh-20260928-01/d146e6de4799ca69546a260826dbd60f5c5ac87598798c2dc6c451e6a47130e5/public-history.sqlite.gz",
+      "revision": "1af1b4133b579ab3684c264ff75b779499ed8aaa",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v51-sol-xhigh-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3dc1a74bda8397a0256053a43f06bb0d6877465f682e5475b3e9ba7696653046",
+    "compressed_sha256": "759fc3a82f1457b933883d936117d0d6441cdbc34324481f79eb9eda954c305d",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v51-sol-xhigh-20260908-01/3dc1a74bda8397a0256053a43f06bb0d6877465f682e5475b3e9ba7696653046/public-history.sqlite.gz",
+      "revision": "ba66419aeffd71754ef08cb042460d64d873bb5e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "85706b7e2ef8d72373d01e64aebe0993c6aa4aaa61312d17a2d0084b12e5f596",
+    "compressed_sha256": "a53a1f3e9b601bd1e0c03c6da6147d472a5903dcec4dc593f5a4e0c14fce5908",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/85706b7e2ef8d72373d01e64aebe0993c6aa4aaa61312d17a2d0084b12e5f596/public-history.sqlite.gz",
+      "revision": "b8592d376a99fc48c93df1359d56452660f52ba2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-ocopt-sol-full-recovery-20260913",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "2d84f7dee0b8df65f7db565924fe2cda9104bcce03c4783d81b0d31feb7ed57e",
+    "compressed_sha256": "f798fed1812d79e035db32fb09b964ea68cbfea8ed3303f890c7741d4cdbe1a7",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/2d84f7dee0b8df65f7db565924fe2cda9104bcce03c4783d81b0d31feb7ed57e/public-history.sqlite.gz",
+      "revision": "e57c29777ac131bae9fefdbfa24b6a97607325b6",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "139ed312688a0c1831422aa4c12b8c769d2b6c9662280a98d8a900162c80255f",
+    "compressed_sha256": "5cbffcc77553cde20d117290a34216ccd9e94189795917182ff3274ced4ac9f5",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v412-sol-xhigh-20260915-01/139ed312688a0c1831422aa4c12b8c769d2b6c9662280a98d8a900162c80255f/public-history.sqlite.gz",
+      "revision": "6f3830cdda7f2ddf807e3679d7ccaede9b76015d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "78f8b1538d2202c8bf946ee5b29e6ffde6cd0ce30502080be7b2b7c3e0af6031",
+    "compressed_sha256": "614141cd3830b2197b34c61d114792a5d213fa141ae11b498c5371134204a69f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01/78f8b1538d2202c8bf946ee5b29e6ffde6cd0ce30502080be7b2b7c3e0af6031/public-history.sqlite.gz",
+      "revision": "4f31f53709115026873b1415a2cef1234a1883f4",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e75ed9ecf5e5fead15055053b49f1f76786ea24916c95d2cd20aadbc0230525c",
+    "compressed_sha256": "18aa2e45e01c632203c2f4985aea90dc83fe6972bda2545d8f42b3391122ac08",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/e75ed9ecf5e5fead15055053b49f1f76786ea24916c95d2cd20aadbc0230525c/public-history.sqlite.gz",
+      "revision": "9be019903df15e8d431c1552b1f038ff11593d7b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a7713dd232e17b9d35b72c713c846ed9721d8a22fec3ffdf5330307ddcc86026",
+    "compressed_sha256": "5cfcd629b5cc5ca23b334580ca549d1488f09e3b053d0bc131481708c1d19de9",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/a7713dd232e17b9d35b72c713c846ed9721d8a22fec3ffdf5330307ddcc86026/public-history.sqlite.gz",
+      "revision": "be0d913d838a522e88f881fc3416ed4937723e4d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-montezuma-v5-sol-xhigh-20260908-01",
+    "game": "montezumarevenge",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/montezumarevenge/jaxatari-montezuma-v5-sol-xhigh-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d830243f1e90ee73652eb96c6e3a3ee9ea8e01d00b27c3a066ff3ad4689563b8",
+    "compressed_sha256": "efda8ee779f4d8f24001869c4bd5d5278e3e813f96fc940748cbe766c0177aee",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/montezumarevenge/jaxatari-montezuma-v5-sol-xhigh-20260908-01/d830243f1e90ee73652eb96c6e3a3ee9ea8e01d00b27c3a066ff3ad4689563b8/public-history.sqlite.gz",
+      "revision": "c4c3cf204aaba7fe49a2f4e73cd1acd9fa5a1e06",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d9ff936175e1f5ce5f102f5c184c87471d4641e6c4975fc7147ea98494dfa87a",
+    "compressed_sha256": "668070dffbabe0d7cc783b0c1affb2c29c4e22d1a9ce601e12d64f45362caffb",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/d9ff936175e1f5ce5f102f5c184c87471d4641e6c4975fc7147ea98494dfa87a/public-history.sqlite.gz",
+      "revision": "a7b5250b3f6750425640afa3b2de7fa566a4b5ea",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "8b0db3a0ea53c90e6c8a3fee2943d3df16b33bb30667a476c6c2258ab0fdadcc",
+    "compressed_sha256": "c5349fe91a7cbd951b27ae22a9d7e074af43cc52fa9a3c7385011c22b7ac1736",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/8b0db3a0ea53c90e6c8a3fee2943d3df16b33bb30667a476c6c2258ab0fdadcc/public-history.sqlite.gz",
+      "revision": "ec89e7305fb711bd50dac2da765806dd1d349814",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "0f2d06fd0da781d00e22b23be416c39bd81b742ee28769d37893b2c5a596cc88",
+    "compressed_sha256": "58eeb702da061459b802e5a41aa4afd5d7d22dc02bc5da5827e50462601d1b02",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/0f2d06fd0da781d00e22b23be416c39bd81b742ee28769d37893b2c5a596cc88/public-history.sqlite.gz",
+      "revision": "68bc273b27f774407912ce7ee119080f64aa8777",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v414-sol-xhigh-20260915-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v414-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1eb3ed261bf24ee07461d267c76a594b6098c5dd0208bea83ed0f259e83ba212",
+    "compressed_sha256": "beb01930109c999cf9e2085338d135f47a8f11aadacbee73f9d0d0e756c26f8e",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v414-sol-xhigh-20260915-01/1eb3ed261bf24ee07461d267c76a594b6098c5dd0208bea83ed0f259e83ba212/public-history.sqlite.gz",
+      "revision": "417bafa90593b8d8d5d811b33225a508e52ee72c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "6aee87e4145d3945b05453e44dc079bd53088e5d21c354e8354b32090e9e8224",
+    "compressed_sha256": "f2134a4a171138ecc323c45b84b5e079a6d9240f10b4ee770a27b8e2e10d8fce",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/6aee87e4145d3945b05453e44dc079bd53088e5d21c354e8354b32090e9e8224/public-history.sqlite.gz",
+      "revision": "5422709e0902383c5781ede2d5f0feb42e126ccf",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e17e6d5862c2b427f98e8cbc221511ad8f1f891b91e905498a7fdec96e6a27b6",
+    "compressed_sha256": "e77f41843cdfe0c76ed1a0e1664c062649d965bf842c39ef7a48961bdda97224",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/e17e6d5862c2b427f98e8cbc221511ad8f1f891b91e905498a7fdec96e6a27b6/public-history.sqlite.gz",
+      "revision": "6316d53c0de154e4e6d3bd8779ac34be05950d28",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260908-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260908-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e959b9a0401218e6f10db5dc7d35889842dc61d8a2747c8581c18bf7f41f615d",
+    "compressed_sha256": "e0eb7a5fd0c81dbb1dd40d0d2c170dc2ec9f1a58df042c4364b7553385035473",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260908-01/e959b9a0401218e6f10db5dc7d35889842dc61d8a2747c8581c18bf7f41f615d/public-history.sqlite.gz",
+      "revision": "7ec250b64854aed499b0d9c4c35aca59264f8fd2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "718a598abd47561444af74b8f821b1b5492a4ccf6753b1235a0eac8510604420",
+    "compressed_sha256": "918453c2bc94c1e2b7eef7e7412dc979f96fbc754940b4b959afee6af652f64b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/718a598abd47561444af74b8f821b1b5492a4ccf6753b1235a0eac8510604420/public-history.sqlite.gz",
+      "revision": "c75901c3a319adf77f192666d58abff82a4112a6",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "82981e33e60a4b8dea10c03e091ea020f5cb0d30b6445e3ffcd5cd5a52efa8e4",
+    "compressed_sha256": "ca375c36490a95e2d1eec433280178cb605be1dd6badd3a83611bea839c720df",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/82981e33e60a4b8dea10c03e091ea020f5cb0d30b6445e3ffcd5cd5a52efa8e4/public-history.sqlite.gz",
+      "revision": "df51d743ead768098ea3baeb0e8b1ac995e55bd3",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v41-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a06c0ddffc6e783f9d471c1c8d96ee8278b00e4ddbeb5d27f8078ee6bdecf83a",
+    "compressed_sha256": "a4909a95b95cba921aad78094a992bbe0517147e5357f2dbeb1dbdc3bcd45316",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v41-sol-xhigh-20260915-01/a06c0ddffc6e783f9d471c1c8d96ee8278b00e4ddbeb5d27f8078ee6bdecf83a/public-history.sqlite.gz",
+      "revision": "bcf4d4a96249c8d8a25fb7500ccc983ebbf07e9c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "eb4459c96844a914fc34a2feceea2a3801abffb203bb7ae913dc1e77615390f7",
+    "compressed_sha256": "60ab21309486d74c76b9aea20697ebf5c6b5e40286427e044921f6e8362bb697",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/eb4459c96844a914fc34a2feceea2a3801abffb203bb7ae913dc1e77615390f7/public-history.sqlite.gz",
+      "revision": "42c46ebb66c9fd7236c5de1fc5a8689140878c96",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "cb07ce15802edb777ef8e7a53e8f22a566fbdff0cdaf15388e34252d8ea07764",
+    "compressed_sha256": "2042207233fcb3e1e2cc83d862a2db75673ac71240bad7b3f85754dd9a915410",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/cb07ce15802edb777ef8e7a53e8f22a566fbdff0cdaf15388e34252d8ea07764/public-history.sqlite.gz",
+      "revision": "36cf4fd8ef593c08d1ef63e0f05d5491c38eba29",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-baseline-a-sol-high-20260923-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-baseline-a-sol-high-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "812cd867d8474ce4838b2af9f26d7fa482a0f0257677b5061ee4fe58dfa6061b",
+    "compressed_sha256": "68b0c76c8f2cca690b37a5a642cb34b4298faab38831b2f321c7e9be01cbf8a1",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-baseline-a-sol-high-20260923-01/812cd867d8474ce4838b2af9f26d7fa482a0f0257677b5061ee4fe58dfa6061b/public-history.sqlite.gz",
+      "revision": "c520729c852f670018a8e681333b86f81116304a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a448fda9a6276a4bb6ae153e08b95527398db6402f595ba543e705ea59d668c0",
+    "compressed_sha256": "f0f30f1803abb54883cc122c90f59b578471f55c494818c2af4bb940b55b186f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/a448fda9a6276a4bb6ae153e08b95527398db6402f595ba543e705ea59d668c0/public-history.sqlite.gz",
+      "revision": "1f7715b2a542bf23b393614cd4bbe8327b721b2e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v413-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7872e6196da068866bf9a16df2a35fc47cd50005ce9fc14b3f92b3fa01c30a1b",
+    "compressed_sha256": "b609c115d6b7dcb1d4837f9c480956e60cee34179d9a3f4e5681f09781620afa",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v413-sol-xhigh-20260915-01/7872e6196da068866bf9a16df2a35fc47cd50005ce9fc14b3f92b3fa01c30a1b/public-history.sqlite.gz",
+      "revision": "58741ae3b4982ad46adaa41b80d9b7229ce7a402",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e63fbe0ab118b6932b68f405d33453efe52d37c3599d6172c657709d292f24b7",
+    "compressed_sha256": "9c6c34e2c1eb5cae23d772b3ce9e17bf2e656fa9dd9451e893f46bc424d9b9e4",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/e63fbe0ab118b6932b68f405d33453efe52d37c3599d6172c657709d292f24b7/public-history.sqlite.gz",
+      "revision": "a03a43af8bcef0f4a50448ef3cf90ba42c3dc3ed",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "08d9a235cb164bfcdbb7a9b354c0afc32882ca2617ccd8fd472e6eb48b406613",
+    "compressed_sha256": "15ef3c2b2241d2f2ff59b126e2cbf4eed0bfd0242a25e39e1712f436683422f1",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01/08d9a235cb164bfcdbb7a9b354c0afc32882ca2617ccd8fd472e6eb48b406613/public-history.sqlite.gz",
+      "revision": "4fb8787bdcdd5355178a5c5e87861a0e2a02c40e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "248820288f081d8b948d20ed502ff48b093de8076ef5398c505e01004fc7b527",
+    "compressed_sha256": "b73bcd4fa19949c86ad1ec7bf23ba530b2bcd4132b185986791225e012ca19c6",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01/248820288f081d8b948d20ed502ff48b093de8076ef5398c505e01004fc7b527/public-history.sqlite.gz",
+      "revision": "a00c649b2a58fba5902df9aaad2462533cbfccd5",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "210a591fd77947496c01c61e1fc15afafa35de802379bf0e63aaf071a6919903",
+    "compressed_sha256": "76c40e8d661083a124150b341a5f9d81f0691b0d050d52d3bdb2a27f41d56032",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a3-sol61-xhigh-20261002-01/210a591fd77947496c01c61e1fc15afafa35de802379bf0e63aaf071a6919903/public-history.sqlite.gz",
+      "revision": "80ac02b9865cb9c8063d21b23cf6062608348703",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "32fb4cafdcc84349f656bf99725e63f0e18d7e9f1405cd52010dd70c2c1adacd",
+    "compressed_sha256": "192b03aa99c8c54e22401b07728032fc5847c5bf75f3a52dc932c44d769e4107",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v42-sol-xhigh-20260911-01/32fb4cafdcc84349f656bf99725e63f0e18d7e9f1405cd52010dd70c2c1adacd/public-history.sqlite.gz",
+      "revision": "8e850112204c9c30973e787c3cd1fcda85a4ecd4",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1be010c8a8a473db71e155c53b596cdffb5561b1464c75494243ce124231bc18",
+    "compressed_sha256": "a5b6c0a9258cdf8e54abefca07422e947df37a1fc1559959db36601fecb4760f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/1be010c8a8a473db71e155c53b596cdffb5561b1464c75494243ce124231bc18/public-history.sqlite.gz",
+      "revision": "b304c90eb4ee9e95991eee613f62b07dd55e04eb",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e867dc79a5ca2bdc431732da901bcf09da870f53d9edc24b46a9dbe4d2bed6e2",
+    "compressed_sha256": "e9037327314e53ae945fb436c95012b46266765d99eefe0ad24b750aa3da1e7d",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/e867dc79a5ca2bdc431732da901bcf09da870f53d9edc24b46a9dbe4d2bed6e2/public-history.sqlite.gz",
+      "revision": "ad3ffbf5cff6ae1ccf10ef96ef927a3471a9a4a5",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7532a8be5bad8f94df67006d5d41faf5f50fd8ea3e3df0f4904cacf82270bd2d",
+    "compressed_sha256": "effa2a1da95ad862cbd649da460037fc83a38f5a5ff9da776de8752a09e92882",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/7532a8be5bad8f94df67006d5d41faf5f50fd8ea3e3df0f4904cacf82270bd2d/public-history.sqlite.gz",
+      "revision": "5ad11af846dccb6294152ff9723eeb5951761237",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "c31e6963767d5edcfb2ba5031531fd9354e96ec861f298ccf1018d266957a1d9",
+    "compressed_sha256": "1f48ee98a5d56b841c30751c99e032ae0b8b7cb81ec7cc65f0c3e1dbe192ec22",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02/c31e6963767d5edcfb2ba5031531fd9354e96ec861f298ccf1018d266957a1d9/public-history.sqlite.gz",
+      "revision": "9f65ba40bd9448fc4699080aafc7a64fb4fb4839",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "08d9a235cb164bfcdbb7a9b354c0afc32882ca2617ccd8fd472e6eb48b406613",
+    "compressed_sha256": "b5c91298de363a1536f78e40ef71784064b71a62c928199a996747a62cfdc172",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01/08d9a235cb164bfcdbb7a9b354c0afc32882ca2617ccd8fd472e6eb48b406613/public-history.sqlite.gz",
+      "revision": "8567414b4c1efb264bf38fcc9269755c273830f9",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-02",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7a3e006f55e62c32e9e77bf18d09469ff04de9fcc056e5cded4891955a9f87de",
+    "compressed_sha256": "e5a679965499ba1cb199e8309f0cf97aa94be08b7855c08483b9f316687feeb7",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-02/7a3e006f55e62c32e9e77bf18d09469ff04de9fcc056e5cded4891955a9f87de/public-history.sqlite.gz",
+      "revision": "e8876cbe345cb629f536eb0389ec6ea391b13d61",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "eb732a7c16747977d38dd0540bb37b2a78986498b1e7d0c0efeade73946cbd0e",
+    "compressed_sha256": "6df747e070becb2cde1459195492efd29096e61c2021290c2e1b1e5168e185e1",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/eb732a7c16747977d38dd0540bb37b2a78986498b1e7d0c0efeade73946cbd0e/public-history.sqlite.gz",
+      "revision": "378e355c72b925ab60b3ca6d5a1f5b723a6b9a68",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d586592a793289a4d87fd801e65576d20f5adf85db3fe41756a359d9ef153750",
+    "compressed_sha256": "79fa8f527860eba17b7a4f23ee66667ad61f5b361dc7d9807246f91a962cacd6",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-a31-sol61-xhigh-20261004-01/d586592a793289a4d87fd801e65576d20f5adf85db3fe41756a359d9ef153750/public-history.sqlite.gz",
+      "revision": "c3ed7f2b73da152c65f5d16a486bc3c7758dfed8",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260911-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "da112493cb711bad23357c2014c1b493a450e287af77ace21dde81393a2c45e7",
+    "compressed_sha256": "3f1dd2a803a5ec3d846c47ae4110374ec6ce56b84de1338697ab6de6642e28b8",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260911-02/da112493cb711bad23357c2014c1b493a450e287af77ace21dde81393a2c45e7/public-history.sqlite.gz",
+      "revision": "04ef4bc017fbab1bb2e3ca4c74d4c2397e011065",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "5b2721e17d1009025c2a6bfc80b6338d96c15abc8a29c3a760cd70f32c013e72",
+    "compressed_sha256": "6de4ce05e110da1aee0175459e991b1b22855f896ea21655295220dc2cdab4d0",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/5b2721e17d1009025c2a6bfc80b6338d96c15abc8a29c3a760cd70f32c013e72/public-history.sqlite.gz",
+      "revision": "3a0725af643d6462cdf0acf503d0d8191a2095f6",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "f3fad432a71aaaf621ffc5fdc6637e86fa54edce92a483c73f331dfe8f672b42",
+    "compressed_sha256": "64f6cdefc376560f821eaeed9bae22c65f2ae515bd5606ae992237c3ba43ad6e",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/f3fad432a71aaaf621ffc5fdc6637e86fa54edce92a483c73f331dfe8f672b42/public-history.sqlite.gz",
+      "revision": "01ce9994c7b53684875566875f2ed9e3fad89e79",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "90440a1f2d9e4e69291af61731e2c79979cc5195648c680a2f8dcc2de110c994",
+    "compressed_sha256": "4dded78aa77a03eac6ee28936a7236a6f89162947d355a13c734a9555feee809",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/90440a1f2d9e4e69291af61731e2c79979cc5195648c680a2f8dcc2de110c994/public-history.sqlite.gz",
+      "revision": "05de73300e757bdea9fdd1ea8d2d69b0861a9d7c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-a2-gpt6-luna-max-20260930-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt6-luna-max-20260930-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a24a9616f75ad450fd16801028eaab838b3d5863ff8ccdb04807f74323832f1e",
+    "compressed_sha256": "9babb0b29c9d9a9c41fd142db3c6a712ed8cd8d8546c7d48f61390c0e5df49a5",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-a2-gpt6-luna-max-20260930-01/a24a9616f75ad450fd16801028eaab838b3d5863ff8ccdb04807f74323832f1e/public-history.sqlite.gz",
+      "revision": "b4c1a742d8d83c43663e9624dcfcdf5b9fc616ab",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "8fa55cd651b1ab6bd2f1ecaf42de7179ea00e038b54d193e22ccf3661ce4dfa0",
+    "compressed_sha256": "fda3bfda93c72a5c86d9673f6c2f0600e388128d6f5b3c201ac8040e84b59eaf",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-01/8fa55cd651b1ab6bd2f1ecaf42de7179ea00e038b54d193e22ccf3661ce4dfa0/public-history.sqlite.gz",
+      "revision": "f420b821fe821639271f988a2fdb9f8f58287f03",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1e25e3464b4b3bf03ef7107645b554135a89c367caecd25140340dfb1739cb7d",
+    "compressed_sha256": "b57a72be0e178b36b955576982cfcc27fa38f1fefc25f868764b1ae3d8188b35",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/1e25e3464b4b3bf03ef7107645b554135a89c367caecd25140340dfb1739cb7d/public-history.sqlite.gz",
+      "revision": "1549cc042fd8a4590aea7570b3aeb4106340e563",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "6f5faacd12f4d0509079d1d610cf1d413b7d6d5150863ea5dc34325322b19aac",
+    "compressed_sha256": "ab63a37ab18325f16137ad0a26e9da78374fe8ea67b3cafd23f1696a4d965bee",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/6f5faacd12f4d0509079d1d610cf1d413b7d6d5150863ea5dc34325322b19aac/public-history.sqlite.gz",
+      "revision": "b861bb7710c027402d0d2ee98e3c6bc2d880a274",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "10a999e9f79b29f3fc2db2d7cababcd244df6fa49e91f859919bfb51e14737ef",
+    "compressed_sha256": "5a5356782cc2db1f3b81800c0d10fa9b0954848b59dabab921c164f506593e57",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v42-sol-xhigh-20260911-01/10a999e9f79b29f3fc2db2d7cababcd244df6fa49e91f859919bfb51e14737ef/public-history.sqlite.gz",
+      "revision": "5804bfabb232715a5e4e8d1f87472a53211b57ce",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-baseline-a2-sol-high-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "99e39490e2953976836b7d03aad0a007f584597420f87ef502b59e0beaab2513",
+    "compressed_sha256": "08e3e562dca38ed53a746ad5f07e311d9779c0551601dc836202c74ce56e24d2",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-baseline-a2-sol-high-20260923-01/99e39490e2953976836b7d03aad0a007f584597420f87ef502b59e0beaab2513/public-history.sqlite.gz",
+      "revision": "e17b0ff0fc9b891c03aaba147e430dc2321a724a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-02",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-02/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "65fadac4d1a84239b7888318f0b13a60421d5035ff3c6f57ce2072a36e4dd85f",
+    "compressed_sha256": "41c41a327dfd39a02334d46d64ef37f23c3ec16e02b44ddea9d4c4a563e9a779",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-02/65fadac4d1a84239b7888318f0b13a60421d5035ff3c6f57ce2072a36e4dd85f/public-history.sqlite.gz",
+      "revision": "a4bb7137261fc9dd4e2b6ba682068f4dda8839cd",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "60341550161fc45da7a847c008be380eadb73b40f270a1437c85c3a231de16c4",
+    "compressed_sha256": "8573cba9d834b30a4fac2371c4e899b574127debc7dadd5fa1cfc00e0f6c086b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/60341550161fc45da7a847c008be380eadb73b40f270a1437c85c3a231de16c4/public-history.sqlite.gz",
+      "revision": "99956d9a66943c1188a129b37cd0e3ba6affc544",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "877bdba72cf539054628a8b23b22745c4e4116dafd78189a7ac38628010d7c3f",
+    "compressed_sha256": "16e016ae18db4764e7fa0fddc4ef5ed3aa62a6e2ff9eaeea6646cd7616041ea4",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/877bdba72cf539054628a8b23b22745c4e4116dafd78189a7ac38628010d7c3f/public-history.sqlite.gz",
+      "revision": "e5df186884564b00f7af9ee8cd790d4782c11ceb",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260923-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "b4b8f4b0f860ee7890564df4e2472b7cee5547cfec47bd604d68f9aa905e3b9b",
+    "compressed_sha256": "b461978c6a535d24ac6082b48e4de0072bb04a0a6db72e2444d316ce3cad954c",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260923-01/b4b8f4b0f860ee7890564df4e2472b7cee5547cfec47bd604d68f9aa905e3b9b/public-history.sqlite.gz",
+      "revision": "dd0017d1fcc81cee0b67b317d3d6c858607e083e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260910-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d851807b4d018ea8c434ebbd09e644f49231b2fee701f7f35482d0321d0940a8",
+    "compressed_sha256": "cff4df75e64f0c4db00dc69af55c7c9beb1c2be6f76da4c708a06e9142b08bc0",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260910-01/d851807b4d018ea8c434ebbd09e644f49231b2fee701f7f35482d0321d0940a8/public-history.sqlite.gz",
+      "revision": "382779ba6ace286d72445b27915e2ec1925be32d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v41-sol-xhigh-20260914-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "4ca924625b779cd1a01ff2cebf6566fe4e8169c9612b03666a41c1b701140358",
+    "compressed_sha256": "7c727fb1ef08e5efb480e8d7aa92048bbd7cd1a218e81b454c4c951c6890df66",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/jaxatari-frostbite-v41-sol-xhigh-20260914-01/4ca924625b779cd1a01ff2cebf6566fe4e8169c9612b03666a41c1b701140358/public-history.sqlite.gz",
+      "revision": "b89bebcb197f75257896525b41fc22cdef02b975",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "56b3b7a6501405d4b75a89a2c0998bda675d6b63db81c62a6735bc8d5d7a687f",
+    "compressed_sha256": "e072911cb51896b0675810e09c8817aa6a8c9b28b19beb0a7e6f8fd9347fbf28",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01/56b3b7a6501405d4b75a89a2c0998bda675d6b63db81c62a6735bc8d5d7a687f/public-history.sqlite.gz",
+      "revision": "09108ff02afe04eebe96b268a742688995f3a85a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-3bb8d90d9464-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-3bb8d90d9464-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "9ff45767453c8f2c194d0d0410e3035a1665ea8a650cfcfe066248eebd191b4f",
+    "compressed_sha256": "e892fa27dc3a1dc2303559207ba5382059407266ce43a424beeea748ad756e4e",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-3bb8d90d9464-20261018/9ff45767453c8f2c194d0d0410e3035a1665ea8a650cfcfe066248eebd191b4f/public-history.sqlite.gz",
+      "revision": "bb8d6f577e1a5f77d4f07132d45bba2322d015b3",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-44c3271fc236-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-44c3271fc236-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "587e315c99e6d06f7f98f36049291771d40aa5ca2879e44bb603d45a4bf2f1eb",
+    "compressed_sha256": "182974825d26c4c450a13bc130f1d831372123beb729c260d7e6ffc5951b6488",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-44c3271fc236-20261018/587e315c99e6d06f7f98f36049291771d40aa5ca2879e44bb603d45a4bf2f1eb/public-history.sqlite.gz",
+      "revision": "f64d49577f19a9a2edd1374c05d8716d483e417f",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-control-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7961c6c5173a9e458863110eda35d57c929c0cd3a704a18dc51e20d67001f6db",
+    "compressed_sha256": "4952d5c6388fbf7458ffff95fff297ad84e094c4e21e0ca8701ced82179aef69",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b3-control-20261016-01/7961c6c5173a9e458863110eda35d57c929c0cd3a704a18dc51e20d67001f6db/public-history.sqlite.gz",
+      "revision": "0bc9a0120c488bb4ef5238a23ce9b110177b5d21",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-25b13df0e1d5-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-25b13df0e1d5-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "35ae93c7864af97c66ead0e332a221dac453e1e03ba1f7599f401a682da85376",
+    "compressed_sha256": "1670cce9d19914f9a347d4b764fb5fe2113967931c080c15ca1d0c0cfa563748",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-25b13df0e1d5-20261018/35ae93c7864af97c66ead0e332a221dac453e1e03ba1f7599f401a682da85376/public-history.sqlite.gz",
+      "revision": "47d3981e7611c089a9e30894924cc5d19d303741",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-journal-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "cfc724208e4334eb94ca928e15dc4212e98a2bda5a82e67b4afd14d8eec9e5f0",
+    "compressed_sha256": "abc9b53dcc8c97089cc2bb68e5bde93be616ca3e92e6f5fb3be14be7018f594a",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b3-journal-20261016-01/cfc724208e4334eb94ca928e15dc4212e98a2bda5a82e67b4afd14d8eec9e5f0/public-history.sqlite.gz",
+      "revision": "e6867f0c614be216b22cee4d4fd8f8363838c40d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-journal-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "986dc24ae300749ba2ebefd7a7c04bb9c2ae659127f94b97ce4091a2440e6628",
+    "compressed_sha256": "d31ee344798c464e6c7d58b7d3b8d7e95373ef2f624c2e17370411d56379640b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b2-journal-20261016-01/986dc24ae300749ba2ebefd7a7c04bb9c2ae659127f94b97ce4091a2440e6628/public-history.sqlite.gz",
+      "revision": "58efef474aa43e8f726025eb66d0658033abb570",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-e5a45219b631-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "16fe537cf558c95e6b99620d900981278ddcf08a09734e5ac9f869b261e732e6",
+    "compressed_sha256": "f3cdce9b8912814f69449f1b066b690d82a0d4f01820165c6bd9669c5ce56b69",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-e5a45219b631-20261018/16fe537cf558c95e6b99620d900981278ddcf08a09734e5ac9f869b261e732e6/public-history.sqlite.gz",
+      "revision": "d098af077f64b295e8d2e27d3c949c4653d3c47e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-5dd78080d0da-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5dd78080d0da-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "286369f5e73ec723a3e13659a176aeea87355ac6aa6137a2f991c7d82ea90e91",
+    "compressed_sha256": "deae6bbee1cde4016b1c4d4bebfd8ba38140df6dc275f25e5dfb5a12fb567085",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-5dd78080d0da-20261018/286369f5e73ec723a3e13659a176aeea87355ac6aa6137a2f991c7d82ea90e91/public-history.sqlite.gz",
+      "revision": "47015522ea7d652baf9901843059af831ad48d0b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-05777f34690a-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-05777f34690a-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "166fcf2c5d11ffa8b24004c9e56ff036ce26a8ee86ee3c7e0f5ae43ebd1c2606",
+    "compressed_sha256": "659dbb7b6154904183f72e1fc05544df4b2afff793ab3e563c3c8f04aa1d9f53",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-05777f34690a-20261018/166fcf2c5d11ffa8b24004c9e56ff036ce26a8ee86ee3c7e0f5ae43ebd1c2606/public-history.sqlite.gz",
+      "revision": "562d1e8199f0216666376ea0232ccbe5d7056bde",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-4af321447c53-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4af321447c53-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "30ab74bf87dad838b45b18b740e84f7da0e2897c1b08293b379cef505793a64a",
+    "compressed_sha256": "c8a09510097c4697ce834dabbfd37e46fb7e426bb1d1416d21d0b5272db8d129",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-4af321447c53-20261018/30ab74bf87dad838b45b18b740e84f7da0e2897c1b08293b379cef505793a64a/public-history.sqlite.gz",
+      "revision": "c3f1b8244369c7476d843347fe93dcdf2dc7cb0f",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-a9bb524e8470-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-a9bb524e8470-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "32c97690640e7c22067ccb7c18c8db7fad0e01da4a17ce7272f82086a9b22944",
+    "compressed_sha256": "5bd1bc1ce695dacd4d977104dc4d84c0ce47e2aeb43c243bcca9ec43f535b320",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-a9bb524e8470-20261018/32c97690640e7c22067ccb7c18c8db7fad0e01da4a17ce7272f82086a9b22944/public-history.sqlite.gz",
+      "revision": "027bca4dd65c678b630814d394306a7e58fb431b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-d306a33fadb4-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-d306a33fadb4-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "188b8926ddddb9878615e726451ba55bba0ab364f049db7264e3d04883789dca",
+    "compressed_sha256": "f92914d0e8c6fd000d2c3165ae3cfc294c2fdf5d5735504a3e015d7060f96d0f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-d306a33fadb4-20261018/188b8926ddddb9878615e726451ba55bba0ab364f049db7264e3d04883789dca/public-history.sqlite.gz",
+      "revision": "cb157807a785f1601af51af8756957179f6ce05a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-journal-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7f859aec7d09000be3496b4cbd31157cf32bae2defefb4ab137fc128564a9420",
+    "compressed_sha256": "0a2cc4270be8b9350911815255fc2b6d79e6cc19db2b84d105841b826d133d27",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b1-journal-20261016-01/7f859aec7d09000be3496b4cbd31157cf32bae2defefb4ab137fc128564a9420/public-history.sqlite.gz",
+      "revision": "3d917af3e038c12de6a48e80099157461883fcd9",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-5fb27be48426-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5fb27be48426-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a6f09af9e8f05499f2d2c2e3b1f89987f041af0f86980d19f1673624fb6d93f5",
+    "compressed_sha256": "9edf7402d37413ee15dab863c9b1feb97a0ca3cce06d33d9b8612091f2e9a858",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-5fb27be48426-20261018/a6f09af9e8f05499f2d2c2e3b1f89987f041af0f86980d19f1673624fb6d93f5/public-history.sqlite.gz",
+      "revision": "2bbaa7979e07d751d72327136b0478a0107177e5",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-3207da7b5e19-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3207da7b5e19-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a9b41513aae8bb57339f630a93f57a74cfb48f03c69b46e41aea4b396bdeb225",
+    "compressed_sha256": "1c4d6e850f73778cbf6fc7c089816ad9d254884d1373ffbd8f8b0e0b82f2ae15",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-3207da7b5e19-20261018/a9b41513aae8bb57339f630a93f57a74cfb48f03c69b46e41aea4b396bdeb225/public-history.sqlite.gz",
+      "revision": "c91ca10643c7d50ee7deb026b3becb47b003f018",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-686d2010c93b-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "1d7834b1b922ce0c7403fc3d548a4c1aec66968fbac71e88aa7831b846321aef",
+    "compressed_sha256": "55dad2b66693eecf74e043d539c4383bd2d0bb10469d264a6cd57b17f8f348d3",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-686d2010c93b-20261018/1d7834b1b922ce0c7403fc3d548a4c1aec66968fbac71e88aa7831b846321aef/public-history.sqlite.gz",
+      "revision": "c4246573dbfcbb65cbd2adfddeb2c9b29feb654c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-9e43fcb2771c-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-9e43fcb2771c-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e9465b3349fed141849939e443a3291482b358ef4a4aef940ee6e5e7f6f0230a",
+    "compressed_sha256": "f4c07031372f33c1419d77a54a49020092db21e744c3b6c6aa5066db218cfe34",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-9e43fcb2771c-20261018/e9465b3349fed141849939e443a3291482b358ef4a4aef940ee6e5e7f6f0230a/public-history.sqlite.gz",
+      "revision": "7bb39945820a36b80f1c4c45a95d03875632f80e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-control-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "4c9c305e84ab470c092ad1544b8eefc87324e80efa70b0670b410f622d9fff66",
+    "compressed_sha256": "04a7675258b5d49cda1a41b41eb0089eb5f2dd4d75d0807b4faab581b4ba84cd",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b2-control-20261016-01/4c9c305e84ab470c092ad1544b8eefc87324e80efa70b0670b410f622d9fff66/public-history.sqlite.gz",
+      "revision": "416c1843efbb46e705922e9f294a0fd1ddd1a6e2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-17f18824e0ff-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "00b1ac578d5ababaa3ac29a5f767911ee3bdc0ebcb4ef78fd4bc19806b2eb2b0",
+    "compressed_sha256": "118b91b3a104fab24733cd34a6f2359963e39712abb9a58b7343e04cd4148037",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-17f18824e0ff-20261018/00b1ac578d5ababaa3ac29a5f767911ee3bdc0ebcb4ef78fd4bc19806b2eb2b0/public-history.sqlite.gz",
+      "revision": "2e28cef28aecf13fffd43b6fa7925d4262cb14f0",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-4aeaa61ddc9f-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4aeaa61ddc9f-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3e983680a55c01becbc4bf3c0ec1eb79b93626a971b91cd90e713f9b73afad59",
+    "compressed_sha256": "1e1b2646f8bfbc0b5525054336ef76add0c1f9360ecae13832fd968a2abbde13",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-4aeaa61ddc9f-20261018/3e983680a55c01becbc4bf3c0ec1eb79b93626a971b91cd90e713f9b73afad59/public-history.sqlite.gz",
+      "revision": "f124ffe35c2534895ea1175a81fd944b91daaa1d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-b278c9804b30-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b278c9804b30-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e41aaee589b16fa8394895540513ac630199d3d423492b94f36c9a5a490cc038",
+    "compressed_sha256": "6e1a9952f3e97c70e0a675b94d206a7dc63a1b0de84ad6814d80d3973d8df635",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-b278c9804b30-20261018/e41aaee589b16fa8394895540513ac630199d3d423492b94f36c9a5a490cc038/public-history.sqlite.gz",
+      "revision": "de3758d187881e1d556e8826078a223af2c610cf",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-3da260efa58d-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3da260efa58d-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3c5b4bfde41f162a9a65020be951bdbb26141e1786cfa3e6351482763ca81eb2",
+    "compressed_sha256": "be50b181fd11f52902c1411295f4da1ff5601e3d8b84146a0aad6385c4cb839d",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-3da260efa58d-20261018/3c5b4bfde41f162a9a65020be951bdbb26141e1786cfa3e6351482763ca81eb2/public-history.sqlite.gz",
+      "revision": "89d64fdd851655c41f04b275d5d0719214098278",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-regime-bridge-v1-autonomous-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-regime-bridge-v1-autonomous-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "4939324117173ecbe1aff50cfd80d544726571dd7f888b929d63834910920de0",
+    "compressed_sha256": "98199b1f085ccad2bc106bb1339b6d99a167315b472b656092c350fafb87ef5a",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-regime-bridge-v1-autonomous-20261018/4939324117173ecbe1aff50cfd80d544726571dd7f888b929d63834910920de0/public-history.sqlite.gz",
+      "revision": "354f55666312ea1d32ae85d5bf174325d9ec1ce0",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-v1-625574119936-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-625574119936-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "060ed24d1687e43dcb14a3202c6118c781b94d0af01864588503a1d9463bfd40",
+    "compressed_sha256": "9e8ef2bb279f26da38db50fe3e8ba652e10e8b2ce091477cecc43286c1f92411",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-v1-625574119936-20261018/060ed24d1687e43dcb14a3202c6118c781b94d0af01864588503a1d9463bfd40/public-history.sqlite.gz",
+      "revision": "f53b85866188c98644803e205dce4e9b8e30b195",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-b502061a212f-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b502061a212f-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a353643f97cbafaa659bee29e638f382b421f965d22939c93d3b8251cf0354d3",
+    "compressed_sha256": "227e1a6460d57880ca8ae45266871ed70510c9cd5f96c907cb5700c14f66945d",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-b502061a212f-20261018/a353643f97cbafaa659bee29e638f382b421f965d22939c93d3b8251cf0354d3/public-history.sqlite.gz",
+      "revision": "265478d99bb57189ff9718a5caff08df2beba182",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-0809cad06669-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-0809cad06669-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "cf8a32c2ce7aea000249c9b20cd640a74951221acd643f40da27e7c4bca50630",
+    "compressed_sha256": "34dba5e528c540163bbf7495f7fd79bf8c733b561237b33524e784b4b5116130",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-0809cad06669-20261018/cf8a32c2ce7aea000249c9b20cd640a74951221acd643f40da27e7c4bca50630/public-history.sqlite.gz",
+      "revision": "bd8d9ed3d14b2b547c38a17dc60c2135ef59743e",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-v1-d43a0727abe7-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-d43a0727abe7-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "7ecc164bb4531dab02373dc24f9dc4c81f1e8db4d764ae3a332ce25b52a223a9",
+    "compressed_sha256": "662f1336e46dfa175c161f4e09dc4fde7044256f61a6d57efb4be413f67fe5ca",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-v1-d43a0727abe7-20261018/7ecc164bb4531dab02373dc24f9dc4c81f1e8db4d764ae3a332ce25b52a223a9/public-history.sqlite.gz",
+      "revision": "9a383fee2c27c039e78ca79a8dcccd2cf9282a51",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-5a395c27be4c-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-5a395c27be4c-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "ca2ded18b7787ae1053e87c61349a4985628d92328b99f9a52ceb1aaeeca2f59",
+    "compressed_sha256": "e035e318c29d478565bd47376ba65d2e0b90af030962368e9a5d1343eedf7ff9",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-5a395c27be4c-20261018/ca2ded18b7787ae1053e87c61349a4985628d92328b99f9a52ceb1aaeeca2f59/public-history.sqlite.gz",
+      "revision": "3ee5aaca60b1110be062f406f641f877503b9327",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-917121a641ac-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-917121a641ac-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "d453a0a6c979a5046bc20b90c27e7a22845b143e4c41b71c57bcf8db98fa67ad",
+    "compressed_sha256": "5e369c26ef5907b8d36fccba00bd80fbc5773689b71e229f7f29db1e0996a873",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-917121a641ac-20261018/d453a0a6c979a5046bc20b90c27e7a22845b143e4c41b71c57bcf8db98fa67ad/public-history.sqlite.gz",
+      "revision": "ed35a940e1ea38207179412c12ac10a70880f619",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-657132dca89d-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-657132dca89d-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "39b1da3d61bb676b3ba56e2106ac0ffc3ea02d20889f4cf880a78756651efbb8",
+    "compressed_sha256": "304de70d30e2146fff883542070c3dd612f0760a360299842a744becdc999d77",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-657132dca89d-20261018/39b1da3d61bb676b3ba56e2106ac0ffc3ea02d20889f4cf880a78756651efbb8/public-history.sqlite.gz",
+      "revision": "c8f9628d1c5255d74b94e68ca7d47a19ad04fe19",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-control-20261016-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "107999eaaf1c8fa3bc983102445193fa6ec66150dd5ea04fd06d90c865145fba",
+    "compressed_sha256": "73d0f87e71ebd97f78ffd54a1e6d83bca3db5efe151280af726f11edb43f1544",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/kingkong-journal-v3-b1-control-20261016-01/107999eaaf1c8fa3bc983102445193fa6ec66150dd5ea04fd06d90c865145fba/public-history.sqlite.gz",
+      "revision": "1b054d072232896d7d1d4a32055116ea527cf4a2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-f64641675517-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-f64641675517-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "50b687d89d58537d8b53220d36c91252bf12b9f8d95884145c048c39f4db1b5e",
+    "compressed_sha256": "616999b902982516fbe359993c707ea2b3443ce51541ef229adce66dafef05dc",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-f64641675517-20261018/50b687d89d58537d8b53220d36c91252bf12b9f8d95884145c048c39f4db1b5e/public-history.sqlite.gz",
+      "revision": "7e09eaff5f3b1bc126c6e979765785ccd1c2a961",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-23a4560f2d3b-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "632712a0662179cf25d2509e9a5f691ff94c13c0952dc18d651ce0c700858df6",
+    "compressed_sha256": "0ad53db572b917312b98043b4cab1241b13295499609d94e3c0c36d2f2db4aa9",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-blind-scalar-v1-23a4560f2d3b-20261018/632712a0662179cf25d2509e9a5f691ff94c13c0952dc18d651ce0c700858df6/public-history.sqlite.gz",
+      "revision": "53a083f4992875daa77dbae6008e28d7144bd3b2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "paper-info-repl-v1-266e7c9165b7-20261018",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-266e7c9165b7-20261018/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "74314b6d2a3b44ad407064d020aa08df60f16407da0a433c27522ee97d6339c9",
+    "compressed_sha256": "78e527f5a975e2240a0388fd52abd23b37bc3201ad2f7ebcdec473ed33aa9e65",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/paper-info-repl-v1-266e7c9165b7-20261018/74314b6d2a3b44ad407064d020aa08df60f16407da0a433c27522ee97d6339c9/public-history.sqlite.gz",
+      "revision": "b39269ea031448feffe9a1c5da46225e855e0e86",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-donkeykong-rollout-20261020-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "b7b99dcb8d4446d968c154ca8108f05560f9b4bc63d6108f8d4a317559311333",
+    "compressed_sha256": "3cbf054e0f515047477f681035db523bad9c5f801d78e05a7b328da05c326971",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/b7b99dcb8d4446d968c154ca8108f05560f9b4bc63d6108f8d4a317559311333/public-history.sqlite.gz",
+      "revision": "f8cfc1d5a660ccf86ba3e4e1becc362bafcb9fe0",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-donkeykong-free-20261020-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-free-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "2fdf7a8fbb84d59e17051984aac9f332304ada0337b668206236089dda8a471c",
+    "compressed_sha256": "d30b286c323dad50b5eb1f5f8d7c451f136240f578c0dc45bb9b2b905eb02b19",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/expdesign-donkeykong-free-20261020-01/2fdf7a8fbb84d59e17051984aac9f332304ada0337b668206236089dda8a471c/public-history.sqlite.gz",
+      "revision": "bd0fa6232f42fef723aef172344ef6d22041af32",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-kangaroo-rollout-20261020-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "bdb07cad8d3e52cca4659ae7941c859afdff54fb7c08501bd7f9694a8ddb22d7",
+    "compressed_sha256": "d8a99537876f3289ec356f23c07093a2a4fd0977679cdaea0a74d1d2e882f5e0",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/bdb07cad8d3e52cca4659ae7941c859afdff54fb7c08501bd7f9694a8ddb22d7/public-history.sqlite.gz",
+      "revision": "4212bd6fba5ac06f79f673fc76ddeb735bfe4f3f",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-kangaroo-free-20261020-01",
+    "game": "kangaroo",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-free-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "2ec1afee221f80ea8f457915925884563a4f65b18a72ae9bd425c9ad5117c39a",
+    "compressed_sha256": "2ac6fa33e1b272499e28bcac8b6f13de49f6947e1f4c884a794aca398b022365",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kangaroo/expdesign-kangaroo-free-20261020-01/2ec1afee221f80ea8f457915925884563a4f65b18a72ae9bd425c9ad5117c39a/public-history.sqlite.gz",
+      "revision": "135e38e8b365038035cf25a96282ccbd8869867a",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-kingkong-free-20261020-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-free-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "849f236fcb895fda60e861987d45dc1a35307e566bcf4f98889a045868afec54",
+    "compressed_sha256": "2a23ce02e60c1e33d95f402b083c7c2125bfddc6db81a97e44c73ea66c5cea42",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/expdesign-kingkong-free-20261020-01/849f236fcb895fda60e861987d45dc1a35307e566bcf4f98889a045868afec54/public-history.sqlite.gz",
+      "revision": "60e25c11bac1b175689f2f5cf4b4a18566b89e15",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "expdesign-kingkong-rollout-20261020-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-rollout-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "fd2203f80e14c3a087098644937e996ff05b68391ab210b2683115b0625f512a",
+    "compressed_sha256": "b93edd6a5e203a995c65a4d548819c9d60225d88a468faee91f5c5fd3869b9ac",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/expdesign-kingkong-rollout-20261020-01/fd2203f80e14c3a087098644937e996ff05b68391ab210b2683115b0625f512a/public-history.sqlite.gz",
+      "revision": "7bf54adf1814f8f117dc1a73779ac19945c73811",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "fixed0-kingkong-free-20261020-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "512a381eddf4f2ca8d7e4e04a9f4f408d25241bd5dcf1ac1263cf62d58e7557d",
+    "compressed_sha256": "2f6df3ccbb4dac59acadc2a7a38d11f183012be9610b030b7fcd8b532d1f2c44",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/fixed0-kingkong-free-20261020-01/512a381eddf4f2ca8d7e4e04a9f4f408d25241bd5dcf1ac1263cf62d58e7557d/public-history.sqlite.gz",
+      "revision": "9d84d798d3504c7739df0207ce6e50c40219676d",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "fixed0-kingkong-rollout-20261020-01",
+    "game": "kingkong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "3db6b6b793ed4e654ca8f1babdbfb73fa5addec8ebbd932a6e6cd3e5bb4d800b",
+    "compressed_sha256": "208aa17784df7d15c0986a2999ebfdbe421c5526c873b7f61d089f4e70c094dd",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/kingkong/fixed0-kingkong-rollout-20261020-01/3db6b6b793ed4e654ca8f1babdbfb73fa5addec8ebbd932a6e6cd3e5bb4d800b/public-history.sqlite.gz",
+      "revision": "f099f55de8fb85d6117589a91e5fbe94c13c13cb",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "nofolds-donkeykong-free-20261020-01",
+    "game": "donkeykong",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/nofolds-donkeykong-free-20261020-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "8fb30956aaa3aa30e27b2bef0187ab1f00db1a3da1a06342a2ce77cc0fb7c75b",
+    "compressed_sha256": "f1f19bc0191a51be299bb94842d2d41e8098baf4a6092d487182f6c5803c9b6f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/donkeykong/nofolds-donkeykong-free-20261020-01/8fb30956aaa3aa30e27b2bef0187ab1f00db1a3da1a06342a2ce77cc0fb7c75b/public-history.sqlite.gz",
+      "revision": "457284f9b67bbeb268a73546ebde9c42d2117583",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "a7f3cb6c1257c052b6b6c57500c4af7a6463d1a2312a93de0619ec62b20e5f28",
+    "compressed_sha256": "2807f51082bdb4eaf26e7b3268cd25cfe54553b740ccf49aee2d62cbc9a56674",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/a7f3cb6c1257c052b6b6c57500c4af7a6463d1a2312a93de0619ec62b20e5f28/public-history.sqlite.gz",
+      "revision": "7944e49a14e9cd8fdd8895e24b80e8953147ced1",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "e8f2d78bed58458dc99193dfa7dddb3f3039ab1496bb1d519e4b393da9aa647a",
+    "compressed_sha256": "857be82304b5a0febdd5c33e22edbab9b941914dbce72a19643011ff723c492b",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/e8f2d78bed58458dc99193dfa7dddb3f3039ab1496bb1d519e4b393da9aa647a/public-history.sqlite.gz",
+      "revision": "da3ad9ecd8eef4f07c2d291b3b4c71e51df820b8",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "69a69d575bb84f386cb3a5f522bc54611f97575a44896a44dcb6e58c744607bb",
+    "compressed_sha256": "90a45268ca51ec04e8c37c6d7598c6c73398f626314b2b16cc3e1ead5a587e5f",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/69a69d575bb84f386cb3a5f522bc54611f97575a44896a44dcb6e58c744607bb/public-history.sqlite.gz",
+      "revision": "923ab798b23371035bfd9ce93f5610c8b73b5ad2",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "c4dd8cc5fa67af8ee1f276d3152b206264e6a913fe3075022658e748aab6e8b3",
+    "compressed_sha256": "ecc7f317a513c193826b57133cb5beb3a775a687815ed355ca43deee679c2916",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/c4dd8cc5fa67af8ee1f276d3152b206264e6a913fe3075022658e748aab6e8b3/public-history.sqlite.gz",
+      "revision": "5712985858d806271abe66d814d157d769a3384b",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+    "game": "mspacman",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "c4740572bd5d1f5e800add855068385476ea8721c4ff1644f799d7998681ec0e",
+    "compressed_sha256": "87b4b5d3429ce1ac38926f598634fb87a41db50b23eba1823223664cd403c806",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/c4740572bd5d1f5e800add855068385476ea8721c4ff1644f799d7998681ec0e/public-history.sqlite.gz",
+      "revision": "3a320280596e97073d7765510624b014954d140c",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+    "game": "frostbite",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "f4bcc0661e8ba8702eff91298cbd39015218cf69a8476268f7377e6b5ae3a18b",
+    "compressed_sha256": "ab1b29db5324f323b56c9fada8ce85253ffe71edecd4ca02739d56d584ea82fe",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/f4bcc0661e8ba8702eff91298cbd39015218cf69a8476268f7377e6b5ae3a18b/public-history.sqlite.gz",
+      "revision": "1503233aafeb2b810f59bd0bf588b244e0000579",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-seaquest-broad8-free-20261021-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "f2d5df7bb24e012150f0e8be4f122bc8bc790bfb3b945ab46fbc058a9cd0e513",
+    "compressed_sha256": "40921b52da7be5e286c4dafd180617cb7daa58510332c9f5663867bdec0a10f7",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/f2d5df7bb24e012150f0e8be4f122bc8bc790bfb3b945ab46fbc058a9cd0e513/public-history.sqlite.gz",
+      "revision": "2f6c3879894c7f7ddb90d9851a26c9001081c5db",
+      "verified": true
+    }
+  },
+  {
+    "run_id": "seedaccess-seaquest-broad8-rollout-20261021-01",
+    "game": "seaquest",
+    "manifest": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/private/public-history.sqlite.gz.manifest.json",
+    "logical_sha256": "2ac5a609ae1552e643556d62f6cdcb5f3cdd7183128ad2f256d86b05a3a4d9cc",
+    "compressed_sha256": "c47a89f3519778e5c0e59b159bb735267c22402f4e4bbc097240990f92f542a9",
+    "remote": {
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "path": "runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/2ac5a609ae1552e643556d62f6cdcb5f3cdd7183128ad2f256d86b05a3a4d9cc/public-history.sqlite.gz",
+      "revision": "a11c271fc0b4c358ad51019b1bbb54b7c3f91806",
+      "verified": true
+    }
+  }
+]

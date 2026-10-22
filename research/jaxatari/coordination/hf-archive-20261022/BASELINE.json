@@ -1,0 +1,1042 @@
+{
+  "rows": [
+    {
+      "run_id": "core-qual-autonomous-20261020-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/core-qual-autonomous-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 481420,
+      "allocated_bytes": 483328
+    },
+    {
+      "run_id": "jaxatari-frostbite-v3-sol-high-20260907-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v3-sol-high-20260907-01/private/public-history.sqlite.gz",
+      "bytes": 55741492,
+      "allocated_bytes": 56209408
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v4-sol-xhigh-20260928-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v4-sol-xhigh-20260928-01/private/public-history.sqlite.gz",
+      "bytes": 161828799,
+      "allocated_bytes": 161906688
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-terra-compact-20260912-r1",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-terra-compact-20260912-r1/private/public-history.sqlite.gz",
+      "bytes": 25753677,
+      "allocated_bytes": 25837568
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 530969973,
+      "allocated_bytes": 531173376
+    },
+    {
+      "run_id": "jaxatari-frostbite-a32-sol56-high-20261005-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a32-sol56-high-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 111652560,
+      "allocated_bytes": 111742976
+    },
+    {
+      "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 157294525,
+      "allocated_bytes": 157769728
+    },
+    {
+      "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/private/public-history.sqlite.gz",
+      "bytes": 294473675,
+      "allocated_bytes": 294727680
+    },
+    {
+      "run_id": "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 255889890,
+      "allocated_bytes": 256065536
+    },
+    {
+      "run_id": "jaxatari-kingkong-a3-sol61-xhigh-20261004-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a3-sol61-xhigh-20261004-01/private/public-history.sqlite.gz",
+      "bytes": 115906020,
+      "allocated_bytes": 116645888
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 302795745,
+      "allocated_bytes": 302944256
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-02/private/public-history.sqlite.gz",
+      "bytes": 151526746,
+      "allocated_bytes": 151699456
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01/private/public-history.sqlite.gz",
+      "bytes": 139140356,
+      "allocated_bytes": 139259904
+    },
+    {
+      "run_id": "jaxatari-mspacman-v52-sol-high-20260908-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v52-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 88516150,
+      "allocated_bytes": 88850432
+    },
+    {
+      "run_id": "jaxatari-frostbite-v4-sol-high-20260908-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v4-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 77203915,
+      "allocated_bytes": 77512704
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a3-sol61-xhigh-20261001-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a3-sol61-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 160659341,
+      "allocated_bytes": 160763904
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-02/private/public-history.sqlite.gz",
+      "bytes": 317894155,
+      "allocated_bytes": 318140416
+    },
+    {
+      "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v4-sol-xhigh-20260924-01/private/public-history.sqlite.gz",
+      "bytes": 89089655,
+      "allocated_bytes": 90042368
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20260928-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-sol-xhigh-20260928-01/private/public-history.sqlite.gz",
+      "bytes": 135535205,
+      "allocated_bytes": 135647232
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-luna-compact-20260912-r1",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-luna-compact-20260912-r1/private/public-history.sqlite.gz",
+      "bytes": 12528075,
+      "allocated_bytes": 12529664
+    },
+    {
+      "run_id": "jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 84692847,
+      "allocated_bytes": 84803584
+    },
+    {
+      "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz",
+      "bytes": 475667456,
+      "allocated_bytes": 475865088
+    },
+    {
+      "run_id": "jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 149200049,
+      "allocated_bytes": 149217280
+    },
+    {
+      "run_id": "jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz",
+      "bytes": 215700162,
+      "allocated_bytes": 216686592
+    },
+    {
+      "run_id": "jaxatari-seaquest-a2-sol-xhigh-20261001-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a2-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 83285787,
+      "allocated_bytes": 83365888
+    },
+    {
+      "run_id": "jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz",
+      "bytes": 108473774,
+      "allocated_bytes": 109514752
+    },
+    {
+      "run_id": "jaxatari-frostbite-a3-sol61-xhigh-20261002-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz",
+      "bytes": 137787484,
+      "allocated_bytes": 137842688
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 114387155,
+      "allocated_bytes": 114638848
+    },
+    {
+      "run_id": "jaxatari-seaquest-a32-sol56-xhigh-20261005-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a32-sol56-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 83099640,
+      "allocated_bytes": 83214336
+    },
+    {
+      "run_id": "jaxatari-frostbite-a2-sol-xhigh-20261001-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a2-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 110082443,
+      "allocated_bytes": 110333952
+    },
+    {
+      "run_id": "jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 146141569,
+      "allocated_bytes": 146272256
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt6-luna-max-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 43788587,
+      "allocated_bytes": 44113920
+    },
+    {
+      "run_id": "jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 80062550,
+      "allocated_bytes": 80494592
+    },
+    {
+      "run_id": "jaxatari-seaquest-a32-sol61-xhigh-20261005-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 81405255,
+      "allocated_bytes": 81436672
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a31-sol61-xhigh-20261004-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz",
+      "bytes": 442076598,
+      "allocated_bytes": 442494976
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-gpt6-sol-xhigh-20260929-01/private/public-history.sqlite.gz",
+      "bytes": 156607229,
+      "allocated_bytes": 157360128
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/private/public-history.sqlite.gz",
+      "bytes": 284125911,
+      "allocated_bytes": 284602368
+    },
+    {
+      "run_id": "jaxatari-montezuma-v301-sol-xhigh-20260908-01",
+      "game": "montezumarevenge",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/montezumarevenge/jaxatari-montezuma-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 34221403,
+      "allocated_bytes": 34324480
+    },
+    {
+      "run_id": "jaxatari-seaquest-a3-sol61-xhigh-20261002-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz",
+      "bytes": 88250121,
+      "allocated_bytes": 88383488
+    },
+    {
+      "run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v301-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 224304485,
+      "allocated_bytes": 224546816
+    },
+    {
+      "run_id": "jaxatari-mspacman-v512-sol-high-20260908-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v512-sol-high-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 39754601,
+      "allocated_bytes": 39964672
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 82732,
+      "allocated_bytes": 86016
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-gpt6-sol-xhigh-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 111611007,
+      "allocated_bytes": 111722496
+    },
+    {
+      "run_id": "jaxatari-seaquest-v414-sol-xhigh-20260915-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v414-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 69158344,
+      "allocated_bytes": 70217728
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a2-sol-xhigh-20260928-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-sol-xhigh-20260928-01/private/public-history.sqlite.gz",
+      "bytes": 144051450,
+      "allocated_bytes": 144052224
+    },
+    {
+      "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v51-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 42328701,
+      "allocated_bytes": 42536960
+    },
+    {
+      "run_id": "jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/private/public-history.sqlite.gz",
+      "bytes": 119699789,
+      "allocated_bytes": 119881728
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-recovery-20260913",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-full-recovery-20260913/private/public-history.sqlite.gz",
+      "bytes": 25965252,
+      "allocated_bytes": 26144768
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-sol-xhigh-20260915-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 80022298,
+      "allocated_bytes": 80592896
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 112060607,
+      "allocated_bytes": 112226304
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 160692998,
+      "allocated_bytes": 160837632
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz",
+      "bytes": 301469279,
+      "allocated_bytes": 301469696
+    },
+    {
+      "run_id": "jaxatari-montezuma-v5-sol-xhigh-20260908-01",
+      "game": "montezumarevenge",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/montezumarevenge/jaxatari-montezuma-v5-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 8152563,
+      "allocated_bytes": 8155136
+    },
+    {
+      "run_id": "jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-gpt6-sol-xhigh-20260929-01/private/public-history.sqlite.gz",
+      "bytes": 156611419,
+      "allocated_bytes": 156762112
+    },
+    {
+      "run_id": "jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 139673743,
+      "allocated_bytes": 139841536
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 552666532,
+      "allocated_bytes": 552718336
+    },
+    {
+      "run_id": "jaxatari-frostbite-v414-sol-xhigh-20260915-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v414-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 106375332,
+      "allocated_bytes": 108060672
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-03/private/public-history.sqlite.gz",
+      "bytes": 105817360,
+      "allocated_bytes": 106303488
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 85973367,
+      "allocated_bytes": 85983232
+    },
+    {
+      "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260908-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260908-01/private/public-history.sqlite.gz",
+      "bytes": 241002871,
+      "allocated_bytes": 241143808
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-recovery-20260913",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-compact-recovery-20260913/private/public-history.sqlite.gz",
+      "bytes": 108175638,
+      "allocated_bytes": 108224512
+    },
+    {
+      "run_id": "jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a2-gpt61-sol-xhigh-20261002-01/private/public-history.sqlite.gz",
+      "bytes": 109009574,
+      "allocated_bytes": 109273088
+    },
+    {
+      "run_id": "jaxatari-seaquest-v41-sol-xhigh-20260915-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v41-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 83469477,
+      "allocated_bytes": 83517440
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a32-sol61-xhigh-20261006-03/private/public-history.sqlite.gz",
+      "bytes": 149115107,
+      "allocated_bytes": 149250048
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a3-sol61-xhigh-20261001-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a3-sol61-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 111457549,
+      "allocated_bytes": 111513600
+    },
+    {
+      "run_id": "jaxatari-frostbite-baseline-a-sol-high-20260923-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-baseline-a-sol-high-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 115790658,
+      "allocated_bytes": 115855360
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 47406475,
+      "allocated_bytes": 47423488
+    },
+    {
+      "run_id": "jaxatari-frostbite-v413-sol-xhigh-20260915-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v413-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 114366853,
+      "allocated_bytes": 115560448
+    },
+    {
+      "run_id": "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 80679832,
+      "allocated_bytes": 81027072
+    },
+    {
+      "run_id": "jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 369,
+      "allocated_bytes": 4096
+    },
+    {
+      "run_id": "jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-a2-gpt61-sol-xhigh-20261001-01/private/public-history.sqlite.gz",
+      "bytes": 161576936,
+      "allocated_bytes": 161583104
+    },
+    {
+      "run_id": "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a3-sol61-xhigh-20261002-01/private/public-history.sqlite.gz",
+      "bytes": 275322581,
+      "allocated_bytes": 275398656
+    },
+    {
+      "run_id": "jaxatari-frostbite-v42-sol-xhigh-20260911-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz",
+      "bytes": 90944326,
+      "allocated_bytes": 91246592
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/public-history.sqlite.gz",
+      "bytes": 120132685,
+      "allocated_bytes": 120438784
+    },
+    {
+      "run_id": "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01/private/public-history.sqlite.gz",
+      "bytes": 186096489,
+      "allocated_bytes": 186220544
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02/private/public-history.sqlite.gz",
+      "bytes": 148085244,
+      "allocated_bytes": 148324352
+    },
+    {
+      "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02/private/public-history.sqlite.gz",
+      "bytes": 276454219,
+      "allocated_bytes": 277024768
+    },
+    {
+      "run_id": "jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 369,
+      "allocated_bytes": 4096
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-sol-xhigh-20260915-02",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-sol-xhigh-20260915-02/private/public-history.sqlite.gz",
+      "bytes": 84486081,
+      "allocated_bytes": 84594688
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/private/public-history.sqlite.gz",
+      "bytes": 55029719,
+      "allocated_bytes": 55152640
+    },
+    {
+      "run_id": "jaxatari-frostbite-a31-sol61-xhigh-20261004-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz",
+      "bytes": 546331038,
+      "allocated_bytes": 547147776
+    },
+    {
+      "run_id": "jaxatari-mspacman-v4-sol-xhigh-20260911-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v4-sol-xhigh-20260911-02/private/public-history.sqlite.gz",
+      "bytes": 192641313,
+      "allocated_bytes": 193167360
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/public-history.sqlite.gz",
+      "bytes": 408641556,
+      "allocated_bytes": 408727552
+    },
+    {
+      "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-a32-sol61-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 107219749,
+      "allocated_bytes": 107290624
+    },
+    {
+      "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont/private/public-history.sqlite.gz",
+      "bytes": 188686747,
+      "allocated_bytes": 188887040
+    },
+    {
+      "run_id": "jaxatari-mspacman-a2-gpt6-luna-max-20260930-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-a2-gpt6-luna-max-20260930-01/private/public-history.sqlite.gz",
+      "bytes": 203076021,
+      "allocated_bytes": 203190272
+    },
+    {
+      "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-01/private/public-history.sqlite.gz",
+      "bytes": 60177,
+      "allocated_bytes": 61440
+    },
+    {
+      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/public-history.sqlite.gz",
+      "bytes": 118073385,
+      "allocated_bytes": 118403072
+    },
+    {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/jaxatari-kingkong-a32-sol61-xhigh-20261006-02/private/public-history.sqlite.gz",
+      "bytes": 106514809,
+      "allocated_bytes": 106606592
+    },
+    {
+      "run_id": "jaxatari-seaquest-v42-sol-xhigh-20260911-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v42-sol-xhigh-20260911-01/private/public-history.sqlite.gz",
+      "bytes": 87628362,
+      "allocated_bytes": 87699456
+    },
+    {
+      "run_id": "jaxatari-frostbite-baseline-a2-sol-high-20260923-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-baseline-a2-sol-high-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 101287088,
+      "allocated_bytes": 101797888
+    },
+    {
+      "run_id": "jaxatari-seaquest-v413-sol-xhigh-20260915-02",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v413-sol-xhigh-20260915-02/private/public-history.sqlite.gz",
+      "bytes": 85464525,
+      "allocated_bytes": 85520384
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01/private/public-history.sqlite.gz",
+      "bytes": 469355165,
+      "allocated_bytes": 469573632
+    },
+    {
+      "run_id": "jaxatari-seaquest-a31-sol61-xhigh-20261004-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-a31-sol61-xhigh-20261004-01/private/public-history.sqlite.gz",
+      "bytes": 370770562,
+      "allocated_bytes": 371298304
+    },
+    {
+      "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260923-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260923-01/private/public-history.sqlite.gz",
+      "bytes": 9963219,
+      "allocated_bytes": 9965568
+    },
+    {
+      "run_id": "jaxatari-mspacman-v42-sol-xhigh-20260910-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v42-sol-xhigh-20260910-01/private/public-history.sqlite.gz",
+      "bytes": 290163406,
+      "allocated_bytes": 290209792
+    },
+    {
+      "run_id": "jaxatari-frostbite-v41-sol-xhigh-20260914-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v41-sol-xhigh-20260914-01/private/public-history.sqlite.gz",
+      "bytes": 95259329,
+      "allocated_bytes": 95457280
+    },
+    {
+      "run_id": "jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-baseline-a2-sol-xhigh-20260924-01/private/public-history.sqlite.gz",
+      "bytes": 82466312,
+      "allocated_bytes": 83460096
+    },
+    {
+      "run_id": "paper-info-repl-v1-3bb8d90d9464-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-3bb8d90d9464-20261018/private/public-history.sqlite.gz",
+      "bytes": 9335679,
+      "allocated_bytes": 9338880
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-44c3271fc236-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-44c3271fc236-20261018/private/public-history.sqlite.gz",
+      "bytes": 9246299,
+      "allocated_bytes": 9248768
+    },
+    {
+      "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-control-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 14006757,
+      "allocated_bytes": 14008320
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-25b13df0e1d5-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-25b13df0e1d5-20261018/private/public-history.sqlite.gz",
+      "bytes": 7782893,
+      "allocated_bytes": 7786496
+    },
+    {
+      "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b3-journal-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 16279213,
+      "allocated_bytes": 16281600
+    },
+    {
+      "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-journal-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 18014516,
+      "allocated_bytes": 18100224
+    },
+    {
+      "run_id": "paper-info-repl-v1-e5a45219b631-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-e5a45219b631-20261018/private/public-history.sqlite.gz",
+      "bytes": 7601679,
+      "allocated_bytes": 7602176
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-5dd78080d0da-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5dd78080d0da-20261018/private/public-history.sqlite.gz",
+      "bytes": 7124080,
+      "allocated_bytes": 7127040
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-05777f34690a-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-05777f34690a-20261018/private/public-history.sqlite.gz",
+      "bytes": 6965379,
+      "allocated_bytes": 6967296
+    },
+    {
+      "run_id": "paper-info-repl-v1-4af321447c53-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4af321447c53-20261018/private/public-history.sqlite.gz",
+      "bytes": 8317839,
+      "allocated_bytes": 8318976
+    },
+    {
+      "run_id": "paper-info-repl-v1-a9bb524e8470-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-a9bb524e8470-20261018/private/public-history.sqlite.gz",
+      "bytes": 8673547,
+      "allocated_bytes": 8675328
+    },
+    {
+      "run_id": "paper-info-repl-v1-d306a33fadb4-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-d306a33fadb4-20261018/private/public-history.sqlite.gz",
+      "bytes": 9770666,
+      "allocated_bytes": 9773056
+    },
+    {
+      "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-journal-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 16861421,
+      "allocated_bytes": 16863232
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-5fb27be48426-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-5fb27be48426-20261018/private/public-history.sqlite.gz",
+      "bytes": 6915780,
+      "allocated_bytes": 6918144
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-3207da7b5e19-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3207da7b5e19-20261018/private/public-history.sqlite.gz",
+      "bytes": 7659887,
+      "allocated_bytes": 7663616
+    },
+    {
+      "run_id": "paper-info-repl-v1-686d2010c93b-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-686d2010c93b-20261018/private/public-history.sqlite.gz",
+      "bytes": 8596930,
+      "allocated_bytes": 8597504
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-9e43fcb2771c-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-9e43fcb2771c-20261018/private/public-history.sqlite.gz",
+      "bytes": 7095884,
+      "allocated_bytes": 7098368
+    },
+    {
+      "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b2-control-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 18142849,
+      "allocated_bytes": 18145280
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-17f18824e0ff-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-17f18824e0ff-20261018/private/public-history.sqlite.gz",
+      "bytes": 383865,
+      "allocated_bytes": 385024
+    },
+    {
+      "run_id": "paper-info-repl-v1-4aeaa61ddc9f-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-4aeaa61ddc9f-20261018/private/public-history.sqlite.gz",
+      "bytes": 6602672,
+      "allocated_bytes": 6602752
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-b278c9804b30-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b278c9804b30-20261018/private/public-history.sqlite.gz",
+      "bytes": 6757570,
+      "allocated_bytes": 6758400
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-3da260efa58d-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-3da260efa58d-20261018/private/public-history.sqlite.gz",
+      "bytes": 8119696,
+      "allocated_bytes": 8122368
+    },
+    {
+      "run_id": "paper-regime-bridge-v1-autonomous-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-regime-bridge-v1-autonomous-20261018/private/public-history.sqlite.gz",
+      "bytes": 18307226,
+      "allocated_bytes": 18309120
+    },
+    {
+      "run_id": "paper-info-v1-625574119936-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-625574119936-20261018/private/public-history.sqlite.gz",
+      "bytes": 8009923,
+      "allocated_bytes": 8011776
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-b502061a212f-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-b502061a212f-20261018/private/public-history.sqlite.gz",
+      "bytes": 6982375,
+      "allocated_bytes": 6983680
+    },
+    {
+      "run_id": "paper-info-repl-v1-0809cad06669-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-0809cad06669-20261018/private/public-history.sqlite.gz",
+      "bytes": 8363385,
+      "allocated_bytes": 8364032
+    },
+    {
+      "run_id": "paper-info-v1-d43a0727abe7-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-v1-d43a0727abe7-20261018/private/public-history.sqlite.gz",
+      "bytes": 11185116,
+      "allocated_bytes": 11186176
+    },
+    {
+      "run_id": "paper-info-repl-v1-5a395c27be4c-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-5a395c27be4c-20261018/private/public-history.sqlite.gz",
+      "bytes": 10513984,
+      "allocated_bytes": 10514432
+    },
+    {
+      "run_id": "paper-info-repl-v1-917121a641ac-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-917121a641ac-20261018/private/public-history.sqlite.gz",
+      "bytes": 10094721,
+      "allocated_bytes": 10096640
+    },
+    {
+      "run_id": "paper-info-repl-v1-657132dca89d-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-657132dca89d-20261018/private/public-history.sqlite.gz",
+      "bytes": 8201375,
+      "allocated_bytes": 8204288
+    },
+    {
+      "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/kingkong-journal-v3-b1-control-20261016-01/private/public-history.sqlite.gz",
+      "bytes": 13274746,
+      "allocated_bytes": 13275136
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-f64641675517-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-f64641675517-20261018/private/public-history.sqlite.gz",
+      "bytes": 8711113,
+      "allocated_bytes": 8712192
+    },
+    {
+      "run_id": "paper-blind-scalar-v1-23a4560f2d3b-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-blind-scalar-v1-23a4560f2d3b-20261018/private/public-history.sqlite.gz",
+      "bytes": 6906801,
+      "allocated_bytes": 6909952
+    },
+    {
+      "run_id": "paper-info-repl-v1-266e7c9165b7-20261018",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/paper-info-repl-v1-266e7c9165b7-20261018/private/public-history.sqlite.gz",
+      "bytes": 9299600,
+      "allocated_bytes": 9302016
+    },
+    {
+      "run_id": "expdesign-donkeykong-rollout-20261020-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 133517608,
+      "allocated_bytes": 133521408
+    },
+    {
+      "run_id": "expdesign-donkeykong-free-20261020-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-free-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 158133218,
+      "allocated_bytes": 158134272
+    },
+    {
+      "run_id": "expdesign-kangaroo-rollout-20261020-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 104102070,
+      "allocated_bytes": 104103936
+    },
+    {
+      "run_id": "expdesign-kangaroo-free-20261020-01",
+      "game": "kangaroo",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-free-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 107088287,
+      "allocated_bytes": 107089920
+    },
+    {
+      "run_id": "expdesign-kingkong-free-20261020-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-free-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 105694802,
+      "allocated_bytes": 105697280
+    },
+    {
+      "run_id": "expdesign-kingkong-rollout-20261020-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-rollout-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 117247615,
+      "allocated_bytes": 117248000
+    },
+    {
+      "run_id": "fixed0-kingkong-free-20261020-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 117816520,
+      "allocated_bytes": 117817344
+    },
+    {
+      "run_id": "fixed0-kingkong-rollout-20261020-01",
+      "game": "kingkong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 113650819,
+      "allocated_bytes": 113651712
+    },
+    {
+      "run_id": "nofolds-donkeykong-free-20261020-01",
+      "game": "donkeykong",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/nofolds-donkeykong-free-20261020-01/private/public-history.sqlite.gz",
+      "bytes": 166282791,
+      "allocated_bytes": 166285312
+    },
+    {
+      "run_id": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 78463233,
+      "allocated_bytes": 78467072
+    },
+    {
+      "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 85821263,
+      "allocated_bytes": 85823488
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 139642888,
+      "allocated_bytes": 139644928
+    },
+    {
+      "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 299242586,
+      "allocated_bytes": 299245568
+    },
+    {
+      "run_id": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "game": "mspacman",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 306061647,
+      "allocated_bytes": 306065408
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+      "game": "frostbite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 150579654,
+      "allocated_bytes": 150581248
+    },
+    {
+      "run_id": "seedaccess-seaquest-broad8-free-20261021-01",
+      "game": "seaquest",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/private/public-history.sqlite.gz",
+      "bytes": 86313271,
+      "allocated_bytes": 86315008
+    }
+  ],
+  "bytes": 17312378806,
+  "allocated_bytes": 17338212352
+}

@@ -25030,5 +25030,14 @@
     "reservations": 0,
     "evidence": "research/jaxatari/coordination/sqlite-archive-20261022/RESULT.json",
     "scope": "Post-run storage only; authoritative registry unchanged by this maintenance"
+  },
+  "hf_archive_20261022": {
+    "status": "completed-storage-only",
+    "native_frames": 0,
+    "model_calls": 0,
+    "reservations": 0,
+    "offloaded_histories": 149,
+    "evidence": "research/jaxatari/coordination/hf-archive-20261022/RESULT.json",
+    "scope": "Frozen closed-run history storage only; no scientific result or reservation changes, running records excluded."
   }
 }

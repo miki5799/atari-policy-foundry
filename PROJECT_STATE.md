@@ -1,12 +1,18 @@
 # Current research state
 
-## Private Hugging Face archive initialized — 22 October 2026
+## Verified private Hugging Face histories — 22 October 2026
 
-Private dataset miki5799/jaxatari-run-histories created; documentation and proposed
-archive layout uploaded, private visibility and exact download roundtrip verified.
-[Initialization evidence](research/jaxatari/coordination/hf-archive-20261022/INITIALIZATION.json).
-No run data uploaded. Automatic remote storage/eviction/download integration is
-not yet implemented; local SQLite archival remains the active storage path.
+Implementation ac170b0f connects the existing completion hook and SQLite reader to
+private dataset miki5799/jaxatari-run-histories through the authenticated hf CLI.
+149 closed histories offloaded: one real pilot plus 148 bulk transfers; zero errors.
+Full pinned-commit download/hash verification precedes every local gzip removal.
+The pilot remote-only query returned 241225 rows, then removed its temporary cache.
+At least 16.147 GiB allocated archive storage removed, plus 105 MB initially raw
+SQLite data (approximately 16.2 GiB total). Policies, results and source pins remain.
+13 ambiguous/sidecar records excluded; frozen eligibility prevents touching ongoing
+runs or adding newly finished runs. Small budget ledgers remain local.
+[Completion evidence](research/jaxatari/coordination/hf-archive-20261022/README.md).
+No model calls, frames or reservations. See docs/RUN_STORAGE.md for standard commands.
 
 ## SQLite completion archives and on-demand reading — 22 October 2026
 

@@ -1,0 +1,116 @@
+{
+  "schema": "hf-offload-completion-v1",
+  "completed_at": "2026-10-22T19:02:04.241899+00:00",
+  "implementation_commit": "ac170b0f26f4ba7189b12d687b061bf7dfa690aa",
+  "repo_id": "miki5799/jaxatari-run-histories",
+  "visibility": "private",
+  "offloaded_histories": 149,
+  "pilot_histories": 1,
+  "bulk_histories": 148,
+  "errors": 0,
+  "baseline_existing_gzip_count": 148,
+  "baseline_allocated_bytes_removed": 17338212352,
+  "baseline_allocated_GiB_removed": 16.14746856689453,
+  "additional_initial_raw_history_bytes_removed": 105037824,
+  "additional_raw_allocated_bytes_not_measured": true,
+  "initial_logical_history_bytes_removed": 17417416630,
+  "remote_refs_verified": 149,
+  "read_cache_empty": true,
+  "skipped_before_freeze": [
+    {
+      "run_id": "jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/jaxatari-donkeykong-v412-sol-xhigh-20261001-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-full-20260912-r1",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-ocopt-sol-compact-20260912-r1",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-medium-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-medium-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt6-luna-max-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt6-luna-max-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/montezumarevenge/jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v5-sol-xhigh-20260908-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v5-sol-xhigh-20260908-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-01",
+      "closure": null,
+      "status": "skipped",
+      "reason": "no-terminal-closure-proof"
+    },
+    {
+      "run_id": "jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/jaxatari-seaquest-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261004-01",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    },
+    {
+      "run_id": "jaxatari-frostbite-v3-sol-high-20260907-02-continuation",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/jaxatari-frostbite-v3-sol-high-20260907-02-continuation",
+      "closure": "migration-closed-terminal-record",
+      "status": "skipped",
+      "reason": "sqlite-sidecars-present"
+    }
+  ],
+  "new_model_calls": 0,
+  "new_native_frames": 0,
+  "new_reservations": 0,
+  "scope": "Frozen eligible records only; running or ambiguous records unchanged. Original policies, configurations and scientific results retained. Extra raw history was already eligible and closed at freeze; not added later."
+}
