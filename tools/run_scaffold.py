@@ -171,7 +171,22 @@ def main():
             storage.require_starts_allowed(root)
         python = root / ".local/jaxatari/venv/bin/python"
         executable = str(python) if python.is_file() else sys.executable
-        return subprocess.run([executable, str(entrypoint), *arguments], cwd=source).returncode
+        code = subprocess.run([executable, str(entrypoint), *arguments], cwd=source).returncode
+        # Outer postprocessing leaves installed execution pins and recipes intact.
+        # Never runs for inspect/reserve/help or while the owned execution lives.
+        run_id = None
+        if arguments[:1] == ['start'] and '--run-id' in arguments:
+            run_id = arguments[arguments.index('--run-id') + 1]
+        elif arguments[:1] == ['execute'] and len(arguments) == 2:
+            run_id = Path(arguments[1]).name
+        if run_id and not any(x in arguments for x in ('--help', '-h')):
+            archive = subprocess.run([sys.executable, str(root / 'tools/sqlite_runs.py'),
+                '--repository', str(root), 'archive', '--apply', '--run-id', run_id],
+                cwd=root)
+            if archive.returncode:
+                print('SQLite postprocessing incomplete; original execution exit: ' + str(code), file=sys.stderr)
+                return code or archive.returncode
+        return code
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         print(str(error), file=sys.stderr)
         return 1

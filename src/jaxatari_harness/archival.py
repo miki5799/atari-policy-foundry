@@ -14,6 +14,8 @@ CONTROL_FILES = frozenset({
     'result.json', 'results.json', 'freeze.json', 'failure.json', 'run-identity.json',
     'archive.json', 'manifest.json', 'runtime-before.json', 'runtime-after.json',
     'run.json', 'study.json', 'capsule-manifest.json', 'policy-manifest.json',
+    'public-history.sqlite.gz.manifest.json', 'budget-ledger.sqlite.gz.manifest.json',
+    'sqlite-archive-report.json',
     'learner-status.json', 'learner-launch.json', 'terminal-report.json', 'closure.json',
 })
 
@@ -83,4 +85,6 @@ def compress_terminal(directory, *, writers_closed):
                             'compressed_bytes': destination.stat().st_size})
         finally:
             Path(temporary).unlink(missing_ok=True)
+    from .sqlite_archive import compress_sqlite
+    records.extend(compress_sqlite(root, writers_closed=writers_closed))
     return records
