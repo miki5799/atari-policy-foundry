@@ -72,7 +72,8 @@ def monitor_inherited(plan, state, study):
             run=Path(plan['runs'][row['run_id']]['path'])
             if inherited_running(row['pid'],run):
                 continue
-            report=read(run/'private/terminal-report.json')
+            # execute_registered publishes this after owned close at the run root.
+            report=read(run/'terminal-report.json')
             if report is None:
                 raise RuntimeError('Inherited process ended without terminal closure receipt')
             success=(report.get('lifecycle',{}).get('status')=='completed'
