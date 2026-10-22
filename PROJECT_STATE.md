@@ -6,13 +6,14 @@ The user explicitly accepts `seedaccess-frostbite-broad8-free-20261021-01`
 as completed with a visible limitation. The dashboard completion flags are set;
 original result bytes, failed seed100002323 and incomplete primary remain intact.
 A separate one-shot repetition of all20original consumed final starts plus seed0
-is reserved before execution; no fresh seeds, no policy or runtime changes,
+was reserved before execution and started14:54UTC (16:54Berlin), PID21485; no fresh seeds, no policy or runtime changes,
 no retry-until-success and no feedback to the ongoing learners.
 [Reservation and exact contract](research/jaxatari/studies/seedbreadth-access-v1/analyses/frostbite-final-repeat-20261022/RESERVATION.json).
 The repeat uses the original982285a5 evaluator, unchanged timeouts and800Kframe
 horizon, sequential episodes. Its result must be reported separately from the
 original19/20panel, whose primary mean remains unavailable. Live evidence:
 `.runs/_diagnostics/frostbite-broad8-free-final-repeat-20261022-01/`.
+[Launch/preflight evidence](research/jaxatari/studies/seedbreadth-access-v1/analyses/frostbite-final-repeat-20261022/LAUNCH.json).
 This explicit user instruction supersedes the earlier no-retry decision for
 this one separately recorded evaluation attempt only; the study queue is unchanged.
 

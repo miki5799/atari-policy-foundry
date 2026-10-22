@@ -24973,7 +24973,7 @@
     "model_calls": 0
   },
   "frostbite_free_final_repeat_20261022": {
-    "status": "reserved-explicit-post-hoc-repeat",
+    "status": "evaluating-separate-repeat",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/analyses/frostbite-final-repeat-20261022/RESERVATION.json",
     "reservation_sha256": "483961cc6cb909e43a28e24cd8a2131e7a6fd4c373abe0fb7fb3f005cebe6e0d",
     "parent_run_id": "seedaccess-frostbite-broad8-free-20261021-01",
@@ -25007,6 +25007,9 @@
     "original_primary_mean": null,
     "original_failure_preserved": true,
     "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-broad8-free-final-repeat-20261022-01/status.json",
-    "scope": "Post hoc technical repeat of20consumed final starts plus separate consumed development seed0. Original frozen policy, runtime, recipe,800Knative horizon,2s policy-response timeout and7200s episode timeout unchanged. Separate from original incomplete primary; no new learner, no feedback into active runs."
+    "scope": "Post hoc technical repeat of20consumed final starts plus separate consumed development seed0. Original frozen policy, runtime, recipe,800Knative horizon,2s policy-response timeout and7200s episode timeout unchanged. Separate from original incomplete primary; no new learner, no feedback into active runs.",
+    "launch_evidence": "research/jaxatari/studies/seedbreadth-access-v1/analyses/frostbite-final-repeat-20261022/LAUNCH.json",
+    "started_at": "2026-10-22T14:54:58.990255+00:00",
+    "pid": 21485
   }
 }

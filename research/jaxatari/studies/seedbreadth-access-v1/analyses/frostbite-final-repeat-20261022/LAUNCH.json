@@ -1,0 +1,33 @@
+{
+  "launch": {
+    "pid": 21485,
+    "command": [
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/frostbite-final-repeat-20261022/tools/repeat_frozen_final.py",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-broad8-free-final-repeat-20261022-01/reservation.json"
+    ],
+    "started_at": "2026-10-22T14:54:58.990255+00:00",
+    "independent_process_group": true,
+    "automatic_retry": false
+  },
+  "observed_status": {
+    "state": "evaluating",
+    "pid": 21485,
+    "scope": "Authorized repeat of consumed seeds; separate from original primary"
+  },
+  "preflight": {
+    "passed": true,
+    "native_frames": 0,
+    "checks": [
+      "original policy/freeze/recipe hash",
+      "exact clean installed source982285a5",
+      "all original runtime files, interpreter and package metadata",
+      "registry and committed consumed-panel reservation",
+      "same20consumed final seeds, same supplemental seed0"
+    ]
+  },
+  "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-broad8-free-final-repeat-20261022-01/status.json",
+  "episode_progress": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-broad8-free-final-repeat-20261022-01/evaluation",
+  "original_result_preserved": true,
+  "automatic_retries": false
+}
