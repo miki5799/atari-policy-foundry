@@ -1,0 +1,78 @@
+--- planner_v2.py
++++ planner_v3.py
+@@ -106,8 +106,8 @@
+         horizon = 6
+         # Predict horizontal motion and the small triangular shark animation.
+         forecasts = []
+-        for k in range(horizon*2+1):
+-            t = k*0.5
++        for k in range(horizon*4+1):
++            t = k*0.25
+             frame = []
+             for q in enemies:
+                 cat, ex, ey, w, h, vx, vy = q
+@@ -128,46 +128,48 @@
+                     missile, md, dead = sm, sd, mask
+                     penalty, reward = 0.0, 0.0
+                     take = picked
+-                    for half in (1, 2):
++                    for half in (1, 2, 3, 4):
+                         oldpx, oldpy = px, py
+-                        px = max(21, min(134, px+dx*2))
+-                        py = max(46, min(142, py+dy*2))
++                        px = max(21, min(134, px+dx))
++                        py = max(46, min(142, py+dy))
+                         if missile is None or missile < -8 or missile > 160:
+-                            missile = px+(13 if face > 0 else 3)
+-                            md = face
+-                        oldm = missile
+-                        missile += md*10
+-                        fs = forecasts[depth*2+half]
++                            md = sf if half == 1 else face
++                            missile = px+(13 if md > 0 else 3)
++                            oldm = missile
++                        else:
++                            oldm = missile
++                            missile += md*5
++                        fs = forecasts[depth*4+half]
+                         hit = []
+                         for i, (ex, ey, ew, eh, cat, vx) in enumerate(fs):
+                             if dead >> i & 1 or ex < -12 or ex > 166:
+                                 continue
+                             if cat not in ('EnemyMissile', 'SurfaceSubmarine') and ey <= py+7 <= ey+eh and max(oldm, missile)+8 >= ex and min(oldm, missile) <= ex+ew:
+                                 hit.append(((ex-oldm)*md, i))
+-                        if hit:
+-                            _, i = min(hit)
+-                            dead |= 1 << i
+-                            missile = None
+-                            reward += 3
+                         for i, (ex, ey, ew, eh, cat, vx) in enumerate(fs):
+                             if dead >> i & 1 or ex < -12 or ex > 166:
+                                 continue
+                             gx = max(ex-px-16, px-ex-ew, 0)
+                             gy = max(ey-py-11, py-ey-eh, 0)
+-                            if gx < 1.5 and gy < 1.5:
+-                                penalty += 10000*(1.5-gx)*(1.5-gy)/(1+depth*0.2)
++                            if gx < 2.5 and gy < 1.5:
++                                penalty += 10000*(2.5-gx)*(1.5-gy)/(1+depth*0.2)
+                             elif gx < 5 and gy < 3:
+                                 penalty += (5-gx)*(3-gy)*0.8
+                             if cat == 'Submarine' and gx < 38 and py <= ey+4 <= py+11:
+                                 toward = (px-ex)*vx > 0
+                                 if toward:
+                                     penalty += (38-gx)*0.08
++                        if hit:
++                            _, i = min(hit)
++                            dead |= 1 << i
++                            missile = None
++                            reward += 3
+                         if self.surfacing and py <= 56:
+                             patrol = next((q for q in fs if q[4] == 'SurfaceSubmarine'), None)
+                             if patrol and patrol[0]+9 >= px and patrol[0]-35 <= px+18:
+                                 penalty += 5000
+                         if target and not take:
+-                            ex = target[1]+target[5]*(depth+half*0.5)
++                            ex = target[1]+target[5]*(depth+half*0.25)
+                             if px <= ex+8 and px+16 >= ex and py <= target[2]+11 and py+11 >= target[2]:
+                                 take = True
+                                 reward += 90

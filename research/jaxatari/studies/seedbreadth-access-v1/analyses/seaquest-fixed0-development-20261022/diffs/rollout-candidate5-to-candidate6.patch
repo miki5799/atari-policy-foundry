@@ -1,0 +1,40 @@
+--- candidate5.py
++++ candidate6.py
+@@ -18,6 +18,7 @@
+         self.lives = 3
+         self.last_oxygen = 0
+         self.speeds = {'Shark': 1.4, 'Submarine': 1.4, 'Diver': 0.7, 'EnemyMissile': 4, 'SurfaceSubmarine': 1}
++        self.ingress = [-1, -1, -1, -1]
+ 
+     def track(self, objects):
+         result = []
+@@ -77,6 +78,10 @@
+             self.mx = None
+         self.lives = lives
+         tracks = self.track(objects)
++        for q in tracks:
++            if q[0] in ('Shark', 'Submarine') and (q[1] < 16 and q[5] > 0 or q[1] > 144 and q[5] < 0):
++                lane = min(range(4), key=lambda j: abs(q[2]-(69,93,117,137)[j]))
++                self.ingress[lane] = -1 if q[5] > 0 else 1
+         m = next((o for o in objects if o['category'] == 'PlayerMissile'), None)
+         mx = m['x'] if m else None
+         if mx is not None:
+@@ -200,6 +205,18 @@
+                     ttx = max(21, min(134, tx+tv*max(intercept_time,depth+1)))
+                     distance = abs(ttx-px)+1.25*abs(ty-py)
+                     nc = cost+penalty-reward+0.03*distance
++                    facing_weight = max(0, min(2.0, (self.speeds['Shark']-4)*0.5))
++                    if facing_weight:
++                        lane = min(range(4), key=lambda j: abs(py+7-(72,96,120,140)[j]))
++                        wanted = self.ingress[lane]
++                        threats = [(abs(ex+ew*0.5-px-8), ex+ew*0.5-px-8)
++                                   for i, (ex,ey,ew,eh,cat,vx) in enumerate(forecasts[(depth+1)*4])
++                                   if not dead >> i & 1 and cat in ('Shark','Submarine') and abs(ey+eh*0.5-py-7) < 10]
++                        if threats:
++                            _, delta = min(threats)
++                            wanted = 1 if delta > 0 else -1
++                        if face != wanted:
++                            nc += facing_weight
+                     if py == 46 and not self.surfacing:
+                         nc += 200
+                     fa = action if depth == 0 else first

@@ -1,4 +1,17 @@
 {
+  "seaquest_fixed0_development_analysis_20261022": {
+    "status": "completed-read-only-reconstruction",
+    "evidence": "research/jaxatari/studies/seedbreadth-access-v1/analyses/seaquest-fixed0-development-20261022/ANALYSIS.json",
+    "source_runs": [
+      "seedaccess-seaquest-fixed0-free-20261021-01",
+      "seedaccess-seaquest-fixed0-rollout-20261021-01"
+    ],
+    "new_native_frames": 0,
+    "new_final_episodes": 0,
+    "new_reservations": 0,
+    "retained_evaluation_traces": 40,
+    "scope": "Existing local interventions and feedback; no inference that experimental freedom causally harms learning; ongoing runs and previous reservations untouched."
+  },
   "seedbreadth_dispatch_repair_20261022": {
     "status": "dispatching-eight-existing-reservations-after-queue-path-failure",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json",

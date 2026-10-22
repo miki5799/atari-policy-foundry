@@ -1,0 +1,149 @@
+--- policy_v12.py
++++ policy_v18.py
+@@ -47,22 +47,24 @@
+                 default_speed = 1
+             if o['category'] == 'EnemyMissile':
+                 default_speed = self.missile_speed
+-            vx = o['x'] - old['x'] if old and abs(o['x']-old['x']) < 18 else (default_speed if o['x'] < 80 else -default_speed)
+-            if old and 'vx' in old and abs(o['x']-old['x']) < 18:
++            vx = o['x'] - old['x'] if old and abs(o['x']-old['x']) < 32 else (default_speed if o['x'] < 80 else -default_speed)
++            if old and 'vx' in old and abs(o['x']-old['x']) < 32:
+                 if vx * old['vx'] > 0:
+                     vx = vx*.4 + old['vx']*.6
+                 elif vx == 0 and (o['x'] <= 1 or o['x'] >= 159):
+                     vx = old['vx']
+-            if o['category'] == 'EnemyMissile' and (not old or abs(o['x']-old['x']) >= 18):
++            if o['category'] == 'EnemyMissile' and (not old or abs(o['x']-old['x']) >= 32):
+                 sources = [p for p in moving if p['category'] == 'Submarine' and abs(p['y']+4-o['y']) < 3]
++                if not sources:
++                    sources = [dict(p,x=p['x']+p.get('vx',0)) for p in self.previous if p['category'] == 'Submarine' and abs(p['y']+4-o['y']) < 3]
+                 if sources:
+                     source = min(sources, key=lambda p: abs(p['x']-o['x']))
+-                    vx = default_speed * (1 if o['x'] > source['x'] else -1)
++                    vx = default_speed * (1 if source.get('vx',o['x']-source['x']) >= 0 else -1)
+             vy = o['y'] - old['y'] if old else 0
+             moving.append(dict(o, vx=vx, vy=vy))
+-            if old and o['category'] in ('Shark', 'Submarine') and .5 < abs(vx) < 12:
++            if old and o['category'] in ('Shark', 'Submarine') and .5 < abs(vx) < 24:
+                 speed_samples.append(abs(vx))
+-            if old and o['category'] == 'EnemyMissile' and .5 < abs(vx) < 16:
++            if old and o['category'] == 'EnemyMissile' and .5 < abs(vx) < 32:
+                 missile_samples.append(abs(vx))
+         if speed_samples:
+             self.enemy_speed = self.enemy_speed*.8 + sorted(speed_samples)[len(speed_samples)//2]*.2
+@@ -71,11 +73,14 @@
+         enemies = [o for o in moving if o['category'] != 'Diver']
+         divers = [o for o in moving if o['category'] == 'Diver']
+         step = observation['episode_step']
++        wave_samples = []
+         for e in enemies:
+             if e['category'] == 'Shark':
+                 base = min((69,93,117,137), key=lambda yy: abs(yy-e['y']))
+-                self.wave[step % 32] = (step, e['y']-base)
+-                break
++                wave_samples.append(e['y']-base)
++        if wave_samples:
++            wave_samples.sort()
++            self.wave[step % 32] = (step,wave_samples[len(wave_samples)//2])
+         oldbullet = next((o for o in self.previous if o['category'] == 'PlayerMissile'), None)
+         self.previous = moving + [dict(o) for o in objects if o['category'] == 'PlayerMissile']
+         if count >= 6 or (count > 0 and oxygen < 12 + (y-46)/24):
+@@ -105,14 +110,36 @@
+         elif divers:
+             targets = []
+             for d in divers:
+-                t = max(abs(d['x']-x)/4, abs(d['y']-y)/4)
+-                txd = max(21, min(130, d['x'] + d['vx']*t - 4))
+-                cost = max(abs(txd-x), abs(d['y']-y))
++                interception = None
++                for halfstep in range(81):
++                    t = halfstep/2
++                    fx = d['x'] + d['vx']*t
++                    lo = max(21,x-4*t,fx-14)
++                    hi = min(134,x+4*t,fx+6)
++                    if lo <= hi and y-4*t <= d['y']+9 and y+4*t >= d['y']-9:
++                        txd = max(lo,min(hi,x))
++                        if x < lo:
++                            txd = min(hi,txd+2)
++                        elif x > hi:
++                            txd = max(lo,txd-2)
++                        interception = (t,txd)
++                        break
++                if interception is None:
++                    continue
++                t,txd = interception
++                current_wave = self.wave.get(step%32,(step,0))[1]
++                wave = self.wave.get((step+int(t))%32,(step,current_wave))[1]
++                base = 137 if d['y']==141 else d['y']
++                tyd = max(d['y']-8,min(d['y']+5,base+wave-3))
++                cost = t*4 + abs(tyd-y)*.1
+                 for e in enemies:
+-                    if abs(e['y']-d['y']) < 13 and abs(e['x']-txd) < 24:
++                    if abs(e['y']-d['y']) < 13 and abs(e['x']+e['vx']*t-txd) < 24:
+                         cost += 15
+-                targets.append((cost, txd, d['y']))
+-            _, tx, ty = min(targets)
++                targets.append((cost, txd, tyd))
++            if targets:
++                _, tx, ty = min(targets)
++            else:
++                tx,ty = 76,69
+         else:
+             tx, ty = 76, 69
+         threats = [e for e in enemies if e['category'] in ('Shark','Submarine') and abs(e['y']+e['height']/2-y-5.5) < 15 and abs(e['x']-x) < 80]
+@@ -120,8 +147,9 @@
+         bullet = next((o for o in objects if o['category'] == 'PlayerMissile'), None)
+         if bullet:
+             self.bullet_direction = 1 if bullet['x'] > x+8 else -1
++        self.active_divers = bool(divers)
+         action = self.plan(x, y, tx, ty, enemies, bullet, step)
+-        dx = {11:1,12:-1,14:1,15:-1,16:1,17:-1}.get(action,0)
++        dx = {3:1,4:-1,6:1,7:-1,8:1,9:-1,11:1,12:-1,14:1,15:-1,16:1,17:-1}.get(action,0)
+         if dx:
+             self.facing = dx
+         self.last_oxygen = oxygen
+@@ -164,11 +192,15 @@
+         for depth in range(horizon):
+             candidates = {}
+             for cost,px,py,face,mbx,mbface,dead,first in beam:
+-                for dx,dy,action in actions:
++                choices = actions
++                if mbx == -1000:
++                    choices = actions + [(dx,dy,{11:3,12:4,14:6,15:7,16:8,17:9}[a]) for dx,dy,a in actions if dx and dx != face]
++                for dx,dy,action in choices:
+                     nx,ny = px,py
+                     nf = face
+                     nbx,nbf,ndead = mbx,mbface,dead
+-                    nc = cost + .2
++                    fire = action == 1 or action >= 10
++                    nc = cost + .2 + (0 if fire else .01)
+                     collided = False
+                     for f in range(1,5):
+                         nx = max(21,min(134,nx+dx))
+@@ -176,12 +208,13 @@
+                         if not self.returning and py >= 50 and ny < 50:
+                             collided = True
+                             break
+-                        if nbx == -1000:
++                        if nbx == -1000 and fire:
+                             nbx = nx+8
+                             nbf = nf
+-                        nbx += 5*nbf
+-                        if nbx < 0 or nbx > 160:
+-                            nbx = -1000
++                        if nbx != -1000:
++                            nbx += 5*nbf
++                            if nbx < 0 or nbx > 160:
++                                nbx = -1000
+                         nf = dx or nf
+                         for ex,ey,ew,eh,shootable,bit,left_pad,right_pad in future[depth*4+f]:
+                             already_dead = ndead & bit
+@@ -190,7 +223,7 @@
+                             if not already_dead and shootable and nbx != -1000 and nbx+1 <= ex+ew and nbx+5 >= ex and ey+1 <= ny+7 <= ey+eh-1:
+                                 ndead |= bit
+                                 nbx = -1000
+-                                nc -= 7
++                                nc -= 0 if self.returning else (2 if self.active_divers else 7)
+                                 if depth >= 2:
+                                     continue
+                             gx = max(ex-left_pad-(nx+16),nx-(ex+ew+right_pad))

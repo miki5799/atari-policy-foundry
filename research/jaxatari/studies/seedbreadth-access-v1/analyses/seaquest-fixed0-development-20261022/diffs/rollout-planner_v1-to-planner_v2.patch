@@ -1,0 +1,11 @@
+--- planner_v1.py
++++ planner_v2.py
+@@ -84,7 +84,7 @@
+         if y <= 46 and oxygen >= 64:
+             self.surfacing = False
+         if y <= 46 and oxygen < 64:
+-            return 13
++            return 1
+         enemies = [q for q in tracks if q[0] != 'Diver']
+         divers = [q for q in tracks if q[0] == 'Diver']
+         tx, ty, tv = 33, 65, 0

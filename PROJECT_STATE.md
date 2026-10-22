@@ -1,5 +1,30 @@
 # Current research state
 
+## Seaquest fixed0 development reconstruction — 22 October 2026
+
+[Analysis and evidence strength](research/jaxatari/studies/seedbreadth-access-v1/analyses/seaquest-fixed0-development-20261022/ANALYSIS.json)
+reconstructs both completed learners from all40 retained evaluation traces,
+version hashes, learner feedback and source diffs; no new native frames,
+reservations or policy evaluations. Both built tracked-object dynamics and
+short-horizon planning. Rollout candidate3->5 changes only the high-speed
+interception/target/waiting logic: seed0 return298400->549880, full-group
+surface entries38->69; additional score is entirely accounted for by increased
+surface-position reward (other-position reward falls). Candidate5->6 adds
+facing/ingress memory only: first life decrease12422->23106; selected c6 reaches
+100Knative-frame development cap with531610 and4reserve lives. Final seed0
+575240 and20fresh mean520936.5 remain separate outcomes.
+
+Free v12 reaches346130 on seed0 and is retained after8later variants consume
+465322frames without improvement. Six interactive sessions cost only2252 of
+989320total frames (0.23%); broad claims of wasted interactive budget are not
+supported. Several later changes combine interception, pickup scoring, firing,
+tracking or search edits, so their failures do not isolate interception's value.
+Free first life decrease3808; at72956native frames score346130/lives0 versus
+rollout c6 score407650/lives6. The selected-policy difference supports a
+mechanistic hypothesis, not a causal access-condition effect (one learner/cell).
+All original learning/final artifacts and ongoing queue unchanged; historical
+background-agent reports remain unread.
+
 ## Queue receipt repair and four final policies — 22 October 2026
 
 [Current cohort snapshot](research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json)

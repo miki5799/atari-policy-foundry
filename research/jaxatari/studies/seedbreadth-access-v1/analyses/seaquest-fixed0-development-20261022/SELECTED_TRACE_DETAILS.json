@@ -1,0 +1,410 @@
+{
+  "free_v12": {
+    "position_based_missile_direction_diagnostic": {
+      "stable_displacement_records": 9145,
+      "contradictory_position_sign": 88,
+      "scope": "Observed consecutive missile displacements17..22 px; excludes ambiguous records; heuristic can misidentify respawns, diagnostic not exact ground-truth identity",
+      "examples": [
+        {
+          "step": 109,
+          "previous_missile_x": 12,
+          "missile_x": 32,
+          "player_x": 29,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        },
+        {
+          "step": 511,
+          "previous_missile_x": 147,
+          "missile_x": 127,
+          "player_x": 114,
+          "travel_sign": -1,
+          "position_based_sign": 1
+        },
+        {
+          "step": 768,
+          "previous_missile_x": 2,
+          "missile_x": 23,
+          "player_x": 30,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        }
+      ]
+    },
+    "checkpoints": {
+      "5000": {
+        "hud": {
+          "OxygenBar": 54,
+          "PlayerScore": 65340,
+          "Lives": 3,
+          "CollectedDivers": 2
+        },
+        "native_frames": 20000,
+        "player_xy": [
+          49,
+          118
+        ]
+      },
+      "10000": {
+        "hud": {
+          "OxygenBar": 50,
+          "PlayerScore": 199260,
+          "Lives": 3,
+          "CollectedDivers": 3
+        },
+        "native_frames": 40000,
+        "player_xy": [
+          86,
+          106
+        ]
+      },
+      "15000": {
+        "hud": {
+          "OxygenBar": 46,
+          "PlayerScore": 299260,
+          "Lives": 1,
+          "CollectedDivers": 3
+        },
+        "native_frames": 60000,
+        "player_xy": [
+          130,
+          69
+        ]
+      },
+      "18239": {
+        "hud": {
+          "OxygenBar": 30,
+          "PlayerScore": 346130,
+          "Lives": 0,
+          "CollectedDivers": 5
+        },
+        "native_frames": 72956,
+        "player_xy": [
+          0,
+          78
+        ]
+      }
+    }
+  },
+  "rollout_c3": {
+    "position_based_missile_direction_diagnostic": {
+      "stable_displacement_records": 8548,
+      "contradictory_position_sign": 136,
+      "scope": "Observed consecutive missile displacements17..22 px; excludes ambiguous records; heuristic can misidentify respawns, diagnostic not exact ground-truth identity",
+      "examples": [
+        {
+          "step": 132,
+          "previous_missile_x": 152,
+          "missile_x": 134,
+          "player_x": 117,
+          "travel_sign": -1,
+          "position_based_sign": 1
+        },
+        {
+          "step": 390,
+          "previous_missile_x": 6,
+          "missile_x": 28,
+          "player_x": 29,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        },
+        {
+          "step": 1085,
+          "previous_missile_x": 2,
+          "missile_x": 21,
+          "player_x": 26,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        }
+      ]
+    },
+    "checkpoints": {
+      "5000": {
+        "hud": {
+          "OxygenBar": 52,
+          "PlayerScore": 68120,
+          "Lives": 3,
+          "CollectedDivers": 2
+        },
+        "native_frames": 20000,
+        "player_xy": [
+          33,
+          66
+        ]
+      },
+      "10000": {
+        "hud": {
+          "OxygenBar": 17,
+          "PlayerScore": 187780,
+          "Lives": 5,
+          "CollectedDivers": 1
+        },
+        "native_frames": 40000,
+        "player_xy": [
+          33,
+          66
+        ]
+      },
+      "15000": {
+        "hud": {
+          "OxygenBar": 33,
+          "PlayerScore": 269810,
+          "Lives": 3,
+          "CollectedDivers": 5
+        },
+        "native_frames": 60000,
+        "player_xy": [
+          33,
+          66
+        ]
+      }
+    }
+  },
+  "rollout_c5": {
+    "position_based_missile_direction_diagnostic": {
+      "stable_displacement_records": 11466,
+      "contradictory_position_sign": 71,
+      "scope": "Observed consecutive missile displacements17..22 px; excludes ambiguous records; heuristic can misidentify respawns, diagnostic not exact ground-truth identity",
+      "examples": [
+        {
+          "step": 132,
+          "previous_missile_x": 152,
+          "missile_x": 134,
+          "player_x": 117,
+          "travel_sign": -1,
+          "position_based_sign": 1
+        },
+        {
+          "step": 390,
+          "previous_missile_x": 6,
+          "missile_x": 28,
+          "player_x": 29,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        },
+        {
+          "step": 1085,
+          "previous_missile_x": 2,
+          "missile_x": 21,
+          "player_x": 26,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        }
+      ]
+    },
+    "checkpoints": {
+      "5000": {
+        "hud": {
+          "OxygenBar": 30,
+          "PlayerScore": 70730,
+          "Lives": 4,
+          "CollectedDivers": 6
+        },
+        "native_frames": 20000,
+        "player_xy": [
+          57,
+          50
+        ]
+      },
+      "10000": {
+        "hud": {
+          "OxygenBar": 41,
+          "PlayerScore": 230870,
+          "Lives": 4,
+          "CollectedDivers": 6
+        },
+        "native_frames": 40000,
+        "player_xy": [
+          21,
+          58
+        ]
+      },
+      "15000": {
+        "hud": {
+          "OxygenBar": 58,
+          "PlayerScore": 389720,
+          "Lives": 5,
+          "CollectedDivers": 2
+        },
+        "native_frames": 60000,
+        "player_xy": [
+          77,
+          110
+        ]
+      },
+      "18239": {
+        "hud": {
+          "OxygenBar": 0,
+          "PlayerScore": 468790,
+          "Lives": 4,
+          "CollectedDivers": 4
+        },
+        "native_frames": 72956,
+        "player_xy": [
+          64,
+          46
+        ]
+      },
+      "20000": {
+        "hud": {
+          "OxygenBar": 61,
+          "PlayerScore": 504040,
+          "Lives": 3,
+          "CollectedDivers": 0
+        },
+        "native_frames": 80000,
+        "player_xy": [
+          82,
+          110
+        ]
+      },
+      "23106": {
+        "hud": {
+          "OxygenBar": 60,
+          "PlayerScore": 549700,
+          "Lives": 0,
+          "CollectedDivers": 3
+        },
+        "native_frames": 92424,
+        "player_xy": [
+          76,
+          110
+        ]
+      }
+    }
+  },
+  "rollout_c6": {
+    "position_based_missile_direction_diagnostic": {
+      "stable_displacement_records": 12988,
+      "contradictory_position_sign": 82,
+      "scope": "Observed consecutive missile displacements17..22 px; excludes ambiguous records; heuristic can misidentify respawns, diagnostic not exact ground-truth identity",
+      "examples": [
+        {
+          "step": 132,
+          "previous_missile_x": 152,
+          "missile_x": 134,
+          "player_x": 117,
+          "travel_sign": -1,
+          "position_based_sign": 1
+        },
+        {
+          "step": 390,
+          "previous_missile_x": 6,
+          "missile_x": 28,
+          "player_x": 29,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        },
+        {
+          "step": 1085,
+          "previous_missile_x": 2,
+          "missile_x": 21,
+          "player_x": 26,
+          "travel_sign": 1,
+          "position_based_sign": -1
+        }
+      ]
+    },
+    "checkpoints": {
+      "5000": {
+        "hud": {
+          "OxygenBar": 40,
+          "PlayerScore": 69650,
+          "Lives": 3,
+          "CollectedDivers": 3
+        },
+        "native_frames": 20000,
+        "player_xy": [
+          33,
+          66
+        ]
+      },
+      "10000": {
+        "hud": {
+          "OxygenBar": 51,
+          "PlayerScore": 200210,
+          "Lives": 6,
+          "CollectedDivers": 3
+        },
+        "native_frames": 40000,
+        "player_xy": [
+          69,
+          110
+        ]
+      },
+      "15000": {
+        "hud": {
+          "OxygenBar": 45,
+          "PlayerScore": 337270,
+          "Lives": 6,
+          "CollectedDivers": 3
+        },
+        "native_frames": 60000,
+        "player_xy": [
+          73,
+          102
+        ]
+      },
+      "18239": {
+        "hud": {
+          "OxygenBar": 55,
+          "PlayerScore": 407650,
+          "Lives": 6,
+          "CollectedDivers": 1
+        },
+        "native_frames": 72956,
+        "player_xy": [
+          75,
+          110
+        ]
+      },
+      "20000": {
+        "hud": {
+          "OxygenBar": 54,
+          "PlayerScore": 441240,
+          "Lives": 6,
+          "CollectedDivers": 2
+        },
+        "native_frames": 80000,
+        "player_xy": [
+          78,
+          110
+        ]
+      },
+      "23106": {
+        "hud": {
+          "OxygenBar": 2,
+          "PlayerScore": 502840,
+          "Lives": 5,
+          "CollectedDivers": 0
+        },
+        "native_frames": 92424,
+        "player_xy": [
+          76,
+          46
+        ]
+      },
+      "25000": {
+        "hud": {
+          "OxygenBar": 5,
+          "PlayerScore": 531610,
+          "Lives": 4,
+          "CollectedDivers": 0
+        },
+        "native_frames": 100000,
+        "player_xy": [
+          74,
+          106
+        ]
+      }
+    }
+  },
+  "rollout_c3_vs_rollout_c5": {
+    "first_recorded_action_divergence": 3854,
+    "scope": "Both existing development trajectories use seed0; descriptive, no new actions executed."
+  },
+  "rollout_c5_vs_rollout_c6": {
+    "first_recorded_action_divergence": 3444,
+    "scope": "Both existing development trajectories use seed0; descriptive, no new actions executed."
+  }
+}
