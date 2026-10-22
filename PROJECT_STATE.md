@@ -1,5 +1,37 @@
 # Current research state
 
+## Queue receipt repair and four final policies — 22 October 2026
+
+[Current cohort snapshot](research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json)
+and [dispatch incident](research/jaxatari/studies/seedbreadth-access-v1/DISPATCH_REPAIR_20261022.json).
+The amended dispatcher stopped on21October10:47UTC because it read
+`private/terminal-report.json`; the production publisher writes the run-root
+receipt. Its synthetic fixture duplicated that wrong location. A targeted
+publisher-consumer integration regression now uses `terminal.execute_registered`
+and rejects private-path decoys. Queue-only pin
+`e8b13887ad5c7781848751f851fdbaa01a7c006f` is installed clean; no learner,
+simulator, evaluator, profile or execution route was changed.
+
+Four original SF learners are closed and reporting-complete, verified from
+run-root receipts. Seaquest fixed0: free304873.5 versus rollout520936.5,
+20/20 fresh starts each, all natural endings. Frostbite broad8: rollout550058.5,
+20/20 natural endings; free19/20 valid starts, **primary mean unavailable**,
+descriptive available-case mean419215.2632 (15natural,4horizon endings).
+Free seed100002323 failed with `PolicyError: Policy response timeout`; its
+incomplete prefix is not a final score and is not retried. All four retain
+unchanged runtime/policy identities and GPT-6.1-Sol/xhigh launch evidence.
+
+The eight unstarted existing reservations are now dispatched in the original
+amended order: MsPacman fixed0, Seaquest broad8, Frostbite fixed0, MsPacman broad8.
+Both MsPacman fixed0 learners are in learning with model/effort verified;
+remaining six are queued. Max2concurrent,
+no automatic retries, no new reservations or final reevaluations. Existing SF
+pins982285a5 and MsPacman pinsb98468cf remain exact; registry cursor100002437.
+New live queue: `.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json`.
+Prior queue errors and results are preserved. Earlier launch sections are dated
+snapshots, not current live-state claims. No game yet has all four cells;
+no seed-breadth or replicated learning-method effect is established.
+
 ## Game correction: Ms. Pac-Man replaces unstarted Donkey Kong cells — 21 October 2026
 
 The user intended Ms. Pac-Man, not Donkey Kong, in the twelve-run factorial.

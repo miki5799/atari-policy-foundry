@@ -7,6 +7,16 @@ und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordinatio
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 
+## Queue-Reparatur — 22. Oktober 2026
+
+Der Dispatcher-Pin `e8b13887ad5c7781848751f851fdbaa01a7c006f` korrigiert nur
+den Pfad zum Abschlussbeleg (Laufwurzel statt `private/`). Die acht noch nicht
+gestarteten Reservierungen behalten ihre Ausführungsquellen 982285a5/b98468cf.
+Vier abgeschlossene Learner werden mit geprüften Abschlussbelegen übernommen;
+kein Retry und keine neue Finalauswertung. Live:
+`.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json`.
+[Ergebnisse und Einschränkungen](../research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json).
+
 ## Korrigiertes drittes Spiel: Ms. Pac-Man — 21. Oktober 2026
 
 Vier neue Ms.-Pac-Man-Profile verwenden Pin

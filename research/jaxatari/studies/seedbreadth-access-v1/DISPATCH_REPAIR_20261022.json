@@ -1,0 +1,405 @@
+{
+  "schema": "seedbreadth-dispatch-repair-audit-v1",
+  "recorded_at": "2026-10-22T13:08:15.797631+00:00",
+  "old_queue_status": {
+    "schema": "seedbreadth-access-amended-queue-v1",
+    "state": "stopped_inherited_monitor_error",
+    "pid": 60444,
+    "started_at": "2026-10-21T10:43:50.060307+00:00",
+    "runs": [
+      {
+        "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
+        "state": "completed",
+        "pid": 56248,
+        "started_at": "2026-10-21T04:52:25.048324+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "seedbreadth-access",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01"
+        ],
+        "returncode": 0,
+        "finished_at": "2026-10-21T06:17:48.692184+00:00",
+        "inherited": true
+      },
+      {
+        "run_id": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+        "state": "completed",
+        "pid": 56281,
+        "started_at": "2026-10-21T04:52:25.447309+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "seedbreadth-access",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01"
+        ],
+        "returncode": 0,
+        "finished_at": "2026-10-21T06:06:27.338294+00:00",
+        "inherited": true
+      },
+      {
+        "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+        "state": "running",
+        "pid": 58096,
+        "started_at": "2026-10-21T06:17:49.278405+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "seedbreadth-access",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01"
+        ],
+        "inherited": true
+      },
+      {
+        "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+        "state": "running",
+        "pid": 58129,
+        "started_at": "2026-10-21T06:17:49.668105+00:00",
+        "command": [
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          "seedbreadth-access",
+          "execute",
+          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01"
+        ],
+        "inherited": true
+      }
+    ],
+    "error": "Inherited process ended without terminal closure receipt",
+    "finished_at": "2026-10-21T10:47:50.844764+00:00"
+  },
+  "cause": "Consumer used private/terminal-report.json; production terminal.execute_registered publishes run-root terminal-report.json. Previous synthetic fixture repeated the consumer mistake.",
+  "scope": "Queue path and publisher-consumer integration regression only; execution source routes, recipes, reservations, budgets and results unchanged.",
+  "queue_source_commit": "e8b13887ad5c7781848751f851fdbaa01a7c006f",
+  "test": "test_mspacman_amendment.MsPacman.test_monitor_only_adopts_closed_inherited_process_and_never_launches: passed; uses production terminal.execute_registered writer and rejects private-path decoy",
+  "registry_sha256_before_dispatch": "41c6aa3f54d05978c67be6d61e00f1e1bf36d5eea38aa9c70203c88174ec6e92",
+  "registry_next_seed": 100002437,
+  "new_reservations": 0,
+  "new_final_episodes": 0,
+  "retries": 0,
+  "completed_results": [
+    {
+      "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
+      "receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/terminal-report.json",
+      "receipt_sha256": "12972cdfb92b60736b4566ec710acd35351b6aedc04ecb07166b3e35ae2b4767",
+      "result_sha256": "932210fd703d545c75b00a72d40d0fcf59afb7f4132b713f499e8630a7b6c9f7",
+      "status": "completed",
+      "scoring": {
+        "contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 800000,
+          "max_decisions": 200000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "expected_seeds": [
+          100002193,
+          100002194,
+          100002195,
+          100002196,
+          100002197,
+          100002198,
+          100002199,
+          100002200,
+          100002201,
+          100002202,
+          100002203,
+          100002204,
+          100002205,
+          100002206,
+          100002207,
+          100002208,
+          100002209,
+          100002210,
+          100002211,
+          100002212
+        ],
+        "status": "complete",
+        "primary_mean": 304873.5,
+        "valid_n": 20,
+        "planned_denominator": 20,
+        "invalid_or_unrecorded": 0,
+        "eligible_record_n": 20,
+        "panel_identity_complete": true,
+        "available_case_mean": 304873.5,
+        "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+        "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+        "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+      },
+      "episode_end_counts": {
+        "natural": 20
+      },
+      "runtime_and_policy_unchanged": true,
+      "development_seed_diagnostic": {
+        "scope": "Frozen policy on consumed development seed; excluded from fresh-start primary mean",
+        "expected_seeds": [
+          0
+        ],
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 346130.0,
+            "decisions": 18240,
+            "native_frames": 72959,
+            "outcome": "game_over",
+            "seconds": 119.14506077766418
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/terminal-report.json",
+      "receipt_sha256": "8627b0426a86e4b0872f44db2239dd5852b5ccb55a3eaf9f57eeda4ebebd116e",
+      "result_sha256": "c35be6b6703a91064d18dc9217679561a2e4ed9b87f5d23810eadcf40d754a2e",
+      "status": "completed",
+      "scoring": {
+        "contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 800000,
+          "max_decisions": 200000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "expected_seeds": [
+          100002213,
+          100002214,
+          100002215,
+          100002216,
+          100002217,
+          100002218,
+          100002219,
+          100002220,
+          100002221,
+          100002222,
+          100002223,
+          100002224,
+          100002225,
+          100002226,
+          100002227,
+          100002228,
+          100002229,
+          100002230,
+          100002231,
+          100002232
+        ],
+        "status": "complete",
+        "primary_mean": 520936.5,
+        "valid_n": 20,
+        "planned_denominator": 20,
+        "invalid_or_unrecorded": 0,
+        "eligible_record_n": 20,
+        "panel_identity_complete": true,
+        "available_case_mean": 520936.5,
+        "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+        "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+        "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+      },
+      "episode_end_counts": {
+        "natural": 20
+      },
+      "runtime_and_policy_unchanged": true,
+      "development_seed_diagnostic": {
+        "scope": "Frozen policy on consumed development seed; excluded from fresh-start primary mean",
+        "expected_seeds": [
+          0
+        ],
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 575240.0,
+            "decisions": 28405,
+            "native_frames": 113618,
+            "outcome": "game_over",
+            "seconds": 120.83786916732788
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+      "receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/terminal-report.json",
+      "receipt_sha256": "0961349698507724f7836f7d87dbac6aad5b2e81e7df07f3d69faf38a98cec62",
+      "result_sha256": "3507f78b672b896d4a7d1b4ef26f8b745c0303184aae281b68d09a8d4c4892fa",
+      "status": "completed",
+      "scoring": {
+        "contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 800000,
+          "max_decisions": 200000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "expected_seeds": [
+          100002333,
+          100002334,
+          100002335,
+          100002336,
+          100002337,
+          100002338,
+          100002339,
+          100002340,
+          100002341,
+          100002342,
+          100002343,
+          100002344,
+          100002345,
+          100002346,
+          100002347,
+          100002348,
+          100002349,
+          100002350,
+          100002351,
+          100002352
+        ],
+        "status": "complete",
+        "primary_mean": 550058.5,
+        "valid_n": 20,
+        "planned_denominator": 20,
+        "invalid_or_unrecorded": 0,
+        "eligible_record_n": 20,
+        "panel_identity_complete": true,
+        "available_case_mean": 550058.5,
+        "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+        "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+        "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+      },
+      "episode_end_counts": {
+        "natural": 20
+      },
+      "runtime_and_policy_unchanged": true,
+      "development_seed_diagnostic": {
+        "scope": "Frozen policy on consumed development seed; excluded from fresh-start primary mean",
+        "expected_seeds": [
+          0
+        ],
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 609740.0,
+            "decisions": 61726,
+            "native_frames": 246903,
+            "outcome": "game_over",
+            "seconds": 94.20414614677429
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+      "receipt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/terminal-report.json",
+      "receipt_sha256": "e79d4edd1b1316e709c9360b2f32a7be8c39f3245131759a0fe325a59d656480",
+      "result_sha256": "0e7d31f6972a605e44650d6f8b52b67b98b141a3245e361678a3d2e33b5ae20a",
+      "status": "completed_with_limitations",
+      "scoring": {
+        "contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 800000,
+          "max_decisions": 200000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "expected_seeds": [
+          100002313,
+          100002314,
+          100002315,
+          100002316,
+          100002317,
+          100002318,
+          100002319,
+          100002320,
+          100002321,
+          100002322,
+          100002323,
+          100002324,
+          100002325,
+          100002326,
+          100002327,
+          100002328,
+          100002329,
+          100002330,
+          100002331,
+          100002332
+        ],
+        "status": "incomplete",
+        "primary_mean": null,
+        "valid_n": 19,
+        "planned_denominator": 20,
+        "invalid_or_unrecorded": 1,
+        "eligible_record_n": 19,
+        "panel_identity_complete": true,
+        "available_case_mean": 419215.2631578947,
+        "available_case_scope": "Descriptive valid subset; never a complete-panel primary value when incomplete.",
+        "natural_subset_scope": "Conditional diagnostic only; never the primary policy-selection score.",
+        "comparison_rule": "Compare matched predeclared panel, runtime, horizon and scoring revision; keep failures visible."
+      },
+      "episode_end_counts": {
+        "horizon": 4,
+        "natural": 15,
+        "unknown_execution_error": 1
+      },
+      "runtime_and_policy_unchanged": true,
+      "development_seed_diagnostic": {
+        "scope": "Frozen policy on consumed development seed; excluded from fresh-start primary mean",
+        "expected_seeds": [
+          0
+        ],
+        "episodes": [
+          {
+            "seed": 0,
+            "status": "completed",
+            "return": 89590.0,
+            "decisions": 200000,
+            "native_frames": 800000,
+            "outcome": "decision_guard",
+            "seconds": 128.16969990730286
+          }
+        ]
+      }
+    }
+  ],
+  "remaining_pairs": [
+    [
+      "seedaccess-mspacman-fixed0-free-20261021-01",
+      "seedaccess-mspacman-fixed0-rollout-20261021-01"
+    ],
+    [
+      "seedaccess-seaquest-broad8-free-20261021-01",
+      "seedaccess-seaquest-broad8-rollout-20261021-01"
+    ],
+    [
+      "seedaccess-frostbite-fixed0-free-20261021-01",
+      "seedaccess-frostbite-fixed0-rollout-20261021-01"
+    ],
+    [
+      "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-free-20261021-01"
+    ]
+  ],
+  "missing_frostbite_episode": {
+    "seed": 100002323,
+    "error": "PolicyError: Policy response timeout",
+    "valid_n": 19,
+    "primary_mean": null,
+    "available_case_mean": 419215.2631578947,
+    "scope": "19 valid episodes only; invalid prefix is not a final score; no retry"
+  }
+}
