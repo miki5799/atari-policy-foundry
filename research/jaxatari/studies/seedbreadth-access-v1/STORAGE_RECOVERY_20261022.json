@@ -1,0 +1,125 @@
+{
+  "schema": "seedbreadth-storage-recovery-launch-v1",
+  "recorded_at": "2026-10-22T20:31:28.968382+00:00",
+  "audit": {
+    "recorded_at": "2026-10-22T20:30:17.587347+00:00",
+    "previous_state": "stopped_disk_floor",
+    "previous_queue_status_sha256": "f6a62f6d8e92860a9cccbbf0b260a1638eebbabd06e5101b6f06cf098d73fc44",
+    "previous_plan_sha256": "4182fc821d6a57109cf563e0617765940c9c0b509862a63fa13eb9b75c0e688e",
+    "registry_sha256_before": "f1f00d75e7dc59200c503ac41265ea0c7dff0f5aa646fa2150d374165b9013ac",
+    "registry_next_seed": 100002437,
+    "pending_run_ids": [
+      "seedaccess-frostbite-fixed0-free-20261021-01",
+      "seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-free-20261021-01"
+    ],
+    "completed_receipts": {
+      "seedaccess-seaquest-fixed0-free-20261021-01": {
+        "terminal_sha256": "12972cdfb92b60736b4566ec710acd35351b6aedc04ecb07166b3e35ae2b4767",
+        "scientific_status": "completed",
+        "result_sha256": "932210fd703d545c75b00a72d40d0fcf59afb7f4132b713f499e8630a7b6c9f7"
+      },
+      "seedaccess-seaquest-fixed0-rollout-20261021-01": {
+        "terminal_sha256": "8627b0426a86e4b0872f44db2239dd5852b5ccb55a3eaf9f57eeda4ebebd116e",
+        "scientific_status": "completed",
+        "result_sha256": "c35be6b6703a91064d18dc9217679561a2e4ed9b87f5d23810eadcf40d754a2e"
+      },
+      "seedaccess-frostbite-broad8-rollout-20261021-01": {
+        "terminal_sha256": "0961349698507724f7836f7d87dbac6aad5b2e81e7df07f3d69faf38a98cec62",
+        "scientific_status": "completed",
+        "result_sha256": "3507f78b672b896d4a7d1b4ef26f8b745c0303184aae281b68d09a8d4c4892fa"
+      },
+      "seedaccess-frostbite-broad8-free-20261021-01": {
+        "terminal_sha256": "e79d4edd1b1316e709c9360b2f32a7be8c39f3245131759a0fe325a59d656480",
+        "scientific_status": "completed_with_limitations",
+        "result_sha256": "0e7d31f6972a605e44650d6f8b52b67b98b141a3245e361678a3d2e33b5ae20a"
+      },
+      "seedaccess-mspacman-fixed0-free-20261021-01": {
+        "terminal_sha256": "2140f5a8cd1c05dd862532ca83a0a9df758309e314c82fb5c74c0e62dad0ee8f",
+        "scientific_status": "completed",
+        "result_sha256": "8d292cd5cae0bd2b8372a5d09dd5a01382b2b545d4afd3a1873184992379f491"
+      },
+      "seedaccess-mspacman-fixed0-rollout-20261021-01": {
+        "terminal_sha256": "d074557ff465b7b2bf3aa7f2ab7b30757a56a040862961cde0f957ebc8493aaf",
+        "scientific_status": "completed",
+        "result_sha256": "0723cfaf72158ea3399f8f8bb5697f355853ccde123b7772cc026d9caf914e41"
+      },
+      "seedaccess-seaquest-broad8-free-20261021-01": {
+        "terminal_sha256": "77d3c0f01c1fd4e729a5440c9c94f0d214fad2d0fe782027763ccd4838b80040",
+        "scientific_status": "completed",
+        "result_sha256": "0aa2677af645c3f65e276e32c7e13911be7fe4a68ebc8047760e6b0bc78f2543"
+      },
+      "seedaccess-seaquest-broad8-rollout-20261021-01": {
+        "terminal_sha256": "e4a6469beb64962bb51ae14ad6e09f9d986c9fbae27213d7eb75e8d9975231f4",
+        "scientific_status": "completed",
+        "result_sha256": "a557aff5ec43d66ab3d19e7e447ceb162b74dbcd813f16e6d48f4f7f34b2659d"
+      }
+    },
+    "free_bytes_before": 31416320000,
+    "hf_config": {
+      "enabled": true,
+      "repo_id": "miki5799/jaxatari-run-histories",
+      "ceiling_bytes": 90000000000,
+      "warning_bytes": 80000000000
+    },
+    "standard_starter_sha256": "a4bda95714e9c5e446bf815a10410b73e445b9bc444ab67b4da0f182bd7af4e5",
+    "queue_source_commit": "e8b13887ad5c7781848751f851fdbaa01a7c006f",
+    "new_reservations": 0,
+    "learner_retries": 0,
+    "scientific_pins_unchanged": true
+  },
+  "launch": {
+    "recorded_at": "2026-10-22T20:30:33.371480+00:00",
+    "pid": 44814,
+    "command": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/e8b13887ad5c7781848751f851fdbaa01a7c006f/research/jaxatari/studies/seedbreadth-access-v1/amended_queue.py",
+      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/plan.json"
+    ],
+    "study": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "remaining_learners": 4,
+    "parallel_learners": 2,
+    "postcompletion": "Standard starter verified HF archive hook enabled; no execution source changes"
+  },
+  "verified_active_learners": [
+    {
+      "run_id": "seedaccess-frostbite-fixed0-free-20261021-01",
+      "state": "learning",
+      "learner_pid": 44960,
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-22T20:30:38.116679+00:00",
+      "launch_sha256": "358969c9a7686b6805a71b2f79bb4248a6b7d7be222cc8e7f700beb88ace9b49",
+      "status_at": "2026-10-22T20:31:28.143158+00:00"
+    },
+    {
+      "run_id": "seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "state": "learning",
+      "learner_pid": 44961,
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "started_at": "2026-10-22T20:30:38.116368+00:00",
+      "launch_sha256": "5c105d14e0286a7b1b439adfdc7f12edd8bf620734a72a9d7269b19e7033685c",
+      "status_at": "2026-10-22T20:31:26.123866+00:00"
+    }
+  ],
+  "remaining_pairs": [
+    [
+      "seedaccess-frostbite-fixed0-free-20261021-01",
+      "seedaccess-frostbite-fixed0-rollout-20261021-01"
+    ],
+    [
+      "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-free-20261021-01"
+    ]
+  ],
+  "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json",
+  "plan": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/plan.json",
+  "prior_queue_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json",
+  "limits": "Dispatch continuation only; four originally reserved, never-attempted learners. Eight closed originals unchanged, including Frostbite broad8-free incomplete primary panel. Its separately authorized final-repeat task is outside this queue. No new seeds, reservations, learner retries, implementation changes or retrospective outcome selection. HF uploads occur after closure and do not modify learner inputs."
+}

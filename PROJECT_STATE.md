@@ -1,5 +1,23 @@
 # Current research state
 
+## Seed-breadth queue continued after storage recovery — 22 October 2026
+
+The previous dispatcher stopped at its 4 GiB disk floor after eight of twelve
+learners had closed. With 29.26 GiB free and the verified Hugging Face completion
+hook enabled, the four original unstarted reservations were dispatched at
+20:30 UTC / 22:30 Berlin. Frostbite fixed-seed-0 free and rollout learners are
+verified learning with GPT-6.1-Sol/xhigh; Ms. Pac-Man broad-seed-0..7 rollout and
+free follow automatically after that pair closes. Queue PID 44814; at most two
+executions run concurrently. Eight existing results and all source pins, recipes,
+budgets and reserved final seeds are retained; no new reservations or learner
+retries. The standard starter offloads closed histories with remote hash
+verification before eviction, without changing the installed research runtimes.
+The prior disk-floor stop is retained separately. The separately authorized
+Frostbite final repeat remains outside this continuation.
+
+Evidence: [storage recovery launch](research/jaxatari/studies/seedbreadth-access-v1/STORAGE_RECOVERY_20261022.json).
+Live state: `.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json`.
+
 ## Verified private Hugging Face histories — 22 October 2026
 
 Implementation ac170b0f connects the existing completion hook and SQLite reader to

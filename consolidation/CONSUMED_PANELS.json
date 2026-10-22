@@ -13,7 +13,7 @@
     "scope": "Existing local interventions and feedback; no inference that experimental freedom causally harms learning; ongoing runs and previous reservations untouched."
   },
   "seedbreadth_dispatch_repair_20261022": {
-    "status": "dispatching-eight-existing-reservations-after-queue-path-failure",
+    "status": "stopped-disk-floor-after-eight-closed-original-learners",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json",
     "repair_evidence": "research/jaxatari/studies/seedbreadth-access-v1/DISPATCH_REPAIR_20261022.json",
     "queue_source_commit": "e8b13887ad5c7781848751f851fdbaa01a7c006f",
@@ -26,10 +26,12 @@
     "complete_primary_panels": 3,
     "incomplete_primary_panels": 1,
     "pending_existing_learners": 8,
-    "scope": "Repair dispatch only. Execution recipes, source pins, reservations and prior results unchanged; failed Frostbite final preserved without retry."
+    "scope": "Repair dispatch only. Execution recipes, source pins, reservations and prior results unchanged; failed Frostbite final preserved without retry.",
+    "current_evidence": "research/jaxatari/studies/seedbreadth-access-v1/STORAGE_RECOVERY_20261022.json",
+    "superseded_live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json"
   },
   "seedbreadth_mspacman_correction_20261021": {
-    "status": "superseded-live-queue-dispatch-repair-20261022",
+    "status": "superseded-live-queue-storage-recovery-20261022",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json",
     "new_source_commit": "b98468cfe80aae55d08a5be758a205c757390788",
     "preserved_source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
@@ -61,12 +63,12 @@
     "new_supplemental_consumed_seed0_episodes": 4,
     "active_stochastic_final_starts_total": 240,
     "active_learner_count": 12,
-    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json",
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json",
     "scope": "Direct user correction before4DK learners started. Eight original SF recipes/results/pins preserved;4new independent MsPacman learners, native0vs0..7 x access. No original reservations/seeds reused and no running learner restarted.",
-    "current_evidence": "research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json"
+    "current_evidence": "research/jaxatari/studies/seedbreadth-access-v1/STORAGE_RECOVERY_20261022.json"
   },
   "seedbreadth_access_learning_20261021": {
-    "status": "superseded-live-queue-dispatch-repair-20261022",
+    "status": "superseded-live-queue-storage-recovery-20261022",
     "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json",
     "contract": "research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json",
@@ -111,10 +113,10 @@
       ],
       "required_folds": {}
     },
-    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json",
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json",
     "scope": "User-authorized fresh12-cell cohort. At most2concurrent learners, no retries/replacements,1M frames/7200s each. DK native breadth is deterministic negative control; no NOOP perturbation. One learner per cell; final seeds do not constitute learner replications.",
     "amendment": "research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json",
-    "current_evidence": "research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json"
+    "current_evidence": "research/jaxatari/studies/seedbreadth-access-v1/STORAGE_RECOVERY_20261022.json"
   },
   "fixed_seed0_learning_20261020": {
     "status": "all-three-runs-completed-status-reconciled-20261021",
@@ -25039,5 +25041,28 @@
     "offloaded_histories": 149,
     "evidence": "research/jaxatari/coordination/hf-archive-20261022/RESULT.json",
     "scope": "Frozen closed-run history storage only; no scientific result or reservation changes, running records excluded."
+  },
+  "seedbreadth_storage_recovery_20261022": {
+    "status": "dispatching-four-existing-unstarted-reservations-after-disk-floor-stop",
+    "evidence": "research/jaxatari/studies/seedbreadth-access-v1/STORAGE_RECOVERY_20261022.json",
+    "live_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-storage-recovery-20261022/queue-status.json",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "completed_original_learners": 8,
+    "verified_learning_now": 2,
+    "queued_after_current_pair": 2,
+    "remaining_run_ids": [
+      "seedaccess-frostbite-fixed0-free-20261021-01",
+      "seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "seedaccess-mspacman-broad8-free-20261021-01"
+    ],
+    "new_reservations": 0,
+    "new_seed_allocations": 0,
+    "learner_retries": 0,
+    "registry_next_seed": 100002437,
+    "free_gib_before": 29.25872802734375,
+    "history_postprocessing": "Verified private HF offload via current standard starter after each closure; installed execution source pins unchanged",
+    "scope": "Dispatch continuation only; four originally reserved, never-attempted learners. Eight closed originals unchanged, including Frostbite broad8-free incomplete primary panel. Its separately authorized final-repeat task is outside this queue. No new seeds, reservations, learner retries, implementation changes or retrospective outcome selection. HF uploads occur after closure and do not modify learner inputs."
   }
 }
