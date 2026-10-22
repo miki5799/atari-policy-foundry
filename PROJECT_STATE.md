@@ -1,5 +1,13 @@
 # Current research state
 
+## Private Hugging Face archive initialized — 22 October 2026
+
+Private dataset miki5799/jaxatari-run-histories created; documentation and proposed
+archive layout uploaded, private visibility and exact download roundtrip verified.
+[Initialization evidence](research/jaxatari/coordination/hf-archive-20261022/INITIALIZATION.json).
+No run data uploaded. Automatic remote storage/eviction/download integration is
+not yet implemented; local SQLite archival remains the active storage path.
+
 ## SQLite completion archives and on-demand reading — 22 October 2026
 
 Implementation 80df7574: closed public-history/budget-ledger databases now have
