@@ -66,3 +66,20 @@ Agent B später AGENT_B.md und COMPATIBILITY.md. Zustände, Commit/Arbeitsort,
 konkrete Aufgaben, Prüfbelege, Blocker und nächste Aktion werden dort festgehalten.
 Nachrichten melden Meilensteine; entscheidender Kontext steht zusätzlich in Dateien.
 Keine Geheimnisse oder großen Logs ablegen. Agenten committen nur ihre eigenen Dateien.
+
+## Bestätigte Paketentscheidungen und Schritt-1-Gate — 23. Oktober
+
+Nutzer bestätigt: unveränderliches begrenztes Quellenpaket unter .local;
+Quellcommit plus Dateimanifest; gemeinsame Python-Umgebung soweit Abhängigkeiten
+kompatibel; expliziter Installationskontext für Runablage/Registry.
+Frameworkinstallation und Learner-Umgebung bleiben getrennt. Jeder Learner
+arbeitet in seiner eigenen Capsule, nicht im Paket oder Hauptcheckout. Gemeinsamer
+Interpreter bedeutet keinen gemeinsamen beschreibbaren Learner-Arbeitsbereich
+und keinen erweiterten Zugriff auf private Daten oder andere Runs.
+Root hat Schritt1-Diff/Übergabe geprüft und die zwei gezielten OperationalSources-
+Integrationstests selbst bestanden. Schritt1 ist als Quellenintegration abgenommen,
+keine Produktionsumschaltung und keine allgemeine historische Paritätsbehauptung.
+Die noch studienspezifische Queue wird nicht als beliebiger Studienorchestrator
+beworben. Schritte3/4 und historische Prüfung dürfen parallel beginnen.
+Übergangsadapter nur für konkret belegte aktuelle Aufrufer; historische eingefrorene
+Pins allein begründen sie nicht. Keine Adapter ohne Bedarf ins neue Paket aufnehmen.

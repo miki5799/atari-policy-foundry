@@ -1,8 +1,14 @@
 # Gemeinsamer Arbeitsstand
 
-23. Oktober 2026: Plan angelegt, Implementierungsdelegation vorbereitet.
-- Agent A (GPT-6.1-Sol/xhigh): Schritte 1, 3, 4; zuerst STEP1-Handoff.
-- Agent B: noch nicht gestartet; wartet auf Root-Abnahme von STEP1.
-- Root: Design, Gateprüfung, Integration, Synthese, abschließende Nutzerabstimmung.
-- Keine produktive Umstellung oder Checkout-Bereinigung autorisiert durch diesen Plan.
-- Offen: endgültiger Installationsort; Details nach Abhängigkeitsbefund entscheiden.
+23. Oktober 2026: Schritt1 nach Root-Diffprüfung und zwei selbst ausgeführten
+OperationalSources-Checks abgenommen. Code 1835a66c auf Entwicklungsbranch;
+noch keine Hauptübernahme oder produktive Umschaltung.
+- Agent A: Schritte3/4 freigegeben, Paketbildung/Identität/Installationskontext.
+- Agent B: historische Verträglichkeit und konkrete Adapterverbraucher, parallel.
+- Root: Review, Integration, verständliche Synthese und Dokumentationsabstimmung.
+- Entscheidungen: .local-Pakete, Commit+Manifest, kompatible gemeinsame Python-
+  Umgebung, expliziter Installationskontext, eigene Capsule pro Learner.
+- Frameworkinstallation und Learnerumgebung strikt getrennt; vorhandene Zugriffs-
+  grenzen erhalten. Übergangsadapter benötigen konkrete aktuelle Verbraucher.
+- Keine Checkoutbereinigung, keine Runs/Registry/Pins ändern. Einstiegshinweise
+  erst nach Abschluss und Nutzerabstimmung ändern.
