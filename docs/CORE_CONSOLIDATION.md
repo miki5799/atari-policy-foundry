@@ -375,3 +375,12 @@ and unavailable historical records without changing the authoritative registry.
 failure case, common production routing and end-to-end readback. See
 [acceptance evidence](../research/jaxatari/coordination/core-qualification-20261020/README.md).
 No scientific cohort was restarted for this integration.
+
+## Follow-up: runtime packaging and operational source ownership — 23 October 2026
+
+The adopted research core remains available. The separately scoped
+[implementation plan](../research/jaxatari/coordination/runtime-packaging-20261023/PLAN.md)
+now covers operational source integration, minimal installation/checkout contents
+and a historical compatibility assessment. Its [shared status](../research/jaxatari/coordination/runtime-packaging-20261023/STATUS.md)
+is authoritative for this follow-up. Checkout cleanup is excluded. Onboarding
+instructions are changed only at the final user-agreed documentation stage.
