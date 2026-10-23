@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import run_lifecycle as lifecycle
-import run_storage as storage
+from jaxatari_harness import native_archival as lifecycle
+from jaxatari_harness import storage
 
 
 class NativeCompressionSuccessTests(unittest.TestCase):

@@ -13,9 +13,9 @@ import unittest
 from unittest.mock import patch
 import uuid
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research/jaxatari/scaffolds/common'))
-import run_lifecycle as L
-import run_storage as S
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from jaxatari_harness import native_archival as L
+from jaxatari_harness import storage as S
 
 
 def put(path, value):

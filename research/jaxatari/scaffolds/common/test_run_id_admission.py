@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-import run_storage as storage
+from jaxatari_harness import storage
 
 COMMON=Path(__file__).resolve().parent
 STUDY=COMMON.parent.parent/'studies/feedback-pilot-v1'

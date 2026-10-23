@@ -14,6 +14,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+from .installation import resolve_source, framework_environment
 
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -97,6 +98,7 @@ def main(argv=None, *, adopt_inherited=False):
     parser.add_argument('plan',type=Path);args=parser.parse_args(argv)
     plan_path=args.plan.resolve();plan=json.loads(plan_path.read_text())
     root=Path(plan['installation']);study=plan_path.parent
+    framework_environment(root, packaged=True)  # Reject conflicting inherited authority before effects.
     lock=study/'queue.lock'
     import fcntl
     with lock.open('a') as owned:
@@ -130,18 +132,25 @@ def main(argv=None, *, adopt_inherited=False):
                     raise RuntimeError('Reservation drift')
                 if reservation['source_commit']!=entry['source_commit'] or (run/'private').exists() or (run/'capsule').exists():
                     raise RuntimeError('Run source/ownership already attempted')
-                source=root/'.local/jaxatari/sources'/entry['source_commit']
+                selected = route['supported_sources'][entry['family']]
+                try:
+                    source, _ = resolve_source(root, selected)
+                except (OSError, ValueError, subprocess.CalledProcessError) as error:
+                    state.update(state='stopped_preflight_failure',failed_run=run_id,
+                        preflight_error=str(error)[-3000:],finished_at=now())
+                    write(study/'queue-status.json',state);return
+                environment = framework_environment(root, packaged='package_path' in selected)
                 check=[plan['python'],'-B','-c',
                     'import sys; sys.path.insert(0,sys.argv[1]); from jaxatari_harness.preparation import load_reserved; load_reserved(sys.argv[2])',
                     str(source/'src'),str(run)]
-                checked=subprocess.run(check,cwd=source,capture_output=True,text=True)
+                checked=subprocess.run(check,cwd=source,capture_output=True,text=True,env=environment)
                 if checked.returncode:
                     state.update(state='stopped_preflight_failure',failed_run=run_id,preflight_error=checked.stderr[-3000:],finished_at=now())
                     write(study/'queue-status.json',state);return
                 command=[plan['python'],str(root/'tools/run_scaffold.py'),entry['family'],'execute',str(run)]
                 log=(study/(run_id+'.log')).open('xb')
                 before=time.monotonic()
-                try:child=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,cwd=root,start_new_session=True)
+                try:child=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,cwd=root,env=environment,start_new_session=True)
                 finally:log.close()
                 record={'run_id':run_id,'state':'running','pid':child.pid,'started_at':now(),'command':command}
                 state['runs'].append(record);children.append((child,record,run,before))

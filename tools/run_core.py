@@ -32,6 +32,7 @@ PROFILE_ALIASES = {
     'search-independent':'current-search-independent-kingkong-v1',
     'search-revision':'current-search-revision-kingkong-v1',
 }
+PROFILE_ALIASES = {alias: profile for alias, profile in PROFILE_ALIASES.items() if profile in PROFILE_IDS}
 
 def main():
     if sys.argv[1:] == ['--profiles']:

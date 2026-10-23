@@ -17,15 +17,21 @@ REPOSITORY=Path(__file__).resolve().parents[2]
 
 def qualified_source():
     root=storage.install_root(REPOSITORY)
-    commit=subprocess.check_output(['git','-C',str(REPOSITORY),'rev-parse','HEAD'],text=True).strip()
-    dirty=subprocess.check_output(['git','-C',str(REPOSITORY),'status','--porcelain'],text=True).strip()
-    if dirty or REPOSITORY.resolve() != root/'.local/jaxatari/sources'/commit:
-        raise ValueError('core starts require an exact clean installed source')
+    from .installation import source_path, resolve_source
     routes=json.loads((root/'.local/jaxatari/run-storage-routing.json').read_text())
     entries = routes.get('supported_sources', {})
-    if not any(entries.get(name, {}).get('commit') == commit for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0', 'seedbreadth-access', 'seedbreadth-mspacman')):
-        raise ValueError('core is not an explicitly selected installed route')
-    return root,commit
+    for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0', 'seedbreadth-access', 'seedbreadth-mspacman'):
+        entry = entries.get(name)
+        if entry is not None and source_path(root, entry) == REPOSITORY.resolve():
+            resolve_source(root, entry)
+            return root, entry['commit']
+    raise ValueError('core starts require an exact clean installed source on an explicitly selected route')
+
+
+def _package_identity():
+    from .runtime_package import MANIFEST
+    path = REPOSITORY / MANIFEST
+    return {'manifest_sha256': hashlib.sha256(path.read_bytes()).hexdigest()} if path.is_file() else None
 
 
 def require_profile_route(root, commit, profile):
@@ -160,6 +166,9 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, pi_sandbox_ex
                 'recipe_sha256':recipe.sha256,'evaluation_seeds':seeds,'status':'reserved',
                 'backend':profile['backend'],'learner_executable':str(executable),'learner_sha256':hashlib.sha256(executable.read_bytes()).hexdigest(),
                 'python':str(python),'python_target':str(python_target),'python_sha256':hashlib.sha256(python.read_bytes()).hexdigest()}
+        package_identity = _package_identity()
+        if package_identity is not None:
+            record['source_package'] = package_identity
         if search:
             episode = lambda role, index, seed: {'episode_id': f'{run_id}-{role}-{index}', 'seed': seed}
             record.update(generation_config=generation_config, core_source_identity=search_identity,
@@ -188,6 +197,8 @@ def load_reserved(directory):
     root,commit=qualified_source()
     directory=Path(directory).resolve()
     reservation=json.loads((directory/'reservation.json').read_text())
+    if reservation.get('source_package') != _package_identity():
+        raise ValueError('reservation runtime package changed')
     recipe=ResolvedRecipe(canonical(json.loads((directory/'recipe.json').read_text())))
     game=recipe.as_dict()['profile']['game'];run_id=reservation['run_id']
     require_profile_route(root, commit, recipe.as_dict()['profile'])

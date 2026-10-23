@@ -9,8 +9,8 @@ import tempfile
 from unittest.mock import patch
 import export_videos
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'research/jaxatari/scaffolds/common'))
-import run_storage
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
+from jaxatari_harness import storage as run_storage
 
 class StorageInputTests(unittest.TestCase):
  def setUp(self):

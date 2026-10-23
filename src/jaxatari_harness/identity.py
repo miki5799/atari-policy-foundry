@@ -23,7 +23,17 @@ def snapshot():
     paths.extend((assets/'sprites').rglob('*'))
     paths.extend((assets/'states').rglob('*'))
     hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths)) if p.is_file()}
-    return {'files':hashes,'upstream_commit':subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip(),
+    from .runtime_package import MANIFEST
+    manifest = repository / MANIFEST
+    package_identity = {}
+    if manifest.is_file():
+        from .runtime_package import verify
+        selected = verify(repository)
+        package_identity = {'runtime_package': {'source_commit': selected['source_commit'],
+            'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest()}}
+        hashes.update({str(repository / name): record['sha256'] for name, record in selected['files'].items()})
+        hashes[str(manifest)] = package_identity['runtime_package']['manifest_sha256']
+    return {**package_identity,'files':hashes,'upstream_commit':subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip(),
             'python':sys.version,'python_sha256':hashlib.sha256(Path(sys.executable).resolve().read_bytes()).hexdigest(),
             'packages':dict(sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions())),
             'limitation':'Selected source/assets/interpreter hashes and package metadata; not full dependency bytes or OS.'}

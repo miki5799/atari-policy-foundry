@@ -18,6 +18,7 @@ import time
 from ..autonomous import LearnerOutcome
 from ..broker import write_json
 from . import codex_context, learner_runtime
+from ..installation import learner_environment
 
 
 PROMPT = "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md."
@@ -153,6 +154,7 @@ class CodexBackend:
                 environment = {key: value for key, value in os.environ.items()
                                if not key.startswith("CODEX_") or key == "CODEX_HOME"}
                 environment.update(public_python["environment"])
+            environment = learner_environment(environment)
             self._prepared = (recipe.sha256, capsule, private, public_python, command, environment, context)
             if foundation:
                 self._foundation_prepared = context_config

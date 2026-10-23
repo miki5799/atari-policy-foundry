@@ -1,5 +1,4 @@
 """Operational sources work without the research tree; no real run mutations."""
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -7,9 +6,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-
-from jaxatari_harness import native_archival, storage, study_queue
-
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,7 +16,8 @@ class OperationalSources(unittest.TestCase):
             root = Path(temporary)
             package = root / 'src/jaxatari_harness'
             package.mkdir(parents=True)
-            for name in ('__init__.py', 'storage.py', 'native_archival.py', 'study_queue.py'):
+            for name in ('__init__.py', 'storage.py', 'native_archival.py', 'study_queue.py',
+                         'installation.py', 'runtime_package.py'):
                 shutil.copyfile(ROOT / 'src/jaxatari_harness' / name, package / name)
             (root / 'tools').mkdir()
             for name in ('run_study_queue.py', 'archive_run.py'):
@@ -51,21 +48,3 @@ class OperationalSources(unittest.TestCase):
                 repeated = subprocess.run([*command, str(plan)], capture_output=True, text=True)
                 self.assertNotEqual(repeated.returncode, 0)
                 self.assertEqual((study / 'queue-status.json').read_bytes(), before)
-
-    def test_transition_imports_share_the_canonical_modules(self):
-        import importlib
-        common = str(ROOT / 'research/jaxatari/scaffolds/common')
-        sys.path.insert(0, common)
-        try:
-            self.assertIs(importlib.import_module('run_storage'), storage)
-            self.assertIs(importlib.import_module('run_lifecycle'), native_archival)
-        finally:
-            sys.path.remove(common)
-        path = ROOT / 'research/jaxatari/studies/seedbreadth-access-v1/amended_queue.py'
-        spec = importlib.util.spec_from_file_location('transition_study_queue', path)
-        adapter = importlib.util.module_from_spec(spec)
-        try:
-            spec.loader.exec_module(adapter)
-            self.assertIs(adapter.monitor_inherited, study_queue.monitor_inherited)
-        finally:
-            sys.modules.pop('transition_study_queue', None)

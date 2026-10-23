@@ -95,7 +95,8 @@ class FoundationCodexContext(unittest.TestCase):
                     self.assertEqual(identity, original["inspect"](config, require_auth=True, parent_environment=parent))
                     config["learner_runtime_identity"] = identity
                     actual = codex_context.prepare(selected, config, private,
-                        parent_environment=parent, instrumentation=actual_hooks)
+                        parent_environment={**parent, 'JAXATARI_INSTALLATION_ROOT': '/private/framework-only'},
+                        instrumentation=actual_hooks)
                     expected = original["prepare"](config, original_private, parent_environment=parent)
                     codex_context.validate(actual)
                     command, environment = codex_context.launch(config, capsule, private, public, actual,

@@ -18,6 +18,13 @@ def catalog(profile_root=None):
                 entry.get("file") != name + ".json" or
                 not re.fullmatch(r"[0-9a-f]{40}", entry.get("source_commit", ""))):
             raise ValueError("invalid profile catalog entry")
+    if profile_root is None:
+        from .runtime_package import selected_profiles
+        selected = selected_profiles(root.parents[1])
+        if selected is not None:
+            if not selected <= value['profiles'].keys():
+                raise ValueError('Package selected unknown profiles')
+            return {name: entry for name, entry in value['profiles'].items() if name in selected}
     return value["profiles"]
 
 

@@ -73,7 +73,8 @@ class A32Context(unittest.TestCase):
                 original_private = Path(directory).resolve() / "source-private"
                 original_private.mkdir()
                 with patch.object(subprocess, "check_output", return_value="codex-cli 0.160.0\n") as version:
-                    actual = codex_context.prepare(declared, config, private, parent_environment=parent)
+                    actual = codex_context.prepare(declared, config, private,
+                        parent_environment={**parent, 'JAXATARI_INSTALLATION_ROOT': '/private/framework-only'})
                     expected = source["prepare"](config, original_private, parent_environment=parent)
                 self.assertEqual(version.call_count, 2)
                 expected = json.loads(json.dumps(expected).replace(str(original_private), str(private)))

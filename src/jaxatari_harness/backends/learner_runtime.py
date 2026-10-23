@@ -79,7 +79,8 @@ for path in forbidden:
 print(json.dumps({'executable':str(pathlib.Path(sys.executable).resolve()),'major_minor':list(sys.version_info[:2]),'denied_source_reads':len(forbidden),'stdlib_imports':True}))
 '''
     commands, results = [], []
-    env = dict(os.environ, **environment)
+    from ..installation import learner_environment
+    env = learner_environment(dict(os.environ, **environment))
     for name in ("python3", "python"):
         shell_command = shlex.join([name, "-c", probe, identity["executable"], *map(str, paths)])
         command = [str(codex), "sandbox", "-P", "learning", "-C", str(capsule),

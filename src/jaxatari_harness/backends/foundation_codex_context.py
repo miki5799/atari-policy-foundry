@@ -144,7 +144,8 @@ def prepare(profile, config, private, *, parent_environment=None, copy_auth=True
         elif not parent.get("OPENAI_API_KEY"):
             raise ValueError("Authenticate in learner_auth_home with file credential storage, "
                              "or supply OPENAI_API_KEY before launching A3.2")
-    environment = {key: value for key, value in parent.items()
+    from ..installation import learner_environment
+    environment = {key: value for key, value in learner_environment(parent).items()
                    if not key.startswith(("CODEX_", "NODE_REPL_"))}
     environment["CODEX_HOME"] = str(home)
     options = [item for feature in DISABLED_FEATURES for item in ("--disable", feature)]

@@ -26,9 +26,38 @@ def _absolute(path):
 
 
 def install_root(repository=None):
+    explicit = os.environ.get('JAXATARI_INSTALLATION_ROOT')
+    if explicit is not None:
+        root = Path(explicit)
+        if not root.is_absolute():
+            raise StorageError('JAXATARI_INSTALLATION_ROOT must be absolute')
+        root = root.resolve(strict=True)
+        # Bind to an existing authority; never create a registry or infer an
+        # empty installation from a package's location.
+        if not all((root / name).is_file() for name in (
+                '.local/jaxatari/run-registry.json',
+                '.local/jaxatari/run-storage-routing.json')):
+            raise StorageError('Explicit installation lacks its existing registry/routing')
+        if repository is not None:
+            anchor = Path(repository).resolve(strict=True)
+            if anchor.is_file():
+                anchor = anchor.parent
+            if anchor != root and (anchor / '.local/jaxatari/run-registry.json').is_file():
+                raise StorageError('Explicit repository conflicts with JAXATARI_INSTALLATION_ROOT')
+            if not anchor.is_relative_to(root):
+                try:
+                    common = subprocess.check_output(['git', '-C', str(anchor), 'rev-parse',
+                        '--path-format=absolute', '--git-common-dir'], text=True, stderr=subprocess.PIPE).strip()
+                except subprocess.CalledProcessError as exc:
+                    raise StorageError('Explicit repository conflicts with JAXATARI_INSTALLATION_ROOT') from exc
+                if Path(common).resolve() != root / '.git':
+                    raise StorageError('Explicit repository conflicts with JAXATARI_INSTALLATION_ROOT')
+        return root
     repository = _absolute(repository or Path.cwd())
     if repository.is_file():
         repository = repository.parent
+    if (repository / '.jaxatari-package.json').is_file():
+        raise StorageError('Runtime packages require an explicit JAXATARI_INSTALLATION_ROOT context')
     def git(*args):
         try:
             return subprocess.check_output(["git", "-C", str(repository), *args], text=True, stderr=subprocess.PIPE).strip()

@@ -14,14 +14,13 @@ from pathlib import Path
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from jaxatari_harness.installation import resolve_source, framework_environment
+from jaxatari_harness.storage import install_root
+
 
 def installation(repository):
-    common = Path(subprocess.check_output(
-        ["git", "-C", str(repository), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-        text=True).strip()).resolve()
-    if common.name != ".git":
-        raise RuntimeError("A conventional shared Git installation is required")
-    return common.parent
+    return install_root(repository)
 
 
 def route(repository, family):
@@ -31,22 +30,7 @@ def route(repository, family):
     if not isinstance(entries, dict) or family not in entries:
         raise RuntimeError(f"Unsupported scaffold {family!r}; inspect --list")
     entry = entries[family]
-    commit = entry["commit"]
-    source = root / ".local/jaxatari/sources" / commit
-    if not source.is_dir():
-        raise RuntimeError(f"Pinned installation source is unavailable: {commit}")
-    actual = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-    if actual != commit:
-        raise RuntimeError("Pinned installation checkout has the wrong commit")
-    dirty = subprocess.check_output(["git", "-C", str(source), "status", "--porcelain"], text=True)
-    if dirty.strip():
-        raise RuntimeError("Pinned installation source was modified; restore its recorded bytes before starting")
-    relative = Path(entry["entrypoint"])
-    if relative.is_absolute() or ".." in relative.parts:
-        raise RuntimeError("Invalid configured scaffold entry point")
-    entrypoint = source / relative
-    if not entrypoint.is_file():
-        raise RuntimeError("Configured scaffold entry point is unavailable")
+    source, entrypoint = resolve_source(root, entry)
     return root, source, entrypoint
 
 
@@ -171,7 +155,10 @@ def main():
             storage.require_starts_allowed(root)
         python = root / ".local/jaxatari/venv/bin/python"
         executable = str(python) if python.is_file() else sys.executable
-        code = subprocess.run([executable, str(entrypoint), *arguments], cwd=source).returncode
+        packaged = 'package_path' in routing['supported_sources'][family]
+        environment = framework_environment(root, packaged=packaged)
+        code = subprocess.run([executable, '-B', str(entrypoint), *arguments],
+                              cwd=source, env=environment).returncode
         # Outer postprocessing leaves installed execution pins and recipes intact.
         # Never runs for inspect/reserve/help or while the owned execution lives.
         run_id = None
@@ -180,9 +167,10 @@ def main():
         elif arguments[:1] == ['execute'] and len(arguments) == 2:
             run_id = Path(arguments[1]).name
         if run_id and not any(x in arguments for x in ('--help', '-h')):
-            archive = subprocess.run([sys.executable, str(root / 'tools/sqlite_runs.py'),
+            archive_tool = (source if packaged else root) / 'tools/sqlite_runs.py'
+            archive = subprocess.run([sys.executable, '-B', str(archive_tool),
                 '--repository', str(root), 'archive', '--apply', '--run-id', run_id],
-                cwd=root)
+                cwd=root, env=environment)
             if archive.returncode:
                 print('SQLite postprocessing incomplete; original execution exit: ' + str(code), file=sys.stderr)
                 return code or archive.returncode
