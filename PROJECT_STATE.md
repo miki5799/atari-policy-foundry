@@ -1,5 +1,16 @@
 # Current research state
 
+## Runtime packaging integrated — 23 October 2026
+
+Main 0a5a85b1 (with 33b228a7) adopts maintained operational sources and bounded
+immutable source packages with commit/file manifests, shared routing resolution
+and explicit installation context. Framework and per-learner capsules remain
+separate. [Review and scope](research/jaxatari/coordination/runtime-packaging-20261023/INTEGRATION.md).
+Six package checks independently passed; main route listing works. No production
+package activated: profile selection awaits experiment-recipe design. Existing
+routes, pins and registry unchanged; zero model calls, game frames or reservations.
+Onboarding edits remain subject to the agreed final user discussion.
+
 ## Dashboard replay identity and storage integration — 23 October 2026
 
 Adjacent dashboard `fix/relocated-replay-links-20261023@1cf09bc` restores existing
