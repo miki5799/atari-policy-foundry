@@ -1,7 +1,7 @@
 # Shared artifacts and local execution
 
 **Git stores research work and essential results. The designated local runner
-retains execution state and large raw evidence.**
+retains execution state; closed history databases are archived on Hugging Face.**
 
 | Material | Shared destination | Local or development-specific material |
 |---|---|---|
@@ -25,6 +25,12 @@ paths resolve through the relocation sidecar; do not recreate those stores.
 The authoritative registry remains under `.local/jaxatari`. Retention ZIPs
 and `.retention/manifest.json` must be preserved together; a manifest alone
 cannot restore excluded files. Portable exports supplement these stores.
+
+After closure, history databases are compressed and uploaded to the private
+Hugging Face dataset `miki5799/jaxatari-run-histories`. Verified uploads replace
+local histories with manifests; policies, results and configuration remain local.
+The SQLite reader downloads histories temporarily when needed; see
+[RUN_STORAGE.md](RUN_STORAGE.md#remote-histories-auf-hugging-face).
 
 Worktrees, pinned `sources` and `upstream` support specific versions and
 runs. Worktrees are temporary code checkouts, not run owners. Preserve their

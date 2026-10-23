@@ -41,6 +41,9 @@ The current common runtime is under `src/jaxatari_harness/` on main. Other older
 runtime files and dated launch scripts are historical sources.
 Frozen reading selections under `implementations/` are incomplete installations.
 
+Closed histories may reside on Hugging Face. Read them through
+`tools/sqlite_runs.py query` or `sqlite_archive.open_sqlite`, which download them on demand.
+
 When starting from an older branch, carry this routing into the new working
 branch. Older instructions cannot override current user scope or coordinator
 authorization. Keep the original contract for a recorded continuation; do not

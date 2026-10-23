@@ -413,49 +413,21 @@ unverändert. Das Dashboard entpackt Histories nicht bei jeder Aktualisierung;
 seine vorhandene Kennzeichnung „archived“ bleibt bestehen. Vollständige
 History-Abfragen erfolgen explizit über den bedarfsgesteuerten Leser.
 
-## Remote-Histories auf Hugging Face — 22. Oktober 2026
+## Remote-Histories auf Hugging Face
 
-Die zentrale Einstellung liegt installationsweit in
-.local/jaxatari/hf-archive.json: enabled, repo_id, ceiling_bytes und warning_bytes.
-Das private Dataset heißt miki5799/jaxatari-run-histories. Die vorhandene,
-authentifizierte hf-CLI übernimmt die Verbindung; keine weitere Pythonumgebung
-und kein Hintergrunddienst. Authentifizierung wird nicht in Run-Dateien kopiert.
+- Nach bestätigtem Run-Abschluss wird die History komprimiert und ins private
+  Dataset `miki5799/jaxatari-run-histories` hochgeladen. Erst nach verifiziertem
+  Upload wird das lokale Archiv entfernt; Manifest, Policy und Ergebnisse bleiben.
+- Laufende Runs bleiben unberührt; kleine Budget-Datenbanken bleiben lokal.
+- Lesen über `tools/sqlite_runs.py query` oder `sqlite_archive.open_sqlite`:
+  Download und Entpacken erfolgen temporär, danach wird der Lesecache entfernt
+  (standardmäßig höchstens 2 GiB für Download und entpackte Daten zusammen).
+- Einrichtung: authentifizierte `hf`-CLI und installationsweite
+  `.local/jaxatari/hf-archive.json` mit `enabled`, `repo_id`, `warning_bytes`
+  und `ceiling_bytes`. Aktuell: Warnung ab 80 GB, Anwendungslimit 90 GB.
+- Standardstarts archivieren automatisch. Nacharchivierung oder Wiederholung nach
+  Uploadfehler: `python3 tools/sqlite_runs.py archive --apply`; ohne `--apply`
+  nur Vorschau. Bei Fehlern bleibt das lokale Archiv erhalten.
 
-Derselbe Befehl verarbeitet neue Abschlüsse, bereits komprimierte Bestände und
-erneute Übertragungsversuche:
-
-    python3 tools/sqlite_runs.py archive
-    python3 tools/sqlite_runs.py archive --apply --report /tmp/history-transfer.json
-
-Das Abschlusskriterium bleibt unverändert. Automatische Standardstarts verwenden
-weiterhin diesen Weg nach Prozessrückkehr. Laufende Queues und ihre installierten
-Quellpins werden nicht umgeschrieben. Für den eingefrorenen Bestandsauftrag gibt
-es zusätzlich --run-list <JSON-Datei mit Run-IDs>.
-
-Nur public-history.sqlite.gz wird remote ausgelagert. Kleine Budget-Datenbanken
-bleiben lokal. Der Adapter lädt ausschließlich das Archiv und sein Manifest hoch:
-runs/<game>/<run-id>/<logical-sha256>/public-history.sqlite.gz und manifest.json.
-Er prüft private Sichtbarkeit und eine konservative Speicherabschätzung über die
-privaten Repositories des angemeldeten Accounts (gerundete CLI-Größen mit Reserve).
-Warnung ab 80 GB, Anwendungslimit 90 GB; keine automatische Tarifumstellung.
-
-Nach Upload wird die Datei aus dem exakten Remote-Commit vollständig erneut
-heruntergeladen und ihr komprimierter SHA-256 geprüft. Anschließend wird der
-lokale Marker *.sqlite.gz.manifest.json dauerhaft um compressed_sha256 und remote
-(repo_id, path, revision, verified) ergänzt. Erst dann wird das lokale gzip
-entfernt. Bei Fehlern bleibt es für einen erneuten Aufruf erhalten. Wissenschaftliche
-Resultate und ursprüngliche Terminalbelege werden nicht verändert.
-
-Der Aufruf tools/sqlite_runs.py query sowie sqlite_archive.open_sqlite akzeptiert
-weiterhin den logischen SQLite-Pfad. Fehlt die lokale Datei, wird ausschließlich
-die im Manifest festgehaltene Version geladen. Download und Entpacken nutzen
-denselben begrenzten, exklusiven Lesecache; beide Größen werden zusammen gegen
-das Limit und den freien Speicher geprüft. Komprimierter und logischer Hash werden
-geprüft. Nach der Abfrage werden Download und Datenbank entfernt. Der permanente
-HF-Downloadcache wird nicht für History-Abfragen benutzt.
-
-Archive aus der früheren Migration ohne Einzelmanifest werden beim Upload
-gestreamt dekomprimiert, um Größe und logischen Hash zu bestimmen. Ihr gzip wird
-unverändert hochgeladen. Unklare Abschlüsse und SQLite-Sidecars bleiben ausgenommen.
-Direkte SQLite-/Dateizugriffe externer Skripte benötigen weiterhin den
-open_sqlite-Leser; das bloße resolve_path ist kein automatischer Downloader.
+Implementierung: [HF-Adapter](../src/jaxatari_harness/hf_archive.py),
+[SQLite-Leser](../src/jaxatari_harness/sqlite_archive.py).
