@@ -1,4 +1,14 @@
 {
+  "dashboard_storage_integration_20261023": {
+    "status": "dashboard-adapter-and-rendering-maintenance-no-evaluation",
+    "evidence": "research/jaxatari/coordination/dashboard-storage-integration-20261023/RESULT.md",
+    "dashboard_commit": "1cf09bc6cbaa50b8c767091fa87e3ba68f764636",
+    "new_native_frames": 0,
+    "new_final_episodes": 0,
+    "new_reservations": 0,
+    "model_calls": 0,
+    "scope": "Restore retained media across catalog aliases in both designs and annotate verified remote-only histories without downloading archives. Existing policies, results, media and reservations unchanged."
+  },
   "seaquest_fixed0_development_analysis_20261022": {
     "status": "completed-read-only-reconstruction",
     "evidence": "research/jaxatari/studies/seedbreadth-access-v1/analyses/seaquest-fixed0-development-20261022/ANALYSIS.json",

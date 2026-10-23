@@ -1,5 +1,18 @@
 # Current research state
 
+## Dashboard replay identity and storage integration — 23 October 2026
+
+Adjacent dashboard `fix/relocated-replay-links-20261023@1cf09bc` restores existing
+replays in both designs when catalog and retained media keys differ. All55 ready
+entries resolve to files; Seaquest A3 playback verified in both browsers' designs.
+Remote-only history receipts now retain the archived annotation without downloads.
+[Change, checks and remaining interfaces](research/jaxatari/coordination/dashboard-storage-integration-20261023/RESULT.md).
+Existing catalog/relocation/gzip/heartbeat adapters cover the reviewed cases.
+Still needed: durable small development-score summaries before archival and
+publication of existing verified core diagnostic media into the dashboard manifest.
+No learner/evaluation/replay/export, game frames, model calls or reservation change;
+only dashboard service restarted. Original run evidence and preferences retained.
+
 ## Seed-breadth queue continued after storage recovery — 22 October 2026
 
 The previous dispatcher stopped at its 4 GiB disk floor after eight of twelve
