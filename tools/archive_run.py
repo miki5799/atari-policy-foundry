@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research/jaxatari/scaffolds/common'))
-from run_lifecycle import attestation_template, finalize_native_contexts
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from jaxatari_harness.native_archival import attestation_template, finalize_native_contexts
 
 
 def main():

@@ -17,8 +17,8 @@ import sys
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common"))
-import run_storage
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from jaxatari_harness import storage as run_storage
 
 MAX_ARTIFACT = 2 * 1024 * 1024
 MAX_API = 32 * 1024 * 1024

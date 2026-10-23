@@ -29,7 +29,7 @@ class MsPacman(unittest.TestCase):
                 self.assertEqual(result['scoring']['primary_mean'],5.);self.assertEqual(len(result['episodes']),20);self.assertTrue(run.broker_closed)
 
     def test_monitor_only_adopts_closed_inherited_process_and_never_launches(self):
-        spec=importlib.util.spec_from_file_location('amended_test_queue',ROOT/'research/jaxatari/studies/seedbreadth-access-v1/amended_queue.py');q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
+        from jaxatari_harness import study_queue as q
         with tempfile.TemporaryDirectory() as tmp:
             run=Path(tmp)/'run';run.mkdir()
             record={'run_id':'existing','state':'running','pid':123,'started_at':'2026-10-21T00:00:00+00:00'}

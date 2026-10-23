@@ -21,8 +21,8 @@ import stat
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common"))
-import run_storage as S
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from jaxatari_harness import storage as S
 
 MAX_EVIDENCE = 2 * 1024 * 1024
 

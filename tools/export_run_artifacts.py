@@ -19,8 +19,8 @@ import re
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common"))
-import run_storage
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from jaxatari_harness import storage as run_storage
 
 
 def source_root(source):

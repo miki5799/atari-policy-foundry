@@ -11,7 +11,6 @@ import argparse
 import datetime as dt
 import gzip
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -20,10 +19,8 @@ import sys
 import tempfile
 import uuid
 
-MODULE = Path(__file__).resolve().parents[1] / "research/jaxatari/scaffolds/common/run_storage.py"
-SPEC = importlib.util.spec_from_file_location("foundry_run_storage", MODULE)
-S = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(S)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from jaxatari_harness import storage as S
 
 
 def now():
