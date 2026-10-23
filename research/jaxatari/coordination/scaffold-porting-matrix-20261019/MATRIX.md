@@ -10,7 +10,7 @@ Die Matrix umfasst **93 Komponenten-/Vertragszeilen**, nicht 93 eigenständige S
 
 | Dokument | Inhalt |
 |---|---|
-| [PORTING.md](PORTING.md) | Jede der 93 Zeilen mit Zielmodul, Abnahmekriterium und Portierungsstatus |
+| [Aktueller Konsolidierungsstand](../../../../docs/CORE_CONSOLIDATION.md) | Heutiger Umfang und offene Entscheidungen; die Matrix ist ein historisches Inventar |
 | [CLASSIC.md](CLASSIC.md) | v1–v5.2, Werkzeuge, Beobachtungs-/Aktionsverträge, Budgets, Folds, Abschluss und Spielzweige |
 | [OPERATIONS.md](OPERATIONS.md) | A–A3.2, Foundation, Pi, Telemetrie, Capabilities, Journal und Diagnosen |
 | [RECENT.md](RECENT.md) | OpenCode, kontrollierte Suche, Informationsprofile, Speicher und Abgrenzung zu OCAtari |

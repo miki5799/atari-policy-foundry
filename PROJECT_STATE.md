@@ -1,11 +1,20 @@
 # Current research state
 
+## Consolidation documentation reduced — 23 October 2026
+
+[Current consolidation](docs/CORE_CONSOLIDATION.md) replaces chronological plans
+and the separate adoption summary. Runtime packaging retains one technical result
+and compatibility report. [Storage evidence](research/jaxatari/coordination/STORAGE_EVIDENCE.md)
+replaces duplicate narratives; original JSON hash/transfer/audit evidence remains.
+[Dashboard plan](docs/DASHBOARD_PLAN.md) moved out of /tmp. Productive package
+selection and experiment-recipe design remain open. No runtime or data changes.
+
 ## Runtime packaging integrated — 23 October 2026
 
 Main 0a5a85b1 (with 33b228a7) adopts maintained operational sources and bounded
 immutable source packages with commit/file manifests, shared routing resolution
 and explicit installation context. Framework and per-learner capsules remain
-separate. [Review and scope](research/jaxatari/coordination/runtime-packaging-20261023/INTEGRATION.md).
+separate. [Review and scope](research/jaxatari/coordination/runtime-packaging-20261023/RESULT.md).
 Six package checks independently passed; main route listing works. No production
 package activated: profile selection awaits experiment-recipe design. Existing
 routes, pins and registry unchanged; zero model calls, game frames or reservations.
@@ -53,7 +62,7 @@ At least 16.147 GiB allocated archive storage removed, plus 105 MB initially raw
 SQLite data (approximately 16.2 GiB total). Policies, results and source pins remain.
 13 ambiguous/sidecar records excluded; frozen eligibility prevents touching ongoing
 runs or adding newly finished runs. Small budget ledgers remain local.
-[Completion evidence](research/jaxatari/coordination/hf-archive-20261022/README.md).
+[Completion evidence](research/jaxatari/coordination/STORAGE_EVIDENCE.md).
 No model calls, frames or reservations. See docs/RUN_STORAGE.md for standard commands.
 
 ## SQLite completion archives and on-demand reading — 22 October 2026
@@ -62,7 +71,7 @@ Implementation 80df7574: closed public-history/budget-ledger databases now have
 verified gzip archival and scoped read-only inflation (2 GiB default cache limit).
 The standard starter postprocesses finished start/execute calls without changing
 installed execution pins; already running queues remain unchanged.
-[Backfill evidence](research/jaxatari/coordination/sqlite-archive-20261022/README.md):
+[Backfill evidence](research/jaxatari/coordination/STORAGE_EVIDENCE.md):
 52 files across 51 closed records, 5.239 to 2.117 GiB, 3.123 GiB saved. Nine records
 were skipped for missing terminal closure or SQLite sidecars. No game frames,
 model calls, reservations or changes to active run files. Use
@@ -427,7 +436,7 @@ The common implementation, profiles, targeted tests and standard entry point are
 now on main. Installed execution pin: `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6`.
 `tools/run_scaffold.py paper` (alias `core`) starts current autonomous
 blind/scalar/trajectory and independent/revision K4 search. See
-[commands](docs/PAPER_SCAFFOLDS.md) and [acceptance](docs/RESEARCH_ENVIRONMENT_ACCEPTANCE.md).
+[commands](docs/PAPER_SCAFFOLDS.md) and [acceptance](docs/CORE_CONSOLIDATION.md).
 
 Three real technical runs completed: autonomous trajectory, search S and search R;
 5,600 actual frames including six bounded final episodes. Policy/result readers,
@@ -460,7 +469,7 @@ and focused common-evaluator checks passed. No actual SDK/model/game or registry
 reservation. Foundation durable storage, telemetry and owned termination remain
 in progress; Foundation admission, later matrix variants and productive cutover
 remain open. Evidence: implementation `docs/CORE_CONSOLIDATION.md` and session
-plan `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+plan `docs/CORE_CONSOLIDATION.md`.
 
 
 ## Distinct OpenCode journal contexts — 19 October 2026
@@ -473,7 +482,7 @@ source/pure Node/mocked adapter evidence covers their context differences.
 No native backend/game/model qualification or production route change.
 Foundation resource/storage/scoring, Pi admission, later source variants and
 full cutover remain open. See implementation `docs/CORE_CONSOLIDATION.md`
-and `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+and `docs/CORE_CONSOLIDATION.md`.
 
 
 ## Source-specific game bindings — 19 October 2026
@@ -499,7 +508,7 @@ integration checks, a mocked acceptance/cleanup check and affected byte-preservi
 freeze check passed. No real model/game or reservation. Journal/Pi profiles,
 additional game admission, full qualification and cutover remain open.
 Evidence: implementation `docs/CORE_CONSOLIDATION.md`, session working plan
-`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+`docs/CORE_CONSOLIDATION.md`.
 
 
 ## OpenCode profiles and game adapters — 19 October 2026
@@ -513,7 +522,7 @@ Game adapters have NumPy-only source checks. No real backend/game qualification
 or production cutover is claimed. Game-profile admission, historical fixed final
 panels, journal/Pi/controllers and full matrix qualification remain open.
 Evidence: implementation `docs/CORE_CONSOLIDATION.md`; working plan
-`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No model calls, native frames or
+`docs/CORE_CONSOLIDATION.md`. No model calls, native frames or
 new authoritative seed reservations.
 
 
@@ -528,7 +537,7 @@ Targeted synthetic lifecycle/API checks and source/mocked adapter checks passed;
 no native model launch or game qualification is claimed. Remaining game bindings,
 OpenCode/Pi/journal and paper-controller integration and final cutover remain open.
 Details: implementation `docs/CORE_CONSOLIDATION.md`; live session plan
-`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No seed reservation, game frames,
+`docs/CORE_CONSOLIDATION.md`. No seed reservation, game frames,
 model request or productive routing change. User terminated an unidentified
 large Python process; subsequent live process inspection and all agents showed
 no running test or interrupted evidence. Nothing was automatically restarted.
@@ -544,7 +553,7 @@ a backend factory and generic executable reservation fields. Minimal capability
 ports and legacy snapshots are implemented; v3/v301/v302 exact profiles are
 prepared but not catalog-enabled. Four A-family profiles remain agent work.
 Details: implementation `docs/CORE_CONSOLIDATION.md`; live plan
-`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. No model call, native game,
+`docs/CORE_CONSOLIDATION.md`. No model call, native game,
 authoritative reservation or production routing change. Full matrix and real
 qualification remain open; preparation is not claimed as full method acceptance.
 
@@ -560,7 +569,7 @@ Classic upstream pin and frozen research artifacts are enforced; historical
 post-final identity-drift classification is explicit. OpenCode adapters/factory
 are implemented and tested separately, without enabling an OpenCode profile.
 See implementation `docs/CORE_CONSOLIDATION.md` and the live plan at
-`/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`. Full matrix, other game bindings,
+`docs/CORE_CONSOLIDATION.md`. Full matrix, other game bindings,
 remaining backends/controllers and real qualification are still open. No model
 request, real reservation, Atari frame or production routing change.
 
@@ -576,7 +585,7 @@ and the updated isolated reservation check passed. No real reservation, model
 request or game frames; production routing is unchanged. Steps 1/2 remain
 implemented but not fully execution-qualified. Separate later-stage agent ports
 are not yet integrated profiles. Evidence: implementation branch
-`docs/CORE_CONSOLIDATION.md`; live plan `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+`docs/CORE_CONSOLIDATION.md`; live plan `docs/CORE_CONSOLIDATION.md`.
 
 ## Shared A2/v4.1.2 core implementation started — 19 October 2026
 
@@ -586,7 +595,7 @@ policy contracts, exact capsules, Codex backend and autonomous lifecycle for
 first A2/Frostbite and v4.1.2/Frostbite profiles. Source record:
 `.local/jaxatari-core-consolidation-20261019/docs/CORE_CONSOLIDATION.md`
 (branch file `docs/CORE_CONSOLIDATION.md`). Approved four design decisions are
-recorded there; the live session plan is `/tmp/jaxatari-konsolidierung/ARBEITSPLAN.md`.
+recorded there; the live session plan is `docs/CORE_CONSOLIDATION.md`.
 25 targeted checks passed, including actual trivial Seatbelt workers and
 synthetic transition/assembly tests. No model inference, Atari frames or real
 reservation. Existing production routes remain unchanged. New reserve/execute
@@ -642,7 +651,7 @@ This entry change is local and does not publish branches or authorize experiment
 
 ## Run storage independently rechecked and corrected — 19 October 2026
 
-[Independent audit and direct fixes](research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.md)
+[Independent audit and direct fixes](research/jaxatari/coordination/STORAGE_EVIDENCE.md)
 correct the earlier blanket completion claim. All 403 owners, 75,536 original
 manifest entries, 416 metadata hashes, 886 retained export locations and exact
 229-record / 179-package / eight-study reconstruction passed. Large unchanged
@@ -672,7 +681,7 @@ changes are locally committed, not pushed. Earlier reports keep dated scopes.
 ## Shared run storage migration completed — 19 October 2026
 
 The user subsequently authorized and the migration now completes the earlier
-inventory/plan below. [Completion and acceptance](research/jaxatari/coordination/run-storage-migration-20261019/RESULT.md)
+inventory/plan below. [Completion and acceptance](research/jaxatari/coordination/STORAGE_EVIDENCE.md)
 and [storage/start contract](docs/RUN_STORAGE.md) define the active local setup.
 The shared installation's private `.runs/` owns 229 catalog records, 179 technical
 packages and eight studies, including all 166 existing scientific physical

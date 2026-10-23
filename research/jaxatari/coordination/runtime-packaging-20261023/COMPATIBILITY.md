@@ -22,7 +22,7 @@ nicht und fordert keine Wiederherstellung aller historischen Laufumgebungen.
 
 ## Quellen und Prüfgrenze
 
-Geprüft wurden die Übergabe `STEP1.md`, das aktive
+Geprüft wurden die Übergabe Commit `1835a66c` (Quellenintegration), das aktive
 `.local/jaxatari/run-storage-routing.json`, gezielte Stellen der folgenden
 Originalquellen und die entsprechenden heutigen Kernquellen:
 

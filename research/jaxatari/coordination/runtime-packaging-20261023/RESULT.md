@@ -1,4 +1,4 @@
-# Schritte 3/4 — begrenztes Quellenpaket und Entwicklungsumfang
+# Laufzeitpakete: implementierter Vertrag und Abnahme
 
 Stand: 23. Oktober 2026. Umsetzung:
 `work/runtime-packaging-20261023@426119a3c6e0452ec83c6c7efa29d7baf2adc25a`;
@@ -98,8 +98,7 @@ Nach Root-Auftrag und COMPATIBILITY.md sind die vier Schritt-1-Researchadapter
 aus dem aktuellen Entwicklungsstand entfernt. Alle konkret verbliebenen Tests
 importieren nun `jaxatari_harness.storage`, `native_archival` beziehungsweise
 `study_queue`. Der frühere Übergangsexistenztest ist entfernt; die tatsächlichen
-schmalen Betriebsschnittstellen werden direkt geprüft. STEP1.md bleibt ein
-datierter Nachweis des vorherigen Zwischenstands.
+schmalen Betriebsschnittstellen werden direkt geprüft. Der Zwischenstand mit Adaptern bleibt in Git erhalten.
 
 Das Quellenpaket betrifft den gepflegten gemeinsamen Kern und seine gewählten
 Profile. Alte Original-A2/A3-/v3/v4-Runtimes bleiben an ihre eigenen sauberen
@@ -184,3 +183,16 @@ Routing:  baef16495a2effee9a760947e44a9b24dc50a4b9c7b1200922eab61e853a65fe
 Produktionsaktivierung, Installationsübernahme und Einstiegsdokumentation liegen
 bei Root nach Review/Nutzerabstimmung. Externe Simulator-, Python-, CLI- und
 Assetabhängigkeiten werden nicht durch das schlanke Frameworkpaket ersetzt.
+
+## Hauptübernahme
+
+Root prüfte Export, Integrität, Quellenauflösung, Reservationsbindung und
+Installationskontext. Sechs Pakettests unabhängig bestanden; main-Routenauflistung
+nach Integration bestanden. Übernahme: 33b228a7 und 0a5a85b1. Keine produktive
+Aktivierung, Frames, Modellaufrufe oder neue Reservationen. Die Beispielprofile
+sind ausschließlich technische Prüfmittel. Produktive Auswahl bleibt offen.
+
+Die vorausgehende Quellenintegration verschob native Archivierung und Queue nach
+src, fünf Betriebstools auf direkte Imports. Die drei untersuchten installierten
+Betriebsdateien waren bereits Kopien versionierter Quellen, kein lokaler Sondercode.
+Sieben gezielte Prüfungen bestanden; spätere Paketprüfung siehe oben.

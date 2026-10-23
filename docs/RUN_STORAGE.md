@@ -2,8 +2,8 @@
 
 Seit dem Cutover vom 19. Oktober 2026 gehört Forschungsevidenz zur gemeinsamen
 Git-Installation, nicht zu einem Entwicklungsworktree. Aktuelle Durchführung
-und Prüfbelege: [Migration](../research/jaxatari/coordination/run-storage-migration-20261019/RESULT.md)
-und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordination/run-storage-migration-20261019/AUDIT.md).
+und Prüfbelege: [Migration](../research/jaxatari/coordination/STORAGE_EVIDENCE.md)
+und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordination/STORAGE_EVIDENCE.md).
 Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
 und der damalige Plan bleiben historische Bestandsaufnahmen.
 

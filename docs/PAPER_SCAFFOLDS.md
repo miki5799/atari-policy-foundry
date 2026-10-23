@@ -58,7 +58,7 @@ nicht produktiv startbar. Historische `search-information`-/Foundation-/Backend-
 Varianten behalten ihre bisherigen Pins und sind keine nachträglich vereinheitlichten
 Methoden. Ihre Daten bleiben über die vorhandenen Leser zugänglich.
 
-[Abnahme](RESEARCH_ENVIRONMENT_ACCEPTANCE.md) ·
+[Abnahme](CORE_CONSOLIDATION.md) ·
 [Echte Pfadnachweise](../research/jaxatari/coordination/core-qualification-20261020/README.md) ·
 [Speicherung](RUN_STORAGE.md)
 
