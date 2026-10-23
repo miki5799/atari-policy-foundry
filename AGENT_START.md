@@ -17,14 +17,16 @@ see [explicit profiles and recipes](docs/PAPER_SCAFFOLDS.md).
 
 Use the same starter for `foundation`, `information`, `search`,
 `search-information` and `native-closure`; each family has its own `--help`.
-It validates and dispatches to the exact clean installed source commit.
+It validates and dispatches to the configured source identity. Existing routes
+use pinned checkouts; manifest-verified package support is implemented but no
+production package has been selected.
 The command's presence does not authorize a new experiment.
 
 | Task | Starting point |
 |---|---|
 | Understand the project | [README.md](README.md), then the relevant result, method or manuscript guide |
 | Review or consolidate work | `main`; use [BRANCHES.md](BRANCHES.md) and relevant evidence |
-| Change an implementation | Its matching implementation branch or current local maintenance successor, pinned to an exact commit; use a separate worktree and working branch |
+| Change an implementation | Common core: start from main; historical runtime: its matching implementation branch. Preserve unrelated work. |
 | Continue a policy or run an experiment | Local research machine only; current coordination, original run contract and authoritative local registry |
 | Inspect historical work | Immutable `history/`, `history-local/` or `source/` refs and their dated contracts |
 | Independent discovery | Fresh sanitized capsule from the local coordinator; no project overview or historical findings |
@@ -33,9 +35,9 @@ The command's presence does not authorize a new experiment.
 [Storage routing](docs/STORAGE.md) separates shared artifacts and local state.
 [Run storage and supported starts](docs/RUN_STORAGE.md) defines the shared
 `.runs/` catalog, historical path resolution and installed runtime successors.
-The installation's Git common directory determines the shared `.runs/` root,
-registry and installed runtime, independently of the current worktree. Opening
-another worktree does not create a separate run store. Older worktrees can use
+For repository entry, the Git common directory identifies the shared installation.
+Runtime packages receive that installation context explicitly from the starter.
+Both use the same `.runs/` root and registry; neither creates a separate run store. Older worktrees can use
 the installed dispatcher described in the guide without porting a scaffold.
 The current common runtime is under `src/jaxatari_harness/` on main. Other older
 runtime files and dated launch scripts are historical sources.

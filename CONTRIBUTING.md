@@ -6,8 +6,9 @@ same work locally and on GitHub. Experiments currently run on one local machine.
 ## Choose the branch
 
 1. Read [PROJECT_STATE.md](PROJECT_STATE.md) and [BRANCHES.md](BRANCHES.md).
-2. For documentation, evidence indexing or coordination, branch from `main`.
-3. For common-core changes, branch from main in a separate worktree. For historical
+2. Documentation, evidence indexing and coordination belong on `main`; they do
+   not require a separate checkout.
+3. For common-core changes, start from main. For historical
    runtime or policy changes, branch from the matching implementation tip,
    pin that commit and record the inherited contract. Use `work/<topic>`. Carry
    current onboarding into a branch whose base predates it.
@@ -34,7 +35,8 @@ only their fresh capsule and budget, without this overview or retained findings.
 
 - Keep code, prompts, schemas and configuration on their implementation branch.
   Capture external source changes with exact commits, patches and manifests.
-- Retain raw evidence locally. Export frozen policies, final episode outcomes,
+- Retain run evidence in the shared `.runs/` store; verified closed histories
+  may be archived on Hugging Face with local manifests. Export frozen policies, final episode outcomes,
   essential configuration, status, identities and checksums to
   [results/runs/](results/runs/README.md). Exports are dated snapshots;
   recorded `learning` status is not a live process claim.

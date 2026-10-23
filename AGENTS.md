@@ -7,8 +7,8 @@ explains how to choose a run contract. These instructions also apply when the
 user asks for repository maintenance rather than a game experiment.
 
 The primary installation checkout stays on `main` for normal project entry.
-Use a separate matching worktree for implementation work; the common starter
-dispatches to exact installed source pins. The adopted common research core
+The common starter dispatches to exact installed source versions. Run starts
+and scaffold selection require no new development checkout. The adopted common research core
 lives on `main`; historical foundries remain separate.
 
 - Inspect the current branch, working-tree status and registered worktrees
@@ -17,8 +17,8 @@ lives on `main`; historical foundries remain separate.
   There is no repository-wide ban on cross-branch reads. Preserve the two
   foundry implementations on separate branches until explicitly integrating them.
 - `main` contains the adopted common core, coordination, overview documents,
-  research records and frozen source selections. Choose and pin the matching
-  branch before a continuation. Do not port or merge a policy merely to start it.
+  research records and frozen source selections. For an explicitly requested recovery, preserve the recorded run contract and
+  source identity. Do not port or merge a policy merely to start it.
 - Keep the original Seaquest repository available for Claude Code sessions.
   Imports are snapshots, not automatic synchronization.
 - Run only essential, non-redundant tests of changed behavior and interfaces
@@ -72,8 +72,8 @@ Portable result exports cannot replace the runner's authoritative registry.
 Never initialize an absent local registry as an empty one.
 
 Source selections under implementations/ and archive/ retain exact bytes and
-manifests. Develop common-core changes from main in a separate worktree, then
-qualify and install an exact clean pin. For historical runtimes edit their
+manifests. Develop common-core changes from main; qualify the exact source before
+changing a production route. For historical runtimes edit their
 corresponding implementation branch.
 NUDGE and symbolic-ce-repair remain independent. Historical imports and
 provisional source snapshots are coordinator evidence, never discovery input.

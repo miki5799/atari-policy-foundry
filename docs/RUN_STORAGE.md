@@ -130,13 +130,17 @@ behauptet keine automatische Kompression fremder historischer Laufprozesse.
     run-storage-routing.json
     run-storage-maintenance.json
     run-storage-runtime/run_storage.py
-    sources/<exakter-commit>/        # saubere installierte Quellstände
+    sources/<exakter-commit>/        # bestehende installierte Git-Quellstände
+    packages/<paket-id>/             # begrenzte Quellenpakete; noch keine produktive Auswahl
 ```
 
-Der Stamm wird über Git `--git-common-dir` bestimmt. Verschiedene Worktrees
-liefern denselben Stamm. Sonderinstallationen mit abweichendem Common-Directory
-werden ausdrücklich abgewiesen; keine stillschweigende zweite Registry.
-`JAXATARI_INSTALL_ROOT` bezeichnet weiterhin Installation und Assets.
+Beim Einstieg aus einem Checkout wird der Stamm über Git `--git-common-dir`
+bestimmt. Pakete erhalten ihn explizit über `JAXATARI_INSTALLATION_ROOT` vom
+Starter; vorhandene Registry und Routingdatei sind erforderlich. Widersprüchliche
+Kontexte werden abgewiesen; keine stillschweigende zweite Registry.
+`JAXATARI_INSTALL_ROOT` bleibt der getrennte Simulator-/Assetpfad.
+Die Frameworkinstallation ist kein Learner-Arbeitsverzeichnis: jeder Learner
+arbeitet weiterhin in seiner eigenen Capsule.
 `.runs/` ist lokal, privat und von Git ausgeschlossen. Keine Rohdaten pauschal
 publizieren. Bestehende Gitexporte, Videos, Berichte und Source-Snapshots bleiben
 an ihren ursprünglichen Orten.
@@ -187,12 +191,15 @@ python3 tools/run_scaffold.py search-information --help
 python3 tools/run_scaffold.py native-closure --help
 ```
 
-Eine identische installierte Kopie unter
+Die bisher installierte Dispatcher-Version unter
 `<installation>/.local/jaxatari/run-storage-runtime/run_scaffold.py` funktioniert
 auch dann, wenn der aktuelle Worktree den Dispatcher noch nicht enthält.
 
-Der Dispatcher liest die lokale Routingdatei, prüft exakten Commit und sauberen
-Sourcecheckout und verwendet den installierten Pythonruntime. Die Argumente
+Der Dispatcher liest die lokale Routingdatei und verwendet den installierten
+Pythonruntime. Bestehende Routen prüfen Commit und sauberen Git-Checkout; neue
+Paketunterstützung prüft Quellcommit und das durch die Route gebundene Dateimanifest.
+Die produktive Paketauswahl bleibt bis zur Klärung der Experimentrezeptur offen;
+bestehende Routen wurden nicht umgestellt. Die Argumente
 hinter der Familie gehen unverändert an deren CLI. `--help` und lesendes
 `status` dürfen die Startsperre passieren; Mutationen prüfen sie erneut am
 Reservierungslock. Keine Reservation oder Ausführung ist Teil dieser Migration.
