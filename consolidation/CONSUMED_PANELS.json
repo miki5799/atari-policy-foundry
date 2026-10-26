@@ -9,6 +9,27 @@
     "learner_model_calls": 0,
     "scope": "Small scientific run inputs, separate one-shot evaluations, no technical study membership, generated runtime evidence and read-only lossless legacy views. Retained28recipes restore;25match selected learning semantics. Production routes, registry, policies and historical evidence unchanged; native qualification pending."
   },
+  "asterix_selected_seed_20m_20261026": {
+    "status": "launched-consumed-seed-reuse",
+    "game": "asterix",
+    "run_id": "asterix-20m-selected-seed-20261026",
+    "parent_run_id": "jaxatari-asterix-sol-high-20260907-01",
+    "seed": 850019,
+    "seed_reuse": "explicit user-selected strongest original final seed; not held out",
+    "max_native_frames": 20000000,
+    "max_decisions": 5000000,
+    "policy_sha256": "5b790cebb8b9df92f036d8ec006eefed2fe81a453de0732b0dc5068109735a30",
+    "evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026",
+    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026",
+    "runtime_changes": [
+      "Python patch version 3.12.13 to 3.12.14; package versions unchanged",
+      "Original-like shared sprites installed 2026-09-08 replace original alternative sprites; identity is recorded and 800K-frame score must reproduce before continuing"
+    ],
+    "reserved_at": "2026-10-26T16:50:49.475180+00:00",
+    "started_at": "2026-10-26T16:52:19.555479+00:00",
+    "pid": 42140,
+    "launch_evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/LAUNCH.json"
+  },
   "ale_high_score_literature_map_20261026": {
     "status": "literature-only-no-game-execution",
     "evidence": "research/ale-high-score-map-20261026/README.md",
