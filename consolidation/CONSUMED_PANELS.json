@@ -1,4 +1,14 @@
 {
+  "ale_high_score_literature_map_20261026": {
+    "status": "literature-only-no-game-execution",
+    "evidence": "research/ale-high-score-map-20261026/README.md",
+    "data": "research/ale-high-score-map-20261026/scores.json",
+    "research_agent_model": "gpt-6-luna",
+    "new_native_frames": 0,
+    "new_final_episodes": 0,
+    "new_reservations": 0,
+    "scope": "Twenty-game ALE literature map; bounded published policy and Atari100K results, additional-data protocols, reported human high scores and pinned HNS references. No panel consumed or experiment changed. Historical human records are not claims of current records."
+  },
   "dashboard_storage_integration_20261023": {
     "status": "dashboard-adapter-and-rendering-maintenance-no-evaluation",
     "evidence": "research/jaxatari/coordination/dashboard-storage-integration-20261023/RESULT.md",

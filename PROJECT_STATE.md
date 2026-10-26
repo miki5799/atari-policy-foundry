@@ -1,5 +1,18 @@
 # Current research state
 
+## ALE literature high-score map — 26 October 2026
+
+User-requested GPT-6-Luna literature research covers the twenty games with
+retained gameplay records. The [score map](research/ale-high-score-map-20261026/README.md)
+and [row-level evidence](research/ale-high-score-map-20261026/scores.json) separate
+published ALE policy scores, standard Atari100K results, additional-data results,
+reported human high scores and pinned human/random HNS references. Highest
+located scores are bounded by the surveyed sources, not certified current world
+records; human-world-record tables retain their historical scope. Missing
+Donkey Kong/King Kong reference fields remain explicit. Restore-assisted
+exploration archives do not substitute for evaluated policy scores. Literature
+only: no game execution, final episodes, panel reservations or policy changes.
+
 ## Consolidation documentation reduced — 23 October 2026
 
 [Current consolidation](docs/CORE_CONSOLIDATION.md) replaces chronological plans
