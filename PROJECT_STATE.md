@@ -1,5 +1,17 @@
 # Current research state
 
+## Asterix selected strong seed, 20M-frame evaluation — 26 October 2026
+
+User requested one strong original seed at up to20M native frames. Seed850019
+(original800K return4,563,000) is deliberately reused with unchanged frozen
+policy5b790ceb…735a30 and original v2 runtime/evaluator source. Repeat4/sticky0.25,
+5M-decision guard; natural game over ends early. Selected-seed diagnostic only,
+no new learner, fresh panel or aggregate. Python patch/assets changed since the
+original run; source/package identity and an800K score reproduction gate are
+recorded in [reservation](research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/README.md).
+Live evidence: `.runs/_diagnostics/asterix-20m-selected-seed-20261026/`.
+
+
 ## ALE literature high-score map — 26 October 2026
 
 User-requested GPT-6-Luna literature research covers the twenty games with
