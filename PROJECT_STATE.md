@@ -10,6 +10,7 @@ no new learner, fresh panel or aggregate. Python patch/assets changed since the
 original run; source/package identity and an800K score reproduction gate are
 recorded in [reservation](research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/README.md).
 Live evidence: `.runs/_diagnostics/asterix-20m-selected-seed-20261026/`.
+Launched16:52UTC, PID42140; lifecycle and per-1K-decision results update there.
 
 
 ## ALE literature high-score map — 26 October 2026

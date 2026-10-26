@@ -1,6 +1,6 @@
 {
   "asterix_selected_seed_20m_20261026": {
-    "status": "reserved-before-execution",
+    "status": "launched-consumed-seed-reuse",
     "game": "asterix",
     "run_id": "asterix-20m-selected-seed-20261026",
     "parent_run_id": "jaxatari-asterix-sol-high-20260907-01",
@@ -15,7 +15,10 @@
       "Python patch version 3.12.13 to 3.12.14; package versions unchanged",
       "Original-like shared sprites installed 2026-09-08 replace original alternative sprites; identity is recorded and 800K-frame score must reproduce before continuing"
     ],
-    "reserved_at": "2026-10-26T16:50:49.475180+00:00"
+    "reserved_at": "2026-10-26T16:50:49.475180+00:00",
+    "started_at": "2026-10-26T16:52:19.555479+00:00",
+    "pid": 42140,
+    "launch_evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/LAUNCH.json"
   },
   "ale_high_score_literature_map_20261026": {
     "status": "literature-only-no-game-execution",
