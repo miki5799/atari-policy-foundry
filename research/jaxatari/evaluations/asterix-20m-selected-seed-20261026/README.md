@@ -26,3 +26,10 @@ terminal outcome. No full observation history or gameplay video is recorded.
 The retained original interpreter is absent, so this explicitly declared
 supplemental replay does not silently resume the historical supervisor. The
 small local wrapper invokes the hash-verified original final-episode function.
+
+## Original horizon reproduced
+
+The running episode reproduced exactly 4,563,000 at 800,000 native frames
+(200,000 decisions), recorded at 16:55:50 UTC. It then continued beyond the
+original guard: the observed 864,000-frame score was 4,922,500. See
+`REFERENCE_CHECKPOINT.json`; this remains one selected seed, not a new panel.
