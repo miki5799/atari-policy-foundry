@@ -5,6 +5,8 @@
   "tools": [
     "tools/run_core.py",
     "tools/run_scaffold.py",
+    "tools/run.py",
+    "tools/evaluate.py",
     "tools/run_study_queue.py",
     "tools/sqlite_runs.py",
     "tools/archive_run.py",

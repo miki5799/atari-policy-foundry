@@ -1,5 +1,20 @@
 # Gemeinsamer Run-Speicher
 
+## Vereinfachte Konfiguration — 26. Oktober 2026
+
+[Lernkonfiguration und Evaluationsprotokoll](RUN_CONFIGURATION.md) sind jetzt
+getrennte Eingaben. Ein neuer Lernrun hat keine technische Studienzugehörigkeit
+und reserviert keine Finalseeds. Seine Policy kann durch unabhängig reservierte
+Evaluationen referenziert werden; deren Evidenz liegt ebenfalls unter
+`.runs/<spiel>/<id>/`, mit `record_type: evaluation`. Studien dürfen bestehende
+Runs und Evaluationen referenzieren, ohne deren Metadaten zu ändern.
+
+Die neuen `run`-/`evaluation`-Ausführungsrouten sind noch nicht installiert.
+Die folgenden datierten Routen und Reservierungen bleiben unverändert.
+Lokale `run inspect|export|split|restore` und `evaluation inspect` sind verfügbar.
+Kein neuer Run, keine Evaluation und keine Reservierung wurden für diesen Umbau
+ausgeführt. [Prüfung und Einschränkungen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
+
 Seit dem Cutover vom 19. Oktober 2026 gehört Forschungsevidenz zur gemeinsamen
 Git-Installation, nicht zu einem Entwicklungsworktree. Aktuelle Durchführung
 und Prüfbelege: [Migration](../research/jaxatari/coordination/STORAGE_EVIDENCE.md)

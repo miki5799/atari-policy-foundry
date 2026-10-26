@@ -1,6 +1,6 @@
 # Konsolidierung: aktueller Stand
 
-Stand: 23. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabenliste.
+Stand: 26. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabenliste.
 
 ## Umgesetzt
 
@@ -14,13 +14,17 @@ Stand: 23. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabe
   Pythonumgebung und jeweils eigene Learner-Capsule bleiben getrennt.
 - Paketcode auf main: 33b228a7/0a5a85b1; Einstiegsbereinigung: 2ab37c16.
   Kein produktives Paket aktiviert; bestehende Routen und Pins unverändert.
+- [Vereinfachte Konfiguration](RUN_CONFIGURATION.md): vier wissenschaftliche
+  Runabschnitte, unabhängige Evaluationen und erzeugter Ausführungsnachweis.
+  Studien referenzieren Evidenz ohne technische Runmitgliedschaft.
+  Implementiert und synthetisch geprüft; noch keine produktive Umschaltung.
 
 ## Offen und bewusst zurückgestellt
 
-1. Experimentrezeptur in eigener Session klären. Benannte, oft spielgebundene
-   Profile und aufgelöste Runrezepte existieren; configs/experiments noch nicht.
-   Weniger Profile plus Parameter sind eine Diskussion, kein beschlossener Umbau.
-2. Erst danach produktive Paketauswahl und Umschaltung festlegen.
+1. Die auf Nutzerwunsch umgesetzte Vereinfachung gemeinsam prüfen;
+   [Bestandsabgleich und Grenzen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
+   Historische Verträge sind erhalten; ihre Archivierung ist nicht beschlossen.
+2. Danach produktive Quellen-/Paketauswahl, Qualifikation und Umschaltung festlegen.
 3. Weitere A2/A3- und v3/v4-Kombinationen nach konkretem Forschungsbedarf prüfen.
    Katalogeintrag bedeutet keine reale Ausführungsqualifikation.
 4. [Dashboard-Aufgaben](DASHBOARD_PLAN.md) separat bearbeiten.

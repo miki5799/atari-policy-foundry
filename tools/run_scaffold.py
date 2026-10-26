@@ -140,6 +140,13 @@ def main():
         if not args.family:
             parser.error("Choose a scaffold family or use --list")
         arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
+        # Configuration inspection/export is local and never needs a production
+        # installation change. Mutating starts still use the exact routed source.
+        read_only = {'run': {'inspect', 'export', 'split', 'restore'}, 'evaluation': {'inspect'}}
+        if args.family in read_only and (arguments[:1] and arguments[0] in read_only[args.family]
+                or any(arg in ('-h', '--help') for arg in arguments)):
+            tool = Path(__file__).resolve().parent / ('run.py' if args.family == 'run' else 'evaluate.py')
+            return subprocess.run([sys.executable, '-B', str(tool), *arguments]).returncode
         family, arguments = future_start_route(args.family, arguments)
         root, source, entrypoint = route(root, family)
         library = root / ".local/jaxatari/run-storage-runtime/run_storage.py"
@@ -162,9 +169,9 @@ def main():
         # Outer postprocessing leaves installed execution pins and recipes intact.
         # Never runs for inspect/reserve/help or while the owned execution lives.
         run_id = None
-        if arguments[:1] == ['start'] and '--run-id' in arguments:
+        if family != 'evaluation' and arguments[:1] == ['start'] and '--run-id' in arguments:
             run_id = arguments[arguments.index('--run-id') + 1]
-        elif arguments[:1] == ['execute'] and len(arguments) == 2:
+        elif family != 'evaluation' and arguments[:1] == ['execute'] and len(arguments) == 2:
             run_id = Path(arguments[1]).name
         if run_id and not any(x in arguments for x in ('--help', '-h')):
             archive_tool = (source if packaged else root) / 'tools/sqlite_runs.py'

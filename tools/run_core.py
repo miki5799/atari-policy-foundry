@@ -56,7 +56,11 @@ def main():
         print(directory, flush=True)
         if args.command == 'reserve': return
         args.directory = directory
-    recipe,reservation=load_reserved(args.directory)
+    return execute_directory(args.directory)
+
+
+def execute_directory(directory):
+    recipe,reservation=load_reserved(directory)
     from jaxatari_harness.backends.factory import build_backend
     from jaxatari_harness.autonomous import AutonomousRun
     from jaxatari_harness.evaluation import SubprocessFinalEvaluator
@@ -69,13 +73,13 @@ def main():
         from jaxatari_harness.identity import snapshot
         def identity_provider():
             return {**snapshot(), 'source_commit': reservation['source_commit']}
-        run = SearchRun(args.directory, FreshCodexGenerator(profile, reservation['generation_config']),
+        run = SearchRun(directory, FreshCodexGenerator(profile, reservation['generation_config']),
             SubprocessFinalEvaluator(reservation['python']), reservation=reservation,
             identity_provider=identity_provider)
     else:
         backend=build_backend(recipe,reservation,
             [Path(__file__).resolve(),install_root()/'PROJECT_STATE.md',local_root()/'upstream/pyproject.toml'])
-        run=AutonomousRun(args.directory,backend,SubprocessFinalEvaluator(reservation['python']),
+        run=AutonomousRun(directory,backend,SubprocessFinalEvaluator(reservation['python']),
             reservation['evaluation_seeds'],reservation=reservation)
     try:
         execute_registered(recipe,run,reservation)

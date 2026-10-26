@@ -1,0 +1,1667 @@
+{
+  "date": "2026-10-26",
+  "scope": "Retained root-level recipe-schema run directories, read only. Historical branch/source inventories are not silently treated as current production.",
+  "recipe_count": 28,
+  "method_counts": {
+    "interactive": 13,
+    "rollout": 12,
+    "autonomous-trajectory": 1,
+    "search-revision": 1,
+    "search-independent": 1
+  },
+  "policy_formats": {
+    "single-file": 28
+  },
+  "lossless_restorations": 28,
+  "new_compiler_learning_semantics_match": 25,
+  "compared_learning_fields": [
+    "public_api",
+    "policy_format",
+    "action_repeat",
+    "sticky_probability",
+    "startup_noops",
+    "native_seed_mapping",
+    "upstream_commit",
+    "history_capacity",
+    "learning_native_frames",
+    "learning_seconds",
+    "selection",
+    "capabilities",
+    "panels",
+    "completion",
+    "resource_contract",
+    "return_aggregation"
+  ],
+  "records": [
+    {
+      "run": "expdesign-donkeykong-free-20261020-01",
+      "path": ".runs/donkeykong/expdesign-donkeykong-free-20261020-01/recipe.json",
+      "original_recipe_sha256": "db786ef4cfc2a3e55f53355345ab633289a89cfda63b3f4443d3efc3bb211f1b",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            }
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "expdesign-donkeykong-rollout-20261020-01",
+      "path": ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/recipe.json",
+      "original_recipe_sha256": "cdf855b1df41c00575119c545acf0dc3bb7140afb4f399e0d953ce5ca0db623e",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            },
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "nofolds-donkeykong-free-20261020-01",
+      "path": ".runs/donkeykong/nofolds-donkeykong-free-20261020-01/recipe.json",
+      "original_recipe_sha256": "a5747564c25885ce91b773896bf2993d361818db0184fc2d35b526490450d135",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 1
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-donkeykong-broad8-free-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "eb6884f2a1f8fb5ebe87eccb675b0c6b7c46424349bc7a394fcc84712c081b71",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 1
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-donkeykong-broad8-rollout-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "a545c46467ebdad4846de118acf4b1248c89d75450e0a3860f4b0301efd4f67f",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 1
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-donkeykong-fixed0-free-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "419c3cc93c395df3aa4abd229d55964a21465b72ce5b472b8909c6dabf781359",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 1
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-donkeykong-fixed0-rollout-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "fb6249635b491a242939abdbe7e9b801bb56b113a7e74aeedb25e328e74cd667",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "donkeykong",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 1
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-frostbite-broad8-free-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "7bf47d66cd22f2dd458e03e7143dbda6f7f3abc082493d42940ad1a9de59258b",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "frostbite",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-frostbite-broad8-rollout-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "f7759ef2a168e751cd40e1c9475c069e82f78d1a1aec6d663f0d0f177e5b783f",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "frostbite",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-frostbite-fixed0-free-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "29083f0beb3e145de93a6ccf923a11b52189d176e9828d233f20cb889cb6894b",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "frostbite",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "78edf0a25498f03653d7e3e48396b493a159c5c7382d94b15a0f27238a3b113c",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "frostbite",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "expdesign-kangaroo-free-20261020-01",
+      "path": ".runs/kangaroo/expdesign-kangaroo-free-20261020-01/recipe.json",
+      "original_recipe_sha256": "f0dbf884674623fca45eb4e5813173215807ee5362e68cd18197d7478b5b5bf9",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kangaroo",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            }
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "expdesign-kangaroo-rollout-20261020-01",
+      "path": ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/recipe.json",
+      "original_recipe_sha256": "8db3e27e1e1d921cc06d517e33c079c4f3efc5a703a0297c57606cb1dfe88234",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kangaroo",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            },
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "core-qual-autonomous-20261020-01",
+      "path": ".runs/kingkong/core-qual-autonomous-20261020-01/recipe.json",
+      "original_recipe_sha256": "9968d58cf20bf9d1dfcc681bcb15132e046375773ac64574685531d92481b5d9",
+      "restores_original": true,
+      "technical_only": true,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0,
+              1
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "autonomous-trajectory",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              ]
+            }
+          },
+          "budget": {
+            "frames": 4000,
+            "seconds": 900
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 2
+          },
+          "frames": 100
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": false,
+        "reason": "new runs support interactive, rollout, sessions, system-identification",
+        "preservation": "Exact historical runtime contract remains in split runtime and can be restored; legacy routes stay installed."
+      }
+    },
+    {
+      "run": "core-qual-search-r-20261020-01",
+      "path": ".runs/kingkong/core-qual-search-r-20261020-01/recipe.json",
+      "original_recipe_sha256": "246923340a7a7ec0e62ca4f6fab1921e6c27598d4d73025806363422628eda73",
+      "restores_original": true,
+      "technical_only": true,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "search-revision",
+            "validation": {
+              "validation-a": [
+                [
+                  5
+                ]
+              ],
+              "validation-b": [
+                [
+                  6
+                ]
+              ]
+            },
+            "candidates": 4
+          },
+          "budget": {
+            "frames": 4000,
+            "seconds": 900
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 2
+          },
+          "frames": 100
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": false,
+        "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']",
+        "preservation": "Exact historical runtime contract remains in split runtime and can be restored; legacy routes stay installed."
+      }
+    },
+    {
+      "run": "core-qual-search-s-20261020-01",
+      "path": ".runs/kingkong/core-qual-search-s-20261020-01/recipe.json",
+      "original_recipe_sha256": "6dd04d753dd1bb6852bfa5c147683df53bbd849d61d79f13d529c0c18971096d",
+      "restores_original": true,
+      "technical_only": true,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "search-independent",
+            "validation": {
+              "validation-a": [
+                [
+                  5
+                ]
+              ],
+              "validation-b": [
+                [
+                  6
+                ]
+              ]
+            },
+            "candidates": 4
+          },
+          "budget": {
+            "frames": 4000,
+            "seconds": 900
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 2
+          },
+          "frames": 100
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": false,
+        "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']",
+        "preservation": "Exact historical runtime contract remains in split runtime and can be restored; legacy routes stay installed."
+      }
+    },
+    {
+      "run": "expdesign-kingkong-free-20261020-01",
+      "path": ".runs/kingkong/expdesign-kingkong-free-20261020-01/recipe.json",
+      "original_recipe_sha256": "186a43bceb0cbcc954b45f817c2116f80fc2e5da8ad9e624a6343e2f527571e9",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            }
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "expdesign-kingkong-rollout-20261020-01",
+      "path": ".runs/kingkong/expdesign-kingkong-rollout-20261020-01/recipe.json",
+      "original_recipe_sha256": "d20b47c120e55fc2a7e5f72a51ad230af85b7022005cf6cc75f0aaa812d92254",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "validation": {
+              "validation-a": [
+                [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              ],
+              "validation-b": [
+                [
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ]
+            },
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "fixed0-kingkong-free-20261020-01",
+      "path": ".runs/kingkong/fixed0-kingkong-free-20261020-01/recipe.json",
+      "original_recipe_sha256": "f66adcb7de56a8f60c81fc7978ed32c9122bb8e6daf5f4cc65c007f48b3ead12",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "fixed0-kingkong-rollout-20261020-01",
+      "path": ".runs/kingkong/fixed0-kingkong-rollout-20261020-01/recipe.json",
+      "original_recipe_sha256": "1bb7a701e78c23e077bf027b01ac76977a180ac0b63b589a17430aeea8129ec0",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "kingkong",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-mspacman-broad8-free-20261021-01",
+      "path": ".runs/mspacman/seedaccess-mspacman-broad8-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "2d55ac614d833cd70ae9a8c018e8bbcaa4ca10da8b880f997234074febd398ac",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "mspacman",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-mspacman-broad8-rollout-20261021-01",
+      "path": ".runs/mspacman/seedaccess-mspacman-broad8-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "5d41518c6fc59c464977d976001d8b84276492c90a9f33c86409714223bddb9b",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "mspacman",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-mspacman-fixed0-free-20261021-01",
+      "path": ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "7b5b87210262499febd3e33367a2a0a9aa7dd3d794c0db8ed2bc3095d96a29e0",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "mspacman",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+      "path": ".runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "f7c0e24583b76c1d2aee628390cc3548de14454089f22ae664b4326b32cb6cd5",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "mspacman",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-seaquest-broad8-free-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "4bfb46a98a59ab36e48af89cce7dd17af24f60bb1db09529c633822e25c6feb0",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "seaquest",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-seaquest-broad8-rollout-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "93b5cc442e2f325c4e2ee7c4a2f393c3f75b877d30481f7154e1fb789db0db86",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "seaquest",
+            "starts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-seaquest-fixed0-free-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/recipe.json",
+      "original_recipe_sha256": "dc42d04f689f53948946a1dfa45849ed4f36a5cc99674ba0c94fcc904b8d2d27",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "seaquest",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "interactive"
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    },
+    {
+      "run": "seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/recipe.json",
+      "original_recipe_sha256": "de8344a9ee51ebe7e0b9368d8e4e8e0b25654853a3173566345c92d7893f6024",
+      "restores_original": true,
+      "technical_only": false,
+      "view": {
+        "run": {
+          "task": {
+            "game": "seaquest",
+            "starts": [
+              0
+            ]
+          },
+          "learner": {
+            "model": "gpt-6.1-sol",
+            "reasoning": "xhigh"
+          },
+          "method": {
+            "profile": "rollout",
+            "rollout_frames": 100000
+          },
+          "budget": {
+            "frames": 1000000,
+            "seconds": 7200
+          }
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "policy_format": "single-file",
+      "new_compiler": {
+        "accepted": true,
+        "learning_field_differences": {},
+        "context_catalog_and_adapter_match": true,
+        "protected_cap_note": "Generated ceiling equals largest actual protected fold (one if none); historical unused ceilings may be eight.",
+        "comparability_scope": "Selected learning semantics and identities match. Generated instructions/interface bytes and separate evaluation lifecycle differ; no empirical interchangeability claim."
+      }
+    }
+  ],
+  "protected_file_sha256_before_and_after": {
+    ".local/jaxatari/run-registry.json": "3f95ea436e991980db7912b750ab7085af44048bbfe3e84f6e34893b651224fc",
+    ".local/jaxatari/run-storage-routing.json": "baef16495a2effee9a760947e44a9b24dc50a4b9c7b1200922eab61e853a65fe",
+    ".runs/donkeykong/expdesign-donkeykong-free-20261020-01/recipe.json": "d460e4fa62ef655b1e5faacaa87193a400e3bdfc21c0ff177582ea5fd550c592",
+    ".runs/donkeykong/expdesign-donkeykong-free-20261020-01/reservation.json": "083ede7a903392bf2590b9655da95847b4d4f154ff0865b7f76b063f49961079",
+    ".runs/donkeykong/expdesign-donkeykong-free-20261020-01/private/status.json": "2bda0fc249dd9ac5f0fadf0e28e2237686f8b02c8fe86c36f5096678385935b7",
+    ".runs/donkeykong/expdesign-donkeykong-free-20261020-01/private/frozen/freeze.json": "a08b62aa4ddafa4219352c18f48a80a9a1ab688c7459c203804b0aff7cccf46e",
+    ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/recipe.json": "3eba054cc2acc4b2b1dff9b018e754f974a6ec801e93cc15958d2349073673e4",
+    ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/reservation.json": "e4840948ed50aba3de3738ad74ee47ba9a612299d80d99f9fd5c95bad137e3f9",
+    ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/private/status.json": "dc11b9cfb1642dc622fbd4b8379bf79d9c84b0954aae270d1b618ee093575183",
+    ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01/private/frozen/freeze.json": "457f6331a685c4fcc56bcee3e9ec7122fe0038ad5c1e404f6ab14d77fe6a3b8f",
+    ".runs/donkeykong/nofolds-donkeykong-free-20261020-01/recipe.json": "3f51db981ebeddefaea644bc1e463e21ef02dbd088bcc737d46b95542af271dd",
+    ".runs/donkeykong/nofolds-donkeykong-free-20261020-01/reservation.json": "acba1302e54e2252539f0387e134d96652e90e1f30a363a1a89ed44994f145d6",
+    ".runs/donkeykong/nofolds-donkeykong-free-20261020-01/private/status.json": "bbd3a05c6876e622f4151a1152c9a6b8b01c39a8c317e5249a8522c6212040e9",
+    ".runs/donkeykong/nofolds-donkeykong-free-20261020-01/private/frozen/freeze.json": "5c7650927b47c783575df577b0bfc6a0667c5c8c6f20f04d94e3d93c5b60a824",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01/recipe.json": "0f12f552a939058c58254f805e531680d5817f8ae57b407d9589cdb998f7b55b",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01/reservation.json": "993229c9d6cd64424165904aaa1cc2603e3529ab75d9b27120aa01dc785b2a54",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01/private/status.json": "6bbf178554d035c8896592e02eea23f227b9c55744f1d7c949880c317fbbcd77",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01/recipe.json": "00dfef6f970a8938c4577386a0d7bf285e2cdc5ef8eb5cb36b8a638ec5930ff2",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01/reservation.json": "2c9642de5b55527d8171197df526c32adfbe210a75dc871d5967f36b313698b5",
+    ".runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01/private/status.json": "7be63009c0aab4fe7d7162c45449d918f2bc27a45e6f70db9ae9f53ab7e06a3c",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01/recipe.json": "6d28c268d56e4adc3098f823d405983b68fbaf48ca59ed00d85f7d3bd0c48ffa",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01/reservation.json": "f8536fa1242a508cd8912ebd1f287efc123682d853b3f0a0891abc8c229414c2",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01/private/status.json": "4ec47cb173f915a3f3f197dd59fc63d5a91cbf62db8b651a811f4996b6253d0b",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01/recipe.json": "4a916f986a98ce52054d8448824f73715883fcb842209c8f8a1a3b9e2bc7d393",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01/reservation.json": "0622e754aae3f29520568713d9875cb3a311827d542d93efc38b58b6cac28811",
+    ".runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01/private/status.json": "4e6f6608854390658ccd17b29c1584e73a7b1a58029d084e0968f996cc5d6080",
+    ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/recipe.json": "02f4a55e7bf0a2a11e8d7d7ca69aa5ed1632da863bd448c35d6d507bd410e824",
+    ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/reservation.json": "4034fe1623c292e550331bc56ff10eb1eb63c2a4354801bc4f9d0e47890d1937",
+    ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/private/status.json": "053a264969f36d2a80089939a8abff82c3e915496ff8885ba53650240a7d3281",
+    ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01/private/frozen/freeze.json": "c179f4691ca17d3cda97e207be23522fc21b2bec7022494f5d0294344ca48761",
+    ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/recipe.json": "e7891a427245a9f88e0b8de086e6f86773fc2b7a843a82db4f582a99c91c9b74",
+    ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/reservation.json": "65060b51dc86f0d09357ec5f2a2e43b388cb91f730f19f0fd8d7e50f5d956094",
+    ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/private/status.json": "1234489f1c145e85f826b80b1ec835981eac6384fe4430346fc13515488a963d",
+    ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01/private/frozen/freeze.json": "a2d234f3ed94eb142e8e058532d59b18b0b0ea435a7227274249447659bab3f0",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01/recipe.json": "772846c0b4fde687dad7c99e22b734d6e3f277cfd4c5b620969f259f79a4282b",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01/reservation.json": "02f73fca7a508abdd5bbb541de99c4ec8c339564c3e7a5d1ee26b61527249c74",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01/private/status.json": "0fa3d4e2354bd44ee1e27503049c8d00961dd89a5493d4253c11c4db28e3a141",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01/private/frozen/freeze.json": "4fb7e10fb699d16d8b638f218031b481f8d67070b603ae89788381f0681f72e2",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01/recipe.json": "05813ae27da1cab50f85b08fe0ad67339796533218f2584ab57639153924df04",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01/reservation.json": "c8359345f5d0f329efb2fa9f15f75503590bfde85953d581f62ee1887bc12602",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01/private/status.json": "18450cae6a10a5f145a838f50f129db3cbdba9d12cc28ae00f662b63939d8ce1",
+    ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01/private/frozen/freeze.json": "ec7c89683dbbd588d2c7d84dc1eedb48ad1a087cad0ac5ab3e1d0638859be456",
+    ".runs/kangaroo/expdesign-kangaroo-free-20261020-01/recipe.json": "f2e08a8d309d85d59448f4305bb2005d82c90124fd9e0bacbbb2da585bee4fe2",
+    ".runs/kangaroo/expdesign-kangaroo-free-20261020-01/reservation.json": "c70f2bd03e92d87d93c2496135b1c7f883419026de4ac4ac327f75a26987b5b3",
+    ".runs/kangaroo/expdesign-kangaroo-free-20261020-01/private/status.json": "e02fb0de8e48227ddf2605a53e3abe2d1013fd1139b833eb5508bef85c359054",
+    ".runs/kangaroo/expdesign-kangaroo-free-20261020-01/private/frozen/freeze.json": "d700010e78e4493897c5f5406be3a6c6fb3ab4e5bb777e8904c4acd2b1c28d90",
+    ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/recipe.json": "4df6b722f4bbbc8fac697e657fffbdffffa7aec30a9ace3d82107def8f1b7341",
+    ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/reservation.json": "e545e8f458346477b1113e2f28f3527e6bd0c1b86c4628509a13bd5d1cd4caf7",
+    ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/private/status.json": "12f2a4bcbdb01cfea1b5a99540b6350866defb60fd56f0d062c44912da4aabd5",
+    ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01/private/frozen/freeze.json": "b25fc3bc4d0f297b70f1937746aa0d26727eb36621567a09d0031c1d1bd10ec3",
+    ".runs/kingkong/core-qual-autonomous-20261020-01/recipe.json": "eb426829f237cf3e51d86fc47dfe032efcc2f64f1bf3cf2b94574e70c3558334",
+    ".runs/kingkong/core-qual-autonomous-20261020-01/reservation.json": "d557ec0ef64f763f069725237d6e3fa66f017cb84682467dff9e86d731e14e62",
+    ".runs/kingkong/core-qual-autonomous-20261020-01/private/status.json": "1eb63a96dd08276a6e8e5b3f57c8706d4641bf7fb1d9dbef86ee74fa547de9bd",
+    ".runs/kingkong/core-qual-autonomous-20261020-01/private/frozen/freeze.json": "165748f39e88dd9275bdadf4cc7598476b3b2ab0699b78139ae641d7c8881f98",
+    ".runs/kingkong/core-qual-search-r-20261020-01/recipe.json": "e3d720b5454635f841041d142949c1232a10a561870b11a567d87bb508484d47",
+    ".runs/kingkong/core-qual-search-r-20261020-01/reservation.json": "353b46e2dec7dccb9786a4709d780190765c730965e62c24fa16fb68b45f51e8",
+    ".runs/kingkong/core-qual-search-r-20261020-01/private/status.json": "64d6ee6f2ebb36a6f202187ba2baaaf95277739a5c7c89f1f6868b3b989e30a3",
+    ".runs/kingkong/core-qual-search-r-20261020-01/private/frozen/freeze.json": "db0150193d92c4395011706c9600d620649b46cb65b16ec0489a2f550495075a",
+    ".runs/kingkong/core-qual-search-s-20261020-01/recipe.json": "8f3467a57c0463fc9a8c836ecb67e6fa471b4d58486bb530c457626ceef80c6d",
+    ".runs/kingkong/core-qual-search-s-20261020-01/reservation.json": "dc7123230b8eeef60f00bc384f9a97587006015b6ca72a7c710da5f98199542c",
+    ".runs/kingkong/core-qual-search-s-20261020-01/private/status.json": "0fbb64d67d9fd7b4b614b362752bba64a2b9d427a8b0636f9e37ec6e26568cb7",
+    ".runs/kingkong/core-qual-search-s-20261020-01/private/frozen/freeze.json": "02c36b6661f2cf30c0bf0fd1cbd0617ae9990a0975fe3c4d970f9e42d4037a31",
+    ".runs/kingkong/expdesign-kingkong-free-20261020-01/recipe.json": "62259e67e07a06d021616957420420681bbf21e94aace44a6bb217353abf648f",
+    ".runs/kingkong/expdesign-kingkong-free-20261020-01/reservation.json": "8d6012d12947b499ad07d86789af45b7c937bb0ee06dfba5d0f5ab770d1d0e77",
+    ".runs/kingkong/expdesign-kingkong-free-20261020-01/private/status.json": "b1a3035366e578a671d3691874fc1f73daefbe996a092aef468ea49826e74fcb",
+    ".runs/kingkong/expdesign-kingkong-free-20261020-01/private/frozen/freeze.json": "b85c92256ccdf021c05401505ebfc392809dbbda97c51b67182ca76acab79a8c",
+    ".runs/kingkong/expdesign-kingkong-rollout-20261020-01/recipe.json": "efa8340e6b4e0639e36adf32f3a752234109cfd44a3e28f0a764c1b8871c06cf",
+    ".runs/kingkong/expdesign-kingkong-rollout-20261020-01/reservation.json": "df6e3060d8edd2a2ededbc0533d169aefbc7b58171462b9f283b283772868f2f",
+    ".runs/kingkong/expdesign-kingkong-rollout-20261020-01/private/status.json": "ee17d48aa22d3495862f952d454db967233af99692bdf6e3c1bed95a723247bb",
+    ".runs/kingkong/expdesign-kingkong-rollout-20261020-01/private/frozen/freeze.json": "00e31200a930d51fa35965ed96091709f75661ac1fb8356273e23c18ba1d0d3b",
+    ".runs/kingkong/fixed0-kingkong-free-20261020-01/recipe.json": "6ac3650984b0693b7d6ba65445a7774a33cafe2dd4757695e3a33cb736e9f192",
+    ".runs/kingkong/fixed0-kingkong-free-20261020-01/reservation.json": "78b2631609549abedfff59e5039917ea6688bb113152a19a40f713d654cb6894",
+    ".runs/kingkong/fixed0-kingkong-free-20261020-01/private/status.json": "51f163f009d18bd21a6e3ec215a0bbc8bb892acd584d980e10b6587504bbeb88",
+    ".runs/kingkong/fixed0-kingkong-free-20261020-01/private/frozen/freeze.json": "9ccb90979433a72bd032717e3ef2c7404ee09296f797f892bdecf677f50d419b",
+    ".runs/kingkong/fixed0-kingkong-rollout-20261020-01/recipe.json": "ef9a4752692e0c8e9cbe4961d2a9ae172d039613613ffb52ca3ce8d05f32007b",
+    ".runs/kingkong/fixed0-kingkong-rollout-20261020-01/reservation.json": "d6ecdf5d2fdc5f5c5b3159f3e73ace36977d32dba07402f9918efd639ebf1584",
+    ".runs/kingkong/fixed0-kingkong-rollout-20261020-01/private/status.json": "5b42f619959c8399a32388a45c8615d9400e2049b4ea892bf14059c2a22a35df",
+    ".runs/kingkong/fixed0-kingkong-rollout-20261020-01/private/frozen/freeze.json": "1ff100c5e76d14d2e947f47fa111fce9cb0f08f2ed5291273d570d343eb784d0",
+    ".runs/mspacman/seedaccess-mspacman-broad8-free-20261021-01/recipe.json": "7783d8ee1df0311caab7b89bd25d10f59d1b53ba70737b8ef0df0b5006fbba16",
+    ".runs/mspacman/seedaccess-mspacman-broad8-free-20261021-01/reservation.json": "4a8bd7af9b8cb8caa5b24eae2c3fe608552891e91a081441123158f377ac888b",
+    ".runs/mspacman/seedaccess-mspacman-broad8-free-20261021-01/private/status.json": "73a6c652c40f5e25485718264328cc7f7cbe1ecdda6d882526e2ab5e23a5206a",
+    ".runs/mspacman/seedaccess-mspacman-broad8-free-20261021-01/private/frozen/freeze.json": "c264ae9219abeffa60dd4b0ff53fa76cc9ad032220530a014559527e1311b289",
+    ".runs/mspacman/seedaccess-mspacman-broad8-rollout-20261021-01/recipe.json": "963cb2e67d039f32b9d53071c207449f241c764e4a2d4f589ae9896624663d0f",
+    ".runs/mspacman/seedaccess-mspacman-broad8-rollout-20261021-01/reservation.json": "1954175540b0ab3065b00c15f7bf833241327a8784968377c35e6bfdd326a7f0",
+    ".runs/mspacman/seedaccess-mspacman-broad8-rollout-20261021-01/private/status.json": "caabea5908e03af775fa30fdd8ef36e1b03f2ca6d2a20333d1b6d0e1908dcfb8",
+    ".runs/mspacman/seedaccess-mspacman-broad8-rollout-20261021-01/private/frozen/freeze.json": "fe3680bdfbbf940fa756d6b1acf662f258d65afa480ffcacd93d3e4bc9541c82",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/recipe.json": "e7c40208eae332560a8cc4e44618fbb3811c8c802e2ad61f5775318a91e95aa7",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/reservation.json": "620aadc21a12d23380078e1eff283ff319a5ad740e44ebca52823c0735e1f937",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/status.json": "92028afdf820fc01238ff6f0ea8cedd73d482e50cd2c592ef2d7f1567184c075",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/frozen/freeze.json": "87f78120677fe6de59d8c0c6942710ccebdb199ea64ab5b73e2c73066706f5b1",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/recipe.json": "ffd8ebe48e4d0984b05e3bf84c353b51436251d6b21457b7e044e30741097a47",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/reservation.json": "3f84065185f3737cfa8015367fbbc4385aeb42a9c9ef538ce7be31cf03cfa784",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/private/status.json": "ffdb772d7c4674ee39534c4ad0a78a47f617bbc25bdef8eeeb361d2273113086",
+    ".runs/mspacman/seedaccess-mspacman-fixed0-rollout-20261021-01/private/frozen/freeze.json": "be6b80ed38482c10d44f7cc3a5d7dc326f32d64523ec3e0ec52856339f86f527",
+    ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/recipe.json": "a22ba1c736734adb9a9b0cd244897a5ed55b5a5bc7894fbf17ecdd63e2ad097e",
+    ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/reservation.json": "1235119ff6f475a5a11e5c006f6da7133a30ace89dc4509263d8db7731c2f7be",
+    ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/private/status.json": "25def7d90e82da52feb5f7694c3dbce433eba9dea730fbca80fab00365d79ec6",
+    ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01/private/frozen/freeze.json": "2a64fbf09c8d8f82c5a5e5937b7dfc5c7cdd6fd5c39fdfc375f3f9d782907923",
+    ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/recipe.json": "7a82c9ec4f2fd53aa16f32aad66999547200be70fb7cddce1ff4225ccd718bb6",
+    ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/reservation.json": "77933f95267dd05f979b2cd0e6edd43fbf33fdf4f7dc8d18411fae5c6f60cddc",
+    ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/private/status.json": "a90640ddd972ad26c9047a77c4ab2582b337ea794c2f44ef07a25788190210bf",
+    ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01/private/frozen/freeze.json": "88a627dd6a2ce1d04804aaeaa364d58fbe0f36e37a990154b919f56f77a7459f",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/recipe.json": "387813518973fa42cdfd9fa3811017917dba26ce97f22d574b21e4c4e546f762",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/reservation.json": "90c0474f8831716c40e017fa4b36f24e1a807e59c5e55c1fa71a8c9d599a6bd1",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/private/status.json": "855036f2b6345dce59e683aee830708ac19f805a57e28ca3873bda382dabeaef",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01/private/frozen/freeze.json": "117f2f1bb286bb3bdbd8f2f19d43145a9f92abfda2abe008f835ed04aaaff998",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/recipe.json": "fe262a65a1d9d1b00fe4557a7690325f30737a51677238516e5baf2240980d03",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/reservation.json": "7cf034f3e4f8085c72eee7a8af9c26591e21f47992b49dea5edd49e5c1ecd888",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/private/status.json": "866f56681fa562d63dfe61a185361c202ad4e31c33b0935d9bc8aac50fc54cdd",
+    ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01/private/frozen/freeze.json": "ca6036543948fa3a5a246136f17a8e7a8f73fcd09e2d08eae4c9fda075a31f44"
+  },
+  "unchanged_registry_and_routing": true,
+  "new_native_game_frames": 0,
+  "new_final_episodes": 0,
+  "new_real_reservations": 0,
+  "learner_model_calls": 0
+}

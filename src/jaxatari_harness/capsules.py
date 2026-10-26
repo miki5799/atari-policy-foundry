@@ -108,6 +108,9 @@ def export(recipe: ResolvedRecipe, capsule_dir, *, assets_root=None):
     Substitutions match each pinned ``prepare.py``. This operation neither
     allocates seeds nor creates a private config, broker, environment or learner.
     """
+    if recipe.as_dict().get('schema_version') == 2:
+        from .simple_capsule import export as export_current
+        return export_current(recipe, capsule_dir)
     profile = recipe.as_dict()["profile"]
     profile_id = profile["id"]
     entry = catalog().get(profile_id)

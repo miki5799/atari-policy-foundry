@@ -1,5 +1,19 @@
 # Current research state
 
+## Simplified run configuration — 26 October 2026
+
+User-authorized simplification implements four scientific run sections
+(`task`, `learner`, `method`, `budget`), independent evaluation protocols and
+generated runtime evidence. Studies reference runs/evaluations without runtime
+membership. [Fields and examples](docs/RUN_CONFIGURATION.md);
+[changes, inventory and limits](research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
+All28 retained recipe-schema records round-trip losslessly;25 match selected
+learning semantics in the new compiler. The three technical paper contracts
+stay on their existing interfaces. Synthetic boundary/lifecycle/package checks
+only; no learner/model calls, game frames, real reservations, production source
+activation or historical evidence edits. Production installation and native
+qualification remain pending; this supersedes the earlier open design item.
+
 ## ALE literature high-score map — 26 October 2026
 
 User-requested GPT-6-Luna literature research covers the twenty games with
