@@ -1,5 +1,18 @@
 # Current research state
 
+## Recipe expressiveness review — 27 October 2026
+
+Review on `recipe-simplification`, not production adoption. The
+[analysis and mapping matrix](research/jaxatari/coordination/recipe-expressiveness-20261027/RESULT.md)
+compare historical scaffold families, later experimental conditions and both
+recipe interfaces. Static resolution covers146 catalogued profiles (155 profile
+files);81 small projections compile, which does not establish parity. A Free
+configuration without protected folds changes its asynchronous evaluation
+protocol; this limits the earlier selected-field25/28 comparison below.
+Versioned prompts/tools, feedback/controller/selection conditions and learner
+context need fuller expression than the four simplified names. No code fix,
+activation, learner/model call, game frame or real reservation in this review.
+
 ## Simplified run configuration — 26 October 2026
 
 User-authorized simplification implements four scientific run sections

@@ -1,0 +1,1945 @@
+{
+  "scope": "Static recipe resolution/projection and resource-free constructor inspection; not execution qualification or equivalence proof. Fixed model/reasoning are audit inputs, not a claim about every historical learner.",
+  "branch": "recipe-simplification",
+  "inspected_commit": "c1b6e15233687ec0ad13a2240de4b49f18c9bbe3",
+  "source_sha256": {
+    "configs/scaffolds/catalog.json": "499c364e0a5a9dde7014385ce49cdd5e6ca622e345f887467532ea6238c6e290",
+    "src/jaxatari_harness/recipes.py": "2da5e9cfb284cf469e3e38fd2fd1cbf3b93807af51cae7d82bb88ffe132004b1",
+    "src/jaxatari_harness/configuration.py": "0f115176d0afe90b0bebb5767f6b1395464a840ea8e3caeb26e7becb2a4ca4c2",
+    "src/jaxatari_harness/simple_capsule.py": "df61e8face0fcb80f3251fd58e6e99467fbad77587fc6cba66f3e3df12e11262",
+    "src/jaxatari_harness/broker.py": "0ea6a29e7c742699d03c891be4bf957e09ac2c9b9f902cd3163e102bf8e162c0",
+    "src/jaxatari_harness/capabilities/evaluations.py": "212d2e0e9c6cde390170ce9ca228e181151c095c16840a5c676aa25904dc332e",
+    "src/jaxatari_harness/capabilities/interaction.py": "49ba755d41d4eaaa66a0c59f30361cbe1e3af97b4b4d698abeae3937b2e5b3fe"
+  },
+  "counts": {
+    "resolved": 146,
+    "exact_restore": 146,
+    "accepted_projection": 81,
+    "rejected_projection": 65
+  },
+  "profile_json_files": 155,
+  "uncatalogued_profile_files": [
+    "a3-kangaroo-source-v1",
+    "a31-kangaroo-source-v1",
+    "a32-kangaroo-source-v1",
+    "foundation-voluntary-journal-frostbite-source-v1",
+    "pi-foundation-frostbite-source-v1",
+    "v412-kangaroo-source-v1",
+    "v413-kangaroo-source-v1",
+    "v414-kangaroo-source-v1",
+    "v42-kangaroo-source-v1"
+  ],
+  "profile_field_occurrences": {
+    "action_repeat": 146,
+    "asynchronous_evaluation": 13,
+    "backend": 146,
+    "backend_options": 15,
+    "broker_state_contract": 4,
+    "capabilities": 146,
+    "capsule": 146,
+    "completion": 146,
+    "completion_contract": 4,
+    "completion_contract_sha256": 4,
+    "completion_revision": 4,
+    "completion_source_closure": 4,
+    "controller": 146,
+    "derived_from": 34,
+    "deterministic_donkeykong_contract": 3,
+    "deterministic_kangaroo_contract": 3,
+    "deterministic_pong_contract": 4,
+    "evaluation_protocol": 41,
+    "final_episode_native_frames": 36,
+    "final_max_decisions": 146,
+    "final_panel_contract": 115,
+    "final_panel_size": 146,
+    "final_timeout_seconds": 146,
+    "fixed_development_kingkong_contract": 2,
+    "frozen_research_artifacts": 123,
+    "game": 146,
+    "generation_context": 4,
+    "generation_tools": 4,
+    "history_capacity": 134,
+    "hns_reference": 15,
+    "hns_reference_status_field": 51,
+    "id": 146,
+    "information_contract": 4,
+    "information_contract_sha256": 4,
+    "information_source_closure": 4,
+    "interaction_contract": 28,
+    "iqm_required_count": 15,
+    "journal_contract": 3,
+    "journal_failure": 3,
+    "learner_context": 39,
+    "learning_native_frames": 146,
+    "learning_seconds": 146,
+    "minimal_contract": 12,
+    "native_seed_mapping": 146,
+    "panel_assignment": 4,
+    "panel_contract": 146,
+    "panels": 146,
+    "paper_profile": 8,
+    "parent_profile": 3,
+    "policy_format": 146,
+    "post_final_identity_drift": 123,
+    "public_api": 146,
+    "public_history_bytes": 6,
+    "readiness": 146,
+    "research_artifacts_required": 146,
+    "resource_contract": 36,
+    "return_aggregation": 63,
+    "scaffold_revision": 4,
+    "scaffold_version": 4,
+    "schema_version": 146,
+    "scoring_contract": 36,
+    "search_contract": 4,
+    "seedbreadth_contract": 16,
+    "selection": 146,
+    "source_commit": 146,
+    "source_config": 146,
+    "source_exporter_contract": 4,
+    "source_runtime_commit": 4,
+    "startup_noops": 146,
+    "sticky_probability": 146,
+    "storage_contract": 8,
+    "storage_contract_sha256": 8,
+    "storage_revision": 8,
+    "storage_source_closure": 4,
+    "supplemental_final_development_seeds": 14,
+    "technical_only": 3,
+    "telemetry_contract": 8,
+    "telemetry_contract_sha256": 8,
+    "telemetry_revision": 8,
+    "telemetry_source_closure": 4,
+    "termination_contract": 4,
+    "upstream_commit": 142
+  },
+  "compared_fields": [
+    "backend",
+    "controller",
+    "public_api",
+    "capabilities",
+    "policy_format",
+    "selection",
+    "action_repeat",
+    "sticky_probability",
+    "startup_noops",
+    "native_seed_mapping",
+    "learning_seconds",
+    "learning_native_frames",
+    "panels",
+    "completion",
+    "research_artifacts_required",
+    "history_capacity",
+    "learner_context",
+    "asynchronous_evaluation",
+    "evaluation_protocol",
+    "journal_contract",
+    "return_aggregation",
+    "resource_contract"
+  ],
+  "changed_selected_fields_among_accepted": {
+    "asynchronous_evaluation": 4,
+    "backend": 9,
+    "capabilities": 2,
+    "completion": 23,
+    "evaluation_protocol": 23,
+    "history_capacity": 4,
+    "journal_contract": 3,
+    "learner_context": 46,
+    "native_seed_mapping": 6,
+    "public_api": 2,
+    "research_artifacts_required": 3,
+    "resource_contract": 53,
+    "return_aggregation": 53,
+    "startup_noops": 6
+  },
+  "protocol_example": {
+    "original": {
+      "declared_protocol": "pool-retained",
+      "retained_jobs": true,
+      "horizon_request_field": "max_decisions",
+      "episode_count_field": "decisions",
+      "worker_pool_created": false
+    },
+    "compiled_projection": {
+      "declared_protocol": null,
+      "retained_jobs": false,
+      "horizon_request_field": "max_steps",
+      "episode_count_field": "steps",
+      "worker_pool_created": false
+    }
+  },
+  "profiles": [
+    {
+      "id": "a-frostbite-source-v1",
+      "recipe_sha256": "bb2ad04f447ebb0620fc97f2add9e6e8b8d039e0b300e33b5d9e2ca50b02d413",
+      "public_api": "baseline-a",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "public_api",
+        "capabilities",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a-mspacman-source-v1",
+      "recipe_sha256": "a7d044d80ae600cba06845a723b67ab5d277b824f630f89a62c4bc1d28a3655b",
+      "public_api": "baseline-a",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "public_api",
+        "capabilities",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a2-frostbite-source-v1",
+      "recipe_sha256": "c0087b24ec99bce9b2a059b3f7b9967657e52e6105ed87c73caa67ccb4231a77",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a2-kangaroo-source-v1",
+      "recipe_sha256": "7116fc04f86bc296d7617e05eaaec104bfff5f4fa13452514fce4e5ba19cac19",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a2-kingkong-source-v1",
+      "recipe_sha256": "7b7e0b3a4720e62a6659fda58bb576a4599890ff1e1b780f014cecf4b021bea8",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a2-mspacman-source-v1",
+      "recipe_sha256": "70fc7ab6a103d21e4248f3dce3a3dd9c2c9c8d89248c5a375ae4021662212541",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a2-seaquest-source-v1",
+      "recipe_sha256": "6bac17405432ca6274682a8af31e30d7023e37395f5fdab7412560cf1c7b7a40",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a3-donkeykong-source-v1",
+      "recipe_sha256": "6acd9ccc4a2ce992879348c119073ebb8776a0d353af367691dc9a21897c4e29",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a3-frostbite-source-v1",
+      "recipe_sha256": "5f7ba1c02bba457b2ffe4211066c8267a83ac0eff838d78c24d0d0610f4940ad",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a3-kingkong-source-v1",
+      "recipe_sha256": "1b7b287fe82b0f0f8a89d3f348708f06aa9edc884e0f1942a0ef05f961138f02",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a3-mspacman-source-v1",
+      "recipe_sha256": "408909e594d716fa0ee5f421624a00b029c41f03e16b7ee882771335b85d35e4",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a3-seaquest-source-v1",
+      "recipe_sha256": "5cb79359be4cc45afcca7af6680ab6a1ee9237b2ea9147a39df68837652c4a84",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a31-donkeykong-source-v1",
+      "recipe_sha256": "b78bd8ec2d659e734d20dc5da51abcce60b44e5b8600487cc3252a081f86e2b6",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a31-frostbite-source-v1",
+      "recipe_sha256": "92665cb63ed2cce35b3f1bb81b1c087bebb761b16dab89a2e17cf85108f339d2",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a31-kingkong-source-v1",
+      "recipe_sha256": "f5f6eb186319f58f61fa8c9abd3fcc8c5a70b8defcacb4f6caa82db2ebf564da",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a31-mspacman-source-v1",
+      "recipe_sha256": "d49f31f2bd9fbf5378b0d4de85aeca8cf924b4062a0a221d6d100cbf6aa9e6c8",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a31-seaquest-source-v1",
+      "recipe_sha256": "6458f85459fed73bc8096132111b960ab4347e79e8e0cfe9ebc6228b9d547632",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-donkeykong-deterministic-v1",
+      "recipe_sha256": "6d90cc0438d96689b7dbd8ed07c7bf4e223e3d0896719ee3f832102fa638773f",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-donkeykong-source-v1",
+      "recipe_sha256": "18709e5cddc6abbcb79c3c78edae6aa7414760a93d3ef5cf4f0385f72703bdcb",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-frostbite-source-v1",
+      "recipe_sha256": "79fd7c7baa31a2c927c70a8323d5f8b87717573cb1babb807bc4bedc27c7a13a",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-kangaroo-deterministic-v1",
+      "recipe_sha256": "ce7722dd5545e096aab68ab2c364fa38cf687a7baac21e669993e601beaf999b",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-kingkong-source-v1",
+      "recipe_sha256": "b8befcb7bf1ca54a308935ddd263aa22297b6a1ecb0ad5ee82749d1ca4c60489",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-mspacman-source-v1",
+      "recipe_sha256": "c8215a1bfd51aee9c48b72e7899183ba0471d310eb295e2ad9100ce8c32040cc",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "a32-seaquest-source-v1",
+      "recipe_sha256": "450b6247b73f7c13631f1783a6e65feee410ea855ea8788046799a5a256713c8",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "current-search-independent-kingkong-v1",
+      "recipe_sha256": "fe8da0240c8c0ec42849bad93a011de2be516e7c508cf62d2a11ecd21c051c07",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "controlled-search",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']"
+    },
+    {
+      "id": "current-search-revision-kingkong-v1",
+      "recipe_sha256": "df3d88460ca15a201a267d0519c23d839488885e32638278d67ea84ce26b0c7d",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "controlled-search",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']"
+    },
+    {
+      "id": "opencode-journal-compact-frostbite-source-v1",
+      "recipe_sha256": "dd02f622b0a404069e4e2bc7fca247aa42dee2905970f3b189b86cff15e38cbf",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "research_artifacts_required",
+        "learner_context",
+        "journal_contract",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-journal-frostbite-source-v1",
+      "recipe_sha256": "671d1b41e121566bc20b39e97f6b9ab625be8d0ffcc5bdae9ecf15862d0d0f2d",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "research_artifacts_required",
+        "learner_context",
+        "journal_contract",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-journal-full-frostbite-source-v1",
+      "recipe_sha256": "0c6d87b0953ce8f4a17b667924cc34a421b36359c9cea0df1503bf479ea2908b",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "research_artifacts_required",
+        "learner_context",
+        "journal_contract",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-native-frostbite-source-v1",
+      "recipe_sha256": "eb16d1af27aca0bc2ece57ef3f4c4138c382d799cd2fc25e75519e4c3a0e39e6",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-native-kangaroo-source-v1",
+      "recipe_sha256": "dc79eea88a6473964e1ddb5d6ae10b3890b98b02f33bd515f0d864dfa29e5f35",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-native-montezumarevenge-source-v1",
+      "recipe_sha256": "96dacef08e9074867ab0b93029a8527d4834499f268bdfa6ed4576c737f3d653",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "opencode-native-mspacman-source-v1",
+      "recipe_sha256": "98f0ea686169bc6ca3a56258c5605f5b41ed8bf2f66d92541446db384165e900",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-native-pong-source-v1",
+      "recipe_sha256": "e3824a52d211bfcaac46a37e7a5350ffe622778138ea4b600009eb433897b24c",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "opencode-shell-frostbite-source-v1",
+      "recipe_sha256": "ecbe7dfff9c89cf5cff1c2794da710332b25140a02cee3ad094105d216b40d04",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-shell-kangaroo-source-v1",
+      "recipe_sha256": "ac7c34348e2065f8753e6311c1dafbb0f669102aae046763ec82ce25543d9966",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-shell-montezumarevenge-source-v1",
+      "recipe_sha256": "0fee3831673a1d6984aaef1cca6091681593835fbfc17c6508ea9f21ff8cf611",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "opencode-shell-mspacman-source-v1",
+      "recipe_sha256": "0df041f844bb33fa63592c6abd95b5b184265e858a808113ea9fe434df4bb8f7",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "backend",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "opencode-shell-pong-source-v1",
+      "recipe_sha256": "4bc29e041af63eca6d29ee12a44af15336c3885f7f03f5ec9afdcab30ded74af",
+      "public_api": "classic-v4",
+      "backend": "opencode",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "paper-autonomous-blind-kingkong-v1",
+      "recipe_sha256": "79aed3c1c3dd59321537535812138fea28adedb0e9ec6611ccc609646e310fc6",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "paper-autonomous-scalar-kingkong-v1",
+      "recipe_sha256": "1b0496395d34079ea0f135a603746ecd28ae32b3931f6162dbb5617a7a165cc9",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "paper-autonomous-trajectory-kingkong-v1",
+      "recipe_sha256": "d8328223d2c5e551d6e009774aecc8b68d3b6ed1681b2f2b988d95f08be1af13",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "pi-events-v2-frostbite-source-v1",
+      "recipe_sha256": "366c100fbc8b98befe3338f6775e5fe7e4d6ca98ea1e5de0b73e67afdaeb1b7c",
+      "public_api": "instruments-v412",
+      "backend": "pi",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "pi-v1-frostbite-source-v1",
+      "recipe_sha256": "f2958ee3efbd1f49356d00c28c7cd63def4747763fb267e9709f61cb682d39f9",
+      "public_api": "instruments-v412",
+      "backend": "pi",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "qualification-autonomous-trajectory-kingkong-v1",
+      "recipe_sha256": "9968d58cf20bf9d1dfcc681bcb15132e046375773ac64574685531d92481b5d9",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "qualification-search-independent-kingkong-v1",
+      "recipe_sha256": "6dd04d753dd1bb6852bfa5c147683df53bbd849d61d79f13d529c0c18971096d",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "controlled-search",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']"
+    },
+    {
+      "id": "qualification-search-revision-kingkong-v1",
+      "recipe_sha256": "246923340a7a7ec0e62ca4f6fab1921e6c27598d4d73025806363422628eda73",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "controlled-search",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "method: expected fields ['profile', 'rollout_frames', 'validation'], required ['profile']"
+    },
+    {
+      "id": "study-experiment-free-donkeykong-broad8-v2",
+      "recipe_sha256": "eb6884f2a1f8fb5ebe87eccb675b0c6b7c46424349bc7a394fcc84712c081b71",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-donkeykong-deterministic-v1",
+      "recipe_sha256": "a5747564c25885ce91b773896bf2993d361818db0184fc2d35b526490450d135",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-donkeykong-fixed0-v2",
+      "recipe_sha256": "419c3cc93c395df3aa4abd229d55964a21465b72ce5b472b8909c6dabf781359",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-donkeykong-v1",
+      "recipe_sha256": "db786ef4cfc2a3e55f53355345ab633289a89cfda63b3f4443d3efc3bb211f1b",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-free-frostbite-broad8-v2",
+      "recipe_sha256": "7bf47d66cd22f2dd458e03e7143dbda6f7f3abc082493d42940ad1a9de59258b",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-frostbite-fixed0-v2",
+      "recipe_sha256": "29083f0beb3e145de93a6ccf923a11b52189d176e9828d233f20cb889cb6894b",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-kangaroo-deterministic-v1",
+      "recipe_sha256": "60b564dac0c4c8bc9a2bc20b97ce155290b70bc88ee5856fb36bebc07b4150a3",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-kangaroo-v1",
+      "recipe_sha256": "f0dbf884674623fca45eb4e5813173215807ee5362e68cd18197d7478b5b5bf9",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-free-kingkong-fixed0-v1",
+      "recipe_sha256": "f66adcb7de56a8f60c81fc7978ed32c9122bb8e6daf5f4cc65c007f48b3ead12",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-kingkong-v1",
+      "recipe_sha256": "186a43bceb0cbcc954b45f817c2116f80fc2e5da8ad9e624a6343e2f527571e9",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-free-mspacman-broad8-v2",
+      "recipe_sha256": "2d55ac614d833cd70ae9a8c018e8bbcaa4ca10da8b880f997234074febd398ac",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-mspacman-fixed0-v2",
+      "recipe_sha256": "7b5b87210262499febd3e33367a2a0a9aa7dd3d794c0db8ed2bc3095d96a29e0",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-seaquest-broad8-v2",
+      "recipe_sha256": "4bfb46a98a59ab36e48af89cce7dd17af24f60bb1db09529c633822e25c6feb0",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-free-seaquest-fixed0-v2",
+      "recipe_sha256": "dc42d04f689f53948946a1dfa45849ed4f36a5cc99674ba0c94fcc904b8d2d27",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-donkeykong-broad8-v2",
+      "recipe_sha256": "a545c46467ebdad4846de118acf4b1248c89d75450e0a3860f4b0301efd4f67f",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-donkeykong-deterministic-v1",
+      "recipe_sha256": "d1f2593757756185e05bf0e9faf97ff5aa14903037d5273c3ac65d9de2e88e0d",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-donkeykong-fixed0-v2",
+      "recipe_sha256": "fb6249635b491a242939abdbe7e9b801bb56b113a7e74aeedb25e328e74cd667",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-donkeykong-v1",
+      "recipe_sha256": "cdf855b1df41c00575119c545acf0dc3bb7140afb4f399e0d953ce5ca0db623e",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-rollout-frostbite-broad8-v2",
+      "recipe_sha256": "f7759ef2a168e751cd40e1c9475c069e82f78d1a1aec6d663f0d0f177e5b783f",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-frostbite-fixed0-v2",
+      "recipe_sha256": "78edf0a25498f03653d7e3e48396b493a159c5c7382d94b15a0f27238a3b113c",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-kangaroo-deterministic-v1",
+      "recipe_sha256": "d8251803e6dc251e0f81072248316f65a63f86445cd3014a1240ce9a81d09264",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-kangaroo-v1",
+      "recipe_sha256": "8db3e27e1e1d921cc06d517e33c079c4f3efc5a703a0297c57606cb1dfe88234",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-rollout-kingkong-fixed0-v1",
+      "recipe_sha256": "1bb7a701e78c23e077bf027b01ac76977a180ac0b63b589a17430aeea8129ec0",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-rollout-kingkong-v1",
+      "recipe_sha256": "d20b47c120e55fc2a7e5f72a51ad230af85b7022005cf6cc75f0aaa812d92254",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": []
+    },
+    {
+      "id": "study-experiment-rollout-mspacman-broad8-v2",
+      "recipe_sha256": "5d41518c6fc59c464977d976001d8b84276492c90a9f33c86409714223bddb9b",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-mspacman-fixed0-v2",
+      "recipe_sha256": "f7c0e24583b76c1d2aee628390cc3548de14454089f22ae664b4326b32cb6cd5",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-seaquest-broad8-v2",
+      "recipe_sha256": "93b5cc442e2f325c4e2ee7c4a2f393c3f75b877d30481f7154e1fb789db0db86",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "study-experiment-rollout-seaquest-fixed0-v2",
+      "recipe_sha256": "de8344a9ee51ebe7e0b9368d8e4e8e0b25654853a3173566345c92d7893f6024",
+      "public_api": "baseline-a2",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "evaluation_protocol"
+      ]
+    },
+    {
+      "id": "v1-dense-frostbite-source-v1",
+      "recipe_sha256": "2439f244f1a72cba8d2fb5ef8c791f4c1337c5301fd26608c2f0f21105857f7d",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v1-dense-kangaroo-source-v1",
+      "recipe_sha256": "d77b3d2cd498546ecc87c700276c68d47a9d66a98548927042cfee5b34762f18",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v1-dense-montezumarevenge-source-v1",
+      "recipe_sha256": "8c499a804c8392c92b311276cb7fa947dc320edaa088e75e176149a36f7f2f8c",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v1-dense-pong-source-v1",
+      "recipe_sha256": "c3d955e95f7c174e2ae19124b2356fd35b0e9f3a44c2820cea90ea233b2cf8be",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v1-frostbite-source-v1",
+      "recipe_sha256": "e952951497dfdac820d4593dadea3b53d84220fc76dfd737becd1865a3fc8ae0",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v1-kangaroo-source-v1",
+      "recipe_sha256": "0a150a6424535d624a3cac19069516c31ab100350e2a52192ad009df7bf025a7",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v1-montezumarevenge-source-v1",
+      "recipe_sha256": "92fcecc41076618696e85bef0950e48d068c8a553770749ca46134b6a8f37de7",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v1-pong-source-v1",
+      "recipe_sha256": "24bdf510af84bdccbaf6f33316fb9571da7705acb7d0d563a3ef61b2460e2cdd",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v2-frostbite-source-v1",
+      "recipe_sha256": "f9dc9f4fca4df356e2e8918ff558f72b51d11a450e86aa3ad27c00211c7cfbd6",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v2-kangaroo-source-v1",
+      "recipe_sha256": "b08dc7db7023c4d20bd19126ab80c4b3846175be0fed9e42da40d9fa99501b5c",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v2-montezumarevenge-source-v1",
+      "recipe_sha256": "8b43dd0aab9591409c5a6e11ff31a1c17c04d675127cd5d7a8853ff23d6eb502",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v2-pong-source-v1",
+      "recipe_sha256": "6943330e190fb1d10a920bcd38bd330426a369fe7adf9d133857a2d6b471ad65",
+      "public_api": "minimal-v1",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v3-frostbite-source-v1",
+      "recipe_sha256": "6f00c6ef340eefa2c17866a75aa9278f149c3127caf6b2f883ee30df60230fa1",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "history_capacity",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v3-kangaroo-source-v1",
+      "recipe_sha256": "8a4eb6141018d0c2c8f55a82cf40f04495e7ebd58d2c3793970dfbd60fb7ad76",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "history_capacity",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v3-montezumarevenge-source-v1",
+      "recipe_sha256": "9b9fa14437401bf4abf907345052e2fe291b7d9ae9f9e2806fd6fa25d0124952",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v3-pong-source-v1",
+      "recipe_sha256": "7bf8f418635618f8e0cddd93c68cc78267de8d87bf40508643450d6aafa8826b",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v301-frostbite-source-v1",
+      "recipe_sha256": "0c23c6d2f48c2c8d717510eaa32dc4e42b399b2684c9a5562f84051d5838a39d",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "history_capacity",
+        "learner_context",
+        "asynchronous_evaluation",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v301-kangaroo-source-v1",
+      "recipe_sha256": "8bb0bbe09300adbd69c614aa82bfc4e87c8ed487e339829227dc8a2778657e9c",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "history_capacity",
+        "learner_context",
+        "asynchronous_evaluation",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v301-montezumarevenge-source-v1",
+      "recipe_sha256": "61d5f98818647d64ca98771b1aea84dee8b2129c88a06ad421abf467e62d63ac",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v301-pong-source-v1",
+      "recipe_sha256": "ee03a1adce46d70e4a117f4116b1c2228603aa9cff4447d25c8388fafd315ef0",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v302-frostbite-source-v1",
+      "recipe_sha256": "8dc9f71acbaca225013e15f18a0b8b8e2537ae4addb3dd52cb24644d00792e38",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "asynchronous_evaluation",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v302-kangaroo-source-v1",
+      "recipe_sha256": "959e28484a5bc9cf6a6eb4fa018b3383cfdfcdf5499720cadda02990527bbd2b",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "learner_context",
+        "asynchronous_evaluation",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v302-montezumarevenge-source-v1",
+      "recipe_sha256": "6e02c2a5ed4ac2c48d7371b89b204aeb9e785280510563ff47eabb2c480a7c2a",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v302-mspacman-source-v1",
+      "recipe_sha256": "631645b6fc0a3eea79d0f6566c1424c8db3fc635b81651b3c1a4bbcf8fe58453",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "method/game source assets are unavailable"
+    },
+    {
+      "id": "v302-pong-source-v1",
+      "recipe_sha256": "d51d447470424859dfa84a5544cd9c684f511a8912cc1a925b311c80cd50c190",
+      "public_api": "sessions-v3",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v4-frostbite-source-v1",
+      "recipe_sha256": "212e54a5562a6bb6a2572cb972bb366322e6bf286d15323d487c334487328aa4",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v4-kangaroo-source-v1",
+      "recipe_sha256": "cbe836df1c93c3c0c0bd93f534321e0cd974d04c06cb9b1bca243a105466327f",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v4-montezumarevenge-source-v1",
+      "recipe_sha256": "cd5ec8ead7ac47a148a931c28e37036969e64fdb6307dacd036d434a342154e6",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v4-mspacman-source-v1",
+      "recipe_sha256": "e0827ba3937e0a386fc7ed34ff21c77bf3b02d6aa5303e9efe25ce689ed02670",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v4-pong-source-v1",
+      "recipe_sha256": "b0fd0edb6a82ebfbca2d8f5306f9fd44eab36c1d6faaca299b7b1b00203427f4",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v41-frostbite-source-v1",
+      "recipe_sha256": "992f4726f11fede05db6c05a20505652988c9010f963b19c45c38b0d559f5eeb",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v41-kangaroo-source-v1",
+      "recipe_sha256": "17e758657c462d26bea0be59a6d9a626f4698303840d47eed6bb11ed8c4b0413",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v41-montezumarevenge-source-v1",
+      "recipe_sha256": "6e255c0fa29d3ff54faf3b01d3fab535bc930c5527888fa837cec9d734c45d77",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v41-mspacman-source-v1",
+      "recipe_sha256": "2bbda2f08052e6e2509286c7c9d9c89591787aba7a79f7a6aa51a88b8f26c5de",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v41-pong-source-v1",
+      "recipe_sha256": "01eaa6dfd65a43ef7f643c5e65d3c0c1b982b81c855e66b9907a28440cf5a144",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v412-frostbite-source-v1",
+      "recipe_sha256": "207af567a3b8eb9dc9f4c8ebe356648f7c7cc7b54fc8750060a87f625ca784f8",
+      "public_api": "instruments-v412",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v412-montezumarevenge-source-v1",
+      "recipe_sha256": "53055517b2f238fe96008238a50d25a2867d6bdc9d7f4f6b7446a0cf6bc8a999",
+      "public_api": "instruments-v412",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v412-mspacman-source-v1",
+      "recipe_sha256": "5fa919ea43679415ef8c7fdaed9fe34f7d3051163f36be579f74ef05db1995c1",
+      "public_api": "instruments-v412",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v412-pong-deterministic-v1",
+      "recipe_sha256": "3c6398d35a3d01e49728f8667426378517f456290e2e90aaf0c1b1140ea3db59",
+      "public_api": "instruments-v412",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v412-pong-source-v1",
+      "recipe_sha256": "cd4c74c264a4dd39d6586b7bb309ac8caad8228ad096266b194c981b5da16d6a",
+      "public_api": "instruments-v412",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v413-frostbite-source-v1",
+      "recipe_sha256": "d89a7d61e676f418b6d29bd8a12a2ac57937a3a3da1010db780b5bc8f1760494",
+      "public_api": "discovery-v413",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v413-montezumarevenge-source-v1",
+      "recipe_sha256": "b79de165b52f85721a09bf10f2ef2b9c0025fa9e02ee1d0e9be8b79a50532684",
+      "public_api": "discovery-v413",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v413-mspacman-source-v1",
+      "recipe_sha256": "3981f96acd23c5cc580ff21484e6fa1e75e4f081d7d6423d8528709c72f4a995",
+      "public_api": "discovery-v413",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v413-pong-deterministic-v1",
+      "recipe_sha256": "62257ac27edfafec75d7cdb205bb1eebdb9795cde39ca1f6036d0adca855624e",
+      "public_api": "discovery-v413",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v413-pong-source-v1",
+      "recipe_sha256": "af162589e5210b222896e651a40ae8e778a875d72992970049a0f67eed69d3d8",
+      "public_api": "discovery-v413",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v414-frostbite-source-v1",
+      "recipe_sha256": "1d68745b2fed01b95882aed4d637494846ebc553509b2e7567dca9ac0f43c6e7",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v414-montezumarevenge-source-v1",
+      "recipe_sha256": "e8aa4cf6281e57841388fb37e6e94afb244e4a95dbd5c4e05659e3a08bdd666c",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v414-mspacman-source-v1",
+      "recipe_sha256": "6e920d89088854bd600331a25623625c4491be89ff3d5c9f6cc367abb9c39518",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v414-pong-deterministic-v1",
+      "recipe_sha256": "f99003b82ae9d41fb4391068daf543b7d8ca05483dd373bfb063501ab796655b",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v414-pong-source-v1",
+      "recipe_sha256": "62356eff5c5737ecd30aec52c17a1077bbba755460503740613db07af8dddbfd",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v414-seaquest-source-v1",
+      "recipe_sha256": "e058bc6f8995e09a34bc56a36b33663d0d389aa9793c71f0a76edd28c30333fe",
+      "public_api": "hypotheses-v414",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "new runs support interactive, rollout, sessions, system-identification"
+    },
+    {
+      "id": "v42-frostbite-source-v1",
+      "recipe_sha256": "489aec990b4f3dfe4f518eaf1e346180806dc71c4937fb314c7c0ae8fb4d5dd5",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v42-montezumarevenge-source-v1",
+      "recipe_sha256": "fe47e441d424ef65a7761cb1231cf92f5c7dbe90fb577d51e8237f1658cf8669",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v42-mspacman-source-v1",
+      "recipe_sha256": "ae75d6a4fca9ac78cf37ddcbcff6312c00a40bd600e671449f44de7dd01aaa96",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v42-pong-deterministic-v1",
+      "recipe_sha256": "a311c7f3333b560e44b8e576649e5657373a2ed6fdf50c27176a0e0c2fc8c85a",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v42-pong-source-v1",
+      "recipe_sha256": "b7463793535dcc216c83bb4e5d0bbfa2fc8faf201192c930ee428ba4aab9df63",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v5-frostbite-source-v1",
+      "recipe_sha256": "03f1e861578c77e0b1793a503fd0d580cd63f41680dd24e74f5f4e27dd42322b",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v5-kangaroo-source-v1",
+      "recipe_sha256": "25e1a5207831a45af610f448aa991125ea7a01a1627aca43de0b158d1cc02a5d",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v5-montezumarevenge-source-v1",
+      "recipe_sha256": "f88435c66a9a00e6606161e34411ccbfc1b0242229ccf7ed6503658dadfc7fb5",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v5-mspacman-source-v1",
+      "recipe_sha256": "3fa3ad4f99d548911a87e1f2aa19296f3cb3d9992b29e7570458f900a90271ea",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v5-pong-source-v1",
+      "recipe_sha256": "013ac7e54d42fcc74a92de632726c6d11da0542ec8b7db2e4af3367a655bc2a0",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v512-frostbite-source-v1",
+      "recipe_sha256": "69328749c272cbbfe57c087cdef56586f25e78cbc94d40debd50c76887e237f8",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v512-kangaroo-source-v1",
+      "recipe_sha256": "24df1ae7a6890d71fd8c75e5c979f9a7e39b56a8a2bde8af0e4f5670ccf29136",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v512-montezumarevenge-source-v1",
+      "recipe_sha256": "8d617dbe9a2d065b5c992ceb435bab33c058f7dbb796c8613712117ee08f85c0",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v512-mspacman-source-v1",
+      "recipe_sha256": "1e208a4a80391d145f2cf9f2bcf18af0b36b352f361f10e133b82ee08410660a",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": true,
+      "changed_selected_fields": [
+        "startup_noops",
+        "native_seed_mapping",
+        "completion",
+        "learner_context",
+        "return_aggregation",
+        "resource_contract"
+      ]
+    },
+    {
+      "id": "v512-pong-source-v1",
+      "recipe_sha256": "3020d751e999c382275179362448a084ee1547369f8f5d36105a57d8aaddc6f5",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v52-frostbite-source-v1",
+      "recipe_sha256": "18e1176ae7e806ef0af24aef9d67fede56fcb976a562144349d218117d19ba51",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "validation must contain both groups of this method"
+    },
+    {
+      "id": "v52-kangaroo-source-v1",
+      "recipe_sha256": "0ccbe934eac3fe5090045d2a4728719eba16c3cf9d6680fe295010aab72ac62f",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "validation must contain both groups of this method"
+    },
+    {
+      "id": "v52-montezumarevenge-source-v1",
+      "recipe_sha256": "1845aa8cf5c721b83a8e8d2caba667cd8d09f91d878419466f48cc891a31e52e",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    },
+    {
+      "id": "v52-mspacman-source-v1",
+      "recipe_sha256": "2a6bf07fd7e878ebfb74387a4d630881169b356a3aefcf622e88c4486ba77612",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "validation must contain both groups of this method"
+    },
+    {
+      "id": "v52-pong-source-v1",
+      "recipe_sha256": "ea2a823291884aed7aee40e9657820f8ab0aaf20715b1e2aa8bddae981fbca8a",
+      "public_api": "classic-v4",
+      "backend": "codex",
+      "controller": "autonomous",
+      "exact_restore": true,
+      "projection_accepted": false,
+      "reason": "unsupported game"
+    }
+  ]
+}
