@@ -22,6 +22,14 @@ zero candidate actions/evaluation frames, 21 retired IDs; no gameplay cell retry
 [Contract and failure evidence](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/README.md).
 Raw: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/`.
 
+Fourth policy extension reserved at user request: frozen historical v4.1.2
+policy from the 24,846,100-point / 20M-frame run, same base plus six mods with
+an 800K cap. Seven new accounting IDs 100002479–100002485; source a539784a.
+Original 21 cells remain unchanged. Prior qualification reused after all recorded
+source/asset/policy byte checks; zero additional qualification frames.
+[Reservation](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESERVATION_V412.json).
+Raw: `.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
+
 ## Asterix 20M selected-seed restart — 27 October 2026
 
 User requested restarting the interrupted seed850019 episode from frame zero.

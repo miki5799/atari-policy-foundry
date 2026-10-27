@@ -137,7 +137,39 @@
       "No competent reference policy or solvability check was run on each mod; low returns do not isolate perception generalization from changed difficulty or reachability.",
       "Return ratios are descriptive: removing hazards can also change reward opportunities.",
       "Attempt01 preserved:448 qualification frames, zero candidate actions or evaluation frames; outer sandbox launch failure. Attempt02 separately reserved, same policy/sensor/game bytes; no cell retries."
-    ]
+    ],
+    "fourth_policy_extension": {
+      "status": "reserved",
+      "run_id": "kangaroo-mod-transfer-v412-20261027-01",
+      "source_commit": "a539784a1206a65223379bc2c4a2fd57cffe291d",
+      "candidates": {
+        "v412": {
+          "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+          "sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6",
+          "historical_20M_return": 24846100
+        }
+      },
+      "evaluation_seeds": [
+        100002479,
+        100002480,
+        100002481,
+        100002482,
+        100002483,
+        100002484,
+        100002485
+      ],
+      "qualification": {
+        "reused_from": "kangaroo-mod-transfer-20261027-02",
+        "sha256": "db1eb70fbcecb274e95388154a3194b24fa9f6d40de8b40757dfe0b1e6147977",
+        "new_native_frames": 0,
+        "previous_total_native_frames": 448
+      },
+      "max_evaluation_native_frames": 5600000,
+      "new_learning_frames": 0,
+      "model_calls": 0,
+      "evidence": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESERVATION_V412.json",
+      "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01"
+    }
   },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",
