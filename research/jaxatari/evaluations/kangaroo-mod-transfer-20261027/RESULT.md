@@ -73,3 +73,12 @@ Free identifies screens from platform counts; Rollout, A3.2 and v4.1.2 use ladde
 Frozen policies: recent Free, recent Rollout, historical A3.2, and historical v4.1.2 from the 24,846,100-point / 20M-frame run. v4.1.2 consumed 4,004,531 learning frames under a 20M learning cap; the column label identifies its source cohort. Per-column reservations and source identities remain in RESULTS.json and RESERVATION_V412.json.
 
 The historical v4.1.2 result used a 25× longer evaluation cap (20M versus 800K frames). Its matched-cap base control here is 992,600.
+
+
+## Figures
+
+- [Score retention](figures/01_score_retention.png): compare each mod with the same policy's base at the matched cap.
+- [Duration and progression](figures/02_duration_and_progression.png): separate early game-over from capped, zero-progress stalls.
+- [Hazard inputs and actions](figures/03_hazard_input_and_actions.png): distinguish changed object input from changed action sequences.
+
+[Captions, editable SVG exports and Matplotlib source](figures/README.md). Figures use retained evidence only, with no new evaluation or uncertainty estimation.

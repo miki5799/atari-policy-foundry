@@ -1,0 +1,51 @@
+{
+  "input": "../RESULTS.json",
+  "input_sha256": "859070fb4697b6e84dd06b1771904c2a9604586d02eeb26a9c40e31cb845c411",
+  "plot_script_sha256": "0f6c4a367cbfa787eebaa01ac0313ff9098497c2c8b00a45ca008a4a13763c79",
+  "matplotlib": "3.11.1",
+  "numpy": "2.5.3",
+  "python": "3.12.14",
+  "figures": [
+    {
+      "stem": "01_score_retention",
+      "caption": "Score retention is mod return / the same frozen policy\u2019s base return at the matched 800K cap. A linear 0\u2013115% scale retains true zeros; numeric labels resolve sub-1% scores. The upper four rows change layout or spawn, the lower two change thrown hazards. Each cell is one deterministic trajectory, not a population mean."
+    },
+    {
+      "stem": "02_duration_and_progression",
+      "caption": "Paired panels preserve policy-condition identity and distinguish natural early endings from capped episodes. Duration uses a logarithmic axis to resolve ~2K\u201310K endings against the 800K cap; transition counts use a linear axis including zero. Red outlines identify three zero-progress capped trajectories. A capped trajectory is not evidence of survival; the pinned termination rule can permit repeated life decrements."
+    },
+    {
+      "stem": "03_hazard_input_and_actions",
+      "caption": "Recorded public observations first differ at decision 181 in all eight hazard transfers. Seven transfers nevertheless reproduce all 200K base actions. Free with raised coconuts first changes action at decision 725 and reaches natural game-over at decision 2,494. Solid segments show a matching action prefix; the dashed segment begins at the first divergent action. This is observed action invariance, not an attribution of internal policy reasoning."
+    }
+  ],
+  "exports": [
+    {
+      "path": "01_score_retention.png",
+      "sha256": "31fce7325b429ea55289a040912b88761b515a6bf37fa63bec44ff7d4d191e84"
+    },
+    {
+      "path": "01_score_retention.svg",
+      "sha256": "344fcc150e4166eccfaf80beec2fdde75b9568a97dfce7214f416ce38f3ab1ce"
+    },
+    {
+      "path": "02_duration_and_progression.png",
+      "sha256": "cd092ca5ed9e1eecabd937277472b029806068fc937af70a49bd8123e13f7c1a"
+    },
+    {
+      "path": "02_duration_and_progression.svg",
+      "sha256": "93a408b0b758a5064885eb0e30db742e1b9d6c3c145d1e7e6e06006fe4c452b8"
+    },
+    {
+      "path": "03_hazard_input_and_actions.png",
+      "sha256": "8847ac9481adcdb6fa5639e40333f8e4be0812eb455fd8343aceb2f44a221be9"
+    },
+    {
+      "path": "03_hazard_input_and_actions.svg",
+      "sha256": "596126b3bc85ce4146d1db2434d3240e9a1a355158c43fa690e36e5289f3800d"
+    }
+  ],
+  "new_game_frames": 0,
+  "new_model_calls": 0,
+  "scope": "Descriptive figures from 28 retained single deterministic trajectories; no new evaluation or uncertainty estimation."
+}

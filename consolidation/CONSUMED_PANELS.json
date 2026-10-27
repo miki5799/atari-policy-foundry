@@ -200,7 +200,20 @@
         "source_commit": "a539784a1206a65223379bc2c4a2fd57cffe291d",
         "result_sha256": "355a0828180955f0833067dfb7832aa5dc1a284ce2088afb39fe0c028049915b"
       }
-    ]
+    ],
+    "figures": {
+      "manifest": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/figures/manifest.json",
+      "manifest_sha256": "24e36d3cebb952fb23eb5046b793ebfa8bbb822bee1df40a4981f31427ed5237",
+      "input_sha256": "859070fb4697b6e84dd06b1771904c2a9604586d02eeb26a9c40e31cb845c411",
+      "figure_count": 3,
+      "exports": [
+        "png",
+        "svg"
+      ],
+      "new_game_frames": 0,
+      "new_model_calls": 0,
+      "scope": "Descriptive figures from 28 retained single deterministic trajectories; no new evaluation or uncertainty estimation."
+    }
   },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",

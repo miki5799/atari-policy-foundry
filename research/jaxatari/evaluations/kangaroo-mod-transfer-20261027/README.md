@@ -4,6 +4,9 @@ Four unchanged policies evaluated on base plus six object-visible layout/hazard
 mods at up to 800K native frames per cell: recent Free and Rollout, historical
 A3.2, and historical v4.1.2 from the 24,846,100-point / 20M-frame run.
 
+[Matplotlib figures](figures/README.md) provide score retention, duration versus
+progression, and hazard input/action comparisons in PNG and editable SVG.
+
 [Four-column report](RESULT.md) and [structured evidence](RESULTS.json) include
 scores, frames, progression, endings and actual object-observation differences.
 The original 21 cells remain unchanged; v4.1.2 adds seven cells in the same matrix.

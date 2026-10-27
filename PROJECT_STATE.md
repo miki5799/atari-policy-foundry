@@ -6,6 +6,10 @@ Four frozen policies: recent Free/Rollout, historical A3.2, and historical
 v4.1.2 from the 24,846,100-point / 20M-frame run. Base plus six object-visible
 layout/hazard mods, up to 800K native frames per cell. The [four-column report](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md)
 and structured evidence retain all 28 cells. The original 21 results are unchanged.
+[Three Matplotlib figures](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/figures/README.md)
+show score retention, duration versus progression, and hazard input/action
+invariance. PNG/SVG exports include reproducible source and input hashes;
+no new game frames or evaluations.
 Three original base references reproduced exactly; v4.1.2's new 800K base control
 scored 992,600. All selected before/after runtime, asset and policy identities match.
 
