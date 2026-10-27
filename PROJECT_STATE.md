@@ -1,5 +1,20 @@
 # Current research state
 
+## ALE high-score map extended to 36 games — 27 October 2026
+
+The [score map](research/ale-high-score-map-20261026/README.md) adds sixteen
+requested games to the original twenty; the original row records are unchanged.
+GPT-6-Luna compiled local literature references and primary-source web evidence,
+with coordinator review. The [local index](research/ale-high-score-map-20261026/LOCAL_REFERENCES.md)
+contains 83 references for the additions. The full map has 32 pinned human/random
+HNS pairs and 15 standard Atari100K members. Human high scores remain historical
+reported records. Freeway's strict surveyed 100K selection is CURL 26.7;
+demonstration-assisted and uncertain-budget results are separate. Haunted House
+and Flag Capture have local JAXAtari ESBM references but no verified ALE policy
+score or Atari57 HNS pair in this survey. Inclusion does not establish that the
+sixteen additions were played locally. [Evidence and limitations](research/ale-high-score-map-20261026/EXTENSION_NOTES_20261027.md).
+Literature-only work: zero game frames, episodes or reservations; no registry changes.
+
 ## Kangaroo frozen-policy object-mod transfer completed — 27 October 2026
 
 Four frozen policies: recent Free/Rollout, historical A3.2, and historical

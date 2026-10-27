@@ -261,6 +261,20 @@
     "pid": 42140,
     "launch_evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/LAUNCH.json"
   },
+  "ale_high_score_literature_map_extension_20261027": {
+    "status": "literature-only-no-game-execution",
+    "evidence": "research/ale-high-score-map-20261026/README.md",
+    "extension_data": "research/ale-high-score-map-20261026/extension-20261027.json",
+    "local_references": "research/ale-high-score-map-20261026/LOCAL_REFERENCES.md",
+    "research_agent_model": "gpt-6-luna",
+    "added_games": 16,
+    "total_games": 36,
+    "local_reference_entries_added": 83,
+    "new_native_frames": 0,
+    "new_final_episodes": 0,
+    "new_reservations": 0,
+    "scope": "User-requested literature extension, using local references and primary-source web research. Original twenty score records unchanged; no gameplay inferred for additions. Full map has 32 pinned HNS pairs and 15 standard Atari100K members. Demo-assisted and uncertain-budget Freeway reports remain separate. Haunted House and Flag Capture local JAXAtari results do not establish ALE scores. No panel consumed, run registry or experiment changed."
+  },
   "ale_high_score_literature_map_20261026": {
     "status": "literature-only-no-game-execution",
     "evidence": "research/ale-high-score-map-20261026/README.md",
