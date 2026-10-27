@@ -1,5 +1,31 @@
 # Current research state
 
+## Frostbite / Ms. Pac-Man frozen-policy mod transfer reserved — 27 October 2026
+
+User-authorized diagnostic: six frozen policies per game (four study cells,
+selected best retained v4.1.2 and A3-family references), 20 paired native seeds,
+800K native frames per episode, repeat4/sticky0/no startup NOOPs. Frostbite:
+base, left_igloo, early_bear (360 episodes). Ms. Pac-Man: base, set_maze_1–4,
+random_ghost_navigation (720 episodes). [Contract and limitations](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/README.md)
+and [reservation](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/RESERVATION.json).
+
+44 exclusive IDs 100002486–100002529: two disjoint 20-seed evaluation panels,
+plus two qualification seeds per game. Seeds are intentionally paired across
+all policies/conditions inside each jointly reserved game panel. Maximum864M
+evaluation frames plus4,608 qualification frames. Source `1f115357`;
+unchanged frozen policy/sensor/action contract, no production-route changes,
+learning or model calls. All twelve workers passed zero-frame Seatbelt preflight.
+
+`left_igloo` is explicitly included despite its target coordinate being absent
+from the unchanged object sensor. `set_maze_1` is a repeated-first-stage control;
+other maze mods force levels3/5/7 and combine maze/stage changes. Native RNG
+remains active; equal seeds need not match random events across mods. Original
+Frostbite broad8-Free final failure remains unchanged. Selected historical
+references and one learner per study cell do not establish method superiority.
+Reservation exists; native qualification/evaluation has not started in this
+snapshot. Live authority: `.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/`.
+No automatic retries; failures and unstarted reservations remain explicit.
+
 ## ALE high-score map extended to 36 games — 27 October 2026
 
 The [score map](research/ale-high-score-map-20261026/README.md) adds sixteen

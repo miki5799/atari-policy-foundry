@@ -1,4 +1,158 @@
 {
+  "frostbite_mspacman_object_mod_transfer_20261027": {
+    "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
+    "source_commit": "1f11535702674d066e8e78b932d3f20206afef4c",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01",
+    "reserved_at": "2026-10-27T15:14:15.035070+00:00",
+    "native_frame_cap": 800000,
+    "action_repeat": 4,
+    "sticky_probability": 0,
+    "startup_noops": null,
+    "native_seed_mapping": "v4-split-first",
+    "evaluation_episodes": 1080,
+    "evaluation_max_native_frames": 864000000,
+    "qualification_max_native_frames": 4608,
+    "automatic_retries": false,
+    "seed_scope": "20 fresh native seeds per game, intentionally reused across all frozen policies/conditions inside ONE jointly reserved paired panel per game. Games and qualification have disjoint panels. Same seed need not produce matched random events across mods.",
+    "interpretation": {
+      "left_igloo": "Explicit user exception: true goal/collision-location shift absent from object sensor. No new target hint or observation adaptation.",
+      "set_maze_1": "Repeated first maze/stage control; initially identical to base, later level transitions differ.",
+      "set_maze_2_3_4": "Forced levels3/5/7: combined maze/stage intervention, not isolated geometry.",
+      "frostbite_broad8_free": "Original final primary incomplete; separately complete technical repeat selected reference only, never repairs original failure.",
+      "inference": "Frozen-policy transfer and seed variability; one learner per study cell, selected historical references, no training-method superiority or mod solvability claim."
+    },
+    "status": "reserved_not_executed",
+    "report": "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/README.md",
+    "reservation": "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/RESERVATION.json",
+    "runtime_before_sha256": "fca9fb5990e31ba44e251c67a582c29765f5c2155c94cdb59ce6fd616481e7f6",
+    "learning_frames": 0,
+    "model_calls": 0,
+    "games": {
+      "frostbite": {
+        "run_id": "frostbite-mod-transfer-20261027-01",
+        "conditions": [
+          "base",
+          "left_igloo",
+          "early_bear"
+        ],
+        "evaluation_seeds": [
+          100002488,
+          100002489,
+          100002490,
+          100002491,
+          100002492,
+          100002493,
+          100002494,
+          100002495,
+          100002496,
+          100002497,
+          100002498,
+          100002499,
+          100002500,
+          100002501,
+          100002502,
+          100002503,
+          100002504,
+          100002505,
+          100002506,
+          100002507
+        ],
+        "qualification_seeds": [
+          100002486,
+          100002487
+        ],
+        "candidates": {
+          "fixed0_free": {
+            "run_id": "seedaccess-frostbite-fixed0-free-20261021-01",
+            "sha256": "f43e4bd5ac3686252f711a614e4ea35f794f5dd766b997d529777d05164e392f"
+          },
+          "fixed0_rollout": {
+            "run_id": "seedaccess-frostbite-fixed0-rollout-20261021-01",
+            "sha256": "a568f21d5cfb691251eac1484d3dacba8def95398e3a096d55cdc62592ee65c6"
+          },
+          "broad8_free": {
+            "run_id": "seedaccess-frostbite-broad8-free-20261021-01",
+            "sha256": "f7b974e147722dbac46582de977b3fc62244f78461ae491553140f62a12d53d2"
+          },
+          "broad8_rollout": {
+            "run_id": "seedaccess-frostbite-broad8-rollout-20261021-01",
+            "sha256": "df5417967b2f2c7819d963cd11f35bf91223bff9cc2d1cd7230764fea0af04e5"
+          },
+          "v412": {
+            "run_id": "jaxatari-frostbite-v412-gpt61-sol-xhigh-20261001-02",
+            "sha256": "a9261aeb34698e14b45450b1f2ef5e51165bed1a90a2f4d1f49f9d97baf86fb2"
+          },
+          "a32": {
+            "run_id": "jaxatari-frostbite-a32-sol61-xhigh-20261005-01",
+            "sha256": "5d74d615561869417bdf9f85428a7bc625d6df71b823fba3943eab8754b9f0f6"
+          }
+        }
+      },
+      "mspacman": {
+        "run_id": "mspacman-mod-transfer-20261027-01",
+        "conditions": [
+          "base",
+          "set_maze_1",
+          "set_maze_2",
+          "set_maze_3",
+          "set_maze_4",
+          "random_ghost_navigation"
+        ],
+        "evaluation_seeds": [
+          100002510,
+          100002511,
+          100002512,
+          100002513,
+          100002514,
+          100002515,
+          100002516,
+          100002517,
+          100002518,
+          100002519,
+          100002520,
+          100002521,
+          100002522,
+          100002523,
+          100002524,
+          100002525,
+          100002526,
+          100002527,
+          100002528,
+          100002529
+        ],
+        "qualification_seeds": [
+          100002508,
+          100002509
+        ],
+        "candidates": {
+          "fixed0_free": {
+            "run_id": "seedaccess-mspacman-fixed0-free-20261021-01",
+            "sha256": "8b32e624a22f1d37f403a9c988c2d5376669ee3d7a0fd38954a67b8eb697f8fc"
+          },
+          "fixed0_rollout": {
+            "run_id": "seedaccess-mspacman-fixed0-rollout-20261021-01",
+            "sha256": "d3c793adf15aea6f88aa44f100cbb339a43e2e136ac1b2b4dcaa42a34ba74aba"
+          },
+          "broad8_free": {
+            "run_id": "seedaccess-mspacman-broad8-free-20261021-01",
+            "sha256": "ec56b5bdead5459e1c85f5741dd861846d3c28a61d5ddf7d04b701af30fef111"
+          },
+          "broad8_rollout": {
+            "run_id": "seedaccess-mspacman-broad8-rollout-20261021-01",
+            "sha256": "d74b93925a195df25ac8dbe44695f01deaa10954061c4be01ff5af27ffd49390"
+          },
+          "v412": {
+            "run_id": "jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02",
+            "sha256": "7f4bab2e90079022ac5476c63d09be6192a269f052750e9fc6dd42f78e01e95c"
+          },
+          "a3": {
+            "run_id": "jaxatari-mspacman-a3-sol61-xhigh-20261002-01",
+            "sha256": "275648d7d73aa8902d4f922fd3adc596d9060ec7aa4201f4df73bde8ac399a58"
+          }
+        }
+      }
+    }
+  },
   "kangaroo_object_mod_transfer_20261027": {
     "status": "completed",
     "run_id": "kangaroo-mod-transfer-20261027-02",
@@ -1707,8 +1861,8 @@
       "handover_sha256": "9feb27e8729bd5eaa6f55128089fc74b2b23bbe5ea9ec9ba4ec897ed178a056b",
       "readback_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/effect/READBACK.json",
       "readback_sha256": "d864ba60d79dbe06e2610356695ae4b886196c2f8d96205396dc38f5e96781b5",
-      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden L\u00e4ufe fort.",
-      "scope": "Exactly one independent Ord5 replacement and original6\u201312 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
+      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.",
+      "scope": "Exactly one independent Ord5 replacement and original6–12 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
     },
     "replacement_attempt": {
       "argv": [
@@ -4083,7 +4237,7 @@
         "execution_status": "not_started_user_hold"
       }
     ],
-    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2\u20134, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
+    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2–4, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -4156,12 +4310,12 @@
       "complete_environment_identity_claimed": false,
       "further_native_starts_evidenced_here": 0,
       "original_stop_cause": "unknown",
-      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2\u20134 starts authorized."
+      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2–4 starts authorized."
     },
     "terminal_search_attempts": 3,
     "study_driver_start_attempts": 3,
     "unstarted_searches_scope": "B2/B3/B4: all9 original searches not started and explicitly held by user.",
-    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2\u20134; no reuse/reassignment.",
+    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2–4; no reuse/reassignment.",
     "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
     "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
     "latest_cut_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/MANIFEST.json",
@@ -4229,7 +4383,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2\u20134held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
+    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2–4held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -8598,7 +8752,7 @@
       ],
       "base_scaffold_commit": "0a4315b",
       "scope": "Fresh manual-only capsule, empty memory, no inherited policy or findings; same v2 sensor/broker/prompts and public clone contract. 1800 seconds/500000 learning frames; final evaluation separately bounded. Preparation only.",
-      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000\u2013860019 panel located. Historical Frostbite panel830000\u2013830019 stays consumed. No claim about unrecorded external use."
+      "freshness_review": "Canonical main ledger and newer local JAX run reservation/config files checked: no overlapping 860000–860019 panel located. Historical Frostbite panel830000–830019 stays consumed. No claim about unrecorded external use."
     },
     {
       "at": "2026-09-07T16:31:47.368600+00:00",
@@ -22030,7 +22184,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",
@@ -23263,7 +23417,7 @@
     ],
     "new_seeds": [],
     "frame_cap": 5000,
-    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0\u2013160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
+    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0–160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
     "completed_at": "2026-10-13T20:05:22.232260+00:00",
     "native_frames_charged": 480,
     "new_policy_decisions": 0,
