@@ -1,0 +1,1507 @@
+{
+  "scope": "Three frozen policies, six nonvisual object-visible modifications; no learning or adaptation",
+  "source_run": "kangaroo-mod-transfer-20261027-02",
+  "source_commit": "57b56171768ce2dce9b315eb6b5a7efc23ffa801",
+  "candidates": {
+    "free": {
+      "run_id": "expdesign-kangaroo-free-20261020-01",
+      "sha256": "01885e87cf4ced7dae07e5d6fb775f156cf176f0b0a78cc79949f8ad0661a0e3",
+      "base_reference_return": 1023100
+    },
+    "rollout": {
+      "run_id": "expdesign-kangaroo-rollout-20261020-01",
+      "sha256": "d579f12da80becee9e29aad7279c941545bb311832d6596f634518f6a1d5fd58",
+      "base_reference_return": 955900
+    },
+    "a32": {
+      "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+      "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "base_reference_return": 988500
+    }
+  },
+  "runtime_and_policies_unchanged": true,
+  "evaluation_native_frames": 8834741,
+  "qualification_native_frames_total": 448,
+  "rows": [
+    {
+      "condition": "base",
+      "policy": "free",
+      "seed": 100002458,
+      "status": "completed",
+      "return": 1023100.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 130.21273725002538,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 529,
+      "base_return": 1023100,
+      "return_relative_to_base": 1.0
+    },
+    {
+      "condition": "base",
+      "policy": "rollout",
+      "seed": 100002459,
+      "status": "completed",
+      "return": 955900.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 151.21836945798714,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 511,
+      "base_return": 955900,
+      "return_relative_to_base": 1.0
+    },
+    {
+      "condition": "base",
+      "policy": "a32",
+      "seed": 100002460,
+      "status": "completed",
+      "return": 988500.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 162.11680812505074,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 520,
+      "base_return": 988500,
+      "return_relative_to_base": 1.0
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "free",
+      "seed": 100002461,
+      "status": "completed",
+      "return": 2200.0,
+      "native_frames": 2217,
+      "decisions": 555,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 4.9826278750551865,
+      "life_losses": 3,
+      "first_life_loss": 1504,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 1023100,
+      "return_relative_to_base": 0.002150327436223243,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "rollout",
+      "seed": 100002462,
+      "status": "completed",
+      "return": 2200.0,
+      "native_frames": 2221,
+      "decisions": 556,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 3.9286049159709364,
+      "life_losses": 3,
+      "first_life_loss": 1508,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 955900,
+      "return_relative_to_base": 0.0023014959723820483,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "a32",
+      "seed": 100002463,
+      "status": "completed",
+      "return": 2200.0,
+      "native_frames": 2281,
+      "decisions": 571,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 3.8938101670937613,
+      "life_losses": 3,
+      "first_life_loss": 1564,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 988500,
+      "return_relative_to_base": 0.002225594334850784,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 76,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "free",
+      "seed": 100002464,
+      "status": "completed",
+      "return": 0.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 128.11833979201037,
+      "life_losses": 1709,
+      "first_life_loss": 380,
+      "error": null,
+      "completed_layout_transitions": 0,
+      "base_return": 1023100,
+      "return_relative_to_base": 0.0,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Bell",
+          "Ladder"
+        ],
+        "before": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 93,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 61,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "rollout",
+      "seed": 100002465,
+      "status": "completed",
+      "return": 1300.0,
+      "native_frames": 3586,
+      "decisions": 897,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 4.161116332979873,
+      "life_losses": 3,
+      "first_life_loss": 976,
+      "error": null,
+      "completed_layout_transitions": 0,
+      "base_return": 955900,
+      "return_relative_to_base": 0.0013599748927712104,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Bell",
+          "Ladder"
+        ],
+        "before": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 93,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 61,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "a32",
+      "seed": 100002466,
+      "status": "completed",
+      "return": 3000.0,
+      "native_frames": 4378,
+      "decisions": 1095,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 3.582374833058566,
+      "life_losses": 4,
+      "first_life_loss": 832,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 988500,
+      "return_relative_to_base": 0.0030349013657056147,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Bell",
+          "Ladder"
+        ],
+        "before": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 93,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Bell": [
+            {
+              "category": "Bell",
+              "x": 61,
+              "y": 36,
+              "width": 6,
+              "height": 11,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ],
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "free",
+      "seed": 100002467,
+      "status": "completed",
+      "return": 1153300.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 126.25536279205699,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 607,
+      "base_return": 1023100,
+      "return_relative_to_base": 1.1272602873619393,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "rollout",
+      "seed": 100002468,
+      "status": "completed",
+      "return": 0.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 149.06497104198206,
+      "life_losses": 829,
+      "first_life_loss": 904,
+      "error": null,
+      "completed_layout_transitions": 0,
+      "base_return": 955900,
+      "return_relative_to_base": 0.0,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "a32",
+      "seed": 100002469,
+      "status": "completed",
+      "return": 0.0,
+      "native_frames": 2832,
+      "decisions": 708,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 6.3465985839720815,
+      "life_losses": 3,
+      "first_life_loss": 892,
+      "error": null,
+      "completed_layout_transitions": 0,
+      "base_return": 988500,
+      "return_relative_to_base": 0.0,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Ladder"
+        ],
+        "before": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Ladder": [
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 132,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 20,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 36,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            },
+            {
+              "category": "Ladder",
+              "x": 132,
+              "y": 84,
+              "width": 8,
+              "height": 36,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "free",
+      "seed": 100002470,
+      "status": "completed",
+      "return": 2500.0,
+      "native_frames": 2366,
+      "decisions": 592,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 6.08484829205554,
+      "life_losses": 3,
+      "first_life_loss": 1124,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 1023100,
+      "return_relative_to_base": 0.00244355390479914,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Player"
+        ],
+        "before": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 148,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 52,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "rollout",
+      "seed": 100002471,
+      "status": "completed",
+      "return": 2500.0,
+      "native_frames": 2516,
+      "decisions": 629,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 4.3827734580263495,
+      "life_losses": 3,
+      "first_life_loss": 1220,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 955900,
+      "return_relative_to_base": 0.0026153363322523274,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Player"
+        ],
+        "before": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 148,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 52,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "a32",
+      "seed": 100002472,
+      "status": "completed",
+      "return": 2500.0,
+      "native_frames": 2370,
+      "decisions": 593,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 5.30368124996312,
+      "life_losses": 3,
+      "first_life_loss": 1128,
+      "error": null,
+      "completed_layout_transitions": 1,
+      "base_return": 988500,
+      "return_relative_to_base": 0.0025290844714213456,
+      "observed_object_difference": {
+        "first_difference_decision": 0,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "Player"
+        ],
+        "before": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 148,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "Player": [
+            {
+              "category": "Player",
+              "x": 23,
+              "y": 52,
+              "width": 8,
+              "height": 24,
+              "hud": false,
+              "orientation": 90,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "free",
+      "seed": 100002473,
+      "status": "completed",
+      "return": 9300.0,
+      "native_frames": 9974,
+      "decisions": 2494,
+      "end": "natural",
+      "outcome": "game_over",
+      "seconds": 4.973583167069592,
+      "life_losses": 3,
+      "first_life_loss": 2676,
+      "error": null,
+      "completed_layout_transitions": 4,
+      "base_return": 1023100,
+      "return_relative_to_base": 0.0090900205258528,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 104,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": 725,
+        "base_action": 10,
+        "mod_action": 14
+      }
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "rollout",
+      "seed": 100002474,
+      "status": "completed",
+      "return": 955900.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 227.69938916701358,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 511,
+      "base_return": 955900,
+      "return_relative_to_base": 1.0,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 104,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": null,
+        "identical_full_action_sequence": true,
+        "decisions": 200000
+      }
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "a32",
+      "seed": 100002475,
+      "status": "completed",
+      "return": 988500.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 153.84468387498055,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 520,
+      "base_return": 988500,
+      "return_relative_to_base": 1.0,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 104,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": null,
+        "identical_full_action_sequence": true,
+        "decisions": 200000
+      }
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "free",
+      "seed": 100002476,
+      "status": "completed",
+      "return": 1023100.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 119.03959654201753,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 529,
+      "base_return": 1023100,
+      "return_relative_to_base": 1.0,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": []
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": null,
+        "identical_full_action_sequence": true,
+        "decisions": 200000
+      }
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "rollout",
+      "seed": 100002477,
+      "status": "completed",
+      "return": 955900.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 156.84760004095733,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 511,
+      "base_return": 955900,
+      "return_relative_to_base": 1.0,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": []
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": null,
+        "identical_full_action_sequence": true,
+        "decisions": 200000
+      }
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "a32",
+      "seed": 100002478,
+      "status": "completed",
+      "return": 988500.0,
+      "native_frames": 800000,
+      "decisions": 200000,
+      "end": "horizon",
+      "outcome": "decision_guard",
+      "seconds": 166.6607615420362,
+      "life_losses": 0,
+      "first_life_loss": null,
+      "error": null,
+      "completed_layout_transitions": 520,
+      "base_return": 988500,
+      "return_relative_to_base": 1.0,
+      "observed_object_difference": {
+        "first_difference_decision": 181,
+        "same_action_prefix": true,
+        "changed_categories": [
+          "ThrownCoconut"
+        ],
+        "before": {
+          "ThrownCoconut": [
+            {
+              "category": "ThrownCoconut",
+              "x": 101,
+              "y": 121,
+              "width": 2,
+              "height": 3,
+              "hud": false,
+              "orientation": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "ThrownCoconut": []
+        }
+      },
+      "action_comparison_with_base": {
+        "first_difference_decision": null,
+        "identical_full_action_sequence": true,
+        "decisions": 200000
+      }
+    }
+  ],
+  "limitations": [
+    "One deterministic trajectory per policy-condition, not learner replications.",
+    "All base scores reproduced exactly before modified cells.",
+    "Raw rescues counter samples a one-native-frame pulse only every four frames and misses events; do not interpret it. Completed layout transitions use recorded current-level changes and are the reported progression metric.",
+    "The pinned Kangaroo done rule requires lives<=0 AND player.y==188. Some zero-score policies repeatedly lose lives without terminating. A horizon ending is not evidence of successful survival; life_losses records observed life decrements, not independently counted deaths.",
+    "Hazard qualification includes matched synthetic fixtures, explicitly separate from natural episode traces. Actual first object differences are separately recorded per policy.",
+    "No competent reference policy or solvability check was run on each mod; low returns do not isolate perception generalization from changed difficulty or reachability.",
+    "Return ratios are descriptive: removing hazards can also change reward opportunities.",
+    "Attempt01 preserved:448 qualification frames, zero candidate actions or evaluation frames; outer sandbox launch failure. Attempt02 separately reserved, same policy/sensor/game bytes; no cell retries."
+  ]
+}

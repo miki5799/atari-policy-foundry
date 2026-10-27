@@ -1,6 +1,6 @@
 {
   "kangaroo_object_mod_transfer_20261027": {
-    "status": "successor-reserved-after-zero-action-setup-failure",
+    "status": "completed",
     "run_id": "kangaroo-mod-transfer-20261027-02",
     "game": "kangaroo",
     "source_commit": "57b56171768ce2dce9b315eb6b5a7efc23ffa801",
@@ -117,7 +117,27 @@
           "native_frames": 0
         }
       ]
-    }
+    },
+    "finished_at": "2026-10-27T11:25:31.482775+00:00",
+    "evaluation_native_frames": 8834741,
+    "qualification_native_frames_total": 448,
+    "runtime_and_policies_unchanged": true,
+    "results": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md",
+    "structured_results": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULTS.json",
+    "results_sha256": "17816bee6aa976afef405b08cb990091aad1901e2f527dd6e100cc7d70c7eec4",
+    "completed_cells": 21,
+    "failed_evaluation_cells": 0,
+    "raw_result_sha256": "539e6db12badca161c4eaa7dd38aa2f0e500a8b5affdd5c5e91b0b85786d7bee",
+    "metric_limitations": [
+      "One deterministic trajectory per policy-condition, not learner replications.",
+      "All base scores reproduced exactly before modified cells.",
+      "Raw rescues counter samples a one-native-frame pulse only every four frames and misses events; do not interpret it. Completed layout transitions use recorded current-level changes and are the reported progression metric.",
+      "The pinned Kangaroo done rule requires lives<=0 AND player.y==188. Some zero-score policies repeatedly lose lives without terminating. A horizon ending is not evidence of successful survival; life_losses records observed life decrements, not independently counted deaths.",
+      "Hazard qualification includes matched synthetic fixtures, explicitly separate from natural episode traces. Actual first object differences are separately recorded per policy.",
+      "No competent reference policy or solvability check was run on each mod; low returns do not isolate perception generalization from changed difficulty or reachability.",
+      "Return ratios are descriptive: removing hazards can also change reward opportunities.",
+      "Attempt01 preserved:448 qualification frames, zero candidate actions or evaluation frames; outer sandbox launch failure. Attempt02 separately reserved, same policy/sensor/game bytes; no cell retries."
+    ]
   },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",
