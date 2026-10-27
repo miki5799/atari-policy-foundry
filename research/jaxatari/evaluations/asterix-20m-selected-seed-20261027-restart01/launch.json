@@ -1,0 +1,11 @@
+{
+  "pid": 48011,
+  "idle_sleep_assertion_pid": 48012,
+  "started_at": "2026-10-27T08:28:42.474043+00:00",
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-B",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01/run_evaluation.py"
+  ],
+  "scope": "One-shot restart; idle sleep prevented while evaluator lives, lid-close sleep handled by pause-aware watchdog"
+}

@@ -1,5 +1,20 @@
 # Current research state
 
+## Asterix 20M selected-seed restart — 27 October 2026
+
+User requested restarting the interrupted seed850019 episode from frame zero.
+The prior attempt remains preserved:22,746,500 at3,997,928frames, stopped by a
+policy-response timeout during a recorded lid-close sleep/wake interval.
+The restart keeps the exact frozen policy and original runtime/sensor, repeat4,
+sticky0.25 and20M-native-frame cap. Only the local policy-client watchdog changes:
+30seconds plus host-pause grace without resending actions. Four targeted fake-clock
+checks and real Seatbelt reset/act passed with zero gameframes. Temporary idle-sleep
+prevention lasts only while the evaluator lives. No learner or new seeds allocated.
+[Evidence](research/jaxatari/evaluations/asterix-20m-selected-seed-20261027-restart01/README.md).
+Live: `.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01/`.
+Launched08:28UTC, PID48011; result/progress written separately from the failed run.
+
+
 ## Recipe simplification moved to review branch — 27 October 2026
 
 The proposed run/evaluation/runtime separation is retained on the local branch
