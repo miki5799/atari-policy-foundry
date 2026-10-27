@@ -1,17 +1,21 @@
 # Current research state
 
-## Kangaroo frozen-policy object-mod transfer reserved — 27 October 2026
+## Kangaroo frozen-policy object-mod transfer: setup successor — 27 October 2026
 
 Three user-selected frozen policies (recent free/rollout and historical A3.2)
 will be evaluated on base plus six object-visible layout/hazard changes,
 800K native frames each: at most16.8M evaluation frames, zero learning/model calls.
 Qualification must demonstrate public-object changes; original base returns
 must reproduce before modified cells. One deterministic start per cell,21new
-exclusive accounting IDs100002437–100002457; no stochastic replication claim.
+exclusive accounting IDs100002458–100002478; no stochastic replication claim.
 No automatic retries, policy edits or production-route switch. Exact local source
-`work/kangaroo-mod-transfer-20261027@7864612c`.
+`work/kangaroo-mod-transfer-20261027@57b56171`.
 [Contract and evidence](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/README.md).
-Raw status: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-01/`.
+First attempt passed448-frame qualification but outer terminal sandbox blocked
+Seatbelt initialization: zero policy actions/native frames. Original21IDs retained
+and retired. Three real zero-frame worker preflights passed outside the outer
+sandbox. [Separate successor reservation](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESERVATION_02.json) reuses qualification, no extra diagnostic frames.
+Raw status: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/`.
 
 ## Asterix 20M selected-seed restart — 27 October 2026
 

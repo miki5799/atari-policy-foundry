@@ -1,9 +1,9 @@
 {
   "kangaroo_object_mod_transfer_20261027": {
-    "status": "reserved-before-execution",
-    "run_id": "kangaroo-mod-transfer-20261027-01",
+    "status": "successor-reserved-after-zero-action-setup-failure",
+    "run_id": "kangaroo-mod-transfer-20261027-02",
     "game": "kangaroo",
-    "source_commit": "7864612c54bc45e00f28c8480cd99ac10ca22af2",
+    "source_commit": "57b56171768ce2dce9b315eb6b5a7efc23ffa801",
     "conditions": [
       "base",
       "center_ladders",
@@ -31,40 +31,93 @@
       }
     },
     "evaluation_seeds": [
-      100002437,
-      100002438,
-      100002439,
-      100002440,
-      100002441,
-      100002442,
-      100002443,
-      100002444,
-      100002445,
-      100002446,
-      100002447,
-      100002448,
-      100002449,
-      100002450,
-      100002451,
-      100002452,
-      100002453,
-      100002454,
-      100002455,
-      100002456,
-      100002457
+      100002458,
+      100002459,
+      100002460,
+      100002461,
+      100002462,
+      100002463,
+      100002464,
+      100002465,
+      100002466,
+      100002467,
+      100002468,
+      100002469,
+      100002470,
+      100002471,
+      100002472,
+      100002473,
+      100002474,
+      100002475,
+      100002476,
+      100002477,
+      100002478
     ],
     "seed_scope": "Exclusive accounting IDs; deterministic native starts, not unseen gameplay or independent learner replications. Same condition paired structurally across policies.",
     "qualification": {
       "seed": 0,
-      "scope": "Explicit reuse of consumed development seed for synthetic-state sensor checks and 16 fixed NOOP decisions per condition; no candidate-policy feedback or selection.",
-      "max_native_frames": 448
+      "reused_from": "kangaroo-mod-transfer-20261027-01",
+      "sha256": "57ec7ae5c9c542f6afd1db57521b412cf7f8848220f52b2861386787bba93799",
+      "scope": "Reuse passed unchanged sensor/runtime qualification, 448 frames already recorded in prior attempt; no repeat frames.",
+      "max_native_frames": 0
     },
     "max_evaluation_native_frames": 16800000,
     "new_learning_frames": 0,
     "model_calls": 0,
     "automatic_retries": false,
     "evidence": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027",
-    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-01"
+    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-02",
+    "prior_attempt": {
+      "run_id": "kangaroo-mod-transfer-20261027-01",
+      "evaluation_seeds": [
+        100002437,
+        100002438,
+        100002439,
+        100002440,
+        100002441,
+        100002442,
+        100002443,
+        100002444,
+        100002445,
+        100002446,
+        100002447,
+        100002448,
+        100002449,
+        100002450,
+        100002451,
+        100002452,
+        100002453,
+        100002454,
+        100002455,
+        100002456,
+        100002457
+      ],
+      "policy_native_frames": 0,
+      "qualification_native_frames": 448,
+      "scope": "Preserved launch failure, IDsretired; no retry of a completed gameplay episode"
+    },
+    "setup_amendment": {
+      "previous_attempt": "kangaroo-mod-transfer-20261027-01",
+      "previous_failure": "Outer tool sandbox prevented Seatbelt worker startup; zero candidate-policy actions/native frames. All21 previous IDs retained and retired.",
+      "change": "Execute coordinator outside outer tool sandbox; policy remains inside unchanged Seatbelt worker. Preflight all3 workers before allocation.",
+      "worker_preflight": [
+        {
+          "policy": "free",
+          "action": 1,
+          "native_frames": 0
+        },
+        {
+          "policy": "rollout",
+          "action": 10,
+          "native_frames": 0
+        },
+        {
+          "policy": "a32",
+          "action": 1,
+          "native_frames": 0
+        }
+      ]
+    }
   },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",

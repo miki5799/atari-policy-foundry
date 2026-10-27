@@ -1,0 +1,221 @@
+{
+  "schema": "kangaroo-object-mod-transfer-v1",
+  "run_id": "kangaroo-mod-transfer-20261027-02",
+  "game": "kangaroo",
+  "reserved_at": "2026-10-27T10:56:23.439200+00:00",
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-02",
+  "authorization": "User requested frozen-policy transfer onto nonvisual layout/hazard mods affecting public object perception; user selected recent free, rollout and historical A3.2 at 800K frames.",
+  "source_commit": "57b56171768ce2dce9b315eb6b5a7efc23ffa801",
+  "candidates": {
+    "free": {
+      "run_id": "expdesign-kangaroo-free-20261020-01",
+      "sha256": "01885e87cf4ced7dae07e5d6fb775f156cf176f0b0a78cc79949f8ad0661a0e3",
+      "base_reference_return": 1023100
+    },
+    "rollout": {
+      "run_id": "expdesign-kangaroo-rollout-20261020-01",
+      "sha256": "d579f12da80becee9e29aad7279c941545bb311832d6596f634518f6a1d5fd58",
+      "base_reference_return": 955900
+    },
+    "a32": {
+      "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+      "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "base_reference_return": 988500
+    }
+  },
+  "conditions": [
+    "base",
+    "center_ladders",
+    "invert_ladders",
+    "four_ladders",
+    "spawn_on_second_floor",
+    "high_thrown_coconuts",
+    "no_thrown_coconut"
+  ],
+  "cells": [
+    {
+      "condition": "base",
+      "policy": "free",
+      "seed": 100002458
+    },
+    {
+      "condition": "base",
+      "policy": "rollout",
+      "seed": 100002459
+    },
+    {
+      "condition": "base",
+      "policy": "a32",
+      "seed": 100002460
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "free",
+      "seed": 100002461
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "rollout",
+      "seed": 100002462
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "a32",
+      "seed": 100002463
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "free",
+      "seed": 100002464
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "rollout",
+      "seed": 100002465
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "a32",
+      "seed": 100002466
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "free",
+      "seed": 100002467
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "rollout",
+      "seed": 100002468
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "a32",
+      "seed": 100002469
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "free",
+      "seed": 100002470
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "rollout",
+      "seed": 100002471
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "a32",
+      "seed": 100002472
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "free",
+      "seed": 100002473
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "rollout",
+      "seed": 100002474
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "a32",
+      "seed": 100002475
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "free",
+      "seed": 100002476
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "rollout",
+      "seed": 100002477
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "a32",
+      "seed": 100002478
+    }
+  ],
+  "evaluation_seeds": [
+    100002458,
+    100002459,
+    100002460,
+    100002461,
+    100002462,
+    100002463,
+    100002464,
+    100002465,
+    100002466,
+    100002467,
+    100002468,
+    100002469,
+    100002470,
+    100002471,
+    100002472,
+    100002473,
+    100002474,
+    100002475,
+    100002476,
+    100002477,
+    100002478
+  ],
+  "seed_scope": "Exclusive accounting IDs; deterministic native starts, not unseen gameplay or independent learner replications. Same condition paired structurally across policies.",
+  "qualification": {
+    "seed": 0,
+    "reused_from": "kangaroo-mod-transfer-20261027-01",
+    "sha256": "57ec7ae5c9c542f6afd1db57521b412cf7f8848220f52b2861386787bba93799",
+    "scope": "Reuse passed unchanged sensor/runtime qualification, 448 frames already recorded in prior attempt; no repeat frames.",
+    "max_native_frames": 0
+  },
+  "setup_amendment": {
+    "previous_attempt": "kangaroo-mod-transfer-20261027-01",
+    "previous_failure": "Outer tool sandbox prevented Seatbelt worker startup; zero candidate-policy actions/native frames. All21 previous IDs retained and retired.",
+    "change": "Execute coordinator outside outer tool sandbox; policy remains inside unchanged Seatbelt worker. Preflight all3 workers before allocation.",
+    "worker_preflight": [
+      {
+        "policy": "free",
+        "action": 1,
+        "native_frames": 0
+      },
+      {
+        "policy": "rollout",
+        "action": 10,
+        "native_frames": 0
+      },
+      {
+        "policy": "a32",
+        "action": 1,
+        "native_frames": 0
+      }
+    ]
+  },
+  "native_frame_cap": 800000,
+  "max_decisions": 200000,
+  "action_repeat": 4,
+  "sticky_probability": 0,
+  "startup_noops": null,
+  "native_seed_mapping": "v4-split-first",
+  "episode_timeout_seconds": 7200,
+  "policy_response_timeout_seconds": 2,
+  "max_concurrent_episodes": 1,
+  "learning_frames": 0,
+  "model_calls": 0,
+  "automatic_retries": false,
+  "failure_rule": "Retain every attempted failure. Qualification or base-reference mismatch stops all later cells. Individual mod-cell failures are preserved without replacement; remaining prespecified cells continue.",
+  "metrics": [
+    "bounded raw return",
+    "native frames",
+    "rescues",
+    "level visits",
+    "life losses",
+    "first life loss",
+    "natural/horizon/error ending",
+    "full compressed public trace"
+  ],
+  "ledger_sha256": "17f90af9d86aa9529b2c25d298e8b729f38aaf31ff4d8426e88b6e2d3e1763c1",
+  "registry_before_sha256": "c8d1b62c0caf83bf600c433db7462cac29c2e726cb9b26af8010876fb4a89b2f",
+  "status": "reserved"
+}
