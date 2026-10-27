@@ -1,6 +1,6 @@
 # Current research state
 
-## Frostbite / Ms. Pac-Man frozen-policy mod transfer reserved — 27 October 2026
+## Frostbite / Ms. Pac-Man frozen-policy mod transfer running — 27 October 2026
 
 User-authorized diagnostic: six frozen policies per game (four study cells,
 selected best retained v4.1.2 and A3-family references), 20 paired native seeds,
@@ -22,9 +22,13 @@ other maze mods force levels3/5/7 and combine maze/stage changes. Native RNG
 remains active; equal seeds need not match random events across mods. Original
 Frostbite broad8-Free final failure remains unchanged. Selected historical
 references and one learner per study cell do not establish method superiority.
-Reservation exists; native qualification/evaluation has not started in this
-snapshot. Live authority: `.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/`.
-No automatic retries; failures and unstarted reservations remain explicit.
+Both game qualifications passed (4,608 native frames total); the detached
+one-episode-at-a-time queue is running and has started its first base control.
+[Launch and qualification evidence](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/LAUNCH.json).
+Live authority: `.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/`
+(`queue-status.json`, `results.json`, per-episode progress and compressed traces).
+No completed transfer result is claimed by this launch snapshot. No automatic
+retries; failures and unstarted reservations remain explicit.
 
 ## ALE high-score map extended to 36 games — 27 October 2026
 

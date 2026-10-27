@@ -21,7 +21,7 @@
       "frostbite_broad8_free": "Original final primary incomplete; separately complete technical repeat selected reference only, never repairs original failure.",
       "inference": "Frozen-policy transfer and seed variability; one learner per study cell, selected historical references, no training-method superiority or mod solvability claim."
     },
-    "status": "reserved_not_executed",
+    "status": "running",
     "report": "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/README.md",
     "reservation": "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/RESERVATION.json",
     "runtime_before_sha256": "fca9fb5990e31ba44e251c67a582c29765f5c2155c94cdb59ce6fd616481e7f6",
@@ -151,7 +151,13 @@
           }
         }
       }
-    }
+    },
+    "launch_evidence": "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/LAUNCH.json",
+    "queue_status_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/queue-status.json",
+    "results_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/results.json",
+    "qualification_native_frames": 4608,
+    "qualification_status": "passed_both_games",
+    "status_snapshot_at": "2026-10-27T15:17:21.784642+00:00"
   },
   "kangaroo_object_mod_transfer_20261027": {
     "status": "completed",
