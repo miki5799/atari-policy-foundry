@@ -1,4 +1,29 @@
 {
+  "asterix_selected_seed_20m_restart_20261027": {
+    "status": "launched-user-requested-restart",
+    "game": "asterix",
+    "run_id": "asterix-20m-selected-seed-20261027-restart01",
+    "restarted_from": "asterix-20m-selected-seed-20261026",
+    "seed": 850019,
+    "seed_scope": "Deliberate consumed selected-seed reuse; restart from zero; no new seed allocation",
+    "max_native_frames": 20000000,
+    "max_decisions": 5000000,
+    "policy_sha256": "5b790cebb8b9df92f036d8ec006eefed2fe81a453de0732b0dc5068109735a30",
+    "policy_response_timeout_seconds": 30,
+    "host_pause_handling": "0.25-second polling; forgive observed host pause >1second with5second wake grace; never resend pending action",
+    "previous_result": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026/result.json",
+      "return": 22746500.0,
+      "native_frames": 3997928,
+      "reason": "PolicyError: Policy response timeout"
+    },
+    "started_at": "2026-10-27T08:28:42.474043+00:00",
+    "pid": 48011,
+    "evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261027-restart01",
+    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01",
+    "new_learning_frames": 0,
+    "watchdog_checks": "Four fake-clock cases and real isolated reset/act, zero gameframes"
+  },
   "asterix_selected_seed_20m_20261026": {
     "status": "launched-consumed-seed-reuse",
     "game": "asterix",

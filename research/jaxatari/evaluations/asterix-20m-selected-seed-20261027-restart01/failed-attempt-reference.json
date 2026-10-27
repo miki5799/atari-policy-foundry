@@ -1,0 +1,36 @@
+{
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026",
+  "result_sha256": "c846d663614c611ee5591a8bed0429fab68c426d97f415ca16d3c78b6acd3a55",
+  "result": {
+    "seed": 850019,
+    "status": "failed",
+    "return": 22746500.0,
+    "decisions": 999482,
+    "native_frames": 3997928,
+    "error": "PolicyError: Policy response timeout",
+    "seconds": 1023.8273129463196,
+    "runtime_and_policy_unchanged": true,
+    "run_id": "asterix-20m-selected-seed-20261026",
+    "scope": "One user-selected strong consumed seed. Frozen policy, no learning, no across-seed aggregate. Stop at natural game over or 20 million native frames. Original 20-seed results remain unchanged.",
+    "max_native_frames": 20000000,
+    "finished_at": "2026-10-26T17:09:31.880830+00:00",
+    "reference_checkpoint": {
+      "at": "2026-10-26T16:55:50.394321+00:00",
+      "matches_original_return": true,
+      "original": {
+        "seed": 850019,
+        "native_frames": 800000,
+        "decisions": 200000,
+        "return": 4563000.0
+      },
+      "current": {
+        "seed": 850019,
+        "status": "running",
+        "return": 4563000.0,
+        "decisions": 200000,
+        "native_frames": 800000
+      }
+    }
+  },
+  "preserved_unchanged": true
+}

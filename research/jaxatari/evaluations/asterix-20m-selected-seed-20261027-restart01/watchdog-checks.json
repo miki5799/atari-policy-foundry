@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "ready": {
+      "ready": true,
+      "select_calls": 1,
+      "elapsed": 0.25,
+      "deadline": 30.0
+    },
+    "stall": {
+      "ready": false,
+      "select_calls": 120,
+      "elapsed": 30.0,
+      "deadline": 30.0
+    },
+    "sleep": {
+      "ready": true,
+      "select_calls": 2,
+      "elapsed": 120.25,
+      "deadline": 154.75
+    },
+    "mac-sleep": {
+      "ready": true,
+      "select_calls": 2,
+      "elapsed": 0.5,
+      "deadline": 35.0
+    }
+  },
+  "native_game_frames": 0,
+  "result": "passed"
+}
