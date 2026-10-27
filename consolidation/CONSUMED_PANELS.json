@@ -1,4 +1,71 @@
 {
+  "kangaroo_object_mod_transfer_20261027": {
+    "status": "reserved-before-execution",
+    "run_id": "kangaroo-mod-transfer-20261027-01",
+    "game": "kangaroo",
+    "source_commit": "7864612c54bc45e00f28c8480cd99ac10ca22af2",
+    "conditions": [
+      "base",
+      "center_ladders",
+      "invert_ladders",
+      "four_ladders",
+      "spawn_on_second_floor",
+      "high_thrown_coconuts",
+      "no_thrown_coconut"
+    ],
+    "candidates": {
+      "free": {
+        "run_id": "expdesign-kangaroo-free-20261020-01",
+        "sha256": "01885e87cf4ced7dae07e5d6fb775f156cf176f0b0a78cc79949f8ad0661a0e3",
+        "base_reference_return": 1023100
+      },
+      "rollout": {
+        "run_id": "expdesign-kangaroo-rollout-20261020-01",
+        "sha256": "d579f12da80becee9e29aad7279c941545bb311832d6596f634518f6a1d5fd58",
+        "base_reference_return": 955900
+      },
+      "a32": {
+        "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+        "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+        "base_reference_return": 988500
+      }
+    },
+    "evaluation_seeds": [
+      100002437,
+      100002438,
+      100002439,
+      100002440,
+      100002441,
+      100002442,
+      100002443,
+      100002444,
+      100002445,
+      100002446,
+      100002447,
+      100002448,
+      100002449,
+      100002450,
+      100002451,
+      100002452,
+      100002453,
+      100002454,
+      100002455,
+      100002456,
+      100002457
+    ],
+    "seed_scope": "Exclusive accounting IDs; deterministic native starts, not unseen gameplay or independent learner replications. Same condition paired structurally across policies.",
+    "qualification": {
+      "seed": 0,
+      "scope": "Explicit reuse of consumed development seed for synthetic-state sensor checks and 16 fixed NOOP decisions per condition; no candidate-policy feedback or selection.",
+      "max_native_frames": 448
+    },
+    "max_evaluation_native_frames": 16800000,
+    "new_learning_frames": 0,
+    "model_calls": 0,
+    "automatic_retries": false,
+    "evidence": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027",
+    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-01"
+  },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",
     "game": "asterix",
