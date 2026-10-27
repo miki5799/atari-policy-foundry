@@ -28,6 +28,12 @@
         "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
         "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
         "base_reference_return": 988500
+      },
+      "v412": {
+        "run_id": "jaxatari-kangaroo-v412-20m-gpt61-sol-xhigh-20261005-01",
+        "sha256": "586c97e5986362a53b2dc8cc615c36029abf97c72099043128f5392c0203bed6",
+        "historical_20M_return": 24846100,
+        "base_control_return": 992600.0
       }
     },
     "evaluation_seeds": [
@@ -51,7 +57,14 @@
       100002475,
       100002476,
       100002477,
-      100002478
+      100002478,
+      100002479,
+      100002480,
+      100002481,
+      100002482,
+      100002483,
+      100002484,
+      100002485
     ],
     "seed_scope": "Exclusive accounting IDs; deterministic native starts, not unseen gameplay or independent learner replications. Same condition paired structurally across policies.",
     "qualification": {
@@ -61,7 +74,7 @@
       "scope": "Reuse passed unchanged sensor/runtime qualification, 448 frames already recorded in prior attempt; no repeat frames.",
       "max_native_frames": 0
     },
-    "max_evaluation_native_frames": 16800000,
+    "max_evaluation_native_frames": 22400000,
     "new_learning_frames": 0,
     "model_calls": 0,
     "automatic_retries": false,
@@ -118,19 +131,19 @@
         }
       ]
     },
-    "finished_at": "2026-10-27T11:25:31.482775+00:00",
-    "evaluation_native_frames": 8834741,
+    "finished_at": "2026-10-27T13:39:16.351325+00:00",
+    "evaluation_native_frames": 12042638,
     "qualification_native_frames_total": 448,
     "runtime_and_policies_unchanged": true,
     "results": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md",
     "structured_results": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULTS.json",
-    "results_sha256": "17816bee6aa976afef405b08cb990091aad1901e2f527dd6e100cc7d70c7eec4",
-    "completed_cells": 21,
+    "results_sha256": "859070fb4697b6e84dd06b1771904c2a9604586d02eeb26a9c40e31cb845c411",
+    "completed_cells": 28,
     "failed_evaluation_cells": 0,
     "raw_result_sha256": "539e6db12badca161c4eaa7dd38aa2f0e500a8b5affdd5c5e91b0b85786d7bee",
     "metric_limitations": [
       "One deterministic trajectory per policy-condition, not learner replications.",
-      "All base scores reproduced exactly before modified cells.",
+      "Three original 800K base scores reproduced exactly; v4.1.2 has a newly measured 800K base control, distinct from its historical 20M-frame result.",
       "Raw rescues counter samples a one-native-frame pulse only every four frames and misses events; do not interpret it. Completed layout transitions use recorded current-level changes and are the reported progression metric.",
       "The pinned Kangaroo done rule requires lives<=0 AND player.y==188. Some zero-score policies repeatedly lose lives without terminating. A horizon ending is not evidence of successful survival; life_losses records observed life decrements, not independently counted deaths.",
       "Hazard qualification includes matched synthetic fixtures, explicitly separate from natural episode traces. Actual first object differences are separately recorded per policy.",
@@ -139,7 +152,7 @@
       "Attempt01 preserved:448 qualification frames, zero candidate actions or evaluation frames; outer sandbox launch failure. Attempt02 separately reserved, same policy/sensor/game bytes; no cell retries."
     ],
     "fourth_policy_extension": {
-      "status": "reserved",
+      "status": "completed",
       "run_id": "kangaroo-mod-transfer-v412-20261027-01",
       "source_commit": "a539784a1206a65223379bc2c4a2fd57cffe291d",
       "candidates": {
@@ -168,8 +181,26 @@
       "new_learning_frames": 0,
       "model_calls": 0,
       "evidence": "research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESERVATION_V412.json",
-      "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01"
-    }
+      "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01",
+      "finished_at": "2026-10-27T13:39:16.351325+00:00",
+      "evaluation_native_frames": 3207897,
+      "completed_cells": 7,
+      "failed_evaluation_cells": 0,
+      "runtime_and_policies_unchanged": true,
+      "raw_result_sha256": "355a0828180955f0833067dfb7832aa5dc1a284ce2088afb39fe0c028049915b"
+    },
+    "source_runs": [
+      {
+        "run_id": "kangaroo-mod-transfer-20261027-02",
+        "source_commit": "57b56171768ce2dce9b315eb6b5a7efc23ffa801",
+        "result_sha256": "539e6db12badca161c4eaa7dd38aa2f0e500a8b5affdd5c5e91b0b85786d7bee"
+      },
+      {
+        "run_id": "kangaroo-mod-transfer-v412-20261027-01",
+        "source_commit": "a539784a1206a65223379bc2c4a2fd57cffe291d",
+        "result_sha256": "355a0828180955f0833067dfb7832aa5dc1a284ce2088afb39fe0c028049915b"
+      }
+    ]
   },
   "asterix_selected_seed_20m_restart_20261027": {
     "status": "launched-user-requested-restart",

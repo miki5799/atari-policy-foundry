@@ -1,44 +1,47 @@
 # Kangaroo frozen-policy transfer — 27 October 2026
 
-User selected the recent free and rollout policies and historical A3.2, each
-unchanged at 800K native frames per condition. Base plus centered/mirrored/extra
-ladders, changed player spawn, high thrown coconuts and no thrown coconuts.
-Every selected mod must change public object coordinates/counts/trajectories;
-visual replacements and hidden lethal-bell semantics are excluded.
+Four unchanged policies evaluated on base plus six object-visible layout/hazard
+mods at up to 800K native frames per cell: recent Free and Rollout, historical
+A3.2, and historical v4.1.2 from the 24,846,100-point / 20M-frame run.
 
-Source: local branch `work/kangaroo-mod-transfer-20261027@7864612c`.
-The branch contains the evaluator and narrow diagnostic Runtime allowlist;
-production source routes remain unchanged. [Reservation](RESERVATION.json).
-Twenty-one exclusive accounting IDs, not stochastic learner replications.
-Qualification uses explicitly reused development seed0 and at most448 frames.
-All three original 800K base scores must reproduce before modified evaluations.
-Failures are retained without retries. Zero learning/model calls.
+[Four-column report](RESULT.md) and [structured evidence](RESULTS.json) include
+scores, frames, progression, endings and actual object-observation differences.
+The original 21 cells remain unchanged; v4.1.2 adds seven cells in the same matrix.
+[Offline derivation](summarize.py) preserves the original committed rows and derives
+only the fourth column from retained traces. No new simulation is used for reporting.
 
-Raw evidence: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-01/`.
-This is the original reservation snapshot; its setup failure remains preserved.
+Repeat4, sticky0, no startup NOOPs, native seed mapping v4-split-first. Each policy
+uses the same object sensor, mod runtime and Seatbelt worker. Mods change native
+state before the unchanged sensor projects objects. Policies receive no mod label
+or privileged state. No adaptation, learner/model calls or production-route changes.
 
-## Launch-only successor
+## Reservations and frozen source
 
-Attempt 01 passed qualification (448 frames), then failed to initialize its first
-Seatbelt worker inside the outer terminal sandbox, before any candidate action.
-[Failure retained](SETUP_FAILURE_01.json). All 21 original IDs remain retired.
-Attempt 02 runs the coordinator outside that outer sandbox while keeping identical
-Seatbelt policy isolation. All 3 real workers passed zero-frame reset/act preflight.
-No successful qualification frames are repeated. Source 57b56171;
-[successor reservation](RESERVATION_02.json). Current raw path ends in `-02/`.
+- [Original reservation](RESERVATION.json), source 7864612c: qualification passed
+  with 448 native frames. The outer terminal sandbox then prevented Seatbelt
+  initialization before any candidate action/evaluation frame. [Failure retained](SETUP_FAILURE_01.json);
+  all 21 IDs remain retired.
+- [Three-policy execution](RESERVATION_02.json), frozen source 57b56171, IDs
+  100002458–100002478. Coordinator runs outside the outer tool sandbox while
+  retaining unchanged Seatbelt policy isolation. Base scores reproduced exactly.
+- [v4.1.2 column](RESERVATION_V412.json), frozen source a539784a, IDs
+  100002479–100002485. Same qualified bytes and episode evaluator. Its base is a
+  new 800K control; the historical 20M result is not an 800K reproduction target.
 
-## Completed results
+All recorded qualification bytes were checked before reuse. No qualification
+frames were repeated. All selected runtime/asset/policy before/after identities
+matched. No completed gameplay cell was retried or replaced. The implementation
+branch remains local; frozen commits retain the exact execution source.
 
-[Report](RESULT.md) and [structured results](RESULTS.json) record all 21 completed
-cells and first actual public-object differences. [Offline derivation](summarize.py)
-reads the retained traces and does not execute the environment. Source 57b56171
-remained frozen through the run; all selected before/after identities matched.
-Full traces and native runtime manifests remain in the attempt02 raw directory.
-The implementation branch remains local and production routes are unchanged.
+Raw reservations, identities, metrics and full gzip public traces live in shared
+`.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/` and
+`.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
 
-The original rescue-event counter misses a one-frame pulse under repeat4 and
-must not be used. Progression in the report counts recorded current-level
-transitions. A horizon ending is not evidence of survival: the pinned termination
-rule can keep a policy running after repeated life decrements. Layout solvability
-was not independently established. This is one deterministic transfer trajectory
-per condition and policy, not a new learner-method comparison.
+## Interpretation limits
+
+One deterministic trajectory per cell, not independent learner replications or a
+causal method comparison. Layout solvability was not independently established.
+The original rescue-event counter misses a one-native-frame pulse under repeat4;
+use recorded current-level transitions for progression. A horizon ending is not
+evidence of survival: the pinned done rule can keep a policy running after repeated
+life decrements. Original raw evidence remains intact with these limitations.

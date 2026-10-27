@@ -2,33 +2,25 @@
 
 ## Kangaroo frozen-policy object-mod transfer completed — 27 October 2026
 
-All 21 cells completed: three frozen policies (recent free/rollout and historical
-A3.2), base plus six layout/hazard mods at up to 800K native frames each.
-All three base scores exactly reproduced. Free scored 1,153,300 with an extra
-ladder (+12.7% vs base); rollout and A3.2 scored 0. Raised thrown coconuts reduced
-free to 9,300; consult the [full results](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md)
-for all conditions, progression, natural endings and observed object differences.
-Every mod changes public object coordinates/counts; no visual-only condition,
-policy adaptation, learner/model call or production-route switch.
+Four frozen policies: recent Free/Rollout, historical A3.2, and historical
+v4.1.2 from the 24,846,100-point / 20M-frame run. Base plus six object-visible
+layout/hazard mods, up to 800K native frames per cell. The [four-column report](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md)
+and structured evidence retain all 28 cells. The original 21 results are unchanged.
+Three original base references reproduced exactly; v4.1.2's new 800K base control
+scored 992,600. All selected before/after runtime, asset and policy identities match.
 
-Consumed 8,834,741 evaluation frames plus 448 qualification frames;
-exclusive accounting IDs 100002458–100002478, source 57b56171. Before/after
-selected runtime/asset/policy identities match. One deterministic trajectory per
-cell, no causal learner-method comparison or mod-solvability guarantee. The raw
-rescue pulse counter is invalid under repeat4; report uses level transitions.
-Zero-score horizon endings can repeatedly lose lives under the pinned done rule.
-First outer-sandbox setup failure remains separate:448 qualification frames,
-zero candidate actions/evaluation frames, 21 retired IDs; no gameplay cell retry.
-[Contract and failure evidence](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/README.md).
-Raw: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/`.
-
-Fourth policy extension reserved at user request: frozen historical v4.1.2
-policy from the 24,846,100-point / 20M-frame run, same base plus six mods with
-an 800K cap. Seven new accounting IDs 100002479–100002485; source a539784a.
-Original 21 cells remain unchanged. Prior qualification reused after all recorded
-source/asset/policy byte checks; zero additional qualification frames.
-[Reservation](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESERVATION_V412.json).
-Raw: `.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
+Consumed 12,042,638 evaluation frames plus 448 qualification frames;
+zero learning/model calls or production-route changes. Original accounting IDs
+100002458–100002478/source 57b56171; v4.1.2 IDs 100002479–100002485/source a539784a.
+Every mod changes public object coordinates/counts/trajectories. No visual-only
+condition or policy adaptation. One deterministic trajectory per cell; learner
+methods and mod solvability are not established by this comparison. The raw
+rescue pulse counter is invalid under repeat4; progression uses level transitions.
+A zero-score horizon can contain repeated life decrements under the pinned done rule.
+The first outer-sandbox setup failure remains separate, with all 21 IDs retired;
+no completed gameplay cell was retried. [Reservations and limitations](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/README.md).
+Raw runs: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/` and
+`.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
 
 ## Asterix 20M selected-seed restart — 27 October 2026
 
