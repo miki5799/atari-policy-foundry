@@ -1,5 +1,23 @@
 # Current research state
 
+## Batched frozen-policy evaluator analysis — 27 October 2026
+
+[Source review and proposed backend](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
+cover one policy across 20 native seeds. Main/installed paper finals are serial;
+historical A3.2/v4.1.2 finals use two separate JAX processes per supervisor;
+development threads share a scalar kernel. Native JIT/vmap support was already
+verified locally, but no end-to-end 20-lane evaluator throughput/RSS study was
+located. Historical two-worker results were game-dependent, and October QoS/IPC
+audits do not establish a profitable batch width or sustained speedup.
+
+Recommended candidate: one trusted JAX process, batched existing transitions and
+unchanged projection/control/seed mapping, fresh isolated Python policy memory
+per seed, independently bounded policy-call concurrency. Default upstream wrappers
+change the evaluation contract; arbitrary Python policies remain a host barrier.
+Exact source/report hashes and historical Git retrieval pointers are retained in
+EVIDENCE.json. Analysis only: zero game frames, policy/model calls, reservations
+or production-route/active-run changes. Implementation and measurement remain open.
+
 ## Frostbite / Ms. Pac-Man frozen-policy mod transfer running — 27 October 2026
 
 User-authorized diagnostic: six frozen policies per game (four study cells,

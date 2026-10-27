@@ -1,4 +1,17 @@
 {
+  "batched_evaluator_analysis_20261027": {
+    "status": "completed-analysis-only",
+    "report": "research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md",
+    "evidence": "research/jaxatari/analyses/batched-evaluator-20261027/EVIDENCE.json",
+    "scope": "One frozen policy across 20 different native seeds; current and historical evaluator source review, JAXtari batching support and retained local resource evidence. Backend design and future qualification only; no implementation or new throughput claim.",
+    "native_frames": 0,
+    "policy_calls": 0,
+    "model_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "production_changes": false,
+    "active_run_changes": false
+  },
   "frostbite_mspacman_object_mod_transfer_20261027": {
     "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
     "source_commit": "1f11535702674d066e8e78b932d3f20206afef4c",
