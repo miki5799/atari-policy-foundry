@@ -6,7 +6,6 @@ or evaluator. No reservation is inferred or initialized here.
 """
 from dataclasses import dataclass
 import hashlib
-import json
 from pathlib import Path
 import time
 from typing import Protocol
@@ -65,9 +64,6 @@ class AutonomousRun:
             raise ValueError('distinct final panel outside development required')
         if self.reservation is None:
             self.directory.mkdir(parents=True, exist_ok=False)
-            if recipe.as_dict().get('schema_version') == 2:
-                from .configuration import split_recipe
-                write_json(self.directory/'runtime.json', split_recipe(recipe)['runtime'])
         else:
             from .preparation import load_reserved
             checked_recipe, checked_reservation = load_reserved(self.directory)
@@ -88,10 +84,6 @@ class AutonomousRun:
         if self.profile.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.profile['upstream_commit']:
             raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
-        if self.recipe.as_dict().get('schema_version') == 2:
-            runtime = json.loads((self.directory/'runtime.json').read_text())
-            runtime['identity'] = self.runtime_identity
-            write_json(self.directory/'runtime.json', runtime)
         broker_options = {}
         if self.profile.get('storage_contract') is not None or self.profile.get('foundation_contract', {}).get('storage_contract') is not None:
             # The durable checkpoint is tied to the same frozen identity used
@@ -185,11 +177,6 @@ class AutonomousRun:
     def evaluate_final(self, policy):
         if not verify_frozen_policy(self.frozen, self.policy_manifest):
             raise ValueError('frozen policy changed before evaluation')
-        if self.recipe.as_dict().get('schema_version') == 2:
-            limited = self.outcome.exit_code != 0 and not self.outcome.deadline_reached
-            return {'status': 'completed_with_limitations' if limited else 'completed', 'scope': 'learning-only',
-                    'learner_status': 'deadline_interrupted' if self.outcome.deadline_reached else 'failed' if limited else 'succeeded',
-                    'evaluation': 'separate', 'policy_sha256': policy.sha256}
         write_json(self.private/'status.json', {'state':'evaluating'})
         result = self.evaluator.evaluate(self.recipe, policy, self.final_seeds, self.private/'evaluation')
         development_diagnostic = result.get('development_seed_diagnostic')
@@ -219,11 +206,6 @@ class AutonomousRun:
         write_json(self.private/'result.json', {**result,'recipe_sha256':self.recipe.sha256,
             'policy_sha256':policy.sha256,'learner_exit_code':self.outcome.exit_code})
         write_json(self.private/'status.json', {'state':result.get('status','completed'),'learner_exit_code':self.outcome.exit_code})
-        if self.recipe.as_dict().get('schema_version') == 2:
-            runtime = json.loads((self.directory/'runtime.json').read_text())
-            runtime.update(budget=self.budget, policy_sha256=policy.sha256,
-                learner_exit_code=self.outcome.exit_code, state=result.get('status', 'completed'))
-            write_json(self.directory/'runtime.json', runtime)
 
     def failed(self, phase, error):
         self._failure = (phase, type(error).__name__)
@@ -231,10 +213,6 @@ class AutonomousRun:
             write_json(self.private/'failure.json', {'phase':phase,'error_type':type(error).__name__,
                                                     'message':str(error)})
             write_json(self.private/'status.json', {'state':'failed','phase':phase})
-            if self.recipe.as_dict().get('schema_version') == 2:
-                runtime = json.loads((self.directory/'runtime.json').read_text())
-                runtime.update(state='failed', failure={'phase': phase, 'error': type(error).__name__})
-                write_json(self.directory/'runtime.json', runtime)
 
     def close(self):
         try:

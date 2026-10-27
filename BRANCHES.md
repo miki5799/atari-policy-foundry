@@ -24,6 +24,11 @@ published privately. Historical manifests retain their original dates and scope.
 
 ## Common entry points
 
+The local `recipe-simplification` branch retains the proposed run/evaluation
+configuration simplification (`abd39252`, complete snapshot `af46c937`). It is
+kept off main at the user's request while the profile abstraction is reviewed;
+no production route was activated. Continue that work on this branch.
+
 | Work | Published branch | Reading guide |
 |---|---|---|
 | Reviewed system-identification tools | [`v412-20m-three-bindings-20261007`](https://github.com/miki5799/atari-policy-foundry/tree/v412-20m-three-bindings-20261007) | [v4.1.2-20M](implementations/jaxatari-v412-20m/README.md) |

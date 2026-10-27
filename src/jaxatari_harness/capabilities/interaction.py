@@ -16,10 +16,9 @@ ROLLOUT_MAX_DECISIONS = 25_000
 
 def validate(selected):
     if (not isinstance(selected, dict) or set(selected) != {"kind", "arm", "rollout_max_decisions"}
-            or selected.get("kind") not in {KIND, 'bounded-access-v1'} or selected.get("arm") not in {"free", "rollout"}
+            or selected.get("kind") != KIND or selected.get("arm") not in {"free", "rollout"}
             or type(selected.get("rollout_max_decisions")) is not int
-            or selected['rollout_max_decisions'] <= 0
-            or (selected['kind'] == KIND and selected["rollout_max_decisions"] != ROLLOUT_MAX_DECISIONS)):
+            or selected["rollout_max_decisions"] != ROLLOUT_MAX_DECISIONS):
         raise ValueError("explicit experiment-design-v1 interaction contract required")
     return dict(selected)
 
@@ -62,7 +61,7 @@ class InteractionBoundary:
             raise ExperimentError("invalid rollout-only evaluation fields")
         limit = request.get("max_decisions", self.max_decisions)
         if type(limit) is not int or limit != self.max_decisions:
-            raise ExperimentError(f"rollout-only evaluation requires exactly {self.max_decisions} decisions")
+            raise ExperimentError("rollout-only evaluation requires exactly 25000 decisions")
         source = request.get("source")
         if not isinstance(source, str) or not source.strip() or len(source.encode()) > 200_000:
             raise ExperimentError("nonempty single-file policy at most 200 KB required")

@@ -1,18 +1,17 @@
 # Current research state
 
-## Simplified run configuration — 26 October 2026
+## Recipe simplification moved to review branch — 27 October 2026
 
-User-authorized simplification implements four scientific run sections
-(`task`, `learner`, `method`, `budget`), independent evaluation protocols and
-generated runtime evidence. Studies reference runs/evaluations without runtime
-membership. [Fields and examples](docs/RUN_CONFIGURATION.md);
-[changes, inventory and limits](research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
-All28 retained recipe-schema records round-trip losslessly;25 match selected
-learning semantics in the new compiler. The three technical paper contracts
-stay on their existing interfaces. Synthetic boundary/lifecycle/package checks
-only; no learner/model calls, game frames, real reservations, production source
-activation or historical evidence edits. Production installation and native
-qualification remain pending; this supersedes the earlier open design item.
+The proposed run/evaluation/runtime separation is retained on the local branch
+`recipe-simplification` (implementation `abd39252`, complete snapshot `af46c937`).
+At the user's request its implementation and adoption documentation were
+removed from main pending closer review of what profiles describe. The four
+method labels do not yet express the full methodological contract; the earlier
+selected-field checks establish a bounded compatibility result, not a complete
+profile abstraction. On that branch, see `docs/RUN_CONFIGURATION.md` and
+`research/jaxatari/coordination/run-configuration-20261026/RESULT.md`.
+Existing installed routes, run evidence and unrelated research are preserved.
+This branch move executes no learner, game, evaluation or reservation.
 
 ## Asterix selected strong seed, 20M-frame evaluation — 26 October 2026
 

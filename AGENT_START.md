@@ -9,21 +9,14 @@ Inspect the installed run routes without reserving or executing anything:
 
 ```sh
 python3 tools/run_scaffold.py --list
-python3 tools/run_scaffold.py run inspect configs/runs/seaquest-rollout.json
+python3 tools/run_scaffold.py standard --help
 ```
 
-For configuration work, start with [runs, evaluations and runtime evidence](docs/RUN_CONFIGURATION.md).
-New scientific inputs have four sections: task, learner, method and budget.
-Evaluation protocols are separate; studies reference evidence without owning runs.
-The simplified run/evaluation routes are implemented but not installed for production.
-Inspection and capsule export work locally without a reservation or game execution.
-
-Existing paper contracts remain available through `python3 tools/run_scaffold.py paper --profiles`;
-see [their explicit profiles and recipes](docs/PAPER_SCAFFOLDS.md).
+Current paper work starts with `python3 tools/run_scaffold.py paper --profiles`;
+see [explicit profiles and recipes](docs/PAPER_SCAFFOLDS.md).
 
 Use the same starter for `foundation`, `information`, `search`,
 `search-information` and `native-closure`; each family has its own `--help`.
-These are retained procedure-specific interfaces, not the general configuration model.
 It validates and dispatches to the configured source identity. Existing routes
 use pinned checkouts; manifest-verified package support is implemented but no
 production package has been selected.

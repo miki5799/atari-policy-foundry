@@ -1,13 +1,15 @@
 {
   "run_configuration_simplification_20261026": {
-    "status": "implemented-synthetic-checks-only-production-not-activated",
-    "evidence": "research/jaxatari/coordination/run-configuration-20261026/RESULT.md",
-    "inventory": "research/jaxatari/coordination/run-configuration-20261026/INVENTORY.json",
+    "status": "moved-to-local-branch-pending-profile-review",
+    "branch": "recipe-simplification",
+    "implementation_commit": "abd39252",
+    "retained_snapshot_commit": "af46c937",
+    "evidence_on_branch": "research/jaxatari/coordination/run-configuration-20261026/RESULT.md",
     "new_native_frames": 0,
     "new_final_episodes": 0,
     "new_reservations": 0,
     "learner_model_calls": 0,
-    "scope": "Small scientific run inputs, separate one-shot evaluations, no technical study membership, generated runtime evidence and read-only lossless legacy views. Retained28recipes restore;25match selected learning semantics. Production routes, registry, policies and historical evidence unchanged; native qualification pending."
+    "scope": "User requested moving the simplification off main for further profile review. Full implementation, inventory and bounded synthetic checks remain on recipe-simplification; no production activation. Existing routes, run evidence and unrelated working changes preserved."
   },
   "asterix_selected_seed_20m_20261026": {
     "status": "launched-consumed-seed-reuse",

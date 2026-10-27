@@ -38,7 +38,7 @@ def _assets(profile):
         raise ValueError("unsupported Codex learner context")
     if contract.get("cli_version") != CLI_VERSION:
         raise ValueError("A3.2 requires the exact declared CLI version")
-    asset_id = contract.get('assets', profile["capsule"]["assets"])
+    asset_id = profile["capsule"]["assets"]
     if not isinstance(asset_id, str) or Path(asset_id).name != asset_id or asset_id in (".", ".."):
         raise ValueError("invalid context asset identifier")
     root = Path(__file__).resolve().parents[3] / "configs/scaffolds/assets" / asset_id

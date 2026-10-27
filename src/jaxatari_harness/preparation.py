@@ -20,7 +20,7 @@ def qualified_source():
     from .installation import source_path, resolve_source
     routes=json.loads((root/'.local/jaxatari/run-storage-routing.json').read_text())
     entries = routes.get('supported_sources', {})
-    for name in ('run', 'evaluation', 'core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0', 'seedbreadth-access', 'seedbreadth-mspacman'):
+    for name in ('core', 'core-qualification', 'kangaroo', 'donkeykong', 'pong', 'kingkong-fixed0', 'seedbreadth-access', 'seedbreadth-mspacman'):
         entry = entries.get(name)
         if entry is not None and source_path(root, entry) == REPOSITORY.resolve():
             resolve_source(root, entry)
@@ -36,9 +36,6 @@ def _package_identity():
 
 def require_profile_route(root, commit, profile):
     entries = json.loads((root/'.local/jaxatari/run-storage-routing.json').read_text()).get('supported_sources', {})
-    current = entries.get('run', {})
-    if current.get('commit') == commit and profile.get('id', '').startswith('run-'):
-        return
     successor = entries.get('kangaroo', {})
     if successor.get('commit') == commit:
         if profile.get('id') not in successor.get('admitted_profiles', []):
@@ -86,10 +83,6 @@ def require_profile_route(root, commit, profile):
 
 
 def reserve(recipe, run_id, *, executable, python, auth_file=None, pi_sandbox_executable=None, pi_sdk_root=None, pi_auth_source=None, learner_auth_home=None):
-    if recipe.as_dict().get('schema_version') == 2:
-        from .configuration import compile_run
-        if compile_run(recipe.as_dict()['run']) != recipe:
-            raise ValueError('generated runtime differs from run configuration')
     root,commit=qualified_source()
     profile=recipe.as_dict()['profile'];game=profile['game']
     require_profile_route(root, commit, profile)
@@ -195,11 +188,6 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, pi_sandbox_ex
         directory.mkdir(parents=True,exist_ok=False)
         storage.atomic_json(directory/'recipe.json',recipe.as_dict())
         storage.atomic_json(directory/'reservation.json',record)
-        if recipe.as_dict().get('schema_version') == 2:
-            from .configuration import split_recipe
-            parts = split_recipe(recipe, reservation=record)
-            storage.atomic_json(directory/'run-config.json', parts['run'])
-            storage.atomic_json(directory/'runtime.json', parts['runtime'])
         from .run_metadata import register_prepared
         register_prepared(recipe, record, directory, repository=root)
     return directory
@@ -212,16 +200,6 @@ def load_reserved(directory):
     if reservation.get('source_package') != _package_identity():
         raise ValueError('reservation runtime package changed')
     recipe=ResolvedRecipe(canonical(json.loads((directory/'recipe.json').read_text())))
-    if recipe.as_dict().get('schema_version') == 2:
-        from .configuration import compile_run
-        if compile_run(recipe.as_dict()['run']) != recipe:
-            raise ValueError('generated runtime changed')
-        if json.loads((directory/'run-config.json').read_text()) != recipe.as_dict()['run']:
-            raise ValueError('run configuration changed after reservation')
-        runtime = json.loads((directory/'runtime.json').read_text())
-        if (runtime.get('recipe_sha256') != recipe.sha256 or runtime.get('effective_recipe') != recipe.as_dict()
-                or runtime.get('reservation') != reservation):
-            raise ValueError('runtime record changed after reservation')
     game=recipe.as_dict()['profile']['game'];run_id=reservation['run_id']
     require_profile_route(root, commit, recipe.as_dict()['profile'])
     if directory != storage.run_path(game,run_id,root):raise ValueError('noncanonical run directory')
