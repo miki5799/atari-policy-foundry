@@ -1,4 +1,18 @@
 {
+  "external_compute_feasibility_20261028": {
+    "status": "completed-analysis-only",
+    "report": "research/jaxatari/analyses/external-compute-20261028/REPORT.md",
+    "evidence": "research/jaxatari/analyses/external-compute-20261028/EVIDENCE.json",
+    "scope": "Primary-source research on free external compute for frozen evaluations and Codex learning; local source portability review and proposed worker contract. No remote execution or implementation.",
+    "native_frames": 0,
+    "policy_calls": 0,
+    "model_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "external_jobs": 0,
+    "production_changes": false,
+    "active_run_changes": false
+  },
   "batched_evaluator_analysis_20261027": {
     "status": "completed-analysis-only",
     "report": "research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md",

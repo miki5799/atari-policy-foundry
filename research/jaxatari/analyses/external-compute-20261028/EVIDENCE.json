@@ -1,0 +1,301 @@
+{
+  "schema": "external-compute-feasibility-v1",
+  "review_date": "2026-10-28",
+  "timezone": "Europe/Berlin",
+  "base_main_commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+  "scope": "Read-only source and current primary web documentation research; report and coordination pointers only. No execution capability or provider entitlement was tested.",
+  "new_execution": {
+    "native_frames": 0,
+    "policy_calls": 0,
+    "learner_model_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "external_jobs": 0,
+    "benchmarks": 0,
+    "jax_imports": 0,
+    "software_installations": 0
+  },
+  "limitations": [
+    "Account plans, credentials, remaining quotas and provider capacity were not queried.",
+    "No external runtime, Linux sandbox, accelerator performance or cross-platform trajectory equivalence qualified.",
+    "Current local-machine-only execution rule and installed routes remain unchanged.",
+    "Web sources are mutable; URLs and access date are recorded, not immutable upstream page snapshots.",
+    "Colab CLI README and authentication design disagree on default auth provider; version/help must resolve this before setup.",
+    "Kaggle resource pages were indexed by search; direct web opening returned no rendered body. Resource figures remain provider documentation, not verified account allocations."
+  ],
+  "repository_sources": [
+    {
+      "path": "AGENTS.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "2890649cd54c50e8b55cc370a41394e0d07b6fc397ba9aeb9f27693dd402b632",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:AGENTS.md"
+      ]
+    },
+    {
+      "path": "AGENT_START.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "ef54bcd94e36cde5a55f03958780092d5e33dc08388fd85058a6273efbe1a506",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:AGENT_START.md"
+      ]
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "ea381e13048d6da7b72dfc3cb62d7877c27b6c0a996e0807985ce9156dff8000",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:CONTRIBUTING.md"
+      ]
+    },
+    {
+      "path": "BRANCHES.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "a69748b753aa0de6d922ca216d6d725d12a24ee3fd5620326831c341761e90d2",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:BRANCHES.md"
+      ]
+    },
+    {
+      "path": "docs/RUN_STORAGE.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "01d78e0fef9d4ae4b97d94d0213b723ffc09491f6d938e34895bba27d543ff15",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:docs/RUN_STORAGE.md"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/environments/runtime.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "8711f34c6d90d8a02d2ed1b1b128cb777b73898ee1c35458a95946d5546a8b41",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/environments/runtime.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/policies/policy_process.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "d6ea3dac542405b958d45a89f88f09a8ed0fe666a23d13691a67081f7e560790",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/policies/policy_process.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/policies/policy_worker.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "676a2b485aaa723b50cccddc20808e7dae174bb4fd517f6d5284cca3fc27a50f",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/policies/policy_worker.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/evaluation.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "68070bd2b4f761eca273a248d2c84f0e23456173d0b1de2a4f316b1b40642edd",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/evaluation.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/backends/learner_runtime.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "1c498efe7a245b871150122a1ad216f22676e061763ebc62f258af6988003d56",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/backends/learner_runtime.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/backends/codex.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "c00f26bed92797b8262eb7a7dc6559bfff0e1bb99b692bc2cd53e3eeedb79035",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/backends/codex.py"
+      ]
+    },
+    {
+      "path": "src/jaxatari_harness/installation.py",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "f9675edd79d5a0fc457e46503f567fc399f9a6d7bb610a17c2b7d4a8fef8fb19",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:src/jaxatari_harness/installation.py"
+      ]
+    },
+    {
+      "path": "research/jaxatari/coordination/runtime-packaging-20261023/RESULT.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "5fde374cb5005c828a3a2395ef9734f25888fe63a49e0a042ecd2981004d4489",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:research/jaxatari/coordination/runtime-packaging-20261023/RESULT.md"
+      ]
+    },
+    {
+      "path": "research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md",
+      "commit": "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408",
+      "sha256": "04a3f1ec8076ed8ba633571d1dd3d1132cd5cd3afad929826e796837c08999ec",
+      "retrieve": [
+        "git",
+        "show",
+        "8d5e350e3da8d1aa4446d23335f7d13ccb1fe408:research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md"
+      ]
+    }
+  ],
+  "web_sources": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/limits",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://www.kaggle.com/docs/notebooks",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://modal.com/pricing",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://modal.com/docs/guide/timeouts",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://modal.com/docs/guide/apps",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://developers.googleblog.com/introducing-the-google-colab-cli/",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://github.com/googlecolab/google-colab-cli",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://github.com/googlecolab/google-colab-cli/blob/main/docs/04_automation_and_utility.md",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://lightning.ai/pricing/",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://developers.openai.com/codex/noninteractive/",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://developers.openai.com/codex/github-action/",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/auth/ci-cd-auth",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://sites.research.google/trc/",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    },
+    {
+      "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+      "accessed_date": "2026-10-28",
+      "type": "primary-provider-documentation-or-official-source"
+    }
+  ],
+  "report_sha256": "ae7a6b6f4ad94d833cc499079a51c865d76aaf3342eb689f0d3f9c8145109674"
+}

@@ -1,5 +1,24 @@
 # Current research state
 
+## External compute feasibility — 28 October 2026
+
+[Provider comparison and proposed worker contract](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
+reviews GitHub Actions, the official Colab CLI, Kaggle, Modal, Codespaces,
+Lightning and Oracle using current primary documentation. Frozen evaluations
+are the recommended first scope: GitHub macOS is the closest platform match;
+Linux backends require qualified policy isolation. Current core forces CPU JAX
+and rejects non-Darwin policy workers. Free accelerator access therefore does
+not establish an immediate speedup. Provider quotas, account access, actual
+performance and cross-platform equivalence remain unqualified.
+
+Proposed remote workers receive finite locally reserved manifests and return
+verified evidence; they never allocate seeds or replace local registry authority.
+Full remote learning adds authentication, capsule isolation and changed wall-clock
+resource conditions. Current local-machine-only execution rule remains in force.
+[Source identities and scope](research/jaxatari/analyses/external-compute-20261028/EVIDENCE.json).
+Research only: zero game frames, policy/model calls, reservations, installations,
+external jobs or production/active-run changes. Implementation remains open.
+
 ## Batched frozen-policy evaluator analysis — 27 October 2026
 
 [Source review and proposed backend](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
