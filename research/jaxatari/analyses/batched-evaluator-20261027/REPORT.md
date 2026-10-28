@@ -1,5 +1,7 @@
 # One frozen policy evaluated across 20 batched seeds
 
+[28 October follow-up: single-process cost decomposition and recovered CPU/GPU evidence](SINGLE_PROCESS_20261028.md).
+
 27 October 2026. Coordinator source/evidence review; user clarified that the
 target is **one policy across 20 different seeds**. No benchmark, simulator
 import, policy execution, reservation or production change was made.

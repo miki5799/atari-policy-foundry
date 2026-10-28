@@ -37,6 +37,14 @@ Exact source/report hashes and historical Git retrieval pointers are retained in
 EVIDENCE.json. Analysis only: zero game frames, policy/model calls, reservations
 or production-route/active-run changes. Implementation and measurement remain open.
 
+28 October follow-up: [single-process cost model and historical CPU/GPU evidence](research/jaxatari/analyses/batched-evaluator-20261027/SINGLE_PROCESS_20261028.md).
+Recomputed matched warm means put full Runtime.step at60–68% of timed act+step;
+this includes host decoding/bookkeeping, not just four-frame simulation. Serial
+Python requests remain compatible with one batched transition. Actual width20
+transition timing is still missing. The retained CPU/Metal comparison measures
+batch4 reset only; Seaquest Metal stepping failed. Additional Pong/Metal raw
+outputs were explicitly deleted in the historical cleanup. No new execution.
+
 ## Frostbite / Ms. Pac-Man frozen-policy mod transfer running — 27 October 2026
 
 User-authorized diagnostic: six frozen policies per game (four study cells,

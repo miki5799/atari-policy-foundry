@@ -15,6 +15,8 @@
   },
   "batched_evaluator_analysis_20261027": {
     "status": "completed-analysis-only",
+    "single_process_followup_20261028": "research/jaxatari/analyses/batched-evaluator-20261027/SINGLE_PROCESS_20261028.md",
+    "single_process_cost_model": "research/jaxatari/analyses/batched-evaluator-20261027/SINGLE_PROCESS_COSTS_20261028.json",
     "report": "research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md",
     "evidence": "research/jaxatari/analyses/batched-evaluator-20261027/EVIDENCE.json",
     "scope": "One frozen policy across 20 different native seeds; current and historical evaluator source review, JAXtari batching support and retained local resource evidence. Backend design and future qualification only; no implementation or new throughput claim.",
