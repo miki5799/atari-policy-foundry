@@ -33,16 +33,6 @@
       "preserved_ref": "refs/heads/history/2026-10-08/donkeykong-v412-20260928"
     },
     {
-      "original_branch": "eval/montezuma-jax-transfer-20260924",
-      "commit": "8a8d8d97e45f9d822f0041d62937f20b28f16b98",
-      "preserved_ref": "refs/heads/history/2026-10-12/eval/montezuma-jax-transfer-20260924"
-    },
-    {
-      "original_branch": "eval/montezuma-no-sticky-20260924",
-      "commit": "8d1e0412487d8a9a39cba048386c99f61f4007e9",
-      "preserved_ref": "refs/heads/history/2026-10-08/eval/montezuma-no-sticky-20260924"
-    },
-    {
       "original_branch": "feat/run-dashboard-20261001",
       "commit": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27",
       "preserved_ref": "refs/heads/history/2026-10-08/feat/run-dashboard-20261001"
@@ -66,11 +56,6 @@
       "original_branch": "jaxatari",
       "commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
       "preserved_ref": "refs/heads/history/2026-10-08/jaxatari"
-    },
-    {
-      "original_branch": "jaxatari-asterix-v2",
-      "commit": "98059e74c84bf253352a4858da6ce8691debac00",
-      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-asterix-v2"
     },
     {
       "original_branch": "jaxatari-baseline-A2",
@@ -106,11 +91,6 @@
       "original_branch": "jaxatari-kangaroo-sol-high",
       "commit": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
       "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-kangaroo-sol-high"
-    },
-    {
-      "original_branch": "jaxatari-montezumarevenge",
-      "commit": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8",
-      "preserved_ref": "refs/heads/history/2026-10-08/jaxatari-montezumarevenge"
     },
     {
       "original_branch": "jaxatari-pong",
@@ -176,11 +156,6 @@
       "original_branch": "maintenance/jaxatari-system-assets-20260928",
       "commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
       "preserved_ref": "refs/heads/history/2026-10-08/maintenance/jaxatari-system-assets-20260928"
-    },
-    {
-      "original_branch": "montezuma-v5.1",
-      "commit": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8",
-      "preserved_ref": "refs/heads/history/2026-10-08/montezuma-v5.1"
     },
     {
       "original_branch": "mspacman-opencode-integrated-20260912",
@@ -288,11 +263,6 @@
       "preserved_ref": "refs/heads/history/2026-10-08/run/kangaroo/2026-09-07-object-policy"
     },
     {
-      "original_branch": "run/montezumarevenge/2026-08-30",
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "preserved_ref": "refs/heads/history/2026-10-08/run/montezumarevenge/2026-08-30"
-    },
-    {
       "original_branch": "run/privateeye/2026-08-30",
       "commit": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3",
       "preserved_ref": "refs/heads/history/2026-10-08/run/privateeye/2026-08-30"
@@ -321,21 +291,6 @@
       "original_branch": "seaquest-v4.1.4-continuation",
       "commit": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5",
       "preserved_ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-continuation"
-    },
-    {
-      "original_branch": "source/asterix/main",
-      "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/main"
-    },
-    {
-      "original_branch": "source/asterix/pixels-only-discovery",
-      "commit": "d9bd75696330b3f2430235058e97e61af74a92d3",
-      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/pixels-only-discovery"
-    },
-    {
-      "original_branch": "source/asterix/privileged-oracle",
-      "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-      "preserved_ref": "refs/heads/history/2026-10-08/source/asterix/privileged-oracle"
     },
     {
       "original_branch": "source/seaquest-framework/main",
@@ -726,26 +681,9 @@
       },
       "original_index_sha256": "29531d43e4f7896a60080bcb777206de92234f66ea602d7fe70ccfd528415abb",
       "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
-    },
-    {
-      "original_branch": "eval/montezuma-jax-transfer-20260924",
-      "parent_commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554",
-      "commit": "51595594849791fc034a52202c79fa2f518b684d",
-      "preserved_ref": "refs/heads/history/2026-10-12/worktree/eval/montezuma-jax-transfer-20260924",
-      "remote_export": true,
-      "selected_files": [],
-      "source_file_sha256": {},
-      "original_index_sha256": "e626c9bd1cbb1a50ce6d5293493015fa94193a3c6a34ba6d8f02acb1908be5f8",
-      "scope": "Working-file snapshot; source files and staging unchanged. Bulk .local runtime stores excluded."
     }
   ],
   "tags": [
-    {
-      "original_ref": "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03",
-      "preserved_ref": "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03",
-      "object": "1252047a410951130cf218ac4dfba38b1c9ffd2f",
-      "commit": "fa8cf631c15816eb284d65c3abb40aeb484d40ff"
-    },
     {
       "original_ref": "refs/tags/pristine/seaquest",
       "preserved_ref": "refs/tags/pristine/seaquest",

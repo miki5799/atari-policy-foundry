@@ -48,31 +48,5 @@
   "source_head": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
   "source_status": "",
   "mirror_original_head": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
-  "additional_sources": [
-    {
-      "source_repository": "/Users/mikaelhailu/dev/asterix_discovery",
-      "verified_exact_ref_objects": [
-        {
-          "source": "refs/heads/main",
-          "canonical": "refs/heads/source/asterix/main",
-          "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-          "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
-        },
-        {
-          "source": "refs/heads/pixels-only-discovery",
-          "canonical": "refs/heads/source/asterix/pixels-only-discovery",
-          "object": "d9bd75696330b3f2430235058e97e61af74a92d3",
-          "commit": "d9bd75696330b3f2430235058e97e61af74a92d3"
-        },
-        {
-          "source": "refs/heads/privileged-oracle",
-          "canonical": "refs/heads/source/asterix/privileged-oracle",
-          "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-          "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
-        }
-      ],
-      "source_head": "d9bd75696330b3f2430235058e97e61af74a92d3",
-      "source_status": ""
-    }
-  ]
+  "additional_sources": []
 }

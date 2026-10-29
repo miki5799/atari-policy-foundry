@@ -36,20 +36,11 @@
       "jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.4-continuation/.local/jaxatari/runs/jaxatari-seaquest-v414-cont-sol-xhigh-20260916-01"
       },
-      "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02": {
-        "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02"
-      },
       "jaxatari-mspacman-v4-sol-xhigh-20260908-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-v4/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01"
       },
       "jaxatari-frostbite-v4-sol-high-20260908-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01"
-      },
-      "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/kangaroo-v5.1/.local/jaxatari/runs/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation"
-      },
-      "jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/montezuma-v5.1/.local/jaxatari/runs/jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation"
       },
       "jaxatari-mspacman-v52-sol-high-20260908-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-v5.2/.local/jaxatari/runs/jaxatari-mspacman-v52-sol-high-20260908-01"
@@ -2814,36 +2805,6 @@
         "status": "prepared",
         "config_sha256": "0934f756d7a1d4164da524a788eecdd4f2c28937f0ef3eb24a4786844bc293d1"
       },
-      "montezuma-dev-20261005": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-dev-20261005",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001585,
-          100001586
-        ],
-        "status": "completed",
-        "source_commit": "139774c1d8ac586bec4766f174177604fc729fac",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/reservation.json",
-        "evaluation_seeds_status": "consumed",
-        "results": [
-          {
-            "variant": "original",
-            "seed": 100001585,
-            "status": "guard-censored",
-            "return": 2900.0,
-            "decisions": 20000,
-            "native_frames": 80012
-          },
-          {
-            "variant": "adapted",
-            "seed": 100001586,
-            "status": "terminated",
-            "return": 3900.0,
-            "decisions": 1180,
-            "native_frames": 4730
-          }
-        ]
-      },
       "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01": {
         "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
         "game": "donkeykong",
@@ -3024,73 +2985,6 @@
         "status": "prepared",
         "config_sha256": "cc2c86caba112ed3fbd00dbbabd69ab2f65293c73b018c81ed2d855fcd79d72e"
       },
-      "montezuma-fidelity-20261006": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-20261006",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001707,
-          100001708
-        ],
-        "status": "completed",
-        "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-20261006/reservation.json",
-        "completed_at": "2026-10-06T16:29:09.877935+00:00",
-        "result_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-20261006/summary.json",
-        "total_native_frames": 160024,
-        "consumed_seeds": [
-          100001707,
-          100001708
-        ]
-      },
-      "montezuma-fidelity-audit-20261006": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-audit-20261006",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001709,
-          100001710
-        ],
-        "status": "completed-diagnosis",
-        "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-audit-20261006/reservation.json",
-        "completed_at": "2026-10-06T17:08:13.680017+00:00",
-        "result_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-audit-20261006/RESULT.md",
-        "consumed_seeds": [
-          100001709,
-          100001710
-        ],
-        "frame_accounting": {
-          "completed_probes": 19140,
-          "completed_frames_in_interrupted_attempts": 264,
-          "total_verified_lower_bound": 19404,
-          "total_conservative_upper_bound": 19412,
-          "interrupted_inflight_frames_uncertainty": 8,
-          "reserved_cap": 100000
-        },
-        "result_commit": "3f74843"
-      },
-      "montezuma-fidelity-fixes-20261007": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-fixes-20261007",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001711,
-          100001712,
-          100001713
-        ],
-        "status": "completed-diagnosis",
-        "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/reservation.json",
-        "completed_at": "2026-10-07T09:58:20.029415+00:00",
-        "consumed_seeds": [
-          100001711,
-          100001712,
-          100001713
-        ],
-        "corrected_source_commit": "d3b76492a883797741188c56ba7b5a4f5cac98d2",
-        "result": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/RESULT.md",
-        "result_commit": "b8ddd620b77ab6e11d8c23796ee1dd802e20184c",
-        "native_frames": 128887,
-        "retained_failures": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/failures.json"
-      },
       "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01": {
         "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
         "game": "mspacman",
@@ -3180,113 +3074,6 @@
         "source_commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
         "status": "prepared",
         "config_sha256": "dbf5618149e66ff3287265c9ff892d16eea3107543d42af57f4deac691cdce1b"
-      },
-      "montezuma-fidelity-rewards-20261007": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-rewards-20261007",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001774,
-          100001775,
-          100001776
-        ],
-        "status": "completed-diagnosis",
-        "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/reservation.json",
-        "completed_at": "2026-10-07T16:10:32.282825+00:00",
-        "native_frames": 41113,
-        "result_commit": "82e185b4f26e54e8ae0256647ff45101cf0f03ec",
-        "record": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/RESULT.md",
-        "outcomes": {
-          "ale": {
-            "return": 38400,
-            "decisions": 5658,
-            "frames": 22642,
-            "end": "natural"
-          },
-          "baseline": {
-            "return": 3900,
-            "decisions": 1180,
-            "frames": 4729,
-            "room": 21
-          },
-          "reward_only": {
-            "return": 4900,
-            "decisions": 1180,
-            "frames": 4729,
-            "room": 21
-          },
-          "corrected": {
-            "return": 4900,
-            "decisions": 1105,
-            "frames": 4432,
-            "room": 20
-          }
-        },
-        "tests": {
-          "passed": 69,
-          "frames": 1037
-        },
-        "limitations": [
-          "Original policy and object adapter unchanged; no legacy behavioral adaptations executed.",
-          "Reusable coordinator diagnosis, not independent or held-out.",
-          "Reward-only actions and selected native fields identical to baseline.",
-          "Lethal enemies preserved; repeated snake deaths now end in room20.",
-          "Remaining landing, pickup pause, other-room geometry, respawn and laser mismatches; torch reward unverified.",
-          "Scoped mechanics tests, not full wrapper/mod CI; selected runtime closure not all OS binaries."
-        ],
-        "consumed_seeds": [
-          100001774,
-          100001775,
-          100001776
-        ]
-      },
-      "montezuma-fidelity-pickup-20261007": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-pickup-20261007",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001777,
-          100001778,
-          100001779,
-          100001780,
-          100001781,
-          100001782
-        ],
-        "status": "completed-diagnostic",
-        "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/reservation.json",
-        "completed_at": "2026-10-08T09:53:04.703346+00:00",
-        "final_source_commit": "a82a2ed788c51014f9ef4228ab9e5632b3538d39",
-        "result_commit": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d",
-        "native_frames": 79626,
-        "record": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md",
-        "limitations": "Original policy/adapter unchanged; reusable diagnostic seeds, no held-out claim. Final4900 natural room22; first action difference147, native pose difference130 remains; prior ALE38400 reference reused."
-      },
-      "montezuma-fidelity-skulls-20261012": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-fidelity-skulls-20261012",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001783,
-          100001784,
-          100001785
-        ],
-        "status": "completed-diagnostic",
-        "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/reservation.json",
-        "completed_at": "2026-10-12T15:02:53.366382+00:00",
-        "native_frames_charged": 90732,
-        "result_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/result.json",
-        "evidence_commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554"
-      },
-      "montezuma-chronological-20261013": {
-        "path": "<local-research-checkout>/.local/jaxatari/evaluations/montezuma-chronological-20261013",
-        "game": "montezumarevenge",
-        "evaluation_seeds": [
-          100001786,
-          100001787
-        ],
-        "status": "reserved",
-        "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
-        "reservation_path": "<local-research-checkout>/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-chronological-20261013/reservation.json"
       }
     }
   }

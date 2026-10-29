@@ -9,8 +9,6 @@
     "reachable_objects": 9515,
     "unique_blobs": 4841,
     "uncompressed_blob_gib_rounded": 0.21,
-    "largest_blob_bytes": 6807185,
-    "largest_blob_path": "research/evaluations/montezuma-fidelity-pickup-20261007/ale-snake-cleanup-probe.json",
     "blobs_over_50_mib": 0,
     "blobs_over_100_mib": 0
   },

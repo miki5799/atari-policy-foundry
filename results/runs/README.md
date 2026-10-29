@@ -1,7 +1,7 @@
 # Essential run artifacts
 
-This collection contains 72 retained runs and
-61 verified frozen policy sets.
+This collection contains 71 retained runs and
+60 verified frozen policy sets.
 Recorded completed, failed, cancelled and active/unknown labels describe the
 recorded run state; they are not live process checks.
 
@@ -78,7 +78,6 @@ never overwritten. No game or policy is imported or executed.
 | [jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01](jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01/README.md) | failed | 0 |
 | [jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01](jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01](jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/README.md) | completed | 1 |
-| [jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02](jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/README.md) | completed | 1 |
 | [jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01](jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-v412-gpt6-luna-max-20260930-01](jaxatari-mspacman-v412-gpt6-luna-max-20260930-01/README.md) | learning | 0 |
 | [jaxatari-mspacman-v412-gpt6-luna-max-20260930-02](jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/README.md) | completed | 1 |

@@ -30,16 +30,6 @@
     "history_branch": "history/2026-10-08/donkeykong-v412-20260928"
   },
   {
-    "original_branch": "eval/montezuma-jax-transfer-20260924",
-    "commit": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d",
-    "history_branch": "history/2026-10-08/eval/montezuma-jax-transfer-20260924"
-  },
-  {
-    "original_branch": "eval/montezuma-no-sticky-20260924",
-    "commit": "8d1e0412487d8a9a39cba048386c99f61f4007e9",
-    "history_branch": "history/2026-10-08/eval/montezuma-no-sticky-20260924"
-  },
-  {
     "original_branch": "feat/run-dashboard-20261001",
     "commit": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27",
     "history_branch": "history/2026-10-08/feat/run-dashboard-20261001"
@@ -63,11 +53,6 @@
     "original_branch": "jaxatari",
     "commit": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2",
     "history_branch": "history/2026-10-08/jaxatari"
-  },
-  {
-    "original_branch": "jaxatari-asterix-v2",
-    "commit": "98059e74c84bf253352a4858da6ce8691debac00",
-    "history_branch": "history/2026-10-08/jaxatari-asterix-v2"
   },
   {
     "original_branch": "jaxatari-baseline-A2",
@@ -103,11 +88,6 @@
     "original_branch": "jaxatari-kangaroo-sol-high",
     "commit": "ddcadd376efe4cef80e6623c32183763a6ee36bf",
     "history_branch": "history/2026-10-08/jaxatari-kangaroo-sol-high"
-  },
-  {
-    "original_branch": "jaxatari-montezumarevenge",
-    "commit": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8",
-    "history_branch": "history/2026-10-08/jaxatari-montezumarevenge"
   },
   {
     "original_branch": "jaxatari-pong",
@@ -173,11 +153,6 @@
     "original_branch": "maintenance/jaxatari-system-assets-20260928",
     "commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
     "history_branch": "history/2026-10-08/maintenance/jaxatari-system-assets-20260928"
-  },
-  {
-    "original_branch": "montezuma-v5.1",
-    "commit": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8",
-    "history_branch": "history/2026-10-08/montezuma-v5.1"
   },
   {
     "original_branch": "mspacman-opencode-integrated-20260912",
@@ -280,11 +255,6 @@
     "history_branch": "history/2026-10-08/run/kangaroo/2026-09-07-object-policy"
   },
   {
-    "original_branch": "run/montezumarevenge/2026-08-30",
-    "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-    "history_branch": "history/2026-10-08/run/montezumarevenge/2026-08-30"
-  },
-  {
     "original_branch": "run/privateeye/2026-08-30",
     "commit": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3",
     "history_branch": "history/2026-10-08/run/privateeye/2026-08-30"
@@ -313,21 +283,6 @@
     "original_branch": "seaquest-v4.1.4-continuation",
     "commit": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5",
     "history_branch": "history/2026-10-08/seaquest-v4.1.4-continuation"
-  },
-  {
-    "original_branch": "source/asterix/main",
-    "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-    "history_branch": "history/2026-10-08/source/asterix/main"
-  },
-  {
-    "original_branch": "source/asterix/pixels-only-discovery",
-    "commit": "d9bd75696330b3f2430235058e97e61af74a92d3",
-    "history_branch": "history/2026-10-08/source/asterix/pixels-only-discovery"
-  },
-  {
-    "original_branch": "source/asterix/privileged-oracle",
-    "commit": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
-    "history_branch": "history/2026-10-08/source/asterix/privileged-oracle"
   },
   {
     "original_branch": "source/seaquest-framework/main",

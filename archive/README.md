@@ -24,7 +24,7 @@ branches alongside the curated default view.
 
 The [12 October preservation manifest](history-20261012.json) maps all **100
 pre-publication ordinary heads** to their exact retained refs. Ninety-seven
-unchanged tips reuse the 8 October refs; newer coordination, Montezuma diagnostic
+unchanged tips reuse the 8 October refs; newer coordination
 and prepared publication tips use `history/2026-10-12/…`. All eight original
 tags retain their exact objects. No source branch was deleted or reset.
 
@@ -37,7 +37,6 @@ tags retain their exact objects. No source branch was deleted or reset.
 | Original Seaquest framework | [`history/2026-10-08/source/seaquest-framework/main`](https://github.com/miki5799/atari-policy-foundry/tree/0d95aafc3ed415c65057d0b72097d030ef4105ae) | `arcade/`, `envs/` |
 | Seaquest planner validation | [`history/2026-10-08/validate/seaquest-planner-2026-09-07`](https://github.com/miki5799/atari-policy-foundry/tree/3dca87812d963ea6376bd16daa5a3e1fa652e483) | `envs/seaquest/validation_2026-09-07/RESULT.md` |
 | Evaluator analysis and Frostbite correction | [`history/2026-10-08/analysis/v412-20m-evaluator-20261005`](https://github.com/miki5799/atari-policy-foundry/tree/604161f53be51047b1a09b3b32c48945b73bbc1e) | `research/jaxatari/analyses/` |
-| Montezuma simulator transfer diagnostics | [`history/2026-10-08/eval/montezuma-jax-transfer-20260924`](https://github.com/miki5799/atari-policy-foundry/tree/4bfc1d5b8b3882c38157bb2fe0121eb23113d97d) | `research/evaluations/` |
 
 For example, with a clone that includes remote branches:
 
@@ -63,9 +62,8 @@ all-branch publication also preserves these refs on the private repository.
 The 12 October manifest records six dirty worktrees and the original export
 decision: four research snapshots were exported, two collection snapshots stayed
 local until the current all-branch consolidation.
-Unchanged working trees reuse their earlier snapshot. The Montezuma skull
-diagnostic's working state and subsequently committed completion are preserved
-with their original scope; the selected results remain an 8 October snapshot.
+Unchanged working trees reuse their earlier snapshot. The selected results
+remain an 8 October snapshot.
 
 The central raw run store, retained archives, dependency environments, source
 checkouts and original Seaquest checkout remain in place. They are excluded
@@ -91,9 +89,7 @@ is recorded in [publication-20261012.json](publication-20261012.json).
 
 The completed 12 October publication entry is retained separately at
 `history/2026-10-12/publication-coordination@c3aa67b`. It includes the latest
-consumed-panel ledger and points to the concurrently completed Montezuma
-diagnostic at `history/2026-10-12/montezuma-finalized-diagnostic@f142a9f`.
-These two additional refs supplement the 116 original export refs; the dated
+consumed-panel ledger. This additional ref supplements the original export refs; the dated
 preservation manifest remains an exact record of its pre-publication inputs.
 
 The original measurement records keep their historical scope. The selected

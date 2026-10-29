@@ -51,8 +51,8 @@ seeds, especially Kangaroo under the recorded no-sticky/no-startup-NOOP contract
 
 JAXAtari is a reimplementation of Atari mechanics. Its object sensors and game
 dynamics can differ from ALE. Simulator corrections can change scores without
-changing policy code. The corrected Frostbite result and Montezuma transfer
-diagnostics illustrate why simulator identity belongs beside the result.
+changing policy code. The corrected Frostbite result illustrates why simulator identity belongs
+beside the result.
 
 ## Towards the paper
 

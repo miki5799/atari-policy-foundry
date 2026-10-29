@@ -8,14 +8,14 @@ reliable or that a later simulator reproduces ALE.
 
 | Period | Retained material | Scope |
 |---|---|---|
-| August–7 September 2026 | Original mirror foundry; imported Seaquest framework and Asterix discovery histories | Separate implementations and policy histories, preserved as exact Git refs |
+| August–7 September 2026 | Original mirror foundry; imported Seaquest framework history | Separate implementations and policy histories, preserved as exact Git refs |
 | 7 September 2026 | Selected research report from NUDGE | Retrospective register of 57 heterogeneous endpoints and pivotal ablations |
 | September–October 2026 | Versioned Foundry JAXAtari scaffolds, runs and simulator diagnostics | Each result retains its recorded observation, budget, runtime and evaluation scope |
 | 21 September 2026 | Foundry counterexample case-study manuscript | Retrospective analysis of three selected cases from two JAXAtari runs |
 | 22 September 2026 | Selected method manuscript from NUDGE | Proposed design with unfinished experimental sections |
 | 12 October 2026 | Selective documentation import | Exact document bytes and provenance; no new experiments or result revisions |
 
-The Seaquest and Asterix imports are actual research Git histories. Their source
+The Seaquest import is an actual research Git history. Its source
 refs and exact tips are mapped in the [history index](../archive/README.md) and
 [branch manifest](../archive/branches.json). The original source checkouts remain
 separate; the imports are snapshots rather than automatic synchronization.

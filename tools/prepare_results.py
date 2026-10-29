@@ -304,8 +304,6 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
   not every historical branch, archive or retained source repository.
 - Per-game folders contain small, byte-verified frozen policy copies. They are
   readable research artifacts; the raw runtime installations are not bundled.
-- [Montezuma transfer diagnosis](montezumarevenge/README.md) is a separate
-  environment-fidelity investigation, outside the six-game learner cohort.
 
 """
     overview += f"Catalog scope: **{len(catalog)} recorded runs** — {counts['completed']} completed, {counts['failed']} failed, {counts['cancelled']} cancelled, and {counts['recorded-active-or-unknown']} recorded as active/unknown. Status labels are retained metadata, not proof that a process is currently running. Missing fields remain null. Historical score summaries may include horizon-limited episodes; their outcome counts remain explicit.\n"
@@ -358,57 +356,6 @@ replications. No best replication is selected.
     (output / "results/context/README.md").write_text(text)
 
 
-def montezuma_diagnostic(source: Path, output: Path):
-    report_path = Path("research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md")
-    retained = source / ".local/montezuma-no-sticky-20260924" / report_path
-    if not logical_exists(retained, source):
-        return
-    target = output / "results/montezumarevenge"
-    target.mkdir(parents=True, exist_ok=True)
-    write_json(target / "diagnostic.json", {
-        "schema": 1, "snapshot_date": SNAPSHOT_DATE,
-        "kind": "coordinated environment-fidelity diagnosis; not a held-out learner evaluation",
-        "source": {
-            "branch": "eval/montezuma-jax-transfer-20260924", "commit": "4bfc1d5",
-            "path": report_path.as_posix(), "sha256": sha(retained),
-        },
-        "environment_commit": "a82a2ed788c51014f9ef4228ab9e5632b3538d39",
-        "policy": "Unchanged original frozen OCAtari scheduled_route; five dependencies and object adapter unchanged.",
-        "episodes": [
-            {"environment": "ALE", "return": 38400, "decisions": 5658, "native_frames": 22642,
-             "outcome": "natural", "scope": "Full reference reused from previous diagnosis"},
-            {"environment": "JAXAtari montezuma-fidelity", "return": 4900, "decisions": 1235,
-             "native_frames": 4951, "outcome": "natural", "last_room": 22,
-             "scope": "Final environment-corrected diagnostic episode"},
-        ],
-        "native_player_first_mismatch_frame": 130,
-        "first_requested_action_mismatch_decision": 147,
-        "matching_initial_requested_actions": 146,
-        "limitations": ["Diagnostic consumed/reusable seeds; no untouched panel or independent discovery claim.",
-                        "Player geometry, contacts, enemy phase and room-transition differences remain.",
-                        "Equal return does not establish equal trajectories or ALE fidelity."],
-    })
-    (target / "README.md").write_text("""# Montezuma's Revenge: transfer diagnosis
-
-**Separate diagnostic, outside the six-game results cohort.** An unchanged
-OCAtari route policy is used to expose differences between ALE and JAXAtari.
-The 8 October environment corrections improve pickup timing, selected geometry
-and snake cleanup. They do not establish simulator equivalence.
-
-| Recorded episode | Return | Native frames | Ending |
-| --- | ---: | ---: | --- |
-| Full ALE reference, reused | 38,400 | 22,642 | Natural |
-| Corrected JAXAtari diagnostic | 4,900 | 4,951 | Natural, room 22 |
-
-The first **146 requested actions** now match the ALE reference, while the first
-native player mismatch still occurs at frame **130**. The policy reaches room 22;
-remaining contact, timing and transition differences prevent a fidelity claim.
-These are individual diagnostic trajectories, not a fresh held-out comparison.
-
-[Compact diagnostic and source reference](diagnostic.json) · [Results overview](../README.md)
-""")
-
-
 def main():
     global SNAPSHOT_DATE
     parser = argparse.ArgumentParser(description=__doc__)
@@ -453,7 +400,6 @@ def main():
     })
     write_json(output / "results/context/runs.json", {"schema": 1, "snapshot_date": SNAPSHOT_DATE, "runs": context})
     readmes(cohort, context, catalog, output)
-    montezuma_diagnostic(source, output)
     if not args.no_plots:
         draw(cohort, output)
     print(f"Exported {len(catalog)} central records, {len(cohort)} selected policies, {len(context)} A3.2 context runs.")

@@ -404,52 +404,6 @@
       "scope": "Descriptive figures from 28 retained single deterministic trajectories; no new evaluation or uncertainty estimation."
     }
   },
-  "asterix_selected_seed_20m_restart_20261027": {
-    "status": "launched-user-requested-restart",
-    "game": "asterix",
-    "run_id": "asterix-20m-selected-seed-20261027-restart01",
-    "restarted_from": "asterix-20m-selected-seed-20261026",
-    "seed": 850019,
-    "seed_scope": "Deliberate consumed selected-seed reuse; restart from zero; no new seed allocation",
-    "max_native_frames": 20000000,
-    "max_decisions": 5000000,
-    "policy_sha256": "5b790cebb8b9df92f036d8ec006eefed2fe81a453de0732b0dc5068109735a30",
-    "policy_response_timeout_seconds": 30,
-    "host_pause_handling": "0.25-second polling; forgive observed host pause >1second with5second wake grace; never resend pending action",
-    "previous_result": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026/result.json",
-      "return": 22746500.0,
-      "native_frames": 3997928,
-      "reason": "PolicyError: Policy response timeout"
-    },
-    "started_at": "2026-10-27T08:28:42.474043+00:00",
-    "pid": 48011,
-    "evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261027-restart01",
-    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01",
-    "new_learning_frames": 0,
-    "watchdog_checks": "Four fake-clock cases and real isolated reset/act, zero gameframes"
-  },
-  "asterix_selected_seed_20m_20261026": {
-    "status": "launched-consumed-seed-reuse",
-    "game": "asterix",
-    "run_id": "asterix-20m-selected-seed-20261026",
-    "parent_run_id": "jaxatari-asterix-sol-high-20260907-01",
-    "seed": 850019,
-    "seed_reuse": "explicit user-selected strongest original final seed; not held out",
-    "max_native_frames": 20000000,
-    "max_decisions": 5000000,
-    "policy_sha256": "5b790cebb8b9df92f036d8ec006eefed2fe81a453de0732b0dc5068109735a30",
-    "evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026",
-    "private_evidence": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026",
-    "runtime_changes": [
-      "Python patch version 3.12.13 to 3.12.14; package versions unchanged",
-      "Original-like shared sprites installed 2026-09-08 replace original alternative sprites; identity is recorded and 800K-frame score must reproduce before continuing"
-    ],
-    "reserved_at": "2026-10-26T16:50:49.475180+00:00",
-    "started_at": "2026-10-26T16:52:19.555479+00:00",
-    "pid": 42140,
-    "launch_evidence": "research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/LAUNCH.json"
-  },
   "ale_high_score_literature_map_extension_20261027": {
     "status": "literature-only-no-game-execution",
     "evidence": "research/ale-high-score-map-20261026/README.md",
@@ -775,7 +729,7 @@
   },
   "core_opencode_game_ports_20261019": {
     "source_commit": "013e28f9",
-    "scope": "OpenCode shared lifecycle/bridge and DK/Asterix adapters",
+    "scope": "OpenCode shared lifecycle/bridge and DK adapters",
     "model_requests": 0,
     "game_frames": 0,
     "reservations": 0,
@@ -4530,10 +4484,8 @@
     "refs/heads/main": "b6b57fbbd0b8f61cc419c7775231a4a5614820dc",
     "refs/heads/run/bankheist/2026-08-30": "567bb8de6dcc94772dae5a201f2bf7c888446b3c",
     "refs/heads/run/kangaroo/2026-08-30": "7e179521f8e130df4d0ccd00e9ed35c1fde2b918",
-    "refs/heads/run/montezumarevenge/2026-08-30": "793a94cf254dce0b39c4620b0bd8a10874821644",
     "refs/heads/run/privateeye/2026-08-30": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3",
     "refs/heads/source/seaquest-framework/main": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
-    "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03": "1252047a410951130cf218ac4dfba38b1c9ffd2f",
     "refs/tags/pristine/seaquest": "f588c7d912b023ccd5eb6fe144c49738d31050d0",
     "refs/tags/source/seaquest-framework/archive/seaquest/original-distillation-2026-08-30": "0a08d2a5e7f5b23f47ba6fdbcebfe5fec67117e0",
     "refs/tags/source/seaquest-framework/pristine/seaquest": "f588c7d912b023ccd5eb6fe144c49738d31050d0",
@@ -4752,97 +4704,6 @@
         1019
       ]
     },
-    "montezumarevenge": {
-      "ledger_held_out": [
-        1000,
-        1001,
-        1002,
-        1003,
-        1004,
-        1005,
-        1006,
-        1007,
-        1008,
-        1009,
-        1010,
-        1011,
-        1012,
-        1013,
-        1014,
-        1015,
-        1016,
-        1017,
-        1018,
-        1019
-      ],
-      "recorded_episode_seeds": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        1000,
-        1001,
-        1002,
-        1003,
-        1004,
-        1005,
-        1006,
-        1007,
-        1008,
-        1009,
-        1010,
-        1011,
-        1012,
-        1013,
-        1014,
-        1015,
-        1016,
-        1017,
-        1018,
-        1019
-      ]
-    },
     "privateeye": {
       "ledger_held_out": [
         1000,
@@ -5001,18 +4862,6 @@
   },
   "historical_ledger_records": [
     {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/frozen/panels.json",
-      "blob": "4479e36f7c1954d8a67f93ad4d16a63a0b9194b6",
-      "panel": "montezumarevenge:held_out:1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019",
-      "record": {
-        "artifact": "robust_route_2026-09-01",
-        "sha256": "24a6c3ee7697ca294149d047de7c563873f85268da51f832b357c91e13f972cf",
-        "at": "2026-09-01T13:50:29",
-        "result": "held_out_robust_route_2026-09-01.summary.json"
-      }
-    },
-    {
       "commit": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
       "path": "envs/bankheist/frozen/panels.json",
       "blob": "6d8d9791bb96be7db3027dcea413757d84a0dd2b",
@@ -5124,152 +4973,9 @@
   "tracked_episode_evidence": [
     {
       "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/out/held_out_robust_route_2026-09-01.summary.json",
-      "blob": "ad34090422404803a524545d20db4a9f0cc5c935",
-      "game": "montezumarevenge",
-      "seeds": [
-        1000,
-        1001,
-        1002,
-        1003,
-        1004,
-        1005,
-        1006,
-        1007,
-        1008,
-        1009,
-        1010,
-        1011,
-        1012,
-        1013,
-        1014,
-        1015,
-        1016,
-        1017,
-        1018,
-        1019
-      ]
-    },
-    {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/out/probe_final.summary.json",
-      "blob": "0da0fa8b3e227731198a41ab0fa772a32e004a79",
-      "game": "montezumarevenge",
-      "seeds": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/out/scheduled_route_panel.summary.json",
-      "blob": "368e8fe3b96b31ac0a4ead26f31e0d5f82178528",
-      "game": "montezumarevenge",
-      "seeds": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19
-      ]
-    },
-    {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/out/search_final.summary.json",
-      "blob": "6e1e782ebcffc2620d2033f63603f812ffe0c976",
-      "game": "montezumarevenge",
-      "seeds": [
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19
-      ]
-    },
-    {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "path": "envs/montezumarevenge/out/wide_panel_30seed.summary.json",
-      "blob": "1385219dd925324d16dbd100660caa6432104c86",
-      "game": "montezumarevenge",
-      "seeds": [
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49
-      ]
-    },
-    {
-      "commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
       "path": "envs/seaquest/out/lane_planner_search.summary.json",
       "blob": "feb22a5be825c80214fc299023fbb98295551f34",
       "game": "seaquest",
-      "seeds": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19
-      ]
-    },
-    {
-      "commit": "b6bf5e9fd79ded747425230cfc2ff83e9110d713",
-      "path": "envs/montezumarevenge/out/scheduled_route_panel.summary.json",
-      "blob": "8a25166e88123567dc63d3c4acde8ed17394b899",
-      "game": "montezumarevenge",
       "seeds": [
         0,
         1,
@@ -6679,7 +6385,7 @@
       "pytest_passed": 136,
       "pytest_skipped": 10,
       "pytest_failed": 0,
-      "limitations": "Frostbite/Montezuma larger pytest lanes timed out; isolated Gymnasium checks passed. Native frame accounting incomplete for upstream tests and interrupted stages. GPU, all mods and ALE fidelity unverified. Ignored mode/difficulty and incorrect Gym action labels remain."
+      "limitations": "Frostbite larger pytest lane timed out; its isolated Gymnasium checker passed. Native frame accounting incomplete for upstream tests and interrupted stages. GPU, all mods and ALE fidelity unverified. Ignored mode/difficulty and incorrect Gym action labels remain."
     },
     {
       "namespace": "jaxatari/seaquest/installation-diagnostic",
@@ -6797,8 +6503,7 @@
       "games": [
         "pong",
         "frostbite",
-        "kangaroo",
-        "montezumarevenge"
+        "kangaroo"
       ],
       "seeds": [
         20260907
@@ -6814,8 +6519,7 @@
       "games": [
         "pong",
         "frostbite",
-        "kangaroo",
-        "montezumarevenge"
+        "kangaroo"
       ],
       "seeds": [
         20260907
@@ -6826,8 +6530,7 @@
       "branches": [
         "jaxatari-pong",
         "jaxatari-frostbite",
-        "jaxatari-kangaroo",
-        "jaxatari-montezumarevenge"
+        "jaxatari-kangaroo"
       ],
       "result_path": "research/jaxatari/scaffolds/checks/RESULT.md",
       "verification_path": "research/jaxatari/scaffolds/checks/verification.json",
@@ -6835,11 +6538,10 @@
       "frames_by_game": {
         "pong": 432,
         "frostbite": 352,
-        "kangaroo": 352,
-        "montezumarevenge": 352
+        "kangaroo": 352
       },
       "checks": "All final CPU/replay/accounting/isolated-policy/broker/final-path checks passed; capsule and launch gates checked; 365 pinned files unchanged.",
-      "limitations": "Fixed actions, reusable diagnostic, no learning or held-out panel. First Pong sandbox initialization failure retained. Selected source/asset hashes and package metadata, not full system freeze. Semantic sensor, incomplete OCAtari parity (especially Montezuma static geometry and lasers)."
+      "limitations": "Fixed actions, reusable diagnostic, no learning or held-out panel. First Pong sandbox initialization failure retained. Selected source/asset hashes and package metadata, not full system freeze. Semantic sensor, incomplete OCAtari parity."
     },
     {
       "at": "2026-09-07T15:30:48.883926+00:00",
@@ -6851,29 +6553,6 @@
       "commit": "26f0f44",
       "path": "research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md",
       "scope": "Requested critical review of user-provided historical reflections and design; inspected retained evidence only, no new simulation, learner input or scaffold mutation."
-    },
-    {
-      "at": "2026-09-07T15:45:10.786366+00:00",
-      "game": "asterix",
-      "namespace": "jaxatari/asterix/diagnostic",
-      "seed": 20260907,
-      "status": "reserved-before-execution",
-      "native_frame_limit": 1000,
-      "branch": "jaxatari-asterix",
-      "base_commit": "0a4315b",
-      "scope": "Fixed-action substrate and action mapping checks only; no learner or held-out scores. Preserve all attempts."
-    },
-    {
-      "at": "2026-09-07T15:50:36.323378+00:00",
-      "game": "asterix",
-      "namespace": "jaxatari/asterix/diagnostic",
-      "seed": 20260907,
-      "status": "passed",
-      "native_frames": 203,
-      "branch": "jaxatari-asterix",
-      "source_commit": "669cbd33ee6c3f4ae524b75b3f17be09bcceb227",
-      "path": "research/jaxatari/asterix_preparation_2026-09-07/RESULT.md",
-      "scope": "Original action bug reproduced (9 frames), corrected public action mapping tested (18), full substrate replay/isolation/accounting/final-path check (176); no learned policy or final-panel use."
     },
     {
       "at": "2026-09-08T01:00:36.675585+00:00",
@@ -10138,10 +9817,6 @@
         "kangaroo": {
           "branch": "jaxatari-kangaroo",
           "selection_commit": "e7528ca"
-        },
-        "montezumarevenge": {
-          "branch": "jaxatari-montezumarevenge",
-          "selection_commit": "923f376"
         }
       },
       "status": "prepared-not-launched",
@@ -10567,7 +10242,6 @@
       "retained_episode_records_checked": 400,
       "limitations": [
         "Selected historical synthesis, not exhaustive archive audit.",
-        "No repeated full runtime or policy identity audit; local Montezuma v5 result records checked only.",
         "Sticky bootstrap intervals inherited from existing audited analysis.",
         "Different discovery budgets and panels; no causal scaffold ranking.",
         "No seed consumption reset or reuse authorization."
@@ -10814,11 +10488,6 @@
           "after": "3dafdf29faf9d0346fd16967f983ce2cfdd749a2"
         },
         {
-          "branch": "jaxatari-asterix-v2",
-          "before": "d5d9f6ca3707ec30acc38f4242889e28f91a82e0",
-          "after": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a"
-        },
-        {
           "branch": "jaxatari-frostbite",
           "before": "964df038409312988c109e1d1c3d04f06ff7cedf",
           "after": "b8dffdc2aeee7d822466dc666f1a44902d07446b"
@@ -10832,11 +10501,6 @@
           "branch": "jaxatari-kangaroo-sol-high",
           "before": "6f0e0053dfb65de8ecf0f5d129efdcfab5852a3a",
           "after": "30a0a76d2e810c9103890681a3c15978737507d9"
-        },
-        {
-          "branch": "jaxatari-montezumarevenge",
-          "before": "04bedae41171ef0ba480f745ac94915467df64fd",
-          "after": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd"
         },
         {
           "branch": "jaxatari-pong",
@@ -10860,12 +10524,6 @@
           "removed_tracked_files": 2
         },
         {
-          "branch": "jaxatari-asterix-v2",
-          "before": "b3fa20efffa99ec3b5ba46a7ff8f1147f16c974a",
-          "after": "a6d97cbc287c5c717a8b1625824e59c35a06a94d",
-          "removed_tracked_files": 2
-        },
-        {
           "branch": "jaxatari-frostbite",
           "before": "b8dffdc2aeee7d822466dc666f1a44902d07446b",
           "after": "ed2f998be120a5d2d59dfa525fc3ae32b12d7848",
@@ -10881,12 +10539,6 @@
           "branch": "jaxatari-kangaroo-sol-high",
           "before": "30a0a76d2e810c9103890681a3c15978737507d9",
           "after": "fa9e79dcc167294b14a8d112f1494cf5c602c1ad",
-          "removed_tracked_files": 2
-        },
-        {
-          "branch": "jaxatari-montezumarevenge",
-          "before": "7393b0f1038053cda4cac93a6a5d24f6a521b7cd",
-          "after": "c9244e67b5e8a9b2ee45e38a1fff566cbade7082",
           "removed_tracked_files": 2
         },
         {
@@ -10917,11 +10569,6 @@
       "type": "propagate-selected-jaxatari-retirement",
       "branches": [
         {
-          "branch": "jaxatari-asterix-v2",
-          "before": "a6d97cbc287c5c717a8b1625824e59c35a06a94d",
-          "after": "98059e74c84bf253352a4858da6ce8691debac00"
-        },
-        {
           "branch": "jaxatari-frostbite",
           "before": "ed2f998be120a5d2d59dfa525fc3ae32b12d7848",
           "after": "f4839e27dd542a5e5d82025ec891aedcd388f9d4"
@@ -10937,11 +10584,6 @@
           "after": "ddcadd376efe4cef80e6623c32183763a6ee36bf"
         },
         {
-          "branch": "jaxatari-montezumarevenge",
-          "before": "c9244e67b5e8a9b2ee45e38a1fff566cbade7082",
-          "after": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8"
-        },
-        {
           "branch": "jaxatari-pong",
           "before": "bd6472b07c199ecc53b997f4f23788fe572fb445",
           "after": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc"
@@ -10951,185 +10593,6 @@
       "native_frames": 0,
       "new_panels": 0,
       "note": "User requested matching cleanup in remaining JAXAtari checkouts. Branch-specific source/inputs/final results unchanged; 37 capsule exports passed."
-    },
-    {
-      "game": "mspacman",
-      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "run_kind": "cumulative-continuation",
-      "parent_run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
-      "parent_policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981",
-      "learning_seconds": 7200,
-      "native_frame_budget": 1000000,
-      "frame_budget_role": "new native learning frames",
-      "evaluation_max_decisions": 200000,
-      "evaluation_episode_timeout_seconds": 7200,
-      "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
-      "observation_version": "jaxatari-mspacman-semantic-objects-v1",
-      "model": "gpt-5.6-sol",
-      "reasoning_effort": "xhigh",
-      "evaluation_seeds": [
-        920000,
-        920001,
-        920002,
-        920003,
-        920004,
-        920005,
-        920006,
-        920007,
-        920008,
-        920009,
-        920010,
-        920011,
-        920012,
-        920013,
-        920014,
-        920015,
-        920016,
-        920017,
-        920018,
-        920019
-      ],
-      "seeds": [
-        920000,
-        920001,
-        920002,
-        920003,
-        920004,
-        920005,
-        920006,
-        920007,
-        920008,
-        920009,
-        920010,
-        920011,
-        920012,
-        920013,
-        920014,
-        920015,
-        920016,
-        920017,
-        920018,
-        920019
-      ],
-      "status": "reserved-before-execution",
-      "at": "2026-09-08T07:51:00+00:00",
-      "branch": "mspacman-v3.0.1",
-      "source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
-      "scaffold_version": "3.0.2",
-      "public_history_max_bytes": 536870912,
-      "namespace": "jaxatari/mspacman/semantic-objects-v1/sol-xhigh-v302-continuation",
-      "freshness_review": "Canonical main ledger at 8a20a7e plus retained uncommitted Montezuma-only additions, all reachable mirror refs, registered worktrees and current local Ms. Pac-Man records searched; no recorded overlap. No claim about unrecorded external use.",
-      "capsule_manifest_sha256": "245b0633fde787cda2ec006a9f7e63fd99a89e68e50d1458491633ea7a2d3b45",
-      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/",
-      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "scope": "Fresh isolated cumulative continuation from exact parent policy and sanitized public-development evidence. Parent final evaluation, private/native data and opaque parent history handles excluded. CPU, unchanged manual/sensor/actions/randomness; final evaluation separate from learning caps."
-    },
-    {
-      "at": "2026-09-08T07:59:59.454877+00:00",
-      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "game": "mspacman",
-      "branch": "mspacman-v3.0.1",
-      "production_source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
-      "status": "learning",
-      "run_kind": "cumulative-continuation",
-      "model": "gpt-5.6-sol",
-      "reasoning_effort": "xhigh",
-      "learning_seconds": 7200,
-      "native_frame_budget": 1000000,
-      "frame_budget_role": "new native learning frames",
-      "started_at": "2026-09-08T07:59:59.454877+00:00",
-      "learning_deadline": "2026-09-08T09:59:59.454877+00:00",
-      "evaluation_seeds": [
-        920000,
-        920001,
-        920002,
-        920003,
-        920004,
-        920005,
-        920006,
-        920007,
-        920008,
-        920009,
-        920010,
-        920011,
-        920012,
-        920013,
-        920014,
-        920015,
-        920016,
-        920017,
-        920018,
-        920019
-      ],
-      "learner_thread_id": "01a08007-fbdb-79c2-872b-7a974302721c",
-      "supervisor_pid": 43715,
-      "learner_pid": 43727,
-      "preflight": "Actual selected-interpreter and protected-source read denials passed before the learning clock; zero native frames.",
-      "parent_policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981",
-      "capsule_inputs_sha256": "ca9e86fa8abc926be558bf805a4669cb147c31390564a61d79301622cb8c1530",
-      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/",
-      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "note": "Supervisor owns learning, freeze and final evaluation independently; no game-specific coordinator intervention."
-    },
-    {
-      "at": "2026-09-08T09:38:31.515473+00:00",
-      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "game": "mspacman",
-      "branch": "mspacman-v3.0.1",
-      "result_commit": "2d92b6d",
-      "production_source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
-      "status": "completed",
-      "run_kind": "cumulative-continuation",
-      "parent_run_id": "jaxatari-mspacman-v301-sol-xhigh-20260908-01",
-      "parent_policy_sha256": "50a8dd038fef7c2ce878f9cbe82812cbd3a1b9da2b62367e36f22edf21615981",
-      "policy_sha256": "490fcfc3a14dd7b294a0b0c77350abdb6f51d33f5964c3f91bafe8aada126a0b",
-      "model": "gpt-5.6-sol",
-      "reasoning_effort": "xhigh",
-      "learning_seconds": 5729.120902,
-      "learning_seconds_cap": 7200,
-      "charged_native_frames": 376699,
-      "completed_native_frames": 376699,
-      "native_frame_budget": 1000000,
-      "history_quota_bytes": 536870912,
-      "history_accounted_bytes": 139373628,
-      "history_integrity_check": "ok",
-      "evaluation_seeds": [
-        920000,
-        920001,
-        920002,
-        920003,
-        920004,
-        920005,
-        920006,
-        920007,
-        920008,
-        920009,
-        920010,
-        920011,
-        920012,
-        920013,
-        920014,
-        920015,
-        920016,
-        920017,
-        920018,
-        920019
-      ],
-      "final_native_frames": 74604,
-      "final_episodes": 20,
-      "full_natural_episodes": 20,
-      "guard_censored": 0,
-      "mean": 3233.5,
-      "median": 2815.0,
-      "iqm": 3026.0,
-      "runtime_and_policy_unchanged": true,
-      "baseline_policy_unchanged_at_freeze": true,
-      "parent_final_evaluation_excluded": true,
-      "opaque_parent_history_imported": false,
-      "learner_exit_code": 0,
-      "result_path": "research/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/RESULT.md",
-      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "note": "Fresh final panel consumed only after freeze. Parent-panel comparison is descriptive because panels differ. User-reported laptop sleep/offline time consumed fixed wall clock but the run resumed; recoverable errors are retained. No coordinator gameplay intervention or extra evaluation."
     },
     {
       "at": "2026-09-08T09:57:47.324634+00:00",
@@ -11218,7 +10681,7 @@
       "capsule_manifest_sha256": "f67b28d2c7fd3502bd91edec7f12d2d97a755c9485ad45f214037a1c04423ab7",
       "result_path": "research/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01/",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v4/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260908-01",
-      "freshness_review": "Canonical main ledger at 31d617e plus retained uncommitted Montezuma diagnostic additions, all reachable mirror refs, registered worktrees and current local run records searched; no recorded overlap. No claim about unrecorded external use.",
+      "freshness_review": "Canonical main ledger at 31d617e, all reachable mirror refs, registered worktrees and current local run records searched; no recorded overlap. No claim about unrecorded external use.",
       "scope": "Fresh isolated English ten-file v4 capsule, empty memory/model/frontiers, no policy or inherited findings. CPU system-identification run; final evaluation separate from learning caps."
     },
     {
@@ -11299,7 +10762,7 @@
       "capsule_manifest_sha256": "cfaafd5ff15a75cce1692adb145c676568e84e35052f99ec83f8e755a1fb2b98",
       "result_path": "research/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01",
-      "freshness_review": "Canonical main ledger at 31d617e plus retained uncommitted Montezuma diagnostic additions, all reachable mirror refs, registered worktrees and current local run records searched; no recorded overlap. No claim about unrecorded external use.",
+      "freshness_review": "Canonical main ledger at 31d617e, all reachable mirror refs, registered worktrees and current local run records searched; no recorded overlap. No claim about unrecorded external use.",
       "scope": "Fresh isolated English ten-file v4 capsule, empty memory/model/frontiers, no policy or inherited findings. CPU system-identification run; final evaluation separate from learning caps."
     },
     {
@@ -11511,340 +10974,6 @@
       "result_path": "research/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01/RESULT.md",
       "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01",
       "note": "Learning and protected-development evidence preserved. No freeze, runtime verification or final-panel result; learner final message is superseded by supervisor failed status."
-    },
-    {
-      "at": "2026-09-08T14:51:02Z",
-      "run_id": "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
-      "game": "kangaroo",
-      "branch": "kangaroo-v5.1",
-      "source_commit": "2dcf52cac635954ee63be0db47d4196de774d375",
-      "reservation_commit": "8cc0a62",
-      "status": "learning",
-      "run_kind": "cumulative-continuation",
-      "parent_run_id": "jaxatari-kangaroo-v5-sol-xhigh-20260908-01",
-      "parent_policy_sha256": "19b825d044e75231aa67daee5afc6e90393a7ad17288c922f687e0a5104d7811",
-      "model": "gpt-5.6-sol",
-      "reasoning_effort": "xhigh",
-      "prompt_language": "English",
-      "learning_seconds": 4500,
-      "native_frame_budget": 500000,
-      "cumulative_learning_seconds_cap": 7200,
-      "cumulative_native_frame_budget": 1000000,
-      "started_at": "2026-09-08T14:54:54.205305+00:00",
-      "learning_deadline": "2026-09-08T16:09:54.205305+00:00",
-      "development_folds": {
-        "exploration": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "model-validation": [
-          [
-            8,
-            9,
-            10,
-            11
-          ],
-          [
-            12,
-            13,
-            14,
-            15
-          ]
-        ],
-        "promotion": [
-          [
-            16,
-            17,
-            18,
-            19
-          ],
-          [
-            20,
-            21,
-            22,
-            23
-          ]
-        ]
-      },
-      "evaluation_seeds": [
-        980000,
-        980001,
-        980002,
-        980003,
-        980004,
-        980005,
-        980006,
-        980007,
-        980008,
-        980009,
-        980010,
-        980011,
-        980012,
-        980013,
-        980014,
-        980015,
-        980016,
-        980017,
-        980018,
-        980019,
-        980020,
-        980021,
-        980022,
-        980023,
-        980024,
-        980025,
-        980026,
-        980027,
-        980028,
-        980029,
-        980030,
-        980031,
-        980032,
-        980033,
-        980034,
-        980035,
-        980036,
-        980037,
-        980038,
-        980039,
-        980040,
-        980041,
-        980042,
-        980043,
-        980044,
-        980045,
-        980046,
-        980047,
-        980048,
-        980049,
-        980050,
-        980051,
-        980052,
-        980053,
-        980054,
-        980055,
-        980056,
-        980057,
-        980058,
-        980059,
-        980060,
-        980061,
-        980062,
-        980063,
-        980064,
-        980065,
-        980066,
-        980067,
-        980068,
-        980069,
-        980070,
-        980071,
-        980072,
-        980073,
-        980074,
-        980075,
-        980076,
-        980077,
-        980078,
-        980079,
-        980080,
-        980081,
-        980082,
-        980083,
-        980084,
-        980085,
-        980086,
-        980087,
-        980088,
-        980089,
-        980090,
-        980091,
-        980092,
-        980093,
-        980094,
-        980095,
-        980096,
-        980097,
-        980098,
-        980099
-      ],
-      "capsule_manifest_sha256": "49bda134986dd6c3db0600c44e423aacea551f52a1fc0054254aebfec9aba0e2",
-      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/kangaroo-v5.1/.local/jaxatari/runs/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation",
-      "freshness_review": "Canonical main ledger, all reachable refs, registered worktrees and retained local JAXAtari records searched; no recorded overlap. No claim about unrecorded external use.",
-      "scope": "Inherits only the verified parent pre-evaluation policy and public learning artifacts. Parent final evaluation, opaque checkpoints and private history excluded. Fresh 100-seed final panel."
-    },
-    {
-      "at": "2026-09-08T14:55:25Z",
-      "run_id": "jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation",
-      "game": "montezumarevenge",
-      "branch": "montezuma-v5.1",
-      "source_commit": "742b80b02311cbb2e899629ea05ee7f029131071",
-      "reservation_commit": "a11b776",
-      "status": "learning",
-      "run_kind": "cumulative-continuation",
-      "parent_run_id": "jaxatari-montezuma-v5-sol-xhigh-20260908-01",
-      "parent_policy_sha256": "21e379d6e37ea5793f5143ea4de3ce664e1f0e989f365493a9263c05debdfa63",
-      "model": "gpt-5.6-sol",
-      "reasoning_effort": "xhigh",
-      "prompt_language": "English",
-      "learning_seconds": 4500,
-      "native_frame_budget": 500000,
-      "cumulative_learning_seconds_cap": 7200,
-      "cumulative_native_frame_budget": 1000000,
-      "started_at": "2026-09-08T14:58:13.383875+00:00",
-      "learning_deadline": "2026-09-08T16:13:13.383875+00:00",
-      "development_folds": {
-        "exploration": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "model-validation": [
-          [
-            8,
-            9,
-            10,
-            11
-          ],
-          [
-            12,
-            13,
-            14,
-            15
-          ]
-        ],
-        "promotion": [
-          [
-            16,
-            17,
-            18,
-            19
-          ],
-          [
-            20,
-            21,
-            22,
-            23
-          ]
-        ]
-      },
-      "evaluation_seeds": [
-        990000,
-        990001,
-        990002,
-        990003,
-        990004,
-        990005,
-        990006,
-        990007,
-        990008,
-        990009,
-        990010,
-        990011,
-        990012,
-        990013,
-        990014,
-        990015,
-        990016,
-        990017,
-        990018,
-        990019,
-        990020,
-        990021,
-        990022,
-        990023,
-        990024,
-        990025,
-        990026,
-        990027,
-        990028,
-        990029,
-        990030,
-        990031,
-        990032,
-        990033,
-        990034,
-        990035,
-        990036,
-        990037,
-        990038,
-        990039,
-        990040,
-        990041,
-        990042,
-        990043,
-        990044,
-        990045,
-        990046,
-        990047,
-        990048,
-        990049,
-        990050,
-        990051,
-        990052,
-        990053,
-        990054,
-        990055,
-        990056,
-        990057,
-        990058,
-        990059,
-        990060,
-        990061,
-        990062,
-        990063,
-        990064,
-        990065,
-        990066,
-        990067,
-        990068,
-        990069,
-        990070,
-        990071,
-        990072,
-        990073,
-        990074,
-        990075,
-        990076,
-        990077,
-        990078,
-        990079,
-        990080,
-        990081,
-        990082,
-        990083,
-        990084,
-        990085,
-        990086,
-        990087,
-        990088,
-        990089,
-        990090,
-        990091,
-        990092,
-        990093,
-        990094,
-        990095,
-        990096,
-        990097,
-        990098,
-        990099
-      ],
-      "capsule_manifest_sha256": "0c721c0c01b9a7addc363bf398ecebf8764d7e73c3a15ec89a347bb0a8785776",
-      "artifact_directory": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/montezuma-v5.1/.local/jaxatari/runs/jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation",
-      "freshness_review": "Canonical main ledger, all reachable refs, registered worktrees and retained local JAXAtari records searched; no recorded overlap. No claim about unrecorded external use.",
-      "scope": "Inherits only the verified parent pre-evaluation policy and public learning artifacts. Parent final evaluation, opaque checkpoints and private history excluded. Fresh 100-seed final panel."
     },
     {
       "at": "2026-09-08T16:40:00Z",
@@ -12624,7 +11753,7 @@
       "publication_branch": "publication/supervisor-review-20261008",
       "publication_commit": "fee7a1346ca6137deaaa7ddd4861f3bd963bac02",
       "private_repository": "https://github.com/miki5799/atari-policy-foundry",
-      "scope": "Curated English supervisor view, six qualified existing result distributions, 76 central-run catalog, nine A3.2 context records, Montezuma diagnostic, 114 exact source-reading files. 99 original heads and five dirty worktrees preserved; three dirt snapshots exported privately and two remain local-only. Original implementations and all raw runtime stores unchanged.",
+      "scope": "Curated English supervisor view, six qualified existing result distributions, 76 central-run catalog, nine A3.2 context records, 114 exact source-reading files. 99 original heads and five dirty worktrees preserved; three dirt snapshots exported privately and two remain local-only. Original implementations and all raw runtime stores unchanged.",
       "native_frames": 0,
       "new_learner_launches": 0,
       "panel_consumption": false,
@@ -12904,57 +12033,7 @@
     "evidence": "research/jaxatari/coordination/kingkong-a2-20260924/",
     "started_at": "2026-09-24T11:10:09.294202+00:00"
   },
-  "ocatari_execution_diagnostics": [
-    {
-      "run_id": "montezuma-no-sticky-20260924",
-      "game": "montezumarevenge",
-      "branch": "eval/montezuma-no-sticky-20260924",
-      "source_commit": "793a94cf254dce0b39c4620b0bd8a10874821644",
-      "status": "consumed",
-      "seeds": [
-        9240000,
-        9240001,
-        9240002
-      ],
-      "repeat_action_probability": 0.0,
-      "frameskip": 4,
-      "max_decisions": 200000,
-      "random_noop_start": false,
-      "policy": "scheduled_route.py",
-      "scope": "Deterministic execution diagnostic; OCAtari RAM objects over ALE, unchanged frozen policy; no learning or promotion. Main onboarding applies to this older branch.",
-      "freshness_review": "Canonical ledger plus relevant branch and retained source records consulted; no recorded overlap; unrecorded external use cannot be excluded.",
-      "mean": 38400,
-      "natural_endings": 3,
-      "censors": 0,
-      "total_native_frames": 68694,
-      "result": "eval/montezuma-no-sticky-20260924:research/evaluations/montezuma-no-sticky-20260924/RESULT.md"
-    },
-    {
-      "run_id": "montezuma-no-sticky-noop12-20260924",
-      "game": "montezumarevenge",
-      "branch": "eval/montezuma-no-sticky-20260924",
-      "source_commit": "f10ea07",
-      "status": "consumed",
-      "seeds": [
-        9240010,
-        9240011,
-        9240012
-      ],
-      "repeat_action_probability": 0.0,
-      "frameskip": 4,
-      "max_decisions": 200000,
-      "random_noop_start": false,
-      "policy": "scheduled_route.py",
-      "scope": "Same frozen policy; sticky zero; exactly three NOOP decisions at repeat 4 before first policy action. Public episode_step includes startup; no clock rebasing. No learning.",
-      "freshness_review": "Canonical ledger plus relevant branch and retained source records consulted; no recorded overlap; unrecorded external use cannot be excluded.",
-      "startup_noop_native_frames": 12,
-      "mean": 38400.0,
-      "natural_endings": 3,
-      "censors": 0,
-      "total_native_frames": 67926,
-      "result": "eval/montezuma-no-sticky-20260924:research/evaluations/montezuma-no-sticky-noop12-20260924/RESULT.md"
-    }
-  ],
+  "ocatari_execution_diagnostics": [],
   "kingkong_v4_launch_20260924": {
     "run_id": "jaxatari-kingkong-v4-sol-xhigh-20260924-01",
     "source_commit": "bf18096a3ad516754a64790002bde77a5b7e5916",
@@ -12983,151 +12062,7 @@
     "status": "reserved-unused at launch",
     "evidence": "research/jaxatari/coordination/kingkong-v4-20260924/"
   },
-  "jaxatari_transfer_diagnostics": [
-    {
-      "run_id": "montezuma-jax-transfer-20260924",
-      "status": "consumed",
-      "game": "montezumarevenge",
-      "seeds": [
-        9240020,
-        9240021,
-        9240022
-      ],
-      "branch": "eval/montezuma-jax-transfer-20260924",
-      "jaxatari_source": "c805a3db961c9d1a503af5791b320965d337b02c",
-      "policy_sha256": "8d3ffe2360fc8a49a44eb52ddbaf2f4edd2bfa172f7a896d34e2a5fbb4ccf435",
-      "sticky_probability": 0,
-      "action_repeat": 4,
-      "startup_native_noop_frames": 12,
-      "max_policy_decisions": 20000,
-      "scope": "Bounded transfer diagnostic, no learning or native dynamics changes. Censors are not complete episode returns. Current main onboarding overrides historical branch rules.",
-      "freshness_review": "Canonical ledger and relevant retained Montezuma branch/source records reviewed; no recorded overlap; unrecorded external use unknown.",
-      "censors": 3,
-      "natural_endings": 0,
-      "observed_returns": [
-        0,
-        0,
-        0
-      ],
-      "total_native_frames": 240036,
-      "limitation": "Initial sensor had incorrect Skull/Snake widths; retained, superseded by corrected sensor trial."
-    },
-    {
-      "run_id": "montezuma-jax-transfer-20260924-sensor-v2",
-      "status": "consumed",
-      "game": "montezumarevenge",
-      "seeds": [
-        9240030
-      ],
-      "branch": "eval/montezuma-jax-transfer-20260924",
-      "jaxatari_source": "c805a3db961c9d1a503af5791b320965d337b02c",
-      "policy_sha256": "8d3ffe2360fc8a49a44eb52ddbaf2f4edd2bfa172f7a896d34e2a5fbb4ccf435",
-      "sticky_probability": 0,
-      "action_repeat": 4,
-      "startup_native_noop_frames": 12,
-      "max_policy_decisions": 20000,
-      "scope": "Bounded transfer diagnostic, no learning or native dynamics changes. Censors are not complete episode returns. Current main onboarding overrides historical branch rules.",
-      "freshness_review": "Canonical ledger and relevant retained Montezuma branch/source records reviewed; no recorded overlap; unrecorded external use unknown.",
-      "note": "Corrected Skull/Snake 7x13, Sword 6x15, Torch 6x13 envelopes against installed OCAtari RAM contract. V1 trials retained separately. No policy or physics changes.",
-      "observed_return": 400,
-      "natural_endings": 0,
-      "censors": 1,
-      "total_native_frames": 80012,
-      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-transfer-20260924/RESULT.md"
-    },
-    {
-      "run_id": "montezuma-jax-diagnosis-20260924",
-      "branch": "eval/montezuma-jax-transfer-20260924",
-      "game": "montezumarevenge",
-      "status": "completed",
-      "development_seeds": [
-        9240040,
-        9240041,
-        9240042,
-        9240043,
-        9240044,
-        9240045,
-        9240046,
-        9240047,
-        9240048,
-        9240049
-      ],
-      "final_seeds": [
-        9240050,
-        9240051,
-        9240052
-      ],
-      "development_frame_cap": 250000,
-      "final_max_policy_decisions": 20000,
-      "scope": "Coordinator adaptive diagnosis, privileged native telemetry/clones permitted for diagnosis only, no independent-discovery claim. Policy repair variants separate; original policy, source and physics unchanged. Final freeze before execution. Sticky0/repeat4/12-native-NOOP start.",
-      "freshness_review": "Canonical ledger, relevant retained branches/source repos checked; no recorded overlap; unknown external use excluded from claim.",
-      "development_seeds_used": [
-        9240040,
-        9240041
-      ],
-      "unused_reserved_development_seeds": [
-        9240042,
-        9240043,
-        9240044,
-        9240045,
-        9240046,
-        9240047,
-        9240048,
-        9240049
-      ],
-      "development_native_frames": 90952,
-      "final_status": "consumed",
-      "final_observed_returns": [
-        2800,
-        2800,
-        2800
-      ],
-      "final_censors": 3,
-      "final_native_frames": 240036,
-      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md"
-    },
-    {
-      "run_id": "montezuma-jax-diagnosis-20260924-v4-final",
-      "game": "montezumarevenge",
-      "branch": "eval/montezuma-jax-transfer-20260924",
-      "status": "consumed",
-      "seeds": [
-        9240060,
-        9240061,
-        9240062
-      ],
-      "scope": "Final descriptive deterministic qualification of frozen ladder-release candidate; sticky0/repeat4/12 NOOP frames/20000-decision guard. Privileged interventions excluded.",
-      "freshness_review": "Canonical ledger and relevant retained Montezuma/source records checked; no recorded overlap. Unknown external use not claimed.",
-      "observed_returns": [
-        4000,
-        4000,
-        4000
-      ],
-      "natural_endings": 0,
-      "censors": 3,
-      "total_native_frames": 240036,
-      "result": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md"
-    },
-    {
-      "run_id": "montezuma-live-view-20260926",
-      "branch": "eval/montezuma-jax-transfer-20260924",
-      "status": "viewing-replay-running",
-      "seeds": {
-        "ale": 9240041,
-        "jax": 9240060
-      },
-      "scope": "User-requested simultaneous human-rendered viewing replay; original ALE scheduled_route and repaired JAX LadderReleasePolicy. Previously consumed seeds intentionally reused; no fresh evaluation or new independent result claim. Sticky0/repeat4/exactly12-native-NOOP start. Thirty-minute wall limit with repeated episodes; JAX display cutoff1800 decisions. Initial sandbox GUI attempts failed before gameplay; logs retained.",
-      "reservation": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/reservation.json",
-      "evidence": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-live-view-20260926/",
-      "limitations": "Live status and frame counts continue changing; consult viewer evidence for final counts.",
-      "evidence_commit": "0ddf801",
-      "launch_status": "Initial sandbox attempts failed; detached GUI attempt ended unexpectedly after gameplay; relaunched in persistent foreground PTY sessions61479/28658 with advancing counters after display.flip, PIDs22531/22538. Desktop visual inspection denied by computer-use permission check.",
-      "prior_attempt_native_frames_lower_bound": {
-        "ale": 6732,
-        "jax": 5412
-      }
-    }
-  ],
+  "jaxatari_transfer_diagnostics": [],
   "kingkong_ocatari_v0_launch_20260928": {
     "branch": "ocatari-kingkong-v0-20260928",
     "commit": "8a4f190",
@@ -16454,14 +15389,6 @@
         "source_commit": null
       },
       {
-        "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-        "game": "mspacman",
-        "seed": 920012,
-        "recorded_return": 2870.0,
-        "recorded_native_frames": null,
-        "source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851"
-      },
-      {
         "run_id": "donkeykong-v4-no-sticky-20260929",
         "game": "donkeykong",
         "seed": 100000555,
@@ -17138,13 +16065,6 @@
         "seed": 1010015,
         "reason": "Recorded interpreter unavailable or changed",
         "replay_game_frames": 0
-      },
-      {
-        "key": "e55485f2ca77c428",
-        "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-        "seed": 920012,
-        "reason": "Recorded interpreter unavailable or changed",
-        "replay_game_frames": 0
       }
     ]
   },
@@ -17613,45 +16533,6 @@
     ],
     "scope": "Two additional independent Sol6.1/xhigh runs; earlier runs unchanged and not stopped. No earlier completion aggregate audit; per-run records/registry remain authoritative."
   },
-  "montezuma_dev_20261005": {
-    "at": "2026-10-05T16:23:58.197275+00:00",
-    "status": "completed",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001585,
-      100001586
-    ],
-    "variants": {
-      "original": 100001585,
-      "adapted": 100001586
-    },
-    "source_commit": "139774c1d8ac586bec4766f174177604fc729fac",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/reservation.json",
-    "scope": "Two frozen-policy diagnostic episodes; no learning or adaptation",
-    "panel_status": "both-seeds-consumed",
-    "completed_at": "2026-10-05T16:29:04.449931+00:00",
-    "results": [
-      {
-        "variant": "original",
-        "seed": 100001585,
-        "status": "guard-censored",
-        "return": 2900.0,
-        "decisions": 20000,
-        "native_frames": 80012
-      },
-      {
-        "variant": "adapted",
-        "seed": 100001586,
-        "status": "terminated",
-        "return": 3900.0,
-        "decisions": 1180,
-        "native_frames": 4730
-      }
-    ],
-    "total_native_frames": 84742,
-    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-dev-20261005/RESULT.md",
-    "limitations": "One deterministic episode per variant; original guard-censored, adapted native game-over. Same unchanged wrapper_v3. Historical runtime packages differ. No new policy adaptation."
-  },
   "v412_20m_evaluator_diagnosis_20261005": {
     "status": "completed-coordinator-diagnosis",
     "branch": "analysis/v412-20m-evaluator-20261005",
@@ -17945,125 +16826,6 @@
       }
     },
     "scope": "Three fresh independent runs per game. Sanitized capsules only; isolated per-run CODEX_HOME; no prior findings/policies/context. Single CLI0.160.0 Sol6.1 first-request qualification without inference or frames; production preflight passed for each run. Startup snapshot, not completion evidence."
-  },
-  "montezuma_fidelity_20261006": {
-    "at": "2026-10-06T16:26:04.487269+00:00",
-    "status": "completed-both-guard-censored",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001707,
-      100001708
-    ],
-    "variants": {
-      "original": 100001707,
-      "adapted": 100001708
-    },
-    "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-20261006/RESULT.md",
-    "scope": "Two frozen-policy diagnostic episodes on montezuma-fidelity; no learning or new adaptation",
-    "completed_at": "2026-10-06T16:29:09.877935+00:00",
-    "consumed_seeds": [
-      100001707,
-      100001708
-    ],
-    "results": {
-      "original": {
-        "seed": 100001707,
-        "return": 0.0,
-        "decisions": 20000,
-        "native_frames": 80012,
-        "status": "guard-censored"
-      },
-      "adapted": {
-        "seed": 100001708,
-        "return": 0.0,
-        "decisions": 20000,
-        "native_frames": 80012,
-        "status": "guard-censored"
-      }
-    },
-    "total_native_frames": 160024,
-    "limitations": "One deterministic episode per unchanged policy, both censored. Identical 20,000-step public/action/native traces; no ALE parity or complete-episode performance claim."
-  },
-  "montezuma_fidelity_audit_20261006": {
-    "at": "2026-10-06T16:45:54.181821+00:00",
-    "status": "completed-diagnosis-with-retained-failed-attempts",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001709,
-      100001710
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001709,
-      "jax": 100001710
-    },
-    "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-audit-20261006/RESULT.md",
-    "scope": "Coordinator fidelity diagnosis: ALE/JAX native-frame replay, adapter checks and isolated source reversions; same reserved diagnostic seeds reusable within bounded probes, no policy changes or held-out claim",
-    "completed_at": "2026-10-06T17:08:13.680017+00:00",
-    "consumed_seeds": [
-      100001709,
-      100001710
-    ],
-    "frame_accounting": {
-      "completed_probes": 19140,
-      "completed_frames_in_interrupted_attempts": 264,
-      "total_verified_lower_bound": 19404,
-      "total_conservative_upper_bound": 19412,
-      "interrupted_inflight_frames_uncertainty": 8,
-      "reserved_cap": 100000
-    },
-    "result_commit": "3f74843",
-    "limitations": "Coordinator native replay, source ablations and real/synthetic clones; no held-out or repaired-policy result. Two interrupted attempts retained;19404 verified frames,19412 conservative upper bound."
-  },
-  "montezuma_fidelity_fixes_20261007": {
-    "at": "2026-10-07T09:24:47.566616+00:00",
-    "status": "completed-diagnosis-with-retained-failed-test-attempts",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001711,
-      100001712,
-      100001713
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001711,
-      "jax": 100001712,
-      "tests": 100001713
-    },
-    "source_commit": "d6e97f9ad7bf771dd973713b18a17f06db23197a",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/reservation.json",
-    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original and existing adapted policy, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 500000 native frames including tests; no learning or held-out claim",
-    "completed_at": "2026-10-07T09:58:20.029415+00:00",
-    "consumed_seeds": [
-      100001711,
-      100001712,
-      100001713
-    ],
-    "corrected_source_commit": "d3b76492a883797741188c56ba7b5a4f5cac98d2",
-    "native_frames": 128887,
-    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-fixes-20261007/RESULT.md",
-    "result_commit": "b8ddd620b77ab6e11d8c23796ee1dd802e20184c",
-    "outcomes": {
-      "ale-closed": {
-        "return": 38400.0,
-        "decisions": 5658,
-        "native_frames": 22642,
-        "status": "terminated"
-      },
-      "final-original": {
-        "return": 3900.0,
-        "decisions": 1180,
-        "native_frames": 4729,
-        "status": "terminated"
-      },
-      "final-adapted": {
-        "return": 2900.0,
-        "decisions": 20000,
-        "native_frames": 80012,
-        "status": "diagnostic-cutoff"
-      }
-    },
-    "limitations": "Reusable deterministic diagnostic seeds; original natural3900, adaptation guard2900, ALE natural38400. Native parity only through129; pickup pauses, other rooms, approximate sensor and reward differences remain. Two retained failed test attempts; final64 tests pass. Legacy public-seed0 mechanics tests included in frame count; no independent/held-out claim."
   },
   "priority_savings_diagnosis_20261007": {
     "status": "completed-coordinator-priority-savings-analysis",
@@ -18615,111 +17377,6 @@
     "dashboard_commit": "ff8ebdc275de97ccb608311966febc20acd86b8b",
     "scope": "User-authorized post-hoc final replay on corrected environment; displayed final result/status replaced, originals including full episode logs retained. Learning/config/frozen policy/install and other runs unchanged. No untouched-panel or full ALE-fidelity claim."
   },
-  "montezuma_fidelity_rewards_20261007": {
-    "at": "2026-10-07T16:01:06.819251+00:00",
-    "status": "completed-diagnosis",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001774,
-      100001775,
-      100001776
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001774,
-      "jax": 100001775,
-      "tests": 100001776
-    },
-    "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-rewards-20261007/RESULT.md",
-    "scope": "User-authorized corrections on montezuma-fidelity; unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 200000 native frames including tests; no learning or held-out claim",
-    "completed_at": "2026-10-07T16:10:32.282825+00:00",
-    "native_frames": 41113,
-    "result_commit": "82e185b4f26e54e8ae0256647ff45101cf0f03ec",
-    "outcomes": {
-      "ale": {
-        "return": 38400,
-        "decisions": 5658,
-        "frames": 22642,
-        "end": "natural"
-      },
-      "baseline": {
-        "return": 3900,
-        "decisions": 1180,
-        "frames": 4729,
-        "room": 21
-      },
-      "reward_only": {
-        "return": 4900,
-        "decisions": 1180,
-        "frames": 4729,
-        "room": 21
-      },
-      "corrected": {
-        "return": 4900,
-        "decisions": 1105,
-        "frames": 4432,
-        "room": 20
-      }
-    },
-    "tests": {
-      "passed": 69,
-      "frames": 1037
-    },
-    "limitations": [
-      "Original policy and object adapter unchanged; no legacy behavioral adaptations executed.",
-      "Reusable coordinator diagnosis, not independent or held-out.",
-      "Reward-only actions and selected native fields identical to baseline.",
-      "Lethal enemies preserved; repeated snake deaths now end in room20.",
-      "Remaining landing, pickup pause, other-room geometry, respawn and laser mismatches; torch reward unverified.",
-      "Scoped mechanics tests, not full wrapper/mod CI; selected runtime closure not all OS binaries."
-    ],
-    "consumed_seeds": [
-      100001774,
-      100001775,
-      100001776
-    ]
-  },
-  "montezuma_fidelity_pickup_20261007": {
-    "at": "2026-10-07T16:16:16.349712+00:00",
-    "status": "consumed-diagnostic",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001777,
-      100001778,
-      100001779,
-      100001780,
-      100001781,
-      100001782
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001777,
-      "jax": 100001778,
-      "tests": 100001779,
-      "platform": 100001780,
-      "snake": 100001781,
-      "ladder": 100001782
-    },
-    "source_commit": "e48e0f99bcf968f8679b91253283a11574e12968",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-pickup-20261007/RESULT.md",
-    "scope": "User-authorized pickup/contact corrections on montezuma-fidelity plus parallel fresh-context coordinator causal audits (not independent discovery); unchanged original policy with object-adapter port only; legacy policy modifications excluded, native-frame ALE regression and complete bounded episodes; reusable diagnostic seeds across source revisions/tests, each revision exported and hashed before execution; total 300000 native frames including tests; no learning or held-out claim",
-    "completed_at": "2026-10-08T09:53:04.714099+00:00",
-    "final_source_commit": "a82a2ed788c51014f9ef4228ab9e5632b3538d39",
-    "result_commit": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d",
-    "native_frames": 79626,
-    "frame_cap": 300000,
-    "tests_passed": 88,
-    "original_policy_unchanged": true,
-    "adapter_unchanged": true,
-    "final_result": {
-      "return": 4900,
-      "decisions": 1235,
-      "native_frames": 4951,
-      "end": "natural room22",
-      "first_action_difference": 147,
-      "first_native_pose_difference": 130
-    },
-    "limitations": "Prior full ALE38400 reference reused; current primary native fixed-action replays plus cloned diagnostics. Three fresh-context source/traces-only causal agents, root executes all proposals. No learning/held-out/independent discovery claim; inherited test seeds0/100001713/100001776 deliberately reused; failed attempts and intermediate cutoff retained."
-  },
   "parallel_evaluator_audit_20261008": {
     "status": "completed-coordinator-and-two-analyst-audit",
     "completed_at": "2026-10-08T09:55:38.793428+00:00",
@@ -18747,32 +17404,6 @@
       "Earlier load-start sample includes one PRI46; no historic QoS-cause attribution"
     ]
   },
-  "montezuma_fidelity_skulls_20261012": {
-    "at": "2026-10-12T14:39:03.619547+00:00",
-    "status": "completed-diagnostic",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001783,
-      100001784,
-      100001785
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001783,
-      "jax": 100001784,
-      "tests": 100001785
-    },
-    "source_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/reservation.json",
-    "scope": "User-authorized room5 skull geometry and phase corrections on montezuma-fidelity; unchanged original frozen policy; namespace/native object-adapter port only; fresh reusable diagnostic seeds across revisions/probes/tests; bounded complete episodes and native ALE regressions; 300000 native-frame cap including failures; no learning or held-out claim",
-    "completed_at": "2026-10-12T15:02:53.366382+00:00",
-    "baseline_commit": "88095dfc8f4cd0009b6814967a85e3921a36d2ec",
-    "native_frames_charged": 90732,
-    "completed_native_transitions": 90731,
-    "frame_cap": 300000,
-    "result": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-fidelity-skulls-20261012/result.json",
-    "evidence": "eval/montezuma-jax-transfer-20260924@f142a9f:research/evaluations/montezuma-fidelity-skulls-20261012/RESULT.md",
-    "limitations": "Diagnostic reusable seeds; no learning/held-out/complete Atari parity claim. Four entry phases and active two-skull pair validated, not all later single-survivor/death behavior. Corrected episode capped20k decisions inroom23 rope loop, not game-over."
-  },
   "private_foundry_publication_20261012": {
     "date": "2026-10-12",
     "status": "published-private-and-ref-verified",
@@ -18793,36 +17424,7 @@
       "symbolic-ce-repair"
     ],
     "additional_coordination_ref": "history/2026-10-12/publication-coordination",
-    "concurrent_completed_diagnostic_ref": "history/2026-10-12/montezuma-finalized-diagnostic",
     "scope": "Private reading surface and historical preservation only; concurrent diagnostic is independently scoped. Selected results keep their 8 October snapshot; raw stores and history-local stay local."
-  },
-  "montezuma_chronological_20261013": {
-    "at": "2026-10-13T12:48:23.440635+00:00",
-    "status": "completed-diagnostic-room23-boundary",
-    "game": "montezumarevenge",
-    "evaluation_seeds": [
-      100001786,
-      100001787
-    ],
-    "diagnostic_seeds": {
-      "ale": 100001786,
-      "jax": 100001787
-    },
-    "source_commit": "a7dad81254595c95a659fb2ed5fc48e411f97b8c",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-chronological-20261013/reservation.json",
-    "scope": "User-authorized chronological environment fixes through room22, room23 excluded on montezuma-fidelity; unchanged original frozen policy; namespace/native object-adapter port only; fresh reusable diagnostic seeds across revisions and short probes; short compiled native replays and unchanged-policy segments; no test development or comprehensive suites; 300000 native-frame cap including failures, no tests; no learning or held-out claim",
-    "completed_at": "2026-10-13T13:40:24.609668+00:00",
-    "baseline_commit": "433b57505f3d13ff8d7c58c95059b777b31d5c31",
-    "native_frames_charged": 58466,
-    "executed_seeds": [
-      100001787
-    ],
-    "unused_reserved_seeds": [
-      100001786
-    ],
-    "tests_created_or_run": 0,
-    "evidence": "eval/montezuma-jax-transfer-20260924@2a5e1f231c573db7d530b26e0d80439f3c7afae8:research/evaluations/montezuma-chronological-20261013/RESULT.md",
-    "limitations": "Reusable diagnostic original-policy prefix through room23 entry only; no comprehensive regressions, learning, pixel-perfect or full-game parity claim; room23 deferred."
   },
   "shared_foundry_consolidation_20261013": {
     "date": "2026-10-13",
@@ -18837,693 +17439,6 @@
     "new_final_panels": 0,
     "learner_launches": 0,
     "scope": "Git/evidence consolidation only; historical result and provisional-source scopes unchanged."
-  },
-  "montezuma_comparison_videos_20261013": {
-    "status": "completed-render-replay",
-    "at": "2026-10-13T13:47:11.391008+00:00",
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-comparison-videos-20261013/reservation.json",
-    "reused_diagnostic_seeds": [
-      100001777,
-      100001784,
-      100001787
-    ],
-    "new_seeds": [],
-    "scope": "User-authorized video rendering: deterministic replay of each recorded original-policy action stream, own source commit/seed, common native prefix4628; no new policy decisions, learning, held-out evaluation or room23 continuation. Reuses explicitly consumed diagnostic seeds.",
-    "completed_at": "2026-10-13T13:53:37.436363+00:00",
-    "native_frames_charged": 13884,
-    "new_policy_decisions": 0,
-    "evidence": "eval/montezuma-jax-transfer-20260924@b528d72dcda96730597ed324e53a79532bb3d452:research/evaluations/montezuma-comparison-videos-20261013/README.md",
-    "videos": [
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/ale.mp4",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/old.mp4",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-comparison-20261013/new.mp4"
-    ],
-    "limitations": "Fixed77.17s recorded-policy prefix; no new panel, policy evaluation, learning, source changes or room23 continuation. Distinct rendering preserved; visible final-transition background mismatch retained."
-  },
-  "montezuma_parity_room23_20261013": {
-    "id": "montezuma-parity-room23-20261013",
-    "status": "completed-first-room23-dynamic-fix",
-    "at": "2026-10-13T19:48:53.578774+00:00",
-    "diagnostic_seeds": {
-      "jax": 100001788
-    },
-    "evaluation_seeds": [
-      100001788
-    ],
-    "scope": "User-authorized OC-Parity tool integration and first room23 discrepancy fix; original frozen policy, adapter ports only; short compiled closed runs/native replays, no tests, regressions, learning or held-out claim",
-    "frame_cap": 30000,
-    "native_frames_charged": 9976,
-    "tests_created_or_run": 0,
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-parity-room23-20261013/reservation.json",
-    "runs": [
-      {
-        "name": "room23-baseline",
-        "status": "diagnostic-cutoff",
-        "revision": "5783e5ea055150f0bffc250e8b26afe50f17b8c49097b9760ae37b1024c5f32b",
-        "executed_frames": 5052,
-        "end_frame": 5052,
-        "decision": 1260,
-        "return": 6000.0,
-        "stage": "c7_catch_right_rope",
-        "elapsed_seconds": 23.66969162500027,
-        "identity_verified_after": true
-      },
-      {
-        "name": "checkpoint-repeat",
-        "status": "diagnostic-cutoff",
-        "revision": "5783e5ea055150f0bffc250e8b26afe50f17b8c49097b9760ae37b1024c5f32b",
-        "executed_frames": 20,
-        "end_frame": 4740,
-        "decision": 1182,
-        "return": 5900.0,
-        "stage": "c7_key_align",
-        "elapsed_seconds": 0.037962874994263984,
-        "identity_verified_after": true
-      },
-      {
-        "name": "rope-priority-fixed",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "e333c9771c8ce28e2434827fd925b034ec296c0981d17f2ad59d2632face9ce8",
-        "executed_frames": 4892,
-        "end_frame": 4892,
-        "decision": 1220,
-        "return": 6000.0,
-        "stage": "c7_catch_right_rope",
-        "elapsed_seconds": 19.909747833000438,
-        "identity_verified_after": true
-      },
-      {
-        "name": "integrated-resume",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "b06ecc592f50be9a39a54ecb2cb7393812362d4cfd834aca51dc2715a3f0f5d1",
-        "executed_frames": 4,
-        "end_frame": 4764,
-        "decision": 1188,
-        "return": 6000.0,
-        "stage": "c7_catch_right_rope",
-        "elapsed_seconds": 2.6777924160051043,
-        "identity_verified_after": true
-      },
-      {
-        "name": "render-window",
-        "executed_frames": 4,
-        "start": 4760,
-        "end": 4764
-      },
-      {
-        "name": "final-checkpoint-segment",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "07aa509ffd31ee042ef08a00937113ffcc31ff998d85c8c2921d71925c9c6e36",
-        "executed_frames": 4,
-        "end_frame": 4764,
-        "decision": 1188,
-        "return": 6000.0,
-        "stage": "c7_catch_right_rope",
-        "elapsed_seconds": 2.8063245829980588,
-        "identity_verified_after": true
-      },
-      {
-        "name": "initial-contract-import",
-        "status": "startup-error",
-        "executed_frames": 0,
-        "error": "ModuleNotFoundError: ocatari while importing arcade.__init__; corrected by loading the independent frozen contracts file directly."
-      }
-    ],
-    "source_commit": "7ceea568102f6296d166bf23572afd3aaac90e30",
-    "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-parity-room23-20261013/result.json",
-    "matched_native_through": 4763,
-    "matched_requested_actions_through": 1188,
-    "next_issue": "right rope anchor83 vs ALE84 at4764",
-    "limitations": "Reusable diagnostic seed; original policy unchanged; no tests, comprehensive regressions, pixel-perfect or full-game parity claim.",
-    "completed_at": "2026-10-13T20:02:08+00:00",
-    "evidence_commit": "c58b75321ead203a7fec16b5ec4ec0c88795cc9a",
-    "evidence": "eval/montezuma-jax-transfer-20260924@c58b753:research/evaluations/montezuma-parity-room23-20261013/RESULT.md"
-  },
-  "montezuma_landing_demo_20261013": {
-    "status": "completed-landing-demonstrator",
-    "at": "2026-10-13T19:56:19.661405+00:00",
-    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-landing-demo-20261013/reservation.json",
-    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013",
-    "reused_diagnostic_seeds": [
-      100001777,
-      100001784,
-      100001787
-    ],
-    "new_seeds": [],
-    "frame_cap": 5000,
-    "scope": "English narrated-by-annotation landing demonstration. Identical retained ALE native inputs replayed in ALE, baseline433b575 and isolated landing-fix snapshot; native frames0–160 only. No policy edits, tests or room23 work. Consumed diagnostic seeds explicitly reused.",
-    "completed_at": "2026-10-13T20:05:22.232260+00:00",
-    "native_frames_charged": 480,
-    "new_policy_decisions": 0,
-    "tests_created_or_run": 0,
-    "evidence": "eval/montezuma-jax-transfer-20260924@1690140980860df7f2e9290959621544af3243c4:research/evaluations/montezuma-landing-demo-20261013/README.md",
-    "video": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-landing-demo-20261013/landing-fix-demo-en.mp4",
-    "limitations": "Isolated landing demonstration only. Retained position-prefix evidence; same inputs. ALE display alignment+1tick explicitly labeled. No pixel-perfect or full-state fidelity claim; no policy, source or room23 work."
-  },
-  "montezuma_right_rope_20261013": {
-    "id": "montezuma-right-rope-20261013",
-    "status": "completed-right-rope-fix",
-    "at": "2026-10-13T20:10:38.786508+00:00",
-    "diagnostic_seeds": {
-      "jax": 100001789
-    },
-    "evaluation_seeds": [
-      100001789
-    ],
-    "scope": "User-authorized fast room23 right-rope fix; unchanged original policy, object-adapter ports only, short compiled segment, no tests or broad regression",
-    "frame_cap": 15000,
-    "native_frames_charged": 5132,
-    "tests_created_or_run": 0,
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-right-rope-20261013/reservation.json",
-    "runs": [
-      {
-        "name": "right-rope-fixed",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "d1cd640a25f65b183bd7c1b474c16cb3492b9c178a03874a46a827eb0793e344",
-        "executed_frames": 5132,
-        "end_frame": 5132,
-        "decision": 1280,
-        "return": 6000.0,
-        "stage": "d9_entry",
-        "elapsed_seconds": 19.16704862500046,
-        "identity_verified_after": true
-      }
-    ],
-    "completed_at": "2026-10-13T20:13:02.324243+00:00",
-    "source_commit": "83a52934b22a398721e11318d76dbdabdb7f8b20",
-    "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-right-rope-20261013/result.json",
-    "matched_native_through": 4841,
-    "matched_requested_actions_through": 1208,
-    "next_issue": "left-rope detachment at4842; first requested action difference1209",
-    "limitations": "One reusable diagnostic trajectory; static sensor/render and later mechanics remain incomplete; no broad regressions or held-out claim.",
-    "evidence_commit": "5e6a42c45865cbdba9f58cad1bf134c086b03af0",
-    "evidence": "eval/montezuma-jax-transfer-20260924@5e6a42c:research/evaluations/montezuma-right-rope-20261013/RESULT.md"
-  },
-  "montezuma_snake_demo_20261013": {
-    "status": "completed-first-snake-demonstrator",
-    "at": "2026-10-13T20:27:34.977405+00:00",
-    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-snake-demo-20261013/reservation.json",
-    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-snake-demo-20261013",
-    "reused_diagnostic_seeds": [
-      100001777,
-      100001781
-    ],
-    "new_seeds": [],
-    "frame_cap": 15000,
-    "scope": "English first-snake-jump demonstration. Historical controlled diagnostic replay from reachable ALE start x32 and matching JAX room20 state. Identical recorded jump inputs, pre-pixel and immediately post-pixel frozen sources. No new policy decisions, source fixes, test development or broader evaluation; explicitly reuse consumed diagnostic seeds.",
-    "completed_at": "2026-10-13T20:37:05.361797+00:00",
-    "native_frames_charged": 3643,
-    "new_policy_decisions": 0,
-    "tests_created_or_run": 0,
-    "evidence": "eval/montezuma-jax-transfer-20260924@3cd58c2d2872d22b29234d39c18ab63294b80d14:research/evaluations/montezuma-snake-demo-20261013/README.md",
-    "video": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-snake-demo-20261013/snake-contact-demo-en.mp4",
-    "limitations": "Historical reachable-state contact replay, identical jump inputs; geometry and previous-drawn-pose timing both change. Only first safe jump; later ALE deaths excluded. No learning, new policy rollout, source fix, broad tests or room23 work. ALE display+1tick explicitly labeled."
-  },
-  "montezuma_fidelity_frontier_20261013": {
-    "id": "montezuma-fidelity-frontier-20261013",
-    "status": "partial-development-stopped-per-user",
-    "at": "2026-10-13T20:32:05.868857+00:00",
-    "diagnostic_seeds": {
-      "jax": 100001790
-    },
-    "evaluation_seeds": [
-      100001790
-    ],
-    "scope": "User-authorized chronological correction of remaining original-policy discrepancies through the existing JAX implementation boundary; next-level/episode-end design deferred; original policy unchanged, adapter ports only; compiled diagnosis, no test development or comprehensive regressions",
-    "frame_cap": 300000,
-    "native_frames_charged": 223132,
-    "tests_created_or_run": 0,
-    "record": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/reservation.json",
-    "runs": [
-      {
-        "name": "left-release",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "c775a936193524a0158fc38657f4168535958be504cad8aedb707b54a4c8cb3e",
-        "executed_frames": 5732,
-        "end_frame": 5732,
-        "decision": 1430,
-        "return": 9000.0,
-        "stage": "d8_snake_air",
-        "elapsed_seconds": 26.769271000004665,
-        "identity_verified_after": true
-      },
-      {
-        "name": "left-release-jump-separated",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "8d7d597943283d81316f2326e78dff01e625a84b82aa8b0d2a6a01924db4e9bb",
-        "executed_frames": 5692,
-        "end_frame": 5692,
-        "decision": 1420,
-        "return": 9000.0,
-        "stage": "d8_snake_air",
-        "elapsed_seconds": 22.4425032500003,
-        "identity_verified_after": true
-      },
-      {
-        "name": "later-floors",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "1bded53551fd75f09993234f8f0eab3e122220b6c2936eb5705fd788fa304e58",
-        "executed_frames": 5852,
-        "end_frame": 5852,
-        "decision": 1460,
-        "return": 9000.0,
-        "stage": "c6_return_climb",
-        "elapsed_seconds": 38.066848667003796,
-        "identity_verified_after": true
-      },
-      {
-        "name": "dark-spider-entry",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "03b549e719c1ed40071540073e90554b6556caa0ecb7972eb6f95f8a861487ba",
-        "executed_frames": 6292,
-        "end_frame": 6292,
-        "decision": 1570,
-        "return": 9000.0,
-        "stage": "c6_return_exit",
-        "elapsed_seconds": 21.554823416001454,
-        "identity_verified_after": true
-      },
-      {
-        "name": "ascending-handoff",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "2a2ac685b3386816c8b2720dc68dfa4aa27cf1587b0f7d3d133e4299e4b78642",
-        "executed_frames": 7452,
-        "end_frame": 7452,
-        "decision": 1860,
-        "return": 9000.0,
-        "stage": "c6_return_exit",
-        "elapsed_seconds": 28.53286908299924,
-        "identity_verified_after": true
-      },
-      {
-        "name": "upper-handoff-bound",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "57398ad49c139c3bc02c2ad76dd753f7ae2b563d5a87eca1a7206c748fde1f9e",
-        "executed_frames": 8172,
-        "end_frame": 8172,
-        "decision": 2040,
-        "return": 9000.0,
-        "stage": "c6_return_exit",
-        "elapsed_seconds": 28.654372292003245,
-        "identity_verified_after": true
-      },
-      {
-        "name": "ladder-side-exit",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "e7477fa5d9249fcdb431dc31f3dbc86508808f2cd6a934a0d502c517dac14155",
-        "executed_frames": 8292,
-        "end_frame": 8292,
-        "decision": 2070,
-        "return": 9000.0,
-        "stage": "c2_between_snakes",
-        "elapsed_seconds": 39.40014550000342,
-        "identity_verified_after": true
-      },
-      {
-        "name": "room11-upper-ladder",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "55aedb64fef9c75fd00c110d64a436f7415f1d4973a9cd1bc24c6b314cea21ce",
-        "executed_frames": 8466,
-        "end_frame": 8466,
-        "decision": 2114,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 29.466281749999325,
-        "identity_verified_after": true
-      },
-      {
-        "name": "room10-floor",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "04b19b98013cf94604d57836290925a42fbb4d666a62c1434af7c0980a4ad141",
-        "executed_frames": 8452,
-        "end_frame": 8452,
-        "decision": 2110,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 25.274723916001676,
-        "identity_verified_after": true
-      },
-      {
-        "name": "room17-rope",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "0908054f09471514eded891ebe83bdec9211460b21d78233b4b11d3c4974e9d6",
-        "executed_frames": 8466,
-        "end_frame": 8466,
-        "decision": 2114,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 33.55299845900299,
-        "identity_verified_after": true
-      },
-      {
-        "name": "native-rng-prefix",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "7156da712e8d8fa2e482e5244f6be7bdc4f3e25cc6da3004f3fe67ecad693fb4",
-        "executed_frames": 812,
-        "end_frame": 812,
-        "decision": 200,
-        "return": 400.0,
-        "stage": "hall_to_ladder",
-        "elapsed_seconds": 4.933526791995973,
-        "identity_verified_after": true
-      },
-      {
-        "name": "native-rng-checked",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "7424fe1812808f95d0913269c20a7dfb253bcbf670c07ee424949931c8771026",
-        "executed_frames": 812,
-        "end_frame": 812,
-        "decision": 200,
-        "return": 400.0,
-        "stage": "hall_to_ladder",
-        "elapsed_seconds": 6.426552375000028,
-        "identity_verified_after": true
-      },
-      {
-        "name": "paired-skulls-clocks",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "14104de872a09916bc44e0281f3f20a7fead2b35c1d5fca54b5d1369926772ee",
-        "executed_frames": 8354,
-        "end_frame": 8354,
-        "decision": 2086,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 32.171505542006344,
-        "identity_verified_after": true
-      },
-      {
-        "name": "paired-skulls-contact",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "b772ce03c5442f9f8933c5996fdc0d11c6f7c232e055dc3555f737fb5624fe36",
-        "executed_frames": 8406,
-        "end_frame": 8406,
-        "decision": 2099,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 26.93763300000137,
-        "identity_verified_after": true
-      },
-      {
-        "name": "snake18-metadata",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "e80b3f35e14b9ebab33274a3fa0c25c12dd3ce40af59779dd5bbd78d182fe7f7",
-        "executed_frames": 8422,
-        "end_frame": 8422,
-        "decision": 2103,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 24.566144208998594,
-        "identity_verified_after": true
-      },
-      {
-        "name": "snake18-final-jump-pose",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "6088e468bb79dff15d7196d7ab6b826f3e5e66ae2b56483646b559e54ee4000e",
-        "executed_frames": 10012,
-        "end_frame": 10012,
-        "decision": 2500,
-        "return": 9100.0,
-        "stage": "c1_rope_descend",
-        "elapsed_seconds": 28.81565012500505,
-        "identity_verified_after": true
-      },
-      {
-        "name": "rope17-down-entry",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "a73aba4ee71066427a7351de4bd0004a5a52da96de1dab1b421e5fdd7589e606",
-        "executed_frames": 8422,
-        "end_frame": 8422,
-        "decision": 2103,
-        "return": 9000.0,
-        "stage": "c2_left_snake_air",
-        "elapsed_seconds": 30.72165225000208,
-        "identity_verified_after": true
-      },
-      {
-        "name": "landing-orientation-rope17",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "8ec055bb24d0125550843dfebc31fbd4eaa3b77986fde2758336fa7ec8697462",
-        "executed_frames": 10112,
-        "end_frame": 10112,
-        "decision": 2525,
-        "return": 9100.0,
-        "stage": "c1_steps_wait_absent",
-        "elapsed_seconds": 27.984776208002586,
-        "identity_verified_after": true
-      },
-      {
-        "name": "rope17-platform-sensor",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "748d89f0f0efb919baec18bdc9b40f85f93ede29ffdc49953b780de2684ca4cc",
-        "executed_frames": 11312,
-        "end_frame": 11312,
-        "decision": 2825,
-        "return": 600.0,
-        "stage": "return_sword_align",
-        "elapsed_seconds": 23.96949775000394,
-        "identity_verified_after": true
-      },
-      {
-        "name": "rope17-fixture-lifecycle",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "e8f20432d0f434aaf9bc0f7bb93dbe4c6cf06fc5fe7f54632fd95daeedca3ac5",
-        "executed_frames": 10112,
-        "end_frame": 10112,
-        "decision": 2525,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 27.866932167002233,
-        "identity_verified_after": true
-      },
-      {
-        "name": "room17-short-jump",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "9688d518d8820080f9d24cfe06f5c1b59f8543545f889d78cf936e6ea97b54b6",
-        "executed_frames": 11332,
-        "end_frame": 11332,
-        "decision": 2830,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 40.17279916699772,
-        "identity_verified_after": true
-      },
-      {
-        "name": "upper-stationary-exit",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "815bf6aefb0a8c7fb612212816423b7bd3aa050074df8dba60887e330dc3a647",
-        "executed_frames": 11332,
-        "end_frame": 11332,
-        "decision": 2830,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 81.62137687500217,
-        "identity_verified_after": true
-      },
-      {
-        "name": "upper-ladder-side-release",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "8a93b8190a8c4670a76902795ce0a51326031c8d8a24357840dbf62d199ea6bb",
-        "executed_frames": 11332,
-        "end_frame": 11332,
-        "decision": 2830,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 75.40204766700481,
-        "identity_verified_after": true
-      },
-      {
-        "name": "paired-skull-fixed-bitmap",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "6d60a71b04a3e565ba7e14d980a45350008579b61d8bb20c9d8a8b8ca360f6da",
-        "executed_frames": 11332,
-        "end_frame": 11332,
-        "decision": 2830,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 84.62875799999892,
-        "identity_verified_after": true
-      },
-      {
-        "name": "native-player-animation-batched",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "a7992d02510f51cda69bf4095377303e54118dce78e61ea8a7d7f91952d2bdf4",
-        "executed_frames": 10012,
-        "end_frame": 10012,
-        "decision": 2500,
-        "return": 9100.0,
-        "stage": "b1_key_exit_right",
-        "elapsed_seconds": 45.42104483399453,
-        "identity_verified_after": true
-      },
-      {
-        "name": "skull-current-phase-local",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "726c13ce8592b62e5e88122c663b47565e97a630348c18c0150b0d4dab70e4dd",
-        "executed_frames": 920,
-        "end_frame": 9732,
-        "decision": 2430,
-        "return": 11100.0,
-        "stage": "d6_return_wait_absent",
-        "elapsed_seconds": 6.069590082996001,
-        "restored_from": {
-          "checkpoint": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/native-player-animation-batched-before-lives.pkl",
-          "source_revision": "a7992d02510f51cda69bf4095377303e54118dce78e61ea8a7d7f91952d2bdf4",
-          "inherited_prefix_frame": 8812,
-          "source_delta_reason": "Local room10 skull collision phase experiment. Full state/policy/sensor inherited from matched prefix; newly checked suffix only."
-        },
-        "identity_verified_after": true
-      },
-      {
-        "name": "short-ladder-standing-local",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "62b3ddefeef6a5f54ae040c6c56ead0e6cb18866876047f076e3476c6f11a5be",
-        "executed_frames": 2258,
-        "end_frame": 11322,
-        "decision": 2828,
-        "return": 11900.0,
-        "stage": "d2_corridor",
-        "elapsed_seconds": 9.424082917001215,
-        "restored_from": {
-          "checkpoint": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/skull-current-phase-local-before-player.pkl",
-          "source_revision": "726c13ce8592b62e5e88122c663b47565e97a630348c18c0150b0d4dab70e4dd",
-          "inherited_prefix_frame": 9064,
-          "source_delta_reason": "Local supported-bottom ladder exit at9065; inherited full state and policy at9064, not a newly verified reset prefix."
-        },
-        "identity_verified_after": true
-      },
-      {
-        "name": "amulet-native-position-local",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "fcef4e7884a778cedf1250cd4b11148d2c6607f55c78ac0d5c4a7aff75317e42",
-        "executed_frames": 2258,
-        "end_frame": 11322,
-        "decision": 2828,
-        "return": 11900.0,
-        "stage": "d2_corridor",
-        "elapsed_seconds": 11.428857083999901,
-        "restored_from": {
-          "checkpoint": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/skull-current-phase-local-before-player.pkl",
-          "source_revision": "726c13ce8592b62e5e88122c663b47565e97a630348c18c0150b0d4dab70e4dd",
-          "inherited_prefix_frame": 9064,
-          "source_delta_reason": "Instantiate corrected room28 amulet geometry on normal room entry from the retained9064 prefix. Local suffix only."
-        },
-        "identity_verified_after": true
-      },
-      {
-        "name": "bonus-fixtures-local",
-        "status": "diagnostic-cutoff",
-        "mode": "policy",
-        "revision": "d457951b0433c474d3a27ce64c75ea966d78f9daca71b7a7be6338d21a808c3e",
-        "executed_frames": 700,
-        "end_frame": 11332,
-        "decision": 2830,
-        "return": 19900.0,
-        "stage": "treasure_chase",
-        "elapsed_seconds": 6.023535916006949,
-        "restored_from": {
-          "checkpoint": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/amulet-native-position-local-room24.pkl",
-          "source_revision": "fcef4e7884a778cedf1250cd4b11148d2c6607f55c78ac0d5c4a7aff75317e42",
-          "inherited_prefix_frame": 10632,
-          "source_delta_reason": "Bonus fixture sensor port only; full matched room24 state and original policy inherited at10632."
-        },
-        "identity_verified_after": true
-      },
-      {
-        "name": "bonus-pickup-latch-local",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "e37349be46091c5fc8f3ec67fe3b2819dbcf5ea1c4cc1ad002041536f791ad3a",
-        "executed_frames": 690,
-        "end_frame": 11322,
-        "decision": 2828,
-        "return": 20900.0,
-        "stage": "treasure_chase",
-        "elapsed_seconds": 5.983280125001329,
-        "restored_from": {
-          "checkpoint": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/evaluations/montezuma-fidelity-frontier-20261013/amulet-native-position-local-room24.pkl",
-          "source_revision": "fcef4e7884a778cedf1250cd4b11148d2c6607f55c78ac0d5c4a7aff75317e42",
-          "inherited_prefix_frame": 10632,
-          "source_delta_reason": "Bonus pickup-latch experiment. New latch defaults false at this pre-first-bonus-pickup checkpoint; all original dynamic state and policy retained."
-        },
-        "identity_verified_after": true
-      },
-      {
-        "name": "final-original-policy",
-        "status": "terminated",
-        "mode": "policy",
-        "revision": "fe063488a1c451a1647eaec0aad960b09dc116ba68047b38e1d9725f631059a7",
-        "executed_frames": 11322,
-        "end_frame": 11322,
-        "decision": 2828,
-        "return": 18900.0,
-        "stage": "treasure_chase",
-        "elapsed_seconds": 44.945784749994345,
-        "restored_from": null,
-        "identity_verified_after": true
-      }
-    ],
-    "source_commits": [
-      "642a26cc",
-      "6038c0cf"
-    ],
-    "final_run": "final-original-policy",
-    "limitations": "User stopped agents and prohibited further tests/regressions after more than80min. Local bonus suffix20900 through11311 matched. Reset arm18900 exposed walking-mask interaction at3745. Source isolation applied without reevaluation. Static object/pixel differences and next-level semantics remain. No full parity claim.",
-    "evidence": "eval/montezuma-jax-transfer-20260924:research/evaluations/montezuma-fidelity-frontier-20261013/RESULT.md"
-  },
-  "montezuma_simple_full_videos_20261014": {
-    "status": "completed-simple-full-videos",
-    "at": "2026-10-14T09:12:53.870485+00:00",
-    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/montezuma-no-sticky-20260924/research/evaluations/montezuma-simple-full-videos-20261014/reservation.json",
-    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014",
-    "reused_diagnostic_seeds": [
-      100001774,
-      100001775
-    ],
-    "new_seeds": [],
-    "frame_cap": 60000,
-    "scope": "User-requested simple unannotated original-policy gameplay videos. Replay complete retained ALE episode and historical JAX d3b7649 episode in each own environment/source. ALE continues beyond JAX natural game-over. Own recorded policy actions; no new decisions, policy/source changes, tests or learning. Consumed diagnostic seeds explicitly reused.",
-    "completed_at": "2026-10-14T09:18:11.920635+00:00",
-    "native_frames_charged": 27371,
-    "new_policy_decisions": 0,
-    "tests_created_or_run": 0,
-    "evidence": "eval/montezuma-jax-transfer-20260924@ce21428f6c54a8dde64f17960197fd17de4cf207:research/evaluations/montezuma-simple-full-videos-20261014/README.md",
-    "videos": [
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014/ale-full-episode.mp4",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/outputs/montezuma-simple-full-videos-20261014/jax-full-episode.mp4"
-    ],
-    "limitations": "Complete retained original-policy episodes replayed in own environments; old d3b7649 is historical. No policy/source edits, new learning, fresh panel, tests or fidelity claim. Native display unshifted, normal speed."
   },
   "kangaroo_30600_video_20261014": {
     "scope": "Viewing replay of consumed seed1000; no fresh evaluation or adaptation",
@@ -20291,7 +18206,7 @@
     "registry_after_sha256": "88b8949e8d740c953cf3812503dce593f44d80fadeaffbe84b3da780567dbf69",
     "registry_run_count": 155,
     "registry_next_seed": 100001818,
-    "freshness_review": "Main52a/Ledger35e4 plus relevant newer branches, retained Seaquest/Asterix source metadata and SH Registry cut, followed by exact EX/CAS allocation. No universal ignored/external-data absence claim.",
+    "freshness_review": "Main52a/Ledger35e4 plus relevant newer branches, retained Seaquest source metadata and SH Registry cut, followed by exact EX/CAS allocation. No universal ignored/external-data absence claim.",
     "allocation_prerequisites_sha256": "0dda053e1f1ad5e93988d4e203383ee8ad1f1905b2700b62ac6c8ae8e54fc6d3",
     "models": 0,
     "auth_imports": 0,
@@ -21079,6 +18994,10 @@
         910019
       ],
       [
+        920000,
+        920019
+      ],
+      [
         1100000,
         1100019
       ],
@@ -21165,15 +19084,35 @@
       [
         970000,
         970099
+      ],
+      [
+        980000,
+        980099
       ]
     ],
     "asterix": [
       [
         850000,
         850019
+      ],
+      [
+        20260907,
+        20260907
       ]
     ],
     "montezumarevenge": [
+      [
+        0,
+        4
+      ],
+      [
+        10,
+        49
+      ],
+      [
+        1000,
+        1019
+      ],
       [
         890000,
         890019
@@ -21181,6 +19120,46 @@
       [
         960000,
         960099
+      ],
+      [
+        990000,
+        990099
+      ],
+      [
+        9240000,
+        9240002
+      ],
+      [
+        9240010,
+        9240012
+      ],
+      [
+        9240020,
+        9240022
+      ],
+      [
+        9240030,
+        9240030
+      ],
+      [
+        9240040,
+        9240052
+      ],
+      [
+        9240060,
+        9240062
+      ],
+      [
+        100001585,
+        100001586
+      ],
+      [
+        100001707,
+        100001713
+      ],
+      [
+        100001774,
+        100001790
       ]
     ]
   }

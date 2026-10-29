@@ -27,14 +27,6 @@
       "object": "0cafd392019128313d0cf57dd908bf698fbc434f"
     },
     {
-      "ref": "refs/heads/eval/montezuma-jax-transfer-20260924",
-      "object": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554"
-    },
-    {
-      "ref": "refs/heads/eval/montezuma-no-sticky-20260924",
-      "object": "8d1e0412487d8a9a39cba048386c99f61f4007e9"
-    },
-    {
       "ref": "refs/heads/feat/run-dashboard-20261001",
       "object": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27"
     },
@@ -87,14 +79,6 @@
       "object": "0cafd392019128313d0cf57dd908bf698fbc434f"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/eval/montezuma-jax-transfer-20260924",
-      "object": "4bfc1d5b8b3882c38157bb2fe0121eb23113d97d"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/eval/montezuma-no-sticky-20260924",
-      "object": "8d1e0412487d8a9a39cba048386c99f61f4007e9"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/feat/run-dashboard-20261001",
       "object": "5ef21f5ea5e9c038a36ae9e8b7cbe40663a11d27"
     },
@@ -113,10 +97,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari",
       "object": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-asterix-v2",
-      "object": "98059e74c84bf253352a4858da6ce8691debac00"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A2",
@@ -145,10 +125,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-kangaroo-sol-high",
       "object": "ddcadd376efe4cef80e6623c32183763a6ee36bf"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-montezumarevenge",
-      "object": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-pong",
@@ -201,10 +177,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/maintenance/jaxatari-system-assets-20260928",
       "object": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/montezuma-v5.1",
-      "object": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8"
     },
     {
       "ref": "refs/heads/history/2026-10-08/mspacman-opencode-integrated-20260912",
@@ -287,10 +259,6 @@
       "object": "aeddc98935fb3e24609167512832fd5e3df22dab"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/run/montezumarevenge/2026-08-30",
-      "object": "793a94cf254dce0b39c4620b0bd8a10874821644"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/run/privateeye/2026-08-30",
       "object": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3"
     },
@@ -313,18 +281,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-continuation",
       "object": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/source/asterix/main",
-      "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/source/asterix/pixels-only-discovery",
-      "object": "d9bd75696330b3f2430235058e97e61af74a92d3"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/source/asterix/privileged-oracle",
-      "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
     },
     {
       "ref": "refs/heads/history/2026-10-08/source/seaquest-framework/main",
@@ -371,16 +327,8 @@
       "object": "7d34c82775df01cc759db8ce5aefc50476591098"
     },
     {
-      "ref": "refs/heads/history/2026-10-12/eval/montezuma-jax-transfer-20260924",
-      "object": "8a8d8d97e45f9d822f0041d62937f20b28f16b98"
-    },
-    {
       "ref": "refs/heads/history/2026-10-12/main",
       "object": "345052d0eda17998efefd5f6d3d8ebbb3e2aa497"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-12/montezuma-finalized-diagnostic",
-      "object": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554"
     },
     {
       "ref": "refs/heads/history/2026-10-12/publication-coordination",
@@ -391,20 +339,12 @@
       "object": "ce3f11f3300f354184ea6a14783268d559a72810"
     },
     {
-      "ref": "refs/heads/history/2026-10-12/worktree/eval/montezuma-jax-transfer-20260924",
-      "object": "51595594849791fc034a52202c79fa2f518b684d"
-    },
-    {
       "ref": "refs/heads/history/2026-10-12/worktree/main",
       "object": "6a7ef32311adb703fd875be0de00c0fef7b1c795"
     },
     {
       "ref": "refs/heads/jaxatari",
       "object": "8f3d70f325ee7faf2a3f914b39aea0651b71edd2"
-    },
-    {
-      "ref": "refs/heads/jaxatari-asterix-v2",
-      "object": "98059e74c84bf253352a4858da6ce8691debac00"
     },
     {
       "ref": "refs/heads/jaxatari-baseline-A2",
@@ -433,10 +373,6 @@
     {
       "ref": "refs/heads/jaxatari-kangaroo-sol-high",
       "object": "ddcadd376efe4cef80e6623c32183763a6ee36bf"
-    },
-    {
-      "ref": "refs/heads/jaxatari-montezumarevenge",
-      "object": "cd0df0e7dec750bb2d13db4e4bdae98a5f8b52d8"
     },
     {
       "ref": "refs/heads/jaxatari-pong",
@@ -489,10 +425,6 @@
     {
       "ref": "refs/heads/maintenance/jaxatari-system-assets-20260928",
       "object": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd"
-    },
-    {
-      "ref": "refs/heads/montezuma-v5.1",
-      "object": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8"
     },
     {
       "ref": "refs/heads/mspacman-opencode-integrated-20260912",
@@ -579,10 +511,6 @@
       "object": "aeddc98935fb3e24609167512832fd5e3df22dab"
     },
     {
-      "ref": "refs/heads/run/montezumarevenge/2026-08-30",
-      "object": "793a94cf254dce0b39c4620b0bd8a10874821644"
-    },
-    {
       "ref": "refs/heads/run/privateeye/2026-08-30",
       "object": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3"
     },
@@ -605,18 +533,6 @@
     {
       "ref": "refs/heads/seaquest-v4.1.4-continuation",
       "object": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5"
-    },
-    {
-      "ref": "refs/heads/source/asterix/main",
-      "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
-    },
-    {
-      "ref": "refs/heads/source/asterix/pixels-only-discovery",
-      "object": "d9bd75696330b3f2430235058e97e61af74a92d3"
-    },
-    {
-      "ref": "refs/heads/source/asterix/privileged-oracle",
-      "object": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
     },
     {
       "ref": "refs/heads/source/seaquest-framework/main",
@@ -649,10 +565,6 @@
     {
       "ref": "refs/heads/validate/seaquest-planner-2026-09-07",
       "object": "3dca87812d963ea6376bd16daa5a3e1fa652e483"
-    },
-    {
-      "ref": "refs/tags/freeze-montezuma-scheduled-route-pre-hybrid-2026-09-03",
-      "object": "1252047a410951130cf218ac4dfba38b1c9ffd2f"
     },
     {
       "ref": "refs/tags/pristine/seaquest",
@@ -1028,102 +940,6 @@
         "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json": null
       },
       "original_index_sha256": "29531d43e4f7896a60080bcb777206de92234f66ea602d7fe70ccfd528415abb",
-      "remote_export": true
-    },
-    {
-      "original_branch": "eval/montezuma-jax-transfer-20260924",
-      "parent_commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554",
-      "commit": "a1a9f2343eb111017eda30c85180c54d1fd701a0",
-      "preserved_ref": "refs/heads/history/2026-10-13/worktree/eval/montezuma-jax-transfer-20260924",
-      "selected_files": [
-        "research/evaluations/montezuma-chronological-20261013/belt-door-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/belt-door-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/checkpoint.json",
-        "research/evaluations/montezuma-chronological-20261013/early-rope-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/early-rope-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/evaluate.py",
-        "research/evaluations/montezuma-chronological-20261013/floor14-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/floor14-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/floor3-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/floor3-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/freeze.py",
-        "research/evaluations/montezuma-chronological-20261013/freshness.json",
-        "research/evaluations/montezuma-chronological-20261013/handoff-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/horizontal-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/horizontal-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/item-masks-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/item-masks-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/items-phases-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/items-phases-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/ladder-handoff-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/landing-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/landing-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/native-clock-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/native-clock-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/pickup-entry-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/pickup-entry-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-1.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-190.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-191.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-2000.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-40.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-500.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-523.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-546.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-initial.png",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff.json",
-        "research/evaluations/montezuma-chronological-20261013/prepare.py",
-        "research/evaluations/montezuma-chronological-20261013/reservation.json",
-        "research/evaluations/montezuma-chronological-20261013/vertical-freeze.json",
-        "research/evaluations/montezuma-chronological-20261013/vertical-prefix.json",
-        "research/evaluations/montezuma-chronological-20261013/wrapper.py",
-        "research/evaluations/montezuma-chronological-20261013/wrapper_v3.py"
-      ],
-      "source_file_sha256": {
-        "research/evaluations/montezuma-chronological-20261013/belt-door-freeze.json": "6eb671ca8aedaf2beb1f62f34f7b293a46e9a1ddc85aa50d370be1ca693cc8c9",
-        "research/evaluations/montezuma-chronological-20261013/belt-door-prefix.json": "c44f0c0bf79178446987fbc739a58f6dee052c63ba7b40d27c438d13098e6694",
-        "research/evaluations/montezuma-chronological-20261013/checkpoint.json": "9b095aecb3ad5f0dc483a697b8d5109e032030d24725f7196a32e728791e4e55",
-        "research/evaluations/montezuma-chronological-20261013/early-rope-freeze.json": "e9bf4fae5178a8a351b2c0314d9558ee26277faa92dbe8525bb131ccb1d02abb",
-        "research/evaluations/montezuma-chronological-20261013/early-rope-prefix.json": "24bb4dec1d6c9cdb48ce97fafc74ebd660fa0f108d91ca5ab0a5d2849a9e4f3b",
-        "research/evaluations/montezuma-chronological-20261013/evaluate.py": "0b28f62840589cfe97f87fe39c8ee3911f20550da0ee439c7580bfd72bca1bf8",
-        "research/evaluations/montezuma-chronological-20261013/floor14-freeze.json": "3f3e29505254ade8a1816bf62834592bcc2ddbf5348c0b979c16a5b8993460c2",
-        "research/evaluations/montezuma-chronological-20261013/floor14-prefix.json": "f49f4c6ae815e8f76e7ecd5e29697797fd709685c0f9d62d636f35efc0778ac0",
-        "research/evaluations/montezuma-chronological-20261013/floor3-freeze.json": "0e3a337dbaa86fa823a8213a2c3bb353b716599f4c0f9e60e2ca2287fdd2173f",
-        "research/evaluations/montezuma-chronological-20261013/floor3-prefix.json": "4538cb086c61c5cc947e019d9e5424ff900117010305d093af9b9bb88b3f469b",
-        "research/evaluations/montezuma-chronological-20261013/freeze.py": "ca6287d8a0c030a2610f9684862232f580db84668c95f48f1be35205402f993e",
-        "research/evaluations/montezuma-chronological-20261013/freshness.json": "6512bbbf77e9609e2b6b8042fb08e73fd46adcbd9c7373d412d401f11d1916d0",
-        "research/evaluations/montezuma-chronological-20261013/handoff-prefix.json": "fa20b4f6c73f96181e08a7933b5082940a3e15dcb15eaabe1d284a6f34469c82",
-        "research/evaluations/montezuma-chronological-20261013/horizontal-freeze.json": "92e1efc610f2786412988f4027ff811c0b0d96f91ef1bc48ce482f37166bc003",
-        "research/evaluations/montezuma-chronological-20261013/horizontal-prefix.json": "5dd78eb2ed3d862898a9ac36eae078d6f910dff5935529c2ab0a6cc733a8a199",
-        "research/evaluations/montezuma-chronological-20261013/item-masks-freeze.json": "3cfea97208b4177d101e3187f116ac52048305b14134c2fad00c7e7588417bfe",
-        "research/evaluations/montezuma-chronological-20261013/item-masks-prefix.json": "1d49627c98e01be895cd98c5cb1d3883410ec51fbe2dc4d08f0f48c15b58a8d5",
-        "research/evaluations/montezuma-chronological-20261013/items-phases-freeze.json": "27ce9334fe5b735607f8dd89855ce7cfceb87395e3a42f421aaaf88e3bc69234",
-        "research/evaluations/montezuma-chronological-20261013/items-phases-prefix.json": "b79ec0e3a859697d68192f5b5ea1521401c699143c21c2cfdce44f06610554e4",
-        "research/evaluations/montezuma-chronological-20261013/ladder-handoff-freeze.json": "9b095aecb3ad5f0dc483a697b8d5109e032030d24725f7196a32e728791e4e55",
-        "research/evaluations/montezuma-chronological-20261013/landing-freeze.json": "0cc476d0d96fc28a15c32f1eefcb9c48ec933d8da2ae0e45f46cd3ebe8f28970",
-        "research/evaluations/montezuma-chronological-20261013/landing-prefix.json": "abc818418fe25d6ab88bca5a7e34c7ec6e244b857621ce36be4f472d833cbe6d",
-        "research/evaluations/montezuma-chronological-20261013/native-clock-freeze.json": "79fff2a03e3e7bdc5773b84df7ced55e5c7f859aed47cdc5eb7c59fa6aa3d369",
-        "research/evaluations/montezuma-chronological-20261013/native-clock-prefix.json": "fac69888ad67857f97e067ba8a0b87f9f4ef00c138c661e56e7ddaabfd68ff66",
-        "research/evaluations/montezuma-chronological-20261013/pickup-entry-freeze.json": "0a3aa6477fd6003bc3c3f3c2c9a1321db8fd472c806ae44f3be3a1df36af72d1",
-        "research/evaluations/montezuma-chronological-20261013/pickup-entry-prefix.json": "72be4283d336bd75b36571e1e167307d70c84d0a0289266f52e1f9bd62b8dc3a",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-1.png": "7172428dbaf555b044f3756ff3261ce1e1570c28e291bae8aa487dbfcd773656",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-190.png": "7896e4a18f7543d4bfe3ba0259ca189c31cec5ce88e5bed42503a0b85e84ca79",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-191.png": "de16b716137755a8b8dad5acecb4de0db94098bf2cc2ad16e8a8510b687ed094",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-2000.png": "4b953641375e7c0757f6ea29e5f75a371c2514ba3da84be369f1ad5688b2311c",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-40.png": "097e6a76437e42c5d3e7f3381ff550dae72da62d2b1e7182354785465b35e089",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-500.png": "07598110137c792f37404be82bd846d2883a8b9ad48b668b2e2a2642d2c0ee6d",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-523.png": "5fa376457ed4a50f5f328222538919d0261f165910f8b42bd0b4a4171981ea4a",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-546.png": "a268a50862ddef5be1e006b73dbde209acd8fd89522bf847fcf55008775a28e9",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff-initial.png": "4026b0273c3e0aa9c3be6a06756a0224493aa615950ac36fd38c03e01b0c52bc",
-        "research/evaluations/montezuma-chronological-20261013/policy-handoff.json": "ac743d037417c672c7be2b204e7e5eaae980bbf9baa3c3d2f6578e0515f56976",
-        "research/evaluations/montezuma-chronological-20261013/prepare.py": "c08ff298c93c3673c63dc64daf19445e23104cc2cbe99c959b7b91036c0547b8",
-        "research/evaluations/montezuma-chronological-20261013/reservation.json": "63195657cdb1877bd4571dfa1b4468a3f4733657b6d65314828c69cd615c9c44",
-        "research/evaluations/montezuma-chronological-20261013/vertical-freeze.json": "c6842daf0e670ba99a96edc0473c51dba24ae6f3f4feee0982225f60e0d02797",
-        "research/evaluations/montezuma-chronological-20261013/vertical-prefix.json": "582fc88593b6f67628c33318fa23e748bb283559e3cc5a9f52e1db78ff4bfb42",
-        "research/evaluations/montezuma-chronological-20261013/wrapper.py": "8cc1e98033c44e323ab72c4edf764d479c60990a0a8406056b5221ca750e5a0d",
-        "research/evaluations/montezuma-chronological-20261013/wrapper_v3.py": "04b0589c9a5191e6fbd8a7123319dcfe20b60ed83417f06341a6afb33c837b3b"
-      },
-      "original_index_sha256": "e626c9bd1cbb1a50ce6d5293493015fa94193a3c6a34ba6d8f02acb1908be5f8",
       "remote_export": true
     }
   ],

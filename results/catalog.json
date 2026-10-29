@@ -5,7 +5,7 @@
   "status_interpretation": "Recorded status only; active labels may be stale. No process inspection performed.",
   "null_interpretation": "Not recorded in selected metadata; no contract equivalence inferred.",
   "status_counts": {
-    "completed": 60,
+    "completed": 59,
     "cancelled": 4,
     "failed": 5,
     "recorded-active-or-unknown": 3
@@ -5379,108 +5379,6 @@
         "private/frozen/freeze.json": {
           "path": ".local/jaxatari/runs/jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/private/frozen/freeze.json",
           "sha256": "8974da78d6b3f4053acb40f78c8a7f881be8385643794d7bb75a53b4e4841db6"
-        }
-      }
-    },
-    {
-      "run_id": "jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02",
-      "configuration": {
-        "game": "mspacman",
-        "branch": "mspacman-v3.0.1",
-        "source_commit": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
-        "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
-        "backend": "cpu",
-        "scaffold_version": "3.0.2",
-        "model": "gpt-5.6-sol",
-        "reasoning_effort": "xhigh",
-        "run_kind": "cumulative-continuation",
-        "learning_seconds": 7200,
-        "native_frame_budget": 1000000,
-        "observation_version": "jaxatari-mspacman-semantic-objects-v1",
-        "action_repeat": null,
-        "sticky_probability": null,
-        "random_noop_start": null,
-        "native_seed_mapping": null,
-        "diagnostic_access": "public-observations-and-opaque-clones",
-        "evaluation_max_decisions": 200000,
-        "evaluation_episode_timeout_seconds": 7200
-      },
-      "recorded_status": {
-        "state": "completed",
-        "started_at": "2026-09-08T07:59:59.454877+00:00",
-        "learning_deadline": "2026-09-08T09:59:59.454877+00:00",
-        "learning_finished_at": "2026-09-08T09:35:28.575779+00:00",
-        "finished_at": "2026-09-08T09:38:31.515473+00:00",
-        "updated_at": "2026-09-08T09:35:15.087100+00:00",
-        "learner_exit_code": 0,
-        "learning_budget_exhausted": false,
-        "evaluation_completed": 20,
-        "final_panel_incomplete": null,
-        "error": null,
-        "note": null,
-        "cancellation_reason": null,
-        "stopped_at": null,
-        "cancelled_at": null
-      },
-      "status_category": "completed",
-      "learning_frames_charged": 376699,
-      "learning_frames_completed": 376699,
-      "effective_evaluation_seeds": [
-        920000,
-        920001,
-        920002,
-        920003,
-        920004,
-        920005,
-        920006,
-        920007,
-        920008,
-        920009,
-        920010,
-        920011,
-        920012,
-        920013,
-        920014,
-        920015,
-        920016,
-        920017,
-        920018,
-        920019
-      ],
-      "recorded_episode_count": 20,
-      "episode_outcomes": {
-        "game_over": 20
-      },
-      "episode_statuses": {
-        "completed": 20
-      },
-      "recorded_metrics": {
-        "completed_returns_mean": 3233.5,
-        "completed_returns_median": 2815.0,
-        "completed_returns_iqm": 3026.0,
-        "natural_returns_mean": null,
-        "full_natural_episodes": 20,
-        "guard_censored": 0,
-        "frozen_policy_unchanged": null,
-        "final_panel_incomplete": null
-      },
-      "policy_sha256": "490fcfc3a14dd7b294a0b0c77350abdb6f51d33f5964c3f91bafe8aada126a0b",
-      "source_metadata": {
-        "config.json": {
-          "path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/config.json",
-          "sha256": "fd407036567870804469b3aeae2e8c2bafe368283e0d027a92c1674cf301322e"
-        },
-        "private/status.json": {
-          "path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/status.json",
-          "sha256": "ba86252b09b69bce7cee6b98b920b1d573f7a064f354358726ab61aac46b4b93"
-        },
-        "private/result.json": {
-          "path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/result.json",
-          "sha256": "bd99a53e52a767c3549a43e51e9f864a81291949598053603e9e8547929e15d9"
-        },
-        "private/frozen/freeze.json": {
-          "path": ".local/jaxatari/runs/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/private/frozen/freeze.json",
-          "sha256": "aea9beea26c664539c4f5fd4f5da17d89fd03a5674986af64f5f8d9316e3fef4"
         }
       }
     },

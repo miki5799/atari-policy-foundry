@@ -3,8 +3,8 @@
 **Historical learner-authored outputs, unvalidated and possibly retained templates.
 Never current rules or independent-discovery input.**
 
-This collection contains 106 finalized files from 24 retained runs
-(259,023 original bytes). The allowed files are `MODEL.md`,
+This collection contains 105 finalized files from 23 retained runs
+(254,740 original bytes). The allowed files are `MODEL.md`,
 `FRONTIERS.md`, `MEMORY.md`, `LEARNING_REPORT.md` and `STOP.json`. Source hashes
 verify identity; they do not validate learner findings or model quality.
 
@@ -39,7 +39,6 @@ pages remain unchanged. Credential-pattern scanning found no matches in this exp
 | [jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01](jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/README.md) | 5 | 10,526 |
 | [jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01](jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/README.md) | 5 | 11,218 |
 | [jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01](jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/README.md) | 4 | 17,536 |
-| [jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02](jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/README.md) | 1 | 4,283 |
 | [jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01](jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/README.md) | 5 | 14,118 |
 | [jaxatari-mspacman-v412-gpt6-luna-max-20260930-02](jaxatari-mspacman-v412-gpt6-luna-max-20260930-02/README.md) | 5 | 14,044 |
 | [jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01](jaxatari-mspacman-v412-gpt6-sol-xhigh-20260930-01/README.md) | 4 | 5,314 |

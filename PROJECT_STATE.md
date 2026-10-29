@@ -130,36 +130,6 @@ no completed gameplay cell was retried. [Reservations and limitations](research/
 Raw runs: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/` and
 `.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
 
-## Asterix 20M selected-seed restart — 27 October 2026
-
-User requested restarting the interrupted seed850019 episode from frame zero.
-The prior attempt remains preserved:22,746,500 at3,997,928frames, stopped by a
-policy-response timeout during a recorded lid-close sleep/wake interval.
-The restart keeps the exact frozen policy and original runtime/sensor, repeat4,
-sticky0.25 and20M-native-frame cap. Only the local policy-client watchdog changes:
-30seconds plus host-pause grace without resending actions. Four targeted fake-clock
-checks and real Seatbelt reset/act passed with zero gameframes. Temporary idle-sleep
-prevention lasts only while the evaluator lives. No learner or new seeds allocated.
-[Evidence](research/jaxatari/evaluations/asterix-20m-selected-seed-20261027-restart01/README.md).
-Live: `.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01/`.
-Launched08:28UTC, PID48011; result/progress written separately from the failed run.
-
-
-## Asterix selected strong seed, 20M-frame evaluation — 26 October 2026
-
-User requested one strong original seed at up to20M native frames. Seed850019
-(original800K return4,563,000) is deliberately reused with unchanged frozen
-policy5b790ceb…735a30 and original v2 runtime/evaluator source. Repeat4/sticky0.25,
-5M-decision guard; natural game over ends early. Selected-seed diagnostic only,
-no new learner, fresh panel or aggregate. Python patch/assets changed since the
-original run; source/package identity and an800K score reproduction gate are
-recorded in [reservation](research/jaxatari/evaluations/asterix-20m-selected-seed-20261026/README.md).
-Live evidence: `.runs/_diagnostics/asterix-20m-selected-seed-20261026/`.
-Launched16:52UTC, PID42140; lifecycle and per-1K-decision results update there.
-At16:55:50UTC the800K checkpoint exactly reproduced4,563,000; evaluation continued
-beyond the original guard (observed864K frames,4,922,500 points).
-
-
 ## ALE literature high-score map — 26 October 2026
 
 User-requested GPT-6-Luna literature research covers the twenty games with
@@ -687,7 +657,7 @@ Evidence: implementation `docs/CORE_CONSOLIDATION.md`, session working plan
 
 Implementation `013e28f9` on `work/jaxatari-core-consolidation-20261019`
 adds OpenCode shell/native profiles to the shared core (22 development profiles),
-explicit OpenCode auth-file reservation, and DonkeyKong/Asterix adapters.
+explicit OpenCode auth-file reservation, and DonkeyKong adapters.
 Both profiles complete the synthetic common lifecycle; native bridge evaluation,
 history and release were checked against the real broker with synthetic runtime.
 Game adapters have NumPy-only source checks. No real backend/game qualification
@@ -1949,31 +1919,6 @@ No fresh panel, policy adaptation or learning; present dependencies recorded.
 Output: outputs/kangaroo-30600-20261014/kangaroo-30600.mp4.
 Evidence: research/evaluations/kangaroo-30600-video-20261014/.
 
-## Combined full ALE/historical JAX video — 14 October 2026
-
-ALE left/JAX right in one960×674,30fps video; right turns black after78.87s,
-ALE continues to377.4s. Existing complete episode videos only; zero new native
-frames, seeds, policies or tests. Metadata/full decode/black panel verified.
-Output: outputs/montezuma-simple-full-videos-20261014/ale-vs-jax-full-episodes.mp4.
-Evidence: eval/montezuma-jax-transfer-20260924@edf168e,
-research/evaluations/montezuma-simple-full-videos-20261014/combined-video.json.
-
-## Simple complete ALE/historical JAX videos — 14 October 2026
-
-Two plain normal-speed original-policy episode videos: historical JAX d3b7649
-ends naturally at4729native frames/3900points (~79s); ALE continues naturally
-through22642/38400 (~377s), about299s beyond JAX end. Own retained policy inputs,
-no new decisions, policy/source changes, learning or tests. Display unshifted,
-no zooms/rewinds/contact overlays; only thin English environment/end caption.
-Natural terminal state and stored positions/rewards/lives verified; H.264480×674,
-30fps, metadata/previews/full decode checked.27371native replay frames; consumed
-seeds100001774/100001775 explicitly reused, no fresh seeds/panels. Historical
-snapshot retains multiple later-fixed reward/enemy, pickup, geometry, skull and
-timer problems; video is not a claim about the current environment or learning.
-Outputs: outputs/montezuma-simple-full-videos-20261014/{ale,jax}-full-episode.mp4.
-Evidence: eval/montezuma-jax-transfer-20260924@ce21428,
-research/evaluations/montezuma-simple-full-videos-20261014/README.md.
-
 ## Paper visual design study v2 — 13 October 2026
 
 Bolder alternative retained at publication/supervisor-review-20261008@27effc9,
@@ -2021,9 +1966,7 @@ All 76 central-run artifact snapshots include 65 byte-verified frozen policy set
 available final episode records, failures, stop/freeze identity and source hashes.
 The selected result tables retain their 8 October scientific scope.
 Frozen learner notes retain 110 original files from 26 runs, with source hashes
-and explicit unvalidated/template status. Small Montezuma comparison videos and
-their final-frame overview are accessible directly in Git, with their own
-diagnostic scope and unchanged source identity.
+and explicit unvalidated/template status.
 The NUDGE archive adds two method reports and Seaquest/Frostbite component variants.
 External JAXAtari completed changes and a clearly provisional working-state capture
 are preserved as exact patches/source selections; source checkouts stay untouched.
@@ -2063,10 +2006,8 @@ preserved; 116 history/tag refs were verified against the uploaded object IDs.
 Six dirty worktrees were snapshotted without changing their files or staging;
 four research snapshots are private-export history, two collection snapshots
 remain local. Raw runtime stores, dependencies and original checkouts remain local.
-The concurrently completed Montezuma diagnostic is additionally retained at
-history/2026-10-12/montezuma-finalized-diagnostic@f142a9f; it does not revise the
-selected 8 October results or become a held-out claim. This coordination entry is
-retained at history/2026-10-12/publication-coordination.
+This coordination entry is retained at
+history/2026-10-12/publication-coordination.
 Checks: editorial links/JSON, exact source hashes, history identities and private
 remote; full credential-pattern scan had zero matches. This publication work
 ran no games, learners or policy evaluations and consumed no frames or panels.
@@ -2080,7 +2021,7 @@ User-authorized first GitHub cleanup completed on
 Private destination: https://github.com/miki5799/atari-policy-foundry.
 The curated default view contains concise English READMEs, six preliminary
 v4.1.2-20M episode distributions, all 76 central-run statuses, nine A3.2 context
-runs, a separate Montezuma fidelity diagnostic and 114 exact source-reading files.
+runs and 114 exact source-reading files.
 Frostbite's corrected consumed-panel replay and Kangaroo's retrospective single
 horizon episode are explicit; no controlled comparison or final paper claim.
 All 99 pre-cleanup local heads are preserved under `history/2026-10-08/`;
@@ -2419,50 +2360,6 @@ no seeds reclaimed, new gameplay or restart. Frostbite still evaluating;
 Seaquest remains completed. Evidence on analysis/v412-20m-evaluator-20261005@e397f70:
 research/jaxatari/analyses/v412-20m-evaluator-20261005/kangaroo-cancellation/RESULT.md.
 Earlier diagnosis snapshots retain their original scope.
-
-## Frozen Montezuma policies tested on montezuma-fidelity — 6 October 2026
-
-User-requested policy test on clean JAXAtari montezuma-fidelity@d6e97f9.
-Unchanged scheduled_route and existing LadderReleasePolicy, same wrapper_v3,
-CPU/sticky0/repeat4/twelve native startup NOOPs. Fresh seeds100001707/708
-consumed: both return0, guard-censored at20,000 decisions/80,012 frames each;
-total160,024 native frames. All20,000 actions/public objects/recorded native
-fields/rewards/positions identical between variants. Each dies once against
-the start-room skull at70, recovers, then remains on the right ladder.
-At337 the inherited stage watchdog sets recovery without another death;
-NOOP persists through the guard at screen132,155, room4, four native lives.
-This is a policy stall; no all-action native-softlock proof. Later floor/arrival
-workarounds and laser/snake/room23 issues are not reached. New diagonal-input
-ladder priority also requires checking the old DOWNLEFT workaround separately.
-Against prior dev:0/0 versus2,900-censored/3,900-natural; policy compatibility
-regresses on these conditions, not a blanket ALE-fidelity judgment. Same
-interpreter/packages and3,962 common frozen files; all4,112 current frozen files
-verified unchanged before/after. No policy repairs, learning, ALE episode or
-single-change causal isolation. Results, traces/source hashes and source diff:
-eval/montezuma-jax-transfer-20260924@d445070,
-research/evaluations/montezuma-fidelity-20261006/RESULT.md; raw artifacts under
-.local/jaxatari/evaluations/montezuma-fidelity-20261006/. Ledger/registry updated.
-
-## Frozen Montezuma policies evaluated on JAXAtari dev — 5 October 2026
-
-User requested one unchanged OCAtari scheduled_route and one existing
-LadderReleasePolicy episode on JAXAtari dev139774c. Same unchanged wrapper_v3,
-CPU/sticky0/repeat4/twelve native startup NOOPs, no mods or new policy repairs.
-Fresh reserved seeds100001585/586 consumed: original2,900 at20,000-decision
-guard (80,012 frames); adapted3,900 at native game-over after1,180 decisions
-(4,730 frames). Total84,742 native frames. Actions/observations/native states
-match until the first action difference at883: LEFT stays ladder-bound in
-room19; DOWNLEFT releases it. Original later stalls after a fall; adapted
-passes the floor, dies twice against snakes then three times against lasers
-in room21. Its inherited wait pointX46 overlaps JAX laserX44..47. The former
-room23 rope stall is not reached, hence untested. Earlier400-point corridor
-stall is absent in both current trajectories; no ALE fidelity proof implied.
-All4,111 frozen files and runtime versions unchanged before/after. One
-deterministic episode per variant, original censored; historical packages
-also differ, so the old/new comparison is not a source-only causal ablation.
-Evidence: eval/montezuma-jax-transfer-20260924@86a4148,
-research/evaluations/montezuma-dev-20261005/RESULT.md. Raw traces/source:
-.local/jaxatari/evaluations/montezuma-dev-20261005/. Registry and ledger updated.
 
 ## v4.1.2-20M final runtime and Frostbite deadlock audit — 5 October 2026
 
@@ -3213,8 +3110,8 @@ Beam Rider's timed-out scan passed in isolation; Berzerk's tiny float difference
 passes rtol=1e-6/atol=1e-5 (not bit-identical). All eight primary games passed
 object/pixel training-wrapper transforms, explicit time limits, and one natural
 terminal episode each (57,862 native transitions). Completed upstream suites:
-136 passed, 10 skipped, zero failures; larger Frostbite/Montezuma lanes timed out,
-but their isolated Gymnasium checkers passed. No blanket full-suite/fidelity claim.
+136 passed, 10 skipped, zero failures; the larger Frostbite lane timed out,
+but its isolated Gymnasium checker passed. No blanket full-suite/fidelity claim.
 
 Two API defects remain: ignored `mode`/`difficulty` and incorrect Gymnasium action
 labels (Pong reports 18 names for six actions). No upstream source modifications.
@@ -3243,9 +3140,8 @@ reservations and live status paths: `research/donkeykong/launch-20260928/`.
 
 Two-agent manual/source review covers 13 scaffold games, 10 implemented in used
 JAXAtari c805a3d and local origin/dev 0c28283 (25 September; no fetch). Event tables,
-source hashes and provenance are retained. Strong findings: Montezuma sword,
-amulet and enemy-kill amounts disagree with retained manual; King Kong completion
-bonus absent. No fixes to those reward amounts in local dev. Montezuma/Kangaroo
+source hashes and provenance are retained. Strong findings: King Kong completion
+bonus absent. No fixes to that reward amount in local dev. Kangaroo
 score-triggered lives absent statically; Kangaroo thrown-projectile award and
 Frostbite rollover require focused verification. Torch manual contradicts itself;
 Bank Heist/Venture lack numeric reference tables. No new ALE parity claim.
@@ -3270,65 +3166,15 @@ and `research/jaxatari/maintenance/system-assets-20260928/` on that branch.
 
 ## Cross-game OCAtari fidelity audit — 26 September 2026
 
-Read-only review covers eight JAX-trained games (Montezuma, Frostbite,
-Ms. Pac-Man, Kangaroo, Seaquest, Pong, Asterix, King Kong), plus five games
+Read-only review covers JAX-trained games including Frostbite,
+Ms. Pac-Man, Kangaroo, Seaquest, Pong and King Kong, plus five games
 with ALE/imported-only evidence. Separates replacement assets from original-like
-assets; neither is simply rendering on/off. Montezuma's old collision map is
-asset-dependent, while later reward/control differences survive original-like
-assets. Other games mostly have sensor/action caveats, not controlled physics
-or asset A/B evidence. Score differences and censors cannot establish parity.
+assets; neither is simply rendering on/off. The retained games mostly have
+sensor/action caveats, not controlled physics or asset A/B evidence. Score differences and censors cannot establish parity.
 Proposed next work: isolated pinned asset roots, short event-aligned probes,
 RGB/object/native telemetry together, minimal first-divergence regressions.
 No new gameplay for this audit. Separate live-viewing replay is not evaluation.
 Report/source hashes: research/jaxatari/analysis/ocatari-fidelity-20260926/.
-
-## Montezuma transfer diagnosed and adapted — 24 September 2026
-
-Instrumented replay confirms life loss during death animation triggers premature
-recovery near (72,74), then permanent waiting after corridor respawn at (4,74).
-Separate public-observation subclass repairs recovery, recognizes stable floor
-arrival, and uses diagonal DOWNLEFT/DOWNRIGHT to release at ladder bottoms.
-Matched native clone tests isolate the latch; a privileged latch-clearing arm
-was diagnostic only and never used in evaluated policy. Original policy and
-JAX c805a3d source/assets unchanged. Sensor v3 adds omitted visible inventory HUD.
-
-Selected variant reaches **4,000 on each of three fresh final seeds 9240060–62**,
-all censored at 20,000 decisions, identical trajectories; remaining rope stall
-at (68,96). Earlier stable-arrival final 9240050–52: 2,800, all censored, retained.
-Sticky0/repeat4/12-native-frame startup; no completed-episode score estimate.
-JAX sword reward 1,000 vs ALE 100 prevents direct raw-score equivalence.
-Eight synthetic checks and frozen hashes pass. Development/diagnosis 90,952
-frames (including 928 ALE), two final panels 480,072; total 571,024 native frames.
-Reusable development seeds 9240040/41 consumed; 9240042–49 remain reserved-unused.
-Coordinator/privileged diagnosis, not independent discovery or full portability.
-Evidence: eval/montezuma-jax-transfer-20260924,
-research/evaluations/montezuma-jax-diagnosis-20260924/RESULT.md.
-
-## Montezuma JAXAtari transfer diagnostic — 24 September 2026
-
-Frozen scheduled_route runs through a new OCAtari-shaped semantic adapter on
-JAXAtari c805a3d with current original-like assets, sticky zero/repeat 4 and
-12 native startup NOOP frames. Corrected sensor v2 scored **400**, collected
-first key/opened right door and entered next room, then stalled at (4,74).
-Seed 9240030 guard-censored at 20,000 decisions/80,012 frames; no completed
-score estimate. Sensor v1's three zero-return censors retained (9240020–22,
-240,036 frames); bounding-envelope defect corrected before fresh v2 trial.
-Total 320,048 frames. Three synthetic sensor tests pass; policy/source/assets
-hashes unchanged. Approximate geometry and detector semantics remain; failure
-not isolated to physics versus sensor. No policy learning or native changes.
-Branch eval/montezuma-jax-transfer-20260924; evidence and reusable wrapper:
-research/evaluations/montezuma-jax-transfer-20260924/RESULT.md.
-
-## Montezuma no-sticky with 12 startup NOOP frames — 24 September 2026
-
-Same frozen scheduled_route scored **38,400 in all three natural episodes**,
-matching zero-delay return. Exactly 12 native NOOP frames (3 repeat-4 decisions)
-before first policy action; public clock includes startup. Both sticky layers
-asserted zero. Seeds 9240010–9240012 consumed; 67,926 native frames total;
-no errors/censors. Identical deterministic replicates, not broad start robustness.
-Policy/runtime/ROM hashes verified unchanged. Evidence on
- eval/montezuma-no-sticky-20260924 at
-research/evaluations/montezuma-no-sticky-noop12-20260924/RESULT.md.
 
 ## King Kong v4 launched — 24 September 2026
 
@@ -3338,18 +3184,6 @@ Sensor/manual/dynamics identical to A2 ae47b81; Sol/xhigh, 7200s/1M frames.
 Fresh final panel 100000180–199 reserved, supervisor PID 7186. No inherited
 policy or findings. Four fold tests/export parity pass; no diagnostic frames.
 Evidence: research/jaxatari/coordination/kingkong-v4-20260924/.
-
-## Montezuma OCAtari no-sticky evaluation — 24 September 2026
-
-Unchanged frozen scheduled-route incumbent (source 793a94c; entry 8d3ffe2360fc)
-scored **38,400 in each of three natural episodes**, no censors/errors.
-Wrapper and native ALE sticky probability asserted zero; action repeat 4,
-no randomized starts. Seeds 9240000–9240002 consumed; 68,694 native frames.
-All trajectories identical: deterministic reproducibility, not independent
-robustness samples or a paired sticky-on effect. Current installed runtime and
-ROM hashes retained; policy dependencies verified unchanged. No learning.
-Result branch: eval/montezuma-no-sticky-20260924;
-research/evaluations/montezuma-no-sticky-20260924/RESULT.md.
 
 ## King Kong A2 launched — 24 September 2026
 
@@ -4012,16 +3846,9 @@ with two PNG/SVG figures, reproducible read-only aggregation, metrics and 27
 hash-addressed source copies. It separates capabilities, independent discovery,
 cumulative continuation and controlled execution effects; historical defects,
 censors, post-hoc v4 finalization and unequal contracts remain explicit.
-260 retained Ms. Pac-Man final episodes were reaggregated; 40 Frostbite/Seaquest
-v4.2 rows and 100 local Montezuma-v5 rows were additionally checked. No new games,
+260 retained Ms. Pac-Man final episodes were reaggregated. No new games,
 learners, evaluations or reservations; no full runtime audit repeated.
 
-The local Montezuma-v5 result, previously absent from the compact branch archive,
-records 100 natural final episodes on 960000–960099, all return 100. The source
-file is copied and hashed in the synthesis; this is a result-record observation,
-not a new complete runtime/policy audit. It does not supersede the different
-v3.0.1 build's collision diagnosis. Local September 8 intermediate statuses for
-Kangaroo v5/v5.1 and Montezuma v5.1 are not presented as live or complete runs.
 These coordinator findings must not enter independent learner capsules.
 
 ## Three weak Ms. Pac-Man v5.x discoveries identified — 11 September 2026
@@ -4213,8 +4040,8 @@ investing in another general framework.
 
 Independent runs begin from identical sanitized inputs in fresh contexts.
 Cumulative successors inherit prior work and record that ancestry; they are a
-different measurement. Keep Montezuma and Kangaroo as focused capability
-experiments. Student/teacher runs have no active priority; resume compression
+different measurement. Keep Kangaroo as a focused capability
+experiment. Student/teacher runs have no active priority; resume compression
 or distillation only after a qualified teacher demonstrates behavior worth
 preserving under the intended contract.
 
@@ -4280,20 +4107,14 @@ through each branch’s ARCHIVE.md. [Cleanup heads and scope](research/jaxatari/
 | JAXAtari Frostbite Sol/high completed | `jaxatari-frostbite` | `964df03`; interrupted own-history continuation, mean 2,591 / median 2,800 / IQM 2,750; 20 natural final episodes. `research/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01/RESULT.md` |
 | JAXAtari Kangaroo Sol/high completed | `jaxatari-kangaroo-sol-high` | `6f0e005`; mean 10,640 / median 11,300 / IQM 10,900, 20 natural endings; frozen policy cycles three layouts in development traces |
 | OCAtari Kangaroo Sol/high stopped during learning | `run/kangaroo/2026-09-07-object-policy` | `aeddc98` (policies `b7dcf64`, generic timing fix `ff5439d`); about 29,204 probe frames, best single-seed return 2,000, level 3 reached. No freeze, development fold or held-out episode; seeds 21000–21019 cancelled-unused. |
-| JAXAtari Asterix Sol/high completed | `jaxatari-asterix-v2` | `6629c1e`; mean 4,126,085 / median 4,493,300 / IQM 4,493,620; 2 natural endings, 18 censors at 200,000 decisions; local action-decoding correction |
 | JAXAtari Kangaroo fresh scaffold | `jaxatari-kangaroo` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
-| JAXAtari Montezuma fresh scaffold | `jaxatari-montezumarevenge` | `JAXATARI.md`, `JAXATARI_EXPERIMENT.json`; prepared, CPU checks passed, no learner started |
-| Montezuma v3.0.1 Sol/xhigh interrupted | `montezuma-v3.0.1` | Result `d9b8c80`; fresh seven-file manual-only capsule. Learning ended normally at 520,228 frames / about 39m15s with best development return 0. User stopped final evaluation: four complete zero-return guards plus two partial zero-return episodes; no valid aggregate. Six seeds exposed/consumed. Post-stop diagnosis found an impassable start-room collision boundary in the pinned runtime. |
 | Coordination and current ledger | `main` | This file; `consolidation/CONSUMED_PANELS.json` |
 | Independent discovery preparation | `research/reproducible-discovery-2026-09-07` | `research/discovery/OPERATIONS.md`, `PROTOCOL.md`; checked kit at `e31bc53` |
 | Validated Seaquest object planner | `validate/seaquest-planner-2026-09-07` | `envs/seaquest/validation_2026-09-07/RESULT.md`; `3dca878` |
 | Other foundry's cumulative implementation | `source/seaquest-framework/main` | Preserved source tip `0d95aaf` |
 | Mirror Bank Heist continuation | `run/bankheist/2026-08-30` | `envs/bankheist/JOURNAL.md`; `567bb8d` |
-| Montezuma capability | `run/montezumarevenge/2026-08-30` | Its journal and freezes; `793a94c` |
 | Kangaroo capability | `run/kangaroo/2026-08-30` | Its journal and evidence; `7e17952` |
 | Private Eye capability | `run/privateeye/2026-08-30` | Its journal and evidence; `d1142b3` |
-| Original Asterix RGB discovery | `source/asterix/pixels-only-discovery` | `MEMORY.md`; `d9bd756` |
-| Original Asterix privileged alternative | `source/asterix/privileged-oracle` | `MEMORY.md`; `f541d66` |
 
 The [complete branch map](consolidation/README.md) also identifies the other
 foundry's completed Bank Heist, Frostbite, Kangaroo and Venture runs. Its
@@ -4317,25 +4138,6 @@ Older experiment branches do not automatically gain main's onboarding files;
 carry the selected session instructions when entering them.
 
 ## Established results and limits
-
-- **JAXAtari Montezuma v3.0.1 Sol/xhigh interrupted:** result `d9b8c80` on
-  `montezuma-v3.0.1`, source `da07803`, unchanged scaffold/runtime commit
-  `c805a3d`. The fresh manual-only learner ended normally after 520,228
-  charged/executed native frames and about 39m15s with best development return
-  0; all eight 500-decision development checks returned 0. The user explicitly
-  stopped the zero-return final evaluation. Seeds 890000–890003 completed at
-  the 200,000-decision guard with return 0; 890004–890005 were interrupted at
-  47,000 decisions with return 0. Six exposed seeds are consumed; fourteen
-  unstarted seeds retain cancelled reservation history without automatic reuse
-  authorization. No complete-panel aggregate exists. Post-stop coordinator
-  diagnosis on development seed 0 found the pinned start-room collision map
-  makes the center-ladder/conveyor exit laterally impassable, so positive reward
-  is unreachable in this build under the supplied action interface. Learner
-  tokens: 7,082,387 input (6,921,216 cached), 47,527 output (28,136 reasoning).
-  Prepared manual, prompt, sensor and scaffold were unchanged. Any repair and
-  replacement run needs a new versioned contract and fresh final panel.
-  Result: `research/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01/RESULT.md`
-  on the result branch.
 
 - **OCAtari Kangaroo Sol/high stopped during learning:** branch
   `run/kangaroo/2026-09-07-object-policy`, commits `b7dcf64` and `aeddc98`,
@@ -4376,21 +4178,6 @@ carry the selected session instructions when entering them.
   OCAtari router mean/median 30,600 farmed monkeys without solving screen 2;
   separate navigation policy mean 2,250. Different engines/models/priors prevent
   causal ranking. Tokens: input 28,478,318 (cached 28,235,136), output 89,855.
-- **JAXAtari Asterix Sol/high:** completed at 16:48:07 UTC, archive `6629c1e`
-  on `jaxatari-asterix-v2`. Reserved seeds 850000–850019 consumed: mean
-  **4,126,085**, median **4,493,300**, IQM **4,493,620**. Two natural endings;
-  **18 episodes censored at 200,000 decisions**. These aggregates include
-  censored returns, not complete natural-game returns. 970,039 charged/executed
-  learning frames, 26 development episodes, zero clone probes or interventions;
-  about 18m45s learning. All 4,261 pinned files, frozen policy, episode records
-  and summary statistics independently verified. Tokens: input 2,167,316
-  (cached 2,026,752), output 22,165 (reasoning subset 8,601); complete CLI counter.
-  Fresh manual-only scaffold-v2 plus Asterix binding and documented instance-local
-  action decoder correction; shared upstream unchanged. No new redesign or
-  inherited Asterix findings. Historical RGB Asterix used five episodes at
-  27,000 decisions with a different engine/sensor: no direct score ratio or HNS.
-  Result: `research/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01/RESULT.md`;
-  coordinator copy `sol_pair_2026-09-07/asterix-completed/` on `jaxatari`.
 - **JAXAtari Frostbite Sol/high:** completed at 15:34:55 UTC, result commit
   `964df03` on `jaxatari-frostbite`. Final reserved seeds 830000–830019 consumed:
   mean **2,591**, median **2,800**, IQM **2,750**, range 1,080–3,470; all 20
@@ -4411,24 +4198,22 @@ carry the selected session instructions when entering them.
   User-reported OCAtari reference median 13.5 (~96% HNS) has no located raw
   artifact: median difference +5 is descriptive, not a controlled replication
   or a measured JAX human-normalized score.
-- **Four minimal JAXAtari scaffolds prepared:** shared source `9e865ac` on
+- **Three minimal JAXAtari scaffolds prepared:** shared source `9e865ac` on
   `jaxatari`; selected game branches `jaxatari-pong` (`4927c72`),
-  `jaxatari-frostbite` (`349742a`), `jaxatari-kangaroo` (`e7528ca`) and
-  `jaxatari-montezumarevenge` (`923f376`). Entrypoint `JAXATARI.md`; shared
+  `jaxatari-frostbite` (`349742a`) and `jaxatari-kangaroo` (`e7528ca`). Entrypoint `JAXATARI.md`; shared
   contract/exporter/evidence under `research/jaxatari/scaffolds/`. Fresh exports
   contain only six public files: minimal generic prompt, adapted manual,
   interface/access help, client and empty memory; no inherited policy/findings.
   CPU, frameskip4/sticky0.25, semantic objects, learning-only opaque clones;
   raw native diagnosis disabled. Own learning tools are extensible; final
   policy transport currently requires one standard-library Python file.
-  All four final substrate checks passed, including exact replay, accounting,
+  All three final substrate checks passed, including exact replay, accounting,
   policy reset, denied source reads and clone-free final execution. Total
   diagnostic work 1,488 native frames including one retained nested-sandbox
   failure; no learned policy, final panel or long-episode claim. At that preparation snapshot, model/effort
   and held-out seeds were unassigned; subsequent launches are listed above. Budget defaults are two hours/1M frames.
   The supervisor refuses unreserved preparation configs. Sensor v1 adds current
-  render-related semantics, not pixel-exact OCAtari parity: Montezuma still lacks
-  static background floors/walls and lasers. See SENSOR.md for all limits.
+  render-related semantics, not pixel-exact OCAtari parity. See SENSOR.md for all limits.
   Worktrees are under the original checkout's ignored
   `.local/jaxatari/worktrees/jaxatari-<game>/`, sharing its pinned installation.
   Never use a worktree's full history as an independent learner capsule.
@@ -4444,16 +4229,15 @@ carry the selected session instructions when entering them.
   guard-limited development episode before freeze; the full final evaluation
   supplies the completed-episode evidence. This is one JAX capability result,
   not an ALE-equivalent sensor or a controlled scaffold comparison.
-- **Minimal scaffold design review:** historical Montezuma/Kangaroo startup and
+- **Minimal scaffold design review:** historical Kangaroo startup and
   tools reconstructed in `research/jaxatari/scaffold_design_2026-09-07/`
-  (`jaxatari`, `f8a98e1`). Montezuma branch began with an imported 2,500-point
-  policy and mechanics; strongest Kangaroo arm received a substantive briefing.
-  Neither is a clean manual-only prompt ablation. Proposed next-run design:
+  (`jaxatari`, `f8a98e1`). The strongest Kangaroo arm received a substantive briefing.
+  This is not a clean manual-only prompt ablation. Proposed next-run design:
   minimal generic principles + game manual, empty run memory, extensible agent
   tools, fixed observation/budget/evaluation boundary, explicit distinction
   between public learning and privileged state diagnosis. Prompt draft only;
   the review itself changed no runtime or learning run. Its minimal design is now
-  implemented in the four initial prepared branches; subsequent launches are listed above. Historical evidence is
+  implemented in the initial prepared branches; subsequent launches are listed above. Historical evidence is
   coordinator-only and must not enter fresh capsules.
 - **JAXAtari installation:** branch `jaxatari` runs Seaquest on this M1 host
   in an isolated Python 3.12.13 / JAX 0.11.1 CPU environment. Reset, 256 native
@@ -4473,17 +4257,6 @@ carry the selected session instructions when entering them.
   Seven substrate tests passed and all 2,886 pinned files matched before/after.
   This is a warm capability result, not independent RGB discovery. The panel
   is consumed. External runtime files were hashed in place, not bundled.
-- **Discovery comparison:** a clean pre-solution Asterix capsule and neutral
-  evaluator/coordinator are prepared and checked. No independent comparison has
-  been launched. Profiles are two 30-minute feasibility runs or three two-hour
-  runs, with a separate 20-seed final panel. Budget enforcement is supervised;
-  unavailable CPU/token telemetry must remain unknown.
-- **Historical Asterix RGB:** reported fresh five-seed mean 763,900 at the native
-  27,000-decision horizon. Useful capability evidence, not a controlled new
-  comparison. Do not pass historical findings or scores to new replicates.
-- **Montezuma:** reusable-panel median 34,300 versus held-out 9,100, with half
-  the held-out episodes guard-censored. The later dependency freeze added no
-  new held-out result; robust generalization is unresolved.
 - **Kangaroo:** the other foundry's 30,600 result emphasizes scoring through
   monkey punching and timer-limited lives; screen progression is a separate
   capability. Preserve both implementations and their differing contracts.
@@ -4515,42 +4288,34 @@ The original `/Users/mikaelhailu/dev/seaquest_counterexample_distillation`
 checkout remains available for Claude Code sessions. Source imports into the
 mirror are snapshots; inspect and import subsequent source commits deliberately.
 
-Sol Frostbite/Kangaroo runs finished without further interventions after the user's observation-only instruction. Asterix is likewise monitored without tactical coaching; its fixed supervisor owns learning/freeze/evaluation. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
+Sol Frostbite/Kangaroo runs finished without further interventions after the user's observation-only instruction. Coordinator-only policy comparison and token records live on `jaxatari` under `research/jaxatari/sol_pair_2026-09-07/`; never export that analysis to these learners.
 
 Coordinator-only review of the OCAtari history and proposed scaffold is archived on `jaxatari` at `26f0f44`, `research/jaxatari/sol_pair_2026-09-07/REFLECTION_REVIEW.md`. It distinguishes observed policy improvements from unproven scaffold effects, learning privileges from actor access, and cumulative memory from independent discovery. No simulation, learner message or scaffold change resulted from this review.
 
-Asterix and Frostbite v2 both completed and were independently verified/archived.
-Their thread heartbeat
-`asterix-sol-high-beobachten` (display name "Asterix und Frostbite v2 beobachten"),
-was paused after final verification/archive/token collection and ledger
-updates; no learner interventions or replacement runs occurred. Coordinator record: `jaxatari`,
-`research/jaxatari/sol_pair_2026-09-07/ASTERIX_MONITOR.json`. The completed
+The completed
 Pong/Frostbite/Kangaroo comparison and token coverage are archived at `9c86ca1`,
 `research/jaxatari/sol_pair_2026-09-07/RESULTS.md` on `jaxatari`.
 
 ## Result comparison and run names
 
-The six completed JAX runs are displayed as `seaquest-v1`, `pong-v1`,
-`frostbite-v1`, `frostbite-v2`, `kangaroo-v1`, and `asterix-v2`, with a
+The five completed JAX runs are displayed as `seaquest-v1`, `pong-v1`,
+`frostbite-v1`, `frostbite-v2` and `kangaroo-v1`, with a
 `jaxatari-` prefix in plots. v1/v2 labels distinguish the initial versus
 scaffold-v2 series, not successive policy edits. Seaquest-v1 used the earlier
 bespoke scaffold and Astra/high. Historical Atari references are explicitly
-labeled, including Asterix RGB and both Kangaroo policies.
+labeled, including both Kangaroo policies.
 
-At the user's request, branch `jaxatari-asterix` was renamed to
-`jaxatari-asterix-v2` (metadata `d5d9f6c`). Historical run ID, frozen configs,
-result paths and hashes remain unchanged. This is not a new learning run or
-panel consumption. Median/mean figures, exact values and limitations are on
+Median/mean figures, exact values and limitations are on
 `jaxatari` at `research/jaxatari/results_comparison_2026-09-07/README.md`.
-No new evaluation was performed; different game scales and Asterix horizons
+No new evaluation was performed; different game scales
 are explicit, with no HNS or controlled scaffold-effect claim. English interactive views add hover/focus/click statistics, including sample variance from retained episode returns (`interactive-data.json`); missing Pong reference statistics remain unknown.
 
-The subsequent user-requested single grouped chart uses median-based HNS against published DQN Zoo ALE baselines (`hns-data.json`). This is an explicitly labeled ALE-reference normalization, not a measured JAX-native human benchmark; Asterix horizon differences remain. Hover retains mean, IQM and sample variance.
+The subsequent user-requested single grouped chart uses median-based HNS against published DQN Zoo ALE baselines (`hns-data.json`). This is an explicitly labeled ALE-reference normalization, not a measured JAX-native human benchmark. Hover retains mean, IQM and sample variance.
 
 ## Next work and validation discipline
 
 1. Select the discovery batch budget and pin the shared inputs/runtime. Review
-   the Asterix-specific consumed-seed union; the kit's schema example is not a
+   the consumed-seed union; the kit's schema example is not a
    completed inventory. Export capsules and use fresh agent contexts.
 2. Run the independent comparison, freeze every candidate before revealing
    validation outcomes, report every replicate, then consider cumulative
@@ -4695,28 +4460,6 @@ plus 75 new minutes/500,000 new frames totals two hours and one million frames.
 Only the parent's pre-evaluation frozen policy and public learning artifacts
 transfer; final-panel data, opaque checkpoints and private broker history do
 not. Two targeted zero-frame tests passed.
-
-Kangaroo continuation `jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation`
-started on `kangaroo-v5.1@17e1e95` with GPT-5.6-Sol/xhigh and fresh final
-seeds 980000..980099. It inherits parent run
-`jaxatari-kangaroo-v5-sol-xhigh-20260908-01` at its verified pre-evaluation
-freeze; its learning deadline is 16:09:54 UTC. Montezuma's matching continuation
-`jaxatari-montezuma-v51-sol-xhigh-20260908-02-continuation` started on
-`montezuma-v5.1@a11b776` with fresh final seeds 990000..990099 after its parent
-freeze became available; its learning deadline is 16:13:13 UTC.
-
-### Montezuma live viewing replay — 26 September 2026
-
-User-requested simultaneous ALE and JAX human-rendered replays run on already
-consumed seeds 9240041/9240060 with sticky=0, repeat=4 and 12 native startup NOOP
-frames. ALE uses the original route; JAX uses the repaired LadderReleasePolicy.
-These are viewing sessions, not a matched-policy evaluation. Reservation, freeze,
-launch failures and live status are retained on `eval/montezuma-jax-transfer-20260924`
-at `research/evaluations/montezuma-live-view-20260926/`; canonical ledger records
-the deliberate seed reuse. Sessions have a 30-minute wall cap and repeat for viewing.
-Viewer launch evidence committed as `0ddf801`; persistent foreground sessions
-were verified advancing after display updates. Desktop screenshot inspection was
-denied, so independent confirmation of window visibility/placement is unavailable.
 
 ## King Kong OCAtari-v0 learning — 28 September 2026
 

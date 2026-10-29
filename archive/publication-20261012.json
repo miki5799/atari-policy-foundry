@@ -59,11 +59,6 @@
       "ref": "refs/heads/history/2026-10-12/publication-coordination",
       "commit": "c3aa67b773b99c994ae81dd6d157d13c12d34cb6",
       "scope": "Completed publication coordination event and current consumed-panel ledger; publication work itself consumed no panels."
-    },
-    {
-      "ref": "refs/heads/history/2026-10-12/montezuma-finalized-diagnostic",
-      "commit": "f142a9f9ef90f91ad606b8c2c4ce1dab59529554",
-      "scope": "Concurrent completed Montezuma skull diagnostic retained with its own bounded scope; selected 8 October result tables remain unchanged."
     }
   ]
 }

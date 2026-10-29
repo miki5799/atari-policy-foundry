@@ -78,15 +78,6 @@
   "shared_main_unification_merge": "7f1edfbaaf373ce48f61d71412851a78db246ac2",
   "published_heads_verified": 221,
   "published_tags_verified": 8,
-  "concurrent_completed_work": {
-    "eval_branch": "eval/montezuma-jax-transfer-20260924",
-    "eval_commit": "2a5e1f231c573db7d530b26e0d80439f3c7afae8",
-    "source_commit": "a7dad81254595c95a659fb2ed5fc48e411f97b8c",
-    "source_manifest": "archive/source-workspaces/jaxatari-fidelity/montezuma-committed-a7dad812/SOURCE_MANIFEST.json",
-    "scope": "Completed by another task during publication; retained with its own protocol. No frames or evaluations launched by consolidation.",
-    "video_branch_commit": "b528d72dcda96730597ed324e53a79532bb3d452",
-    "coordination_commit": "371f9580337ca59cbf11f061913f7c0c2274d898"
-  },
   "verified_external_source_files": 30,
   "frozen_learning_notes": {
     "index": "results/learning-notes.json",
@@ -96,12 +87,5 @@
     "registered_hashes_verified": 69,
     "unregistered_frozen_files_with_source_identity": 41,
     "scope": "Original learner-authored reports and possible templates, not validated scientific results or active instructions."
-  },
-  "selected_media": {
-    "manifest": "results/montezumarevenge/comparison-20261013/PRESERVATION.json",
-    "videos": 3,
-    "images": 1,
-    "exact_source_bytes": 3479614,
-    "scope": "Existing recorded-action diagnostic media from concurrent work; no new rendering or evaluation."
   }
 }

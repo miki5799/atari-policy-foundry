@@ -38,7 +38,7 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
 
 ## Context and evidence
 
-- [Essential artifacts for all 76 recorded runs](runs/README.md) provide 65
+- [Essential artifacts for all 71 recorded runs](runs/README.md) provide 60
   frozen policy sets, complete available final outcomes and original-record
   checksums. The export also retains failed attempts and the original Kangaroo
   panel separately. Eleven runs have no recorded frozen policy.
@@ -55,7 +55,5 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
   not every historical branch, archive or retained source repository.
 - Per-game folders contain small, byte-verified frozen policy copies. They are
   readable research artifacts; the raw runtime installations are not bundled.
-- [Montezuma transfer diagnosis](montezumarevenge/README.md) is a separate
-  environment-fidelity investigation, outside the six-game learner cohort.
 
-Catalog scope: **76 recorded runs** — 63 completed, 6 failed, 4 cancelled, and 3 recorded as active/unknown. Status labels are retained metadata, not proof that a process is currently running. Missing fields remain null. Historical score summaries may include horizon-limited episodes; their outcome counts remain explicit.
+Catalog scope: **71 recorded runs** — 59 completed, 5 failed, 4 cancelled, and 3 recorded as active/unknown. Status labels are retained metadata, not proof that a process is currently running. Missing fields remain null. Historical score summaries may include horizon-limited episodes; their outcome counts remain explicit.

@@ -21,13 +21,6 @@
       "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
       "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-kangaroo/.local/jaxatari/prepared/branch-preview-kangaroo/capsule",
       "no_learning_started": true
-    },
-    "montezumarevenge": {
-      "worktree": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-montezumarevenge",
-      "inferred_game": "montezumarevenge",
-      "shared_installation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
-      "branch_preview_capsule": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-montezumarevenge/.local/jaxatari/prepared/branch-preview-montezumarevenge/capsule",
-      "no_learning_started": true
     }
   },
   "note": "Local worktree/export verification; coordinator-only. No learning launched."
