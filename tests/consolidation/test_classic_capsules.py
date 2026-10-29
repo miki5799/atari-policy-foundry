@@ -1,4 +1,4 @@
-"""Exact v4/early-v4.1 public export parity; no runtime or model imports."""
+"""Exact v4 public export parity; no runtime or model imports."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "research/jaxatari/scaffolds/"
 PINS = {
     "v4-frostbite-source-v1": "98577979e7df84e2a47184a0d013ef7a005cec17",
-    "v41-frostbite-source-v1": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
 }
 
 
@@ -114,7 +113,7 @@ class ClassicCapsules(unittest.TestCase):
                         self.assertNotIn(b"private-reasoning-marker", data)
                     lab_source = (capsule / "lab.py").read_text()
                     self.assertEqual("def validate_stop_certificate(" in lab_source,
-                                     profile_id == "v41-frostbite-source-v1")
+                                     False)
                     self.assertIn("def test_predictions(", (capsule / "environment.py").read_text())
 
 

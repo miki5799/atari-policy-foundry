@@ -66,7 +66,7 @@ class NaturalAssembly(unittest.TestCase):
                 broker.public_dispatch({'op':'evaluate','source':'class Policy: pass','seeds':[0]},'explore')
                 return super().run(recipe,capsule,private,broker)
         with tempfile.TemporaryDirectory() as temporary:
-            for family in ('v5','v512','v52'):
+            for family in ('v512','v52'):
                 recipe=resolve(family+'-frostbite-source-v1',model='fixture',reasoning_effort='fixture')
                 profile=recipe.as_dict()['profile']
                 run=AutonomousRun(Path(temporary)/family,NaturalBackend(),Evaluator(),

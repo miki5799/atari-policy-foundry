@@ -1,11 +1,9 @@
 # Essential run artifacts
 
-Portable evidence exported **2026-10-13**, alongside the unchanged central-run
-catalog snapshot of **2026-10-08**. This collection contains
-76 runs, 65 verified frozen policy sets and
-11 runs without a recorded frozen policy.
-It includes completed, failed, cancelled and recorded active/unknown states;
-these labels are snapshots, not live process checks.
+This collection contains 72 retained runs and
+61 verified frozen policy sets.
+Recorded completed, failed, cancelled and active/unknown labels describe the
+recorded run state; they are not live process checks.
 
 [Machine-readable artifact index, exact policy hashes and original record checksums](../run-artifacts.json)
 · [Exploratory selected cohort](../README.md).
@@ -46,7 +44,6 @@ never overwritten. No game or policy is imported or executed.
 | [jaxatari-frostbite-a31-sol61-xhigh-20261004-01](jaxatari-frostbite-a31-sol61-xhigh-20261004-01/README.md) | completed | 1 |
 | [jaxatari-frostbite-a32-sol56-high-20261005-01](jaxatari-frostbite-a32-sol56-high-20261005-01/README.md) | completed | 1 |
 | [jaxatari-frostbite-a32-sol61-xhigh-20261005-01](jaxatari-frostbite-a32-sol61-xhigh-20261005-01/README.md) | completed | 1 |
-| [jaxatari-frostbite-baseline-a-sol-high-20260923-01](jaxatari-frostbite-baseline-a-sol-high-20260923-01/README.md) | completed | 1 |
 | [jaxatari-frostbite-baseline-a2-sol-high-20260923-01](jaxatari-frostbite-baseline-a2-sol-high-20260923-01/README.md) | completed | 1 |
 | [jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01](jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261004-01/README.md) | cancelled_by_user | 0 |
 | [jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01](jaxatari-frostbite-v412-20m-gpt61-sol-xhigh-20261005-01/README.md) | completed | 1 |
@@ -72,18 +69,15 @@ never overwritten. No game or policy is imported or executed.
 | [jaxatari-kingkong-v4-sol-xhigh-20260924-01](jaxatari-kingkong-v4-sol-xhigh-20260924-01/README.md) | completed | 1 |
 | [jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01](jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/README.md) | completed | 1 |
 | [jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01](jaxatari-kingkong-v412-gpt61-sol-xhigh-20261002-01/README.md) | completed | 1 |
-| [jaxatari-montezuma-v301-sol-xhigh-20260908-01](jaxatari-montezuma-v301-sol-xhigh-20260908-01/README.md) | failed | 1 |
 | [jaxatari-mspacman-a2-gpt6-luna-max-20260930-01](jaxatari-mspacman-a2-gpt6-luna-max-20260930-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01](jaxatari-mspacman-a2-gpt61-sol-medium-20260930-01/README.md) | failed | 0 |
 | [jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02](jaxatari-mspacman-a2-gpt61-sol-medium-20260930-02/README.md) | completed | 1 |
 | [jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01](jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-01/README.md) | failed | 0 |
 | [jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02](jaxatari-mspacman-a2-gpt61-sol-xhigh-20260930-02/README.md) | completed | 1 |
 | [jaxatari-mspacman-a3-sol61-xhigh-20261002-01](jaxatari-mspacman-a3-sol61-xhigh-20261002-01/README.md) | completed | 1 |
-| [jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01](jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01](jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01/README.md) | failed | 0 |
 | [jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01](jaxatari-mspacman-baseline-a2-sol-xhigh-20260924-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01](jaxatari-mspacman-opencode-v4-sol-xhigh-20260912-01/README.md) | completed | 1 |
-| [jaxatari-mspacman-v301-sol-xhigh-20260908-01](jaxatari-mspacman-v301-sol-xhigh-20260908-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02](jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02/README.md) | completed | 1 |
 | [jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01](jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/README.md) | completed | 1 |
 | [jaxatari-mspacman-v412-gpt6-luna-max-20260930-01](jaxatari-mspacman-v412-gpt6-luna-max-20260930-01/README.md) | learning | 0 |

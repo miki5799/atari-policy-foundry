@@ -9,7 +9,7 @@
       "source_path": "research/jaxatari/scaffolds/common/experiments.py",
       "source_sha256": "acd918d35157f8089aac6391066711667c7b80d68ecf72288e04020b4562a1ac",
       "ported_path": "src/jaxatari_harness/capabilities/experiments.py",
-      "ported_sha256": "3f72047240c419d70c31f4fa07ff6bcba58fdc47f10bbde356f3e5924c3b3e9e",
+      "ported_sha256": "806aa06beca4d0c2161ffeafd61d85e8869b6a149b94a8b793cccfa389b77041",
       "changes": [],
       "integration_changes": [
         "A2 protected reset selection and trusted synchronous worker support; profile-specific max_decisions field",
@@ -35,7 +35,7 @@
       "source_path": "research/jaxatari/scaffolds/common/evaluations.py",
       "source_sha256": "bfdaf1144cb828a8385ff53ea75a1a57a2602ec8e327dd7247ae88ea97b764c5",
       "ported_path": "src/jaxatari_harness/capabilities/evaluations.py",
-      "ported_sha256": "93f77b7a4324fa643d515e4206a23b5cd8235479d53ce4777b4932c7f698731b",
+      "ported_sha256": "212d2e0e9c6cde390170ce9ca228e181151c095c16840a5c676aa25904dc332e",
       "changes": [
         {
           "before": "from experiments import ExperimentError, integer",
@@ -59,8 +59,6 @@
   },
   "natural_control_provenance": "../NATURAL_PROVENANCE.json",
   "session_profile_sources": [
-    "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
-    "c3175adb24a8c14735f7804d7ffbfb933db88634",
     "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851"
   ]
 }

@@ -44,129 +44,6 @@
       }
     },
     {
-      "source_variant": "v41-early",
-      "source_commit": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
-      "files": [
-        {
-          "source_path": "research/jaxatari/scaffolds/common/folds.py",
-          "source_sha256": "5fd234b013659d50158c3b0d9fbfb47bf7406b09393c23d679cad6de80cd4a27"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
-          "source_sha256": "cff8e6abb089d323736cf5d4a59dd3aef38dee942dc7f4db4bd405fa17fd0b26"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/template/lab.py",
-          "source_sha256": "5761a2b64598f2f41208abb867b5ff1e24f2c452042659f3902e9777fa584fd0"
-        }
-      ],
-      "panel_contract": {
-        "reusable_kind": "exploration",
-        "max_reusable_seeds": 8,
-        "max_selection_seeds": 8,
-        "max_protected_seeds": 8,
-        "prerequisites": {
-          "promotion": [
-            "model-validation"
-          ]
-        }
-      },
-      "completion": {
-        "required_artifacts": [
-          "MODEL.md",
-          "FRONTIERS.md"
-        ],
-        "required_folds": {
-          "model-validation": 1,
-          "promotion": 1
-        },
-        "stop_certificate": "conditional",
-        "stop_field_errors": "enumerated"
-      }
-    },
-    {
-      "source_variant": "v42",
-      "source_commit": "7861abd8d8350eadded7097b1cf868de57d2190c",
-      "files": [
-        {
-          "source_path": "research/jaxatari/scaffolds/common/folds.py",
-          "source_sha256": "5fd234b013659d50158c3b0d9fbfb47bf7406b09393c23d679cad6de80cd4a27"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
-          "source_sha256": "fd66b5f748fdd4e8c45a89f9cb5c7ab45817ed8bc55bebceaa459ef5302e4626"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/template/lab.py",
-          "source_sha256": "5761a2b64598f2f41208abb867b5ff1e24f2c452042659f3902e9777fa584fd0"
-        }
-      ],
-      "panel_contract": {
-        "reusable_kind": "exploration",
-        "max_reusable_seeds": 8,
-        "max_selection_seeds": 8,
-        "max_protected_seeds": 8,
-        "prerequisites": {
-          "promotion": [
-            "model-validation"
-          ]
-        }
-      },
-      "completion": {
-        "required_artifacts": [
-          "MODEL.md",
-          "FRONTIERS.md"
-        ],
-        "required_folds": {
-          "model-validation": 1,
-          "promotion": 1
-        },
-        "stop_certificate": "conditional",
-        "stop_field_errors": "enumerated"
-      }
-    },
-    {
-      "source_variant": "v5",
-      "source_commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "files": [
-        {
-          "source_path": "research/jaxatari/scaffolds/common/folds.py",
-          "source_sha256": "5fd234b013659d50158c3b0d9fbfb47bf7406b09393c23d679cad6de80cd4a27"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/common/supervisor.py",
-          "source_sha256": "bded98ab23f41b55f630955b765e8bed000927b933ed0f5edf1a088da61d2dc8"
-        },
-        {
-          "source_path": "research/jaxatari/scaffolds/template/lab.py",
-          "source_sha256": "815a63b25f8d79ef2e61cb1a94218d0cb50e1ebbe12ccd4b56faf291326f6bcd"
-        }
-      ],
-      "panel_contract": {
-        "reusable_kind": "exploration",
-        "max_reusable_seeds": 8,
-        "max_selection_seeds": 8,
-        "max_protected_seeds": 8,
-        "prerequisites": {
-          "promotion": [
-            "model-validation"
-          ]
-        }
-      },
-      "completion": {
-        "required_artifacts": [
-          "MODEL.md",
-          "FRONTIERS.md"
-        ],
-        "required_folds": {
-          "model-validation": 1,
-          "promotion": 1
-        },
-        "stop_certificate": "conditional",
-        "stop_field_errors": "enumerated"
-      }
-    },
-    {
       "source_variant": "v51",
       "source_commit": "c98f62d4ed37a8bb3712993f07c6bc58498e4eb4",
       "files": [
@@ -299,15 +176,15 @@
     "Reusable kind retains its exact wire kind/name; protected names retain kind plus one-based index. Default None resolves only the structural exploration/development_pool compatibility forms.",
     "Pool/A2 support is composition support for the existing shared Broker; this change does not modify or requalify their historical source folds.",
     "Required research artifacts preserve the historical changed-file-hash rule, including no prose minimum and no additional symlink rule.",
-    "STOP accepted data and 10%-frames/600-second/exit-zero thresholds preserve all six validating source pins; generic versus enumerated missing-field diagnostics are explicit.",
+    "STOP accepted data and 10%-frames/600-second/exit-zero thresholds preserve the validating source pins; generic versus enumerated missing-field diagnostics are explicit.",
     "Returned evidence is composed into the existing freeze owner; policy eligibility, runtime identity, final evaluation and process closure remain external."
   ],
   "source_distinctions": [
-    "v4, early v4.1, v4.2, v5 and v5.1 fold files are byte-identical: exploration 0..7; two model-validation and two promotion folds of four seeds; promotion needs any claimed model-validation fold.",
+    "v4 and v5.1 fold files are byte-identical: exploration 0..7; two model-validation and two promotion folds of four seeds; promotion needs any claimed model-validation fold.",
     "v5.1.2 uses the same state machine with only one model-validation fold (8..11) and one promotion fold (12..15).",
     "v5.2 uses exploration 0..15 (configured bank capacity 32, per-request maximum 8), one promotion fold 16..23, no model-validation prerequisite, no mandatory research artifacts or STOP certificate.",
-    "The original v4 public lab lacks validate-stop; early v4.1 and later validating pins expose local preflight. Public capsules preserve this distinction separately.",
-    "v4 supervisor diagnostics use generic missing-field messages; early v4.1/v4.2/v5/v5.1/v5.1.2 enumerate fields; accepted STOP structures are identical."
+    "The original v4 public lab lacks validate-stop; later validating pins expose local preflight. Public capsules preserve this distinction separately.",
+    "v4 supervisor diagnostics use generic missing-field messages; v5.1/v5.1.2 enumerate fields; accepted STOP structures are identical."
   ],
   "validation": {
     "command": "PYTHONPATH=src python3 -m unittest discover -s tests/consolidation -p test_classic_contracts.py -v",

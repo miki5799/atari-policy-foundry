@@ -58,7 +58,7 @@ Spiel, Studienarm oder Seedbreite.
 |---|---|---|
 | `interactive` | A2/A3-artige interaktive Experimente, Zustände/Checkpoints, History und Policy-Auswertungen über den gemeinsamen Broker | Optional beide Gruppen `validation-a` und `validation-b`; A vor B |
 | `rollout` | Ausschließlich synchrone, vollständige Policy-Rollouts bis zum festgelegten Horizont oder natürlichen Spielende sowie deren eigene History | Optional dieselben beiden Gruppen |
-| `sessions` | v3-Sitzungswerkzeuge, Checkpoints und lokale Arbeit mit Policy-Gedächtnis | Keine geschützten Gruppen |
+| `sessions` | v3.0.2-Sitzungswerkzeuge, Checkpoints, 512 MiB History und asynchrone Evaluation | Keine geschützten Gruppen |
 | `system-identification` | Klassische v4-Werkzeuge plus `MODEL.md`, `FRONTIERS.md` und bedingtes Stopzertifikat | Beide Gruppen `model-validation` und `promotion`; Modellvalidierung vor Promotion |
 
 Jede angegebene Gruppe muss für einen erfolgreichen Abschluss mindestens einen
@@ -68,11 +68,8 @@ Profile haben Quellen für alle sechs oben genannten Spiele. Fehlende
 Methoden-/Spielkombinationen werden abgewiesen. Diese Verfügbarkeit ist kein
 Nachweis einer echten Ausführungsqualifikation aller Kombinationen.
 
-Die Namen bezeichnen Werkzeugfamilien im heutigen gemeinsamen Kern. Sie
-behaupten keine identische Wiederholung eines historischen A2-, A3-, v3- oder
-v4-Runs. Insbesondere haben alte v3/v4-Scaffolds teilweise andere Backends,
-Policy-Verpackung, Prompts und Auswahlregeln. Deren ursprüngliche Verträge
-bleiben im historischen Rezept erhalten.
+Die Namen bezeichnen Werkzeugfamilien im gemeinsamen Kern. Backend,
+Policy-Verpackung, Prompts und Auswahlregeln stehen im erzeugten Rezept.
 
 ## Evaluationsprotokoll: sämtliche akzeptierten Felder
 

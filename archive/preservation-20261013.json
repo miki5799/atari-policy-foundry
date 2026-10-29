@@ -43,28 +43,12 @@
       "object": "a779a5eef64014eb6b7992b61cc80f573f4901d5"
     },
     {
-      "ref": "refs/heads/frostbite-v4.1",
-      "object": "2b67acdbed7441c676934301c99c81a8e1cd385a"
-    },
-    {
       "ref": "refs/heads/frostbite-v4.1.2",
       "object": "fd49d4758af80ab06dcd0126d7086dac9b158a8b"
     },
     {
-      "ref": "refs/heads/frostbite-v4.1.3",
-      "object": "03a6074aa7877a1aa66e1cdf3c304c0b91c4584f"
-    },
-    {
       "ref": "refs/heads/frostbite-v4.1.4",
       "object": "6c79d7f4279114ffd3af492fcdab67ed4276cfa9"
-    },
-    {
-      "ref": "refs/heads/frostbite-v4.2",
-      "object": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed"
-    },
-    {
-      "ref": "refs/heads/frostbite-v5",
-      "object": "09ce9372f3ba57f6b83db97d6333988ec31f2337"
     },
     {
       "ref": "refs/heads/history-local/2026-10-08/jaxatari-scaffold-v4.1.4",
@@ -119,28 +103,12 @@
       "object": "a779a5eef64014eb6b7992b61cc80f573f4901d5"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/frostbite-v4.1",
-      "object": "2b67acdbed7441c676934301c99c81a8e1cd385a"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/frostbite-v4.1.2",
       "object": "fd49d4758af80ab06dcd0126d7086dac9b158a8b"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/frostbite-v4.1.3",
-      "object": "03a6074aa7877a1aa66e1cdf3c304c0b91c4584f"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/frostbite-v4.1.4",
       "object": "6c79d7f4279114ffd3af492fcdab67ed4276cfa9"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/frostbite-v4.2",
-      "object": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/frostbite-v5",
-      "object": "09ce9372f3ba57f6b83db97d6333988ec31f2337"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari",
@@ -149,10 +117,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-asterix-v2",
       "object": "98059e74c84bf253352a4858da6ce8691debac00"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A",
-      "object": "b53e682acf40af69c83e21990441b2845e2fa9d4"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-baseline-A2",
@@ -175,14 +139,6 @@
       "object": "f4839e27dd542a5e5d82025ec891aedcd388f9d4"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-frostbite-v3",
-      "object": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-frostbite-v3-sol-high-20260907-01",
-      "object": "abdf69229024250355bd109ab501fe0a69125d2b"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/jaxatari-kangaroo",
       "object": "f03edca1b5704ef54bd3819321115a56d4f999f7"
     },
@@ -199,28 +155,8 @@
       "object": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v2",
-      "object": "fd157da1fd88b0b2d412b1f1da1df73304790334"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v3",
-      "object": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v3.0.1",
-      "object": "c3175adb24a8c14735f7804d7ffbfb933db88634"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4",
       "object": "98577979e7df84e2a47184a0d013ef7a005cec17"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1",
-      "object": "f9a970ffd1e250a838a9d18b89466e9d122a756d"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1-ocatari",
-      "object": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.2",
@@ -231,20 +167,8 @@
       "object": "046f7cd96dca61980c9faab0374aa1f496e9cf9f"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.3",
-      "object": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.1.4",
       "object": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v4.2",
-      "object": "7861abd8d8350eadded7097b1cf868de57d2190c"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5",
-      "object": "7e3d819e4d2dc83de55a1b1937ca270519da4211"
     },
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5.1",
@@ -257,14 +181,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/jaxatari-scaffold-v5.2",
       "object": "6b16431706f7fd5aa723be18794ed5010e074ea0"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/jaxatari-v2-frostbite",
-      "object": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/kangaroo-v5",
-      "object": "981cf6747ef82cbf839bbe6a48c1ca992130c120"
     },
     {
       "ref": "refs/heads/history/2026-10-08/kangaroo-v5.1",
@@ -285,14 +201,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/maintenance/jaxatari-system-assets-20260928",
       "object": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/montezuma-v3.0.1",
-      "object": "d9b8c807709cad28bf4681fcf32b51d2105f234b"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/montezuma-v5",
-      "object": "b46799bbbead5104d187af9ee2c7fa8d8e9de06c"
     },
     {
       "ref": "refs/heads/history/2026-10-08/montezuma-v5.1",
@@ -325,18 +233,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/mspacman-v4-sticky-ablation-20260911",
       "object": "94313d0a3baabf722baf9d8884378e3ecb8e23c2"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/mspacman-v4.2",
-      "object": "296473f699b28f8c3efaffe7eb9dbca81db58bd1"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/mspacman-v42-cont-20260911",
-      "object": "f0928a832a78321b1cb4b2c5824e7d6b06336517"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/mspacman-v5",
-      "object": "9b75cbf32b97360cc7c4ce31047905b840b0a069"
     },
     {
       "ref": "refs/heads/history/2026-10-08/mspacman-v5.1",
@@ -399,16 +295,8 @@
       "object": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3"
     },
     {
-      "ref": "refs/heads/history/2026-10-08/seaquest-v4.1",
-      "object": "f66c80148da894d2173839d1251df12b17ea2030"
-    },
-    {
       "ref": "refs/heads/history/2026-10-08/seaquest-v4.1.2",
       "object": "3582b9697a03cb691d942dfef9653e4c45e300da"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/seaquest-v4.1.3",
-      "object": "a3d7dca15a0bad90d02944f723530c0840c143cb"
     },
     {
       "ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4",
@@ -425,10 +313,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/seaquest-v4.1.4-continuation",
       "object": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/seaquest-v4.2",
-      "object": "b665953f5edd20942328d25766b0b35c9fbbfe98"
     },
     {
       "ref": "refs/heads/history/2026-10-08/source/asterix/main",
@@ -473,10 +357,6 @@
     {
       "ref": "refs/heads/history/2026-10-08/validate/seaquest-planner-2026-09-07",
       "object": "3dca87812d963ea6376bd16daa5a3e1fa652e483"
-    },
-    {
-      "ref": "refs/heads/history/2026-10-08/worktree/frostbite-v5",
-      "object": "74e740c41e9339720f56c75ac17a0f1170af7811"
     },
     {
       "ref": "refs/heads/history/2026-10-08/worktree/main",
@@ -527,10 +407,6 @@
       "object": "98059e74c84bf253352a4858da6ce8691debac00"
     },
     {
-      "ref": "refs/heads/jaxatari-baseline-A",
-      "object": "b53e682acf40af69c83e21990441b2845e2fa9d4"
-    },
-    {
       "ref": "refs/heads/jaxatari-baseline-A2",
       "object": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1"
     },
@@ -551,14 +427,6 @@
       "object": "f4839e27dd542a5e5d82025ec891aedcd388f9d4"
     },
     {
-      "ref": "refs/heads/jaxatari-frostbite-v3",
-      "object": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12"
-    },
-    {
-      "ref": "refs/heads/jaxatari-frostbite-v3-sol-high-20260907-01",
-      "object": "abdf69229024250355bd109ab501fe0a69125d2b"
-    },
-    {
       "ref": "refs/heads/jaxatari-kangaroo",
       "object": "f03edca1b5704ef54bd3819321115a56d4f999f7"
     },
@@ -575,28 +443,8 @@
       "object": "992c9f2c287f406e922b99dfb9a6fa9d9de909cc"
     },
     {
-      "ref": "refs/heads/jaxatari-scaffold-v2",
-      "object": "fd157da1fd88b0b2d412b1f1da1df73304790334"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v3",
-      "object": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v3.0.1",
-      "object": "c3175adb24a8c14735f7804d7ffbfb933db88634"
-    },
-    {
       "ref": "refs/heads/jaxatari-scaffold-v4",
       "object": "98577979e7df84e2a47184a0d013ef7a005cec17"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v4.1",
-      "object": "f9a970ffd1e250a838a9d18b89466e9d122a756d"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v4.1-ocatari",
-      "object": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72"
     },
     {
       "ref": "refs/heads/jaxatari-scaffold-v4.1.2",
@@ -607,20 +455,8 @@
       "object": "046f7cd96dca61980c9faab0374aa1f496e9cf9f"
     },
     {
-      "ref": "refs/heads/jaxatari-scaffold-v4.1.3",
-      "object": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b"
-    },
-    {
       "ref": "refs/heads/jaxatari-scaffold-v4.1.4",
       "object": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v4.2",
-      "object": "7861abd8d8350eadded7097b1cf868de57d2190c"
-    },
-    {
-      "ref": "refs/heads/jaxatari-scaffold-v5",
-      "object": "7e3d819e4d2dc83de55a1b1937ca270519da4211"
     },
     {
       "ref": "refs/heads/jaxatari-scaffold-v5.1",
@@ -633,14 +469,6 @@
     {
       "ref": "refs/heads/jaxatari-scaffold-v5.2",
       "object": "6b16431706f7fd5aa723be18794ed5010e074ea0"
-    },
-    {
-      "ref": "refs/heads/jaxatari-v2-frostbite",
-      "object": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb"
-    },
-    {
-      "ref": "refs/heads/kangaroo-v5",
-      "object": "981cf6747ef82cbf839bbe6a48c1ca992130c120"
     },
     {
       "ref": "refs/heads/kangaroo-v5.1",
@@ -661,14 +489,6 @@
     {
       "ref": "refs/heads/maintenance/jaxatari-system-assets-20260928",
       "object": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd"
-    },
-    {
-      "ref": "refs/heads/montezuma-v3.0.1",
-      "object": "d9b8c807709cad28bf4681fcf32b51d2105f234b"
-    },
-    {
-      "ref": "refs/heads/montezuma-v5",
-      "object": "b46799bbbead5104d187af9ee2c7fa8d8e9de06c"
     },
     {
       "ref": "refs/heads/montezuma-v5.1",
@@ -701,18 +521,6 @@
     {
       "ref": "refs/heads/mspacman-v4-sticky-ablation-20260911",
       "object": "94313d0a3baabf722baf9d8884378e3ecb8e23c2"
-    },
-    {
-      "ref": "refs/heads/mspacman-v4.2",
-      "object": "296473f699b28f8c3efaffe7eb9dbca81db58bd1"
-    },
-    {
-      "ref": "refs/heads/mspacman-v42-cont-20260911",
-      "object": "f0928a832a78321b1cb4b2c5824e7d6b06336517"
-    },
-    {
-      "ref": "refs/heads/mspacman-v5",
-      "object": "9b75cbf32b97360cc7c4ce31047905b840b0a069"
     },
     {
       "ref": "refs/heads/mspacman-v5.1",
@@ -779,16 +587,8 @@
       "object": "d1142b3bbe475fdeccd74d7db9a6904c1cdfcaa3"
     },
     {
-      "ref": "refs/heads/seaquest-v4.1",
-      "object": "f66c80148da894d2173839d1251df12b17ea2030"
-    },
-    {
       "ref": "refs/heads/seaquest-v4.1.2",
       "object": "3582b9697a03cb691d942dfef9653e4c45e300da"
-    },
-    {
-      "ref": "refs/heads/seaquest-v4.1.3",
-      "object": "a3d7dca15a0bad90d02944f723530c0840c143cb"
     },
     {
       "ref": "refs/heads/seaquest-v4.1.4",
@@ -805,10 +605,6 @@
     {
       "ref": "refs/heads/seaquest-v4.1.4-continuation",
       "object": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5"
-    },
-    {
-      "ref": "refs/heads/seaquest-v4.2",
-      "object": "b665953f5edd20942328d25766b0b35c9fbbfe98"
     },
     {
       "ref": "refs/heads/source/asterix/main",
@@ -1216,20 +1012,6 @@
         "research/jaxatari/analyses/a2-all-runs-20261001/report.json": "3329e03654c187de7dd6c98b321f2e8c337e72b738e50ad17b2d5dc5e0f013c2"
       },
       "original_index_sha256": "973b0a43e00b00e27d0988fabb286d0f3fac83ad38b4efc5527bf6667a3edded",
-      "remote_export": true
-    },
-    {
-      "original_branch": "frostbite-v5",
-      "parent_commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
-      "commit": "e8851b17c9039bad8bb4f6416de42faf676fbb6c",
-      "preserved_ref": "refs/heads/history/2026-10-13/worktree/frostbite-v5",
-      "selected_files": [
-        "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json"
-      ],
-      "source_file_sha256": {
-        "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json": "6bcaccd650e9f4ad49024c44577176b7602cf2d6643026d7ddb61cbf90f9f9ad"
-      },
-      "original_index_sha256": "a25df6983de7ee2cb7ee67bdcf1a7a2657377a4eee753a2a684d98f5119256ed",
       "remote_export": true
     },
     {

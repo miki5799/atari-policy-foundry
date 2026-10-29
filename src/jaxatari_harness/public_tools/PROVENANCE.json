@@ -1,16 +1,7 @@
 {
   "schema_version": 1,
-  "purpose": "Public v4.1.3 discovery/coverage and v4.1.4 active hypotheses/repair ports. Distinct algorithms remain independently selectable.",
+  "purpose": "Public instruments, repair and active hypothesis tools.",
   "files": {
-    "discovery.py": {
-      "source_commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
-      "source_path": "research/jaxatari/scaffolds/template/discovery.py",
-      "source_sha256": "b9d8d1f49715f7691e8376eb02d000275e82bd660b2a8afacc060d217fa13bca",
-      "port_changes": [
-        "Package-relative imports only."
-      ],
-      "verification": "Algorithm AST identical after normalizing imports and the explicit source-path binding."
-    },
     "hypotheses.py": {
       "source_commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
       "source_path": "research/jaxatari/scaffolds/template/hypotheses.py",
@@ -60,19 +51,9 @@
   },
   "reused_evidence": [
     {
-      "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
-      "path": "research/jaxatari/scaffolds/revision_v413_checks/suite.log",
-      "scope": "Historical 35-test suite only; unchanged discovery/coverage algorithms."
-    },
-    {
       "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
       "path": "research/jaxatari/scaffolds/V4_1_4.md",
       "scope": "Historical source reports 39 contract tests and v414-verification.json; not repeated as current broad acceptance."
     }
-  ],
-  "current_verification": {
-    "command": "PYTHONPATH=src python3 -m unittest discover -s tests/consolidation -p test_discovery_hypotheses_port.py -v",
-    "tests_passed": 3,
-    "scope": "Changed package imports, explicit client source/RPC binding, and handles composed through synthetic shared Broker. No models, Atari frames, production reservations or broad scientific equivalence proof."
-  }
+  ]
 }

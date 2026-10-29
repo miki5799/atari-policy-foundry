@@ -1,0 +1,60 @@
+{
+  "schema": "foundry-supplemental-evaluation-v1",
+  "run_id": "asterix-20m-selected-seed-20261027-restart01",
+  "game": "asterix",
+  "kind": "supplemental_selected_seed_evaluation",
+  "seed": 850019,
+  "seed_reuse": true,
+  "max_native_frames": 20000000,
+  "max_decisions": 5000000,
+  "action_repeat": 4,
+  "sticky_probability": 0.25,
+  "startup_noops": null,
+  "policy_sha256": "5b790cebb8b9df92f036d8ec006eefed2fe81a453de0732b0dc5068109735a30",
+  "parent_run_id": "jaxatari-asterix-sol-high-20260907-01",
+  "parent_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/asterix/jaxatari-asterix-sol-high-20260907-01",
+  "original_source_commit": "982d85e90db0fda1599e4a9732b90271e7decafe",
+  "original_common": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common",
+  "source_hashes": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/test_broker_diagnostics.py": "a90584ed2477e6678414798e126b4e610f0d82dc3797c6430467883de5714f1d",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/check.py": "fcf0ee677e9a914f8e0237c2f76c684d6b9aa39d4bf59a97675896e0d3b77840",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/supervisor.py": "0ed909894d1aa52c064dfa19319bbe94df271ce6ab749d93999fe5aa03552853",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/runtime.py": "0ac3dde5c070aa7f8b3a104d3dda2e9941ad8ee9e33e447c2bfd42da16bdc60e",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/check_public_python.py": "eb904055e4f15797b0a68d6a06726d63514a7fe3602fa24f8b8063e8aae87a51",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/broker.py": "be21b2e19a78a8258dcfc3722565b011339ae0c4e02220fcf8e43488b2db0adb",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/projection.py": "b25cd53109fcacd0593c8d595d1b90a6fef2132e3ab9760ca9324547b8b66c6e",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/scaffolds/common/test_revision.py": "c6e2e2ed1cda17c4f4f8d320597280c4f3ea5fdc132a2fdc67e5ecf7180f27a1",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/jaxatari-frostbite/research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01/policy_process_restart.py": "f67c337d079e7b4a855b22242113b6e100c8dd867d27cecb434d328d0185ce44",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-storage-runtime/run_storage.py": "a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0"
+  },
+  "runner_sha256": "f15158e0f2fa4b1acf68328cfa0b403f2ae7d9a2308abb21d0f96254bf4df05a",
+  "original_reference": {
+    "seed": 850019,
+    "native_frames": 800000,
+    "decisions": 200000,
+    "return": 4563000.0
+  },
+  "runtime_changes": [
+    "Python patch version 3.12.13 to 3.12.14; package versions unchanged",
+    "Original-like shared sprites installed 2026-09-08 replace original alternative sprites; identity is recorded and 800K-frame score must reproduce before continuing",
+    "Restart-local policy client:30-second active-host response budget, sleep/scheduling-pause grace; same sandbox, source, actions and policy memory."
+  ],
+  "scope": "One user-selected strong consumed seed. Frozen policy, no learning, no across-seed aggregate. Stop at natural game over or 20 million native frames. Original 20-seed results remain unchanged.",
+  "reserved_at": "2026-10-27T08:26:41.024874+00:00",
+  "restarted_from": "asterix-20m-selected-seed-20261026",
+  "restart_from_frame_zero": true,
+  "policy_response_timeout_seconds": 30,
+  "pause_detection": "0.25-second polling; forgive observed host pause >1second with5second wake grace; never resend pending action",
+  "storage_runtime": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-storage-runtime/run_storage.py",
+  "storage_runtime_sha256": "a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0",
+  "canonical_coordination_update": "Pending: main checkout has unrelated unresolved PROJECT_STATE/CONSUMED_PANELS conflicts; these files are not edited",
+  "previous_interruption": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261026/result.json",
+    "return": 22746500.0,
+    "native_frames": 3997928,
+    "reason": "PolicyError: Policy response timeout"
+  }
+}

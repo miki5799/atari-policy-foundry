@@ -8,7 +8,7 @@
     "main_at_audit": "3d8b8a1279d9e11393237b028b704de07e48242c",
     "reachable_objects": 9515,
     "unique_blobs": 4841,
-    "uncompressed_blob_gib_rounded": 0.210,
+    "uncompressed_blob_gib_rounded": 0.21,
     "largest_blob_bytes": 6807185,
     "largest_blob_path": "research/evaluations/montezuma-fidelity-pickup-20261007/ale-snake-cleanup-probe.json",
     "blobs_over_50_mib": 0,
@@ -50,32 +50,39 @@
     {
       "branch": "maintenance/jaxatari-system-assets-20260928",
       "kind": "untracked",
-      "paths": [".local/", "fork_guide.html", "outputs/", "research/atari-paper-scores-20260928/"],
+      "paths": [
+        ".local/",
+        "fork_guide.html",
+        "outputs/",
+        "research/atari-paper-scores-20260928/"
+      ],
       "disposition": "Preserve local material separately; do not export the entire runtime store or downloaded-paper caches"
     },
     {
       "branch": "main",
       "kind": "tracked modification plus untracked report",
-      "paths": ["PROJECT_STATE.md", "research/jaxatari/analyses/a2-all-runs-20261001/report.json"],
+      "paths": [
+        "PROJECT_STATE.md",
+        "research/jaxatari/analyses/a2-all-runs-20261001/report.json"
+      ],
       "details": "PROJECT_STATE changes only the position of an existing 12-line cancellation record; the report is a 62,524-byte analysis artifact",
       "disposition": "Preserve a separate working-tree snapshot without modifying the original checkout"
     },
     {
-      "branch": "frostbite-v5",
-      "kind": "tracked modification",
-      "paths": ["research/jaxatari/scaffolds/MANUAL_PROVENANCE.json"],
-      "disposition": "Preserve a separate working-tree snapshot"
-    },
-    {
       "branch": "mspacman-v5.1",
       "kind": "staged deletions",
-      "paths": ["research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md", "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json"],
+      "paths": [
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/COMPARISON_V4.md",
+        "research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/comparison-evidence.json"
+      ],
       "disposition": "Preserve both the existing committed branch and a separate working-tree snapshot"
     },
     {
       "branch": "jaxatari-scaffold-v4.1.4",
       "kind": "untracked generated report files",
-      "paths": ["research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/"],
+      "paths": [
+        "research/jaxatari/analysis/counterexamples-20260921/output/counterexamples-20260921/"
+      ],
       "details": "36 files, 309,573 bytes, including own policy/transcript excerpts, scripts, traces and a presentation",
       "disposition": "Preserve locally; omit .DS_Store files"
     }

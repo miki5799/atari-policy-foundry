@@ -118,7 +118,7 @@ def compile_run(config):
     config = validate_run(config)
     task, learner, method, budget = (config[k] for k in ('task', 'learner', 'method', 'budget'))
     game, name = task['game'], method['profile']
-    asset_family = {'sessions': 'v3', 'system-identification': 'v4'}.get(name, 'a32')
+    asset_family = {'sessions': 'v302', 'system-identification': 'v4'}.get(name, 'a32')
     asset_id = f'{asset_family}-{game}-source-v1'
     source = ROOT / 'configs/scaffolds' / (asset_id + '.json')
     if not source.is_file():
@@ -166,7 +166,7 @@ def compile_run(config):
             'arm': 'free' if name == 'interactive' else 'rollout',
             'rollout_max_decisions': method.get('rollout_frames', 100000) // 4}
     if name == 'sessions':
-        profile.update(asynchronous_evaluation=False, evaluation_protocol='pool-retained')
+        profile.update(asynchronous_evaluation=True, evaluation_protocol='pool-retained')
     return ResolvedRecipe(canonical({'schema_version': 2, 'run': config, 'profile': profile,
         'model': learner['model'], 'reasoning_effort': learner['reasoning']}))
 
@@ -186,9 +186,9 @@ def split_recipe(recipe, *, reservation=None):
     name = ('search-' + ('independent' if p.get('search_contract', {}).get('arm') == 'S' else 'revision')
             if p['controller'] == 'controlled-search' else
             'rollout' if interaction.get('arm') == 'rollout' else
-            {'baseline-a2': 'interactive', 'baseline-a': 'interactive', 'sessions-v3': 'sessions',
+            {'baseline-a2': 'interactive', 'sessions-v3': 'sessions',
              'classic-v4': 'system-identification', 'instruments-v412': 'repair',
-             'discovery-v413': 'discovery', 'hypotheses-v414': 'hypotheses'}.get(api, api))
+             'hypotheses-v414': 'hypotheses'}.get(api, api))
     if p.get('information_contract'):
         name = 'autonomous-' + p.get('paper_profile', {}).get('information', 'trajectory')
     reusable = p['panel_contract']['reusable_kind']

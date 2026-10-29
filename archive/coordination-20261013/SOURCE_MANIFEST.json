@@ -626,55 +626,6 @@
       "sha256": "8c7f36a86470ea015b12944889c057110612288b1ae110c0440dec40acce525e"
     },
     {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/broker.py",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/broker.py",
-      "git_blob": "d0312e4d3e3c7cc5c8f723cc9648d628107a07da",
-      "bytes": 12553,
-      "sha256": "4ef6a71dbc38c5bab9f15eedf7e83232c299fcb32851d97cdaa9c83324e3002b"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/learner_runtime.py",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/learner_runtime.py",
-      "git_blob": "71df6b2317026afb07b8ccb193b899731f8684d1",
-      "bytes": 5225,
-      "sha256": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/supervisor.py",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/common/supervisor.py",
-      "git_blob": "428a7e511648ffa7e97e3a092b9ec13920fdeeb1",
-      "bytes": 23775,
-      "sha256": "734de40e8a7c3f5446453b758682dfb253d80b6d47b0224c17da6111755a96eb"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/RUN.md",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/RUN.md",
-      "git_blob": "b15c8ffb4d28facdfe8c1e3dad1c0d16f3381e49",
-      "bytes": 3395,
-      "sha256": "1a08b888862a0b7685ff248bafa79c44fa47c5890f19399285f5b6fd0f7a8e36"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/TOOLS.md",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/TOOLS.md",
-      "git_blob": "65f0ee79451d36969e32dab853fe8cc74da91763",
-      "bytes": 15362,
-      "sha256": "67aa86d251ca664698f3c8130f0931bdfe091a5f5df9de1c673a3c146a88daa4"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/environment.py",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/environment.py",
-      "git_blob": "465d6d78011016f7fa84c0aa104a3e631ee5b981",
-      "bytes": 14453,
-      "sha256": "8ed3d73b7046b9c22eb9adc7514db94c04271b7ba19f324da8a7387f6f1dcfc0"
-    },
-    {
-      "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/lab.py",
-      "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v42/template/lab.py",
-      "git_blob": "fe18d368e4577bb2864e9491cd747a5f20814c28",
-      "bytes": 10370,
-      "sha256": "5761a2b64598f2f41208abb867b5ff1e24f2c452042659f3902e9777fa584fd0"
-    },
-    {
       "source_path": "research/harness-analysis/2026-09-12/sources/scaffolds/v52/common/broker.py",
       "path": "../../research/harness-analysis/2026-09-12/sources/scaffolds/v52/common/broker.py",
       "git_blob": "597c61858cd71a7e9abb5f8ad89d5bbc0eaa3f07",
@@ -743,34 +694,6 @@
       "git_blob": "b3c87d48027d5f4015ba21cc7d5867a43d290bba",
       "bytes": 11285,
       "sha256": "11c22ce982b5e5ee21ea2ff5a2909b8aa9d047b30cd99b31d06c75ee7b46aef6"
-    },
-    {
-      "source_path": "research/jaxatari/ablations/jaxatari-baseline-A/README.md",
-      "path": "../../research/jaxatari/ablations/jaxatari-baseline-A/README.md",
-      "git_blob": "c50f6b2f480ff668cca979b29197a099325081c8",
-      "bytes": 8800,
-      "sha256": "ccef23dfbd71c65fdcb859951901ec3043ecaff517d6f7b524e4e8ce1e8ae38d"
-    },
-    {
-      "source_path": "research/jaxatari/ablations/jaxatari-baseline-A/learner/AGENTS.md",
-      "path": "../../research/jaxatari/ablations/jaxatari-baseline-A/learner/AGENTS.md",
-      "git_blob": "b8321fb766a171e9f079aebb317513f124fded2c",
-      "bytes": 171,
-      "sha256": "044311041898a6f9e8526e924392fa3ea2d29144a993ef35d3f46e9d4c539ff9"
-    },
-    {
-      "source_path": "research/jaxatari/ablations/jaxatari-baseline-A/learner/RUN.md",
-      "path": "../../research/jaxatari/ablations/jaxatari-baseline-A/learner/RUN.md",
-      "git_blob": "68a7e548d01227dedb3e93ebfdb022a22c320366",
-      "bytes": 1060,
-      "sha256": "4bd29ed5df03feaf41f91cef512138cfb45ec428b203bf90989c102040781a94"
-    },
-    {
-      "source_path": "research/jaxatari/ablations/jaxatari-baseline-A/learner/TOOLS.md",
-      "path": "../../research/jaxatari/ablations/jaxatari-baseline-A/learner/TOOLS.md",
-      "git_blob": "134135a070b8c538ac8d76780720e46a9863b8ae",
-      "bytes": 3459,
-      "sha256": "581455025290b65056bd037b6cc20e20ad477b58bafba5b5272aba9f2404304e"
     },
     {
       "source_path": "research/jaxatari/analyses/baseline-consistency-20261007/RESULT.md",
@@ -857,27 +780,6 @@
       "sha256": "b99c630425780679f11fcdd9ae6e0ed6f7a42932e6c957668b99fa927f97ca86"
     },
     {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3-continuation-report.md",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3-continuation-report.md",
-      "git_blob": "4ba1cc1aa9d4a7b45ab2bfcfd75c16c640363cfb",
-      "bytes": 2202,
-      "sha256": "2209f6bc8be6fa2332e42b2ee4ca2f08059ee2405a314a6c9b69db4fe5c22a56"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3-report.md",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3-report.md",
-      "git_blob": "aa8985df1abe2383d7922229cb2f86c32948bb82",
-      "bytes": 2167,
-      "sha256": "b38a2bb9779d2dadc0f0f737ec01c16b4e188b1f2f91ed0a69a332d51accf350"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3.json",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v3.json",
-      "git_blob": "a481adf796a4fe8c2718d2a43bd29956d57364f8",
-      "bytes": 3245,
-      "sha256": "b3fa3b384d36838384875c660272c9506edeca12e8fd8fb634954879aa43729d"
-    },
-    {
       "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v4-report.md",
       "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v4-report.md",
       "git_blob": "a20974dfebf2ed8a611e325811fd14105af02f30",
@@ -890,20 +792,6 @@
       "git_blob": "7ab592dec2159fe0d2160b1c86d633d3c10064ca",
       "bytes": 5602,
       "sha256": "589ffe326f4a526b49d81e41a87c11057ba5944032658332287f0071e999f5fc"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v42-report.md",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v42-report.md",
-      "git_blob": "9309e4a7daed65cf0a31a815a046ad1d1c0e99e5",
-      "bytes": 5483,
-      "sha256": "38c1cf56ecc630b5da7e84874fc46cae59db0b0bc36c0fe8a0506d10cf5010c3"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v42.json",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/frostbite-v42.json",
-      "git_blob": "6efcf5a55c4022a2dae3e6558656fb0eb8364281",
-      "bytes": 3298,
-      "sha256": "5a7a9f664e2d846396d3e5751494a2fd43487966da924de27a0e8416f1e97c0e"
     },
     {
       "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/seaquest-original-contract.md",
@@ -925,20 +813,6 @@
       "git_blob": "05db08bb380b352a7b93c29ef761889b15080128",
       "bytes": 4707,
       "sha256": "44338b7faf7f01fcf8e904489006199594dd08267caf7b2aaec488e916594deb"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/seaquest-v42-report.md",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/seaquest-v42-report.md",
-      "git_blob": "35550054bb517e830f04dcfa505870f8d82db529",
-      "bytes": 4922,
-      "sha256": "968cf36160792721e9e91d0e3e04ace8c4e9e71e8a66f5d54c06a0cf12cdf359"
-    },
-    {
-      "source_path": "research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/seaquest-v42.json",
-      "path": "../../research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/sources/seaquest-v42.json",
-      "git_blob": "8387f46261bde4300495a8ff933ba654fdcbf382",
-      "bytes": 3356,
-      "sha256": "7cc262e83a82fc8caed63bdba77f569977b1b3270a09b9b69db0959de121b734"
     },
     {
       "source_path": "research/jaxatari/analyses/kangaroo-final-seed-policy-20261005/RESULT.md",
@@ -1697,20 +1571,6 @@
       "sha256": "35d851e960f42ae5823b3bd282c548064558e207a0ec6f20b938bba37e0177b7"
     },
     {
-      "source_path": "research/jaxatari/coordination/baseline-a-20260923/README.md",
-      "path": "../../research/jaxatari/coordination/baseline-a-20260923/README.md",
-      "git_blob": "dc95a6643998136fddaf9df2b953eb1b057c2b77",
-      "bytes": 2202,
-      "sha256": "3a2de05ec814a782d75d893ee59ee9bf9341c0cb58b9096439435259f0462312"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/baseline-a-20260923/launches.json",
-      "path": "../../research/jaxatari/coordination/baseline-a-20260923/launches.json",
-      "git_blob": "c111c76d75c8f095dbbd72351216a0eb34491d41",
-      "bytes": 5190,
-      "sha256": "9c3db006168b6e73bd9daa08ed298d8427e1adb7c0ad8ac7bd57804aaa4eafc2"
-    },
-    {
       "source_path": "research/jaxatari/coordination/baseline-a2-20260923/README.md",
       "path": "../../research/jaxatari/coordination/baseline-a2-20260923/README.md",
       "git_blob": "65a46ee8773a11a93f9f8325a12fb9eb66d0f061",
@@ -1767,25 +1627,11 @@
       "sha256": "83de98d94ad00a3e47f960a5416d87277484e4a05704bec61e2c0c5c5d8a2d07"
     },
     {
-      "source_path": "research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1-ocatari-tests.txt",
-      "path": "../../research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1-ocatari-tests.txt",
-      "git_blob": "2e21cb7ea1a7aa9ed5c0e8026afd776a8bda10ad",
-      "bytes": 118,
-      "sha256": "a7126fb54dc9261722d12ef0a8d4dd96a02000a0e4ccb2c4cd00ec60c6abe5d3"
-    },
-    {
       "source_path": "research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1.2-tests.txt",
       "path": "../../research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1.2-tests.txt",
       "git_blob": "23668507c7660b55316354c2365f6db8918d40c2",
       "bytes": 120,
       "sha256": "f1d86d4c568aff845c1cd777de8525b0ec1a9fa23f4b0e3672c653d1ea4dfd13"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1.3-tests.txt",
-      "path": "../../research/jaxatari/coordination/development-pool-20260915/jaxatari-scaffold-v4.1.3-tests.txt",
-      "git_blob": "2be57965d5990fd4ca8bfcaca221d232b642acd2",
-      "bytes": 136,
-      "sha256": "63ae6c21f0c168e814ef435adcd16b465c92358154e6a43848f9fdfb319f8744"
     },
     {
       "source_path": "research/jaxatari/coordination/development-pool-20260915/seaquest-v4.1.2-tests.txt",
@@ -1795,95 +1641,11 @@
       "sha256": "fb2a1a153d2954233adb364dbbd04ea2ba8e4ef091d5ef80a972d62cd29e3b76"
     },
     {
-      "source_path": "research/jaxatari/coordination/development-pool-20260915/seaquest-v4.1.3-tests.txt",
-      "path": "../../research/jaxatari/coordination/development-pool-20260915/seaquest-v4.1.3-tests.txt",
-      "git_blob": "94cef711814206aaa81d9d10060298db1dc14216",
-      "bytes": 124,
-      "sha256": "775be587692291fd2a565f93e5a5fbda76763d7736f3e5fcb8d8e29fe5904fff"
-    },
-    {
       "source_path": "research/jaxatari/coordination/development-pool-20260915/verification.json",
       "path": "../../research/jaxatari/coordination/development-pool-20260915/verification.json",
       "git_blob": "1a7aac1c4969abdf0a7e284c8b7fd3e311b2ce25",
       "bytes": 25262,
       "sha256": "1fe8536ede70abe22eab1e3f25c386d57d766362b405c5586add53cbcad27442"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/MONITOR.md",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/MONITOR.md",
-      "git_blob": "4702326249f0657063767dca97b8bf019a4b6d16",
-      "bytes": 3833,
-      "sha256": "c8c5e317fbb42d98ba7cbf831f40ed89ddde70468f37025633c708657563d83f"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/automation.json",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/automation.json",
-      "git_blob": "9fe51d8bcfd313b6a158f2cd889211a343d14668",
-      "bytes": 3998,
-      "sha256": "bccf41eccef8552db6ac9c4ad793f5c2d164557dff931e28eb61fe0db766c7d0"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/freshness-review.json",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/freshness-review.json",
-      "git_blob": "064fa0f1c561c1d60d153c6f73cc98b8efa9aa3d",
-      "bytes": 5866,
-      "sha256": "ed062d996d0d356c2b34087f093dd997c5a387caa14af2fbe2edde9d681a4bce"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/launch.json",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/launch.json",
-      "git_blob": "3fc27dc341a1fcc61b55dd49bccc08f5b84f3c75",
-      "bytes": 4924,
-      "sha256": "ed5b1b44f132b652a962fcf2069a93e6b98ec0ba37f96160904511f7282a1a51"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/prepared.json",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/prepared.json",
-      "git_blob": "b71fefa6b11d236d6ea6a314617aae315e07d7ef",
-      "bytes": 3307,
-      "sha256": "6b77eee398948b96d227c92eb49e0013c0fab460cf08ed3cf20fca719a7367b2"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-seaquest-v42-20260911/reservation.json",
-      "path": "../../research/jaxatari/coordination/frostbite-seaquest-v42-20260911/reservation.json",
-      "git_blob": "4e4229bfd0ceb267aa776414c48acad931fc0452",
-      "bytes": 2821,
-      "sha256": "dbe9452b095cb003c2cc36b4f68bdfabd3076eba1b78e890fa5bbaf251888e2c"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v41-20260914/README.md",
-      "path": "../../research/jaxatari/coordination/frostbite-v41-20260914/README.md",
-      "git_blob": "3286e5fb646098691fd6dec74ba7c135948f95fd",
-      "bytes": 1700,
-      "sha256": "6799baacafaa23cad36bc4585fbbd27fabe2f7675a22d369c0b62e391323209f"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v41-20260914/capsule-manifest.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v41-20260914/capsule-manifest.json",
-      "git_blob": "c52c8f9d85dc82edb425c4f17a54d691dac5cba0",
-      "bytes": 1097,
-      "sha256": "26595548e3344f15c9c0c545ffde89da1a5f1cb4b268e7457c13c8334e5175d6"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v41-20260914/freshness.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v41-20260914/freshness.json",
-      "git_blob": "0b2ead006f95f737bebca88b046b0a8cffddfcda",
-      "bytes": 3518,
-      "sha256": "66f63dd7d3436dc5cb7d8f93cc315ececa4f3cc0c87d3e7449a3e7fa7b47f776"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v41-20260914/launch.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v41-20260914/launch.json",
-      "git_blob": "259e299258738ec1baebfc3835bdfbb7defd510b",
-      "bytes": 1829,
-      "sha256": "1a5472ca7487e23a942be8b27f482820a273dc85ea111112d080351e852a8e23"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v41-20260914/reservation.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v41-20260914/reservation.json",
-      "git_blob": "fa610c703086914df85538293102a9dd5d78371b",
-      "bytes": 2600,
-      "sha256": "4833c588fb651ec38be6ddcd2c88f7de626156c81361e7b23d16b5d12de8f1ec"
     },
     {
       "source_path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/README.md",
@@ -1947,34 +1709,6 @@
       "git_blob": "193b0939a1088fcd35eabe7406005a77609b035d",
       "bytes": 4113,
       "sha256": "22ac880b01be0e3ad691ae00c030fb8552b337942375324369dfe656b2bd876d"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/launch.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/launch.json",
-      "git_blob": "b6af40de33d2bcd15b83501a6a573f2836b3e0af",
-      "bytes": 1806,
-      "sha256": "600f55a70d615d5f52e30a2724072ccc795805ec555f5d8b6c53070fb40a1b71"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/prepared.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/prepared.json",
-      "git_blob": "1d2cfe5696ff820b68935ed4d0c85dd490545deb",
-      "bytes": 1197,
-      "sha256": "dfc2e263a853dd0f2f77c9aa356065212b270c2949a9af7d986e8cdec0f05fa1"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/reservation.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/reservation.json",
-      "git_blob": "3bb8dbe241ac99b89db895fa850f84439bd00738",
-      "bytes": 2597,
-      "sha256": "6dce8485a86d65628a3c423895a28479a5cbd9a22aa03ccb4d528924dab5a46a"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/verification.json",
-      "path": "../../research/jaxatari/coordination/frostbite-v412-v413-20260915/v4.1.3/verification.json",
-      "git_blob": "1e2986fbe565866ab6bf5d135474fb72c55584f3",
-      "bytes": 4351,
-      "sha256": "874431ce7cff266e77cb0ac6bb6344542c35211d873b24206f5eb0f22051687e"
     },
     {
       "source_path": "research/jaxatari/coordination/kingkong-a2-20260924/README.md",
@@ -2285,69 +2019,6 @@
       "sha256": "c07d02044e332d5bed3b92ebe275f7782863d6f3c25d154bcf8e32c6656922b3"
     },
     {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/CONSOLIDATION.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/CONSOLIDATION.md",
-      "git_blob": "06c808a9e45ef527cf54b871fe0aa6df1f57fa6a",
-      "bytes": 4069,
-      "sha256": "6cadd863e21be4b55fac0e171d8260a17b40dfeabf9a7fc83a6f8ea82ac0b922"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/FORSCHUNGSFRAGE.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/FORSCHUNGSFRAGE.md",
-      "git_blob": "71476ffe2a7f15b77ec84e0f695944cd4821e21a",
-      "bytes": 19264,
-      "sha256": "9927902dd77be16aa2d5197c7071bae2e065d922914de496b6c7e63105c61bb0"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/IDEENKATALOG.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/IDEENKATALOG.md",
-      "git_blob": "60b1488edafb95e000315e2dc72e7fc7d9b0d4e7",
-      "bytes": 11399,
-      "sha256": "de0e7250013517aed988e92a9d4a896ab76605b0f58663544c18e7239fed5553"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/IMPLEMENTATION.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/IMPLEMENTATION.md",
-      "git_blob": "84f41c59ac0be934281cee96769e1c967207ab39",
-      "bytes": 3835,
-      "sha256": "8021e8cbd16f9670f3a636df9f5f25d88e2bcf9f801be5ac6dcf7cabaec447c4"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/INSTRUMENTS.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/INSTRUMENTS.md",
-      "git_blob": "ece87eba927f03fe9e6e04b347b87dbf3a894416",
-      "bytes": 6145,
-      "sha256": "afc6f2b6c8e645ae1a955f52c65fbbc0fa2dd45940129ddaaa43e39066aa3227"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/OCATARI_UEBERNAHMEN.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/OCATARI_UEBERNAHMEN.md",
-      "git_blob": "2e38923eb509f5756cda40f835d693a894da0989",
-      "bytes": 15444,
-      "sha256": "fb0b883c50fc6ea4c2db721715c646dfc73e1074c4140990c4370c9e51b32748"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md",
-      "git_blob": "686707f8fe4d1c80b1e9864ddf75d5744680dce7",
-      "bytes": 1552,
-      "sha256": "b84a1364e8696386936b6fef39e18b3388104ac580edb254db59253a8c6160ff"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/verification-core.json",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/verification-core.json",
-      "git_blob": "5063f82ad9212bb73fafa42ea4ae1e54863f68c8",
-      "bytes": 3485,
-      "sha256": "510233f9de0aee058a5063742af7e22fedb902116f6118119f0b2d61cd165371"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/ocatari-aligned-v41-20260914/verification.json",
-      "path": "../../research/jaxatari/coordination/ocatari-aligned-v41-20260914/verification.json",
-      "git_blob": "8af0977320e3fde53eaafaa3f708482164d4a8c4",
-      "bytes": 7906,
-      "sha256": "62a2da463b9a87862ec7cdabbb8ee38e2ea9e4430a38ba2dc3a1791504b92e5f"
-    },
-    {
       "source_path": "research/jaxatari/coordination/opencode-optimization-20260912/README.md",
       "path": "../../research/jaxatari/coordination/opencode-optimization-20260912/README.md",
       "git_blob": "21d7e0d00aec86edcde48138289625e133f37816",
@@ -2612,62 +2283,6 @@
       "git_blob": "d2833e2fd54e14b5d99f7eabfd73d43f899ebeff",
       "bytes": 1066,
       "sha256": "d2a4ba1677a3ec72871e6e58cf9defb5984df9209c81c72f79c93bd45a250aee"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/development-pool-amendment.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/development-pool-amendment.json",
-      "git_blob": "b3e1fd5985a9a1d370e7921bfcafed80667eda3e",
-      "bytes": 1296,
-      "sha256": "bfc4920a3b602a28f0ca897c7afb7312d994feafce2814450db82a56d7da2bbb"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/launch.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/launch.json",
-      "git_blob": "969e7c2d7b62f8920b461aa488c82396169e759e",
-      "bytes": 1974,
-      "sha256": "8586678e32978cfa55f2eebac3505e83f80c8947433cc488a7f7e8bffa758d46"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/reservation.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/reservation.json",
-      "git_blob": "ab89418edf4f07e9ce1ffe8f3aa421a6f073dde5",
-      "bytes": 2323,
-      "sha256": "ae831faab9ebda82de8729c909c5f472039b73794188eca75582159cc5d596f1"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/restart-02-launch.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/restart-02-launch.json",
-      "git_blob": "9ea59f988e26ac75f2dfbd9b2c12ff04866a7aa2",
-      "bytes": 2010,
-      "sha256": "7da5fed6db940c85dfcc08a6baa8dc087f61c50f6e4afa9044e014a8eba57b1d"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/verification.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.3/verification.json",
-      "git_blob": "355a27f09d9c1350215da8d3c57542fb751ab5a3",
-      "bytes": 1066,
-      "sha256": "9ac7d66eddeb9d4bb6472f3ae1131e9d07a7fbc7c85ef53787f200408fa3fbc0"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/launch.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/launch.json",
-      "git_blob": "108e45cb8945d1e15a94a7acd3f43780aa450d8f",
-      "bytes": 1813,
-      "sha256": "0537737db0edf53bfd054c8a74147a57eb029513a03cb635d209b15cbfef2f27"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/reservation.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/reservation.json",
-      "git_blob": "f69c5d2160290396a46707af7c8d8ed4ed691f8c",
-      "bytes": 1155,
-      "sha256": "723303f9d26ae1c33eaa8956a077fb8835f5af670f5d5b5a0b4b020f298fc965"
-    },
-    {
-      "source_path": "research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/verification.json",
-      "path": "../../research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1/verification.json",
-      "git_blob": "fb90f1ee244b0ff39d93e1f86a76ca532a5bc5ee",
-      "bytes": 1134,
-      "sha256": "9b6c58ad7f9f3b1b0d1f7510a79ec88ce78067fc2b06eb09bea386d83843540d"
     },
     {
       "source_path": "research/jaxatari/coordination/seaquest-v414-100m-20260916/freshness.json",
@@ -3636,48 +3251,6 @@
       "sha256": "9de0fbe133a24145f834635dc0249667e042086e9ee538fa63164d41cad9b444"
     },
     {
-      "source_path": "research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md",
-      "path": "../../research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md",
-      "git_blob": "a67ac9e6efa99cd381f5e2fd336c07faf7c83059",
-      "bytes": 5689,
-      "sha256": "b830e6f7dac98df3345c5c28e098b603c5e61182990b490a2484040bf2b4682c"
-    },
-    {
-      "source_path": "research/jaxatari/scaffold_v3_2026-09-07/REPORT.md",
-      "path": "../../research/jaxatari/scaffold_v3_2026-09-07/REPORT.md",
-      "git_blob": "b3cd2db360c474b0692f6a72114e0120cbf80aea",
-      "bytes": 15190,
-      "sha256": "db2cf66ee1729eb9a897c39856ef9023511d1c3a4d245ebd39e0508570e7c87a"
-    },
-    {
-      "source_path": "research/jaxatari/scaffold_v3_2026-09-07/SIMPLIFICATION_RESERVATION.json",
-      "path": "../../research/jaxatari/scaffold_v3_2026-09-07/SIMPLIFICATION_RESERVATION.json",
-      "git_blob": "2ca7ee4767d23252d58fa28ecfc44dfe9769aadc",
-      "bytes": 710,
-      "sha256": "e13bb65d73eb62e5224caf78878b14ab2fef3965cd5d427da7ed005da34d182f"
-    },
-    {
-      "source_path": "research/jaxatari/scaffold_v3_2026-09-07/SIMPLIFICATION_RESULT.md",
-      "path": "../../research/jaxatari/scaffold_v3_2026-09-07/SIMPLIFICATION_RESULT.md",
-      "git_blob": "2f186a4810ff139198212c4f05217e63af861cb6",
-      "bytes": 3089,
-      "sha256": "3402d15584f0dcd2b45644a0671546aaf5f28117c056b7a868379fe389978abb"
-    },
-    {
-      "source_path": "research/jaxatari/scaffold_v3_2026-09-07/V2_RESULT.md",
-      "path": "../../research/jaxatari/scaffold_v3_2026-09-07/V2_RESULT.md",
-      "git_blob": "d0b9af717936629a6d17febfcc13711006bac5f6",
-      "bytes": 7262,
-      "sha256": "9995d6813f3ed9d6a515a2800089b09ce6cf09b92a1bc5cba1d8cbaffc1310e9"
-    },
-    {
-      "source_path": "research/jaxatari/scaffold_v3_2026-09-07/V3_RESULT.md",
-      "path": "../../research/jaxatari/scaffold_v3_2026-09-07/V3_RESULT.md",
-      "git_blob": "19a43301fa89d4e42019325bdd73a996a487c3d9",
-      "bytes": 4176,
-      "sha256": "a94d0fa4ac2fed52d6597061e0deeae03c6ba5e458d1f0fbae059f3d94906ed6"
-    },
-    {
       "source_path": "research/ocatari/kingkong-v0-20260928/README.md",
       "path": "../../research/ocatari/kingkong-v0-20260928/README.md",
       "git_blob": "ea4fe479227310ecaca2b1cd5394c4080d22e221",
@@ -3741,34 +3314,6 @@
       "sha256": "602a49f7d3d2b2858d5a2a6d5ffbcfec33cab5814b372a3a66f2e9e0038a0a6c"
     },
     {
-      "source_path": "research/synthesis/2026-09-12/sources/frostbite-v42.json",
-      "path": "../../research/synthesis/2026-09-12/sources/frostbite-v42.json",
-      "git_blob": "6efcf5a55c4022a2dae3e6558656fb0eb8364281",
-      "bytes": 3298,
-      "sha256": "5a7a9f664e2d846396d3e5751494a2fd43487966da924de27a0e8416f1e97c0e"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/frostbite-v42.md",
-      "path": "../../research/synthesis/2026-09-12/sources/frostbite-v42.md",
-      "git_blob": "9309e4a7daed65cf0a31a815a046ad1d1c0e99e5",
-      "bytes": 5483,
-      "sha256": "38c1cf56ecc630b5da7e84874fc46cae59db0b0bc36c0fe8a0506d10cf5010c3"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.json",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.json",
-      "git_blob": "761d376bac9156c1cd0666e6f227e5743293bc09",
-      "bytes": 3257,
-      "sha256": "d5cf4375bdfad400208cdb29560a9a9685bf3e2a23fe1b87b282da637a728704"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.md",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v301-sol-xhigh-20260908-01.md",
-      "git_blob": "e437c8bbb0a4f5a87312de3d6acdc6568e43f465",
-      "bytes": 3897,
-      "sha256": "7175d8700af321f443e70113e8c706492ee125e51e6e9e7325a48a844937cb07"
-    },
-    {
       "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02.json",
       "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v302-sol-xhigh-cont-20260908-02.json",
       "git_blob": "9276db6ea339cad4c7d058f8bf09d36ab3546d5b",
@@ -3811,41 +3356,6 @@
       "sha256": "63cba20f261cb16ca94da00655ae9d2a9dfe0743b08c718c6fc7ab7a03cf7bad"
     },
     {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.json",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.json",
-      "git_blob": "4718899b580dc6d70a9a8a32ca3ff6761b65b5f5",
-      "bytes": 3288,
-      "sha256": "0c5e2020770180217e376290d5f6bb43478fe786057bd0910b21c6acf5d70c8c"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.md",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260910-01.md",
-      "git_blob": "27c5ce26a6f7e3ab1c18d0cd1da7ae4dd896081e",
-      "bytes": 7982,
-      "sha256": "daa54ead50209410eb02ec0a0a6dc7334e92864071a5e723de2298a42ca008b9"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.json",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.json",
-      "git_blob": "e02b035e455385287fe2acb17f8ed5833b1233ec",
-      "bytes": 3511,
-      "sha256": "68d98a0232677f1a04e2f3d59d44f7974ba222b6da9f1053881d5e0fc5cbd036"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.md",
-      "path": "../../research/synthesis/2026-09-12/sources/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont.md",
-      "git_blob": "bc2f7ff3a6ba64df7f6252cabf38f980ed60cf37",
-      "bytes": 6224,
-      "sha256": "2c18636e2ab648e3fabf733cded1a42bb3bbd584d1d3cdc7b31c4ece1829130c"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/montezuma-v5-local-result.json",
-      "path": "../../research/synthesis/2026-09-12/sources/montezuma-v5-local-result.json",
-      "git_blob": "4c35e941b1d58cb9b2d392151988bac54ab7d9c7",
-      "bytes": 19329,
-      "sha256": "73b12bdccfb3c70f5c561ee3437c9234df9945d4cf9bae626ba06e5c47c68604"
-    },
-    {
       "source_path": "research/synthesis/2026-09-12/sources/mspacman-v5.1.2.json",
       "path": "../../research/synthesis/2026-09-12/sources/mspacman-v5.1.2.json",
       "git_blob": "ec7a4fcc69f2e3783053900817e26952837ad35e",
@@ -3879,20 +3389,6 @@
       "git_blob": "4fdefd644ca3f51c56b58161e476c02fbee711f5",
       "bytes": 2720,
       "sha256": "a7cb3c2a938eec67c9165b2521354287876a3c97a1eeb6d237dbfdbddad39411"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/seaquest-v42.json",
-      "path": "../../research/synthesis/2026-09-12/sources/seaquest-v42.json",
-      "git_blob": "8387f46261bde4300495a8ff933ba654fdcbf382",
-      "bytes": 3356,
-      "sha256": "7cc262e83a82fc8caed63bdba77f569977b1b3270a09b9b69db0959de121b734"
-    },
-    {
-      "source_path": "research/synthesis/2026-09-12/sources/seaquest-v42.md",
-      "path": "../../research/synthesis/2026-09-12/sources/seaquest-v42.md",
-      "git_blob": "35550054bb517e830f04dcfa505870f8d82db529",
-      "bytes": 4922,
-      "sha256": "968cf36160792721e9e91d0e3e04ace8c4e9e71e8a66f5d54c06a0cf12cdf359"
     },
     {
       "source_path": "research/synthesis/2026-09-12/sources/sticky-ablation.md",

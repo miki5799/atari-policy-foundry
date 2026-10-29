@@ -9,9 +9,8 @@
       "shared installation resolver; current platformdirs asset path",
       "parameterized sticky probability; sticky0 takes v412 direct-action path, retaining external seed split"
     ],
-    "ported_sha256": "d7c186bb621db54a1a083b5a35892835788441a0640cc8dc4c5bf8d733130e32",
-    "natural_control_provenance": "../NATURAL_PROVENANCE.json",
-    "legacy_snapshot_provenance": "legacy_snapshots.py:SOURCE_PROVENANCE"
+    "ported_sha256": "0d3f90e015d59b46ef9c16d10aa52c78bfee1afa60837dbced438d2d78beb247",
+    "natural_control_provenance": "../NATURAL_PROVENANCE.json"
   },
   {
     "path": "projection.py",

@@ -36,7 +36,7 @@ class Evaluator:
 class Assembly(unittest.TestCase):
     def test_registered_profiles_use_one_broker_freeze_and_lifecycle(self):
         with tempfile.TemporaryDirectory() as temporary:
-            for family in ('a2','v412','v413','v414','v4','v41'):
+            for family in ('a2','v412','v414','v4'):
                 recipe=resolve(family+'-frostbite-source-v1',model='fixture',reasoning_effort='fixture')
                 run=AutonomousRun(Path(temporary)/family,Backend(),Evaluator(),range(100,120),
                                   runtime=ToyRuntime(),policy_factory=Policy,identity_provider=lambda: {"synthetic":True,"upstream_commit":recipe.as_dict()["profile"].get("upstream_commit")})

@@ -1,0 +1,197 @@
+{
+  "schema": "kangaroo-object-mod-transfer-v1",
+  "run_id": "kangaroo-mod-transfer-20261027-01",
+  "game": "kangaroo",
+  "reserved_at": "2026-10-27T10:53:56.358608+00:00",
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-01",
+  "authorization": "User requested frozen-policy transfer onto nonvisual layout/hazard mods affecting public object perception; user selected recent free, rollout and historical A3.2 at 800K frames.",
+  "source_commit": "7864612c54bc45e00f28c8480cd99ac10ca22af2",
+  "candidates": {
+    "free": {
+      "run_id": "expdesign-kangaroo-free-20261020-01",
+      "sha256": "01885e87cf4ced7dae07e5d6fb775f156cf176f0b0a78cc79949f8ad0661a0e3",
+      "base_reference_return": 1023100
+    },
+    "rollout": {
+      "run_id": "expdesign-kangaroo-rollout-20261020-01",
+      "sha256": "d579f12da80becee9e29aad7279c941545bb311832d6596f634518f6a1d5fd58",
+      "base_reference_return": 955900
+    },
+    "a32": {
+      "run_id": "jaxatari-kangaroo-a32-sol61-xhigh-20261005-01",
+      "sha256": "6ba80c823be9f3aa4a2dff1975f65d045cc3bfec5343bec6a3132c44a36ed852",
+      "base_reference_return": 988500
+    }
+  },
+  "conditions": [
+    "base",
+    "center_ladders",
+    "invert_ladders",
+    "four_ladders",
+    "spawn_on_second_floor",
+    "high_thrown_coconuts",
+    "no_thrown_coconut"
+  ],
+  "cells": [
+    {
+      "condition": "base",
+      "policy": "free",
+      "seed": 100002437
+    },
+    {
+      "condition": "base",
+      "policy": "rollout",
+      "seed": 100002438
+    },
+    {
+      "condition": "base",
+      "policy": "a32",
+      "seed": 100002439
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "free",
+      "seed": 100002440
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "rollout",
+      "seed": 100002441
+    },
+    {
+      "condition": "center_ladders",
+      "policy": "a32",
+      "seed": 100002442
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "free",
+      "seed": 100002443
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "rollout",
+      "seed": 100002444
+    },
+    {
+      "condition": "invert_ladders",
+      "policy": "a32",
+      "seed": 100002445
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "free",
+      "seed": 100002446
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "rollout",
+      "seed": 100002447
+    },
+    {
+      "condition": "four_ladders",
+      "policy": "a32",
+      "seed": 100002448
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "free",
+      "seed": 100002449
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "rollout",
+      "seed": 100002450
+    },
+    {
+      "condition": "spawn_on_second_floor",
+      "policy": "a32",
+      "seed": 100002451
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "free",
+      "seed": 100002452
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "rollout",
+      "seed": 100002453
+    },
+    {
+      "condition": "high_thrown_coconuts",
+      "policy": "a32",
+      "seed": 100002454
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "free",
+      "seed": 100002455
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "rollout",
+      "seed": 100002456
+    },
+    {
+      "condition": "no_thrown_coconut",
+      "policy": "a32",
+      "seed": 100002457
+    }
+  ],
+  "evaluation_seeds": [
+    100002437,
+    100002438,
+    100002439,
+    100002440,
+    100002441,
+    100002442,
+    100002443,
+    100002444,
+    100002445,
+    100002446,
+    100002447,
+    100002448,
+    100002449,
+    100002450,
+    100002451,
+    100002452,
+    100002453,
+    100002454,
+    100002455,
+    100002456,
+    100002457
+  ],
+  "seed_scope": "Exclusive accounting IDs; deterministic native starts, not unseen gameplay or independent learner replications. Same condition paired structurally across policies.",
+  "qualification": {
+    "seed": 0,
+    "scope": "Explicit reuse of consumed development seed for synthetic-state sensor checks and 16 fixed NOOP decisions per condition; no candidate-policy feedback or selection.",
+    "max_native_frames": 448
+  },
+  "native_frame_cap": 800000,
+  "max_decisions": 200000,
+  "action_repeat": 4,
+  "sticky_probability": 0,
+  "startup_noops": null,
+  "native_seed_mapping": "v4-split-first",
+  "episode_timeout_seconds": 7200,
+  "policy_response_timeout_seconds": 2,
+  "max_concurrent_episodes": 1,
+  "learning_frames": 0,
+  "model_calls": 0,
+  "automatic_retries": false,
+  "failure_rule": "Retain every attempted failure. Qualification or base-reference mismatch stops all later cells. Individual mod-cell failures are preserved without replacement; remaining prespecified cells continue.",
+  "metrics": [
+    "bounded raw return",
+    "native frames",
+    "rescues",
+    "level visits",
+    "life losses",
+    "first life loss",
+    "natural/horizon/error ending",
+    "full compressed public trace"
+  ],
+  "ledger_sha256": "93fe945ec5abc041646026e46ab4f00c3b175220bbff602d9869be06971f2c3d",
+  "registry_before_sha256": "bfb568ad68f0a95177161f95a3d5312488691cab3b8ff94d19e24ae9e4b7e8d9",
+  "status": "reserved"
+}

@@ -1,4 +1,4 @@
-"""Bounded source asset/export checks for the frozen 22 parents; no JAX/game/model/registry."""
+"""Bounded source asset/export checks for the retained source parents; no JAX/game/model/registry."""
 import ast
 from copy import deepcopy
 from functools import lru_cache
@@ -61,8 +61,8 @@ class GameProfileBindings(unittest.TestCase):
         """Original export() is the oracle, including shared-config families."""
         generated = {item['profile_id']: item for item in MANIFEST['generated']}
         expected = set()
-        self.assertEqual(len(SNAPSHOT['catalog']['profiles']), 22)
-        self.assertEqual(len(generated), 84)
+        self.assertEqual(set(SNAPSHOT['catalog']['profiles']), set(MANIFEST['parents']))
+        self.assertTrue(generated)
         self.assertEqual(MANIFEST['blocked'], [])
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -166,8 +166,8 @@ class GameProfileBindings(unittest.TestCase):
                     self.assertEqual(declared['hns_reference'], {'random': random, 'human': human,
                         'source': literal(supervisor, 'HNS_REFERENCE_SOURCE')})
                     self.assertEqual(declared['startup_noops'], {**config['random_noop_start'], 'seed_xor': 0xA57A2026})
-        self.assertEqual(fixed, {v + '-kangaroo-source-v1' for v in ('v412', 'v413', 'v414', 'v42', 'a3', 'a31', 'a32')})
-        for variant in ('v5', 'v512', 'v52'):
+        self.assertEqual(fixed, {v + '-kangaroo-source-v1' for v in ('v412', 'v414', 'a3', 'a31', 'a32')})
+        for variant in ('v512', 'v52'):
             profile = json.loads((PROFILES / (variant + '-kangaroo-source-v1.json')).read_text())
             self.assertEqual(profile['final_panel_contract'], {'kind': 'fresh'})
         # These source exporters do not admit Asterix. Its later source pin is separate.

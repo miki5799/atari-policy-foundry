@@ -1,31 +1,149 @@
 # Current research state
 
-## Recipe expressiveness review — 27 October 2026
+## Current scaffold surface
 
-Review on `recipe-simplification`, not production adoption. The
-[analysis and mapping matrix](research/jaxatari/coordination/recipe-expressiveness-20261027/RESULT.md)
-compare historical scaffold families, later experimental conditions and both
-recipe interfaces. Static resolution covers146 catalogued profiles (155 profile
-files);81 small projections compile, which does not establish parity. A Free
-configuration without protected folds changes its asynchronous evaluation
-protocol; this limits the earlier selected-field25/28 comparison below.
-Versioned prompts/tools, feedback/controller/selection conditions and learner
-context need fuller expression than the four simplified names. No code fix,
-activation, learner/model call, game frame or real reservation in this review.
+The development catalog contains 104 profiles. The maintained classic families
+are v3.0.2, v4, v4.1.2, v4.1.4, v5.1, v5.1.2 and v5.2; A2, A3, A3.1, A3.2 and
+their research conditions retain their separate contracts. Backend, game dynamics,
+resources, learner context and evaluation remain explicit recipe fields.
+The simplified `sessions` method uses v3.0.2 assets, asynchronous evaluation and
+512 MiB history. Checkpoints and restore remain available.
 
-## Simplified run configuration — 26 October 2026
+The shared installation registry remains authoritative. Its allocation cursor
+and occupied seed ranges in the ledger prevent reservation reuse.
+Production routes use their installed source pins and explicit admitted profiles;
+a development catalog entry alone does not qualify a production start.
 
-User-authorized simplification implements four scientific run sections
-(`task`, `learner`, `method`, `budget`), independent evaluation protocols and
-generated runtime evidence. Studies reference runs/evaluations without runtime
-membership. [Fields and examples](docs/RUN_CONFIGURATION.md);
-[changes, inventory and limits](research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
-All28 retained recipe-schema records round-trip losslessly;25 match selected
-learning semantics in the new compiler. The three technical paper contracts
-stay on their existing interfaces. Synthetic boundary/lifecycle/package checks
-only; no learner/model calls, game frames, real reservations, production source
-activation or historical evidence edits. Production installation and native
-qualification remain pending; this supersedes the earlier open design item.
+## External compute feasibility — 28 October 2026
+
+[Provider comparison and proposed worker contract](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
+reviews GitHub Actions, the official Colab CLI, Kaggle, Modal, Codespaces,
+Lightning and Oracle using current primary documentation. Frozen evaluations
+are the recommended first scope: GitHub macOS is the closest platform match;
+Linux backends require qualified policy isolation. Current core forces CPU JAX
+and rejects non-Darwin policy workers. Free accelerator access therefore does
+not establish an immediate speedup. Provider quotas, account access, actual
+performance and cross-platform equivalence remain unqualified.
+
+Proposed remote workers receive finite locally reserved manifests and return
+verified evidence; they never allocate seeds or replace local registry authority.
+Full remote learning adds authentication, capsule isolation and changed wall-clock
+resource conditions. Current local-machine-only execution rule remains in force.
+[Source identities and scope](research/jaxatari/analyses/external-compute-20261028/EVIDENCE.json).
+Research only: zero game frames, policy/model calls, reservations, installations,
+external jobs or production/active-run changes. Implementation remains open.
+
+## Batched frozen-policy evaluator analysis — 27 October 2026
+
+[Source review and proposed backend](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
+cover one policy across 20 native seeds. Main/installed paper finals are serial;
+historical A3.2/v4.1.2 finals use two separate JAX processes per supervisor;
+development threads share a scalar kernel. Native JIT/vmap support was already
+verified locally, but no end-to-end 20-lane evaluator throughput/RSS study was
+located. Historical two-worker results were game-dependent, and October QoS/IPC
+audits do not establish a profitable batch width or sustained speedup.
+
+Recommended candidate: one trusted JAX process, batched existing transitions and
+unchanged projection/control/seed mapping, fresh isolated Python policy memory
+per seed, independently bounded policy-call concurrency. Default upstream wrappers
+change the evaluation contract; arbitrary Python policies remain a host barrier.
+Exact source/report hashes and historical Git retrieval pointers are retained in
+EVIDENCE.json. Analysis only: zero game frames, policy/model calls, reservations
+or production-route/active-run changes. Implementation and measurement remain open.
+
+28 October follow-up: [single-process cost model and historical CPU/GPU evidence](research/jaxatari/analyses/batched-evaluator-20261027/SINGLE_PROCESS_20261028.md).
+Recomputed matched warm means put full Runtime.step at60–68% of timed act+step;
+this includes host decoding/bookkeeping, not just four-frame simulation. Serial
+Python requests remain compatible with one batched transition. Actual width20
+transition timing is still missing. The retained CPU/Metal comparison measures
+batch4 reset only; Seaquest Metal stepping failed. Additional Pong/Metal raw
+outputs were explicitly deleted in the historical cleanup. No new execution.
+
+## Frostbite / Ms. Pac-Man frozen-policy mod transfer running — 27 October 2026
+
+User-authorized diagnostic: six frozen policies per game (four study cells,
+selected best retained v4.1.2 and A3-family references), 20 paired native seeds,
+800K native frames per episode, repeat4/sticky0/no startup NOOPs. Frostbite:
+base, left_igloo, early_bear (360 episodes). Ms. Pac-Man: base, set_maze_1–4,
+random_ghost_navigation (720 episodes). [Contract and limitations](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/README.md)
+and [reservation](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/RESERVATION.json).
+
+44 exclusive IDs 100002486–100002529: two disjoint 20-seed evaluation panels,
+plus two qualification seeds per game. Seeds are intentionally paired across
+all policies/conditions inside each jointly reserved game panel. Maximum864M
+evaluation frames plus4,608 qualification frames. Source `1f115357`;
+unchanged frozen policy/sensor/action contract, no production-route changes,
+learning or model calls. All twelve workers passed zero-frame Seatbelt preflight.
+
+`left_igloo` is explicitly included despite its target coordinate being absent
+from the unchanged object sensor. `set_maze_1` is a repeated-first-stage control;
+other maze mods force levels3/5/7 and combine maze/stage changes. Native RNG
+remains active; equal seeds need not match random events across mods. Original
+Frostbite broad8-Free final failure remains unchanged. Selected historical
+references and one learner per study cell do not establish method superiority.
+Both game qualifications passed (4,608 native frames total); the detached
+one-episode-at-a-time queue is running and has started its first base control.
+[Launch and qualification evidence](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/LAUNCH.json).
+Live authority: `.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/`
+(`queue-status.json`, `results.json`, per-episode progress and compressed traces).
+No completed transfer result is claimed by this launch snapshot. No automatic
+retries; failures and unstarted reservations remain explicit.
+
+## ALE high-score map extended to 36 games — 27 October 2026
+
+The [score map](research/ale-high-score-map-20261026/README.md) adds sixteen
+requested games to the original twenty; the original row records are unchanged.
+GPT-6-Luna compiled local literature references and primary-source web evidence,
+with coordinator review. The [local index](research/ale-high-score-map-20261026/LOCAL_REFERENCES.md)
+contains 83 references for the additions. The full map has 32 pinned human/random
+HNS pairs and 15 standard Atari100K members. Human high scores remain historical
+reported records. Freeway's strict surveyed 100K selection is CURL 26.7;
+demonstration-assisted and uncertain-budget results are separate. Haunted House
+and Flag Capture have local JAXAtari ESBM references but no verified ALE policy
+score or Atari57 HNS pair in this survey. Inclusion does not establish that the
+sixteen additions were played locally. [Evidence and limitations](research/ale-high-score-map-20261026/EXTENSION_NOTES_20261027.md).
+Literature-only work: zero game frames, episodes or reservations; no registry changes.
+
+## Kangaroo frozen-policy object-mod transfer completed — 27 October 2026
+
+Four frozen policies: recent Free/Rollout, historical A3.2, and historical
+v4.1.2 from the 24,846,100-point / 20M-frame run. Base plus six object-visible
+layout/hazard mods, up to 800K native frames per cell. The [four-column report](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/RESULT.md)
+and structured evidence retain all 28 cells. The original 21 results are unchanged.
+[Three Matplotlib figures](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/figures/README.md)
+show score retention, duration versus progression, and hazard input/action
+invariance. PNG/SVG exports include reproducible source and input hashes;
+no new game frames or evaluations.
+Three original base references reproduced exactly; v4.1.2's new 800K base control
+scored 992,600. All selected before/after runtime, asset and policy identities match.
+
+Consumed 12,042,638 evaluation frames plus 448 qualification frames;
+zero learning/model calls or production-route changes. Original accounting IDs
+100002458–100002478/source 57b56171; v4.1.2 IDs 100002479–100002485/source a539784a.
+Every mod changes public object coordinates/counts/trajectories. No visual-only
+condition or policy adaptation. One deterministic trajectory per cell; learner
+methods and mod solvability are not established by this comparison. The raw
+rescue pulse counter is invalid under repeat4; progression uses level transitions.
+A zero-score horizon can contain repeated life decrements under the pinned done rule.
+The first outer-sandbox setup failure remains separate, with all 21 IDs retired;
+no completed gameplay cell was retried. [Reservations and limitations](research/jaxatari/evaluations/kangaroo-mod-transfer-20261027/README.md).
+Raw runs: `.runs/_diagnostics/kangaroo-mod-transfer-20261027-02/` and
+`.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01/`.
+
+## Asterix 20M selected-seed restart — 27 October 2026
+
+User requested restarting the interrupted seed850019 episode from frame zero.
+The prior attempt remains preserved:22,746,500 at3,997,928frames, stopped by a
+policy-response timeout during a recorded lid-close sleep/wake interval.
+The restart keeps the exact frozen policy and original runtime/sensor, repeat4,
+sticky0.25 and20M-native-frame cap. Only the local policy-client watchdog changes:
+30seconds plus host-pause grace without resending actions. Four targeted fake-clock
+checks and real Seatbelt reset/act passed with zero gameframes. Temporary idle-sleep
+prevention lasts only while the evaluator lives. No learner or new seeds allocated.
+[Evidence](research/jaxatari/evaluations/asterix-20m-selected-seed-20261027-restart01/README.md).
+Live: `.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01/`.
+Launched08:28UTC, PID48011; result/progress written separately from the failed run.
+
 
 ## Asterix selected strong seed, 20M-frame evaluation — 26 October 2026
 
@@ -360,9 +478,8 @@ the exact framecap, including a shortened final action. Other study runs untouch
 New deterministic Pong starts use exact source `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`
 through separate route `pong`: development start[0], no protected or required
 seed-generalization folds, exactly one final episode capped at800K native frames.
-Four successors preserve classic v4.2/instruments/discovery/hypotheses APIs; v4.2
-keeps its research-artifact and conditional stop-certificate rules. Final seed
-reservation is accounting only. New core/paper inspect/reserve/start with the four
+Two profiles provide the Instruments and Hypotheses APIs. Final seed
+reservation is accounting only. New core/paper inspect/reserve/start with the two
 old deterministic IDs selects successors; historical standard new starts explain
 the new entry point. Existing execute/status/continuations, reservations, results,
 queues and all original/Kangaroo/Donkey Kong route pins remain unchanged.
@@ -585,7 +702,7 @@ new authoritative seed reservations.
 
 Implementation `8ec27c70` (including `60a40c61`) on
 `work/jaxatari-core-consolidation-20261019` registers twenty Frostbite development
-profiles. Minimal v1/dense/v2, sessions v3/v301/v302 and A/A3/A31/A32 now share
+profiles. Sessions v3.0.2 and A2/A3/A3.1/A3.2 share
 execution with enforced public API differences, source budgets and completion
 contracts. A32 adds its exact version/catalog-bound isolated Codex context.
 Targeted synthetic lifecycle/API checks and source/mocked adapter checks passed;
@@ -3281,36 +3398,6 @@ Six targeted synthetic tests and capsule hashes pass; zero game frames or model
 calls. Runtime preflight remains part of later supervisor launch. A runs untouched.
 Evidence/start commands: research/jaxatari/coordination/baseline-a2-20260923/.
 
-## jaxatari-baseline-A Ms. Pac-Man and Frostbite launched — 23 September 2026
-
-User-requested implementation b53e682 on jaxatari-baseline-A, derived from
-original v4. Six-file neutral English capsules, no inherited policy/findings;
-method prompts and public clone/restore/history/replay/prediction tools removed.
-Original sensor/dynamics, 7200s/1M frames, single-file policy and A/B folds retained;
-research-file/STOP gates disabled. 63 synthetic + five real isolation tests pass,
-plus actual Python/source-denial checks for both exports, with zero diagnostic frames.
-Fresh Sol/xhigh Ms. Pac-Man and Sol/high Frostbite learners began at 16:00:15 /
-16:00:18 UTC; learning deadlines 18:00:15 / 18:00:18 UTC. Supervisor PIDs
-15796 / 15834 own budgets, freeze, final evaluation and caffeinate. Separate final
-panels 100000000–100000019 / 100000020–100000039 reserved atomically in the shared
-registry; unused at startup. No runtime changes or learner guidance after launch.
-Package ablation; historical comparisons differ in CLI, panels and stop contract;
-concurrent CPU use is a limitation. No independent v4 control launched.
-Evidence: research/jaxatari/coordination/baseline-a-20260923/.
-
-## jaxatari-baseline-A design — 23 September 2026
-
-Generic package ablation of original v4: neutral task instructions, no required
-memory/world-model/repair/tool-building workflow or research templates; no public
-clone/restore, history retrieval, memory replay or prediction scorer. Keep v4
-sensor/dynamics, budgets, single-file policy and development-fold access, with
-neutral A/B labels. Broker research gates and STOP certification are separated
-from the learner scaffold; the proposed matched v4 arm shares a neutral stop rule.
-Design and German learner templates only, not an implemented or verified export.
-No learner/model calls, game frames, reservations or panel consumption; historical
-sources and runs unchanged. Main is the design location, not the runtime base.
-Pointer: research/jaxatari/ablations/jaxatari-baseline-A/README.md.
-
 ## Full counterexample research manuscript — 21 September 2026
 
 German 17-page manuscript at `jaxatari-scaffold-v4.1.4@53237af`, under
@@ -3524,21 +3611,6 @@ Evidence: research/jaxatari/coordination/seaquest-v41-family-20260915/v4.1.2/lau
 and v4.1.3/launch.json. Scheduler failure cause not established.
 
 
-## v4.1-family adaptive development pool consolidated — 15 September 2026
-
-Current sources v4.1-ocatari bb5c432, v4.1.2 48319d1, v4.1.3 7ac3a5e share
-one reusable pool 0–23, explicit evaluation seeds, paired descriptive results and
-no fold consumption/stop semantics. Final hidden evaluation unchanged. Shared
-code hashes match; 36 full-suite tests including real isolation pass, plus variant
-integration/export checks. No new learners, Atari frames or panel consumption.
-Already-started Frostbite variants and Seaquest v4.1 retain their frozen protocol.
-Unstarted Seaquest v4.1.2/v4.1.3 preparations were regenerated with this same change;
-03:00 Berlin launch plan and existing final reservations preserved. Comparisons
-with old runs combine increased active seed access and changed selection protocol.
-Evidence: research/jaxatari/coordination/development-pool-20260915/.
-Launch identities: research/jaxatari/coordination/seaquest-v41-family-20260915/.
-
-
 ## Seaquest v4.1 active; v4.1.2/v4.1.3 scheduled — 15 September 2026
 
 Fresh Seaquest v4.1 Sol/xhigh learner started at 00:17:12 Berlin; deadline
@@ -3552,16 +3624,6 @@ and disjoint final panels. Active one-shot heartbeat
 on 15 September. Each Sol/xhigh, 7200s/1M frames. Host/app must stay on;
 CPU contention limits comparisons. Frostbite runs remain unchanged.
 Records: research/jaxatari/coordination/seaquest-v41-family-20260915/.
-
-## Seaquest v4.1 family reserved — 15 September 2026
-
-User requests Seaquest v4.1 now and v4.1.2/v4.1.3 at 03:00 Berlin.
-Public binding/projection/manual from seaquest-v4.2 ported without policies or
-findings; scaffold tools remain version-specific. Fresh Sol/xhigh, 7200s/1M
-frames each. Final panels 2600000–2600019, 2610000–2610019, 2620000–2620019
-reserved before execution. Fixed-action diagnostic seed 2630000, max 256 frames.
-No learner started yet. Family identities/preparation:
-research/jaxatari/coordination/seaquest-v41-family-20260915/family.json.
 
 ## Frostbite v4.1.2 and v4.1.3 started immediately — 15 September 2026
 
@@ -3606,38 +3668,6 @@ No-Restore remains outside scope. Window policy provenance is caller-managed.
 Runtime, prompts and the active Frostbite run unchanged; zero additional frames
 or panels. Updated assessment/catalogue: research/jaxatari/coordination/ocatari-aligned-v41-20260914/.
 
-## Frostbite JAXAtari v4.1 learning — 14 September 2026
-
-`jaxatari-frostbite-v41-sol-xhigh-20260914-01` started 2026-09-14T21:00:36.813142+00:00; deadline
-2026-09-14T23:00:36.813142+00:00 (15 September 01:00 Berlin). Fresh Sol/xhigh,
-7200s/1M frames, consolidated scaffold 32e89a9, clean prepared runtime 0fce6f4.
-Actual sandbox preflight passed and learner broker status succeeded.
-Supervisor 17338 owns freeze and final 20-seed evaluation; panel remains
-reserved-unused. Learner context `01a0a1b8-e5dc-7a32-b60c-4a04ba15db7b`; no injected findings.
-Run records: `frostbite-v4.1@2b67acd`, research/jaxatari/runs/jaxatari-frostbite-v41-sol-xhigh-20260914-01/.
-Main pointer: research/jaxatari/coordination/frostbite-v41-20260914/launch.json.
-
-## Frostbite JAXAtari v4.1 reserved — 14 September 2026
-
-`jaxatari-frostbite-v41-sol-xhigh-20260914-01` is reserved on `frostbite-v4.1@0fce6f4` from consolidated
-scaffold `32e89a9`. Fresh Sol/xhigh, CPU, 7200s/1M learning frames; final
-seeds 2400000–2400019 reserved, not consumed. No policy/findings inheritance.
-Supervisor owns isolated launch, freeze and final evaluation.
-Pointers: research/jaxatari/coordination/frostbite-v41-20260914/README.md.
-
-## Balanced JAXAtari v4.1 consolidation — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@32e89a9` unifies default configuration,
-public RPC/limit/result/history vocabulary and completed-job storage. Legacy
-continuation and repeated installation manifests removed for development;
-Git/config identity, policy freeze, reservation and sandbox protections remain.
-31/31 tests and five sandboxed exports pass. Synthetic job workloads preserve
-histories/accounting with about −1%/+3% median throughput change; no Atari claim.
-Production Python 2760→2669, tests/fixtures 1392→878, config 219→33 lines;
-286 obsolete check-script lines removed. No games, learners or panels consumed.
-Current details: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
-
-
 ## Latest harness instructions reviewed — 14 September 2026
 
 Read-only source comparison of Codex 0.154.0, OpenCode 1.18.31 and Pi 0.85.1.
@@ -3647,56 +3677,6 @@ is discovery based. Tool descriptions encode behavioral guidance as well as sche
 Parallel/cancel recommendations preserve external broker authority; no implementation,
 model/game calls, panel consumption or live run changes.
 Evidence: [source audit and interpretation](research/harness-analysis/2026-09-14/README.md).
-
-## JAXAtari v4.1 unified before freeze — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@4a3b03f` is the current JAXAtari v4.1
-development state; no separate .1/.2 version is needed before learner freeze.
-One evaluation backend, client-composed probes, prediction helpers in instruments,
-four single-use validation folds and optional STOP notes replace duplicate paths
-and research gates. Seeds, budgets, public access, restore and isolation remain.
-The detailed initial context stays; major shortening is future ablation I-09.
-66/66 tests and five sandboxed exports pass; production Python 2993→2760 lines.
-No Atari frames, learner calls or panel consumption. Current pointers:
-research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
-
-
-## Remaining v4.1 design audited — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@c3e4bb0` records a static review of .2 at
-8fb4f0b. Main candidates: duplicate evaluation/probe paths, compulsory reference
-context and STOP/fold ceremony. Restore, isolation and evidence/accounting remain
-justified. Report on that branch: research/jaxatari/scaffolds/DESIGN_AUDIT.md.
-Recommendations only; runtime/prompts unchanged, no new tests, learners or panels.
-
-
-## v4.1 simplified after minimality review — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@8fb4f0b` (4.1-ocatari.2) retains the public tools
-with instruments.py reduced 441→211 lines, tests 283→145 lines/21→8 methods and
-reference 177→101 lines. Four dataclasses, EventIndex inheritance and duplicate
-storage/API/orchestration wrappers removed; ordinary dicts and shared functions.
-All 84 tests and five actual sandboxed capsule checks pass. Restore, observation,
-budgets and isolation unchanged; no games, learners or panel consumption.
-Current pointer: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
-
-
-## Public experiment instruments implemented in v4.1 — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@f82ed4b` (4.1-ocatari.1) implements the adopted
-public state search, local contracts/handoffs, matched policy/action and arrival
-comparisons, merged event windows and compact pageable evidence with save/load.
-Unreached prediction horizons are unknown; helpers use the existing public broker
-and charge all steps. Thirteen fresh public files; instrument reference on demand.
-All 97 tests passed, plus five actual CLI-sandboxed capsule import/source-denial
-checks. No Atari frames, learner calls or panels; failed initial checks retained.
-The user clarifies restore is deliberately supplied as an abstraction for
-experimentation through simulated world models. This supersedes the earlier
-assessment's suggested requirement to avoid reliance on restore. Privileged
-diagnosis remains excluded; controls, observation, budgets and final isolation
-stay fixed. Automatic case ranking/regression/exploration remain catalogue ideas.
-Contract, tools and evidence: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
-
 
 ## Public event windows and generalizable repair ideas — 14 September 2026
 
@@ -3711,36 +3691,6 @@ measurement claimed. Runtime/capsule and historical tests unchanged; zero new
 learners, native frames or panels. Privileged diagnosis remains excluded.
 Documents: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
 
-
-## OCAtari-aligned v4.1 preparation and repair-research assessment — 14 September 2026
-
-`jaxatari-scaffold-v4.1-ocatari@b08e9d3` adds captured multi-file Python
-policies, make_policy() factories, action names and source-complete freeze while
-retaining the policy sandbox. RUN.md is reduced to 182 words; MODEL/FRONTIERS
-are optional. All 76 synthetic/real-worker tests passed, including five fresh
-exports; no game frames, learner calls or panels. Based on v4.2 179d639;
-historical v4.1 f9a970f is preserved. Public diagnostics, zero sticky actions,
-original budget/folds/STOP remain unchanged. Privileged diagnosis and diagnostic-access ablations are excluded at the user's
-request. Public instrument ports, perturbations and repair-study design remain
-separate work.
-The assessment separates empirical counterexample repair, model refinement,
-oracle information and full CEGIS; recommends independent learning comparisons
-with feedback selection varied at fixed public information access.
-The later Seaquest binding and OpenCode/storage changes are not imported.
-Coordinator pointers and report: research/jaxatari/coordination/ocatari-aligned-v41-20260914/README.md.
-
-## Frostbite/Seaquest v4.2 predecessor comparison — 14 September 2026
-
-Read-only comparison reaggregates 140 retained final records across seven JAX
-panels (139 natural, one guard censor). Frostbite v4.2 mean 5406.5 / HNS 125.10%
-exceeds earlier JAX results, including v4's post-hoc 19-natural subset
-3703.16 / HNS 85.21%; the historical all-record v4 mean includes one censor.
-Seaquest v4.2 mean 24886.5 / HNS 59.11% is 83.72% below the original JAX run
-152897.5 / HNS 364.00%. That predecessor used Astra/high; v4.2 uses Sol/xhigh.
-Sticky control, budgets, prompts, panels and runtime/asset identities differ.
-Version coverage is incomplete; no interpolation or causal scaffold ranking.
-No new games, reservations, learners or full runtime audit. Source snapshots,
-means/medians/IQMs in points and HNS, and limitations: research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md.
 
 ## Storage cleanup completed; future retention implemented — 14 September 2026
 
@@ -4074,86 +4024,6 @@ v3.0.1 build's collision diagnosis. Local September 8 intermediate statuses for
 Kangaroo v5/v5.1 and Montezuma v5.1 are not presented as live or complete runs.
 These coordinator findings must not enter independent learner capsules.
 
-## Both v4.2 runs completed and archived — 11 September 2026
-
-Frostbite `jaxatari-frostbite-v42-sol-xhigh-20260911-01` completed 16:49:03 UTC and is archived
-on `frostbite-v4.2@2f9aa025ce638a9378c774a3ac1be6ae4595d5ed`. Final seeds 1400000–1400019 consumed:
-20 natural game overs, zero final censors/failures. Mean 5406.5 / HNS 125.10%,
-median 5450 / 126.12%, IQM 5075 / 117.34%. Learning: 702911 frames,
-4274.475568 seconds, exit 0, required original STOP accepted. One model-validation
-and one promotion fold used the exact final policy e3fec688…49a23a; both all-natural.
-All 4244 selected runtime files, 55 packages, Python and policy freeze verified.
-Three learning Mailbox FileNotFoundErrors and four development guard censors remain
-preserved, separate from the natural-only final result. Actual CLI usage:
-23671718 input (23020288 cached), 121070 output tokens. Report on that branch:
-research/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01/RESULT.md.
-
-Seaquest remains archived at `seaquest-v4.2@b665953`: 20 natural final episodes,
-mean 24886.5 / HNS 59.11%, median 19280 / 45.76%, IQM 22166 / 52.63%.
-Both final panels are consumed. No new game execution or learner intervention
-during archival. HNS is a descriptive original-Atari reference scale, not equal
-JAX/ALE conditions; one independent run per game, no causal cross-run claim.
-Both arms are terminal and archived; the existing observation heartbeat is PAUSED.
-No automatic restart, extra evaluations or return messages to the original task.
-Historical snapshots below retain their timestamped scope.
-
-
-## Seaquest v4.2 completed; Frostbite remains learning — 11 September 2026
-
-`seaquest-v4.2@b665953f5edd20942328d25766b0b35c9fbbfe98` archives `jaxatari-seaquest-v42-sol-xhigh-20260911-01`, completed
-16:08:25 UTC. Final seeds 1410000–1410019 consumed: all 20 natural, zero
-censors/failures; mean 24886.5 (HNS 59.11%), median 19280 (45.76%),
-IQM 22166 (52.63%), range 5210–56810. HNS uses the descriptive original-Atari
-reference random 68.4 / human 42054.7; no equal-condition claim.
-Learning used 974126 frames / 1828.785932s, exit 0; one model-validation and
-one promotion fold consumed. Exact selected policy ceaa5c79…e69b39 tested in
-both folds; promotion had three natural episodes (mean 7353.33) plus one
-23170-point guard censor, which must not enter a natural-episode mean.
-All 4247 selected runtime files, 55 packages, Python and policy freeze verified.
-STOP not required below 10% remaining frames; original false-valid flag is
-not a rejection. Actual CLI: 10754273 input (10541568 cached), 63401 output.
-Report: research/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01/RESULT.md
-on seaquest-v4.2. Single JAX-specific independent discovery; no ALE equivalence
-or causal comparison. No new game execution during audit/archival.
-
-Frostbite remains learning at the 16:14 UTC observation (412065 frames;
-latest eight-seed exploration mean 7527.5, all natural; no protected folds yet).
-Continue only Frostbite observation and terminal archival; Seaquest is archived
-and must not be rerun. Existing heartbeat remains active until both are archived.
-
-
-## Frostbite and Seaquest v4.2 learning — 11 September 2026
-
-Verified launch records: frostbite-v4.2@f563645 and seaquest-v4.2@4442e02.
-
-Prepared/frozen capsules: frostbite-v4.2@793e2eb (production 84ac7a9) and
-seaquest-v4.2@e62f59b (production 8f71c96). Both have ten fresh files, empty
-memory and no policy. 67/69 tests passed (five opt-in platform tests skipped);
-actual policy isolation, all 18 actions and exact native replay passed in
-176 diagnostic frames each. Seaquest's public dictionaries matched the legacy
-Seaquest sensor exactly at the checked native arrival. Runtime identities
-4244/4247 files remained unchanged. Actual learner Python/source-denial checks passed. Both learners started at
-15:36:29 UTC; their learning deadlines are 17:36:29 UTC (19:36 CEST).
-New observer task 01a09119-2b35-7543-93b9-a274f56f3b97 is ready; its five-minute heartbeat
-is active and targets only that new task. Original task must receive no scheduled reports.
-
-## Frostbite and Seaquest v4.2 requested and reserved — 11 September 2026
-
-Two fresh independent English Sol/xhigh runs are being prepared on separate
-frostbite-v4.2 and seaquest-v4.2 branches from scaffold 179d639. Each receives
-7200 seconds / 1M learning frames, no sticky actions or NOOP starts, repeat four,
-v4 native seed mapping, original development folds and 20 fresh final seeds.
-Frostbite final 1400000–1400019; Seaquest final 1410000–1410019. Diagnostic-only
-seeds 1420000 / 1420001 are reserved with 2048-frame caps each before execution.
-Seaquest requires a binding of the retained public-only Seaquest observation;
-no historical policy/findings transfer. Frostbite keeps its qualified v4 manual.
-
-The user requests scheduled observations in a NEW task. This original task
-will receive no further scheduled progress; the user will transfer final results.
-Handoff: research/jaxatari/coordination/frostbite-seaquest-v42-20260911/MONITOR.md.
-Live external registry is specified there. Launch coordinator owns preparation;
-new task owns observation and eventual terminal archival after confirmed launch.
-
 ## Three weak Ms. Pac-Man v5.x discoveries identified — 11 September 2026
 
 Read-only coordinator comparison identifies completed independent v5.1/xhigh,
@@ -4285,55 +4155,6 @@ supervisor preflights must pass before learning. 4244 parent runtime files still
 match. Supervisors own freeze/evaluation; coordinator must not inject gameplay
 hints. Concurrent CPU runs can reduce wall-time throughput. These arms differ in
 ancestry and control, and are not a paired causal comparison.
-
-## Ms. Pac-Man v4.2 completed — 10 September 2026
-
-`mspacman-v4.2@296473f` archives independent run
-`jaxatari-mspacman-v42-sol-xhigh-20260910-01`, completed at 03:38:23 UTC.
-All 20 reserved seeds 1100000–1100019 are consumed: mean 1850.5, median 1670,
-IQM 1601; 20 natural game overs, zero censors/failures. Learning used 901601
-frames in 4910.67 seconds (81m50.67s), exit 0, both protected stages exhausted.
-Actual usage: 26230620 input (25722112 cached), 87345 output tokens.
-Policy `53e71a1d…e75a486`, 4244 selected runtime files, interpreter and package
-metadata verified unchanged. Original-v4 architecture/allowance/native seed
-mapping, no sticky actions and no NOOP startup. The STOP certificate was not
-required because fewer than 10% of frames remained; this was not a rejection.
-
-Final mean is 71.8% below v4 (6565.5) on a different panel. Development learned
-useful power cycles and local routing but never demonstrated a maze clear or
-bonus life; no causal sticky-action effect can be inferred from independent
-policies/runs. Report/policy/usage/audit on the result branch:
-`research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/RESULT.md`.
-No extra game execution or learner intervention. This completion supersedes
-active/reserved wording below for this run only; historical snapshots retain
-their original scope. Chat monitoring is being closed after archival.
-
-## Historical Ms. Pac-Man v4.2 launch — 10 September 2026
-
-`jaxatari-mspacman-v42-sol-xhigh-20260910-01` started 02:14:35 UTC; deadline
-04:14:35 UTC. Run branch `mspacman-v4.2@4285202`, production source `141bfcd`.
-Actual Python 3.12/source-denial preflight passed before the clock. Independent
-English Sol/xhigh, CPU, 7200s/1M frames, no sticky actions or NOOP startup.
-Supervisor PID 47372, learner PID 47390, isolated context
-`01a08918-7fcd-79e0-b092-f5faf37f5c5e`. The supervisor owns freeze and final
-panel 1100000–1100019; no game-specific intervention. Chat heartbeat
-`ms-pac-man-v4-2-beobachten` checks every five minutes for meaningful results
-and terminal archival. Raw artifacts and compact launch/monitor instructions
-are recorded in the run branch's `research/jaxatari/runs/` directory.
-
-
-## Ms. Pac-Man v4.2 reserved — 10 September 2026
-
-Fresh independent run `jaxatari-mspacman-v42-sol-xhigh-20260910-01` is reserved
-on `mspacman-v4.2@ab0791b`, production source `141bfcd`, scaffold `179d639`.
-English original-v4 prompt adapted only for exact continuations and STOP
-preflight; GPT-5.6-Sol/xhigh, CPU, 7200s/1M frames, zero sticky probability,
-no NOOP startup, original v4 native seed mapping. Final seeds 1100000–1100019
-reserved after canonical/ref/retained-source review; hidden until freeze.
-Fresh ten-file capsule, empty memory/no policy. Supervisor will own preflight,
-learning, freeze and final evaluation. No diagnostic frames used. Evidence:
-`research/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01/` on that branch.
-
 
 ## Original-v4 control ablation prepared — 10 September 2026
 
@@ -4756,50 +4577,6 @@ Continuation jaxatari-frostbite-v3-sol-high-20260907-02-continuation launched 20
 
 Frostbite continuation `jaxatari-frostbite-v3-sol-high-20260907-02-continuation` was stopped at the user’s request before final evaluation at 2026-09-07T21:11:52Z. Learner, supervisor and observer stopped. Archived at `391158b` on `jaxatari-frostbite-v3-sol-high-20260907-01`, `research/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation/RESULT.md`. The current policy reproduces development mean 3,645 / median 3,040 across eight natural episodes; these are not held-out results. Last recorded native frame budget: 344,466 charged/executed; elapsed 22m34.88s versus caps 1800s/500K. Eleven request errors and unavailable interrupted-turn token totals retained. All 4,199 pinned files unchanged, inherited policy unchanged. No final episode or evaluation reservation file was created; seeds 880000–880019 are cancelled-unused, historical reservation retained, no automatic reuse authorization. Raw artifacts remain ignored in the existing worktree. No branch reset, new worktree, replacement run or extra evaluation. Heartbeat is paused after canonical archival.
 
-## Scaffold v3.0.1 parallel evaluations
-
-`jaxatari-scaffold-v3.0.1@c3175ad` adds bounded asynchronous public policy
-evaluations (two global episode workers, shared CPU JIT, independent states,
-isolated policy processes, central accounting/history). Existing v3/manuals/
-learning prompt and active/historical run implementations are unchanged.
-Synthetic tests: 47 passed, five existing opt-in skips; ten targeted tests
-passed after a terminal-status fix. Four clean exports. Real CPU check:
-98,432 diagnostic frames, exact serial/parallel public trajectories, 4,200
-pinned files unchanged. Pong 1.32x throughput and Frostbite 1.09x versus the
-old synchronous call; Frostbite two-worker throughput was 7% below the new
-single-worker route. Selectable workers=1; no universal speedup claim, no
-learner/final panel. [Report](research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md).
-
-## Montezuma v3.0.1 preparation
-
-`montezuma-v3.0.1@dac23e3` is checked out in the existing root worktree, directly based on `jaxatari-scaffold-v3.0.1@c3175ad`. No additional worktree created; previous jaxatari branch preserved. Game binding/configuration and coordinator documents only; manual, generic prompt, sensor, parallel engine and supervisor unchanged. Fresh seven-file preview with empty memory/no policy; actual Python/python3 sandbox checks passed, four source/private reads denied per interpreter and public asynchronous API imports verified. Zero native frames and model calls, no learner/final panel. Defaults 7200s/1M frames, model/reasoning/panel unassigned. Worker count remains selectable with no Montezuma throughput measurement. Existing static-background/laser sensor omissions and short historical manual limitations remain explicit. Entrypoint JAXATARI.md; evidence `research/jaxatari/preparations/montezuma_v3_0_1/RESULT.md` on that branch.
-
-Montezuma preparation follow-up: `montezuma-v3.0.1@da07803` replaces the short
-summary with the complete user-supplied HTML manual (punctuation repaired),
-visually compared with the original five-page Parker Brothers scan. A separate
-manual-derived goal briefing and generic partial-observation/own-memory hint
-were added; original torch-reward contradiction retained. Sensor/runtime/API
-unchanged. Reserved short CPU check on dac23e3 passed with 1,200 native frames:
-exact clone replay, serial/parallel public traces, accounting and isolated final
-path; 4,200 pinned files unchanged. No learner/held-out panel. Seven-file preview
-at `.local/jaxatari/prepared/montezuma-v301-manual/capsule` in root checkout.
-Evidence: `research/jaxatari/preparations/montezuma_v3_0_1/MANUAL_RUNTIME.md` on
-that branch. This supersedes only the manual/prompt status in the prior entry.
-
-## Ms. Pac-Man v3.0.1 preparation — 2026-09-08
-
-`mspacman-v3.0.1@585c3d6` is prepared in the existing main-directory worktree,
-from `montezuma-v3.0.1@d9b8c80`, scaffold base `c3175ad`. Entry JAXATARI.md;
-evidence research/jaxatari/preparations/mspacman_v3_0_1/RESULT.md on that branch.
-User's manual preserved verbatim; fresh empty-memory capsule, unchanged generic
-prompt, new game binding and current-screen object sensor with rendered maze
-walls. CPU smoke earned 200 points using fixed actions; exact clone replay,
-serial/parallel parity and actual sandbox checks passed. 2224 diagnostic frames
-on public seeds 0/1, no held-out panel or learner. Defaults 7200s/1M frames;
-model/reasoning remain unset. No original Atari fidelity, strong policy, full
-episode outcome or throughput gain is claimed. Reserve a fresh panel and export
-a new capsule before any learning launch.
-
 ## Active Ms. Pac-Man run — 2026-09-08
 
 `jaxatari-mspacman-v301-sol-xhigh-20260908-01` started at 2026-09-08T01:09:35.948272+00:00 on `mspacman-v3.0.1`,
@@ -4909,36 +4686,6 @@ The failure is a v4 scaffold-interface defect, not a policy failure. Before any
 new run, publish the exact STOP schema and add a learner-callable validation
 preflight. Do not manually repair either retained certificate and retroactively
 open its final panel; that would erase the recorded independent failure.
-
-## Scaffold v4.1 prepared — 8 September 2026
-
-`jaxatari-scaffold-v4.1@f9a970f` repairs the v4 STOP interface before any new
-run. English `RUN.md` and `TOOLS.md` publish the exact schema; exported learners
-can run `python lab.py validate-stop` locally with zero frames, and tests lock
-the public and trusted field sets together. New exports default to 2,700 seconds
-and 500,000 native learning frames. All 65 scaffold tests, including five real
-Seatbelt tests, and five fresh ten-file exports passed. No learner, game frame
-or panel was used. Montezuma v4 preparation remains stopped and was not created.
-
-## Natural-control scaffold v5 prepared — 8 September 2026
-
-`jaxatari-scaffold-v5@7e3d819` builds directly on v4.1. Sticky probability is
-zero; requested actions execute unchanged with action repeat four. Each native
-seed receives a separately derived uniform 0..30 NOOP start whose frames are
-charged and reported. Final evaluation requires 100 untouched seeds and only
-natural game-over episodes enter raw-return/HNS aggregates; guards and timeouts
-are censors. Semantic perception noise and random frame skipping are documented
-as later, separate ablations. The 65-test synthetic suite and one clean export
-passed with zero Atari frames and no learner or held-out panel.
-
-## Montezuma and Kangaroo v5 runs reserved — 8 September 2026
-
-Fresh independent English capsules are reserved on `montezuma-v5@b46799b` and
-`kangaroo-v5@981cf67`, both with `gpt-5.6-sol` at `xhigh`, 45 minutes and
-500,000 learning frames. They use the v5 natural-control track and disjoint
-100-seed final panels 960000..960099 and 970000..970099. Montezuma uses the
-newly installed original-like shared assets directly; the supervisor freezes
-the complete runtime and asset identity before learning.
 
 ## V5.1 cumulative continuations — 8 September 2026
 

@@ -17,7 +17,6 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 PROFILES = REPOSITORY / "configs/scaffolds"
 PREFIX = "research/jaxatari/scaffolds/"
 PINS = {
-    "a": "b53e682acf40af69c83e21990441b2845e2fa9d4",
     "a3": "0984344320d9ba98e50a3689e336b71072adbc31",
     "a31": "45a5d44027ecaac03b5efebb2e175abeae26891c",
     "a32": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
@@ -101,14 +100,14 @@ class AFamilyProfiles(unittest.TestCase):
                 self.assertEqual(declared["learning_native_frames"], 20_000_000 if variant == "a31" else 1_000_000)
                 self.assertEqual(declared["final_max_decisions"], 5_000_000 if variant == "a31" else 200_000)
                 self.assertEqual(declared["action_repeat"], 4)
-                self.assertEqual(declared["sticky_probability"], .25 if variant == "a" else 0)
+                self.assertEqual(declared["sticky_probability"], 0)
                 self.assertIsNone(declared["startup_noops"])
                 self.assertEqual(declared["native_seed_mapping"], "v4-split-first")
                 self.assertEqual(declared["final_panel_size"], 20)
                 self.assertEqual(declared["policy_format"], "single-file")
                 self.assertEqual(declared["selection"], "learner-submitted")
                 self.assertEqual(declared["history_capacity"], "fixed-512mib")
-                self.assertEqual(declared["panel_contract"], profile("a")["panel_contract"])
+                self.assertEqual(declared["panel_contract"], profile("a2")["panel_contract"])
                 self.assertEqual(declared["completion"], {"required_artifacts": [],
                     "required_folds": {"validation-a": 1, "validation-b": 1}, "stop_certificate": "none"})
                 self.assertFalse(declared["research_artifacts_required"])
@@ -121,9 +120,9 @@ class AFamilyProfiles(unittest.TestCase):
                                if isinstance(node, ast.Assign) and any(
                                    isinstance(target, ast.Name) and target.id == "methods" for target in node.targets))
                 self.assertEqual("history" in methods["experiment"], "public-history" in declared["capabilities"])
-                self.assertEqual(declared["public_api"], "baseline-a" if variant == "a" else "baseline-a2")
+                self.assertEqual(declared["public_api"], "baseline-a2")
                 self.assertEqual(set(declared["capabilities"]), {"evaluation", "sessions"} |
-                                 (set() if variant == "a" else {"public-history"}))
+                                 {"public-history"})
                 supervisor = ast.parse(source(commit, PREFIX + "common/supervisor.py"))
                 self.assertEqual(declared["hns_reference_status_field"], any(
                     isinstance(node, ast.Constant) and node.value == "hns_reference_status"
@@ -135,19 +134,18 @@ class AFamilyProfiles(unittest.TestCase):
                 self.assertIn(tuple(declared["frozen_research_artifacts"]), frozen)
                 self.assertEqual(provenance["method_contract"]["final_seed_rule"],
                                  {"count": 20, "distinct": True, "development_overlap": False})
-                if variant != "a":
-                    functions = [node for node in supervisor.body if isinstance(node, ast.FunctionDef)
-                                 and node.name in ("validate_final_seeds", "validate_action_protocol")]
-                    namespace = {"ACTION_REPEAT": 4, "STICKY_PROBABILITY": 0}
-                    exec(compile(ast.Module(body=functions, type_ignores=[]), "<pinned-A-final-gates>", "exec"), namespace)
-                    native_config = {**original, "evaluation_seeds": list(range(1000, 1020))}
-                    namespace["validate_action_protocol"](native_config)
-                    namespace["validate_final_seeds"](native_config, set(range(24)))
-                    with self.assertRaises(ValueError):
-                        namespace["validate_final_seeds"]({**native_config, "evaluation_seeds": [0]}, set(range(24)))
-                    namespace["validate_final_seeds"]({**native_config, "game": "kangaroo", "evaluation_seeds": [0]}, set(range(24)))
-                    self.assertEqual(provenance["method_contract"]["source_family_final_exception"],
-                        {"game": "kangaroo", "sticky_probability": 0, "exact_seeds": [0], "development_overlap": True})
+                functions = [node for node in supervisor.body if isinstance(node, ast.FunctionDef)
+                             and node.name in ("validate_final_seeds", "validate_action_protocol")]
+                namespace = {"ACTION_REPEAT": 4, "STICKY_PROBABILITY": 0}
+                exec(compile(ast.Module(body=functions, type_ignores=[]), "<pinned-A-final-gates>", "exec"), namespace)
+                native_config = {**original, "evaluation_seeds": list(range(1000, 1020))}
+                namespace["validate_action_protocol"](native_config)
+                namespace["validate_final_seeds"](native_config, set(range(24)))
+                with self.assertRaises(ValueError):
+                    namespace["validate_final_seeds"]({**native_config, "evaluation_seeds": [0]}, set(range(24)))
+                namespace["validate_final_seeds"]({**native_config, "game": "kangaroo", "evaluation_seeds": [0]}, set(range(24)))
+                self.assertEqual(provenance["method_contract"]["source_family_final_exception"],
+                    {"game": "kangaroo", "sticky_probability": 0, "exact_seeds": [0], "development_overlap": True})
 
     def test_a32_keeps_exact_private_start_context_and_a3_budget(self):
         declared = profile("a32")

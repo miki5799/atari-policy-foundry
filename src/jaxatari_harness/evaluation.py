@@ -106,8 +106,6 @@ def summarize(rows, *, profile=None, expected_seeds=None):
             operational_censored=sum(r.get('outcome')=='operational_timeout' for r in rows),
             natural_hns_mean_percent=100*(mean-reference[0])/(reference[1]-reference[0]) if natural and reference else None,
             hns_reference_status='available' if reference else 'unavailable; raw return only')
-        if not profile.get('hns_reference_status_field', True):
-            result.pop('hns_reference_status')
     return result
 
 

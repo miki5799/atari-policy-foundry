@@ -17,7 +17,6 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from .projection import Projector
-from .legacy_snapshots import LegacySnapshots
 
 ACTION_NAMES = ("NOOP", "FIRE", "UP", "RIGHT", "LEFT", "DOWN", "UPRIGHT", "UPLEFT", "DOWNRIGHT", "DOWNLEFT", "UPFIRE", "RIGHTFIRE", "LEFTFIRE", "DOWNFIRE", "UPRIGHTFIRE", "UPLEFTFIRE", "DOWNRIGHTFIRE", "DOWNLEFTFIRE")
 # Added bindings: f00d4e95869338cc282c772eca804678339b4096 (DonkeyKong),
@@ -80,7 +79,7 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
     return advance
 
 
-class Runtime(LegacySnapshots):
+class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
                  startup_noops=None, native_seed_mapping="v4-split-first"):
         if game not in CLASSES: raise ValueError("unsupported game")
@@ -132,7 +131,6 @@ class Runtime(LegacySnapshots):
     def fork(self):
         """Independent mutable episode state, shared pure JIT kernel and sensor."""
         child = copy.copy(self)
-        child._reset_legacy_snapshots()
         child.total_native_frames = child.total_decisions = 0
         child._state, child._done = None, True
         return child

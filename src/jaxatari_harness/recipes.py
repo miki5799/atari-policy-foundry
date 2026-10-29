@@ -135,9 +135,6 @@ def validate_profile(profile):
     if profile.get("research_artifacts_required") != bool(profile.get("completion", {}).get("required_artifacts")):
         raise ValueError("inconsistent research artifact contract")
     contracts = {
-        "minimal-v1": ("single-file", {"exploration"}, {"evaluation", "probe"}),
-        "baseline-a": ("single-file", {"exploration", "validation-a", "validation-b"},
-                       {"evaluation", "sessions"}),
         "sessions-v3": ("single-file", {"exploration"},
                         {"evaluation", "sessions", "public-history", "checkpoints", "probe"}),
         "classic-v4": ("single-file", {"exploration", "model-validation", "promotion"},
@@ -148,20 +145,12 @@ def validate_profile(profile):
                              {"evaluation", "sessions", "public-history", "checkpoints",
                               "instruments", "repair", "policy-bundle"}),
     }
-    for api, capability in (("discovery-v413", "discovery"), ("hypotheses-v414", "hypotheses")):
-        policy, panels, capabilities = contracts["instruments-v412"]
-        contracts[api] = (policy, panels, capabilities | {capability})
+    policy, panels, capabilities = contracts["instruments-v412"]
+    contracts["hypotheses-v414"] = (policy, panels, capabilities | {"hypotheses"})
     expected_history = "per-million-frames" if profile.get("public_api") == "hypotheses-v414" else "fixed-512mib"
-    allowed_history = {"fixed-256mib","fixed-512mib"} if profile.get("public_api") == "sessions-v3" else {expected_history}
-    if profile.get("public_api") == "sessions-v3" and (type(profile.get("asynchronous_evaluation")) is not bool or profile.get("evaluation_protocol") != "pool-retained"):
+    allowed_history = {expected_history}
+    if profile.get("public_api") == "sessions-v3" and (profile.get("asynchronous_evaluation") is not True or profile.get("evaluation_protocol") != "pool-retained"):
         raise ValueError("invalid session evaluation contract")
-    if profile.get('public_api') == 'minimal-v1':
-        allowed_history = {None}
-        minimal = profile.get('minimal_contract')
-        if (not isinstance(minimal, dict) or set(minimal) != {'checkpoint_windows','isolated_preflight'}
-                or minimal['checkpoint_windows'] not in ('fixed','selectable')
-                or type(minimal['isolated_preflight']) is not bool):
-            raise ValueError('invalid minimal capability contract')
     if current_information:
         allowed_history = {'bounded-durable-foundation'}
     if profile.get("history_capacity") not in allowed_history:
@@ -244,8 +233,8 @@ def validate_profile(profile):
             raise ValueError('unsupported deterministic Donkey Kong contract')
         panels = {'exploration'}
     if profile.get('deterministic_pong_contract') is not None:
-        allowed = {f'{family}-pong-deterministic-v1' for family in ('v42','v412','v413','v414')}
-        kind = 'exploration' if profile.get('public_api') == 'classic-v4' else 'development_pool'
+        allowed = {f'{family}-pong-deterministic-v1' for family in ('v412','v414')}
+        kind = 'development_pool'
         if (profile.get('id') not in allowed
                 or profile != json.loads((PROFILE_ROOT / (profile['id'] + '.json')).read_text())
                 or profile['game'] != 'pong' or profile['sticky_probability'] != 0

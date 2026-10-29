@@ -50,34 +50,14 @@
     "history_branch": "history/2026-10-08/frostbite-v4"
   },
   {
-    "original_branch": "frostbite-v4.1",
-    "commit": "2b67acdbed7441c676934301c99c81a8e1cd385a",
-    "history_branch": "history/2026-10-08/frostbite-v4.1"
-  },
-  {
     "original_branch": "frostbite-v4.1.2",
     "commit": "fd49d4758af80ab06dcd0126d7086dac9b158a8b",
     "history_branch": "history/2026-10-08/frostbite-v4.1.2"
   },
   {
-    "original_branch": "frostbite-v4.1.3",
-    "commit": "03a6074aa7877a1aa66e1cdf3c304c0b91c4584f",
-    "history_branch": "history/2026-10-08/frostbite-v4.1.3"
-  },
-  {
     "original_branch": "frostbite-v4.1.4",
     "commit": "6c79d7f4279114ffd3af492fcdab67ed4276cfa9",
     "history_branch": "history/2026-10-08/frostbite-v4.1.4"
-  },
-  {
-    "original_branch": "frostbite-v4.2",
-    "commit": "2f9aa025ce638a9378c774a3ac1be6ae4595d5ed",
-    "history_branch": "history/2026-10-08/frostbite-v4.2"
-  },
-  {
-    "original_branch": "frostbite-v5",
-    "commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
-    "history_branch": "history/2026-10-08/frostbite-v5"
   },
   {
     "original_branch": "jaxatari",
@@ -88,11 +68,6 @@
     "original_branch": "jaxatari-asterix-v2",
     "commit": "98059e74c84bf253352a4858da6ce8691debac00",
     "history_branch": "history/2026-10-08/jaxatari-asterix-v2"
-  },
-  {
-    "original_branch": "jaxatari-baseline-A",
-    "commit": "b53e682acf40af69c83e21990441b2845e2fa9d4",
-    "history_branch": "history/2026-10-08/jaxatari-baseline-A"
   },
   {
     "original_branch": "jaxatari-baseline-A2",
@@ -120,16 +95,6 @@
     "history_branch": "history/2026-10-08/jaxatari-frostbite"
   },
   {
-    "original_branch": "jaxatari-frostbite-v3",
-    "commit": "e09861665f36e0d840a0dc77dcf1b9209b2a1b12",
-    "history_branch": "history/2026-10-08/jaxatari-frostbite-v3"
-  },
-  {
-    "original_branch": "jaxatari-frostbite-v3-sol-high-20260907-01",
-    "commit": "abdf69229024250355bd109ab501fe0a69125d2b",
-    "history_branch": "history/2026-10-08/jaxatari-frostbite-v3-sol-high-20260907-01"
-  },
-  {
     "original_branch": "jaxatari-kangaroo",
     "commit": "f03edca1b5704ef54bd3819321115a56d4f999f7",
     "history_branch": "history/2026-10-08/jaxatari-kangaroo"
@@ -150,34 +115,9 @@
     "history_branch": "history/2026-10-08/jaxatari-pong"
   },
   {
-    "original_branch": "jaxatari-scaffold-v2",
-    "commit": "fd157da1fd88b0b2d412b1f1da1df73304790334",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v2"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v3",
-    "commit": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v3"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v3.0.1",
-    "commit": "c3175adb24a8c14735f7804d7ffbfb933db88634",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v3.0.1"
-  },
-  {
     "original_branch": "jaxatari-scaffold-v4",
     "commit": "98577979e7df84e2a47184a0d013ef7a005cec17",
     "history_branch": "history/2026-10-08/jaxatari-scaffold-v4"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v4.1",
-    "commit": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v4.1-ocatari",
-    "commit": "92c1fce0b90a5fe5c32187fd6a1d3e3749afda72",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1-ocatari"
   },
   {
     "original_branch": "jaxatari-scaffold-v4.1.2",
@@ -190,24 +130,9 @@
     "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.2-20M"
   },
   {
-    "original_branch": "jaxatari-scaffold-v4.1.3",
-    "commit": "bdca59ecd22f612bdbbcba28b57cf141cf48a11b",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.3"
-  },
-  {
     "original_branch": "jaxatari-scaffold-v4.1.4",
     "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
     "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.1.4"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v4.2",
-    "commit": "7861abd8d8350eadded7097b1cf868de57d2190c",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v4.2"
-  },
-  {
-    "original_branch": "jaxatari-scaffold-v5",
-    "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-    "history_branch": "history/2026-10-08/jaxatari-scaffold-v5"
   },
   {
     "original_branch": "jaxatari-scaffold-v5.1",
@@ -223,16 +148,6 @@
     "original_branch": "jaxatari-scaffold-v5.2",
     "commit": "6b16431706f7fd5aa723be18794ed5010e074ea0",
     "history_branch": "history/2026-10-08/jaxatari-scaffold-v5.2"
-  },
-  {
-    "original_branch": "jaxatari-v2-frostbite",
-    "commit": "b953377fdf1f2cf3982776a051f8edd36bc8d0fb",
-    "history_branch": "history/2026-10-08/jaxatari-v2-frostbite"
-  },
-  {
-    "original_branch": "kangaroo-v5",
-    "commit": "981cf6747ef82cbf839bbe6a48c1ca992130c120",
-    "history_branch": "history/2026-10-08/kangaroo-v5"
   },
   {
     "original_branch": "kangaroo-v5.1",
@@ -258,16 +173,6 @@
     "original_branch": "maintenance/jaxatari-system-assets-20260928",
     "commit": "a5a6f7626a9ca3bffe4f6409cf4e89dc3b34c5cd",
     "history_branch": "history/2026-10-08/maintenance/jaxatari-system-assets-20260928"
-  },
-  {
-    "original_branch": "montezuma-v3.0.1",
-    "commit": "d9b8c807709cad28bf4681fcf32b51d2105f234b",
-    "history_branch": "history/2026-10-08/montezuma-v3.0.1"
-  },
-  {
-    "original_branch": "montezuma-v5",
-    "commit": "b46799bbbead5104d187af9ee2c7fa8d8e9de06c",
-    "history_branch": "history/2026-10-08/montezuma-v5"
   },
   {
     "original_branch": "montezuma-v5.1",
@@ -308,21 +213,6 @@
     "original_branch": "mspacman-v4-sticky-ablation-20260911",
     "commit": "94313d0a3baabf722baf9d8884378e3ecb8e23c2",
     "history_branch": "history/2026-10-08/mspacman-v4-sticky-ablation-20260911"
-  },
-  {
-    "original_branch": "mspacman-v4.2",
-    "commit": "296473f699b28f8c3efaffe7eb9dbca81db58bd1",
-    "history_branch": "history/2026-10-08/mspacman-v4.2"
-  },
-  {
-    "original_branch": "mspacman-v42-cont-20260911",
-    "commit": "f0928a832a78321b1cb4b2c5824e7d6b06336517",
-    "history_branch": "history/2026-10-08/mspacman-v42-cont-20260911"
-  },
-  {
-    "original_branch": "mspacman-v5",
-    "commit": "9b75cbf32b97360cc7c4ce31047905b840b0a069",
-    "history_branch": "history/2026-10-08/mspacman-v5"
   },
   {
     "original_branch": "mspacman-v5.1",
@@ -400,19 +290,9 @@
     "history_branch": "history/2026-10-08/run/privateeye/2026-08-30"
   },
   {
-    "original_branch": "seaquest-v4.1",
-    "commit": "f66c80148da894d2173839d1251df12b17ea2030",
-    "history_branch": "history/2026-10-08/seaquest-v4.1"
-  },
-  {
     "original_branch": "seaquest-v4.1.2",
     "commit": "3582b9697a03cb691d942dfef9653e4c45e300da",
     "history_branch": "history/2026-10-08/seaquest-v4.1.2"
-  },
-  {
-    "original_branch": "seaquest-v4.1.3",
-    "commit": "a3d7dca15a0bad90d02944f723530c0840c143cb",
-    "history_branch": "history/2026-10-08/seaquest-v4.1.3"
   },
   {
     "original_branch": "seaquest-v4.1.4",
@@ -433,11 +313,6 @@
     "original_branch": "seaquest-v4.1.4-continuation",
     "commit": "d5118079f48c5f3b6c9b6abab7b10f7d100d67c5",
     "history_branch": "history/2026-10-08/seaquest-v4.1.4-continuation"
-  },
-  {
-    "original_branch": "seaquest-v4.2",
-    "commit": "b665953f5edd20942328d25766b0b35c9fbbfe98",
-    "history_branch": "history/2026-10-08/seaquest-v4.2"
   },
   {
     "original_branch": "source/asterix/main",

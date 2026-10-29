@@ -1,0 +1,14 @@
+{
+  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/asterix-20m-selected-seed-20261027-restart01",
+  "run_id": "asterix-20m-selected-seed-20261027-restart01",
+  "run_kind": "supplemental_selected_seed_evaluation",
+  "game": "asterix",
+  "seed_reuse": [
+    850019
+  ],
+  "parent_run_id": "jaxatari-asterix-sol-high-20260907-01",
+  "restarted_from": "asterix-20m-selected-seed-20261026",
+  "status": "reserved",
+  "config_sha256": "7e09b2a8ab39095bb09b02c12b594de972f7bb27fba7c03c563373c2daa49dea",
+  "reserved_at": "2026-10-27T08:26:41.024874+00:00"
+}

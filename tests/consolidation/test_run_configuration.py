@@ -71,6 +71,11 @@ class Configuration(unittest.TestCase):
                     value['method']['rollout_frames'] = 40000
                 recipe = compile_run(value)
                 profile = recipe.as_dict()['profile']
+                if name == 'sessions':
+                    self.assertEqual(profile['capsule']['assets'], 'v302-frostbite-source-v1')
+                    self.assertTrue(profile['asynchronous_evaluation'])
+                    self.assertEqual(profile['evaluation_protocol'], 'pool-retained')
+                    self.assertEqual(profile['history_capacity'], 'fixed-512mib')
                 validate_contract(profile)
                 capsule = Path(temp)/name
                 manifest = export(recipe, capsule)
@@ -86,6 +91,12 @@ class Configuration(unittest.TestCase):
                     environment = importlib.util.module_from_spec(spec); spec.loader.exec_module(environment)
                 environment.evaluate()
                 self.assertEqual(module.exchange.call_args.args[0]['seeds'], [0])
+                if name == 'sessions':
+                    module.exchange.return_value = {'ok': True, 'result': {'job': 'fixture', 'policy_sha256': 'a'*64}}
+                    with patch.dict(sys.modules, {'lab': module}):
+                        environment.submit_evaluation(seeds=[0], max_decisions=1)
+                    self.assertEqual(module.exchange.call_args.args[0]['op'], 'evaluation')
+                    self.assertEqual(module.exchange.call_args.args[0]['method'], 'submit')
                 if name == 'rollout':
                     boundary = InteractionBoundary(profile['interaction_contract'])
                     self.assertEqual(module.ROLLOUT_DECISIONS, boundary.max_decisions)

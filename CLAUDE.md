@@ -1,1 +1,0 @@
-Read [AGENTS.md](AGENTS.md), then [PROJECT_STATE.md](PROJECT_STATE.md).

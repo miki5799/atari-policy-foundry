@@ -16,9 +16,7 @@ from jaxatari_harness.preparation import reserve, load_reserved
 PROFILE_ALIASES = {
     'kingkong-fixed0-free':'study-experiment-free-kingkong-fixed0-v1',
     'kingkong-fixed0-rollout':'study-experiment-rollout-kingkong-fixed0-v1',
-    'pong':'v42-pong-deterministic-v1',
     'pong-instruments':'v412-pong-deterministic-v1',
-    'pong-discovery':'v413-pong-deterministic-v1',
     'pong-hypotheses':'v414-pong-deterministic-v1',
     'donkeykong':'a32-donkeykong-deterministic-v1',
     'donkeykong-free':'study-experiment-free-donkeykong-deterministic-v1',

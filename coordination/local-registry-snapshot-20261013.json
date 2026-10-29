@@ -9,44 +9,14 @@
     "next_seed": 100001788,
     "namespace_note": "New standard launcher exclusively reserves >=100000000. Legacy panels remain in main ledger; bootstrap inspected ledger and retained registered-worktree run configs/reservations on 2026-09-16. Legacy entries are pointers only. External launches/imports must reconcile before use.",
     "runs": {
-      "jaxatari-mspacman-v42-sol-xhigh-20260910-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-v4.2/.local/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260910-01"
-      },
-      "jaxatari-frostbite-v3-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/archives/jaxatari-frostbite-v3-sol-high-20260907-01"
-      },
-      "jaxatari-frostbite-v3-sol-high-20260907-02-continuation": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-frostbite-v3/.local/jaxatari/runs/jaxatari-frostbite-v3-sol-high-20260907-02-continuation"
-      },
-      "jaxatari-montezuma-v301-sol-xhigh-20260908-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-montezuma-v301-sol-xhigh-20260908-01"
-      },
-      "jaxatari-mspacman-v301-sol-xhigh-20260908-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-mspacman-v301-sol-xhigh-20260908-01"
-      },
-      "jaxatari-frostbite-v41-sol-xhigh-20260914-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4.1/.local/jaxatari/runs/jaxatari-frostbite-v41-sol-xhigh-20260914-01"
-      },
       "jaxatari-frostbite-v412-sol-xhigh-20260915-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4.1.2/.local/jaxatari/runs/jaxatari-frostbite-v412-sol-xhigh-20260915-01"
-      },
-      "jaxatari-frostbite-v413-sol-xhigh-20260915-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4.1.3/.local/jaxatari/runs/jaxatari-frostbite-v413-sol-xhigh-20260915-01"
-      },
-      "jaxatari-seaquest-v41-sol-xhigh-20260915-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1/.local/jaxatari/runs/jaxatari-seaquest-v41-sol-xhigh-20260915-01"
       },
       "jaxatari-seaquest-v412-sol-xhigh-20260915-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.2/.local/jaxatari/runs/jaxatari-seaquest-v412-sol-xhigh-20260915-01-superseded-folds"
       },
-      "jaxatari-seaquest-v413-sol-xhigh-20260915-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.3/.local/jaxatari/runs/jaxatari-seaquest-v413-sol-xhigh-20260915-01-superseded-folds"
-      },
       "jaxatari-seaquest-v412-sol-xhigh-20260915-02": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.2/.local/jaxatari/runs/jaxatari-seaquest-v412-sol-xhigh-20260915-02"
-      },
-      "jaxatari-seaquest-v413-sol-xhigh-20260915-02": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.3/.local/jaxatari/runs/jaxatari-seaquest-v413-sol-xhigh-20260915-02"
       },
       "jaxatari-seaquest-v414-sol-xhigh-20260915-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.1.4/.local/jaxatari/runs/jaxatari-seaquest-v414-sol-xhigh-20260915-01"
@@ -75,12 +45,6 @@
       "jaxatari-frostbite-v4-sol-high-20260908-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4/.local/jaxatari/runs/jaxatari-frostbite-v4-sol-high-20260908-01"
       },
-      "jaxatari-montezuma-v5-sol-xhigh-20260908-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/montezuma-v5/.local/jaxatari/runs/jaxatari-montezuma-v5-sol-xhigh-20260908-01"
-      },
-      "jaxatari-kangaroo-v5-sol-xhigh-20260908-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/kangaroo-v5/.local/jaxatari/runs/jaxatari-kangaroo-v5-sol-xhigh-20260908-01"
-      },
       "jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/kangaroo-v5.1/.local/jaxatari/runs/jaxatari-kangaroo-v51-sol-xhigh-20260908-02-continuation"
       },
@@ -102,17 +66,8 @@
       "jaxatari-mspacman-ocopt-luna-compact-20260912-r1": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-luna-compact-20260912-r1"
       },
-      "jaxatari-frostbite-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-frostbite-sol-high-20260907-01"
-      },
-      "jaxatari-v2-frostbite-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-v2-frostbite-sol-high-20260907-01"
-      },
       "jaxatari-mspacman-ocopt-sol-full-recovery-20260913": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-sol-recovery-20260913/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-full-recovery-20260913"
-      },
-      "jaxatari-kangaroo-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-kangaroo-sol-high-20260907-01"
       },
       "jaxatari-mspacman-ocopt-terra-compact-20260912-r1": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-terra-compact-20260912-r1"
@@ -126,26 +81,14 @@
       "jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-opencode-integrated-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-integrated-sol-xhigh-20260912-01"
       },
-      "jaxatari-seaquest-v42-sol-xhigh-20260911-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/seaquest-v4.2/.local/jaxatari/runs/jaxatari-seaquest-v42-sol-xhigh-20260911-01"
-      },
       "jaxatari-mspacman-ocopt-terra-compact-20260912-r2": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-terra-compact-20260912-r2"
       },
       "jaxatari-mspacman-ocopt-sol-compact-20260912-r2": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r2"
       },
-      "jaxatari-asterix-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-frostbite/.local/jaxatari/runs/jaxatari-asterix-sol-high-20260907-01"
-      },
-      "jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-v42-cont-20260911/.local/jaxatari/runs/jaxatari-mspacman-v42-sol-xhigh-20260911-02-cont"
-      },
       "jaxatari-mspacman-ocopt-sol-compact-20260912-r1": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/opencode-scaffold-optimization-20260912/.local/jaxatari/runs/jaxatari-mspacman-ocopt-sol-compact-20260912-r1"
-      },
-      "jaxatari-frostbite-v42-sol-xhigh-20260911-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/frostbite-v4.2/.local/jaxatari/runs/jaxatari-frostbite-v42-sol-xhigh-20260911-01"
       },
       "jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-opencode-reimagined-20260912/.local/jaxatari/runs/jaxatari-mspacman-opencode-reimagined-sol-xhigh-20260912-01"
@@ -158,69 +101,6 @@
       },
       "jaxatari-mspacman-v4-sol-xhigh-20260911-02": {
         "path": "<local-research-checkout>/.local/jaxatari/worktrees/mspacman-v4-replicate-20260911/.local/jaxatari/runs/jaxatari-mspacman-v4-sol-xhigh-20260911-02"
-      },
-      "jaxatari-pong-sol-high-20260907-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/worktrees/jaxatari-pong/.local/jaxatari/runs/jaxatari-pong-sol-high-20260907-01"
-      },
-      "jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-mspacman-baseline-a-sol-xhigh-20260923-01",
-        "game": "mspacman",
-        "evaluation_seeds": [
-          100000000,
-          100000001,
-          100000002,
-          100000003,
-          100000004,
-          100000005,
-          100000006,
-          100000007,
-          100000008,
-          100000009,
-          100000010,
-          100000011,
-          100000012,
-          100000013,
-          100000014,
-          100000015,
-          100000016,
-          100000017,
-          100000018,
-          100000019
-        ],
-        "scaffold_version": "jaxatari-baseline-A",
-        "source_commit": "b53e682acf40af69c83e21990441b2845e2fa9d4",
-        "status": "prepared",
-        "config_sha256": "675dc203220734d448c5fcfc530f97ebf7701878d937bc1e7693dcbae66d761a"
-      },
-      "jaxatari-frostbite-baseline-a-sol-high-20260923-01": {
-        "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-frostbite-baseline-a-sol-high-20260923-01",
-        "game": "frostbite",
-        "evaluation_seeds": [
-          100000020,
-          100000021,
-          100000022,
-          100000023,
-          100000024,
-          100000025,
-          100000026,
-          100000027,
-          100000028,
-          100000029,
-          100000030,
-          100000031,
-          100000032,
-          100000033,
-          100000034,
-          100000035,
-          100000036,
-          100000037,
-          100000038,
-          100000039
-        ],
-        "scaffold_version": "jaxatari-baseline-A",
-        "source_commit": "b53e682acf40af69c83e21990441b2845e2fa9d4",
-        "status": "prepared",
-        "config_sha256": "4606765dbdd80cb6417de22b3a06c0d328727529266f7ac547754bab28910e34"
       },
       "jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01": {
         "path": "<local-research-checkout>/.local/jaxatari/runs/jaxatari-mspacman-baseline-a2-sol-xhigh-20260923-01",

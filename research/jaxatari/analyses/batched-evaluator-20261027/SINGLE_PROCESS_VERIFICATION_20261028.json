@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scope": "Retained-source arithmetic and documentation validation only",
+  "source_hashes": 6,
+  "games": 3,
+  "local_links": 14,
+  "original_ledger_entries_unchanged": true,
+  "historical_and_active_project_state_entries_unchanged": true,
+  "new_native_frames": 0,
+  "new_policy_calls": 0,
+  "new_reservations": 0,
+  "initial_script_issue": "Historical Metal timing object is named stages, not checks; corrected before generating output. No simulator or policy execution occurred."
+}

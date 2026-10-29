@@ -14,7 +14,7 @@ from jaxatari_harness.execution import execute
 from jaxatari_harness.capabilities.experiments import ExperimentError
 from jaxatari_harness.preparation import require_profile_route
 
-FAMILIES=('v42','v412','v413','v414')
+FAMILIES=('v412','v414')
 ROOT=Path(__file__).resolve().parents[2]
 
 class Backend(OriginalBackend):
@@ -38,12 +38,12 @@ class Evaluator:
         return {'synthetic':True,'episodes':[{'seed':seeds[0],'status':'completed','outcome':'game_over','return':1.}]}
 
 class DeterministicPong(unittest.TestCase):
-    def test_four_source_specific_successors_export_and_finish_without_folds(self):
+    def test_source_specific_successors_export_and_finish_without_folds(self):
         with tempfile.TemporaryDirectory() as temp:
             for family in FAMILIES:
                 name=f'{family}-pong-deterministic-v1'
                 recipe=resolve(name,model='fixture',reasoning_effort='fixture');p=recipe.as_dict()['profile']
-                kind='exploration' if family=='v42' else 'development_pool'
+                kind='development_pool'
                 self.assertEqual(p['panels'],{kind:[0]});self.assertEqual(p['final_panel_size'],1)
                 self.assertEqual(p['completion']['required_folds'],{})
                 capsule=Path(temp)/(family+'-preview');export(recipe,capsule)
@@ -60,9 +60,9 @@ class DeterministicPong(unittest.TestCase):
                 with self.assertRaises(ValueError):validate_profile(p)
 
     def test_historical_and_randomized_pong_profiles_preserved(self):
-        for family in (*FAMILIES,'v41','v5','v52'):
+        for family in (*FAMILIES,'v512','v52'):
             p=resolve(f'{family}-pong-source-v1',model='fixture',reasoning_effort='fixture').as_dict()['profile']
-            self.assertEqual(p['final_panel_size'],100 if family=='v5' else 20)
+            self.assertEqual(p['final_panel_size'],20)
             self.assertNotIn('deterministic_pong_contract',p)
 
     def test_future_only_dispatch_and_separate_admission(self):
@@ -72,13 +72,13 @@ class DeterministicPong(unittest.TestCase):
             for cmd in ('inspect','reserve','start'):
                 self.assertEqual(module.future_start_route('core',[cmd,f'{family}-pong-source-v1']),
                     ('pong',[cmd,f'{family}-pong-deterministic-v1']))
-        for args in (['execute','/retained/run'],['status','old-run'],['start','v41-pong-source-v1']):
+        for args in (['execute','/retained/run'],['status','old-run']):
             self.assertEqual(module.future_start_route('core',args),('core',args))
         with self.assertRaisesRegex(ValueError,'New deterministic Pong'):
             module.future_start_route('standard',['start','--game','pong'])
         routes={'supported_sources':{'core':{'commit':'old','admitted_profiles':['old']},
-            'pong':{'commit':'new','admitted_profiles':['v42-pong-deterministic-v1']}}}
+            'pong':{'commit':'new','admitted_profiles':['v412-pong-deterministic-v1']}}}
         with patch.object(Path,'read_text',return_value=json.dumps(routes)):
             require_profile_route(Path('/unused'),'old',{'id':'old'})
-            require_profile_route(Path('/unused'),'new',{'id':'v42-pong-deterministic-v1'})
+            require_profile_route(Path('/unused'),'new',{'id':'v412-pong-deterministic-v1'})
             with self.assertRaises(ValueError):require_profile_route(Path('/unused'),'new',{'id':'old'})

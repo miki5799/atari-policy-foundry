@@ -1,9 +1,13 @@
 """Render the reviewed literature map from its row-level evidence."""
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 data = json.loads((ROOT / "scores.json").read_text())
+extensions = data.get("extensions", [])
+game_count = len(data["rows"])
+assert game_count == len({row["game"] for row in data["rows"]})
 
 
 def number(value):
@@ -15,7 +19,7 @@ def linked(label, source):
 
 
 def result(entry, missing="Not verified"):
-    if entry.get("score") is None:
+    if not entry or entry.get("score") is None:
         return missing
     return linked(f"{number(entry['score'])} — {entry['method']}", entry["source"])
 
@@ -24,7 +28,10 @@ lines = [
     "# ALE reinforcement-learning high-score map",
     "",
     "Compiled on **26 October 2026** by a **GPT-6-Luna research agent**, with parent review. "
-    "The map covers all twenty games in our retained gameplay inventory. Scores are the highest "
+    + ("Extended on **27 October 2026** with local references and web research for sixteen requested games. " if extensions else "")
+    + f"The map covers {game_count} games: the original twenty from our retained gameplay inventory"
+    + (" and sixteen additional research requests. " if extensions else ". ")
+    + "Inclusion of an additional game does not imply that we have played it. Scores are the highest "
     "published policy results located **among the surveyed sources**, not a certified exhaustive "
     "or current world leaderboard. Methods use different training amounts and evaluation contracts.",
     "",
@@ -34,7 +41,7 @@ lines = [
     "Original record settings are not supplied in the historical table, so record comparisons "
     "are descriptive. These are Atari 2600/ALE titles; arcade-machine records are not substituted.",
     "",
-    "## Twenty-game map",
+    f"## {game_count}-game map",
     "",
     "Each linked score names its method or record source. Full candidate values, source table "
     "locations and available protocol details are in [scores.json](scores.json). "
@@ -43,7 +50,7 @@ lines = [
     "| Game | ALE policy score · method | Standard Atari100K score · method | Human high score reported in source | HNS human reference | HNS random reference |",
     "|---|---:|---:|---:|---:|---:|",
 ]
-for row in data["rows"]:
+for row in sorted(data["rows"], key=lambda row: row["game"].casefold()):
     selected = row["ale_rl_best_verified_found"]
     candidates = [c["score"] for c in row["ale_rl_candidates_surveyed"]
                   if c.get("eligible_for_policy_max") and c.get("score") is not None]
@@ -71,8 +78,9 @@ lines += [
     "**Atari100K counts training interactions:** 100,000 environment steps with repeat four "
     "correspond to 400,000 native game frames. This is separate from the number of frames "
     "allowed in an evaluation episode. The standard column excludes extra offline datasets "
-    "and externally pretrained models. It uses original EfficientZero V2, STORM and PaMoRL "
-    "tables plus the comparison baselines identified in the JSON; BBF values are reproduced "
+    "and externally pretrained models. Cases with unverified warm-up accounting are also "
+    "separate. It uses original EfficientZero, EfficientZero V2, STORM and PaMoRL "
+    "tables, CURL's original table and the comparison baselines identified in the JSON; BBF values are reproduced "
     "in PaMoRL Appendix I, Table 9. EfficientZero V2's original Pong result is 20.8; the "
     "2026 comparison reports it as 21, so the original value is retained.",
     "",
@@ -97,11 +105,12 @@ lines += [
     "Pitfall's displayed score and accumulated reward also require care because the displayed "
     "score starts at 2,000; human records and ALE returns are retained as their sources report them.",
     "",
-    "## Additional-data results reported with 100K online interactions",
+    "## Additional-data and unverified-budget 100K reports",
     "",
     "These are kept outside the standard Atari100K column because the methods use offline "
-    "data, pretraining or hybrid training. Scores below are entries in the surveyed ACL 2026 "
-    "comparison, not evidence of a 100K total-data budget or a harmonized evaluation protocol.",
+    "data, pretraining, demonstrations or hybrid training, or because warm-up data accounting "
+    "was not verified. They are source-specific reports, not evidence of a 100K total-data "
+    "budget or a harmonized evaluation protocol.",
     "",
     "| Game | Additional-data score · method |",
     "|---|---:|",
@@ -121,9 +130,8 @@ lines += [
     "Human records never replace that denominator. Arithmetic normalization does not make "
     "different horizons, settings or simulator versions equivalent.",
     "",
-    "No qualifying aggregate ALE policy score was verified for **Donkey Kong or King Kong** "
-    "in this bounded survey. They also have no standard Atari100K entry or Atari57 HNS pair. "
-    "King Kong's human high score remains unverified. This does not assert that no result exists. "
+    "Missing ALE policy scores and missing Atari57 HNS pairs are marked in the table rather "
+    "than replaced with zero. This bounded survey does not establish that no other result exists. "
     "Donkey Kong's 302,500 is a documented Atari 2600 community score, not an official world record. "
     "The record archive additionally lists Pitfall 114,000 and Private Eye 252,400 (Game 5); "
     "these setting-specific records remain separate in the JSON.",
@@ -139,6 +147,7 @@ lines += [
     "- [MuZero](" + data["sources"]["muzero"] + "), supplement Table S1: original large-data scores.",
     "- [Go-Explore author-hosted Nature paper](" + data["sources"]["go_explore"] + "): robustified-policy and exploration results.",
     "- [EfficientZero V2](" + data["sources"]["efficientzero_v2"] + "), Table 1: original Atari100K results.",
+    "- [EfficientZero](" + data["sources"]["efficientzero"] + "), main Table 1 and supplementary Table 5: separately reported Breakout values.",
     "- [STORM](" + data["sources"]["storm"] + "), Table 2: original Atari100K results and evaluation statistics.",
     "- [PaMoRL](" + data["sources"]["pamorl_2024"] + "), Table 2 and Appendix I/Table 9: own results and baseline comparison.",
     "- [RLPD-GX](" + data["sources"]["rlpdgx_2026"] + "), Table 1: online/offline/hybrid comparison, separated by data access here.",
@@ -147,4 +156,70 @@ lines += [
     "Rebuild this report with `python3 build_report.py`. No games, training runs or evaluations "
     "were executed for this literature map.",
 ]
+if extensions:
+    lines += [
+        "",
+        "## Extension and local references — 27 October 2026",
+        "",
+        "The screenshot contributed Fishing Derby, Asteroids, Amidar, Haunted House, Flag Capture, "
+        "Breakout, Freeway, Enduro, Tennis and Phoenix. Bank Heist and Gravitar were already present. "
+        "The additional written request contributed Boxing, Gopher, Robotank, Stargunner "
+        "(‘Star gunner’), Skiing and Yars' Revenge. The original twenty data records are retained.",
+        "",
+        "The extension compiles existing local literature references as well as web evidence. "
+        "Local JAXAtari or modified-game results remain separate from eligible ALE policy scores. "
+        "See the [local reference index](LOCAL_REFERENCES.md), "
+        "[extension evidence](extension-20261027.json) and "
+        "[research notes](EXTENSION_NOTES_20261027.md).",
+        "",
+        "Freeway needs special care: STORM's reported 34 uses a pretrained DQN trajectory; "
+        "its no-demonstration result is 0. PaMoRL's 33.8 uses a prefilled UP-action buffer "
+        "whose budget accounting was not established. Those results are kept outside the "
+        "strict standard column. The selected standard result is the highest eligible "
+        "remaining candidate, [CURL at 26.7](https://proceedings.mlr.press/v119/laskin20a/laskin20a.pdf), Table 2. See the "
+        "[Freeway protocol review](FREEWAY_PROTOCOL_NOTE_20261027.md). "
+        "For Skiing, higher/less-negative return is better. Historical score scales, "
+        "displayed score and accumulated reward remain source-specific.",
+        "",
+        "Haunted House and Flag Capture have local ESBM JAXAtari paper references of "
+        "113,709 and 16.6 respectively (20,000-frame cap, Table S9). Their ALE policy "
+        "scores, historical human records and Atari57 HNS references remain unverified.",
+    ]
 (ROOT / "README.md").write_text("\n".join(lines) + "\n")
+
+if extensions:
+    def cell(value):
+        return str(value).replace("|", "\\|").replace("\n", " ")
+
+    local_rows = [row for row in data["rows"] if row.get("local_score_references")]
+    count = sum(len(row["local_score_references"]) for row in local_rows)
+    local_lines = [
+        "# Local score references for the 27 October 2026 extension",
+        "",
+        f"{count} retained literature-reference entries across {len(local_rows)} added games. "
+        "These are previously extracted paper results and baselines, not gameplay runs "
+        "performed by this repository. Published scores can have different simulators, "
+        "variants, horizons, metrics and observation contracts. JAXAtari results do not "
+        "enter the ALE maximum merely because a game has the same name.",
+        "",
+        "The main [score map](README.md) contains the separately sourced human/random HNS "
+        "pairs. Row-level provenance, paper-author labels and local source-record IDs are "
+        "preserved in [scores.json](scores.json). Nature DQN values use the retained "
+        "Double-DQN Table 3 reprint and its five-minute protocol.",
+        "",
+        "| Game | Method / paper | Score | Metric | Simulator / variant | Local evidence | Published source |",
+        "|---|---|---:|---|---|---|---|",
+    ]
+    for row in sorted(local_rows, key=lambda row: row["game"].casefold()):
+        for ref in row["local_score_references"]:
+            path = ref["path"]
+            target = os.path.relpath(ROOT.parents[1] / path, ROOT)
+            ids = ref.get("local_source_record_ids", [])
+            label = Path(path).name + (": " + ", ".join(ids) if ids else "")
+            source = linked(ref.get("source_location") or "Source", ref.get("source_url"))
+            local_lines.append("| " + " | ".join(map(cell, [
+                row["game"], f"{ref['method']} / {ref['paper']}",
+                number(ref["score"]), ref["metric"], ref["simulator_variant"],
+                linked(label, target), source,
+            ])) + " |")
+    (ROOT / "LOCAL_REFERENCES.md").write_text("\n".join(local_lines) + "\n")

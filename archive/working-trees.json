@@ -178,18 +178,6 @@
     "checkout_unchanged": true
   },
   {
-    "original_branch": "frostbite-v5",
-    "parent_commit": "09ce9372f3ba57f6b83db97d6333988ec31f2337",
-    "snapshot_branch": "history/2026-10-08/worktree/frostbite-v5",
-    "snapshot_commit": "74e740c41e9339720f56c75ac17a0f1170af7811",
-    "remote_export": true,
-    "tracked_changes": [
-      "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json"
-    ],
-    "added_files": [],
-    "checkout_unchanged": true
-  },
-  {
     "original_branch": "mspacman-v5.1",
     "parent_commit": "8856d86b47050f566283277781dea0f0962963f5",
     "snapshot_branch": "history/2026-10-08/worktree/mspacman-v5.1",

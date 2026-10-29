@@ -1,0 +1,346 @@
+{
+  "status": {
+    "state": "failed",
+    "pid": 53599,
+    "started_at": "2026-10-27T10:54:30.997875+00:00",
+    "completed": 1,
+    "planned": 21,
+    "current": {
+      "condition": "base",
+      "policy": "free",
+      "seed": 100002437
+    },
+    "updated_at": "2026-10-27T10:54:57.866617+00:00",
+    "error": "AssertionError: Original base return did not reproduce; later cells stopped",
+    "finished_at": "2026-10-27T10:54:57.867324+00:00"
+  },
+  "first_cell": {
+    "condition": "base",
+    "policy": "free",
+    "seed": 100002437,
+    "status": "failed",
+    "started_at": "2026-10-27T10:54:57.222782+00:00",
+    "return_scope": "bounded-800K-native-frames",
+    "native_frames": 0,
+    "decisions": 0,
+    "rescues": 0,
+    "life_losses": 0,
+    "first_life_loss": null,
+    "level_visits": [],
+    "return": 0.0,
+    "end": "execution_error",
+    "error": "PolicyError: Sandboxed worker exited or sandbox initialization failed",
+    "finished_at": "2026-10-27T10:54:57.865419+00:00",
+    "seconds": 0.6415795419597998
+  },
+  "qualification": {
+    "status": "passed",
+    "seed": 0,
+    "actual_native_frames": 448,
+    "checks": [
+      {
+        "condition": "base",
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "center_ladders",
+        "before": [
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "after": [
+          {
+            "category": "Ladder",
+            "x": 76,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 76,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 76,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "invert_ladders",
+        "before": [
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "after": [
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "four_ladders",
+        "before": [
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "after": [
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 132,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 20,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 36,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          },
+          {
+            "category": "Ladder",
+            "x": 132,
+            "y": 84,
+            "width": 8,
+            "height": 36,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "spawn_on_second_floor",
+        "before": [
+          {
+            "category": "Player",
+            "x": 23,
+            "y": 148,
+            "width": 8,
+            "height": 24,
+            "hud": false,
+            "orientation": 90,
+            "value": null
+          }
+        ],
+        "after": [
+          {
+            "category": "Player",
+            "x": 23,
+            "y": 52,
+            "width": 8,
+            "height": 24,
+            "hud": false,
+            "orientation": 90,
+            "value": null
+          }
+        ],
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "high_thrown_coconuts",
+        "before": [
+          {
+            "category": "ThrownCoconut",
+            "x": 94,
+            "y": 112,
+            "width": 2,
+            "height": 3,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "after": [
+          {
+            "category": "ThrownCoconut",
+            "x": 94,
+            "y": 95,
+            "width": 2,
+            "height": 3,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "evidence": "Matched synthetic spawn through installed mod method and unchanged public sensor",
+        "actual_native_frames": 64,
+        "status": "passed"
+      },
+      {
+        "condition": "no_thrown_coconut",
+        "before": [
+          {
+            "category": "ThrownCoconut",
+            "x": 94,
+            "y": 95,
+            "width": 2,
+            "height": 3,
+            "hud": false,
+            "orientation": null,
+            "value": null
+          }
+        ],
+        "after": [],
+        "evidence": "Matched synthetic spawn through installed mod method and unchanged public sensor",
+        "actual_native_frames": 64,
+        "status": "passed"
+      }
+    ],
+    "scope": "Qualification only; synthetic fixtures never used for candidate evaluation",
+    "finished_at": "2026-10-27T10:54:57.119919+00:00"
+  },
+  "diagnosis": "Real worker reset/act succeeds outside outer terminal sandbox; no policy/native/sensor change. Successor has fresh accounting IDs, original21never reused."
+}

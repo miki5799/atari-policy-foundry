@@ -71,10 +71,10 @@ core/paper gewählt werden; getrenntes reserve/execute verwendet die neue Famili
 ## Deterministisches Pong — neue Starts ab 20. Oktober 2026
 
 Separater Pin: `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`, Familie `pong`.
-Vier Nachfolger für v4.2/instruments/discovery/hypotheses: ein Finaldurchlauf,
+Zwei Profile für Instruments und Hypothesen: ein Finaldurchlauf,
 Entwicklungsstart[0], keine seedbasierten Generalisierungs-/Pflichtfolds.
 Alle bisherigen Laufpins, Reservierungen und Ergebnisse bleiben erhalten.
-Neue core/paper-Aufrufe der vier alten deterministischen Pong-Profilnamen
+Neue core/paper-Aufrufe der beiden deterministischen Pong-Profilnamen
 wählen ihre Nachfolger. Sticky-/NOOP-Varianten bleiben unverändert.
 [Verwendung](PAPER_SCAFFOLDS.md) und
 [Abnahme](../research/jaxatari/coordination/pong-deterministic-20261020/ACCEPTANCE.json).

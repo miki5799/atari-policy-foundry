@@ -19,9 +19,6 @@ from jaxatari_harness.contracts import (
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
     "v4": "98577979e7df84e2a47184a0d013ef7a005cec17",
-    "v41-early": "f9a970ffd1e250a838a9d18b89466e9d122a756d",
-    "v42": "7861abd8d8350eadded7097b1cf868de57d2190c",
-    "v5": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
     "v51": "c98f62d4ed37a8bb3712993f07c6bc58498e4eb4",
     "v512": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
     "v52": "6b16431706f7fd5aa723be18794ed5010e074ea0",
@@ -140,7 +137,7 @@ class ClassicContracts(unittest.TestCase):
         # required fields. Accepted content and thresholds are otherwise equal.
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "STOP.json"
-            for name in ("v4", "v41-early", "v42", "v5", "v51", "v512"):
+            for name in ("v4", "v51", "v512"):
                 original = source_stop(name)
                 style = "generic" if name == "v4" else "enumerated"
                 good = certificate()

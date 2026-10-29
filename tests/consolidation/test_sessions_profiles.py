@@ -1,4 +1,4 @@
-"""Source-parity checks for the three session profiles; no native execution."""
+"""Source-parity checks for the v3.0.2 session profile; no native execution."""
 import ast
 from hashlib import sha256
 import json
@@ -16,8 +16,6 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 PROFILES = REPOSITORY / "configs/scaffolds"
 PREFIX = "research/jaxatari/scaffolds/"
 PINS = {
-    "v3": "3d6c1ba04110cd77515e76f681e1dbb3984e7fac",
-    "v301": "c3175adb24a8c14735f7804d7ffbfb933db88634",
     "v302": "dfdeb0549d52ab0c4e62b5e54df56cd3ffc32851",
 }
 
@@ -130,7 +128,7 @@ class SessionProfiles(unittest.TestCase):
                 self.assertEqual(declared["native_seed_mapping"], "v4-split-first")
                 self.assertEqual(declared["action_repeat"], 4)
                 self.assertEqual(declared["sticky_probability"], .25)
-                capacity = 512 if variant == "v302" else 256
+                capacity = 512
                 self.assertEqual(declared["history_capacity"], f"fixed-{capacity}mib")
                 constants = class_constants(source(commit, PREFIX + "common/experiments.py"), "Experiments")
                 self.assertEqual(constants["MAX_HISTORY_BYTES"], capacity * 1024**2)
@@ -138,14 +136,10 @@ class SessionProfiles(unittest.TestCase):
                 definitions = {node.name for node in public.body if isinstance(node, (ast.ClassDef, ast.FunctionDef))}
                 asynchronous = {"Evaluation", "submit_evaluation"}.issubset(definitions)
                 self.assertEqual(declared["asynchronous_evaluation"], asynchronous)
-                self.assertEqual(asynchronous, variant != "v3")
+                self.assertTrue(asynchronous)
                 if asynchronous:
                     constants = class_constants(source(commit, PREFIX + "common/evaluations.py"), "Evaluations")
                     self.assertEqual(constants, {"WORKERS": 2, "MAX_JOBS": 32, "MAX_ACTIVE_JOBS": 4, "CHUNK": 64})
-        self.assertEqual(source(PINS["v301"], PREFIX + "template/environment.py"),
-                         source(PINS["v302"], PREFIX + "template/environment.py"))
-        self.assertEqual(source(PINS["v301"], PREFIX + "common/evaluations.py"),
-                         source(PINS["v302"], PREFIX + "common/evaluations.py"))
 
 
 if __name__ == "__main__":

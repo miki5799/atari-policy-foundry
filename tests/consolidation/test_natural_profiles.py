@@ -16,8 +16,6 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 PROFILES = REPOSITORY / "configs/scaffolds"
 PREFIX = "research/jaxatari/scaffolds/"
 PINS = {
-    "v42": "7861abd8d8350eadded7097b1cf868de57d2190c",
-    "v5": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
     "v512": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
     "v52": "6b16431706f7fd5aa723be18794ed5010e074ea0",
 }
@@ -102,7 +100,7 @@ class NaturalProfiles(unittest.TestCase):
                                    ("final_timeout_seconds", "evaluation_episode_timeout_seconds"),
                                    ("upstream_commit", "upstream_commit")):
                     self.assertEqual(declared[field], original[old])
-                self.assertEqual(declared["final_panel_size"], 100 if variant == "v5" else 20)
+                self.assertEqual(declared["final_panel_size"], 20)
                 self.assertEqual(declared["policy_format"], "single-file")
                 self.assertEqual(declared["public_api"], "classic-v4")
                 self.assertNotIn("policy_bundle.py", declared["capsule"]["public_files"])
@@ -114,17 +112,12 @@ class NaturalProfiles(unittest.TestCase):
                                 and all(isinstance(item, ast.Constant) and isinstance(item.value, str) for item in node.iter.elts)
                                 and any(item.value == "LEARNING_REPORT.md" for item in node.iter.elts)]
                 self.assertIn(tuple(declared["frozen_research_artifacts"]), frozen_lists)
-                if variant == "v42":
-                    self.assertIsNone(declared["startup_noops"])
-                    self.assertEqual(declared["native_seed_mapping"], "v4-split-first")
-                    self.assertNotIn("return_aggregation", declared)
-                else:
-                    self.assertEqual(declared["startup_noops"], {**original["random_noop_start"], "seed_xor": 0xA57A2026})
-                    self.assertEqual(declared["native_seed_mapping"], "direct")
-                    self.assertEqual(declared["return_aggregation"], "natural-only")
-                    expected_iqm = {"v5": 100, "v512": 20, "v52": "at-least-four-natural"}[variant]
-                    self.assertEqual(declared["iqm_required_count"], expected_iqm)
-                    self.assertEqual((declared["hns_reference"]["random"], declared["hns_reference"]["human"]), (65.2, 4334.7))
+                self.assertEqual(declared["startup_noops"], {**original["random_noop_start"], "seed_xor": 0xA57A2026})
+                self.assertEqual(declared["native_seed_mapping"], "direct")
+                self.assertEqual(declared["return_aggregation"], "natural-only")
+                expected_iqm = {"v512": 20, "v52": "at-least-four-natural"}[variant]
+                self.assertEqual(declared["iqm_required_count"], expected_iqm)
+                self.assertEqual((declared["hns_reference"]["random"], declared["hns_reference"]["human"]), (65.2, 4334.7))
         v52 = profile("v52")
         self.assertEqual(set(v52["panels"]), {"exploration", "promotion"})
         self.assertEqual(len(v52["panels"]["exploration"]), 16)

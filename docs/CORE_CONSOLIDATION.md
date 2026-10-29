@@ -1,6 +1,6 @@
 # Konsolidierung: aktueller Stand
 
-Stand: 26. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabenliste.
+Stand: 29. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabenliste.
 
 ## Umgesetzt
 
@@ -23,9 +23,8 @@ Stand: 26. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabe
 
 1. Die auf Nutzerwunsch umgesetzte Vereinfachung gemeinsam prüfen;
    [Bestandsabgleich und Grenzen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
-   Historische Verträge sind erhalten; ihre Archivierung ist nicht beschlossen.
 2. Danach produktive Quellen-/Paketauswahl, Qualifikation und Umschaltung festlegen.
-3. Weitere A2/A3- und v3/v4-Kombinationen nach konkretem Forschungsbedarf prüfen.
+3. Weitere A2/A3- und v3.0.2/v4-Kombinationen nach konkretem Forschungsbedarf prüfen.
    Katalogeintrag bedeutet keine reale Ausführungsqualifikation.
 4. [Dashboard-Aufgaben](DASHBOARD_PLAN.md) separat bearbeiten.
 

@@ -46,8 +46,7 @@ class Runtime:
 
 
 def pinned_experiments():
-    # The v4 and v4.1 session modules are byte-identical in the reviewed exports;
-    # exercise the exact v4 class without importing its runtime or old-root paths.
+    # Exercise the exact v4 class without importing its runtime or source paths.
     source = subprocess.check_output(['git','show',
         '98577979e7df84e2a47184a0d013ef7a005cec17:research/jaxatari/scaffolds/common/experiments.py'], text=True)
     tree = ast.parse(source)

@@ -122,20 +122,18 @@ Ergebnisse und deren ursprüngliche20 Finalepisoden/Folds bleiben unverändert.
 
 ## Deterministisches Pong: neue Starts
 
-Vier versionierte Nachfolger verwenden Entwicklungsstart `[0]`, keine
+Die Profile für Instruments und Hypothesen verwenden Entwicklungsstart `[0]`, keine
 seedbasierten Generalisierungs-/Pflichtvalidierungsfolds und einen Finaldurchlauf
 mit unveränderter800K-Frame-Grenze. Sticky Actions und Start-NOOPs sind aus.
 Der reservierte Final-Seed dient ausschließlich der Buchführung.
 
 ```sh
-python3 tools/run_scaffold.py pong inspect pong --model gpt-6.1-sol --reasoning-effort xhigh
 python3 tools/run_scaffold.py pong inspect pong-instruments --model gpt-6.1-sol --reasoning-effort xhigh
-python3 tools/run_scaffold.py pong inspect pong-discovery --model gpt-6.1-sol --reasoning-effort xhigh
 python3 tools/run_scaffold.py pong inspect pong-hypotheses --model gpt-6.1-sol --reasoning-effort xhigh
 ```
 
-Die Aliase erhalten v4.2/v4.1.2/v4.1.3/v4.1.4 mit ihren jeweiligen APIs.
-Neue core/paper inspect/reserve/start-Aufrufe mit den vier alten deterministischen
+Die Aliase wählen v4.1.2 und v4.1.4 mit ihren jeweiligen APIs.
+Neue core/paper inspect/reserve/start-Aufrufe mit den beiden deterministischen
 Pong-Profilnamen wählen ihre Nachfolger. Separat reservierte Nachfolger mit
 `pong execute <Runpfad>` starten. Bestehende Experimente/Reservierungen/Ergebnisse
 sowie Varianten mit Sticky Actions oder zufälligen Start-NOOPs bleiben unverändert.

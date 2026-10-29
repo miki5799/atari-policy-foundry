@@ -52,8 +52,6 @@ class Experiments(PublicHistory):
             # Exact v4.1.4 accounting capacity; this does not change row bytes,
             # pagination, frame charges, or action/session limits.
             self.MAX_HISTORY_BYTES = 512 * 1024**2 * max(1, (broker.frame_budget + 999999) // 1000000)
-        elif capacity == "fixed-256mib":
-            self.MAX_HISTORY_BYTES = 256 * 1024**2
         elif capacity != "fixed-512mib":
             raise ValueError("unknown history capacity profile")
         broker.private.mkdir(parents=True, exist_ok=True)

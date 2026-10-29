@@ -48,7 +48,7 @@ class Broker:
     def __init__(self, recipe: ResolvedRecipe, capsule, private, deadline, *, runtime=None, policy_factory=None,
                  runtime_identity=None, telemetry=None):
         self.profile = recipe.as_dict()["profile"]
-        self.a2_api = self.profile["public_api"] in ("baseline-a", "baseline-a2")
+        self.a2_api = self.profile["public_api"] == "baseline-a2"
         self.development_folds = DevelopmentPanels(self.profile["panels"], **self.profile["panel_contract"])
         self.protected_folds = bool(self.development_folds.protected)
         self.capsule, self.private = Path(capsule), Path(private)
@@ -129,10 +129,6 @@ class Broker:
         self.experiments = Experiments(self)
         self.events = self.private / "training-events.jsonl"
         self.evaluations = Evaluations(self, self.policy_factory)
-        self.minimal = None
-        if self.profile["public_api"] == "minimal-v1":
-            from .capabilities.minimal import MinimalCapabilities
-            self.minimal = MinimalCapabilities(self, **self.profile["minimal_contract"])
         self.journal = None
         if self.profile.get('journal_contract') == 'opencode-reimagined-v1':
             from .capabilities.journal import Journal
@@ -246,19 +242,15 @@ class Broker:
                 rpc["experiment"] = ["history"]
             return {"folds": list(self.profile["panels"]), "rpc": rpc, "journal_hooks": []}
         rpc = {'status':[None]}
-        if self.minimal is not None:
-            rpc.update(evaluate=[None], probe=[None])
-        else:
-            if self.a2_api or self.profile['public_api'] in ('classic-v4','sessions-v3'):
-                rpc['evaluate'] = [None]
-            if self.profile.get('asynchronous_evaluation', True):
-                rpc['evaluation'] = ['submit','result','cancel']
-                if self.evaluations.retained_jobs: rpc['evaluation'].append('release')
-            if 'sessions' in capabilities:
-                rpc['experiment'] = ['open','limits','reset','observe','steps','close']
-                if 'public-history' in capabilities: rpc['experiment'].append('history')
-                if 'checkpoints' in capabilities: rpc['experiment'] += ['clone','restore','release']
-            if 'probe' in capabilities: rpc['probe'] = [None]
+        if self.a2_api or self.profile['public_api'] in ('classic-v4','sessions-v3'):
+            rpc['evaluate'] = [None]
+        rpc['evaluation'] = ['submit','result','cancel']
+        if self.evaluations.retained_jobs: rpc['evaluation'].append('release')
+        if 'sessions' in capabilities:
+            rpc['experiment'] = ['open','limits','reset','observe','steps','close']
+            if 'public-history' in capabilities: rpc['experiment'].append('history')
+            if 'checkpoints' in capabilities: rpc['experiment'] += ['clone','restore','release']
+        if 'probe' in capabilities: rpc['probe'] = [None]
         hooks = []
         if self.journal is not None:
             rpc['research'] = ['declare','result','context','submit']
@@ -409,8 +401,6 @@ class Broker:
             except BaseException as error:
                 errors.append(error)
         attempt(self.evaluations.close)
-        if self.minimal is not None:
-            attempt(self.minimal.close)
         if self.durable is not None:
             if not errors and not self.durable.failed:
                 attempt(self.durable.checkpoint)
@@ -675,14 +665,13 @@ class Broker:
                 "note": "Action-only probe; policy memory is not restored."}
 
     @staticmethod
-    def public_result(value, *, include_history=True):
+    def public_result(value):
         if isinstance(value, list):
-            return [Broker.public_result(item, include_history=include_history) for item in value]
+            return [Broker.public_result(item) for item in value]
         if isinstance(value, dict):
             omitted = {"checkpoint", "checkpoints", "max_checkpoints"}
-            if not include_history: omitted.update({"history", "history_page"})
             renamed = {"history_bytes": "storage_bytes", "max_history_bytes": "max_storage_bytes"}
-            return {renamed.get(k, k): Broker.public_result(v, include_history=include_history) for k, v in value.items() if k not in omitted}
+            return {renamed.get(k, k): Broker.public_result(v) for k, v in value.items() if k not in omitted}
         return value
 
 
@@ -707,20 +696,13 @@ class Broker:
         return result
 
     def _dispatch(self, request, rid):
-        if self.minimal is not None:
-            return self.minimal.dispatch(request, rid)
         op = request.get("op")
-        if op == "evaluation" and not self.profile.get("asynchronous_evaluation", True):
-            raise ExperimentError("operation unavailable")
         if self.a2_api:
             methods = {
                 "status": {None}, "evaluate": {None},
                 "evaluation": {"submit", "result", "cancel", "release"},
                 "experiment": {"open", "limits", "reset", "observe", "steps", "history", "close"},
             }
-            if "public-history" not in self.profile["capabilities"]:
-                methods["experiment"].discard("history")
-                if "history" in request: raise ExperimentError("unsupported request fields")
             if op not in methods or request.get("method") not in methods[op]:
                 raise ExperimentError("operation unavailable")
             if any(key in request for key in ("checkpoint", "sticky_seed", "trace_stride", "checkpoint_stride", "event_retention")):
@@ -734,7 +716,7 @@ class Broker:
         if self.information is not None and op == "evaluation" and request.get("method") in {"submit", "result"}:
             result = {**result, **scored_panel(result["episodes"], expected_seeds=result["seeds"],
                 native_frame_horizon=result["max_decisions"] * 4, max_decisions=result["max_decisions"])}
-        return self.public_result(result, include_history="public-history" in self.profile["capabilities"]) if self.a2_api else result
+        return self.public_result(result) if self.a2_api else result
 
     def poll_once(self):
         self.require_telemetry()

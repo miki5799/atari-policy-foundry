@@ -51,8 +51,8 @@ DONKEYKONG_ALIASES = {'donkeykong', 'donkeykong-free', 'donkeykong-rollout'}
 
 
 PONG_SUCCESSORS = {f'{family}-pong-source-v1': f'{family}-pong-deterministic-v1'
-                   for family in ('v42', 'v412', 'v413', 'v414')}
-PONG_ALIASES = {'pong', 'pong-instruments', 'pong-discovery', 'pong-hypotheses'}
+                   for family in ('v412', 'v414')}
+PONG_ALIASES = {'pong-instruments', 'pong-hypotheses'}
 
 
 def future_start_route(family, arguments):
@@ -99,8 +99,8 @@ def future_start_route(family, arguments):
     if (family == 'standard' and arguments[:1] == ['start']
             and ('--game=pong' in arguments or any(
                 arguments[i:i+2] == ['--game', 'pong'] for i in range(len(arguments))))):
-        raise ValueError('New deterministic Pong starts use run_scaffold.py pong start pong '
-                         '(or pong-instruments, pong-discovery, pong-hypotheses), with explicit '
+        raise ValueError('New deterministic Pong starts use run_scaffold.py pong start '
+                         'pong-instruments (or pong-hypotheses), with explicit '
                          'model, reasoning-effort, run-id, learner and python. Existing continuations retain their source.')
     if (family in ('core', 'paper', 'kingkong-fixed0') and len(arguments) >= 2
             and arguments[0] in ('inspect', 'reserve', 'start')

@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "policy_response_timeout_seconds": 30.0,
+  "public_observation_action": 0,
+  "native_game_frames": 0,
+  "same_original_seatbelt_worker": true
+}

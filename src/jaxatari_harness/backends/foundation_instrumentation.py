@@ -45,7 +45,7 @@ def _required_paths(profile):
         "backends/foundation_instrumentation.py", "backends/learner_runtime.py",
         "backends/pi/process_tree.py", "backends/factory.py", "broker.py", "autonomous.py", "preparation.py",
         "evaluation.py", "evaluation_foundation.py", "identity.py", "recipes.py", "storage.py",
-        "capabilities/experiments.py", "capabilities/evaluations.py", "capabilities/minimal.py", "policies/policy_bundle.py",
+        "capabilities/experiments.py", "capabilities/evaluations.py", "policies/policy_bundle.py",
         "policies/policy_process.py", "policies/policy_worker.py", "contracts/panels.py",
         "foundation_storage/__init__.py", "foundation_storage/storage_contract.py",
         "foundation_storage/history.py", "foundation_storage/ledger.py", "foundation_storage/durable.py",

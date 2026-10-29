@@ -19,7 +19,6 @@ from jaxatari_harness.environments import runtime
 
 
 PINS = {
-    "v5": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
     "v512": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
     "v52": "6b16431706f7fd5aa723be18794ed5010e074ea0",
 }
@@ -35,7 +34,7 @@ def pinned_file(version, name):
 
 @lru_cache(None)
 def source_runtime():
-    tree = ast.parse(pinned_file("v5", "runtime.py"))
+    tree = ast.parse(pinned_file("v512", "runtime.py"))
     selected = [node for node in tree.body
                 if isinstance(node, (ast.ClassDef, ast.FunctionDef))
                 and node.name in ("RuntimeState", "make_advance", "Runtime")]
@@ -74,11 +73,11 @@ def source_score(version, rows):
     return namespace["summary"]
 
 
-def profile(version="v5"):
+def profile(version="v512"):
     return {"game": "frostbite", "final_max_decisions": 1, "policy_format": "single-file",
             "sticky_probability": 0, "action_repeat": 4, "startup_noops": STARTUP,
             "native_seed_mapping": "direct", "return_aggregation": "natural-only",
-            "iqm_required_count": {"v5": 100, "v512": 20, "v52": "at-least-four-natural"}[version],
+            "iqm_required_count": {"v512": 20, "v52": "at-least-four-natural"}[version],
             "hns_reference": {"random": 65.2, "human": 4334.7,
                 "source": "https://github.com/google-deepmind/dqn_zoo/blob/master/dqn_zoo/atari_data.py"}}
 
@@ -120,8 +119,7 @@ def synthetic_runtime(*, source=False, terminal_frame=10000, natural=True):
 
 class NaturalControl(unittest.TestCase):
     def test_reset_and_step_match_pinned_natural_runtime(self):
-        self.assertEqual(pinned_file("v5", "runtime.py"), pinned_file("v512", "runtime.py"))
-        self.assertEqual(pinned_file("v5", "runtime.py"), pinned_file("v52", "runtime.py"))
+        self.assertEqual(pinned_file("v512", "runtime.py"), pinned_file("v52", "runtime.py"))
         seeds = [next(seed for seed in range(1000)
                       if source_runtime()["Runtime"].start_noops(seed) == count)
                  for count in (0, 1, 30)]

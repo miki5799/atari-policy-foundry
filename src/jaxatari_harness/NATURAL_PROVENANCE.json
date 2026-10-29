@@ -4,34 +4,9 @@
     "Runtime selects direct native seed mapping and independently sampled repeat-four startup NOOPs from declared profile.",
     "Broker reserves before reset and settles actual native frames; failed reset retains reservation.",
     "Session and async/sync evaluation preserve startup terminal and frame metadata.",
-    "Natural-only aggregation retains distinct v5/v512/v52 IQM predicates."
+    "Natural-only aggregation retains distinct v512/v52 IQM predicates."
   ],
   "sources": [
-    {
-      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "path": "research/jaxatari/scaffolds/common/runtime.py",
-      "sha256": "e7610dfa8529778ed09e53432ea59891f99af2d780dbdebef1a0b2d0b962eefa"
-    },
-    {
-      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "path": "research/jaxatari/scaffolds/common/broker.py",
-      "sha256": "10ef0e851cfb95ef6e1fe0e2956de394b5c403a9600f772000ceba8de98ab559"
-    },
-    {
-      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "path": "research/jaxatari/scaffolds/common/supervisor.py",
-      "sha256": "bded98ab23f41b55f630955b765e8bed000927b933ed0f5edf1a088da61d2dc8"
-    },
-    {
-      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "path": "research/jaxatari/scaffolds/common/experiments.py",
-      "sha256": "6a83328c185450af1c25855da58d3de426f62873fc567aac3d5f5d597703c1e2"
-    },
-    {
-      "commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
-      "path": "research/jaxatari/scaffolds/common/evaluations.py",
-      "sha256": "195f573cf50c4fcb298e180b2068acaffb43cf5a2b0a111976c28017ca948f6c"
-    },
     {
       "commit": "ba74edb92c03af6e72a9211c4f5883757cdac4ee",
       "path": "research/jaxatari/scaffolds/common/runtime.py",
@@ -85,7 +60,7 @@
   ],
   "checks": [
     "test_natural_control.py (3 source-differential synthetic checks)",
-    "test_startup_accounting.py (3 boundaries + 1 three-profile assembly)",
+    "test_startup_accounting.py (3 boundaries + 1 assembly for both profiles)",
     "test_natural_profiles.py (2 exact capsule checks)"
   ]
 }
