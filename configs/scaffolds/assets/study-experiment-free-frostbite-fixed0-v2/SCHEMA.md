@@ -1,1 +1,0 @@
-Player (with native facing), SnowGoose, Fish, Crab, Clam, Bear, IceWhite, IceBlue; HUD IglooProgress, Temperature, PlayerScore, Lives. Ice boxes describe clipped moving segments with approximate height; no collision oracle. Native coarse ice_grid and level are omitted.

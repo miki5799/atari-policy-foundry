@@ -38,10 +38,7 @@ def _assets(profile):
         raise ValueError("unsupported Codex learner context")
     if contract.get("cli_version") != CLI_VERSION:
         raise ValueError("A3.2 requires the exact declared CLI version")
-    asset_id = contract.get('assets', profile["capsule"]["assets"])
-    if not isinstance(asset_id, str) or Path(asset_id).name != asset_id or asset_id in (".", ".."):
-        raise ValueError("invalid context asset identifier")
-    root = Path(__file__).resolve().parents[3] / "configs/scaffolds/assets" / asset_id
+    from ..resources import asset as resource
     expected = {
         "model_catalog": ("trusted/learner-model-catalog.json",
                           "research/jaxatari/scaffolds/learner-model-catalog.json", CATALOG_SHA256),
@@ -52,9 +49,7 @@ def _assets(profile):
     for key, (asset, source_path, digest) in expected.items():
         if contract.get(key) != {"asset": asset, "source_path": source_path, "sha256": digest}:
             raise ValueError("A3.2 requires its exact pinned " + key)
-        path = root / asset
-        if not path.resolve(strict=True).is_relative_to(root.resolve(strict=True)):
-            raise ValueError("context asset escaped its profile")
+        path = resource(profile, asset)
         paths[key] = path
     return paths
 

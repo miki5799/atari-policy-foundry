@@ -138,11 +138,10 @@ def _config(resolved, profile, reservation):
     }
     # Explicit selected scientific/resource contracts only; never copy auth or
     # native launch configuration out of the private reservation.
-    for key in ("seedbreadth_contract", "fixed_development_kingkong_contract", "supplemental_final_development_seeds",
+    for key in ("supplemental_final_development_seeds",
                 "information_contract", "information", "public_api", "policy_format",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
-                "storage_contract", "telemetry_contract", "public_history_bytes", "study_id",
-                "study_arm", "study_contract_sha256", "search_contract", "paper_profile"):
+                "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile"):
         if key in profile:
             config[key] = profile[key]
     if profile["controller"] == "controlled-search":
@@ -361,15 +360,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
     if identity is not None:
         existing_identity = _read(private / "run-identity.json", optional=True)
         if existing_identity and existing_identity != identity:
-            # A previously compact search projection can gain only this exact
-            # pointer to its unchanged, already-owned reservation. All existing
-            # identity fields must remain byte-equivalent decoded values.
-            pointer_only = (set(identity) - set(existing_identity) == {"runtime_identity_reference"}
-                and all(identity.get(key) == value for key, value in existing_identity.items())
-                and identity["runtime_identity_reference"].get("json_field") == "core_source_identity"
-                and runtime_identity == reservation.get("core_source_identity"))
-            if not pointer_only:
-                raise ValueError("Conflicting source identity projection")
+            raise ValueError("Conflicting source identity projection")
         storage.atomic_json(private / "run-identity.json", identity)
     storage.atomic_json(private / "status.json", status)
     if failure_record is not None and not (private / "failure.json").exists():
@@ -419,3 +410,28 @@ def publish_terminal_report(recipe, reservation, directory, report, *, repositor
         compression={"status": compression, "files": len(report["compression"].get("files", [])),
                      "receipt": str(receipt)})
     return storage.register_run(row, root)
+
+
+def register_evaluation(recipe, reservation, directory, *, state, result=None, repository=None):
+    """The same reader layout for an evaluation; execution inputs remain untouched."""
+    from copy import deepcopy
+    directory = Path(directory)
+    resolved = deepcopy(recipe)
+    profile = resolved['profile']
+    profile.update(controller='autonomous', run_kind='frozen-policy-evaluation',
+                   learning_seconds=0, learning_native_frames=0, panels={})
+    projected = _config(resolved, profile, reservation)
+    projected['parent_run'] = reservation['parent']
+    storage.atomic_json(directory / 'config.json', projected)
+    record = {**reservation, 'record_id': reservation['run_id'],
+        'catalog_id': reservation['run_id'], 'family': 'evaluation',
+        'kind': 'frozen_policy_evaluation', 'record_type': 'evaluation',
+        'parent_id': Path(reservation['parent']).name, 'parent_path': reservation['parent'],
+        'current_path': str(directory), 'status': {'value':state, 'source':str(directory / 'private/status.json')},
+        'original_status':state, 'config_path':str(directory / 'config.json'),
+        'recipe_path':str(directory / 'recipe.json'), 'model':recipe.get('model'),
+        'reasoning_effort':recipe.get('reasoning_effort')}
+    if result is not None:
+        record.update(result_path=str(directory / 'private/result.json'),
+                      result_sha256=_sha(directory / 'private/result.json'))
+    return storage.register_run(record, repository)

@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Pinned telemetry kernels with small local files/pipes; no model/game/registry."""
 import ast
 from functools import lru_cache
@@ -72,7 +74,7 @@ class FoundationTelemetry(unittest.TestCase):
 
     def test_pinned_hashes_profile_and_retained_kernel_asts(self):
         provenance = json.loads((PACKAGE / "PROVENANCE.json").read_text())
-        selected = json.loads((ROOT / "configs/scaffolds/foundation-voluntary-journal-frostbite-source-v1.json").read_text())["foundation_contract"]
+        selected = method_profile("foundation-voluntary-journal", "frostbite")["foundation_contract"]
         self.assertEqual(provenance["source_commit"], PIN)
         self.assertEqual(quota.profile(100000), selected["telemetry_contract"])
         self.assertEqual(quota.identity(selected["telemetry_contract"]), selected["telemetry_contract_sha256"])
@@ -87,11 +89,15 @@ class FoundationTelemetry(unittest.TestCase):
                 record = provenance["files"][name]
                 self.assertEqual(sha256(data).hexdigest(), record["source_sha256"])
                 self.assertEqual(record["source_sha256"], selected["telemetry_source_closure"]["common/" + name])
-                self.assertEqual(sha256((PACKAGE / name).read_bytes()).hexdigest(), record["ported_sha256"])
+                if name != "telemetry_contract.py":
+                    self.assertEqual(sha256((PACKAGE / name).read_bytes()).hexdigest(), record["ported_sha256"])
                 expected = definitions(data)
                 if name == "telemetry_contract.py":
                     expected = {key: value for key, value in expected.items() if key not in OMITTED}
-                self.assertEqual(definitions((PACKAGE / name).read_bytes()), expected)
+                actual = definitions((PACKAGE / name).read_bytes())
+                if name == "telemetry_contract.py":
+                    expected.pop("profile");actual.pop("profile")
+                self.assertEqual(actual, expected)
         self.assertEqual((PACKAGE / "telemetry.py").read_bytes(), source("telemetry.py"))
 
     def test_independent_slot_byte_stream_limits_and_nonrefund_reopen(self):

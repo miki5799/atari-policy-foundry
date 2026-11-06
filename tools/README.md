@@ -1,9 +1,10 @@
 # Research-record maintenance
 
-The shared local starter is `run_scaffold.py`. Use `--list` to inspect exact
-installed routes and `<family> --help` for their CLIs.
-An authorized start dispatches to its pinned implementation; see
-[RUN_STORAGE.md](../docs/RUN_STORAGE.md).
+The supported new-start entry is `run.py`; `evaluate.py` handles separate frozen
+policy evaluations. Both select committed local main by default, automatically
+reusing a small immutable source snapshot. See [the developer workflow](../AGENT_START.md),
+[configuration](../docs/RUN_CONFIGURATION.md) and [storage](../docs/RUN_STORAGE.md).
+Dated one-off launch/recovery scripts are historical evidence, not new start paths.
 
 The maintenance tools below operate on retained files and metadata. They do not
 launch learners or evaluate policies.

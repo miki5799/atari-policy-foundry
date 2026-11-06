@@ -59,27 +59,22 @@ class AutonomousRun:
             raise ValueError('autonomous controller required')
         panels = DevelopmentPanels(self.profile['panels'], **self.profile['panel_contract'])
         development = panels.all_seeds()
-        if (len(self.final_seeds) != self.profile['final_panel_size'] or
+        if (len(self.final_seeds) != (0 if recipe.as_dict().get('schema_version') == 2 else self.profile['final_panel_size']) or
             any(type(seed) is not int or not 0 <= seed < 2**32 for seed in self.final_seeds) or
             len(set(self.final_seeds)) != len(self.final_seeds) or development.intersection(self.final_seeds)):
             raise ValueError('distinct final panel outside development required')
         if self.reservation is None:
             self.directory.mkdir(parents=True, exist_ok=False)
-            if recipe.as_dict().get('schema_version') == 2:
-                from .configuration import split_recipe
-                write_json(self.directory/'runtime.json', split_recipe(recipe)['runtime'])
+            write_json(self.directory/'recipe.json', recipe.as_dict())
         else:
-            from .preparation import load_reserved
-            checked_recipe, checked_reservation = load_reserved(self.directory)
-            if checked_recipe != recipe or checked_reservation != self.reservation:
-                raise ValueError('reserved run changed before startup')
+            if not self.directory.is_dir() or (self.directory/'private').exists():
+                raise ValueError('fresh registered run directory required')
         self.capsule = self.directory/'capsule'
         self.private = self.directory/'private'
         self.private.mkdir()
         self.started = True
         self.manifest = export(recipe, self.capsule)
         write_json(self.directory/'capsule-manifest.json', self.manifest)
-        write_json(self.private/'recipe.json', recipe.as_dict())
         write_json(self.private/'status.json', {'state':'prepared','recipe_sha256':recipe.sha256})
 
     def learn(self):
@@ -88,10 +83,6 @@ class AutonomousRun:
         if self.profile.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.profile['upstream_commit']:
             raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
-        if self.recipe.as_dict().get('schema_version') == 2:
-            runtime = json.loads((self.directory/'runtime.json').read_text())
-            runtime['identity'] = self.runtime_identity
-            write_json(self.directory/'runtime.json', runtime)
         broker_options = {}
         if self.profile.get('storage_contract') is not None or self.profile.get('foundation_contract', {}).get('storage_contract') is not None:
             # The durable checkpoint is tied to the same frozen identity used
@@ -219,11 +210,6 @@ class AutonomousRun:
         write_json(self.private/'result.json', {**result,'recipe_sha256':self.recipe.sha256,
             'policy_sha256':policy.sha256,'learner_exit_code':self.outcome.exit_code})
         write_json(self.private/'status.json', {'state':result.get('status','completed'),'learner_exit_code':self.outcome.exit_code})
-        if self.recipe.as_dict().get('schema_version') == 2:
-            runtime = json.loads((self.directory/'runtime.json').read_text())
-            runtime.update(budget=self.budget, policy_sha256=policy.sha256,
-                learner_exit_code=self.outcome.exit_code, state=result.get('status', 'completed'))
-            write_json(self.directory/'runtime.json', runtime)
 
     def failed(self, phase, error):
         self._failure = (phase, type(error).__name__)
@@ -231,10 +217,6 @@ class AutonomousRun:
             write_json(self.private/'failure.json', {'phase':phase,'error_type':type(error).__name__,
                                                     'message':str(error)})
             write_json(self.private/'status.json', {'state':'failed','phase':phase})
-            if self.recipe.as_dict().get('schema_version') == 2:
-                runtime = json.loads((self.directory/'runtime.json').read_text())
-                runtime.update(state='failed', failure={'phase': phase, 'error': type(error).__name__})
-                write_json(self.directory/'runtime.json', runtime)
 
     def close(self):
         try:

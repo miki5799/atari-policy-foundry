@@ -17,33 +17,12 @@ BLIND_REVISION = "experimental-evaluate-only-blind-v1"
 FIELDS = ("information_contract", "information_contract_sha256", "information_source_closure")
 ROLES = {"exploration": 2, "validation-a": 4, "validation-b": 4}
 SOURCES = ("prepare.py", "common/run_storage.py", "common/run_archive.py", "common/run_lifecycle.py", "common/native_context_lifecycle.py", "common/information_contract.py", "common/broker.py", "common/supervisor.py")
-TECHNICAL_PROFILE_ID = "qualification-autonomous-trajectory-kingkong-v1"
-PARENT_PROFILE_ID = "paper-autonomous-trajectory-kingkong-v1"
-TECHNICAL_REVISION = "technical-qualification-evaluate-only-trajectory-v1"
-
 
 def contract(arm):
     if arm not in ("blind", "scalar", "trajectory"):
         raise ValueError("information arm must be blind, scalar or trajectory")
     return {"revision": BLIND_REVISION if arm == "blind" else REVISION, "arm": arm, "max_decisions": 2500,
             "attempts_per_role": 1, "episode_counts": dict(ROLES)}
-
-
-def technical_contract():
-    """Small operational qualification only; never an experimental arm."""
-    return {"revision": TECHNICAL_REVISION, "arm": "trajectory", "max_decisions": 25,
-            "attempts_per_role": 1, "episode_counts": dict(ROLES)}
-
-
-def _technical_profile(profile):
-    if not isinstance(profile, dict) or profile.get("id") != TECHNICAL_PROFILE_ID:
-        return False
-    selected = json.loads((Path(__file__).resolve().parents[3] /
-        "configs/scaffolds" / (TECHNICAL_PROFILE_ID + ".json")).read_text())
-    if (profile != selected or profile.get("technical_only") is not True or
-            profile.get("parent_profile") != PARENT_PROFILE_ID):
-        raise ValueError("technical information requires its complete named qualification profile")
-    return True
 
 
 def identity(value):
@@ -65,14 +44,13 @@ def normalize_folds(folds):
 
 
 def validate(selected, folds, frame_budget, *, profile=None):
-    technical = _technical_profile(profile)
     expected = None
     if isinstance(selected, dict):
-        expected = technical_contract() if technical else contract(selected.get("arm"))
+        expected = contract(selected.get("arm"))
     if not isinstance(selected, dict) or selected != expected:
         raise ValueError("explicit experimental information contract required")
     exploration, protected = normalize_folds(folds)
-    if (frame_budget != (4000 if technical else 100_000) or len(exploration) != 2 or
+    if ((type(frame_budget) is not int or frame_budget <= 0) or len(exploration) != 2 or
             any(len(protected[name]) != 1 or len(protected[name][0]) != 4
                 for name in ("validation-a", "validation-b"))):
         raise ValueError("information contract requires its named frame budget and exactly 2/4/4 development starts")
@@ -85,8 +63,7 @@ def validate_config(config, *, profile=None):
             raise ValueError("incomplete information contract selection")
         return
     validate(selected, config["development_folds"], config["native_frame_budget"], profile=profile)
-    expected_seconds = 900 if _technical_profile(profile) else 7200
-    if (config["learning_seconds"] != expected_seconds or config.get("completion_contract") is None or
+    if ((type(config["learning_seconds"]) is not int or config["learning_seconds"] <= 0) or config.get("completion_contract") is None or
             config.get("information_contract_sha256") != identity(selected) or
             config.get("information_source_closure") != sources()):
         raise ValueError("information contract requires fresh held-finish, its named time budget and pinned sources")

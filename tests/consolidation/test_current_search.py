@@ -1,3 +1,6 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
+from jaxatari_harness.configuration import method_profile
 """Current S/R K4 through the actual durable Broker; no model, JAX or game."""
 import copy
 import hashlib
@@ -9,12 +12,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from jaxatari_harness.controllers.search import PROFILE_IDS, SearchRun, validate_profile
-from jaxatari_harness.controllers.search_evaluator import open_study
+from jaxatari_harness.controllers.search import SearchRun, validate_profile
+from jaxatari_harness.controllers.search_evaluator import open_candidate_evaluator
 from jaxatari_harness.controllers.search_generation import FreshCodexGenerator, WRAPPER
 from jaxatari_harness.execution import execute
 from jaxatari_harness.foundation_storage import storage_contract
-from jaxatari_harness.recipes import PROFILE_ROOT, ResolvedRecipe, canonical
+from jaxatari_harness.recipes import ResolvedRecipe, canonical
 
 
 def code(slot):
@@ -108,7 +111,7 @@ class CurrentSearchTests(unittest.TestCase):
         self.identity = {"files":{}, "source_commit":"fixture", "limitation":"synthetic runtime only"}
 
     def selected(self, arm):
-        return json.loads((PROFILE_ROOT / (PROFILE_IDS[arm] + ".json")).read_text())
+        return method_profile("search-independent" if arm == "S" else "search-revision", "kingkong")
 
     def build(self, arm, **generator_options):
         directory = self.root / arm
@@ -125,7 +128,7 @@ class CurrentSearchTests(unittest.TestCase):
         evaluator = FinalEvaluator()
         studies = []
         def factory(root, **kwargs):
-            study = open_study(root,**kwargs)
+            study = open_candidate_evaluator(root,**kwargs)
             original = study._broker.evaluations.result
             def incomplete_snapshot(token):
                 result = original(token)
@@ -217,14 +220,11 @@ class CurrentSearchTests(unittest.TestCase):
         self.assertTrue(run.closed)
 
     def test_named_profile_validation_and_identity_refusal_precede_any_effect(self):
-        for arm in ("S","R"):
+        for arm in ('S', 'R'):
             profile = self.selected(arm)
-            validate_profile(profile)
-            for field,value in (("learning_native_frames",100000),("selection","available-mean")):
-                changed = copy.deepcopy(profile)
-                changed[field] = value
-                with self.assertRaisesRegex(ValueError,"selected committed declaration"):
-                    validate_profile(changed)
+            for field,value in (('selection', 'wrong'), ('generation_tools', ['shell'])):
+                changed = copy.deepcopy(profile);changed[field] = value
+                with self.assertRaises(ValueError):validate_profile(changed)
         recipe,run,generator,final,_ = self.build("S")
         run.identity_provider = lambda:{"changed":True}
         with self.assertRaisesRegex(RuntimeError,"frozen common runtime"):
@@ -232,11 +232,27 @@ class CurrentSearchTests(unittest.TestCase):
         self.assertFalse(run.private.exists())
         self.assertEqual(generator.inputs,[])
 
+    def test_grouped_search_freezes_selection_before_independent_evaluation(self):
+        from jaxatari_harness.configuration import compile_run
+        for arm, method in (('S','search-independent'), ('R','search-revision')):
+            recipe, run, generator, final, studies = self.build(arm)
+            recipe = compile_run({'task':{'game':'kingkong'}, 'learner':{'model':'gpt-6.1-sol','reasoning':'xhigh'},
+                                  'experiment':{'profile':method}})
+            run.reservation.update(recipe_sha256=recipe.sha256, evaluation_seeds=[], f_starts=[])
+            run.f_starts = []
+            result = execute(recipe, run)
+            self.assertEqual(result['scope'], 'learning-only')
+            self.assertEqual(result['selection']['slot'], 3)
+            self.assertEqual(final.calls, [])
+            freeze = json.loads((run.frozen/'freeze.json').read_text())
+            self.assertEqual(freeze['recipe_sha256'], recipe.sha256)
+            self.assertIn('policy_manifest', freeze)
+
     def test_actual_fresh_generator_composes_one_toolfree_bounded_turn(self):
         profile = self.selected("S")
         auth = self.root / "synthetic-auth.json"
         auth.write_text('{"fixture":"not-a-credential"}')
-        catalog = PROFILE_ROOT / "assets" / profile["capsule"]["assets"] / "trusted/learner-model-catalog.json"
+        catalog = resource_asset(profile, "trusted/learner-model-catalog.json")
         config = {"executable":"/synthetic/codex", "auth_file":str(auth), "model":"gpt-6.1-sol",
                   "reasoning_effort":"xhigh", "identity":{"catalog_path":str(catalog)}}
         launches = []

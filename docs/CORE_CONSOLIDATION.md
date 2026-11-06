@@ -1,60 +1,52 @@
-# Konsolidierung: aktueller Stand
+# Common runtime
 
-Stand: 29. Oktober 2026. Einstieg für weitere Arbeit; keine historische Aufgabenliste.
+The current core has one configuration compiler, one source selector and one
+registered lifecycle. Its implementation lives in `src/jaxatari_harness/`.
 
-## Umgesetzt
+```mermaid
+flowchart LR
+  C[Grouped run configuration] --> R[Resolve defaults and method contract]
+  M[Committed local main or explicit tagged package] --> S[Immutable shared snapshot]
+  S --> R
+  R --> V[Basic validation]
+  V --> A[Registry and allocations]
+  A --> P[Compose capsule and private context]
+  G[One set of game documents and binding] --> P
+  T[Generic method components] --> P
+  P --> L[Agent or external generator controller]
+  L --> F[Freeze selected policy]
+  F --> E[Independent evaluation]
+  F --> X[Close and archive]
+  E --> X
+```
 
-- Gemeinsamer Kern unter `src/jaxatari_harness/`: Vorbereitung, Broker/Werkzeuge,
-  Budgetierung, Lernen, Policy-Auswahl, Finalevaluation und Abschluss.
-- Zentrale `.runs/`-Ablage; Worktrees sind keine Runbesitzer. Geschlossene Histories
-  werden geprüft komprimiert und auf Hugging Face ausgelagert, bei Bedarf gelesen.
-- Betriebscode unter src/tools, keine gepflegten Parallelquellen unter .local.
-- Begrenzte unveränderliche Quellenpakete aus Git-Commits, Identität aus Commit
-  und Dateimanifest; expliziter Installationskontext. Gemeinsame kompatible
-  Pythonumgebung und jeweils eigene Learner-Capsule bleiben getrennt.
-- Paketcode auf main: 33b228a7/0a5a85b1; Einstiegsbereinigung: 2ab37c16.
-  Kein produktives Paket aktiviert; bestehende Routen und Pins unverändert.
-- [Vereinfachte Konfiguration](RUN_CONFIGURATION.md): vier wissenschaftliche
-  Runabschnitte, unabhängige Evaluationen und erzeugter Ausführungsnachweis.
-  Studien referenzieren Evidenz ohne technische Runmitgliedschaft.
-  Implementiert und synthetisch geprüft; noch keine produktive Umschaltung.
+| Responsibility | Source |
+|---|---|
+| Public entry and source dispatch | `tools/run.py`, `tools/evaluate.py`, `launcher.py`, `runtime_package.py` |
+| Research defaults and supported combinations | `configuration.py`, `recipes.py`, `configs/methods/` |
+| Game metadata/manual/schema | `configs/games/<game>/` |
+| Trusted simulator projection/action binding | `environments/runtime.py`, `environments/projection.py` |
+| Shared capsule components and private context resources | `configs/scaffolds/templates/`, `configs/learners/shared/`, `resources.py`, `capsules.py` |
+| Reservation and shared evidence | `preparation.py`, `storage.py`, `run_metadata.py` |
+| Learning/freeze | `autonomous.py`, `controllers/search.py`, existing backend adapters/Broker |
+| Independent evaluation | `assessments.py`, `evaluation.py`, `evaluation_foundation.py` |
+| Local capacity, closure and archives | `operations.py`, `terminal.py`, `archival.py`, `sqlite_archive.py`, `hf_archive.py` |
 
-## Offen und bewusst zurückgestellt
+Agentic learners decide their own experiments. The external S/R controller
+instead owns candidate generation, permitted feedback and selection. Both use
+the same sources, registry, capsule resources, policy runner and final evaluator.
+The search adapter remains a tool-free Codex turn with its original K4, fresh
+contexts, A2/V3, feedback, opportunity-debit and tie-break rules. A thinner direct
+LLM transport is not introduced by this consolidation.
 
-1. Die auf Nutzerwunsch umgesetzte Vereinfachung gemeinsam prüfen;
-   [Bestandsabgleich und Grenzen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
-2. Danach produktive Quellen-/Paketauswahl, Qualifikation und Umschaltung festlegen.
-3. Weitere A2/A3- und v3.0.2/v4-Kombinationen nach konkretem Forschungsbedarf prüfen.
-   Katalogeintrag bedeutet keine reale Ausführungsqualifikation.
-4. [Dashboard-Aufgaben](DASHBOARD_PLAN.md) separat bearbeiten.
+The 32 retained presets cover all 105 maintained source declarations in the
+migration inventory. The earlier five Pi/technical-qualification catalog entries
+are excluded from research support. Presets share executable paths; game
+exceptions are data in their contracts. Historical manual/schema wording variants
+remain centrally under the corresponding game so consolidation does not silently
+change its information offer. There are no game×scaffold asset directories or
+manually registered profile files.
 
-Ältere JAXAtari-/Backendsonderfälle und OCAtari bleiben Archivthemen. Resume ist
-interne Fehlerbehandlung für konkret unterbrochene Runs, keine Forschungsbedingung.
-Historische Runs brauchen lesbare Ergebnisse/Herkunft, keine Neuimplementierung
-ihrer ursprünglichen Ausführungsumgebung. Checkoutbereinigung ist abgeschlossen
-beziehungsweise außerhalb dieses Arbeitsplans.
-
-## Nachgewiesener Umfang
-
-Die Übernahme vom 20. Oktober verlangte zentral lesbare Altresultate, dokumentierte
-Starts, vollständigen Ablauf, Speicherung/Abschluss und echte kleine Pfadtests.
-Drei technische Runs (autonom Trajectory, S-K4, R-K4) bestanden: 5.600 Frames,
-sechs Finalepisoden, negativer Werkzeugzugriff ohne verbrauchten Versuch.
-Blind/Scalar besitzen ergänzende Gateprüfungen. Das ist weder ein Leistungsnachweis
-noch die Qualifikation aller Profile. Laufquelle c67ed5a9, Nachfolger ee4e6b10.
-[Originale Abnahmebelege](../research/jaxatari/coordination/core-qualification-20261020/README.md).
-Spätere Forschungsverfahren besitzen eigene Verträge; die fünf damaligen Profile
-sind kein kanonischer oder vollständiger Forschungsumfang.
-
-## Weiterführende Unterlagen
-
-- [Projektstand](../PROJECT_STATE.md): Forschung und aktuelle Ergebnisse.
-- [Verfahren und Befehle](PAPER_SCAFFOLDS.md), [Betrieb und Speicher](RUN_STORAGE.md).
-- [Paketvertrag und Abnahme](../research/jaxatari/coordination/runtime-packaging-20261023/RESULT.md).
-- [Historische Verträglichkeitsgrenzen](../research/jaxatari/coordination/runtime-packaging-20261023/COMPATIBILITY.md).
-- [Scaffold-Inventar](../research/jaxatari/coordination/scaffold-porting-matrix-20261019/MATRIX.md):
-  historische Methoden/Quellen, kein aktueller Fortschrittsplan.
-- [Speicherübernahme und Archivierungsnachweise](../research/jaxatari/coordination/STORAGE_EVIDENCE.md).
-
-Frühere Zwischenpläne und Agentenprotokolle wurden nach Abschluss entfernt;
-Commit 2ab37c16 und die vorangehende Git-Historie erhalten ihre versionierten Fassungen.
+See [developer workflow](../AGENT_START.md), [configuration reference](RUN_CONFIGURATION.md),
+[supported conditions](SUPPORTED_CONDITIONS.md), [storage](RUN_STORAGE.md), and
+[implementation acceptance](../research/jaxatari/coordination/runtime-recipe-consolidation-20261106/RESULT.md).

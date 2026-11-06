@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """A3.2 context parity with synthetic auth and mocked CLI/processes only."""
 from functools import lru_cache
 import json
@@ -21,7 +23,7 @@ PIN = "5bf7f669a7a6cdc128c3db3031f3c51c844e436e"
 
 
 def profile():
-    return json.loads((ROOT / "configs/scaffolds/a32-frostbite-source-v1.json").read_text())
+    return method_profile("a32", "frostbite")
 
 
 @lru_cache(None)
@@ -30,7 +32,7 @@ def reference():
         PIN + ":research/jaxatari/scaffolds/common/learner_context.py"])
     namespace = {"__name__": "pinned_context_reference", "__file__": "unused/learner_context.py"}
     exec(compile(code, "<pinned-a32-context>", "exec"), namespace)
-    namespace["CATALOG"] = ROOT / "configs/scaffolds/assets/a32-frostbite-source-v1/trusted/learner-model-catalog.json"
+    namespace["CATALOG"] = resource_asset(profile(), "trusted/learner-model-catalog.json")
     return namespace
 
 
@@ -106,7 +108,7 @@ class A32Context(unittest.TestCase):
                 backend = CodexBackend(executable, python, [forbidden])
                 real_sha = codex_context.sha
                 def digest(path):
-                    if mode == "asset" and Path(path).name == "learner-model-catalog.json":
+                    if mode == "asset" and Path(path).name.endswith("learner-model-catalog.json"):
                         return "0" * 64
                     return real_sha(path)
                 with patch.dict(os.environ, parent, clear=True), \

@@ -35,9 +35,8 @@ def install_root(repository=None):
         # Bind to an existing authority; never create a registry or infer an
         # empty installation from a package's location.
         if not all((root / name).is_file() for name in (
-                '.local/jaxatari/run-registry.json',
-                '.local/jaxatari/run-storage-routing.json')):
-            raise StorageError('Explicit installation lacks its existing registry/routing')
+                '.local/jaxatari/run-registry.json',)):
+            raise StorageError('Explicit installation lacks its existing registry')
         if repository is not None:
             anchor = Path(repository).resolve(strict=True)
             if anchor.is_file():
@@ -185,12 +184,23 @@ def resolve_path(path, repository=None, expected_sha256=None, *, allow_remote=Fa
     return current
 
 
+@contextlib.contextmanager
 def open_logical(path, mode="rt", repository=None, expected_sha256=None, encoding="utf-8"):
     if mode not in ("r", "rt", "rb"):
         raise StorageError("open_logical is read-only")
-    resolved = resolve_path(path, repository, expected_sha256)
+    resolved = resolve_path(path, repository, allow_remote=True)
     kwargs = {} if "b" in mode else {"encoding": encoding}
-    return (gzip.open if str(resolved).endswith(".gz") else open)(resolved, mode if mode != "r" else "rt", **kwargs)
+    with contextlib.ExitStack() as resources:
+        if not resolved.is_file():
+            from .hf_archive import download_verified
+            marker = _load(Path(str(resolved) + '.manifest.json'))
+            folder = resources.enter_context(tempfile.TemporaryDirectory(prefix='run-reader-'))
+            resolved = download_verified(marker, folder)
+        if expected_sha256 is not None and _logical_hash(resolved) != expected_sha256:
+            raise StorageError("Logical SHA-256 mismatch for " + str(path))
+        opener = gzip.open if str(resolved).endswith('.gz') else open
+        stream = resources.enter_context(opener(resolved, mode if mode != 'r' else 'rt', **kwargs))
+        yield stream
 
 
 def read_json(path, repository=None, expected_sha256=None):
@@ -215,34 +225,13 @@ def _run_id_claims(game, run_id, repository):
     return current, reservations, records
 
 
-def require_new_run_id(game, run_id, repository=None, *, reservation_file=None,
-                       reservation_sha256=None, study_plan_sha256=None):
-    """Global scientific ID admission; callers recheck under the registry lock.
-
-    No existing catalog identity can become a fresh run. An external Search
-    receipt may consume its own exact, previously allocated Registry row; this
-    exception neither allocates a reservation nor authorizes a replay.
-    """
+def require_new_run_id(game, run_id, repository=None):
+    """Reject every existing identity; callers hold the common allocation lock."""
     current, reservations, records = _run_id_claims(game, run_id, repository)
     if records:
-        raise StorageError(f"Scientific run ID already belongs to the shared catalog: {run_id}")
-    if not reservations:
-        return current
-    if (len(reservations) != 1 or not reservation_file or not reservation_sha256
-            or not study_plan_sha256):
-        raise StorageError(f"Scientific run ID is already reserved: {run_id}")
-    key, entry = reservations[0]
-    if (key != run_id or not isinstance(entry, dict) or entry.get("game") != game
-            or entry.get("path") != str(current)
-            or entry.get("reservation_file") != str(_absolute(reservation_file))
-            or entry.get("reservation_sha256") != reservation_sha256
-            or entry.get("study_plan_sha256") != study_plan_sha256):
-        raise StorageError(f"Scientific run ID has a different reservation owner: {run_id}")
-    receipt = read_json(reservation_file, repository=repository, expected_sha256=reservation_sha256)
-    if (not isinstance(receipt, dict) or receipt.get("status") != "reserved"
-            or receipt.get("search_id") != run_id
-            or receipt.get("study_plan_sha256") != study_plan_sha256):
-        raise StorageError(f"External Search receipt does not own the reserved run ID: {run_id}")
+        raise StorageError(f"Run ID already belongs to the shared catalog: {run_id}")
+    if reservations:
+        raise StorageError(f"Run ID is already reserved: {run_id}")
     return current
 
 
@@ -265,13 +254,8 @@ def require_run_identity(game, run_id, repository=None):
 def require_starts_allowed(repository=None):
     root = install_root(repository)
     maintenance = _load(root / ".local/jaxatari/run-storage-maintenance.json", {})
-    routing = _load(root / ".local/jaxatari/run-storage-routing.json", {})
     if maintenance.get("active"):
         raise StorageError("Run storage maintenance is active; new starts are closed.")
-    cutover = routing.get("cutover")
-    completed = cutover is True or (isinstance(cutover, dict) and cutover.get("completed") is True)
-    if routing.get("enabled") is not True or routing.get("closed") is not False or not completed:
-        raise StorageError("Central run-storage routing has not completed cutover or is closed.")
 
 
 @contextlib.contextmanager

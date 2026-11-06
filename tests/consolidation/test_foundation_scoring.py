@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Pure pinned Foundation scoring differential; no JAX, game, model or registry."""
 import ast
 from copy import deepcopy
@@ -42,7 +44,7 @@ def reference(pin=PI):
 
 
 def profile(name):
-    return json.loads((ROOT / "configs/scaffolds" / (name + ".json")).read_text())
+    return method_profile("foundation-voluntary-journal", "frostbite")
 
 
 def native_config(selected, seeds):

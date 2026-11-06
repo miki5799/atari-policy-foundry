@@ -13,8 +13,7 @@ import tarfile
 import tempfile
 
 MANIFEST = '.jaxatari-package.json'
-SCHEMA = 'jaxatari-runtime-package-v1'
-SELECTION = 'configs/runtime-package.json'
+SCHEMA = 'jaxatari-runtime-package-v2'
 
 
 def _git(repository, *arguments):
@@ -37,17 +36,6 @@ def _sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def selected_profiles(directory):
-    """Read selection only; execution separately verifies the routing-bound manifest."""
-    manifest = Path(directory) / MANIFEST
-    if not manifest.is_file():
-        return None
-    value = json.loads(manifest.read_bytes())
-    if value.get('schema') != SCHEMA or not isinstance(value.get('profiles'), list):
-        raise ValueError('Invalid runtime package selection')
-    return frozenset(value['profiles'])
-
-
 def verify(directory, *, commit=None, manifest_sha256=None):
     """Reject changed, missing, extra, writable or linked package contents."""
     directory = Path(directory)
@@ -58,7 +46,7 @@ def verify(directory, *, commit=None, manifest_sha256=None):
         raise ValueError('Runtime package manifest is missing')
     data = path.read_bytes()
     if manifest_sha256 is not None and _sha(data) != manifest_sha256:
-        raise ValueError('Runtime package manifest hash differs from routing')
+        raise ValueError('Runtime package manifest hash differs from selected source')
     value = json.loads(data)
     if (value.get('schema') != SCHEMA
             or not re.fullmatch('[0-9a-f]{40}', value.get('source_commit', ''))
@@ -96,49 +84,22 @@ def verify(directory, *, commit=None, manifest_sha256=None):
     return value
 
 
-def build(repository, commit, profiles, output):
-    """Export explicit sources/tools and selected profile resource trees from commit."""
+def build(repository, commit, output):
+    """Export the executable core and shared resources directly from Git objects."""
     repository, output = Path(repository), Path(output).absolute()
     exact = _git(repository, 'rev-parse', '--verify', commit + '^{commit}').decode().strip()
-    specification = json.loads(_git(repository, 'show', exact + ':' + SELECTION))
-    if specification.get('schema') != 'jaxatari-runtime-selection-v1':
-        raise ValueError('Commit does not declare a supported runtime selection')
     tree = {}
     for row in _git(repository, 'ls-tree', '-rz', exact).split(b'\0'):
-        if not row:
-            continue
-        metadata, name = row.split(b'\t', 1)
-        mode, kind, oid = metadata.decode().split()
-        tree[name.decode()] = (mode, kind, oid)
-    catalog_path = _relative(specification['profile_catalog'])
-    catalog = json.loads(_git(repository, 'show', exact + ':' + catalog_path))['profiles']
-    selected = set(profiles)
-    if not selected:
-        raise ValueError('Select at least one explicit profile')
-    profile_data = {}
-    pending = list(selected)
-    while pending:
-        name = pending.pop()
-        if not isinstance(name, str) or name not in catalog:
-            raise ValueError('Unknown package profile: ' + str(name))
-        if name in profile_data:
-            continue
-        relative = 'configs/scaffolds/' + _relative(catalog[name]['file'])
-        value = json.loads(_git(repository, 'show', exact + ':' + relative))
-        profile_data[name] = (relative, value)
-        if value.get('parent_profile'):
-            pending.append(value['parent_profile'])
-    paths = {SELECTION, catalog_path, *map(_relative, specification['tools'])}
-    prefix = _relative(specification['source_tree']) + '/'
-    paths.update(name for name in tree if name.startswith(prefix)
-                 and PurePosixPath(name).suffix in specification['source_suffixes'])
-    for relative, profile in profile_data.values():
-        paths.add(relative)
-        asset_id = _relative(profile['capsule']['assets'])
-        if '/' in asset_id:
-            raise ValueError('Profile asset ID must be one segment')
-        asset_root = 'configs/scaffolds/assets/' + asset_id + '/'
-        paths.update(name for name in tree if name.startswith(asset_root))
+        if row:
+            metadata, name = row.split(b'\t', 1)
+            mode, kind, oid = metadata.decode().split()
+            tree[name.decode()] = (mode, kind, oid)
+    roots = ('src/jaxatari_harness/', 'configs/games/', 'configs/methods/',
+             'configs/learners/', 'configs/scaffolds/templates/')
+    paths = {name for name in tree if name.startswith(roots) and '__pycache__' not in name}
+    paths.update(('tools/run.py', 'tools/evaluate.py'))
+    if not any(name.startswith('configs/methods/') for name in paths):
+        raise ValueError('Source does not implement the consolidated runtime contract')
     for name in paths:
         _relative(name)
         if name not in tree or tree[name][1] != 'blob' or tree[name][0] not in ('100644', '100755'):
@@ -170,9 +131,8 @@ def build(repository, commit, profiles, output):
         if set(records) != paths:
             raise ValueError('Git export omitted selected files')
         manifest = {'schema': SCHEMA, 'source_commit': exact,
-                    'requested_profiles': sorted(selected), 'profiles': sorted(profile_data),
-                    'selection': SELECTION, 'files': records,
-                    'external_dependencies': specification['external_dependencies']}
+                    'files': records,
+                    'external_dependencies': ['installation simulator, assets and Python environment', 'selected learner executable']}
         manifest_data = _json_bytes(manifest)
         (staging / MANIFEST).write_bytes(manifest_data)
         (staging / MANIFEST).chmod(0o444)
@@ -184,10 +144,71 @@ def build(repository, commit, profiles, output):
         return {'package_path': str(output), 'commit': exact,
                 'package_manifest_sha256': _sha(manifest_data), 'files': len(records),
                 'logical_bytes': sum(row['bytes'] for row in records.values()),
-                'manifest_bytes': len(manifest_data), 'profiles': manifest['profiles']}
+                'manifest_bytes': len(manifest_data)}
     finally:
         if staging.exists():
             for item in [staging, *staging.rglob('*')]:
                 if item.is_dir():
                     item.chmod(0o755)
             shutil.rmtree(staging)
+
+
+def available(directory, *, commit=None):
+    """Cheap start-time check. Full byte verification happens at publication."""
+    directory = Path(directory)
+    value = json.loads((directory / MANIFEST).read_bytes())
+    if value.get('schema') != SCHEMA or (commit is not None and value['source_commit'] != commit):
+        raise ValueError('Runtime source identity differs')
+    for name in ('tools/run.py', 'tools/evaluate.py', 'src/jaxatari_harness/configuration.py', 'configs/methods/catalog.json'):
+        if not (directory / name).is_file():
+            raise ValueError('Runtime source is incomplete: ' + name)
+    return value
+
+
+def select(root, tag=None):
+    """Resolve local main automatically, or a fixed explicitly published tag."""
+    import fcntl
+    root = Path(root).resolve()
+    home = root / '.local/jaxatari'
+    if tag is not None:
+        if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}', tag):
+            raise ValueError('Invalid runtime tag')
+        record = json.loads((home / 'packages' / (tag + '.json')).read_text())
+        source = root / record['path']
+        if not source.resolve().is_relative_to(home.resolve()):
+            raise ValueError('Runtime package is outside this installation')
+        value = available(source, commit=record['commit'])
+        if _sha((source / MANIFEST).read_bytes()) != record['manifest_sha256']:
+            raise ValueError('Tagged runtime identity changed')
+        return source.resolve(), value
+    commit = _git(root, 'rev-parse', '--verify', 'refs/heads/main^{commit}').decode().strip()
+    cache = home / 'runtimes'
+    cache.mkdir(parents=True, exist_ok=True)
+    with (cache / '.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        source = cache / commit
+        if not source.exists():
+            build(root, commit, source)
+        value = available(source, commit=commit)
+    return source, value
+
+
+def publish(root, commit, tag):
+    """Explicit alternatives only. A tag can never silently move."""
+    import fcntl
+    from .storage import atomic_json
+    root = Path(root).resolve()
+    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}', tag):
+        raise ValueError('Invalid runtime tag')
+    home = root / '.local/jaxatari/packages'
+    home.mkdir(parents=True, exist_ok=True)
+    with (home / '.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        record = home / (tag + '.json')
+        if record.exists():
+            raise ValueError('Runtime tag already exists')
+        source = home / tag
+        result = build(root, commit, source)
+        atomic_json(record, {'path': str(source.relative_to(root)), 'commit': result['commit'],
+                            'manifest_sha256': result['package_manifest_sha256']})
+    return result

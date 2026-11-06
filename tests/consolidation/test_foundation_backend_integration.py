@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Attached Foundation backend gates with mocked CLI/child; tiny files only."""
 from contextlib import ExitStack
 import copy
@@ -32,7 +34,7 @@ def pipe(data):
 class FoundationBackend(unittest.TestCase):
     def fixture(self, directory):
         root = Path(directory).resolve()
-        profile = json.loads((ROOT / "configs/scaffolds" / (instrumentation.PROFILE_ID + ".json")).read_text())
+        profile = method_profile("foundation-voluntary-journal", "frostbite")
         recipe = ResolvedRecipe(canonical({"schema_version": 1, "profile": profile,
             "model": "gpt-6.1-sol", "reasoning_effort": "xhigh"}))
         executable, python = root / "codex", root / "python"

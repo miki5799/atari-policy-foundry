@@ -7,11 +7,6 @@ import copy
 from dataclasses import dataclass
 
 
-PROFILE_IDS = {"S":"current-search-independent-kingkong-v1", "R":"current-search-revision-kingkong-v1"}
-QUALIFICATION_IDS = {"S":"qualification-search-independent-kingkong-v1",
-                     "R":"qualification-search-revision-kingkong-v1"}
-
-
 @dataclass(frozen=True)
 class SearchLimits:
     learning_frames: int
@@ -29,11 +24,10 @@ class SearchLimits:
 
 
 SCIENTIFIC = SearchLimits(200_000,7200,900,2500,50_000,600)
-TECHNICAL = SearchLimits(4000,900,180,25,25,180)
 
 
 def limits_for(profile=None):
-    """Resolve only a named contract; None retains pure source-kernel defaults.
+    """Resolve the selected search conditions; None retains kernel defaults.
 
     Full profile/asset admission remains SearchRun.validate_profile's duty. The
     broker substitutes its private assigned panels after that admission, while
@@ -42,20 +36,16 @@ def limits_for(profile=None):
     if profile is None:
         return SCIENTIFIC
     if not isinstance(profile, dict):
-        raise ValueError("explicit named search profile required")
-    arm = profile.get("search_contract",{}).get("arm")
-    name = profile.get("id")
-    if arm in PROFILE_IDS and name == PROFILE_IDS[arm]:
-        selected = SCIENTIFIC
-        if profile.get("technical_only",False) or profile.get("parent_profile") is not None:
-            raise ValueError("scientific search cannot be relabelled as a qualification")
-    elif arm in QUALIFICATION_IDS and name == QUALIFICATION_IDS[arm]:
-        selected = TECHNICAL
-        if (profile.get("technical_only") is not True
-                or profile.get("parent_profile") != PROFILE_IDS[arm]):
-            raise ValueError("named technical search requires its scientific parent")
-    else:
-        raise ValueError("unknown named current controlled-search profile")
+        raise ValueError("explicit search profile required")
+    arm = profile.get("search_contract", {}).get("arm")
+    if arm not in ('S', 'R'):
+        raise ValueError('search arm must be S or R')
+    contract = profile['search_contract']
+    selected = SearchLimits(profile['learning_native_frames'], profile['learning_seconds'],
+        contract['generation_stop_seconds'], contract['panel_max_decisions'],
+        profile['final_max_decisions'], profile['final_timeout_seconds'])
+    if any(type(n) is not int or n <= 0 for n in selected.__dict__.values()):
+        raise ValueError('positive search budgets required')
     search = profile.get("search_contract",{})
     expected = {"learning_native_frames":selected.learning_frames,
                 "learning_seconds":selected.learning_seconds,
@@ -67,7 +57,7 @@ def limits_for(profile=None):
                 "k":4, "generation_stop_seconds":selected.generation_seconds,
                 "panel_max_decisions":selected.panel_decisions,
                 "panel_native_frames":selected.panel_frames, "A":2, "V":3, "F":2}.items())):
-        raise ValueError("named search limits cannot be changed by runtime overrides")
+        raise ValueError("inconsistent search limits")
     if (profile.get("selection") != "external-best-V-mean-lowest-slot-tie"
             or profile.get("generation_tools") != []
             or search.get("revision_input") != ("none" if arm == "S" else "own-previous-code-and-A-mean")
@@ -77,34 +67,3 @@ def limits_for(profile=None):
             or search.get("private_V_before_generation_ends") is not False):
         raise ValueError("named search information, opportunity or selection contract changed")
     return selected
-
-
-def qualification_profile(parent):
-    """Derive the one fixed technical declaration for an unchanged S/R parent."""
-    from ..evaluation_foundation import contract
-    from ..foundation_storage import storage_contract
-    from ..foundation_telemetry import telemetry_contract
-    if limits_for(parent) != SCIENTIFIC:
-        raise ValueError("technical search derives only from its scientific parent")
-    arm = parent["search_contract"]["arm"]
-    derived = copy.deepcopy(parent)
-    derived.update(id=QUALIFICATION_IDS[arm], technical_only=True, parent_profile=parent["id"],
-                   readiness="technical-lifecycle-qualification-only",
-                   learning_native_frames=TECHNICAL.learning_frames,
-                   learning_seconds=TECHNICAL.learning_seconds,
-                   final_max_decisions=TECHNICAL.final_decisions,
-                   final_episode_native_frames=TECHNICAL.final_frames,
-                   final_timeout_seconds=TECHNICAL.final_timeout_seconds)
-    derived["capsule"]["assets"] = QUALIFICATION_IDS[arm]
-    derived["search_contract"].update(generation_stop_seconds=TECHNICAL.generation_seconds,
-        panel_max_decisions=TECHNICAL.panel_decisions, panel_native_frames=TECHNICAL.panel_frames)
-    derived["paper_profile"].update(profile=parent["paper_profile"]["profile"].replace("search-","qualification-search-",1),
-        technical_only=True, parent_profile=parent["id"],
-        development_frames=TECHNICAL.learning_frames, prefinal_seconds=TECHNICAL.learning_seconds,
-        final_episode_frames=TECHNICAL.final_frames, generation_stop_seconds=TECHNICAL.generation_seconds)
-    derived["scoring_contract"] = contract(TECHNICAL.final_frames,TECHNICAL.final_decisions)
-    derived["storage_contract"] = storage_contract.profile(TECHNICAL.learning_frames)
-    derived["storage_contract_sha256"] = storage_contract.identity(derived["storage_contract"])
-    derived["telemetry_contract"] = telemetry_contract.profile(TECHNICAL.learning_frames)
-    derived["telemetry_contract_sha256"] = telemetry_contract.identity(derived["telemetry_contract"])
-    return derived

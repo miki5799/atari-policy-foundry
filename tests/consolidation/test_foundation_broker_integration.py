@@ -1,3 +1,4 @@
+from jaxatari_harness.configuration import method_profile
 """Foundation storage through the common public mailbox, with stdlib fakes only."""
 from contextlib import closing
 import json
@@ -14,7 +15,7 @@ from unittest.mock import patch
 from jaxatari_harness.broker import Broker
 from jaxatari_harness.foundation_storage import storage_contract as storage
 from jaxatari_harness.foundation_telemetry import BoundedEventWriter, TelemetryFailure
-from jaxatari_harness.recipes import PROFILE_ROOT, ResolvedRecipe
+from jaxatari_harness.recipes import ResolvedRecipe
 
 
 class Runtime:
@@ -64,14 +65,14 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
         self.enterContext(patch.object(storage.shutil, "disk_usage", return_value=SimpleNamespace(free=32 * storage.GiB)))
         self.counter = 0
 
-    def recipe(self, name="pi-foundation-frostbite-source-v1", **changes):
-        profile = json.loads((PROFILE_ROOT / (name + ".json")).read_text())
+    def recipe(self, name="foundation-voluntary-journal", **changes):
+        profile = method_profile(name, "frostbite")
         profile.update(changes)
         # This test exercises Broker composition directly. Public recipe
         # admission and backend runtime checks have their own boundary tests.
         return ResolvedRecipe(json.dumps({"profile": profile}))
 
-    def broker(self, name="pi-foundation-frostbite-source-v1", *, runtime=None):
+    def broker(self, name="foundation-voluntary-journal", *, runtime=None):
         self.counter += 1
         directory = self.root / str(self.counter)
         recipe = self.recipe(name)
@@ -105,7 +106,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
             return pickle.loads(db.execute("SELECT body FROM broker_checkpoint WHERE id=1").fetchone()[0])
 
     def test_explicit_contract_identity_and_fresh_artifact_guards(self):
-        for name in ("pi-foundation-frostbite-source-v1", "foundation-voluntary-journal-frostbite-source-v1"):
+        for name in ("foundation-voluntary-journal",):
             with self.subTest(name=name):
                 with self.assertRaisesRegex(ValueError, "frozen runtime identity"):
                     Broker(self.recipe(name), self.root / "capsule", self.root / "missing", 1,
@@ -123,7 +124,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
                    runtime=Runtime(), policy_factory=Policy, runtime_identity={"frozen": True})
         self.assertFalse((private / "public-history.sqlite").exists())
         invalid = dict(storage.profile(100_000), history_rows=1)
-        with self.assertRaisesRegex(ValueError, "selected bounded revision"):
+        with self.assertRaisesRegex(ValueError, "conflicting Foundation storage contracts|selected bounded revision"):
             Broker(self.recipe(storage_contract=invalid), self.root / "capsule", self.root / "invalid", 1,
                    runtime=Runtime(), policy_factory=Policy, runtime_identity={"frozen": True})
         self.assertFalse((self.root / "invalid").exists())
@@ -289,7 +290,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
         return [json.loads(line) for line in broker.telemetry.path.read_text().splitlines()]
 
     def test_lifecycle_writer_source_events_admission_and_replay_share_one_stream(self):
-        broker = self.broker("foundation-voluntary-journal-frostbite-source-v1")
+        broker = self.broker("foundation-voluntary-journal")
         writer = broker.telemetry
         self.assertEqual(writer.resource.snapshot()["streams"], 1)
         _, opened = self.call(broker, "open")
@@ -325,7 +326,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
         self.assertFalse((broker.private / "training-events.jsonl").exists())
 
     def test_telemetry_admission_failure_latches_before_receipt_or_native_effect(self):
-        broker = self.broker("foundation-voluntary-journal-frostbite-source-v1")
+        broker = self.broker("foundation-voluntary-journal")
         original = OSError("synthetic metadata write failure")
         rid = "e" * 32
         (broker.mailbox / "requests" / (rid + ".json")).write_text(json.dumps({"op": "status"}))
@@ -346,7 +347,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
         self.assertNotIn("broker_closed", [event["type"] for event in self.telemetry_events(broker)])
 
     def test_external_telemetry_failure_stops_action_chunk_and_preserves_charge(self):
-        broker = self.broker("foundation-voluntary-journal-frostbite-source-v1")
+        broker = self.broker("foundation-voluntary-journal")
         _, opened = self.call(broker, "open")
         self.call(broker, "reset", session=opened["session"], seed=0)
         original = OSError("synthetic native capture failure")
@@ -374,7 +375,7 @@ class FoundationBrokerIntegrationTests(unittest.TestCase):
         permit = threading.Event()
         native_started = threading.Event()
         runtime = Runtime()
-        broker = self.broker("foundation-voluntary-journal-frostbite-source-v1", runtime=runtime)
+        broker = self.broker("foundation-voluntary-journal", runtime=runtime)
         original = OSError("synthetic native capture failure")
         def check():
             raise original

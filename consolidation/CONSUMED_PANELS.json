@@ -1,4 +1,22 @@
 {
+  "runtime_recipe_consolidation_20261106": {
+    "status": "implemented-no-research-runs",
+    "report": "research/jaxatari/coordination/runtime-recipe-consolidation-20261106/RESULT.md",
+    "checks": "research/jaxatari/coordination/runtime-recipe-consolidation-20261106/CHECKS.json",
+    "scope": "One committed-main default runtime, automatic immutable snapshots, fixed optional package tags, grouped recipes, composed per-game capsules and shared start/evaluation/closure lifecycle. Retained methods mapped without new scientific qualification.",
+    "native_frames": 0,
+    "model_calls": 0,
+    "research_policy_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "external_jobs": 0,
+    "active_run_changes": false,
+    "registry_changes": false,
+    "historical_result_changes": false,
+    "production_route_changes": false,
+    "public_entry_change": "tools/run.py replaces family/game dispatch for new starts; existing installed sources/routes remain on disk for active/historical processes.",
+    "test_scope": "Temporary registries/repositories and synthetic learners/environments; inert local policy sandbox tests; mocked archive transport."
+  },
   "external_compute_feasibility_20261028": {
     "status": "completed-analysis-only",
     "report": "research/jaxatari/analyses/external-compute-20261028/REPORT.md",

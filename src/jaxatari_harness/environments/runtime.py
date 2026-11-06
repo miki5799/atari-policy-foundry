@@ -19,10 +19,7 @@ import numpy as np
 from .projection import Projector
 
 ACTION_NAMES = ("NOOP", "FIRE", "UP", "RIGHT", "LEFT", "DOWN", "UPRIGHT", "UPLEFT", "DOWNRIGHT", "DOWNLEFT", "UPFIRE", "RIGHTFIRE", "LEFTFIRE", "DOWNFIRE", "UPRIGHTFIRE", "UPLEFTFIRE", "DOWNRIGHTFIRE", "DOWNLEFTFIRE")
-# Added bindings: f00d4e95869338cc282c772eca804678339b4096 (DonkeyKong),
-# 98059e74c84bf253352a4858da6ce8691debac00 (Asterix), each source path
-# research/jaxatari/scaffolds/common/runtime.py. Existing kernels stay shared.
-CLASSES = {"donkeykong": "JaxDonkeyKong", "asterix": "JaxAsterix", "kingkong": "JaxKingKong", "pong": "JaxPong", "frostbite": "JaxFrostbite", "kangaroo": "JaxKangaroo", "montezumarevenge": "JaxMontezumaRevenge", "mspacman": "JaxPacman", "seaquest": "JaxSeaquest"}
+from ..resources import game_spec
 
 class RuntimeState(NamedTuple):
     native: Any
@@ -82,7 +79,7 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
 class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
                  startup_noops=None, native_seed_mapping="v4-split-first"):
-        if game not in CLASSES: raise ValueError("unsupported game")
+        binding = game_spec(game)
         if max_decisions < 1: raise ValueError("limits must be positive")
         if native_seed_mapping not in ("v4-split-first", "direct"):
             raise ValueError("unsupported native seed mapping")
@@ -94,7 +91,7 @@ class Runtime:
         self.startup_noops = None if startup_noops is None else dict(startup_noops)
         self.native_seed_mapping = native_seed_mapping
         self.game = game
-        self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), CLASSES[game])()
+        self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), binding['runtime_class'])()
         actual = np.asarray(self._env.action_set if game == "mspacman" else self._env.ACTION_SET).tolist()
         expected = [0,2,3,4,5,6,7,8,9] if game in ("mspacman", "asterix") else [0, 1, 3, 4, 11, 12] if game == "pong" else list(range(6)) if game == "kingkong" else list(range(18))
         if actual != expected: raise RuntimeError("unexpected upstream action mapping")

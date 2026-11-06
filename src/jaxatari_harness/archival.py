@@ -5,6 +5,7 @@ remain directly readable; bulk JSON/JSONL uses the existing logical gzip reader.
 """
 import gzip
 import hashlib
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -15,7 +16,7 @@ CONTROL_FILES = frozenset({
     'archive.json', 'manifest.json', 'runtime-before.json', 'runtime-after.json',
     'run.json', 'study.json', 'capsule-manifest.json', 'policy-manifest.json',
     'public-history.sqlite.gz.manifest.json', 'budget-ledger.sqlite.gz.manifest.json',
-    'sqlite-archive-report.json',
+    'sqlite-archive-report.json', 'runtime.json', 'evaluation.json', 'evaluation-link.json',
     'learner-status.json', 'learner-launch.json', 'terminal-report.json', 'closure.json',
 })
 
@@ -40,8 +41,8 @@ def compress_terminal(directory, *, writers_closed):
     for source in sorted(root.rglob('*')):
         if (source.is_symlink() or not source.is_file()
                 or source.suffix not in ('.json', '.jsonl')
-                or source.name in CONTROL_FILES
-                or any(part in source.relative_to(root).parts for part in ('codex-home', 'policy-sources'))):
+                or source.name in CONTROL_FILES or source.name.endswith('.manifest.json')
+                or any(part in source.relative_to(root).parts for part in ('codex-home', 'opencode-host', 'policy-sources'))):
             continue
         if any(parent.is_symlink() for parent in source.parents if parent != root):
             raise ValueError('Archive path traverses a symlink')
@@ -88,3 +89,51 @@ def compress_terminal(directory, *, writers_closed):
     from .sqlite_archive import compress_sqlite
     records.extend(compress_sqlite(root, writers_closed=writers_closed))
     return records
+
+
+def remove_owned_credentials(directory):
+    """Called only after owned writers close; never follow a credential symlink."""
+    removed = []
+    root = Path(directory).resolve(strict=True)
+    for path in root.rglob('auth.json'):
+        relative = path.relative_to(root)
+        if not {'codex-home', 'opencode-host'}.intersection(relative.parts):
+            continue
+        if path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root):
+            raise ValueError('Credential cleanup cannot traverse symlinks')
+        path.unlink()
+        removed.append(str(relative))
+    return removed
+
+
+def upload_terminal(directory, reservation, *, repository=None):
+    """Transfer only closed bulk archives; keep controls, policies and locators local."""
+    from . import hf_archive
+    if not hf_archive.config(repository).get('enabled'):
+        return {'status': 'disabled'}
+    root = Path(directory).resolve(strict=True)
+    uploaded = []
+    for path in sorted(root.rglob('*.gz')):
+        relative = path.relative_to(root)
+        if (path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root)
+                or {'codex-home', 'opencode-host', 'policy-sources', 'frozen'}.intersection(relative.parts)):
+            continue
+        # Only formats whose readers support the pinned remote locator.
+        if not path.name.endswith(('.json.gz', '.jsonl.gz', '.sqlite.gz')):
+            continue
+        receipt = Path(str(path) + '.manifest.json')
+        if receipt.exists():
+            manifest = json.loads(receipt.read_text())
+        else:
+            with gzip.open(path, 'rb') as stream:
+                digest = hashlib.sha256()
+                size = 0
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(block); size += len(block)
+            manifest = {'schema': 'logical-gzip-v1', 'path': str(relative)[:-3],
+                        'sha256': digest.hexdigest(), 'original_bytes': size,
+                        'compressed_bytes': path.stat().st_size}
+        uploaded.append(hf_archive.upload_verified(path, manifest,
+            game=reservation['game'], run_id=reservation['run_id'],
+            source_commit=reservation['source_commit'], repository=repository))
+    return {'status': 'completed', 'files': uploaded}

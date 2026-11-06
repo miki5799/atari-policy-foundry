@@ -1,6 +1,6 @@
 """Current S/R K4 controller through the common RunAdapter lifecycle.
 
-Adapted from search_driver.py/StudyEvaluator at 393103abec904160477d7af1774167aa7024caa6.
+Adapted from search_driver.py/CandidateEvaluator at 393103abec904160477d7af1774167aa7024caa6.
 Reservations, the source installation and all seven starts come from the common
 starter. This module cannot allocate seeds, resume or replace consumed slots.
 """
@@ -13,59 +13,39 @@ import time
 from ..execution import FrozenPolicy
 from ..evaluation_foundation import scored_panel
 from ..policies.policy_bundle import freeze_single_source, verify_frozen_policy
-from .search_evaluator import _write, open_study
+from .search_evaluator import _write, open_candidate_evaluator
 from .search_generation import build_prompt, syntax_status
 from .search_panels import _plan
 from .search_rules import candidate_sha, new_slots
-from .search_contracts import PROFILE_IDS, QUALIFICATION_IDS, limits_for, qualification_profile
+from .search_contracts import limits_for
+from ..resources import text
 
 
-SOURCE_COMMIT = "393103abec904160477d7af1774167aa7024caa6"
 BRIEF_SHA256 = "533bd4701a694865336aa3074bc84990e3fdf474d0600a1c926facadd7ebf391"
-TECHNICAL_BRIEF_SHA256 = "bb929b32b26bba61b1b3291c519ac9827b4bb4b97093653d7335558d45fb4bba"
-ROOT = Path(__file__).resolve().parents[3]
-
-
-def _brief_sha(profile):
-    return TECHNICAL_BRIEF_SHA256 if profile.get("technical_only") is True else BRIEF_SHA256
 
 
 def validate_profile(profile):
-    """Read-only admission for exact scientific and named technical contracts."""
+    """Read-only admission for the declared candidate-generation and selection conditions."""
     from ..foundation_storage import storage_contract
     from ..foundation_telemetry import telemetry_contract
     from .search_generation import _asset
-    if not isinstance(profile,dict) or profile.get("id") not in {*PROFILE_IDS.values(), *QUALIFICATION_IDS.values()}:
-        raise ValueError("unknown current controlled-search profile")
-    expected = json.loads((ROOT / "configs/scaffolds" / (profile["id"] + ".json")).read_text())
-    if profile != expected:
-        raise ValueError("current controlled-search profile differs from the selected committed declaration")
     limits = limits_for(profile)
-    arm = profile.get("search_contract",{}).get("arm")
-    if profile.get("technical_only") is True:
-        parent = json.loads((ROOT / "configs/scaffolds" / (PROFILE_IDS[arm] + ".json")).read_text())
-        validate_profile(parent)
-        if profile != qualification_profile(parent):
-            raise ValueError("technical search differs from its exact named parent derivation")
-    if (profile["source_commit"] != SOURCE_COMMIT or profile["controller"] != "controlled-search"
-            or profile["paper_profile"]["development_frames"] != limits.learning_frames
-            or profile["paper_profile"]["generations"] != 4
-            or profile["paper_profile"]["final_episodes"] != 2):
-        raise ValueError("current paper S/R K4 contract changed")
+    if profile['controller'] != 'controlled-search':
+        raise ValueError('controlled-search controller required')
     storage_contract.validate(profile["storage_contract"],limits.learning_frames)
     telemetry_contract.validate_contract(profile["telemetry_contract"],limits.learning_frames)
     if (profile["storage_contract_sha256"] != storage_contract.identity(profile["storage_contract"])
             or profile["telemetry_contract_sha256"] != telemetry_contract.identity(profile["telemetry_contract"])):
         raise ValueError("current search storage/telemetry selection changed")
     for key in ("model_catalog","qualification"): _asset(profile,key)
-    brief = ROOT / "configs/scaffolds/assets" / profile["capsule"]["assets"] / "KINGKONG_BASE_BRIEF.md"
-    if hashlib.sha256(brief.read_bytes()).hexdigest() != _brief_sha(profile):
+    brief = text(profile, "KINGKONG_BASE_BRIEF.md").encode()
+    if hashlib.sha256(brief).hexdigest() != BRIEF_SHA256:
         raise ValueError("current search sanitized base brief changed")
 
 
 def validate_assignment(panel_starts, f_starts):
     for role in ("A", "V"): _plan(panel_starts, role)
-    if not isinstance(f_starts, list) or len(f_starts) != 2:
+    if not isinstance(f_starts, list) or len(f_starts) not in (0, 2):
         raise ValueError("exactly the reserved F2 starts required")
     starts = [*panel_starts["A"], *panel_starts["V"], *f_starts]
     for start in f_starts:
@@ -73,7 +53,7 @@ def validate_assignment(panel_starts, f_starts):
                 or type(start["seed"]) is not int or not 0 <= start["seed"] < 2**32
                 or not isinstance(start["episode_id"], str) or not start["episode_id"]):
             raise ValueError("explicit private F episode ID and uint32 seed required")
-    if len({row["seed"] for row in starts}) != 7 or len({row["episode_id"] for row in starts}) != 7:
+    if len({row["seed"] for row in starts}) != len(starts) or len({row["episode_id"] for row in starts}) != len(starts):
         raise ValueError("all seven A2/V3/F2 starts and IDs must be disjoint")
 
 
@@ -100,7 +80,7 @@ def admit_policy(record, *, policy_factory):
 
 class SearchRun:
     def __init__(self, directory, generator, final_evaluator, *, reservation,
-                 identity_provider, evaluator_factory=open_study, policy_factory=None,
+                 identity_provider, evaluator_factory=open_candidate_evaluator, policy_factory=None,
                  runtime=None, monotonic=time.monotonic, wall_time=time.time):
         self.directory = Path(directory).resolve()
         self.private = self.directory / "private"
@@ -109,7 +89,7 @@ class SearchRun:
         self.identity_provider, self.evaluator_factory = identity_provider, evaluator_factory
         self.policy_factory, self.runtime = policy_factory, runtime
         self.monotonic, self.wall_time = monotonic, wall_time
-        self.study = self.telemetry = self.budget = None
+        self.candidates = self.telemetry = self.budget = None
         self.closed = self._terminal_event = False
         self.state = {"schema_version":1, "controller":"current-sr-k4", "phase":"unprepared",
                       "records":new_slots(4), "consumed_slots":[], "bank_sha":None,
@@ -121,12 +101,6 @@ class SearchRun:
     def _identity(self):
         if self.identity_provider() != self.runtime_identity:
             raise RuntimeError("frozen common runtime changed during controlled search")
-
-    def _scope(self):
-        if self.profile.get("technical_only") is True:
-            return {"technical_only":True, "parent_profile":self.profile["parent_profile"],
-                    "profile_id":self.profile["id"]}
-        return {}
 
     def _before_start(self, required_seconds=0):
         self._identity()
@@ -155,9 +129,8 @@ class SearchRun:
             raise ValueError("four fresh canonical generation roots required")
         self.runtime_identity = copy.deepcopy(self.reservation["core_source_identity"])
         self._identity()
-        brief = ROOT / "configs/scaffolds/assets" / self.profile["capsule"]["assets"] / "KINGKONG_BASE_BRIEF.md"
-        raw = brief.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != _brief_sha(self.profile):
+        raw = text(self.profile, "KINGKONG_BASE_BRIEF.md").encode()
+        if hashlib.sha256(raw).hexdigest() != BRIEF_SHA256:
             raise ValueError("frozen sanitized shared KingKong brief changed")
         self.brief = raw.decode("utf-8")
         self.generator.validate()
@@ -168,17 +141,17 @@ class SearchRun:
         (self.directory / "generations").mkdir(mode=0o700)
         self.state.update(phase="prepared", arm=self.arm, recipe_sha256=recipe.sha256,
                           panel_starts=self.panel_starts, f_starts=self.f_starts,
-                          runtime_identity=self.runtime_identity, **self._scope())
-        _write(self.private / "recipe.json", recipe.as_dict())
+                          runtime_identity=self.runtime_identity)
+        _write(self.private / "runtime-before.json", self.runtime_identity)
         self._save()
-        _write(self.private / "status.json", {"state":"prepared", "controller":"controlled-search", **self._scope()})
+        _write(self.private / "status.json", {"state":"prepared", "controller":"controlled-search"})
 
     def _panel(self, slot, role):
         self._before_start()
         deadline = min(self.prefinal_deadline, self.monotonic()+600)
-        self.study.evaluate_panel(slot, role, deadline_monotonic=deadline,
+        self.candidates.evaluate_panel(slot, role, deadline_monotonic=deadline,
                                   cancel_deadline_monotonic=deadline+30)
-        self.state["records"] = self.study.records()
+        self.state["records"] = self.candidates.records()
         self._save()
 
     def learn(self):
@@ -186,14 +159,14 @@ class SearchRun:
         self.prefinal_deadline = self.monotonic()+self.profile["learning_seconds"]
         self.state.update(phase="generation", prefinal_deadline_monotonic=self.prefinal_deadline)
         self._save()
-        self.study = self.evaluator_factory(self.private / "evaluation", recipe=self.recipe, arm=self.arm,
+        self.candidates = self.evaluator_factory(self.private / "evaluation", recipe=self.recipe, arm=self.arm,
             panel_starts=self.panel_starts, f_starts=self.f_starts,
             deadline=self.wall_time()+self.profile["learning_seconds"],
             runtime_identity=self.runtime_identity, runtime=self.runtime, policy_factory=self.policy_factory)
-        self.telemetry = self.study.telemetry
+        self.telemetry = self.candidates.telemetry
         for slot in range(1,5):
             self._before_start(self.limits.generation_seconds)
-            feedback = self.study.generator_feedback(slot)
+            feedback = self.candidates.generator_feedback(slot)
             prompt = build_prompt(self.brief, feedback)
             receipt = {"schema_version":1, "run_id":self.reservation["run_id"], "arm":self.arm,
                        "slot":slot, "consumed":True, "run_directory":str(self.generation_roots[slot-1])}
@@ -214,13 +187,13 @@ class SearchRun:
             if admitted["candidate_sha"] != record["candidate_sha"] or admitted["failure_stage"] == "close":
                 raise RuntimeError("policy admission identity or worker closure unresolved")
             record["policy_status"] = admitted["policy_status"]
-            self.study.register_attempt(record)
-            self.state["records"] = self.study.records()
+            self.candidates.register_attempt(record)
+            self.state["records"] = self.candidates.records()
             self._save()
             if self.arm == "R" and record["attempt_status"] == "completed" and record["policy_status"] == "valid":
                 self._panel(slot,"A")
         self._before_start()
-        self.state["bank_sha"] = self.study.freeze_bank()
+        self.state["bank_sha"] = self.candidates.freeze_bank()
         self.state["phase"] = "frozen-bank"
         self._save()
         eligible = [row for row in self.state["records"]
@@ -229,11 +202,11 @@ class SearchRun:
             for row in eligible: self._panel(row["slot"],"A")
         for row in eligible: self._panel(row["slot"],"V")
         self._before_start()
-        self.state["selection"] = self.study.private_selection()
-        self.state["prefinal_budget"] = self.study.budget()
+        self.state["selection"] = self.candidates.private_selection()
+        self.state["prefinal_budget"] = self.candidates.budget()
         self.budget = copy.deepcopy(self.state["prefinal_budget"])
         self._save()
-        self.study.close()  # No live A/V work may overlap freeze or F2.
+        self.candidates.close()  # No live A/V work may overlap freeze or F2.
         self.state["phase"] = "selected"
         self._save()
 
@@ -250,10 +223,20 @@ class SearchRun:
         policy = FrozenPolicy(str(self.frozen / "policy.py"), selected["candidate_sha"], "single-file")
         _write(self.frozen / "freeze.json", {"recipe_sha256":self.recipe.sha256, "selection":selected,
             "policy_sha256":policy.sha256, "prefinal_budget":self.state["prefinal_budget"],
-            "runtime_identity":self.runtime_identity, "bank_sha":self.state["bank_sha"]})
+            "runtime_identity":self.runtime_identity, "bank_sha":self.state["bank_sha"],
+            "policy_manifest": self.policy_manifest})
         return policy
 
     def evaluate_final(self, policy):
+        if self.recipe.as_dict().get('schema_version') == 2:
+            if policy is not None and not verify_frozen_policy(self.frozen, self.policy_manifest):
+                raise RuntimeError('selected policy changed')
+            result = {'status': 'completed' if policy is not None else 'no_eligible_policy',
+                      'scope': 'learning-only', 'evaluation': 'separate',
+                      'selection': self.state['selection'], 'consumed_slots': self.state['consumed_slots']}
+            self.state['final'] = result
+            self._save()
+            return result
         self._before_start()
         seeds = tuple(row["seed"] for row in self.f_starts)
         if policy is None:
@@ -281,7 +264,7 @@ class SearchRun:
                 result = {**result, **scored, "runtime_and_policy_unchanged":True}
         result.update(controller="controlled-search", arm=self.arm, selection=self.state["selection"],
                       prefinal_budget=self.state["prefinal_budget"], f_starts=self.f_starts,
-                      bank_sha=self.state["bank_sha"], consumed_slots=list(self.state["consumed_slots"]), **self._scope())
+                      bank_sha=self.state["bank_sha"], consumed_slots=list(self.state["consumed_slots"]))
         self.state["final"] = result
         self._save()
         return result
@@ -292,19 +275,19 @@ class SearchRun:
         self._save()
         _write(self.private / "status.json", {"state":"finished", "controller":"controlled-search",
             "selection_status":self.state["selection"]["status"],
-            "gameplay_status":result.get("gameplay_status"), "reporting_status":result.get("reporting_status"), **self._scope()})
+            "gameplay_status":result.get("gameplay_status"), "reporting_status":result.get("reporting_status")})
 
     def failed(self, phase, error):
         if not self.private.exists(): return
         self.state.update(phase="suspended", failure={"phase":phase,"type":type(error).__name__,"message":str(error)[:2000]})
         self._save()
         _write(self.private / "failure.json", self.state["failure"])
-        _write(self.private / "status.json", {"state":"failed","phase":phase, **self._scope()})
+        _write(self.private / "status.json", {"state":"failed","phase":phase})
 
     def close(self):
         if self.closed: return
         failures = []
-        for owner in (self.study,self.generator,self.final_evaluator):
+        for owner in (self.candidates,self.generator,self.final_evaluator):
             if owner is not None and callable(getattr(owner,"close",None)):
                 try: owner.close()
                 except BaseException as error: failures.append(error)

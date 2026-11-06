@@ -17,7 +17,6 @@ from . import foundation_codex_context as context
 
 
 ROOT = Path(__file__).resolve().parents[3]
-PROFILE_ID = "foundation-voluntary-journal-frostbite-source-v1"
 FIELDS = (
     "scaffold_version", "scaffold_revision", "resource_contract", "native_frame_budget",
     "learning_seconds", "evaluation_max_decisions", "final_episode_native_frames",
@@ -43,7 +42,7 @@ def _required_paths(profile):
     modules = (
         "backends/codex.py", "backends/codex_context.py", "backends/foundation_codex_context.py",
         "backends/foundation_instrumentation.py", "backends/learner_runtime.py",
-        "backends/pi/process_tree.py", "backends/factory.py", "broker.py", "autonomous.py", "preparation.py",
+        "backends/process_tree.py", "backends/factory.py", "broker.py", "autonomous.py", "preparation.py",
         "evaluation.py", "evaluation_foundation.py", "identity.py", "recipes.py", "storage.py",
         "capabilities/experiments.py", "capabilities/evaluations.py", "policies/policy_bundle.py",
         "policies/policy_process.py", "policies/policy_worker.py", "contracts/panels.py",
@@ -55,11 +54,8 @@ def _required_paths(profile):
     )
     paths = {ROOT / "src/jaxatari_harness" / name for name in modules}
     paths.update((ROOT / "src/jaxatari_harness").rglob("*.py"))
-    paths.add(ROOT / "configs/scaffolds" / (profile["id"] + ".json"))
-    assets = ROOT / "configs/scaffolds/assets" / profile["capsule"]["assets"]
-    paths.update(assets / name for name in profile["capsule"]["public_files"])
-    paths.update(assets / profile["learner_context"][key]["asset"]
-                 for key in ("source_adapter", "model_catalog", "qualification"))
+    from ..resources import asset
+    paths.update(asset(profile, name) for name in profile['capsule']['resources'])
     return paths
 
 
@@ -80,17 +76,19 @@ class FoundationInstrumentation:
         files = frozen["files"]
         if not {str(path) for path in _required_paths(self.profile)} <= files.keys():
             raise ValueError("Foundation core freeze omitted required modules or selected assets")
+        from ..runtime_package import MANIFEST, available
+        manifest = available(ROOT, commit=frozen['source_commit']) if (ROOT / MANIFEST).is_file() else None
         for name, expected in files.items():
             path = Path(name)
+            packaged = manifest is not None and path.is_relative_to(ROOT)
+            actual = (manifest['files'].get(str(path.relative_to(ROOT)), {}).get('sha256')
+                      if packaged and path != ROOT / MANIFEST
+                      else hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None)
             if (not path.is_absolute() or str(path.absolute()) != name or not path.is_file()
-                    or not re.fullmatch(r"[0-9a-f]{64}", str(expected))
-                    or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
+                    or not re.fullmatch(r"[0-9a-f]{64}", str(expected)) or actual != expected):
                 raise ValueError("Foundation frozen core file changed: " + name)
 
     def validate_config(self, config):
-        selected = json.loads((ROOT / "configs/scaffolds" / (self.profile["id"] + ".json")).read_text())
-        if self.profile != selected:
-            raise ValueError("Foundation requires its exact explicit source profile")
         context.validate_contract(self.profile)
         composition = composition_for(self.profile)
         if not isinstance(composition, dict) or set(composition) != set(FIELDS):

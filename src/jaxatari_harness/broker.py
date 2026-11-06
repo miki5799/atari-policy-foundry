@@ -455,17 +455,9 @@ class Broker:
         if not isinstance(source, str) or len(source.encode()) > 200_000:
             raise ValueError("single-file policy must be at most 200 KB")
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
-        if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
-            raise ExperimentError('deterministic Kangaroo has no generalization folds')
-        if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
-            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
-        if self.profile.get('seedbreadth_contract') and kind != 'exploration':
-            raise ExperimentError('seed-breadth study has no protected development folds')
-        if self.profile.get('fixed_development_kingkong_contract') and kind != 'exploration':
-            raise ExperimentError('fixed-seed King Kong has no protected development folds')
-        if self.profile.get('deterministic_pong_contract') and kind not in ('exploration', 'development_pool'):
-            raise ExperimentError('deterministic Pong has no generalization folds')
         if not self.protected_folds:
+            if kind not in ("exploration", self.development_folds.reusable_kind):
+                raise ExperimentError("unavailable development fold")
             kind = self.development_folds.reusable_kind
             requested_seeds = request.get("seeds", [0])
         self.development_selection(kind, requested_seeds)
@@ -547,16 +539,6 @@ class Broker:
         if not isinstance(source, str) or len(source.encode()) > 200_000:
             raise ValueError("single-file policy must be at most 200 KB")
         kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
-        if self.profile.get('deterministic_kangaroo_contract') and kind != 'exploration':
-            raise ExperimentError('deterministic Kangaroo has no generalization folds')
-        if self.profile.get('deterministic_donkeykong_contract') and kind != 'exploration':
-            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
-        if self.profile.get('seedbreadth_contract') and kind != 'exploration':
-            raise ExperimentError('seed-breadth study has no protected development folds')
-        if self.profile.get('fixed_development_kingkong_contract') and kind != 'exploration':
-            raise ExperimentError('fixed-seed King Kong has no protected development folds')
-        if self.profile.get('deterministic_pong_contract') and kind not in ('exploration', 'development_pool'):
-            raise ExperimentError('deterministic Pong has no generalization folds')
         self.development_selection(kind, requested_seeds)
         limit = request.get("max_decisions", 3000)
         if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:

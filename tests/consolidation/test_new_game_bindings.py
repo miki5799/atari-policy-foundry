@@ -111,6 +111,7 @@ def initialize(content, game, native):
         class_name = "JaxAsterix" if game == "asterix" else "JaxDonkeyKong"
         return NS(**{class_name: native})
     namespace = {"jnp": jnp, "np": np, "importlib": NS(import_module=module),
+                 "game_spec": lambda name: {"runtime_class": "JaxAsterix" if name == "asterix" else "JaxDonkeyKong"},
                  "Projector": lambda *args: NS(pack=lambda value: value, decode=lambda value, step: value),
                  "make_advance": lambda step, project, **kwargs: step,
                  "LegacySnapshots": type("LegacySnapshots", (), {}),
@@ -150,7 +151,7 @@ class NewGameBindings(unittest.TestCase):
                         initialize(content, game, native_class(game, [0, 1, 2]))
         runtime_class = next(node for node in ast.parse(shared).body
                              if isinstance(node, ast.ClassDef) and node.name == "Runtime")
-        self.assertEqual([base.id for base in runtime_class.bases], ["LegacySnapshots"])
+        self.assertEqual(runtime_class.bases, [])
 
     def test_asterix_categories_screen_masks_and_interstitial_match_source(self):
         original = projection(pinned("asterix", "projection.py"), {})

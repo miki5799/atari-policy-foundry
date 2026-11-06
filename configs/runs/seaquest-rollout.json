@@ -1,6 +1,8 @@
 {
-  "task": {"game": "seaquest", "starts": [0]},
-  "learner": {"model": "gpt-6.1-sol", "reasoning": "xhigh"},
-  "method": {"profile": "rollout", "rollout_frames": 100000},
-  "budget": {"frames": 1000000}
+  "task": {
+    "game": "seaquest"
+  },
+  "experiment": {
+    "profile": "rollout"
+  }
 }

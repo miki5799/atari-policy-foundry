@@ -1,59 +1,61 @@
 # Start a session
 
-Start in the installation's main directory on `main`. Read
-[PROJECT_STATE.md](PROJECT_STATE.md), then [AGENTS.md](AGENTS.md) and only the
-records relevant to the task. Local and GitHub `main` have the same coordination
-role; local maintenance commits may be unpublished.
+Use the primary installation on `main`. Read [PROJECT_STATE.md](PROJECT_STATE.md)
+and [AGENTS.md](AGENTS.md), then only records relevant to the task.
 
-Inspect the installed run routes without reserving or executing anything:
+## Normal development
+
+1. Add or adjust a trusted game binding/projection under
+   `src/jaxatari_harness/environments/` and register metadata in
+   `configs/games/<game>/game.json` (`runtime_class`, `title`, `native_variation`).
+   Put its public `GAME.md` and `SCHEMA.md` in that game directory once.
+2. Reuse a method from `configs/methods/`; change shared core/templates only
+   when needed. A new game needs no scaffold copy, profile registration or route.
+3. Run the essential affected checks and commit the implementation to local main.
+4. Write a small config, usually just game plus the nondefault method/conditions.
+5. Inspect or export it; start only with authorization for the actual experiment.
 
 ```sh
-python3 tools/run_scaffold.py --list
-python3 tools/run_scaffold.py run inspect configs/runs/seaquest-rollout.json
+python3 tools/run.py methods
+python3 tools/run.py inspect configs/runs/frostbite-a32.json
+python3 tools/run.py export configs/runs/frostbite-a32.json /tmp/frostbite-capsule
+# Starts an actual learner and its configured evaluation:
+python3 tools/run.py start configs/runs/frostbite-a32.json
 ```
 
-For configuration work, start with [runs, evaluations and runtime evidence](docs/RUN_CONFIGURATION.md).
-New scientific inputs have four sections: task, learner, method and budget.
-Evaluation protocols are separate; studies reference evidence without owning runs.
-The simplified run/evaluation routes are implemented but not installed for production.
-Inspection and capsule export work locally without a reservation or game execution.
+Inspection/export do not reserve seeds, import a game or call a model. They do
+create/reuse the small immutable source snapshot of committed local main.
+Uncommitted edits and another checked-out branch are excluded. To exercise
+uncommitted compiler changes, use local unit tests; the public CLI deliberately
+continues to select committed main.
 
-Existing paper contracts remain available through `python3 tools/run_scaffold.py paper --profiles`;
-see [their explicit profiles and recipes](docs/PAPER_SCAFFOLDS.md).
+The framework uses the installation interpreter and the selected backend on PATH.
+`--python`, `--learner`, `--learner-auth-home` (Codex) and `--auth-file`
+(OpenCode/search) are optional operational overrides. Existing qualified backend
+version/model restrictions still apply. Framework sources and each learner's
+private context remain separate.
 
-Use the same starter for `foundation`, `information`, `search`,
-`search-information` and `native-closure`; each family has its own `--help`.
-These are retained procedure-specific interfaces, not the general configuration model.
-It validates and dispatches to the configured source identity. Existing routes
-use pinned checkouts; manifest-verified package support is implemented but no
-production package has been selected.
-The command's presence does not authorize a new experiment.
+The launcher generates an ID, reserves in the existing registry, composes the
+capsule, learns, freezes and optionally evaluates. Each run keeps the exact
+resolved recipe and source identity. For deliberate scheduling, `reserve CONFIG`
+and `execute RUN_DIRECTORY` use the same lifecycle. They do not resume a previous
+attempt. Final evaluation is also separately available through `tools/evaluate.py`.
 
-| Task | Starting point |
-|---|---|
-| Understand the project | [README.md](README.md), then the relevant result, method or manuscript guide |
-| Review or consolidate work | `main`; use [BRANCHES.md](BRANCHES.md) and relevant evidence |
-| Change an implementation | Common core: start from main; historical runtime: its matching implementation branch. Preserve unrelated work. |
-| Continue a policy or run an experiment | Local research machine only; current coordination, original run contract and authoritative local registry |
-| Inspect historical work | Immutable `history/`, `history-local/` or `source/` refs and their dated contracts |
-| Independent discovery | Fresh sanitized capsule from the local coordinator; no project overview or historical findings |
+Read [configuration](docs/RUN_CONFIGURATION.md), [supported conditions](docs/SUPPORTED_CONDITIONS.md)
+and [storage/source selection](docs/RUN_STORAGE.md) for the few remaining choices.
+An explicit alternative source tag uses `tools/run.py --package TAG ...`; normal
+starts require no package-management step.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains branch changes and result publication.
-[Storage routing](docs/STORAGE.md) separates shared artifacts and local state.
-[Run storage and supported starts](docs/RUN_STORAGE.md) defines the shared
-`.runs/` catalog, historical path resolution and installed runtime successors.
-For repository entry, the Git common directory identifies the shared installation.
-Runtime packages receive that installation context explicitly from the starter.
-Both use the same `.runs/` root and registry; neither creates a separate run store. Older worktrees can use
-the installed dispatcher described in the guide without porting a scaffold.
-The current common runtime is under `src/jaxatari_harness/` on main. Other older
-runtime files and dated launch scripts are historical sources.
-Frozen reading selections under `implementations/` are incomplete installations.
+## Research and historical evidence
 
-Closed histories may reside on Hugging Face. Read them through
-`tools/sqlite_runs.py query` or `sqlite_archive.open_sqlite`, which download them on demand.
+Studies group configurations/results outside the runtime. Existing runs and
+analyses are exploratory evidence for ideas, not established scientific comparisons.
+The [results](results/README.md), [research records](research/jaxatari/) and dated
+source selections keep their original scope. Historical launch descriptions and
+old installed routes do not authorize or select new starts.
 
-When starting from an older branch, carry this routing into the new working
-branch. Older instructions cannot override current user scope or coordinator
-authorization. Keep the original contract for a recorded continuation; do not
-silently change its runtime or tools.
+Never initialize an absent authoritative registry. Preserve failed reservations,
+active processes and immutable historical branches/source manifests. Independent
+learners receive only their sanitized capsule and budget, without project history,
+findings or coordination context. Execution is limited to the designated local
+research machine; other clones are for review/development.

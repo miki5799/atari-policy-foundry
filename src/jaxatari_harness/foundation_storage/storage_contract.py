@@ -1,4 +1,4 @@
-"""Explicit storage resources for new <=1M-frame durable runs only.
+"""Centrally generated durable storage capacities for positive frame budgets.
 
 These are independent binding quotas, not a promise to execute the entire frame
 budget for arbitrary payloads. Historical configs are never upgraded implicitly.
@@ -17,16 +17,17 @@ class StorageQuotaError(ValueError):
     pass
 
 def profile(frames):
-    if type(frames) is not int or not 0 < frames <= 1_000_000:
-        raise ValueError('Storage revision requires1..1000000 native learning frames')
+    if type(frames) is not int or frames <= 0:
+        raise ValueError('Positive native-frame budget required')
     pilot=frames<=100_000
+    scale=max(1,(frames+999_999)//1_000_000)
     return dict(schema='foundry-bounded-storage-v1',learning_frame_ceiling=frames,
-                history_bytes=512*MiB if pilot else 4*GiB,
+                history_bytes=512*MiB if pilot else 4*GiB*scale,
                 history_rows=frames+4096,history_branches=4096,
-                receipt_bytes=GiB if pilot else 4*GiB,receipts=frames+16384,
+                receipt_bytes=GiB if pilot else 4*GiB*scale,receipts=frames+16384,
                 request_raw_bytes=300_000,response_raw_bytes=300*MiB,
                 checkpoint_bytes=512*MiB,ledger_reservations=frames,
-                database_bytes=3*GiB if pilot else 12*GiB)
+                database_bytes=3*GiB if pilot else 12*GiB*scale)
 
 def validate(config,frames):
     selected = (search_baseline_profile(frames)

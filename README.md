@@ -2,23 +2,21 @@
 
 **Learning executable game policies through experiments, models and code.**
 
-Start in the repository's main directory on `main`. Read
-[PROJECT_STATE.md](PROJECT_STATE.md) for current decisions and
-[AGENT_START.md](AGENT_START.md) for the task-specific route. The common local
-starter lists the exact installed implementations without starting a run:
+Start on local `main` with [PROJECT_STATE.md](PROJECT_STATE.md) and
+[the developer workflow](AGENT_START.md). The common runtime automatically uses
+an immutable snapshot of committed main:
 
 ```sh
-python3 tools/run_scaffold.py --list
-python3 tools/run_scaffold.py run inspect configs/runs/seaquest-rollout.json
+python3 tools/run.py methods
+python3 tools/run.py inspect configs/runs/frostbite-a32.json
 ```
 
-The [run-storage guide](docs/RUN_STORAGE.md) covers all supported families and
-the shared `.runs/` evidence store. The current common research implementation
-lives on main; the starter dispatches to exact clean installed pins. Start with
-[the small run configuration and separate evaluation protocols](docs/RUN_CONFIGURATION.md).
-Their execution routes await installation and qualification; inspection works locally.
-The [paper profiles](docs/PAPER_SCAFFOLDS.md) are additional research procedures.
-Historical foundries remain separate.
+A new game needs its trusted binding and one public manual/schema; capsules are
+composed from shared method components. Normal starts require no package build,
+installation, routing or profile approval. See [configuration](docs/RUN_CONFIGURATION.md),
+[supported conditions](docs/SUPPORTED_CONDITIONS.md) and [storage](docs/RUN_STORAGE.md).
+The [paper procedures](docs/PAPER_SCAFFOLDS.md) and older research records retain
+their dated exploratory scope. Historical foundries remain separate.
 
 An agent observes a game, proposes a policy, probes its mistakes and revises its
 Python code. This research explores how far that loop can go with a limited
@@ -65,7 +63,7 @@ independent projects. The [selected historical imports](archive/nudge-foundry/RE
 preserve Foundry-related author material with exact source manifests.
 
 `main` is the same coordination and overview branch locally and on GitHub.
-[PROJECT_STATE.md](PROJECT_STATE.md) records current routing and decisions;
+[PROJECT_STATE.md](PROJECT_STATE.md) records current implementation and decisions;
 [BRANCHES.md](BRANCHES.md) maps the implementation and historical branches.
 Experiments run on the designated local research machine. Other environments
 can review code, propose changes and inspect the [retained run artifacts](results/runs/README.md).

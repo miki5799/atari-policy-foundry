@@ -1,174 +1,98 @@
-# Runs, Evaluationen und Ausführungsnachweise
+# Runs and evaluations
 
-Stand: 26. Oktober 2026. Die vereinfachte Schnittstelle ist implementiert und
-synthetisch geprüft. Sie ist noch **nicht als produktive Route installiert**.
-Bestehende Routen, Reservierungen und Runverzeichnisse behalten ihre Verträge.
-Die [Bestandsprüfung und Grenzen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md)
-halten den überprüften Umfang fest.
+Research inputs describe the task, learner, experiments, feedback, working rules,
+learning distribution, budget and final evaluation. A study is an external
+analysis grouping; it is not an execution object.
 
-Für neue Konfigurationen gibt es zwei Eingaben: eine Lernkonfiguration unter
-[`configs/runs/`](../configs/runs/) und ein unabhängig verwendbares
-Evaluationsprotokoll unter [`configs/evaluations/`](../configs/evaluations/).
-`runtime.json` entsteht automatisch und enthält die ausgeführten Details.
-Studien sind Forschungsdokumente, die Runs und Evaluationen referenzieren.
-Sie sind keine Voraussetzung für Reservierung, Ablage oder Ausführung.
+The compiler in `src/jaxatari_harness/configuration.py` is the only resolver.
+`inspect`, capsule export, reservation and start all use it inside the same
+selected immutable runtime. There are no profile admissions or game routes.
 
-## Lernkonfiguration: sämtliche akzeptierten Felder
+## Smallest run
+
+```json
+{"task": {"game": "frostbite"}}
+```
+
+This selects A3.2, Codex with its isolated context, `gpt-6.1-sol` / `xhigh`,
+7,200 seconds and 1,000,000 native learning frames. It retains the method's
+experimentation and validation rules. Final evaluation defaults to the method's
+episode count and frame horizon, with fresh starts for games with native
+variation and fixed starts for games classified as effectively deterministic.
+Defaults apply to new runs; they do not rewrite historical runs.
+
+Select another method without copying its files:
 
 ```json
 {
-  "task": {"game": "seaquest", "starts": [0]},
-  "learner": {"model": "gpt-6.1-sol", "reasoning": "xhigh"},
-  "method": {"profile": "rollout", "rollout_frames": 100000},
-  "budget": {"frames": 1000000}
+  "task": {"game": "seaquest"},
+  "experiment": {"profile": "rollout"}
 }
 ```
 
-Die vier Abschnitte sind Pflicht. Unbekannte Felder werden abgewiesen.
-Die ausführbare Definition steht in
-[`configuration.py`](../src/jaxatari_harness/configuration.py), Funktionen
-`validate_run`, `validate_evaluation` und `compile_run`.
+[Supported research conditions](SUPPORTED_CONDITIONS.md) describe the full
+method surface. The retained names are presets of contracts and resources,
+not separate launchers. Examples live in `configs/runs/`.
 
-| Feld | Bedeutung und zulässige Werte | Vorgabe |
+## Fields
+
+| Group | Fields | Meaning and defaults |
 |---|---|---|
-| `task.game` | Spiel: `seaquest`, `frostbite`, `kingkong`, `donkeykong`, `kangaroo`, `mspacman`; verfügbare Kombinationen siehe unten | Pflicht |
-| `task.starts` | Nichtleere Liste verschiedener, wiederverwendbarer Lernseeds, ganze Zahlen 0 bis 99.999.999 | Pflicht |
-| `task.sticky` | Wahrscheinlichkeit für sticky actions, Zahl zwischen 0 und 1 | 0 |
-| `learner.model` | Expliziter Modellname; die Laufzeit prüft die Modellzulassung | Pflicht |
-| `learner.reasoning` | Expliziter Reasoning-Aufwand; Laufzeitprüfung gemeinsam mit dem Modell | Pflicht |
-| `method.profile` | `interactive`, `rollout`, `sessions`, `system-identification` | Pflicht |
-| `method.rollout_frames` | Fester Horizont pro Rollout, positive durch 4 teilbare native Frames; ausschließlich bei `rollout` | 100.000 |
-| `method.validation` | Benannte geschützte Foldgruppen, jeweils Liste von nichtleeren Seedlisten; siehe Methoden | Keine bei `interactive`, `rollout`, `sessions`; Pflicht bei `system-identification` |
-| `budget.frames` | Positives Gesamtbudget nativer Lernframes; umfasst alle Lernwerkzeuge | Pflicht |
-| `budget.seconds` | Optional explizit gesetzte Lernzeitgrenze, positive ganze Sekunden | Technische Sicherheitsgrenze 7.200 s wird intern erzeugt |
+| `task` | `game` (required), `sticky`, `startup` | Shared game binding/manual; method dynamics unless explicitly overridden. `sticky` is a probability in [0,1]. `startup`: `none` or `natural` (uniform 0–30 repeat-four decisions, direct native seeds, no sticky actions). |
+| `learner` | `model`, `reasoning`, `backend`, `context`, `transport`, `context_view` | Defaults: Codex `gpt-6.1-sol` / `xhigh`; OpenCode presets use `openai/gpt-5.6-sol` / `xhigh`. Backend derives from the preset. Ordinary Codex contexts: `original` or `isolated`; persistent instrumented contexts remain in their dedicated presets. OpenCode transport must match shell/native preset; context views: `legacy`, `integrated`, `full`, `compact`, subject to its bridge contract. |
+| `experiment` | `profile`, `rollout_frames` | Default profile `a32`. Optional rollout horizon, positive and divisible by four, for rollout presets only. Instruments, repair and hypothesis testing remain explicit capabilities of their presets. |
+| `feedback` | `mode` | `blind`, `scalar`, `trajectory`, within evaluate-only presets. Their fixed information/panel rules remain intact. |
+| `workflow` | `validation` | `method` (default) preserves the preset's protected folds and completion obligations; `none` explicitly removes them where supported. |
+| `learning` | `variation`, `breadth` | Method default unless set. `fixed` uses one reusable start; `native` uses the requested number of starts. Games classified without relevant native variation reject explicit `native`. Information and search protocols retain their fixed development panel sizes. |
+| `budget` | `seconds`, `frames` | Positive integers; defaults 7,200 / 1,000,000. Native frames include actual startup interaction. A 20M budget is an explicit override, not another scaffold. |
+| `evaluation` | protocol below, or `null` | Omitted: method-derived default protocol. `null`: learning and freeze only, with a later evaluation command available. |
 
-Alle Lern- und Validierungsseeds müssen untereinander disjunkt sein.
-Es gibt kein zusätzliches allgemeines `seed`-Feld. Modellzufall ist durch die
-zugrunde liegende Backend-Schnittstelle nicht separat seedbar. Spielseeds sind
-keine Garantie unterschiedlicher Anfangszustände: deterministische Bindungen
-können verschiedene IDs auf denselben Spielverlauf abbilden.
+Unknown fields are rejected. Unsupported combinations fail before reservation.
+These fields do not expose seed numbers, storage quotas, process hierarchy,
+technical timeouts, parallelism, source manifests or upload credentials.
 
-### Was ein Profil hier bezeichnet
-
-`method.profile` wählt nur das angebotene Arbeitsverfahren. Spiel, Modell und
-Budgets sind getrennte Angaben. Es gibt keine neu anzulegende Profildatei je
-Spiel, Studienarm oder Seedbreite.
-
-| Profil | Arbeitsangebot | Geschützte Validierung |
-|---|---|---|
-| `interactive` | A2/A3-artige interaktive Experimente, Zustände/Checkpoints, History und Policy-Auswertungen über den gemeinsamen Broker | Optional beide Gruppen `validation-a` und `validation-b`; A vor B |
-| `rollout` | Ausschließlich synchrone, vollständige Policy-Rollouts bis zum festgelegten Horizont oder natürlichen Spielende sowie deren eigene History | Optional dieselben beiden Gruppen |
-| `sessions` | v3.0.2-Sitzungswerkzeuge, Checkpoints, 512 MiB History und asynchrone Evaluation | Keine geschützten Gruppen |
-| `system-identification` | Klassische v4-Werkzeuge plus `MODEL.md`, `FRONTIERS.md` und bedingtes Stopzertifikat | Beide Gruppen `model-validation` und `promotion`; Modellvalidierung vor Promotion |
-
-Jede angegebene Gruppe muss für einen erfolgreichen Abschluss mindestens einen
-Fold durchlaufen. `sessions` hat Quellen für Frostbite/Kangaroo;
-`system-identification` für Frostbite/Kangaroo/Ms. Pac-Man. Die beiden ersten
-Profile haben Quellen für alle sechs oben genannten Spiele. Fehlende
-Methoden-/Spielkombinationen werden abgewiesen. Diese Verfügbarkeit ist kein
-Nachweis einer echten Ausführungsqualifikation aller Kombinationen.
-
-Die Namen bezeichnen Werkzeugfamilien im gemeinsamen Kern. Backend,
-Policy-Verpackung, Prompts und Auswahlregeln stehen im erzeugten Rezept.
-
-## Evaluationsprotokoll: sämtliche akzeptierten Felder
+## Independent evaluation
 
 ```json
 {"starts": {"fresh": 20}, "frames": 800000}
 ```
 
-| Feld | Bedeutung |
-|---|---|
-| `starts.fresh` | Positive Anzahl neuer Seeds aus dem exklusiven Namespace der bestehenden Registry ab 100.000.000 |
-| `starts.development` | Alternativ eine nichtleere Liste wiederverwendbarer Lernseeds der referenzierten Policy; ausdrücklich Entwicklungsdiagnostik |
-| `frames` | Positiver, durch 4 teilbarer nativer Horizont **pro Episode** |
+`starts` has exactly one positive count:
 
-Genau eine der beiden Seedangaben ist erlaubt. Es gibt keine Liste beliebig
-wiederzuverwendender Finalseeds und keinen automatischen Retry. Bereits
-verbrauchte Finalpanels bleiben frühere Ergebnisse. Technische Wiederholungen
-brauchen weiterhin einen eigenen ausdrücklich vereinbarten Vertrag.
+- `fresh`: allocate new native seeds from the installation registry.
+- `fixed`: repeat environment seed zero; episode identifiers remain uniquely
+  allocated and recorded. This fixes environment starts, not LLM generation.
+- `development`: use the first N already declared reusable learning starts;
+  a diagnostic, with no new exclusive seed allocation.
 
-Die Evaluation referenziert bei ihrer Reservierung einen vorhandenen Run mit
-verifizierter eingefrorener Policy. Ein eigener Eintrag unter
-`.runs/<spiel>/<evaluation-id>/` enthält Protokoll, Elternreferenz, Policyhash,
-Reservierung, Evaluator-/Umgebungsidentität, Episoden und Ergebnis. Er verwendet
-denselben bestehenden Registry-/Lockmechanismus. Es werden keine Dateien im
-Elternrun ergänzt oder umgeschrieben. Auch ältere Runs mit passender
-Freeze-Evidenz sind referenzierbar; ausgewählte Simulator-, Asset-, Interpreter-
-und Paketidentitäten müssen passen. Fehlende Evidenz wird nicht erfunden.
-
-Abweichende Evaluationshorizonte machen Lernläufe nicht zu verschiedenen
-Lernbedingungen. Ergebnisvergleiche müssen weiterhin zu demselben Protokoll
-passen oder durch zusätzliche Auswertungen hergestellt werden. Neue
-Evaluationsseeds beseitigen mögliche Adaptivität nach bereits gesehenen
-Ergebnissen nicht; dieser Zusammenhang gehört in die Studienbeschreibung.
-
-## Was automatisch aufgezeichnet wird
-
-`runtime.json` hält das erzeugte effektive Rezept, dessen Hash, die Reservierung,
-ausgewählte Laufzeitidentität sowie Budgetverbrauch, Policyhash und Abschluss
-beziehungsweise Fehler fest. Das Format ist ein Ausführungsnachweis und keine
-zweite editierbare wissenschaftliche Konfiguration.
-
-Intern festgelegt sind derzeit Codex mit dem isolierten A3.2-Kontext, native
-Semantik mit Action Repeat 4, keine Startup-Noops, `v4-split-first`-Seedabbildung,
-ungeclippte Rewards, eine abschließend gespeicherte `policy.py` mit Standardbibliothek
-und maximal 200 KB sowie 512 MiB öffentliche History. Die letzte gültig
-gespeicherte Policy wird eingefroren; keine Auswahl anhand einer Finalevaluation.
-Die bestehenden Prozess-, Speicher- und Antwortgrenzen werden durch die
-gepinnten Quellen identifiziert. Evaluations-Sicherheitszeit: 7.200 s je Episode.
-
-Diese Angaben verschwinden aus dem Eingabeprofil, **nicht aus der Evidenz**.
-Ein Prozessabbruch oder erschöpfter Historyspeicher kann wissenschaftlich
-relevant sein und bleibt im Ausführungsnachweis sichtbar. Die gleiche kleine
-Konfiguration allein beweist daher keine vollständige Vergleichbarkeit über
-verschiedene Implementierungsstände hinweg.
-
-Für den bestehenden Broker wird weiter ein `recipe.json` erzeugt. Es ist ein
-internes Kompatibilitätsformat; eine zusätzliche manuelle Rezeptpflege entfällt.
-Lernreservierungen enthalten keine Finalseeds. Lernen endet nach dem Freeze;
-eine Evaluation muss unabhängig ausgewählt und reserviert werden.
-
-## Bestehende Rezepte lesen und ohne Verlust aufteilen
+`frames` is the per-episode native-frame horizon, divisible by four. Optional
+`sticky` and `startup` override the parent dynamics for this evaluation.
+Natural startup requires sticky probability zero. The generated protocol records
+all effective settings. Evaluation uses complete-panel bounded raw-return
+scoring; a failed or missing episode cannot silently become a complete score.
+The retained method declarations also record the former final-scoring contracts
+for comparison; historical results are unchanged.
 
 ```sh
-# Prüfung und Capsule-Export: keine Reservierung, kein Learner, kein Spielstart.
-python3 tools/run_scaffold.py run inspect configs/runs/seaquest-rollout.json
-python3 tools/run_scaffold.py run inspect configs/runs/seaquest-rollout.json --runtime
-python3 tools/run_scaffold.py run export configs/runs/seaquest-rollout.json /tmp/seaquest-capsule
-python3 tools/run_scaffold.py evaluation inspect configs/evaluations/fresh20-800k.json
-
-# Neue externe Ansicht; der ursprüngliche Run bleibt unverändert.
-python3 tools/run_scaffold.py run split /pfad/zum/alten/run /tmp/run-ansicht
-python3 tools/run_scaffold.py run restore /tmp/run-ansicht
+python3 tools/evaluate.py inspect configs/evaluations/fresh.json
+python3 tools/evaluate.py start configs/evaluations/fresh.json --run /absolute/path/to/.runs/frostbite/RUN_ID
 ```
 
-`split` erzeugt `run.json`, `evaluation.json` und `runtime.json`. `restore`
-prüft die unveränderten Ansichten und rekonstruiert das ursprüngliche Rezept
-identisch auf Ebene des kanonischen JSON. Die vollständige historische Fassung
-bleibt maßgeblich; eine kompakte Ansicht erklärt historische Sonderverfahren,
-sie aktiviert diese nicht im neuen Compiler. Zusatzdiagnostik, alte Auswahlregeln
-und technische Sonderverträge bleiben im vollständigen Nachweis erhalten.
+This freezes a separate evaluation configuration, reserves its starts, verifies
+the parent's frozen policy and simulator identity, and consumes the reservation
+before the first episode. There is no implicit retry. Optional `--evaluation-id`
+and `--python` override generated ID and selected framework interpreter.
 
-Erst nach separater Qualifikation und Installation der Quellen sind die
-mutierenden Befehle verfügbar: `run reserve|start CONFIG --run-id ID --learner
-PATH --python PATH` und `evaluation reserve|start CONFIG --run RUNPATH
---evaluation-id ID --python PATH`, jeweils über `tools/run_scaffold.py`.
-`execute VERZEICHNIS` führt eine unverändert gebundene Reservierung aus.
-Die Quellen müssen exakt und sauber installiert sein. Ohne die neue Route wird
-ein Start abgewiesen. Diese Änderung aktiviert kein Paket und startet keinen Run.
+## Effective evidence
 
-## Studien und historischer Bestand
+Each new learning run retains `recipe.json` (normalized input plus resolved
+contract) and `reservation.json` (run owner, source identity, executables and
+private allocations). The capsule is generated from these inputs. Public files
+receive only allowed game/tool information; private evaluator folds and
+installation configuration stay outside it.
 
-Eine Studie kann in ihrer bestehenden Markdown-/JSON-Dokumentation Runpfade,
-Run-IDs und getrennte Evaluationspfade aufführen. Derselbe Run kann in mehreren
-Studien vorkommen, einschließlich älterer Runs ohne Studienmetadaten.
-Ein eigener technischer Studienmanager oder ein neues Studien-ID-Schema ist
-dafür nicht erforderlich. Alte Queuepläne und `study-*`-Profile bleiben datierte
-Ausführungsevidenz. Neue Konfigurationen und Reservierungen brauchen sie nicht.
-
-`configs/scaffolds/` enthält weiterhin historische Verträge und eingefrorene
-Quellen-/Capabilitybeschreibungen, die der Compiler intern verwendet.
-Die Paperverfahren behalten ihre eigenen historischen Schnittstellen und
-Forschungsverträge. Sie sind kein allgemeiner Standard für neue Runs.
-Löschung oder Archivierung einzelner Altbestände wurde nicht vorgenommen.
+Status and the shared index are generated views of the same lifecycle.
+`config.json` is a reader projection, not a second configuration to edit.
+An automatic final evaluation is linked by `evaluation-link.json` and has its
+own reservation/status/result. Run summaries and frozen policies stay local;
+closed bulk histories can be compressed and remotely archived.

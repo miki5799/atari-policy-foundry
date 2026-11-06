@@ -17,7 +17,7 @@ import subprocess
 import time
 
 from ..backends import codex_context
-from ..backends.pi import process_tree
+from ..backends import process_tree
 from ..foundation_telemetry import NativeCapture
 from .search_generation_artifacts import _json, accept_artifacts, observe_started
 from .search_rules import _records, candidate_sha, new_slots
@@ -165,10 +165,9 @@ def build_prompt(brief, feedback):
 
 def _asset(profile, name):
     record = profile["generation_context"][name]
-    root = ROOT / "configs/scaffolds/assets" / profile["capsule"]["assets"]
-    path = root / record["asset"]
-    if (not path.resolve(strict=True).is_relative_to(root.resolve(strict=True))
-            or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]):
+    from ..resources import asset
+    path = asset(profile, record['asset'])
+    if hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
         raise ValueError("selected generation asset changed: " + name)
     return path
 

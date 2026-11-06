@@ -1,0 +1,174 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "id": "method-search-independent",
+    "controller": "controlled-search",
+    "backend": "codex",
+    "action_repeat": 4,
+    "sticky_probability": 0.0,
+    "startup_noops": null,
+    "native_seed_mapping": "v4-split-first",
+    "learning_seconds": 7200,
+    "learning_native_frames": 200000,
+    "final_max_decisions": 50000,
+    "final_episode_native_frames": 200000,
+    "final_timeout_seconds": 600,
+    "final_panel_size": 2,
+    "panels": {
+      "exploration": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "validation-a": [
+        [
+          5
+        ]
+      ],
+      "validation-b": [
+        [
+          6
+        ]
+      ]
+    },
+    "panel_assignment": "exclusive-reservation-A2-V3-F2",
+    "policy_format": "single-file",
+    "selection": "external-best-V-mean-lowest-slot-tie",
+    "research_artifacts_required": false,
+    "capabilities": [
+      "evaluation",
+      "sessions",
+      "public-history"
+    ],
+    "generation_tools": [],
+    "public_api": "baseline-a2",
+    "capsule": {
+      "public_files": [
+        "KINGKONG_BASE_BRIEF.md"
+      ],
+      "resources": {
+        "KINGKONG_BASE_BRIEF.md": "configs/scaffolds/templates/KINGKONG_BASE_BRIEF-20494fa87229.md",
+        "trusted/learner-context-qualification.json": "configs/learners/shared/17060f391b86-learner-context-qualification.json",
+        "trusted/learner-model-catalog.json": "configs/learners/shared/b7fef442e226-learner-model-catalog.json"
+      }
+    },
+    "panel_contract": {
+      "reusable_kind": "exploration",
+      "max_reusable_seeds": 5,
+      "max_selection_seeds": 3,
+      "max_protected_seeds": 1,
+      "prerequisites": {}
+    },
+    "completion": {
+      "required_artifacts": [],
+      "required_folds": {},
+      "stop_certificate": "none"
+    },
+    "history_capacity": "fixed-512mib",
+    "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
+    "frozen_research_artifacts": [],
+    "post_final_identity_drift": "report-limitations",
+    "return_aggregation": "bounded-complete-panel-primary",
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "scoring_contract": {
+      "revision": "jaxatari-bounded-raw-return-v1",
+      "native_frame_horizon": 200000,
+      "max_decisions": 50000,
+      "action_repeat": 4,
+      "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+      "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+      "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+      "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+    },
+    "storage_revision": "a3.2-bounded-storage.1",
+    "storage_contract": {
+      "schema": "foundry-bounded-storage-v1",
+      "learning_frame_ceiling": 200000,
+      "history_bytes": 536870912,
+      "history_rows": 204096,
+      "history_branches": 4096,
+      "receipt_bytes": 1073741824,
+      "receipts": 216384,
+      "request_raw_bytes": 300000,
+      "response_raw_bytes": 314572800,
+      "checkpoint_bytes": 536870912,
+      "ledger_reservations": 200000,
+      "database_bytes": 3221225472,
+      "resource_profile": "search-baseline-pilot-v1"
+    },
+    "telemetry_revision": "a3.2-bounded-telemetry.1",
+    "telemetry_contract": {
+      "schema": "foundry-bounded-telemetry-v1",
+      "learning_frame_ceiling": 200000,
+      "log_bytes": 1073741824,
+      "event_slots": 65536,
+      "streams": 32,
+      "max_event_bytes": 16384,
+      "control_bytes": 65536,
+      "native_stdout_bytes": 268435456,
+      "native_stderr_bytes": 16777216,
+      "archive_reserve_bytes": 1595932672,
+      "admission": "conservative-nonrefundable-worst-case-event-slots",
+      "write_failure": "terminal-poison-preserve-accounted-effects",
+      "disk_admission": "conservative-current-free-space-not-exclusive-reservation"
+    },
+    "generation_context": {
+      "kind": "fresh-toolfree-codex-v1",
+      "model_catalog": {
+        "asset": "trusted/learner-model-catalog.json",
+        "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json",
+        "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+        "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
+      },
+      "qualification": {
+        "asset": "trusted/learner-context-qualification.json",
+        "source_path": "research/jaxatari/scaffolds/learner-context-qualification.json",
+        "source_commit": "393103abec904160477d7af1774167aa7024caa6",
+        "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+      }
+    },
+    "search_contract": {
+      "schema": "current-search-k4-v1",
+      "arm": "S",
+      "k": 4,
+      "generation_stop_seconds": 900,
+      "panel_native_frames": 10000,
+      "panel_max_decisions": 2500,
+      "A": 2,
+      "V": 3,
+      "F": 2,
+      "opportunity_accounting": "debit-before-generation",
+      "revision_input": "none",
+      "selection": "external-best-V-mean-lowest-slot-tie",
+      "failure_policy": "retain-consumed-opportunities-no-replacement",
+      "private_V_before_generation_ends": false
+    },
+    "paper_profile": {
+      "schema_version": 1,
+      "profile": "search-independent",
+      "backend": "codex",
+      "game": "kingkong",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "xhigh",
+      "controller": "controlled-search",
+      "information": "scalar",
+      "tools": [],
+      "revision_input": "none",
+      "selection": "external-best-V-mean-lowest-slot-tie",
+      "development_frames": 200000,
+      "prefinal_seconds": 7200,
+      "final_episodes": 2,
+      "final_episode_frames": 200000,
+      "generations": 4,
+      "generation_stop_seconds": 900,
+      "panels": "A2-V3",
+      "completion": "controller-finished",
+      "archival": "separate-operational-status"
+    },
+    "storage_contract_sha256": "0350108998a59053865f7847ecb00089788a99d3b4faf7eb6296579767f9660f",
+    "telemetry_contract_sha256": "23724fe12d2a39fcbff39aac6b8efac64fb8adbb9453d4f006235722882680a5"
+  },
+  "game_overrides": {}
+}

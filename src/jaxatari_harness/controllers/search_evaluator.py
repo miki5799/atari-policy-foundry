@@ -1,6 +1,6 @@
 """Coordinator-private K4 A2/V3 controller over the pinned native Broker.
 
-Importing this module does not import Broker/gameplay. Only open_study creates
+Importing this module does not import Broker/gameplay. Only open_candidate_evaluator creates
 a real Broker; tests attach a local mailbox stub. This is not an OS boundary.
 """
 
@@ -26,7 +26,7 @@ SLOT_FIELDS = {"slot", "attempt_status", "policy_status", "code", "candidate_sha
 TERMINAL = {"completed", "failed", "cancelled"}
 
 
-class StudyEvaluationError(RuntimeError):
+class CandidateEvaluationError(RuntimeError):
     """Private controller failure; never export exception text to a generator."""
 
 
@@ -45,7 +45,7 @@ def _require(condition, message):
 
 def _write(path, value):
     """Commit controller evidence before publishing a new mailbox request."""
-    fd, name = tempfile.mkstemp(prefix=".study-", dir=path.parent)
+    fd, name = tempfile.mkstemp(prefix=".candidates-", dir=path.parent)
     try:
         with os.fdopen(fd, "w") as out:
             json.dump(value, out, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
@@ -68,7 +68,7 @@ def _configuration(panel_starts, protected_folds, profile=None):
     requests = [build_request(role, code=code, candidate_sha=candidate_sha(code),
                               panel_starts=panel_starts, profile=profile) for role in ("A", "V")]
     _require(type(protected_folds) is dict
-             and set(protected_folds) == {"validation-a", "validation-b"},
+             and set(protected_folds) in (set(), {"validation-a", "validation-b"}),
              "explicit unused protected runtime folds required")
     config = {"exploration": requests[0]["seeds"] + requests[1]["seeds"],
               **copy.deepcopy(protected_folds)}
@@ -78,7 +78,7 @@ def _configuration(panel_starts, protected_folds, profile=None):
     return config
 
 
-def open_study(root, *, recipe, arm, panel_starts, f_starts, deadline,
+def open_candidate_evaluator(root, *, recipe, arm, panel_starts, f_starts, deadline,
                runtime_identity, runtime=None, policy_factory=None):
     """Attach the source controller to ONE common durable broker, no registry."""
     from ..broker import Broker
@@ -86,8 +86,9 @@ def open_study(root, *, recipe, arm, panel_starts, f_starts, deadline,
     from ..recipes import ResolvedRecipe, canonical
     from .search import validate_profile
     validate_profile(recipe.as_dict()["profile"])
-    protected = {"validation-a":[[f_starts[0]["seed"]]],
-                 "validation-b":[[f_starts[1]["seed"]]]}
+    # F is evaluated independently after freeze; keep it outside this broker.
+    protected = ({"validation-a":[[f_starts[0]["seed"]]],
+                  "validation-b":[[f_starts[1]["seed"]]]} if f_starts else {})
     config = _configuration(panel_starts, protected, recipe.as_dict()["profile"])
     root = Path(root)
     root.mkdir(mode=0o700)
@@ -102,7 +103,7 @@ def open_study(root, *, recipe, arm, panel_starts, f_starts, deadline,
     broker = Broker(broker_recipe, capsule, private, deadline, runtime=runtime,
                     policy_factory=policy_factory, runtime_identity=runtime_identity, telemetry=writer)
     try:
-        return StudyEvaluator(broker, arm=arm, panel_starts=panel_starts, protected_folds=protected)
+        return CandidateEvaluator(broker, arm=arm, panel_starts=panel_starts, protected_folds=protected)
     except BaseException as error:
         try: broker.close()
         except BaseException as cleanup:
@@ -112,7 +113,7 @@ def open_study(root, *, recipe, arm, panel_starts, f_starts, deadline,
 
 
 
-class StudyEvaluator:
+class CandidateEvaluator:
     """Single-owner, synchronous private controller; no resume or panel retries."""
 
     def __init__(self, broker, *, arm, panel_starts, protected_folds):
@@ -136,7 +137,7 @@ class StudyEvaluator:
                      for part in ("requests", "responses")), "mailbox must be fresh")
         self._broker, self._arm = broker, arm
         self._plan = copy.deepcopy(panel_starts)
-        self._journal = broker.private / "study-evaluator"
+        self._journal = broker.private / "candidate-evaluator"
         self._journal.mkdir(mode=0o700)  # Existing journal can never reset quotas.
         self._state = {"schema_version": 1, "arm": arm, "phase": "generation",
                        "panel_starts": self._plan, "development_folds": config,
@@ -167,23 +168,23 @@ class StudyEvaluator:
                 or broker.durable.identity != self._state["runtime_identity"]
                 or broker.storage_contract != self._state["storage_contract"]
                 or broker.telemetry_contract != self._state["telemetry_contract"]):
-            raise StudyEvaluationError("Broker identity, admission or budget is not usable")
+            raise CandidateEvaluationError("Broker identity, admission or budget is not usable")
         return status
 
     def _quiescent(self):
         status = self._healthy()
         # Exact pinned Evaluations bookkeeping: terminal means no pending/tasks.
         if any(job["pending"] or job["tasks"] for job in self._broker.evaluations.jobs.values()):
-            raise StudyEvaluationError("live evaluation tasks remain")
+            raise CandidateEvaluationError("live evaluation tasks remain")
         for name in ("uncertain_reserved_native_frames", "uncertain_settled_native_frames",
                      "uncheckpointed_settled_native_frames", "uncertain_charged_native_frames"):
             if type(status.get(name)) is not int or status[name] != 0:
-                raise StudyEvaluationError("unresolved accounting/checkpoint: " + name)
+                raise CandidateEvaluationError("unresolved accounting/checkpoint: " + name)
         return status
 
     def _active(self):
         _require(self._state["phase"] in {"generation", "frozen"},
-                 "study is suspended or closed")
+                 "candidate evaluation is suspended or closed")
         try:
             self._healthy()
         except BaseException as error:
@@ -200,7 +201,7 @@ class StudyEvaluator:
         self._state["phase"] = "suspended"
         self._state["failure"] = {"type": type(error).__name__, "message": str(error)[:2000]}
         self._save()
-        raise StudyEvaluationError("study suspended; inspect private evidence") from error
+        raise CandidateEvaluationError("candidate evaluation suspended; inspect private evidence") from error
 
     def register_attempt(self, record):
         """Commit immutable pre-game identity/status, including generation failures."""

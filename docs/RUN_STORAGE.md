@@ -1,455 +1,103 @@
-# Gemeinsamer Run-Speicher
+# Runtime sources and shared run storage
 
-## Vereinfachte Konfiguration — 26. Oktober 2026
+Normal new starts use the committed local `main`, regardless of the developer's
+current branch or uncommitted edits. Commit a fix or a new game on main, then
+start normally. No manual package build, installation, route or profile approval
+is involved. Local execution remains restricted to the designated research machine.
 
-[Lernkonfiguration und Evaluationsprotokoll](RUN_CONFIGURATION.md) sind jetzt
-getrennte Eingaben. Ein neuer Lernrun hat keine technische Studienzugehörigkeit
-und reserviert keine Finalseeds. Seine Policy kann durch unabhängig reservierte
-Evaluationen referenziert werden; deren Evidenz liegt ebenfalls unter
-`.runs/<spiel>/<id>/`, mit `record_type: evaluation`. Studien dürfen bestehende
-Runs und Evaluationen referenzieren, ohne deren Metadaten zu ändern.
+## Sources
 
-Die neuen `run`-/`evaluation`-Ausführungsrouten sind noch nicht installiert.
-Die folgenden datierten Routen und Reservierungen bleiben unverändert.
-Lokale `run inspect|export|split|restore` und `evaluation inspect` sind verfügbar.
-Kein neuer Run, keine Evaluation und keine Reservierung wurden für diesen Umbau
-ausgeführt. [Prüfung und Einschränkungen](../research/jaxatari/coordination/run-configuration-20261026/RESULT.md).
+`tools/run.py` resolves `refs/heads/main` once. It exports executable sources and
+shared capsule resources directly from Git objects into
+`.local/jaxatari/runtimes/<commit>/`. A manifest checks selected bytes and modes
+at creation; the completed snapshot is read-only and shared by subsequent runs
+of the same commit. Ordinary starts check availability, not every file hash.
+A running/reserved run keeps its source path and manifest identity after main
+changes. Dirty files never enter the snapshot.
 
-Seit dem Cutover vom 19. Oktober 2026 gehört Forschungsevidenz zur gemeinsamen
-Git-Installation, nicht zu einem Entwicklungsworktree. Aktuelle Durchführung
-und Prüfbelege: [Migration](../research/jaxatari/coordination/STORAGE_EVIDENCE.md)
-und [unabhängige Nachprüfung mit Korrekturen](../research/jaxatari/coordination/STORAGE_EVIDENCE.md).
-Das [Inventar](../research/jaxatari/coordination/run-storage-inventory-20261019/INVENTORY.md)
-und der damalige Plan bleiben historische Bestandsaufnahmen.
+Snapshot contents: `src/jaxatari_harness/`, `configs/games/`, `configs/methods/`,
+`configs/learners/`, `configs/scaffolds/templates/`, and the two public CLI files.
+Research records, old implementations, study directories, results and development
+checkouts are not exported. Python, simulator/assets and learner executables
+remain installation dependencies; their relevant identities are recorded.
 
-## Queue-Reparatur — 22. Oktober 2026
-
-Der Dispatcher-Pin `e8b13887ad5c7781848751f851fdbaa01a7c006f` korrigiert nur
-den Pfad zum Abschlussbeleg (Laufwurzel statt `private/`). Die acht noch nicht
-gestarteten Reservierungen behalten ihre Ausführungsquellen 982285a5/b98468cf.
-Vier abgeschlossene Learner werden mit geprüften Abschlussbelegen übernommen;
-kein Retry und keine neue Finalauswertung. Live:
-`.runs/_studies/seedbreadth-access-dispatch-repair-20261022/queue-status.json`.
-[Ergebnisse und Einschränkungen](../research/jaxatari/studies/seedbreadth-access-v1/STATUS_20261022.json).
-
-## Korrigiertes drittes Spiel: Ms. Pac-Man — 21. Oktober 2026
-
-Vier neue Ms.-Pac-Man-Profile verwenden Pin
-`b98468cfe80aae55d08a5be758a205c757390788`, Familie `seedbreadth-mspacman`:
-`study-experiment-{free|rollout}-mspacman-{fixed0|broad8}-v2`.
-Sie ersetzen vier vor Start zurückgezogene Donkey-Kong-Learner. Deren IDs/Seeds
-bleiben unbenutzt reserviert und werden nicht wiederverwendet. Die acht bereits
-reservierten Seaquest-/Frostbite-Verträge behalten ihren exakten ursprünglichen
-Pin; laufende Auswertungen werden nur beobachtet. Alle zwölf gewünschten
-Policies erhalten 20 frische Finalstarts plus separat Seed 0.
-[Korrektur und aktuelle Queue](../research/jaxatari/studies/seedbreadth-access-v1/MSPACMAN_LAUNCH.json).
-
-## Seedbreite × Experimentzugriff — zwölf Starts vom 21. Oktober 2026
-
-Exakter Pin `982285a531413d42244d3e86e0b4866d99390ea0`, Familie
-`seedbreadth-access`. Zwölf Profile folgen dem Namen
-`study-experiment-{free|rollout}-{seaquest|frostbite|donkeykong}-{fixed0|broad8}-v2`.
-Seed 0 beziehungsweise Pool 0–7, keine Pflichtfolds, gleiche Lernbudgets.
-Donkey Kong bleibt nativ deterministisch; dessen breiter Pool ist eine Kontrolle
-für redundante Starts. Seaquest/Frostbite final je 20 frische Seeds und separat
-Seed 0, DK ein Finaldurchlauf. Alte Profile und Reservierungen bleiben erhalten.
-[Vertrag](../research/jaxatari/studies/seedbreadth-access-v1/CONTRACT.json) und
-[Startbelege](../research/jaxatari/studies/seedbreadth-access-v1/LAUNCH.json).
-
-## King Kong mit festem Entwicklungsseed — neue Starts ab 20. Oktober 2026
-
-Separater Pin: `c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951`, Familie
-`kingkong-fixed0`; Profile `kingkong-fixed0-free` und `kingkong-fixed0-rollout`.
-Entwicklung nur auf Seed 0, keine Pflichtfolds; native Spielzufälligkeit bleibt
-aktiv. Final: 20 frische reservierte Starts und ein separat berichteter Seed-0-
-Durchlauf, der nicht in deren Mittelwert eingeht. Alte King-Kong-Profile behalten
-ihren mehrseedigen Vertrag und ihre Quellpins. Neue Profilnamen können über
-core/paper gewählt werden; getrenntes reserve/execute verwendet die neue Familie.
-[Vertrag](../research/jaxatari/studies/fixed-seed0-v1/CONTRACT.json) und
-[Startbelege](../research/jaxatari/studies/fixed-seed0-v1/LAUNCH.json).
-
-## Deterministisches Pong — neue Starts ab 20. Oktober 2026
-
-Separater Pin: `e9488a38ae6732ca53e308bdf2bdda6f6eaff5d9`, Familie `pong`.
-Zwei Profile für Instruments und Hypothesen: ein Finaldurchlauf,
-Entwicklungsstart[0], keine seedbasierten Generalisierungs-/Pflichtfolds.
-Alle bisherigen Laufpins, Reservierungen und Ergebnisse bleiben erhalten.
-Neue core/paper-Aufrufe der beiden deterministischen Pong-Profilnamen
-wählen ihre Nachfolger. Sticky-/NOOP-Varianten bleiben unverändert.
-[Verwendung](PAPER_SCAFFOLDS.md) und
-[Abnahme](../research/jaxatari/coordination/pong-deterministic-20261020/ACCEPTANCE.json).
-
-## Deterministisches Donkey Kong — neue Starts ab 20. Oktober 2026
-
-Separater Pin: `77d383dc566dc5c9ecf59d5932f362ed4658517a`, Familie `donkeykong`.
-Ein Finaldurchlauf, Entwicklungsstart[0], keine seedbasierten Pflicht-/
-Generalisierungsfolds. Alte Studienstarts und die Kangaroo-Route behalten ihre
-Pins. Neue Donkey-Kong-Studiennamen-Aufrufe über core/paper werden auf die
-Nachfolger geleitet. [Verwendung](PAPER_SCAFFOLDS.md) und
-[Abnahme](../research/jaxatari/coordination/donkeykong-deterministic-20261020/ACCEPTANCE.json).
-
-## Deterministisches Kangaroo — neue Starts ab 20. Oktober 2026
-
-Separater installierter Nachfolger: `d88f9f967d83a7ca5a246667ebb35b91075138f1`, Familie `kangaroo`.
-Ein Finaldurchlauf und keine seedbasierten Generalisierungsfolds. Die bisherigen
-`core`/`paper`-Pins bleiben für bestehende Reservierungen und die Studienqueue
-unverändert. Neue Kangaroo-Studienstarts über den gemeinsamen Starter werden
-auf die expliziten Nachfolger geleitet; für getrenntes reserve/execute die
-Familie `kangaroo` verwenden. Sticky-/NOOP-Varianten bleiben unverändert.
-[Verwendung](PAPER_SCAFFOLDS.md#deterministisches-kangaroo-neue-starts) und
-[Abnahme](../research/jaxatari/coordination/kangaroo-deterministic-20261020/ACCEPTANCE.json).
-
-## Aktueller gemeinsamer Forschungskern — 20. Oktober 2026
-
-Aktueller installierter Nachfolger für `paper`/`core`:
-`397cb59ffe9e809e841400998f7707bdec0efa1b`. Er erhält die fünf bisherigen
-Verträge und nimmt sechs explizite A3.2-abgeleitete Profile für den
-[Experimentzugriffs-Pilot](../research/jaxatari/studies/experiment-design-v1/STUDY.md)
-auf.18 gezielte Prüfungen und unabhängige Quellprüfung sind dokumentiert;
-die ersten beiden wissenschaftlichen Pilotlearner laufen. Die folgende
-ee4e6b10-Abnahme bleibt der frühere technische Pfadnachweis, keine Behauptung
-bereits abgeschlossener Ergebnisse der neuen Kohorte. Die drei technischen
-Profil-IDs bleiben ausschließlich technische Prüfprofile.
-
-
-Der vorherige `paper`/`core`-Pin war `ee4e6b104ac7847b9aa736435be2a7ac457ca6a6` / `tools/run_core.py`.
-Die fünf aktuellen Profile und drei technischen Qualifikationsprofile sind
-explizit zugelassen; andere Entwicklungsprofile sind nicht automatisch freigegeben.
-[Standardbefehle](PAPER_SCAFFOLDS.md) und
-[Abnahmebelege](../research/jaxatari/coordination/core-qualification-20261020/README.md).
-
-Für diesen Kern ist Abschlusskompression nach bestätigtem Ende der eigenen
-Schreiber aktiv. Die folgenden älteren Pins und Migrationsbelege beschreiben
-ihren damaligen Umfang; insbesondere ist die alte paper-Zuordnung 393103ab
-ersetzt. Andere historische Routen bleiben unverändert. Diese Aktivierung
-behauptet keine automatische Kompression fremder historischer Laufprozesse.
-
-## Ablage und Autorität
-
-```text
-<gemeinsamer Git-Installationsstamm>/
-  .runs/
-    index.json
-    <spiel>/<authentische-run-id>/run.json
-    _studies/<study-id>/study.json
-    _studies/<study-id>/original/
-    _diagnostics/<catalog-id>/
-    _control/relocations.json
-    _control/records/                 # nur Metadaten für Fehlstellen/Tombstones
-    _control/migrations/<id>/         # Vollmanifest, Journal und Staging
-    _control/compression/<id>.json
-  .local/jaxatari/
-    run-registry.json                # bestehende Reservierungsautorität
-    run-registry.lock
-    run-availability.json
-    run-storage-routing.json
-    run-storage-maintenance.json
-    run-storage-runtime/run_storage.py
-    sources/<exakter-commit>/        # bestehende installierte Git-Quellstände
-    packages/<paket-id>/             # begrenzte Quellenpakete; noch keine produktive Auswahl
-```
-
-Beim Einstieg aus einem Checkout wird der Stamm über Git `--git-common-dir`
-bestimmt. Pakete erhalten ihn explizit über `JAXATARI_INSTALLATION_ROOT` vom
-Starter; vorhandene Registry und Routingdatei sind erforderlich. Widersprüchliche
-Kontexte werden abgewiesen; keine stillschweigende zweite Registry.
-`JAXATARI_INSTALL_ROOT` bleibt der getrennte Simulator-/Assetpfad.
-Die Frameworkinstallation ist kein Learner-Arbeitsverzeichnis: jeder Learner
-arbeitet weiterhin in seiner eigenen Capsule.
-`.runs/` ist lokal, privat und von Git ausgeschlossen. Keine Rohdaten pauschal
-publizieren. Bestehende Gitexporte, Videos, Berichte und Source-Snapshots bleiben
-an ihren ursprünglichen Orten.
-
-Der Index enthält 229 Datensätze: 166 vorhandene wissenschaftliche Datensätze
-mit 163 authentischen IDs, 36 Native-Versuche, 13 Studiendiagnosen, zehn nicht
-angelegte Planpfade und vier Tombstones. Zusätzlich führt er 179 technische
-Pakete und acht Studien. Verschachtelte Bestände sind keine additiven
-wissenschaftlichen Versuche. Die 47 ungeöffneten Generierungsslots bleiben
-Planbelege im getrennten `planned_generation_slots`-Inventarschnitt; sie erzeugen
-keine Runverzeichnisse. Zukünftige Slots gehören über `native_contexts_path`
-zur Ownership des jeweiligen Parents. Zwei Seaquest-Vorbereitungen und der frühe Search-R-Fehlversuch
-bleiben als `retained-preparations` beziehungsweise `retained-attempts` am Parent.
-Der frühe Seaquest-Split behält seine zwei Komponenten `private` und `capsule`.
-
-`run.json`/`study.json` sind neue Übersichten mit Schema und `record`. Sie halten
-Originalpfad, aktuellen Pfad, Familie, Originalstatus, Quelle, Parent/Studie und
-Belegverweise fest. Bei Namenskonflikten dient `.run-storage/` als Sidecar.
-Die tatsächlich ausgewählte Policy wird referenziert, nicht kopiert. Fehlende
-Policies, Resultate und Sourcepins bleiben fehlend. `verified_archived` und
-`current_writer_state` beschreiben die Speicherabnahme; sie ersetzen den
-historischen wissenschaftlichen Status nicht. Ein altes `learning` oder
-`evaluating` ist kein Beweis für einen aktiven Learner oder für Resume-Fähigkeit.
-Das Dashboard zeigt solche geschlossenen Altbestände als `archived_incomplete`.
-
-Die 202 bestehenden Registryzeilen, der Seedzähler, Reservierungsreceipts und
-Verfügbarkeiten bleiben unverändert. Der Katalog reserviert keine Panels.
-Vor jeder später beauftragten Ausführung gelten weiterhin Ledger, neuere
-Branch-/Originalfoundry-Belege und der jeweilige Runvertrag. Eine fehlende
-Registry niemals als leer initialisieren.
-
-## Unterstützte neue Starts
-
-Die aktuellen Paperverfahren teilen inzwischen einen Quellstand und explizite
-[Paperprofile](PAPER_SCAFFOLDS.md). `python3 tools/run_scaffold.py paper --profiles`
-zeigt sie ohne Ausführung. Die frühere Aufteilung der Wartungsbranches unten
-beschreibt die Migrationsherkunft; maßgeblich ist die aktualisierte Routingtabelle.
-
-Vom aktuellen `main` oder einem Koordinationsworktree:
+For an intentionally separate runtime, publish a **fixed**, readable tag once:
 
 ```sh
-python3 tools/run_scaffold.py --list
-python3 tools/run_scaffold.py standard --help
-python3 tools/run_scaffold.py foundation --help
-python3 tools/run_scaffold.py information --help
-python3 tools/run_scaffold.py search --help
-python3 tools/run_scaffold.py search-information --help
-python3 tools/run_scaffold.py native-closure --help
+python3 tools/run.py package alternative-v1 --commit COMMIT
+python3 tools/run.py --package alternative-v1 inspect configs/runs/frostbite-a32.json
 ```
 
-Die bisher installierte Dispatcher-Version unter
-`<installation>/.local/jaxatari/run-storage-runtime/run_scaffold.py` funktioniert
-auch dann, wenn der aktuelle Worktree den Dispatcher noch nicht enthält.
+Tags live in `.local/jaxatari/packages/` and cannot be overwritten. Both selections
+enter exactly the same resolver and lifecycle. A tag is not sufficient provenance:
+the reservation records actual commit, snapshot path and manifest hash. Old v1
+packages/launchers are not silently adapted to the new contract.
 
-Der Dispatcher liest die lokale Routingdatei und verwendet den installierten
-Pythonruntime. Bestehende Routen prüfen Commit und sauberen Git-Checkout; neue
-Paketunterstützung prüft Quellcommit und das durch die Route gebundene Dateimanifest.
-Die produktive Paketauswahl bleibt bis zur Klärung der Experimentrezeptur offen;
-bestehende Routen wurden nicht umgestellt. Die Argumente
-hinter der Familie gehen unverändert an deren CLI. `--help` und lesendes
-`status` dürfen die Startsperre passieren; Mutationen prüfen sie erneut am
-Reservierungslock. Keine Reservation oder Ausführung ist Teil dieser Migration.
+## Installation context
 
-Die drei getrennten Nachfolger liegen auf
-`work/run-storage-standard-20261019`, `work/run-storage-foundation-20261019`
-und `work/run-storage-information-20261019`. Ihre exakten installierten Commits
-stehen in `run-storage-routing.json` und im Migrationsbeleg. Standard basiert
-auf v4.1.4 `523a1016`, Foundation/Search auf `3df505d5`, Information auf
-`441b6743`. Methodik, Evaluator, Sandbox und Policyvertrag werden durch die
-Speichermigration nicht vereinheitlicht. Die ursprünglichen Foundries bleiben
-getrennt. Diese neuen Wartungsbranches sind lokal committed.
+In a Git checkout, the Git common directory identifies the primary installation.
+The dispatcher passes its absolute root into a snapshot using the internal
+`JAXATARI_INSTALLATION_ROOT` environment variable. This resolves one shared
+registry, run store and local dependency root. It is stripped from learner
+environments. It is not a research field and does not select a family route.
 
-| Familie | Installierter Commit |
-| --- | --- |
-| Standard v4.1.4 | `62443a57e0db7ae84f8b264f6fe524afe0f4f736` |
-| Foundation, autonome Information, S/R-Suche und Paperprofile | `393103abec904160477d7af1774167aa7024caa6` |
-| Historischer C4-Regimevergleich (`search-information`) | `9269083b0d16589c8acad8916a3a4882dce93a24` |
-| Bestehender Native-Closure-Helfer | `b45e7ffe65f676d323707912541d02d54e2b57ea` |
+The framework normally uses `.local/jaxatari/venv/bin/python`; `--python` can
+explicitly select another available interpreter. Learner workspaces and private
+homes are created inside each run, separate from framework installation.
+Authentication paths are operational launcher options, never capsule inputs.
 
-Neue wissenschaftliche Parent-IDs werden spielübergreifend gegen Registry und
-authentische Run-IDs im Katalog geprüft, erneut unter dem Reservierungslock.
-Eine Search darf eine bereits zugeordnete Registryzeile nur mit identischem
-kanonischem Eigentümer und exakt gehashtem externem Studienreceipt übernehmen.
-Direkte Laufzeiteinstiege verlangen den bereits registrierten zentralen Owner.
-Historische retained-Datensätze behalten ihre eigenen Record-IDs unverändert.
+## Registry and directory
 
-Bare Run-IDs wählen den kanonischen Primary. Der explizite alte Pfad einer
-erhaltenen Vorbereitung bleibt genau auf diese Vorbereitung auflösbar.
+- `.local/jaxatari/run-registry.json`: existing authoritative reservations and
+  exclusive seed cursor (namespace >=100000000).
+- `.runs/index.json`: common reader/monitoring index, including historical records.
+- `.runs/<game>/<run-id>/`: new learning or evaluation owner.
+- `.runs/_control/relocations.json`: historical path relocations/tombstones.
 
-Produktive Exporte/Starts sind ausschließlich an
-`.runs/<spiel>/<run-id>/` zugelassen. Freie Exportziele bleiben für ausdrücklich
-ausführungslose Vorbereitungen möglich. Direkte Supervisoren validieren Config-,
-Capsule- und Privatepfade ebenfalls. Historische Sourcepins, datierte
-Dispatchskripte und der ältere Runtime-Snapshot auf `main` sind keine aktuellen
-Produktionsrouten. Historische Run-Configs bleiben bytegleich; keine absolute
-Pfadangabe darin ersetzen. Native-Session-Resume ist bei diesen Nachfolgern
-explizit stillgelegt. Eine neue Standard-Continuation braucht ihren eigenen
-bestehenden Runvertrag und eine neue gültige Reservation.
+Allocation uses the existing `flock`-protected transaction. A missing registry or
+index is an error; the launcher never initializes one as empty. IDs remain
+occupied after failure. Search reserves its private A2/V3 starts; final evaluations
+reserve independently. Ordinary method development panels retain their declared
+reusable/protected learning seeds. Actual seed lists are generated infrastructure
+output, not run configuration.
 
-## Historische Inhalte lesen und exportieren
+A normal `start` reserves and executes immediately. `reserve` plus `execute`
+is available for deliberate scheduling; it is the same path, not a second run
+contract. Re-execution is rejected before modifying an already started owner.
+Previously reserved historical executions are not adopted or automatically run.
+Existing processes and old installed sources are left untouched.
 
-`research/jaxatari/scaffolds/common/run_storage.py` bietet `install_root`,
-`run_path`, `resolve_path`, `open_logical`, `read_json`, `register_run` und
-`rebuild_index`. Der installierte identische Adapter liegt unter `.local`.
-Der Relocation-Sidecar verwendet das längste passende Präfix nach
-Pfadkomponenten, auch bei verschachtelten Besitzern. Fehlende Planpfade und
-Tombstones werden ausdrücklich abgewiesen. Es gibt keine Aliasordner an den
-alten Originalorten. Hashprüfungen beziehen sich auf logische Originalbytes;
-plain JSON und gzip sind zwei Darstellungen desselben Inhalts.
+## Lifecycle and closure
 
-```python
-# storage ist das importierte run_storage-Modul.
-path = storage.resolve_path(original_path, repository, expected_sha256)
-value = storage.read_json(original_result_path, repository, expected_sha256)
-```
+Resolve -> validate -> reserve -> compose -> learn -> freeze -> optional separate
+evaluation -> close/compress/upload. Backend/Broker owners close before terminal
+compression. Frozen policy sources, configuration, result/status and manifests
+remain directly accessible. JSON/JSONL and closed SQLite bulk histories use
+verified gzip; readers resolve logical paths through `storage` / `sqlite_archive`.
 
-Die aktuellen `tools/prepare_results.py`, `tools/export_run_artifacts.py` und
-`tools/export_learning_notes.py` verwenden Katalog und logische Reader.
-Explizite Kohorten bleiben erforderlich; Learning-Notes verlangt `--run-id`
-oder eine vorhandene Collection-Kohorte. Ergebnispräparation verlangt ein
-frisches Ausgabeziel. Historische Exporte werden nicht neu erzeugt.
-Das lokale Dashboard verwendet stabile Datensatzkennungen und erhält die alten
-Pfadkennungs-Aliase für Links, Dismissals und Videos. Zusätzlich zu den 229
-Katalogrecords zeigt es zwei ausdrücklich mediengebundene technische
-Evaluationspakete; diese zählen nicht als erfolgreiche wissenschaftliche Runs.
-Große JSON-/gzip-Dateien werden bei normalen Detailabfragen begrenzt gelesen.
+Operational failures have `terminal-report.json` and do not rewrite learning or
+policy-evaluation results. Failed lifecycle executions preserve raw evidence.
+Copied private Codex/OpenCode authentication is removed after owned writers close.
 
-Der aktuelle optionale Videoexporter liegt unter
-`tools/run_dashboard/export_videos.py`. Er löst die unveränderten alten
-Medienmanifestpfade über eindeutige Katalogbesitzer und den hashgepinnten
-installierten Adapter auf; plain/gzip und OCAtari-Supportdateien werden geprüft.
-Gelöschte Runs bleiben gesperrt. Ein später ausdrücklich beauftragter
-Viewing-Export benötigt weiterhin seinen bestehenden separaten
-Reservation-/Ledgervertrag. Im Rahmen dieser Nachprüfung wurde kein Replay
-ausgeführt. Das historische Werkzeug auf `feat/run-dashboard-20261001` bleibt
-ein unveränderter Quellenbeleg.
+Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (default one).
+The same capacity lease covers learning and evaluation. Storage/cache capacities
+are generated centrally from the effective frame budget; they are not recipe
+options. Resource-induced experiment failures remain visible for investigation.
 
-Der Index ist rekonstruierbar, ohne ihn zuerst zu löschen:
+Optional `.local/jaxatari/hf-archive.json` enables the existing Hugging Face
+archive transport. Only closed bulk gzip files are transferred; remote bytes are
+read back and pinned locators saved before local eviction. Controls, frozen code
+and credentials are not uploaded. Disabled/missing configuration retains local
+archives. Upload failures retain local data and a separate operational receipt.
+No upload or external run is required to inspect/export a recipe.
 
-```sh
-python3 tools/migrate_run_storage.py rebuild-index --repository <installation>
-python3 tools/migrate_run_storage.py rebuild-index --repository <installation> --output <separates-ziel.json>
-```
+## Historical reading
 
-## Schreibruhe, Abschluss und Kompression
-
-Die Maintenance-Marke sperrt neue Starts und Reservationen gemeinsam mit dem
-bestehenden Registrylock. Für künftige Starts bleibt der aktive Native-Kontext
-unter neutralem `/private/tmp/native-contexts/<UUID4>` außerhalb informativer
-Runpfade. Seine Ownership gehört zum Parent. Ein Kontext wird erst nach
-belegtem Ende aller beteiligten Schreiber archiviert. Der Forschungsroot wird
-niemals als neuer Learnerlesebereich freigegeben.
-
-Die historische Abschlusskompression verwendet einen eigenen verifizierten
-Manifestvertrag: nur ausdrücklich erfolgreiche, akzeptierte und geschlossene
-Runs; JSON/JSONL ab 1 MiB in Capsules beziehungsweise History-/Trajectory-/
-Trace-/Exportdateien. Kleine Metadaten sowie Config, Plan, Manifest, Reservation,
-Status, Freeze, Resultat, Budget, Contract, Receipt, Launch und Prepared bleiben
-plain. Fehler, Unterbrechungen, ungeprüfte Native-Kinder und nicht akzeptierte
-Ergebnisse werden nicht pauschal komprimiert. SQLite, ZIP und vorhandene gzip
-werden nicht umgedeutet.
-
-Ablauf pro Datei: Originalmanifest prüfen, temporäres gzip schreiben und
-schließen, vollständig dekomprimieren und Originalhash vergleichen, atomar
-publizieren, Transporthash/Modus/Zeit prüfen, Original erneut prüfen und erst
-dann entfernen. Das Kompressionsmanifest hält logischen und Transporthash,
-Größen und Zustand getrennt. Wiederaufnahme und Rückweg sind getestet.
-Die unabhängige Nachprüfung hat die automatische Abschlusskompression in allen
-drei Nachfolgern stillgelegt: Prozessgruppenende und bekannte geschlossene
-Streams beweisen keine vollständige Schreiberfreiheit, etwa nach Reparenting.
-Erfolgreiche Runs bleiben verlustfrei plain; der Status nennt
-`deferred_external_writer_attestation_required`. Für Standard-, Foundation- und
-Information-Supervisor-Runs ist eine generische extern attestierte
-Kompressionsroute noch nicht implementiert. Das ist eine verbleibende
-Funktionsgrenze, keine Erlaubnis, Abschlussbelege zu umgehen. Die bereits
-abgenommene historische Kompression ist davon getrennt und unverändert.
-
-Der explizite künftige Native-Abschluss ist implementiert: `native-closure`
-exportiert mit `--run <runroot>` lesend die hashgebundenen Plan-, Ownership-,
-Tree- und Prozessbelege. `tools/archive_run.py inspect` erzeugt daraus ein
-Attesttemplate ohne positive Closurebehauptung. Nach einer vollständigen
-externen Schreiberprüfung nimmt `tools/archive_run.py finalize` das Attest samt
-explizitem SHA256 an. Es prüft aktuelle Kernel-Prozessidentitäten und offene
-Schreibdeskriptoren erneut, journalisiert die UUID-Übernahme nach
-`<run>/generations/<UUID>` und kann mit `--compress` separat verifizierte,
-erfolgreiche Historys komprimieren. Fehlgeschlagene Native-Kinder werden nicht
-durch Parent-Erfolg zu Kompressionskandidaten. Ein echtes Native-Receipt mit
-`policy_status=not_checked` benötigt zusätzlich die exakt gehashte spätere
-Admission und den Search-State seines tatsächlichen Parents, jeweils gebunden
-an Slot und Candidate-Codehash. Syntaxgültigkeit allein genügt nicht.
-Details und CLI-Hilfe liegen bei
-`tools/archive_run.py --help` und am jeweiligen Sourcepin. Ein natürlich
-beendeter Rootprozess ersetzt diesen Nachweis nicht.
-
-## Journal und Rückweg
-
-Die durchgeführte historische Transaktion heißt `run-storage-20261019`.
-Ihr lokales Vollmanifest und Journal liegen unter
-`.runs/_control/migrations/run-storage-20261019/`, einschließlich eines
-bytegleichen, hashgebundenen `inventory.json` unabhängig vom Entwicklungsworktree.
-Der historische `inventory_path` im ausgeführten Plan bleibt Herkunftsbeleg;
-Leser bevorzugen den lokalen Snapshot. Für ältere Pläne ist
-`migrate_run_storage.py pin-inventory <plan.json>` verfügbar.
-Autoritätssicherungen liegen unter
-`.local/jaxatari/run-storage-migration-20261019/authority-before/`.
-Reguläre Originalbytes, Dateimodi/-zeiten, Verzeichniseinträge/-modi, Symlinkzielstrings
-und Spezialdateitypen sind geprüft. Verzeichniszeiten ändern sich durch das
-Aus-/Einhängen und sind kein unveränderliches Identitätsmerkmal.
-
-Bei geschlossenen Schreibern kann das geprüfte Tool die Originalpfade und
-nachträglich komprimierte Originaldateien wiederherstellen:
-
-```sh
-python3 tools/migrate_run_storage.py verify <plan.json>
-python3 tools/migrate_run_storage.py rollback <plan.json> --confirm-closed
-```
-
-Rollback verlangt aktive Maintenance und tatsächliche Schreibruhe. Nach neuen
-produktiven Runs zunächst sperren und die hinzugekommenen Datensätze gesondert
-behandeln. Niemals einen alten Registrysnapshot über neue Reservationen kopieren.
-Fremde Ziele oder geänderte Übersichten werden nicht überschrieben. Die großen
-Originalcontainer wurden auf demselben Volume journalisiert umbenannt; eine
-ungeprüfte vollständige Zweitkopie wäre beim verfügbaren Platz nicht tragbar.
-Die Kompressionsersparnis wird als Dateibytes gemessen, nicht als exklusiv
-freigegebener APFS-Platz behauptet.
-
-## SQLite-Abschlussarchivierung — 22. Oktober 2026
-
-Der gemeinsame Kern archiviert nach bestätigtem eigenen Abschluss zusätzlich
-`private/public-history.sqlite` und `private/budget-ledger.sqlite`. Der äußere
-Standardstarter führt denselben Schritt nach `start`/`execute` für bereits
-installierte Quellpins aus, ohne deren Methoden oder Reservierungen zu ändern.
-Bereits gestartete Queues erhalten diese Änderung nicht rückwirkend.
-
-Die Datei wird gestreamt als gzip geschrieben, vollständig zurückgelesen und per
-SHA-256 geprüft. Erst nach dauerhaftem Archiv und separatem Manifest wird das
-Original entfernt. Originale terminal-report/result/recipe-Dateien bleiben
-unverändert. `sqlite-archive-report.json` und die nebenliegenden
-`*.sqlite.gz.manifest.json` dokumentieren die zusätzliche Archivierung.
-Auth-/Codex-Datenbanken werden nicht angefasst.
-
-Nacharchivierung (erst Vorschau, dann Anwendung):
-
-```sh
-python3 tools/sqlite_runs.py archive
-python3 tools/sqlite_runs.py archive --apply --report /tmp/sqlite-archive-report.json
-```
-
-Ein Erfolgsstatus allein genügt nicht: erforderlich sind ein passender
-Terminalbeleg mit bestätigtem owned close oder ein historischer
-Migrationsabschluss mit terminalem Status. Offene Dateizugriffe sowie
-SQLite-WAL/SHM/Journal-Dateien führen zum Überspringen. Es findet kein
-Checkpoint, VACUUM oder Schemaumbau an Originaldaten statt. Unklare historische
-„learning“-Einträge bleiben unberührt. Ein erneuter Aufruf ist idempotent.
-
-Bedarfsgesteuerter Zugriff:
-
-```sh
-python3 tools/sqlite_runs.py query .runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite 'SELECT count(*) FROM history'
-```
-
-Python: `from jaxatari_harness.sqlite_archive import open_sqlite`, dann
-`with open_sqlite(path, repository=repo) as connection: ...`.
-Der logische Originalpfad funktioniert auch nach Kompression und über die
-bestehenden Relocations. Unkomprimierte Datenbanken werden read-only geöffnet.
-Archive werden nur während des Zugriffs unter
-`.local/jaxatari/sqlite-read-cache/` entpackt und danach entfernt, auch bei
-Abfragefehlern. Eine globale Lease serialisiert archivierte Leser; standardmäßig
-höchstens 2 GiB entpackte Daten plus 128 MiB Freiplatzreserve. Verwaiste
-Cachekopien nach Prozessabbruch werden beim nächsten Zugriff entfernt.
-Neue Archive werden anhand ihres SHA-256-Manifests geprüft; alte Archive ohne
-Manifest bleiben mit gzip-CRC-Prüfung lesbar.
-
-Direkte externe `sqlite3.connect`-Aufrufe auf den alten Dateinamen müssen auf
-diesen Leser umgestellt werden. Historische Ausführungssnapshots bleiben
-unverändert. Das Dashboard entpackt Histories nicht bei jeder Aktualisierung;
-seine vorhandene Kennzeichnung „archived“ bleibt bestehen. Vollständige
-History-Abfragen erfolgen explizit über den bedarfsgesteuerten Leser.
-
-## Remote-Histories auf Hugging Face
-
-- Nach bestätigtem Run-Abschluss wird die History komprimiert und ins private
-  Dataset `miki5799/jaxatari-run-histories` hochgeladen. Erst nach verifiziertem
-  Upload wird das lokale Archiv entfernt; Manifest, Policy und Ergebnisse bleiben.
-- Laufende Runs bleiben unberührt; kleine Budget-Datenbanken bleiben lokal.
-- Lesen über `tools/sqlite_runs.py query` oder `sqlite_archive.open_sqlite`:
-  Download und Entpacken erfolgen temporär, danach wird der Lesecache entfernt
-  (standardmäßig höchstens 2 GiB für Download und entpackte Daten zusammen).
-- Einrichtung: authentifizierte `hf`-CLI und installationsweite
-  `.local/jaxatari/hf-archive.json` mit `enabled`, `repo_id`, `warning_bytes`
-  und `ceiling_bytes`. Aktuell: Warnung ab 80 GB, Anwendungslimit 90 GB.
-- Standardstarts archivieren automatisch. Nacharchivierung oder Wiederholung nach
-  Uploadfehler: `python3 tools/sqlite_runs.py archive --apply`; ohne `--apply`
-  nur Vorschau. Bei Fehlern bleibt das lokale Archiv erhalten.
-
-Implementierung: [HF-Adapter](../src/jaxatari_harness/hf_archive.py),
-[SQLite-Leser](../src/jaxatari_harness/sqlite_archive.py).
+`storage.resolve_path`, generated overview files and existing dashboards keep
+reading old records, relocations and compressed archives. SQLite readers use a
+bounded temporary cache; remotely archived JSON/JSONL is fetched through the
+logical reader. Historical methods/results keep their original meaning. Dated
+study launch scripts are historical evidence, not supported new start commands.
+Family/game routing files in an existing installation are no longer consulted by
+the new entry. They are retained on disk for existing processes and historical
+inspection; no new starts are dispatched through them.

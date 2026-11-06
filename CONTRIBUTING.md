@@ -12,9 +12,10 @@ same work locally and on GitHub. Experiments currently run on one local machine.
    runtime or policy changes, branch from the matching implementation tip,
    pin that commit and record the inherited contract. Use `work/<topic>`. Carry
    current onboarding into a branch whose base predates it.
-4. Commit code and relevant artifacts, then push for review. Merge overview and
-   coordination and qualified common-core updates into `main`; historical runtime
-   changes belong on their matching implementation branch.
+4. Commit code and relevant artifacts. Merge tested common-core changes into
+   local main; normal new starts automatically select that committed source.
+   Publish only when explicitly requested. Historical runtime changes belong
+   on their matching implementation branch.
 
 Keep the two original foundries and historical source contracts separate. The
 adopted current scaffolds share the core on main. `history/`
@@ -43,7 +44,7 @@ only their fresh capsule and budget, without this overview or retained findings.
 - Record results and limitations on the appropriate branch. Update `main`'s
   PROJECT_STATE and consumed-panel ledger with pointers. Registry snapshots
   are read-only evidence and cannot replace the authoritative local registry.
-- Push completed branches and tags. Use the [synchronization helper](tools/README.md)
+- When explicitly publishing, push completed branches and tags. Use the [synchronization helper](tools/README.md)
   to check the full local branch set. It never force-pushes or deletes remote refs.
 
 A fresh clone normally uses remote `origin`; the original research checkout uses

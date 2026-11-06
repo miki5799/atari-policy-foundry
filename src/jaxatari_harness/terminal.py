@@ -82,7 +82,8 @@ def execute_registered(recipe, run, reservation, *, repository=None):
         "lifecycle": {"status": "failed" if primary is not None else "completed",
                       "owned_close_succeeded": observed.close_succeeded,
                       "ownership_scope": "adapter-owned writers only"},
-        "metadata": {"status": "pending"}, "compression": {"status": "skipped"}, "errors": []}
+        "metadata": {"status": "pending"}, "compression": {"status": "skipped"},
+        "cleanup": {"status": "skipped"}, "upload": {"status": "skipped"}, "errors": []}
     if primary is not None:
         report["errors"].append(_error(observed.failed_phase or "close", primary))
     if observed.close_error is not None and observed.close_error is not primary:
@@ -108,6 +109,14 @@ def execute_registered(recipe, run, reservation, *, repository=None):
         report["errors"].append(_error("metadata", error))
         if primary is not None:
             primary.add_note("Terminal metadata also failed: " + type(error).__name__ + ": " + str(error)[:300])
+    if observed.close_succeeded:
+        try:
+            removed = archival.remove_owned_credentials(run.directory)
+            report['cleanup'] = {'status': 'completed', 'removed': removed}
+        except BaseException as error:
+            operational.append('cleanup')
+            report['cleanup'] = {'status': 'failed'}
+            report['errors'].append(_error('cleanup', error))
     if primary is None and observed.close_succeeded and not operational:
         if result.get("status", result.get("gameplay_status")) in ("completed", "completed_with_limitations"):
             try:
@@ -122,6 +131,13 @@ def execute_registered(recipe, run, reservation, *, repository=None):
             report["compression"]["reason"] = "controller-result-not-successful"
     else:
         report["compression"]["reason"] = "lifecycle-close-or-metadata-failed"
+    if report['compression']['status'] == 'completed' and not operational:
+        try:
+            report['upload'] = archival.upload_terminal(run.directory, reservation, repository=repository)
+        except BaseException as error:
+            operational.append('upload')
+            report['upload'] = {'status': 'failed'}
+            report['errors'].append(_error('upload', error))
     report["reporting_status"] = "failed" if operational else "completed"
     try:
         storage.atomic_json(Path(run.directory) / "terminal-report.json", report)

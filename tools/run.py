@@ -1,71 +1,71 @@
 #!/usr/bin/env python3
-"""Scientific run configurations: inspect/export locally; start via installed run route."""
+"""Resolve and start research runs from committed local main, or a fixed package tag."""
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import shutil
 import sys
+from uuid import uuid4
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from jaxatari_harness.configuration import compile_run, split_recipe, restore_recipe
-
-
-def read(path):
-    return json.loads(Path(path).read_text())
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--package', help='Explicit fixed runtime tag; otherwise committed local main')
     commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('methods')
     for name in ('inspect', 'export', 'reserve', 'start'):
         command = commands.add_parser(name)
         command.add_argument('config', type=Path)
-        if name == 'inspect':
-            command.add_argument('--runtime', action='store_true', help='Include generated execution evidence')
-        if name == 'export':
-            command.add_argument('output', type=Path)
+        if name == 'export': command.add_argument('output', type=Path)
         if name in ('reserve', 'start'):
-            command.add_argument('--run-id', required=True)
-            command.add_argument('--learner', required=True)
-            command.add_argument('--python', required=True)
-    split = commands.add_parser('split', help='Write a separate lossless view; never edit the original run')
-    split.add_argument('recipe', type=Path)
-    split.add_argument('output', type=Path)
-    restore = commands.add_parser('restore')
-    restore.add_argument('directory', type=Path)
-    execute = commands.add_parser('execute')
-    execute.add_argument('directory', type=Path)
+            command.add_argument('--run-id')
+            command.add_argument('--learner', help='Learner executable; default selected backend on PATH')
+            command.add_argument('--python', help='Simulator/evaluator Python; default current interpreter')
+            command.add_argument('--auth-file', type=Path, help='OpenCode/search credentials')
+            command.add_argument('--learner-auth-home', type=Path)
+    command = commands.add_parser('execute')
+    command.add_argument('directory', type=Path)
+    command = commands.add_parser('package', help='Publish an explicitly selectable alternative once')
+    command.add_argument('tag')
+    command.add_argument('--commit', default='main')
     args = parser.parse_args()
-    if args.command == 'split':
-        recipe_file = args.recipe / 'recipe.json' if args.recipe.is_dir() else args.recipe
-        reservation_file = recipe_file.parent / 'reservation.json'
-        parts = split_recipe(read(recipe_file),
-            reservation=read(reservation_file) if reservation_file.is_file() else None)
-        args.output.mkdir(parents=True, exist_ok=False)
-        for name, value in parts.items():
-            (args.output / (name + '.json')).write_text(json.dumps(value, indent=2) + '\n')
+    if args.command == 'package':
+        from jaxatari_harness.installation import install_root
+        from jaxatari_harness.runtime_package import publish
+        print(json.dumps(publish(install_root(ROOT), args.commit, args.tag), indent=2))
         return
-    if args.command == 'restore':
-        parts = {name: read(args.directory / (name + '.json')) for name in ('run', 'evaluation', 'runtime')}
-        print(restore_recipe(parts).canonical_json)
+    from jaxatari_harness.launcher import dispatch, execute_directory
+    if dispatch(ROOT, 'run.py', sys.argv[1:], tag=args.package,
+                reserved=args.directory if args.command == 'execute' else None,
+                python=getattr(args, 'python', None)):
         return
     if args.command == 'execute':
-        from run_core import execute_directory
         execute_directory(args.directory)
         return
-    recipe = compile_run(read(args.config))
+    from jaxatari_harness.configuration import compile_run, method_names
+    if args.command == 'methods':
+        print(json.dumps(method_names(), indent=2)); return
+    recipe = compile_run(json.loads(args.config.read_text()))
     if args.command == 'inspect':
-        print(json.dumps(split_recipe(recipe) if args.runtime else recipe.as_dict()['run'], indent=2))
-        return
+        print(json.dumps(recipe.as_dict(), indent=2)); return
     if args.command == 'export':
         from jaxatari_harness.capsules import export
-        print(json.dumps(export(recipe, args.output), indent=2))
-        return
+        print(json.dumps(export(recipe, args.output), indent=2)); return
+    profile = recipe.as_dict()['profile']
+    backend = profile['backend']
+    learner = args.learner or shutil.which(backend)
+    if not learner:
+        raise ValueError('Learner executable unavailable: ' + backend)
+    run_id = args.run_id or datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:8]
     from jaxatari_harness.preparation import reserve
-    directory = reserve(recipe, args.run_id, executable=args.learner, python=args.python)
+    directory = reserve(recipe, run_id, executable=learner, python=args.python or sys.executable,
+                        auth_file=args.auth_file, learner_auth_home=args.learner_auth_home)
     print(directory, flush=True)
-    if args.command == 'start':
-        from run_core import execute_directory
-        execute_directory(directory)
+    if args.command == 'start': execute_directory(directory)
 
 
 if __name__ == '__main__':

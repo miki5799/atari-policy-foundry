@@ -16,19 +16,18 @@ def snapshot():
     package=Path(__file__).resolve().parent
     repository=package.parents[1]
     upstream=local_root()/'upstream'
-    paths=[*package.rglob('*.py'),* (repository/'configs/scaffolds').rglob('*')]
+    from .runtime_package import MANIFEST, available
+    manifest = repository / MANIFEST
+    paths = [] if manifest.is_file() else [*package.rglob('*.py'), *(repository/'configs').rglob('*')]
     tracked=subprocess.check_output(['git','-C',str(upstream),'ls-files','-z'],text=True).split('\0')
     paths.extend(upstream/name for name in tracked if name)
     assets=Path(platformdirs.user_data_dir('jaxatari'))
     paths.extend((assets/'sprites').rglob('*'))
     paths.extend((assets/'states').rglob('*'))
     hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths)) if p.is_file()}
-    from .runtime_package import MANIFEST
-    manifest = repository / MANIFEST
     package_identity = {}
     if manifest.is_file():
-        from .runtime_package import verify
-        selected = verify(repository)
+        selected = available(repository)
         package_identity = {'runtime_package': {'source_commit': selected['source_commit'],
             'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest()}}
         hashes.update({str(repository / name): record['sha256'] for name, record in selected['files'].items()})

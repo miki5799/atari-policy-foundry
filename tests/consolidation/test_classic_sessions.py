@@ -76,6 +76,7 @@ class ClassicSessions(unittest.TestCase):
             broker.completed += used
         broker.reserve, broker.reconcile = reserve, reconcile
         broker.status = lambda: {'charged_native_frames':broker.charged,'completed_native_frames':broker.completed}
+        broker.reset_runtime = lambda runtime, seed, request_id: runtime.reset(seed)
         api = cls(broker)
         self.addCleanup(api.close)
         return api, broker

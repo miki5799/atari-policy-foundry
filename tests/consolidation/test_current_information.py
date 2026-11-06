@@ -1,3 +1,4 @@
+from jaxatari_harness.configuration import method_profile
 """Current paper arms through the real durable mailbox, without models/games."""
 from contextlib import closing
 import hashlib
@@ -16,7 +17,7 @@ from jaxatari_harness.broker import Broker
 from jaxatari_harness.capabilities.information import contract
 from jaxatari_harness.foundation_storage import storage_contract as storage
 from jaxatari_harness.foundation_telemetry import BoundedEventWriter
-from jaxatari_harness.recipes import PROFILE_ROOT, ResolvedRecipe
+from jaxatari_harness.recipes import ResolvedRecipe
 
 
 SOURCE = "class Policy:\n    def act(self, observation): return 1\n"
@@ -80,7 +81,7 @@ class CurrentInformation(unittest.TestCase):
     def broker(self, arm="scalar", runtime=None):
         self.serial += 1
         root = self.root / str(self.serial)
-        profile = json.loads((PROFILE_ROOT / f"paper-autonomous-{arm}-kingkong-v1.json").read_text())
+        profile = method_profile("evaluate-" + arm, "kingkong")
         self.assertEqual(profile["information_contract"], contract(arm))
         (root / "private").mkdir(parents=True)
         writer = BoundedEventWriter(root / "private", profile["telemetry_contract"],

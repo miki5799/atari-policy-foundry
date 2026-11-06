@@ -12,7 +12,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from .pi import process_tree
+from . import process_tree
 
 
 SOURCE_COMMIT = "9e4afc0452305f2cf712a25a36833309c4c8a6ac"
@@ -52,10 +52,7 @@ def _assets(profile):
     contract = profile["learner_context"]
     if contract.get("cli_version") != CLI_VERSION:
         raise ValueError("Foundation requires its exact declared CLI version")
-    asset_id = profile["capsule"]["assets"]
-    if not isinstance(asset_id, str) or Path(asset_id).name != asset_id or asset_id in (".", ".."):
-        raise ValueError("invalid context asset identifier")
-    root = Path(__file__).resolve().parents[3] / "configs/scaffolds/assets" / asset_id
+    from ..resources import asset as resource
     expected = {
         "model_catalog": {"asset": "trusted/learner-model-catalog.json",
             "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json", "sha256": CATALOG_SHA256},
@@ -68,9 +65,7 @@ def _assets(profile):
     for key, record in expected.items():
         if contract.get(key) != record:
             raise ValueError("Foundation requires its exact pinned " + key)
-        path = root / record["asset"]
-        if not path.resolve(strict=True).is_relative_to(root.resolve(strict=True)):
-            raise ValueError("context asset escaped its profile")
+        path = resource(profile, record["asset"])
         if sha(path) != record["sha256"]:
             raise ValueError("Foundation pinned context asset changed: " + key)
         paths[key] = path

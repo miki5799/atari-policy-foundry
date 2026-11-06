@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Classic probe shares sessions/history/accounting; no Atari or learner."""
 import json
 from pathlib import Path
@@ -5,12 +7,12 @@ import tempfile
 import time
 import unittest
 from jaxatari_harness.broker import Broker
-from jaxatari_harness.recipes import ResolvedRecipe, canonical, PROFILE_ROOT
+from jaxatari_harness.recipes import ResolvedRecipe, canonical
 from test_shared_broker import ToyRuntime, Policy
 
 class ClassicProbe(unittest.TestCase):
     def test_action_branches_restore_same_checkpoint_and_charge_every_branch(self):
-        profile=json.loads((PROFILE_ROOT/'v4-frostbite-source-v1.json').read_text())
+        profile=method_profile("v4", "frostbite")
         recipe=ResolvedRecipe(canonical({'profile':profile,'model':'fixture','reasoning_effort':'fixture'}))
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)

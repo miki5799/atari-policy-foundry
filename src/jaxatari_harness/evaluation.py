@@ -24,7 +24,10 @@ def final_episode(recipe, source, seed, output):
                    startup_noops=profile.get('startup_noops'),
                    native_seed_mapping=profile.get('native_seed_mapping','v4-split-first'))
         worker=PolicyProcess(source,policy_contract=profile['policy_format'])
-        worker.reset();obs=rt.reset(seed)
+        worker.reset()
+        environment_seed=profile.get('evaluation_start_seed', seed)
+        obs=rt.reset(environment_seed)
+        result['environment_seed']=environment_seed
         if profile.get('startup_noops') is not None:
             result.update(start_noops=rt.last_start_noops,
                           startup_native_frames=rt.last_start_native_frames,

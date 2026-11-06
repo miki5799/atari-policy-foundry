@@ -30,10 +30,11 @@ After closure, history databases are compressed and uploaded to the private
 Hugging Face dataset `miki5799/jaxatari-run-histories`. Verified uploads replace
 local histories with manifests; policies, results and configuration remain local.
 The SQLite reader downloads histories temporarily when needed; see
-[RUN_STORAGE.md](RUN_STORAGE.md#remote-histories-auf-hugging-face).
+[RUN_STORAGE.md](RUN_STORAGE.md#lifecycle-and-closure).
 
-Worktrees, pinned `sources` and `upstream` support specific versions and
-runs. Worktrees are temporary code checkouts, not run owners. Preserve their
+Immutable automatic snapshots, explicitly tagged packages and the shared
+`upstream` installation support execution. Old pinned `sources` remain only
+for existing/historical runs. Worktrees are temporary code checkouts, not run owners. Preserve their
 Git branches and identities instead of versioning duplicate
 working directories. Capture unique external source changes separately.
 

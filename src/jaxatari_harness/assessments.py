@@ -8,9 +8,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import storage
+from . import storage, run_metadata
 from .configuration import digest, validate_evaluation
-from .preparation import qualified_source
+from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
 
 
@@ -55,9 +55,6 @@ def _environment(parent, current):
 def reserve(config, run, evaluation_id, *, python):
     config = validate_evaluation(config)
     root, commit = qualified_source()
-    route = _read(root / '.local/jaxatari/run-storage-routing.json')['supported_sources'].get('evaluation', {})
-    if route.get('commit') != commit:
-        raise ValueError('independent evaluation requires its installed evaluation route')
     run = Path(run).resolve()
     if not run.is_relative_to((root / '.runs').resolve()):
         raise ValueError('parent must be retained in this installation')
@@ -78,17 +75,27 @@ def reserve(config, run, evaluation_id, *, python):
         if directory.exists():
             raise ValueError('evaluation directory already exists')
         registry = _read(root / '.local/jaxatari/run-registry.json')
-        count = config['starts'].get('fresh', 0)
+        kind, episodes = next(iter(config['starts'].items()))
+        count = episodes if kind != 'development' else 0
         cursor = registry['next_seed']
         if type(cursor) is not int or not 100000000 <= cursor <= 2**32 - count:
             raise ValueError('invalid or exhausted exclusive seed namespace')
         if count:
             seeds = list(range(cursor, cursor + count))
         else:
-            seeds = config['starts']['development']
-            kind = profile['panel_contract']['reusable_kind']
-            if set(seeds) - set(profile['panels'][kind]):
-                raise ValueError('diagnostic seeds must be reusable parent learning starts')
+            reusable = profile['panel_contract']['reusable_kind']
+            seeds = profile['panels'][reusable][:episodes]
+            if len(seeds) != episodes:
+                raise ValueError('diagnostic episode count exceeds reusable parent starts')
+        profile['evaluation_distribution'] = config['starts']
+        if kind == 'fixed': profile['evaluation_start_seed'] = 0
+        if 'sticky' in config: profile['sticky_probability'] = config['sticky']
+        if 'startup' in config:
+            natural = config['startup'] == 'natural'
+            profile['startup_noops'] = {'min':0,'max':30,'distribution':'uniform','seed_xor':2776244262} if natural else None
+            profile['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
+        if profile.get('startup_noops') and profile['sticky_probability']:
+            raise ValueError('natural startup requires sticky probability zero')
         from .evaluation_foundation import contract
         profile.update(final_panel_size=len(seeds), final_max_decisions=config['frames'] // 4,
             final_episode_native_frames=config['frames'], final_timeout_seconds=7200,
@@ -99,6 +106,7 @@ def reserve(config, run, evaluation_id, *, python):
             'model': original['model'], 'reasoning_effort': original['reasoning_effort']}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),
             'kind': 'evaluation', 'status': 'reserved', 'source_commit': commit,
+            'source_package': _package_identity(),
             'parent': str(run), 'policy_path': str(policy), 'policy_sha256': policy_hash,
             'parent_recipe_sha256': digest(original), 'recipe_sha256': digest(recipe),
             'config_sha256': digest(config), 'evaluation_seeds': seeds,
@@ -109,24 +117,24 @@ def reserve(config, run, evaluation_id, *, python):
         storage.atomic_json(root / '.local/jaxatari/run-registry.json', registry)
         # Any failure after allocation retains the claim, including zero-frame failures.
         directory.mkdir(parents=True, exist_ok=False)
-        for name, value in {'evaluation': config, 'reservation': record,
-                'recipe': recipe, 'runtime': identity, 'status': {'state': 'reserved'}}.items():
+        for name, value in {'evaluation': config, 'reservation': record, 'recipe': recipe}.items():
             storage.atomic_json(directory / (name + '.json'), value)
-        storage.register_run({**record, 'family': 'evaluation', 'current_path': str(directory),
-            'record_type': 'evaluation', 'original_status': 'reserved'}, root)
+        storage.atomic_json(directory / 'private/runtime-before.json', identity)
+        storage.atomic_json(directory / 'private/status.json', {'state': 'reserved'})
+        run_metadata.register_evaluation(recipe, record, directory, state='reserved', repository=root)
     return directory
 
 
-def execute(directory, *, evaluator=None, identity_provider=None):
+def _execute(directory, *, evaluator=None, identity_provider=None):
     directory = Path(directory).absolute()
     root, commit = qualified_source()
     record = _read(directory / 'reservation.json')
-    route = _read(root / '.local/jaxatari/run-storage-routing.json')['supported_sources'].get('evaluation', {})
-    if record['source_commit'] != commit or route.get('commit') != commit:
+    if record['source_commit'] != commit or record['source_package'] != _package_identity():
         raise ValueError('reserved evaluator source changed')
     if directory != storage.run_path(record['game'], record['run_id'], root):
         raise ValueError('evaluation owner changed')
-    config, recipe, runtime = (_read(directory / (name + '.json')) for name in ('evaluation', 'recipe', 'runtime'))
+    config, recipe = (_read(directory / (name + '.json')) for name in ('evaluation', 'recipe'))
+    runtime = _read(directory / 'private/runtime-before.json')
     if (digest(config) != record['config_sha256'] or digest(recipe) != record['recipe_sha256']
             or digest(runtime) != record['runtime_sha256']
             or _sha(record['python']) != record['python_sha256']
@@ -144,11 +152,11 @@ def execute(directory, *, evaluator=None, identity_provider=None):
         registry = _read(root / '.local/jaxatari/run-registry.json')
         if registry['runs'].get(record['run_id']) != record:
             raise ValueError('evaluation already attempted or registry binding changed')
-        if _read(directory / 'status.json') != {'state': 'reserved'}:
+        if _read(directory / 'private/status.json') != {'state': 'reserved'}:
             raise ValueError('evaluation already attempted; no implicit retry')
         registry['runs'][record['run_id']]['status'] = 'consumed'
         storage.atomic_json(root / '.local/jaxatari/run-registry.json', registry)
-        storage.atomic_json(directory / 'status.json', {'state': 'evaluating'})
+        storage.atomic_json(directory / 'private/status.json', {'state': 'evaluating'})
     try:
         from .execution import FrozenPolicy
         from .evaluation import SubprocessFinalEvaluator
@@ -158,14 +166,54 @@ def execute(directory, *, evaluator=None, identity_provider=None):
             record['evaluation_seeds'], directory / 'episodes')
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
-        storage.atomic_json(directory / 'result.json', result)
+        storage.atomic_json(directory / 'private/result.json', result)
         state = result.get('status', 'completed')
-        storage.atomic_json(directory / 'status.json', {'state': state})
+        storage.atomic_json(directory / 'private/status.json', {'state': state})
     except BaseException as error:
-        storage.atomic_json(directory / 'status.json', {'state': 'failed',
+        storage.atomic_json(directory / 'private/status.json', {'state': 'failed',
             'error': type(error).__name__, 'message': str(error)})
+        try:
+            run_metadata.register_evaluation(recipe, record, directory, state='failed', repository=root)
+        except BaseException as reporting_error:
+            error.add_note('Evaluation reporting also failed: ' + str(reporting_error)[:300])
         raise
-    # Catalog reporting cannot turn a finished evaluation into a failed policy.
-    storage.register_run({**record, 'family': 'evaluation', 'current_path': str(directory),
-        'record_type': 'evaluation', 'original_status': state, 'result_path': str(directory / 'result.json')}, root)
+    from . import archival
+    from .terminal import TerminalReportingError, _error
+    report = {'schema': 'jaxatari-core-terminal-report-v1', 'run_id': record['run_id'],
+              'scientific_result': {'returned': True, 'recorded_status': state},
+              'metadata': {'status': 'pending'}, 'compression': {'status': 'skipped'},
+              'upload': {'status': 'skipped'}, 'errors': []}
+    operational = []
+    try:
+        run_metadata.register_evaluation(recipe, record, directory, state=state, result=result, repository=root)
+        report['metadata'] = {'status': 'completed'}
+    except BaseException as error:
+        operational.append('metadata')
+        report['metadata'] = {'status': 'failed'}
+        report['errors'].append(_error('metadata', error))
+    if state in ('completed', 'completed_with_limitations') and not operational:
+        try:
+            report['compression'] = {'status': 'completed',
+                'files': archival.compress_terminal(directory, writers_closed=True)}
+        except BaseException as error:
+            operational.append('compression')
+            report['compression'] = {'status': 'failed'}
+            report['errors'].append(_error('compression', error))
+        if not operational:
+            try:
+                report['upload'] = archival.upload_terminal(directory, record, repository=root)
+            except BaseException as error:
+                operational.append('upload')
+                report['upload'] = {'status': 'failed'}
+                report['errors'].append(_error('upload', error))
+    report['reporting_status'] = 'failed' if operational else 'completed'
+    storage.atomic_json(directory / 'terminal-report.json', report)
+    if operational:
+        raise TerminalReportingError(operational, result)
     return result
+
+
+def execute(directory, *, evaluator=None, identity_provider=None):
+    from .operations import run_lease, capacity
+    with run_lease(directory), capacity():
+        return _execute(directory, evaluator=evaluator, identity_provider=identity_provider)

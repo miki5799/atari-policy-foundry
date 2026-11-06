@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Foundation evaluator boundary keeps reserved starts and final identity."""
 import json
 from pathlib import Path
@@ -12,7 +14,7 @@ from jaxatari_harness.evaluation import summarize
 
 class FoundationEvaluationIntegration(unittest.TestCase):
     def test_reserved_panel_and_post_evaluation_identity_control_primary_score(self):
-        profile=json.loads((Path(__file__).resolve().parents[2]/'configs/scaffolds/pi-foundation-frostbite-source-v1.json').read_text())
+        profile=method_profile("foundation-voluntary-journal", "frostbite")
         seeds=[100,101,102,103]
         rows=[dict(seed=s,status='completed',outcome='game_over',decisions=1,native_frames=4,**{'return':10.0}) for s in seeds]
         with self.assertRaisesRegex(ValueError,'complete reserved seed panel'):summarize(rows,profile=profile)

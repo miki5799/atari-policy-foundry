@@ -12,17 +12,17 @@ def recipe(backend, controller='autonomous'):
 
 
 class BackendFactory(unittest.TestCase):
-    def test_generic_selection_preserves_python_symlink_and_legacy_codex(self):
+    def test_generic_selection_preserves_python_symlink_and_requires_selected_executable(self):
         reserved = {'learner_executable':'/selected/learner', 'codex_executable':'/legacy/codex',
                     'python':'/selected/venv/bin/python'}
         forbidden = [Path('/protected/source.py')]
         with patch.object(factory, 'CodexBackend') as codex, patch.object(factory, 'OpenCodeBackend') as opencode:
             self.assertIs(factory.build_backend(recipe('codex'), reserved, forbidden), codex.return_value)
-            codex.assert_called_once_with(Path('/selected/learner'), Path('/selected/venv/bin/python'), forbidden)
+            codex.assert_called_once_with(Path('/selected/learner'), Path('/selected/venv/bin/python'), forbidden, learner_auth_home=None)
             opencode.assert_not_called()
             legacy = {key:value for key,value in reserved.items() if key != 'learner_executable'}
-            factory.build_backend(recipe('codex'), legacy, forbidden)
-            self.assertEqual(codex.call_args.args[0], Path('/legacy/codex'))
+            with self.assertRaises(ValueError):
+                factory.build_backend(recipe('codex'), legacy, forbidden)
 
     def test_opencode_auth_requires_explicit_reservation_and_no_environment_lookup(self):
         reserved = {'learner_executable':'/selected/opencode', 'python':'/selected/python', 'backend':'opencode'}

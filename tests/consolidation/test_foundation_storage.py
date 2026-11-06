@@ -93,7 +93,7 @@ class FoundationStorageTests(unittest.TestCase):
         definitions = lambda tree: {n.name: ast.dump(n, include_attributes=False)
                                    for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
         for name, definition in definitions(old).items():
-            if name != 'validate':
+            if name not in ('validate', 'profile'):
                 self.assertEqual(definition, definitions(new)[name], name)
         search = storage.search_baseline_profile(200_000)
         self.assertEqual(storage.validate(search, 200_000), search)
@@ -115,11 +115,12 @@ class FoundationStorageTests(unittest.TestCase):
         self.assertEqual(pilot['database_bytes'], 3 * storage.GiB)
         self.assertEqual(storage.profile(100_001)['database_bytes'], 12 * storage.GiB)
         self.assertEqual(storage.identity(pilot), '5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6')
-        for invalid in (True, 0, 1_000_001):
+        for invalid in (True, 0, -1):
             with self.assertRaises(ValueError):
                 storage.profile(invalid)
         with self.assertRaises(ValueError):
             storage.validate(dict(pilot, receipts=1), 100_000)
+        self.assertGreater(storage.profile(20_000_000)['database_bytes'], storage.profile(1_000_000)['database_bytes'])
         value = {'finite': [None, 2, 'ü'], 'nested': {'ok': True}}
         encoded = storage.encode(value, 1000)
         self.assertEqual(storage.decode(encoded), value)

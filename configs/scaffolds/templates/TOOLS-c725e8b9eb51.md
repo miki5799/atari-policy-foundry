@@ -1,0 +1,122 @@
+# Public interface
+
+Learning interval: {{LEARNING_START_UTC}} to {{LEARNING_DEADLINE_UTC}}.
+Budget: {{NATIVE_FRAME_BUDGET}} native frames and {{LEARNING_SECONDS}} seconds.
+All executed simulation steps, including development evaluations, count against
+one budget. Time and frame limits are enforced by the service.
+
+## Observations and actions
+
+Observation: {"objects": [...], "episode_step": n}. Each object contains category,
+x, y, width, height, hud, orientation and value. Inactive objects are omitted.
+Coordinates and sizes are integer semantic boxes. HUD values have zero-size
+boxes at (0,0). orientation is degrees or null; value is an integer for HUD
+entries and otherwise null. Boxes are not guaranteed collision geometry.
+Observations describe the current public screen and may be incomplete.
+
+Actions: 0 NOOP, 1 FIRE, 2 UP, 3 RIGHT, 4 LEFT, 5 DOWN, 6 UPRIGHT, 7 UPLEFT,
+8 DOWNRIGHT, 9 DOWNLEFT, 10 UPFIRE, 11 RIGHTFIRE, 12 LEFTFIRE, 13 DOWNFIRE,
+14 UPRIGHTFIRE, 15 UPLEFTFIRE, 16 DOWNRIGHTFIRE, 17 DOWNLEFTFIRE.
+
+Every decision repeats the requested action for up to four native frames.
+Sticky-action probability is zero. Rewards are unclipped native sums.
+Game-over and a caller-selected decision guard are distinct end
+conditions. There is no automatic reset or automatic startup action.
+
+## Python API
+
+Import Environment, status, limits and submit_evaluation from environment.
+Actions accept integer IDs or the names listed above.
+
+- `Environment()` opens a session; it also supports `with Environment() as env`.
+- `env.reset(seed=0, max_decisions=None)` returns the initial observation.
+  The default decision guard is the frame budget divided by four.
+- `env.observe()` returns the current observation.
+- `env.step(action, annotation=None)` returns one transition: observation,
+  next_observation, requested action, reward, termination/guard flags and costs.
+  The optional annotation is caller-supplied JSON.
+- `env.actions(iterable)` yields transitions for a finite action sequence in
+  chunks of at most 256 decisions, ending on termination or guard.
+- `env.rollout(policy, max_decisions=N, until=None, explain=False)` yields
+  transitions while calling policy.act on each observation. It does not call
+  policy.reset. If given, until is checked after each transition. With explain,
+  an optional policy.explain() value is attached as caller-supplied annotation.
+- `env.history(start=0, stop=None, fields=None)` yields recorded public rows
+  for the current episode. Row 0 is the reset record; subsequent rows contain
+  observations, actions, rewards, end flags and costs. `fields` selects fields.
+  Pages contain at most 128 rows. Reading records advances no simulation frames.
+- `env.history_id` identifies the current recorded prefix. Save it before reset
+  to inspect that episode later via `env.history(history=handle)`.
+  Evaluation episode results also contain a `history` handle for this call,
+  from development evaluations. Handles refer only to recorded
+  public observations and transitions and remain usable within this run.
+- `env.close()` closes that session.
+- `status()` reports time and frames.
+- `limits()` reports storage and session limits.
+- `submit_evaluation("policy.py", seeds=[0], max_decisions=3000, workers=2)`
+  submits a fixed source copy for isolated evaluation. Subsequent file edits
+  do not alter it. It returns an Evaluation with id and policy_sha256.
+- `job.result()` returns current status/results; `job.wait(timeout=None)` waits
+  locally; `job.cancel()` requests cancellation; `job.release()` releases a
+  completed job record. Evaluation(id, policy_sha256) retrieves an existing job.
+
+Rollout/action generators execute only when consumed. Requests from the capsule
+must be sequential. Background evaluation jobs may overlap with subsequent
+requests. At most two evaluation episodes execute globally, including across
+jobs; workers=1 restricts only that job. Four jobs may be unfinished and 32
+records retained. Each evaluation episode starts with a new policy instance.
+
+Results contain per-episode return, status and frame cost. Partial or guarded
+returns are not complete-episode returns. A wait timeout does not cancel a job.
+
+## CLI
+
+`python lab.py status` shows remaining budget.
+`python lab.py evaluate --seeds 0 --max-decisions 3000 --output trial.json`
+evaluates policy.py. `--policy FILE` selects another local Python file.
+--output stores a full response, --verbose prints it;
+otherwise the CLI prints a concise summary.
+
+## Development starts
+
+Use native seeds 0 through 7. Any nonempty subset is allowed; other seeds are
+rejected. You may choose which allowed seeds to test; cycling is not mandatory.
+There are no protected validation or promotion folds and none are required.
+The same action sequence on the same native seed reproduces the same trajectory.
+Sticky actions and startup NOOPs remain disabled.
+{{GAME_TITLE}} retains its native seeded dynamics. After freeze, 20 fresh reserved
+seeds are evaluated, plus one development-seed-0 episode reported separately.
+The seed-0 result is never included in the fresh-start primary mean.
+No final feedback returns to the learner. All development simulation is charged.
+
+## Resources and failures
+
+At most 16 live sessions and 512 MiB of compressed service-record storage per
+run. All transitions count toward storage; closing a session does not refund
+that storage. Limits report current usage. One recorded transition is limited
+to 1 MiB; optional annotation JSON to 32 KiB. Transport action chunks contain
+at most 256 decisions. These bounds do not impose a fixed episode horizon.
+
+Each chunk reserves up to four frames per requested decision, reconciled to
+actual frames on success. Failed chunks retain their reservation and completed
+work remains charged. After an execution failure, reset the session before
+further stepping. Invalid requests fail before simulation. A mailbox timeout
+does not cancel an outstanding request; inspect its response before retrying.
+The client reports the response path on timeout. There are no automatic retries.
+
+## Submission
+
+Leave policy.py defining Policy(), optional reset(), and act(observation)
+returning an integer 0–17. A new instance is created for each episode and reset()
+is called if present. Instance attributes persist between decisions of that episode.
+The file must be at most 200 KB and use only Python standard-library imports.
+During isolated evaluation it receives only the supplied observations and its
+own instance state, without file, network or development-service access.
+
+At normal exit or the budget limit, the last saved policy.py is frozen.
+Missing/invalid submissions are recorded as
+failures. Additional report files are not required.
+
+## Game observation vocabulary
+
+{{SCHEMA}}

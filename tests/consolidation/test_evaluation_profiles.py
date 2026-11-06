@@ -40,7 +40,8 @@ class EvaluationProfiles(unittest.TestCase):
         database.execute("CREATE TABLE evaluations (id TEXT PRIMARY KEY, body TEXT)")
         self.addCleanup(database.close)
         broker = SimpleNamespace(
-            profile={}, protected_folds=protected, deadline=time.time() + 60, frame_budget=100_000,
+            profile={}, protected_folds=protected,
+            development_folds=SimpleNamespace(reusable_kind="exploration" if protected else "development_pool"), deadline=time.time() + 60, frame_budget=100_000,
             private=Path(temporary.name), experiments=SimpleNamespace(db=database),
             runtime=FakeRuntime(), generation=0,
         )

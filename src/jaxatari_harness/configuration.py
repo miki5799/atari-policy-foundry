@@ -1,33 +1,24 @@
-"""Small scientific configurations; effective execution details are generated.
-
-No study IDs, source pins, timeouts or policy packaging choices are user inputs.
-Legacy recipes are split without modifying their owners and can be restored
-byte-for-byte at the canonical JSON level. No simulator imports or reservations.
-"""
+"""Grouped research inputs, one defaults resolver, independent evaluations."""
 from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
 
-from .recipes import ResolvedRecipe, canonical
+from .recipes import ResolvedRecipe, canonical, validate_profile
+from .resources import ROOT, game_spec
 
-ROOT = Path(__file__).resolve().parents[2]
-GAMES = {'frostbite', 'seaquest', 'kingkong', 'donkeykong', 'kangaroo', 'mspacman'}
-METHODS = {
-    'interactive': 'baseline-a2',
-    'rollout': 'baseline-a2',
-    'sessions': 'sessions-v3',
-    'system-identification': 'classic-v4',
-}
+DEFAULT_BUDGET = {'frames': 1_000_000, 'seconds': 7200}
+DEFAULT_LEARNER = {'model': 'gpt-6.1-sol', 'reasoning': 'xhigh'}
+DEFAULT_OPENCODE_MODEL = 'openai/gpt-5.6-sol'
 
 
 def digest(value):
     return sha256(canonical(value).encode()).hexdigest()
 
 
-def _object(value, fields, required, name):
-    if not isinstance(value, dict) or set(value) - set(fields) or set(required) - set(value):
-        raise ValueError(f'{name}: expected fields {sorted(fields)}, required {sorted(required)}')
+def _object(value, allowed, required=(), label='configuration'):
+    if not isinstance(value, dict) or set(value) - set(allowed) or set(required) - set(value):
+        raise ValueError(f'{label}: allowed fields {sorted(allowed)}, required {sorted(required)}')
 
 
 def _positive(value, name):
@@ -35,195 +26,180 @@ def _positive(value, name):
         raise ValueError(name + ' must be a positive integer')
 
 
-def _seeds(value, name):
-    if (not isinstance(value, list) or not value or
-            any(type(seed) is not int or not 0 <= seed < 100000000 for seed in value) or
-            len(value) != len(set(value))):
-        raise ValueError(name + ' requires distinct development seeds below the exclusive namespace')
+def method_names():
+    return json.loads((ROOT / 'configs/methods/catalog.json').read_text())['methods']
 
 
-def validate_run(value):
-    """Closed four-section input. Validation folds remain a learning condition."""
-    _object(value, {'task', 'learner', 'method', 'budget'},
-            {'task', 'learner', 'method', 'budget'}, 'run')
-    task, learner, method, budget = (value[k] for k in ('task', 'learner', 'method', 'budget'))
-    _object(task, {'game', 'starts', 'sticky'}, {'game', 'starts'}, 'task')
-    if not isinstance(task['game'], str) or task['game'] not in GAMES:
-        raise ValueError('unsupported game')
-    _seeds(task['starts'], 'task.starts')
-    sticky = task.get('sticky', 0)
-    if type(sticky) not in (int, float) or not 0 <= sticky <= 1:
-        raise ValueError('task.sticky must be between zero and one')
-    _object(learner, {'model', 'reasoning'}, {'model', 'reasoning'}, 'learner')
-    if any(not isinstance(v, str) or not v.strip() for v in learner.values()):
-        raise ValueError('explicit model and reasoning required')
-    _object(method, {'profile', 'validation', 'rollout_frames'}, {'profile'}, 'method')
-    if not isinstance(method['profile'], str) or method['profile'] not in METHODS:
-        raise ValueError('new runs support interactive, rollout, sessions, system-identification')
-    validation = method.get('validation', {})
-    if not isinstance(validation, dict):
-        raise ValueError('method.validation must map names to protected folds')
-    seen = set(task['starts'])
-    for name, folds in validation.items():
-        if name not in {'validation-a', 'validation-b', 'model-validation', 'promotion'} or not isinstance(folds, list) or not folds:
-            raise ValueError('unsupported validation group')
-        for fold in folds:
-            _seeds(fold, 'validation fold')
-            if seen.intersection(fold):
-                raise ValueError('learning and protected starts must be disjoint')
-            seen.update(fold)
-    names = set(validation)
-    permitted = ({'model-validation', 'promotion'} if method['profile'] == 'system-identification'
-                 else set() if method['profile'] == 'sessions' else {'validation-a', 'validation-b'})
-    if names and names != permitted:
-        raise ValueError('validation must contain both groups of this method')
-    if method['profile'] == 'system-identification' and not names:
-        raise ValueError('system-identification requires model-validation and promotion')
-    if 'rollout_frames' in method and method['profile'] != 'rollout':
-        raise ValueError('rollout_frames belongs only to rollout')
-    if method['profile'] == 'rollout':
-        frames = method.get('rollout_frames', 100000)
-        _positive(frames, 'method.rollout_frames')
-        if frames % 4:
-            raise ValueError('rollout_frames must be divisible by action repeat four')
-    _object(budget, {'frames', 'seconds'}, {'frames'}, 'budget')
-    for key, number in budget.items():
-        _positive(number, 'budget.' + key)
-    return deepcopy(value)
+def method_profile(name, game):
+    if name not in method_names():
+        raise ValueError('unknown experiment profile: ' + str(name))
+    game_spec(game)
+    declaration = json.loads((ROOT / 'configs/methods' / (name + '.json')).read_text())
+    profile = deepcopy(declaration['contract'])
+    profile.update(deepcopy(declaration['game_overrides'].get(game, {})))
+    for key in declaration.get('game_removed', {}).get(game, []):
+        profile.pop(key, None)
+    profile['game'] = game
+    # Preserve method-local vocabulary; all new games use the common game documents.
+    for field in ('GAME.md', 'SCHEMA.md'):
+        from .resources import asset
+        try:
+            present = asset(profile, field).is_file()
+        except KeyError:
+            continue
+        if not present:
+            profile['capsule']['resources'][field] = f'configs/games/{{{{GAME}}}}/{field}'
+    return profile
 
 
 def validate_evaluation(value):
-    _object(value, {'starts', 'frames'}, {'starts', 'frames'}, 'evaluation')
-    _positive(value['frames'], 'evaluation.frames')
-    if value['frames'] % 4:
-        raise ValueError('evaluation.frames must be divisible by action repeat four')
-    starts = value['starts']
+    _object(value, {'starts', 'frames', 'sticky', 'startup'}, label='evaluation')
+    result = {'starts': {'fresh': 20}, 'frames': 800_000, **deepcopy(value)}
+    _positive(result['frames'], 'evaluation.frames')
+    if result['frames'] % 4:
+        raise ValueError('evaluation frames must be divisible by action repeat four')
+    starts = result['starts']
     if not isinstance(starts, dict) or len(starts) != 1:
-        raise ValueError('evaluation.starts requires fresh count OR development seeds')
-    if set(starts) == {'fresh'}:
-        _positive(starts['fresh'], 'starts.fresh')
-    elif set(starts) == {'development'}:
-        _seeds(starts['development'], 'starts.development')
-    else:
-        raise ValueError('evaluation.starts requires fresh OR development')
-    return deepcopy(value)
+        raise ValueError('evaluation starts requires fresh count OR development selection')
+    kind, count = next(iter(starts.items()))
+    if kind not in ('fresh', 'fixed', 'development'):
+        raise ValueError('evaluation starts must be fresh, fixed or development count')
+    _positive(count, 'evaluation episode count')
+    if 'sticky' in result and (type(result['sticky']) not in (int,float) or not 0 <= result['sticky'] <= 1):
+        raise ValueError('invalid evaluation sticky probability')
+    if result.get('startup', 'none') not in ('none', 'natural'):
+        raise ValueError('evaluation startup must be none or natural')
+    return result
+
+
+def validate_run(value):
+    _object(value, {'task', 'learner', 'experiment', 'feedback', 'workflow', 'learning', 'budget', 'evaluation'}, {'task'})
+    result = deepcopy(value)
+    _object(result['task'], {'game', 'sticky', 'startup'}, {'game'}, 'task')
+    game_spec(result['task']['game'])
+    result.setdefault('experiment', {'profile': 'a32'})
+    _object(result['experiment'], {'profile', 'rollout_frames'}, {'profile'}, 'experiment')
+    backend = method_profile(result['experiment']['profile'], result['task']['game'])['backend']
+    result['learner'] = {**DEFAULT_LEARNER, **({'model': DEFAULT_OPENCODE_MODEL} if backend == 'opencode' else {}), **result.get('learner', {})}
+    _object(result['learner'], {'model', 'reasoning', 'backend', 'context', 'transport', 'context_view'}, {'model', 'reasoning'}, 'learner')
+    for k in ('model', 'reasoning'):
+        if not isinstance(result['learner'][k], str) or not result['learner'][k].strip():
+            raise ValueError('explicit model and reasoning required')
+    result.setdefault('workflow', {})
+    _object(result['workflow'], {'validation'}, label='workflow')
+    result.setdefault('learning', {})
+    _object(result['learning'], {'variation', 'breadth'}, label='learning')
+    if result['learning'].get('variation', 'native') not in ('fixed', 'native'):
+        raise ValueError('learning.variation must be fixed or native')
+    if result['learning'].get('variation') == 'native' and game_spec(result['task']['game']).get('native_variation') is False:
+        raise ValueError('game has no relevant native seed variation; choose fixed learning')
+    if 'breadth' in result['learning']:
+        _positive(result['learning']['breadth'], 'learning.breadth')
+    result['budget'] = {**DEFAULT_BUDGET, **result.get('budget', {})}
+    _object(result['budget'], DEFAULT_BUDGET, label='budget')
+    for k,v in result['budget'].items(): _positive(v, 'budget.' + k)
+    if 'feedback' in result:
+        _object(result['feedback'], {'mode'}, {'mode'}, 'feedback')
+        if result['feedback']['mode'] not in ('blind', 'scalar', 'trajectory'):
+            raise ValueError('unsupported feedback mode')
+    if result.get('evaluation') is not None:
+        result['evaluation'] = validate_evaluation(result['evaluation'])
+    return result
 
 
 def compile_run(config):
-    """Generate the existing broker representation, with no final evaluation.
-
-    The representation is private runtime material, not another editable schema.
-    Public source files and private A3.2 context retain their pinned identities.
-    """
     config = validate_run(config)
-    task, learner, method, budget = (config[k] for k in ('task', 'learner', 'method', 'budget'))
-    game, name = task['game'], method['profile']
-    asset_family = {'sessions': 'v302', 'system-identification': 'v4'}.get(name, 'a32')
-    asset_id = f'{asset_family}-{game}-source-v1'
-    source = ROOT / 'configs/scaffolds' / (asset_id + '.json')
-    if not source.is_file():
-        raise ValueError('method/game source assets are unavailable')
-    original = json.loads(source.read_text())
-    context = json.loads((ROOT / 'configs/scaffolds' / f'a32-{game}-source-v1.json').read_text())
-    # Explicitly fixed implementation defaults, recorded for every new run.
-    folds = deepcopy(method.get('validation', {}))
-    panels = {'exploration': task['starts'], **folds}
-    prerequisites = {}
-    if folds:
-        before, after = ('model-validation', 'promotion') if name == 'system-identification' else ('validation-a', 'validation-b')
-        prerequisites = {after: [before]}
-    profile = {
-        'id': f'run-{name}-{game}', 'schema_version': 1,
-        'source_commit': original['source_commit'], 'game': game,
-        'controller': 'autonomous', 'backend': 'codex',
-        'public_api': METHODS[name], 'capabilities': original['capabilities'],
-        'policy_format': 'single-file', 'selection': 'learner-submitted',
-        'action_repeat': 4, 'sticky_probability': task.get('sticky', 0),
-        'startup_noops': None, 'native_seed_mapping': 'v4-split-first',
-        'learning_seconds': budget.get('seconds', 7200),
-        'learning_native_frames': budget['frames'],
-        'panels': panels,
-        'panel_contract': {'reusable_kind': 'exploration',
-            'max_reusable_seeds': len(task['starts']),
-            'max_selection_seeds': max([len(task['starts']), *(len(f) for fs in folds.values() for f in fs)]),
-            'max_protected_seeds': max([1, *(len(f) for fs in folds.values() for f in fs)]),
-            'prerequisites': prerequisites},
-        'completion': {'required_artifacts': ['MODEL.md', 'FRONTIERS.md'] if name == 'system-identification' else [],
-            'required_folds': {group: 1 for group in folds},
-            'stop_certificate': 'conditional' if name == 'system-identification' else 'none'},
-        'research_artifacts_required': name == 'system-identification',
-        'history_capacity': 'fixed-512mib', 'final_panel_size': 0,
-        'final_max_decisions': 200000, 'final_timeout_seconds': 7200,
-        'capsule': {'assets': asset_id, 'public_files': original['capsule']['public_files']},
-        'learner_context': {**context['learner_context'], 'assets': context['capsule']['assets']},
-        'upstream_commit': context['upstream_commit'],
-        'frozen_research_artifacts': ['MEMORY.md', 'MODEL.md', 'FRONTIERS.md', 'STOP.json', 'LEARNING_REPORT.md'],
-        'return_aggregation': 'bounded-complete-panel-primary',
-        'resource_contract': 'native-frames-primary-wall-safety-v1',
-    }
-    if name in {'interactive', 'rollout'}:
-        profile['interaction_contract'] = {'kind': 'bounded-access-v1',
-            'arm': 'free' if name == 'interactive' else 'rollout',
-            'rollout_max_decisions': method.get('rollout_frames', 100000) // 4}
-    if name == 'sessions':
-        profile.update(asynchronous_evaluation=True, evaluation_protocol='pool-retained')
-    return ResolvedRecipe(canonical({'schema_version': 2, 'run': config, 'profile': profile,
+    name = config['experiment']['profile']
+    if 'feedback' in config:
+        if name not in ('evaluate-blind', 'evaluate-scalar', 'evaluate-trajectory'):
+            raise ValueError('feedback selection requires evaluate-only profile')
+        name = 'evaluate-' + config['feedback']['mode']
+        config['experiment']['profile'] = name
+    p = method_profile(name, config['task']['game'])
+    if 'evaluation' not in config:
+        config['evaluation'] = validate_evaluation({'starts': {'fixed' if game_spec(p['game']).get('native_variation') is False else 'fresh': p['final_panel_size']}, 'frames': p['final_max_decisions'] * 4})
+    if p['controller'] == 'controlled-search' and p['game'] != 'kingkong':
+        raise ValueError('current external search brief supports kingkong only')
+    p.update(learning_seconds=config['budget']['seconds'], learning_native_frames=config['budget']['frames'])
+    if 'sticky' in config['task']:
+        p['sticky_probability'] = config['task']['sticky']
+    if 'startup' in config['task']:
+        if config['task']['startup'] not in ('none', 'natural'):
+            raise ValueError('startup must be none or natural')
+        natural = config['task']['startup'] == 'natural'
+        p['startup_noops'] = {'min': 0, 'max': 30, 'distribution': 'uniform', 'seed_xor': 2776244262} if natural else None
+        p['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
+        if natural and p['sticky_probability']:
+            raise ValueError('natural startup and sticky actions are separate dynamics conditions')
+    learner = config['learner']
+    if 'backend' in learner and learner['backend'] != p['backend']:
+        raise ValueError('choose an explicit supported backend profile')
+    if 'context' in learner:
+        if p['backend'] != 'codex' or p.get('source_runtime_commit'):
+            raise ValueError('context override requires the ordinary Codex adapter')
+        if learner['context'] == 'original': p.pop('learner_context', None)
+        elif learner['context'] == 'isolated':
+            p['learner_context'] = method_profile('a32', p['game'])['learner_context']
+            p['capsule']['resources'].update({k:v for k,v in method_profile('a32',p['game'])['capsule']['resources'].items() if k.startswith('trusted/')})
+        else: raise ValueError('context must be original or isolated')
+    if 'transport' in learner or 'context_view' in learner:
+        if p['backend'] != 'opencode': raise ValueError('OpenCode options require OpenCode')
+        options = p['backend_options']
+        if learner.get('transport', options['transport']) != options['transport']:
+            raise ValueError('select opencode-shell or opencode-native to change tool transport')
+        if 'context_view' in learner: options['context_profile'] = learner['context_view']
+    if config['workflow'].get('validation') == 'none':
+        kind = p['panel_contract']['reusable_kind']
+        p['panels'] = {kind: p['panels'][kind]}
+        p['panel_contract']['prerequisites'] = {}
+        p['completion']['required_folds'] = {}
+    elif config['workflow'].get('validation', 'method') != 'method':
+        raise ValueError('validation must be method or none')
+    if config['learning']:
+        if p.get('information_contract') or p['controller'] == 'controlled-search':
+            raise ValueError('this feedback/controller protocol fixes development panel sizes')
+        kind = p['panel_contract']['reusable_kind']
+        breadth = 1 if config['learning'].get('variation') == 'fixed' else config['learning'].get('breadth', len(p['panels'][kind]))
+        if config['learning'].get('variation') == 'fixed' and config['learning'].get('breadth', 1) != 1:
+            raise ValueError('fixed development variation requires breadth one')
+        # Protected panels follow the reusable pool; no seed lists are public input.
+        cursor = breadth
+        p['panels'][kind] = list(range(breadth))
+        for group, folds in p['panels'].items():
+            if group != kind:
+                for i,fold in enumerate(folds):
+                    folds[i] = list(range(cursor, cursor+len(fold))); cursor += len(fold)
+        p['panel_contract']['max_reusable_seeds'] = max(breadth, p['panel_contract']['max_reusable_seeds'])
+        p['panel_contract']['max_selection_seeds'] = max(breadth, p['panel_contract']['max_selection_seeds'])
+    if 'rollout_frames' in config['experiment']:
+        n = config['experiment']['rollout_frames']; _positive(n, 'rollout_frames')
+        if n % 4 or p.get('interaction_contract', {}).get('arm') != 'rollout':
+            raise ValueError('rollout_frames requires rollout profile and repeat-four alignment')
+        p['interaction_contract']['rollout_max_decisions'] = n // 4
+        p['interaction_contract']['kind'] = 'bounded-access-v1'
+    # Infrastructure capacities are generated from the effective budget, never user fields.
+    p['history_capacity'] = 'per-million-frames' if not p.get('storage_contract') and not p.get('foundation_contract') else p['history_capacity']
+    if p.get('storage_contract') or p.get('foundation_contract'):
+        from .foundation_storage import storage_contract
+        from .foundation_telemetry import telemetry_contract
+        target = p.get('foundation_contract', p)
+        target['storage_contract'] = storage_contract.profile(p['learning_native_frames'])
+        target['storage_contract_sha256'] = storage_contract.identity(target['storage_contract'])
+        target['public_history_bytes'] = target['storage_contract']['history_bytes']
+        if target.get('telemetry_contract'):
+            target['telemetry_contract'] = telemetry_contract.profile(p['learning_native_frames'])
+            target['telemetry_contract_sha256'] = telemetry_contract.identity(target['telemetry_contract'])
+        if target is not p:
+            target['native_frame_budget'] = p['learning_native_frames']; target['learning_seconds'] = p['learning_seconds']
+    if p['backend'] == 'opencode' and p['backend_options']['transport'] == 'native':
+        bridge = p['backend_options']['bridge_contract']; bridge['folds'] = list(p['panels'])
+        bridge['exploration_seeds'] = p['panels']['exploration']
+    if p.get('paper_profile'):
+        p['paper_profile'].update(development_frames=p['learning_native_frames'], prefinal_seconds=p['learning_seconds'])
+    from .resources import asset
+    for logical in p['capsule']['resources']:
+        if not asset(p, logical).is_file():
+            raise ValueError('Required capsule component unavailable: ' + logical + ' for ' + p['game'])
+    validate_profile(p)
+    return ResolvedRecipe(canonical({'schema_version': 2, 'run': config, 'profile': p,
         'model': learner['model'], 'reasoning_effort': learner['reasoning']}))
-
-
-def split_recipe(recipe, *, reservation=None):
-    """Read-only historical view, including enough evidence for exact restoration.
-
-    Unsupported historical methods stay descriptive here, not silently admitted
-    to the new-run compiler. Exact replay keeps the original runtime contract.
-    """
-    if isinstance(recipe, ResolvedRecipe):
-        recipe = recipe.as_dict()
-    recipe = deepcopy(recipe)
-    p = recipe['profile']
-    interaction = p.get('interaction_contract', {})
-    api = p['public_api']
-    name = ('search-' + ('independent' if p.get('search_contract', {}).get('arm') == 'S' else 'revision')
-            if p['controller'] == 'controlled-search' else
-            'rollout' if interaction.get('arm') == 'rollout' else
-            {'baseline-a2': 'interactive', 'sessions-v3': 'sessions',
-             'classic-v4': 'system-identification', 'instruments-v412': 'repair',
-             'hypotheses-v414': 'hypotheses'}.get(api, api))
-    if p.get('information_contract'):
-        name = 'autonomous-' + p.get('paper_profile', {}).get('information', 'trajectory')
-    reusable = p['panel_contract']['reusable_kind']
-    method = {'profile': name}
-    folds = {k: v for k, v in p['panels'].items() if k != reusable}
-    if folds:
-        method['validation'] = folds
-    if interaction.get('arm') == 'rollout':
-        method['rollout_frames'] = interaction['rollout_max_decisions'] * p['action_repeat']
-    if p.get('search_contract'):
-        method['candidates'] = p['search_contract']['k']
-    task = {'game': p['game'], 'starts': p['panels'].get(reusable, [])}
-    if p['sticky_probability']:
-        task['sticky'] = p['sticky_probability']
-    run = recipe.get('run', {'task': task,
-        'learner': {'model': recipe['model'], 'reasoning': recipe['reasoning_effort']},
-        'method': method, 'budget': {'frames': p['learning_native_frames'], 'seconds': p['learning_seconds']}})
-    evaluation = None if p['final_panel_size'] == 0 else {
-        'starts': {'fresh': p['final_panel_size']},
-        'frames': p['final_max_decisions'] * p['action_repeat']}
-    runtime = {'schema': 'run-runtime-v1', 'recipe_sha256': digest(recipe),
-        'effective_recipe': recipe,
-        'notes': ['Historical view: effective_recipe is authoritative, including omitted defaults and gates.',
-                  'A fresh count describes the reservation role, not proof of stochastic gameplay.']}
-    if reservation is not None:
-        runtime['reservation'] = deepcopy(reservation)
-    return {'run': deepcopy(run), 'evaluation': evaluation, 'runtime': runtime}
-
-
-def restore_recipe(parts):
-    runtime = parts['runtime']
-    recipe = runtime['effective_recipe']
-    if digest(recipe) != runtime['recipe_sha256']:
-        raise ValueError('effective recipe changed')
-    expected = split_recipe(recipe)
-    if parts['run'] != expected['run'] or parts['evaluation'] != expected['evaluation']:
-        raise ValueError('scientific view changed; this is no longer an exact historical reconstruction')
-    return ResolvedRecipe(canonical(recipe))

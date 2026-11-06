@@ -1,3 +1,5 @@
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Foundation source context/closure parity; mocked CLI, auth and processes."""
 from copy import deepcopy
 from functools import lru_cache
@@ -17,12 +19,12 @@ from jaxatari_harness.backends import codex_context, foundation_codex_context as
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE = "foundation-voluntary-journal-frostbite-source-v1"
-ASSETS = ROOT / "configs/scaffolds/assets" / PROFILE
+
 PREFIX = "research/jaxatari/scaffolds/"
 
 
 def profile():
-    return json.loads((ROOT / "configs/scaffolds" / (PROFILE + ".json")).read_text())
+    return method_profile("foundation-voluntary-journal", "frostbite")
 
 
 @lru_cache(None)
@@ -31,12 +33,12 @@ def source(path):
 
 
 def reference(hooks):
-    path = ASSETS / "trusted/learner_context.py"
+    path = resource_asset(profile(), "trusted/learner_context.py")
     namespace = {"__name__": "pinned_foundation_context_reference", "__file__": str(path)}
     with patch.dict(sys.modules, {"telemetry_contract": hooks}):
         exec(compile(source("common/learner_context.py"), str(path), "exec"), namespace)
-    namespace["CATALOG"] = ASSETS / "trusted/learner-model-catalog.json"
-    namespace["QUALIFICATION"] = ASSETS / "trusted/learner-context-qualification.json"
+    namespace["CATALOG"] = resource_asset(profile(), "trusted/learner-model-catalog.json")
+    namespace["QUALIFICATION"] = resource_asset(profile(), "trusted/learner-context-qualification.json")
     return namespace
 
 
@@ -67,7 +69,7 @@ class FoundationCodexContext(unittest.TestCase):
             ("trusted/learner_context.py", "common/learner_context.py"),
             ("trusted/learner-model-catalog.json", "learner-model-catalog.json"),
             ("trusted/learner-context-qualification.json", "learner-context-qualification.json")):
-            self.assertEqual((ASSETS / local).read_bytes(), source(historical))
+            self.assertEqual(resource_asset(profile(), local).read_bytes(), source(historical))
         self.assertEqual(Path(foundation.process_tree.__file__).read_bytes(), source("common/process_tree.py"))
         self.assertEqual(sha256(source("common/process_tree.py")).hexdigest(), foundation.PROCESS_TREE_SHA256)
         with patch.object(subprocess, "check_output") as cli:

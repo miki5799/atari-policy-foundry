@@ -22,9 +22,9 @@ class Evaluations:
 
     def __init__(self, broker, policy_factory):
         self.broker, self.policy_factory = broker, policy_factory
-        self.protected_folds = bool(broker.protected_folds)
+        self.panel_api = broker.development_folds.reusable_kind == "exploration"
         protocol = broker.profile.get('evaluation_protocol',
-            'protected-retained' if self.protected_folds else 'pool-persisted')
+            'protected-retained' if self.panel_api else 'pool-persisted')
         if protocol not in ('protected-retained','pool-retained','pool-persisted'):
             raise ValueError('unknown evaluation protocol')
         self.retained_jobs = protocol != 'pool-persisted'
@@ -40,20 +40,10 @@ class Evaluations:
             raise ExperimentError("learning deadline reached")
         source = req.get("source")
         if not isinstance(source, str) or not source.strip() or len(source.encode()) > 200_000:
-            message = ("nonempty single-file policy at most 200 KB required" if self.protected_folds
+            message = ("nonempty single-file policy at most 200 KB required" if self.panel_api
                        else "nonempty packed policy source at most 200 KB required")
             raise ExperimentError(message)
-        if self.broker.profile.get('deterministic_kangaroo_contract') and req.get('fold', 'exploration') != 'exploration':
-            raise ExperimentError('deterministic Kangaroo has no generalization folds')
-        if self.broker.profile.get('deterministic_donkeykong_contract') and req.get('fold', 'exploration') != 'exploration':
-            raise ExperimentError('deterministic Donkey Kong has no generalization folds')
-        if self.broker.profile.get('seedbreadth_contract') and req.get('fold', 'exploration') != 'exploration':
-            raise ExperimentError('seed-breadth study has no protected development folds')
-        if self.broker.profile.get('fixed_development_kingkong_contract') and req.get('fold', 'exploration') != 'exploration':
-            raise ExperimentError('fixed-seed King Kong has no protected development folds')
-        if self.broker.profile.get('deterministic_pong_contract') and req.get('fold', 'exploration') not in ('exploration', 'development_pool'):
-            raise ExperimentError('deterministic Pong has no generalization folds')
-        if self.protected_folds:
+        if self.panel_api:
             kind, requested_seeds = req.get("fold", "exploration"), req.get("seeds")
             self.broker.development_selection(kind, requested_seeds)
         else:
@@ -65,7 +55,7 @@ class Evaluations:
         if sum(not self._finished(j) for j in self.jobs.values()) >= self.MAX_ACTIVE_JOBS:
             raise ExperimentError("active evaluation quota reached")
         metadata = {self.limit_key: limit}
-        if self.protected_folds:
+        if self.panel_api:
             # Validate before the one-way claim. Exploration retains validation
             # in each episode worker, exactly as in the A2 source contract.
             if kind != "exploration":

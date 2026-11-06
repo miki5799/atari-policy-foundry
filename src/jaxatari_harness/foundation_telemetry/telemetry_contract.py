@@ -31,8 +31,8 @@ def identity(value):
 
 
 def profile(frames, *, log_bytes=None, event_slots=None, streams=32):
-    if type(frames) is not int or not 0 < frames <= 1_000_000:
-        raise ValueError("Telemetry requires the selected <=1M learning family")
+    if type(frames) is not int or frames <= 0:
+        raise ValueError("Positive native-frame budget required")
     log_bytes = (1024 if frames <= 100_000 else 4096) * MiB if log_bytes is None else log_bytes
     event_slots = log_bytes // 16384 if event_slots is None else event_slots
     if type(log_bytes) is not int or not 3*16384 <= log_bytes <= 16*1024*MiB:

@@ -1,1 +1,0 @@
-Player, Opponent, Ball; HUD PlayerScore and OpponentScore. No orientation. Pong uses RIGHT/RIGHTFIRE for paddle up and LEFT/LEFTFIRE for paddle down; vertical joystick bits are ignored. The target return is points won minus points lost.

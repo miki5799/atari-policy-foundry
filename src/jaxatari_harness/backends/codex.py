@@ -62,7 +62,7 @@ def _close_stdin(stream):
 
 class CodexBackend:
     def __init__(self, executable, python, forbidden_paths, *, foundation_config=None,
-                 instrumentation=None):
+                 instrumentation=None, learner_auth_home=None):
         # No moving application path is assumed. Pin the explicit selection
         # before preflight and recheck it immediately before learner execution.
         self.executable = Path(executable).absolute()
@@ -72,6 +72,7 @@ class CodexBackend:
         self.forbidden_paths = tuple(Path(path).absolute() for path in forbidden_paths)
         self.foundation_config = copy.deepcopy(foundation_config)
         self.instrumentation = instrumentation
+        self.learner_auth_home = learner_auth_home
         self._foundation_prepared = None
         self.native_capture = None
         self._prepared = None
@@ -118,7 +119,7 @@ class CodexBackend:
             if profile.get("learner_context") is not None:
                 if not foundation:
                     context_config["learner_auth_home"] = str(Path(
-                        os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))).resolve())
+                        self.learner_auth_home or os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))).resolve())
                 if foundation:
                     context = codex_context.prepare(profile, context_config, private,
                                                     instrumentation=self.instrumentation)
