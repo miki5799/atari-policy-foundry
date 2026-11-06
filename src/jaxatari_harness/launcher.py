@@ -1,6 +1,5 @@
 """One source resolution and execution path for every supported new start."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -65,12 +64,12 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
         provider = identity_provider
         search_identity = lambda: {**provider(), 'source_commit': reservation['source_commit']}
         run = SearchRun(directory, backend or FreshCodexGenerator(p, reservation['generation_config']),
-            evaluator, reservation=reservation, identity_provider=search_identity,
+            reservation=reservation, identity_provider=search_identity,
             runtime=runtime, policy_factory=policy_factory)
     else:
         backend = backend or build_backend(recipe, reservation,
             [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', local_root()/'upstream/pyproject.toml'])
-        run = AutonomousRun(directory, backend, evaluator, reservation['evaluation_seeds'],
+        run = AutonomousRun(directory, backend,
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
             identity_provider=identity_provider)
     result = execute_registered(recipe, run, reservation)

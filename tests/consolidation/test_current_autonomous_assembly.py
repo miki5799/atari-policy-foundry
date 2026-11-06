@@ -35,17 +35,6 @@ def pipe(data):
     os.close(writer)
     return os.fdopen(reader, 'rb')
 
-class Evaluator:
-
-    def __init__(self):
-        self.calls = []
-
-    def evaluate(self, recipe, policy, seeds, output):
-        source = Path(policy.path).read_text()
-        if source != CURRENT_POLICY:
-            raise AssertionError('final evaluator received an earlier policy')
-        self.calls.append((recipe, policy, seeds, output))
-        return {'episodes': [dict(seed=seed, status='completed', outcome='game_over', **{'return': 7.0}, native_frames=4, decisions=1) for seed in seeds]}
 
 class CurrentAutonomousAssembly(unittest.TestCase):
 
@@ -116,10 +105,9 @@ class CurrentAutonomousAssembly(unittest.TestCase):
     def test_current_policy_held_finish_runs_the_actual_autonomous_lifecycle(self):
         with tempfile.TemporaryDirectory() as directory:
             f = self.fixture(directory, 'trajectory')
-            evaluator = Evaluator()
             with self.mocks(f):
                 backend = self.backend(f)
-                run = AutonomousRun(f.root / 'run', backend, evaluator, (100, 101), runtime=Runtime(), policy_factory=Policy, identity_provider=lambda: deepcopy(f.identity))
+                run = AutonomousRun(f.root / 'run', backend, runtime=Runtime(), policy_factory=Policy, identity_provider=lambda: deepcopy(f.identity))
                 child = Mock(pid=101, returncode=None, stdout=pipe(b'synthetic native stdout\n'), stderr=pipe(b'synthetic native stderr\n'))
                 child.poll.side_effect = lambda: child.returncode
                 graph = {101: dict(pid=101, parent_pid=1, uid=1000, started_at=[1, 1], state='R'), 102: dict(pid=102, parent_pid=101, uid=1000, started_at=[1, 2], state='R')}
@@ -150,12 +138,10 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                 launched.assert_called_once()
                 self.assertEqual(result['status'], 'completed')
                 self.assertEqual(result['learner_status'], 'ready_stopped')
-                self.assertEqual(result['scoring']['primary_mean'], 7.0)
                 self.assertEqual(run.outcome.exit_code, -signal.SIGKILL)
                 self.assertFalse(run.outcome.deadline_reached)
                 self.assertEqual((run.frozen / 'policy.py').read_text(), CURRENT_POLICY)
-                self.assertEqual(len(evaluator.calls), 1)
-                self.assertEqual(evaluator.calls[0][2], (100, 101))
+                self.assertEqual(result['scope'], 'learning-only')
                 freeze = json.loads((run.frozen / 'freeze.json').read_text())
                 self.assertEqual(freeze['held_finish']['state'], 'ready-stopped-and-closed')
                 self.assertEqual(freeze['held_finish']['held_request']['policy_sha256'], run.frozen_policy.sha256)

@@ -6,9 +6,9 @@
     "telemetry.py": {
       "source_path": "research/jaxatari/scaffolds/common/telemetry.py",
       "source_sha256": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
-      "ported_sha256": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+      "ported_sha256": "1c729e5346526781eab0585aa3d344ee1d2fd8d7dc1605db9e06cc1e4b238323",
       "adaptations": [
-        "Exact original bytes."
+        "Removed unused native JSONL and Pi SDK importers; native capture/transport observation and historical event reconstruction remain."
       ]
     },
     "telemetry_contract.py": {

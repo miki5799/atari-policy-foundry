@@ -1,4 +1,20 @@
 {
+  "runtime_dead_code_cleanup_20261106": {
+    "status": "implemented-no-research-runs",
+    "report": "research/jaxatari/coordination/runtime-dead-code-cleanup-20261106/RESULT.md",
+    "checks": "research/jaxatari/coordination/runtime-dead-code-cleanup-20261106/CHECKS.json",
+    "scope": "Remove unreferenced runtime duplicates and retired internal final paths; test actual capsule clients and common independent evaluation.",
+    "native_frames": 0,
+    "model_calls": 0,
+    "research_policy_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "external_jobs": 0,
+    "active_run_changes": false,
+    "registry_changes": false,
+    "historical_result_changes": false,
+    "publication": false
+  },
   "runtime_recipe_consolidation_20261106": {
     "status": "implemented-no-research-runs",
     "report": "research/jaxatari/coordination/runtime-recipe-consolidation-20261106/RESULT.md",
@@ -1868,8 +1884,8 @@
       "handover_sha256": "9feb27e8729bd5eaa6f55128089fc74b2b23bbe5ea9ec9ba4ec897ed178a056b",
       "readback_file": "research/jaxatari/paper/harness-causal-20261016/diagnostics/blind-scalar-v1/amendment01/effect/READBACK.json",
       "readback_sha256": "d864ba60d79dbe06e2610356695ae4b886196c2f8d96205396dc38f5e96781b5",
-      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden Läufe fort.",
-      "scope": "Exactly one independent Ord5 replacement and original6–12 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
+      "user_quote": "Das Nutzungslimit wurde aufgehoben. wiederhole den fehlgeschlagenen versuch und und setze die verbleibenden L\u00e4ufe fort.",
+      "scope": "Exactly one independent Ord5 replacement and original6\u201312 unchanged, no further replacement; retain original12 firstattempt delivery separately from amended6pair quality and all-attempts max13."
     },
     "replacement_attempt": {
       "argv": [
@@ -4244,7 +4260,7 @@
         "execution_status": "not_started_user_hold"
       }
     ],
-    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2–4, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
+    "stop_reason": "Block1 cleanly closed; B1R terminal lifecycle failure, B1S/B1B finished without eligible policy after4 timeouts each. User explicitly halted B2\u20134, all unstarted. No further starts, resume/replacement, tests or automatic extensions;9 native starts and0 gameplay, usage/costs unknown.",
     "original_scientific_plan": {
       "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-sbr-exploration-v1-20261017/proposal01/scientific-plan.json",
       "sha256": "531c5879fd10ffdfb135da3f93238ee130f14a606ec105013b6ddb9e73d6999f"
@@ -4317,12 +4333,12 @@
       "complete_environment_identity_claimed": false,
       "further_native_starts_evidenced_here": 0,
       "original_stop_cause": "unknown",
-      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2–4 starts authorized."
+      "current_authorization_status": "Superseded by explicit user halt after Block1; no B2\u20134 starts authorized."
     },
     "terminal_search_attempts": 3,
     "study_driver_start_attempts": 3,
     "unstarted_searches_scope": "B2/B3/B4: all9 original searches not started and explicitly held by user.",
-    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2–4; no reuse/reassignment.",
+    "unstarted_generation_roots_scope": "Assigned slots not started:3 retired B1R slots plus36 slots in user-held B2\u20134; no reuse/reassignment.",
     "latest_terminal_review": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/search-02-terminal-review.json",
     "latest_terminal_review_sha256": "937a10cd46d188c53c3ca30615e711e930570d07ce4bd98b3ef15cd638528554",
     "latest_cut_manifest": "research/jaxatari/paper/harness-causal-20261016/diagnostics/execution01-b1s-terminal/MANIFEST.json",
@@ -4390,7 +4406,7 @@
     "evidence": "research/jaxatari/paper/harness-causal-20261016/STATUS.md",
     "new_frames": 0,
     "new_panels": 0,
-    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2–4held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
+    "scope": "Preparation stays zero-consumption. Original SBR Block1 remains9starts/0policies/gameplay, B2\u20134held and52original starts unused. Earlier probes stay separate. Briefing-ablation01 consumed1actual pair1-full start, then Root operator_abort after websocket idle/reconnect and unresolved wall lifetime;5notstarted,0policies/games/frames/reservations.751.146monotonic<900 versus11684.992wall is not a model timeout. Rawpre_start_failure retained but actualstart evidenced. No briefing-effect observation, retry or continuation; this documentation executed nothing.",
     "implementation_branch": "work/paper-feedback-core-20261016",
     "implementation_commit": "cb583b682239cee5f4c69c2fbc220aa628a99a1f",
     "report": "research/jaxatari/paper/harness-causal-20261016/REPORT_005.md",
@@ -16640,7 +16656,7 @@
       "launcher_process_type_explicit": false,
       "analysis_commit": "cd796f7",
       "extra_native_frames": 0,
-      "conclusion": "Historical88–119min and scaled67–91min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
+      "conclusion": "Historical88\u2013119min and scaled67\u201391min are not normal-priority estimates. Paired short benchmark did not log QoS/PRI; sustained matched scheduling needed to separate priority and implementation effects."
     },
     "independent_audit_20261008": {
       "evidence_commit": "604161f53be51047b1a09b3b32c48945b73bbc1e",

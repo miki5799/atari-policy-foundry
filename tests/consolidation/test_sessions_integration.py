@@ -9,7 +9,7 @@ from jaxatari_harness.capabilities.experiments import ExperimentError
 from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.execution import execute
 from test_shared_broker import ToyRuntime, Policy
-from test_autonomous_assembly import Backend, Evaluator
+from test_autonomous_assembly import Backend
 
 class SessionIntegration(unittest.TestCase):
 
@@ -40,7 +40,7 @@ class SessionIntegration(unittest.TestCase):
             for family in ('v302',):
                 recipe = resolve(family, model='fixture', reasoning_effort='fixture')
                 profile = recipe.as_dict()['profile']
-                run = AutonomousRun(Path(temporary) / family, Backend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
+                run = AutonomousRun(Path(temporary) / family, Backend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
                 result = execute(recipe, run)
-                self.assertTrue(result['synthetic'])
+                self.assertEqual(result['scope'], 'learning-only')
                 self.assertEqual(run.budget['charged_native_frames'], 4)

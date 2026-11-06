@@ -62,23 +62,17 @@ def _write(path, value):
         Path(name).unlink(missing_ok=True)
 
 
-def _configuration(panel_starts, protected_folds, profile=None):
+def _configuration(panel_starts, profile=None):
     # Reuse the adapter's exact roster/hash validation without executing source.
     code = "# roster validation only\n"
     requests = [build_request(role, code=code, candidate_sha=candidate_sha(code),
                               panel_starts=panel_starts, profile=profile) for role in ("A", "V")]
-    _require(type(protected_folds) is dict
-             and set(protected_folds) in (set(), {"validation-a", "validation-b"}),
-             "explicit unused protected runtime folds required")
-    config = {"exploration": requests[0]["seeds"] + requests[1]["seeds"],
-              **copy.deepcopy(protected_folds)}
-    folds = DevelopmentFolds(config)
-    _require(all(0 <= seed < 2**32 for groups in folds.protected.values()
-                 for group in groups for seed in group), "protected seeds must be uint32")
+    config = {"exploration": requests[0]["seeds"] + requests[1]["seeds"]}
+    DevelopmentFolds(config)
     return config
 
 
-def open_candidate_evaluator(root, *, recipe, arm, panel_starts, f_starts, deadline,
+def open_candidate_evaluator(root, *, recipe, arm, panel_starts, deadline,
                runtime_identity, runtime=None, policy_factory=None):
     """Attach the source controller to ONE common durable broker, no registry."""
     from ..broker import Broker
@@ -86,10 +80,7 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, f_starts, deadl
     from ..recipes import ResolvedRecipe, canonical
     from .search import validate_profile
     validate_profile(recipe.as_dict()["profile"])
-    # F is evaluated independently after freeze; keep it outside this broker.
-    protected = ({"validation-a":[[f_starts[0]["seed"]]],
-                  "validation-b":[[f_starts[1]["seed"]]]} if f_starts else {})
-    config = _configuration(panel_starts, protected, recipe.as_dict()["profile"])
+    config = _configuration(panel_starts, recipe.as_dict()["profile"])
     root = Path(root)
     root.mkdir(mode=0o700)
     capsule, private = root / "broker-capsule", root / "broker-private"
@@ -103,7 +94,7 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, f_starts, deadl
     broker = Broker(broker_recipe, capsule, private, deadline, runtime=runtime,
                     policy_factory=policy_factory, runtime_identity=runtime_identity, telemetry=writer)
     try:
-        return CandidateEvaluator(broker, arm=arm, panel_starts=panel_starts, protected_folds=protected)
+        return CandidateEvaluator(broker, arm=arm, panel_starts=panel_starts)
     except BaseException as error:
         try: broker.close()
         except BaseException as cleanup:
@@ -111,15 +102,13 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, f_starts, deadl
         raise
 
 
-
-
 class CandidateEvaluator:
     """Single-owner, synchronous private controller; no resume or panel retries."""
 
-    def __init__(self, broker, *, arm, panel_starts, protected_folds):
+    def __init__(self, broker, *, arm, panel_starts):
         self._profile = copy.deepcopy(broker.profile)
         self._limits = limits_for(self._profile)
-        config = _configuration(panel_starts, protected_folds, self._profile)
+        config = _configuration(panel_starts, self._profile)
         _require(type(arm) is str and arm in {"S", "R"}, "current search supports only S/R")
         expected = DevelopmentFolds(config)
         _require(broker.frame_budget == self._limits.learning_frames and broker.budget_ledger is not None

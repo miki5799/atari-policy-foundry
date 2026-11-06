@@ -3,7 +3,6 @@
 These declarations are not runtime budget overrides. Technical profiles exercise
 lifecycle wiring only; their policies and scores are not research findings.
 """
-import copy
 from dataclasses import dataclass
 
 

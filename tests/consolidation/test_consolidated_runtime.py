@@ -150,7 +150,7 @@ class Methods(unittest.TestCase):
             for method in ('a32','v302','v412','v414','v512'):
                 recipe = compile_run(config(method,evaluation=None))
                 identity={'synthetic':True,'upstream_commit':recipe.as_dict()['profile'].get('upstream_commit')}
-                run=AutonomousRun(Path(folder)/method,Backend(),None,[],runtime=ToyRuntime(),
+                run=AutonomousRun(Path(folder)/method,Backend(),runtime=ToyRuntime(),
                     policy_factory=Policy,identity_provider=lambda:deepcopy(identity))
                 result=execute(recipe,run)
                 self.assertEqual(result['scope'],'learning-only')
@@ -288,6 +288,43 @@ class SeparateEvaluation(Sources):
             following=assessments.reserve({'starts':{'fresh':2},'frames':4},directory,'following-evaluation',python=sys.executable)
             self.assertEqual(json.loads((following/'reservation.json').read_text())['evaluation_seeds'],[100000005,100000006])
             self.assertIn('failed-evaluation',json.loads((self.root/'.local/jaxatari/run-registry.json').read_text())['runs'])
+
+    def test_independent_evaluation_rejects_policy_and_runtime_drift(self):
+        source, _ = select(self.root)
+        recipe = compile_run(config('v412', evaluation=None))
+        source_identity = {'path': str(source), 'manifest_sha256': sha256((source / MANIFEST).read_bytes()).hexdigest()}
+        identity = {'upstream_commit': recipe.as_dict()['profile'].get('upstream_commit'),
+                    'python_sha256': sha256(Path(sys.executable).read_bytes()).hexdigest(),
+                    'packages': {}, 'files': {'/fixture/upstream/source.py': 'a' * 64}}
+        with patch.object(storage, 'install_root', return_value=self.root), \
+             patch.object(preparation, 'qualified_source', return_value=(self.root, self.commit)), \
+             patch.object(assessments, 'qualified_source', return_value=(self.root, self.commit)), \
+             patch.object(preparation, '_package_identity', return_value=source_identity), \
+             patch.object(assessments, '_package_identity', return_value=source_identity), \
+             patch('jaxatari_harness.identity.snapshot', return_value=identity):
+            from jaxatari_harness.launcher import execute_directory
+            for changed in ('runtime', 'policy'):
+                with self.subTest(changed=changed):
+                    run_id = 'drift-' + changed
+                    parent = preparation.reserve(recipe, run_id, executable=sys.executable, python=sys.executable)
+                    execute_directory(parent, backend=Backend(), runtime=ToyRuntime(), policy_factory=Policy,
+                                      identity_provider=lambda: deepcopy(identity))
+                    target = assessments.reserve({'starts': {'fresh': 2}, 'frames': 4}, parent,
+                                                 run_id + '-evaluation', python=sys.executable)
+                    current = deepcopy(identity)
+                    class Evaluator:
+                        def evaluate(self, recipe, policy, seeds, output):
+                            if changed == 'runtime': current['changed'] = True
+                            else: Path(policy.path).write_text('changed policy')
+                            return {'status': 'completed', 'episodes': []}
+                    with self.assertRaisesRegex(ValueError, 'changed during evaluation'):
+                        assessments.execute(target, evaluator=Evaluator(), identity_provider=lambda: deepcopy(current))
+                    self.assertEqual(json.loads((target / 'private/status.json').read_text())['state'], 'failed')
+                    self.assertFalse((target / 'private/result.json').exists())
+            registry = json.loads((self.root / '.local/jaxatari/run-registry.json').read_text())
+            self.assertEqual(registry['next_seed'], 100000004)
+            for changed in ('runtime', 'policy'):
+                self.assertEqual(registry['runs']['drift-' + changed + '-evaluation']['status'], 'consumed')
 
     def test_registered_search_shares_sources_allocator_and_independent_final(self):
         from test_current_search import Generator, Runtime, Policy as CandidatePolicy, FinalEvaluator

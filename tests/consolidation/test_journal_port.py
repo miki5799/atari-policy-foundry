@@ -11,6 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from jaxatari_harness.capabilities import journal
+from jaxatari_harness.configuration import method_profile
+from jaxatari_harness.resources import text as resource_text
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -169,7 +171,11 @@ class JournalPort(unittest.TestCase):
                   "process.stdout.write(JSON.stringify(rows.map(x=>projectContext(x.envelope,x.profile))));\n")
         expected = json.loads(subprocess.check_output([executable, "--input-type=module", "-e", script],
             input=json.dumps(fixtures), text=True, timeout=5))
-        self.assertEqual([journal.project_context(row["envelope"], profile=row["profile"]) for row in fixtures], expected)
+        current = (Path(journal.__file__).parents[1] / 'backends/opencode/context_projection.mjs').read_text()
+        actual_script = script.replace(javascript, current)
+        actual = json.loads(subprocess.check_output([executable, "--input-type=module", "-e", actual_script],
+            input=json.dumps(fixtures), text=True, timeout=5))
+        self.assertEqual(actual, expected)
         compact = expected[1]
         self.assertEqual(compact["omitted"], {"recent_hypotheses": 3, "recent_candidates": 3})
         self.assertNotIn("seeds", compact["candidates"][0]["evidence"][0])
@@ -184,9 +190,8 @@ class JournalPort(unittest.TestCase):
         self.assertEqual(contract["intervention"]["only_public_file_difference"], "RUN.md")
         self.assertTrue({"tools", "automatic context projection", "enforcement", "stopping rules", "candidate selection"}
                         <= set(contract["intervention"]["not_changed"]))
-        before = b"existing pinned Foundation RUN.md\n"
-        self.assertEqual(journal.append_foundation_instruction(before, variant="foundation-voluntary-journal-v2"),
-                         before + instruction)
+        profile = method_profile('foundation-voluntary-journal', 'kingkong')
+        self.assertTrue(resource_text(profile, 'RUN.md').encode().endswith(instruction))
         with self.assertRaisesRegex(ValueError, "unsupported enforced"):
             journal.Journal(None, variant="foundation-voluntary-journal-v2")
 

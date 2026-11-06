@@ -29,21 +29,15 @@ class Backend:
             (capsule / 'STOP.json').write_text(json.dumps({'decision': 'stop', 'reason': 'Fixture reason. ' * 10, 'unresolved_high_value_uncertainties': [], 'candidate_experiments': []}))
         return LearnerOutcome(0, False)
 
-class Evaluator:
-
-    def evaluate(self, recipe, policy, seeds, output):
-        assert Path(policy.path).is_file()
-        return {'synthetic': True, 'panel_size': len(seeds)}
-
 class Assembly(unittest.TestCase):
 
     def test_registered_profiles_use_one_broker_freeze_and_lifecycle(self):
         with tempfile.TemporaryDirectory() as temporary:
             for family in ('a2', 'v412', 'v414', 'v4'):
                 recipe = resolve(family, model='fixture', reasoning_effort='fixture')
-                run = AutonomousRun(Path(temporary) / family, Backend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True, 'upstream_commit': recipe.as_dict()['profile'].get('upstream_commit')})
+                run = AutonomousRun(Path(temporary) / family, Backend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True, 'upstream_commit': recipe.as_dict()['profile'].get('upstream_commit')})
                 result = execute(recipe, run)
-                self.assertTrue(result['synthetic'])
+                self.assertEqual(result['scope'], 'learning-only')
                 for name in recipe.as_dict()['profile'].get('frozen_research_artifacts', []):
                     if (run.capsule / name).is_file():
                         self.assertEqual((run.frozen / name).read_bytes(), (run.capsule / name).read_bytes())
@@ -65,12 +59,12 @@ class Assembly(unittest.TestCase):
             broker.completed_frames += 4
         with tempfile.TemporaryDirectory() as temporary:
             recipe = resolve('v412', model='fixture', reasoning_effort='fixture', game='frostbite')
-            run = AutonomousRun(Path(temporary) / 'late', Backend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True})
+            run = AutonomousRun(Path(temporary) / 'late', Backend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True})
             with patch.object(Broker, 'close', settle_on_close):
                 execute(recipe, run)
             self.assertEqual(run.budget['charged_native_frames'], 8)
 
-    def test_declared_completion_gate_prevents_final_evaluation(self):
+    def test_declared_completion_gate_prevents_freeze(self):
         from jaxatari_harness.contracts import CompletionError
 
         class NoFolds(Backend):
@@ -79,35 +73,31 @@ class Assembly(unittest.TestCase):
                 (capsule / 'policy.py').write_text(SOURCE)
                 return LearnerOutcome(0, False)
 
-        class NoFinal:
-
-            def evaluate(self, *args):
-                raise AssertionError('final evaluation must not start')
         with tempfile.TemporaryDirectory() as temporary:
             recipe = resolve('a2', model='fixture', reasoning_effort='fixture', game='frostbite')
-            run = AutonomousRun(Path(temporary) / 'missing-folds', NoFolds(), NoFinal(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True})
+            run = AutonomousRun(Path(temporary) / 'missing-folds', NoFolds(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'synthetic': True})
             with self.assertRaisesRegex(CompletionError, 'validation-a'):
                 execute(recipe, run)
             self.assertFalse((run.private / 'frozen').exists())
             failure = json.loads((run.private / 'failure.json').read_text())
             self.assertEqual(failure['phase'], 'freeze')
 
-    def test_classic_upstream_gate_and_post_final_limitation_contract(self):
+    def test_classic_upstream_gate_and_pre_freeze_identity_are_enforced(self):
         recipe = resolve('v4', model='fixture', reasoning_effort='fixture', game='frostbite')
         with tempfile.TemporaryDirectory() as temporary:
-            bad = AutonomousRun(Path(temporary) / 'wrong', Backend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': 'wrong'})
+            bad = AutonomousRun(Path(temporary) / 'wrong', Backend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': 'wrong'})
             with self.assertRaisesRegex(ValueError, 'simulator commit'):
                 execute(recipe, bad)
             self.assertIsNone(bad.broker)
             identity = {'upstream_commit': recipe.as_dict()['profile']['upstream_commit']}
 
-            class Drift(Evaluator):
+            class Drift(Backend):
 
-                def evaluate(self, *args):
-                    result = super().evaluate(*args)
+                def run(self, *args):
+                    result = super().run(*args)
                     identity['changed'] = True
                     return result
-            run = AutonomousRun(Path(temporary) / 'drift', Backend(), Drift(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: dict(identity))
-            result = execute(recipe, run)
-            self.assertEqual(result['status'], 'completed_with_limitations')
-            self.assertFalse(result['runtime_and_policy_unchanged'])
+            run = AutonomousRun(Path(temporary) / 'drift', Drift(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: dict(identity))
+            with self.assertRaisesRegex(ValueError, 'trusted runtime changed during learning'):
+                execute(recipe, run)
+            self.assertFalse((run.private / 'frozen').exists())

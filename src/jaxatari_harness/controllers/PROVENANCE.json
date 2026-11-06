@@ -4,7 +4,7 @@
   "files": [
     {
       "destination": "search.py",
-      "ported_sha256": "5e2ebfa30fb91aae40cfab7896c3eb94401763038e2d972f5a9fe20b6c93b019",
+      "ported_sha256": "6792a9dcde1b317637e5992f980d71c2092a71a7c0c47d0c6d059a3d1cf71b5d",
       "sources": [
         {
           "path": "research/jaxatari/studies/feedback-pilot-v1/search_driver.py",
@@ -42,7 +42,7 @@
     },
     {
       "destination": "search_evaluator.py",
-      "ported_sha256": "02b13c503b132d080804a866f062af8612068eccc8a72914efd4da99ca1e10c8",
+      "ported_sha256": "994fbbd1ce2b5bbea9f46d21dc6757689778743a553ed90d07e34f1244a52920",
       "sources": [
         {
           "path": "research/jaxatari/studies/feedback-pilot-v1/study_evaluator.py",
@@ -92,8 +92,7 @@
     "Private panel scoring is recomputed from native episode evidence because common Evaluations.result does not pre-label source scoring/reporting fields. Missing or technical episodes cannot provide a complete mean.",
     "The source driver outer process shell is replaced by injected synchronous package orchestration. Owned generator stop receipts are persisted before verification; control-flow interruptions propagate.",
     "All four slot failures are retained without refill; bank freeze precedes V; current S measures A after freeze, R measures A before subsequent generation.",
-    "The common final evaluator may run F2 concurrently rather than the original sequential study subprocess. Reserved starts, bound policy, per-episode horizon/deadline and complete-panel scoring are preserved.",
-    "No actual model/CLI/JAX/game runtime qualification is included in the focused tests.",
-    "Explicit named technical qualification profiles use 4000 frames, 900 seconds, K4 and 25-decision A/V/F. Scientific profile declarations and defaults remain unchanged. Final episode subprocesses now run serially to limit compilation memory."
+    "A/V starts belong to SearchRun; the shared independent assessment reserves final starts after selection/freeze. No final evaluator or protected F folds enter the candidate controller.",
+    "No actual model/CLI/JAX/game runtime qualification is included in the focused tests."
   ]
 }

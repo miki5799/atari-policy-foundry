@@ -32,6 +32,10 @@ Start with [the developer workflow](AGENT_START.md),
   into the new launcher or implicitly restarted.
 
 [Implementation and acceptance evidence](research/jaxatari/coordination/runtime-recipe-consolidation-20261106/RESULT.md).
+[Dead-code cleanup](research/jaxatari/coordination/runtime-dead-code-cleanup-20261106/RESULT.md)
+removes duplicate public clients/panel logic, unused exporters/importers and
+internal final-evaluation paths. Learners only learn/freeze; common independent
+evaluation owns final starts. Held-finish and journal completion remain explicit.
 Testing uses disposable installations, synthetic learners/environments and inert
 policy-worker tests. No new real game, model or evaluation runs were performed.
 Existing backend version/qualification constraints remain; this work is not a

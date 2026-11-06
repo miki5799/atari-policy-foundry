@@ -10,7 +10,6 @@ import contextlib
 import ctypes
 import datetime as dt
 import errno
-import fcntl
 import gzip
 import hashlib
 import json
@@ -256,22 +255,6 @@ def attestation_template(run_root, closure_export, repository=None):
             'closure_export': {'path': str(S._absolute(closure_export)), 'sha256': digest(closure_export)},
             'observed_at_utc': now(), 'all_writers_closed': None, 'scope': SCOPE, 'attested_by': '',
             'required_review': 'Explicitly establish whole-writer closure, including unknown/reparented descendants; natural native exit is insufficient.'}
-
-
-@contextlib.contextmanager
-def _writable(*directories):
-    saved = []
-    try:
-        for path in dict.fromkeys(map(Path, directories)):
-            mode = stat.S_IMODE(path.stat().st_mode)
-            saved.append((path, mode))
-            if not mode & stat.S_IWUSR:
-                path.chmod(mode | stat.S_IWUSR | stat.S_IXUSR)
-        yield
-    finally:
-        for path, mode in reversed(saved):
-            if path.exists():
-                path.chmod(mode)
 
 
 def _restore_modes(state, state_path):

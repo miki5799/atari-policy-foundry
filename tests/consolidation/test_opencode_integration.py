@@ -11,7 +11,7 @@ from jaxatari_harness.execution import execute
 from jaxatari_harness.backends.opencode import public_bridge
 from jaxatari_harness.backends.opencode.contracts import bridge_contract, validate_broker_contract
 from test_shared_broker import ToyRuntime, Policy
-from test_autonomous_assembly import Backend, Evaluator, SOURCE
+from test_autonomous_assembly import Backend, SOURCE
 
 class OpenCodeIntegration(unittest.TestCase):
 
@@ -28,8 +28,8 @@ class OpenCodeIntegration(unittest.TestCase):
             for transport in ('shell', 'native'):
                 recipe = resolve('opencode-' + transport, model='fixture', reasoning_effort='fixture')
                 profile = recipe.as_dict()['profile']
-                run = AutonomousRun(Path(temporary) / transport, CheckedBackend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
-                self.assertTrue(execute(recipe, run)['synthetic'])
+                run = AutonomousRun(Path(temporary) / transport, CheckedBackend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
+                self.assertEqual(execute(recipe, run)['scope'], 'learning-only')
                 self.assertEqual(run.budget['charged_native_frames'], 32)
                 self.assertTrue(run.broker_closed)
 

@@ -46,7 +46,6 @@ class JournalIntegration(unittest.TestCase):
     def test_lifecycle_freezes_accepted_bytes_and_labels_unaccepted_fallback(self):
         from jaxatari_harness.autonomous import AutonomousRun, LearnerOutcome
         from jaxatari_harness.execution import execute
-        from test_autonomous_assembly import Evaluator
 
         class Learner:
 
@@ -73,7 +72,7 @@ class JournalIntegration(unittest.TestCase):
                 recipe = resolve(profile, model='fixture', reasoning_effort='fixture')
                 data = recipe.as_dict()
                 for accept in (True, False):
-                    run = AutonomousRun(Path(temporary) / (profile + str(accept)), Learner(accept), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': data['profile']['upstream_commit']})
+                    run = AutonomousRun(Path(temporary) / (profile + str(accept)), Learner(accept), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': data['profile']['upstream_commit']})
                     result = execute(recipe, run)
                     options = data['profile']['backend_options']
                     validate_broker_contract(bridge_contract(options['bridge_contract']), run.broker, context_profile=options['context_profile'])

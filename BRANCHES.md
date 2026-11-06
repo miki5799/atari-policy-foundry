@@ -28,7 +28,7 @@ published privately. Historical manifests retain their original dates and scope.
 |---|---|---|
 | Reviewed system-identification tools | [`v412-20m-three-bindings-20261007`](https://github.com/miki5799/atari-policy-foundry/tree/v412-20m-three-bindings-20261007) | [v4.1.2-20M](implementations/jaxatari-v412-20m/README.md) |
 | Reviewed A3.2 | [`jaxatari-baseline-A3.2`](https://github.com/miki5799/atari-policy-foundry/tree/jaxatari-baseline-A3.2) | [A3.2](implementations/baseline-a32/README.md) |
-| Supported local run starts | Local `work/run-storage-{standard,foundation,information}-20261019` successors | [Pinned dispatcher and storage contract](docs/RUN_STORAGE.md); original research families remain separate |
+| Supported local run starts | Local `main`, `tools/run.py` | [Automatic main snapshots and shared storage](docs/RUN_STORAGE.md); explicit fixed packages use the same lifecycle |
 | Evaluator analysis | [`analysis/v412-20m-evaluator-20261005`](https://github.com/miki5799/atari-policy-foundry/tree/analysis%2Fv412-20m-evaluator-20261005) | Branch analysis records |
 | Current dashboard | Adjacent `dashboard-atari-learner`, local `work/run-storage-migration-20261019` | [Shared catalog and current local service](docs/RUN_STORAGE.md); historical Foundry dashboard branch remains a source snapshot |
 

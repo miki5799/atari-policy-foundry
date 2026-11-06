@@ -95,12 +95,11 @@ class Generator:
 
 
 class FinalEvaluator:
-    def __init__(self): self.calls, self.closed = [], False
+    def __init__(self): self.calls = []
     def evaluate(self, recipe, policy, seeds, directory):
         self.calls.append((policy,seeds,directory))
         return {"status":"completed", "episodes":[episode(seed,12+i*2) for i,seed in enumerate(seeds)],
                 "scoring":{"primary_mean":99999}}
-    def close(self): self.closed = True
 
 
 class CurrentSearchTests(unittest.TestCase):
@@ -119,13 +118,11 @@ class CurrentSearchTests(unittest.TestCase):
         recipe = ResolvedRecipe(canonical({"profile":self.selected(arm)}))
         roster = {"A":[{"episode_id":f"private-A-{i}","seed":100000000+i} for i in range(2)],
                   "V":[{"episode_id":f"private-V-{i}","seed":100000002+i} for i in range(3)]}
-        final = [{"episode_id":f"private-F-{i}","seed":100000005+i} for i in range(2)]
         reservation = {"run_id":"fixture-"+arm, "recipe_sha256":recipe.sha256,"python":"fixture-python",
-            "panel_starts":roster, "f_starts":final,"evaluation_seeds":[row["seed"] for row in final],
+            "panel_starts":roster, "evaluation_seeds":[],
             "generation_roots":[str(directory / "generations" / f"slot-{i:02d}") for i in range(1,5)],
             "core_source_identity":self.identity}
         generator = Generator(self,directory,**generator_options)
-        evaluator = FinalEvaluator()
         studies = []
         def factory(root, **kwargs):
             study = open_candidate_evaluator(root,**kwargs)
@@ -143,21 +140,21 @@ class CurrentSearchTests(unittest.TestCase):
             study._broker.evaluations.result = incomplete_snapshot
             studies.append(study)
             return study
-        run = SearchRun(directory,generator,evaluator,reservation=reservation,
+        run = SearchRun(directory,generator,reservation=reservation,
                         identity_provider=lambda:copy.deepcopy(self.identity),
                         evaluator_factory=factory, policy_factory=Policy, runtime=Runtime())
-        return recipe,run,generator,evaluator,studies
+        return recipe,run,generator,studies
 
     def test_four_opportunities_private_complete_V_tie_and_actual_lifecycle_for_S_and_R(self):
         first_prompts = []
         for arm in ("S","R"):
             with self.subTest(arm=arm):
-                recipe,run,generator,final,studies = self.build(arm)
+                recipe,run,generator,studies = self.build(arm)
                 result = execute(recipe,run)
                 self.assertEqual(result["consumed_slots"],[1,2,3,4])
                 self.assertEqual(result["selection"]["slot"],3)
                 self.assertEqual(result["selection"]["mean_return"],9)
-                self.assertEqual(result["scoring"]["primary_mean"],13)
+                self.assertEqual(result["scope"],"learning-only")
                 records = run.state["records"]
                 self.assertEqual(records[0]["policy_status"],"syntax_error")
                 self.assertNotIn("a_panel",records[0])
@@ -165,10 +162,9 @@ class CurrentSearchTests(unittest.TestCase):
                 self.assertEqual(len(records[1]["v_panel"]["results"]),2)
                 self.assertEqual(records[2]["v_panel"]["status"],"complete")
                 self.assertEqual(records[3]["v_panel"]["status"],"complete")
-                self.assertEqual(Path(final.calls[0][0].path).read_text(),code(3))
-                self.assertEqual(final.calls[0][1],(100000005,100000006))
-                self.assertEqual(result["prefinal_budget"]["charged_native_frames"],60)
-                self.assertTrue(generator.closed and final.closed and run.closed)
+                self.assertEqual((run.frozen / "policy.py").read_text(),code(3))
+                self.assertEqual(run.budget["charged_native_frames"],60)
+                self.assertTrue(generator.closed and run.closed)
                 self.assertTrue(studies[0]._broker._closed)
                 closure = json.loads((run.private / "closure.json").read_text())
                 self.assertTrue(closure["closed"])
@@ -198,24 +194,22 @@ class CurrentSearchTests(unittest.TestCase):
         self.assertEqual(*first_prompts)
 
     def test_suspended_generation_retains_debit_failure_and_closes_without_refill(self):
-        recipe,run,generator,final,studies = self.build("R",suspended=True)
+        recipe,run,generator,studies = self.build("R",suspended=True)
         with self.assertRaisesRegex(RuntimeError,"unresolved"):
             execute(recipe,run)
         self.assertEqual(run.state["consumed_slots"],[1])
         self.assertEqual(run.state["phase"],"suspended")
         self.assertEqual(len(generator.inputs),1)
-        self.assertEqual(final.calls,[])
-        self.assertTrue(generator.closed and final.closed and studies[0]._broker._closed)
+        self.assertTrue(generator.closed and studies[0]._broker._closed)
         self.assertEqual(json.loads((run.private / "failure.json").read_text())["phase"],"learn")
         self.assertTrue((run.private / "generation-slot-1.json").exists())
 
     def test_no_eligible_policy_finishes_missing_with_no_F_effect(self):
-        recipe,run,generator,final,studies = self.build("S",all_invalid=True)
+        recipe,run,generator,studies = self.build("S",all_invalid=True)
         result = execute(recipe,run)
         self.assertEqual(result["selection"]["status"],"missing")
-        self.assertEqual(result["scoring"]["status"],"incomplete")
-        self.assertIsNone(result["scoring"]["primary_mean"])
-        self.assertEqual(final.calls,[])
+        self.assertEqual(result["status"],"no_eligible_policy")
+        self.assertEqual(result["scope"],"learning-only")
         self.assertEqual(result["consumed_slots"],[1,2,3,4])
         self.assertTrue(run.closed)
 
@@ -225,7 +219,7 @@ class CurrentSearchTests(unittest.TestCase):
             for field,value in (('selection', 'wrong'), ('generation_tools', ['shell'])):
                 changed = copy.deepcopy(profile);changed[field] = value
                 with self.assertRaises(ValueError):validate_profile(changed)
-        recipe,run,generator,final,_ = self.build("S")
+        recipe,run,generator,_ = self.build("S")
         run.identity_provider = lambda:{"changed":True}
         with self.assertRaisesRegex(RuntimeError,"frozen common runtime"):
             execute(recipe,run)
@@ -235,15 +229,13 @@ class CurrentSearchTests(unittest.TestCase):
     def test_grouped_search_freezes_selection_before_independent_evaluation(self):
         from jaxatari_harness.configuration import compile_run
         for arm, method in (('S','search-independent'), ('R','search-revision')):
-            recipe, run, generator, final, studies = self.build(arm)
+            recipe, run, generator, studies = self.build(arm)
             recipe = compile_run({'task':{'game':'kingkong'}, 'learner':{'model':'gpt-6.1-sol','reasoning':'xhigh'},
                                   'experiment':{'profile':method}})
-            run.reservation.update(recipe_sha256=recipe.sha256, evaluation_seeds=[], f_starts=[])
-            run.f_starts = []
+            run.reservation.update(recipe_sha256=recipe.sha256)
             result = execute(recipe, run)
             self.assertEqual(result['scope'], 'learning-only')
             self.assertEqual(result['selection']['slot'], 3)
-            self.assertEqual(final.calls, [])
             freeze = json.loads((run.frozen/'freeze.json').read_text())
             self.assertEqual(freeze['recipe_sha256'], recipe.sha256)
             self.assertIn('policy_manifest', freeze)

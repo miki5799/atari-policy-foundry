@@ -1,5 +1,4 @@
 """Private v2 metadata events; observed boundaries and unavailable values stay distinct."""
-import gzip
 import hashlib
 import json
 import math
@@ -122,56 +121,6 @@ class EventWriter:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("a") as stream:
             stream.write(encoded)
-
-
-def import_native(path, writer, *, synthetic=False):
-    """Codex0.160 JSONL metadata only; turn completion is not run completion."""
-    path = Path(path); raw_bytes = path.read_bytes()
-    text = gzip.decompress(raw_bytes).decode() if path.suffix == ".gz" else raw_bytes.decode()
-    ref = digest(raw_bytes)
-    for number, line in enumerate(text.splitlines(), 1):
-        raw = json.loads(line); native_type = raw.get("type", "unknown"); item = raw.get("item") or {}
-        kind = {"thread.started": "session_started", "turn.started": "turn_started", "turn.completed": "turn_completed",
-                "turn.failed": "turn_failed", "error": "learner_error", "request.retry": "retry",
-                "context.compacted": "compaction"}.get(native_type, "context_item_observed")
-        if item.get("type") == "command_execution" and native_type in ("item.started", "item.completed"):
-            kind = "tool_started" if native_type == "item.started" else "tool_completed"
-        correlation = {key: value for key, value in {"session_id": raw.get("thread_id"), "item_id": item.get("id")}.items() if value is not None}
-        writer.emit(kind, boundary="native_cli", observation="native_event_import", event_time=None,
-            correlation=correlation, source_ref={"sha256": ref, "line": number},
-            reported_usage=usage(raw.get("usage"), origin=("native_cli_synthetic" if synthetic else "native_cli_turn") if raw.get("usage") is not None else "unobserved"),
-            native_type=native_type, native_item_type=item.get("type"), execution_status=item.get("status"), exit_code=item.get("exit_code"))
-    return ref
-
-
-def import_pi(path, writer, *, synthetic):
-    """Qualified Pi1.0.2 v1 metadata -> v2; no retrospective HTTP claims."""
-    raw_bytes = Path(path).read_bytes(); ref = digest(raw_bytes)
-    mapping = {"input": "uncached_input_tokens", "cacheRead": "cached_input_tokens", "cacheWrite": "cache_write_input_tokens",
-               "output": "output_tokens", "totalTokens": "total_tokens"}
-    for number, line in enumerate(raw_bytes.decode().splitlines(), 1):
-        raw = json.loads(line)
-        if raw.get("schema") != "foundry-event-v1" or raw.get("actor") != "pi_sdk":
-            raise ValueError("Unexpected pinned Pi adapter event source")
-        if raw.get("identity", {}).get("sdk_version") != "1.0.2":
-            raise ValueError("Unqualified Pi SDK telemetry version")
-        numeric = {mapping[key]: value for key, value in (raw.get("provider_usage") or {}).items() if key in mapping}
-        kind = {"auto_retry_start": "retry_started", "auto_retry_end": "retry_completed",
-                "auto_compaction_start": "compaction_started", "auto_compaction_end": "compaction_completed"}.get(raw["type"], raw["type"])
-        details = {key: raw[key] for key in DETAILS if key in raw}
-        if kind == "request_completed":
-            reason = raw.get("stop_reason")
-            details["succeeded"] = reason not in ("aborted", "error") if reason is not None else None
-            if not raw.get("correlation", {}).get("request_id"):
-                details["correlation_status"] = "unavailable_in_source"
-        # V1 does not pin process origins of its monotonic clock. Preserve wall
-        # observation only; never compare performance.now() across SDK restarts.
-        event_clock = {"unix_ns": int(raw["time"] * 1e9), "monotonic_ns": None, "clock_id": None} if type(raw.get("time")) in (int, float) else None
-        writer.emit(kind, boundary="sdk_call", observation="sdk_event_import", event_time=event_clock,
-            correlation={key: value for key, value in raw.get("correlation", {}).items() if key in CORRELATION},
-            source_ref={"sha256": ref, "line": number}, budget_snapshot=raw.get("budget"),
-            reported_usage=usage(numeric, origin="sdk_synthetic" if synthetic else "sdk_reported"), **details)
-    return ref
 
 
 def reconstruct(events):

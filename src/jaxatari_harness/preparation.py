@@ -6,7 +6,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 
 from . import storage
 from .recipes import ResolvedRecipe, canonical
@@ -99,7 +98,6 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
             record.update(generation_config=generation_config, core_source_identity=search_identity,
                 panel_starts={'A': [episode('A', i, seed) for i, seed in enumerate(allocated[:2])],
                               'V': [episode('V', i, seed) for i, seed in enumerate(allocated[2:5])]},
-                f_starts=[episode('F', i, seed) for i, seed in enumerate(seeds)],
                 generation_roots=[str(directory/'generations'/f'slot-{i:02d}') for i in range(1,5)])
         if profile.get('supplemental_final_development_seeds') is not None:
             record['supplemental_final_development_seeds'] = list(profile['supplemental_final_development_seeds'])

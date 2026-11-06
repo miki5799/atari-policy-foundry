@@ -94,11 +94,12 @@ class FoundationTelemetry(unittest.TestCase):
                 expected = definitions(data)
                 if name == "telemetry_contract.py":
                     expected = {key: value for key, value in expected.items() if key not in OMITTED}
+                if name == "telemetry.py":
+                    expected = {key: value for key, value in expected.items() if key not in {"import_native", "import_pi"}}
                 actual = definitions((PACKAGE / name).read_bytes())
                 if name == "telemetry_contract.py":
                     expected.pop("profile");actual.pop("profile")
                 self.assertEqual(actual, expected)
-        self.assertEqual((PACKAGE / "telemetry.py").read_bytes(), source("telemetry.py"))
 
     def test_independent_slot_byte_stream_limits_and_nonrefund_reopen(self):
         original = reference("telemetry_contract.py")

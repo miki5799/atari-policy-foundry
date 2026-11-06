@@ -1,17 +1,15 @@
 """Current S/R K4 controller through the common RunAdapter lifecycle.
 
 Adapted from search_driver.py/CandidateEvaluator at 393103abec904160477d7af1774167aa7024caa6.
-Reservations, the source installation and all seven starts come from the common
+Reservations, the source installation and the A/V starts come from the common
 starter. This module cannot allocate seeds, resume or replace consumed slots.
 """
 import copy
 import hashlib
-import json
 from pathlib import Path
 import time
 
 from ..execution import FrozenPolicy
-from ..evaluation_foundation import scored_panel
 from ..policies.policy_bundle import freeze_single_source, verify_frozen_policy
 from .search_evaluator import _write, open_candidate_evaluator
 from .search_generation import build_prompt, syntax_status
@@ -43,18 +41,11 @@ def validate_profile(profile):
         raise ValueError("current search sanitized base brief changed")
 
 
-def validate_assignment(panel_starts, f_starts):
+def validate_assignment(panel_starts):
     for role in ("A", "V"): _plan(panel_starts, role)
-    if not isinstance(f_starts, list) or len(f_starts) not in (0, 2):
-        raise ValueError("exactly the reserved F2 starts required")
-    starts = [*panel_starts["A"], *panel_starts["V"], *f_starts]
-    for start in f_starts:
-        if (not isinstance(start, dict) or set(start) != {"episode_id", "seed"}
-                or type(start["seed"]) is not int or not 0 <= start["seed"] < 2**32
-                or not isinstance(start["episode_id"], str) or not start["episode_id"]):
-            raise ValueError("explicit private F episode ID and uint32 seed required")
+    starts = [*panel_starts["A"], *panel_starts["V"]]
     if len({row["seed"] for row in starts}) != len(starts) or len({row["episode_id"] for row in starts}) != len(starts):
-        raise ValueError("all seven A2/V3/F2 starts and IDs must be disjoint")
+        raise ValueError("all A/V starts and IDs must be disjoint")
 
 
 def admit_policy(record, *, policy_factory):
@@ -79,12 +70,12 @@ def admit_policy(record, *, policy_factory):
 
 
 class SearchRun:
-    def __init__(self, directory, generator, final_evaluator, *, reservation,
+    def __init__(self, directory, generator, *, reservation,
                  identity_provider, evaluator_factory=open_candidate_evaluator, policy_factory=None,
                  runtime=None, monotonic=time.monotonic, wall_time=time.time):
         self.directory = Path(directory).resolve()
         self.private = self.directory / "private"
-        self.generator, self.final_evaluator = generator, final_evaluator
+        self.generator = generator
         self.reservation = copy.deepcopy(reservation)
         self.identity_provider, self.evaluator_factory = identity_provider, evaluator_factory
         self.policy_factory, self.runtime = policy_factory, runtime
@@ -117,10 +108,7 @@ class SearchRun:
         if self.reservation.get("recipe_sha256") != recipe.sha256:
             raise ValueError("search recipe differs from its reservation")
         self.panel_starts = copy.deepcopy(self.reservation["panel_starts"])
-        self.f_starts = copy.deepcopy(self.reservation["f_starts"])
-        validate_assignment(self.panel_starts, self.f_starts)
-        if self.reservation.get("evaluation_seeds") != [row["seed"] for row in self.f_starts]:
-            raise ValueError("reserved evaluation seeds must be the exact ordered F2 assignment")
+        validate_assignment(self.panel_starts)
         roots = [str(self.directory / "generations" / ("slot-" + str(slot).zfill(2))) for slot in range(1,5)]
         if self.reservation.get("generation_roots") != roots:
             raise ValueError("generation roots must derive from this central run directory")
@@ -140,7 +128,7 @@ class SearchRun:
         self.private.mkdir(mode=0o700)
         (self.directory / "generations").mkdir(mode=0o700)
         self.state.update(phase="prepared", arm=self.arm, recipe_sha256=recipe.sha256,
-                          panel_starts=self.panel_starts, f_starts=self.f_starts,
+                          panel_starts=self.panel_starts,
                           runtime_identity=self.runtime_identity)
         _write(self.private / "runtime-before.json", self.runtime_identity)
         self._save()
@@ -160,7 +148,7 @@ class SearchRun:
         self.state.update(phase="generation", prefinal_deadline_monotonic=self.prefinal_deadline)
         self._save()
         self.candidates = self.evaluator_factory(self.private / "evaluation", recipe=self.recipe, arm=self.arm,
-            panel_starts=self.panel_starts, f_starts=self.f_starts,
+            panel_starts=self.panel_starts,
             deadline=self.wall_time()+self.profile["learning_seconds"],
             runtime_identity=self.runtime_identity, runtime=self.runtime, policy_factory=self.policy_factory)
         self.telemetry = self.candidates.telemetry
@@ -206,7 +194,7 @@ class SearchRun:
         self.state["prefinal_budget"] = self.candidates.budget()
         self.budget = copy.deepcopy(self.state["prefinal_budget"])
         self._save()
-        self.candidates.close()  # No live A/V work may overlap freeze or F2.
+        self.candidates.close()  # No live A/V work may overlap freeze or independent evaluation.
         self.state["phase"] = "selected"
         self._save()
 
@@ -228,44 +216,13 @@ class SearchRun:
         return policy
 
     def evaluate_final(self, policy):
-        if self.recipe.as_dict().get('schema_version') == 2:
-            if policy is not None and not verify_frozen_policy(self.frozen, self.policy_manifest):
-                raise RuntimeError('selected policy changed')
-            result = {'status': 'completed' if policy is not None else 'no_eligible_policy',
-                      'scope': 'learning-only', 'evaluation': 'separate',
-                      'selection': self.state['selection'], 'consumed_slots': self.state['consumed_slots']}
-            self.state['final'] = result
-            self._save()
-            return result
-        self._before_start()
-        seeds = tuple(row["seed"] for row in self.f_starts)
-        if policy is None:
-            result = scored_panel([], expected_seeds=list(seeds), native_frame_horizon=self.limits.final_frames,
-                                  max_decisions=self.limits.final_decisions, learner_status="no_eligible_policy")
-            result.update(status="no_eligible_policy", final_attempts=[], controller_status="finished")
-        else:
-            if not verify_frozen_policy(self.frozen,self.policy_manifest):
-                raise RuntimeError("selected policy changed before F2")
-            self.state["phase"] = "final"
-            self._save()
-            result = self.final_evaluator.evaluate(self.recipe,policy,seeds,self.private / "evaluation-final")
-            unchanged = (self.identity_provider() == self.runtime_identity
-                         and verify_frozen_policy(self.frozen,self.policy_manifest))
-            if not unchanged:
-                result = scored_panel(result.get("episodes",[]), expected_seeds=list(seeds),
-                    native_frame_horizon=self.limits.final_frames, max_decisions=self.limits.final_decisions,
-                    frozen_policy_unchanged=False, learner_status="frozen_selected_policy")
-                result.update(status="completed_with_limitations", runtime_and_policy_unchanged=False)
-            else:
-                # Do not trust an injected evaluator's available-case mean.
-                scored = scored_panel(result.get("episodes",[]), expected_seeds=list(seeds),
-                    native_frame_horizon=self.limits.final_frames, max_decisions=self.limits.final_decisions,
-                    learner_status="frozen_selected_policy", reporting_errors=result.get("reporting_errors",[]))
-                result = {**result, **scored, "runtime_and_policy_unchanged":True}
-        result.update(controller="controlled-search", arm=self.arm, selection=self.state["selection"],
-                      prefinal_budget=self.state["prefinal_budget"], f_starts=self.f_starts,
-                      bank_sha=self.state["bank_sha"], consumed_slots=list(self.state["consumed_slots"]))
-        self.state["final"] = result
+        """Finish selection; the shared launcher owns independent evaluation."""
+        if policy is not None and not verify_frozen_policy(self.frozen, self.policy_manifest):
+            raise RuntimeError('selected policy changed')
+        result = {'status': 'completed' if policy is not None else 'no_eligible_policy',
+                  'scope': 'learning-only', 'evaluation': 'separate',
+                  'selection': self.state['selection'], 'consumed_slots': self.state['consumed_slots']}
+        self.state['final'] = result
         self._save()
         return result
 
@@ -287,7 +244,7 @@ class SearchRun:
     def close(self):
         if self.closed: return
         failures = []
-        for owner in (self.candidates,self.generator,self.final_evaluator):
+        for owner in (self.candidates,self.generator):
             if owner is not None and callable(getattr(owner,"close",None)):
                 try: owner.close()
                 except BaseException as error: failures.append(error)

@@ -1,4 +1,4 @@
-"""Shared autonomous lifecycle for the first two profiles.
+"""Shared autonomous learning and policy-freeze lifecycle.
 
 Internal assembly, not a production launch entry point. The caller must prepare
 and reserve its run through the authoritative starter before using a real backend
@@ -6,13 +6,12 @@ or evaluator. No reservation is inferred or initialized here.
 """
 from dataclasses import dataclass
 import hashlib
-import json
 from pathlib import Path
 import time
 from typing import Protocol
 
 from .broker import Broker, write_json
-from .contracts import DevelopmentPanels, validate_completion
+from .contracts import validate_completion
 from .capsules import export
 from .execution import FrozenPolicy
 from .identity import snapshot
@@ -32,16 +31,11 @@ class LearnerBackend(Protocol):
         ...
 
 
-class FinalEvaluator(Protocol):
-    def evaluate(self, recipe, frozen: FrozenPolicy, seeds: tuple[int, ...], output: Path) -> dict: ...
-
-
 class AutonomousRun:
-    def __init__(self, directory, backend: LearnerBackend, evaluator: FinalEvaluator,
-                 final_seeds, *, runtime=None, policy_factory=None, identity_provider=snapshot, reservation=None):
+    def __init__(self, directory, backend: LearnerBackend, *, runtime=None,
+                 policy_factory=None, identity_provider=snapshot, reservation=None):
         self.directory = Path(directory)
-        self.backend, self.evaluator = backend, evaluator
-        self.final_seeds = tuple(final_seeds)
+        self.backend = backend
         self.runtime, self.policy_factory = runtime, policy_factory
         self.identity_provider = identity_provider
         self.broker = None
@@ -57,12 +51,6 @@ class AutonomousRun:
         self.profile = recipe.as_dict()['profile']
         if self.profile['controller'] != 'autonomous':
             raise ValueError('autonomous controller required')
-        panels = DevelopmentPanels(self.profile['panels'], **self.profile['panel_contract'])
-        development = panels.all_seeds()
-        if (len(self.final_seeds) != (0 if recipe.as_dict().get('schema_version') == 2 else self.profile['final_panel_size']) or
-            any(type(seed) is not int or not 0 <= seed < 2**32 for seed in self.final_seeds) or
-            len(set(self.final_seeds)) != len(self.final_seeds) or development.intersection(self.final_seeds)):
-            raise ValueError('distinct final panel outside development required')
         if self.reservation is None:
             self.directory.mkdir(parents=True, exist_ok=False)
             write_json(self.directory/'recipe.json', recipe.as_dict())
@@ -174,32 +162,15 @@ class AutonomousRun:
         return self.frozen_policy
 
     def evaluate_final(self, policy):
+        """Finish learning; the shared launcher owns independent evaluation."""
         if not verify_frozen_policy(self.frozen, self.policy_manifest):
-            raise ValueError('frozen policy changed before evaluation')
-        if self.recipe.as_dict().get('schema_version') == 2:
-            limited = self.outcome.exit_code != 0 and not self.outcome.deadline_reached
-            return {'status': 'completed_with_limitations' if limited else 'completed', 'scope': 'learning-only',
-                    'learner_status': 'deadline_interrupted' if self.outcome.deadline_reached else 'failed' if limited else 'succeeded',
-                    'evaluation': 'separate', 'policy_sha256': policy.sha256}
-        write_json(self.private/'status.json', {'state':'evaluating'})
-        result = self.evaluator.evaluate(self.recipe, policy, self.final_seeds, self.private/'evaluation')
-        development_diagnostic = result.get('development_seed_diagnostic')
-        unchanged = (verify_frozen_policy(self.frozen, self.policy_manifest)
-                     and self.identity_provider() == self.runtime_identity)
-        if self.profile.get('post_final_identity_drift') == 'report-limitations':
-            result['runtime_and_policy_unchanged'] = unchanged
-            if not unchanged:
-                result['status'] = 'completed_with_limitations'
-        elif not unchanged:
-            raise ValueError('trusted runtime or frozen policy changed during evaluation')
-        if self.profile.get('foundation_contract') is not None or self.profile.get('return_aggregation') == 'bounded-complete-panel-primary':
-            from .evaluation_foundation import summarize as foundation_summary
-            result = foundation_summary(result['episodes'], profile=self.profile,
-                expected_seeds=list(self.final_seeds), frozen_policy_unchanged=unchanged,
-                learner_status='ready_stopped' if getattr(self, 'held_finish_evidence', None) is not None else 'deadline_interrupted' if self.outcome.deadline_reached else 'succeeded' if self.outcome.exit_code == 0 else 'failed',
-                reporting_errors=result.get('reporting_errors',()))
-        if development_diagnostic is not None:
-            result['development_seed_diagnostic'] = development_diagnostic
+            raise ValueError('frozen policy changed before learning completion')
+        held = self.held_finish_evidence is not None
+        limited = self.outcome.exit_code != 0 and not self.outcome.deadline_reached and not held
+        result = {'status': 'completed_with_limitations' if limited else 'completed',
+                  'scope': 'learning-only', 'evaluation': 'separate',
+                  'learner_status': 'ready_stopped' if held else 'deadline_interrupted' if self.outcome.deadline_reached else 'failed' if limited else 'succeeded',
+                  'policy_sha256': policy.sha256}
         if self.broker.journal is not None:
             result['research_contract'] = self.completion_evidence
             if self.completion_evidence['status'] != 'accepted':

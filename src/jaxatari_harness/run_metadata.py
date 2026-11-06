@@ -146,7 +146,6 @@ def _config(resolved, profile, reservation):
             config[key] = profile[key]
     if profile["controller"] == "controlled-search":
         config["panel_starts"] = reservation["panel_starts"]
-        config["f_starts"] = reservation["f_starts"]
     return config
 
 

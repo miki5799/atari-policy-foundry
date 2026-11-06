@@ -91,12 +91,6 @@ def aggregate(records, *, expected, expected_seeds=None, frozen_policy_unchanged
                 episodes=records)
 
 
-def reporting_failure(result, error):
-    """A downstream failure preserves gameplay and all original score evidence."""
-    return {**result, "reporting_status": "failed",
-            "reporting_errors": [*result.get("reporting_errors", []), str(error)]}
-
-
 REVISION = "jaxatari-bounded-raw-return-v1"
 
 

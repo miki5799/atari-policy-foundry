@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "ported_path": "src/jaxatari_harness/capabilities/journal.py",
-  "ported_sha256": "1246cfd094d56916524b7e130de85cd4ae152cb071bdc53f17e7db965d4ec11f",
+  "ported_sha256": "95448dd0994735cee627bd063016d1983be9a85121239b681a32db3fc650b2c5",
   "sources": [
     {
       "commit": "73f2f88fbcb489520164a4e1b375e27313593260",
@@ -19,7 +19,7 @@
       "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
       "path": "research/jaxatari/scaffolds/opencode_integration/context_projection.mjs",
       "sha256": "d47d61756ee8df8704a9b0a0eafc03b90e5c2f933e350efc871ae477a73f3335",
-      "scope": "full/compact structural public projection ported to Python"
+      "scope": "full/compact structural public projection in the OpenCode JavaScript adapter; no duplicate Python implementation"
     },
     {
       "commit": "2722a5b53641e9954df2ba7812f389d8fdeab279",
@@ -73,7 +73,7 @@
       ]
     },
     "foundation-voluntary-journal-v2": {
-      "interface": "append_foundation_instruction(RUN.md bytes, variant=...)",
+      "interface": "capsules.export with the shared Foundation journal RUN.md resource",
       "enforced": false,
       "adds_public_tools": false,
       "adds_automatic_context": false,
@@ -85,8 +85,8 @@
     "ResearchError inherits shared ExperimentError for public message projection",
     "accepted_submission/accepted return deep copies; accepted_event set only after source durable publication and ledger record",
     "accepted_policy supplies hash-verified durable bytes/path/sha256; no mutable current-policy fallback",
-    "full/compact context Python selector mirrors pinned JS for valid public journal envelopes; unknown profile rejected explicitly",
-    "Foundation voluntary source remains a separate pure export helper, not an enforced journal mode",
+    "Full/compact context uses the retained OpenCode JavaScript implementation; tests compare it directly with pinned source.",
+    "Foundation voluntary instructions are composed from RUN.md resources, not an enforced journal mode or separate Python exporter.",
     "no Broker/lifecycle/profile edits, recovery/replay, blanket process monitoring, model/game execution or registry access"
   ],
   "verification": {

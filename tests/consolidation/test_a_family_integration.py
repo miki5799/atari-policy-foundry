@@ -7,7 +7,7 @@ from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.execution import execute
 from jaxatari_harness.capabilities.experiments import ExperimentError
 from jaxatari_harness.evaluation import summarize
-from test_autonomous_assembly import Backend, Evaluator
+from test_autonomous_assembly import Backend
 from test_shared_broker import ToyRuntime, Policy
 
 class AFamilyIntegration(unittest.TestCase):
@@ -26,7 +26,7 @@ class AFamilyIntegration(unittest.TestCase):
             for family in ('a3', 'a31', 'a32'):
                 recipe = resolve(family, model='fixture', reasoning_effort='fixture')
                 profile = recipe.as_dict()['profile']
-                run = AutonomousRun(Path(temporary) / family, InspectBackend(), Evaluator(), range(100, 120), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
+                run = AutonomousRun(Path(temporary) / family, InspectBackend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
                 execute(recipe, run)
                 self.assertEqual(run.budget['charged_native_frames'], 32)
                 self.assertEqual(run.budget['native_frame_budget'], 20000000 if family == 'a31' else 1000000)

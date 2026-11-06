@@ -39,6 +39,12 @@ The search adapter remains a tool-free Codex turn with its original K4, fresh
 contexts, A2/V3, feedback, opportunity-debit and tie-break rules. A thinner direct
 LLM transport is not introduced by this consolidation.
 
+Public Python clients execute from the composed capsule templates; the core
+does not maintain a second client implementation. Development panels use
+`contracts/panels.py`. Learner adapters do not receive final evaluators or final
+starts; `assessments.py` owns that boundary. OpenCode uses its JavaScript context
+projection directly.
+
 The 32 retained presets cover all 105 maintained source declarations in the
 migration inventory. The earlier five Pi/technical-qualification catalog entries
 are excluded from research support. Presets share executable paths; game

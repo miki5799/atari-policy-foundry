@@ -185,7 +185,7 @@ class TerminalIntegration(unittest.TestCase):
         self.assertEqual(self.report()['compression']['status'], 'failed')
 
     def test_actual_search_adapter_selected_and_missing_through_terminal_and_existing_readers(self):
-        from test_current_search import Generator, FinalEvaluator, Runtime, Policy
+        from test_current_search import Generator, Runtime, Policy
         from test_run_metadata import actual_readers
         from jaxatari_harness.controllers.search import SearchRun
         from jaxatari_harness.foundation_storage import storage_contract
@@ -195,20 +195,19 @@ class TerminalIntegration(unittest.TestCase):
                 directory = self.root / '.runs/kingkong' / ('terminal-search-' + arm)
                 directory.mkdir()
                 starts = {'A': [{'episode_id': 'A' + str(i), 'seed': 100000000 + i} for i in range(2)], 'V': [{'episode_id': 'V' + str(i), 'seed': 100000002 + i} for i in range(3)]}
-                final = [{'episode_id': 'F' + str(i), 'seed': 100000005 + i} for i in range(2)]
                 identity = {'upstream_commit': 'b' * 40, 'python': 'synthetic-only'}
-                reservation = {'run_id': directory.name, 'game': 'kingkong', 'path': str(directory), 'source_commit': 'a' * 40, 'recipe_sha256': recipe.sha256, 'python': 'synthetic-only', 'evaluation_seeds': [row['seed'] for row in final], 'panel_starts': starts, 'f_starts': final, 'core_source_identity': identity, 'generation_roots': [str(directory / 'generations' / f'slot-{i:02d}') for i in range(1, 5)]}
+                reservation = {'run_id': directory.name, 'game': 'kingkong', 'path': str(directory), 'source_commit': 'a' * 40, 'recipe_sha256': recipe.sha256, 'python': 'synthetic-only', 'evaluation_seeds': [], 'panel_starts': starts, 'core_source_identity': identity, 'generation_roots': [str(directory / 'generations' / f'slot-{i:02d}') for i in range(1, 5)]}
                 storage.atomic_json(directory / 'recipe.json', recipe.as_dict())
                 storage.atomic_json(directory / 'reservation.json', reservation)
                 run_metadata.register_prepared(recipe, reservation, directory)
-                generator, evaluator = (Generator(self, directory, all_invalid=missing), FinalEvaluator())
-                run = SearchRun(directory, generator, evaluator, reservation=reservation, identity_provider=lambda: dict(identity), policy_factory=Policy, runtime=Runtime())
+                generator = Generator(self, directory, all_invalid=missing)
+                run = SearchRun(directory, generator, reservation=reservation, identity_provider=lambda: dict(identity), policy_factory=Policy, runtime=Runtime())
                 with patch.object(storage_contract.shutil, 'disk_usage', return_value=SimpleNamespace(free=64 * storage_contract.GiB)):
                     result = terminal.execute_registered(recipe, run, reservation)
                 receipt = json.loads((directory / 'terminal-report.json').read_text())
                 status = json.loads((directory / 'private/status.json').read_text())
                 self.assertTrue(json.loads((directory / 'private/closure.json').read_text())['closed'])
-                self.assertEqual(status['budget']['charged_native_frames'], result['prefinal_budget']['charged_native_frames'])
+                self.assertEqual(status['budget']['charged_native_frames'], run.budget['charged_native_frames'])
                 self.assertEqual(receipt['compression']['status'], 'skipped' if missing else 'completed')
                 self.assertFalse((directory / 'final').exists())
                 provenance = json.loads((directory / 'private/run-identity.json').read_bytes())
@@ -227,7 +226,6 @@ class TerminalIntegration(unittest.TestCase):
                         self.assertEqual(status['result_status'], 'no_eligible_policy')
                         self.assertEqual(data['policy_availability'], 'no-freeze-record')
                         self.assertEqual(data['final_evaluation']['effective_seeds_without_episode_record'], reservation['evaluation_seeds'])
-                        self.assertEqual(evaluator.calls, [])
                     else:
                         self.assertEqual(data['policy_availability'], 'verified-frozen-source')
                         self.assertEqual(len(records[directory.name]['selected_policy_references']), 1)

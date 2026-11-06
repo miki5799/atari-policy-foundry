@@ -4,19 +4,15 @@ Fresh held-finish runs only. Full evidence stays private; this is the final
 mailbox projection, including durable replay and rejected requests.
 """
 import hashlib
-import json
 import math
 import time
-from pathlib import Path
 
 from .experiments import ExperimentError
 from ..contracts.panels import DevelopmentPanels, PanelError
 
 REVISION = "experimental-evaluate-only-information-v1"
 BLIND_REVISION = "experimental-evaluate-only-blind-v1"
-FIELDS = ("information_contract", "information_contract_sha256", "information_source_closure")
 ROLES = {"exploration": 2, "validation-a": 4, "validation-b": 4}
-SOURCES = ("prepare.py", "common/run_storage.py", "common/run_archive.py", "common/run_lifecycle.py", "common/native_context_lifecycle.py", "common/information_contract.py", "common/broker.py", "common/supervisor.py")
 
 def contract(arm):
     if arm not in ("blind", "scalar", "trajectory"):
@@ -24,17 +20,6 @@ def contract(arm):
     return {"revision": BLIND_REVISION if arm == "blind" else REVISION, "arm": arm, "max_decisions": 2500,
             "attempts_per_role": 1, "episode_counts": dict(ROLES)}
 
-
-def identity(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-
-
-SOURCE_COMMIT = "393103abec904160477d7af1774167aa7024caa6"
-SOURCE_CLOSURE = {'prepare.py': 'a2d65e04f830cb84782e4aba90f8edcc0023cacaa1196b2f0c02e4c4c9f3c303', 'common/run_storage.py': 'a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0', 'common/run_archive.py': '6aaec334ffe6e0e1aeaf4788a3bafba560bc26eb6c910636540e4875c30706e3', 'common/run_lifecycle.py': 'cac621afcd6c5fb37dfe91292a1cef61de7bd81059160307f7331b87c72eab8a', 'common/native_context_lifecycle.py': 'a68318af1785854c54a92472ee065fe2c10b3f11a16fe32db6d655b0b15b4576', 'common/information_contract.py': '71d81523dad8ab4881fa64c99df72dc5f84fb57ccd3f8b784a9e34dbf303fe05', 'common/broker.py': '0e7c25fbacd9b712eee9b4707f87fcfd6613af55e464544fda6b5d23a11dcb08', 'common/supervisor.py': '367491757015eb446699393da0b6fba56ccfa9c93ed652cf0f1ab26859f29129'}
-
-def sources():
-    """Exact selected source identity; package paths are separate authority."""
-    return dict(SOURCE_CLOSURE)
 
 def normalize_folds(folds):
     if not isinstance(folds, dict) or set(folds) != {"exploration", "validation-a", "validation-b"}:
@@ -54,19 +39,6 @@ def validate(selected, folds, frame_budget, *, profile=None):
             any(len(protected[name]) != 1 or len(protected[name][0]) != 4
                 for name in ("validation-a", "validation-b"))):
         raise ValueError("information contract requires its named frame budget and exactly 2/4/4 development starts")
-
-
-def validate_config(config, *, profile=None):
-    selected = config.get("information_contract")
-    if selected is None:
-        if any(config.get(key) is not None for key in FIELDS):
-            raise ValueError("incomplete information contract selection")
-        return
-    validate(selected, config["development_folds"], config["native_frame_budget"], profile=profile)
-    if ((type(config["learning_seconds"]) is not int or config["learning_seconds"] <= 0) or config.get("completion_contract") is None or
-            config.get("information_contract_sha256") != identity(selected) or
-            config.get("information_source_closure") != sources()):
-        raise ValueError("information contract requires fresh held-finish, its named time budget and pinned sources")
 
 
 def _number(value):
@@ -263,83 +235,3 @@ class InformationBoundary:
         else:
             return {"ok": False, "error": "operation_unavailable"}
         return {"ok": True, "result": public}
-
-
-def public_tools(arm, exploration, rendered_tools):
-    contract(arm)
-    # Retain the already rendered common interface facts, policy isolation rules
-    # and game vocabulary. Replace only the unrestricted operational guidance.
-    for heading in ("## Python API\n", "## Submission\n", "## Game observation vocabulary\n", "\nAt normal exit"):
-        if rendered_tools.count(heading) != 1:
-            raise ValueError("unexpected public interface template")
-    interface = rendered_tools.split("## Python API\n", 1)[0]
-    policy = rendered_tools.split("## Submission\n", 1)[1].split("\nAt normal exit", 1)[0]
-    schema = rendered_tools.split("## Game observation vocabulary\n", 1)[1]
-    common = """# Experimental evaluate-only service
-
-The operational rules and examples here take precedence over generic client
-defaults. Observation, action, policy and game-schema rules below still apply.
-Exactly one admitted evaluation
-attempt per role is allowed: exploration (both declared exploration starts),
-validation-a (four private starts), validation-b (four private starts, after A).
-The synchronous mailbox API may omit exploration seeds to use both declared
-starts. The CLI requires explicit exploration --seeds; protected seeds must be
-omitted in both interfaces. Each episode has a
-10K native-frame ceiling. An admitted request consumes its attempt even if
-initialization or rollout fails; there is no replacement attempt. A malformed
-request does not run games. Async evaluation.submit must use workers=1; retain
-its opaque job ID to collect evaluation.result, cancel or release your own job.
-Running results contain no episode prefix. Terminal results expose only valid
-completed returns, explicit missing/technical status and declared budget info.
-Interactive open/reset/observe/steps/clone/restore/probe operations are denied
-by the service, even if called directly. Private seed identities are not returned.
-The current saved policy.py and required A/B folds still govern held finish.
-The 100K frame ceiling and 7200s wall safety remain; natural ends may use less.
-"""
-    if arm == "blind":
-        common = common.replace(
-            "Terminal results expose only valid\ncompleted returns, explicit missing/technical status and declared budget info.",
-            "This Blind condition supplies no returns, histories, actual frame or\n"
-            "decision counts, episode ends, or gameplay errors. A completed status\n"
-            "means only service completion, including a failed consumed attempt;\n"
-            "it never asserts successful gameplay. Pre-admission requests may be\n"
-            "rejected. Async receipt IDs support collection even if no backend job\n"
-            "was created. Cancel/release return receipt acknowledgements only;\n"
-            "collect result to wait for service completion. Budget status includes\n"
-            "remaining wall safety and consumed role counts, not frame consumption.\n"
-            "Local Python syntax checks remain available as in the other conditions.")
-    common += """
-## Permitted call examples
-
-These are alternatives for the same one-shot panels, not extra attempts.
-
-```python
-from environment import submit_evaluation
-EXPLORATION_STARTS = """ + json.dumps(exploration) + """
-job = submit_evaluation('policy.py', seeds=EXPLORATION_STARTS,
-                        fold='exploration', max_decisions=2500, workers=1)
-result = job.wait()
-# For validation-a, then validation-b, omit seeds:
-job = submit_evaluation('policy.py', fold='validation-a',
-                        max_decisions=2500, workers=1)
-result = job.wait()
-```
-
-The synchronous API uses the same frozen source and can omit exploration seeds:
-
-```python
-from pathlib import Path
-from lab import exchange
-reply = exchange({'op': 'evaluate', 'source': Path('policy.py').read_text(),
-                  'fold': 'exploration', 'max_decisions': 2500})
-```
-"""
-    if all(0 <= seed < 8 for seed in exploration):
-        common += "\nThe existing synchronous CLI equivalent (no worker option) is:\n\n```sh\npython lab.py evaluate --seeds " + " ".join(map(str, exploration)) + " --max-decisions 2500 --verbose\npython lab.py evaluate --fold validation-a --max-decisions 2500 --verbose\n```\n"
-    else:
-        common += "\nThe unmodified CLI only accepts exploration seeds 0..7; for this declared roster use the API examples above.\n"
-    extra = ("\nYour terminal evaluation episodes also provide history handles. Use only these\nwith environment.request('history', history=handle, start=0, count=128)\nto read public observation/action/reward rows.\n"
-             if arm == "trajectory" else
-             "\nHistory handles and experiment.history are unavailable in this run.\n")
-    return (common + extra + "\n\n" + interface + "\n## Submission\n" + policy +
-            "\n## Game observation vocabulary\n\n" + schema)
