@@ -1,4 +1,24 @@
 {
+  "runtime_source_compatibility_20261107": {
+    "status": "analysis-only-no-research-runs",
+    "report": "research/jaxatari/coordination/runtime-source-compatibility-20261107/RESULT.md",
+    "matrix": "research/jaxatari/coordination/runtime-source-compatibility-20261107/MATRIX.json",
+    "scope": "Retained source/run compatibility and expanded historical-migration consolidation goal; no migration implemented.",
+    "baseline_commit": "17f0461bf6010986f1dd2cb87e6f97224187c1df",
+    "indexed_source_anchors": 44,
+    "additional_registry_source_anchors": 9,
+    "unknown_exec_source_records": 11,
+    "native_frames": 0,
+    "model_calls": 0,
+    "research_policy_calls": 0,
+    "reservations": 0,
+    "seed_allocations": 0,
+    "external_jobs": 0,
+    "active_run_changes": false,
+    "registry_changes": false,
+    "historical_result_changes": false,
+    "publication": false
+  },
   "runtime_dead_code_cleanup_20261106": {
     "status": "implemented-no-research-runs",
     "report": "research/jaxatari/coordination/runtime-dead-code-cleanup-20261106/RESULT.md",

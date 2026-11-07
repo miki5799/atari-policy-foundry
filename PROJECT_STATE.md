@@ -42,6 +42,35 @@ Existing backend version/qualification constraints remain; this work is not a
 new scientific validation of any method or game. Asterix's trusted substrate is
 retained; its public manual/schema must be supplied before a new learner run.
 
+## Consolidation follow-up — 7 November 2026
+
+The next consolidation target includes the retained historical runs and
+experiments. A simplified input format over old execution logic is insufficient:
+retained learning conditions must be expressible and runnable through the common
+framework so redundant historical launchers, runtime copies and format branches
+can be retired. Past runs remain exploratory. Small documented divergences are
+acceptable; exact old file layout, internal source pins and artifact formats are
+not preservation requirements for this migration.
+
+Historical artifacts may be relocated/restructured and old runtime copies may
+be removed as part of that migration. Preserve honest original provenance,
+existing outcomes and occupied seed claims; do not rewrite a past result as a
+new execution. Existing active processes remain outside this work. Codex context
+choices and other unresolved research options can be settled during migration.
+
+The current step is a read-only source/run compatibility analysis, not migration
+or new execution. It must distinguish shared-main configuration, finite porting
+work, genuinely separate runtime implementations and missing evidence. Different
+commits, routes, games, learner backends or method names alone do not justify
+separate package tags. The 6 November implementation's historical-nonmigration
+boundary above describes completed work, not this expanded target.
+
+[Source compatibility audit](research/jaxatari/coordination/runtime-source-compatibility-20261107/RESULT.md)
+finds no demonstrated permanent separate-tag need for the examined JAX families;
+three OCAtari/ALE runs are a plausible independent runtime alternative. Current
+main still needs historical configuration/data migration and bounded feature
+ports; the audit is static evidence, not execution acceptance.
+
 ## Research scope
 
 All existing runs and analyses are exploratory: useful for ideas and broad
