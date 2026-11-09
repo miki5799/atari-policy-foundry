@@ -1,0 +1,18 @@
+{
+  "research_artifacts_required": false,
+  "frozen_research_artifacts": [
+    "MEMORY.md",
+    "LEARNING_REPORT.md"
+  ],
+  "completion": {
+    "required_artifacts": [],
+    "stop_certificate": "none"
+  },
+  "capsule": {
+    "resources": {
+      "AGENTS.md": "configs/scaffolds/templates/AGENTS-v302.md",
+      "MEMORY.md": "configs/scaffolds/templates/MEMORY-opencode-journal.md",
+      "RUN.md": "configs/scaffolds/templates/RUN-v302.md"
+    }
+  }
+}

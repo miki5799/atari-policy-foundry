@@ -1,0 +1,7 @@
+{
+  "backend": "opencode",
+  "backend_options": {
+    "transport": "shell",
+    "context_profile": "legacy"
+  }
+}

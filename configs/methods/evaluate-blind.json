@@ -1,9 +1,12 @@
 {
-  "contract": {
+  "tools": "evaluate_blind",
+  "instructions": "evaluate_blind",
+  "validation": "evaluate_blind",
+  "learner": "codex_information",
+  "parameters": {
     "schema_version": 1,
     "id": "method-evaluate-blind",
     "controller": "autonomous",
-    "backend": "codex",
     "action_repeat": 4,
     "sticky_probability": 0.0,
     "startup_noops": null,
@@ -13,116 +16,10 @@
     "final_max_decisions": 50000,
     "final_timeout_seconds": 7200,
     "final_panel_size": 2,
-    "panels": {
-      "exploration": [
-        0,
-        1
-      ],
-      "validation-a": [
-        [
-          8,
-          9,
-          10,
-          11
-        ]
-      ],
-      "validation-b": [
-        [
-          16,
-          17,
-          18,
-          19
-        ]
-      ]
-    },
-    "policy_format": "single-file",
     "selection": "current-submitted-policy",
-    "research_artifacts_required": false,
-    "capabilities": [
-      "evaluation",
-      "sessions",
-      "public-history"
-    ],
-    "public_api": "baseline-a2",
-    "capsule": {
-      "public_files": [
-        "AGENTS.md",
-        "RUN.md",
-        "GAME.md",
-        "TOOLS.md",
-        "lab.py",
-        "environment.py"
-      ],
-      "resources": {
-        "AGENTS.md": "configs/scaffolds/templates/AGENTS-3f5337e6a578.md",
-        "GAME.md": "configs/games/{{GAME}}/GAME.md",
-        "RUN.md": "configs/scaffolds/templates/RUN-a1cc2444cbc0.md",
-        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md",
-        "TOOLS.md": "configs/scaffolds/templates/TOOLS-3ea737c9bc6d.md",
-        "environment.py": "configs/scaffolds/templates/environment-19623813a521.py",
-        "lab.py": "configs/scaffolds/templates/lab-517e86fb1f7a.py",
-        "trusted/learner-context-qualification.json": "configs/learners/shared/17060f391b86-learner-context-qualification.json",
-        "trusted/learner-model-catalog.json": "configs/learners/shared/b7fef442e226-learner-model-catalog.json",
-        "trusted/learner_context.py": "configs/learners/shared/f597c68c7f16-learner_context.py"
-      }
-    },
-    "panel_contract": {
-      "reusable_kind": "exploration",
-      "max_reusable_seeds": 8,
-      "max_selection_seeds": 8,
-      "max_protected_seeds": 8,
-      "prerequisites": {
-        "validation-b": [
-          "validation-a"
-        ]
-      }
-    },
-    "completion": {
-      "required_artifacts": [],
-      "required_folds": {
-        "validation-a": 1,
-        "validation-b": 1
-      },
-      "stop_certificate": "none"
-    },
     "history_capacity": "bounded-durable-foundation",
     "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
-    "frozen_research_artifacts": [
-      "MEMORY.md",
-      "MODEL.md",
-      "FRONTIERS.md",
-      "STOP.json",
-      "LEARNING_REPORT.md"
-    ],
     "post_final_identity_drift": "report-limitations",
-    "learner_context": {
-      "kind": "isolated-codex-current-paper",
-      "cli_version": "codex-cli 0.160.0",
-      "model_catalog": {
-        "asset": "trusted/learner-model-catalog.json",
-        "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json",
-        "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
-      },
-      "source_adapter": {
-        "asset": "trusted/learner_context.py",
-        "source_path": "research/jaxatari/scaffolds/common/learner_context.py",
-        "sha256": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7"
-      },
-      "qualification": {
-        "asset": "trusted/learner-context-qualification.json",
-        "source_commit": "393103abec904160477d7af1774167aa7024caa6",
-        "source_path": "research/jaxatari/scaffolds/learner-context-qualification.json",
-        "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
-      }
-    },
-    "final_panel_contract": {
-      "kind": "fresh"
-    },
-    "source_runtime_commit": "393103abec904160477d7af1774167aa7024caa6",
-    "source_exporter_contract": "foundation-v1",
-    "return_aggregation": "bounded-complete-panel-primary",
-    "evaluation_protocol": "protected-retained",
-    "termination_contract": "verified-known-owned-tree-current-paper",
     "scaffold_version": "jaxatari-baseline-A3.2-foundation-telemetry-completion.1",
     "scaffold_revision": "jaxatari-baseline-A3.2-foundation-telemetry-completion.1",
     "resource_contract": "native-frames-primary-wall-safety-v1",
@@ -233,28 +130,6 @@
       "template/lab.py": "1528b90fd181ec1c679241a689a3873656fde079a0530a5e4b023fed7043d8b1",
       "template/environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11"
     },
-    "information_contract": {
-      "revision": "experimental-evaluate-only-blind-v1",
-      "arm": "blind",
-      "max_decisions": 2500,
-      "attempts_per_role": 1,
-      "episode_counts": {
-        "exploration": 2,
-        "validation-a": 4,
-        "validation-b": 4
-      }
-    },
-    "information_contract_sha256": "ff6a77831bfa22b4bb4dddc75ba60de6a49480819ae3235ac4a4ccda11de750b",
-    "information_source_closure": {
-      "prepare.py": "a2d65e04f830cb84782e4aba90f8edcc0023cacaa1196b2f0c02e4c4c9f3c303",
-      "common/run_storage.py": "a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0",
-      "common/run_archive.py": "6aaec334ffe6e0e1aeaf4788a3bafba560bc26eb6c910636540e4875c30706e3",
-      "common/run_lifecycle.py": "cac621afcd6c5fb37dfe91292a1cef61de7bd81059160307f7331b87c72eab8a",
-      "common/native_context_lifecycle.py": "a68318af1785854c54a92472ee065fe2c10b3f11a16fe32db6d655b0b15b4576",
-      "common/information_contract.py": "71d81523dad8ab4881fa64c99df72dc5f84fb57ccd3f8b784a9e34dbf303fe05",
-      "common/broker.py": "0e7c25fbacd9b712eee9b4707f87fcfd6613af55e464544fda6b5d23a11dcb08",
-      "common/supervisor.py": "367491757015eb446699393da0b6fba56ccfa9c93ed652cf0f1ab26859f29129"
-    },
     "paper_profile": {
       "profile": {
         "schema_version": 1,
@@ -281,7 +156,13 @@
         "archival": "separate-operational-status"
       },
       "profile_sha256": "4a89bff497e1047b9299750b1a00f38a280d89433d9c8dbc436e29a492a7c72d"
+    },
+    "return_aggregation": "bounded-complete-panel-primary",
+    "capsule": {
+      "resources": {
+        "GAME.md": "configs/games/{{GAME}}/GAME.md",
+        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md"
+      }
     }
-  },
-  "game_overrides": {}
+  }
 }

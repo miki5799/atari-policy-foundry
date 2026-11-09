@@ -1,9 +1,12 @@
 {
-  "contract": {
+  "tools": "a2",
+  "instructions": "a3",
+  "validation": "a2",
+  "learner": "codex_original",
+  "parameters": {
     "schema_version": 1,
     "id": "method-a3",
     "controller": "autonomous",
-    "backend": "codex",
     "action_repeat": 4,
     "sticky_probability": 0.0,
     "startup_noops": null,
@@ -13,122 +16,20 @@
     "final_max_decisions": 200000,
     "final_timeout_seconds": 7200,
     "final_panel_size": 20,
-    "panels": {
-      "exploration": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "validation-a": [
-        [
-          8,
-          9,
-          10,
-          11
-        ],
-        [
-          12,
-          13,
-          14,
-          15
-        ]
-      ],
-      "validation-b": [
-        [
-          16,
-          17,
-          18,
-          19
-        ],
-        [
-          20,
-          21,
-          22,
-          23
-        ]
-      ]
-    },
-    "policy_format": "single-file",
     "selection": "learner-submitted",
-    "research_artifacts_required": false,
-    "capabilities": [
-      "evaluation",
-      "sessions",
-      "public-history"
-    ],
-    "public_api": "baseline-a2",
-    "capsule": {
-      "public_files": [
-        "AGENTS.md",
-        "RUN.md",
-        "GAME.md",
-        "TOOLS.md",
-        "lab.py",
-        "environment.py"
-      ],
-      "resources": {
-        "AGENTS.md": "configs/scaffolds/templates/AGENTS-3f5337e6a578.md",
-        "GAME.md": "configs/games/{{GAME}}/GAME.md",
-        "RUN.md": "configs/scaffolds/templates/RUN-0a1b06af49e6.md",
-        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md",
-        "TOOLS.md": "configs/scaffolds/templates/TOOLS-bb02e66d4384.md",
-        "environment.py": "configs/scaffolds/templates/environment-e8905ad02d5f.py",
-        "lab.py": "configs/scaffolds/templates/lab-eb5924815c3e.py"
-      }
-    },
-    "panel_contract": {
-      "reusable_kind": "exploration",
-      "max_reusable_seeds": 8,
-      "max_selection_seeds": 8,
-      "max_protected_seeds": 8,
-      "prerequisites": {
-        "validation-b": [
-          "validation-a"
-        ]
-      }
-    },
-    "completion": {
-      "required_artifacts": [],
-      "required_folds": {
-        "validation-a": 1,
-        "validation-b": 1
-      },
-      "stop_certificate": "none"
-    },
     "history_capacity": "fixed-512mib",
     "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
-    "frozen_research_artifacts": [
-      "MEMORY.md",
-      "MODEL.md",
-      "FRONTIERS.md",
-      "STOP.json",
-      "LEARNING_REPORT.md"
-    ],
     "post_final_identity_drift": "report-limitations",
-    "final_panel_contract": {
-      "kind": "fresh"
+    "capsule": {
+      "resources": {
+        "GAME.md": "configs/games/{{GAME}}/GAME.md",
+        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md"
+      }
     }
   },
   "game_overrides": {
     "kangaroo": {
-      "final_panel_size": 1,
-      "final_panel_contract": {
-        "kind": "historical-fixed",
-        "seeds": [
-          0
-        ],
-        "allow_development_overlap": true
-      }
+      "final_panel_size": 1
     }
-  },
-  "game_removed": {
-    "frostbite": [
-      "final_panel_contract"
-    ]
   }
 }

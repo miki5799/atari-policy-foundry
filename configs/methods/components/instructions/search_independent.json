@@ -1,0 +1,8 @@
+{
+  "research_artifacts_required": false,
+  "frozen_research_artifacts": [],
+  "completion": {
+    "required_artifacts": [],
+    "stop_certificate": "none"
+  }
+}

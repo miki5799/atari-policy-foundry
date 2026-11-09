@@ -1,0 +1,19 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history",
+    "checkpoints",
+    "predictions",
+    "probe"
+  ],
+  "public_api": "classic-v4",
+  "capsule": {
+    "resources": {
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-v512.md",
+      "environment.py": "configs/scaffolds/templates/environment-v512.py",
+      "lab.py": "configs/scaffolds/templates/lab-v512.py"
+    }
+  }
+}

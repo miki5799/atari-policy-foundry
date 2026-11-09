@@ -1,0 +1,39 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history"
+  ],
+  "public_api": "baseline-a2",
+  "evaluation_protocol": "protected-retained",
+  "information_contract": {
+    "revision": "experimental-evaluate-only-information-v1",
+    "arm": "trajectory",
+    "max_decisions": 2500,
+    "attempts_per_role": 1,
+    "episode_counts": {
+      "exploration": 2,
+      "validation-a": 4,
+      "validation-b": 4
+    }
+  },
+  "information_contract_sha256": "6bc5fdda7f7de97dc3f95b2ef2c65b06d2e5e495dac7cd41c145514f1b52d9cb",
+  "information_source_closure": {
+    "prepare.py": "a2d65e04f830cb84782e4aba90f8edcc0023cacaa1196b2f0c02e4c4c9f3c303",
+    "common/run_storage.py": "a3fbb10e3834b16c90797473c7ce0b97d3c210af57368230f085647633a5c7d0",
+    "common/run_archive.py": "6aaec334ffe6e0e1aeaf4788a3bafba560bc26eb6c910636540e4875c30706e3",
+    "common/run_lifecycle.py": "cac621afcd6c5fb37dfe91292a1cef61de7bd81059160307f7331b87c72eab8a",
+    "common/native_context_lifecycle.py": "a68318af1785854c54a92472ee065fe2c10b3f11a16fe32db6d655b0b15b4576",
+    "common/information_contract.py": "71d81523dad8ab4881fa64c99df72dc5f84fb57ccd3f8b784a9e34dbf303fe05",
+    "common/broker.py": "0e7c25fbacd9b712eee9b4707f87fcfd6613af55e464544fda6b5d23a11dcb08",
+    "common/supervisor.py": "367491757015eb446699393da0b6fba56ccfa9c93ed652cf0f1ab26859f29129"
+  },
+  "capsule": {
+    "resources": {
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-evaluate-trajectory.md",
+      "environment.py": "configs/scaffolds/templates/environment-evaluate-blind.py",
+      "lab.py": "configs/scaffolds/templates/lab-evaluate-blind.py"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "research_artifacts_required": false,
+  "completion": {
+    "required_artifacts": [],
+    "stop_certificate": "none"
+  },
+  "capsule": {
+    "resources": {
+      "AGENTS.md": "configs/scaffolds/templates/AGENTS-a2.md",
+      "RUN.md": "configs/scaffolds/templates/RUN-a2.md"
+    }
+  }
+}

@@ -83,9 +83,8 @@ class Runtime:
             raise ValueError("unsupported native seed mapping")
         if startup_noops is not None:
             expected_start = {"min": 0, "max": 30, "distribution": "uniform", "seed_xor": 0xA57A_2026}
-            if (startup_noops != expected_start or sticky_probability != 0
-                    or native_seed_mapping != "direct"):
-                raise ValueError("natural startup requires uniform 0..30 decisions, its declared stream, direct native seeds and no sticky actions")
+            if startup_noops != expected_start or native_seed_mapping != "direct":
+                raise ValueError("natural startup requires uniform 0..30 decisions, its declared stream and direct native seeds")
         self.startup_noops = None if startup_noops is None else dict(startup_noops)
         self.native_seed_mapping = native_seed_mapping
         self.game = game

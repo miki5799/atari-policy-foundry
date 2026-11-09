@@ -1,0 +1,38 @@
+{
+  "backend": "opencode",
+  "backend_options": {
+    "transport": "native",
+    "context_profile": "legacy",
+    "bridge_contract": {
+      "operations": [
+        "status",
+        "evaluate",
+        "evaluation_job",
+        "history",
+        "probe",
+        "validate_submission",
+        "write_stop"
+      ],
+      "folds": [
+        "exploration",
+        "model-validation",
+        "promotion"
+      ],
+      "exploration_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "required_research_artifacts": [
+        "MODEL.md",
+        "FRONTIERS.md"
+      ],
+      "stop_rule": "v4-voluntary"
+    }
+  }
+}

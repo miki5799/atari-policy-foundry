@@ -1,9 +1,12 @@
 {
-  "contract": {
+  "tools": "opencode_journal",
+  "instructions": "opencode_journal",
+  "validation": "opencode_journal",
+  "learner": "opencode_journal_compact",
+  "parameters": {
     "schema_version": 1,
     "id": "method-opencode-journal-compact",
     "controller": "autonomous",
-    "backend": "opencode",
     "action_repeat": 4,
     "sticky_probability": 0.25,
     "startup_noops": null,
@@ -13,146 +16,15 @@
     "final_max_decisions": 200000,
     "final_timeout_seconds": 7200,
     "final_panel_size": 20,
-    "panels": {
-      "exploration": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "model-validation": [
-        [
-          8,
-          9,
-          10,
-          11
-        ],
-        [
-          12,
-          13,
-          14,
-          15
-        ]
-      ],
-      "promotion": [
-        [
-          16,
-          17,
-          18,
-          19
-        ],
-        [
-          20,
-          21,
-          22,
-          23
-        ]
-      ]
-    },
-    "panel_contract": {
-      "reusable_kind": "exploration",
-      "max_reusable_seeds": 8,
-      "max_selection_seeds": 8,
-      "max_protected_seeds": 8,
-      "prerequisites": {
-        "promotion": [
-          "model-validation"
-        ]
-      }
-    },
-    "completion": {
-      "required_artifacts": [],
-      "required_folds": {},
-      "stop_certificate": "none"
-    },
-    "policy_format": "single-file",
     "selection": "learner-submitted",
-    "research_artifacts_required": false,
-    "capabilities": [
-      "evaluation",
-      "sessions",
-      "public-history",
-      "checkpoints",
-      "predictions",
-      "probe"
-    ],
-    "public_api": "classic-v4",
-    "capsule": {
-      "public_files": [
-        "AGENTS.md",
-        "RUN.md",
-        "GAME.md",
-        "TOOLS.md",
-        "MEMORY.md",
-        "research.py",
-        "lab.py",
-        "environment.py"
-      ],
-      "resources": {
-        "AGENTS.md": "configs/scaffolds/templates/AGENTS-82c4260f5a4d.md",
-        "GAME.md": "configs/games/{{GAME}}/variants/8ba1419cf3db-GAME.md",
-        "MEMORY.md": "configs/scaffolds/templates/MEMORY-e3b0c44298fc.md",
-        "RUN.md": "configs/scaffolds/templates/RUN-fc521b8573b7.md",
-        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md",
-        "TOOLS.md": "configs/scaffolds/templates/TOOLS-3e8c03e811cb.md",
-        "environment.py": "configs/scaffolds/templates/environment-7794de7c03e7.py",
-        "lab.py": "configs/scaffolds/templates/lab-8c7f36a86470.py",
-        "research.py": "configs/scaffolds/templates/research-21fb695f938a.py"
-      }
-    },
     "history_capacity": "fixed-512mib",
     "upstream_commit": "c805a3db961c9d1a503af5791b320965d337b02c",
-    "frozen_research_artifacts": [
-      "MEMORY.md",
-      "MODEL.md",
-      "FRONTIERS.md",
-      "STOP.json",
-      "LEARNING_REPORT.md"
-    ],
     "post_final_identity_drift": "report-limitations",
-    "backend_options": {
-      "transport": "native",
-      "context_profile": "compact",
-      "bridge_contract": {
-        "operations": [
-          "status",
-          "evaluate",
-          "evaluation_job",
-          "history",
-          "probe",
-          "research_extension"
-        ],
-        "folds": [
-          "exploration",
-          "model-validation",
-          "promotion"
-        ],
-        "exploration_seeds": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "required_research_artifacts": [],
-        "stop_rule": "none",
-        "research_methods": [
-          "declare",
-          "result",
-          "context",
-          "submit"
-        ]
+    "capsule": {
+      "resources": {
+        "GAME.md": "configs/games/{{GAME}}/variants/8ba1419cf3db-GAME.md",
+        "SCHEMA.md": "configs/games/{{GAME}}/SCHEMA.md"
       }
-    },
-    "journal_contract": "opencode-reimagined-v1",
-    "journal_failure": "descriptive-current-policy"
-  },
-  "game_overrides": {}
+    }
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "backend": "codex",
+  "learner_context": {
+    "kind": "isolated-codex-a32",
+    "cli_version": "codex-cli 0.160.0",
+    "model_catalog": {
+      "asset": "trusted/learner-model-catalog.json",
+      "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json",
+      "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
+    },
+    "source_adapter": {
+      "asset": "trusted/learner_context.py",
+      "source_path": "research/jaxatari/scaffolds/common/learner_context.py",
+      "sha256": "db945a137494de51b385f28d98389209e2c3b9c8f45d1aed91b93ccf4f397b2f"
+    }
+  },
+  "capsule": {
+    "resources": {
+      "trusted/learner-model-catalog.json": "configs/learners/shared/b7fef442e226-learner-model-catalog.json",
+      "trusted/learner_context.py": "configs/learners/shared/db945a137494-learner_context.py"
+    }
+  }
+}

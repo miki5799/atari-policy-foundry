@@ -1,10 +1,10 @@
 """Grouped research inputs, one defaults resolver, independent evaluations."""
 from copy import deepcopy
 from hashlib import sha256
-import json
 
+from .methods import names as method_names, profile as method_profile
 from .recipes import ResolvedRecipe, canonical, validate_profile
-from .resources import ROOT, game_spec
+from .resources import game_spec
 
 DEFAULT_BUDGET = {'frames': 1_000_000, 'seconds': 7200}
 DEFAULT_LEARNER = {'model': 'gpt-6.1-sol', 'reasoning': 'xhigh'}
@@ -23,32 +23,6 @@ def _object(value, allowed, required=(), label='configuration'):
 def _positive(value, name):
     if type(value) is not int or value <= 0:
         raise ValueError(name + ' must be a positive integer')
-
-
-def method_names():
-    return json.loads((ROOT / 'configs/methods/catalog.json').read_text())['methods']
-
-
-def method_profile(name, game):
-    if name not in method_names():
-        raise ValueError('unknown experiment profile: ' + str(name))
-    game_spec(game)
-    declaration = json.loads((ROOT / 'configs/methods' / (name + '.json')).read_text())
-    profile = deepcopy(declaration['contract'])
-    profile.update(deepcopy(declaration['game_overrides'].get(game, {})))
-    for key in declaration.get('game_removed', {}).get(game, []):
-        profile.pop(key, None)
-    profile['game'] = game
-    # Preserve method-local vocabulary; all new games use the common game documents.
-    for field in ('GAME.md', 'SCHEMA.md'):
-        from .resources import asset
-        try:
-            present = asset(profile, field).is_file()
-        except KeyError:
-            continue
-        if not present:
-            profile['capsule']['resources'][field] = f'configs/games/{{{{GAME}}}}/{field}'
-    return profile
 
 
 def validate_evaluation(value):
@@ -128,8 +102,6 @@ def compile_run(config):
         natural = config['task']['startup'] == 'natural'
         p['startup_noops'] = {'min': 0, 'max': 30, 'distribution': 'uniform', 'seed_xor': 2776244262} if natural else None
         p['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
-        if natural and p['sticky_probability']:
-            raise ValueError('natural startup and sticky actions are separate dynamics conditions')
     learner = config['learner']
     if 'backend' in learner and learner['backend'] != p['backend']:
         raise ValueError('choose an explicit supported backend profile')
@@ -148,6 +120,9 @@ def compile_run(config):
             raise ValueError('select opencode-shell or opencode-native to change tool transport')
         if 'context_view' in learner: options['context_profile'] = learner['context_view']
     if config['workflow'].get('validation') == 'none':
+        if (p.get('information_contract') or p['controller'] == 'controlled-search'
+                or p.get('journal_contract') == 'opencode-reimagined-v1'):
+            raise ValueError('this method protocol fixes validation access')
         kind = p['panel_contract']['reusable_kind']
         p['panels'] = {kind: p['panels'][kind]}
         p['panel_contract']['prerequisites'] = {}

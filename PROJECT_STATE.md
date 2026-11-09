@@ -15,8 +15,9 @@ Start with [the developer workflow](AGENT_START.md),
 
 - Shared game manuals/schema/metadata live in `configs/games/`; trusted bindings
   remain under `src/jaxatari_harness/environments/`.
-- Thirty-two method presets and generic capsule resources cover the 105 retained
-  source declarations in the migration inventory. Instruments, repair,
+- Twenty-two method presets and explicit parameter choices cover the learning
+  contracts of 105 retained source declarations in the migration inventory.
+  Instruments, repair,
   hypotheses, information arms, Codex contexts, OpenCode compositions and S/R
   search remain represented. Pi and technical qualification-only presets are
   outside current research support.
@@ -41,6 +42,20 @@ policy-worker tests. No new real game, model or evaluation runs were performed.
 Existing backend version/qualification constraints remain; this work is not a
 new scientific validation of any method or game. Asterix's trusted substrate is
 retained; its public manual/schema must be supplied before a new learner run.
+
+## Recipe components — 8 November 2026
+
+Presets compose shared tools, instructions, validation and learner components.
+Ten budget/start variants are now explicit parameters; retired names have no
+runtime aliases. The compiler remains the single resolver. Capsules receive
+`CONDITIONS.md` and public client constants from the effective recipe, replacing
+text rewriting and stale fixed budget/fold/horizon statements. Obsolete
+natural-only/IQM final declarations leave active presets; historical evidence
+is unchanged. No real runs or seed reservations were created.
+
+[Changes and focused checks](research/jaxatari/coordination/recipe-components-20261108/RESULT.md).
+This is component/parameter cleanup; it does not implement the separate learner
+convergence decisions below.
 
 ## Consolidation follow-up — 7 November 2026
 

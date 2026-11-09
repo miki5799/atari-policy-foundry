@@ -1,5 +1,5 @@
-from method_fixtures import recipe as resolve
-"""A3/A31 budgets and public history use the common execution core."""
+from jaxatari_harness.configuration import compile_run
+"""A3 budgets and public history use the common execution core."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,12 +23,13 @@ class AFamilyIntegration(unittest.TestCase):
                 broker.public_dispatch({'op': 'experiment', 'method': 'close', 'session': sid}, 'close')
                 return super().run(recipe, capsule, private, broker)
         with tempfile.TemporaryDirectory() as temporary:
-            for family in ('a3', 'a31', 'a32'):
-                recipe = resolve(family, model='fixture', reasoning_effort='fixture')
+            for family,frames in (('a3',1000000),('a3',20000000),('a32',1000000)):
+                recipe = compile_run({'task':{'game':'frostbite'},'experiment':{'profile':family},
+                    'budget':{'frames':frames},'evaluation':None})
                 profile = recipe.as_dict()['profile']
-                run = AutonomousRun(Path(temporary) / family, InspectBackend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
+                run = AutonomousRun(Path(temporary) / (family+str(frames)), InspectBackend(), runtime=ToyRuntime(), policy_factory=Policy, identity_provider=lambda: {'upstream_commit': profile['upstream_commit']})
                 execute(recipe, run)
                 self.assertEqual(run.budget['charged_native_frames'], 32)
-                self.assertEqual(run.budget['native_frame_budget'], 20000000 if family == 'a31' else 1000000)
+                self.assertEqual(run.budget['native_frame_budget'], frames)
                 result = summarize([{'return': 1, 'status': 'completed', 'outcome': 'game_over'}], profile=profile)
                 self.assertEqual('hns_reference_status' in result, True)

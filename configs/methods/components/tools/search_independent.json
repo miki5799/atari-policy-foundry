@@ -1,0 +1,14 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history"
+  ],
+  "public_api": "baseline-a2",
+  "capsule": {
+    "resources": {
+      "KINGKONG_BASE_BRIEF.md": "configs/scaffolds/templates/KINGKONG_BASE_BRIEF-search-independent.md"
+    }
+  }
+}

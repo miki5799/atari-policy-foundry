@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 from jaxatari_harness import assessments, preparation, resources, storage
 from jaxatari_harness.configuration import compile_run, digest, method_profile, method_names
-from jaxatari_harness.capsules import export
+from jaxatari_harness.capsules import export, render
 from jaxatari_harness.execution import execute
 from jaxatari_harness.autonomous import AutonomousRun, LearnerOutcome
 from jaxatari_harness.operations import run_lease
@@ -26,6 +26,7 @@ from jaxatari_harness.runtime_package import available, build, publish, select, 
 
 ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = json.loads((Path(__file__).parent / 'fixtures/method_inventory.json').read_text())
+MIGRATION = json.loads((Path(__file__).parent / 'fixtures/preset_migration.json').read_text())
 SOURCE = 'class Policy:\n    def act(self, observation): return 1\n'
 
 
@@ -71,26 +72,39 @@ class Backend:
 
 
 class Methods(unittest.TestCase):
-    def test_complete_method_and_original_capsule_inventory(self):
-        with tempfile.TemporaryDirectory() as folder:
-            for index, case in enumerate(INVENTORY['cases']):
-                with self.subTest(profile=case['former_profile']):
-                    profile = method_profile(case['method'], case['game'])
-                    validate_profile(profile)
-                    fields = {k:profile[k] for k in INVENTORY['contract_fields'] if k in profile}
-                    self.assertEqual(digest(fields), case['contract_sha256'])
-                    recipe = ResolvedRecipe(canonical({'schema_version':1,'profile':profile}))
-                    hashes = export(recipe, Path(folder)/str(index))
-                    if case['capsule_sha256']:
-                        self.assertEqual(hashes, case['capsule_sha256'])
+    def test_shared_components_preserve_retained_contracts(self):
+        for case in INVENTORY['cases']:
+            if case['method'] not in method_names():
+                continue
+            with self.subTest(profile=case['former_profile']):
+                p = method_profile(case['method'], case['game'])
+                validate_profile(p)
+                fields = {k:p[k] for k in INVENTORY['contract_fields'] if k in p}
+                self.assertEqual(digest(fields), case['contract_sha256'])
+
+    def test_explicit_parameters_cover_all_former_learning_contracts(self):
+        for case in MIGRATION['cases']:
+            with self.subTest(profile=case['former_profile']):
+                p = compile_run(case['config']).as_dict()['profile']
+                fields = {k:p[k] for k in MIGRATION['contract_fields'] if k in p}
+                pc = fields['panel_contract'].copy()
+                kind = pc['reusable_kind'];size = len(p['panels'][kind])
+                protected = [len(f) for n,folds in p['panels'].items() if n!=kind for f in folds]
+                pc.update(max_reusable_seeds=min(pc['max_reusable_seeds'],size),
+                    max_selection_seeds=min(pc['max_selection_seeds'],size),
+                    max_protected_seeds=min(pc['max_protected_seeds'],max(protected,default=0)))
+                fields['panel_contract'] = pc
+                protocol = p.get('evaluation_protocol', 'protected-retained' if kind=='exploration' else 'pool-persisted')
+                fields['evaluation_protocol'] = 'retained' if protocol in ('pool-retained','protected-retained') else protocol
+                self.assertEqual(digest(fields),case['learning_contract_sha256'])
 
     def test_every_method_compiles_and_exports_with_new_defaults(self):
         with tempfile.TemporaryDirectory() as folder:
-            for index, case in enumerate(INVENTORY['cases']):
+            for index, case in enumerate(MIGRATION['cases']):
                 with self.subTest(profile=case['former_profile']):
-                    recipe = compile_run(config(case['method'], case['game']))
+                    recipe = compile_run(case['config'])
                     p = recipe.as_dict()['profile']
-                    self.assertEqual((p['learning_seconds'],p['learning_native_frames']), (7200,1000000))
+                    self.assertEqual((p['learning_seconds'],p['learning_native_frames']), (7200,case['config'].get('budget',{}).get('frames',1000000)))
                     self.assertEqual(compile_run(recipe.as_dict()['run']), recipe)
                     capsule = Path(folder)/str(index)
                     export(recipe, capsule)
@@ -105,12 +119,13 @@ class Methods(unittest.TestCase):
                 (game/name).write_text('Only the toy game public '+name)
             (game/'game.json').write_text(json.dumps({'runtime_class':'ToyGame','native_variation':True,'title':'Toy Game'}))
             with patch.object(resources,'ROOT',root):
-                for method in ('a32','v302','v412','v414','v512','opencode-native'):
+                for method in ('a32','v302','v412','v414','v512','opencode-native','evaluate-blind'):
                     recipe = compile_run(config(method, 'toygame'))
                     capsule = root/method
                     export(recipe,capsule)
                     self.assertEqual((capsule/'GAME.md').read_text(),(game/'GAME.md').read_text())
                     self.assertIn('toygame', (capsule/'RUN.md').read_text().lower())
+                    self.assertIn((game/'SCHEMA.md').read_text(),(capsule/'TOOLS.md').read_text())
 
     def test_overrides_feedback_context_randomness_and_budget_are_independent(self):
         value = config('a32', evaluation=None, learning={'variation':'native','breadth':16})
@@ -130,11 +145,14 @@ class Methods(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             capsule=Path(folder)/'capsule';export(recipe,capsule)
             lab=(capsule/'lab.py').read_text()
-            self.assertIn('15)',lab)
-            conditions=json.loads((capsule/'TOOLS.md').read_text().split('Protected start seeds remain private.\n')[1])
-            self.assertEqual(conditions['reusable_starts'], list(range(16)))
-            self.assertEqual(conditions['protected_fold_sizes'], {'validation-a':[4,4],'validation-b':[4,4]})
-            self.assertNotIn('development_panels',conditions)
+            self.assertIn('STARTS',lab)
+            values={};exec((capsule/'run_conditions.py').read_text(),values)
+            self.assertEqual(values['STARTS'],tuple(range(16)))
+            self.assertEqual(values['FOLDS'],('exploration','validation-a','validation-b'))
+            conditions=(capsule/'CONDITIONS.md').read_text()
+            self.assertIn('"validation-a": [4, 4]',conditions)
+            self.assertIn('20000000 native simulation frames',conditions)
+            self.assertNotIn(str(p['panels']['validation-a'][0]),conditions)
             self.assertNotIn('Sticky-action probability is zero.', (capsule/'TOOLS.md').read_text())
         fixed=config('free',learning={'variation':'fixed'})
         self.assertEqual(compile_run(fixed).as_dict()['profile']['panels']['exploration'],[0])
@@ -143,6 +161,55 @@ class Methods(unittest.TestCase):
                 compile_run({**config(),**bad})
         with self.assertRaisesRegex(ValueError,'native seed variation'):
             compile_run(config(game='donkeykong',learning={'variation':'native','breadth':8}))
+
+    def test_effective_conditions_drive_public_clients_without_prose_rewriting(self):
+        import types
+        from importlib.util import module_from_spec, spec_from_file_location
+        cases = [config('v52',workflow={'validation':'none'},learning={'variation':'fixed'}),
+                 config('v512',workflow={'validation':'none'},learning={'breadth':16}),
+                 config('rollout',experiment={'profile':'rollout','rollout_frames':40000}),
+                 config('v412',learning={'variation':'fixed'})]
+        with tempfile.TemporaryDirectory() as folder:
+            for index,value in enumerate(cases):
+                recipe=compile_run(value);p=recipe.as_dict()['profile']
+                capsule=Path(folder)/str(index);export(recipe,capsule)
+                conditions=types.ModuleType('run_conditions')
+                exec((capsule/'run_conditions.py').read_text(),conditions.__dict__)
+                doc=(capsule/'CONDITIONS.md').read_text()
+                self.assertNotIn('{{', ''.join(render(recipe).values()))
+                if value.get('workflow',{}).get('validation')=='none':
+                    self.assertEqual(conditions.FOLDS,('exploration',))
+                    self.assertIn('No protected validation groups',doc)
+                if p.get('interaction_contract',{}).get('arm')=='rollout':
+                    self.assertEqual(conditions.ROLLOUT_DECISIONS,10000)
+                    self.assertIn('40000 native frames',doc)
+                with patch.dict(sys.modules,{'run_conditions':conditions}):
+                    if p['policy_format']=='python-bundle':
+                        env_spec=spec_from_file_location('environment',capsule/'environment.py')
+                        env=module_from_spec(env_spec)
+                        with patch.dict(sys.modules,{'environment':env}):
+                            env_spec.loader.exec_module(env)
+                            spec=spec_from_file_location('fixture_lab',capsule/'lab.py')
+                            lab=module_from_spec(spec);spec.loader.exec_module(lab)
+                        continue
+                    spec=spec_from_file_location('fixture_lab',capsule/'lab.py')
+                    lab=module_from_spec(spec);spec.loader.exec_module(lab)
+                    if hasattr(lab,'build_parser'):
+                        parser=lab.build_parser()
+                        if value.get('workflow',{}).get('validation')=='none':
+                            with self.assertRaises(SystemExit), patch('sys.stderr'):
+                                parser.parse_args(['evaluate','--fold','promotion'])
+                        if 'environment.py' in p['capsule']['public_files']:
+                            env_spec=spec_from_file_location('fixture_environment',capsule/'environment.py')
+                            env=module_from_spec(env_spec)
+                            with patch.dict(sys.modules,{'lab':lab,'fixture_environment':env}):
+                                env_spec.loader.exec_module(env)
+        for name in ('evaluate-scalar','search-independent','opencode-journal'):
+            with self.assertRaisesRegex(ValueError,'fixes validation'):
+                compile_run(config(name,'kingkong',workflow={'validation':'none'}))
+        journal=render(compile_run(config('opencode-journal')))['CONDITIONS.md']
+        self.assertIn('exact candidate',journal)
+        self.assertIn('"model-validation": 1',journal)
 
     def test_synthetic_learn_freeze_and_separate_evaluation(self):
         from jaxatari_harness.policies import verify_frozen_policy

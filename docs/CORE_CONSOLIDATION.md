@@ -45,8 +45,11 @@ does not maintain a second client implementation. Development panels use
 starts; `assessments.py` owns that boundary. OpenCode uses its JavaScript context
 projection directly.
 
-The 32 retained presets cover all 105 maintained source declarations in the
-migration inventory. The earlier five Pi/technical-qualification catalog entries
+The 22 retained presets and explicit parameter choices cover the learning
+contracts of all 105 maintained source declarations in the migration inventory.
+Methods compose shared tools, instructions, validation and learner components.
+The capsule receives one generated conditions document and client constants.
+The earlier five Pi/technical-qualification catalog entries
 are excluded from research support. Presets share executable paths; game
 exceptions are data in their contracts. Historical manual/schema wording variants
 remain centrally under the corresponding game so consolidation does not silently

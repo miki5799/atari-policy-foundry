@@ -2,12 +2,12 @@
 
 These are method presets, not separate execution paths. A task chooses its game;
 learner, budget, randomness/distributions and independent final evaluation are
-resolved separately. Historical parameter presets remain selectable so their
-conditions are explicit; they do not require another implementation.
+resolved separately. Budget and start-distribution variants use explicit configuration fields rather
+than additional names.
 
 This inventory is the acceptance boundary for consolidation. It maps 105
 maintained declarations from source `7592634e6c79566ac249a192a1e16cd647f3c932`
-to 32 shared method declarations. The previous catalog's 104 entries comprised
+to 22 shared method presets and explicit parameter choices. The previous catalog's 104 entries comprised
 99 retained research entries plus five excluded Pi/technical-qualification
 entries; six additional maintained source files were outside that catalog.
 
@@ -15,8 +15,11 @@ The machine-readable [migration inventory](../tests/consolidation/fixtures/metho
 records every former profile, source identity, semantic-contract digest and,
 where the old exporter supported it, the exact public capsule file hashes.
 It is test evidence, never a launcher registry or compatibility map.
-Tests compare tools, panels, information, contexts, working rules and completion;
-new agreed default budgets are tested separately from original-byte parity.
+The original byte inventory remains historical evidence. Current tests compare
+learning contracts through [explicit migration inputs](../tests/consolidation/fixtures/preset_migration.json),
+including equivalent available-start caps and retained-job protocols. Generated
+conditions and cleaned templates intentionally change capsule bytes; budget and
+final-scoring changes are explicit, with no scientific-equivalence claim.
 
 ## Tools and policy contracts
 
@@ -36,45 +39,35 @@ not implied by the agent backend name.
 
 ## Complete retained preset map
 
-Validation entries below give protected-fold count × starts per fold.
-The linked instruction file is the base AGENTS/brief component; each declaration
-also identifies RUN/TOOLS/public-client resources and sparse game overrides.
-The migration inventory covers those overrides, including manual/schema variants.
+Validation entries below give protected-fold count × starts per fold. Each
+method selects shared `tools`, `instructions`, `validation` and `learner`
+components. The instruction links show research strategy; run-specific
+conditions are generated separately in `CONDITIONS.md`.
 
-| Preset / contract | API; learner/context | Information and instructions | Policy; selection | Validation and completion |
-|---|---|---|---|---|
-| [a2](../configs/methods/a2.json) | `baseline-a2`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [a3](../configs/methods/a3.json) | `baseline-a2`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [a31](../configs/methods/a31.json) | `baseline-a2`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [a32](../configs/methods/a32.json) | `baseline-a2`; codex / isolated | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [a32-deterministic](../configs/methods/a32-deterministic.json) | `baseline-a2`; codex / isolated | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [evaluate-blind](../configs/methods/evaluate-blind.json) | `baseline-a2`; codex / persistent isolated + completion | blind; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; current-submitted-policy | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1 |
-| [evaluate-scalar](../configs/methods/evaluate-scalar.json) | `baseline-a2`; codex / persistent isolated + completion | scalar; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; current-submitted-policy | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1 |
-| [evaluate-trajectory](../configs/methods/evaluate-trajectory.json) | `baseline-a2`; codex / persistent isolated + completion | trajectory; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; current-submitted-policy | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1 |
-| [foundation-voluntary-journal](../configs/methods/foundation-voluntary-journal.json) | `baseline-a2`; codex / persistent isolated | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [free](../configs/methods/free.json) | `baseline-a2`; codex / isolated | free; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [free-broad8](../configs/methods/free-broad8.json) | `baseline-a2`; codex / isolated | free; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [free-deterministic](../configs/methods/free-deterministic.json) | `baseline-a2`; codex / isolated | free; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [free-fixed0](../configs/methods/free-fixed0.json) | `baseline-a2`; codex / isolated | free; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [opencode-journal](../configs/methods/opencode-journal.json) | `classic-v4`; opencode / integrated | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-82c4260f5a4d.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required none |
-| [opencode-journal-compact](../configs/methods/opencode-journal-compact.json) | `classic-v4`; opencode / compact | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-82c4260f5a4d.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required none |
-| [opencode-journal-full](../configs/methods/opencode-journal-full.json) | `classic-v4`; opencode / full | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-82c4260f5a4d.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required none |
-| [opencode-native](../configs/methods/opencode-native.json) | `classic-v4`; opencode / legacy | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-08d3825c168b.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; artifacts MODEL.md, FRONTIERS.md; stop conditional |
-| [opencode-shell](../configs/methods/opencode-shell.json) | `classic-v4`; opencode / legacy | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-08d3825c168b.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; artifacts MODEL.md, FRONTIERS.md; stop conditional |
-| [rollout](../configs/methods/rollout.json) | `baseline-a2`; codex / isolated | rollout; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
-| [rollout-broad8](../configs/methods/rollout-broad8.json) | `baseline-a2`; codex / isolated | rollout; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [rollout-deterministic](../configs/methods/rollout-deterministic.json) | `baseline-a2`; codex / isolated | rollout; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [rollout-fixed0](../configs/methods/rollout-fixed0.json) | `baseline-a2`; codex / isolated | rollout; [instructions](../configs/scaffolds/templates/AGENTS-3f5337e6a578.md) | single-file; learner-submitted | required none |
-| [search-independent](../configs/methods/search-independent.json) | `baseline-a2`; codex / original | S independent; [instructions](../configs/scaffolds/templates/KINGKONG_BASE_BRIEF-20494fa87229.md) | single-file; external-best-V-mean-lowest-slot-tie | validation-a: 1×1; validation-b: 1×1; required none |
-| [search-revision](../configs/methods/search-revision.json) | `baseline-a2`; codex / original | R own previous code + A feedback; [instructions](../configs/scaffolds/templates/KINGKONG_BASE_BRIEF-20494fa87229.md) | single-file; external-best-V-mean-lowest-slot-tie | validation-a: 1×1; validation-b: 1×1; required none |
-| [v302](../configs/methods/v302.json) | `sessions-v3`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-d22d606b51f0.md) | single-file; learner-submitted | required none |
-| [v4](../configs/methods/v4.json) | `classic-v4`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-08d3825c168b.md) | single-file; learner-submitted | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; artifacts MODEL.md, FRONTIERS.md; stop conditional |
-| [v412](../configs/methods/v412.json) | `instruments-v412`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-c11542c6069c.md) | python-bundle; learner-submitted | required none |
-| [v412-deterministic](../configs/methods/v412-deterministic.json) | `instruments-v412`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-c11542c6069c.md) | python-bundle; learner-submitted | required none |
-| [v414](../configs/methods/v414.json) | `hypotheses-v414`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-1e912f93c6db.md) | python-bundle; learner-submitted | required none |
-| [v414-deterministic](../configs/methods/v414-deterministic.json) | `hypotheses-v414`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-1e912f93c6db.md) | python-bundle; learner-submitted | required none |
-| [v512](../configs/methods/v512.json) | `classic-v4`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-08d3825c168b.md) | single-file; learner-submitted | model-validation: 1×4; promotion: 1×4; required model-validation×1, promotion×1; artifacts MODEL.md, FRONTIERS.md; stop conditional |
-| [v52](../configs/methods/v52.json) | `classic-v4`; codex / original | method tool results; [instructions](../configs/scaffolds/templates/AGENTS-901fffe99683.md) | single-file; learner-submitted | promotion: 1×8; required none |
+| Preset | Tools; learner | Research instructions | Protected validation; completion |
+|---|---|---|---|
+| [a2](../configs/methods/a2.json) | `baseline-a2`; `codex_original` | [a2](../configs/scaffolds/templates/RUN-a2.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [a3](../configs/methods/a3.json) | `baseline-a2`; `codex_original` | [a3](../configs/scaffolds/templates/RUN-a2.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [a32](../configs/methods/a32.json) | `baseline-a2`; `codex_isolated` | [a3](../configs/scaffolds/templates/RUN-a2.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [evaluate-blind](../configs/methods/evaluate-blind.json) | `baseline-a2`; `codex_information` | [evaluate_blind](../configs/scaffolds/templates/RUN-evaluate-blind.md) | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1; held finish |
+| [evaluate-scalar](../configs/methods/evaluate-scalar.json) | `baseline-a2`; `codex_information` | [evaluate_blind](../configs/scaffolds/templates/RUN-evaluate-blind.md) | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1; held finish |
+| [evaluate-trajectory](../configs/methods/evaluate-trajectory.json) | `baseline-a2`; `codex_information` | [evaluate_blind](../configs/scaffolds/templates/RUN-evaluate-blind.md) | validation-a: 1×4; validation-b: 1×4; required validation-a×1, validation-b×1; held finish |
+| [foundation-voluntary-journal](../configs/methods/foundation-voluntary-journal.json) | `baseline-a2`; `codex_foundation` | [foundation_voluntary_journal](../configs/scaffolds/templates/RUN-foundation-voluntary-journal.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [free](../configs/methods/free.json) | `baseline-a2`; `codex_isolated` | [a3](../configs/scaffolds/templates/RUN-a2.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [opencode-journal](../configs/methods/opencode-journal.json) | `classic-v4`; `opencode_journal` | [opencode_journal](../configs/scaffolds/templates/RUN-opencode-journal.md) | model-validation: 2×4; promotion: 2×4; exact candidate: model-validation×1, promotion×1; resolved journal; accepted submit |
+| [opencode-journal-compact](../configs/methods/opencode-journal-compact.json) | `classic-v4`; `opencode_journal_compact` | [opencode_journal](../configs/scaffolds/templates/RUN-opencode-journal.md) | model-validation: 2×4; promotion: 2×4; exact candidate: model-validation×1, promotion×1; resolved journal; accepted submit |
+| [opencode-journal-full](../configs/methods/opencode-journal-full.json) | `classic-v4`; `opencode_journal_full` | [opencode_journal](../configs/scaffolds/templates/RUN-opencode-journal.md) | model-validation: 2×4; promotion: 2×4; exact candidate: model-validation×1, promotion×1; resolved journal; accepted submit |
+| [opencode-native](../configs/methods/opencode-native.json) | `classic-v4`; `opencode_native` | [opencode_native](../configs/scaffolds/templates/RUN-opencode-native.md) | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; files MODEL.md, FRONTIERS.md; conditional STOP |
+| [opencode-shell](../configs/methods/opencode-shell.json) | `classic-v4`; `opencode_shell` | [opencode_shell](../configs/scaffolds/templates/RUN-opencode-shell.md) | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; files MODEL.md, FRONTIERS.md; conditional STOP |
+| [rollout](../configs/methods/rollout.json) | `baseline-a2`; `codex_isolated` | [a3](../configs/scaffolds/templates/RUN-a2.md) | validation-a: 2×4; validation-b: 2×4; required validation-a×1, validation-b×1 |
+| [search-independent](../configs/methods/search-independent.json) | `baseline-a2`; `codex_toolfree` | [search_independent](../configs/scaffolds/templates/KINGKONG_BASE_BRIEF-search-independent.md) | validation-a: 1×1; validation-b: 1×1; required none |
+| [search-revision](../configs/methods/search-revision.json) | `baseline-a2`; `codex_toolfree` | [search_independent](../configs/scaffolds/templates/KINGKONG_BASE_BRIEF-search-independent.md) | validation-a: 1×1; validation-b: 1×1; required none |
+| [v302](../configs/methods/v302.json) | `sessions-v3`; `codex_original` | [v302](../configs/scaffolds/templates/RUN-v302.md) | none; required none |
+| [v4](../configs/methods/v4.json) | `classic-v4`; `codex_original` | [v4](../configs/scaffolds/templates/RUN-v4.md) | model-validation: 2×4; promotion: 2×4; required model-validation×1, promotion×1; files MODEL.md, FRONTIERS.md; conditional STOP |
+| [v412](../configs/methods/v412.json) | `instruments-v412`; `codex_original` | [v412](../configs/scaffolds/templates/RUN-v412.md) | none; required none |
+| [v414](../configs/methods/v414.json) | `hypotheses-v414`; `codex_original` | [v414](../configs/scaffolds/templates/RUN-v414.md) | none; required none |
+| [v512](../configs/methods/v512.json) | `classic-v4`; `codex_original` | [v512](../configs/scaffolds/templates/RUN-v512.md) | model-validation: 1×4; promotion: 1×4; required model-validation×1, promotion×1; files MODEL.md, FRONTIERS.md; conditional STOP |
+| [v52](../configs/methods/v52.json) | `classic-v4`; `codex_original` | [v52](../configs/scaffolds/templates/RUN-v52.md) | promotion: 1×8; required none |
 
 ## Contexts and controllers
 
@@ -118,9 +111,23 @@ Learning breadth and evaluation count/distribution can be set independently.
 Explicit changes may legitimately change public conditions; the generated capsule
 records them without copying an entire scaffold.
 
-The older final-scoring/seed declarations remain in preset source data as method
-inventory evidence. New evaluations use the independent protocol described in
+Older `natural-only`, IQM and auxiliary final-panel declarations remain only in
+historical evidence, not active preset data. New evaluations use the independent protocol described in
 [the configuration reference](RUN_CONFIGURATION.md); old result bytes and
 historical estimands are unchanged. Technical capacities are centrally generated,
 not new method variants. No claim of scientific equivalence follows from matching
 resources and contracts alone.
+
+## Component ownership
+
+- Tools own client code, policy format, capabilities and matching API guidance.
+- Instructions own research strategy, artifact obligations and optional journals.
+- Validation owns reusable/protected groups, prerequisites and required folds.
+- Learner components own supported backend/context compositions and trusted inputs.
+- Game documents and bindings remain shared game resources. Run parameters resolve
+  after composition; public conditions are generated once from that resolved recipe.
+
+Only supported presets expose these compositions. New research combinations can
+be added deliberately without restoring historical name branches. External search
+retains its own controller; this step does not integrate new search strategies or
+choose the broader A3.2/Free/Foundation convergence discussed separately.

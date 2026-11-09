@@ -1,0 +1,1656 @@
+{
+  "scope": "Learning contract preservation after preset composition; caps normalized to available starts and equivalent retained-job protocols. Agreed budget, final scoring and rendered prose changes are excluded. No runtime aliases.",
+  "contract_fields": [
+    "public_api",
+    "capabilities",
+    "policy_format",
+    "selection",
+    "panels",
+    "panel_contract",
+    "completion",
+    "sticky_probability",
+    "startup_noops",
+    "native_seed_mapping",
+    "asynchronous_evaluation",
+    "evaluation_protocol",
+    "interaction_contract",
+    "information_contract",
+    "search_contract",
+    "journal_contract",
+    "journal_failure",
+    "backend",
+    "backend_options",
+    "learner_context",
+    "frozen_research_artifacts",
+    "research_artifacts_required",
+    "completion_contract"
+  ],
+  "cases": [
+    {
+      "former_profile": "a2-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "a2"
+        }
+      },
+      "learning_contract_sha256": "024cbe5c3b8c9d06de1c9b41926e58aa0b666052f54952f401ea5f257161d29b"
+    },
+    {
+      "former_profile": "a2-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "a2"
+        }
+      },
+      "learning_contract_sha256": "024cbe5c3b8c9d06de1c9b41926e58aa0b666052f54952f401ea5f257161d29b"
+    },
+    {
+      "former_profile": "a2-kingkong-source-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "a2"
+        }
+      },
+      "learning_contract_sha256": "024cbe5c3b8c9d06de1c9b41926e58aa0b666052f54952f401ea5f257161d29b"
+    },
+    {
+      "former_profile": "a2-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "a2"
+        }
+      },
+      "learning_contract_sha256": "024cbe5c3b8c9d06de1c9b41926e58aa0b666052f54952f401ea5f257161d29b"
+    },
+    {
+      "former_profile": "a2-seaquest-source-v1",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "a2"
+        }
+      },
+      "learning_contract_sha256": "024cbe5c3b8c9d06de1c9b41926e58aa0b666052f54952f401ea5f257161d29b"
+    },
+    {
+      "former_profile": "a3-donkeykong-source-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a3-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a3-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a3-kingkong-source-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a3-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a3-seaquest-source-v1",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "a3"
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-donkeykong-source-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 20
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-kingkong-source-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a31-seaquest-source-v1",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "a3"
+        },
+        "budget": {
+          "frames": 20000000
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 20000000
+        }
+      },
+      "learning_contract_sha256": "bd0bb6ac2acad8edd16f60bba036ad467df1d1b86d7fb70be8630a497ec91cf7"
+    },
+    {
+      "former_profile": "a32-donkeykong-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "a32"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "e58d298532a72848bde7569b3b6782f5d0cd7ed68dd8f5fefb7036c9a4c1868c"
+    },
+    {
+      "former_profile": "a32-donkeykong-source-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "a32-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "a32-kangaroo-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "a32"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "e58d298532a72848bde7569b3b6782f5d0cd7ed68dd8f5fefb7036c9a4c1868c"
+    },
+    {
+      "former_profile": "a32-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "a32-kingkong-source-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "a32-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "a32-seaquest-source-v1",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "a32"
+        }
+      },
+      "learning_contract_sha256": "416782e68d5e5357e51103e88e398284b1a0d1d04e15b560d07f6c17430bd9e1"
+    },
+    {
+      "former_profile": "current-search-independent-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "search-independent"
+        }
+      },
+      "learning_contract_sha256": "70614328b6c0160bf6eb0283ee482a929a66c49bf29a958e5573b853027f932f"
+    },
+    {
+      "former_profile": "current-search-revision-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "search-revision"
+        }
+      },
+      "learning_contract_sha256": "9ec84c840832b0d55027e7c8a1a0d377c42c8c7f69ff245ae1fb067cf93f4387"
+    },
+    {
+      "former_profile": "foundation-voluntary-journal-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "foundation-voluntary-journal"
+        }
+      },
+      "learning_contract_sha256": "ca18d0de238ed732aea9bfa416edd461d9bf13d01ca014515705e5a140519f97"
+    },
+    {
+      "former_profile": "opencode-journal-compact-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "opencode-journal-compact"
+        }
+      },
+      "learning_contract_sha256": "e20c5f06b4ded81e8ebba35a7343748f97447cf3024e4ea8f74ada4c43fcbd9f"
+    },
+    {
+      "former_profile": "opencode-journal-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "opencode-journal"
+        }
+      },
+      "learning_contract_sha256": "538547b4ad5d9d5d487d4d4d54000485d817e712ca609e913f5307328b2ed803"
+    },
+    {
+      "former_profile": "opencode-journal-full-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "opencode-journal-full"
+        }
+      },
+      "learning_contract_sha256": "a18b939e35a8db151872a0065d9727128f79278d959b663189080cd25e7fb40a"
+    },
+    {
+      "former_profile": "opencode-native-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "opencode-native"
+        }
+      },
+      "learning_contract_sha256": "5aac7f97dc1b4c9ffbde16325b6b999302759e2d4092ea4ecc7c4ed55ae91f60"
+    },
+    {
+      "former_profile": "opencode-native-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "opencode-native"
+        }
+      },
+      "learning_contract_sha256": "5aac7f97dc1b4c9ffbde16325b6b999302759e2d4092ea4ecc7c4ed55ae91f60"
+    },
+    {
+      "former_profile": "opencode-native-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "opencode-native"
+        }
+      },
+      "learning_contract_sha256": "5aac7f97dc1b4c9ffbde16325b6b999302759e2d4092ea4ecc7c4ed55ae91f60"
+    },
+    {
+      "former_profile": "opencode-native-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "opencode-native"
+        }
+      },
+      "learning_contract_sha256": "5aac7f97dc1b4c9ffbde16325b6b999302759e2d4092ea4ecc7c4ed55ae91f60"
+    },
+    {
+      "former_profile": "opencode-native-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "opencode-native"
+        }
+      },
+      "learning_contract_sha256": "5aac7f97dc1b4c9ffbde16325b6b999302759e2d4092ea4ecc7c4ed55ae91f60"
+    },
+    {
+      "former_profile": "opencode-shell-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "opencode-shell"
+        }
+      },
+      "learning_contract_sha256": "f00103d05a20bce6e61896b63c15ad074a25b583e8cb56eeabebfbfcaf0c391f"
+    },
+    {
+      "former_profile": "opencode-shell-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "opencode-shell"
+        }
+      },
+      "learning_contract_sha256": "f00103d05a20bce6e61896b63c15ad074a25b583e8cb56eeabebfbfcaf0c391f"
+    },
+    {
+      "former_profile": "opencode-shell-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "opencode-shell"
+        }
+      },
+      "learning_contract_sha256": "f00103d05a20bce6e61896b63c15ad074a25b583e8cb56eeabebfbfcaf0c391f"
+    },
+    {
+      "former_profile": "opencode-shell-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "opencode-shell"
+        }
+      },
+      "learning_contract_sha256": "f00103d05a20bce6e61896b63c15ad074a25b583e8cb56eeabebfbfcaf0c391f"
+    },
+    {
+      "former_profile": "opencode-shell-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "opencode-shell"
+        }
+      },
+      "learning_contract_sha256": "f00103d05a20bce6e61896b63c15ad074a25b583e8cb56eeabebfbfcaf0c391f"
+    },
+    {
+      "former_profile": "paper-autonomous-blind-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "evaluate-blind"
+        }
+      },
+      "learning_contract_sha256": "8184f9eb5ad7015acbafc71dffdd0969e54537e33e987e41c442b584ae503219"
+    },
+    {
+      "former_profile": "paper-autonomous-scalar-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "evaluate-scalar"
+        }
+      },
+      "learning_contract_sha256": "3fb61e51de8ea3bfff7d6f087571793bf1caf26e5dcb9696a6b96f4e2536c61a"
+    },
+    {
+      "former_profile": "paper-autonomous-trajectory-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "evaluate-trajectory"
+        }
+      },
+      "learning_contract_sha256": "950bad6e5649c2b1775d196e9bd79a8d541d90299eac6c04b5470eb3caef84ce"
+    },
+    {
+      "former_profile": "study-experiment-free-donkeykong-broad8-v2",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "2a328302504821014a8435a7b83df798a6cf896780ba32c50ce7205184a80df8"
+    },
+    {
+      "former_profile": "study-experiment-free-donkeykong-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-donkeykong-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-donkeykong-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "free"
+        }
+      },
+      "learning_contract_sha256": "fba7f88a3b72aeafd1064ca52cd1a2cc8a11b9c39dce9eaf89d61c21cbdf2610"
+    },
+    {
+      "former_profile": "study-experiment-free-frostbite-broad8-v2",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "2a328302504821014a8435a7b83df798a6cf896780ba32c50ce7205184a80df8"
+    },
+    {
+      "former_profile": "study-experiment-free-frostbite-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-kangaroo-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-kangaroo-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "free"
+        }
+      },
+      "learning_contract_sha256": "fba7f88a3b72aeafd1064ca52cd1a2cc8a11b9c39dce9eaf89d61c21cbdf2610"
+    },
+    {
+      "former_profile": "study-experiment-free-kingkong-fixed0-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "free"
+        }
+      },
+      "learning_contract_sha256": "fba7f88a3b72aeafd1064ca52cd1a2cc8a11b9c39dce9eaf89d61c21cbdf2610"
+    },
+    {
+      "former_profile": "study-experiment-free-mspacman-broad8-v2",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "2a328302504821014a8435a7b83df798a6cf896780ba32c50ce7205184a80df8"
+    },
+    {
+      "former_profile": "study-experiment-free-mspacman-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-free-seaquest-broad8-v2",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "2a328302504821014a8435a7b83df798a6cf896780ba32c50ce7205184a80df8"
+    },
+    {
+      "former_profile": "study-experiment-free-seaquest-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "free"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8e1602f958d9fcd4b77160f88acb65365cf7d43b59ee2dd927634758c61d9dab"
+    },
+    {
+      "former_profile": "study-experiment-rollout-donkeykong-broad8-v2",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "15af13e5aacc77b51581f2986d72f463a8cb144786abd568885f2df0e7169d41"
+    },
+    {
+      "former_profile": "study-experiment-rollout-donkeykong-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-donkeykong-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-donkeykong-v1",
+      "config": {
+        "task": {
+          "game": "donkeykong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        }
+      },
+      "learning_contract_sha256": "5ba28fc968478690f2fd0688050b0569b8c82bc108d5f06a3258d182fae5bd72"
+    },
+    {
+      "former_profile": "study-experiment-rollout-frostbite-broad8-v2",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "15af13e5aacc77b51581f2986d72f463a8cb144786abd568885f2df0e7169d41"
+    },
+    {
+      "former_profile": "study-experiment-rollout-frostbite-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-kangaroo-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-kangaroo-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "rollout"
+        }
+      },
+      "learning_contract_sha256": "5ba28fc968478690f2fd0688050b0569b8c82bc108d5f06a3258d182fae5bd72"
+    },
+    {
+      "former_profile": "study-experiment-rollout-kingkong-fixed0-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-kingkong-v1",
+      "config": {
+        "task": {
+          "game": "kingkong"
+        },
+        "experiment": {
+          "profile": "rollout"
+        }
+      },
+      "learning_contract_sha256": "5ba28fc968478690f2fd0688050b0569b8c82bc108d5f06a3258d182fae5bd72"
+    },
+    {
+      "former_profile": "study-experiment-rollout-mspacman-broad8-v2",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "15af13e5aacc77b51581f2986d72f463a8cb144786abd568885f2df0e7169d41"
+    },
+    {
+      "former_profile": "study-experiment-rollout-mspacman-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "study-experiment-rollout-seaquest-broad8-v2",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "breadth": 8
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "15af13e5aacc77b51581f2986d72f463a8cb144786abd568885f2df0e7169d41"
+    },
+    {
+      "former_profile": "study-experiment-rollout-seaquest-fixed0-v2",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "rollout"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fresh": 20
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "f50fa37208ea2694e1833c6bf3df317eab85b0962a7db7d25018ee33619c4b48"
+    },
+    {
+      "former_profile": "v302-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v302"
+        }
+      },
+      "learning_contract_sha256": "9bd26d3039e6e4045a9c9b45aea6e4e2a9b566aaaf9ec1c177bfa92e619dfebf"
+    },
+    {
+      "former_profile": "v302-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v302"
+        }
+      },
+      "learning_contract_sha256": "9bd26d3039e6e4045a9c9b45aea6e4e2a9b566aaaf9ec1c177bfa92e619dfebf"
+    },
+    {
+      "former_profile": "v302-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v302"
+        }
+      },
+      "learning_contract_sha256": "9bd26d3039e6e4045a9c9b45aea6e4e2a9b566aaaf9ec1c177bfa92e619dfebf"
+    },
+    {
+      "former_profile": "v302-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v302"
+        }
+      },
+      "learning_contract_sha256": "9bd26d3039e6e4045a9c9b45aea6e4e2a9b566aaaf9ec1c177bfa92e619dfebf"
+    },
+    {
+      "former_profile": "v302-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v302"
+        }
+      },
+      "learning_contract_sha256": "9bd26d3039e6e4045a9c9b45aea6e4e2a9b566aaaf9ec1c177bfa92e619dfebf"
+    },
+    {
+      "former_profile": "v4-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v4"
+        }
+      },
+      "learning_contract_sha256": "4f84f894fb4945054c8ed0af683dc838697a7af6b7dc24e57805645f04c65af6"
+    },
+    {
+      "former_profile": "v4-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v4"
+        }
+      },
+      "learning_contract_sha256": "4f84f894fb4945054c8ed0af683dc838697a7af6b7dc24e57805645f04c65af6"
+    },
+    {
+      "former_profile": "v4-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v4"
+        }
+      },
+      "learning_contract_sha256": "4f84f894fb4945054c8ed0af683dc838697a7af6b7dc24e57805645f04c65af6"
+    },
+    {
+      "former_profile": "v4-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v4"
+        }
+      },
+      "learning_contract_sha256": "4f84f894fb4945054c8ed0af683dc838697a7af6b7dc24e57805645f04c65af6"
+    },
+    {
+      "former_profile": "v4-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v4"
+        }
+      },
+      "learning_contract_sha256": "4f84f894fb4945054c8ed0af683dc838697a7af6b7dc24e57805645f04c65af6"
+    },
+    {
+      "former_profile": "v412-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v412"
+        }
+      },
+      "learning_contract_sha256": "8f974ea011f4e0bc848666040406fa22eb6c4e106f0539aa898dbd148cae84bb"
+    },
+    {
+      "former_profile": "v412-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v412"
+        }
+      },
+      "learning_contract_sha256": "8f974ea011f4e0bc848666040406fa22eb6c4e106f0539aa898dbd148cae84bb"
+    },
+    {
+      "former_profile": "v412-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v412"
+        }
+      },
+      "learning_contract_sha256": "8f974ea011f4e0bc848666040406fa22eb6c4e106f0539aa898dbd148cae84bb"
+    },
+    {
+      "former_profile": "v412-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v412"
+        }
+      },
+      "learning_contract_sha256": "8f974ea011f4e0bc848666040406fa22eb6c4e106f0539aa898dbd148cae84bb"
+    },
+    {
+      "former_profile": "v412-pong-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v412"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "51a7b6e25b0427f687787adf1cb26de56d91f44e46d5dba6c18e4bee5eeda622"
+    },
+    {
+      "former_profile": "v412-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v412"
+        }
+      },
+      "learning_contract_sha256": "8f974ea011f4e0bc848666040406fa22eb6c4e106f0539aa898dbd148cae84bb"
+    },
+    {
+      "former_profile": "v414-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v414-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v414-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v414-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v414-pong-deterministic-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v414"
+        },
+        "workflow": {
+          "validation": "none"
+        },
+        "learning": {
+          "variation": "fixed"
+        },
+        "evaluation": {
+          "starts": {
+            "fixed": 1
+          },
+          "frames": 800000
+        }
+      },
+      "learning_contract_sha256": "8d9934973070ed69eae49b0aa826fdf732898e2ded7d590b3eb94f31dc608abd"
+    },
+    {
+      "former_profile": "v414-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v414-seaquest-source-v1",
+      "config": {
+        "task": {
+          "game": "seaquest"
+        },
+        "experiment": {
+          "profile": "v414"
+        }
+      },
+      "learning_contract_sha256": "dff2814413250155dcb73dacc0cf133a0ec7d54d907dc44a21557aeac4c7f8c8"
+    },
+    {
+      "former_profile": "v512-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v512"
+        }
+      },
+      "learning_contract_sha256": "915e4f47399585cb96c9c156420ee036c4a5220c9352b2f7755d13995ed01c02"
+    },
+    {
+      "former_profile": "v512-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v512"
+        }
+      },
+      "learning_contract_sha256": "915e4f47399585cb96c9c156420ee036c4a5220c9352b2f7755d13995ed01c02"
+    },
+    {
+      "former_profile": "v512-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v512"
+        }
+      },
+      "learning_contract_sha256": "915e4f47399585cb96c9c156420ee036c4a5220c9352b2f7755d13995ed01c02"
+    },
+    {
+      "former_profile": "v512-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v512"
+        }
+      },
+      "learning_contract_sha256": "915e4f47399585cb96c9c156420ee036c4a5220c9352b2f7755d13995ed01c02"
+    },
+    {
+      "former_profile": "v512-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v512"
+        }
+      },
+      "learning_contract_sha256": "915e4f47399585cb96c9c156420ee036c4a5220c9352b2f7755d13995ed01c02"
+    },
+    {
+      "former_profile": "v52-frostbite-source-v1",
+      "config": {
+        "task": {
+          "game": "frostbite"
+        },
+        "experiment": {
+          "profile": "v52"
+        }
+      },
+      "learning_contract_sha256": "f76b7e85e0a342784e699b7fdbaf5c1f6d18c9e0a1f49f1e6eafdf17644d670e"
+    },
+    {
+      "former_profile": "v52-kangaroo-source-v1",
+      "config": {
+        "task": {
+          "game": "kangaroo"
+        },
+        "experiment": {
+          "profile": "v52"
+        }
+      },
+      "learning_contract_sha256": "f76b7e85e0a342784e699b7fdbaf5c1f6d18c9e0a1f49f1e6eafdf17644d670e"
+    },
+    {
+      "former_profile": "v52-montezumarevenge-source-v1",
+      "config": {
+        "task": {
+          "game": "montezumarevenge"
+        },
+        "experiment": {
+          "profile": "v52"
+        }
+      },
+      "learning_contract_sha256": "f76b7e85e0a342784e699b7fdbaf5c1f6d18c9e0a1f49f1e6eafdf17644d670e"
+    },
+    {
+      "former_profile": "v52-mspacman-source-v1",
+      "config": {
+        "task": {
+          "game": "mspacman"
+        },
+        "experiment": {
+          "profile": "v52"
+        }
+      },
+      "learning_contract_sha256": "f76b7e85e0a342784e699b7fdbaf5c1f6d18c9e0a1f49f1e6eafdf17644d670e"
+    },
+    {
+      "former_profile": "v52-pong-source-v1",
+      "config": {
+        "task": {
+          "game": "pong"
+        },
+        "experiment": {
+          "profile": "v52"
+        }
+      },
+      "learning_contract_sha256": "f76b7e85e0a342784e699b7fdbaf5c1f6d18c9e0a1f49f1e6eafdf17644d670e"
+    }
+  ]
+}

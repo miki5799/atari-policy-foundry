@@ -1,0 +1,59 @@
+{
+  "panels": {
+    "exploration": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "validation-a": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "validation-b": [
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ]
+    ]
+  },
+  "panel_contract": {
+    "reusable_kind": "exploration",
+    "max_reusable_seeds": 8,
+    "max_selection_seeds": 8,
+    "max_protected_seeds": 8,
+    "prerequisites": {
+      "validation-b": [
+        "validation-a"
+      ]
+    }
+  },
+  "completion": {
+    "required_folds": {
+      "validation-a": 1,
+      "validation-b": 1
+    }
+  }
+}

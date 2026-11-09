@@ -1,0 +1,25 @@
+{
+  "policy_format": "python-bundle",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history",
+    "checkpoints",
+    "instruments",
+    "repair",
+    "policy-bundle"
+  ],
+  "public_api": "instruments-v412",
+  "capsule": {
+    "resources": {
+      "INSTRUMENTS.md": "configs/scaffolds/templates/INSTRUMENTS-v412.md",
+      "REPAIR.md": "configs/scaffolds/templates/REPAIR-v412.md",
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-v412.md",
+      "environment.py": "configs/scaffolds/templates/environment-v412.py",
+      "instruments.py": "configs/scaffolds/templates/instruments-v412.py",
+      "lab.py": "configs/scaffolds/templates/lab-v412.py",
+      "policy_bundle.py": "configs/scaffolds/templates/policy_bundle-v412.py",
+      "repair.py": "configs/scaffolds/templates/repair-v412.py"
+    }
+  }
+}

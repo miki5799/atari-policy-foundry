@@ -1,0 +1,19 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history",
+    "checkpoints",
+    "predictions",
+    "probe"
+  ],
+  "public_api": "classic-v4",
+  "capsule": {
+    "resources": {
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-opencode-shell.md",
+      "environment.py": "configs/scaffolds/templates/environment-opencode-journal.py",
+      "lab.py": "configs/scaffolds/templates/lab-opencode-journal.py"
+    }
+  }
+}

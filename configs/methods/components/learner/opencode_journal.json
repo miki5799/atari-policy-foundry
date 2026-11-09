@@ -1,0 +1,40 @@
+{
+  "backend": "opencode",
+  "backend_options": {
+    "transport": "native",
+    "context_profile": "integrated",
+    "bridge_contract": {
+      "operations": [
+        "status",
+        "evaluate",
+        "evaluation_job",
+        "history",
+        "probe",
+        "research_extension"
+      ],
+      "folds": [
+        "exploration",
+        "model-validation",
+        "promotion"
+      ],
+      "exploration_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "required_research_artifacts": [],
+      "stop_rule": "none",
+      "research_methods": [
+        "declare",
+        "result",
+        "context",
+        "submit"
+      ]
+    }
+  }
+}

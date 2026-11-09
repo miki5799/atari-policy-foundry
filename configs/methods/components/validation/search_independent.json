@@ -1,0 +1,31 @@
+{
+  "panels": {
+    "exploration": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "validation-a": [
+      [
+        5
+      ]
+    ],
+    "validation-b": [
+      [
+        6
+      ]
+    ]
+  },
+  "panel_contract": {
+    "reusable_kind": "exploration",
+    "max_reusable_seeds": 5,
+    "max_selection_seeds": 3,
+    "max_protected_seeds": 1,
+    "prerequisites": {}
+  },
+  "completion": {
+    "required_folds": {}
+  }
+}

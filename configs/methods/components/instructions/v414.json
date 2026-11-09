@@ -1,0 +1,17 @@
+{
+  "research_artifacts_required": false,
+  "completion": {
+    "required_artifacts": [],
+    "stop_certificate": "none"
+  },
+  "capsule": {
+    "resources": {
+      "AGENTS.md": "configs/scaffolds/templates/AGENTS-v414.md",
+      "FRONTIERS.md": "configs/scaffolds/templates/FRONTIERS-opencode-native.md",
+      "MEMORY.md": "configs/scaffolds/templates/MEMORY-opencode-journal.md",
+      "MODEL.md": "configs/scaffolds/templates/MODEL-opencode-native.md",
+      "RUN.md": "configs/scaffolds/templates/RUN-v414.md",
+      "STOP.json": "configs/scaffolds/templates/STOP-v412.json"
+    }
+  }
+}

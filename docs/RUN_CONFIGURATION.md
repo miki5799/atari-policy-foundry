@@ -31,14 +31,14 @@ Select another method without copying its files:
 ```
 
 [Supported research conditions](SUPPORTED_CONDITIONS.md) describe the full
-method surface. The retained names are presets of contracts and resources,
-not separate launchers. Examples live in `configs/runs/`.
+method surface. The 22 retained names compose shared tools, instructions, validation and learner
+components, without separate launchers. Examples live in `configs/runs/`.
 
 ## Fields
 
 | Group | Fields | Meaning and defaults |
 |---|---|---|
-| `task` | `game` (required), `sticky`, `startup` | Shared game binding/manual; method dynamics unless explicitly overridden. `sticky` is a probability in [0,1]. `startup`: `none` or `natural` (uniform 0–30 repeat-four decisions, direct native seeds, no sticky actions). |
+| `task` | `game` (required), `sticky`, `startup` | Shared game binding/manual; method dynamics unless explicitly overridden. `sticky` is a probability in [0,1]. `startup`: `none` or `natural` (uniform 0–30 repeat-four decisions, direct native seeds). |
 | `learner` | `model`, `reasoning`, `backend`, `context`, `transport`, `context_view` | Defaults: Codex `gpt-6.1-sol` / `xhigh`; OpenCode presets use `openai/gpt-5.6-sol` / `xhigh`. Backend derives from the preset. Ordinary Codex contexts: `original` or `isolated`; persistent instrumented contexts remain in their dedicated presets. OpenCode transport must match shell/native preset; context views: `legacy`, `integrated`, `full`, `compact`, subject to its bridge contract. |
 | `experiment` | `profile`, `rollout_frames` | Default profile `a32`. Optional rollout horizon, positive and divisible by four, for rollout presets only. Instruments, repair and hypothesis testing remain explicit capabilities of their presets. |
 | `feedback` | `mode` | `blind`, `scalar`, `trajectory`, within evaluate-only presets. Their fixed information/panel rules remain intact. |
@@ -67,11 +67,10 @@ technical timeouts, parallelism, source manifests or upload credentials.
 
 `frames` is the per-episode native-frame horizon, divisible by four. Optional
 `sticky` and `startup` override the parent dynamics for this evaluation.
-Natural startup requires sticky probability zero. The generated protocol records
-all effective settings. Evaluation uses complete-panel bounded raw-return
+The generated protocol records all effective settings. Evaluation uses complete-panel bounded raw-return
 scoring; a failed or missing episode cannot silently become a complete score.
-The retained method declarations also record the former final-scoring contracts
-for comparison; historical results are unchanged.
+Former final-scoring contracts remain in the historical inventory, outside active
+method declarations; historical results are unchanged.
 
 ```sh
 python3 tools/evaluate.py inspect configs/evaluations/fresh.json
@@ -89,10 +88,49 @@ Each new learning run retains `recipe.json` (normalized input plus resolved
 contract) and `reservation.json` (run owner, source identity, executables and
 private allocations). The capsule is generated from these inputs. Public files
 receive only allowed game/tool information; private evaluator folds and
-installation configuration stay outside it.
+installation configuration stay outside it. `CONDITIONS.md` states the effective
+budget, dynamics, fold sizes, completion obligations and final protocol. Public
+clients import their reusable starts, available folds and rollout horizon from
+generated `run_conditions.py`; static templates do not repeat these values.
 
 Status and the shared index are generated views of the same lifecycle.
 `config.json` is a reader projection, not a second configuration to edit.
 An automatic final evaluation is linked by `evaluation-link.json` and has its
 own reservation/status/result. Run summaries and frozen policies stay local;
 closed bulk histories can be compressed and remotely archived.
+
+## Presets and explicit parameter variants
+
+A preset is a supported composition, with one level of component references in
+`configs/methods/<name>.json`. Its `tools`, `instructions`, `validation` and
+`learner` entries select shared JSON components under `configs/methods/components/`.
+`parameters` supplies remaining method settings; sparse `game_overrides` supplies
+existing game-specific differences. The compiler applies the run's explicit
+choices and common defaults afterwards. Components are implementation resources,
+not a free-form public mix-and-match language.
+
+Budget/start breadth alone no longer create additional preset names:
+
+```json
+{
+  "task": {"game": "frostbite"},
+  "experiment": {"profile": "free"},
+  "workflow": {"validation": "none"},
+  "learning": {"variation": "fixed"},
+  "evaluation": {"starts": {"fixed": 1}, "frames": 800000}
+}
+```
+
+- Former `a31`: `a3` with `budget.frames: 20000000`. Specify the final horizon
+  independently when reproducing the former 20M-frame final protocol.
+- Former Free/Rollout `fixed0` and `deterministic`: base `free`/`rollout`, no
+  protected validation, fixed learning. `broad8`: breadth eight instead.
+- Former A3.2/v4.1.2/v4.1.4 deterministic presets: the corresponding base preset,
+  fixed learning, no protected validation, explicit dynamics/final protocol as
+  needed. A fixed game and a fixed evaluation are separate choices.
+
+There are no runtime aliases for retired names. The test-only
+[preset migration examples](../tests/consolidation/fixtures/preset_migration.json)
+record explicit inputs for each former declaration. Evaluate-only information
+arms, enforced journal and external S/R search keep their fixed access/validation protocols;
+`workflow.validation: none` is rejected for them.

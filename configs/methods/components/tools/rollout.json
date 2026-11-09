@@ -1,0 +1,16 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history"
+  ],
+  "public_api": "baseline-a2",
+  "capsule": {
+    "resources": {
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-rollout.md",
+      "environment.py": "configs/scaffolds/templates/environment-rollout.py",
+      "lab.py": "configs/scaffolds/templates/lab-rollout.py"
+    }
+  }
+}

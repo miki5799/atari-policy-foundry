@@ -19,7 +19,7 @@ from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends import factory, foundation_codex_context as context
 from jaxatari_harness.backends import foundation_instrumentation as instrumentation
 from jaxatari_harness.backends.codex import CodexBackend
-from jaxatari_harness.capsules import export
+from jaxatari_harness.capsules import export, render
 from jaxatari_harness.execution import execute
 from jaxatari_harness.foundation_telemetry import telemetry_contract
 from test_current_information import Runtime, Policy, SOURCE
@@ -81,9 +81,9 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                 private.mkdir()
                 manifest = export(f.recipe, capsule)
                 assets = f.profile['capsule']['resources']
-                self.assertEqual(set(manifest), set(f.profile['capsule']['public_files']))
+                self.assertEqual(set(manifest), set(f.profile['capsule']['public_files']) | {'CONDITIONS.md','run_conditions.py'})
                 for name in manifest:
-                    self.assertEqual((capsule / name).read_bytes(), resource_text(f.profile, name).encode())
+                    self.assertEqual((capsule / name).read_bytes(), render(f.recipe)[name].encode())
                     self.assertEqual(digest(capsule / name), manifest[name])
                 self.assertEqual(f.config['native_frame_budget'], 100000)
                 self.assertEqual(f.config['evaluation_max_decisions'], 50000)

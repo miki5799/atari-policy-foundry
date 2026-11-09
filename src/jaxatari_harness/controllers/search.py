@@ -19,7 +19,7 @@ from .search_contracts import limits_for
 from ..resources import text
 
 
-BRIEF_SHA256 = "533bd4701a694865336aa3074bc84990e3fdf474d0600a1c926facadd7ebf391"
+BRIEF_SHA256 = "c0823557836a1aec711d793d0ac6c64c41539d9fefc696585ab0eae4933d810a"
 
 
 def validate_profile(profile):
@@ -120,7 +120,9 @@ class SearchRun:
         raw = text(self.profile, "KINGKONG_BASE_BRIEF.md").encode()
         if hashlib.sha256(raw).hexdigest() != BRIEF_SHA256:
             raise ValueError("frozen sanitized shared KingKong brief changed")
-        self.brief = raw.decode("utf-8")
+        from ..capsules import render
+        public = render(recipe)
+        self.brief = public["CONDITIONS.md"] + "\n" + public["KINGKONG_BASE_BRIEF.md"]
         self.generator.validate()
         if self.policy_factory is None:
             from ..policies.policy_process import PolicyProcess

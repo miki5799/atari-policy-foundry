@@ -1,0 +1,20 @@
+{
+  "policy_format": "single-file",
+  "capabilities": [
+    "evaluation",
+    "sessions",
+    "public-history",
+    "checkpoints",
+    "probe"
+  ],
+  "public_api": "sessions-v3",
+  "asynchronous_evaluation": true,
+  "evaluation_protocol": "pool-retained",
+  "capsule": {
+    "resources": {
+      "TOOLS.md": "configs/scaffolds/templates/TOOLS-v302.md",
+      "environment.py": "configs/scaffolds/templates/environment-v302.py",
+      "lab.py": "configs/scaffolds/templates/lab-v302.py"
+    }
+  }
+}

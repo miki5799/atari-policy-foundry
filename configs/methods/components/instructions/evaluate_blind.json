@@ -1,0 +1,21 @@
+{
+  "research_artifacts_required": false,
+  "frozen_research_artifacts": [
+    "MEMORY.md",
+    "MODEL.md",
+    "FRONTIERS.md",
+    "STOP.json",
+    "LEARNING_REPORT.md"
+  ],
+  "termination_contract": "verified-known-owned-tree-current-paper",
+  "completion": {
+    "required_artifacts": [],
+    "stop_certificate": "none"
+  },
+  "capsule": {
+    "resources": {
+      "AGENTS.md": "configs/scaffolds/templates/AGENTS-a2.md",
+      "RUN.md": "configs/scaffolds/templates/RUN-evaluate-blind.md"
+    }
+  }
+}

@@ -94,8 +94,6 @@ def reserve(config, run, evaluation_id, *, python):
             natural = config['startup'] == 'natural'
             profile['startup_noops'] = {'min':0,'max':30,'distribution':'uniform','seed_xor':2776244262} if natural else None
             profile['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
-        if profile.get('startup_noops') and profile['sticky_probability']:
-            raise ValueError('natural startup requires sticky probability zero')
         from .evaluation_foundation import contract
         profile.update(final_panel_size=len(seeds), final_max_decisions=config['frames'] // 4,
             final_episode_native_frames=config['frames'], final_timeout_seconds=7200,
