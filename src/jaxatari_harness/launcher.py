@@ -74,7 +74,8 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
             identity_provider=identity_provider)
     result = execute_registered(recipe, run, reservation)
     protocol = recipe.as_dict().get('run', {}).get('evaluation')
-    if protocol and result.get('status') in ('completed', 'completed_with_limitations'):
+    if (protocol and result.get('status') in ('completed', 'completed_with_limitations')
+            and result.get('policy_status') != 'no_evaluable_policy'):
         from . import assessments
         evaluation = assessments.reserve(protocol, directory, reservation['run_id'] + '-evaluation',
                                          python=reservation['python'])

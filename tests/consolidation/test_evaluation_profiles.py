@@ -1,5 +1,4 @@
 """Only evaluation profile differences; fake policies/runtime, no game frames."""
-from concurrent.futures import Future
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -43,6 +42,7 @@ class EvaluationProfiles(unittest.TestCase):
             profile={}, protected_folds=protected,
             development_folds=SimpleNamespace(reusable_kind="exploration" if protected else "development_pool"), deadline=time.time() + 60, frame_budget=100_000,
             private=Path(temporary.name), experiments=SimpleNamespace(db=database),
+            finish_request=None, durable=None, telemetry=None,
             runtime=FakeRuntime(), generation=0,
         )
 
@@ -105,93 +105,25 @@ class EvaluationProfiles(unittest.TestCase):
                          ("validation-a-1", [8], 3))
         self.assertNotIn("max_steps", result)
 
-    def test_invalid_limits_and_record_quota_are_rejected_before_protected_claim(self):
+    def test_invalid_limits_and_active_quota_are_rejected_before_protected_claim(self):
         _, evaluations, trace, _, _ = self.make_evaluations(True)
         request = dict(source="valid", fold="validation-a", max_decisions=0)
         with self.assertRaisesRegex(ExperimentError, "invalid decision limit"):
             evaluations.submit(request, "request")
         self.assertEqual(trace, [("selection", "validation-a", False)])
         trace.clear()
-        evaluations.MAX_JOBS = 0
-        with self.assertRaisesRegex(ExperimentError, "record quota"):
+        evaluations.MAX_ACTIVE_JOBS = 0
+        with self.assertRaisesRegex(ExperimentError, "active evaluation quota"):
             evaluations.submit(dict(request, max_decisions=3), "request")
         self.assertEqual(trace, [("selection", "validation-a", False)])
 
-    def test_exploration_and_rich_submission_skip_protected_preflight(self):
+    def test_exploration_and_rich_submissions_both_preflight(self):
         for protected in (True, False):
             with self.subTest(protected=protected):
                 _, evaluations, trace, _, _ = self.make_evaluations(protected)
-                evaluations.MAX_JOBS = 0 if not protected else 32
                 key = "max_decisions" if protected else "max_steps"
-                result = evaluations.submit(dict(source="invalid", **{key: 3}), "request")
-                expected = ([("selection", "exploration", False), ("selection", "exploration", True)]
-                            if protected else [("seeds", None)])
-                self.assertEqual(trace, expected)
-                self.assertEqual(result[key], 3)
-                self.assertEqual("fold" in result, protected)
-
-    def test_completed_results_follow_profile_retention_and_counter_contract(self):
-        for protected in (True, False):
-            with self.subTest(protected=protected):
-                broker, evaluations, _, events, settlements = self.make_evaluations(protected)
-                limit_key, count_key = (("max_decisions", "decisions") if protected
-                                        else ("max_steps", "steps"))
-                submitted = evaluations.submit(dict(source="valid", **{limit_key: 3}), "request")
-                token = submitted["job"]
-                if protected:
-                    with self.assertRaisesRegex(ExperimentError, "cancel and wait"):
-                        evaluations.dispatch(dict(method="release", job=token), "request")
-                job = evaluations.jobs[token]
-                seed = job["pending"].pop()
-                episode = evaluations._episode(job, seed)
-                self.assertEqual(episode[count_key], 2)
-                self.assertNotIn("steps" if protected else "decisions", episode)
-                self.assertEqual(settlements, [(12, 8, False)])
-                future = Future()
-                future.set_result(episode)
-                job["tasks"][seed] = future
-                evaluations.pump()
-                result = evaluations.result(token)
-                self.assertEqual(result["status"], "completed")
-                self.assertEqual(result["episodes"], [episode])
-                stored = broker.experiments.db.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0]
-                self.assertEqual(stored, 0 if protected else 1)
-                self.assertEqual(token in evaluations.jobs, protected)
-                self.assertEqual(events[-1]["type"], "async_evaluation_completed" if protected
-                                 else "evaluation_completed")
-                evaluations.pump()
-                self.assertEqual(len(events), 2)
-                broker.generation = 1
-                self.assertEqual(evaluations.result(token)["budget"], {"generation": 1})
-                if protected:
-                    self.assertIsNone(job["source"])
-                    evaluations.MAX_JOBS = 1
-                    with self.assertRaisesRegex(ExperimentError, "record quota"):
-                        evaluations.submit(dict(source="valid", max_decisions=3), "request")
-                    self.assertEqual(evaluations.dispatch(dict(method="release", job=token), "request"),
-                                     {"released": True})
-                    with self.assertRaisesRegex(ExperimentError, "unknown evaluation job"):
-                        evaluations.result(token)
-                else:
-                    with self.assertRaisesRegex(ExperimentError, "unknown evaluation operation"):
-                        evaluations.dispatch(dict(method="release", job=token), "request")
-                    self.assertEqual(evaluations.cancel(token), {"cancellation_requested": False})
-
-
-    def test_reusable_seed_jobs_can_be_retained_without_protected_folds(self):
-        broker, old, _, _, _ = self.make_evaluations(False)
-        broker.profile={'evaluation_protocol':'pool-retained'}
-        evaluations=Evaluations(broker,old.policy_factory)
-        evaluations.pool=FakePool();evaluations._schedule=lambda:None
-        result=evaluations.submit({'source':'valid','seeds':[0],'max_decisions':1},'fixture')
-        self.assertNotIn('fold',result);self.assertIn('max_decisions',result)
-        token=result['job'];job=evaluations.jobs[token]
-        job['pending']=[];job['rows']={0:{'result':{'seed':0,'status':'completed','return':1,'decisions':1}}}
-        evaluations.pump()
-        self.assertIn(token,evaluations.jobs)
-        self.assertEqual(evaluations.result(token)['status'],'completed')
-        self.assertEqual(evaluations.dispatch({'method':'release','job':token},'release'),{'released':True})
-        self.assertNotIn(token,evaluations.jobs)
-
-if __name__ == "__main__":
-    unittest.main()
+                with self.assertRaisesRegex(ExperimentError, "initialization/reset failed"):
+                    evaluations.submit(dict(source="invalid", **{key: 3}), "request")
+                self.assertEqual(trace[-3:], [("policy", "invalid"), ("reset", "invalid"),
+                                               ("close", "invalid")])
+                self.assertEqual(evaluations.jobs, {})

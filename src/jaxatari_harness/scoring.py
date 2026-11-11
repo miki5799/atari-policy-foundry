@@ -1,0 +1,54 @@
+"""Two explicit return objectives; one complete-panel result contract.
+
+No family names, historical IQM rules or available-case promotion to success.
+"""
+from collections import Counter
+import math
+
+
+def score_panel(rows, seeds, *, metric, frames=None):
+    if metric not in ('horizon_return', 'episode_return'):
+        raise ValueError('explicit horizon_return or episode_return required')
+    if metric == 'horizon_return' and (type(frames) is not int or frames <= 0 or frames % 4):
+        raise ValueError('horizon_return requires a positive repeat-four frame horizon')
+    if metric == 'episode_return' and frames is not None:
+        raise ValueError('episode_return has no scoring horizon')
+    if not seeds or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds) or len(set(seeds)) != len(seeds):
+        raise ValueError('explicit distinct uint32 panel starts required')
+    episodes = []
+    for row in rows:
+        end = row.get('outcome')
+        natural = end in ('game_over', 'natural_terminal')
+        horizon = end in ('decision_guard', 'frame_guard', 'frame_horizon', 'decision_horizon')
+        policy_frames = row.get('native_frames', 0) - row.get('startup_native_frames', 0)
+        decisions = row.get('decisions', row.get('steps', 0))
+        accounting = (type(policy_frames) is int and type(decisions) is int and
+                      ((decisions == 0 and policy_frames == 0 and natural) or
+                       (decisions > 0 and (decisions - 1) * 4 < policy_frames <= decisions * 4)))
+        reached = natural or (metric == 'horizon_return' and horizon and
+                              policy_frames == frames and decisions * 4 == frames)
+        if metric == 'horizon_return' and policy_frames > frames:
+            reached = False
+        value = row.get('return')
+        valid = (row.get('status') == 'completed' and not row.get('error') and accounting and reached
+                 and type(value) in (int, float) and math.isfinite(value))
+        observed = value if valid or decisions > 0 else None
+        episodes.append({**row, 'episode_end': 'natural' if natural else 'horizon' if horizon else end or 'unknown',
+                         'policy_native_frames': policy_frames, 'scoring_eligible': valid,
+                         'observed_prefix_return': observed, 'bounded_return': value if valid else None,
+                         'return_scope': ('natural_episode' if natural else 'declared_horizon') if valid else 'incomplete_prefix'})
+    counts = Counter(row['seed'] for row in episodes if type(row.get('seed')) is int)
+    expected = set(seeds)
+    matching = len(episodes) == len(seeds) and all(counts[seed] == 1 for seed in expected)
+    values = [row['return'] for row in episodes if row['scoring_eligible']
+              and type(row.get('seed')) is int and row['seed'] in expected and counts[row['seed']] == 1]
+    complete = matching and len(values) == len(seeds)
+    mean = sum(values) / len(values) if values else None
+    return {'status': 'completed' if complete else 'completed_with_limitations',
+            'episodes': episodes, 'expected_episodes': len(seeds),
+            'episode_end_counts': dict(Counter(row['episode_end'] for row in episodes)),
+            'scoring': {'metric': metric, 'frames': frames, 'status': 'complete' if complete else 'incomplete',
+                        'primary_mean': mean if complete else None, 'planned_denominator': len(seeds),
+                        'valid_n': len(values),
+                        'available_case_mean': mean, 'available_case_scope': 'Descriptive subset only',
+                        'panel_identity_complete': matching}}

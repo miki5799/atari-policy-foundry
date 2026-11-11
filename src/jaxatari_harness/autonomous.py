@@ -11,11 +11,11 @@ import time
 from typing import Protocol
 
 from .broker import Broker, write_json
-from .contracts import validate_completion
+from .completion import stage_policy, validate_staged_policy
 from .capsules import export
 from .execution import FrozenPolicy
 from .identity import snapshot
-from .policies.policy_bundle import freeze_policy, freeze_single_source, verify_frozen_policy
+from .policies.policy_bundle import verify_frozen_policy
 
 
 @dataclass(frozen=True)
@@ -94,11 +94,16 @@ class AutonomousRun:
         self.outcome = self.backend.run(self.recipe, self.capsule, self.private, self.broker)
         if not isinstance(self.outcome, LearnerOutcome):
             raise TypeError('backend must return a terminal learner outcome')
-        self.broker.close()
-        self.broker_closed = True
-        self.budget = self.broker.status()
+        self.close_broker()
+        journal = self.broker.journal
+        if (self.outcome.exit_code != 0 and not self.outcome.deadline_reached
+                and self.broker.finish_request is None and not (journal and journal.accepted_submission)):
+            raise RuntimeError("learner exited unsuccessfully before policy submission")
 
     def freeze(self):
+        if (self.budget.get('durable_checkpoint_failed') or
+                self.budget.get('uncertain_charged_native_frames', 0)):
+            raise RuntimeError('learning accounting could not be finalized')
         capture = getattr(self.backend, 'native_capture', None)
         if capture is not None:
             capture.check()
@@ -106,81 +111,80 @@ class AutonomousRun:
                 raise RuntimeError('native capture writers are not closed')
         if self.identity_provider() != self.runtime_identity:
             raise ValueError("trusted runtime changed during learning")
-        self.held_finish_evidence = None
-        if getattr(self.broker, 'completion_contract', None) is not None:
-            from .completion import verify_closed
-            self.held_finish_evidence = verify_closed(self.broker, self.capsule)
         journal = self.broker.journal
-        self.frozen = self.private/'frozen'
-        if journal is None:
-            self.completion_evidence = validate_completion(
-                self.capsule, initial_artifact_hashes=self.manifest,
-                budget=self.budget, learner_exit_code=self.outcome.exit_code,
-                panels=self.broker.development_folds, contract=self.profile['completion'])
-            self.policy_manifest = freeze_policy(self.capsule, self.frozen,
-                                                policy_contract=self.profile['policy_format'])
+        submitted = self.broker.finish_request
+        accepted = journal.accepted_policy if journal else None
+        self.frozen = self.private / 'frozen'
+        staged = self.private / 'submitted-policy'
+        if submitted is not None:
+            policy_error = submitted['policy_error']
+            reason = 'accepted_submission'
         else:
-            accepted = journal.accepted_policy
-            certificate = journal.accepted_submission
-            self.completion_evidence = {
-                'version':'opencode-reimagined-v1',
-                'status':'accepted' if accepted else 'not_accepted',
-                'completion_reason':('accepted_submission' if accepted else
-                    'budget_stop' if self.outcome.deadline_reached else 'learner_exit_without_accepted_submission'),
-                'accepted_submission':certificate,
-                'evaluation_role':'confirmatory_for_accepted_artifact' if accepted else 'descriptive_contract_failure'}
-            if accepted is not None:
-                self.policy_manifest = freeze_single_source(accepted.source, self.frozen)
-                if self.policy_manifest['packed_sha256'] != certificate['policy_sha256']:
-                    raise ValueError('accepted private source differs from frozen policy')
-            else:
-                self.policy_manifest = freeze_policy(self.capsule, self.frozen, policy_contract='single-file')
+            policy_error = stage_policy(self.capsule, staged, policy_contract=self.profile['policy_format'],
+                                        source=accepted.source if accepted else None)
+            reason = ('accepted_submission' if accepted else 'budget_stop' if self.outcome.deadline_reached
+                      else 'learner_exit')
+        self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
+        if submitted is not None:
+            self.completion_evidence['request_id'] = submitted['request_id']
+        if journal is not None:
+            self.completion_evidence['accepted_submission'] = journal.accepted_submission
+        if policy_error is None:
+            manifest = validate_staged_policy(staged, self.broker.policy_factory)
+            if isinstance(manifest, str):
+                policy_error = manifest
+        if policy_error is not None:
+            self.completion_evidence.update(status='no_evaluable_policy', policy_error=policy_error)
+            return None
+        if accepted and manifest['packed_sha256'] != journal.accepted_submission['policy_sha256']:
+            raise ValueError('accepted private source differs from staged policy')
+        self.policy_manifest = manifest
         self.research_hashes = {}
         for name in self.profile.get('frozen_research_artifacts', []):
             source = self.capsule/name
             if source.is_file():
                 data = source.read_bytes()
-                (self.frozen/name).write_bytes(data)
+                (staged/name).write_bytes(data)
                 self.research_hashes[name] = hashlib.sha256(data).hexdigest()
         if journal is not None:
             for name in ('research-ledger.jsonl','accepted-submission.json'):
                 source = self.private/name
                 if source.is_file():
                     data = source.read_bytes()
-                    (self.frozen/name).write_bytes(data)
+                    (staged/name).write_bytes(data)
                     self.research_hashes[name] = hashlib.sha256(data).hexdigest()
             self.completion_evidence['ledger_sha256'] = self.research_hashes.get('research-ledger.jsonl')
         policy = self.frozen/'policy.py'
-        self.frozen_policy = FrozenPolicy(str(policy), hashlib.sha256(policy.read_bytes()).hexdigest(),
+        self.frozen_policy = FrozenPolicy(str(policy), self.policy_manifest['packed_sha256'],
                                           self.profile['policy_format'])
-        write_json(self.frozen/'freeze.json', {'recipe_sha256':self.recipe.sha256,
+        write_json(staged/'freeze.json', {'recipe_sha256':self.recipe.sha256,
             'policy_sha256':self.frozen_policy.sha256,'policy_manifest':self.policy_manifest,
             'learning_budget':self.budget,'learner_exit_code':self.outcome.exit_code,
             'deadline_reached':self.outcome.deadline_reached,
-            'completion':self.completion_evidence, 'held_finish':self.held_finish_evidence,
+            'completion':self.completion_evidence,
             'research_artifact_sha256':self.research_hashes})
+        if not verify_frozen_policy(staged, self.policy_manifest):
+            raise ValueError('staged policy changed before freeze')
+        staged.rename(self.frozen)
         return self.frozen_policy
 
     def evaluate_final(self, policy):
-        """Finish learning; the shared launcher owns independent evaluation."""
-        if not verify_frozen_policy(self.frozen, self.policy_manifest):
-            raise ValueError('frozen policy changed before learning completion')
-        held = self.held_finish_evidence is not None
-        limited = self.outcome.exit_code != 0 and not self.outcome.deadline_reached and not held
-        result = {'status': 'completed_with_limitations' if limited else 'completed',
-                  'scope': 'learning-only', 'evaluation': 'separate',
-                  'learner_status': 'ready_stopped' if held else 'deadline_interrupted' if self.outcome.deadline_reached else 'failed' if limited else 'succeeded',
-                  'policy_sha256': policy.sha256}
-        if self.broker.journal is not None:
-            result['research_contract'] = self.completion_evidence
-            if self.completion_evidence['status'] != 'accepted':
-                result['status'] = 'completed_with_limitations'
-        return result
+        """The shared launcher owns independent evaluation."""
+        if policy is None:
+            return {'status': 'completed_with_limitations', 'scope': 'learning-only',
+                    'evaluation': 'unavailable', 'policy_status': 'no_evaluable_policy',
+                    'completion': self.completion_evidence}
+        reason = self.completion_evidence['completion_reason']
+        learner_status = {'accepted_submission': 'submitted', 'budget_stop': 'deadline_interrupted',
+                          'learner_exit': 'succeeded'}[reason]
+        return {'status': 'completed', 'scope': 'learning-only', 'evaluation': 'separate',
+                'learner_status': learner_status, 'policy_sha256': policy.sha256}
 
     def complete(self, policy, result):
-        write_json(self.private/'result.json', {**result,'recipe_sha256':self.recipe.sha256,
-            'policy_sha256':policy.sha256,'learner_exit_code':self.outcome.exit_code})
-        write_json(self.private/'status.json', {'state':result.get('status','completed'),'learner_exit_code':self.outcome.exit_code})
+        write_json(self.private/'result.json', {**result, 'recipe_sha256':self.recipe.sha256,
+            'learner_exit_code':self.outcome.exit_code, 'learning_budget':self.budget})
+        write_json(self.private/'status.json', {'state':result['status'], 'learner_exit_code':self.outcome.exit_code,
+                                               'budget':self.budget})
 
     def failed(self, phase, error):
         self._failure = (phase, type(error).__name__)
@@ -189,11 +193,15 @@ class AutonomousRun:
                                                     'message':str(error)})
             write_json(self.private/'status.json', {'state':'failed','phase':phase})
 
+    def close_broker(self):
+        if self.broker is not None and not self.broker_closed:
+            self.broker.close()
+            self.broker_closed = True
+            self.budget = self.broker.status()
+
     def close(self):
         try:
-            if self.broker is not None and not self.broker_closed:
-                self.broker.close()
-                self.broker_closed = True
+            self.close_broker()
             if self.telemetry is not None and not self._terminal_event:
                 self._terminal_event = True
                 if self.broker is not None:

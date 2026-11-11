@@ -105,31 +105,6 @@
       "common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
       "common/completion.py": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696"
     },
-    "completion_revision": "a3.2-held-finish.1",
-    "completion_contract": {
-      "protocol": "held-finish-ready-v1",
-      "request": "hold-tool-without-success-response",
-      "voluntary_under_frame_ceiling": true,
-      "policy": "current-single-file-policy.py-sha256",
-      "admission": "reject-active-jobs-then-stop-new-learning-requests-and-reservations",
-      "closure": "existing-known-live-owned-tree-stop-only",
-      "freeze": "closed-stable-accounting-no-pending-or-uncertain-and-same-current-policy",
-      "natural_native_exit": "unqualified-fail-closed",
-      "automatic_retry_or_resume": false
-    },
-    "completion_contract_sha256": "1229acc8ba29f23736cc220c6d6ffc754300c172f3ecad9b3519884cdbc973f4",
-    "completion_source_closure": {
-      "prepare.py": "a2d65e04f830cb84782e4aba90f8edcc0023cacaa1196b2f0c02e4c4c9f3c303",
-      "common/completion.py": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
-      "common/broker.py": "0e7c25fbacd9b712eee9b4707f87fcfd6613af55e464544fda6b5d23a11dcb08",
-      "common/supervisor.py": "367491757015eb446699393da0b6fba56ccfa9c93ed652cf0f1ab26859f29129",
-      "common/telemetry_contract.py": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
-      "template/AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
-      "template/RUN.md": "550f18db40101ea4562e6f343cbed0d4063c70156c9729f702fcd0076938375d",
-      "template/TOOLS.md": "8355858734002e7860c8b811705b76c516e54d7ff8da7ae2643bfb27474e261a",
-      "template/lab.py": "1528b90fd181ec1c679241a689a3873656fde079a0530a5e4b023fed7043d8b1",
-      "template/environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11"
-    },
     "paper_profile": {
       "profile": {
         "schema_version": 1,

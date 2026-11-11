@@ -22,7 +22,6 @@ from .foundation_telemetry import BoundedEventWriter, TelemetryFailure, telemetr
 from . import completion
 from .capabilities.information import InformationBoundary
 from .capabilities.interaction import InteractionBoundary
-from .evaluation_foundation import scored_episode, scored_panel
 import hashlib
 
 
@@ -38,10 +37,6 @@ def write_json(path, data):
         temp.replace(path)
     finally:
         temp.unlink(missing_ok=True)
-
-
-class PolicyValidationError(ValueError):
-    """Fixed public preflight failure without privileged details."""
 
 
 class Broker:
@@ -83,14 +78,8 @@ class Broker:
                 raise ValueError("Foundation telemetry requires its matching lifecycle-owned bounded writer")
         elif telemetry is not None:
             raise ValueError("bounded broker telemetry requires an explicit Foundation telemetry contract")
-        self.completion_contract = self.profile.get("completion_contract")
-        if self.completion_contract is not None and (self.completion_contract != completion.contract()
-                or self.storage_contract is None or self.telemetry_contract is None):
-            raise ValueError("Held finish requires its explicit fresh durable/instrumented composition")
         self.finish_request = None
         selected_information = self.profile.get("information_contract")
-        if selected_information is not None and self.completion_contract is None:
-            raise ValueError("Information contrast requires fresh held-finish, without resume")
         self.information = (InformationBoundary(selected_information, self.profile["panels"],
                                                self.profile["learning_native_frames"], profile=self.profile)
                             if selected_information is not None else None)
@@ -220,8 +209,9 @@ class Broker:
             limit = request.get("max_decisions", 3000)
             if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:
                 raise ExperimentError("invalid decision limit")
-            chunk = self.experiments.ACTION_CHUNK if op == "evaluate" else self.evaluations.CHUNK
-            return len(selection.seeds) * ((limit + chunk - 1) // chunk)
+            chunk = self.evaluations.CHUNK
+            return len(selection.seeds) * ((limit + chunk - 1) // chunk +
+                                           int(self.profile.get("startup_noops") is not None))
         return int(op == "experiment" and request.get("method") == "steps")
 
     def release_telemetry_admission(self, rid):
@@ -234,18 +224,16 @@ class Broker:
         capabilities = set(self.profile['capabilities'])
         if self.interaction is not None and self.interaction.arm == "rollout":
             return {"folds": list(self.profile["panels"]), "rpc": {"status": [None],
-                "evaluate": [None], "experiment": ["history"]}, "journal_hooks": []}
+                "evaluate": [None], "experiment": ["history"], "finish": [None]}, "journal_hooks": []}
         if self.information is not None:
-            rpc = {"status": [None], "evaluate": [None], "evaluation": ["submit", "result", "cancel", "release"],
-                   "finish": [None]}
+            rpc = {"status": [None], "evaluate": [None], "finish": [None]}
             if self.information.arm == "trajectory":
                 rpc["experiment"] = ["history"]
             return {"folds": list(self.profile["panels"]), "rpc": rpc, "journal_hooks": []}
-        rpc = {'status':[None]}
+        rpc = {'status':[None], 'finish':[None]}
         if self.a2_api or self.profile['public_api'] in ('classic-v4','sessions-v3'):
             rpc['evaluate'] = [None]
         rpc['evaluation'] = ['submit','result','cancel']
-        if self.evaluations.retained_jobs: rpc['evaluation'].append('release')
         if 'sessions' in capabilities:
             rpc['experiment'] = ['open','limits','reset','observe','steps','close']
             if 'public-history' in capabilities: rpc['experiment'].append('history')
@@ -321,15 +309,15 @@ class Broker:
                     public_history_native_frames=api.public_history_native_frames,
                     max_history_bytes=api.MAX_HISTORY_BYTES,
                     largest_compressed_row_bytes=api.largest_compressed_row_bytes,
-                    jobs=[dict(id=j["id"], seeds=j["seeds"], max_decisions=j["max_decisions"],
-                               fold=j["fold"], workers=j["workers"], policy_sha256=j["policy_sha256"],
+                    jobs=[dict(id=j["id"], seeds=j["seeds"], max_decisions=j[self.evaluations.limit_key],
+                               fold=j.get("fold"), workers=j["workers"], policy_sha256=j["policy_sha256"],
                                rows=j["rows"]) for j in self.evaluations.jobs.values()])
 
     def reserve(self, decisions, request_id):
         with self.budget_lock:
             self.require_telemetry()
-            if self.finish_request is not None:
-                raise ExperimentError("learning finish already held; no new native work")
+            if self._closed or self.evaluations.closed or self.finish_request is not None:
+                raise ExperimentError("learning submission already accepted; no new native work")
             if self.durable is not None and self.durable.failed:
                 raise ExperimentError("durable state failed; no further execution allowed")
             if time.time() >= self.deadline:
@@ -449,181 +437,17 @@ class Broker:
 
 
     def evaluate(self, request, request_id):
-        if self.information is not None or (self.interaction is not None and self.interaction.arm == "rollout"):
-            return self._evaluate_information(request, request_id)
-        source = request["source"]
-        if not isinstance(source, str) or len(source.encode()) > 200_000:
-            raise ValueError("single-file policy must be at most 200 KB")
-        kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
-        if not self.protected_folds:
-            if kind not in ("exploration", self.development_folds.reusable_kind):
-                raise ExperimentError("unavailable development fold")
-            kind = self.development_folds.reusable_kind
-            requested_seeds = request.get("seeds", [0])
-        self.development_selection(kind, requested_seeds)
-        limit = request.get("max_decisions", 3000)
-        if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:
-            raise ExperimentError("invalid decision limit")
+        """Synchronous view of the same owned job used by asynchronous clients."""
         if any(key in request for key in ("trace_stride", "checkpoint_stride", "event_retention")):
-            raise ExperimentError("legacy diagnostic options removed; use public history and explicit checkpoints")
-        if not source.strip():
-            raise PolicyValidationError("empty policy source; define Policy() and act(observation); zero frames reserved")
-        if time.time() >= self.deadline:
-            raise ExperimentError("learning deadline reached")
-        # Compile, instantiate, check the callable interface and reset only in
-        # the disposable sandboxed worker. No simulator observation/step is
-        # needed; invalid submissions reserve zero frames. Wall time still runs.
-        validator = None
-        try:
-            validator = self.policy_factory(source)
-            validator.reset()
-        except Exception as exc:
-            reason = {"syntax": "policy syntax is invalid",
-                      "interface": "define callable Policy() and act(observation) accepting one observation",
-                      "initialization": "isolated policy initialization failed",
-                      "reset": "isolated policy reset() failed",
-                      "timeout": "isolated initialization or reset() timed out"}.get(
-                          getattr(exc, "category", None), "isolated policy initialization or reset could not complete")
-            raise PolicyValidationError(reason + "; zero frames reserved") from None
-        finally:
-            if validator is not None:
-                validator.close()
-        selection = self.development_selection(kind, requested_seeds, claim=True, request_id=request_id)
-        seeds = list(selection.seeds)
-        fold_metadata = {"fold":selection.name} if self.protected_folds else {}
-        digest = hashlib.sha256(source.encode()).hexdigest()
-        candidate = self.private / "candidates" / (digest + ".py")
-        candidate.parent.mkdir(exist_ok=True)
-        if not candidate.exists():
-            candidate.write_text(source)
-        self.event({"type": "candidate", "request": request_id, "sha256": digest,
-                    **fold_metadata, "seeds": seeds, "max_decisions": limit})
-        episodes = []
-        api = self.experiments
-        sid = api.open()["session"]
-        try:
-            for seed in seeds:
-                initial = api.reset(sid, seed, limit, allow_protected=kind != "exploration", request_id=request_id)
-                startup = ({key: initial[key] for key in ('start_noops', 'startup_native_frames')}
-                           if self.profile.get('startup_noops') is not None else {})
-                if initial['terminated']:
-                    episodes.append(dict(seed=seed, **{'return':0.0}, decisions=0,
-                        native_frames=initial['startup_native_frames'], outcome='game_over',
-                        history=initial['history'], **startup))
-                    continue
-                reward_sum, decisions = 0.0, 0
-                worker = self.policy_factory(source)
-                try:
-                    worker.reset()
-                    while decisions < limit:
-                        result = api.steps(sid, [0] * min(api.ACTION_CHUNK, limit-decisions),
-                                           None, request_id, worker=worker)
-                        reward_sum += sum(row["reward"] for row in result["rows"])
-                        decisions += len(result["rows"])
-                        if result["terminated"] or result["truncated"]:
-                            break
-                    episodes.append(dict(seed=seed, **{"return": reward_sum}, decisions=decisions,
-                        outcome=result["rows"][-1]["termination_reason"], history=result["history"],
-                        **({"native_frames":result["rows"][-1]["episode_native_frames"]} if startup else {}), **startup))
-                finally:
-                    worker.close()
-        finally:
-            api.dispatch({"method": "close", "session": sid}, request_id)
-        self.event({"type": "evaluation_completed", "request": request_id,
-                    "episodes": episodes, **self.status()})
-        return {**fold_metadata, "episodes": episodes, "budget": self.status()}
+            raise ExperimentError("legacy diagnostic options removed; use public history")
+        result = self.evaluations.submit(request, request_id, synchronous=True)
+        token = result["job"]
+        while token in self.evaluations.jobs:
+            self.evaluations.pump()
+            if token in self.evaluations.jobs:
+                time.sleep(.001)
+        return self.evaluations.result(token)
 
-
-    def _evaluate_information(self, request, request_id):
-        source = request["source"]
-        if not isinstance(source, str) or len(source.encode()) > 200_000:
-            raise ValueError("single-file policy must be at most 200 KB")
-        kind, requested_seeds = request.get("fold", "exploration"), request.get("seeds")
-        self.development_selection(kind, requested_seeds)
-        limit = request.get("max_decisions", 3000)
-        if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:
-            raise ExperimentError("invalid decision limit")
-        if any(key in request for key in ("trace_stride", "checkpoint_stride", "event_retention")):
-            raise ExperimentError("legacy diagnostic options removed; use public history and explicit checkpoints")
-        if not source.strip():
-            raise PolicyValidationError("empty policy source; define Policy() and act(observation); zero frames reserved")
-        if time.time() >= self.deadline:
-            raise ExperimentError("learning deadline reached")
-        # Compile, instantiate, check the callable interface and reset only in
-        # the disposable sandboxed worker. No simulator observation/step is
-        # needed; invalid submissions reserve zero frames. Wall time still runs.
-        validator = None
-        try:
-            validator = self.policy_factory(source)
-            validator.reset()
-        except Exception as exc:
-            reason = {"syntax": "policy syntax is invalid",
-                      "interface": "define callable Policy() and act(observation) accepting one observation",
-                      "initialization": "isolated policy initialization failed",
-                      "reset": "isolated policy reset() failed",
-                      "timeout": "isolated initialization or reset() timed out"}.get(
-                          getattr(exc, "category", None), "isolated policy initialization or reset could not complete")
-            raise PolicyValidationError(reason + "; zero frames reserved") from None
-        finally:
-            if validator is not None:
-                validator.close()
-        selection = self.development_selection(kind, requested_seeds, claim=True, request_id=request_id)
-        seeds = list(selection.seeds)
-        digest = hashlib.sha256(source.encode()).hexdigest()
-        candidate = self.private / "candidates" / (digest + ".py")
-        candidate.parent.mkdir(exist_ok=True)
-        if not candidate.exists():
-            candidate.write_text(source)
-        self.event({"type": "candidate", "request": request_id, "sha256": digest,
-                    "fold": selection.name, "seeds": seeds, "max_decisions": limit})
-        episodes = []
-        reporting_errors = []
-        api = self.experiments
-        sid = api.open()["session"]
-        try:
-            for seed in seeds:
-                record = dict(seed=seed, status="failed", **{"return": 0.0}, decisions=0, native_frames=0)
-                worker = None
-                try:
-                    api.reset(sid, seed, limit, allow_protected=kind != "exploration")
-                    worker = self.policy_factory(source)
-                    worker.reset()
-                    while record["decisions"] < limit:
-                        result = api.steps(sid, [0] * min(api.ACTION_CHUNK, limit-record["decisions"]),
-                                           None, request_id, worker=worker)
-                        record["return"] += sum(row["reward"] for row in result["rows"])
-                        record["decisions"] += len(result["rows"])
-                        record["native_frames"] += sum(row["native_frames"] for row in result["rows"])
-                        record["history"] = result["history"]
-                        if result["terminated"] or result["truncated"]:
-                            record.update(status="completed", outcome=result["rows"][-1]["termination_reason"])
-                            break
-                except Exception as exc:
-                    record.update(status="failed", outcome="unknown_execution_error",
-                                  error="isolated policy or environment execution failed",
-                                  prefix_accounting_complete=False,
-                                  prefix_scope="Known successful response chunks only; reconcile any failed chunk with retained public history/budget.")
-                    self.event({"type": "evaluation_episode_failed", "request": request_id, "seed": seed,
-                                "error": type(exc).__name__+": "+str(exc)[:1000]})
-                finally:
-                    if worker is not None:
-                        try: worker.close()
-                        except Exception:
-                            record.update(reporting_status="failed", cleanup_error="policy cleanup failed")
-                    episodes.append(scored_episode(record, native_frame_horizon=limit*self.profile["action_repeat"],
-                                                   max_decisions=limit, action_repeat=self.profile["action_repeat"]))
-        finally:
-            try:
-                api.dispatch({"method": "close", "session": sid}, request_id)
-            except Exception as exc:
-                reporting_errors.append("evaluation session cleanup failed; recorded gameplay retained")
-                self.event({"type": "evaluation_cleanup_failed", "request": request_id,
-                            "error": type(exc).__name__+": "+str(exc)[:1000]})
-        self.event({"type": "evaluation_completed", "request": request_id,
-                    "episodes": episodes, "reporting_errors": reporting_errors, **self.status()})
-        return {"fold": selection.name, "budget": self.status(),
-                **scored_panel(episodes, expected_seeds=seeds, native_frame_horizon=limit*self.profile["action_repeat"],
-                               max_decisions=limit, action_repeat=self.profile["action_repeat"], reporting_errors=reporting_errors)}
 
     def probe(self, request, request_id):
         # CLI convenience only: exactly the same handles, history and accounting
@@ -657,17 +481,35 @@ class Broker:
         return value
 
 
+    def submit_policy(self, request, rid):
+        if request != {"op": "finish"}:
+            raise ExperimentError("invalid submission request")
+        with self.budget_lock:
+            self.finish_request = {"request_id": rid}
+            self.evaluations.stop("learning policy submitted")
+        self.finish_request["policy_error"] = completion.stage_policy(
+            self.capsule, self.private / "submitted-policy", policy_contract=self.profile["policy_format"])
+        self.event({"type": "policy_submitted", "request": rid})
+        self._telemetry_event("policy_submitted", boundary="broker_dispatch", correlation={"request_id": rid})
+        return {"status": "submitted"}
+
     def public_dispatch(self, request, rid):
         self.require_telemetry()
-        if self.finish_request is not None:
-            raise ExperimentError("learning finish already held; no new requests")
+        if self._closed or self.finish_request is not None:
+            raise ExperimentError("learning submission already accepted; no new requests")
+        if request.get("op") == "finish":
+            return self.submit_policy(request, rid)
         if self.information is not None:
             request = self.information.admit(self, request, rid)
         if self.interaction is not None:
             request = self.interaction.admit(self, request, rid)
         if self.journal is not None:
             if request.get('op') == 'research':
-                return self.journal.dispatch(request)
+                result = self.journal.dispatch(request)
+                if request.get('method') == 'submit':
+                    with self.budget_lock:
+                        self.evaluations.stop("learning policy submitted")
+                return result
             if self.journal.accepted_submission is not None:
                 raise ExperimentError('submission accepted; only research context remains available')
         result = self._dispatch(request, rid)
@@ -682,7 +524,7 @@ class Broker:
         if self.a2_api:
             methods = {
                 "status": {None}, "evaluate": {None},
-                "evaluation": {"submit", "result", "cancel", "release"},
+                "evaluation": {"submit", "result", "cancel"},
                 "experiment": {"open", "limits", "reset", "observe", "steps", "history", "close"},
             }
             if op not in methods or request.get("method") not in methods[op]:
@@ -695,9 +537,6 @@ class Broker:
         elif op == "evaluation": result = self.evaluations.dispatch(request, rid)
         elif op == "experiment": result = self.experiments.dispatch(request, rid)
         else: raise ExperimentError("operation unavailable")
-        if self.information is not None and op == "evaluation" and request.get("method") in {"submit", "result"}:
-            result = {**result, **scored_panel(result["episodes"], expected_seeds=result["seeds"],
-                native_frame_horizon=result["max_decisions"] * 4, max_decisions=result["max_decisions"])}
         return self.public_result(result) if self.a2_api else result
 
     def poll_once(self):
@@ -707,6 +546,9 @@ class Broker:
         if self.durable is not None and self.durable.failed:
             raise RuntimeError("Durable state failed; recover the committed prefix before another request")
         progressed = self.evaluations.pump()
+        if progressed and self.durable is not None:
+            self.durable.checkpoint()
+            self._sync_budget()
         self.require_telemetry()
         for part in (self.mailbox, self.mailbox/"requests", self.mailbox/"responses"):
             if part.is_symlink() or part.resolve() != part.absolute():
@@ -724,22 +566,16 @@ class Broker:
             try:
                 if path.is_symlink() or path.stat().st_size > 300_000:
                     raise ValueError("invalid request file")
-                request=json.loads(path.read_text())
+                request = json.loads(path.read_text())
+                if not isinstance(request, dict):
+                    request = {}
+                    raise ValueError("invalid request object")
                 if self.telemetry is not None:
                     consumed = self.experiments.db.execute("SELECT 1 FROM broker_receipts WHERE id=?", (rid,)).fetchone()
                     slots = 0 if consumed else self._settlement_slots(request)
                     if slots:
                         self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
-                if request.get("op") == "finish":
-                    try:
-                        completion.accept(self, request, rid)
-                    except ValueError as error:
-                        raise ExperimentError(str(error)) from None
-                    self._telemetry_event("learning_finish_held", boundary="broker_dispatch", correlation={"request_id": rid},
-                                          reason=completion.PROTOCOL)
-                    self.release_telemetry_admission(rid)
-                    return True
                 if self.storage_contract:
                     storage.ensure_database_capacity(self.private, self.storage_contract)
                 retained = self.durable.begin(rid, request) if self.durable else None
@@ -748,8 +584,10 @@ class Broker:
                     correlation={"request_id": rid}, outcome=("uncertain" if "effect_evidence" in retained else "committed" if retained.get("ok") else "failed") if retained is not None else None)
                 response = retained if retained is not None else {"ok": True, "result": self.public_dispatch(request, rid)}
             except Exception as exc:
+                if request.get("op") == "finish" and self.finish_request is not None:
+                    raise
                 # Never return privileged stack traces, filesystem or simulator repr.
-                message = str(exc) if isinstance(exc, (PolicyValidationError, ExperimentError)) else "request failed; inspect your policy or ask for a smaller experiment."
+                message = str(exc) if isinstance(exc, ExperimentError) else "request failed; inspect your policy or ask for a smaller experiment."
                 if self.a2_api:
                     message = message.replace("reset or restore", "reset").replace("public history", "record storage")
                 response={"ok":False,"error":type(exc).__name__ + ": " + message}
@@ -763,16 +601,14 @@ class Broker:
                 self._sync_budget()
                 self._telemetry_event("effect_committed", boundary="broker_dispatch", correlation={"request_id": rid},
                     succeeded=response["ok"], commit_scope="dispatch_reply_checkpoint")
-            if self.information is not None:
-                response = self.information.project(self, request, response, request_id=rid)
-            if self.interaction is not None:
-                response = self.interaction.project(self, request, response)
+            if request != {"op": "finish"}:
+                if self.information is not None:
+                    response = self.information.project(self, request, response, request_id=rid)
+                if self.interaction is not None:
+                    response = self.interaction.project(self, request, response)
             write_json(self.mailbox/"responses"/(rid+".json"),response)
             self._telemetry_event("response_published", boundary="broker_dispatch", correlation={"request_id": rid}, succeeded=response["ok"])
             if not any(job["request"] == rid and not self.evaluations._finished(job) for job in self.evaluations.jobs.values()):
                 self.release_telemetry_admission(rid)
             return True
-        if progressed and self.durable is not None:
-            self.durable.checkpoint()
-            self._sync_budget()
         return progressed

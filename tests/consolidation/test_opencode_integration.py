@@ -33,7 +33,7 @@ class OpenCodeIntegration(unittest.TestCase):
                 self.assertEqual(run.budget['charged_native_frames'], 32)
                 self.assertTrue(run.broker_closed)
 
-    def test_native_bridge_evaluation_history_release_against_real_broker(self):
+    def test_native_bridge_evaluation_and_persisted_history_against_real_broker(self):
         recipe = resolve('opencode-native', model='fixture', reasoning_effort='fixture', game='frostbite')
         contract = bridge_contract(recipe.as_dict()['profile']['backend_options']['bridge_contract'])
         with tempfile.TemporaryDirectory() as temporary:
@@ -62,7 +62,8 @@ class OpenCodeIntegration(unittest.TestCase):
                     history = result['episodes'][0]['history']
                     rows = public_bridge.dispatch('history', {'history': history})['result']['rows']
                     self.assertTrue(rows)
-                    self.assertTrue(public_bridge.dispatch('evaluation_job', {'job': job, 'action': 'release'})['result']['released'])
+                    again = public_bridge.dispatch('evaluation_job', {'job': job})['result']
+                    self.assertEqual(again['episodes'], result['episodes'])
                     self.assertEqual(broker.charged_frames, 4)
                     self.assertEqual(broker.public_contract['journal_hooks'], [])
             finally:

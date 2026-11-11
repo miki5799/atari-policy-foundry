@@ -288,7 +288,7 @@ def dispatch(operation, args):
                    'workers': require_integer(args.get('workers', 2), 'workers', 1, 2)}
     elif operation == 'evaluation_job':
         action = args.get('action', 'result')
-        if action not in ('result', 'cancel', 'release'):
+        if action not in ('result', 'cancel'):
             raise ValueError('invalid job action')
         request = {'op': 'evaluation', 'method': action, 'job': args['job']}
     elif operation == 'history':

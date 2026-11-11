@@ -30,8 +30,9 @@ class SessionIntegration(unittest.TestCase):
                     job = b.public_dispatch(request, 'async')['job']
                     b.evaluations.cancel(job)
                     b.evaluations.pump()
-                    self.assertIn(job, b.evaluations.jobs)
-                    self.assertTrue(b.public_dispatch({'op': 'evaluation', 'method': 'release', 'job': job}, 'release')['released'])
+                    self.assertNotIn(job, b.evaluations.jobs)
+                    reply = b.public_dispatch({'op': 'evaluation', 'method': 'result', 'job': job}, 'result')
+                    self.assertEqual(reply['status'], 'cancelled')
                 finally:
                     b.close()
 

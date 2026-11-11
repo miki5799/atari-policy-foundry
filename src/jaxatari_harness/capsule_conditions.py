@@ -19,7 +19,6 @@ def client_module(profile):
 
 def document(profile, evaluation=None):
     kind = profile['panel_contract']['reusable_kind']
-    completion = profile['completion']
     lines = ['# Run conditions', '', f'Game: {profile["game"]}.',
         f'Learning budget: {profile["learning_native_frames"]} native simulation frames; '
         f'{profile["learning_seconds"]} seconds wall safety.',
@@ -54,9 +53,9 @@ def document(profile, evaluation=None):
     interaction = profile.get('interaction_contract', {})
     if interaction.get('arm') == 'rollout':
         decisions = interaction['rollout_max_decisions']
-        lines += [f'Only synchronous complete policy rollouts: {decisions} decisions '
+        lines += [f'Only synchronous policy rollouts: {decisions} decisions '
                   f'({decisions * profile["action_repeat"]} native frames), or natural game-over. '
-                  'No interactive sessions, checkpoints, partial histories or cancellation.']
+                  'Recorded trajectory prefixes remain available after interruption.']
     if not information and profile['controller'] != 'controlled-search':
         storage = profile.get('foundation_contract', profile).get('storage_contract')
         history_bytes = (storage['history_bytes'] if storage else 512 * 1024**2 *
@@ -64,40 +63,21 @@ def document(profile, evaluation=None):
              if profile.get('history_capacity') == 'per-million-frames' else 1))
         lines += [f'Public history capacity: {history_bytes} bytes. Storage limits do not refund frames; '
                   'status/limits expose remaining resources.']
-    lines += ['', '## Completion', '']
-    required = dict(completion['required_folds'])
-    journal = profile.get('journal_contract') == 'opencode-reimagined-v1'
-    if journal:
-        required.update({'model-validation': 1, 'promotion': 1})
-    lines += ['Required protected folds: ' + json.dumps(required) + '.' if required
-              else 'No protected fold is required for completion.']
-    if journal:
-        lines += ['Use research.submit with the exact candidate that completed both protected '
-                  'fold types and a resolved predeclared journal record. Acceptance stops '
-                  'learning. A normal final message alone is not acceptance; an eligible '
-                  'saved policy at budget stop or failed exit is a descriptive contract-failure artifact.']
-    artifacts = completion['required_artifacts']
-    lines += ['Required research files: ' + ', '.join(artifacts) + '.' if artifacts
-              else 'No model or frontier document is required.']
-    if completion['stop_certificate'] == 'conditional':
-        lines += ['For voluntary early exit with at least 10% of the frame budget and '
-                  '600 seconds left, write STOP.json with decision="stop", a reason of '
-                  'at least 80 characters, unresolved_high_value_uncertainties and '
-                  'candidate_experiments. Each candidate needs experiment, '
-                  'estimated_native_frames, expected_information and reason_not_run. '
-                  'Validate it with python lab.py validate-stop.']
-    else:
-        lines += ['No validated stop certificate is required.']
-    if profile.get('completion_contract', {}).get('protocol') == 'held-finish-ready-v1':
-        lines += ['Save the current policy, collect outstanding evaluations, then use '
-                  'python lab.py finish as the final tool call. It remains pending while '
-                  'the supervisor closes learning; do not issue further calls or a final chat answer. '
-                  'An ordinary CLI exit does not satisfy this submission contract.']
+    if profile['controller'] == 'autonomous':
+        lines += ['', '## Submission', '',
+                  'Save the selected policy, then run `python finish.py`. The supervisor '
+                  'stops learning and closes any active tests, retaining measured prefixes '
+                  'and actual frame use before freezing the submitted source. '
+                  'At the wall budget stop it checks the last saved policy.']
+        if profile.get('journal_contract') == 'opencode-reimagined-v1':
+            lines += ['The research journal also offers its own research.submit command '
+                      'for a candidate with journal evidence.']
     lines += ['', '## Independent final evaluation', '']
     if evaluation:
         role, count = next(iter(evaluation['starts'].items()))
-        lines += [f'After freeze: {count} {role} starts, at most {evaluation["frames"]} native frames per episode.',
-                  'The primary score is raw return until natural game-over or that horizon, '
+        lines += [f'After freeze: {count} {role} starts; metric {evaluation["metric"]}; '
+                  f'frame horizon {evaluation.get("frames", "none (natural episode end)")}.',
+                  'The primary score is raw return under that explicitly selected end rule, '
                   'over the complete declared panel. Technical failures do not become zero '
                   'scores or disappear from the panel. No final feedback enters learning.']
         if 'sticky' in evaluation or 'startup' in evaluation:

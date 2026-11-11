@@ -47,7 +47,7 @@ def request_from_args(args):
         if not source_path.is_file() or source_path.suffix != ".py":
             raise ValueError("policy must name a Python source file inside the capsule")
         return {
-            "op": "evaluate", "source": source_path.read_text(), "fold": args.fold,
+            "op": "evaluate", "source": source_path.read_bytes().decode("utf-8"), "fold": args.fold,
             "seeds": args.seeds,
             "max_decisions": args.max_decisions,
         }

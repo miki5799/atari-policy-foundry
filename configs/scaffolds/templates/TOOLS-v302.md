@@ -135,16 +135,14 @@ first = baseline.wait()
 second = candidate.wait()
 # Each episode has status, return, decisions, native_frames and a public history
 # token usable with Environment.history(history=...). Check failures/censoring.
-baseline.release()
-candidate.release()
 ```
 
 The broker runs at most two episodes globally, including across candidates.
 `workers=1` limits one job to sequential episodes; it does not disable other jobs.
 Each episode gets fresh isolated policy memory and independent native/sticky state.
 Jobs freeze their submitted source; they never change or select your policy.py.
-At most four unfinished jobs and 32 retained jobs are allowed. Release completed
-job records explicitly; their histories remain subject to the shared history quota.
+At most four unfinished jobs are allowed. Completed results remain retrievable
+by job ID without manual release; histories use the shared history quota.
 
 Use `Evaluation(job_id, policy_sha256).result()` to retrieve from a later Python
 command. The hash is a local convenience; the authoritative hash is in the result.

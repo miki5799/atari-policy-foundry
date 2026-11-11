@@ -4,7 +4,7 @@ from copy import deepcopy
 OPERATIONS = frozenset({'status', 'evaluate', 'evaluation_job', 'history', 'probe',
                         'validate_submission', 'write_stop', 'research_extension'})
 RPC = {'status': {'status': [None]}, 'evaluate': {'evaluation': ['submit']},
-       'evaluation_job': {'evaluation': ['result', 'cancel', 'release']},
+       'evaluation_job': {'evaluation': ['result', 'cancel']},
        'history': {'experiment': ['history']}, 'probe': {'probe': [None]},
        'validate_submission': {'status': [None]}}
 JOURNAL_HOOKS = ('append-only-research-records', 'exact-source-submission', 'accepted-source-freeze')

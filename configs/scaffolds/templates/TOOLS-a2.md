@@ -50,14 +50,14 @@ Actions accept integer IDs or the names listed above.
   do not alter it. It returns an Evaluation with id and policy_sha256.
 - For protected evaluation, use a fold from CONDITIONS.md instead of explicit seeds. The default fold is `"exploration"`.
 - `job.result()` returns current status/results; `job.wait(timeout=None)` waits
-  locally; `job.cancel()` requests cancellation; `job.release()` releases a
-  completed job record. Evaluation(id, policy_sha256) retrieves an existing job.
+  locally; `job.cancel()` requests cancellation. Completed results remain
+  retrievable by Evaluation(id, policy_sha256), without manual release.
 
 Rollout/action generators execute only when consumed. Requests from the capsule
 must be sequential. Background evaluation jobs may overlap with subsequent
 requests. At most two evaluation episodes execute globally, including across
-jobs; workers=1 restricts only that job. Four jobs may be unfinished and 32
-records retained. Each evaluation episode starts with a new policy instance.
+jobs; workers=1 restricts only that job. Four jobs may be unfinished; completed
+results are persisted without a learner-managed record limit. Each evaluation episode starts with a new policy instance.
 
 Results contain per-episode return, status and frame cost. Partial or guarded
 returns are not complete-episode returns. A wait timeout does not cancel a job.

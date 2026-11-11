@@ -79,7 +79,7 @@ class StartupAccounting(unittest.TestCase):
 
 class NaturalAssembly(unittest.TestCase):
 
-    def test_natural_profiles_share_lifecycle_with_declared_panels_and_gates(self):
+    def test_natural_profiles_share_lifecycle_and_keep_startup_accounting(self):
         from jaxatari_harness.autonomous import AutonomousRun
         from jaxatari_harness.execution import execute
         from test_autonomous_assembly import Backend
@@ -97,4 +97,4 @@ class NaturalAssembly(unittest.TestCase):
                 result = execute(recipe, run)
                 self.assertEqual(result['scope'], 'learning-only')
                 self.assertEqual(run.budget['charged_native_frames'], 6 if family == 'v52' else 54)
-                self.assertEqual(run.completion_evidence['stop_certificate_required'], family != 'v52')
+                self.assertEqual(run.completion_evidence['completion_reason'], 'learner_exit')

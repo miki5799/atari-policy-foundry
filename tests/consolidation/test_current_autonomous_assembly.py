@@ -14,7 +14,6 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
-from jaxatari_harness import completion
 from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends import factory, foundation_codex_context as context
 from jaxatari_harness.backends import foundation_instrumentation as instrumentation
@@ -102,7 +101,7 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                     launch.assert_not_called()
                 self.assertFalse((private / 'telemetry-v2').exists())
 
-    def test_current_policy_held_finish_runs_the_actual_autonomous_lifecycle(self):
+    def test_policy_submission_runs_the_actual_autonomous_lifecycle(self):
         with tempfile.TemporaryDirectory() as directory:
             f = self.fixture(directory, 'trajectory')
             with self.mocks(f):
@@ -129,7 +128,7 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                     self.assertEqual(kwargs['env']['CODEX_HOME'], str(run.private / 'codex-home'))
                     (run.capsule / 'policy.py').write_text(CURRENT_POLICY)
                     requests = [dict(op='evaluate', source=SOURCE, fold=role, max_decisions=2500) for role in ('validation-a', 'validation-b')]
-                    requests.append(dict(op='finish', protocol=completion.PROTOCOL, policy_sha256=hashlib.sha256(CURRENT_POLICY.encode()).hexdigest()))
+                    requests.append(dict(op='finish'))
                     for index, request in enumerate(requests, 1):
                         (run.broker.mailbox / 'requests' / (format(index, '032x') + '.json')).write_text(json.dumps(request))
                     return child
@@ -137,15 +136,16 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                     result = execute(f.recipe, run)
                 launched.assert_called_once()
                 self.assertEqual(result['status'], 'completed')
-                self.assertEqual(result['learner_status'], 'ready_stopped')
+                self.assertEqual(result['learner_status'], 'submitted')
                 self.assertEqual(run.outcome.exit_code, -signal.SIGKILL)
                 self.assertFalse(run.outcome.deadline_reached)
                 self.assertEqual((run.frozen / 'policy.py').read_text(), CURRENT_POLICY)
                 self.assertEqual(result['scope'], 'learning-only')
                 freeze = json.loads((run.frozen / 'freeze.json').read_text())
-                self.assertEqual(freeze['held_finish']['state'], 'ready-stopped-and-closed')
-                self.assertEqual(freeze['held_finish']['held_request']['policy_sha256'], run.frozen_policy.sha256)
-                self.assertFalse((run.broker.mailbox / 'responses' / (format(3, '032x') + '.json')).exists())
+                self.assertEqual(freeze['completion']['status'], 'accepted')
+                self.assertEqual(freeze['policy_sha256'], run.frozen_policy.sha256)
+                reply = json.loads((run.broker.mailbox / 'responses' / (format(3, '032x') + '.json')).read_text())
+                self.assertEqual(reply, {'ok': True, 'result': {'status': 'submitted'}})
                 receipt = json.loads((run.private / 'learner-termination.json').read_text())
                 self.assertTrue(receipt['live_owned_tree_verified'])
                 self.assertEqual(signals[:4], [(101, signal.SIGSTOP), (102, signal.SIGSTOP), (102, signal.SIGKILL), (101, signal.SIGKILL)])
@@ -154,7 +154,7 @@ class CurrentAutonomousAssembly(unittest.TestCase):
                 self.assertIs(run.telemetry, run.broker.telemetry)
                 events = [json.loads(line) for line in (run.private / 'telemetry-v2/events.jsonl').read_text().splitlines()]
                 kinds = [event['type'] for event in events]
-                self.assertLess(kinds.index('learning_finish_held'), kinds.index('broker_closed'))
+                self.assertLess(kinds.index('policy_submitted'), kinds.index('broker_closed'))
                 self.assertLess(kinds.index('broker_closed'), kinds.index('supervisor_finished'))
                 self.assertEqual(len({event['stream_id'] for event in events}), 1)
 if __name__ == '__main__':

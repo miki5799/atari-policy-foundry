@@ -1,6 +1,6 @@
 """Experimental provided-history contrast; not observational noninterference.
 
-Fresh held-finish runs only. Full evidence stays private; this is the final
+Full evidence stays private; this is the final
 mailbox projection, including durable replay and rejected requests.
 """
 import hashlib
@@ -53,7 +53,6 @@ class InformationBoundary:
         self.frame_budget = frame_budget
         self.exploration = list(folds["exploration"])
         self.attempts = {}
-        self.jobs = {}
         self.histories = set()
         self.blind_requests = {}
 
@@ -71,19 +70,13 @@ class InformationBoundary:
                     set(request) - {"op", "method", "history", "start", "count", "fields"}):
                 raise ExperimentError("history unavailable")
             return request
-        if op == "evaluation" and method in {"result", "cancel", "release"}:
-            if set(request) != {"op", "method", "job"} or request.get("job") not in self.jobs:
-                raise ExperimentError("evaluation unavailable")
-            return request
-        if not (op == "evaluate" and method is None or op == "evaluation" and method == "submit"):
-            raise ExperimentError("evaluate-only contract")
+        if op != "evaluate" or method is not None:
+            raise ExperimentError("synchronous evaluate-only operation unavailable")
         allowed = {"op", "source", "fold", "seeds", "max_decisions"}
-        if op == "evaluation": allowed |= {"method", "workers"}
         source, role = request.get("source"), request.get("fold", "exploration")
         if (set(request) - allowed or role not in ROLES or not isinstance(source, str) or
                 not source.strip() or len(source.encode()) > 200_000 or
-                type(request.get("max_decisions")) is not int or request["max_decisions"] != self.max_decisions or
-                (op == "evaluation" and (type(request.get("workers", 1)) is not int or request.get("workers", 1) != 1))):
+                type(request.get("max_decisions")) is not int or request["max_decisions"] != self.max_decisions):
             raise ExperimentError("invalid evaluation contract request")
         normalized = {**request, "fold": role}
         if role == "exploration":
@@ -97,7 +90,6 @@ class InformationBoundary:
         broker.development_selection(role, normalized.get("seeds"))
         if role in self.attempts:
             raise ExperimentError("evaluation attempt already consumed")
-        if op == "evaluation": normalized["workers"] = 1
         self.attempts[role] = rid
         if self.arm == "blind":
             self.blind_requests[rid] = (role, hashlib.sha256(source.encode()).hexdigest())
@@ -109,129 +101,77 @@ class InformationBoundary:
         return {"native_frame_budget": self.frame_budget, "seconds_remaining": seconds,
                 "attempts_consumed": {role: int(role in self.attempts) for role in ROLES}}
 
-    def _panel(self, result, role, digest):
-        scoring = result.get("scoring", {})
-        rows = []
-        for index, row in enumerate(result.get("episodes", [])):
-            eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
-            item = {"episode": index + 1, "status": "completed" if eligible else "technical_error",
-                    "return": row["bounded_return"] if eligible else None}
-            if eligible:
-                item["episode_end"] = row["episode_end"] if row.get("episode_end") in {"natural", "horizon"} else "unknown"
-                for key in ("decisions", "native_frames"):
-                    if type(row.get(key)) is int: item[key] = row[key]
-            if self.arm == "trajectory" and isinstance(row.get("history"), str):
-                self.histories.add(row["history"])
-                item["history"] = row["history"]
-            rows.append(item)
-        complete = scoring.get("status") == "complete" and _number(scoring.get("primary_mean"))
-        return {"fold": role, "policy_sha256": digest, "episodes": rows,
-                "scoring": {"status": "complete" if complete else "incomplete",
-                            "primary_mean": scoring["primary_mean"] if complete else None,
-                            "planned_denominator": ROLES[role]}}
-
-    @staticmethod
-    def _history(result):
-        # Trusted public sensor fields only; never private seed or extra fields.
-        rows = []
-        for row in result.get("rows", []):
-            item = {key: row[key] for key in ("index", "action", "reward", "terminated", "truncated", "native_frames") if key in row}
-            for key in ("initial_observation", "observation", "next_observation"):
-                if key in row:
-                    obs = row[key]
-                    item[key] = {"episode_step": obs["episode_step"], "objects": [
-                        {k: obj[k] for k in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if k in obj}
-                        for obj in obs["objects"]]}
-            rows.append(item)
-        return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
-
     def project(self, broker, request, response, *, request_id=None):
-        """Call immediately before EVERY mailbox write, after private commit."""
+        """Project every mailbox reply, including failures and durable replay."""
         try:
+            op = request.get("op")
+            budget = self.budget(broker)
             if self.arm == "blind":
-                return self._project_blind(broker, request, response, request_id)
-            return self._project(broker, request, response)
+                budget.pop("native_frame_budget")
+                if op == "status" and set(request) == {"op"}:
+                    return {"ok": True, "result": budget}
+                admitted = self.blind_requests.get(request_id) if op == "evaluate" else None
+                if admitted is None:
+                    return {"ok": False, "error": "request_rejected_before_admission"}
+                role, digest = admitted
+                return {"ok": True, "result": {"status": "completed", "fold": role,
+                                               "policy_sha256": digest, "budget": budget}}
+            if response.get("ok") is not True:
+                return {"ok": False, "error": "request_rejected_or_technical_error"}
+            result = response["result"]
+            if op == "status":
+                public = budget
+            elif op == "experiment" and self.arm == "trajectory" and request.get("history") in self.histories:
+                public = project_history(result)
+            elif op == "evaluate":
+                public = {**project_panel(result, self.histories if self.arm == "trajectory" else None),
+                          "fold": request.get("fold", "exploration"), "budget": budget}
+            else:
+                return {"ok": False, "error": "operation_unavailable"}
+            return {"ok": True, "result": public}
         except Exception as error:
             broker.event({"type": "information_projection_failed", "error_type": type(error).__name__})
             return {"ok": False, "error": "information_projection_failed"}
 
-    def _project_blind(self, broker, request, response, request_id):
-        # Admission identity, never an exception's class/text or episode data,
-        # separates pre-admission rejection from a consumed service attempt.
-        rejected = {"ok": False, "error": "request_rejected_before_admission"}
-        if not isinstance(request, dict): return rejected
-        op, method = request.get("op"), request.get("method")
-        budget = {key: value for key, value in self.budget(broker).items()
-                  if key != "native_frame_budget"}
-        if op == "status" and set(request) == {"op"}:
-            return {"ok": True, "result": budget}
-        raw = response.get("result") if isinstance(response, dict) else None
-        raw = raw if isinstance(raw, dict) else {}
-        backend = broker.evaluations.jobs
-        if op == "evaluate" or op == "evaluation" and method == "submit":
-            admitted = self.blind_requests.get(request_id)
-            if admitted is None: return rejected
-            role, digest = admitted
-            job = None
-            if op == "evaluation":
-                job = raw.get("job")
-                if not isinstance(job, str):
-                    job = next((token for token, entry in backend.items()
-                                if entry.get("request") == request_id), None)
-                if job is None:
-                    # A consumed submit can fail before creating a backend job.
-                    # Its opaque receipt still supports the unchanged client's
-                    # result/cancel/release calls. It asserts no gameplay success.
-                    job = hashlib.sha256(("blind:"+request_id).encode()).hexdigest()[:32]
-                self.jobs[job] = admitted
-        elif (op == "evaluation" and method in {"result", "cancel", "release"}
-              and set(request) == {"op", "method", "job"}
-              and request.get("job") in self.jobs):
-            job = request["job"]
-            role, digest = self.jobs[job]
-            if method in {"cancel", "release"}:
-                # Receipt acknowledgement only, not an assertion that an active
-                # backend job was released/cancelled or that a rollout succeeded.
-                return {"ok": True, "result": {"request_received": True}}
-        else:
-            return rejected
-        active = job in backend and bool(backend[job].get("pending") or backend[job].get("tasks"))
-        running = (op == "evaluation" and
-                   (active or raw.get("status") in ("queued", "running")))
-        public = {"status": "running" if running else "completed", "fold": role,
-                  "policy_sha256": digest, "budget": budget}
-        if op == "evaluation": public["job"] = job
-        return {"ok": True, "result": public}
 
-    def _project(self, broker, request, response):
-        if response.get("ok") is not True:
-            return {"ok": False, "error": "request_rejected_or_technical_error"}
-        result = response.get("result", {})
-        op, method = request.get("op"), request.get("method")
-        if op == "status":
-            public = self.budget(broker)
-        elif op == "experiment" and method == "history":
-            if self.arm != "trajectory" or request.get("history") not in self.histories:
-                return {"ok": False, "error": "history_unavailable"}
-            public = self._history(result)
-        elif op == "evaluation" and method in {"cancel", "release"}:
-            key = "cancellation_requested" if method == "cancel" else "released"
-            public = {key: result.get(key) is True}
-        elif op == "evaluate" or op == "evaluation" and method in {"submit", "result"}:
-            if op == "evaluate" or method == "submit":
-                role = request.get("fold", "exploration")
-                digest = hashlib.sha256(request["source"].encode()).hexdigest()
-                if op == "evaluation" and isinstance(result.get("job"), str):
-                    self.jobs[result["job"]] = (role, digest)
-            else:
-                role, digest = self.jobs[request["job"]]
-            status = result.get("status") if op == "evaluation" else "completed"
-            if status not in {"completed", "failed", "cancelled"}:
-                public = {"status": "running", "fold": role, "policy_sha256": digest}
-            else:
-                public = {"status": status, **self._panel(result, role, digest)}
-            if op == "evaluation": public["job"] = result["job"]
-            public["budget"] = self.budget(broker)
-        else:
-            return {"ok": False, "error": "operation_unavailable"}
-        return {"ok": True, "result": public}
+def project_history(result):
+    # Trusted public sensor fields only; never private seed or extra fields.
+    rows = []
+    for row in result.get("rows", []):
+        item = {key: row[key] for key in ("index", "action", "reward", "terminated", "truncated", "native_frames") if key in row}
+        for key in ("initial_observation", "observation", "next_observation"):
+            if key in row:
+                obs = row[key]
+                item[key] = {"episode_step": obs["episode_step"], "objects": [
+                    {k: obj[k] for k in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if k in obj}
+                    for obj in obs["objects"]]}
+        rows.append(item)
+    return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
+
+
+def project_panel(result, histories, *, reveal_seeds=False):
+    """Allow only declared scalar fields and optionally recorded history."""
+    rows = []
+    for index, row in enumerate(result.get("episodes", []), 1):
+        eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
+        observed = row.get("observed_prefix_return")
+        item = {"episode": index, "status": row["status"], "scoring_eligible": eligible,
+                "return": observed if _number(observed) else None,
+                "return_scope": row["return_scope"]}
+        if reveal_seeds and type(row.get("seed")) is int:
+            item["seed"] = row["seed"]
+        if eligible:
+            item["episode_end"] = row["episode_end"] if row["episode_end"] in {"natural", "horizon"} else "unknown"
+        for key in ("decisions", "native_frames"):
+            if type(row.get(key)) is int:
+                item[key] = row[key]
+        if histories is not None and isinstance(row.get("history"), str):
+            histories.add(row["history"])
+            item["history"] = row["history"]
+        rows.append(item)
+    scoring = result["scoring"]
+    complete = scoring["status"] == "complete" and _number(scoring["primary_mean"])
+    return {"policy_sha256": result["policy_sha256"], "status": result["status"], "episodes": rows,
+            "scoring": {"status": "complete" if complete else "incomplete",
+                        "primary_mean": scoring["primary_mean"] if complete else None,
+                        "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]}}

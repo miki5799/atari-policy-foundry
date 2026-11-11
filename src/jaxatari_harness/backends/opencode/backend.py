@@ -156,7 +156,7 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
                     while child.poll() is None and time.time() < deadline:
                         worked = broker.poll_once()
                         journal = getattr(broker, 'journal', None)
-                        if journal is not None and journal.accepted_event.is_set():
+                        if broker.finish_request is not None or (journal is not None and journal.accepted_event.is_set()):
                             time.sleep(.5)  # source grace for delivery of the acceptance response
                             break
                         if not worked:

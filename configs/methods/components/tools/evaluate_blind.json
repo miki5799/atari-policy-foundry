@@ -6,7 +6,6 @@
     "public-history"
   ],
   "public_api": "baseline-a2",
-  "evaluation_protocol": "protected-retained",
   "information_contract": {
     "revision": "experimental-evaluate-only-blind-v1",
     "arm": "blind",

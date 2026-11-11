@@ -5,7 +5,9 @@ the captured source strings, never from the learner's live filesystem.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
+import stat
 import sys
 
 MAX_SOURCE_BYTES = 200_000
@@ -40,6 +42,22 @@ Policy = _factory
 '''
 
 
+def _read_source(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError("policy source must be a regular file")
+        if before.st_size > MAX_SOURCE_BYTES:
+            raise ValueError("policy source budget exceeded")
+        source = stream.read(MAX_SOURCE_BYTES + 1)
+        after = os.fstat(stream.fileno())
+    if (before.st_size != len(source) or before.st_size != after.st_size
+            or before.st_mtime_ns != after.st_mtime_ns):
+        raise ValueError("policy source changed while being captured")
+    return source
+
+
 def capture_policy(path):
     """Accept one .py file or a directory with root policy.py and .py modules.
 
@@ -53,9 +71,7 @@ def capture_policy(path):
     if path.is_file():
         if path.suffix != '.py':
             raise ValueError('policy must be a Python file or directory')
-        if path.stat().st_size > MAX_SOURCE_BYTES:
-            raise ValueError('policy source budget exceeded')
-        files = {path.name: path.read_bytes().decode('utf-8')}
+        files = {path.name: _read_source(path).decode('utf-8')}
         source = next(iter(files.values()))
         entrypoint = path.name
     elif path.is_dir():
@@ -64,10 +80,8 @@ def capture_policy(path):
             if item.is_symlink():
                 raise ValueError('policy directories cannot contain symlinks')
             if item.is_file() and item.suffix == '.py':
-                if item.stat().st_size > MAX_SOURCE_BYTES:
-                    raise ValueError('policy source budget exceeded')
                 name = item.relative_to(path).as_posix()
-                files[name] = item.read_bytes().decode('utf-8')
+                files[name] = _read_source(item).decode('utf-8')
                 if len(files) > MAX_FILES or sum(len(s.encode()) for s in files.values()) > MAX_SOURCE_BYTES:
                     raise ValueError('policy source budget exceeded')
         if 'policy.py' not in files:
@@ -108,8 +122,8 @@ def pack_policy(path):
 
 def freeze_single_source(source, destination):
     """Freeze trusted selected bytes without rereading a mutable learner file."""
-    if not isinstance(source, bytes) or len(source) > MAX_SOURCE_BYTES:
-        raise ValueError('policy source budget exceeded or non-byte source')
+    if not isinstance(source, bytes) or not source.strip() or len(source) > MAX_SOURCE_BYTES:
+        raise ValueError('policy source must be nonempty bytes of at most 200 KB')
     destination = Path(destination)
     digest = hashlib.sha256(source).hexdigest()
     manifest = {'format':'single-file', 'entrypoint':'policy.py',
@@ -133,7 +147,8 @@ def freeze_policy(capsule, destination, *, policy_contract="python-bundle"):
         policy = capsule / 'policy.py'
         if policy.is_symlink() or not policy.is_file():
             raise ValueError('leave a non-symlink policy.py')
-        source = policy.read_bytes()
+        source = _read_source(policy)
+        source.decode('utf-8')
         return freeze_single_source(source, destination)
     options = [capsule / 'policy.py', capsule / 'policy']
     selected = [p for p in options if p.exists() or p.is_symlink()]

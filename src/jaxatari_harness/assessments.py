@@ -94,12 +94,9 @@ def reserve(config, run, evaluation_id, *, python):
             natural = config['startup'] == 'natural'
             profile['startup_noops'] = {'min':0,'max':30,'distribution':'uniform','seed_xor':2776244262} if natural else None
             profile['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
-        from .evaluation_foundation import contract
-        profile.update(final_panel_size=len(seeds), final_max_decisions=config['frames'] // 4,
-            final_episode_native_frames=config['frames'], final_timeout_seconds=7200,
-            return_aggregation='bounded-complete-panel-primary',
-            scoring_contract=contract(config['frames'], config['frames'] // 4),
-            resource_contract='native-frames-primary-wall-safety-v1')
+        profile.update(final_panel_size=len(seeds),
+            final_max_decisions=config['frames'] // 4 if config['metric'] == 'horizon_return' else None,
+            final_timeout_seconds=7200, evaluation_contract=config)
         recipe = {'schema_version': 1, 'profile': profile,
             'model': original['model'], 'reasoning_effort': original['reasoning_effort']}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),

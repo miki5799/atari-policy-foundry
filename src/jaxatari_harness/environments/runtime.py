@@ -78,7 +78,7 @@ class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
                  startup_noops=None, native_seed_mapping="v4-split-first"):
         binding = game_spec(game)
-        if max_decisions < 1: raise ValueError("limits must be positive")
+        if max_decisions is not None and max_decisions < 1: raise ValueError("limits must be positive")
         if native_seed_mapping not in ("v4-split-first", "direct"):
             raise ValueError("unsupported native seed mapping")
         if startup_noops is not None:
@@ -112,7 +112,7 @@ class Runtime:
         self._pack = self._sensor.pack
         self._decode = self._sensor.decode
         self.training = bool(training)
-        self.max_decisions = int(max_decisions)
+        self.max_decisions = None if max_decisions is None else int(max_decisions)
         self.total_native_frames = 0
         self.total_decisions = 0
         self._state = None
@@ -184,7 +184,7 @@ class Runtime:
         packed = np.asarray(output)
         reward, terminal, frames, decision, frame_number = packed[-5:]
         terminated = bool(terminal)
-        truncated = not terminated and int(decision) >= self.max_decisions
+        truncated = not terminated and self.max_decisions is not None and int(decision) >= self.max_decisions
         self._done = terminated or truncated
         self.total_native_frames += int(frames)
         self.total_decisions += 1

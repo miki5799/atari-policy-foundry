@@ -331,7 +331,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
     if recorded_result:
         status["evaluation_total"] = len(reservation["evaluation_seeds"])
         status["evaluation_completed"] = sum(e.get("status") == "completed" for e in episodes)
-        for key in ("gameplay_status", "learner_status", "controller_status", "reporting_status", "reporting_errors", "final_panel_incomplete"):
+        for key in ("gameplay_status", "learner_status", "controller_status", "policy_status", "reporting_status", "reporting_errors", "final_panel_incomplete"):
             if key in recorded_result:
                 status[key] = recorded_result[key]
     if failure_record is not None:

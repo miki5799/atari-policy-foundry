@@ -48,8 +48,8 @@ export function createNativeIntegration({invokeSandboxShell, bridgeSource, initi
       max_decisions: {...integer, minimum: 1, description: 'Per-episode guard; typical initial value 3000. Censored outcomes remain explicit.'},
       workers: {...integer, minimum: 1, maximum: 2},
     }),
-    research_evaluation_job: define('evaluation_job', 'Retrieve, cancel, or release your existing development evaluation using its opaque job ID. A timeout does not cancel or erase frame charges. Preserve completed results before release.', {
-      job: string, action: {type: 'string', enum: ['result', 'cancel', 'release']},
+    research_evaluation_job: define('evaluation_job', 'Retrieve or cancel your existing development evaluation using its opaque job ID. A timeout does not cancel or erase frame charges. Completed results remain retrievable by ID.', {
+      job: string, action: {type: 'string', enum: ['result', 'cancel']},
     }),
     research_history: define('history', 'Read a selected page of an existing public history. Does not advance game frames. Full JSON is retained in the returned public artifact path; fields=null includes all public fields.', {
       history: string, start: {...integer, minimum: 0}, count: {...integer, minimum: 1, maximum: 128}, fields: nullableStrings,

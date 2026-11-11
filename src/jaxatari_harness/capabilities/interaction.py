@@ -1,14 +1,11 @@
 """Trusted experimental-access contrast, separate from information treatments.
 
 The free arm retains the original A3.2 interface. The rollout arm runs only
-fixed-horizon synchronous policy evaluations and reads successfully completed
-own histories. Every mailbox response, including receipt replay and errors,
+fixed-horizon synchronous policy evaluations and reads its recorded histories. Every mailbox response, including receipt replay and errors,
 passes through its public projection before publication.
 """
-import hashlib
-import math
-
 from .experiments import ExperimentError
+from .information import project_history, project_panel
 
 KIND = "experiment-design-v1"
 ROLLOUT_MAX_DECISIONS = 25_000
@@ -22,10 +19,6 @@ def validate(selected):
             or (selected['kind'] == KIND and selected["rollout_max_decisions"] != ROLLOUT_MAX_DECISIONS)):
         raise ValueError("explicit experiment-design-v1 interaction contract required")
     return dict(selected)
-
-
-def _number(value):
-    return type(value) in (int, float) and math.isfinite(value)
 
 
 class InteractionBoundary:
@@ -47,7 +40,7 @@ class InteractionBoundary:
             if (set(request) - {"op", "method", "history", "start", "count", "fields"}
                     or not isinstance(request.get("history"), str)
                     or request["history"] not in self.histories):
-                raise ExperimentError("completed own history required")
+                raise ExperimentError("own recorded history required")
             return request
         normalized = self._evaluation_request(request)
         # Preview only. The common evaluator performs isolated preflight before
@@ -74,20 +67,6 @@ class InteractionBoundary:
         return {key: status[key] for key in ("seconds_remaining", "charged_native_frames",
             "completed_native_frames", "native_frame_budget", "development_folds") if key in status}
 
-    @staticmethod
-    def _history(result):
-        rows = []
-        for row in result.get("rows", []):
-            item = {key: row[key] for key in ("index", "action", "reward", "terminated", "truncated", "native_frames") if key in row}
-            for key in ("initial_observation", "observation", "next_observation"):
-                if key in row:
-                    observation = row[key]
-                    item[key] = {"episode_step": observation["episode_step"], "objects": [
-                        {field: obj[field] for field in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if field in obj}
-                        for obj in observation["objects"]]}
-            rows.append(item)
-        return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
-
     def project(self, broker, request, response):
         if self.arm == "free":
             return response
@@ -107,35 +86,14 @@ class InteractionBoundary:
             public = self._budget(broker)
         elif op == "experiment" and method == "history":
             self.admit(broker, request, None)
-            public = self._history(result)
+            public = project_history(result)
         elif op == "evaluate" and method is None:
             # Validate request shape again: durable replies bypass normal
             # dispatch, but must never bypass this arm's public boundary.
             self._evaluation_request(request)
-            rows = []
-            for index, row in enumerate(result.get("episodes", []), 1):
-                eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
-                item = {"episode": index, "status": "completed" if eligible else "technical_error",
-                        "return": row["bounded_return"] if eligible else None}
-                if type(row.get("seed")) is int:
-                    item["seed"] = row["seed"]
-                if eligible:
-                    for key in ("decisions", "native_frames", "outcome", "episode_end"):
-                        if key in row:
-                            item[key] = row[key]
-                    handle = row.get("history")
-                    if isinstance(handle, str):
-                        self.histories.add(handle)
-                        item["history"] = handle
-                rows.append(item)
-            scoring = result.get("scoring", {})
-            complete = scoring.get("status") == "complete" and _number(scoring.get("primary_mean"))
-            public = {"fold": result.get("fold", request.get("fold", "exploration")),
-                "policy_sha256": hashlib.sha256(request["source"].encode()).hexdigest(),
-                "episodes": rows, "scoring": {"status": "complete" if complete else "incomplete",
-                    "primary_mean": scoring["primary_mean"] if complete else None,
-                    "planned_denominator": scoring.get("planned_denominator")},
-                "budget": self._budget(broker)}
+            public = {**project_panel(result, self.histories, reveal_seeds=True),
+                      "fold": result.get("fold", request.get("fold", "exploration")),
+                      "budget": self._budget(broker)}
         else:
             return rejected
         return {"ok": True, "result": public}

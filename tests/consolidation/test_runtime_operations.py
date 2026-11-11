@@ -76,7 +76,7 @@ class Operations(unittest.TestCase):
         class Runtime(ToyRuntime):
             def __init__(self): super().__init__(); self.max_decisions = 1
             def reset(self, seed): starts.append(seed); return super().reset(seed)
-        recipe = compile_run(config(evaluation={'starts':{'fixed':2}, 'frames':4}))
+        recipe = compile_run(config(evaluation={'metric': 'horizon_return', 'starts':{'fixed':2}, 'frames':4}))
         value = recipe.as_dict(); value['profile'].update(evaluation_start_seed=0, final_max_decisions=1)
         from jaxatari_harness.recipes import ResolvedRecipe, canonical
         with tempfile.TemporaryDirectory() as folder, \

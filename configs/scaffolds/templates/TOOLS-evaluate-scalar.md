@@ -14,42 +14,25 @@ starts. The CLI requires explicit exploration --seeds; protected seeds must be
 omitted in both interfaces. Each episode has a
 10K native-frame ceiling. An admitted request consumes its attempt even if
 initialization or rollout fails; there is no replacement attempt. A malformed
-request does not run games. Async evaluation.submit must use workers=1; retain
-its opaque job ID to collect evaluation.result, cancel or release your own job.
-Running results contain no episode prefix. Terminal results expose only valid
-completed returns, explicit missing/technical status and declared budget info.
+request does not run games. Each test call waits for its result. The reply
+includes observed returns and frame counts, with interrupted returns marked as
+prefixes. Only eligible episodes contribute to a complete panel score.
 Interactive open/reset/observe/steps/clone/restore/probe operations are denied
 by the service, even if called directly. Private seed identities are not returned.
 The current saved policy and completion requirements are specified in CONDITIONS.md.
 
 ## Permitted call examples
 
-These are alternatives for the same one-shot panels, not extra attempts.
+The Python client uses the source captured when the request is sent.
 
 ```python
-from run_conditions import STARTS
-from environment import submit_evaluation
-EXPLORATION_STARTS = [0, 1]
-job = submit_evaluation('policy.py', seeds=EXPLORATION_STARTS,
-                        fold='exploration', max_decisions=2500, workers=1)
-result = job.wait()
-# For validation-a, then validation-b, omit seeds:
-job = submit_evaluation('policy.py', fold='validation-a',
-                        max_decisions=2500, workers=1)
-result = job.wait()
+from environment import evaluate
+
+result = evaluate('policy.py')
+result = evaluate('policy.py', fold='validation-a')
 ```
 
-The synchronous API uses the same frozen source and can omit exploration seeds:
-
-```python
-from run_conditions import STARTS
-from pathlib import Path
-from lab import exchange
-reply = exchange({'op': 'evaluate', 'source': Path('policy.py').read_text(),
-                  'fold': 'exploration', 'max_decisions': 2500})
-```
-
-The existing synchronous CLI equivalent (no worker option) is:
+The CLI accepts the same conditions:
 
 ```sh
 python lab.py evaluate --seeds 0 1 --max-decisions 2500 --verbose

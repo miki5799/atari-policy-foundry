@@ -35,6 +35,8 @@ def profile(name, game):
     merge(result, declaration.get('game_overrides', {}).get(game, {}))
     result['game'] = game
     capsule = result['capsule']
+    if result['controller'] == 'autonomous':
+        capsule['resources']['finish.py'] = 'configs/scaffolds/templates/finish.py'
     capsule['public_files'] = [key for key in capsule['resources']
                                if key != 'SCHEMA.md' and not key.startswith('trusted/')]
     for field in ('GAME.md', 'SCHEMA.md'):

@@ -277,7 +277,7 @@ def status():
 
 @dataclass(frozen=True)
 class Evaluation:
-    """Immutable submitted source identity; results remain until release()."""
+    """Immutable submitted source identity; completed results remain retrievable by ID."""
     id: str
     policy_sha256: str
 
@@ -299,8 +299,6 @@ class Evaluation:
     def cancel(self):
         return _evaluation_request("cancel", job=self.id)
 
-    def release(self):
-        return _evaluation_request("release", job=self.id)
 
 
 def _evaluation_request(method, **data):

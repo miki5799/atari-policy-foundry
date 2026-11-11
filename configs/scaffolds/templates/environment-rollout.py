@@ -1,4 +1,4 @@
-"""Completed bounded policy rollouts and read-only completed histories."""
+"""Bounded policy rollouts and read-only recorded histories."""
 from run_conditions import STARTS, FOLDS, MAX_SELECTION_SEEDS, ROLLOUT_DECISIONS
 from lab import exchange, local_path
 
@@ -17,7 +17,7 @@ def status():
 
 def evaluate(policy="policy.py", *, seeds=None, fold="exploration"):
     if seeds is None and fold == "exploration": seeds=list(STARTS[:1])
-    return checked({"op":"evaluate", "source":local_path(policy).read_text(),
+    return checked({"op":"evaluate", "source":local_path(policy).read_bytes().decode("utf-8"),
                     "seeds":seeds, "fold":fold, "max_decisions":ROLLOUT_DECISIONS})
 
 def history(handle, *, start=0, stop=None, fields=None):

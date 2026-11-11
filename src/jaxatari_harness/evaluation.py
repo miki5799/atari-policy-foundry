@@ -11,19 +11,23 @@ from .broker import write_json
 from .installation import local_root
 
 
-def final_episode(recipe, source, seed, output):
-    from .environments.runtime import Runtime
-    from .policies.policy_process import PolicyProcess
+def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_factory=None):
+    if runtime_factory is None:
+        from .environments.runtime import Runtime
+        runtime_factory = Runtime
+    if policy_factory is None:
+        from .policies.policy_process import PolicyProcess
+        policy_factory = PolicyProcess
     profile=recipe.as_dict()['profile']
     result={'seed':seed,'status':'running','return':0.0,'decisions':0}
     write_json(output,result)
-    started=time.time();worker=None
+    started=time.time();worker=None;rt=None
     try:
-        rt=Runtime(profile['game'],training=False,max_decisions=profile['final_max_decisions'],
+        rt=runtime_factory(profile['game'],training=False,max_decisions=profile['final_max_decisions'],
                    sticky_probability=profile['sticky_probability'],
                    startup_noops=profile.get('startup_noops'),
                    native_seed_mapping=profile.get('native_seed_mapping','v4-split-first'))
-        worker=PolicyProcess(source,policy_contract=profile['policy_format'])
+        worker=policy_factory(source,policy_contract=profile['policy_format'])
         worker.reset()
         environment_seed=profile.get('evaluation_start_seed', seed)
         obs=rt.reset(environment_seed)
@@ -34,18 +38,24 @@ def final_episode(recipe, source, seed, output):
                           native_frames=rt.total_native_frames)
             if rt.startup_terminated:
                 result.update(status='completed',outcome='game_over')
-        for i in range(profile['final_max_decisions']):
+        i = 0
+        while profile['final_max_decisions'] is None or i < profile['final_max_decisions']:
             if result['status']=='completed':break
             tr=rt.step(worker.act(obs));obs=tr['observation']
             result.update({'return':result['return']+tr['reward'],'decisions':i+1,
                            'native_frames':rt.total_native_frames})
             if (i+1)%1000==0:write_json(output,result)
+            i += 1
             if tr['terminated'] or tr['truncated']:
                 result.update(status='completed',outcome=tr['termination_reason']);break
     except Exception as exc:
-        result.update(status='failed',error=type(exc).__name__+': '+str(exc)[:300])
+        result.update(status='failed', error=type(exc).__name__+': '+str(exc)[:300])
+        if rt is not None:
+            result['native_frames'] = rt.total_native_frames
     finally:
-        if worker is not None:worker.close()
+        if worker is not None:
+            try: worker.close()
+            except Exception: result['cleanup_error'] = 'policy cleanup failed'
         result['seconds']=time.time()-started;write_json(output,result)
     return result
 
@@ -83,6 +93,10 @@ def _natural_summary(rows, profile):
 
 
 def summarize(rows, *, profile=None, expected_seeds=None):
+    if profile is not None and 'evaluation_contract' in profile:
+        from .scoring import score_panel
+        config = profile['evaluation_contract']
+        return score_panel(rows, list(expected_seeds or []), metric=config['metric'], frames=config.get('frames'))
     if profile is not None and (profile.get('foundation_contract') is not None or
             profile.get('return_aggregation') == 'bounded-complete-panel-primary'):
         if expected_seeds is None:
@@ -170,4 +184,4 @@ if __name__=='__main__':
     from .recipes import ResolvedRecipe, canonical
     config,policy,seed,output=sys.argv[1:]
     final_episode(ResolvedRecipe(canonical(json.loads(Path(config).read_text()))),
-                  Path(policy).read_text(),int(seed),Path(output))
+                  Path(policy).read_bytes().decode('utf-8'),int(seed),Path(output))

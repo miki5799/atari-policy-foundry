@@ -16,9 +16,9 @@ selected immutable runtime. There are no profile admissions or game routes.
 
 This selects A3.2, Codex with its isolated context, `gpt-6.1-sol` / `xhigh`,
 7,200 seconds and 1,000,000 native learning frames. It retains the method's
-experimentation and validation rules. Final evaluation defaults to the method's
-episode count and frame horizon, with fresh starts for games with native
-variation and fixed starts for games classified as effectively deterministic.
+experimentation and validation rules. Omitted evaluation means learning and
+freeze only. An evaluation requires an explicit metric; no method implicitly
+selects the scientific objective.
 Defaults apply to new runs; they do not rewrite historical runs.
 
 Select another method without copying its files:
@@ -42,10 +42,10 @@ components, without separate launchers. Examples live in `configs/runs/`.
 | `learner` | `model`, `reasoning`, `backend`, `context`, `transport`, `context_view` | Defaults: Codex `gpt-6.1-sol` / `xhigh`; OpenCode presets use `openai/gpt-5.6-sol` / `xhigh`. Backend derives from the preset. Ordinary Codex contexts: `original` or `isolated`; persistent instrumented contexts remain in their dedicated presets. OpenCode transport must match shell/native preset; context views: `legacy`, `integrated`, `full`, `compact`, subject to its bridge contract. |
 | `experiment` | `profile`, `rollout_frames` | Default profile `a32`. Optional rollout horizon, positive and divisible by four, for rollout presets only. Instruments, repair and hypothesis testing remain explicit capabilities of their presets. |
 | `feedback` | `mode` | `blind`, `scalar`, `trajectory`, within evaluate-only presets. Their fixed information/panel rules remain intact. |
-| `workflow` | `validation` | `method` (default) preserves the preset's protected folds and completion obligations; `none` explicitly removes them where supported. |
+| `workflow` | `validation` | `method` (default) preserves the preset's protected folds; `none` explicitly removes them where supported. |
 | `learning` | `variation`, `breadth` | Method default unless set. `fixed` uses one reusable start; `native` uses the requested number of starts. Games classified without relevant native variation reject explicit `native`. Information and search protocols retain their fixed development panel sizes. |
 | `budget` | `seconds`, `frames` | Positive integers; defaults 7,200 / 1,000,000. Native frames include actual startup interaction. A 20M budget is an explicit override, not another scaffold. |
-| `evaluation` | protocol below, or `null` | Omitted: method-derived default protocol. `null`: learning and freeze only, with a later evaluation command available. |
+| `evaluation` | protocol below, or `null` | Omitted or `null`: learning and freeze only. Explicit protocol: independent evaluation after freeze. |
 
 Unknown fields are rejected. Unsupported combinations fail before reservation.
 These fields do not expose seed numbers, storage quotas, process hierarchy,
@@ -54,7 +54,7 @@ technical timeouts, parallelism, source manifests or upload credentials.
 ## Independent evaluation
 
 ```json
-{"starts": {"fresh": 20}, "frames": 800000}
+{"metric": "horizon_return", "starts": {"fresh": 20}, "frames": 800000}
 ```
 
 `starts` has exactly one positive count:
@@ -65,9 +65,12 @@ technical timeouts, parallelism, source manifests or upload credentials.
 - `development`: use the first N already declared reusable learning starts;
   a diagnostic, with no new exclusive seed allocation.
 
-`frames` is the per-episode native-frame horizon, divisible by four. Optional
+`metric` is required: `horizon_return` requires an explicit `frames` horizon
+divisible by four. `episode_return` runs to natural game-over and forbids a
+scoring horizon; the existing wall safety timeout still marks incomplete work.
+For example: `{"metric":"episode_return","starts":{"fresh":20}}`. Optional
 `sticky` and `startup` override the parent dynamics for this evaluation.
-The generated protocol records all effective settings. Evaluation uses complete-panel bounded raw-return
+The generated protocol records all effective settings. Evaluation uses the explicit return objective and complete-panel
 scoring; a failed or missing episode cannot silently become a complete score.
 Former final-scoring contracts remain in the historical inventory, outside active
 method declarations; historical results are unchanged.
@@ -89,7 +92,7 @@ contract) and `reservation.json` (run owner, source identity, executables and
 private allocations). The capsule is generated from these inputs. Public files
 receive only allowed game/tool information; private evaluator folds and
 installation configuration stay outside it. `CONDITIONS.md` states the effective
-budget, dynamics, fold sizes, completion obligations and final protocol. Public
+budget, dynamics, fold sizes, submission and final protocol. Public
 clients import their reusable starts, available folds and rollout horizon from
 generated `run_conditions.py`; static templates do not repeat these values.
 
@@ -117,7 +120,7 @@ Budget/start breadth alone no longer create additional preset names:
   "experiment": {"profile": "free"},
   "workflow": {"validation": "none"},
   "learning": {"variation": "fixed"},
-  "evaluation": {"starts": {"fixed": 1}, "frames": 800000}
+  "evaluation": {"metric": "horizon_return", "starts": {"fixed": 1}, "frames": 800000}
 }
 ```
 

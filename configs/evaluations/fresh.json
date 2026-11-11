@@ -2,5 +2,6 @@
   "starts": {
     "fresh": 20
   },
-  "frames": 800000
+  "frames": 800000,
+  "metric": "horizon_return"
 }

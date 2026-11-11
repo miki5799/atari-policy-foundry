@@ -22,15 +22,15 @@ Import evaluate, history and status from environment.
 - `evaluate("policy.py", seeds=list(STARTS[:1]), fold="exploration")` submits a frozen source
   copy and returns only after all requested episodes finish. Each starts with
   a new policy instance and reset(), ending on game-over or the rollout horizon in CONDITIONS.md. For any protected fold declared in CONDITIONS.md, omit seeds.
-- Successful results include per-episode return, decisions, outcome and a
-  history handle. Guarded returns are bounded returns, not natural full-game
+- Results include the observed return and decisions, with a history handle
+  when a trajectory has been recorded. Guarded returns are bounded returns, not natural full-game
   returns. Source edits cannot change an evaluation already in progress.
-- `history(handle, start=0, stop=None, fields=None)` yields the completed
+- `history(handle, start=0, stop=None, fields=None)` yields the recorded
   episode's public reset and transition records. No simulation occurs.
 - `status()` reports time, frames and remaining validation folds.
 
 There is no session/reset/step/probe interface, asynchronous evaluation,
-cancellation, partial-result access or learner-selected rollout horizon.
+a separate cancellation command or a learner-selected rollout horizon.
 Policy code may use observation-dependent actions and its own episode memory.
 Every requested episode executes the frozen policy up to game-over or guard.
 Requests from the capsule must be sequential.
@@ -40,13 +40,13 @@ Requests from the capsule must be sequential.
 `python lab.py evaluate --seeds 0 --output trial.json` evaluates policy.py at
 the fixed horizon. Select another file with --policy. If CONDITIONS.md offers protected folds, choose one with --fold and omit --seeds. Use --output to
 retain the complete result or --verbose to print it. `python lab.py status`
-shows remaining resources. Read completed histories through environment.history.
+shows remaining resources. Read recorded histories through environment.history.
 
 ## Resources and failures
 
 Each chunk reserves up to four frames per requested decision, reconciled to
 actual frames on success. Failed chunks retain their reservation and completed
-work remains charged. Failed or budget-interrupted rollouts provide no partial result or history; consumed frames remain charged. Invalid requests fail before simulation. A mailbox timeout
+work remains charged. Interrupted rollouts retain measured prefixes and recorded history. The panel score stays incomplete. Invalid requests fail before simulation. A mailbox timeout
 does not cancel an outstanding request; inspect its response before retrying.
 The client reports the response path on timeout. There are no automatic retries.
 

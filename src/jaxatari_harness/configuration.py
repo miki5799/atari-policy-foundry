@@ -26,11 +26,16 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'starts', 'frames', 'sticky', 'startup'}, label='evaluation')
-    result = {'starts': {'fresh': 20}, 'frames': 800_000, **deepcopy(value)}
-    _positive(result['frames'], 'evaluation.frames')
-    if result['frames'] % 4:
-        raise ValueError('evaluation frames must be divisible by action repeat four')
+    _object(value, {'metric', 'starts', 'frames', 'sticky', 'startup'}, {'metric'}, label='evaluation')
+    result = {'starts': {'fresh': 20}, **deepcopy(value)}
+    if result['metric'] not in ('horizon_return', 'episode_return'):
+        raise ValueError('evaluation.metric must be horizon_return or episode_return')
+    if result['metric'] == 'horizon_return':
+        _positive(result.get('frames'), 'evaluation.frames')
+        if result['frames'] % 4:
+            raise ValueError('evaluation frames must be divisible by action repeat four')
+    elif 'frames' in result:
+        raise ValueError('episode_return has no scoring frame horizon')
     starts = result['starts']
     if not isinstance(starts, dict) or len(starts) != 1:
         raise ValueError('evaluation starts requires fresh count OR development selection')
@@ -89,8 +94,7 @@ def compile_run(config):
         name = 'evaluate-' + config['feedback']['mode']
         config['experiment']['profile'] = name
     p = method_profile(name, config['task']['game'])
-    if 'evaluation' not in config:
-        config['evaluation'] = validate_evaluation({'starts': {'fixed' if game_spec(p['game']).get('native_variation') is False else 'fresh': p['final_panel_size']}, 'frames': p['final_max_decisions'] * 4})
+    config.setdefault('evaluation', None)  # Evaluation is an explicit independent request.
     if p['controller'] == 'controlled-search' and p['game'] != 'kingkong':
         raise ValueError('current external search brief supports kingkong only')
     p.update(learning_seconds=config['budget']['seconds'], learning_native_frames=config['budget']['frames'])

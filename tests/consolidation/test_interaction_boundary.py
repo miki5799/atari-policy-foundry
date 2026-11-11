@@ -45,7 +45,7 @@ class Runtime:
         return dict(observation=self.observation(), reward=1.5, native_frames=4, episode_native_frames=self.index * 4, terminated=terminated, truncated=truncated, termination_reason='game_over' if terminated else 'decision_guard' if truncated else None, private=PRIVATE)
 
     def fork(self):
-        raise AssertionError('rollout-only must not create asynchronous evaluations')
+        return Runtime(fail=self.fail)
 
 class Policy:
 
@@ -122,7 +122,7 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(broker.runtime.total_native_frames, 0)
         self.assertEqual(broker.status()['charged_native_frames'], 0)
         self.assertEqual(broker.development_folds.used['validation-a'], 0)
-        self.assertEqual(broker.public_contract['rpc'], {'status': [None], 'evaluate': [None], 'experiment': ['history']})
+        self.assertEqual(broker.public_contract['rpc'], {'status': [None], 'evaluate': [None], 'experiment': ['history'], 'finish': [None]})
 
     def test_complete_own_trajectory_is_available_and_wrong_handle_or_prefix_is_denied(self):
         broker = self.broker()
@@ -132,38 +132,37 @@ class InteractionTests(unittest.TestCase):
         row = result['episodes'][0]
         self.assertEqual(row['return'], 3.0)
         self.assertEqual(row['native_frames'], 8)
-        self.assertEqual(broker.runtime.max_decisions, 25000)
-        self.assertEqual(result['scoring'], dict(status='complete', primary_mean=3.0, planned_denominator=1))
+        self.assertEqual(result['scoring'], dict(status='complete', primary_mean=3.0, valid_n=1, planned_denominator=1))
         handle = row['history']
         history = self.request(broker, dict(op='experiment', method='history', history=handle))
         self.assertTrue(history['ok'], history)
         self.assertEqual(history['result']['total'], 3)
         self.assertEqual(len(history['result']['rows']), 3)
         self.assertNotIn(PRIVATE, json.dumps(history))
-        self.assertEqual(broker.runtime.total_native_frames, 8)
         for wrong in ('foreign:2', handle.rsplit(':', 1)[0] + ':1', handle.rsplit(':', 1)[0] + ':3', []):
             response = self.request(broker, dict(op='experiment', method='history', history=wrong))
             self.assertEqual(response, dict(ok=False, error='request_rejected_or_technical_error'))
         status = self.request(broker, dict(op='status'))
         self.assertEqual(status['result']['charged_native_frames'], 8)
 
-    def test_failed_prefix_is_retained_privately_but_neither_return_nor_history_is_published(self):
+    def test_failed_prefix_and_public_history_are_retained(self):
         broker = self.broker(fail=True)
         response = self.evaluation(broker, max_decisions=25000)
         self.assertTrue(response['ok'], response)
         row = response['result']['episodes'][0]
-        self.assertEqual(row, dict(episode=1, seed=0, status='technical_error', **{'return': None}))
+        self.assertEqual(row['status'], 'failed')
+        self.assertEqual(row['return'], 1.5)
+        self.assertEqual(row['return_scope'], 'incomplete_prefix')
         self.assertEqual(response['result']['scoring']['status'], 'incomplete')
         self.assertIsNone(response['result']['scoring']['primary_mean'])
         self.assertNotIn(PRIVATE, json.dumps(response))
-        self.assertNotIn('history', json.dumps(response))
-        self.assertEqual(broker.runtime.total_native_frames, 4)
+        self.assertEqual(broker.status()['completed_native_frames'], 4)
         self.assertGreater(broker.status()['charged_native_frames'], 0)
         branch, record = next(iter(broker.experiments.branches.items()))
         self.assertEqual(record['depth'], 1)
         history = self.request(broker, dict(op='experiment', method='history', history=branch + ':1'))
-        self.assertFalse(history['ok'])
-        self.assertEqual(broker.interaction.histories, set())
+        self.assertTrue(history['ok'])
+        self.assertEqual(broker.interaction.histories, {row['history']})
 
     def test_bad_policy_and_malformed_mailbox_errors_do_not_expose_private_detail(self):
         broker = self.broker()
