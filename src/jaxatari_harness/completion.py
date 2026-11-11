@@ -3,20 +3,17 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .policies.policy_bundle import freeze_policy, freeze_single_source
+from .policies.policy_bundle import freeze_policy
 from .policies.policy_process import PolicyError
 
 
-def stage_policy(capsule, destination, *, policy_contract, source=None):
+def stage_policy(capsule, destination, *, policy_contract):
     """Capture once; a missing or malformed selection has no fallback."""
     destination = Path(destination)
     with TemporaryDirectory(dir=destination.parent) as staging:
         candidate = Path(staging) / "policy"
         try:
-            if source is None:
-                freeze_policy(capsule, candidate, policy_contract=policy_contract)
-            else:
-                freeze_single_source(source, candidate)
+            freeze_policy(capsule, candidate, policy_contract=policy_contract)
         except (FileNotFoundError, ValueError) as error:
             return str(error)
         candidate.rename(destination)

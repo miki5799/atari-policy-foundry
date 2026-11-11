@@ -1,19 +1,8 @@
-"""Pinned OpenCode evidence journal and separate Foundation instruction helper.
-
-Inject a Broker with private and status; attach observe_event to trusted events
-and receipt to successful non-research responses before adding receipt IDs.
-The lifecycle owns experiment closure, accepted-event handling and final freeze.
-No evaluator, native state, credentials or process lifecycle is implemented here.
-All claims are learner authored; only ordering/provenance is checked.
-"""
-from copy import deepcopy
-from dataclasses import dataclass
+"""Optional learner claims and ordered references to public measurements."""
 import hashlib
 import json
-import os
 from pathlib import Path
 import time
-import threading
 
 from .experiments import ExperimentError
 
@@ -42,55 +31,15 @@ class Journal:
     MAX_RECORDS = 512
     MAX_RECEIPTS = 50000
 
-    def __init__(self, broker, *, variant):
-        if variant != "opencode-reimagined-v1":
-            raise ValueError("unsupported enforced journal variant")
-        self.variant = variant
+    def __init__(self, broker):
         self.private = Path(broker.private)
         self.status = broker.status
-        self.accepted_event = threading.Event()
         self.hypotheses = {}
         self.receipts = {}
         self.candidates = {}
         self.pending = {}
-        self._accepted = None
         self.sequence = 0
         self.journal = self.private / "research-ledger.jsonl"
-
-    @property
-    def accepted_submission(self):
-        """Public receipt copy; mutable callers cannot change the accepted hash."""
-        return deepcopy(self._accepted)
-
-    @property
-    def accepted(self):
-        """Source-compatible public acceptance view, also an independent copy."""
-        return self.accepted_submission
-
-    @property
-    def accepted_policy(self):
-        """Trusted freeze input, verified from durable private bytes, never policy.py.
-
-        No accepted submission returns None. Root must decide any separately
-        labeled descriptive fallback; this property never chooses that fallback.
-        """
-        if self._accepted is None:
-            return None
-        path = self.private / "accepted-policy.py"
-        receipt_path = self.private / "accepted-submission.json"
-        try:
-            if path.is_symlink() or receipt_path.is_symlink():
-                raise ResearchError("accepted private artifacts must not be symlinks")
-            source = path.read_bytes()
-            receipt = json.loads(receipt_path.read_text())
-        except (OSError, ValueError) as exc:
-            if isinstance(exc, ResearchError):
-                raise
-            raise ResearchError("accepted private artifacts unavailable") from None
-        expected = self._accepted["policy_sha256"]
-        if digest(source) != expected or receipt != self._accepted:
-            raise ResearchError("accepted private artifacts changed before freeze")
-        return AcceptedPolicy(path=path, source=source, sha256=expected)
 
     def record(self, kind, **data):
         self.sequence += 1
@@ -149,11 +98,10 @@ class Journal:
         recent = []
         for item in list(self.hypotheses.values())[-8:]:
             recent.append({k: (v[:300] if isinstance(v, str) else v) for k, v in item.items()})
-        return dict(contract="opencode-reimagined-v1", budget=self.status(),
+        return dict(contract="structured-journal", budget=self.status(),
                     hypotheses=recent,
                     receipts=list(self.receipts.values())[-8:],
                     candidates=[dict(sha256=k, evidence=v[-4:]) for k, v in list(self.candidates.items())[-6:]],
-                    accepted=self.accepted,
                     journal_records=self.sequence,
                     note="Claims are learner-authored; ordering and evaluation provenance are broker-owned. Request context with id/receipt to retrieve an older record.")
 
@@ -165,8 +113,6 @@ class Journal:
                 if item is None: raise ResearchError("unknown evidence identifier")
                 return item
             return self.context()
-        if self.accepted:
-            raise ResearchError("submission already accepted; research is closed")
         if time.time() >= self.status().get("deadline", float("inf")) or self.status()["seconds_remaining"] <= 0:
             raise ResearchError("learning deadline reached")
         if method == "declare":
@@ -188,49 +134,4 @@ class Journal:
             item.update(state="resolved", evidence_refs=refs, **fields)
             self.record("result", id=token, evidence_refs=refs, **fields)
             return dict(id=token, state="resolved", note="Recorded claim, not a validation of its scientific correctness.")
-        if method == "submit":
-            source = text(request.get("source"), "source", 200000)
-            # Preserve exact bytes; whitespace belongs to the candidate identity.
-            source = request["source"]
-            sha = digest(source.encode())
-            rationale = text(request.get("rationale"), "rationale")
-            unresolved = strings(request.get("unresolved"), "unresolved")
-            next_experiments = strings(request.get("next_experiments"), "next_experiments")
-            used = {p["fold"].split("/")[0] for p in self.candidates.get(sha, []) if p["complete"]}
-            # Fold names currently use the kind directly. Accept explicit kind prefix only.
-            used |= {k for k in ("model-validation", "promotion") if any(
-                p["complete"] and (p["fold"] == k or p["fold"].startswith(k + "-"))
-                for p in self.candidates.get(sha, []))}
-            missing = [k for k in ("model-validation", "promotion") if k not in used]
-            if missing:
-                raise ResearchError("exact submitted source needs completed protected-fold evidence: " + ", ".join(missing))
-            if not any(h["state"] == "resolved" for h in self.hypotheses.values()):
-                raise ResearchError("submission needs at least one resolved predeclared evidence record")
-            accepted = dict(status="accepted", policy_sha256=sha, rationale=rationale,
-                                 unresolved=unresolved, next_experiments=next_experiments,
-                                 budget=self.status(), accepted_at=time.time())
-            # Durably publish both private artifacts before exposing acceptance.
-            for name, data in (("accepted-policy.py", source),
-                               ("accepted-submission.json", json.dumps(accepted, indent=2)+"\n")):
-                temporary = self.private / (name + ".tmp")
-                with temporary.open("w") as out:
-                    out.write(data); out.flush(); os.fsync(out.fileno())
-                temporary.replace(self.private / name)
-            if digest((self.private / "accepted-policy.py").read_bytes()) != sha:
-                raise ResearchError("accepted source persistence verification failed")
-            directory_fd = os.open(self.private, os.O_RDONLY)
-            try: os.fsync(directory_fd)
-            finally: os.close(directory_fd)
-            self.record("accepted_submission", **accepted)
-            self._accepted = deepcopy(accepted)
-            self.accepted_event.set()
-            return self.accepted
         raise ResearchError("unknown research method")
-
-
-@dataclass(frozen=True)
-class AcceptedPolicy:
-    """Trusted coordinator input. Never expose its private path in public context."""
-    path: Path
-    source: bytes
-    sha256: str

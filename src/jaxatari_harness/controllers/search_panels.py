@@ -55,7 +55,7 @@ def build_request(role, *, code, candidate_sha, panel_starts, profile=None):
     _require(code.strip() and len(code.encode("utf-8")) <= 200_000,
              "nonempty source of at most 200000 UTF-8 bytes required")
     return {"op": "evaluation", "method": "submit", "source": code,
-            "fold": "exploration", "seeds": [start["seed"] for start in starts],
+            "fold": "train", "seeds": [start["seed"] for start in starts],
             "max_decisions": limits.panel_decisions, "workers": WORKERS}
 
 
@@ -83,7 +83,7 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
     _require(type(snapshot) is dict, "native job snapshot must be an object")
     _require(snapshot.get("job") == expected_job, "job does not match the submission receipt")
     _require(snapshot.get("policy_sha256") == candidate_sha, "job policy_sha256 mismatch")
-    _require(snapshot.get("fold") == "exploration", "only reusable exploration jobs are allowed")
+    _require(snapshot.get("fold") == "train", "only reusable Train jobs are allowed")
     for name, expected in (("max_decisions", limits.panel_decisions), ("workers", WORKERS)):
         _require(type(snapshot.get(name)) is int and snapshot[name] == expected,
                  "job " + name + " violates the fixed panel contract")

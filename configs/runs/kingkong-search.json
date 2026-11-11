@@ -2,7 +2,5 @@
   "task": {
     "game": "kingkong"
   },
-  "experiment": {
-    "profile": "search-independent"
-  }
+  "search": "independent"
 }

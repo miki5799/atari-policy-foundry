@@ -20,7 +20,7 @@ function rawShell(command, options = {}) {
     child.stdin.end(JSON.stringify({ command, ...options }))
   })
 }
-// A single queue covers native tools, shell tools and projection hooks.
+// A single queue covers native and shell tools.
 function invokeSandboxShell(command, options = {}) {
   const result = pending.then(() => rawShell(command, options))
   pending = result.then(() => undefined, () => undefined)
@@ -30,7 +30,7 @@ export default async function ResearchPlugin(input) {
   const { installRequestAudit } = await import(pathToFileURL(settings.request_audit).href)
   installRequestAudit({ directory: settings.request_audit_dir, expectedTools: settings.tools, model: settings.model, effort: settings.effort })
   const extra = settings.extra_plugin
-    ? await (await import(pathToFileURL(settings.extra_plugin).href)).default({ ...input, invokeSandboxShell, pythonExecutable: settings.python, contextProfile: settings.context_profile, bridgeContract: settings.bridge_contract, initialArtifactHashes: settings.initial_artifact_hashes })
+    ? await (await import(pathToFileURL(settings.extra_plugin).href)).default({ invokeSandboxShell, operations: settings.native_operations })
     : {}
   const tool = {
     capsule_shell: {

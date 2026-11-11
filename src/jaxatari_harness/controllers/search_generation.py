@@ -164,10 +164,12 @@ def build_prompt(brief, feedback):
 
 
 def _asset(profile, name):
-    record = profile["generation_context"][name]
     from ..resources import asset
-    path = asset(profile, record['asset'])
-    if hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
+    from ..backends.foundation_codex_context import CATALOG_SHA256, QUALIFICATION_SHA256
+    name, digest = {"model_catalog": ("trusted/learner-model-catalog.json", CATALOG_SHA256),
+                    "qualification": ("trusted/learner-context-qualification.json", QUALIFICATION_SHA256)}[name]
+    path = asset(profile, name)
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("selected generation asset changed: " + name)
     return path
 

@@ -39,7 +39,6 @@ class Experiments(PublicHistory):
         self.broker = broker
         self.runtime = broker.runtime
         profile = getattr(broker, "profile", {})
-        self.classic_api = profile.get("public_api") in ("classic-v4", "sessions-v3")
         self.natural_start = profile.get("startup_noops") is not None
         self.foundation_storage = getattr(broker, "storage_contract", None) is not None
         if self.foundation_storage:
@@ -133,7 +132,7 @@ class Experiments(PublicHistory):
         depth = min(s["depth"], self.branches[s["branch"]]["depth"]) if self.foundation_storage else s["depth"]
         return dict(observation=copy.deepcopy(s["observation"]), terminated=s["terminated"],
                     truncated=s["truncated"], history=s["branch"] + ":" + str(depth),
-                    **{"decisions" if self.classic_api else "steps": s["depth"]},
+                    decisions=s["depth"],
                     **({"start_noops":s.get("start_noops",0),"startup_native_frames":s.get("startup_native_frames",0)} if self.natural_start else {}))
 
     def _save(self, s):
@@ -147,19 +146,11 @@ class Experiments(PublicHistory):
         self.sessions[token] = None
         return {"session": token}
 
-    def reset(self, token, seed, max_steps=None, *, allow_protected=False, request_id="reset"):
+    def reset(self, token, seed, max_steps=None, *, request_id="reset"):
         self._deadline()
         self._session(token)
-        if self.broker.protected_folds:
-            folds = self.broker.development_folds
-            allowed = set(folds.exploration)
-            if allow_protected:
-                allowed.update(seed for groups in folds.protected.values() for group in groups for seed in group)
-            integer(seed, "development seed", 0, max(allowed))
-            if seed not in allowed:
-                raise ExperimentError("seed is outside the authorized development fold")
-        else:
-            self.broker.select_seeds([seed])
+        if type(seed) is not int or seed not in self.broker.development_folds.reusable:
+            raise ExperimentError("select a declared Train start")
         limit = integer(max_steps if max_steps is not None else self.broker.frame_budget // 4,
                         "decision guard", 1)
         # Reserve room before reset; no silent history eviction.
@@ -261,23 +252,17 @@ class Experiments(PublicHistory):
         self.checkpoints[handle] = (saved, label)
         return dict(checkpoint=handle, label=label, **self._description(saved))
 
-    def restore(self, token, handle, sticky_seed=None):
+    def restore(self, token, handle):
         self._deadline()
         self._session(token)
         old, _ = self._checkpoint(handle)
         s = dict(old)
         s["observation"] = copy.deepcopy(old["observation"])
-        if sticky_seed is not None:
-            if not self.classic_api:
-                raise ExperimentError("restore accepts only a session and checkpoint")
-            integer(sticky_seed, "continuation seed", 0, 2**32-1)
         s["branch"] = self._branch(old["branch"], old["depth"])
         self.runtime.activate(s["state"])
-        if sticky_seed is not None:
-            self.runtime.reseed_sticky(sticky_seed)
         self._save(s)
         self.sessions[token] = s
-        return dict(**self._description(s), continuation="exact" if sticky_seed is None else "resampled_sticky")
+        return dict(**self._description(s), continuation="exact")
 
     def history(self, view, start=0, count=128, fields=None):
         if self.foundation_storage:
@@ -317,14 +302,17 @@ class Experiments(PublicHistory):
         method = req.get("method")
         token = req.get("session")
         if method == "open": return self.open()
-        if method == "limits": return self.limits()
-        if method == "reset": return self.reset(token, req.get("seed"), req.get("max_decisions" if self.broker.a2_api or self.classic_api else "max_steps"), request_id=request_id)
+        if method == "limits":
+            limits = self.limits()
+            if "clone" not in self.broker.rpc["experiment"]:
+                for key in ("checkpoints", "max_checkpoints"):
+                    limits.pop(key)
+            return limits
+        if method == "reset": return self.reset(token, req.get("seed"), req.get("max_decisions"), request_id=request_id)
         if method == "observe": return self.describe(token)
         if method == "steps": return self.steps(token, req.get("actions"), req.get("annotations"), request_id)
         if method == "clone": return self.clone(token, req.get("label", ""))
         if method == "restore":
-            if self.classic_api:
-                return self.restore(token, req.get("checkpoint"), req.get("sticky_seed"))
             if set(req) - {"op", "method", "session", "checkpoint"}:
                 raise ExperimentError("restore accepts only a session and checkpoint")
             return self.restore(token, req.get("checkpoint"))

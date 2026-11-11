@@ -38,8 +38,8 @@ class _ObservedRun:
         self.policy = self.run.freeze()
         return self.policy
 
-    def evaluate_final(self, policy):
-        self.result = self.run.evaluate_final(policy)
+    def learning_result(self, policy):
+        self.result = self.run.learning_result(policy)
         return self.result
 
     def failed(self, phase, error):

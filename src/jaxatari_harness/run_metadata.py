@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 
+from .recipes import recorded_contract
 from . import storage
 
 SCHEMA = "jaxatari-core-run-metadata-v1"
@@ -68,7 +69,7 @@ def _owner(recipe, reservation, directory, repository):
     root = storage.install_root(repository or directory)
     directory = Path(directory).absolute()
     resolved = recipe.as_dict()
-    profile = resolved["profile"]
+    profile = recorded_contract(resolved)
     run_id, game = reservation["run_id"], profile["game"]
     if (directory != storage.run_path(game, run_id, root) or directory.is_symlink() or
             not directory.is_dir() or not directory.resolve().is_relative_to((root / ".runs").resolve())):
@@ -110,8 +111,8 @@ def _config(resolved, profile, reservation):
         "source_commit": reservation["source_commit"],
         "scaffold_base_commit": profile.get("source_commit"),
         "scaffold_version": profile["id"], "recipe_sha256": reservation["recipe_sha256"],
-        "backend": profile["backend"], "model": resolved.get("model"),
-        "reasoning_effort": resolved.get("reasoning_effort"),
+        "backend": profile["backend"], "model": profile.get("model"),
+        "reasoning_effort": profile.get("reasoning_effort"),
         "controller": profile["controller"], "selection": profile.get("selection"),
         "run_kind": "technical-qualification" if profile.get("technical_only") else profile.get("run_kind", "core-research-attempt"),
         "technical_only": profile.get("technical_only", False),
@@ -121,9 +122,9 @@ def _config(resolved, profile, reservation):
         "development_folds": panels,
         "development_seeds": sorted(set(_seeds(panels))),
         "evaluation_seeds": list(reservation["evaluation_seeds"]),
-        "evaluation_max_decisions": profile["final_max_decisions"],
-        "evaluation_episode_timeout_seconds": profile["final_timeout_seconds"],
-        "final_panel_size": profile["final_panel_size"],
+        "evaluation_max_decisions": profile.get("final_max_decisions"),
+        "evaluation_episode_timeout_seconds": profile.get("final_timeout_seconds"),
+        "final_panel_size": profile.get("final_panel_size"),
         "action_repeat": profile["action_repeat"],
         "sticky_probability": profile["sticky_probability"],
         "startup_noop_frames": startup,
@@ -139,7 +140,7 @@ def _config(resolved, profile, reservation):
     # Explicit selected scientific/resource contracts only; never copy auth or
     # native launch configuration out of the private reservation.
     for key in ("supplemental_final_development_seeds",
-                "information_contract", "information", "public_api", "policy_format",
+                "tools", "feedback", "instructions", "objective", "test_mode", "test_frames", "policy_format",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
                 "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile"):
         if key in profile:
@@ -173,7 +174,7 @@ def register_prepared(recipe, reservation, directory, *, repository=None):
         "parent_profile": profile.get("parent_profile"),
         "current_path": str(directory), "source_commit": reservation["source_commit"],
         "source_profile_commit": profile.get("source_commit"), "controller": controller,
-        "model": resolved.get("model"), "reasoning_effort": resolved.get("reasoning_effort"),
+        "model": profile.get("model"), "reasoning_effort": profile.get("reasoning_effort"),
         "recipe_sha256": recipe.sha256, "recipe_path": str(directory / "recipe.json"),
         "recipe_file_sha256": _sha(directory / "recipe.json"),
         "config_path": str(directory / "config.json"), "config_sha256": _sha(directory / "config.json"),
@@ -416,7 +417,7 @@ def register_evaluation(recipe, reservation, directory, *, state, result=None, r
     from copy import deepcopy
     directory = Path(directory)
     resolved = deepcopy(recipe)
-    profile = resolved['profile']
+    profile = recorded_contract(resolved)
     profile.update(controller='autonomous', run_kind='frozen-policy-evaluation',
                    learning_seconds=0, learning_native_frames=0, panels={})
     projected = _config(resolved, profile, reservation)

@@ -1,26 +1,18 @@
-"""Compose public method resources and effective conditions into a fresh capsule."""
+"""Compose one fresh public workspace from the experiment contract."""
 from hashlib import sha256
 from pathlib import Path
 
-from .capsule_conditions import client_module, document
-from .resources import text
+from .capsule_conditions import agents, client_module, document, instructions, tools
+from .resources import public_assets, text
 
 
 def render(recipe):
-    data = recipe.as_dict()
-    profile = data['profile']
-    specification = profile['capsule']
-    names = tuple(specification['public_files'])
-    if len(set(names)) != len(names) or any(Path(n).name != n or n in ('.', '..') for n in names):
-        raise ValueError('invalid public file list')
-    templates = {name: text(profile, name) for name in names}
-    schema = text(profile, 'SCHEMA.md').strip() if 'SCHEMA.md' in specification['resources'] else ''
-    rendered = {name: content.replace('{{SCHEMA}}', schema) for name, content in templates.items()}
-    rendered['CONDITIONS.md'] = document(profile, data.get('run', {}).get('evaluation'))
-    if profile['controller'] != 'controlled-search':
-        rendered['run_conditions.py'] = client_module(profile)
-    if rendered.get('MEMORY.md'):
-        raise ValueError('fresh capsule memory must be empty')
+    contract = recipe.contract
+    rendered = {name: text(contract, name) for name in public_assets(contract)}
+    rendered['CONDITIONS.md'] = document(contract)
+    if contract['controller'] == 'autonomous':
+        rendered.update({'AGENTS.md': agents(), 'RUN.md': instructions(contract),
+                         'TOOLS.md': tools(contract), 'run_conditions.py': client_module(contract)})
     return rendered
 
 

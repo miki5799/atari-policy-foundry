@@ -2,7 +2,12 @@
   "task": {
     "game": "mspacman"
   },
-  "experiment": {
-    "profile": "opencode-journal"
+  "learner": {
+    "backend": "opencode",
+    "transport": "native"
+  },
+  "journal": "structured",
+  "objective": {
+    "metric": "episode_return"
   }
 }

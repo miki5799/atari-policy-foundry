@@ -30,7 +30,8 @@ def score_panel(rows, seeds, *, metric, frames=None):
         if metric == 'horizon_return' and policy_frames > frames:
             reached = False
         value = row.get('return')
-        valid = (row.get('status') == 'completed' and not row.get('error') and accounting and reached
+        valid = (row.get('status') == 'completed' and not row.get('error') and not row.get('cleanup_error')
+                 and accounting and reached
                  and type(value) in (int, float) and math.isfinite(value))
         observed = value if valid or decisions > 0 else None
         episodes.append({**row, 'episode_end': 'natural' if natural else 'horizon' if horizon else end or 'unknown',

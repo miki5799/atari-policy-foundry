@@ -107,7 +107,7 @@ class BudgetLedger:
     def restore_folds(self, folds):
         """Restore one-way consumption from committed claims, not empty RAM."""
         with self.lock:
-            config = json.dumps(dict(exploration=folds.exploration,protected=folds.protected),sort_keys=True)
+            config = json.dumps(dict(exploration=folds.reusable,protected=folds.protected),sort_keys=True)
             old = self.db.execute("SELECT config FROM fold_contract WHERE id=1").fetchone()
             if old is None:
                 if any(folds.used.values()):
@@ -123,12 +123,12 @@ class BudgetLedger:
                 used[kind] += 1
             folds.used = used
 
-    def claim_fold(self, folds, kind="exploration", seeds=None, *, request):
+    def claim_fold(self, folds, kind="train", seeds=None, *, request):
         """Commit consumption before any protected fold effect; no retry reuse."""
         with self.lock:
             self.restore_folds(folds)
             selection = folds.preview(kind,seeds)
-            if kind != "exploration":
+            if selection.kind == "validation":
                 position = folds.used[kind]
                 self.db.execute("INSERT INTO fold_claims VALUES(?,?,?,?)",
                                 (kind,position,json.dumps(list(selection.seeds)),request))

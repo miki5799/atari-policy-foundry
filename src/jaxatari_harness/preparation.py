@@ -14,9 +14,9 @@ REPOSITORY=Path(__file__).resolve().parents[2]
 
 
 def qualified_source():
-    from .runtime_package import available
+    from .runtime_package import verify
     root = storage.install_root(REPOSITORY)
-    manifest = available(REPOSITORY)
+    manifest = verify(REPOSITORY)
     return root, manifest['source_commit']
 
 
@@ -27,10 +27,10 @@ def _package_identity():
 
 
 def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_home=None):
-    if recipe.as_dict().get('schema_version') != 2:
+    if recipe.as_dict().get('schema_version') != 3:
         raise ValueError('New reservations require a compiled run configuration')
     root,commit=qualified_source()
-    profile=recipe.as_dict()['profile'];game=profile['game']
+    profile=recipe.contract;game=profile['game']
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,79}',run_id):
         raise ValueError('invalid run ID')
     executable=Path(executable).resolve(strict=True)
@@ -46,6 +46,8 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
     generation_config = None
     search_identity = None
     if search:
+        from .controllers.search import validate_profile
+        validate_profile(profile)
         if auth_file is None:
             import os
             auth_file = Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) / 'auth.json'
@@ -53,28 +55,29 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         from .controllers.search_generation import inspect_selection
         from .identity import snapshot
         generation_config = inspect_selection(profile, executable=executable, auth_file=auth_file,
-            model=recipe.as_dict()['model'], reasoning_effort=recipe.as_dict()['reasoning_effort'])
+            model=profile['model'], reasoning_effort=profile['reasoning_effort'])
         search_identity = {**snapshot(), 'source_commit': commit}
     foundation_config = None
-    if profile.get('learner_context', {}).get('kind') in ('isolated-codex-foundation-telemetry-9e4', 'isolated-codex-current-paper'):
-        if learner_auth_home is None:
-            import os
-            learner_auth_home = os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))
+    if profile.get('context') == 'foundation':
+        import os
         from .identity import snapshot
-        from .backends.foundation_instrumentation import FoundationInstrumentation, composition_for
         from .backends import foundation_codex_context
-        source_identity = {**snapshot(), 'source_commit':commit}
-        foundation_config = {**composition_for(profile),
-            'codex_executable':str(executable), 'model':recipe.as_dict()['model'],
-            'reasoning_effort':recipe.as_dict()['reasoning_effort'],
-            'learner_auth_home':str(Path(learner_auth_home).resolve(strict=True)),
-            'core_source_identity':source_identity}
-        hooks = FoundationInstrumentation(profile, core_source_identity=source_identity)
-        hooks.preflight(foundation_config, storage.run_path(game,run_id,root)/'private')
+        from .foundation_telemetry import telemetry_contract
+        from .runtime_resources import bounded_resources
+        if learner_auth_home is None:
+            learner_auth_home = os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))
+        selected_storage, selected_telemetry = bounded_resources(profile)
+        telemetry_contract.ensure_disk(storage.run_path(game, run_id, root), selected_telemetry, selected_storage)
+        foundation_config = {
+            'codex_executable': str(executable), 'model': profile['model'],
+            'reasoning_effort': profile['reasoning_effort'],
+            'learner_auth_home': str(Path(learner_auth_home).expanduser().resolve()),
+            'core_source_identity': snapshot(),
+        }
         foundation_config['learner_runtime_identity'] = foundation_codex_context.inspect(
-            profile, foundation_config, require_auth=True, instrumentation=hooks)
+            profile, foundation_config, require_auth=True)
     elif learner_auth_home is not None:
-        learner_auth_home = str(Path(learner_auth_home).resolve(strict=True))
+        raise ValueError('learner_auth_home requires the Foundation learner')
     directory=storage.run_path(game,run_id,root)
     registry=root/'.local/jaxatari/run-registry.json'
     with storage.starts_lock(root):
@@ -99,9 +102,6 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
                 panel_starts={'A': [episode('A', i, seed) for i, seed in enumerate(allocated[:2])],
                               'V': [episode('V', i, seed) for i, seed in enumerate(allocated[2:5])]},
                 generation_roots=[str(directory/'generations'/f'slot-{i:02d}') for i in range(1,5)])
-        if profile.get('supplemental_final_development_seeds') is not None:
-            record['supplemental_final_development_seeds'] = list(profile['supplemental_final_development_seeds'])
-            record['supplemental_scope'] = 'Consumed development starts, separate from fresh final primary score; outside learning budget'
         if foundation_config is not None: record['foundation_config']=foundation_config
         if auth_file is not None: record['auth_file']=str(auth_file)
         if learner_auth_home is not None: record['learner_auth_home']=str(learner_auth_home)
@@ -123,7 +123,9 @@ def load_reserved(directory):
     if reservation.get('source_package') != _package_identity():
         raise ValueError('reservation runtime package changed')
     recipe=ResolvedRecipe(canonical(json.loads((directory/'recipe.json').read_text())))
-    game=recipe.as_dict()['profile']['game'];run_id=reservation['run_id']
+    if recipe.as_dict().get('schema_version') != 3:
+        raise ValueError('Historical reservations require their original runtime')
+    game=recipe.contract['game'];run_id=reservation['run_id']
     if directory != storage.run_path(game,run_id,root):raise ValueError('noncanonical run directory')
     with storage.starts_lock(root):
         storage.require_run_identity(game,run_id,root)
@@ -134,8 +136,12 @@ def load_reserved(directory):
             raise ValueError('recipe changed after reservation')
         if str(Path(reservation['python']).resolve(strict=True)) != reservation['python_target']:
             raise ValueError('reserved Python target changed')
-        if reservation['backend'] != recipe.as_dict()['profile']['backend']:
+        if reservation['backend'] != recipe.contract['backend']:
             raise ValueError('reserved backend changed')
+        if recipe.contract.get('context') == 'foundation':
+            from .identity import snapshot
+            if reservation['foundation_config']['core_source_identity'] != snapshot():
+                raise ValueError('runtime changed after Foundation reservation')
         learner_fields = ('learner_executable', 'learner_sha256')
         for field,key in [learner_fields,('python','python_sha256')]:
             if hashlib.sha256(Path(reservation[field]).read_bytes()).hexdigest()!=reservation[key]:

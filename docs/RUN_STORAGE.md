@@ -15,7 +15,7 @@ of the same commit. Ordinary starts check availability, not every file hash.
 A running/reserved run keeps its source path and manifest identity after main
 changes. Dirty files never enter the snapshot.
 
-Snapshot contents: `src/jaxatari_harness/`, `configs/games/`, `configs/methods/`,
+Snapshot contents: `src/jaxatari_harness/`, `configs/games/`,
 `configs/learners/`, `configs/scaffolds/templates/`, and the two public CLI files.
 Research records, old implementations, study directories, results and development
 checkouts are not exported. Python, simulator/assets and learner executables
@@ -25,7 +25,7 @@ For an intentionally separate runtime, publish a **fixed**, readable tag once:
 
 ```sh
 python3 tools/run.py package alternative-v1 --commit COMMIT
-python3 tools/run.py --package alternative-v1 inspect configs/runs/frostbite-a32.json
+python3 tools/run.py --package alternative-v1 inspect configs/runs/seaquest-free.json
 ```
 
 Tags live in `.local/jaxatari/packages/` and cannot be overwritten. Both selections

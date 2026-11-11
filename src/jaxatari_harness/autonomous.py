@@ -15,6 +15,7 @@ from .completion import stage_policy, validate_staged_policy
 from .capsules import export
 from .execution import FrozenPolicy
 from .identity import snapshot
+from .runtime_resources import bounded_resources
 from .policies.policy_bundle import verify_frozen_policy
 
 
@@ -48,7 +49,7 @@ class AutonomousRun:
 
     def prepare(self, recipe):
         self.recipe = recipe
-        self.profile = recipe.as_dict()['profile']
+        self.profile = recipe.contract
         if self.profile['controller'] != 'autonomous':
             raise ValueError('autonomous controller required')
         if self.reservation is None:
@@ -71,33 +72,24 @@ class AutonomousRun:
         if self.profile.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.profile['upstream_commit']:
             raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
-        broker_options = {}
-        if self.profile.get('storage_contract') is not None or self.profile.get('foundation_contract', {}).get('storage_contract') is not None:
-            # The durable checkpoint is tied to the same frozen identity used
-            # by lifecycle validation, rather than an independently inferred one.
-            broker_options['runtime_identity'] = self.runtime_identity
-        composition = self.profile.get('foundation_contract', self.profile)
-        if composition.get('telemetry_contract') is not None:
+        storage, telemetry = bounded_resources(self.profile)
+        if telemetry is not None:
             from .foundation_telemetry import BoundedEventWriter
-            from .foundation_telemetry import telemetry_contract
-            telemetry_contract.ensure_disk(self.private, composition['telemetry_contract'], composition['storage_contract'])
-            self.telemetry = BoundedEventWriter(self.private.resolve(), composition['telemetry_contract'],
-                composition['storage_contract'], identity=self.runtime_identity,
+            self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage,
+                identity=self.runtime_identity,
                 budget=lambda: self.broker.status() if self.broker is not None else None,
                 run_id=self.directory.name)
-            broker_options['telemetry'] = self.telemetry
         self.broker = Broker(self.recipe, self.capsule, self.private,
                              time.time()+self.profile['learning_seconds'],
                              runtime=self.runtime, policy_factory=self.policy_factory,
-                             **broker_options)
+                             runtime_identity=self.runtime_identity, telemetry=self.telemetry)
         write_json(self.private/'status.json', {'state':'learning'})
         self.outcome = self.backend.run(self.recipe, self.capsule, self.private, self.broker)
         if not isinstance(self.outcome, LearnerOutcome):
             raise TypeError('backend must return a terminal learner outcome')
         self.close_broker()
-        journal = self.broker.journal
         if (self.outcome.exit_code != 0 and not self.outcome.deadline_reached
-                and self.broker.finish_request is None and not (journal and journal.accepted_submission)):
+                and self.broker.finish_request is None):
             raise RuntimeError("learner exited unsuccessfully before policy submission")
 
     def freeze(self):
@@ -113,22 +105,17 @@ class AutonomousRun:
             raise ValueError("trusted runtime changed during learning")
         journal = self.broker.journal
         submitted = self.broker.finish_request
-        accepted = journal.accepted_policy if journal else None
         self.frozen = self.private / 'frozen'
         staged = self.private / 'submitted-policy'
         if submitted is not None:
             policy_error = submitted['policy_error']
             reason = 'accepted_submission'
         else:
-            policy_error = stage_policy(self.capsule, staged, policy_contract=self.profile['policy_format'],
-                                        source=accepted.source if accepted else None)
-            reason = ('accepted_submission' if accepted else 'budget_stop' if self.outcome.deadline_reached
-                      else 'learner_exit')
+            policy_error = stage_policy(self.capsule, staged, policy_contract=self.profile['policy_format'])
+            reason = 'budget_stop' if self.outcome.deadline_reached else 'learner_exit'
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
         if submitted is not None:
             self.completion_evidence['request_id'] = submitted['request_id']
-        if journal is not None:
-            self.completion_evidence['accepted_submission'] = journal.accepted_submission
         if policy_error is None:
             manifest = validate_staged_policy(staged, self.broker.policy_factory)
             if isinstance(manifest, str):
@@ -136,24 +123,14 @@ class AutonomousRun:
         if policy_error is not None:
             self.completion_evidence.update(status='no_evaluable_policy', policy_error=policy_error)
             return None
-        if accepted and manifest['packed_sha256'] != journal.accepted_submission['policy_sha256']:
-            raise ValueError('accepted private source differs from staged policy')
         self.policy_manifest = manifest
         self.research_hashes = {}
-        for name in self.profile.get('frozen_research_artifacts', []):
-            source = self.capsule/name
-            if source.is_file():
-                data = source.read_bytes()
-                (staged/name).write_bytes(data)
-                self.research_hashes[name] = hashlib.sha256(data).hexdigest()
-        if journal is not None:
-            for name in ('research-ledger.jsonl','accepted-submission.json'):
-                source = self.private/name
-                if source.is_file():
-                    data = source.read_bytes()
-                    (staged/name).write_bytes(data)
-                    self.research_hashes[name] = hashlib.sha256(data).hexdigest()
-            self.completion_evidence['ledger_sha256'] = self.research_hashes.get('research-ledger.jsonl')
+        if journal is not None and journal.journal.is_file():
+            data = journal.journal.read_bytes()
+            (staged / journal.journal.name).write_bytes(data)
+            digest = hashlib.sha256(data).hexdigest()
+            self.research_hashes[journal.journal.name] = digest
+            self.completion_evidence['ledger_sha256'] = digest
         policy = self.frozen/'policy.py'
         self.frozen_policy = FrozenPolicy(str(policy), self.policy_manifest['packed_sha256'],
                                           self.profile['policy_format'])
@@ -168,7 +145,7 @@ class AutonomousRun:
         staged.rename(self.frozen)
         return self.frozen_policy
 
-    def evaluate_final(self, policy):
+    def learning_result(self, policy):
         """The shared launcher owns independent evaluation."""
         if policy is None:
             return {'status': 'completed_with_limitations', 'scope': 'learning-only',

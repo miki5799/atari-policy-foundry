@@ -9,6 +9,7 @@ import time
 
 from .broker import write_json
 from .installation import local_root
+from .recipes import recorded_contract
 
 
 def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_factory=None):
@@ -18,7 +19,7 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     if policy_factory is None:
         from .policies.policy_process import PolicyProcess
         policy_factory = PolicyProcess
-    profile=recipe.as_dict()['profile']
+    profile=recorded_contract(recipe.as_dict())
     result={'seed':seed,'status':'running','return':0.0,'decisions':0}
     write_json(output,result)
     started=time.time();worker=None;rt=None
@@ -132,7 +133,7 @@ class SubprocessFinalEvaluator:
 
     def evaluate(self, recipe, frozen, seeds, output):
         output=Path(output);output.mkdir(exist_ok=False)
-        profile=recipe.as_dict()['profile']
+        profile=recorded_contract(recipe.as_dict())
         if hashlib.sha256(Path(frozen.path).read_bytes()).hexdigest()!=frozen.sha256:
             raise ValueError('policy hash changed')
         recipe_file=output/'recipe.json';write_json(recipe_file,recipe.as_dict())

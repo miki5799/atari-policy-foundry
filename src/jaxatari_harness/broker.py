@@ -18,10 +18,11 @@ from .capabilities.evaluations import Evaluations
 from .contracts import DevelopmentPanels, PanelError
 from .recipes import ResolvedRecipe
 from .foundation_storage import BudgetLedger, DurableState, storage_contract as storage
-from .foundation_telemetry import BoundedEventWriter, TelemetryFailure, telemetry_contract as instrumentation
+from .foundation_telemetry import BoundedEventWriter, TelemetryFailure
 from . import completion
-from .capabilities.information import InformationBoundary
-from .capabilities.interaction import InteractionBoundary
+from .capabilities.information import PolicyTestFeedback
+from .tool_offers import operations
+from .runtime_resources import bounded_resources
 import hashlib
 
 
@@ -42,35 +43,18 @@ def write_json(path, data):
 class Broker:
     def __init__(self, recipe: ResolvedRecipe, capsule, private, deadline, *, runtime=None, policy_factory=None,
                  runtime_identity=None, telemetry=None):
-        self.profile = recipe.as_dict()["profile"]
-        self.a2_api = self.profile["public_api"] == "baseline-a2"
-        self.development_folds = DevelopmentPanels(self.profile["panels"], **self.profile["panel_contract"])
-        self.protected_folds = bool(self.development_folds.protected)
+        self.profile = recipe.contract
+        self.development_folds = DevelopmentPanels(self.profile["panels"])
         self.capsule, self.private = Path(capsule), Path(private)
-        foundation = self.profile.get("foundation_contract") or {}
-        selected = self.profile.get("storage_contract", foundation.get("storage_contract"))
-        if (self.profile.get("storage_contract") is not None and foundation.get("storage_contract") is not None
-                and self.profile["storage_contract"] != foundation["storage_contract"]):
-            raise ValueError("conflicting Foundation storage contracts")
-        self.storage_contract = storage.validate(selected, self.profile["learning_native_frames"]) if selected is not None else None
+        self.storage_contract, self.telemetry_contract = bounded_resources(self.profile)
         if self.storage_contract:
             if not isinstance(runtime_identity, dict) or not runtime_identity:
                 raise ValueError("Durable runs require an explicit frozen runtime identity")
             runtime_identity = json.loads(json.dumps(runtime_identity, allow_nan=False))
-            if self.development_folds.reusable_kind != "exploration":
-                raise ValueError("Foundation durable folds require exploration as the reusable kind")
             if any((self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")):
                 raise ValueError("existing durable broker state cannot be reopened as a fresh run")
             storage.ensure_database_capacity(self.private, self.storage_contract, startup=True)
-        selected_telemetry = self.profile.get("telemetry_contract", foundation.get("telemetry_contract"))
-        if (self.profile.get("telemetry_contract") is not None and foundation.get("telemetry_contract") is not None
-                and self.profile["telemetry_contract"] != foundation["telemetry_contract"]):
-            raise ValueError("conflicting Foundation telemetry contracts")
-        self.telemetry_contract = (instrumentation.validate_contract(selected_telemetry, self.profile["learning_native_frames"])
-                                   if selected_telemetry is not None else None)
         if self.telemetry_contract is not None:
-            if self.storage_contract is None:
-                raise ValueError("Instrumented composition requires bounded durable storage")
             if (not isinstance(telemetry, BoundedEventWriter)
                     or telemetry.resource.selected != self.telemetry_contract
                     or telemetry.resource.storage_config != self.storage_contract
@@ -79,14 +63,11 @@ class Broker:
         elif telemetry is not None:
             raise ValueError("bounded broker telemetry requires an explicit Foundation telemetry contract")
         self.finish_request = None
-        selected_information = self.profile.get("information_contract")
-        self.information = (InformationBoundary(selected_information, self.profile["panels"],
-                                               self.profile["learning_native_frames"], profile=self.profile)
-                            if selected_information is not None else None)
-        selected_interaction = self.profile.get("interaction_contract")
-        if selected_interaction is not None and selected_information is not None:
-            raise ValueError("Interaction and information contracts are distinct treatments")
-        self.interaction = InteractionBoundary(selected_interaction) if selected_interaction is not None else None
+        autonomous = self.profile["controller"] == "autonomous"
+        self.rpc = operations(self.profile) if autonomous else {
+            "status": (None,), "evaluation": ("submit", "result", "cancel")}
+        self.feedback = (PolicyTestFeedback(self.profile["feedback"])
+                         if autonomous and self.profile["tools"] == "policy-tests" else None)
         self.telemetry = telemetry
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
@@ -119,9 +100,9 @@ class Broker:
         self.events = self.private / "training-events.jsonl"
         self.evaluations = Evaluations(self, self.policy_factory)
         self.journal = None
-        if self.profile.get('journal_contract') == 'opencode-reimagined-v1':
+        if 'research' in self.rpc:
             from .capabilities.journal import Journal
-            self.journal = Journal(self, variant=self.profile['journal_contract'])
+            self.journal = Journal(self)
         if self.storage_contract:
             try:
                 self.budget_ledger = BudgetLedger(self.private / "budget-ledger.sqlite", self.frame_budget,
@@ -139,8 +120,7 @@ class Broker:
                     self.budget_ledger.close()
                     self.budget_ledger = None
                 raise
-        if self.protected_folds:
-            self._record_folds()
+        self._record_folds()
         if self.telemetry is not None:
             self.telemetry.budget = lambda: {**self.status(), "wall_deadline_unix": self.deadline}
             try:
@@ -202,13 +182,10 @@ class Broker:
         """Source upper bound before receipt/fold claim or native execution."""
         op = request.get("op")
         if op == "evaluate" or op == "evaluation" and request.get("method") == "submit":
-            seeds = request.get("seeds")
-            if self.information is not None and request.get("fold", "exploration") == "exploration" and seeds is None:
-                seeds = self.information.exploration
-            selection = self.development_selection(request.get("fold", "exploration"), seeds)
-            limit = request.get("max_decisions", 3000)
-            if type(limit) is not int or not 1 <= limit <= self.frame_budget // 4:
-                raise ExperimentError("invalid decision limit")
+            if request.get("method") not in self.rpc.get(op, ()):
+                raise ExperimentError("operation unavailable")
+            selection, limit, _ = self.evaluations.plan(request, synchronous=op == "evaluate")
+            limit = min(limit, self.frame_budget // 4)
             chunk = self.evaluations.CHUNK
             return len(selection.seeds) * ((limit + chunk - 1) // chunk +
                                            int(self.profile.get("startup_noops") is not None))
@@ -218,47 +195,11 @@ class Broker:
         # Monotone charges remain; completed producer references can be freed.
         self._dispatch_telemetry.pop(rid, None)
 
-    @property
-    def public_contract(self):
-        """Advertise implemented RPC only; journal hooks require their own port."""
-        capabilities = set(self.profile['capabilities'])
-        if self.interaction is not None and self.interaction.arm == "rollout":
-            return {"folds": list(self.profile["panels"]), "rpc": {"status": [None],
-                "evaluate": [None], "experiment": ["history"], "finish": [None]}, "journal_hooks": []}
-        if self.information is not None:
-            rpc = {"status": [None], "evaluate": [None], "finish": [None]}
-            if self.information.arm == "trajectory":
-                rpc["experiment"] = ["history"]
-            return {"folds": list(self.profile["panels"]), "rpc": rpc, "journal_hooks": []}
-        rpc = {'status':[None], 'finish':[None]}
-        if self.a2_api or self.profile['public_api'] in ('classic-v4','sessions-v3'):
-            rpc['evaluate'] = [None]
-        rpc['evaluation'] = ['submit','result','cancel']
-        if 'sessions' in capabilities:
-            rpc['experiment'] = ['open','limits','reset','observe','steps','close']
-            if 'public-history' in capabilities: rpc['experiment'].append('history')
-            if 'checkpoints' in capabilities: rpc['experiment'] += ['clone','restore','release']
-        if 'probe' in capabilities: rpc['probe'] = [None]
-        hooks = []
-        if self.journal is not None:
-            rpc['research'] = ['declare','result','context','submit']
-            hooks = ['append-only-research-records','exact-source-submission','accepted-source-freeze']
-        return {'folds':list(self.profile['panels']), 'rpc':rpc, 'journal_hooks':hooks}
-
-    def select_seeds(self, seeds):
-        if not isinstance(seeds, list) or not 1 <= len(seeds) <= 8:
-            raise ExperimentError("choose one to eight seeds from the development pool")
-        if any(type(seed) is not int or seed < 0 for seed in seeds) or len(set(seeds)) != len(seeds):
-            raise ExperimentError("seeds must be distinct nonnegative integers")
-        if not set(seeds).issubset(self.development_seeds):
-            raise ExperimentError("choose one to eight seeds from the development pool")
-        return tuple(seeds)
-
     def event(self, obj):
-        if self.telemetry_contract is not None:
-            return
         if getattr(self, 'journal', None) is not None:
             self.journal.observe_event(obj)
+        if self.telemetry_contract is not None:
+            return
         with self.events.open("a") as f:
             f.write(json.dumps({"time": time.time(), **obj}, allow_nan=False) + "\n")
 
@@ -269,7 +210,7 @@ class Broker:
                     "charged_native_frames": self.charged_frames,
                     "completed_native_frames": self.completed_frames,
                     "native_frame_budget": self.frame_budget,
-                    **({"development_folds": self.development_folds.snapshot()} if self.protected_folds else {"development_seeds": list(self.development_seeds)}),
+                    "development_folds": self.development_folds.snapshot(),
                     **self._foundation_status()}
 
     def _sync_budget(self):
@@ -309,7 +250,7 @@ class Broker:
                     public_history_native_frames=api.public_history_native_frames,
                     max_history_bytes=api.MAX_HISTORY_BYTES,
                     largest_compressed_row_bytes=api.largest_compressed_row_bytes,
-                    jobs=[dict(id=j["id"], seeds=j["seeds"], max_decisions=j[self.evaluations.limit_key],
+                    jobs=[dict(id=j["id"], seeds=j["seeds"], max_decisions=j["max_decisions"],
                                fold=j.get("fold"), workers=j["workers"], policy_sha256=j["policy_sha256"],
                                rows=j["rows"]) for j in self.evaluations.jobs.values()])
 
@@ -419,7 +360,7 @@ class Broker:
         write_json(self.private / "development-folds.json", self.development_folds.snapshot())
 
 
-    def development_selection(self, kind="exploration", seeds=None, *, claim=False, request_id=None):
+    def development_selection(self, kind="train", seeds=None, *, claim=False, request_id=None):
         try:
             with self.budget_lock:
                 if claim and self.budget_ledger is not None:
@@ -429,7 +370,7 @@ class Broker:
                 else:
                     method = self.development_folds.claim if claim else self.development_folds.preview
                     selection = method(kind, seeds)
-                if claim and selection.kind != self.development_folds.reusable_kind:
+                if claim and selection.kind == "validation":
                     self._record_folds()
             return selection
         except PanelError as exc:
@@ -470,17 +411,6 @@ class Broker:
         return {"branches": branches, "budget": self.status(),
                 "note": "Action-only probe; policy memory is not restored."}
 
-    @staticmethod
-    def public_result(value):
-        if isinstance(value, list):
-            return [Broker.public_result(item) for item in value]
-        if isinstance(value, dict):
-            omitted = {"checkpoint", "checkpoints", "max_checkpoints"}
-            renamed = {"history_bytes": "storage_bytes", "max_history_bytes": "max_storage_bytes"}
-            return {renamed.get(k, k): Broker.public_result(v) for k, v in value.items() if k not in omitted}
-        return value
-
-
     def submit_policy(self, request, rid):
         if request != {"op": "finish"}:
             raise ExperimentError("invalid submission request")
@@ -497,47 +427,32 @@ class Broker:
         self.require_telemetry()
         if self._closed or self.finish_request is not None:
             raise ExperimentError("learning submission already accepted; no new requests")
-        if request.get("op") == "finish":
+        op, method = request.get("op"), request.get("method")
+        if not isinstance(op, str) or method not in self.rpc.get(op, ()):
+            raise ExperimentError("operation unavailable")
+        if self.feedback is not None:
+            self.feedback.authorize(request)
+        if op == "finish":
             return self.submit_policy(request, rid)
-        if self.information is not None:
-            request = self.information.admit(self, request, rid)
-        if self.interaction is not None:
-            request = self.interaction.admit(self, request, rid)
-        if self.journal is not None:
-            if request.get('op') == 'research':
-                result = self.journal.dispatch(request)
-                if request.get('method') == 'submit':
-                    with self.budget_lock:
-                        self.evaluations.stop("learning policy submitted")
-                return result
-            if self.journal.accepted_submission is not None:
-                raise ExperimentError('submission accepted; only research context remains available')
-        result = self._dispatch(request, rid)
+        if op == "research":
+            return self.journal.dispatch(request)
+        if op == "status":
+            if request != {"op": "status"}:
+                raise ExperimentError("invalid status request")
+            result = self.status()
+        elif op == "evaluate":
+            result = self.evaluate(request, rid)
+        elif op == "probe":
+            result = self.probe(request, rid)
+        elif op == "evaluation":
+            result = self.evaluations.dispatch(request, rid)
+        else:
+            result = self.experiments.dispatch(request, rid)
         if self.journal is not None:
             receipt = self.journal.receipt(request, result, rid)
             if receipt is not None:
-                result = {**result, 'research_receipt':receipt}
+                result = {**result, 'research_receipt': receipt}
         return result
-
-    def _dispatch(self, request, rid):
-        op = request.get("op")
-        if self.a2_api:
-            methods = {
-                "status": {None}, "evaluate": {None},
-                "evaluation": {"submit", "result", "cancel"},
-                "experiment": {"open", "limits", "reset", "observe", "steps", "history", "close"},
-            }
-            if op not in methods or request.get("method") not in methods[op]:
-                raise ExperimentError("operation unavailable")
-            if any(key in request for key in ("checkpoint", "sticky_seed", "trace_stride", "checkpoint_stride", "event_retention")):
-                raise ExperimentError("unsupported request fields")
-        if op == "status": result = self.status()
-        elif op == "evaluate" and (self.a2_api or self.profile["public_api"] in ("classic-v4", "sessions-v3")): result = self.evaluate(request, rid)
-        elif op == "probe" and "probe" in self.profile["capabilities"]: result = self.probe(request, rid)
-        elif op == "evaluation": result = self.evaluations.dispatch(request, rid)
-        elif op == "experiment": result = self.experiments.dispatch(request, rid)
-        else: raise ExperimentError("operation unavailable")
-        return self.public_result(result) if self.a2_api else result
 
     def poll_once(self):
         self.require_telemetry()
@@ -588,8 +503,6 @@ class Broker:
                     raise
                 # Never return privileged stack traces, filesystem or simulator repr.
                 message = str(exc) if isinstance(exc, ExperimentError) else "request failed; inspect your policy or ask for a smaller experiment."
-                if self.a2_api:
-                    message = message.replace("reset or restore", "reset").replace("public history", "record storage")
                 response={"ok":False,"error":type(exc).__name__ + ": " + message}
                 self.event({"type":"request_failed","request":rid,"error":type(exc).__name__+": "+str(exc)[:1000]})
                 self._telemetry_event("mailbox_request_failed", boundary="broker_dispatch", correlation={"request_id": rid}, error_type=type(exc).__name__)
@@ -601,11 +514,12 @@ class Broker:
                 self._sync_budget()
                 self._telemetry_event("effect_committed", boundary="broker_dispatch", correlation={"request_id": rid},
                     succeeded=response["ok"], commit_scope="dispatch_reply_checkpoint")
-            if request != {"op": "finish"}:
-                if self.information is not None:
-                    response = self.information.project(self, request, response, request_id=rid)
-                if self.interaction is not None:
-                    response = self.interaction.project(self, request, response)
+            if self.feedback is not None and request != {"op": "finish"}:
+                try:
+                    response = self.feedback.project(self, request, response, rid)
+                except Exception as error:
+                    self.event({"type": "information_projection_failed", "error_type": type(error).__name__})
+                    response = {"ok": False, "error": "information_projection_failed"}
             write_json(self.mailbox/"responses"/(rid+".json"),response)
             self._telemetry_event("response_published", boundary="broker_dispatch", correlation={"request_id": rid}, succeeded=response["ok"])
             if not any(job["request"] == rid and not self.evaluations._finished(job) for job in self.evaluations.jobs.values()):

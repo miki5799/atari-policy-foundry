@@ -9,9 +9,9 @@ import json
 from pathlib import Path
 
 from . import storage, run_metadata
-from .configuration import digest, validate_evaluation
+from .configuration import STARTUP, digest, validate_evaluation
 from .preparation import qualified_source, _package_identity
-from .recipes import ResolvedRecipe, canonical
+from .recipes import ResolvedRecipe, canonical, recorded_contract
 
 
 def _read(path):
@@ -65,7 +65,7 @@ def reserve(config, run, evaluation_id, *, python):
     python = Path(python).absolute()
     if _sha(python) != identity['python_sha256']:
         raise ValueError('selected evaluator Python differs from preflight interpreter')
-    profile = deepcopy(original['profile'])
+    profile = deepcopy(recorded_contract(original))
     profile.pop('foundation_contract', None)
     profile.pop('supplemental_final_development_seeds', None)
     game = profile['game']
@@ -83,8 +83,8 @@ def reserve(config, run, evaluation_id, *, python):
         if count:
             seeds = list(range(cursor, cursor + count))
         else:
-            reusable = profile['panel_contract']['reusable_kind']
-            seeds = profile['panels'][reusable][:episodes]
+            reusable = profile.get('panel_contract', {}).get('reusable_kind', 'train')
+            seeds = profile.get('panels', {}).get(reusable, [])[:episodes]
             if len(seeds) != episodes:
                 raise ValueError('diagnostic episode count exceeds reusable parent starts')
         profile['evaluation_distribution'] = config['starts']
@@ -92,13 +92,12 @@ def reserve(config, run, evaluation_id, *, python):
         if 'sticky' in config: profile['sticky_probability'] = config['sticky']
         if 'startup' in config:
             natural = config['startup'] == 'natural'
-            profile['startup_noops'] = {'min':0,'max':30,'distribution':'uniform','seed_xor':2776244262} if natural else None
+            profile['startup_noops'] = dict(STARTUP) if natural else None
             profile['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
         profile.update(final_panel_size=len(seeds),
             final_max_decisions=config['frames'] // 4 if config['metric'] == 'horizon_return' else None,
             final_timeout_seconds=7200, evaluation_contract=config)
-        recipe = {'schema_version': 1, 'profile': profile,
-            'model': original['model'], 'reasoning_effort': original['reasoning_effort']}
+        recipe = {'schema_version': 3, 'contract': profile}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),
             'kind': 'evaluation', 'status': 'reserved', 'source_commit': commit,
             'source_package': _package_identity(),
@@ -157,7 +156,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
         from .evaluation import SubprocessFinalEvaluator
         evaluator = evaluator or SubprocessFinalEvaluator(record['python'])
         result = evaluator.evaluate(ResolvedRecipe(canonical(recipe)),
-            FrozenPolicy(str(policy), policy_hash, recipe['profile']['policy_format']),
+            FrozenPolicy(str(policy), policy_hash, recorded_contract(recipe)['policy_format']),
             record['evaluation_seeds'], directory / 'episodes')
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')

@@ -1,89 +1,136 @@
-"""Public conditions generated once; no edits to historical prose at export."""
-import json
+"""English instructions and public values derived from the experiment."""
+from .tool_offers import operations
 
 
-def public_values(profile):
-    kind = profile['panel_contract']['reusable_kind']
-    return {
-        'STARTS': tuple(profile['panels'][kind]),
-        'FOLDS': tuple(profile['panels']),
-        'MAX_SELECTION_SEEDS': profile['panel_contract']['max_selection_seeds'],
-        'ROLLOUT_DECISIONS': profile.get('interaction_contract', {}).get('rollout_max_decisions'),
-    }
+def client_module(contract):
+    values = {'STARTS': tuple(contract['panels']['train']), 'FOLDS': tuple(contract['panels']),
+              'TEST_FRAMES': contract['test_frames'], 'OPERATIONS': operations(contract),
+              'ACTION_REPEAT': contract['action_repeat']}
+    return ('"""Generated public learning conditions."""\n'
+            + ''.join(f'{key} = {value!r}\n' for key, value in values.items()))
 
 
-def client_module(profile):
-    return ('"""Generated public learning starts and interface arguments."""\n'
-            + ''.join(f'{key} = {value!r}\n' for key, value in public_values(profile).items()))
+def agents():
+    return ('# Learning workspace\n\nRead RUN.md, GAME.md, CONDITIONS.md and TOOLS.md. '
+            'SCHEMA.md describes policy observations. Use the public tools in this capsule.\n')
 
 
-def document(profile, evaluation=None):
-    kind = profile['panel_contract']['reusable_kind']
-    lines = ['# Run conditions', '', f'Game: {profile["game"]}.',
-        f'Learning budget: {profile["learning_native_frames"]} native simulation frames; '
-        f'{profile["learning_seconds"]} seconds wall safety.',
-        'All executed simulation, including startup actions, branches and replays, '
-        'consumes this learning budget. Restore never refunds work.', '',
-        '## Dynamics', '',
-        f'Action repeat: {profile["action_repeat"]} native frames per decision. '
-        f'Sticky-action probability: {profile["sticky_probability"]}. Rewards are unclipped native sums.']
-    startup = profile.get('startup_noops')
-    lines.append('Startup: a uniform draw of ' + str(startup['min']) + '..' + str(startup['max'])
-                 + ' initial NOOP decisions on each reset.' if startup else 'Startup: no automatic actions.')
-    lines += ['No automatic restart after game-over.', '', '## Learning access', '']
-    information = profile.get('information_contract')
-    if information:
-        lines += ['Use only the role-based access documented in TOOLS.md. '
-                  'Actual frame consumption and private start identities are not additional feedback.']
-    elif profile['controller'] == 'controlled-search':
+def _goal(value):
+    if value['metric'] == 'episode_return':
+        return 'raw return to the natural end of the episode'
+    return f'raw return through {value["frames"]:,} native frames or earlier natural game-over'
+
+
+def instructions(contract):
+    objective = _goal(contract['objective'])
+    parts = ['# Research task',
+             f'Write a Python policy for {contract["game"]} that maximizes {objective}. '
+             'Save your selected policy as policy.py, then run `python finish.py`.']
+    mode = contract['instructions']
+    if mode != 'free':
+        parts.append('Develop a useful model of the game mechanics. Choose experiments that distinguish '
+                     'plausible explanations and guide better decisions. Keep the model and tests as '
+                     'simple as the evidence permits. Spend frames and time on uncertainty that can '
+                     'change the policy, and stop a line of inquiry when further detail will not help.')
+    if mode == 'repair':
+        parts.append('Use the instrument and repair guides to reproduce a consequential failure from '
+                     'a recorded public start, test a local decision contract, and check the proposed '
+                     'repair against the baseline on matching starts. Preserve unknown outcomes.')
+    if mode == 'hypothesis':
+        parts.append('Use the hypothesis guide to implement competing forecasts, seek a public state '
+                     'where they disagree, and record predictions before measuring matched alternatives. '
+                     'Distinguish model forecasts, policy choices and observed results.')
+    if contract['journal'] in ('notes', 'structured'):
+        parts.append('Use a journal when it helps track hypotheses, observations and revisions. '
+                     'For structured records see the journal tools.')
+        if contract['journal'] == 'notes':
+            parts[-1] = 'Use your own notes when they help track hypotheses, observations and revisions.'
+    return '\n\n'.join(parts) + '\n'
+
+
+def tools(contract):
+    rpc = operations(contract)
+    lines = ['# Public tools', '',
+             'Run `python lab.py --help` for command examples or import `lab`. '
+             'Only the operations below are admitted. Native OpenCode tools use this same mailbox.', '',
+             'Save an entry point named policy.py or a policy/ directory with policy.py and local '
+             'Python modules. Implement `make_policy()` or `Policy()`, then '
+             '`act(observation)` and optionally `reset()`. Return an action ID or exact action name. '
+             'See SCHEMA.md. The test and submission capture immutable policy sources.', '',
+             '`python lab.py test --train all` tests the entire Train pool. Use `--train 0 1` '
+             'to select IDs or `--validation` to take the next available protected panel. '
+             'Fixed test lengths are automatic. For a chosen horizon, pass `--decisions N`.']
+    if 'evaluation' in rpc:
+        lines.append('Tests return a background job. Use `python lab.py result ID` to retrieve it '
+                     'or `python lab.py cancel ID` to stop pending work. Completed results remain retrievable.')
+    else:
+        lines.append('Tests wait for completion.')
+    if contract['tools'] == 'policy-tests':
+        feedback = {'blind': 'Feedback is admission and source identity.',
+                    'scalar': 'Feedback includes scalar returns and episode completion for the selected panel.',
+                    'trajectory': 'Feedback includes scalar results and public history handles.'}
+        lines.append(feedback[contract['feedback']] + ' Status exposes remaining wall time.')
+        if 'experiment' in rpc:
+            lines.append('Read public test histories with `lab.request("history", history=HANDLE, start=0, count=128)`.')
+    else:
+        lines += ['', 'Use `with environment.Environment() as env` to open a session. '
+                  'Call `env.reset(start_id)`, `env.step(action)`, `env.observe()` or '
+                  '`env.history()`. The action stream and adaptive `env.rollout` are also available.']
+        if 'clone' in rpc['experiment']:
+            lines.append('Use `env.clone(policy=policy)` and `env.restore(checkpoint)` for repeatable '
+                         'branches. Use `checkpoint.policy_copy()` to copy attached instance memory, '
+                         '`env.replay_memory` to condition fresh memory on public observations and '
+                         '`checkpoint.release()` when done.')
+        if contract['tools'] in ('classic', 'instruments', 'hypotheses'):
+            lines.append('Use `predictions.test_predictions` to test predeclared forecasts on '
+                         'a restored checkpoint. Unobserved horizons remain unknown.')
+        if 'probe' in rpc:
+            lines.append('Use `lab.request(op="probe", checkpoint=checkpoint.id, actions=[[0], [1]])` '
+                         'to compare action-only branches from a checkpoint.')
+        if contract['tools'] in ('instruments', 'hypotheses'):
+            lines.append('See INSTRUMENTS.md and REPAIR.md for executable public helpers.')
+        if contract['tools'] == 'hypotheses':
+            lines.append('See HYPOTHESES.md for model comparison and repeatable experiments.')
+    if 'research' in rpc:
+        lines += ['', 'For a structured journal, use `lab.request("declare", op="research", '
+                  'hypothesis=..., prediction=..., test=...)`. Record a result with '
+                  '`lab.request("result", op="research", id=..., observed=..., revision=..., '
+                  'evidence_refs=[...])` using measured receipts from after declaration. '
+                  'Retrieve records with `lab.request("context", op="research", id=...)`, '
+                  'or omit the ID for recent evidence.']
+    return '\n'.join(lines) + '\n'
+
+
+def document(contract):
+    startup = contract['startup_noops']
+    lines = ['# Run conditions', '', f'Game: {contract["game"]}.',
+             f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
+             f'{contract["learning_seconds"]:,} wall seconds.',
+             f'Action repeat: {contract["action_repeat"]} native frames per decision. '
+             f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
+             (f'On reset, the runtime draws {startup["min"]} to {startup["max"]} startup NOOP decisions.'
+              if startup else 'Reset has no automatic NOOPs.')]
+    if contract['controller'] == 'controlled-search':
         lines += ['Generation is tool-free. The external controller owns candidate tests and selection.']
     else:
-        lines += [f'Reusable {kind} starts: {profile["panels"][kind]}.',
-                  'Import STARTS from run_conditions for the reusable start list.']
-    protected = {name: [len(fold) for fold in folds]
-                 for name, folds in profile['panels'].items() if name != kind}
-    if protected and not information and profile['controller'] != 'controlled-search':
-        lines += ['Protected groups (starts per fold): ' + json.dumps(protected) + '.',
-                  'Omit explicit seeds when requesting a protected fold. Each admitted fold is consumed once.']
-        prerequisites = profile['panel_contract']['prerequisites']
-        if prerequisites:
-            lines += ['Prerequisites: ' + json.dumps(prerequisites) + '.']
-    elif not protected:
-        lines += ['No protected validation groups are offered.']
-    interaction = profile.get('interaction_contract', {})
-    if interaction.get('arm') == 'rollout':
-        decisions = interaction['rollout_max_decisions']
-        lines += [f'Only synchronous policy rollouts: {decisions} decisions '
-                  f'({decisions * profile["action_repeat"]} native frames), or natural game-over. '
-                  'Recorded trajectory prefixes remain available after interruption.']
-    if not information and profile['controller'] != 'controlled-search':
-        storage = profile.get('foundation_contract', profile).get('storage_contract')
-        history_bytes = (storage['history_bytes'] if storage else 512 * 1024**2 *
-            (max(1, (profile['learning_native_frames'] + 999999) // 1000000)
-             if profile.get('history_capacity') == 'per-million-frames' else 1))
-        lines += [f'Public history capacity: {history_bytes} bytes. Storage limits do not refund frames; '
-                  'status/limits expose remaining resources.']
-    if profile['controller'] == 'autonomous':
-        lines += ['', '## Submission', '',
-                  'Save the selected policy, then run `python finish.py`. The supervisor '
-                  'stops learning and closes any active tests, retaining measured prefixes '
-                  'and actual frame use before freezing the submitted source. '
-                  'At the wall budget stop it checks the last saved policy.']
-        if profile.get('journal_contract') == 'opencode-reimagined-v1':
-            lines += ['The research journal also offers its own research.submit command '
-                      'for a candidate with journal evidence.']
+        panels = contract['panels']
+        validation = panels.get('validation', [])
+        horizon = contract['test_frames']
+        lines += ['', f'Train start IDs: {panels["train"]}. '
+                  f'Validation: {len(validation)} optional one-use panels'
+                  + (f' with {len(validation[0])} starts each.' if validation else '.'),
+                  'Policy test horizon: ' + ('chosen per test.' if horizon == 'chosen' else f'{horizon:,} native frames.'),
+                  'The final policy is captured on submission. At the deadline the supervisor checks '
+                  'the last saved policy. Measured test prefixes and actual frame use are retained.']
+    evaluation = contract['evaluation']
     lines += ['', '## Independent final evaluation', '']
     if evaluation:
         role, count = next(iter(evaluation['starts'].items()))
-        lines += [f'After freeze: {count} {role} starts; metric {evaluation["metric"]}; '
-                  f'frame horizon {evaluation.get("frames", "none (natural episode end)")}.',
-                  'The primary score is raw return under that explicitly selected end rule, '
-                  'over the complete declared panel. Technical failures do not become zero '
-                  'scores or disappear from the panel. No final feedback enters learning.']
+        lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}. '
+                  'A complete panel is needed for a primary mean. Technical failures remain visible.']
         if 'sticky' in evaluation or 'startup' in evaluation:
-            lines += [f'Final sticky-action probability: {evaluation.get("sticky", profile["sticky_probability"])}; '
-                      f'startup: {evaluation.get("startup", "natural" if startup else "none")}.']
+            lines.append(f'Final sticky-action probability: {evaluation.get("sticky", contract["sticky_probability"])}. '
+                         f'Final startup: {evaluation.get("startup", "natural" if startup else "none")}.')
     else:
-        lines += ['This run learns and freezes a policy. A final evaluation can be selected '
-                  'separately; no final feedback enters learning.']
+        lines += ['This run learns and freezes a policy. A final evaluation can be selected separately.']
     return '\n'.join(lines) + '\n'

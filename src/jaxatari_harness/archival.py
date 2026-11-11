@@ -42,7 +42,7 @@ def compress_terminal(directory, *, writers_closed):
         if (source.is_symlink() or not source.is_file()
                 or source.suffix not in ('.json', '.jsonl')
                 or source.name in CONTROL_FILES or source.name.endswith('.manifest.json')
-                or any(part in source.relative_to(root).parts for part in ('codex-home', 'opencode-host', 'policy-sources'))):
+                or any(part in source.relative_to(root).parts for part in ('codex-home', 'opencode-host', 'frozen'))):
             continue
         if any(parent.is_symlink() for parent in source.parents if parent != root):
             raise ValueError('Archive path traverses a symlink')

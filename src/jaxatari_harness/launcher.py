@@ -53,7 +53,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
     from .installation import install_root, local_root
     directory = Path(directory).resolve()
     recipe, reservation = load_reserved(directory)
-    p = recipe.as_dict()['profile']
+    p = recipe.contract
     evaluator = evaluator or SubprocessFinalEvaluator(reservation['python'])
     if identity_provider is None:
         from .identity import snapshot
@@ -73,7 +73,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
             identity_provider=identity_provider)
     result = execute_registered(recipe, run, reservation)
-    protocol = recipe.as_dict().get('run', {}).get('evaluation')
+    protocol = p['evaluation']
     if (protocol and result.get('status') in ('completed', 'completed_with_limitations')
             and result.get('policy_status') != 'no_evaluable_policy'):
         from . import assessments

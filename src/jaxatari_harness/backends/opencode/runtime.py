@@ -216,14 +216,11 @@ def clean_host_environment(host, config_path):
 
 
 def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effort="xhigh",
-            extra_plugin=None, extra_tools=(), agent_prompt=None, context_profile="legacy",
-            native_contract=None, initial_artifact_hashes=None):
+            native_operations=None):
     """No auth reads, model calls, games, or automatic learner start."""
     if model not in ("openai/gpt-5.6-sol", "openai/gpt-5.6-terra", "openai/gpt-5.6-luna"):
         raise ValueError("Unsupported frozen research model")
     if effort != "xhigh": raise ValueError("This study pins xhigh")
-    # Integrated Journal hooks are the separate 73f2f88 source treatment.
-    if context_profile not in ("full", "compact", "legacy", "integrated"): raise ValueError("Unknown context profile")
     capsule = Path(capsule).resolve(strict=True)
     host = Path(host).resolve()
     if host.is_relative_to(capsule) or capsule.is_relative_to(host):
@@ -254,13 +251,12 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
     descriptor_path.write_text(json.dumps(descriptor,indent=2)+"\n")
     plugin_path = host/"research-plugin.mjs"
     template = Path(__file__).with_name("plugin.mjs").read_text()
-    tools = ["capsule_shell", *extra_tools]
-    if len(tools) != len(set(tools)):
-        raise ValueError("duplicate tool name")
+    extra_plugin = Path(__file__).with_name("native_plugin.mjs") if native_operations else None
+    tools = ["capsule_shell", *("lab_" + operation for operation in native_operations or ())]
     plugin_source = template.replace("__TRANSPORT_SETTINGS__", json.dumps({
         "python":identity["executable"],"adapter":descriptor["adapter"],
-        "model":model.split("/",1)[1],"effort":effort,"context_profile":context_profile,
-        "bridge_contract":native_contract,"initial_artifact_hashes":initial_artifact_hashes or {},
+        "model":model.split("/",1)[1],"effort":effort,
+        "native_operations":native_operations,
         "descriptor":str(descriptor_path),"tools":tools,
         "request_audit":str(Path(__file__).with_name("request_audit.mjs").resolve()),
         "request_audit_dir":str(host/"responses"),
@@ -270,8 +266,6 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
     permission = {"*":"deny",**{name:"allow" for name in tools}}
     agent = {"mode":"primary","model":model,"variant":effort,
              "permission":permission,"description":"Independent public-observation policy discovery."}
-    if agent_prompt:
-        agent["prompt"] = agent_prompt
     config = {"$schema":"https://opencode.ai/config.json","model":model,
               "default_agent":"research","autoupdate":False,"share":"disabled",
               "plugin":[plugin_path.as_uri()],"permission":permission,
@@ -280,15 +274,13 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
               "provider":{"openai":{"models":{model.split("/",1)[1]:{"variants":{effort:{"reasoningEffort":effort}}}}}}}
     config_path=host/"opencode.json"
     config_path.write_text(json.dumps(config,indent=2)+"\n")
-    manifest = {"model":model,"reasoning_effort":effort,"context_profile":context_profile,"opencode_executable":str(executable),"opencode_version":actual,
+    manifest = {"model":model,"reasoning_effort":effort,"opencode_executable":str(executable),"opencode_version":actual,
                 "opencode_sha256":sha(executable),"host":str(host),"capsule":str(capsule),
                 "identity":identity,"environment":clean_host_environment(host,config_path),
                 "config":str(config_path),"descriptor":str(descriptor_path),"expected_tools":tools,
                 "files":{str(p):sha(p) for p in (profile,descriptor_path,plugin_path,config_path,Path(__file__),Path(identity["executable"]),Path(__file__).with_name("plugin.mjs"),Path(__file__).with_name("request_audit.mjs"))}}
     if extra_plugin:
-        for path in Path(extra_plugin).resolve().parent.iterdir():
-            if path.is_file() and path.suffix in (".mjs",".py"):
-                manifest["files"][str(path)]=sha(path)
+        manifest["files"][str(extra_plugin)] = sha(extra_plugin)
     (host/"adapter-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return manifest
 

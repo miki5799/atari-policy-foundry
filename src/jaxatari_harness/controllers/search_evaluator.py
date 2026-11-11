@@ -67,7 +67,7 @@ def _configuration(panel_starts, profile=None):
     code = "# roster validation only\n"
     requests = [build_request(role, code=code, candidate_sha=candidate_sha(code),
                               panel_starts=panel_starts, profile=profile) for role in ("A", "V")]
-    config = {"exploration": requests[0]["seeds"] + requests[1]["seeds"]}
+    config = {"train": requests[0]["seeds"] + requests[1]["seeds"]}
     DevelopmentFolds(config)
     return config
 
@@ -79,18 +79,20 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, deadline,
     from ..foundation_telemetry import BoundedEventWriter
     from ..recipes import ResolvedRecipe, canonical
     from .search import validate_profile
-    validate_profile(recipe.as_dict()["profile"])
-    config = _configuration(panel_starts, recipe.as_dict()["profile"])
+    validate_profile(recipe.contract)
+    config = _configuration(panel_starts, recipe.contract)
     root = Path(root)
     root.mkdir(mode=0o700)
     capsule, private = root / "broker-capsule", root / "broker-private"
     capsule.mkdir(mode=0o700); private.mkdir(mode=0o700)
     resolved = recipe.as_dict()
-    resolved["profile"]["panels"] = config
+    resolved["contract"]["panels"] = config
     broker_recipe = ResolvedRecipe(canonical(resolved))
-    profile = resolved["profile"]
-    writer = BoundedEventWriter(private.resolve(), profile["telemetry_contract"],
-        profile["storage_contract"], identity=runtime_identity, run_id=root.parent.parent.name)
+    profile = resolved["contract"]
+    from ..runtime_resources import bounded_resources
+    storage, telemetry = bounded_resources(profile)
+    writer = BoundedEventWriter(private.resolve(), telemetry, storage,
+        identity=runtime_identity, run_id=root.parent.parent.name)
     broker = Broker(broker_recipe, capsule, private, deadline, runtime=runtime,
                     policy_factory=policy_factory, runtime_identity=runtime_identity, telemetry=writer)
     try:
@@ -116,7 +118,7 @@ class CandidateEvaluator:
                  "one durable Broker with the named frame budget and a frozen identity required")
         _require(broker.storage_contract is not None and broker.telemetry_contract is not None,
                  "bounded native admission contracts required")
-        _require(broker.development_folds.exploration == expected.exploration
+        _require(broker.development_folds.reusable == expected.reusable
                  and broker.development_folds.protected == expected.protected
                  and not any(broker.development_folds.used.values()),
                  "Broker fold configuration differs from private A2/V3 assignment")

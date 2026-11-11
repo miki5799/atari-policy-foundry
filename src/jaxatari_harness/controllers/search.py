@@ -24,17 +24,10 @@ BRIEF_SHA256 = "c0823557836a1aec711d793d0ac6c64c41539d9fefc696585ab0eae4933d810a
 
 def validate_profile(profile):
     """Read-only admission for the declared candidate-generation and selection conditions."""
-    from ..foundation_storage import storage_contract
-    from ..foundation_telemetry import telemetry_contract
     from .search_generation import _asset
-    limits = limits_for(profile)
+    limits_for(profile)
     if profile['controller'] != 'controlled-search':
         raise ValueError('controlled-search controller required')
-    storage_contract.validate(profile["storage_contract"],limits.learning_frames)
-    telemetry_contract.validate_contract(profile["telemetry_contract"],limits.learning_frames)
-    if (profile["storage_contract_sha256"] != storage_contract.identity(profile["storage_contract"])
-            or profile["telemetry_contract_sha256"] != telemetry_contract.identity(profile["telemetry_contract"])):
-        raise ValueError("current search storage/telemetry selection changed")
     for key in ("model_catalog","qualification"): _asset(profile,key)
     brief = text(profile, "KINGKONG_BASE_BRIEF.md").encode()
     if hashlib.sha256(brief).hexdigest() != BRIEF_SHA256:
@@ -99,7 +92,7 @@ class SearchRun:
             raise TimeoutError("no new controlled-search start after the prefinal deadline")
 
     def prepare(self, recipe):
-        self.recipe, self.profile = recipe, recipe.as_dict()["profile"]
+        self.recipe, self.profile = recipe, recipe.contract
         validate_profile(self.profile)
         self.limits = limits_for(self.profile)
         self.arm = self.profile.get("search_contract", {}).get("arm")
@@ -217,7 +210,7 @@ class SearchRun:
             "policy_manifest": self.policy_manifest})
         return policy
 
-    def evaluate_final(self, policy):
+    def learning_result(self, policy):
         """Finish selection; the shared launcher owns independent evaluation."""
         if policy is not None and not verify_frozen_policy(self.frozen, self.policy_manifest):
             raise RuntimeError('selected policy changed')

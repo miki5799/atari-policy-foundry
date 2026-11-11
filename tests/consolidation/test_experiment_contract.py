@@ -1,0 +1,219 @@
+"""Exercise the normal contract, learner client, broker, freeze and assessment."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+from jaxatari_harness import assessments, preparation, storage
+from jaxatari_harness.autonomous import LearnerOutcome
+from jaxatari_harness.capsules import export
+from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.evaluation import final_episode, summarize
+from jaxatari_harness.launcher import execute_directory
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = 'from actions import action\nclass Policy:\n    def act(self, observation): return action\n'
+
+
+class Runtime:
+    def __init__(self, *args, max_decisions=None, **kwargs):
+        self.max_decisions = max_decisions
+        self.total_native_frames = 0
+
+    def reset(self, seed):
+        self.seed, self.index = seed, 0
+        return {'episode_step': 0, 'objects': []}
+
+    def capture(self):
+        return self.seed, self.index, self.max_decisions
+
+    def activate(self, state):
+        self.seed, self.index, self.max_decisions = state
+
+    def fork(self):
+        return Runtime()
+
+    def step(self, action):
+        if self.seed >= 100000000 and self.seed % 2 and self.index == 1:
+            raise RuntimeError('synthetic failure after one step')
+        self.index += 1
+        self.total_native_frames += 4
+        natural = self.index == 3
+        horizon = not natural and self.index == self.max_decisions
+        return dict(observation={'episode_step': self.index, 'objects': []}, reward=action,
+                    native_frames=4, episode_native_frames=self.index * 4,
+                    terminated=natural, truncated=horizon,
+                    termination_reason='game_over' if natural else 'decision_guard' if horizon else None)
+
+
+class Policy:
+    """An inert interface substitute that checks the exact packed source."""
+    def __init__(self, source, **kwargs):
+        self.source = source
+        compile(source, '<test policy>', 'exec')
+
+    def reset(self):
+        pass
+
+    def act(self, observation):
+        return 1
+
+    def close(self):
+        pass
+
+
+class Backend:
+    def prepare(self, recipe, capsule, private):
+        pass
+
+    def run(self, recipe, capsule, private, broker):
+        script = r"""from pathlib import Path
+import json
+import time
+import lab
+from run_conditions import OPERATIONS
+policy = Path('policy')
+policy.mkdir()
+(policy / 'policy.py').write_text(%r)
+(policy / 'actions.py').write_text('action = 1\n')
+interactive = 'experiment' in OPERATIONS
+if interactive:
+    from environment import Environment
+    with Environment() as env:
+        env.reset(0)
+        assert env.step(1)['reward'] == 1
+    declaration = lab.request('declare', op='research', hypothesis='H', prediction='P', test='T')
+tested = lab.test(train='all')
+if interactive:
+    for attempt in range(100):
+        tested = lab.job_result(tested['job'])
+        if tested['status'] == 'completed':
+            break
+        time.sleep(.01)
+    lab.request('result', op='research', id=declaration['id'], observed='O', revision='R',
+                evidence_refs=[tested['research_receipt']])
+assert lab.finish()['status'] == 'submitted'
+(policy / 'actions.py').write_text('action = 2\n')
+print(json.dumps({'test': tested, 'operations': OPERATIONS}))
+""" % SOURCE
+        process = subprocess.Popen([sys.executable, '-B', '-c', script], cwd=capsule,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        until = time.monotonic() + 15
+        try:
+            while process.poll() is None:
+                if time.monotonic() >= until:
+                    raise TimeoutError('synthetic client did not complete')
+                if not broker.poll_once():
+                    time.sleep(.001)
+            stdout, stderr = process.communicate()
+            if process.returncode:
+                raise AssertionError(stderr)
+            self.result = json.loads(stdout)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate()
+        return LearnerOutcome(0, False)
+
+
+class Evaluator:
+    def evaluate(self, recipe, frozen, seeds, output):
+        output.mkdir()
+        source = Path(frozen.path).read_text()
+        assert sha256(source.encode()).hexdigest() == frozen.sha256
+        self.digest = frozen.sha256
+        rows = [final_episode(recipe, source, seed, output / f'{seed}.json',
+                              runtime_factory=Runtime, policy_factory=Policy) for seed in seeds]
+        return summarize(rows, profile=recipe.contract, expected_seeds=seeds)
+
+
+class ExperimentContract(unittest.TestCase):
+    def test_exports_keep_offer_and_public_inputs_aligned(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for path in sorted((ROOT / 'configs/runs').glob('*.json')):
+                with self.subTest(example=path.stem):
+                    config = json.loads(path.read_text())
+                    recipe = compile_run(config)
+                    capsule = Path(folder) / path.stem
+                    manifest = export(recipe, capsule)
+                    for name in manifest:
+                        if name.endswith('.py'):
+                            compile((capsule / name).read_text(), name, 'exec')
+                    if path.stem == 'seaquest-scalar':
+                        self.assertNotIn('environment.py', manifest)
+                    if path.stem in ('frostbite-instruments', 'frostbite-hypotheses'):
+                        modules = 'instruments, repair, hypotheses' if 'hypotheses.py' in manifest else 'instruments, repair'
+                        subprocess.run([sys.executable, '-B', '-c',
+                                        'import ' + modules + '; assert callable(repair.replay_case)'],
+                                       cwd=capsule, check=True)
+        base = {'task': {'game': 'seaquest'}, 'objective': {'metric': 'episode_return'}}
+        for incompatible in ({'feedback': 'blind'}, {'instructions': 'hypothesis'},
+                             {'learner': {'context': 'original'}},
+                             {'learner': {'backend': 'opencode', 'context_view': 'snapshot'}}):
+            with self.assertRaises(ValueError):
+                compile_run({**base, **incompatible})
+
+    def test_free_and_scalar_via_registered_lifecycle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            # A disposable registry initialized for this test alone.
+            storage.atomic_json(root / '.local/jaxatari/run-registry.json',
+                                {'next_seed': 100000000, 'runs': {}})
+            storage.atomic_json(root / '.runs/index.json',
+                                {'schema': 'foundry-run-index-v1', 'records': []})
+            commit = 'a' * 40
+            source = {'path': str(root), 'manifest_sha256': 'b' * 64}
+            identity = {'synthetic': True, 'files': {'/fixture/upstream/runtime.py': 'c' * 64},
+                        'packages': {}, 'python_sha256': sha256(Path(sys.executable).read_bytes()).hexdigest()}
+            with patch.object(storage, 'install_root', return_value=root), \
+                 patch.object(preparation, 'qualified_source', return_value=(root, commit)), \
+                 patch.object(assessments, 'qualified_source', return_value=(root, commit)), \
+                 patch.object(preparation, '_package_identity', return_value=source), \
+                 patch.object(assessments, '_package_identity', return_value=source), \
+                 patch('jaxatari_harness.identity.snapshot', return_value=identity), \
+                 patch('jaxatari_harness.backends.foundation_codex_context.inspect', return_value={'synthetic': True}):
+                for tool in ('free', 'policy-tests'):
+                    with self.subTest(tool=tool):
+                        free = tool == 'free'
+                        metric = {'metric': 'horizon_return', 'frames': 8} if free else {'metric': 'episode_return'}
+                        recipe = compile_run({
+                            'task': {'game': 'seaquest'}, 'tools': tool,
+                            'feedback': 'trajectory' if free else 'scalar',
+                            'journal': 'structured' if free else 'off',
+                            'objective': metric, 'tests': {'frames': 8},
+                            'starts': {'train': 2, 'validation_panels': 1, 'validation_size': 1},
+                            'budget': {'frames': 1000, 'seconds': 60},
+                            'evaluation': {**metric, 'starts': {'fresh': 1 if free else 2}},
+                        })
+                        identity['upstream_commit'] = recipe.contract['upstream_commit']
+                        directory = preparation.reserve(recipe, 'toy-' + tool,
+                                                        executable=sys.executable, python=sys.executable)
+                        backend, evaluator = Backend(), Evaluator()
+                        result = execute_directory(directory, backend=backend, evaluator=evaluator, runtime=Runtime(),
+                                                   policy_factory=Policy, identity_provider=lambda: dict(identity))
+                        self.assertEqual(result['learner_status'], 'submitted')
+                        tested = backend.result['test']
+                        self.assertEqual(tested['policy_sha256'], result['policy_sha256'])
+                        self.assertEqual(evaluator.digest, result['policy_sha256'])
+                        self.assertEqual(tested['scoring']['primary_mean'], 2)
+                        if free:
+                            self.assertIn('experiment', backend.result['operations'])
+                            self.assertNotIn('clone', backend.result['operations']['experiment'])
+                            self.assertTrue((directory / 'private/frozen/research-ledger.jsonl').is_file())
+                        else:
+                            self.assertNotIn('experiment', backend.result['operations'])
+                            for row in tested['episodes']:
+                                self.assertNotIn('seed', row)
+                                self.assertNotIn('history', row)
+                        final = json.loads((directory.parent / (directory.name + '-evaluation') /
+                                            'private/result.json').read_text())
+                        self.assertEqual(final['scoring']['primary_mean'], 2 if free else None)
+                        if not free:
+                            self.assertEqual(final['scoring']['valid_n'], 1)
+                            self.assertEqual(final['scoring']['planned_denominator'], 2)
+                            self.assertEqual(final['scoring']['available_case_mean'], 3)

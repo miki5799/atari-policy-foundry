@@ -9,18 +9,18 @@ and [AGENTS.md](AGENTS.md), then only records relevant to the task.
    `src/jaxatari_harness/environments/` and register metadata in
    `configs/games/<game>/game.json` (`runtime_class`, `title`, `native_variation`).
    Put its public `GAME.md` and `SCHEMA.md` in that game directory once.
-2. Reuse a method from `configs/methods/`; change shared core/templates only
-   when needed. A new game needs no scaffold copy, profile registration or route.
+2. Choose a supported tool offer and any nondefault conditions. Share game
+   assets and capsule templates across experiments.
 3. Run the essential affected checks and commit the implementation to local main.
-4. Write a small config, usually just game plus the nondefault method/conditions.
+4. Write a small configuration with the game, objective and nondefault conditions.
 5. Inspect or export it; start only with authorization for the actual experiment.
 
 ```sh
-python3 tools/run.py methods
-python3 tools/run.py inspect configs/runs/frostbite-a32.json
-python3 tools/run.py export configs/runs/frostbite-a32.json /tmp/frostbite-capsule
+python3 tools/run.py offers
+python3 tools/run.py inspect configs/runs/seaquest-free.json
+python3 tools/run.py export configs/runs/seaquest-free.json /tmp/seaquest-capsule
 # Starts an actual learner and its configured evaluation:
-python3 tools/run.py start configs/runs/frostbite-a32.json
+python3 tools/run.py start configs/runs/seaquest-free.json
 ```
 
 Inspection/export do not reserve seeds, import a game or call a model. They do

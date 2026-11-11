@@ -7,8 +7,8 @@ Start on local `main` with [PROJECT_STATE.md](PROJECT_STATE.md) and
 an immutable snapshot of committed main:
 
 ```sh
-python3 tools/run.py methods
-python3 tools/run.py inspect configs/runs/frostbite-a32.json
+python3 tools/run.py offers
+python3 tools/run.py inspect configs/runs/seaquest-free.json
 ```
 
 A new game needs its trusted binding and one public manual/schema; capsules are
