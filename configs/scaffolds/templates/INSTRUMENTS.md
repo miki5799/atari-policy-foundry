@@ -9,8 +9,8 @@ matched simulation experiments. No game rules, controller or death oracle is add
 `find_state(env, predicate, driver=policy, max_steps=N)` plays until the public
 observation satisfies your predicate. It checks the initial and last allowed
 observation. The result dict contains `status`, `steps`, `history`, `checkpoint`.
-Statuses: found, not_found_within_budget, terminated, truncated. Not found does
-not imply impossible. The driver advances in place; a policy's instance memory
+The outcome is found, not_found or unknown. The execution status and end reason
+are reported separately. The driver advances in place; a policy's instance memory
 is copied into a found checkpoint. Arbitrary callable closure state is not copied.
 
 Define a local contract with ordinary keyword arguments:
@@ -30,13 +30,12 @@ Callbacks receive a dict: observation, previous_observation, transition, step,
 cumulative_reward. Initially step=0 and transition=None. They should be pure;
 separate input copies prevent callback mutations from changing public evidence.
 
-A test **passes** when success and the requested handoff complete. It **fails**
-on an observed violation, or natural termination before its declared goal.
-Guard, horizon exhaustion and termination before completing a handoff are
-**unknown**. Success on the last horizon step still receives its full handoff.
-Violation takes precedence. These are local tests, not universal survival rules.
-Results include outcome/reason, success_step, steps, native_frames, return
-and start/final history references. Errors propagate; executed history remains.
+An observed violation takes precedence over simultaneous success. Success
+passes immediately by default. An explicit handoff counts toward the same
+`max_steps` limit. A horizon, natural end or interruption before a decisive
+observation leaves the outcome unknown. Define an explicit violation if natural
+termination itself is a failure. Reports give execution status, observed
+success step, frames, return and history references.
 
 Comparison deep-copies all policies before restoring the same checkpoint for
 each branch. Supply compatible memory and describe its origin. No implicit reset,
@@ -58,21 +57,23 @@ for arrival in my_natural_arrivals:
 
 `compare_actions(env, cp, {name: actions, ...}, baseline=name, measure=callback)`
 compares finite equal-length sequences. Choose the baseline; NOOP is not presumed
-neutral. Optional `measure(initial, rows)` returns your JSON-compatible public
-measurements. Short branches/comparisons are unknown; inspect lengths and flags.
-Use `test_predictions(env, checkpoint, actions, predictions, measure=...)`
-from instruments for declared multi-horizon predictions:
-unreached horizons are unknown, with no scoring/custom callback on shorter prefixes.
+neutral. Optional `measure(initial, rows, context)` returns a dictionary of
+determined targets. Context contains the requested and observed decision
+counts, frames, status and end reason. Short branches retain measured prefixes.
+Use `predictions.test_predictions` for declared multi-horizon targets. At an
+unreached horizon, a natural end determines cumulative reward and termination
+flags. Exact state targets remain unknown unless determined by your callback.
 
 ## Events and bounded evidence
 
 ```python
-from instruments import index_events, page, history_page
+from instruments import index_events
+from reports import page, history_page
 index = index_events(env, before=8, after=8, history=completed_history)
 print(index)                     # counts and scan status
 print(page(index["windows"]))   # bounded index page
 w = index["windows"][0]
-print(history_page(env, history=index["history"], start=w["start"], stop=w["stop"]))
+print(history_page(index["history"], start=w["start"], stop=w["stop"]))
 ```
 
 Built-in events are reward, terminated and truncated; these do not identify causes.
@@ -88,7 +89,7 @@ post_complete describes scanned coverage, not inferred future events. A fixed
 history reference never acquires later transitions. Quiet intervals remain readable.
 
 `page(records, start=0, limit=8, max_bytes=8192)` and
-`history_page(env, history=..., start=0, stop=None, fields=None, limit=16, max_bytes=8192)`
+`history_page(handle, start=0, stop=None, fields=None, limit=16, max_bytes=8192)`
 bound complete JSON output by UTF-8 bytes. Follow next_start; complete describes
 this view, not test success. An oversized row remains at blocked_index/next_start:
 select fields or raise max_bytes. No records are silently skipped. Direct full
@@ -110,11 +111,9 @@ hold live simulator state. Completed evaluation results are saved automatically.
 
 ## Whole-policy evaluation comparisons
 
-`compare_evaluations(baseline, candidate)` summarizes two finished evaluation results
-on the same explicit seeds and step limit, pairing by seed rather than row order.
-The `Report` prints gains, losses, ties, incomplete pairs and the mean return delta
-of complete pairs only. `report["rows"]` retains each seed's returns, delta and
-outcomes. Missing, failed, cancelled and decision-limited episodes are incomplete;
-their observed returns remain visible but do not count as wins. Even complete pairs
-are adaptive development evidence. This is descriptive, with no promotion rule,
-extra environment calls or independent-evidence claim.
+`reports.compare_evaluations(baseline, candidate)` pairs finished policy tests
+with matching public start conditions and the same return metric and horizon.
+The report counts valid and incomplete pairs and gives a mean delta for the valid
+pairs. Each row retains both observed returns, lengths and end reasons. A regular
+fixed horizon counts for horizon return. Episode return requires natural
+termination. Failed and missing measurements leave the paired delta unknown.

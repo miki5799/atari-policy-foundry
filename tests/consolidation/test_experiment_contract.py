@@ -67,6 +67,26 @@ class Policy:
         pass
 
 
+def run_client(broker, script):
+    process = subprocess.Popen([sys.executable, '-B', '-c', script], cwd=broker.capsule,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    until = time.monotonic() + 15
+    try:
+        while process.poll() is None:
+            if time.monotonic() >= until:
+                raise TimeoutError('synthetic client did not complete')
+            if not broker.poll_once():
+                time.sleep(.001)
+        stdout, stderr = process.communicate()
+        if process.returncode:
+            raise AssertionError(stderr)
+        return stdout
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.communicate()
+
+
 class Backend:
     def prepare(self, recipe, capsule, private):
         pass
@@ -101,23 +121,7 @@ assert lab.finish()['status'] == 'submitted'
 (policy / 'actions.py').write_text('action = 2\n')
 print(json.dumps({'test': tested, 'operations': OPERATIONS}))
 """ % SOURCE
-        process = subprocess.Popen([sys.executable, '-B', '-c', script], cwd=capsule,
-                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        until = time.monotonic() + 15
-        try:
-            while process.poll() is None:
-                if time.monotonic() >= until:
-                    raise TimeoutError('synthetic client did not complete')
-                if not broker.poll_once():
-                    time.sleep(.001)
-            stdout, stderr = process.communicate()
-            if process.returncode:
-                raise AssertionError(stderr)
-            self.result = json.loads(stdout)
-        finally:
-            if process.poll() is None:
-                process.kill()
-                process.communicate()
+        self.result = json.loads(run_client(broker, script))
         return LearnerOutcome(0, False)
 
 
@@ -207,11 +211,15 @@ class ExperimentContract(unittest.TestCase):
                             self.assertTrue((directory / 'private/frozen/research-ledger.jsonl').is_file())
                         else:
                             self.assertNotIn('experiment', backend.result['operations'])
+                            self.assertNotIn('starts', tested)
                             for row in tested['episodes']:
                                 self.assertNotIn('seed', row)
                                 self.assertNotIn('history', row)
                         final = json.loads((directory.parent / (directory.name + '-evaluation') /
                                             'private/result.json').read_text())
+                        self.assertEqual(final['policy_sha256'], result['policy_sha256'])
+                        self.assertEqual(final['starts']['seeds'], final['starts']['environment_seeds'])
+                        self.assertEqual(final['starts']['game'], 'seaquest')
                         self.assertEqual(final['scoring']['primary_mean'], 2 if free else None)
                         if not free:
                             self.assertEqual(final['scoring']['valid_n'], 1)

@@ -12,6 +12,7 @@ from . import storage, run_metadata
 from .configuration import STARTUP, digest, validate_evaluation
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical, recorded_contract
+from .scoring import start_conditions
 
 
 def _read(path):
@@ -160,6 +161,8 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
             record['evaluation_seeds'], directory / 'episodes')
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
+        result.update(starts=start_conditions(recorded_contract(recipe), record['evaluation_seeds']),
+                      policy_sha256=policy_hash)
         storage.atomic_json(directory / 'private/result.json', result)
         state = result.get('status', 'completed')
         storage.atomic_json(directory / 'private/status.json', {'state': state})

@@ -5,7 +5,9 @@ import itertools
 import json
 import math
 
-from instruments import Report, compare_actions, compare_policies
+from instruments import compare_actions, compare_policies
+from predictions import CHOICE_RULE, choice_regret, derived_choice, interval, interval_order, observed_order
+from reports import Report, measured_utility
 
 
 def _digest(rows):
@@ -85,52 +87,38 @@ def run_cases(env, cases, factories, tests, *, versions, baseline):
         yield Report(report)
 
 
-def _interval(value):
-    bounds = list(value) if isinstance(value, (list, tuple)) else [value, value]
-    if len(bounds) != 2 or any(isinstance(x, bool) or not isinstance(x, (int, float))
-                              or not math.isfinite(x) for x in bounds) or bounds[0] > bounds[1]:
-        raise ValueError("prediction must be finite value or ordered [lower, upper]")
-    return bounds
-
-
 def test_decisions(env, checkpoint, sequences, predictions, *, model_version,
                    measure=None, tolerance=0):
-    """Predeclare alternative utilities/intervals. Higher is better; no oracle model.
-
-    measure(initial, rows) -> scalar utility; default is cumulative reward.
-    Intervals express the learner's uncertainty, not calibrated confidence.
-    """
+    """Predeclare utilities. A measurement can return {"utility": value} or omit it."""
     if not model_version or set(predictions) != set(sequences):
         raise ValueError("declare model version and a prediction for every alternative")
-    bounds = {name: _interval(value) for name, value in predictions.items()}
-    if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not math.isfinite(tolerance) or tolerance < 0:
+    bounds = {name: interval(value) for name, value in predictions.items()}
+    if type(tolerance) not in (int, float) or not math.isfinite(tolerance) or tolerance < 0:
         raise ValueError("tolerance must be finite and nonnegative")
-    horizon = len(next(iter(sequences.values()))) if sequences else 0
-    def measured(initial, rows):
-        if len(rows) != horizon:
-            return {}
-        value = measure(initial, rows) if measure else sum(r["reward"] for r in rows)
-        if isinstance(value, (list, tuple)):
-            raise ValueError("measurement must be scalar")
-        return {"utility": _interval(value)[0]}
-    observed = compare_actions(env, checkpoint, sequences, measure=measured)
-    actual = {t["name"]: t["measurements"].get("utility") if t["status"] == "observed" else None
-              for t in observed["trials"]}
+
+    if measure is not None and not callable(measure):
+        raise ValueError("measure must be callable")
+
+    def utility(initial, rows, context):
+        if measure is not None:
+            targets = measure(initial, rows, context)
+            measured_utility(targets)
+            return targets
+        if context["status"] == "completed":
+            return {"utility": sum(row["reward"] for row in rows)}
+        return {}
+
+    observed = compare_actions(env, checkpoint, sequences, measure=utility)
+    actual = {trial["name"]: measured_utility(trial["measurements"]) for trial in observed["trials"]}
     pairs = []
     for a, b in itertools.combinations(bounds, 2):
-        al, ah = bounds[a]; bl, bh = bounds[b]
-        predicted = (1 if al > bh + tolerance else -1 if bl > ah + tolerance
-                     else 0 if al == ah and bl == bh else None)
-        delta = actual[a] - actual[b] if actual[a] is not None and actual[b] is not None else None
-        order = None if delta is None else 1 if delta > tolerance else -1 if delta < -tolerance else 0
+        predicted = interval_order(bounds[a], bounds[b], tolerance)
+        order = observed_order(actual[a], actual[b], tolerance)
         pairs.append(dict(a=a, b=b, predicted_order=predicted, observed_order=order,
                           correct=None if predicted is None or order is None else predicted == order))
-    # Explicit deterministic tie rule: input order, then interval midpoint ranking.
-    choice = max(bounds, key=lambda name: sum(bounds[name]) / 2)
-    complete = all(value is not None for value in actual.values())
-    regret = max(actual.values()) - actual[choice] if complete else None
+    choice = derived_choice(bounds)
     return Report(summary=dict(pairs=len(pairs), wrong=sum(p["correct"] is False for p in pairs),
-                               unknown=sum(p["correct"] is None for p in pairs), observed_regret=regret),
+                               unknown=sum(p["correct"] is None for p in pairs)),
                   model_version=model_version, predictions=bounds, actual=actual, pairs=pairs,
-                  predicted_choice=choice, choice_rule="largest interval midpoint; input order breaks ties",
-                  observed_regret=regret, comparison=observed)
+                  derived_choice=choice, choice_rule=CHOICE_RULE,
+                  derived_regret=choice_regret(actual, choice), comparison=observed)

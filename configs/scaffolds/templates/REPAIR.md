@@ -24,9 +24,9 @@ for report in run_cases(env, cases, {"old": OldPolicy, "new": NewPolicy}, tests,
 
 `record_case(..., history=ref)` also accepts a completed public history from an
 arrival/event. Supply its actual reset seed and, if used, reset `max_steps` guard.
-Wrong seeds, changed controls, partial histories and different guard outcomes
-cannot silently pass: replay must match the complete public-prefix digest.
-This checks observed reproducibility, not equality of inaccessible hidden states.
+Replay must match the complete public-prefix digest. Keep the actual seed and
+controls with the case. Distinct hidden states or seed choices can produce the
+same public prefix.
 A recipe is valid only for its recorded environment/controls; keep source/config
 versions with your work. No opaque checkpoint or Python object is serialized.
 
@@ -44,7 +44,7 @@ Test further arrivals and complete episodes separately.
 
 Results retain local return differences, pass/fail/unknown and baseline comparison.
 A pass-to-fail regression is reported even if return improves; a return regression
-with unchanged pass/fail is visible in local_return_delta. Neither automatically
+with unchanged pass/fail is visible in observed_return_delta. Neither automatically
 vetoes a candidate. Incomplete/failed setups yield unknown, never pass; exceptions
 are retained per case and later cases can continue. Broker accounting is authoritative;
 setup_native_frames is null if setup did not finish, not a claim of zero cost.
@@ -62,16 +62,12 @@ print(report)
 
 All action lists have equal lengths. Predictions are supplied **before** execution,
 on one common higher-is-better scale: cumulative reward by default, or the scalar
-returned by your `measure(initial, rows)` callback. Use a negative cost if needed.
+returned as `{"utility": value}` by your `measure(initial, rows, context)` callback. Use a negative cost if needed.
 Choose a meaningful horizon and utility; a local ordering is not a long-term value proof.
 
-Pair results compare predicted and observed order (1, -1, 0). Overlapping uncertain
-intervals and unreached horizons are unknown. Exact scalar ties use `tolerance`,
-which defaults to zero. No custom measurement runs on incomplete branches.
-`predicted_choice` maximizes interval midpoint (input order breaks ties);
-`observed_regret` is best tested observed utility minus that choice's utility,
-and is unknown unless all alternatives were observed. It is not regret relative
-to an optimal policy. Intervals are declared uncertainty, not estimated confidence;
-repeat on independent arrivals to assess reliability. Missing observations are
-never filled with the shorter-prefix score. Save model version, predictions and
-reports, then test whether repaired decisions transfer to unused cases.
+Pair results compare predicted and observed order (1, -1, 0). Overlapping
+intervals and undetermined measurements yield unknown orders. The callback
+receives partial branches and can leave utility unknown. The derived choice
+maximizes the interval midpoint, breaking ties by input order. Derived regret
+requires valid measurements for every compared alternative. Save the model
+version, forecasts and reports to compare future changes.

@@ -6,6 +6,18 @@ from collections import Counter
 import math
 
 
+def start_conditions(contract, seeds):
+    """Public pairing identity for fixed starts under the current reset protocol."""
+    return {
+        'seeds': sorted(seeds),
+        'environment_seeds': [contract.get('evaluation_start_seed', seed) for seed in sorted(seeds)],
+        **{key: contract.get(key) for key in (
+            'game', 'upstream_commit', 'action_repeat', 'sticky_probability',
+            'startup_noops', 'native_seed_mapping',
+        )},
+    }
+
+
 def score_panel(rows, seeds, *, metric, frames=None):
     if metric not in ('horizon_return', 'episode_return'):
         raise ValueError('explicit horizon_return or episode_return required')

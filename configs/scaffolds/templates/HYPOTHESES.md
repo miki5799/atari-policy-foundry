@@ -16,8 +16,9 @@ tolerance=0)` runs the following:
    so it can observe and replan during the experiment.
 3. Restore the same checkpoint for each alternative and observe its continuation.
 4. Compare predicted utility intervals and pairwise rankings with observations.
-   If actual decision callbacks were supplied, report regret against the best tested
-   alternative. No midpoint rule substitutes for your policy's real choice.
+   The largest interval midpoint gives a derived choice, breaking ties in input order.
+   A supplied decision callback gives a separate declared choice. Regret for each
+   choice requires valid utility for every compared alternative.
 
 Models have signature `predict(context, alternative_name, max_steps)` and return a
 finite utility or ordered [lower, upper] interval. Higher means better. Describe the
@@ -27,16 +28,15 @@ mutation of alternatives or global state. They may use your own executable model
 
 `choose` is optionally a dict mapping each model name to
 `choose(context, predicted_utilities) -> alternative_name`. Reuse the actual decision
-function your policy uses. Without it, no decision regret is claimed; prediction
-and ranking errors are still tested. For a development-only model, document how
+function your policy uses. Without it, the report gives the derived choice, prediction errors and ranking errors. For a development-only model, document how
 its correction changes the generated policy rather than claiming runtime use.
 
-`measure(initial_observation, rows)` returns one finite scalar. `metric` identifies
-its meaning/version. Declare it, max_steps and tolerance before collecting outcomes.
-A natural terminal state ends the continuation normally; a decision-guard truncation,
-callback failure or missing continuation is unknown, never a passed prediction.
-Intervals describe declared bounds, not calibrated confidence. Local utility and
-regret are not full-episode return or global optimality.
+`measure(initial, rows, context)` returns `{"utility": value}` when the declared
+metric is determined, or an empty dictionary while the utility remains unknown.
+Context includes requested and observed decision counts, native frames, execution
+status and end reason. The callback can use a partial prefix if it determines
+the metric. Every trial retains observed reward and its history.
+Declare the metric/version, max_steps and tolerance before collecting outcomes.
 
 `sources` names your capsule-local policy file or directory containing the model,
 controller and experiment functions. The existing policy-bundle capture stores all
@@ -62,8 +62,7 @@ alternatives, measurement and horizon that you later test.
 Search stops at the first observed state with incompatible predicted intervals,
 conflicting decisive rankings or different supplied choices. It is deliberately a
 simple bounded search, not a weighted subjective priority system. The driver is
-copied; a found checkpoint contains its advanced memory. Inspect the status:
-`found`, `not_found_within_budget`, `terminated`, or `truncated`.
+copied; a found checkpoint contains its advanced memory. Inspect the outcome, execution status and end reason.
 
 For late exploration, pass a previously reached checkpoint and a driver with
 compatible memory (e.g. checkpoint.policy_copy()). The environment restores that

@@ -3,12 +3,7 @@ import copy
 import math
 
 from environment import action_id
-
-
-class Report(dict):
-    """Print the summary; explicit JSON serialization retains all result data."""
-    def __repr__(self):
-        return json.dumps(self["summary"], ensure_ascii=False)
+from reports import Report, _error, measure_targets, prefix_context, run_branch
 
 
 def _prediction_score(prediction, actual):
@@ -43,8 +38,8 @@ def test_predictions(env, checkpoint, actions, predictions, *, measure=None,
 
     predictions maps positive horizons to flat target dictionaries. Built-in
     targets are cumulative ``reward``, ``terminated`` and ``truncated``.
-    measure(initial_observation, transition_prefix) may add public,
-    learner-defined targets such as death, phase or tracked positions.
+    measure(initial, rows, context) can supply additional targets, including
+    those determined from a partial prefix. Return a dict; omit unknown targets.
 
     A target prediction is either an exact value, ``{"value": x,
     "tolerance": n}``, or ``{"probability": p}`` for a boolean target.
@@ -71,50 +66,86 @@ def test_predictions(env, checkpoint, actions, predictions, *, measure=None,
     largest = max(normalized)
     if largest > len(requested_actions):
         raise ValueError("the action sequence must cover every prediction horizon")
-    initial = env.restore(checkpoint)
-    rows = list(env.actions(requested_actions[:largest]))
+    if measure is not None and not callable(measure):
+        raise ValueError("measure must be callable")
+    initial, rows, execution = run_branch(env, checkpoint, largest,
+                                          lambda: env.actions(requested_actions[:largest]))
     reports = []
-    for horizon in sorted(normalized):
+    errors = []
+    for horizon, predictions in sorted(normalized.items()):
         prefix = rows[:horizon]
-        actual = {
-            "reward": sum(row["reward"] for row in prefix),
-            "terminated": any(row["terminated"] for row in prefix),
-            "truncated": any(row["truncated"] for row in prefix),
-        }
-        if len(prefix) < horizon:
-            reports.append({
-                "horizon": horizon, "steps_observed": len(prefix),
-                "ended_before_horizon": True, "status": "unknown",
-                "prediction": normalized[horizon], "observed_prefix": actual,
-                "actual": {name: None for name in normalized[horizon]},
-                "scores": {name: {"status": "unknown", "reason": "horizon_not_observed"}
-                           for name in normalized[horizon]},
-            })
-            continue
-        if measure is not None:
-            measured = measure(copy.deepcopy(initial), copy.deepcopy(prefix))
-            if not isinstance(measured, dict) or any(key in actual for key in measured):
-                raise ValueError("measure must return a dictionary without reserved target names")
+        context = prefix_context(
+            prefix, horizon, error=execution.get("error") if len(prefix) < horizon else None,
+            empty_end=execution["reason"] if not rows else None,
+        )
+        observed = dict(reward=sum(row["reward"] for row in prefix),
+                        terminated=any(row["terminated"] for row in prefix) or
+                        (not rows and execution["reason"] == "natural_end"),
+                        truncated=any(row["truncated"] for row in prefix))
+        determined = len(prefix) == horizon or observed["terminated"]
+        actual = dict(observed) if determined else {}
+        try:
+            measured = measure_targets(measure, initial, prefix, context)
+            if measured.keys() & observed.keys():
+                raise ValueError("measurement cannot replace built-in targets")
             actual.update(measured)
-        unknown = set(normalized[horizon]) - set(actual)
-        if unknown:
-            raise ValueError("prediction has no measured target: " + ", ".join(sorted(unknown)))
-        scores = {name: _prediction_score(prediction, actual[name])
-                  for name, prediction in normalized[horizon].items()}
-        reports.append({
-            "horizon": horizon,
-            "steps_observed": len(prefix),
-            "ended_before_horizon": len(prefix) < horizon,
-            "status": "scored",
-            "prediction": normalized[horizon],
-            "actual": {name: actual[name] for name in normalized[horizon]},
-            "scores": scores,
-        })
-    return Report({
-        "summary": {"horizons": len(reports), "unknown": sum(r["status"] == "unknown" for r in reports)},
-        "label": label,
-        "checkpoint": getattr(checkpoint, "id", checkpoint),
-        "continuation": "exact",
-        "history": env.history_id,
-        "horizons": reports,
-    })
+        except Exception as error:
+            errors.append({"horizon": horizon, "error": _error(error)})
+        targets = {}
+        for name, prediction in predictions.items():
+            value = actual.get(name)
+            score, reason = None, None
+            if value is not None:
+                try:
+                    score = _prediction_score(prediction, value)
+                except Exception as error:
+                    errors.append({"horizon": horizon, "target": name, "error": _error(error)})
+                    reason = "scoring_error"
+            else:
+                reason = "target_unavailable" if len(prefix) == horizon else "horizon_not_observed"
+            targets[name] = dict(prediction=prediction, actual=value, score=score, reason=reason)
+        reports.append(dict(horizon=horizon, execution=context, observed=observed, targets=targets))
+    if errors:
+        execution["measurement_errors"] = errors
+    unknown = sum(target["score"] is None for report in reports for target in report["targets"].values())
+    return Report(summary=dict(horizons=len(reports), unknown_targets=unknown), label=label,
+                  checkpoint=getattr(checkpoint, "id", checkpoint), continuation="exact",
+                  horizons=reports, **execution)
+
+
+CHOICE_RULE = "largest interval midpoint; input order breaks ties"
+
+
+def interval(value):
+    bounds = list(value) if isinstance(value, (list, tuple)) else [value, value]
+    if len(bounds) != 2 or any(type(x) not in (int, float) or not math.isfinite(x) for x in bounds) or bounds[0] > bounds[1]:
+        raise ValueError("prediction must be a finite value or ordered [lower, upper]")
+    return bounds
+
+
+def interval_order(left, right, tolerance):
+    low, high = left
+    other_low, other_high = right
+    if low > other_high + tolerance:
+        return 1
+    if other_low > high + tolerance:
+        return -1
+    return 0 if low == high and other_low == other_high and abs(low - other_low) <= tolerance else None
+
+
+def observed_order(left, right, tolerance):
+    if left is None or right is None:
+        return None
+    delta = left - right
+    return 1 if delta > tolerance else -1 if delta < -tolerance else 0
+
+
+def derived_choice(bounds):
+    return max(bounds, key=lambda name: bounds[name][0] / 2 + bounds[name][1] / 2)
+
+
+def choice_regret(actual, choice):
+    """Regret requires the selected and all compared alternatives to be measured."""
+    if choice is None or any(value is None for value in actual.values()):
+        return None
+    return max(actual.values()) - actual[choice]

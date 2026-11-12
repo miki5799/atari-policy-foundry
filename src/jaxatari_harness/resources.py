@@ -24,8 +24,9 @@ def public_assets(contract):
     game = ROOT / 'configs/games' / contract['game']
     paths = {'GAME.md': game / 'GAME.md', 'SCHEMA.md': game / 'SCHEMA.md',
              'lab.py': TEMPLATES / 'lab.py', 'finish.py': TEMPLATES / 'finish.py',
+             'reports.py': TEMPLATES / 'reports.py',
              'policy_bundle.py': ROOT / 'src/jaxatari_harness/policies/policy_bundle.py'}
-    if contract['tools'] != 'policy-tests' or contract['feedback'] == 'trajectory':
+    if contract['tools'] != 'policy-tests':
         paths['environment.py'] = TEMPLATES / 'environment.py'
     if contract['tools'] in ('classic', 'instruments', 'hypotheses'):
         paths['predictions.py'] = TEMPLATES / 'predictions.py'

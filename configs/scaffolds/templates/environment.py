@@ -129,13 +129,8 @@ class Environment:
         view = history or self.history_id
         if view is None:
             raise ValueError("reset or restore first")
-        while stop is None or start < stop:
-            count = 128 if stop is None else min(128, stop-start)
-            page = request("history", history=view, start=start, count=count, fields=fields)
-            yield from page["rows"]
-            if page["next_start"] is None:
-                return
-            start = page["next_start"]
+        from reports import history_rows
+        yield from history_rows(view, start=start, stop=stop, fields=fields)
 
     def replay_memory(self, policy, *, history=None):
         """Build a new policy's memory on the recorded public observation prefix.

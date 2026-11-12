@@ -27,7 +27,7 @@ def instructions(contract):
              f'Write a Python policy for {contract["game"]} that maximizes {objective}. '
              'Save your selected policy as policy.py, then run `python finish.py`.']
     mode = contract['instructions']
-    if mode != 'free':
+    if mode == 'model':
         parts.append('Develop a useful model of the game mechanics. Choose experiments that distinguish '
                      'plausible explanations and guide better decisions. Keep the model and tests as '
                      'simple as the evidence permits. Spend frames and time on uncertainty that can '
@@ -40,11 +40,9 @@ def instructions(contract):
         parts.append('Use the hypothesis guide to implement competing forecasts, seek a public state '
                      'where they disagree, and record predictions before measuring matched alternatives. '
                      'Distinguish model forecasts, policy choices and observed results.')
-    if contract['journal'] in ('notes', 'structured'):
-        parts.append('Use a journal when it helps track hypotheses, observations and revisions. '
-                     'For structured records see the journal tools.')
-        if contract['journal'] == 'notes':
-            parts[-1] = 'Use your own notes when they help track hypotheses, observations and revisions.'
+    if contract['journal'] == 'notes':
+        parts.append('Keep a short research journal. Before a measurement, record the question and your '
+                     'prediction. Afterward, record the observed result and the decision it informs.')
     return '\n\n'.join(parts) + '\n'
 
 
@@ -70,8 +68,6 @@ def tools(contract):
                     'scalar': 'Feedback includes scalar returns and episode completion for the selected panel.',
                     'trajectory': 'Feedback includes scalar results and public history handles.'}
         lines.append(feedback[contract['feedback']] + ' Status exposes remaining wall time.')
-        if 'experiment' in rpc:
-            lines.append('Read public test histories with `lab.request("history", history=HANDLE, start=0, count=128)`.')
     else:
         lines += ['', 'Use `with environment.Environment() as env` to open a session. '
                   'Call `env.reset(start_id)`, `env.step(action)`, `env.observe()` or '
@@ -83,7 +79,7 @@ def tools(contract):
                          '`checkpoint.release()` when done.')
         if contract['tools'] in ('classic', 'instruments', 'hypotheses'):
             lines.append('Use `predictions.test_predictions` to test predeclared forecasts on '
-                         'a restored checkpoint. Unobserved horizons remain unknown.')
+                         'a restored checkpoint. The report distinguishes observed targets from unknown values.')
         if 'probe' in rpc:
             lines.append('Use `lab.request(op="probe", checkpoint=checkpoint.id, actions=[[0], [1]])` '
                          'to compare action-only branches from a checkpoint.')
@@ -91,6 +87,12 @@ def tools(contract):
             lines.append('See INSTRUMENTS.md and REPAIR.md for executable public helpers.')
         if contract['tools'] == 'hypotheses':
             lines.append('See HYPOTHESES.md for model comparison and repeatable experiments.')
+    lines += ['', 'Use `reports.page(rows)` to inspect a bounded set of public records.']
+    if 'experiment' in rpc:
+        lines.append('Read a public history by handle using `reports.history_page(handle)`.')
+    if contract['tools'] != 'policy-tests':
+        lines.append('Use `reports.compare_evaluations(baseline, candidate)` for finished policy tests '
+                     'with matching public starts, return metric and horizon.')
     if 'research' in rpc:
         lines += ['', 'For a structured journal, use `lab.request("declare", op="research", '
                   'hypothesis=..., prediction=..., test=...)`. Record a result with '

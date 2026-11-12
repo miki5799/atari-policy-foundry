@@ -12,7 +12,7 @@ import secrets
 import threading
 import time
 
-from ..scoring import score_panel
+from ..scoring import score_panel, start_conditions
 from .experiments import ExperimentError, integer
 
 
@@ -310,7 +310,8 @@ class Evaluations:
         panel = score_panel(episodes, job["seeds"], metric="horizon_return",
                             frames=job["max_decisions"] * 4)
         return dict(job=token, status=status, policy_sha256=job["policy_sha256"],
-                    seeds=job["seeds"], workers=job["workers"],
+                    seeds=job["seeds"], starts=start_conditions(self.broker.profile, job["seeds"]),
+                    workers=job["workers"],
                     max_decisions=job["max_decisions"], fold=job["fold"],
                     episodes=panel["episodes"], scoring=panel["scoring"],
                     seconds=job.get("seconds", time.monotonic()-job["submitted"]),
