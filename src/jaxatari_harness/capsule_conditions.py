@@ -3,7 +3,7 @@ from .tool_offers import operations
 
 
 def client_module(contract):
-    values = {'STARTS': tuple(contract['panels']['train']), 'FOLDS': tuple(contract['panels']),
+    values = {'STARTS': tuple(contract['panels'].get('train', ())), 'FOLDS': tuple(contract['panels']),
               'TEST_FRAMES': contract['test_frames'], 'OPERATIONS': operations(contract),
               'ACTION_REPEAT': contract['action_repeat']}
     return ('"""Generated public learning conditions."""\n'
@@ -55,9 +55,13 @@ def tools(contract):
              'Python modules. Implement `make_policy()` or `Policy()`, then '
              '`act(observation)` and optionally `reset()`. Return an action ID or exact action name. '
              'See SCHEMA.md. The test and submission capture immutable policy sources.', '',
-             '`python lab.py test --train all` tests the entire Train pool. Use `--train 0 1` '
-             'to select IDs or `--validation` to take the next available protected panel. '
              'Fixed test lengths are automatic. For a chosen horizon, pass `--decisions N`.']
+    fresh = contract['panels'].get('fresh')
+    if fresh:
+        lines.append('`python lab.py test --fresh N` draws N new Train episodes.')
+    else:
+        lines.append('`python lab.py test --train all` tests the entire Train pool. Use `--train 0 1` '
+                     'to select IDs or `--validation` to take the next available protected panel.')
     if 'evaluation' in rpc:
         lines.append('Tests return a background job. Use `python lab.py result ID` to retrieve it '
                      'or `python lab.py cancel ID` to stop pending work. Completed results remain retrievable.')
@@ -70,8 +74,13 @@ def tools(contract):
         lines.append(feedback[contract['feedback']] + ' Status exposes remaining wall time.')
     else:
         lines += ['', 'Use `with environment.Environment() as env` to open a session. '
-                  'Call `env.reset(start_id)`, `env.step(action)`, `env.observe()` or '
-                  '`env.history()`. The action stream and adaptive `env.rollout` are also available.']
+                  + ('Call `env.reset()` to draw a fresh start. ' if fresh else
+                   'Call `env.reset(start_id)` to select a fixed Train start. ')
+                  + 'Use `env.step(action)`, `env.observe()` or `env.history()`. '
+                  'The action stream and adaptive `env.rollout` are also available.']
+        if 'repeat' in rpc['experiment']:
+            lines.append('`env.repeat(start_id)` replays an observed Train start and is charged normally. '
+                         'Get the current start ID from `env.start_id`.')
         if 'clone' in rpc['experiment']:
             lines.append('Use `env.clone(policy=policy)` and `env.restore(checkpoint)` for repeatable '
                          'branches. Use `checkpoint.policy_copy()` to copy attached instance memory, '
@@ -123,10 +132,13 @@ def document(contract):
         panels = contract['panels']
         validation = panels.get('validation', [])
         horizon = contract['test_frames']
-        lines += ['', f'Train start IDs: {panels["train"]}. '
-                  f'Validation: {len(validation)} optional one-use panels'
-                  + (f' with {len(validation[0])} starts each.' if validation else '.'),
-                  'Policy test horizon: ' + ('chosen per test.' if horizon == 'chosen' else f'{horizon:,} native frames.'),
+        if panels.get('fresh'):
+            lines += ['', 'Every new Train episode draws a fresh start. There is no separate Validation panel.']
+        else:
+            lines += ['', f'Train start IDs: {panels["train"]}. '
+                      f'Validation: {len(validation)} optional one-use panels'
+                      + (f' with {len(validation[0])} starts each.' if validation else '.')]
+        lines += ['Policy test horizon: ' + ('chosen per test.' if horizon == 'chosen' else f'{horizon:,} native frames.'),
                   'The final policy is captured on submission. At the deadline the supervisor checks '
                   'the last saved policy. Measured test prefixes and actual frame use are retained.']
     evaluation = contract['evaluation']

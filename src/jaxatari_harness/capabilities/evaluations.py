@@ -33,13 +33,15 @@ class Evaluations:
         self.closed = False
 
     def plan(self, req, *, synchronous=False):
-        if set(req) - {"op", "method", "source", "fold", "seeds", "max_decisions", "workers"}:
+        if set(req) - {"op", "method", "source", "fold", "seeds", "episodes", "max_decisions", "workers"}:
             raise ExperimentError("invalid policy test fields")
         source = req.get("source")
         if not isinstance(source, str) or not source.strip() or len(source.encode()) > 200_000:
             raise ExperimentError("empty policy source or source exceeds 200 KB")
-        kind, requested_seeds = req.get("fold", "train"), req.get("seeds")
-        selection = self.broker.development_selection(kind, requested_seeds)
+        kind = req.get("fold", "train")
+        if ("seeds" in req and kind == "fresh") or ("episodes" in req and kind != "fresh"):
+            raise ExperimentError("choose a fresh episode count or fixed start IDs")
+        selection = self.broker.development_selection(kind, req.get("episodes" if kind == "fresh" else "seeds"))
         frames = self.broker.profile["test_frames"]
         if frames == "chosen":
             limit = integer(req.get("max_decisions"), "explicit decision limit", 1)
@@ -59,8 +61,8 @@ class Evaluations:
         source = req["source"]
 
         def claim():
-            return self.broker.development_selection(selection.kind, req.get("seeds"), claim=True,
-                                                     request_id=request_id)
+            value = selection.count if selection.kind == "fresh" else req.get("seeds")
+            return self.broker.development_selection(selection.kind, value, claim=True, request_id=request_id)
 
         # Masked requests consume their declared Validation opportunity before
         # private policy initialization, so later availability cannot reveal it.
@@ -227,6 +229,8 @@ class Evaluations:
                 if "initial_observation" in payload:
                     branch = api._branch()
                     api._append(branch, 0, payload)
+                    if job["fold"] == "fresh" and "repeat" in self.broker.rpc.get("experiment", ()):
+                        self.broker.train_origins[seed] = branch + ":0"
                     job["rows"][seed] = dict(branch=branch, depth=0,
                         prefix=dict(seed=seed, status="running", **{"return": 0.0, "decisions": 0},
                                     **{k: v for k, v in payload.items() if k != "initial_observation"}))

@@ -48,15 +48,17 @@ def status():
     return request(op="status")
 
 
-def test(policy=None, *, train=None, validation=False, decisions=None, workers=None):
-    """Choose Train IDs or 'all', or consume one protected Validation panel."""
-    if validation == (train is not None):
-        raise ValueError("choose Train IDs, Train all, or Validation")
+def test(policy=None, *, train=None, validation=False, fresh=None, decisions=None, workers=None):
+    """Choose fixed Train starts, a protected Validation panel, or a fresh count."""
+    if sum((train is not None, validation, fresh is not None)) != 1:
+        raise ValueError("choose Train IDs, Train all, Validation, or a fresh episode count")
     from policy_bundle import pack_policy
     if policy is None:
         policy = "policy" if (CAPSULE / "policy").is_dir() else "policy.py"
     fields = {"source": pack_policy(local_path(policy)),
-              "fold": "validation" if validation else "train"}
+              "fold": "fresh" if fresh is not None else "validation" if validation else "train"}
+    if fresh is not None:
+        fields["episodes"] = fresh
     if train is not None:
         fields["seeds"] = train if train == "all" else list(train)
     if decisions is not None:
@@ -90,6 +92,7 @@ def main():
     starts = test_parser.add_mutually_exclusive_group(required=True)
     starts.add_argument("--train", nargs="+")
     starts.add_argument("--validation", action="store_true")
+    starts.add_argument("--fresh", type=int)
     test_parser.add_argument("--decisions", type=int)
     test_parser.add_argument("--workers", type=int)
     if "evaluation" in OPERATIONS:
@@ -101,7 +104,7 @@ def main():
         train = args.train
         if train is not None:
             train = "all" if train == ["all"] else [int(value) for value in train]
-        result = test(args.policy, train=train, validation=args.validation,
+        result = test(args.policy, train=train, validation=args.validation, fresh=args.fresh,
                       decisions=args.decisions, workers=args.workers)
     elif args.command == "rpc":
         result = request(**json.loads(args.request))

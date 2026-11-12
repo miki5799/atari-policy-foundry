@@ -20,6 +20,8 @@ def operations(contract):
         rpc['evaluation'] = ('submit', 'result', 'cancel')
     if offer in ('classic', 'instruments', 'hypotheses'):
         rpc['experiment'] += CHECKPOINTS
+        if contract['panels'].get('fresh'):
+            rpc['experiment'] += ('repeat',)
     if offer == 'classic':
         rpc['probe'] = (None,)
     if contract['journal'] == 'structured':

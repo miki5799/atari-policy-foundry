@@ -1,4 +1,4 @@
-"""Fixed reusable Train starts and one-way Validation claims."""
+"""Development start selection and ownership."""
 from dataclasses import dataclass
 
 
@@ -19,19 +19,30 @@ class PanelSelection:
     kind: str
     name: str
     seeds: tuple[int, ...]
+    pending_count: int = 0
+
+    @property
+    def count(self):
+        return self.pending_count or len(self.seeds)
 
 
 class DevelopmentPanels:
     def __init__(self, config):
-        if not isinstance(config, dict) or 'train' not in config or set(config) - {'train', 'validation'}:
-            raise PanelError('development starts require Train and optional Validation')
-        self.reusable = _starts(config['train'])
+        self.fresh = config == {'fresh': True}
+        if not self.fresh and (not isinstance(config, dict) or 'train' not in config
+                               or set(config) - {'train', 'validation'}):
+            raise PanelError('development starts require fresh draws or fixed Train and optional Validation')
+        self.reusable = () if self.fresh else _starts(config['train'])
         self.protected = {'validation': tuple(_starts(panel) for panel in config['validation'])} if config.get('validation') else {}
         if len(self.all_seeds()) != len(self.reusable) + sum(map(len, self.protected.get('validation', ()))):
             raise PanelError('development starts must be disjoint')
         self.used = {kind: 0 for kind in self.protected}
 
     def preview(self, kind=None, seeds=None):
+        if self.fresh:
+            if kind != 'fresh' or type(seeds) is not int or not 1 <= seeds <= 100_000:
+                raise PanelError('specify a fresh episode count from 1 to 100000')
+            return PanelSelection('fresh', 'fresh', (), pending_count=seeds)
         if kind in (None, 'train'):
             if seeds is None:
                 raise PanelError('select explicit Train start IDs or all')
@@ -55,6 +66,8 @@ class DevelopmentPanels:
         return selection
 
     def snapshot(self):
+        if self.fresh:
+            return {'fresh': {'reusable': False}}
         return {'train': {'seeds': list(self.reusable), 'reusable': True},
                 **{kind: {'folds_total': len(groups), 'folds_consumed': self.used[kind],
                           'folds_remaining': len(groups) - self.used[kind]}

@@ -46,19 +46,26 @@ class Environment:
         self.session = request("open")["session"]
         self.observation = None
         self.history_id = None
+        self.start_id = None
         self.done = False
         self.terminated = self.truncated = False
 
     def _update(self, result):
         self.observation = result["observation"]
         self.history_id = result["history"]
+        self.start_id = result["start_id"]
         self.done = result["terminated"] or result["truncated"]
         self.terminated, self.truncated = result["terminated"], result["truncated"]
         # Never give caller a reference to the library's current observation.
         return copy.deepcopy(self.observation)
 
-    def reset(self, seed=STARTS[0], *, max_steps=None):
+    def reset(self, seed=STARTS[0] if STARTS else None, *, max_steps=None):
+        """Use a fixed Train start, or draw a new episode in fresh mode."""
         return self._update(request("reset", session=self.session, seed=seed, max_steps=max_steps))
+
+    def repeat(self, start_id, *, max_steps=None):
+        """Start again from an observed fresh Train start if the offer permits it."""
+        return self._update(request("repeat", session=self.session, seed=start_id, max_steps=max_steps))
 
     def observe(self):
         return self._update(request("observe", session=self.session))

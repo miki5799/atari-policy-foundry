@@ -8,12 +8,13 @@ import math
 from instruments import compare_actions, compare_policies
 from predictions import CHOICE_RULE, choice_regret, derived_choice, interval, interval_order, observed_order
 from reports import Report, measured_utility
+from run_conditions import STARTS
 
 
 def _digest(rows):
     digest = hashlib.sha256()
     for row in rows:
-        public = {k: v for k, v in row.items() if k not in ("index", "annotation")}
+        public = {k: v for k, v in row.items() if k not in ("index", "annotation", "start_kind", "base_history")}
         digest.update(json.dumps(public, sort_keys=True, allow_nan=False).encode() + b"\n")
     return digest.hexdigest()
 
@@ -36,7 +37,8 @@ def record_case(env, *, name, seed, test, test_version, versions, history=None, 
 
 def replay_case(env, case):
     """Reproduce a saved public prefix, then return a caller-owned checkpoint."""
-    env.reset(case["seed"], max_steps=case["max_steps"])
+    start = env.reset if STARTS else env.repeat
+    start(case["seed"], max_steps=case["max_steps"])
     for _ in env.actions(case["actions"]):
         pass
     if _digest(env.history()) != case["prefix_sha256"]:

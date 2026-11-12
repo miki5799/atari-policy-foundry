@@ -84,10 +84,7 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         storage.require_new_run_id(game,run_id,root)
         if directory.exists():raise ValueError('run directory already exists')
         register=json.loads(registry.read_text())
-        start=register['next_seed'];count=5 if search else 0
-        if type(start) is not int or not 100000000 <= start <= 2**32-count:
-            raise ValueError('invalid or exhausted exclusive seed namespace')
-        allocated=list(range(start,start+count))
+        allocated=list(storage.take_seeds(register, 5 if search else 0))
         seeds=[]
         record={'run_id':run_id,'game':game,'path':str(directory),'source_commit':commit,
                 'recipe_sha256':recipe.sha256,'evaluation_seeds':seeds,'status':'reserved',
@@ -105,7 +102,7 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         if foundation_config is not None: record['foundation_config']=foundation_config
         if auth_file is not None: record['auth_file']=str(auth_file)
         if learner_auth_home is not None: record['learner_auth_home']=str(learner_auth_home)
-        register['next_seed']=start+count;register['runs'][run_id]=record
+        register['runs'][run_id]=record
         storage.atomic_json(registry,register)
         # Every later failure preserves the allocated row and namespace.
         directory.mkdir(parents=True,exist_ok=False)

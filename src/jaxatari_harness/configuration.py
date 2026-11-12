@@ -116,7 +116,13 @@ def _learner(config, contract):
 
 
 def _development(config):
-    starts = _section(config, 'starts', {'train': 8, 'validation_panels': 4, 'validation_size': 4})
+    starts = _section(config, 'starts', {'mode': 'fixed'},
+                      allowed={'mode', 'train', 'validation_panels', 'validation_size'})
+    if _choice(starts.pop('mode'), ('fixed', 'fresh'), 'starts.mode') == 'fresh':
+        if starts:
+            raise ValueError('fresh starts have no fixed Train or Validation panels')
+        return {'fresh': True}
+    starts = {'train': 8, 'validation_panels': 4, 'validation_size': 4, **starts}
     train, count, size = starts['train'], starts['validation_panels'], starts['validation_size']
     _positive(train, 'starts.train')
     if type(count) is not int or count < 0:

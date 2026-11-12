@@ -84,11 +84,8 @@ def reserve(config, run, evaluation_id, *, python):
         registry = _read(root / '.local/jaxatari/run-registry.json')
         kind, episodes = next(iter(config['starts'].items()))
         count = episodes if kind != 'development' else 0
-        cursor = registry['next_seed']
-        if type(cursor) is not int or not 100000000 <= cursor <= 2**32 - count:
-            raise ValueError('invalid or exhausted exclusive seed namespace')
         if count:
-            seeds = list(range(cursor, cursor + count))
+            seeds = list(storage.take_seeds(registry, count))
         else:
             reusable = profile.get('panel_contract', {}).get('reusable_kind', 'train')
             seeds = profile.get('panels', {}).get(reusable, [])[:episodes]
@@ -109,7 +106,6 @@ def reserve(config, run, evaluation_id, *, python):
             'config_sha256': digest(config), 'evaluation_seeds': seeds,
             'python': str(python), 'python_target': str(python.resolve()), 'python_sha256': _sha(python),
             'runtime_sha256': digest(identity)}
-        registry['next_seed'] = cursor + count
         registry['runs'][evaluation_id] = record
         storage.atomic_json(root / '.local/jaxatari/run-registry.json', registry)
         # Any failure after allocation retains the claim, including zero-frame failures.

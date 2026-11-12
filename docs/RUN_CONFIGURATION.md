@@ -23,7 +23,7 @@ A minimal autonomous run specifies its game and learning objective.
 | `feedback` | `trajectory` by default. `policy-tests` also supports `scalar` and `blind`. |
 | `instructions` | `free` by default. `model` adds model-oriented instructions. `repair` requires instruments or hypotheses. `hypothesis` requires hypotheses. |
 | `journal` | `off` by default. `notes` adds optional journaling guidance. `structured` adds evidence tools for interactive conditions. All autonomous runs submit via `python finish.py`. |
-| `starts` | `train: 8`, `validation_panels: 4`, `validation_size: 4` by default. Set `validation_panels: 0` to omit Validation. Train tests require explicit IDs or `all`. |
+| `starts` | `train: 8`, `validation_panels: 4`, `validation_size: 4` by default. Set `validation_panels: 0` to omit Validation. Train tests require explicit IDs or `all`. To draw new learning episodes instead, set `{"mode":"fresh"}` without fixed counts. |
 | `tests` | `mode: "async"` by default for interactive tools, or `"sync"`. Policy-test-only conditions use sync. Fixed `frames` defaults to 12,000 interactive or 100,000 policy-test-only. `"chosen"` requires a decision limit at each test. |
 | `objective` | Required `metric` for autonomous learning. Use `episode_return` or `horizon_return` with explicit `frames`. Development tests report return to their own declared horizon or earlier natural termination. |
 | `budget` | Defaults to `seconds: 7200` and `frames: 1000000`. Native frames include charged startup and experiment work. |
@@ -47,6 +47,14 @@ The effective `recipe.json` records the resolved experiment. The source
 package, learner runtime identity and seed claims live in the reservation.
 Public capsules contain game manuals, generated conditions and one shared
 client. Their clients use the same public operation table as the broker.
+
+
+With fresh learning starts, `env.reset()` draws one new Train start and
+`lab.test(fresh=N)` draws N. Claims share the installation's seed cursor
+with independent evaluation. Classic, instruments and hypotheses can use
+`env.repeat(start_id)` for a previously observed Train start in that run.
+Repeat is billed, records its base history, and consumes no new claim.
+Exact checkpoint restore continues the saved state without a reset.
 
 ## Independent evaluation
 

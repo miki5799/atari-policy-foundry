@@ -15,7 +15,8 @@ from pathlib import Path
 
 from .capabilities.experiments import Experiments, ExperimentError
 from .capabilities.evaluations import Evaluations
-from .contracts import DevelopmentPanels, PanelError
+from .contracts import DevelopmentPanels, PanelError, PanelSelection
+from .storage import StorageError, reserve_learning_starts
 from .recipes import ResolvedRecipe
 from .foundation_storage import BudgetLedger, DurableState, storage_contract as storage
 from .foundation_telemetry import BoundedEventWriter, TelemetryFailure
@@ -63,6 +64,7 @@ class Broker:
         elif telemetry is not None:
             raise ValueError("bounded broker telemetry requires an explicit Foundation telemetry contract")
         self.finish_request = None
+        self.train_origins = {}
         autonomous = self.profile["controller"] == "autonomous"
         self.rpc = operations(self.profile) if autonomous else {
             "status": (None,), "evaluation": ("submit", "result", "cancel")}
@@ -188,9 +190,9 @@ class Broker:
             selection, limit, _ = self.evaluations.plan(request, synchronous=op == "evaluate")
             limit = min(limit, self.frame_budget // 4)
             chunk = self.evaluations.CHUNK
-            return len(selection.seeds) * ((limit + chunk - 1) // chunk +
+            return selection.count * ((limit + chunk - 1) // chunk +
                                            int(has_start_frames))
-        return int(op == "experiment" and (method == "steps" or method == "reset" and has_start_frames))
+        return int(op == "experiment" and (method == "steps" or method in ("reset", "repeat") and has_start_frames))
 
     def release_telemetry_admission(self, rid):
         # Monotone charges remain; completed producer references can be freed.
@@ -364,9 +366,18 @@ class Broker:
         write_json(self.private / "development-folds.json", self.development_folds.snapshot())
 
 
+    def fresh_starts(self, count):
+        try:
+            return reserve_learning_starts(self.private.parent, count)
+        except (StorageError, OSError):
+            raise ExperimentError("fresh start allocation failed") from None
+
     def development_selection(self, kind="train", seeds=None, *, claim=False, request_id=None):
         try:
             with self.budget_lock:
+                if claim and self.development_folds.fresh:
+                    selection = self.development_folds.preview(kind, seeds)
+                    return PanelSelection('fresh', 'fresh', self.fresh_starts(selection.count))
                 if claim and self.budget_ledger is not None:
                     if request_id is None:
                         raise PanelError("Durable fold claims require an explicit request identity")

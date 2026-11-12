@@ -132,7 +132,7 @@ class Experiments(PublicHistory):
         return dict(observation=copy.deepcopy(s["observation"]), terminated=s["terminated"],
                     truncated=s["truncated"], history=s["branch"] + ":" + str(depth),
                     decisions=s["depth"],
-                    **s["startup"])
+                    **s["startup"], **s["start"])
 
     def _save(self, s):
         s["state"] = self.runtime.capture()
@@ -145,10 +145,17 @@ class Experiments(PublicHistory):
         self.sessions[token] = None
         return {"session": token}
 
-    def reset(self, token, seed, max_steps=None, *, request_id="reset"):
+    def reset(self, token, seed, max_steps=None, *, request_id="reset", repeat=False):
         self._deadline()
         self._session(token)
-        if type(seed) is not int or seed not in self.broker.development_folds.reusable:
+        fresh = self.broker.development_folds.fresh
+        if repeat:
+            if type(seed) is not int or seed not in self.broker.train_origins:
+                raise ExperimentError("repeat requires a previously observed Train episode")
+        elif fresh:
+            if seed is not None:
+                raise ExperimentError("fresh reset does not accept a start ID")
+        elif type(seed) is not int or seed not in self.broker.development_folds.reusable:
             raise ExperimentError("select a declared Train start")
         limit = integer(max_steps if max_steps is not None else self.broker.frame_budget // 4,
                         "decision guard", 1)
@@ -157,14 +164,21 @@ class Experiments(PublicHistory):
             self.require_reset_capacity()
         elif self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:
             raise ExperimentError("public history storage quota exhausted")
+        if fresh and not repeat:
+            seed, = self.broker.fresh_starts(1)
+        start = {"start_id": seed, "start_kind": "repeat" if repeat else "fresh" if fresh else "fixed"}
+        if repeat:
+            start["base_history"] = self.broker.train_origins[seed]
         self.runtime.max_decisions = limit
         obs = self.broker.reset_runtime(self.runtime, seed, request_id)
         branch = self._branch()
         startup = self.runtime.startup
         self._append(branch, 0, {"initial_observation": obs,
-                                "native_frames": startup["startup_native_frames"], **startup})
+                                "native_frames": startup["startup_native_frames"], **startup, **start})
+        if fresh and not repeat and "repeat" in self.broker.rpc["experiment"]:
+            self.broker.train_origins[seed] = branch + ":0"
         s = dict(observation=obs, depth=0, branch=branch, terminated=startup["startup_terminated"],
-                 truncated=False, startup=startup)
+                 truncated=False, startup=startup, start=start)
         self._save(s)
         self.sessions[token] = s
         return self._description(s)
@@ -306,7 +320,9 @@ class Experiments(PublicHistory):
                 for key in ("checkpoints", "max_checkpoints"):
                     limits.pop(key)
             return limits
-        if method == "reset": return self.reset(token, req.get("seed"), req.get("max_decisions"), request_id=request_id)
+        if method in ("reset", "repeat"):
+            return self.reset(token, req.get("seed"), req.get("max_decisions"),
+                              request_id=request_id, repeat=method == "repeat")
         if method == "observe": return self.describe(token)
         if method == "steps": return self.steps(token, req.get("actions"), req.get("annotations"), request_id)
         if method == "clone": return self.clone(token, req.get("label", ""))

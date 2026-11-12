@@ -21,7 +21,8 @@ SOURCE = 'from actions import action\nclass Policy:\n    def act(self, observati
 
 
 class Runtime:
-    def __init__(self, *args, max_decisions=None, startup=None, **kwargs):
+    def __init__(self, *args, max_decisions=None, startup=None, training=True, **kwargs):
+        self.training = training
         self.max_decisions = max_decisions
         self.total_native_frames = 0
         self.noops = 3 if startup is None or startup['noop_native_frames'] else 0
@@ -47,7 +48,7 @@ class Runtime:
         return Runtime()
 
     def step(self, action):
-        if self.seed >= 100000000 and self.seed % 2 and self.index == 1:
+        if not self.training and self.seed >= 100000000 and self.seed % 2 and self.index == 1:
             raise RuntimeError('synthetic failure after one step')
         self.index += 1
         self.total_native_frames += 4
@@ -104,19 +105,34 @@ class Backend:
 import json
 import time
 import lab
-from run_conditions import OPERATIONS
+from run_conditions import OPERATIONS, STARTS
 policy = Path('policy')
 policy.mkdir()
 (policy / 'policy.py').write_text(%r)
 (policy / 'actions.py').write_text('action = 1\n')
 interactive = 'experiment' in OPERATIONS
+origins = []
 if interactive:
     from environment import Environment
     with Environment() as env:
-        env.reset(0)
+        env.reset()
+        if not STARTS:
+            seed, base_history = env.start_id, env.history_id
+            env.reset()
+            origins = [seed, env.start_id]
+            assert len(set(origins)) == 2
+            env.repeat(seed)
+            assert next(env.history())['base_history'] == base_history
+            assert next(env.history())['start_kind'] == 'repeat'
+            try:
+                env.repeat(env.start_id + 1000)
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError('unowned start accepted')
         assert env.step(1)['reward'] == 1
     declaration = lab.request('declare', op='research', hypothesis='H', prediction='P', test='T')
-tested = lab.test(train='all')
+tested = lab.test(train='all') if STARTS else lab.test(fresh=2)
 if interactive:
     for attempt in range(100):
         tested = lab.job_result(tested['job'])
@@ -127,7 +143,7 @@ if interactive:
                 evidence_refs=[tested['research_receipt']])
 assert lab.finish()['status'] == 'submitted'
 (policy / 'actions.py').write_text('action = 2\n')
-print(json.dumps({'test': tested, 'operations': OPERATIONS}))
+print(json.dumps({'test': tested, 'operations': OPERATIONS, 'origins': origins}))
 """ % SOURCE
         self.result = json.loads(run_client(broker, script))
         return LearnerOutcome(0, False)
@@ -170,7 +186,7 @@ class ExperimentContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compile_run({**base, **incompatible})
 
-    def test_free_and_scalar_via_registered_lifecycle(self):
+    def test_fixed_and_fresh_via_registered_lifecycle(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             # A disposable registry initialized for this test alone.
@@ -189,16 +205,18 @@ class ExperimentContract(unittest.TestCase):
                  patch.object(assessments, '_package_identity', return_value=source), \
                  patch('jaxatari_harness.identity.snapshot', return_value=identity), \
                  patch('jaxatari_harness.backends.foundation_codex_context.inspect', return_value={'synthetic': True}):
-                for tool in ('free', 'policy-tests'):
+                for tool in ('free', 'policy-tests', 'classic'):
                     with self.subTest(tool=tool):
-                        free = tool == 'free'
+                        free = tool != 'policy-tests'
+                        fresh = tool == 'classic'
                         metric = {'metric': 'horizon_return', 'frames': 8} if free else {'metric': 'episode_return'}
                         recipe = compile_run({
                             'task': {'game': 'seaquest'}, 'tools': tool,
                             'feedback': 'trajectory' if free else 'scalar',
                             'journal': 'structured' if free else 'off',
                             'objective': metric, 'tests': {'frames': 8},
-                            'starts': {'train': 2, 'validation_panels': 1, 'validation_size': 1},
+                            'starts': ({'mode': 'fresh'} if fresh else
+                                       {'train': 2, 'validation_panels': 1, 'validation_size': 1}),
                             'budget': {'frames': 1000, 'seconds': 60},
                             'evaluation': {**metric, 'starts': {'fresh': 1 if free else 2},
                                            **({'startup': 'none'} if free else {})},
@@ -216,7 +234,7 @@ class ExperimentContract(unittest.TestCase):
                         self.assertEqual(tested['scoring']['primary_mean'], 2)
                         if free:
                             self.assertIn('experiment', backend.result['operations'])
-                            self.assertNotIn('clone', backend.result['operations']['experiment'])
+                            self.assertEqual('repeat' in backend.result['operations']['experiment'], fresh)
                             self.assertTrue((directory / 'private/frozen/research-ledger.jsonl').is_file())
                         else:
                             self.assertNotIn('experiment', backend.result['operations'])
@@ -229,9 +247,17 @@ class ExperimentContract(unittest.TestCase):
                         self.assertEqual(final['policy_sha256'], result['policy_sha256'])
                         self.assertEqual(final['starts']['seeds'], final['starts']['environment_seeds'])
                         self.assertEqual(final['starts']['game'], 'seaquest')
+                        if fresh:
+                            registry = json.loads((root / '.local/jaxatari/run-registry.json').read_text())
+                            first, end = registry['learning_seed_ranges']['toy-classic'][0]
+                            self.assertEqual(end - first, 4)
+                            self.assertEqual(backend.result['origins'], [first, first + 1])
+                            self.assertEqual(tested['starts']['seeds'], [first + 2, first + 3])
+                            self.assertEqual(final['starts']['seeds'], [end])
+                            self.assertEqual(registry['next_seed'], end + 1)
                         self.assertEqual(final['starts']['startup']['noop_native_frames'], None if free else [1, 30])
                         self.assertEqual(final['episodes'][0]['startup_native_frames'], 0 if free else 3)
-                        self.assertEqual(final['scoring']['primary_mean'], 2 if free else None)
+                        self.assertEqual(final['scoring']['primary_mean'], 2 if free and not fresh else None)
                         if not free:
                             self.assertEqual(final['scoring']['valid_n'], 1)
                             self.assertEqual(final['scoring']['planned_denominator'], 2)
