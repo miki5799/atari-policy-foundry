@@ -1,0 +1,7 @@
+{
+  "metric": "horizon_return",
+  "frames": 800000,
+  "starts": {
+    "fresh": 20
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "free",
+  "objective": {
+    "metric": "episode_return"
+  }
+}

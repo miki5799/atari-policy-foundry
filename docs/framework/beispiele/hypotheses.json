@@ -1,0 +1,14 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "hypotheses",
+  "instructions": "hypothesis",
+  "journal": "structured",
+  "tests": {
+    "frames": "chosen"
+  },
+  "objective": {
+    "metric": "episode_return"
+  }
+}

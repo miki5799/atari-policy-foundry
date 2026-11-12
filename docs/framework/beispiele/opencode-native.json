@@ -1,0 +1,13 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "learner": {
+    "backend": "opencode",
+    "transport": "native",
+    "context_view": "snapshot"
+  },
+  "objective": {
+    "metric": "episode_return"
+  }
+}

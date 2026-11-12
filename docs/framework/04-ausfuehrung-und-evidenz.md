@@ -1,0 +1,178 @@
+# Ausführung und wissenschaftliche Evidenz
+
+```mermaid
+flowchart LR
+    R[Reset] --> A[Optionale Aktivierung]
+    A --> N[Optionale 1 bis 30 native NOOPs]
+    N --> H[Übergabe an Policy]
+    H --> P[Policyphase]
+    A -.-> B[Lernbudget]
+    N -.-> B
+    P -.-> B
+    P --> S[Policyreturn und Policyhorizont]
+```
+
+## Eine Episode beginnt vor der ersten Policyentscheidung
+
+Der Simulator setzt zurück, führt gegebenenfalls eine Spielaktivierung aus und
+zieht bei `startup: noops` gleichverteilt 1–30 native NOOP-Frames. Donkey Kong
+benötigt einen nativen FIRE-Frame zur Aktivierung. `startup: none` schaltet die
+NOOP-Auslosung ab, nicht diese notwendige Aktivierung.
+
+Startaktionen sind nicht sticky. Native Simulatorzufälligkeit, NOOP-Anzahl und
+Sticky-Zufälligkeit haben getrennte Zufallsströme. Bei der Übergabe beginnt das
+Sticky-Gedächtnis mit NOOP. Eine Policyentscheidung wirkt regulär für vier native
+Frames; ein natürliches Ende kann diese Folge verkürzen.
+
+**Gezählt wird die gesamte ausgeführte Lernarbeit. Bewertet wird der Return der
+Policyphase.** Startupframes und Startupreward werden separat festgehalten.
+Ein natürliches Ende bereits während des Starts hat null Policyentscheidungen
+und null Policyreturn. Ein technischer Startfehler ist dagegen unvollständig.
+Restore führt das Startprotokoll nicht nochmals aus.
+
+## Starts und Reservierungen
+
+Feste Train-IDs sind wiederverwendbar. Validation verwendet jeweils das nächste
+noch nicht beanspruchte Panel; der Learner kann nicht beliebige Validation-Seeds
+angeben. Die Anzahl der Panels begrenzt diesen Zugang. Diese festen
+Entwicklungsstarts sind nicht mit den exklusiv frisch reservierten Starts zu
+verwechseln.
+
+Neue Fresh-Train-Episoden, externe Suchpanels und frische Evaluationsstarts werden
+über die vorhandene gemeinsame Registry unter einem `flock` vergeben. Der
+exklusive Namensraum beginnt bei 100.000.000. Fehlgeschlagene Reservierungen
+bleiben belegt. Eine fehlende Registry wird nicht als leere Registry ersetzt.
+Fresh-Repeat verweist auf die ursprüngliche Train-History; freie fremde Seeds
+sind kein zulässiger Wiederholungszugang.
+
+## Jobs und Budgets
+
+Der Broker vermittelt Tests und interaktive Sessions. Synchroner und asynchroner
+Testzugang verwenden dieselbe Jobausführung. Policyquelle und Startauswahl werden
+für den Test gebunden; Ergebnisse und gemessene Präfixe bleiben dokumentiert.
+Tatsächlich ausgeführte Schritte, einschließlich Startarbeit, belasten das
+Lernbudget. Abbruch oder Workerfehler erstatten diese Erfahrung nicht.
+
+Die Lernwandzeit beginnt im autonomen Ablauf beim Aufbau des Brokers nach der
+Backendvorbereitung. Sie ist nicht gleich der gesamten Zeit vom Aufruf des
+Startbefehls bis zum Ende einer späteren Evaluation. Speicher, Telemetrie und
+Parallelität haben zusätzliche betriebliche Grenzen; sie sind keine frei
+konfigurierbaren wissenschaftlichen Rezeptachsen.
+
+## Informationsgrenzen
+
+| Rückgabe | Sichtbarer Inhalt bei Policytests |
+|---|---|
+| Blind | Zulassung, Fold und Policyhash; keine Returnwerte |
+| Scalar | Episodenstatus, beobachteter Return, Gültigkeit, Zählwerte und eingeschränkte Panelstatistik |
+| Trajectory | Zusätzlich freigegebene Historyhandles und öffentliche Startmetadaten |
+
+Status bei `policy-tests` zeigt verbleibende Wandzeit. Fehler werden über eine
+vereinheitlichte öffentliche Fehlermeldung projiziert. Historienzugriff verlangt
+zuvor freigegebene Handles. Die Trajectory-Projektion enthält öffentliche
+Objektfelder, keine freie Weitergabe privater Simulatorfelder. Das beschreibt
+den implementierten Projektionspfad, keinen Beweis der Abwesenheit sämtlicher
+möglicher zeitlicher oder betriebssystemseitiger Nebenkanäle.
+
+## Abgabe und unabhängige Bewertung
+
+```mermaid
+flowchart LR
+    W[Veränderliche Learnerquelle] --> T[Quellerfassung für Test]
+    W --> F[Quellerfassung bei Abgabe]
+    F --> V[Manifest und Freeze]
+    V --> E[Eigene Evaluationsreservierung]
+    R[Explizite Bewertungsbedingungen] --> E
+    S[Eigene Startauswahl] --> E
+    E --> Q[Episode für Episode und Panelstatistik]
+```
+
+Bei expliziter Abgabe wird die Quelle privat erfasst. Ohne Abgabe wird beim
+regulären Ende beziehungsweise Deadline-Stopp die zuletzt gespeicherte Auswahl
+geprüft. Es gibt keinen Rückgriff auf eine frühere erfolgreiche Policy. Ein
+unerwartet fehlgeschlagener Learner vor Abgabe ist nicht einfach ein normaler
+Abschluss. Fehlende, mehrdeutige oder strukturell ungültige Quellen ergeben
+keine auswertbare Policy. Journal und benutzte Validation sind keine Pflicht.
+
+Der Freeze speichert Rezept- und Policyhash, Quellenmanifest, Abschlussgrund und
+Budgetstand. Eine unabhängige Evaluation verifiziert diese Quelle und hat eine
+eigene Reservierung, Konfiguration und Ergebnisablage. Ein eingebetteter
+Evaluationsauftrag wird erst nach geeignetem Lernabschluss ausgeführt;
+`evaluation-link.json` verbindet den Lernlauf mit dieser Bewertung.
+
+## Resultate lesen
+
+`episode_return` benötigt ein natürlich beendetes Spiel. `horizon_return` erlaubt
+natürliches Ende oder den exakt erklärten Policyhorizont. Ein Timeout, technischer
+Fehler oder vorzeitiges Budgetende wird nicht als erfolgreiches Erreichen des
+Horizonts gewertet. Die unabhängige Evaluation führt Episoden nacheinander aus und hat eine
+technische Zeitgrenze von 7.200 Sekunden pro Episode; Episodenreturn ist deshalb kein Versprechen unendlicher
+Rechenzeit.
+
+| Feld / Begriff | Bedeutung |
+|---|---|
+| `observed_prefix_return` | Beobachteter Return der verfügbaren Folge, gegebenenfalls unvollständig |
+| `scoring_eligible` | Episode erfüllt die deklarierte Bewertungsregel und Abrechnungsbedingungen |
+| `bounded_return` | Gültiger Bewertungswert, sonst kein Wert |
+| `planned_denominator` | Vorgesehene Episodenzahl, nicht nachträglich auf erfolgreiche Fälle verkleinert |
+| `valid_n` | Anzahl gültiger, passend zugeordneter Episoden |
+| `primary_mean` | Nur vorhanden, wenn das gesamte deklarierte Panel vollständig und eindeutig ist |
+| `available_case_mean` | Deskriptiver Mittelwert gültiger Teilfälle; kein Ersatz für den Hauptwert |
+
+Ein lokaler Instrumententest trennt außerdem **Ausführungsstatus**, **Beobachtung**
+und **Urteil** (`pass`, `fail`, `unknown`). Ein ausbleibender Erfolg innerhalb
+eines kurzen Tests bedeutet nicht automatisch eine beobachtete Verletzung.
+Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
+
+## Transfer
+
+Eine separate Bewertung kann einen exakten `upstream_commit` verlangen. Policy,
+Pythonidentität und Paketabhängigkeiten bleiben gebunden. Bei derselben
+Simulatorrevision müssen auch erfasste Simulator-/Assetdateien unverändert sein.
+Eine andere Revision verlangt einen sauberen, eingecheckten Simulatorstand und
+dokumentiert dessen tatsächliche Identität. Das erlaubt Transfermessungen;
+es beweist nicht, dass veränderte Umgebungen wissenschaftlich direkt vergleichbar
+sind oder identische Seeds identische Ereignisfolgen ergeben.
+
+## Wo die Evidenz liegt
+
+Der gemeinsame Installationspfad enthält `.runs/<game>/<run-id>/`, unabhängig
+vom Entwicklungsworktree. Für autonome Läufe sind besonders wichtig:
+
+```text
+<run-id>/
+  recipe.json                 aufgelöster Vertrag
+  reservation.json            Quellpaket, Laufidentität und Reservierung
+  capsule-manifest.json       ursprüngliche öffentliche Exportdateien
+  capsule/                    Arbeitsraum und Mailbox des Learners
+  private/
+    runtime-before.json       erfasste Laufzeitidentität
+    status.json               aktueller/terminaler Status
+    result.json               Lernabschluss und Budget
+    failure.json              im Fehlerfall
+    frozen/
+      policy.py               ausführbare eingefrorene Quelle
+      policy-sources/         lesbare Originalquellen
+      policy-manifest.json    Dateihashes
+      freeze.json             Herkunft und Abschluss
+  evaluation-link.json        falls automatische Bewertung erfolgreich angelegt/ausgeführt
+```
+
+Weitere private Historien, Job- und Backendartefakte werden während der Arbeit
+angelegt. Die separate Evaluation besitzt ihr eigenes Verzeichnis mit
+`evaluation.json`, `recipe.json`, `reservation.json` und privaten Ergebnissen.
+Ein Lernstatus `completed` allein sagt daher noch nichts über einen unabhängigen
+Score. Registry und Laufartefakte sind maßgeblich, nicht eine nachträglich
+handgeschriebene Übersicht.
+
+**Quellen:** [Runtime](../../src/jaxatari_harness/environments/runtime.py),
+[Broker](../../src/jaxatari_harness/broker.py),
+[Testjobs](../../src/jaxatari_harness/capabilities/evaluations.py),
+[Projektion](../../src/jaxatari_harness/capabilities/information.py),
+[Panels](../../src/jaxatari_harness/contracts/panels.py),
+[Registry](../../src/jaxatari_harness/storage.py),
+[Abschluss](../../src/jaxatari_harness/autonomous.py),
+[Bewertung](../../src/jaxatari_harness/assessments.py),
+[Scoring](../../src/jaxatari_harness/scoring.py).
+
+Weiter: [Betrieb und Portierung](05-betrieb-und-portierung.md).

@@ -1,0 +1,12 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "classic",
+  "starts": {
+    "mode": "fresh"
+  },
+  "objective": {
+    "metric": "episode_return"
+  }
+}
