@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 from jaxatari_harness import assessments, preparation, storage
 from jaxatari_harness.autonomous import LearnerOutcome
+from jaxatari_harness.capabilities.information import PolicyTestFeedback
 from jaxatari_harness.capsules import export
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.evaluation import final_episode, summarize
@@ -188,6 +189,16 @@ class ExperimentContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compile_run({**base, **incompatible})
 
+    def test_blind_feedback_discloses_admission_only(self):
+        feedback = PolicyTestFeedback("blind")
+        request = {"op": "evaluate"}
+        feedback.accept("receipt", SOURCE, "fresh")
+        private = {"ok": True, "result": {"scoring": {"primary_mean": 7}, "seeds": [100000000]}}
+        public = feedback.project(None, request, private, "receipt")["result"]
+        self.assertEqual(public, {"status": "admitted", "fold": "fresh",
+                                  "policy_sha256": sha256(SOURCE.encode()).hexdigest()})
+        self.assertFalse(feedback.project(None, request, private, "unknown")["ok"])
+
     @unittest.skipUnless(shutil.which('node'), 'Node required for native OpenCode presentation')
     def test_native_snapshot_uses_only_successful_public_results(self):
         config = {'task': {'game': 'seaquest'}, 'objective': {'metric': 'episode_return'},
@@ -324,7 +335,11 @@ assert.equal(calls, 4);
                 protocol = {'metric': 'horizon_return', 'frames': 8, 'starts': {'fresh': 1}}
                 with self.assertRaisesRegex(ValueError, 'evaluation revision'):
                     assessments.reserve(protocol, directory, 'missing-transfer-pin', python=sys.executable)
-                transfer = assessments.reserve({**protocol, 'upstream_commit': modified}, directory,
+                explicit = {**protocol, 'upstream_commit': modified}
+                with self.assertRaisesRegex(ValueError, 'clean committed simulator'):
+                    assessments.reserve(explicit, directory, 'dirty-transfer-pin', python=sys.executable)
+                identity['upstream_clean'] = True
+                transfer = assessments.reserve(explicit, directory,
                                                 'toy-transfer', python=sys.executable)
                 assessments.execute(transfer, evaluator=evaluator, identity_provider=lambda: dict(identity))
                 result = json.loads((transfer / 'private/result.json').read_text())

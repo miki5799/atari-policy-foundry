@@ -55,6 +55,8 @@ def _environment(parent, current, requested_commit=None):
     before, now = simulator_files(parent), simulator_files(current)
     if not before or not now:
         raise ValueError('simulator or asset identity is unavailable')
+    if commit != old_commit and current.get('upstream_clean') is not True:
+        raise ValueError('transfer requires a clean committed simulator revision')
     if commit == old_commit and before != now:
         raise ValueError('parent simulator or assets changed without a transfer revision')
     return commit
