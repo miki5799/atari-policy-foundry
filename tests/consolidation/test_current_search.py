@@ -1,6 +1,3 @@
-from jaxatari_harness.configuration import method_profile
-from jaxatari_harness.resources import asset as resource_asset, text as resource_text
-from jaxatari_harness.configuration import method_profile
 """Current S/R K4 through the actual durable Broker; no model, JAX or game."""
 import copy
 import hashlib
@@ -12,12 +9,13 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.resources import asset as resource_asset
 from jaxatari_harness.controllers.search import SearchRun, validate_profile
 from jaxatari_harness.controllers.search_evaluator import open_candidate_evaluator
 from jaxatari_harness.controllers.search_generation import FreshCodexGenerator, WRAPPER
 from jaxatari_harness.execution import execute
 from jaxatari_harness.foundation_storage import storage_contract
-from jaxatari_harness.recipes import ResolvedRecipe, canonical
 
 
 def code(slot):
@@ -33,7 +31,12 @@ class Runtime:
     """One deterministic transition; only exercises the shared accounting path."""
     def __init__(self):
         self.total_native_frames = self.total_decisions = 0
-        self.max_decisions = 2500
+        self.max_decisions = 25000
+        self.startup = dict(activation_native_frames=0, noop_native_frames=0,
+                            startup_native_frames=0, startup_reward=0, startup_terminated=False)
+
+    def startup_actions(self, seed):
+        return ()
 
     def reset(self, seed):
         self.index = 0
@@ -94,14 +97,6 @@ class Generator:
     def close(self): self.closed = True
 
 
-class FinalEvaluator:
-    def __init__(self): self.calls = []
-    def evaluate(self, recipe, policy, seeds, directory):
-        self.calls.append((policy,seeds,directory))
-        return {"status":"completed", "episodes":[episode(seed,12+i*2) for i,seed in enumerate(seeds)],
-                "scoring":{"primary_mean":99999}}
-
-
 class CurrentSearchTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
@@ -109,13 +104,14 @@ class CurrentSearchTests(unittest.TestCase):
             return_value=SimpleNamespace(free=64*storage_contract.GiB)))
         self.identity = {"files":{}, "source_commit":"fixture", "limitation":"synthetic runtime only"}
 
-    def selected(self, arm):
-        return method_profile("search-independent" if arm == "S" else "search-revision", "kingkong")
+    def recipe(self, arm):
+        return compile_run({'task': {'game': 'kingkong', 'startup': 'none'},
+                            'search': 'independent' if arm == 'S' else 'revision'})
 
     def build(self, arm, **generator_options):
         directory = self.root / arm
         directory.mkdir()
-        recipe = ResolvedRecipe(canonical({"profile":self.selected(arm)}))
+        recipe = self.recipe(arm)
         roster = {"A":[{"episode_id":f"private-A-{i}","seed":100000000+i} for i in range(2)],
                   "V":[{"episode_id":f"private-V-{i}","seed":100000002+i} for i in range(3)]}
         reservation = {"run_id":"fixture-"+arm, "recipe_sha256":recipe.sha256,"python":"fixture-python",
@@ -134,7 +130,7 @@ class CurrentSearchTests(unittest.TestCase):
                         and result["seeds"] == [row["seed"] for row in roster["V"]]
                         and result["status"] == "completed"):
                     result = copy.deepcopy(result)
-                    result["episodes"].pop()
+                    result["episodes"] = result["episodes"][:2]
                     result["scoring"] = {"status":"complete","primary_mean":99999}
                 return result
             study._broker.evaluations.result = incomplete_snapshot
@@ -155,6 +151,9 @@ class CurrentSearchTests(unittest.TestCase):
                 self.assertEqual(result["selection"]["slot"],3)
                 self.assertEqual(result["selection"]["mean_return"],9)
                 self.assertEqual(result["scope"],"learning-only")
+                self.assertEqual(recipe.contract["test_frames"], 100_000)
+                self.assertEqual(result["selection"]["candidate_sha"], run.policy_manifest["packed_sha256"])
+                self.assertEqual(run.policy_manifest["format"], "python-source-bundle-v1")
                 records = run.state["records"]
                 self.assertEqual(records[0]["policy_status"],"syntax_error")
                 self.assertNotIn("a_panel",records[0])
@@ -215,7 +214,7 @@ class CurrentSearchTests(unittest.TestCase):
 
     def test_named_profile_validation_and_identity_refusal_precede_any_effect(self):
         for arm in ('S', 'R'):
-            profile = self.selected(arm)
+            profile = self.recipe(arm).contract
             for field,value in (('selection', 'wrong'), ('generation_tools', ['shell'])):
                 changed = copy.deepcopy(profile);changed[field] = value
                 with self.assertRaises(ValueError):validate_profile(changed)
@@ -226,22 +225,8 @@ class CurrentSearchTests(unittest.TestCase):
         self.assertFalse(run.private.exists())
         self.assertEqual(generator.inputs,[])
 
-    def test_grouped_search_freezes_selection_before_independent_evaluation(self):
-        from jaxatari_harness.configuration import compile_run
-        for arm, method in (('S','search-independent'), ('R','search-revision')):
-            recipe, run, generator, studies = self.build(arm)
-            recipe = compile_run({'task':{'game':'kingkong'}, 'learner':{'model':'gpt-6.1-sol','reasoning':'xhigh'},
-                                  'experiment':{'profile':method}})
-            run.reservation.update(recipe_sha256=recipe.sha256)
-            result = execute(recipe, run)
-            self.assertEqual(result['scope'], 'learning-only')
-            self.assertEqual(result['selection']['slot'], 3)
-            freeze = json.loads((run.frozen/'freeze.json').read_text())
-            self.assertEqual(freeze['recipe_sha256'], recipe.sha256)
-            self.assertIn('policy_manifest', freeze)
-
     def test_actual_fresh_generator_composes_one_toolfree_bounded_turn(self):
-        profile = self.selected("S")
+        profile = self.recipe("S").contract
         auth = self.root / "synthetic-auth.json"
         auth.write_text('{"fixture":"not-a-credential"}')
         catalog = resource_asset(profile, "trusted/learner-model-catalog.json")

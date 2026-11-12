@@ -5,8 +5,6 @@ from .search_contracts import limits_for
 from ..scoring import score_panel
 
 
-MAX_DECISIONS = 2500
-NATIVE_FRAME_HORIZON = 10000
 WORKERS = 1
 PANEL_COUNTS = {"A": 2, "V": 3}
 JOB_STATUSES = {"queued", "running", "completed", "failed", "cancelled"}
@@ -46,7 +44,7 @@ def _plan(panel_starts, role):
     return normalized[role]
 
 
-def build_request(role, *, code, candidate_sha, panel_starts, profile=None):
+def build_request(role, *, code, candidate_sha, panel_starts, profile):
     """Build only the fixed A2/V3 exploration job; never submit it."""
     starts = _plan(panel_starts, role)
     limits = limits_for(profile)
@@ -66,7 +64,7 @@ def _seed_roster(value, expected, label):
     _require(value == expected, label + " differs from the ordered assigned starts")
 
 
-def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, profile=None):
+def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, profile):
     """Validate a native Evaluations.result snapshot and produce a private panel.
 
     The caller supplies the frozen source/hash, assigned A/V plan and job receipt.

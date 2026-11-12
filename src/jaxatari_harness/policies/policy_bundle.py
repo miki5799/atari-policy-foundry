@@ -155,6 +155,21 @@ def freeze_policy(capsule, destination, *, policy_contract="python-bundle"):
     if len(selected) != 1:
         raise ValueError('leave exactly one final policy.py or policy/ directory')
     source, files, manifest = capture_policy(selected[0])
+    return _write_bundle(source, files, manifest, destination)
+
+
+def freeze_policy_source(source, destination):
+    """Freeze the source returned by a tool-free search candidate."""
+    packed = source.encode()
+    if not packed.strip() or len(packed) > MAX_SOURCE_BYTES:
+        raise ValueError('policy source must be nonempty and at most 200 KB')
+    digest = hashlib.sha256(packed).hexdigest()
+    manifest = {'format': 'python-source-bundle-v1', 'entrypoint': 'policy.py',
+                'files': {'policy.py': digest}, 'packed_sha256': digest}
+    return _write_bundle(source, {'policy.py': source}, manifest, Path(destination))
+
+
+def _write_bundle(source, files, manifest, destination):
     destination.mkdir(exist_ok=False)
     (destination / 'policy.py').write_text(source, encoding='utf-8')
     for name, content in files.items():

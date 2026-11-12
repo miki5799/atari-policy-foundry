@@ -21,7 +21,6 @@ from ..contracts import DevelopmentPanels as DevelopmentFolds
 
 
 K = 4
-FRAME_BUDGET = 200_000
 SLOT_FIELDS = {"slot", "attempt_status", "policy_status", "code", "candidate_sha"}
 TERMINAL = {"completed", "failed", "cancelled"}
 
@@ -62,7 +61,7 @@ def _write(path, value):
         Path(name).unlink(missing_ok=True)
 
 
-def _configuration(panel_starts, profile=None):
+def _configuration(panel_starts, profile):
     # Reuse the adapter's exact roster/hash validation without executing source.
     code = "# roster validation only\n"
     requests = [build_request(role, code=code, candidate_sha=candidate_sha(code),

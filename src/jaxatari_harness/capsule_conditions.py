@@ -127,7 +127,8 @@ def document(contract):
              'Start actions are nonsticky. Start frames count toward the learning budget. '
              'The policy horizon and return begin after startup. A natural end during startup scores zero policy return.']
     if contract['controller'] == 'controlled-search':
-        lines += ['Generation is tool-free. The external controller owns candidate tests and selection.']
+        lines += ['Generation is tool-free. The external controller owns candidate tests and selection.',
+                  f'Candidate tests measure {_goal(contract["objective"])} on the assigned panels.']
     else:
         panels = contract['panels']
         validation = panels.get('validation', [])

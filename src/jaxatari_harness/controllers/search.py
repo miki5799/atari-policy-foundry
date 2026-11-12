@@ -10,7 +10,7 @@ from pathlib import Path
 import time
 
 from ..execution import FrozenPolicy
-from ..policies.policy_bundle import freeze_single_source, verify_frozen_policy
+from ..policies.policy_bundle import freeze_policy_source, verify_frozen_policy
 from .search_evaluator import _write, open_candidate_evaluator
 from .search_generation import build_prompt, syntax_status
 from .search_panels import _plan
@@ -119,7 +119,7 @@ class SearchRun:
         self.generator.validate()
         if self.policy_factory is None:
             from ..policies.policy_process import PolicyProcess
-            self.policy_factory = lambda source: PolicyProcess(source, python=self.reservation["python"], policy_contract="single-file")
+            self.policy_factory = lambda source: PolicyProcess(source, python=self.reservation["python"], policy_contract=self.profile["policy_format"])
         self.private.mkdir(mode=0o700)
         (self.directory / "generations").mkdir(mode=0o700)
         self.state.update(phase="prepared", arm=self.arm, recipe_sha256=recipe.sha256,
@@ -202,8 +202,8 @@ class SearchRun:
         if candidate_sha(row["code"]) != selected["candidate_sha"]:
             raise RuntimeError("private selection differs from immutable candidate bank")
         self.frozen = self.private / "frozen"
-        self.policy_manifest = freeze_single_source(row["code"].encode(), self.frozen)
-        policy = FrozenPolicy(str(self.frozen / "policy.py"), selected["candidate_sha"], "single-file")
+        self.policy_manifest = freeze_policy_source(row["code"], self.frozen)
+        policy = FrozenPolicy(str(self.frozen / "policy.py"), selected["candidate_sha"], self.profile["policy_format"])
         _write(self.frozen / "freeze.json", {"recipe_sha256":self.recipe.sha256, "selection":selected,
             "policy_sha256":policy.sha256, "prefinal_budget":self.state["prefinal_budget"],
             "runtime_identity":self.runtime_identity, "bank_sha":self.state["bank_sha"],

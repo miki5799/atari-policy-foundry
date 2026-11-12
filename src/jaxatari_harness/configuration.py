@@ -167,24 +167,21 @@ def _search(config, contract):
     if contract['game'] != 'kingkong':
         raise ValueError('the retained external search brief requires kingkong')
     arm = _choice(config['search'], ('independent', 'revision'), 'search')
+    from .controllers.search_contracts import PANEL_FRAMES
     search = contract['search_contract'] = {
         'arm': 'R' if arm == 'revision' else 'S',
-        'k': 4, 'generation_stop_seconds': 900, 'panel_native_frames': 10_000,
-        'panel_max_decisions': 2500, 'A': 2, 'V': 3, 'F': 2,
+        'k': 4, 'generation_stop_seconds': 900, 'A': 2, 'V': 3,
         'opportunity_accounting': 'debit-before-generation',
         'revision_input': 'own-previous-code-and-A-mean' if arm == 'revision' else 'none',
         'selection': 'external-best-V-mean-lowest-slot-tie',
         'failure_policy': 'retain-consumed-opportunities-no-replacement',
         'private_V_before_generation_ends': False,
     }
-    from .controllers.search_contracts import SCIENTIFIC
     contract.update(id='search-' + arm, backend='codex', selection=search['selection'],
-                    generation_tools=[], policy_format='single-file',
+                    generation_tools=[], policy_format='python-bundle',
                     tools='policy-tests', feedback='trajectory', test_mode='async',
-                    test_frames=search['panel_max_decisions'] * 4, journal='off',
-                    final_panel_size=2, final_max_decisions=SCIENTIFIC.final_decisions,
-                    final_episode_native_frames=SCIENTIFIC.final_frames,
-                    final_timeout_seconds=SCIENTIFIC.final_timeout_seconds)
+                    test_frames=PANEL_FRAMES, journal='off',
+                    objective={'metric': 'horizon_return', 'frames': PANEL_FRAMES})
     options = _section(config, 'learner', DEFAULT_LEARNER)
     if any(not isinstance(value, str) or not value.strip() for value in options.values()):
         raise ValueError('nonempty learner model and reasoning required')

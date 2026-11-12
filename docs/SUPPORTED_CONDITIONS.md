@@ -27,9 +27,10 @@ stale. The native transport and Foundation learner retain their existing
 executable, model and isolation requirements.
 
 External KingKong search retains four tool-free generations, private A2/V3
-starts, opportunity debit and selection/tie-break rules. The revision condition
-alone receives its earlier code and A mean. The declared independent evaluation
-uses the common frozen-policy route.
+starts, opportunity debit and selection/tie-break rules. A/V policy tests have a
+100,000 native-frame horizon. Start frames consume the declared total budget.
+The revision condition alone receives its earlier code and A mean. The declared
+independent evaluation uses the common frozen-policy route.
 
 Game manuals and schema live in `configs/games/<game>/`. Asterix retains a
 trusted binding and still needs public descriptions. Fixed Train/Validation
