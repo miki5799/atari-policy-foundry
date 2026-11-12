@@ -20,8 +20,10 @@ instruments and hypotheses, and OpenCode with a structured journal. Change
 in the free example to `classic` and optionally set `instructions: "model"`.
 
 Codex uses the qualified Foundation context. OpenCode offers shell and native
-presentations of the same public client. Automatic tool-result snapshots are
-pending. The native transport and Foundation learner retain their existing
+presentations of the same public client. The native transport supports an
+optional public context snapshot with pointers to retrievable details. It uses
+successful native results already returned by the public client and may be
+stale. The native transport and Foundation learner retain their existing
 executable, model and isolation requirements.
 
 External KingKong search retains four tool-free generations, private A2/V3

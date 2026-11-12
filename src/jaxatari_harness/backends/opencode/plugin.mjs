@@ -30,7 +30,9 @@ export default async function ResearchPlugin(input) {
   const { installRequestAudit } = await import(pathToFileURL(settings.request_audit).href)
   installRequestAudit({ directory: settings.request_audit_dir, expectedTools: settings.tools, model: settings.model, effort: settings.effort })
   const extra = settings.extra_plugin
-    ? await (await import(pathToFileURL(settings.extra_plugin).href)).default({ invokeSandboxShell, operations: settings.native_operations })
+    ? await (await import(pathToFileURL(settings.extra_plugin).href)).default({
+      invokeSandboxShell, operations: settings.native_operations, contextView: settings.context_view,
+    })
     : {}
   const tool = {
     capsule_shell: {

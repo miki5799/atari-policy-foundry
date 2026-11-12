@@ -18,7 +18,7 @@ A minimal autonomous run specifies its game and learning objective.
 | Field | Values and defaults |
 |---|---|
 | `task` | Required `game`. Optional `sticky` probability defaults to 0. `startup` defaults to `noops`, uniform 1–30 native NOOP frames. Set `startup: "none"` to disable this draw. |
-| `learner` | Codex Foundation with `gpt-6.1-sol` and `xhigh` by default. Set `backend: "opencode"` and optionally `transport: "native"` (default `shell`). OpenCode defaults to `openai/gpt-5.6-sol` / `xhigh`. Automatic context is off. |
+| `learner` | Codex Foundation with `gpt-6.1-sol` and `xhigh` by default. Set `backend: "opencode"` and optionally `transport: "native"` (default `shell`). OpenCode defaults to `openai/gpt-5.6-sol` / `xhigh`. Automatic context defaults to off. Set `context_view: "snapshot"` with native transport to attach a short summary of already observed public results to native tool output. |
 | `tools` | `free` by default. Also `policy-tests`, `classic`, `instruments`, `hypotheses`. |
 | `feedback` | `trajectory` by default. `policy-tests` also supports `scalar` and `blind`. |
 | `instructions` | `free` by default. `model` adds model-oriented instructions. `repair` requires instruments or hypotheses. `hypothesis` requires hypotheses. |

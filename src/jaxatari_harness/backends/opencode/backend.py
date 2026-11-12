@@ -70,7 +70,7 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
                 model = 'openai/' + model
             manifest = runtime.prepare(capsule, self.python, self.executable, private/'opencode-host',
                 model=model, effort=contract['reasoning_effort'],
-                native_operations=rpc)
+                native_operations=rpc, context_view=contract['context_view'])
             # Record shared runtime routing privately; never serialize it into
             # public native bridge args or context snapshots.
             write_json(private/'opencode-installation.json', {'local_root': str(local_root())})

@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,7 @@ from jaxatari_harness.capsules import export
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.evaluation import final_episode, summarize
 from jaxatari_harness.launcher import execute_directory
+from jaxatari_harness.tool_offers import operations
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = 'from actions import action\nclass Policy:\n    def act(self, observation): return action\n'
@@ -185,6 +187,57 @@ class ExperimentContract(unittest.TestCase):
                              {'learner': {'backend': 'opencode', 'context_view': 'snapshot'}}):
             with self.assertRaises(ValueError):
                 compile_run({**base, **incompatible})
+
+    @unittest.skipUnless(shutil.which('node'), 'Node required for native OpenCode presentation')
+    def test_native_snapshot_uses_only_successful_public_results(self):
+        config = {'task': {'game': 'seaquest'}, 'objective': {'metric': 'episode_return'},
+                  'journal': 'structured'}
+        learner = {'backend': 'opencode', 'transport': 'native'}
+        off = compile_run({**config, 'learner': learner}).contract
+        enabled = compile_run({**config, 'learner': {**learner, 'context_view': 'snapshot'}}).contract
+        shell = compile_run({**config, 'learner': {**learner, 'transport': 'shell'}}).contract
+        self.assertEqual(off['context_view'], 'off')
+        self.assertEqual(operations(off), operations(enabled))
+        self.assertEqual(operations(shell), operations(enabled))
+        plugin = ROOT / 'src/jaxatari_harness/backends/opencode/native_plugin.mjs'
+        program = r'''
+import assert from "node:assert/strict";
+const [plugin, settings] = process.argv.slice(1);
+const {default: NativeTools} = await import(plugin);
+const {operations, contextView} = JSON.parse(settings);
+const evaluation = JSON.stringify({job: "job-1", status: "completed",
+  episodes: [{history: "trace:100", observations: "x".repeat(8000)}],
+  budget: {charged_native_frames: 4}, research_receipt: "r-1"});
+let output = evaluation, truncated = false, calls = 0;
+const invokeSandboxShell = async () => {
+  calls++;
+  return {output, exitCode: 0, timedOut: false, truncated};
+};
+const plain = NativeTools({invokeSandboxShell, operations}).tool;
+const tools = NativeTools({invokeSandboxShell, operations, contextView}).tool;
+const args = request => ({request: JSON.stringify(request)});
+assert.deepEqual(Object.keys(plain), Object.keys(tools));
+assert.equal((await plain.lab_evaluation.execute(args({method: "result", job: "job-1"}))).output, evaluation);
+const measured = (await tools.lab_evaluation.execute(args({method: "result", job: "job-1"}))).output;
+const snapshot = text => JSON.parse(text.split("\n")[1]);
+assert.ok(measured.endsWith(evaluation));
+assert.ok(measured.length - evaluation.length < 1024);
+assert.equal(snapshot(measured).evaluation.job, "job-1");
+assert.equal(snapshot(measured).history.history, "trace:100");
+assert.equal(snapshot(measured).journal.id, "r-1");
+assert.deepEqual(snapshot(measured).budget, {charged_native_frames: 4});
+output = JSON.stringify({rows: [], next_start: 32});
+const page = (await tools.lab_experiment.execute(args({method: "history", history: "trace:100"}))).output;
+assert.equal(snapshot(page).history.next_start, 32);
+output = JSON.stringify({job: "incomplete"});
+truncated = true;
+const clipped = (await tools.lab_evaluation.execute(args({method: "result", job: "other"}))).output;
+assert.deepEqual(snapshot(clipped), snapshot(page));
+assert.equal(calls, 4);
+'''
+        subprocess.run([shutil.which('node'), '--input-type=module', '-e', program, plugin.as_uri(),
+                        json.dumps({'operations': operations(enabled), 'contextView': enabled['context_view']})],
+                       check=True)
 
     def test_fixed_and_fresh_via_registered_lifecycle(self):
         with tempfile.TemporaryDirectory() as folder:

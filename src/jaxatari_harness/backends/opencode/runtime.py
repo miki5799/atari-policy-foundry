@@ -216,7 +216,7 @@ def clean_host_environment(host, config_path):
 
 
 def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effort="xhigh",
-            native_operations=None):
+            native_operations=None, context_view="off"):
     """No auth reads, model calls, games, or automatic learner start."""
     if model not in ("openai/gpt-5.6-sol", "openai/gpt-5.6-terra", "openai/gpt-5.6-luna"):
         raise ValueError("Unsupported frozen research model")
@@ -256,7 +256,7 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
     plugin_source = template.replace("__TRANSPORT_SETTINGS__", json.dumps({
         "python":identity["executable"],"adapter":descriptor["adapter"],
         "model":model.split("/",1)[1],"effort":effort,
-        "native_operations":native_operations,
+        "native_operations":native_operations,"context_view":context_view,
         "descriptor":str(descriptor_path),"tools":tools,
         "request_audit":str(Path(__file__).with_name("request_audit.mjs").resolve()),
         "request_audit_dir":str(host/"responses"),

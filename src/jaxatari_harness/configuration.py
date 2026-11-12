@@ -110,8 +110,8 @@ def _learner(config, contract):
             raise ValueError('learner.context is a Codex setting')
         transport = _choice(options.get('transport', 'shell'), ('shell', 'native'), 'learner.transport')
         view = _choice(options.get('context_view', 'off'), ('off', 'snapshot'), 'learner.context_view')
-        if view == 'snapshot':
-            raise ValueError('automatic public snapshots are not yet supported by the OpenCode adapter')
+        if view == 'snapshot' and transport != 'native':
+            raise ValueError('learner.context_view snapshot requires native OpenCode transport')
         contract.update(transport=transport, context_view=view)
 
 
