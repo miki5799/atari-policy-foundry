@@ -17,7 +17,7 @@ A minimal autonomous run specifies its game and learning objective.
 
 | Field | Values and defaults |
 |---|---|
-| `task` | Required `game`. Optional `sticky` probability defaults to 0. `startup` defaults to `none`; `natural` selects the existing uniform 0–30 startup NOOP decisions and direct native seed mapping. |
+| `task` | Required `game`. Optional `sticky` probability defaults to 0. `startup` defaults to `noops`, uniform 1–30 native NOOP frames. Set `startup: "none"` to disable this draw. |
 | `learner` | Codex Foundation with `gpt-6.1-sol` and `xhigh` by default. Set `backend: "opencode"` and optionally `transport: "native"` (default `shell`). OpenCode defaults to `openai/gpt-5.6-sol` / `xhigh`. Automatic context is off. |
 | `tools` | `free` by default. Also `policy-tests`, `classic`, `instruments`, `hypotheses`. |
 | `feedback` | `trajectory` by default. `policy-tests` also supports `scalar` and `blind`. |
@@ -31,6 +31,18 @@ A minimal autonomous run specifies its game and learning objective.
 | `search` | Selects the retained tool-free KingKong controller, `independent` or `revision`. Uses its own A2/V3 selection and test conditions. |
 
 Frames for scoring and fixed policy tests must be divisible by four.
+On reset, Donkey Kong needs one native FIRE frame. Any sampled native NOOP
+frames follow that activation. Startup bypasses sticky actions. Policy
+decisions begin with sticky memory set to NOOP. Native reset, NOOP count and
+sticky actions use separate random streams. Checkpoint restore resumes the
+saved simulator and sticky state directly. Life loss is handled by the game
+and policy.
+
+Startup frames count against the learning budget and are recorded separately
+from policy frames. Startup reward is recorded separately in trajectory
+feedback and evaluation evidence. A natural end during startup uses zero
+policy decisions and scores zero policy return. A technical failure makes
+the episode incomplete. Policy horizons and returns begin at handoff.
 The effective `recipe.json` records the resolved experiment. The source
 package, learner runtime identity and seed claims live in the reservation.
 Public capsules contain game manuals, generated conditions and one shared
@@ -44,7 +56,10 @@ client. Their clients use the same public operation table as the broker.
 
 The metric `horizon_return` scores through the declared native-frame horizon or
 earlier natural termination. `episode_return` scores only a naturally ended
-episode. Optional `sticky` and `startup` override the learner's dynamics.
+episode. The resolved startup and sticky settings inherit from learning.
+Use `sticky` or `startup` to override them explicitly. Evaluating a policy
+frozen before the current reset protocol requires an explicit `startup`
+choice. The exact historical protocol remains in its original source.
 
 `starts` selects one positive count. `fresh` allocates new native seeds and
 defaults to 20 episodes. `fixed` repeats environment seed zero with distinct

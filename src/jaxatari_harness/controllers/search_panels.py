@@ -2,7 +2,7 @@
 
 from .search_rules import SchemaError, candidate_sha as source_sha
 from .search_contracts import limits_for
-from ..evaluation_foundation import scored_panel
+from ..scoring import score_panel
 
 
 MAX_DECISIONS = 2500
@@ -103,9 +103,8 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
     try:
         # Do not trust primary/available-case means or a pre-labelled eligibility
         # bit. Reuse the actual runtime's pure accounting/end/scoring rules.
-        checked = scored_panel(episodes, expected_seeds=expected_seeds,
-                               native_frame_horizon=limits.panel_frames,
-                               max_decisions=limits.panel_decisions)
+        checked = score_panel(episodes, expected_seeds, metric="horizon_return",
+                              frames=limits.panel_frames)
     except (TypeError, ValueError, OverflowError) as error:
         raise SchemaError("malformed native scoring evidence") from error
     mapped = {row["seed"]: row for row in checked["episodes"]}
@@ -120,7 +119,6 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
                         "return": row["bounded_return"] if valid else None})
     technical = (status in {"failed", "cancelled"}
                  or snapshot.get("reporting_status") == "failed" or bool(reporting_errors)
-                 or checked["reporting_status"] == "failed"
                  or any(row["status"] == "technical_error" for row in results))
     panel_status = ("technical_error" if technical else "complete"
                     if status == "completed" and checked["scoring"]["status"] == "complete"

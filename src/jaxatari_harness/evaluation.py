@@ -26,19 +26,15 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     try:
         rt=runtime_factory(profile['game'],training=False,max_decisions=profile['final_max_decisions'],
                    sticky_probability=profile['sticky_probability'],
-                   startup_noops=profile.get('startup_noops'),
-                   native_seed_mapping=profile.get('native_seed_mapping','v4-split-first'))
+                   startup=profile['startup'])
         worker=policy_factory(source,policy_contract=profile['policy_format'])
         worker.reset()
         environment_seed=profile.get('evaluation_start_seed', seed)
-        obs=rt.reset(environment_seed)
         result['environment_seed']=environment_seed
-        if profile.get('startup_noops') is not None:
-            result.update(start_noops=rt.last_start_noops,
-                          startup_native_frames=rt.last_start_native_frames,
-                          native_frames=rt.total_native_frames)
-            if rt.startup_terminated:
-                result.update(status='completed',outcome='game_over')
+        obs=rt.reset(environment_seed)
+        result.update(**rt.startup, native_frames=rt.total_native_frames)
+        if rt.startup['startup_terminated']:
+            result.update(status='completed',outcome='game_over')
         i = 0
         while profile['final_max_decisions'] is None or i < profile['final_max_decisions']:
             if result['status']=='completed':break
@@ -52,7 +48,7 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     except Exception as exc:
         result.update(status='failed', error=type(exc).__name__+': '+str(exc)[:300])
         if rt is not None:
-            result['native_frames'] = rt.total_native_frames
+            result.update(**rt.startup, native_frames=rt.total_native_frames)
     finally:
         if worker is not None:
             try: worker.close()
@@ -139,9 +135,8 @@ class SubprocessFinalEvaluator:
         recipe_file=output/'recipe.json';write_json(recipe_file,recipe.as_dict())
         panel={'seeds':list(seeds),'status':'consumed-before-first-episode',
                'policy_sha256':frozen.sha256,'recipe_sha256':recipe.sha256}
-        if profile.get('startup_noops') is not None:
-            panel.update(action_repeat=profile['action_repeat'],sticky_probability=profile['sticky_probability'],
-                         startup_noops=profile['startup_noops'],native_seed_mapping=profile['native_seed_mapping'])
+        panel.update(action_repeat=profile['action_repeat'], sticky_probability=profile['sticky_probability'],
+                     startup=profile['startup'])
         supplemental = profile.get('supplemental_final_development_seeds', [])
         if supplemental:
             panel['supplemental_development_seeds'] = list(supplemental)

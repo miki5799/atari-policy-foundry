@@ -104,14 +104,19 @@ def tools(contract):
 
 
 def document(contract):
-    startup = contract['startup_noops']
+    startup = contract['startup']
+    noop_frames = startup['noop_native_frames']
     lines = ['# Run conditions', '', f'Game: {contract["game"]}.',
              f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
              f'{contract["learning_seconds"]:,} wall seconds.',
              f'Action repeat: {contract["action_repeat"]} native frames per decision. '
              f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
-             (f'On reset, the runtime draws {startup["min"]} to {startup["max"]} startup NOOP decisions.'
-              if startup else 'Reset has no automatic NOOPs.')]
+             (f'Reset presses {startup["activation"]} for one native frame.'
+              if startup['activation'] else 'Reset needs no activation action.'),
+             (f'Before policy control, reset draws uniformly from {noop_frames[0]} to {noop_frames[1]} native NOOP frames.'
+              if noop_frames else 'Reset has no automatic NOOPs.'),
+             'Start actions are nonsticky. Start frames count toward the learning budget. '
+             'The policy horizon and return begin after startup. A natural end during startup scores zero policy return.']
     if contract['controller'] == 'controlled-search':
         lines += ['Generation is tool-free. The external controller owns candidate tests and selection.']
     else:
@@ -132,7 +137,7 @@ def document(contract):
                   'A complete panel is needed for a primary mean. Technical failures remain visible.']
         if 'sticky' in evaluation or 'startup' in evaluation:
             lines.append(f'Final sticky-action probability: {evaluation.get("sticky", contract["sticky_probability"])}. '
-                         f'Final startup: {evaluation.get("startup", "natural" if startup else "none")}.')
+                         f'Final startup NOOPs: {evaluation.get("startup", "noops" if noop_frames else "none")}.')
     else:
         lines += ['This run learns and freezes a policy. A final evaluation can be selected separately.']
     return '\n'.join(lines) + '\n'

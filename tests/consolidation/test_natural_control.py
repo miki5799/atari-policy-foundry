@@ -1,21 +1,11 @@
-"""Pinned natural-control kernels/scoring with synthetic states only."""
+"""Historical natural-control scoring with synthetic records only."""
 import ast
 from functools import lru_cache
-from pathlib import Path
-import random
 import subprocess
-import tempfile
 from types import SimpleNamespace
-from typing import Any, NamedTuple
 import unittest
-from unittest.mock import patch
-
-import jax
-import jax.numpy as jnp
-import numpy as np
 
 from jaxatari_harness import evaluation
-from jaxatari_harness.environments import runtime
 
 
 PINS = {
@@ -30,18 +20,6 @@ def pinned_file(version, name):
     return subprocess.check_output([
         "git", "show", PINS[version] + ":research/jaxatari/scaffolds/common/" + name,
     ], text=True)
-
-
-@lru_cache(None)
-def source_runtime():
-    tree = ast.parse(pinned_file("v512", "runtime.py"))
-    selected = [node for node in tree.body
-                if isinstance(node, (ast.ClassDef, ast.FunctionDef))
-                and node.name in ("RuntimeState", "make_advance", "Runtime")]
-    namespace = dict(Any=Any, NamedTuple=NamedTuple, jax=jax, jnp=jnp, np=np,
-                     random=random, ACTION_NAMES=runtime.ACTION_NAMES)
-    exec(compile(ast.Module(body=selected, type_ignores=[]), "<pinned-natural-runtime>", "exec"), namespace)
-    return namespace
 
 
 def assignment_name(node, name):
@@ -82,72 +60,7 @@ def profile(version="v512"):
                 "source": "https://github.com/google-deepmind/dqn_zoo/blob/master/dqn_zoo/atari_data.py"}}
 
 
-class Native:
-    def __init__(self, terminal_frame):
-        self.terminal_frame = terminal_frame
-
-    def reset(self, key):
-        self.reset_key = np.asarray(key)
-        return None, jnp.int32(0)
-
-    def step(self, state, action):
-        state = state + 1
-        return None, state, (action + 1).astype(jnp.float32), state >= self.terminal_frame, None
-
-
-def synthetic_runtime(*, source=False, terminal_frame=10000, natural=True):
-    reference = source_runtime() if source else None
-    cls = reference["Runtime"] if source else runtime.Runtime
-    instance = cls.__new__(cls)
-    instance._env = Native(terminal_frame)
-    instance._pack = lambda state: jnp.array([state], dtype=jnp.float32)
-    instance._decode = lambda vector, step: {"native": int(vector[0]), "episode_step": step}
-    instance.training = True
-    instance.max_decisions = 1
-    instance.total_native_frames = instance.total_decisions = 0
-    instance._state, instance._done = None, True
-    instance.last_start_noops = instance.last_start_native_frames = 0
-    instance.startup_terminated = False
-    if source:
-        instance._advance = reference["make_advance"](instance._env.step, instance._pack)
-    else:
-        instance.startup_noops = STARTUP if natural else None
-        instance.native_seed_mapping = "direct" if natural else "v4-split-first"
-        instance._advance = runtime.make_advance(instance._env.step, instance._pack, sticky_probability=0)
-    return instance
-
-
-class NaturalControl(unittest.TestCase):
-    def test_reset_and_step_match_pinned_natural_runtime(self):
-        self.assertEqual(pinned_file("v512", "runtime.py"), pinned_file("v52", "runtime.py"))
-        seeds = [next(seed for seed in range(1000)
-                      if source_runtime()["Runtime"].start_noops(seed) == count)
-                 for count in (0, 1, 30)]
-        for seed, terminal in [(seed, 10000) for seed in seeds] + [(seeds[-1], 3)]:
-            with self.subTest(seed=seed, terminal=terminal):
-                shared = synthetic_runtime(terminal_frame=terminal)
-                source = synthetic_runtime(source=True, terminal_frame=terminal)
-                self.assertEqual(shared.start_noops(seed), source.start_noops(seed))
-                self.assertEqual(shared.reset(seed), source.reset(seed))
-                np.testing.assert_array_equal(shared._env.reset_key, jax.random.PRNGKey(seed))
-                for field in ("last_start_noops", "last_start_native_frames", "startup_terminated",
-                              "total_native_frames", "total_decisions", "_done"):
-                    self.assertEqual(getattr(shared, field), getattr(source, field))
-                self.assertEqual(shared.total_decisions, 0)
-                self.assertEqual(int(shared._state.episode_step), 0)
-                if not shared.startup_terminated:
-                    self.assertEqual(shared.step(2), source.step(2))
-                    self.assertEqual(shared.total_decisions, 1)
-                    self.assertEqual(shared._done, True)  # NOOPs do not consume the one-decision guard.
-                else:
-                    self.assertEqual(shared.last_start_noops, 1)
-                    self.assertEqual(shared.last_start_native_frames, 3)
-
-        classic = synthetic_runtime(natural=False)
-        self.assertEqual(classic.reset(seeds[-1]), {"native": 0, "episode_step": 0})
-        np.testing.assert_array_equal(classic._env.reset_key, jax.random.split(jax.random.PRNGKey(seeds[-1]))[0])
-        self.assertEqual(classic.total_native_frames, 0)
-
+class HistoricalNaturalControl(unittest.TestCase):
     def test_scoring_matches_each_pinned_supervisor(self):
         def natural_rows(count):
             return [{"seed": i, "status": "completed", "outcome": "game_over", "return": i * i + .5}
@@ -165,23 +78,3 @@ class NaturalControl(unittest.TestCase):
                     self.assertEqual(actual, {key: expected[key] for key in actual})
         self.assertEqual(evaluation.summarize(mixed)["completed_returns_mean"],
                          sum(row["return"] for row in mixed if row["status"] == "completed") / 8)
-
-    def test_final_startup_game_over_and_guard_metadata(self):
-        seed = next(seed for seed in range(1000) if source_runtime()["Runtime"].start_noops(seed) > 0)
-        recipe = SimpleNamespace(as_dict=lambda: {"profile": profile()})
-        for terminal, outcome, decisions, value in ((3, "game_over", 0, 0), (10000, "decision_guard", 1, 12)):
-            with self.subTest(terminal=terminal), tempfile.TemporaryDirectory() as directory:
-                rt = synthetic_runtime(terminal_frame=terminal)
-                events = []
-                worker = SimpleNamespace(reset=lambda: events.append("reset"),
-                                         act=lambda obs: events.append("act") or 2,
-                                         close=lambda: events.append("close"))
-                with patch.object(runtime, "Runtime", return_value=rt), patch(
-                        "jaxatari_harness.policies.policy_process.PolicyProcess", return_value=worker):
-                    row = evaluation.final_episode(recipe, "synthetic-policy", seed, Path(directory) / "row.json")
-                self.assertEqual((row["status"], row["outcome"], row["decisions"], row["return"]),
-                                 ("completed", outcome, decisions, value))
-                self.assertEqual(row["start_noops"], rt.last_start_noops)
-                self.assertEqual(row["startup_native_frames"], rt.last_start_native_frames)
-                self.assertEqual(row["native_frames"], rt.total_native_frames)
-                self.assertEqual(events, ["reset"] + ["act"] * decisions + ["close"])

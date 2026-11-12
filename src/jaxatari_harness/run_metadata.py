@@ -98,7 +98,6 @@ def _seeds(value):
 
 
 def _config(resolved, profile, reservation):
-    startup = profile.get("startup_noops")
     panels = profile.get("panels", {})
     if profile["controller"] == "controlled-search":
         # Named profile panels are placeholders. Only the atomically reserved
@@ -127,11 +126,7 @@ def _config(resolved, profile, reservation):
         "final_panel_size": profile.get("final_panel_size"),
         "action_repeat": profile["action_repeat"],
         "sticky_probability": profile["sticky_probability"],
-        "startup_noop_frames": startup,
-        # The existing dashboard accepts scalar no-op counts only. A random
-        # distribution remains unknown there, and its full contract is retained.
-        "random_noop_start": 0 if startup is None else None,
-        "native_seed_mapping": profile.get("native_seed_mapping"),
+        "startup": profile.get("startup"),
         "observation_version": profile.get("observation_version",
             "jaxatari-" + profile["game"] + "-semantic-objects-v1"),
         "upstream_commit": profile.get("upstream_commit"),

@@ -1,4 +1,5 @@
 {
+  "activation": "FIRE",
   "native_variation": false,
   "runtime_class": "JaxDonkeyKong",
   "title": "Donkey Kong"

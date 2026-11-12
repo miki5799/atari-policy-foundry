@@ -39,7 +39,6 @@ class Experiments(PublicHistory):
         self.broker = broker
         self.runtime = broker.runtime
         profile = getattr(broker, "profile", {})
-        self.natural_start = profile.get("startup_noops") is not None
         self.foundation_storage = getattr(broker, "storage_contract", None) is not None
         if self.foundation_storage:
             PublicHistory.__init__(self, broker.private,
@@ -133,7 +132,7 @@ class Experiments(PublicHistory):
         return dict(observation=copy.deepcopy(s["observation"]), terminated=s["terminated"],
                     truncated=s["truncated"], history=s["branch"] + ":" + str(depth),
                     decisions=s["depth"],
-                    **({"start_noops":s.get("start_noops",0),"startup_native_frames":s.get("startup_native_frames",0)} if self.natural_start else {}))
+                    **s["startup"])
 
     def _save(self, s):
         s["state"] = self.runtime.capture()
@@ -161,12 +160,11 @@ class Experiments(PublicHistory):
         self.runtime.max_decisions = limit
         obs = self.broker.reset_runtime(self.runtime, seed, request_id)
         branch = self._branch()
-        startup = ({'start_noops':self.runtime.last_start_noops,
-                    'startup_native_frames':self.runtime.last_start_native_frames} if self.natural_start else {})
-        self._append(branch, 0, {"initial_observation": obs, **startup})
-        s = dict(observation=obs, depth=0, branch=branch,
-                 terminated=self.runtime.startup_terminated if self.natural_start else False,
-                 truncated=False, **startup)
+        startup = self.runtime.startup
+        self._append(branch, 0, {"initial_observation": obs,
+                                "native_frames": startup["startup_native_frames"], **startup})
+        s = dict(observation=obs, depth=0, branch=branch, terminated=startup["startup_terminated"],
+                 truncated=False, startup=startup)
         self._save(s)
         self.sessions[token] = s
         return self._description(s)

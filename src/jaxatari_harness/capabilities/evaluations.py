@@ -151,13 +151,11 @@ class Evaluations:
             rt = self.broker.runtime.fork()
             rt.max_decisions = job["max_decisions"]
             obs = self.broker.reset_runtime(rt, seed, job['request'])
-            startup = ({'start_noops':rt.last_start_noops, 'startup_native_frames':rt.last_start_native_frames}
-                       if self.broker.profile.get('startup_noops') is not None else {})
-            if startup:
-                result.update(**startup, native_frames=rt.total_native_frames)
-                if rt.startup_terminated:
-                    result.update(status='completed', outcome='game_over')
-            self._deliver(job, seed, {"initial_observation": obs, **startup})
+            result.update(**rt.startup, native_frames=rt.total_native_frames)
+            if rt.startup["startup_terminated"]:
+                result.update(status="completed", outcome="game_over")
+            self._deliver(job, seed, {"initial_observation": obs, "native_frames": rt.total_native_frames,
+                                      **rt.startup})
             while result["decisions"] < job["max_decisions"]:
                 if result["status"] == "completed": break
                 self._check(job)
@@ -199,7 +197,7 @@ class Evaluations:
             # Fixed messages only. Do not leak simulator paths or source diagnostics.
             message = str(exc) if isinstance(exc, ExperimentError) else "isolated policy or environment execution failed"
             if rt is not None:
-                result["native_frames"] = rt.total_native_frames
+                result.update(**rt.startup, native_frames=rt.total_native_frames)
             result.update(status="cancelled" if isinstance(exc, EvaluationInterrupted) else "failed",
                           error=message)
         finally:
@@ -231,8 +229,7 @@ class Evaluations:
                     api._append(branch, 0, payload)
                     job["rows"][seed] = dict(branch=branch, depth=0,
                         prefix=dict(seed=seed, status="running", **{"return": 0.0, "decisions": 0},
-                                    native_frames=payload.get("startup_native_frames", 0),
-                                    startup_native_frames=payload.get("startup_native_frames", 0)))
+                                    **{k: v for k, v in payload.items() if k != "initial_observation"}))
                 else:
                     state = job["rows"][seed]
                     for row in payload["rows"]:

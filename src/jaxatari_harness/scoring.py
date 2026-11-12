@@ -13,7 +13,7 @@ def start_conditions(contract, seeds):
         'environment_seeds': [contract.get('evaluation_start_seed', seed) for seed in sorted(seeds)],
         **{key: contract.get(key) for key in (
             'game', 'upstream_commit', 'action_repeat', 'sticky_probability',
-            'startup_noops', 'native_seed_mapping',
+            'startup',
         )},
     }
 
@@ -43,8 +43,9 @@ def score_panel(rows, seeds, *, metric, frames=None):
             reached = False
         value = row.get('return')
         valid = (row.get('status') == 'completed' and not row.get('error') and not row.get('cleanup_error')
-                 and accounting and reached
-                 and type(value) in (int, float) and math.isfinite(value))
+                 and row.get('reporting_status') != 'failed' and accounting and reached
+                 and type(value) in (int, float) and math.isfinite(value)
+                 and (decisions > 0 or value == 0))
         observed = value if valid or decisions > 0 else None
         episodes.append({**row, 'episode_end': 'natural' if natural else 'horizon' if horizon else end or 'unknown',
                          'policy_native_frames': policy_frames, 'scoring_eligible': valid,

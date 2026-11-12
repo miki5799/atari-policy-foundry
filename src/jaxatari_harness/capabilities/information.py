@@ -5,6 +5,9 @@ import time
 
 from .experiments import ExperimentError
 
+START_FIELDS = ("activation_native_frames", "noop_native_frames", "startup_native_frames",
+                "startup_reward", "startup_terminated")
+
 
 def _number(value):
     return type(value) in (int, float) and math.isfinite(value)
@@ -58,6 +61,8 @@ def project_history(result):
                 item[key] = {"episode_step": obs["episode_step"], "objects": [
                     {k: obj[k] for k in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if k in obj}
                     for obj in obs["objects"]]}
+        if "initial_observation" in row:
+            item.update({key: row[key] for key in START_FIELDS if key in row})
         rows.append(item)
     return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
 
@@ -79,6 +84,8 @@ def project_panel(result, histories):
         if histories is not None and isinstance(row.get("history"), str):
             histories.add(row["history"])
             item["history"] = row["history"]
+        if histories is not None:
+            item.update({key: row[key] for key in START_FIELDS if key in row})
         rows.append(item)
     scoring = result["scoring"]
     complete = scoring["status"] == "complete" and _number(scoring["primary_mean"])

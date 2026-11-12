@@ -47,14 +47,19 @@ def validate_evaluation(value):
     _positive(count, 'evaluation episode count')
     if 'sticky' in result and (type(result['sticky']) not in (int,float) or not 0 <= result['sticky'] <= 1):
         raise ValueError('invalid evaluation sticky probability')
-    if result.get('startup', 'none') not in ('none', 'natural'):
-        raise ValueError('evaluation startup must be none or natural')
+    if 'startup' in result:
+        _choice(result['startup'], ('none', 'noops'), 'evaluation.startup')
     return result
 
 
 INSTRUCTIONS = ('free', 'model', 'repair', 'hypothesis')
-STARTUP = {'min': 0, 'max': 30, 'distribution': 'uniform', 'seed_xor': 2776244262}
 UPSTREAM_COMMIT = 'c805a3db961c9d1a503af5791b320965d337b02c'
+
+
+def startup_protocol(game, mode):
+    return {'activation': game_spec(game).get('activation'),
+            'noop_native_frames': [1, 30] if mode == 'noops' else None,
+            'seed_protocol': 'split-native-sticky-separate-noops-v1'}
 
 
 def _choice(value, options, label):
@@ -186,21 +191,20 @@ def compile_run(config):
     task = config['task']
     _object(task, {'game', 'sticky', 'startup'}, {'game'}, 'task')
     game = task['game']
-    game_spec(game)
     sticky = task.get('sticky', 0.0)
     if type(sticky) not in (int, float) or not 0 <= sticky <= 1:
         raise ValueError('task.sticky must be a probability')
-    startup = _choice(task.get('startup', 'none'), ('none', 'natural'), 'task.startup')
+    mode = _choice(task.get('startup', 'noops'), ('none', 'noops'), 'task.startup')
+    startup = startup_protocol(game, mode)
     search = 'search' in config
-    budget = _section(config, 'budget', {**DEFAULT_BUDGET, **({'frames': 200_000} if search else {})})
+    budget = _section(config, 'budget', DEFAULT_BUDGET)
     for key, value in budget.items():
         _positive(value, 'budget.' + key)
     evaluation = config.get('evaluation')
     contract = {
         'game': game, 'controller': 'controlled-search' if search else 'autonomous',
         'action_repeat': 4, 'sticky_probability': sticky, 'upstream_commit': UPSTREAM_COMMIT,
-        'startup_noops': dict(STARTUP) if startup == 'natural' else None,
-        'native_seed_mapping': 'direct' if startup == 'natural' else 'v4-split-first',
+        'startup': startup,
         'learning_native_frames': budget['frames'], 'learning_seconds': budget['seconds'],
         'evaluation': validate_evaluation(evaluation) if evaluation is not None else None,
     }

@@ -21,12 +21,20 @@ SOURCE = 'from actions import action\nclass Policy:\n    def act(self, observati
 
 
 class Runtime:
-    def __init__(self, *args, max_decisions=None, **kwargs):
+    def __init__(self, *args, max_decisions=None, startup=None, **kwargs):
         self.max_decisions = max_decisions
         self.total_native_frames = 0
+        self.noops = 3 if startup is None or startup['noop_native_frames'] else 0
+        self.startup = {}
+
+    def startup_actions(self, seed):
+        return (0,) * self.noops
 
     def reset(self, seed):
         self.seed, self.index = seed, 0
+        self.total_native_frames += self.noops
+        self.startup = dict(activation_native_frames=0, noop_native_frames=self.noops,
+                            startup_native_frames=self.noops, startup_reward=0.0, startup_terminated=False)
         return {'episode_step': 0, 'objects': []}
 
     def capture(self):
@@ -192,7 +200,8 @@ class ExperimentContract(unittest.TestCase):
                             'objective': metric, 'tests': {'frames': 8},
                             'starts': {'train': 2, 'validation_panels': 1, 'validation_size': 1},
                             'budget': {'frames': 1000, 'seconds': 60},
-                            'evaluation': {**metric, 'starts': {'fresh': 1 if free else 2}},
+                            'evaluation': {**metric, 'starts': {'fresh': 1 if free else 2},
+                                           **({'startup': 'none'} if free else {})},
                         })
                         identity['upstream_commit'] = recipe.contract['upstream_commit']
                         directory = preparation.reserve(recipe, 'toy-' + tool,
@@ -220,6 +229,8 @@ class ExperimentContract(unittest.TestCase):
                         self.assertEqual(final['policy_sha256'], result['policy_sha256'])
                         self.assertEqual(final['starts']['seeds'], final['starts']['environment_seeds'])
                         self.assertEqual(final['starts']['game'], 'seaquest')
+                        self.assertEqual(final['starts']['startup']['noop_native_frames'], None if free else [1, 30])
+                        self.assertEqual(final['episodes'][0]['startup_native_frames'], 0 if free else 3)
                         self.assertEqual(final['scoring']['primary_mean'], 2 if free else None)
                         if not free:
                             self.assertEqual(final['scoring']['valid_n'], 1)

@@ -85,8 +85,7 @@ class Broker:
             from .environments.runtime import Runtime
             runtime = Runtime(self.profile["game"], training=True,
                               sticky_probability=self.profile["sticky_probability"],
-                              startup_noops=self.profile.get("startup_noops"),
-                              native_seed_mapping=self.profile["native_seed_mapping"])
+                              startup=self.profile["startup"])
         self.runtime = runtime
         if policy_factory is None:
             from .policies.policy_process import PolicyProcess
@@ -180,16 +179,18 @@ class Broker:
 
     def _settlement_slots(self, request):
         """Source upper bound before receipt/fold claim or native execution."""
-        op = request.get("op")
-        if op == "evaluate" or op == "evaluation" and request.get("method") == "submit":
-            if request.get("method") not in self.rpc.get(op, ()):
+        op, method = request.get("op"), request.get("method")
+        startup = self.profile["startup"]
+        has_start_frames = bool(startup["activation"] or startup["noop_native_frames"])
+        if op == "evaluate" or op == "evaluation" and method == "submit":
+            if method not in self.rpc.get(op, ()):
                 raise ExperimentError("operation unavailable")
             selection, limit, _ = self.evaluations.plan(request, synchronous=op == "evaluate")
             limit = min(limit, self.frame_budget // 4)
             chunk = self.evaluations.CHUNK
             return len(selection.seeds) * ((limit + chunk - 1) // chunk +
-                                           int(self.profile.get("startup_noops") is not None))
-        return int(op == "experiment" and request.get("method") == "steps")
+                                           int(has_start_frames))
+        return int(op == "experiment" and (method == "steps" or method == "reset" and has_start_frames))
 
     def release_telemetry_admission(self, rid):
         # Monotone charges remain; completed producer references can be freed.
@@ -255,6 +256,9 @@ class Broker:
                                rows=j["rows"]) for j in self.evaluations.jobs.values()])
 
     def reserve(self, decisions, request_id):
+        return self.reserve_frames(decisions * 4, request_id)
+
+    def reserve_frames(self, frames, request_id):
         with self.budget_lock:
             self.require_telemetry()
             if self._closed or self.evaluations.closed or self.finish_request is not None:
@@ -263,7 +267,6 @@ class Broker:
                 raise ExperimentError("durable state failed; no further execution allowed")
             if time.time() >= self.deadline:
                 raise ExperimentError("learning deadline reached")
-            frames = decisions * 4
             lease = None
             if self.telemetry is not None:
                 parent = self._dispatch_telemetry.get(request_id)
@@ -307,9 +310,10 @@ class Broker:
         self.settle(reserved, self.runtime.total_native_frames - before)
 
     def reset_runtime(self, runtime, seed, request_id):
-        if self.profile.get('startup_noops') is None:
+        frames = len(runtime.startup_actions(seed))
+        if not frames:
             return runtime.reset(seed)
-        reserved = self.reserve(runtime.start_noops(seed), request_id)
+        reserved = self.reserve_frames(frames, request_id)
         before = runtime.total_native_frames
         try:
             observation = runtime.reset(seed)

@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from . import storage, run_metadata
-from .configuration import STARTUP, digest, validate_evaluation
+from .configuration import digest, startup_protocol, validate_evaluation
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical, recorded_contract
 from .scoring import start_conditions
@@ -70,6 +70,12 @@ def reserve(config, run, evaluation_id, *, python):
     profile.pop('foundation_contract', None)
     profile.pop('supplemental_final_development_seeds', None)
     game = profile['game']
+    if 'startup' in config:
+        profile['startup'] = startup_protocol(game, config['startup'])
+    elif 'startup' not in profile:
+        raise ValueError('evaluation.startup must be explicit for a policy frozen before the current start protocol')
+    profile.pop('startup_noops', None)
+    profile.pop('native_seed_mapping', None)
     directory = storage.run_path(game, evaluation_id, root)
     with storage.starts_lock(root):
         storage.require_new_run_id(game, evaluation_id, root)
@@ -91,10 +97,6 @@ def reserve(config, run, evaluation_id, *, python):
         profile['evaluation_distribution'] = config['starts']
         if kind == 'fixed': profile['evaluation_start_seed'] = 0
         if 'sticky' in config: profile['sticky_probability'] = config['sticky']
-        if 'startup' in config:
-            natural = config['startup'] == 'natural'
-            profile['startup_noops'] = dict(STARTUP) if natural else None
-            profile['native_seed_mapping'] = 'direct' if natural else 'v4-split-first'
         profile.update(final_panel_size=len(seeds),
             final_max_decisions=config['frames'] // 4 if config['metric'] == 'horizon_return' else None,
             final_timeout_seconds=7200, evaluation_contract=config)
