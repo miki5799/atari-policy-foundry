@@ -145,7 +145,8 @@ class SubprocessFinalEvaluator:
         def launch(seed):
             target=output/f'seed-{seed}.json'
             command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(seed),str(target)]
-            env=dict(os.environ,PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+            sources = (Path(__file__).resolve().parents[1], local_root() / 'upstream/src')
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, sources)))
             with (output/f'seed-{seed}.log').open('w') as log:
                 proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
                 timed_out=False

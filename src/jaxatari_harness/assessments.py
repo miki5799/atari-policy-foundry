@@ -38,19 +38,26 @@ def _policy(run):
     return original, policy, freeze['policy_sha256']
 
 
-def _environment(parent, current):
-    """Require the same simulator/assets/interpreter, allow a new evaluator."""
-    for key in ('upstream_commit', 'python_sha256', 'packages'):
+def _environment(parent, current, requested_commit=None):
+    """Match the training simulator or an explicitly selected transfer revision."""
+    for key in ('python_sha256', 'packages'):
         if key not in parent or parent[key] != current.get(key):
             raise ValueError('parent environment differs: ' + key)
-    paths = {name: value for name, value in parent.get('files', {}).items()
-             if any(part in name for part in ('/upstream/', '/sprites/', '/states/'))}
-    if not paths:
-        raise ValueError('parent simulator/asset identity is unavailable')
-    current_paths = {name: value for name, value in current.get('files', {}).items()
-                     if any(part in name for part in ('/upstream/', '/sprites/', '/states/'))}
-    if current_paths != paths:
-        raise ValueError('parent simulator or assets changed or relocated without matching identity')
+    old_commit = parent.get('upstream_commit')
+    commit = requested_commit or old_commit
+    if not old_commit or current.get('upstream_commit') != commit:
+        raise ValueError('installed simulator does not match the evaluation revision')
+
+    def simulator_files(identity):
+        return {name: value for name, value in identity.get('files', {}).items()
+                if any(part in name for part in ('/upstream/', '/sprites/', '/states/'))}
+
+    before, now = simulator_files(parent), simulator_files(current)
+    if not before or not now:
+        raise ValueError('simulator or asset identity is unavailable')
+    if commit == old_commit and before != now:
+        raise ValueError('parent simulator or assets changed without a transfer revision')
+    return commit
 
 
 def reserve(config, run, evaluation_id, *, python):
@@ -62,11 +69,13 @@ def reserve(config, run, evaluation_id, *, python):
     original, policy, policy_hash = _policy(run)
     from .identity import snapshot
     identity = snapshot()
-    _environment(_read(run / 'private/runtime-before.json'), identity)
+    upstream = _environment(_read(run / 'private/runtime-before.json'), identity,
+                            config.get('upstream_commit'))
     python = Path(python).absolute()
     if _sha(python) != identity['python_sha256']:
         raise ValueError('selected evaluator Python differs from preflight interpreter')
     profile = deepcopy(recorded_contract(original))
+    profile['upstream_commit'] = upstream
     profile.pop('foundation_contract', None)
     profile.pop('supplemental_final_development_seeds', None)
     game = profile['game']

@@ -3,6 +3,7 @@ from copy import deepcopy
 from hashlib import sha256
 
 import json
+import re
 
 from .recipes import ResolvedRecipe, canonical
 from .resources import game_spec, public_assets
@@ -28,7 +29,7 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'sticky', 'startup'}, {'metric'}, label='evaluation')
+    _object(value, {'metric', 'starts', 'frames', 'sticky', 'startup', 'upstream_commit'}, {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
     if result['metric'] not in ('horizon_return', 'episode_return'):
         raise ValueError('evaluation.metric must be horizon_return or episode_return')
@@ -49,6 +50,10 @@ def validate_evaluation(value):
         raise ValueError('invalid evaluation sticky probability')
     if 'startup' in result:
         _choice(result['startup'], ('none', 'noops'), 'evaluation.startup')
+    if 'upstream_commit' in result:
+        commit = result['upstream_commit']
+        if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
+            raise ValueError('evaluation.upstream_commit must be an exact installed Git commit')
     return result
 
 

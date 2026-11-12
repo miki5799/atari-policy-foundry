@@ -315,3 +315,21 @@ assert.equal(calls, 4);
                             self.assertEqual(final['scoring']['valid_n'], 1)
                             self.assertEqual(final['scoring']['planned_denominator'], 2)
                             self.assertEqual(final['scoring']['available_case_mean'], 3)
+
+                # A held-out transfer run must explicitly choose the installed modification.
+                old_commit = identity['upstream_commit']
+                modified = 'd' * 40
+                identity['upstream_commit'] = modified
+                identity['files']['/fixture/upstream/runtime.py'] = 'e' * 64
+                protocol = {'metric': 'horizon_return', 'frames': 8, 'starts': {'fresh': 1}}
+                with self.assertRaisesRegex(ValueError, 'evaluation revision'):
+                    assessments.reserve(protocol, directory, 'missing-transfer-pin', python=sys.executable)
+                transfer = assessments.reserve({**protocol, 'upstream_commit': modified}, directory,
+                                                'toy-transfer', python=sys.executable)
+                assessments.execute(transfer, evaluator=evaluator, identity_provider=lambda: dict(identity))
+                result = json.loads((transfer / 'private/result.json').read_text())
+                original = json.loads((directory / 'recipe.json').read_text())
+                self.assertEqual(original['contract']['upstream_commit'], old_commit)
+                self.assertEqual(result['starts']['upstream_commit'], modified)
+                self.assertEqual(result['policy_sha256'], evaluator.digest)
+                self.assertEqual(result['starts']['seeds'], [end + 1])

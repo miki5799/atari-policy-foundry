@@ -28,7 +28,7 @@ A minimal autonomous run specifies its game and learning objective.
 | `objective` | Required `metric` for autonomous learning. Use `episode_return` or `horizon_return` with explicit `frames`. Development tests report return to their own declared horizon or earlier natural termination. |
 | `budget` | Defaults to `seconds: 7200` and `frames: 1000000`. Native frames include charged startup and experiment work. |
 | `evaluation` | Omit for learning and freeze. Supply an explicit metric for automatic independent evaluation after freeze. |
-| `search` | Selects the retained tool-free KingKong controller, `independent` or `revision`. Uses its own A2/V3 selection and test conditions. |
+| `search` | Selects the retained tool-free KingKong controller, `independent` or `revision`. Uses private A2/V3 panels, each episode with a fixed 100,000 policy-frame horizon. |
 
 Frames for scoring and fixed policy tests must be divisible by four.
 On reset, Donkey Kong needs one native FIRE frame. Any sampled native NOOP
@@ -68,6 +68,11 @@ episode. The resolved startup and sticky settings inherit from learning.
 Use `sticky` or `startup` to override them explicitly. Evaluating a policy
 frozen before the current reset protocol requires an explicit `startup`
 choice. The exact historical protocol remains in its original source.
+For a separate transfer evaluation on a committed game modification, set
+`evaluation.upstream_commit` to its full Git hash and install that simulator
+revision before reserving. The evaluator pins its actual source and assets.
+The policy, Python and dependencies retain their original identities. An
+automatic evaluation after learning uses the simulator already installed.
 
 `starts` selects one positive count. `fresh` allocates new native seeds and
 defaults to 20 episodes. `fixed` repeats environment seed zero with distinct
