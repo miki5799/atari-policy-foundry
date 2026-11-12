@@ -170,18 +170,19 @@ class FoundationStorageTests(unittest.TestCase):
         ledger.reserve(1, 'third')
         with self.assertRaisesRegex(storage.StorageQuotaError, 'reservation count'):
             ledger.reserve(1, 'fourth')
-        config = {'exploration': [0], 'validation-a': [[1]], 'validation-b': [[2]]}
-        make_folds = lambda: DevelopmentPanels(config, reusable_kind='exploration', prerequisites={'validation-b': ['validation-a']})
+        config = {'train': [0], 'validation': [[1], [2]]}
+        make_folds = lambda: DevelopmentPanels(config)
         folds = make_folds()
         ledger.restore_folds(folds)
-        ledger.claim_fold(folds, 'validation-a', request='claim')
+        ledger.claim_fold(folds, 'validation', request='claim')
         restored = make_folds()
         ledger.restore_folds(restored)
-        self.assertEqual(restored.used['validation-a'], 1)
+        self.assertEqual(restored.used['validation'], 1)
+        self.assertEqual(ledger.claim_fold(restored, 'validation', request='next').seeds, (2,))
         with self.assertRaisesRegex(ValueError, 'no unused'):
-            ledger.claim_fold(restored, 'validation-a', request='retry')
-        changed = DevelopmentPanels({'exploration': [0, 3], 'validation-a': [[1]], 'validation-b': [[2]]})
-        with self.assertRaisesRegex(ValueError, 'changes the development fold'):
+            ledger.claim_fold(restored, 'validation', request='retry')
+        changed = DevelopmentPanels({'train': [0, 3], 'validation': [[4], [5]]})
+        with self.assertRaisesRegex(ValueError, "changes the development fold"):
             ledger.restore_folds(changed)
 
     def test_history_source_differential_fork_pages_and_quotas(self):

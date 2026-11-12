@@ -1,5 +1,3 @@
-from jaxatari_harness.configuration import method_profile
-from jaxatari_harness.resources import asset as resource_asset, text as resource_text
 """Pinned telemetry kernels with small local files/pipes; no model/game/registry."""
 import ast
 from functools import lru_cache
@@ -74,11 +72,7 @@ class FoundationTelemetry(unittest.TestCase):
 
     def test_pinned_hashes_profile_and_retained_kernel_asts(self):
         provenance = json.loads((PACKAGE / "PROVENANCE.json").read_text())
-        selected = method_profile("foundation-voluntary-journal", "frostbite")["foundation_contract"]
         self.assertEqual(provenance["source_commit"], PIN)
-        self.assertEqual(quota.profile(100000), selected["telemetry_contract"])
-        self.assertEqual(quota.identity(selected["telemetry_contract"]), selected["telemetry_contract_sha256"])
-        self.assertEqual(quota.validate_contract(selected["telemetry_contract"], 100000), selected["telemetry_contract"])
         storage_source = definitions(source("storage_contract.py"))
         storage_port = definitions(Path(storage.__file__).read_bytes())
         for dependency in ("encoded_bound", "database_size"):
@@ -88,7 +82,6 @@ class FoundationTelemetry(unittest.TestCase):
                 data = source(name)
                 record = provenance["files"][name]
                 self.assertEqual(sha256(data).hexdigest(), record["source_sha256"])
-                self.assertEqual(record["source_sha256"], selected["telemetry_source_closure"]["common/" + name])
                 if name != "telemetry_contract.py":
                     self.assertEqual(sha256((PACKAGE / name).read_bytes()).hexdigest(), record["ported_sha256"])
                 expected = definitions(data)

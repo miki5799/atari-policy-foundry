@@ -1,5 +1,14 @@
 # Current project state
 
+## Research framework redesign candidate — 12 November 2026
+
+The implementation on this branch has a single experiment contract, common
+native-frame starts, fixed or fresh learning episodes, and independent
+assessment. [Verification and historical crosswalk](research/jaxatari/coordination/framework-redesign-20261112/README.md).
+This is a local candidate branch with synthetic evidence. The normal
+installation still selects committed main.
+
+
 ## Current implementation — 6 November 2026
 
 Recipes, scaffold resources and new run starts use the consolidated common core

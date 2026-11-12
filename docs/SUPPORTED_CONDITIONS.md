@@ -34,6 +34,7 @@ independent evaluation uses the common frozen-policy route.
 
 Game manuals and schema live in `configs/games/<game>/`. Asterix retains a
 trusted binding and still needs public descriptions. Fixed Train/Validation
-pools are supported here. Fresh learning episodes, the redesigned startup
-protocol and the historical run-by-run migration are follow-up work. See the
-[configuration reference](RUN_CONFIGURATION.md) for the executable fields.
+pools and fresh learning episodes use the same startup protocol. See the
+[configuration reference](RUN_CONFIGURATION.md) for the executable fields and the
+[historical crosswalk](../research/jaxatari/coordination/framework-redesign-20261112/README.md)
+for the relationship to earlier runs.
