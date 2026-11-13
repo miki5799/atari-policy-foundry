@@ -170,16 +170,8 @@ def _autonomous(config, contract):
 def _search(config, contract):
     _object(config, {'task', 'search', 'learner', 'budget'}, {'task', 'search'})
     arm = _choice(config['search'], ('independent', 'revision'), 'search')
-    from .controllers.search_contracts import PANEL_FRAMES
-    search = contract['search_contract'] = {
-        'arm': 'R' if arm == 'revision' else 'S',
-        'k': 4, 'generation_stop_seconds': 900, 'A': 2, 'V': 3,
-        'opportunity_accounting': 'debit-before-generation',
-        'revision_input': 'own-previous-code-and-A-mean' if arm == 'revision' else 'none',
-        'selection': 'external-best-V-mean-lowest-slot-tie',
-        'failure_policy': 'retain-consumed-opportunities-no-replacement',
-        'private_V_before_generation_ends': False,
-    }
+    from .controllers.search_contracts import PANEL_FRAMES, search_contract
+    search = contract['search_contract'] = search_contract('R' if arm == 'revision' else 'S')
     contract.update(id='search-' + arm, backend='codex', selection=search['selection'],
                     generation_tools=[], policy_format='python-bundle',
                     tools='policy-tests', feedback='trajectory', test_mode='async',

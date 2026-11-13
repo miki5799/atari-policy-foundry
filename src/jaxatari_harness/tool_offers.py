@@ -7,6 +7,9 @@ JOURNAL = ('declare', 'result', 'context')
 
 
 def operations(contract):
+    if contract['controller'] == 'controlled-search':
+        # The controller, not a learner, submits candidates; the generator has no tools.
+        return {'status': (None,), 'evaluation': ('submit', 'result', 'cancel')}
     offer = contract['tools']
     rpc = {'status': (None,), 'finish': (None,)}
     if contract['test_mode'] == 'sync':

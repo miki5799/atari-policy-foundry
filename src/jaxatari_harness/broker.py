@@ -66,8 +66,7 @@ class Broker:
         self.finish_request = None
         self.train_origins = {}
         autonomous = self.contract["controller"] == "autonomous"
-        self.rpc = operations(self.contract) if autonomous else {
-            "status": (None,), "evaluation": ("submit", "result", "cancel")}
+        self.rpc = operations(self.contract)
         self.feedback = (PolicyTestFeedback(self.contract["feedback"])
                          if autonomous and self.contract["tools"] == "policy-tests" else None)
         self.telemetry = telemetry

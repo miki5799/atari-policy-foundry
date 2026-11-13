@@ -16,11 +16,10 @@ import time
 
 from .search_panels import adapt_job_result, build_request
 from .search_rules import SchemaError, candidate_sha, export_feedback, new_slots, select_policy
-from .search_contracts import limits_for
+from .search_contracts import K, limits_for
 from ..contracts import DevelopmentPanels as DevelopmentFolds
 
 
-K = 4
 SLOT_FIELDS = {"slot", "attempt_status", "policy_status", "code", "candidate_sha"}
 TERMINAL = {"completed", "failed", "cancelled"}
 

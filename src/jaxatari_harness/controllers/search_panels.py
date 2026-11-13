@@ -1,12 +1,11 @@
 """Pure mapping of common async Broker snapshots to private search panels."""
 
 from .search_rules import SchemaError, candidate_sha as source_sha
-from .search_contracts import limits_for
+from .search_contracts import PANEL_COUNTS, limits_for
 from ..scoring import score_panel
 
 
 WORKERS = 1
-PANEL_COUNTS = {"A": 2, "V": 3}
 JOB_STATUSES = {"queued", "running", "completed", "failed", "cancelled"}
 
 
