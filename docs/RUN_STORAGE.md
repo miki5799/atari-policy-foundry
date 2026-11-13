@@ -70,15 +70,21 @@ Existing processes and old installed sources are left untouched.
 
 ## Lifecycle and closure
 
-Resolve -> validate -> reserve -> compose -> learn -> freeze -> optional separate
-evaluation -> close/compress/upload. Backend/Broker owners close before terminal
-compression. Frozen policy sources, configuration, result/status and manifests
-remain directly accessible. JSON/JSONL and closed SQLite bulk histories use
-verified gzip; readers resolve logical paths through `storage` / `sqlite_archive`.
+Resolve -> validate -> reserve -> compose -> learn -> freeze -> close. A run
+ends there: it writes its metadata and `terminal-report.json`, and removes
+copied private Codex/OpenCode authentication after owned writers close.
+Evaluation is a separate step (`tools/evaluate.py`).
 
-Operational failures have `terminal-report.json` and do not rewrite learning or
-policy-evaluation results. Failed lifecycle executions preserve raw evidence.
-Copied private Codex/OpenCode authentication is removed after owned writers close.
+Compression and upload are maintenance, run afterwards with
+`tools/maintain_runs.py <run-dir>` or `tools/maintain_runs.py --pending`. The
+`maintenance` field in `terminal-report.json`, also published to the run
+catalog, records the stage (`pending`, `compressed`, `done`, or `not_eligible`
+with a reason) and every failed step with its error. A failed step is retried on
+the next call and never changes a run's result or status. Runs whose lifecycle
+failed keep their raw files for inspection. Frozen policy sources,
+configuration, result/status and manifests stay uncompressed; JSON/JSONL and
+closed SQLite bulk histories use verified gzip, and readers resolve logical
+paths through `storage` / `sqlite_archive`.
 
 Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (default one).
 The same capacity lease covers learning and evaluation. Storage/cache capacities

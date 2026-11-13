@@ -11,7 +11,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from jaxatari_harness import assessments, broker, preparation, storage
+from jaxatari_harness import assessments, broker, maintenance, preparation, storage
 from broker_fixture import open_broker
 from jaxatari_harness.autonomous import LearnerOutcome
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
@@ -322,6 +322,9 @@ assert.equal(calls, 4);
                         result = execute_directory(directory, backend=backend, runtime=Runtime(),
                                                    policy_factory=Policy, identity_provider=lambda: dict(identity))
                         self.assertFalse((directory.parent / (directory.name + '-evaluation')).exists())
+                        report = json.loads((directory / 'terminal-report.json').read_text())
+                        self.assertEqual(report['maintenance']['stage'], 'pending')
+                        self.assertEqual(report['compression']['status'], 'not_started')
                         evaluation = assessments.reserve(
                             {**metric, 'starts': {'fresh': 1 if free else 2}, **({'startup': 'none'} if free else {})},
                             directory, directory.name + '-evaluation', python=sys.executable)
@@ -351,13 +354,16 @@ assert.equal(calls, 4);
                             registry = json.loads((root / '.local/jaxatari/run-registry.json').read_text())
                             first, end = registry['learning_seed_ranges']['toy-classic'][0]
                             self.assertEqual(end - first, broker.FRESH_SEED_BLOCK)
-                            with gzip.open(directory / 'private/learning-starts.json.gz', 'rt') as source:
-                                usage = json.load(source)
+                            usage = json.loads((directory / 'private/learning-starts.json').read_text())
                             self.assertEqual(usage, {'reserved_ranges': [[first, end]], 'issued_starts': 4})
                             self.assertEqual(backend.result['origins'], [first, first + 1])
                             self.assertEqual(tested['starts']['seeds'], [first + 2, first + 3])
                             self.assertEqual(final['starts']['seeds'], [end])
                             self.assertEqual(registry['next_seed'], end + 1)
+                        state = maintenance.maintain(directory)
+                        self.assertEqual((state['stage'], state['errors']), ('done', []))
+                        self.assertTrue((directory / 'private/learning-starts.json.gz').is_file()
+                                        or not fresh)
                         self.assertEqual(final['starts']['startup']['noop_native_frames'], None if free else [1, 30])
                         self.assertEqual(final['episodes'][0]['startup_native_frames'], 0 if free else 3)
                         self.assertEqual(final['scoring']['primary_mean'], 2 if free and not fresh else None)

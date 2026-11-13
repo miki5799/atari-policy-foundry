@@ -16,6 +16,8 @@ launch learners or evaluate policies.
   exports essential retained run evidence. Frozen source bytes are verified;
   changed records create new snapshots. Existing authored result pages are not
   overwritten. Use it on the local research machine.
+- `maintain_runs.py <run-dir>...` or `--pending` compresses finished runs and uploads
+  their archives, recording each run's stage and errors in `terminal-report.json`.
 - `sync_branches.py --remote <remote>` checks the complete local branch/tag set
   against the private repository. Add `--push` to publish the exact checked refs
   atomically. Divergent refs are rejected; there is no force or deletion path.

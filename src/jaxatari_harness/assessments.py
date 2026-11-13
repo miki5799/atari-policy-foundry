@@ -179,39 +179,22 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
         except BaseException as reporting_error:
             error.add_note('Evaluation reporting also failed: ' + str(reporting_error)[:300])
         raise
-    from . import archival
-    from .terminal import TerminalReportingError, _error
-    report = {'schema': 'jaxatari-core-terminal-report-v1', 'run_id': record['run_id'],
+    from . import maintenance
+    from .terminal import _error
+    report = {'schema': 'jaxatari-core-terminal-report-v2', 'run_id': record['run_id'],
               'scientific_result': {'returned': True, 'recorded_status': state},
-              'metadata': {'status': 'pending'}, 'compression': {'status': 'skipped'},
-              'upload': {'status': 'skipped'}, 'errors': []}
-    operational = []
+              'metadata': {'status': 'pending'},
+              'compression': {'status': 'not_started'}, 'upload': {'status': 'not_started'},
+              'maintenance': maintenance.initial(lifecycle_succeeded=True, closed=True, result={'status': state}),
+              'errors': []}
     try:
         run_metadata.register_evaluation(recipe, record, directory, state=state, result=result, repository=root)
         report['metadata'] = {'status': 'completed'}
-    except BaseException as error:
-        operational.append('metadata')
+    except Exception as error:
         report['metadata'] = {'status': 'failed'}
         report['errors'].append(_error('metadata', error))
-    if state in ('completed', 'completed_with_limitations') and not operational:
-        try:
-            report['compression'] = {'status': 'completed',
-                'files': archival.compress_terminal(directory, writers_closed=True)}
-        except BaseException as error:
-            operational.append('compression')
-            report['compression'] = {'status': 'failed'}
-            report['errors'].append(_error('compression', error))
-        if not operational:
-            try:
-                report['upload'] = archival.upload_terminal(directory, record, repository=root)
-            except BaseException as error:
-                operational.append('upload')
-                report['upload'] = {'status': 'failed'}
-                report['errors'].append(_error('upload', error))
-    report['reporting_status'] = 'failed' if operational else 'completed'
+    report['reporting_status'] = 'failed' if report['errors'] else 'completed'
     storage.atomic_json(directory / 'terminal-report.json', report)
-    if operational:
-        raise TerminalReportingError(operational, result)
     return result
 
 

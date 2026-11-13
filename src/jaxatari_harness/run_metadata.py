@@ -381,16 +381,16 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
 
 
 def publish_terminal_report(recipe, reservation, directory, report, *, repository=None):
-    """Publish a written receipt's adapter-scoped closure/archive projection.
+    """Publish a written end-of-run report, including its maintenance stage.
 
-    This catalog update does not alter controller status/result or attest any
-    host-wide process state. Its own failure is reported by the caller.
+    Called when a run ends and again after each maintenance step. It never alters
+    the controller's status or result. Its own failure is reported by the caller.
     """
     root, directory, _, _, row, config = _owner(recipe, reservation, directory, repository)
     if not config or row.get("metadata_schema") != SCHEMA:
         raise ValueError("Terminal reporting requires the prepared core owner")
     receipt = directory / "terminal-report.json"
-    if (_read(receipt) != report or report.get("schema") != "jaxatari-core-terminal-report-v1" or
+    if (_read(receipt) != report or report.get("schema") != "jaxatari-core-terminal-report-v2" or
             report.get("run_id") != reservation["run_id"] or report.get("recipe_sha256") != recipe.sha256):
         raise ValueError("Terminal report differs from its registered owner")
     closed = report["lifecycle"]["owned_close_succeeded"] is True
@@ -403,7 +403,8 @@ def publish_terminal_report(recipe, reservation, directory, report, *, repositor
         current_writer_state={"value": "adapter_owned_closed" if closed else "adapter_owned_close_failed",
             "scope": "adapter-owned writers only; no host-wide process attestation", "checked_at": _now()},
         compression={"status": compression, "files": len(report["compression"].get("files", [])),
-                     "receipt": str(receipt)})
+                     "receipt": str(receipt)},
+        maintenance=report["maintenance"])
     return storage.register_run(row, root)
 
 
