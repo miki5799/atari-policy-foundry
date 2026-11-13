@@ -22,6 +22,22 @@ def _goal(value):
     return f'raw return through {value["frames"]:,} native frames or earlier natural game-over'
 
 
+def _test_scope(contract):
+    """State plainly when policy tests measure less than the objective counts."""
+    horizon, objective = contract['test_frames'], contract['objective']
+    if horizon == 'chosen':
+        return ('You choose each policy test\'s length. A test shorter than the objective '
+                'measures only the opening part of what the objective counts.')
+    if objective['metric'] == 'episode_return':
+        return (f'Policy tests stop after {horizon:,} native frames, so their returns cover only the '
+                'opening part of an episode. The objective counts the whole episode. A policy that '
+                'scores early can lead in tests and still fall behind over a full episode.')
+    if horizon < objective['frames']:
+        return (f'Policy tests stop after {horizon:,} native frames; the objective counts '
+                f'{objective["frames"]:,}. Test returns cover only the opening part of that horizon.')
+    return None
+
+
 def instructions(contract):
     objective = _goal(contract['objective'])
     parts = ['# Research task',
@@ -144,14 +160,20 @@ def document(contract):
             lines += ['', f'Train start IDs: {panels["train"]}. '
                       f'Validation: {len(validation)} optional one-use panels'
                       + (f' with {len(validation[0])} starts each.' if validation else '.')]
-        lines += ['Policy test horizon: ' + ('chosen per test.' if horizon == 'chosen' else f'{horizon:,} native frames.'),
-                  'The final policy is captured on submission. At the deadline the supervisor checks '
-                  'the last saved policy. Measured test prefixes and actual frame use are retained.']
+        lines += ['Policy test horizon: ' + ('chosen per test.' if horizon == 'chosen' else f'{horizon:,} native frames.')]
+        scope = _test_scope(contract)
+        if scope:
+            lines.append(scope)
+        lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
+                     'the last saved policy. Measured test prefixes and actual frame use are retained.')
     evaluation = contract['evaluation']
     lines += ['', '## Independent final evaluation', '']
     if evaluation:
         role, count = next(iter(evaluation['starts'].items()))
         lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}.']
+        if (evaluation['metric'], evaluation.get('frames')) != (contract['objective']['metric'],
+                                                                contract['objective'].get('frames')):
+            lines.append('This final score differs from the learning objective stated above.')
         if 'cap_frames' in evaluation:
             lines.append(f'Episode cap: {evaluation["cap_frames"]:,} native policy frames. '
                          'Reaching the cap ends the episode; its return up to the cap counts in full.')

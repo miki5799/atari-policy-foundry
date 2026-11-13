@@ -69,6 +69,10 @@ bereits praktisch qualifiziert wurde.
   Es gibt dann keine separate Validation. Feste Startzahlen zusammen dürfen
   höchstens 100.000 ergeben; ihre IDs werden fortlaufend ab 0 aufgebaut.
 - `tests.frames: chosen` verlangt beim einzelnen Test `decisions=N`.
+- Policytests dürfen weniger messen als das Lernziel zählt, etwa 12.000 Frames bei
+  `episode_return`. Das ist gewollt: ganze Episoden bis 108.000 Frames würden das
+  Lernbudget schnell aufbrauchen. Die Capsule nennt diese Lücke dann ausdrücklich,
+  ebenso eine Abweichung der finalen Bewertung vom Lernziel.
   Entscheidungen und native Frames sind unterschiedliche Einheiten: regulär
   entsprechen N Entscheidungen höchstens 4N Policyframes.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
