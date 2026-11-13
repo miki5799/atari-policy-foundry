@@ -9,7 +9,6 @@ import time
 
 from .broker import write_json
 from .installation import local_root
-from .recipes import recorded_contract
 from .scoring import score_panel
 
 
@@ -20,7 +19,7 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     if policy_factory is None:
         from .policies.policy_process import PolicyProcess
         policy_factory = PolicyProcess
-    contract = recorded_contract(recipe.as_dict())
+    contract = recipe.contract
     max_decisions = contract['final_max_decisions']
     limit_outcome = ('cap_reached' if contract['evaluation_contract']['metric'] == 'episode_return'
                      else 'frame_horizon')
@@ -73,7 +72,7 @@ class SubprocessFinalEvaluator:
 
     def evaluate(self, recipe, frozen, seeds, output):
         output=Path(output);output.mkdir(exist_ok=False)
-        contract = recorded_contract(recipe.as_dict())
+        contract = recipe.contract
         config = contract['evaluation_contract']
         seeds = list(seeds)
         if hashlib.sha256(Path(frozen.path).read_bytes()).hexdigest()!=frozen.sha256:

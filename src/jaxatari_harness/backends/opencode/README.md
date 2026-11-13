@@ -18,5 +18,4 @@ and uses the existing public client output. Shell results are outside the
 automatic snapshot and the same details are available through the shell client.
 The default is `"off"`.
 
-`PROVENANCE.json` records historical OpenCode source selections. The new native
-presentation has synthetic and static evidence only.
+The native presentation has synthetic and static evidence only.

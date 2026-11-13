@@ -11,7 +11,7 @@ from pathlib import Path
 from . import storage, run_metadata
 from .configuration import digest, startup_protocol, validate_evaluation
 from .preparation import qualified_source, _package_identity
-from .recipes import ResolvedRecipe, canonical, recorded_contract
+from .recipes import ResolvedRecipe, canonical
 from .scoring import start_conditions
 
 
@@ -27,6 +27,8 @@ def _policy(run):
     from .policies import verify_frozen_policy
     run = Path(run).resolve()
     original = _read(run / 'recipe.json')
+    if original.get('schema_version') != 3:
+        raise ValueError('only policies frozen under the current run contract can be evaluated')
     freeze = _read(run / 'private/frozen/freeze.json')
     manifest = freeze['policy_manifest']
     frozen = run / 'private/frozen'
@@ -76,17 +78,11 @@ def reserve(config, run, evaluation_id, *, python):
     python = Path(python).absolute()
     if _sha(python) != identity['python_sha256']:
         raise ValueError('selected evaluator Python differs from preflight interpreter')
-    contract = deepcopy(recorded_contract(original))
+    contract = deepcopy(original['contract'])
     contract['upstream_commit'] = upstream
-    contract.pop('foundation_contract', None)
-    contract.pop('supplemental_final_development_seeds', None)
     game = contract['game']
     if 'startup' in config:
         contract['startup'] = startup_protocol(game, config['startup'])
-    elif 'startup' not in contract:
-        raise ValueError('evaluation.startup must be explicit for a policy frozen before the current start protocol')
-    contract.pop('startup_noops', None)
-    contract.pop('native_seed_mapping', None)
     directory = storage.run_path(game, evaluation_id, root)
     with storage.starts_lock(root):
         storage.require_new_run_id(game, evaluation_id, root)
@@ -97,8 +93,7 @@ def reserve(config, run, evaluation_id, *, python):
         if kind == 'fresh':
             seeds = list(storage.take_seeds(registry, count))
         else:
-            reusable = contract.get('panel_contract', {}).get('reusable_kind', 'train')
-            seeds = contract.get('panels', {}).get(reusable, [])[:count]
+            seeds = contract['panels'].get('train', [])[:count]
             if len(seeds) != count:
                 raise ValueError('diagnostic episode count exceeds reusable parent starts')
         if 'sticky' in config: contract['sticky_probability'] = config['sticky']
@@ -163,7 +158,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
         from .evaluation import SubprocessFinalEvaluator
         evaluator = evaluator or SubprocessFinalEvaluator(record['python'])
         result = evaluator.evaluate(ResolvedRecipe(canonical(recipe)),
-            FrozenPolicy(str(policy), policy_hash, recorded_contract(recipe)['policy_format']),
+            FrozenPolicy(str(policy), policy_hash, recipe['contract']['policy_format']),
             record['evaluation_seeds'], directory / 'episodes')
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
@@ -171,7 +166,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
         result['held_out'] = held_out
         if not held_out:
             result['scoring']['primary_mean'] = None
-        result.update(starts=start_conditions(recorded_contract(recipe), record['evaluation_seeds']),
+        result.update(starts=start_conditions(recipe['contract'], record['evaluation_seeds']),
                       policy_sha256=policy_hash)
         storage.atomic_json(directory / 'private/result.json', result)
         state = result.get('status', 'completed')

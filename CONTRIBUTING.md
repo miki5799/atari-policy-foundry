@@ -19,6 +19,13 @@ provide two small source selections for review.
    committed local `main` by default. To inspect a candidate from a different
    branch, select its committed source explicitly.
 
+The synthetic tests in `tests/consolidation/` guard what a run measures and what
+a learner may see: the run contract and permissions, information projection,
+start and frame accounting, the budget ledger, freeze and scoring. Run them with
+the installation interpreter:
+`cd tests/consolidation && PYTHONPATH=../../src:. <python> -m unittest discover`.
+Add a test only for such a guarantee, not for operational tooling.
+
 The [framework guide](docs/framework/README.md) explains the research conditions
 and links to the [code map](docs/framework/06-codekarte.md) and
 [porting instructions](docs/framework/05-betrieb-und-portierung.md).

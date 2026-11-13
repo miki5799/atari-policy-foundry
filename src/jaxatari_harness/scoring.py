@@ -36,13 +36,13 @@ def score_panel(rows, seeds, *, metric, frames=None, cap_frames=None):
     episodes = []
     for row in rows:
         end = row.get('outcome')
-        natural = end in ('game_over', 'natural_terminal')
-        horizon = end in ('decision_guard', 'frame_guard', 'frame_horizon', 'decision_horizon')
+        natural = end == 'game_over'
+        horizon = end in ('decision_guard', 'frame_horizon')
         # The episode cap truncates like the standard Atari protocol: the return
         # up to the cap is a full episode score, and the cap hit stays visible.
         capped = end == 'cap_reached'
         policy_frames = row.get('native_frames', 0) - row.get('startup_native_frames', 0)
-        decisions = row.get('decisions', row.get('steps', 0))
+        decisions = row.get('decisions', 0)
         accounting = (type(policy_frames) is int and type(decisions) is int and
                       ((decisions == 0 and policy_frames == 0 and natural) or
                        (decisions > 0 and (decisions - 1) * 4 < policy_frames <= decisions * 4)))
