@@ -33,7 +33,10 @@ def identity(value):
 def profile(frames, *, log_bytes=None, event_slots=None, streams=32):
     if type(frames) is not int or frames <= 0:
         raise ValueError("Positive native-frame budget required")
-    log_bytes = (1024 if frames <= 100_000 else 4096) * MiB if log_bytes is None else log_bytes
+    # Event volume follows learner activity over wall time, not frames: a 100K-frame,
+    # two-hour run wrote 54,601 events, and each admitted event reserves 16 KiB.
+    scale = max(1, (frames + 999_999) // 1_000_000)
+    log_bytes = 2048 * MiB * min(scale, 8) if log_bytes is None else log_bytes
     event_slots = log_bytes // 16384 if event_slots is None else event_slots
     if type(log_bytes) is not int or not 3*16384 <= log_bytes <= 16*1024*MiB:
         raise ValueError("Explicit bounded telemetry log bytes required")

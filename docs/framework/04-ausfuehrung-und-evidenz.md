@@ -71,8 +71,10 @@ Wiederholungsprotokolle einzelner Anfragen. Alle Learner erhalten denselben öff
 verbleibende Sekunden, verrechnete und abgeschlossene Frames, Framebudget,
 Entwicklungsfolds sowie belegte und erlaubte History-Bytes. Interne
 Betriebsfelder bleiben privat. Ein Standardlauf mit einer Million Frames
-reserviert vorab rund 21 GiB freien Speicher für Datenbank, Telemetrie und
-Archivierung.
+verlangt vorab rund 6,4 GiB freien Speicher: 1,5 GiB Datenbank, 2 GiB
+Telemetrie und Reserve für die Archivierung. Die Größen stammen aus echten
+Läufen: höchstens 0,55 GiB History je Million Frames und bis zu 54.601
+Telemetrieereignisse in zwei Stunden, jedes mit 16 KiB vorab zugelassen.
 
 ## Informationsgrenzen
 

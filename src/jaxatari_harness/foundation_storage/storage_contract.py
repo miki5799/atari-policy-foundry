@@ -21,13 +21,15 @@ class StorageQuotaError(ValueError):
 def profile(frames):
     if type(frames) is not int or frames <= 0:
         raise ValueError('Positive native-frame budget required')
+    # Sized from real runs: the largest 1M-frame run (Ms. Pac-Man) wrote 0.55 GiB of
+    # public history. Quotas leave about twice that, plus SQLite overhead.
     pilot = frames <= 100_000
     scale = max(1, (frames + 999_999) // 1_000_000)
-    return dict(schema='foundry-bounded-storage-v2', learning_frame_ceiling=frames,
-                history_bytes=512 * MiB if pilot else 4 * GiB * scale,
+    return dict(schema='foundry-bounded-storage-v3', learning_frame_ceiling=frames,
+                history_bytes=256 * MiB if pilot else GiB * scale,
                 history_rows=frames + 4096, history_branches=4096,
                 ledger_reservations=frames,
-                database_bytes=3 * GiB if pilot else 12 * GiB * scale)
+                database_bytes=512 * MiB if pilot else 1536 * MiB * scale)
 
 
 def validate(config, frames):
