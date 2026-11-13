@@ -27,9 +27,8 @@ artifacts. The adjacent dashboard repository owns the dashboard and its work pla
 
 ## Coordinate experiments
 
-Use the designated research machine for authorized runs. Check the
-[consumed-panel ledger](consolidation/CONSUMED_PANELS.json) and newer reservations,
-reserve before execution, and record source, sensor, data, evaluator and runtime
+Use the designated research machine for authorized runs. Seeds come only from
+the shared run registry; reserve before execution, and record source, sensor, data, evaluator and runtime
 identities. Independent learners receive only their fresh capsule and budget.
 For an explicitly requested policy continuation, record the inherited policy and
 evidence, incremental budget and separate final validation before execution.

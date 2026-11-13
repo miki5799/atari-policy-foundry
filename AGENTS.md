@@ -36,8 +36,7 @@ claims no stronger than the evidence.
   open, and briefly where the project stands. It is neither a log nor a decision
   record and has no size cap: it grows with open work and is consolidated as work
   closes. Remove an item when it is resolved; its outcome moves to the docs (as
-  present-tense fact), the consumed-panel ledger, or a short result note beside the
-  evidence. Details belong in docs or a named temporary file, not here.
+  present-tense fact) or a short result note beside the evidence. Details belong in docs or a named temporary file, not here.
 - **docs/**: long-term memory. What the system does and why, written for a reader
   who knows nothing of how it got there. Git history is the log.
 - **Reports, analyses and archives** are dated records, not living documents.
@@ -74,8 +73,7 @@ claims no stronger than the evidence.
   Reuse evidence for unchanged components; repeat only after relevant changes
   or failures. No real game/model/evaluation runs without a separate mandate.
 - Commit substantive work on the appropriate branch and state its limitations.
-  Update PROJECT_STATE when the working picture changes and the consumed-panel
-  ledger when panels are consumed. Run config, reservation, status and the
+  Update PROJECT_STATE when the working picture changes. Run config, reservation, status and the
   generated index replace hand-maintained launch plans. Registry exports are
   read-only evidence, not allocation authority.
 - `history/` and `history-local/` refs are never rewritten or force-pushed.

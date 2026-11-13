@@ -77,9 +77,7 @@ framework and reference its run contracts.
 - [Results](results/README.md) (exploratory, dated), [JAXAtari studies](research/jaxatari/studies/)
   and [analyses](research/jaxatari/analyses/). Consult only for their question and
   recorded scope.
-- [Consumed-panel ledger](consolidation/CONSUMED_PANELS.json) supplements, and never
-  replaces, the live registry. [Branch map](BRANCHES.md),
-  [source selections](implementations/README.md).
+- [Branch map](BRANCHES.md), [source selections](implementations/README.md).
 - The earlier chronological overview is in Git at
   `7592634e6c79566ac249a192a1e16cd647f3c932:PROJECT_STATE.md`. Its routes and
   launch snapshots are historical.
