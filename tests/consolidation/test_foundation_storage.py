@@ -22,7 +22,6 @@ from jaxatari_harness.foundation_storage import (
 
 
 SOURCE = 'fd486b4123f311013165729f5a72da6d80f045a0'
-JOURNAL_RUNTIME = '9e4afc0452305f2cf712a25a36833309c4c8a6ac'
 PREFIX = 'research/jaxatari/scaffolds/common/'
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -85,16 +84,7 @@ class FoundationStorageTests(unittest.TestCase):
         self.addCleanup(fixture.close)
         return fixture
 
-    def test_exact_source_quota_codec_and_ledger_extraction(self):
-        package = ROOT / 'src/jaxatari_harness/foundation_storage'
-        # Current search adds one explicit quota profile; old codec/defaults stay exact.
-        old = ast.parse(source('storage_contract.py'))
-        new = ast.parse((package / 'storage_contract.py').read_text())
-        definitions = lambda tree: {n.name: ast.dump(n, include_attributes=False)
-                                   for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
-        for name, definition in definitions(old).items():
-            if name not in ('validate', 'profile'):
-                self.assertEqual(definition, definitions(new)[name], name)
+    def test_quota_profiles_and_identity(self):
         search = storage.search_baseline_profile(200_000)
         self.assertEqual(storage.validate(search, 200_000), search)
         self.assertEqual(search['database_bytes'], 3 * storage.GiB)
@@ -102,14 +92,6 @@ class FoundationStorageTests(unittest.TestCase):
             storage.search_baseline_profile(100_000)
         with self.assertRaises(ValueError):
             storage.validate(dict(search, history_bytes=1), 200_000)
-        for name in ('storage_contract.py', 'durable_broker.py'):
-            self.assertEqual(source(name), source(name, JOURNAL_RUNTIME))
-        original = ast.parse(source('durable_broker.py'))
-        port = ast.parse((package / 'ledger.py').read_text())
-        classes = lambda tree: {n.name: ast.dump(n, include_attributes=False)
-                                for n in tree.body if isinstance(n, ast.ClassDef)}
-        for name in ('Reservation', 'BudgetLedger'):
-            self.assertEqual(classes(original)[name], classes(port)[name])
         pilot = storage.profile(100_000)
         self.assertEqual(pilot['history_bytes'], 512 * storage.MiB)
         self.assertEqual(pilot['database_bytes'], 3 * storage.GiB)

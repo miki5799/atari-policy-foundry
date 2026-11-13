@@ -19,6 +19,8 @@ CONTROL_FILES = frozenset({
     'sqlite-archive-report.json', 'runtime.json', 'evaluation.json', 'evaluation-link.json',
     'learner-status.json', 'learner-launch.json', 'terminal-report.json', 'closure.json',
 })
+# Backend homes and policy sources stay byte-exact; neither compression nor upload touches them.
+LOCAL_ONLY_PARTS = frozenset({'codex-home', 'opencode-host', 'policy-sources', 'frozen'})
 
 
 def _digest(stream):
@@ -42,7 +44,7 @@ def compress_terminal(directory, *, writers_closed):
         if (source.is_symlink() or not source.is_file()
                 or source.suffix not in ('.json', '.jsonl')
                 or source.name in CONTROL_FILES or source.name.endswith('.manifest.json')
-                or any(part in source.relative_to(root).parts for part in ('codex-home', 'opencode-host', 'frozen'))):
+                or LOCAL_ONLY_PARTS.intersection(source.relative_to(root).parts)):
             continue
         if any(parent.is_symlink() for parent in source.parents if parent != root):
             raise ValueError('Archive path traverses a symlink')
@@ -116,7 +118,7 @@ def upload_terminal(directory, reservation, *, repository=None):
     for path in sorted(root.rglob('*.gz')):
         relative = path.relative_to(root)
         if (path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root)
-                or {'codex-home', 'opencode-host', 'policy-sources', 'frozen'}.intersection(relative.parts)):
+                or LOCAL_ONLY_PARTS.intersection(relative.parts)):
             continue
         # Only formats whose readers support the pinned remote locator.
         if not path.name.endswith(('.json.gz', '.jsonl.gz', '.sqlite.gz')):
