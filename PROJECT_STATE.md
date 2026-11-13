@@ -44,7 +44,11 @@ through this contract, and no panel was consumed by building it.
   still needed. Until the work is merged, the installation selects main's earlier
   preset core. Synthetic evidence must not be cited as qualification.
   The first attempt on 13 November stopped before reserving: the Codex learner
-  context is pinned to `codex-cli 0.160.0`, and the machine has `0.157.1`.
+  context is pinned to `codex-cli 0.160.0`, and `codex` on `PATH` is `0.157.1`.
+  The pinned binary is on the machine at
+  `~/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex`
+  with the qualified hash; pass it with `--learner`. Through the package,
+  `inspect` of the pilot run and its evaluation resolves; nothing is reserved yet.
 - **Documentation language.** The framework guide is German, most other documents
   are English. Not yet decided; translation is deferred.
 - **Learner design.** Test length and evaluation are settled. Remaining questions
