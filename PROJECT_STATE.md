@@ -73,6 +73,7 @@ framework and reference its run contracts.
 
 ## Where to look
 
+- [Lessons from the exploratory runs](docs/EXPLORATORY_LESSONS.md).
 - [Results](results/README.md) (exploratory, dated), [JAXAtari studies](research/jaxatari/studies/)
   and [analyses](research/jaxatari/analyses/). Consult only for their question and
   recorded scope.

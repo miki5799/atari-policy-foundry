@@ -24,8 +24,8 @@ claims no stronger than the evidence.
   Dropping a scientific capability is a scope decision to raise with the user,
   not a refactoring result. Make changes to information access, budget, policy
   identity, evaluation and provenance explicit; never change them silently.
-- Match claims to evidence, including failures and limits. Keep earlier results
-  readable under their original contracts; they are exploratory.
+- Match claims to evidence, including failures and limits. Earlier results are
+  exploratory; read those still in the tree under their original contracts.
 - Line counts are supporting evidence only. Judge a change by how easily a new
   contributor can trace and modify a complete experiment.
 
@@ -40,6 +40,12 @@ claims no stronger than the evidence.
   evidence. Details belong in docs or a named temporary file, not here.
 - **docs/**: long-term memory. What the system does and why, written for a reader
   who knows nothing of how it got there. Git history is the log.
+- **Reports, analyses and archives** are dated records, not living documents.
+  Leave each one unchanged or remove it as a whole; never trim it in place.
+  Remove one only after checking that no code, living document or open item
+  still needs it and that a published commit contains it; then repoint the
+  links. Carry lessons still needed into a new document dated today, keeping
+  their failures and limits. Living documents are rewritten in place.
 
 ## Repository rules
 
@@ -72,9 +78,9 @@ claims no stronger than the evidence.
   ledger when panels are consumed. Run config, reservation, status and the
   generated index replace hand-maintained launch plans. Registry exports are
   read-only evidence, not allocation authority.
-- `history/` and `history-local/` refs and selections under `implementations/`
-  and `archive/` retain exact bytes/manifests. Historical implementations remain
-  separate unless explicitly integrated. Cross-branch reading is allowed.
+- `history/` and `history-local/` refs are never rewritten or force-pushed.
+  Historical implementations remain separate unless explicitly integrated.
+  Cross-branch reading is allowed.
 - Keep the original Seaquest repository available for Claude Code. Imports are
   snapshots, not automatic synchronization. NUDGE and symbolic-ce-repair remain
   independent. Coordinator evidence is never discovery input.

@@ -46,8 +46,8 @@ replays its original panel. Scores across games use different scales.
 
 This repository concerns **coding-agent discovery of executable Atari policies**.
 NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain
-independent projects. The [selected historical imports](archive/nudge-foundry/README.md)
-preserve Foundry-related author material with exact source manifests.
+independent projects. Selected Foundry-related author material once imported from NUDGE remains
+available at [published main `34a272c6`](https://github.com/miki5799/atari-policy-foundry/tree/34a272c68397762bc9ced23b261cd91a386f2c61/archive/nudge-foundry).
 
 The preview reports variation across episodes of each frozen policy. Its episode
 counts do not measure independent learner replication. The

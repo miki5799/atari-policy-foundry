@@ -11,9 +11,9 @@ result summaries. No repository-wide open-source license has been assigned.
 - Game names and depicted games belong to their respective rights holders.
   Verbatim game manuals and downloaded research papers are excluded from the
   curated default tree. Historical branches preserve the original provenance.
-- Selected author material formerly stored in NUDGE is preserved with exact
-  source manifests and its original MIT LICENSE files under
-  [the historical import archive](archive/nudge-foundry/README.md).
+- Selected author material formerly stored in NUDGE is no longer in the current
+  tree. Its copy with the original MIT LICENSE files remains at
+  [published main `34a272c6`](https://github.com/miki5799/atari-policy-foundry/tree/34a272c68397762bc9ced23b261cd91a386f2c61/archive/nudge-foundry).
   Those notices apply to their original sources and do not assign a license to
   all new reports, game screenshots or the repository as a whole.
 - External JAXAtari source changes retain their original license and exact

@@ -1,5 +1,0 @@
-values=sorted(r['return'] for r in results
-                      if r.get('status')=='completed' and r.get('outcome')=='game_over')
-mean_return=sum(values)/len(values) if values else None
-median_return=(values[(len(values)-1)//2]+values[len(values)//2])/2 if values else None
-iqm_return=sum(values[25:75])/50 if len(values)==100 else None
