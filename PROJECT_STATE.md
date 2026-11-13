@@ -11,11 +11,17 @@ configuration resolves to explicit conditions; the same contract drives the lear
 capsule, the broker's permissions and the run record. Five tool offers (policy
 tests, free interaction, classic experiments, instruments and repair, hypotheses)
 are combined with separate choices for instructions, feedback, journal and backend.
-Synchronous and asynchronous policy tests share one job path. Learning starts are
-fixed Train and Validation panels or freshly drawn from the shared seed registry.
-A frozen policy is evaluated independently with an explicit metric. External
-search runs on the same execution and scoring. The Codex and OpenCode backends are
-supported. Defaults: 7,200 seconds and 1M native learning frames.
+Synchronous and asynchronous policy tests share one job path; learners choose the
+length of each test unless a run fixes it. Learning starts are fixed Train and
+Validation panels or freshly drawn from the shared seed registry. Both backends,
+Codex and OpenCode, use the same accounting and see the same status. External
+search runs on the same execution and scoring. Defaults: 7,200 seconds and 1M
+native learning frames; a default run needs about 3.8 GiB of free disk.
+
+A run ends with the freeze. Evaluation is a separate step with its own
+configuration (`tools/evaluate.py`). Compression and upload are maintenance
+(`tools/maintain_runs.py --pending`); each run records its maintenance stage and
+errors, and a maintenance failure never fails a run.
 
 Entry points: [framework guide](docs/framework/README.md) (German),
 [working together](CONTRIBUTING.md), [run storage](docs/RUN_STORAGE.md) and the
@@ -29,18 +35,24 @@ through this contract, and no panel was consumed by building it.
 
 ## In progress
 
-- Preparing this line of work for adoption on `main`: documentation consolidated
-  around the framework guide, entry documents merged, superseded evidence pruned.
+- Adopting the redesign on `main` (draft PR #8). Order: live pilot from the
+  package `redesign-pilot-20261113`, then merge, then push `main`.
 
 ## Open
 
 - **Live qualification.** A separately mandated real run on the redesigned core is
   still needed. Until the work is merged, the installation selects main's earlier
   preset core. Synthetic evidence must not be cited as qualification.
+  The first attempt on 13 November stopped before reserving: the Codex learner
+  context is pinned to `codex-cli 0.160.0`, and the machine has `0.157.1`.
 - **Documentation language.** The framework guide is German, most other documents
   are English. Not yet decided; translation is deferred.
-- **Learner design notes** (instructions, tools, start and scoring semantics):
-  settling is paused. Outcomes belong in the framework documentation.
+- **Learner design.** Test length and evaluation are settled. Remaining questions
+  on instructions and tools are unsettled; decisions go into the framework guide.
+- **Residue.** The unused `single-file` policy format in the policy worker,
+  placeholder learner fields in the search contract, always-true telemetry checks
+  in the broker, and the names `profile` (in `tools/run.py`) and `foundation`
+  (for the Codex learner context).
 - **Historical runs.** The crosswalk maps retained runs to new configurations and
   marks divergences. Running or migrating historical conditions through this
   framework has not started.
