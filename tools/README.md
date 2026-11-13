@@ -12,8 +12,6 @@ launch learners or evaluate policies.
 - `prepare_results.py` reads the existing central run records to export compact
   result data, game pages and figures. Run it only on the research checkout with
   its local evidence store available; see its CLI help.
-- `check_publication.py` checks the curated review tree and history manifests.
-  It uses the Python standard library.
 - `export_run_artifacts.py --source-repo <research-checkout> --snapshot-date YYYY-MM-DD`
   exports essential retained run evidence. Frozen source bytes are verified;
   changed records create new snapshots. Existing authored result pages are not
