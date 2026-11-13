@@ -51,21 +51,17 @@ class Broker:
         self.development_folds = DevelopmentPanels(self.contract["panels"])
         self.capsule, self.private = Path(capsule), Path(private)
         self.storage_contract, self.telemetry_contract = bounded_resources(self.contract)
-        if self.storage_contract:
-            if not isinstance(runtime_identity, dict) or not runtime_identity:
-                raise ValueError("Durable runs require an explicit frozen runtime identity")
-            runtime_identity = json.loads(json.dumps(runtime_identity, allow_nan=False))
-            if any((self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")):
-                raise ValueError("existing durable broker state cannot be reopened as a fresh run")
-            storage.ensure_database_capacity(self.private, self.storage_contract, startup=True)
-        if self.telemetry_contract is not None:
-            if (not isinstance(telemetry, BoundedEventWriter)
-                    or telemetry.resource.selected != self.telemetry_contract
-                    or telemetry.resource.storage_config != self.storage_contract
-                    or telemetry.resource.private != self.private):
-                raise ValueError("Foundation telemetry requires its matching lifecycle-owned bounded writer")
-        elif telemetry is not None:
-            raise ValueError("bounded broker telemetry requires an explicit Foundation telemetry contract")
+        if not isinstance(runtime_identity, dict) or not runtime_identity:
+            raise ValueError("Durable runs require an explicit frozen runtime identity")
+        runtime_identity = json.loads(json.dumps(runtime_identity, allow_nan=False))
+        if any((self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")):
+            raise ValueError("existing durable broker state cannot be reopened as a fresh run")
+        storage.ensure_database_capacity(self.private, self.storage_contract, startup=True)
+        if (not isinstance(telemetry, BoundedEventWriter)
+                or telemetry.resource.selected != self.telemetry_contract
+                or telemetry.resource.storage_config != self.storage_contract
+                or telemetry.resource.private != self.private):
+            raise ValueError("Foundation telemetry requires its matching lifecycle-owned bounded writer")
         self.finish_request = None
         self.train_origins = {}
         autonomous = self.contract["controller"] == "autonomous"
@@ -104,29 +100,27 @@ class Broker:
         for part in ("requests", "responses"):
             (self.mailbox / part).mkdir(parents=True, exist_ok=True)
         self.experiments = Experiments(self)
-        self.events = self.private / "training-events.jsonl"
         self.evaluations = Evaluations(self, self.policy_factory)
         self.journal = None
         if 'research' in self.rpc:
             from .capabilities.journal import Journal
             self.journal = Journal(self)
-        if self.storage_contract:
-            try:
-                self.budget_ledger = BudgetLedger(self.private / "budget-ledger.sqlite", self.frame_budget,
-                                                 limits=self.storage_contract)
-                self.budget_ledger.restore_folds(self.development_folds)
-                self.durable = DurableState(private=self.private, storage_contract=self.storage_contract,
-                    identity=runtime_identity, connection=self.experiments.db, ledger=self.budget_ledger,
-                    budget_lock=self.budget_lock, snapshot=self._durable_snapshot, accounting=self.experiments)
-                self.durable.checkpoint()
-                self._sync_budget()
-            except BaseException:
-                self.evaluations.close()
-                self.experiments.close(commit=False)
-                if self.budget_ledger is not None:
-                    self.budget_ledger.close()
-                    self.budget_ledger = None
-                raise
+        try:
+            self.budget_ledger = BudgetLedger(self.private / "budget-ledger.sqlite", self.frame_budget,
+                                             limits=self.storage_contract)
+            self.budget_ledger.restore_folds(self.development_folds)
+            self.durable = DurableState(private=self.private, storage_contract=self.storage_contract,
+                identity=runtime_identity, connection=self.experiments.db, ledger=self.budget_ledger,
+                budget_lock=self.budget_lock, snapshot=self._durable_snapshot, accounting=self.experiments)
+            self.durable.checkpoint()
+            self._sync_budget()
+        except BaseException:
+            self.evaluations.close()
+            self.experiments.close(commit=False)
+            if self.budget_ledger is not None:
+                self.budget_ledger.close()
+                self.budget_ledger = None
+            raise
         self._record_folds()
         if self.telemetry is not None:
             self.telemetry.budget = lambda: {**self.status(), "wall_deadline_unix": self.deadline}
@@ -198,6 +192,10 @@ class Broker:
             chunk = self.evaluations.CHUNK
             return selection.count * ((limit + chunk - 1) // chunk +
                                            int(has_start_frames))
+        if op == "probe":
+            # One settlement per action sequence, at most eight; shape is validated later.
+            actions = request.get("actions")
+            return min(len(actions), 8) if isinstance(actions, list) else 0
         return int(op == "experiment" and (method == "steps" or method in ("reset", "repeat") and has_start_frames))
 
     def release_telemetry_admission(self, rid):
@@ -205,12 +203,9 @@ class Broker:
         self._dispatch_telemetry.pop(rid, None)
 
     def event(self, obj):
+        # Durable telemetry records broker events; the journal may also observe them.
         if getattr(self, 'journal', None) is not None:
             self.journal.observe_event(obj)
-        if self.telemetry_contract is not None:
-            return
-        with self.events.open("a") as f:
-            f.write(json.dumps({"time": time.time(), **obj}, allow_nan=False) + "\n")
 
     def status(self):
         with self.budget_lock:
@@ -222,6 +217,15 @@ class Broker:
                     "development_folds": self.development_folds.snapshot(),
                     **self._foundation_status()}
 
+    PUBLIC_STATUS = ("seconds_remaining", "charged_native_frames", "completed_native_frames",
+                     "native_frame_budget", "development_folds", "public_history_bytes",
+                     "public_history_byte_budget")
+
+    def public_status(self):
+        """The fixed status every learner sees; operational fields stay private."""
+        status = self.status()
+        return {key: status[key] for key in self.PUBLIC_STATUS}
+
     def _sync_budget(self):
         if self.budget_ledger is not None:
             totals = self.budget_ledger.totals()
@@ -229,8 +233,6 @@ class Broker:
             self.completed_frames = totals["completed_native_frames"]
 
     def _foundation_status(self):
-        if self.storage_contract is None:
-            return {}
         return {"resource_contract": "native-frames-primary-wall-safety-v1",
                 "public_history_bytes": self.experiments.history_bytes,
                 "public_history_byte_budget": self.experiments.MAX_HISTORY_BYTES,
@@ -448,7 +450,7 @@ class Broker:
                 branches.append(api.steps(sid, seq, None, request_id)["rows"])
         finally:
             api.dispatch({"method": "close", "session": sid}, request_id)
-        return {"branches": branches, "budget": self.status(),
+        return {"branches": branches, "budget": self.public_status(),
                 "note": "Action-only probe; policy memory is not restored."}
 
     def submit_policy(self, request, rid):
@@ -479,7 +481,7 @@ class Broker:
         if op == "status":
             if request != {"op": "status"}:
                 raise ExperimentError("invalid status request")
-            result = self.status()
+            result = self.public_status()
         elif op == "evaluate":
             result = self.evaluate(request, rid)
         elif op == "probe":
@@ -531,8 +533,7 @@ class Broker:
                     if slots:
                         self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
-                if self.storage_contract:
-                    storage.ensure_database_capacity(self.private, self.storage_contract)
+                storage.ensure_database_capacity(self.private, self.storage_contract)
                 retained = self.durable.begin(rid, request) if self.durable else None
                 receipt_started = self.durable is not None and retained is None
                 self._telemetry_event("effect_replayed" if retained is not None else "effect_started", boundary="broker_dispatch",

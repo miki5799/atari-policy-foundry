@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from jaxatari_harness import assessments, broker, preparation, storage
+from broker_fixture import open_broker
 from jaxatari_harness.autonomous import LearnerOutcome
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
 from jaxatari_harness.capsules import export
@@ -263,8 +264,8 @@ assert.equal(calls, 4);
         with patch.object(storage, 'install_root', return_value=root), patch.object(broker, 'FRESH_SEED_BLOCK', 4):
             recipe = compile_run({'task': {'game': 'seaquest'}, 'starts': {'mode': 'fresh'},
                                   'objective': {'metric': 'episode_return'},
-                                  'learner': {'backend': 'opencode'}})
-            learner = broker.Broker(recipe, run / 'capsule', run / 'private', time.time() + 30,
+                                  'learner': {'backend': 'opencode'}, 'budget': {'frames': 100_000}})
+            learner = open_broker(recipe, run / 'capsule', run / 'private', time.time() + 30,
                                     runtime=Runtime(), policy_factory=Policy)
             self.addCleanup(learner.close)
             self.assertEqual(learner.fresh_starts(1), (start,))

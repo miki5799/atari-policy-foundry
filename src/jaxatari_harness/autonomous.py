@@ -73,12 +73,11 @@ class AutonomousRun:
             raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
         storage, telemetry = bounded_resources(self.contract)
-        if telemetry is not None:
-            from .foundation_telemetry import BoundedEventWriter
-            self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage,
-                identity=self.runtime_identity,
-                budget=lambda: self.broker.status() if self.broker is not None else None,
-                run_id=self.directory.name)
+        from .foundation_telemetry import BoundedEventWriter
+        self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage,
+            identity=self.runtime_identity,
+            budget=lambda: self.broker.status() if self.broker is not None else None,
+            run_id=self.directory.name)
         self.broker = Broker(self.recipe, self.capsule, self.private,
                              time.time()+self.contract['learning_seconds'],
                              runtime=self.runtime, policy_factory=self.policy_factory,

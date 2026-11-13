@@ -4,7 +4,7 @@ import tempfile
 import time
 import unittest
 
-from jaxatari_harness.broker import Broker
+from broker_fixture import open_broker
 from jaxatari_harness.capsules import export, render
 from jaxatari_harness.configuration import compile_run
 from test_experiment_contract import Policy, Runtime, run_client
@@ -22,6 +22,7 @@ BASE = {
     "learner": {"backend": "opencode"},
     "objective": {"metric": "episode_return"},
     "tests": {"frames": 8, "mode": "sync"},
+    "budget": {"frames": 100_000},
 }
 
 COMMON = r"""
@@ -210,7 +211,7 @@ class SpecialistTools(unittest.TestCase):
                     root = Path(folder).resolve() / offer
                     recipe = compile_run({**BASE, "tools": offer})
                     export(recipe, root / "capsule")
-                    broker = Broker(recipe, root / "capsule", root / "private", time.time() + 60,
+                    broker = open_broker(recipe, root / "capsule", root / "private", time.time() + 60,
                                     runtime=BranchRuntime(), policy_factory=Policy)
                     try:
                         run_client(broker, COMMON + program + "\ncp.release()\nenv.close()\n")

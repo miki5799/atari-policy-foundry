@@ -63,6 +63,15 @@ Startbefehls bis zum Ende einer späteren Evaluation. Speicher, Telemetrie und
 Parallelität haben zusätzliche betriebliche Grenzen; sie sind keine frei
 konfigurierbaren wissenschaftlichen Rezeptachsen.
 
+Jeder Lauf verwendet unabhängig vom Backend dieselbe dauerhafte Abrechnung und
+Telemetrie. Ein Frame gilt als abgeschlossen, sobald der Checkpoint seiner
+Anfrage geschrieben ist. Alle Learner erhalten denselben öffentlichen Status:
+verbleibende Sekunden, verrechnete und abgeschlossene Frames, Framebudget,
+Entwicklungsfolds sowie belegte und erlaubte History-Bytes. Interne
+Betriebsfelder bleiben privat. Ein Standardlauf mit einer Million Frames
+reserviert vorab rund 21 GiB freien Speicher für Datenbank, Telemetrie und
+Archivierung.
+
 ## Informationsgrenzen
 
 | Rückgabe | Sichtbarer Inhalt bei Policytests |

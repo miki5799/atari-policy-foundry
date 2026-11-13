@@ -4,7 +4,6 @@ from .foundation_telemetry import telemetry_contract
 
 
 def bounded_resources(contract):
-    if contract.get('context') != 'foundation' and contract['controller'] != 'controlled-search':
-        return None, None
+    """Every run uses the same durable accounting and telemetry, whatever its backend."""
     frames = contract['learning_native_frames']
     return storage_contract.profile(frames), telemetry_contract.profile(frames)

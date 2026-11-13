@@ -289,7 +289,7 @@ class Evaluations:
             row = self.broker.experiments.db.execute("SELECT body FROM evaluations WHERE id=?", (token,)).fetchone()
             if row is None:
                 raise ExperimentError("unknown evaluation job")
-            return {**json.loads(row[0]), "budget": self.broker.status()}
+            return {**json.loads(row[0]), "budget": self.broker.public_status()}
         job = self._job(token)
         episodes = []
         for seed in job["seeds"]:
@@ -316,7 +316,7 @@ class Evaluations:
                     max_decisions=job["max_decisions"], fold=job["fold"],
                     episodes=panel["episodes"], scoring=panel["scoring"],
                     seconds=job.get("seconds", time.monotonic()-job["submitted"]),
-                    budget=self.broker.status())
+                    budget=self.broker.public_status())
 
     def cancel(self, token, *, reason="evaluation cancelled"):
         if not isinstance(token, str) or token not in self.jobs:

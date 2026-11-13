@@ -33,7 +33,7 @@ class Journal:
 
     def __init__(self, broker):
         self.private = Path(broker.private)
-        self.status = broker.status
+        self.status = broker.public_status
         self.hypotheses = {}
         self.receipts = {}
         self.candidates = {}

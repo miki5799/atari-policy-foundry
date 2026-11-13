@@ -7,9 +7,7 @@ from __future__ import annotations
 import copy
 import json
 import secrets
-import sqlite3
 import time
-import zlib
 
 from ..foundation_storage import PublicHistory
 
@@ -27,10 +25,6 @@ def integer(value, name, low=0, high=2**31-1):
 class Experiments(PublicHistory):
     MAX_SESSIONS = 16
     MAX_CHECKPOINTS = 256
-    # The first complete Ms. Pac-Man run filled the former 256 MiB limit after
-    # 178,130 rows / 712,585 charged frames. 512 MiB retains every public row
-    # while covering the declared 1M-frame run at the observed worst row size.
-    MAX_HISTORY_BYTES = 512 * 1024**2  # compressed public rows, per run
     MAX_ROW_BYTES = 1024**2
     PAGE_SIZE = 128  # transport pagination, not a trajectory horizon
     ACTION_CHUNK = 256  # client streams longer sequences
@@ -38,58 +32,15 @@ class Experiments(PublicHistory):
     def __init__(self, broker):
         self.broker = broker
         self.runtime = broker.runtime
-        contract = getattr(broker, "contract", {})
-        self.foundation_storage = getattr(broker, "storage_contract", None) is not None
-        if self.foundation_storage:
-            PublicHistory.__init__(self, broker.private,
-                storage_contract=broker.storage_contract, error_type=ExperimentError)
-            self.sessions, self.checkpoints = {}, {}
-            return
-        capacity = contract.get("history_capacity", "fixed-512mib")
-        if capacity == "per-million-frames":
-            # Exact v4.1.4 accounting capacity; this does not change row bytes,
-            # pagination, frame charges, or action/session limits.
-            self.MAX_HISTORY_BYTES = 512 * 1024**2 * max(1, (broker.frame_budget + 999999) // 1000000)
-        elif capacity != "fixed-512mib":
-            raise ValueError("unknown history capacity profile")
-        broker.private.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(broker.private / "public-history.sqlite")
-        self.db.execute("CREATE TABLE IF NOT EXISTS history (branch TEXT, depth INTEGER, body BLOB, PRIMARY KEY(branch, depth)) WITHOUT ROWID")
-        self.db.execute("CREATE TABLE IF NOT EXISTS branches (id TEXT PRIMARY KEY, parent TEXT, fork INTEGER, depth INTEGER)")
-        self.db.execute("CREATE TABLE IF NOT EXISTS evaluations (id TEXT PRIMARY KEY, body TEXT)")
-        self.db.commit()
-        self.sessions, self.checkpoints, self.branches = {}, {}, {}
-        self.pending_rows = 0
-        self.history_bytes = 0
-
-    def close(self, *, commit=True):
-        if self.foundation_storage:
-            return PublicHistory.close(self, commit=commit)
-        if self.db is not None:
-            self.db.commit()
-            self.db.close()
-            self.db = None
+        PublicHistory.__init__(self, broker.private,
+            storage_contract=broker.storage_contract, error_type=ExperimentError)
+        self.sessions, self.checkpoints = {}, {}
 
     def limits(self):
         return dict(sessions=len(self.sessions), max_sessions=self.MAX_SESSIONS,
                     checkpoints=len(self.checkpoints), max_checkpoints=self.MAX_CHECKPOINTS,
                     history_bytes=self.history_bytes, max_history_bytes=self.MAX_HISTORY_BYTES,
-                    action_chunk=self.ACTION_CHUNK, history_page=self.PAGE_SIZE,
-                    **({"storage_contract": self.broker.storage_contract} if self.foundation_storage else {}))
-
-    def _branch(self, parent=None, depth=-1):
-        if self.foundation_storage:
-            return PublicHistory._branch(self, parent, depth)
-        # Empty restored branches share their ancestor directly.
-        while parent is not None and depth <= self.branches[parent]["fork"]:
-            parent = self.branches[parent]["parent"]
-        if self.history_bytes + 256 > self.MAX_HISTORY_BYTES:
-            raise ExperimentError("public history storage quota exhausted")
-        token = secrets.token_hex(16)
-        self.branches[token] = dict(parent=parent, fork=depth, depth=depth)
-        self.db.execute("INSERT INTO branches VALUES(?,?,?,?)", (token, parent, depth, depth))
-        self.history_bytes += 256  # account for retained branch metadata too
-        return token
+                    action_chunk=self.ACTION_CHUNK, history_page=self.PAGE_SIZE)
 
     def _deadline(self):
         if getattr(self.broker, "telemetry", None) is not None:
@@ -107,28 +58,8 @@ class Experiments(PublicHistory):
             raise ExperimentError("unknown checkpoint")
         return self.checkpoints[token]
 
-    def _append(self, branch, depth, row):
-        if self.foundation_storage:
-            return PublicHistory._append(self, branch, depth, row)
-        raw = json.dumps(row, allow_nan=False, separators=(",", ":")).encode()
-        if len(raw) > self.MAX_ROW_BYTES:
-            raise ExperimentError("public history row exceeds storage limit")
-        body = zlib.compress(raw)
-        if self.history_bytes + len(body) > self.MAX_HISTORY_BYTES:
-            raise ExperimentError("public history storage quota exhausted")
-        self.db.execute("INSERT INTO history VALUES(?,?,?)", (branch, depth, body))
-        self.history_bytes += len(body)
-        self.branches[branch]["depth"] = depth
-        self.db.execute("UPDATE branches SET depth=? WHERE id=?", (depth, branch))
-        self.pending_rows += 1
-        # Reads on this connection see pending rows. Commit in batches, on errors
-        # and on clean shutdown, rather than fsync on every single-step request.
-        if self.pending_rows >= 256:
-            self.db.commit()
-            self.pending_rows = 0
-
     def _description(self, s):
-        depth = min(s["depth"], self.branches[s["branch"]]["depth"]) if self.foundation_storage else s["depth"]
+        depth = min(s["depth"], self.branches[s["branch"]]["depth"])
         return dict(observation=copy.deepcopy(s["observation"]), terminated=s["terminated"],
                     truncated=s["truncated"], history=s["branch"] + ":" + str(depth),
                     decisions=s["depth"],
@@ -160,10 +91,7 @@ class Experiments(PublicHistory):
         limit = integer(max_steps if max_steps is not None else self.broker.frame_budget // 4,
                         "decision guard", 1)
         # Reserve room before reset; no silent history eviction.
-        if self.foundation_storage:
-            self.require_reset_capacity()
-        elif self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:
-            raise ExperimentError("public history storage quota exhausted")
+        self.require_reset_capacity()
         if fresh and not repeat:
             seed, = self.broker.fresh_starts(1)
         start = {"start_id": seed, "start_kind": "repeat" if repeat else "fresh" if fresh else "fixed"}
@@ -208,10 +136,7 @@ class Experiments(PublicHistory):
             raise ExperimentError("annotations must be finite JSON") from None
         if len(encoded) > 32768:
             raise ExperimentError("annotations exceed transport limit")
-        if self.foundation_storage:
-            self.require_step_capacity(actions)
-        elif self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:
-            raise ExperimentError("history quota nearly full; use a smaller chunk")
+        self.require_step_capacity(actions)
         self.runtime.activate(s["state"])
         reserved = self.broker.reserve(len(actions), request_id)
         before = self.runtime.total_native_frames
@@ -242,11 +167,9 @@ class Experiments(PublicHistory):
             self.broker.settle(reserved, self.runtime.total_native_frames - before, failed=True)
             s["truncated"] = True
             self._save(s)
-            if not self.foundation_storage:
-                self.db.commit()
             raise
         self.broker.reconcile(reserved, before)
-        return dict(rows=rows, **self._description(s), budget=self.broker.status())
+        return dict(rows=rows, **self._description(s), budget=self.broker.public_status())
 
     def clone(self, token, label=""):
         self._deadline()
@@ -275,40 +198,6 @@ class Experiments(PublicHistory):
         self._save(s)
         self.sessions[token] = s
         return dict(**self._description(s), continuation="exact")
-
-    def history(self, view, start=0, count=128, fields=None):
-        if self.foundation_storage:
-            return PublicHistory.history(self, view, start, count, fields)
-        try:
-            branch, depth = view.split(":")
-            depth = int(depth)
-            if not 0 <= depth <= self.branches[branch]["depth"]:
-                raise ValueError()
-        except (AttributeError, ValueError, KeyError):
-            raise ExperimentError("unknown public history") from None
-        integer(start, "history start")
-        integer(count, "history page", 1, self.PAGE_SIZE)
-        if fields is not None and (not isinstance(fields, list) or any(not isinstance(f, str) for f in fields)):
-            raise ExperimentError("history fields must be names")
-        end = min(depth + 1, start + count)
-        rows = []
-        # Indexed range queries, visiting only branch ancestors that intersect
-        # this page. No scan from the episode tail and no copied prefixes.
-        upper = end
-        while branch is not None and upper > start:
-            segment = self.branches[branch]
-            lower = max(start, segment["fork"] + 1)
-            for index, body in self.db.execute(
-                    "SELECT depth,body FROM history WHERE branch=? AND depth>=? AND depth<? ORDER BY depth",
-                    (branch, lower, upper)):
-                row = json.loads(zlib.decompress(body))
-                if fields is not None:
-                    row = {k: v for k, v in row.items() if k in fields}
-                rows.append({"index": index, **row})
-            upper = min(upper, segment["fork"] + 1)
-            branch = segment["parent"]
-        rows.sort(key=lambda row: row["index"])
-        return dict(rows=rows, next_start=end if end <= depth else None, total=depth+1)
 
     def dispatch(self, req, request_id):
         method = req.get("method")

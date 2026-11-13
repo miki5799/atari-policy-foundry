@@ -9,7 +9,7 @@ from unittest.mock import patch
 import jax.numpy as jnp
 import numpy as np
 
-from jaxatari_harness.broker import Broker
+from broker_fixture import open_broker
 from jaxatari_harness.capabilities.experiments import ExperimentError
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.environments import runtime
@@ -63,6 +63,12 @@ class Policy:
         pass
 
 
+def charged_and_executed(broker):
+    """Charged frames and frames actually executed, before any durable checkpoint."""
+    totals = broker.budget_ledger.totals()
+    return totals['charged_native_frames'], totals['execution_observed_native_frames']
+
+
 class StartupAccounting(unittest.TestCase):
     def recipe(self, *, mode=None, sticky=0, frames=100):
         task = {'game': 'donkeykong', 'sticky': sticky}
@@ -106,7 +112,7 @@ class StartupAccounting(unittest.TestCase):
 
     def broker(self, recipe, rt):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        broker = Broker(recipe, root / 'capsule', root / 'private', time.time() + 60,
+        broker = open_broker(recipe, root / 'capsule', root / 'private', time.time() + 60,
                         runtime=rt, policy_factory=Policy)
         self.addCleanup(broker.close)
         return broker
@@ -160,7 +166,7 @@ class StartupAccounting(unittest.TestCase):
         self.assertTrue(start['terminated'])
         history = broker.experiments.history(start['history'])['rows'][0]
         self.assertEqual((history['startup_native_frames'], history['startup_reward']), (2, 3))
-        self.assertEqual((broker.charged_frames, broker.completed_frames), (2, 2))
+        self.assertEqual(charged_and_executed(broker), (2, 2))
         job = broker.evaluations.submit({'source': 'class Policy: pass', 'fold': 'train',
                                          'seeds': [0]}, 'test')
         end = time.monotonic() + 5
@@ -171,7 +177,7 @@ class StartupAccounting(unittest.TestCase):
         panel = broker.evaluations.result(job['job'])
         row = panel['episodes'][0]
         self.assertEqual(panel['scoring']['primary_mean'], 0)
-        self.assertEqual((broker.charged_frames, broker.completed_frames), (4, 4))
+        self.assertEqual(charged_and_executed(broker), (4, 4))
         self.assertEqual(len(rt._env.reset_keys), 2)
 
         effective = recipe.as_dict()
@@ -206,8 +212,8 @@ class StartupAccounting(unittest.TestCase):
         self.assertEqual(row['status'], 'failed')
         self.assertEqual((row['native_frames'], row['startup_native_frames'], row['startup_reward']), (1, 1, 2))
         self.assertIsNone(score_panel([row], [0], metric='episode_return')['scoring']['primary_mean'])
-        self.assertEqual((broker.charged_frames, broker.completed_frames), (planned, 1))
-        broker.frame_budget = planned
+        self.assertEqual(charged_and_executed(broker), (planned, 1))
+        broker.frame_budget = broker.budget_ledger.frame_budget = planned
         with self.assertRaises(ExperimentError):
             broker.reset_runtime(rt, 0, 'over-budget')
         self.assertEqual(len(rt._env.reset_keys), 1)
