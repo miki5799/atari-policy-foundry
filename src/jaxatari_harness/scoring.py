@@ -38,13 +38,18 @@ def score_panel(rows, seeds, *, metric, frames=None, cap_frames=None):
         end = row.get('outcome')
         natural = end in ('game_over', 'natural_terminal')
         horizon = end in ('decision_guard', 'frame_guard', 'frame_horizon', 'decision_horizon')
+        # The episode cap truncates like the standard Atari protocol: the return
+        # up to the cap is a full episode score, and the cap hit stays visible.
+        capped = end == 'cap_reached'
         policy_frames = row.get('native_frames', 0) - row.get('startup_native_frames', 0)
         decisions = row.get('decisions', row.get('steps', 0))
         accounting = (type(policy_frames) is int and type(decisions) is int and
                       ((decisions == 0 and policy_frames == 0 and natural) or
                        (decisions > 0 and (decisions - 1) * 4 < policy_frames <= decisions * 4)))
         reached = natural or (metric == 'horizon_return' and horizon and
-                              policy_frames == frames and decisions * 4 == frames)
+                              policy_frames == frames and decisions * 4 == frames) or (
+            metric == 'episode_return' and capped and cap_frames is not None
+            and policy_frames == cap_frames and decisions * 4 == cap_frames)
         if limit is not None and policy_frames > limit:
             reached = False
         value = row.get('return')
@@ -53,10 +58,12 @@ def score_panel(rows, seeds, *, metric, frames=None, cap_frames=None):
                  and type(value) in (int, float) and math.isfinite(value)
                  and (decisions > 0 or value == 0))
         observed = value if valid or decisions > 0 else None
-        episodes.append({**row, 'episode_end': 'natural' if natural else 'horizon' if horizon else end or 'unknown',
+        scope = 'natural_episode' if natural else 'capped_episode' if capped else 'declared_horizon'
+        episodes.append({**row, 'episode_end': ('natural' if natural else 'cap' if capped
+                                                else 'horizon' if horizon else end or 'unknown'),
                          'policy_native_frames': policy_frames, 'scoring_eligible': valid,
                          'observed_prefix_return': observed, 'bounded_return': value if valid else None,
-                         'return_scope': ('natural_episode' if natural else 'declared_horizon') if valid else 'incomplete_prefix'})
+                         'return_scope': scope if valid else 'incomplete_prefix'})
     counts = Counter(row['seed'] for row in episodes if type(row.get('seed')) is int)
     expected = set(seeds)
     matching = len(episodes) == len(seeds) and all(counts[seed] == 1 for seed in expected)

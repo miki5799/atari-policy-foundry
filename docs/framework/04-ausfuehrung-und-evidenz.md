@@ -106,9 +106,10 @@ Evaluationsauftrag wird erst nach geeignetem Lernabschluss ausgeführt;
 
 ## Resultate lesen
 
-`episode_return` benötigt ein natürlich beendetes Spiel. Standardmäßig endet
-die Messung nach 108.000 Policyframes. Läuft das Spiel dann noch, bleibt der
-beobachtete Return als Präfix mit `cap_reached` erhalten. `horizon_return`
+`episode_return` endet mit dem natürlichen Spielende oder an der Episodenkappe,
+standardmäßig nach 108.000 Policyframes. Wie im üblichen Atari-Protokoll zählt
+der Return bis zur Kappe als vollständiger Episodenwert; die Episode wird als
+`cap` ausgewiesen, damit gekappte Episoden sichtbar bleiben. `horizon_return`
 akzeptiert das natürliche Ende oder den deklarierten Policyhorizont.
 Die technische Zeitgrenze von 7.200 Sekunden pro Episode wird separat als
 `operational_timeout` ausgewiesen.

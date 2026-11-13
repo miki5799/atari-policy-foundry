@@ -154,7 +154,7 @@ def document(contract):
         lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}.']
         if 'cap_frames' in evaluation:
             lines.append(f'Episode cap: {evaluation["cap_frames"]:,} native policy frames. '
-                         'Reaching the cap before game-over yields an incomplete return.')
+                         'Reaching the cap ends the episode; its return up to the cap counts in full.')
         lines.append('A complete fresh panel is needed for a primary mean. Development starts are diagnostic.')
         if 'sticky' in evaluation or 'startup' in evaluation:
             lines.append(f'Final sticky-action probability: {evaluation.get("sticky", contract["sticky_probability"])}. '

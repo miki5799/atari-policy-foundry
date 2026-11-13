@@ -22,11 +22,11 @@ class Scoring(unittest.TestCase):
             validate_evaluation({'metric': 'horizon_return', 'frames': 8, 'cap_frames': 8})
         self.assertEqual(validate_evaluation({'metric': 'episode_return'})['cap_frames'], 108_000)
 
-    def test_cap_is_a_prefix_and_natural_end_at_limit_is_valid(self):
+    def test_cap_and_natural_end_both_score_the_full_return(self):
         base = compile_run({'task': {'game': 'seaquest'},
                             'objective': {'metric': 'episode_return'}}).contract
         directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        for frames, end, value in ((8, 'cap_reached', None), (12, 'natural', 3)):
+        for frames, end, value in ((8, 'cap', 2), (12, 'natural', 3)):
             with self.subTest(frames=frames):
                 config = validate_evaluation({'metric': 'episode_return', 'cap_frames': frames})
                 recipe = ResolvedRecipe(canonical({'contract': {**base, 'final_max_decisions': frames // 4,
