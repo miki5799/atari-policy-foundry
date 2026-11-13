@@ -83,7 +83,7 @@ The completed coordination entry is also exported separately as
 continues to identify the pre-cleanup state.
 
 Selected Foundry research material from NUDGE was removed from the current
-tree on 13 November 2026; it remains at [published main `34a272c6`](https://github.com/miki5799/atari-policy-foundry/tree/34a272c68397762bc9ced23b261cd91a386f2c61/archive/nudge-foundry).
+tree on 13 November 2026; it remains at [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
 NUDGE and symbolic-ce-repair remain independent repositories. The publication event
 is recorded in [publication-20261012.json](publication-20261012.json).
 

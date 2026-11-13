@@ -5,7 +5,7 @@ written when its source reports were removed from the current tree. All runs
 behind it are exploratory: conditions, models, budgets and panels differed, and
 most conditions had a single learning run. Nothing here is a controlled
 comparison. The original reports remain unchanged at published main
-[`34a272c6`](https://github.com/miki5799/atari-policy-foundry/tree/34a272c68397762bc9ced23b261cd91a386f2c61):
+[`32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c):
 
 - `research/synthesis/2026-09-12/BERICHT.md`: synthesis up to 12 September 2026
 - `research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md`: Frostbite and Seaquest v4.2 against earlier JAX runs
