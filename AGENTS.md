@@ -5,16 +5,41 @@
 Use [CONTRIBUTING.md](CONTRIBUTING.md) for branch and development workflow.
 These rules also apply to maintenance.
 
+## What this project is
+
+Atari Policy Foundry studies how tools, information, feedback and budget shape a
+coding agent's discovery of an executable game policy, and how that policy performs
+under independent evaluation. The framework is part of the research, not
+scaffolding around it: explicit conditions, traceable provenance and honest limits
+are the methodology. Documentation and records are maintained as the source for
+a future thesis or paper, so write methodology as present-tense fact and keep
+claims no stronger than the evidence.
+
 ## Research and engineering judgment
 
 - Prefer clear research questions and a small executable experiment that a
   researcher can trace and change. Add machinery when a research question or
-  execution requirement calls for it.
+  execution requirement calls for it, not for completeness or extensibility.
 - Simplify the implementation while preserving meaningful experimental choices.
-  Make changes to information access, budget, policy identity, evaluation and
-  provenance explicit.
+  Dropping a scientific capability is a scope decision to raise with the user,
+  not a refactoring result. Make changes to information access, budget, policy
+  identity, evaluation and provenance explicit; never change them silently.
 - Match claims to evidence, including failures and limits. Keep earlier results
-  readable under their original contracts.
+  readable under their original contracts; they are exploratory.
+- Line counts are supporting evidence only. Judge a change by how easily a new
+  contributor can trace and modify a complete experiment.
+
+## How the documents divide the work
+
+- **AGENTS.md** (this file): persistent rules and judgment. Changes rarely.
+- **PROJECT_STATE.md**: working memory. What is in progress, under discussion and
+  open, and briefly where the project stands. It is neither a log nor a decision
+  record and has no size cap: it grows with open work and is consolidated as work
+  closes. Remove an item when it is resolved; its outcome moves to the docs (as
+  present-tense fact), the consumed-panel ledger, or a short result note beside the
+  evidence. Details belong in docs or a named temporary file, not here.
+- **docs/**: long-term memory. What the system does and why, written for a reader
+  who knows nothing of how it got there. Git history is the log.
 
 ## Repository rules
 
@@ -42,12 +67,11 @@ These rules also apply to maintenance.
   test must answer a concrete question whose outcome can change implementation.
   Reuse evidence for unchanged components; repeat only after relevant changes
   or failures. No real game/model/evaluation runs without a separate mandate.
-- Record substantive work and limitations, commit on the appropriate branch,
-  and update main's PROJECT_STATE and consumed-panel ledger. Run config,
-  reservation, status and generated index replace hand-maintained launch plans.
-  Registry exports are read-only evidence, not allocation authority.
-- All previous runs/analyses are exploratory. Keep historical results and failed
-  attempts readable without implying a controlled scientific comparison.
+- Commit substantive work on the appropriate branch and state its limitations.
+  Update PROJECT_STATE when the working picture changes and the consumed-panel
+  ledger when panels are consumed. Run config, reservation, status and the
+  generated index replace hand-maintained launch plans. Registry exports are
+  read-only evidence, not allocation authority.
 - `history/` and `history-local/` refs and selections under `implementations/`
   and `archive/` retain exact bytes/manifests. Historical implementations remain
   separate unless explicitly integrated. Cross-branch reading is allowed.
@@ -58,6 +82,5 @@ These rules also apply to maintenance.
   is not published without explicit instructions. Never force-push historical
   snapshots or copy local credentials/assets into shared research records.
 
-Current research decisions belong in PROJECT_STATE, not older journals or prompts.
 A newer user instruction or declared run contract takes precedence. Carry current
 onboarding when working on older branches.
