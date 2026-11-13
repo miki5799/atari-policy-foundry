@@ -123,8 +123,6 @@ class Evaluations:
     def _check(self, job):
         if getattr(self.broker, "telemetry", None) is not None:
             self.broker.require_telemetry()
-        if getattr(self.broker, "durable", None) is not None and self.broker.durable.failed:
-            raise ExperimentError("durable state failed; no further execution allowed")
         if job["stop"].is_set():
             raise EvaluationInterrupted(job["stop_reason"])
         if time.time() >= self.broker.deadline:
@@ -223,8 +221,6 @@ class Evaluations:
             job, seed = self.jobs[message["job"]], message["seed"]
             api = self.broker.experiments
             try:
-                if getattr(self.broker, "durable", None) is not None and self.broker.durable.failed:
-                    raise ExperimentError("durable state failed; completed prefix retained")
                 payload = message["payload"]
                 if "initial_observation" in payload:
                     branch = api._branch()
@@ -246,8 +242,7 @@ class Evaluations:
             except Exception:
                 message["error"] = "public history storage failed; completed prefix retained"
                 self.cancel(job["id"], reason="public history storage failed")
-                if not getattr(self.broker, "durable", None):
-                    api.db.commit()
+                api.db.commit()
             finally:
                 message["ack"].set()
         for job in list(self.jobs.values()):
@@ -267,8 +262,7 @@ class Evaluations:
                     result = self.result(job["id"])
                     self.broker.experiments.db.execute("INSERT INTO evaluations VALUES (?,?)",
                                                        (job["id"], json.dumps(result, allow_nan=False)))
-                    if self.broker.durable is None:
-                        self.broker.experiments.db.commit()
+                    self.broker.experiments.db.commit()
                     self.broker.event(dict(type="evaluation_completed", request=job["request"], **result))
                 finally:
                     if self.broker.telemetry is not None and not job["synchronous"]:

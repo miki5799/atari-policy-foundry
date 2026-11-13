@@ -1,8 +1,7 @@
-"""Source Foundation public-history storage, without native experiment logic.
+"""Public experiment history in SQLite, without native experiment logic.
 
-The owning broker thread supplies the shared SQLite connection to DurableState.
-Rows stay uncommitted until that object saves history, snapshot and receipt in
-one transaction. This object never evicts history or reconstructs lost state.
+Rows are committed in batches and when the broker closes. History is never
+evicted, and lost state is never reconstructed.
 """
 import json
 from pathlib import Path
@@ -91,7 +90,9 @@ class PublicHistory:
         self.branches[branch]['depth'] = depth
         self.db.execute('UPDATE branches SET depth=? WHERE id=?', (depth, branch))
         self.pending_rows += 1
-        # Durable Foundation never performs the volatile source batch commit.
+        if self.pending_rows >= 256:  # batch commits instead of one fsync per step
+            self.db.commit()
+            self.pending_rows = 0
 
     def history(self, view, start=0, count=128, fields=None):
         try:
@@ -124,7 +125,7 @@ class PublicHistory:
         return dict(rows=rows, next_start=end if end <= depth else None, total=depth+1)
 
     def close(self, *, commit=True):
-        """Owner must checkpoint first, or request rollback after failure."""
+        """Commit remaining rows, or roll back after a failed broker start."""
         if self.db is not None:
             try:
                 if commit:

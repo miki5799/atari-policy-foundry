@@ -84,7 +84,7 @@ def ensure_disk(private, selected, storage_config):
     used = log.stat().st_size if log.exists() else 0
     if used > selected["log_bytes"]: raise TelemetryQuotaError("Telemetry physical byte ceiling exceeded")
     db_used = storage.database_size(private)
-    db_reserve = storage_config["checkpoint_bytes"] + storage.encoded_bound(storage_config["response_raw_bytes"]) + 64*MiB
+    db_reserve = storage.DATABASE_HEADROOM
     native_remaining = 0
     for name,key in (("learner-events.jsonl","native_stdout_bytes"),("learner-stderr.log","native_stderr_bytes")):
         path = private/name

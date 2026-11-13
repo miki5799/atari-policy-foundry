@@ -113,15 +113,15 @@ class CandidateEvaluator:
         _require(type(arm) is str and arm in {"S", "R"}, "current search supports only S/R")
         expected = DevelopmentFolds(config)
         _require(broker.frame_budget == self._limits.learning_frames and broker.budget_ledger is not None
-                 and broker.durable is not None and broker.durable.identity,
-                 "one durable Broker with the named frame budget and a frozen identity required")
+                 and broker.runtime_identity,
+                 "one Broker with the named frame budget and a frozen identity required")
         _require(broker.storage_contract is not None and broker.telemetry_contract is not None,
                  "bounded native admission contracts required")
         _require(broker.development_folds.reusable == expected.reusable
                  and broker.development_folds.protected == expected.protected
                  and not any(broker.development_folds.used.values()),
                  "Broker fold configuration differs from private A2/V3 assignment")
-        _require(not broker.evaluations.jobs and broker.durable.receipt_count == 0,
+        _require(not broker.evaluations.jobs,
                  "attach only a fresh, exclusively owned Broker")
         _require(all(not any((broker.mailbox / part).iterdir())
                      for part in ("requests", "responses")), "mailbox must be fresh")
@@ -131,7 +131,7 @@ class CandidateEvaluator:
         self._journal.mkdir(mode=0o700)  # Existing journal can never reset quotas.
         self._state = {"schema_version": 1, "arm": arm, "phase": "generation",
                        "panel_starts": self._plan, "development_folds": config,
-                       "runtime_identity": copy.deepcopy(broker.durable.identity),
+                       "runtime_identity": copy.deepcopy(broker.runtime_identity),
                        "storage_contract": copy.deepcopy(broker.storage_contract),
                        "telemetry_contract": copy.deepcopy(broker.telemetry_contract),
                        "frame_budget": self._limits.learning_frames, "records": new_slots(K),
@@ -149,13 +149,12 @@ class CandidateEvaluator:
         broker = self._broker
         broker.require_telemetry()
         status = broker.status()
-        if (broker.pause_state is not None or broker._closed or broker.durable.failed
-                or status.get("durable_checkpoint_failed")
+        if (broker.pause_state is not None or broker._closed
                 or status.get("telemetry_failure_type") is not None
                 or type(status.get("charged_native_frames")) is not int
                 or not 0 <= status["charged_native_frames"] <= self._limits.learning_frames
                 or status.get("native_frame_budget") != self._limits.learning_frames
-                or broker.durable.identity != self._state["runtime_identity"]
+                or broker.runtime_identity != self._state["runtime_identity"]
                 or broker.storage_contract != self._state["storage_contract"]
                 or broker.telemetry_contract != self._state["telemetry_contract"]):
             raise CandidateEvaluationError("Broker identity, admission or budget is not usable")
@@ -166,10 +165,6 @@ class CandidateEvaluator:
         # Exact pinned Evaluations bookkeeping: terminal means no pending/tasks.
         if any(job["pending"] or job["tasks"] for job in self._broker.evaluations.jobs.values()):
             raise CandidateEvaluationError("live evaluation tasks remain")
-        for name in ("uncertain_reserved_native_frames", "uncertain_settled_native_frames",
-                     "uncheckpointed_settled_native_frames", "uncertain_charged_native_frames"):
-            if type(status.get(name)) is not int or status[name] != 0:
-                raise CandidateEvaluationError("unresolved accounting/checkpoint: " + name)
         return status
 
     def _active(self):

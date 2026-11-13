@@ -92,9 +92,6 @@ class AutonomousRun:
             raise RuntimeError("learner exited unsuccessfully before policy submission")
 
     def freeze(self):
-        if (self.budget.get('durable_checkpoint_failed') or
-                self.budget.get('uncertain_charged_native_frames', 0)):
-            raise RuntimeError('learning accounting could not be finalized')
         capture = getattr(self.backend, 'native_capture', None)
         if capture is not None:
             capture.check()

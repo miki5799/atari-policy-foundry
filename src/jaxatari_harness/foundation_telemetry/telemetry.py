@@ -10,8 +10,7 @@ import uuid
 
 SCHEMA = "foundry-event-v2"
 BUDGET = {"charged_native_frames", "completed_native_frames", "execution_observed_native_frames",
-          "uncertain_charged_native_frames", "uncertain_settled_native_frames", "uncertain_reserved_native_frames",
-          "uncheckpointed_settled_native_frames", "native_frame_budget", "public_history_native_frames",
+          "native_frame_budget", "public_history_native_frames",
           "public_history_bytes", "seconds_remaining", "wall_deadline_unix"}
 METRICS = ("input_tokens", "uncached_input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens",
            "reasoning_output_tokens", "total_tokens")

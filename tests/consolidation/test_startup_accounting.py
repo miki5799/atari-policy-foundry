@@ -64,7 +64,7 @@ class Policy:
 
 
 def charged_and_executed(broker):
-    """Charged frames and frames actually executed, before any durable checkpoint."""
+    """Charged frames and frames actually executed."""
     totals = broker.budget_ledger.totals()
     return totals['charged_native_frames'], totals['execution_observed_native_frames']
 

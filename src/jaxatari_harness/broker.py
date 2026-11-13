@@ -18,7 +18,7 @@ from .capabilities.evaluations import Evaluations
 from .contracts import DevelopmentPanels, PanelError, PanelSelection
 from .storage import StorageError, atomic_json, reserve_learning_starts
 from .recipes import ResolvedRecipe
-from .foundation_storage import BudgetLedger, DurableState, storage_contract as storage
+from .foundation_storage import BudgetLedger, storage_contract as storage
 from .foundation_telemetry import BoundedEventWriter, TelemetryFailure
 from . import completion
 from .capabilities.information import PolicyTestFeedback
@@ -54,6 +54,7 @@ class Broker:
         if not isinstance(runtime_identity, dict) or not runtime_identity:
             raise ValueError("Durable runs require an explicit frozen runtime identity")
         runtime_identity = json.loads(json.dumps(runtime_identity, allow_nan=False))
+        self.runtime_identity = runtime_identity
         if any((self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")):
             raise ValueError("existing durable broker state cannot be reopened as a fresh run")
         storage.ensure_database_capacity(self.private, self.storage_contract, startup=True)
@@ -82,7 +83,7 @@ class Broker:
         self._fresh_issued = 0
         self.charged_frames = self.completed_frames = 0
         self.pause_state = None
-        self.budget_ledger = self.durable = None
+        self.budget_ledger = None
         self._closed = False
         self._closed_evidence, self._close_errors = {}, []
         if runtime is None:
@@ -109,10 +110,6 @@ class Broker:
             self.budget_ledger = BudgetLedger(self.private / "budget-ledger.sqlite", self.frame_budget,
                                              limits=self.storage_contract)
             self.budget_ledger.restore_folds(self.development_folds)
-            self.durable = DurableState(private=self.private, storage_contract=self.storage_contract,
-                identity=runtime_identity, connection=self.experiments.db, ledger=self.budget_ledger,
-                budget_lock=self.budget_lock, snapshot=self._durable_snapshot, accounting=self.experiments)
-            self.durable.checkpoint()
             self._sync_budget()
         except BaseException:
             self.evaluations.close()
@@ -239,31 +236,11 @@ class Broker:
                 **(self.budget_ledger.totals() if self.budget_ledger is not None else self._closed_evidence),
                 "public_history_native_frames": self.experiments.public_history_native_frames,
                 "storage_contract": self.storage_contract,
-                "durable_receipt_bytes": self.durable.receipt_bytes if self.durable else None,
-                "durable_receipts": self.durable.receipt_count if self.durable else None,
-                "durable_checkpoint_failed": self.durable.failed if self.durable else False,
                 "broker_database_bytes": storage.database_size(self.private),
                 "broker_close_errors": list(self._close_errors),
                 **({"telemetry_failure_type": type(self._telemetry_error).__name__ if self._telemetry_error is not None else None}
                    if self.telemetry_contract is not None else {}),
-                "broker_state_contract": "a3.2-durable-storage-v1"}
-
-    def _durable_snapshot(self):
-        # DurableState invokes this owner callback under budget_lock and the
-        # ledger lock, keeping native state and the settlement prefix together.
-        api = self.experiments
-        return dict(deadline=self.deadline, frame_budget=self.frame_budget, pause_state=self.pause_state,
-                    development_seeds=self.development_seeds,
-                    runtime_frames=self.runtime.total_native_frames,
-                    runtime_decisions=getattr(self.runtime, "total_decisions", None),
-                    sessions=api.sessions, checkpoints=api.checkpoints, branches=api.branches,
-                    history_bytes=api.history_bytes, history_rows=api.history_rows,
-                    public_history_native_frames=api.public_history_native_frames,
-                    max_history_bytes=api.MAX_HISTORY_BYTES,
-                    largest_compressed_row_bytes=api.largest_compressed_row_bytes,
-                    jobs=[dict(id=j["id"], seeds=j["seeds"], max_decisions=j["max_decisions"],
-                               fold=j.get("fold"), workers=j["workers"], policy_sha256=j["policy_sha256"],
-                               rows=j["rows"]) for j in self.evaluations.jobs.values()])
+                "broker_state_contract": "ledger-history-v2"}
 
     def reserve(self, decisions, request_id):
         return self.reserve_frames(decisions * 4, request_id)
@@ -273,8 +250,6 @@ class Broker:
             self.require_telemetry()
             if self._closed or self.evaluations.closed or self.finish_request is not None:
                 raise ExperimentError("learning submission already accepted; no new native work")
-            if self.durable is not None and self.durable.failed:
-                raise ExperimentError("durable state failed; no further execution allowed")
             if time.time() >= self.deadline:
                 raise ExperimentError("learning deadline reached")
             lease = None
@@ -344,20 +319,13 @@ class Broker:
             except BaseException as error:
                 errors.append(error)
         attempt(self.evaluations.close)
-        if self.durable is not None:
-            if not errors and not self.durable.failed:
-                attempt(self.durable.checkpoint)
-            if self.budget_ledger is not None:
-                def retain_budget():
-                    self._closed_evidence = self.budget_ledger.totals()
-                    self.charged_frames = self._closed_evidence["charged_native_frames"]
-                    self.completed_frames = self._closed_evidence["completed_native_frames"]
-                attempt(retain_budget)
-            # A successful durable checkpoint already committed the complete
-            # prefix; close must never commit later partial producer effects.
-            attempt(lambda: self.experiments.close(commit=False))
-        else:
-            attempt(self.experiments.close)
+        if self.budget_ledger is not None:
+            def retain_budget():
+                self._closed_evidence = self.budget_ledger.totals()
+                self.charged_frames = self._closed_evidence["charged_native_frames"]
+                self.completed_frames = self._closed_evidence["completed_native_frames"]
+            attempt(retain_budget)
+        attempt(self.experiments.close)
         if self.budget_ledger is not None:
             attempt(self.budget_ledger.close)
             self.budget_ledger = None
@@ -500,11 +468,8 @@ class Broker:
         self.require_telemetry()
         if self.finish_request is not None:
             return False
-        if self.durable is not None and self.durable.failed:
-            raise RuntimeError("Durable state failed; recover the committed prefix before another request")
         progressed = self.evaluations.pump()
-        if progressed and self.durable is not None:
-            self.durable.checkpoint()
+        if progressed:
             self._sync_budget()
         self.require_telemetry()
         for part in (self.mailbox, self.mailbox/"requests", self.mailbox/"responses"):
@@ -516,7 +481,7 @@ class Broker:
                 continue
             if (self.mailbox/"responses"/(rid+".json")).exists():
                 continue
-            receipt_started = False
+            dispatched = False
             request = {}
             if self.telemetry is not None:
                 self._dispatch_telemetry[rid] = self._admit_telemetry(5)
@@ -528,17 +493,14 @@ class Broker:
                     request = {}
                     raise ValueError("invalid request object")
                 if self.telemetry is not None:
-                    consumed = self.experiments.db.execute("SELECT 1 FROM broker_receipts WHERE id=?", (rid,)).fetchone()
-                    slots = 0 if consumed else self._settlement_slots(request)
+                    slots = self._settlement_slots(request)
                     if slots:
                         self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
                 storage.ensure_database_capacity(self.private, self.storage_contract)
-                retained = self.durable.begin(rid, request) if self.durable else None
-                receipt_started = self.durable is not None and retained is None
-                self._telemetry_event("effect_replayed" if retained is not None else "effect_started", boundary="broker_dispatch",
-                    correlation={"request_id": rid}, outcome=("uncertain" if "effect_evidence" in retained else "committed" if retained.get("ok") else "failed") if retained is not None else None)
-                response = retained if retained is not None else {"ok": True, "result": self.public_dispatch(request, rid)}
+                self._telemetry_event("effect_started", boundary="broker_dispatch", correlation={"request_id": rid})
+                dispatched = True
+                response = {"ok": True, "result": self.public_dispatch(request, rid)}
             except Exception as exc:
                 if request.get("op") == "finish" and self.finish_request is not None:
                     raise
@@ -548,13 +510,10 @@ class Broker:
                 self.event({"type":"request_failed","request":rid,"error":type(exc).__name__+": "+str(exc)[:1000]})
                 self._telemetry_event("mailbox_request_failed", boundary="broker_dispatch", correlation={"request_id": rid}, error_type=type(exc).__name__)
             self.require_telemetry()
-            if self.durable is not None and self.durable.failed:
-                raise RuntimeError("Durable checkpoint failed before response publication")
-            if receipt_started:
-                self.durable.complete(rid, response)
+            if dispatched:
                 self._sync_budget()
                 self._telemetry_event("effect_committed", boundary="broker_dispatch", correlation={"request_id": rid},
-                    succeeded=response["ok"], commit_scope="dispatch_reply_checkpoint")
+                    succeeded=response["ok"], commit_scope="dispatch_reply")
             if self.feedback is not None and request != {"op": "finish"}:
                 try:
                     response = self.feedback.project(self, request, response, rid)
