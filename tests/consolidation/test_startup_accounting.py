@@ -79,10 +79,30 @@ class StartupAccounting(unittest.TestCase):
                                          sticky_probability=contract['sticky_probability'], **kwargs)
 
     def runtime_from_binding(self, game, native, **kwargs):
-        module = SimpleNamespace(JaxDonkeyKong=lambda: native)
+        module = SimpleNamespace(**{runtime.game_spec(game)['runtime_class']: lambda: native})
         with patch.object(runtime, 'importlib', SimpleNamespace(import_module=lambda name: module)), \
              patch.object(runtime, 'Projector', Sensor):
             return runtime.Runtime(game, **kwargs)
+
+    def test_per_game_actions_match_pinned_mappings(self):
+        expected = {
+            'asterix': ([0, 2, 3, 4, 5, 6, 7, 8, 9], [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8]),
+            'kingkong': (list(range(6)), [0, 1, 2, 3, 4, 5, 2, 2, 5, 5, 1, 1, 1, 1, 1, 1, 1, 1]),
+            'mspacman': ([0, 2, 3, 4, 5, 6, 7, 8, 9], [0, 0, 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7, 8, 9]),
+            'pong': ([0, 1, 3, 4, 11, 12], [0, 1, 0, 2, 3, 0, 2, 3, 2, 3, 1, 4, 5, 1, 4, 5, 4, 5]),
+        }
+        for game, (native_ids, mapping) in expected.items():
+            with self.subTest(game=game):
+                native = Native(100)
+                attribute = 'action_set' if game == 'mspacman' else 'ACTION_SET'
+                setattr(native, attribute, native_ids)
+                rt = self.runtime_from_binding(game, native)
+                self.assertEqual(rt._action_map.tolist(), mapping)
+                if game == 'asterix':
+                    self.assertEqual(rt._env.ACTION_SET.tolist(), list(range(9)))
+                setattr(native, attribute, [0, 1, 2])
+                with self.assertRaisesRegex(RuntimeError, 'unexpected upstream action mapping'):
+                    self.runtime_from_binding(game, native)
 
     def broker(self, recipe, rt):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -155,7 +175,7 @@ class StartupAccounting(unittest.TestCase):
         self.assertEqual(len(rt._env.reset_keys), 2)
 
         effective = recipe.as_dict()
-        effective['contract']['final_max_decisions'] = 1
+        effective['contract'].update(final_max_decisions=1, evaluation_contract={'metric': 'horizon_return', 'frames': 4})
         final = self.runtime(recipe, terminal=2, max_decisions=1)
         row_file = Path(self.enterContext(tempfile.TemporaryDirectory())) / 'row.json'
         final_row = final_episode(ResolvedRecipe(canonical(effective)), 'test', 0, row_file,

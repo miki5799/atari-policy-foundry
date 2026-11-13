@@ -307,7 +307,7 @@ def reserve_learning_starts(run, count, repository=None):
         else:
             blocks.append([seeds.start, seeds.stop])
         atomic_json(registry_path, registry)
-    return tuple(seeds)
+    return seeds
 
 
 def overview_path(owner_path, kind="run"):

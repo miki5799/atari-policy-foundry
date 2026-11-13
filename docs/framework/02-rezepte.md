@@ -112,16 +112,16 @@ Lernabschluss und eine auswertbare Policy voraus.
 |---|---|
 | `metric` | Erforderlich: `episode_return` oder `horizon_return` |
 | `frames` | Nur bei Horizontreturn, positiv und durch 4 teilbar |
-| `starts` | Genau eine positive Anzahl unter `fresh`, `fixed` oder `development`; Standard `fresh: 20` |
+| `cap_frames` | Nur bei Episodenreturn, positiv und durch 4 teilbar. Standard 108.000 Policyframes. |
+| `starts` | Genau eine positive Anzahl unter `fresh` oder `development`. Standard `fresh: 20`. |
 | `sticky` | Optionaler expliziter Override von 0 bis 1 |
 | `startup` | Optional `none` oder `noops`; sonst vom Lernlauf geerbt |
 | `upstream_commit` | Optionaler exakter Simulatorcommit: 40 kleine Hex-Zeichen |
 
-`fresh` reserviert neue Seeds. `fixed` reserviert getrennte Episodenkennungen,
-führt aber jeweils Umgebungsseed 0 aus; das sind keine 20 verschiedenen
-Umgebungsstarts. `development` nutzt die ersten N wiederverwendbaren Train-Starts
-des Elternlaufs als ausdrücklich separate Diagnose. Für einen Fresh-Lernlauf
-existiert dieser feste Train-Pool nicht.
+`fresh` reserviert einen eigenen Seed je Episode. `development` nutzt die
+ersten N wiederverwendbaren Train-Starts des Elternlaufs. Das Ergebnis trägt
+`held_out: false` und enthält nur deskriptive Werte. Diese Diagnose setzt
+einen festen Train-Pool voraus.
 
 Transfer setzt die gewünschte Simulatorrevision bereits installiert voraus.
 Der Evaluator installiert oder checkt sie nicht selbst aus. Details zu Identität
@@ -130,8 +130,11 @@ und Vergleichbarkeit stehen in [Kapitel 04](04-ausfuehrung-und-evidenz.md).
 ## Sonderfall externe Suche
 
 Bei `search: independent` oder `search: revision` sind ausschließlich `task`,
-`search`, `learner`, `budget` und `evaluation` erlaubt. `task.game` muss
-`kingkong` sein; `learner` enthält nur `model` und `reasoning`.
+`search`, `learner`, `budget` und `evaluation` erlaubt. Die Generierung
+erhält die öffentlichen Spiel- und Beobachtungsdokumente des gewählten Spiels
+sowie die aufgelösten Run-Bedingungen. `learner` enthält nur `model` und
+`reasoning`. Frühere King-Kong-Ergebnisse behalten ihr eigenes, im
+damaligen Quellstand eingefrorenes Briefing.
 Vier Gelegenheiten, zwei A-Starts und drei V-Starts, 900 Sekunden Generierungsgrenze und 100.000 Policyframes
 pro Testepisode sind fest im Controllervertrag. Der Controller wählt den besten
 vollständig bewerteten V-Mittelwert; bei Gleichstand die niedrigere Slotnummer.

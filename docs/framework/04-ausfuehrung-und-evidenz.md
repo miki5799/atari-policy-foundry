@@ -40,8 +40,11 @@ verwechseln.
 
 Neue Fresh-Train-Episoden, externe Suchpanels und frische Evaluationsstarts werden
 über die vorhandene gemeinsame Registry unter einem `flock` vergeben. Der
-exklusive Namensraum beginnt bei 100.000.000. Fehlgeschlagene Reservierungen
-bleiben belegt. Eine fehlende Registry wird nicht als leere Registry ersetzt.
+exklusive Namensraum beginnt bei 100.000.000. Der Broker reserviert frische
+Lernstarts bei Bedarf in Blöcken von 4.096 und gibt sie lokal aus.
+`private/learning-starts.json` hält beim Schließen fest, wie viele Starts er
+ausgegeben hat. Das Register behält alle reservierten Seeds einschließlich
+ungenutzter Blockreste und fehlgeschlagener Reservierungen. Eine fehlende Registry wird nicht als leere Registry ersetzt.
 Fresh-Repeat verweist auf die ursprüngliche Train-History; freie fremde Seeds
 sind kein zulässiger Wiederholungszugang.
 
@@ -102,12 +105,12 @@ Evaluationsauftrag wird erst nach geeignetem Lernabschluss ausgeführt;
 
 ## Resultate lesen
 
-`episode_return` benötigt ein natürlich beendetes Spiel. `horizon_return` erlaubt
-natürliches Ende oder den exakt erklärten Policyhorizont. Ein Timeout, technischer
-Fehler oder vorzeitiges Budgetende wird nicht als erfolgreiches Erreichen des
-Horizonts gewertet. Die unabhängige Evaluation führt Episoden nacheinander aus und hat eine
-technische Zeitgrenze von 7.200 Sekunden pro Episode; Episodenreturn ist deshalb kein Versprechen unendlicher
-Rechenzeit.
+`episode_return` benötigt ein natürlich beendetes Spiel. Standardmäßig endet
+die Messung nach 108.000 Policyframes. Läuft das Spiel dann noch, bleibt der
+beobachtete Return als Präfix mit `cap_reached` erhalten. `horizon_return`
+akzeptiert das natürliche Ende oder den deklarierten Policyhorizont.
+Die technische Zeitgrenze von 7.200 Sekunden pro Episode wird separat als
+`operational_timeout` ausgewiesen.
 
 | Feld / Begriff | Bedeutung |
 |---|---|
@@ -116,7 +119,7 @@ Rechenzeit.
 | `bounded_return` | Gültiger Bewertungswert, sonst kein Wert |
 | `planned_denominator` | Vorgesehene Episodenzahl, nicht nachträglich auf erfolgreiche Fälle verkleinert |
 | `valid_n` | Anzahl gültiger, passend zugeordneter Episoden |
-| `primary_mean` | Nur vorhanden, wenn das gesamte deklarierte Panel vollständig und eindeutig ist |
+| `primary_mean` | Nur bei einem vollständigen und eindeutigen Fresh-Panel |
 | `available_case_mean` | Deskriptiver Mittelwert gültiger Teilfälle; kein Ersatz für den Hauptwert |
 
 Ein lokaler Instrumententest trennt außerdem **Ausführungsstatus**, **Beobachtung**

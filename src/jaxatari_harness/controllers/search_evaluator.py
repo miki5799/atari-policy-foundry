@@ -61,11 +61,11 @@ def _write(path, value):
         Path(name).unlink(missing_ok=True)
 
 
-def _configuration(panel_starts, profile):
+def _configuration(panel_starts, contract):
     # Reuse the adapter's exact roster/hash validation without executing source.
     code = "# roster validation only\n"
     requests = [build_request(role, code=code, candidate_sha=candidate_sha(code),
-                              panel_starts=panel_starts, profile=profile) for role in ("A", "V")]
+                              panel_starts=panel_starts, contract=contract) for role in ("A", "V")]
     config = {"train": requests[0]["seeds"] + requests[1]["seeds"]}
     DevelopmentFolds(config)
     return config
@@ -77,8 +77,8 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, deadline,
     from ..broker import Broker
     from ..foundation_telemetry import BoundedEventWriter
     from ..recipes import ResolvedRecipe, canonical
-    from .search import validate_profile
-    validate_profile(recipe.contract)
+    from .search import validate_search_contract
+    validate_search_contract(recipe.contract)
     config = _configuration(panel_starts, recipe.contract)
     root = Path(root)
     root.mkdir(mode=0o700)
@@ -87,9 +87,9 @@ def open_candidate_evaluator(root, *, recipe, arm, panel_starts, deadline,
     resolved = recipe.as_dict()
     resolved["contract"]["panels"] = config
     broker_recipe = ResolvedRecipe(canonical(resolved))
-    profile = resolved["contract"]
+    contract = resolved["contract"]
     from ..runtime_resources import bounded_resources
-    storage, telemetry = bounded_resources(profile)
+    storage, telemetry = bounded_resources(contract)
     writer = BoundedEventWriter(private.resolve(), telemetry, storage,
         identity=runtime_identity, run_id=root.parent.parent.name)
     broker = Broker(broker_recipe, capsule, private, deadline, runtime=runtime,
@@ -107,9 +107,9 @@ class CandidateEvaluator:
     """Single-owner, synchronous private controller; no resume or panel retries."""
 
     def __init__(self, broker, *, arm, panel_starts):
-        self._profile = copy.deepcopy(broker.profile)
-        self._limits = limits_for(self._profile)
-        config = _configuration(panel_starts, self._profile)
+        self._contract = copy.deepcopy(broker.contract)
+        self._limits = limits_for(self._contract)
+        config = _configuration(panel_starts, self._contract)
         _require(type(arm) is str and arm in {"S", "R"}, "current search supports only S/R")
         expected = DevelopmentFolds(config)
         _require(broker.frame_budget == self._limits.learning_frames and broker.budget_ledger is not None
@@ -270,7 +270,7 @@ class CandidateEvaluator:
                 raise _DeadlineReached("evaluation deadline reached")
             panel = adapt_job_result(snapshot, role=role, code=row["code"],
                                      candidate_sha=row["candidate_sha"],
-                                     panel_starts=self._plan, expected_job=attempt["job"], profile=self._profile)
+                                     panel_starts=self._plan, expected_job=attempt["job"], contract=self._contract)
             if snapshot["status"] in TERMINAL:
                 self._quiescent()
                 return panel
@@ -309,7 +309,7 @@ class CandidateEvaluator:
             if phase == "frozen" and self._bank_sha() != self._state["bank_sha"]:
                 raise SchemaError("frozen candidate bank changed")
             request = build_request(role, code=row["code"], candidate_sha=row["candidate_sha"],
-                                    panel_starts=self._plan, profile=self._profile)
+                                    panel_starts=self._plan, contract=self._contract)
             attempt = {"slot": slot, "role": role, "status": "attempted", "job": None}
             self._state["panel_attempts"][key] = attempt
             self._save()  # Never refund a failed submission or create a replacement job.

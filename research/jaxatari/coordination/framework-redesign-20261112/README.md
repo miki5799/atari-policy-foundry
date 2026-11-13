@@ -22,6 +22,17 @@ results. External search keeps its four tool-free opportunities and private A/V
 roles, with a 100k policy horizon. Transfer assessments can explicitly name a
 different installed, committed simulator revision.
 
+## Review follow-up — 13 November 2026
+
+Independent evaluation accepts distinct fresh seeds or explicitly diagnostic
+development starts. It records the episode cap and distinguishes natural ends,
+horizon ends, cap hits and technical timeouts. Historic fixed evaluations and
+legacy scoring can be inspected at `0913f9a8`. Fresh learning claims seed blocks
+and records actual issuance on closure. Search now renders its brief from the
+same game documents and resolved conditions for both arms. Older King Kong
+searches keep the brief from their pinned source. The four exceptional action
+bindings are declared alongside their games.
+
 ## Historical evidence
 
 [CROSSWALK.jsonl](CROSSWALK.jsonl) joins the frozen November source audit with the

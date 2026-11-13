@@ -16,11 +16,9 @@ für ein Atari-Spiel entwickelt. Der Forscher bestimmt die Bedingungen; der
 Learner erhält eine abgegrenzte Arbeitsumgebung und öffentliche Werkzeuge.
 Nach der Abgabe kann die eingefrorene Policy unabhängig bewertet werden.
 
-**Geltungsbereich:** ausführbarer Implementierungsstand `a490e98b`, Branch
-`work/redesign-core-20261111`. Diese Dokumentation wurde neu aus dem Code
-abgeleitet. Sie beschreibt vorhandenes Verhalten, keine zukünftige Architektur
-und keine historischen Scaffold-Versionen. Sie ist Koordinatorwissen und gehört
-nicht in eine unabhängige Learner-Capsule.
+**Geltungsbereich:** der ausführbare Stand im gleichen Quellbaum auf
+`work/redesign-core-20261111`. Die Kapitel sind für die Koordination geschrieben.
+Unabhängige Learner erhalten ihre eigenen öffentlichen Instruktionen und Werkzeuge.
 
 ## In fünf Minuten verstehen
 

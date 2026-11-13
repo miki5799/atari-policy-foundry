@@ -16,7 +16,7 @@ from pathlib import Path
 from .capabilities.experiments import Experiments, ExperimentError
 from .capabilities.evaluations import Evaluations
 from .contracts import DevelopmentPanels, PanelError, PanelSelection
-from .storage import StorageError, reserve_learning_starts
+from .storage import StorageError, atomic_json, reserve_learning_starts
 from .recipes import ResolvedRecipe
 from .foundation_storage import BudgetLedger, DurableState, storage_contract as storage
 from .foundation_telemetry import BoundedEventWriter, TelemetryFailure
@@ -25,6 +25,9 @@ from .capabilities.information import PolicyTestFeedback
 from .tool_offers import operations
 from .runtime_resources import bounded_resources
 import hashlib
+
+
+FRESH_SEED_BLOCK = 4096
 
 
 def write_json(path, data):
@@ -44,10 +47,10 @@ def write_json(path, data):
 class Broker:
     def __init__(self, recipe: ResolvedRecipe, capsule, private, deadline, *, runtime=None, policy_factory=None,
                  runtime_identity=None, telemetry=None):
-        self.profile = recipe.contract
-        self.development_folds = DevelopmentPanels(self.profile["panels"])
+        self.contract = recipe.contract
+        self.development_folds = DevelopmentPanels(self.contract["panels"])
         self.capsule, self.private = Path(capsule), Path(private)
-        self.storage_contract, self.telemetry_contract = bounded_resources(self.profile)
+        self.storage_contract, self.telemetry_contract = bounded_resources(self.contract)
         if self.storage_contract:
             if not isinstance(runtime_identity, dict) or not runtime_identity:
                 raise ValueError("Durable runs require an explicit frozen runtime identity")
@@ -65,19 +68,22 @@ class Broker:
             raise ValueError("bounded broker telemetry requires an explicit Foundation telemetry contract")
         self.finish_request = None
         self.train_origins = {}
-        autonomous = self.profile["controller"] == "autonomous"
-        self.rpc = operations(self.profile) if autonomous else {
+        autonomous = self.contract["controller"] == "autonomous"
+        self.rpc = operations(self.contract) if autonomous else {
             "status": (None,), "evaluation": ("submit", "result", "cancel")}
-        self.feedback = (PolicyTestFeedback(self.profile["feedback"])
-                         if autonomous and self.profile["tools"] == "policy-tests" else None)
+        self.feedback = (PolicyTestFeedback(self.contract["feedback"])
+                         if autonomous and self.contract["tools"] == "policy-tests" else None)
         self.telemetry = telemetry
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
         if (self.private / "public-history.sqlite").exists():
             raise ValueError("existing broker history cannot be reopened as a fresh run")
         self.private.mkdir(parents=True, exist_ok=True)
-        self.deadline, self.frame_budget = deadline, self.profile["learning_native_frames"]
+        self.deadline, self.frame_budget = deadline, self.contract["learning_native_frames"]
         self.budget_lock = threading.RLock()
+        self._fresh_remaining = range(0)
+        self._fresh_blocks = []
+        self._fresh_issued = 0
         self.charged_frames = self.completed_frames = 0
         self.pause_state = None
         self.budget_ledger = self.durable = None
@@ -85,13 +91,13 @@ class Broker:
         self._closed_evidence, self._close_errors = {}, []
         if runtime is None:
             from .environments.runtime import Runtime
-            runtime = Runtime(self.profile["game"], training=True,
-                              sticky_probability=self.profile["sticky_probability"],
-                              startup=self.profile["startup"])
+            runtime = Runtime(self.contract["game"], training=True,
+                              sticky_probability=self.contract["sticky_probability"],
+                              startup=self.contract["startup"])
         self.runtime = runtime
         if policy_factory is None:
             from .policies.policy_process import PolicyProcess
-            policy_factory = lambda source: PolicyProcess(source, policy_contract=self.profile["policy_format"])
+            policy_factory = lambda source: PolicyProcess(source, policy_contract=self.contract["policy_format"])
         self.policy_factory = policy_factory
         self.development_seeds = self.development_folds.reusable
         self.mailbox = self.capsule / "mailbox"
@@ -182,7 +188,7 @@ class Broker:
     def _settlement_slots(self, request):
         """Source upper bound before receipt/fold claim or native execution."""
         op, method = request.get("op"), request.get("method")
-        startup = self.profile["startup"]
+        startup = self.contract["startup"]
         has_start_frames = bool(startup["activation"] or startup["noop_native_frames"])
         if op == "evaluate" or op == "evaluation" and method == "submit":
             if method not in self.rpc.get(op, ()):
@@ -353,8 +359,12 @@ class Broker:
         if self.budget_ledger is not None:
             attempt(self.budget_ledger.close)
             self.budget_ledger = None
-        self._closed = True
-        self._close_errors = [type(error).__name__ for error in errors]
+        with self.budget_lock:
+            self._closed = True
+            if self._fresh_blocks:
+                attempt(lambda: atomic_json(self.private / "learning-starts.json", {
+                    "reserved_ranges": self._fresh_blocks, "issued_starts": self._fresh_issued,
+                }))
         if self.telemetry is not None and self._telemetry_error is None:
             attempt(lambda: self._telemetry_event("broker_closed", boundary="broker_dispatch", succeeded=not errors))
         self._close_errors = [type(error).__name__ for error in errors]
@@ -367,10 +377,25 @@ class Broker:
 
 
     def fresh_starts(self, count):
-        try:
-            return reserve_learning_starts(self.private.parent, count)
-        except (StorageError, OSError):
-            raise ExperimentError("fresh start allocation failed") from None
+        with self.budget_lock:
+            if type(count) is not int or count < 1 or self._closed:
+                raise ExperimentError("invalid fresh start request")
+            available = self._fresh_remaining
+            if count <= len(available):
+                starts = tuple(available[:count])
+                self._fresh_remaining = available[count:]
+            else:
+                missing = count - len(available)
+                blocks = (missing + FRESH_SEED_BLOCK - 1) // FRESH_SEED_BLOCK
+                try:
+                    claimed = reserve_learning_starts(self.private.parent, blocks * FRESH_SEED_BLOCK)
+                except (StorageError, OSError):
+                    raise ExperimentError("fresh start allocation failed") from None
+                self._fresh_blocks.append([claimed.start, claimed.stop])
+                starts = (*available, *claimed[:missing])
+                self._fresh_remaining = claimed[missing:]
+            self._fresh_issued += count
+            return starts
 
     def development_selection(self, kind="train", seeds=None, *, claim=False, request_id=None):
         try:
@@ -433,7 +458,7 @@ class Broker:
             self.finish_request = {"request_id": rid}
             self.evaluations.stop("learning policy submitted")
         self.finish_request["policy_error"] = completion.stage_policy(
-            self.capsule, self.private / "submitted-policy", policy_contract=self.profile["policy_format"])
+            self.capsule, self.private / "submitted-policy", policy_contract=self.contract["policy_format"])
         self.event({"type": "policy_submitted", "request": rid})
         self._telemetry_event("policy_submitted", boundary="broker_dispatch", correlation={"request_id": rid})
         return {"status": "submitted"}

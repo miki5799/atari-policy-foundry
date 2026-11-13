@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.resources import asset as resource_asset
-from jaxatari_harness.controllers.search import SearchRun, validate_profile
+from jaxatari_harness.controllers.search import SearchRun, validate_search_contract
 from jaxatari_harness.controllers.search_evaluator import open_candidate_evaluator
 from jaxatari_harness.controllers.search_generation import FreshCodexGenerator, WRAPPER
 from jaxatari_harness.execution import execute
@@ -104,14 +104,14 @@ class CurrentSearchTests(unittest.TestCase):
             return_value=SimpleNamespace(free=64*storage_contract.GiB)))
         self.identity = {"files":{}, "source_commit":"fixture", "limitation":"synthetic runtime only"}
 
-    def recipe(self, arm):
-        return compile_run({'task': {'game': 'kingkong', 'startup': 'none'},
+    def recipe(self, arm, *, game='kingkong'):
+        return compile_run({'task': {'game': game, 'startup': 'none'},
                             'search': 'independent' if arm == 'S' else 'revision'})
 
-    def build(self, arm, **generator_options):
+    def build(self, arm, *, game='kingkong', **generator_options):
         directory = self.root / arm
         directory.mkdir()
-        recipe = self.recipe(arm)
+        recipe = self.recipe(arm, game=game)
         roster = {"A":[{"episode_id":f"private-A-{i}","seed":100000000+i} for i in range(2)],
                   "V":[{"episode_id":f"private-V-{i}","seed":100000002+i} for i in range(3)]}
         reservation = {"run_id":"fixture-"+arm, "recipe_sha256":recipe.sha256,"python":"fixture-python",
@@ -145,7 +145,7 @@ class CurrentSearchTests(unittest.TestCase):
         first_prompts = []
         for arm in ("S","R"):
             with self.subTest(arm=arm):
-                recipe,run,generator,studies = self.build(arm)
+                recipe,run,generator,studies = self.build(arm, game='seaquest')
                 result = execute(recipe,run)
                 self.assertEqual(result["consumed_slots"],[1,2,3,4])
                 self.assertEqual(result["selection"]["slot"],3)
@@ -176,6 +176,9 @@ class CurrentSearchTests(unittest.TestCase):
                 payloads = [json.loads(prompt[len(WRAPPER):]) for prompt in generator.inputs]
                 first_prompts.append(generator.inputs[0])
                 self.assertTrue(all(set(payload) == {"base_brief","prior_attempts"} for payload in payloads))
+                self.assertIn("Game: seaquest.", payloads[0]["base_brief"])
+                self.assertIn("100,000 native frames", payloads[0]["base_brief"])
+                self.assertNotIn("King Kong", payloads[0]["base_brief"])
                 if arm == "S":
                     self.assertTrue(all(payload["prior_attempts"] == [] for payload in payloads))
                 else:
@@ -212,12 +215,12 @@ class CurrentSearchTests(unittest.TestCase):
         self.assertEqual(result["consumed_slots"],[1,2,3,4])
         self.assertTrue(run.closed)
 
-    def test_named_profile_validation_and_identity_refusal_precede_any_effect(self):
+    def test_search_contract_validation_and_identity_refusal_precede_any_effect(self):
         for arm in ('S', 'R'):
             profile = self.recipe(arm).contract
             for field,value in (('selection', 'wrong'), ('generation_tools', ['shell'])):
                 changed = copy.deepcopy(profile);changed[field] = value
-                with self.assertRaises(ValueError):validate_profile(changed)
+                with self.assertRaises(ValueError):validate_search_contract(changed)
         recipe,run,generator,_ = self.build("S")
         run.identity_provider = lambda:{"changed":True}
         with self.assertRaisesRegex(RuntimeError,"frozen common runtime"):

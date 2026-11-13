@@ -38,14 +38,14 @@ class Experiments(PublicHistory):
     def __init__(self, broker):
         self.broker = broker
         self.runtime = broker.runtime
-        profile = getattr(broker, "profile", {})
+        contract = getattr(broker, "contract", {})
         self.foundation_storage = getattr(broker, "storage_contract", None) is not None
         if self.foundation_storage:
             PublicHistory.__init__(self, broker.private,
                 storage_contract=broker.storage_contract, error_type=ExperimentError)
             self.sessions, self.checkpoints = {}, {}
             return
-        capacity = profile.get("history_capacity", "fixed-512mib")
+        capacity = contract.get("history_capacity", "fixed-512mib")
         if capacity == "per-million-frames":
             # Exact v4.1.4 accounting capacity; this does not change row bytes,
             # pagination, frame charges, or action/session limits.

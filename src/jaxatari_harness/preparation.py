@@ -30,7 +30,7 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
     if recipe.as_dict().get('schema_version') != 3:
         raise ValueError('New reservations require a compiled run configuration')
     root,commit=qualified_source()
-    profile=recipe.contract;game=profile['game']
+    contract=recipe.contract;game=contract['game']
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,79}',run_id):
         raise ValueError('invalid run ID')
     executable=Path(executable).resolve(strict=True)
@@ -38,27 +38,27 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
     # selected path while pinning its symlink target and executable bytes.
     python=Path(python).absolute()
     python_target=python.resolve(strict=True)
-    search = profile.get('controller') == 'controlled-search'
+    search = contract.get('controller') == 'controlled-search'
     if auth_file is not None:
-        if profile["backend"] != "opencode" and not search: raise ValueError("auth_file requires OpenCode or controlled search")
+        if contract["backend"] != "opencode" and not search: raise ValueError("auth_file requires OpenCode or controlled search")
         auth_file = Path(auth_file).resolve(strict=True)
         if not auth_file.is_file(): raise ValueError("auth_file must be a file")
     generation_config = None
     search_identity = None
     if search:
-        from .controllers.search import validate_profile
-        validate_profile(profile)
+        from .controllers.search import validate_search_contract
+        validate_search_contract(contract)
         if auth_file is None:
             import os
             auth_file = Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) / 'auth.json'
             auth_file = auth_file.resolve(strict=True)
         from .controllers.search_generation import inspect_selection
         from .identity import snapshot
-        generation_config = inspect_selection(profile, executable=executable, auth_file=auth_file,
-            model=profile['model'], reasoning_effort=profile['reasoning_effort'])
+        generation_config = inspect_selection(contract, executable=executable, auth_file=auth_file,
+            model=contract['model'], reasoning_effort=contract['reasoning_effort'])
         search_identity = {**snapshot(), 'source_commit': commit}
     foundation_config = None
-    if profile.get('context') == 'foundation':
+    if contract.get('context') == 'foundation':
         import os
         from .identity import snapshot
         from .backends import foundation_codex_context
@@ -66,16 +66,16 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         from .runtime_resources import bounded_resources
         if learner_auth_home is None:
             learner_auth_home = os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))
-        selected_storage, selected_telemetry = bounded_resources(profile)
+        selected_storage, selected_telemetry = bounded_resources(contract)
         telemetry_contract.ensure_disk(storage.run_path(game, run_id, root), selected_telemetry, selected_storage)
         foundation_config = {
-            'codex_executable': str(executable), 'model': profile['model'],
-            'reasoning_effort': profile['reasoning_effort'],
+            'codex_executable': str(executable), 'model': contract['model'],
+            'reasoning_effort': contract['reasoning_effort'],
             'learner_auth_home': str(Path(learner_auth_home).expanduser().resolve()),
             'core_source_identity': snapshot(),
         }
         foundation_config['learner_runtime_identity'] = foundation_codex_context.inspect(
-            profile, foundation_config, require_auth=True)
+            contract, foundation_config, require_auth=True)
     elif learner_auth_home is not None:
         raise ValueError('learner_auth_home requires the Foundation learner')
     directory=storage.run_path(game,run_id,root)
@@ -88,7 +88,7 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         seeds=[]
         record={'run_id':run_id,'game':game,'path':str(directory),'source_commit':commit,
                 'recipe_sha256':recipe.sha256,'evaluation_seeds':seeds,'status':'reserved',
-                'backend':profile['backend'],'learner_executable':str(executable),'learner_sha256':hashlib.sha256(executable.read_bytes()).hexdigest(),
+                'backend':contract['backend'],'learner_executable':str(executable),'learner_sha256':hashlib.sha256(executable.read_bytes()).hexdigest(),
                 'python':str(python),'python_target':str(python_target),'python_sha256':hashlib.sha256(python.read_bytes()).hexdigest()}
         package_identity = _package_identity()
         if package_identity is not None:

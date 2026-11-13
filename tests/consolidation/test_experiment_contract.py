@@ -1,4 +1,5 @@
 """Exercise the normal contract, learner client, broker, freeze and assessment."""
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,12 +11,13 @@ import time
 import unittest
 from unittest.mock import patch
 
-from jaxatari_harness import assessments, preparation, storage
+from jaxatari_harness import assessments, broker, preparation, storage
 from jaxatari_harness.autonomous import LearnerOutcome
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
 from jaxatari_harness.capsules import export
 from jaxatari_harness.configuration import compile_run
-from jaxatari_harness.evaluation import final_episode, summarize
+from jaxatari_harness.evaluation import final_episode
+from jaxatari_harness.scoring import score_panel
 from jaxatari_harness.launcher import execute_directory
 from jaxatari_harness.tool_offers import operations
 
@@ -160,7 +162,9 @@ class Evaluator:
         self.digest = frozen.sha256
         rows = [final_episode(recipe, source, seed, output / f'{seed}.json',
                               runtime_factory=Runtime, policy_factory=Policy) for seed in seeds]
-        return summarize(rows, profile=recipe.contract, expected_seeds=seeds)
+        config = recipe.contract['evaluation_contract']
+        return score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
+                           cap_frames=config.get('cap_frames'))
 
 
 class ExperimentContract(unittest.TestCase):
@@ -250,6 +254,33 @@ assert.equal(calls, 4);
                         json.dumps({'operations': operations(enabled), 'contextView': enabled['context_view']})],
                        check=True)
 
+    def test_learning_seed_refill_skips_other_claims(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        run = root / '.runs/seaquest/fixture'
+        registry_path = root / '.local/jaxatari/run-registry.json'
+        start = 100_000_000
+        storage.atomic_json(registry_path, {'next_seed': start, 'runs': {'fixture': {'path': str(run)}}})
+        with patch.object(storage, 'install_root', return_value=root), patch.object(broker, 'FRESH_SEED_BLOCK', 4):
+            recipe = compile_run({'task': {'game': 'seaquest'}, 'starts': {'mode': 'fresh'},
+                                  'objective': {'metric': 'episode_return'},
+                                  'learner': {'backend': 'opencode'}})
+            learner = broker.Broker(recipe, run / 'capsule', run / 'private', time.time() + 30,
+                                    runtime=Runtime(), policy_factory=Policy)
+            self.addCleanup(learner.close)
+            self.assertEqual(learner.fresh_starts(1), (start,))
+            self.assertEqual(learner.fresh_starts(1), (start + 1,))
+            self.assertEqual(json.loads(registry_path.read_text())['next_seed'], start + 4)
+            with storage.starts_lock(root):
+                registry = json.loads(registry_path.read_text())
+                self.assertEqual(list(storage.take_seeds(registry, 1)), [start + 4])
+                storage.atomic_json(registry_path, registry)
+            self.assertEqual(learner.fresh_starts(3), (start + 2, start + 3, start + 5))
+            learner.close()
+            self.assertEqual(json.loads(registry_path.read_text())['next_seed'], start + 9)
+            self.assertEqual(json.loads((run / 'private/learning-starts.json').read_text()),
+                             {'reserved_ranges': [[start, start + 4], [start + 5, start + 9]],
+                              'issued_starts': 5})
+
     def test_fixed_and_fresh_via_registered_lifecycle(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
@@ -309,12 +340,16 @@ assert.equal(calls, 4);
                         final = json.loads((directory.parent / (directory.name + '-evaluation') /
                                             'private/result.json').read_text())
                         self.assertEqual(final['policy_sha256'], result['policy_sha256'])
+                        self.assertTrue(final['held_out'])
                         self.assertEqual(final['starts']['seeds'], final['starts']['environment_seeds'])
                         self.assertEqual(final['starts']['game'], 'seaquest')
                         if fresh:
                             registry = json.loads((root / '.local/jaxatari/run-registry.json').read_text())
                             first, end = registry['learning_seed_ranges']['toy-classic'][0]
-                            self.assertEqual(end - first, 4)
+                            self.assertEqual(end - first, broker.FRESH_SEED_BLOCK)
+                            with gzip.open(directory / 'private/learning-starts.json.gz', 'rt') as source:
+                                usage = json.load(source)
+                            self.assertEqual(usage, {'reserved_ranges': [[first, end]], 'issued_starts': 4})
                             self.assertEqual(backend.result['origins'], [first, first + 1])
                             self.assertEqual(tested['starts']['seeds'], [first + 2, first + 3])
                             self.assertEqual(final['starts']['seeds'], [end])
@@ -323,7 +358,17 @@ assert.equal(calls, 4);
                         self.assertEqual(final['episodes'][0]['startup_native_frames'], 0 if free else 3)
                         self.assertEqual(final['scoring']['primary_mean'], 2 if free and not fresh else None)
                         if not free:
+                            self.assertEqual(final['scoring']['cap_frames'], 108_000)
                             self.assertEqual(final['scoring']['valid_n'], 1)
+                            diagnostic = assessments.reserve(
+                                {'metric': 'episode_return', 'starts': {'development': 1}},
+                                directory, 'toy-diagnostic', python=sys.executable)
+                            result = assessments.execute(diagnostic, evaluator=evaluator,
+                                                         identity_provider=lambda: dict(identity))
+                            self.assertFalse(result['held_out'])
+                            self.assertEqual(result['starts']['seeds'], [0])
+                            self.assertEqual(result['scoring']['available_case_mean'], 3)
+                            self.assertIsNone(result['scoring']['primary_mean'])
                             self.assertEqual(final['scoring']['planned_denominator'], 2)
                             self.assertEqual(final['scoring']['available_case_mean'], 3)
 

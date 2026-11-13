@@ -2,7 +2,7 @@
 > supplied in full, without learned policies, mechanics notes or run findings.
 > Original-manual claims, including points, lives, controls and tips, are
 > **unverified hypotheses for this JAXAtari reimplementation**. They may differ
-> from the running game. The experiment's action mapping is defined in TOOLS.md.
+> from the running game. The experiment's action IDs are listed in CONDITIONS.md.
 > This manual is prior information, not a report of measured JAX behavior.
 
 # Kangaroo: manual

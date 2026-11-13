@@ -28,7 +28,7 @@ A minimal autonomous run specifies its game and learning objective.
 | `objective` | Required `metric` for autonomous learning. Use `episode_return` or `horizon_return` with explicit `frames`. Development tests report return to their own declared horizon or earlier natural termination. |
 | `budget` | Defaults to `seconds: 7200` and `frames: 1000000`. Native frames include charged startup and experiment work. |
 | `evaluation` | Omit for learning and freeze. Supply an explicit metric for automatic independent evaluation after freeze. |
-| `search` | Selects the retained tool-free KingKong controller, `independent` or `revision`. Uses private A2/V3 panels, each episode with a fixed 100,000 policy-frame horizon. |
+| `search` | Selects tool-free search, `independent` or `revision`, with the selected game’s public brief. Uses private A2/V3 panels, each episode with a fixed 100,000 policy-frame horizon. |
 
 Frames for scoring and fixed policy tests must be divisible by four.
 On reset, Donkey Kong needs one native FIRE frame. Any sampled native NOOP
@@ -50,8 +50,10 @@ client. Their clients use the same public operation table as the broker.
 
 
 With fresh learning starts, `env.reset()` draws one new Train start and
-`lab.test(fresh=N)` draws N. Claims share the installation's seed cursor
-with independent evaluation. Classic, instruments and hypotheses can use
+`lab.test(fresh=N)` draws N. The broker claims blocks of 4,096 from the
+installation's seed cursor, shared with independent evaluation. The terminal
+`private/learning-starts.json` records how many starts were issued. The registry
+retains every claimed seed, including unused block tails. Classic, instruments and hypotheses can use
 `env.repeat(start_id)` for a previously observed Train start in that run.
 Repeat is billed, records its base history, and consumes no new claim.
 Exact checkpoint restore continues the saved state without a reset.
@@ -64,7 +66,10 @@ Exact checkpoint restore continues the saved state without a reset.
 
 The metric `horizon_return` scores through the declared native-frame horizon or
 earlier natural termination. `episode_return` scores only a naturally ended
-episode. The resolved startup and sticky settings inherit from learning.
+episode. Its resolved `cap_frames` defaults to 108,000 native policy frames
+and must be a positive multiple of four. An episode still running at the cap
+retains its prefix under `cap_reached`. The 7,200-second technical timeout is
+recorded separately. Startup and sticky settings inherit from learning.
 Use `sticky` or `startup` to override them explicitly. Evaluating a policy
 frozen before the current reset protocol requires an explicit `startup`
 choice. The exact historical protocol remains in its original source.
@@ -75,10 +80,9 @@ The policy, Python and dependencies retain their original identities. An
 automatic evaluation after learning uses the simulator already installed.
 
 `starts` selects one positive count. `fresh` allocates new native seeds and
-defaults to 20 episodes. `fixed` repeats environment seed zero with distinct
-recorded episode identifiers. `development` takes the first N reusable Train
-starts for an explicit diagnostic. A technical interruption yields an incomplete
-episode. The primary mean requires a complete declared panel.
+defaults to 20 episodes. `development` takes the first N reusable Train starts
+for a diagnostic marked `held_out: false`. Its eligible results are descriptive.
+The primary mean requires a complete fresh panel.
 
 ```sh
 python3 tools/evaluate.py inspect configs/evaluations/fresh.json

@@ -7,8 +7,10 @@ import re
 
 from .recipes import ResolvedRecipe, canonical
 from .resources import game_spec, public_assets
+from .scoring import validate_return
 from .tool_offers import OFFERS
 
+DEFAULT_EPISODE_CAP_FRAMES = 108_000
 DEFAULT_BUDGET = {'frames': 1_000_000, 'seconds': 7200}
 DEFAULT_LEARNER = {'model': 'gpt-6.1-sol', 'reasoning': 'xhigh'}
 DEFAULT_OPENCODE_MODEL = 'openai/gpt-5.6-sol'
@@ -29,22 +31,21 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'sticky', 'startup', 'upstream_commit'}, {'metric'}, label='evaluation')
+    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'upstream_commit'},
+            {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
-    if result['metric'] not in ('horizon_return', 'episode_return'):
-        raise ValueError('evaluation.metric must be horizon_return or episode_return')
-    if result['metric'] == 'horizon_return':
-        _positive(result.get('frames'), 'evaluation.frames')
-        if result['frames'] % 4:
-            raise ValueError('evaluation frames must be divisible by action repeat four')
-    elif 'frames' in result:
-        raise ValueError('episode_return has no scoring frame horizon')
+    _return({key: result[key] for key in ('metric', 'frames') if key in result}, 'evaluation')
+    if result['metric'] == 'episode_return':
+        result['cap_frames'] = _aligned_frames(
+            result.get('cap_frames', DEFAULT_EPISODE_CAP_FRAMES), 'evaluation.cap_frames')
+    elif 'cap_frames' in result:
+        raise ValueError('evaluation.cap_frames is only for episode_return')
     starts = result['starts']
     if not isinstance(starts, dict) or len(starts) != 1:
         raise ValueError('evaluation starts requires fresh count OR development selection')
     kind, count = next(iter(starts.items()))
-    if kind not in ('fresh', 'fixed', 'development'):
-        raise ValueError('evaluation starts must be fresh, fixed or development count')
+    if kind not in ('fresh', 'development'):
+        raise ValueError('evaluation starts must be fresh or development count')
     _positive(count, 'evaluation episode count')
     if 'sticky' in result and (type(result['sticky']) not in (int,float) or not 0 <= result['sticky'] <= 1):
         raise ValueError('invalid evaluation sticky probability')
@@ -81,10 +82,8 @@ def _section(config, name, defaults, *, allowed=None):
 
 def _return(value, label):
     _object(value, {'metric', 'frames'}, {'metric'}, label)
-    _choice(value['metric'], ('horizon_return', 'episode_return'), label + '.metric')
-    if value['metric'] == 'horizon_return':
-        _aligned_frames(value.get('frames'), label + '.frames')
-    elif 'frames' in value:
+    validate_return(value['metric'], value.get('frames'), label=label)
+    if 'frames' in value and value['metric'] == 'episode_return':
         raise ValueError(label + '.frames is only for horizon_return')
     return dict(value)
 
@@ -169,8 +168,6 @@ def _autonomous(config, contract):
 
 def _search(config, contract):
     _object(config, {'task', 'search', 'learner', 'budget', 'evaluation'}, {'task', 'search'})
-    if contract['game'] != 'kingkong':
-        raise ValueError('the retained external search brief requires kingkong')
     arm = _choice(config['search'], ('independent', 'revision'), 'search')
     from .controllers.search_contracts import PANEL_FRAMES
     search = contract['search_contract'] = {

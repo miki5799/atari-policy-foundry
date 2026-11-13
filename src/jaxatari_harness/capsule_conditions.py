@@ -1,4 +1,5 @@
 """English instructions and public values derived from the experiment."""
+from .environments.actions import ACTION_NAMES
 from .tool_offers import operations
 
 
@@ -120,6 +121,7 @@ def document(contract):
              f'{contract["learning_seconds"]:,} wall seconds.',
              f'Action repeat: {contract["action_repeat"]} native frames per decision. '
              f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
+             'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
              (f'Reset presses {startup["activation"]} for one native frame.'
               if startup['activation'] else 'Reset needs no activation action.'),
              (f'Before policy control, reset draws uniformly from {noop_frames[0]} to {noop_frames[1]} native NOOP frames.'
@@ -127,7 +129,10 @@ def document(contract):
              'Start actions are nonsticky. Start frames count toward the learning budget. '
              'The policy horizon and return begin after startup. A natural end during startup scores zero policy return.']
     if contract['controller'] == 'controlled-search':
-        lines += ['Generation is tool-free. The external controller owns candidate tests and selection.',
+        search = contract['search_contract']
+        lines += [f'Generation is tool-free with {search["k"]} opportunities and '
+                  f'{search["generation_stop_seconds"]} seconds per opportunity.',
+                  f'The controller owns the {search["A"]}-episode A panel and the {search["V"]}-episode V panel.',
                   f'Candidate tests measure {_goal(contract["objective"])} on the assigned panels.']
     else:
         panels = contract['panels']
@@ -146,8 +151,11 @@ def document(contract):
     lines += ['', '## Independent final evaluation', '']
     if evaluation:
         role, count = next(iter(evaluation['starts'].items()))
-        lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}. '
-                  'A complete panel is needed for a primary mean. Technical failures remain visible.']
+        lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}.']
+        if 'cap_frames' in evaluation:
+            lines.append(f'Episode cap: {evaluation["cap_frames"]:,} native policy frames. '
+                         'Reaching the cap before game-over yields an incomplete return.')
+        lines.append('A complete fresh panel is needed for a primary mean. Development starts are diagnostic.')
         if 'sticky' in evaluation or 'startup' in evaluation:
             lines.append(f'Final sticky-action probability: {evaluation.get("sticky", contract["sticky_probability"])}. '
                          f'Final startup NOOPs: {evaluation.get("startup", "noops" if noop_frames else "none")}.')

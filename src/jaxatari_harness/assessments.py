@@ -76,39 +76,36 @@ def reserve(config, run, evaluation_id, *, python):
     python = Path(python).absolute()
     if _sha(python) != identity['python_sha256']:
         raise ValueError('selected evaluator Python differs from preflight interpreter')
-    profile = deepcopy(recorded_contract(original))
-    profile['upstream_commit'] = upstream
-    profile.pop('foundation_contract', None)
-    profile.pop('supplemental_final_development_seeds', None)
-    game = profile['game']
+    contract = deepcopy(recorded_contract(original))
+    contract['upstream_commit'] = upstream
+    contract.pop('foundation_contract', None)
+    contract.pop('supplemental_final_development_seeds', None)
+    game = contract['game']
     if 'startup' in config:
-        profile['startup'] = startup_protocol(game, config['startup'])
-    elif 'startup' not in profile:
+        contract['startup'] = startup_protocol(game, config['startup'])
+    elif 'startup' not in contract:
         raise ValueError('evaluation.startup must be explicit for a policy frozen before the current start protocol')
-    profile.pop('startup_noops', None)
-    profile.pop('native_seed_mapping', None)
+    contract.pop('startup_noops', None)
+    contract.pop('native_seed_mapping', None)
     directory = storage.run_path(game, evaluation_id, root)
     with storage.starts_lock(root):
         storage.require_new_run_id(game, evaluation_id, root)
         if directory.exists():
             raise ValueError('evaluation directory already exists')
         registry = _read(root / '.local/jaxatari/run-registry.json')
-        kind, episodes = next(iter(config['starts'].items()))
-        count = episodes if kind != 'development' else 0
-        if count:
+        kind, count = next(iter(config['starts'].items()))
+        if kind == 'fresh':
             seeds = list(storage.take_seeds(registry, count))
         else:
-            reusable = profile.get('panel_contract', {}).get('reusable_kind', 'train')
-            seeds = profile.get('panels', {}).get(reusable, [])[:episodes]
-            if len(seeds) != episodes:
+            reusable = contract.get('panel_contract', {}).get('reusable_kind', 'train')
+            seeds = contract.get('panels', {}).get(reusable, [])[:count]
+            if len(seeds) != count:
                 raise ValueError('diagnostic episode count exceeds reusable parent starts')
-        profile['evaluation_distribution'] = config['starts']
-        if kind == 'fixed': profile['evaluation_start_seed'] = 0
-        if 'sticky' in config: profile['sticky_probability'] = config['sticky']
-        profile.update(final_panel_size=len(seeds),
-            final_max_decisions=config['frames'] // 4 if config['metric'] == 'horizon_return' else None,
-            final_timeout_seconds=7200, evaluation_contract=config)
-        recipe = {'schema_version': 3, 'contract': profile}
+        if 'sticky' in config: contract['sticky_probability'] = config['sticky']
+        frame_limit = config.get('frames', config.get('cap_frames'))
+        contract.update(final_panel_size=len(seeds), final_max_decisions=frame_limit // contract['action_repeat'],
+                        final_timeout_seconds=7200, evaluation_contract=config)
+        recipe = {'schema_version': 3, 'contract': contract}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),
             'kind': 'evaluation', 'status': 'reserved', 'source_commit': commit,
             'source_package': _package_identity(),
@@ -170,6 +167,10 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
             record['evaluation_seeds'], directory / 'episodes')
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
+        held_out = 'fresh' in config['starts']
+        result['held_out'] = held_out
+        if not held_out:
+            result['scoring']['primary_mean'] = None
         result.update(starts=start_conditions(recorded_contract(recipe), record['evaluation_seeds']),
                       policy_sha256=policy_hash)
         storage.atomic_json(directory / 'private/result.json', result)

@@ -15,6 +15,9 @@ from unittest.mock import patch
 
 import numpy as np
 
+from jaxatari_harness.environments.actions import ACTION_NAMES
+from jaxatari_harness.resources import game_spec
+
 
 ROOT = Path(__file__).resolve().parents[2]
 ENVIRONMENTS = ROOT / "src/jaxatari_harness/environments"
@@ -111,7 +114,8 @@ def initialize(content, game, native):
         class_name = "JaxAsterix" if game == "asterix" else "JaxDonkeyKong"
         return NS(**{class_name: native})
     namespace = {"jnp": jnp, "np": np, "importlib": NS(import_module=module),
-                 "game_spec": lambda name: {"runtime_class": "JaxAsterix" if name == "asterix" else "JaxDonkeyKong"},
+                 "game_spec": game_spec, "ACTION_NAMES": ACTION_NAMES,
+                 "__package__": "jaxatari_harness.environments",
                  "Projector": lambda *args: NS(pack=lambda value: value, decode=lambda value, step: value),
                  "make_advance": lambda step, project, **kwargs: step,
                  "LegacySnapshots": type("LegacySnapshots", (), {}),
@@ -139,8 +143,6 @@ class NewGameBindings(unittest.TestCase):
                 np.testing.assert_array_equal(actual._action_map, expected._action_map)
                 np.testing.assert_array_equal(actual._env.ACTION_SET, expected._env.ACTION_SET)
                 np.testing.assert_array_equal(native.ACTION_SET, initial)  # Asterix fix is instance-local.
-                self.assertEqual(actual.startup_noops, None)
-                self.assertEqual(actual.native_seed_mapping, "v4-split-first")
                 if game == "asterix":
                     self.assertEqual(actual._action_map.tolist(), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8])
                     self.assertEqual(actual._env.ACTION_SET.tolist(), list(range(9)))

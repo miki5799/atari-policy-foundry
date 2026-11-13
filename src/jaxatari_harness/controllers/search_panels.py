@@ -44,10 +44,10 @@ def _plan(panel_starts, role):
     return normalized[role]
 
 
-def build_request(role, *, code, candidate_sha, panel_starts, profile):
+def build_request(role, *, code, candidate_sha, panel_starts, contract):
     """Build only the fixed A2/V3 exploration job; never submit it."""
     starts = _plan(panel_starts, role)
-    limits = limits_for(profile)
+    limits = limits_for(contract)
     digest = source_sha(code)
     _require(candidate_sha == digest, "candidate_sha must bind the frozen source")
     _require(code.strip() and len(code.encode("utf-8")) <= 200_000,
@@ -64,7 +64,7 @@ def _seed_roster(value, expected, label):
     _require(value == expected, label + " differs from the ordered assigned starts")
 
 
-def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, profile):
+def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, contract):
     """Validate a native Evaluations.result snapshot and produce a private panel.
 
     The caller supplies the frozen source/hash, assigned A/V plan and job receipt.
@@ -72,9 +72,9 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
     reporting failures become technical_error; their raw/prefix returns are
     never scores. Missing episodes remain absent, never synthesized as zeros.
     """
-    limits = limits_for(profile)
+    limits = limits_for(contract)
     request = build_request(role, code=code, candidate_sha=candidate_sha,
-                            panel_starts=panel_starts, profile=profile)
+                            panel_starts=panel_starts, contract=contract)
     starts = _plan(panel_starts, role)
     expected_seeds = request["seeds"]
     _require(type(expected_job) is str and bool(expected_job), "expected job receipt required")

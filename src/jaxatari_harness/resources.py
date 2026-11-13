@@ -19,11 +19,11 @@ def game_spec(game):
 
 
 def public_assets(contract):
-    if contract['controller'] == 'controlled-search':
-        return {'KINGKONG_BASE_BRIEF.md': TEMPLATES / 'KINGKONG_BASE_BRIEF-search-independent.md'}
     game = ROOT / 'configs/games' / contract['game']
-    paths = {'GAME.md': game / 'GAME.md', 'SCHEMA.md': game / 'SCHEMA.md',
-             'lab.py': TEMPLATES / 'lab.py', 'finish.py': TEMPLATES / 'finish.py',
+    game_docs = {'GAME.md': game / 'GAME.md', 'SCHEMA.md': game / 'SCHEMA.md'}
+    if contract['controller'] == 'controlled-search':
+        return {**game_docs, 'SEARCH.md': TEMPLATES / 'SEARCH.md'}
+    paths = {**game_docs, 'lab.py': TEMPLATES / 'lab.py', 'finish.py': TEMPLATES / 'finish.py',
              'reports.py': TEMPLATES / 'reports.py',
              'policy_bundle.py': ROOT / 'src/jaxatari_harness/policies/policy_bundle.py'}
     if contract['tools'] != 'policy-tests':

@@ -42,7 +42,7 @@ class Evaluations:
         if ("seeds" in req and kind == "fresh") or ("episodes" in req and kind != "fresh"):
             raise ExperimentError("choose a fresh episode count or fixed start IDs")
         selection = self.broker.development_selection(kind, req.get("episodes" if kind == "fresh" else "seeds"))
-        frames = self.broker.profile["test_frames"]
+        frames = self.broker.contract["test_frames"]
         if frames == "chosen":
             limit = integer(req.get("max_decisions"), "explicit decision limit", 1)
         else:
@@ -311,7 +311,7 @@ class Evaluations:
         panel = score_panel(episodes, job["seeds"], metric="horizon_return",
                             frames=job["max_decisions"] * 4)
         return dict(job=token, status=status, policy_sha256=job["policy_sha256"],
-                    seeds=job["seeds"], starts=start_conditions(self.broker.profile, job["seeds"]),
+                    seeds=job["seeds"], starts=start_conditions(self.broker.contract, job["seeds"]),
                     workers=job["workers"],
                     max_decisions=job["max_decisions"], fold=job["fold"],
                     episodes=panel["episodes"], scoring=panel["scoring"],

@@ -13,7 +13,7 @@ These links identify the sources; they do not authorize external browsing during
 this isolated run. The playable instructions are supplied here in full.
 
 **Applicability:** every original-manual claim is unverified for JAXAtari.
-The action numbering and available observations are defined in TOOLS.md.
+CONDITIONS.md lists the action IDs and SCHEMA.md describes the observations.
 The source itself disagrees about torch reward: the description says 300,
 the scoring table says 3000. Both figures are retained; neither is a measured
 JAXAtari result. Console setup/reset instructions do not override the tool API.

@@ -163,18 +163,18 @@ def build_prompt(brief, feedback):
     return prompt
 
 
-def _asset(profile, name):
+def _asset(contract, name):
     from ..resources import asset
     from ..backends.foundation_codex_context import CATALOG_SHA256, QUALIFICATION_SHA256
     name, digest = {"model_catalog": ("trusted/learner-model-catalog.json", CATALOG_SHA256),
                     "qualification": ("trusted/learner-context-qualification.json", QUALIFICATION_SHA256)}[name]
-    path = asset(profile, name)
+    path = asset(contract, name)
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("selected generation asset changed: " + name)
     return path
 
 
-def inspect_selection(profile, *, executable, auth_file, model, reasoning_effort):
+def inspect_selection(contract, *, executable, auth_file, model, reasoning_effort):
     """Read-only source qualification; credentials are paths, never inspected."""
     executable = Path(executable).resolve(strict=True)
     auth_file = Path(auth_file).absolute()
@@ -182,7 +182,7 @@ def inspect_selection(profile, *, executable, auth_file, model, reasoning_effort
         raise ValueError("explicit executable Codex selection required")
     if model != "gpt-6.1-sol" or reasoning_effort != "xhigh":
         raise ValueError("current paper search freezes gpt-6.1-sol/xhigh")
-    catalog, qualification = _asset(profile, "model_catalog"), _asset(profile, "qualification")
+    catalog, qualification = _asset(contract, "model_catalog"), _asset(contract, "qualification")
     accepted = _json(qualification.read_bytes())
     digest = hashlib.sha256(executable.read_bytes()).hexdigest()
     if (digest != accepted["cli_sha256"] or hashlib.sha256(catalog.read_bytes()).hexdigest()
@@ -202,14 +202,14 @@ def inspect_selection(profile, *, executable, auth_file, model, reasoning_effort
 
 class FreshCodexGenerator:
     """Explicit source-qualified learner dependency, fresh HOME and one start."""
-    def __init__(self, profile, config):
-        self.profile, self.config = copy.deepcopy(profile), copy.deepcopy(config)
+    def __init__(self, contract, config):
+        self.contract, self.config = copy.deepcopy(contract), copy.deepcopy(config)
         self.active = self.capture = None
         self.active_directory = None
         self.closed = False
 
     def validate(self):
-        selected = inspect_selection(self.profile, **{key: self.config[key] for key in
+        selected = inspect_selection(self.contract, **{key: self.config[key] for key in
             ("executable", "auth_file", "model", "reasoning_effort")})
         if selected != self.config:
             raise ValueError("generation runtime changed after reservation")

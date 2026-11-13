@@ -1,7 +1,0 @@
-{
-  "starts": {
-    "fixed": 1
-  },
-  "frames": 800000,
-  "metric": "horizon_return"
-}

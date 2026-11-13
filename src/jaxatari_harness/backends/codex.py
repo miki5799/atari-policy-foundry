@@ -98,7 +98,7 @@ class CodexBackend:
         if prepared is None or prepared[:3] != (recipe.sha256, capsule, private):
             raise RuntimeError("matching CodexBackend.prepare is required before learning")
         _, _, _, public_python, command, environment, learner_context = prepared
-        profile = recipe.contract
+        contract = recipe.contract
         status_path = private / "learner-status.json"
         child = None
         capture = None
@@ -117,15 +117,15 @@ class CodexBackend:
         try:
             from ..foundation_telemetry import NativeCapture
             deadline = broker.deadline
-            start = deadline - profile["learning_seconds"]
+            start = deadline - contract["learning_seconds"]
             if time.time() >= deadline:
                 raise TimeoutError("learning deadline reached before learner launch")
             write_json(private / "capsule-inputs.json", {
                 str(path.relative_to(capsule)): learner_runtime.sha(path)
                 for path in capsule.rglob("*") if path.is_file() and ".git" not in path.parts})
             launch_record = {
-                "command": command, "prompt": PROMPT, "model": profile["model"],
-                "reasoning_effort": profile["reasoning_effort"], "started_at": utc(start),
+                "command": command, "prompt": PROMPT, "model": contract["model"],
+                "reasoning_effort": contract["reasoning_effort"], "started_at": utc(start),
                 "cli_sha256": self.executable_sha256,
                 "cli_selected_path": str(self.executable),
                 "cli_executable_path": str(self.executable_target), "learner_python": public_python}

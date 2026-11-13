@@ -8,6 +8,8 @@ import os
 import random
 
 from ..installation import local_root
+from ..resources import game_spec
+from .actions import ACTION_NAMES
 LOCAL = local_root()
 os.environ["JAX_PLATFORMS"] = "cpu"
 os.environ.setdefault("MPLCONFIGDIR", str(LOCAL / "matplotlib"))
@@ -17,8 +19,6 @@ import jax.numpy as jnp
 import numpy as np
 from .projection import Projector
 
-ACTION_NAMES = ("NOOP", "FIRE", "UP", "RIGHT", "LEFT", "DOWN", "UPRIGHT", "UPLEFT", "DOWNRIGHT", "DOWNLEFT", "UPFIRE", "RIGHTFIRE", "LEFTFIRE", "DOWNFIRE", "UPRIGHTFIRE", "UPLEFTFIRE", "DOWNRIGHTFIRE", "DOWNLEFTFIRE")
-from ..resources import game_spec
 
 class RuntimeState(NamedTuple):
     native: Any
@@ -92,25 +92,15 @@ class Runtime:
         self._noop_range = startup['noop_native_frames']
         self.game = game
         self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), binding['runtime_class'])()
-        actual = np.asarray(self._env.action_set if game == "mspacman" else self._env.ACTION_SET).tolist()
-        expected = [0,2,3,4,5,6,7,8,9] if game in ("mspacman", "asterix") else [0, 1, 3, 4, 11, 12] if game == "pong" else list(range(6)) if game == "kingkong" else list(range(18))
-        if actual != expected: raise RuntimeError("unexpected upstream action mapping")
-        # Pong's ALE RIGHT/LEFT mean paddle up/down. Unused vertical bits are ignored.
-        # Keep a common full ALE action vocabulary; translate to compact native indices.
-        mapping = [0,1,0,2,3,0,2,3,2,3,1,4,5,1,4,5,4,5] if game == "pong" else list(range(18))
-        # Unlike Pong, pinned Ms. Pac-Man step consumes ALE IDs directly,
-        # despite its compact action_space description. FIRE has no game meaning.
-        if game == "mspacman":
-            mapping = [0,0,2,3,4,5,6,7,8,9,2,3,4,5,6,7,8,9]
-        if game == "kingkong":
-            # Fire wins over direction; diagonals use their vertical component.
-            mapping = [0,1,2,3,4,5,2,2,5,5,1,1,1,1,1,1,1,1]
-        if game == "asterix":
-            # Source v2 binding repairs only this instance's compact decoding;
-            # the pinned upstream source/other game instances remain unchanged.
-            self._env.ACTION_SET = jnp.arange(9, dtype=jnp.int32)
-            mapping = [0,0,1,2,3,4,5,6,7,8,1,2,3,4,5,6,7,8]
-        self._action_map = jnp.array(mapping, dtype=jnp.int32)
+        actions = binding.get('actions', {})
+        attribute = actions.get('attribute', 'ACTION_SET')
+        identity = list(range(len(ACTION_NAMES)))
+        if np.asarray(getattr(self._env, attribute)).tolist() != actions.get('expected', identity):
+            raise RuntimeError("unexpected upstream action mapping")
+        if 'override' in actions:
+            # Repair compact native decoding on this instance only.
+            setattr(self._env, attribute, jnp.array(actions['override'], dtype=jnp.int32))
+        self._action_map = jnp.array(actions.get('mapping', identity), dtype=jnp.int32)
         self._sensor = Projector(game, self._env)
         self._pack = self._sensor.pack
         self._decode = self._sensor.decode

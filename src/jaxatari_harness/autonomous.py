@@ -49,8 +49,8 @@ class AutonomousRun:
 
     def prepare(self, recipe):
         self.recipe = recipe
-        self.profile = recipe.contract
-        if self.profile['controller'] != 'autonomous':
+        self.contract = recipe.contract
+        if self.contract['controller'] != 'autonomous':
             raise ValueError('autonomous controller required')
         if self.reservation is None:
             self.directory.mkdir(parents=True, exist_ok=False)
@@ -69,10 +69,10 @@ class AutonomousRun:
     def learn(self):
         self.backend.prepare(self.recipe, self.capsule, self.private)
         self.runtime_identity = self.identity_provider()
-        if self.profile.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.profile['upstream_commit']:
+        if self.contract.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.contract['upstream_commit']:
             raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
-        storage, telemetry = bounded_resources(self.profile)
+        storage, telemetry = bounded_resources(self.contract)
         if telemetry is not None:
             from .foundation_telemetry import BoundedEventWriter
             self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage,
@@ -80,7 +80,7 @@ class AutonomousRun:
                 budget=lambda: self.broker.status() if self.broker is not None else None,
                 run_id=self.directory.name)
         self.broker = Broker(self.recipe, self.capsule, self.private,
-                             time.time()+self.profile['learning_seconds'],
+                             time.time()+self.contract['learning_seconds'],
                              runtime=self.runtime, policy_factory=self.policy_factory,
                              runtime_identity=self.runtime_identity, telemetry=self.telemetry)
         write_json(self.private/'status.json', {'state':'learning'})
@@ -111,7 +111,7 @@ class AutonomousRun:
             policy_error = submitted['policy_error']
             reason = 'accepted_submission'
         else:
-            policy_error = stage_policy(self.capsule, staged, policy_contract=self.profile['policy_format'])
+            policy_error = stage_policy(self.capsule, staged, policy_contract=self.contract['policy_format'])
             reason = 'budget_stop' if self.outcome.deadline_reached else 'learner_exit'
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
         if submitted is not None:
@@ -133,7 +133,7 @@ class AutonomousRun:
             self.completion_evidence['ledger_sha256'] = digest
         policy = self.frozen/'policy.py'
         self.frozen_policy = FrozenPolicy(str(policy), self.policy_manifest['packed_sha256'],
-                                          self.profile['policy_format'])
+                                          self.contract['policy_format'])
         write_json(staged/'freeze.json', {'recipe_sha256':self.recipe.sha256,
             'policy_sha256':self.frozen_policy.sha256,'policy_manifest':self.policy_manifest,
             'learning_budget':self.budget,'learner_exit_code':self.outcome.exit_code,

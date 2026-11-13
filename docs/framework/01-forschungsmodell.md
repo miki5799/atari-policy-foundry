@@ -72,8 +72,8 @@ keine bereits abgeschlossenen Bewertungen des vollständigen Lernziels.
 ## Zwei Controller
 
 Der autonome Controller lässt einen Learner innerhalb seines Budgets arbeiten.
-Die externe Suche ist dagegen ein eigenes, derzeit auf King Kong beschränktes
-Experiment: vier werkzeugfreie Generierungsgelegenheiten, private A-/V-Panels
+Die externe Suche verwendet vier werkzeugfreie Generierungsgelegenheiten,
+private A-/V-Panels
 und externe Auswahl. `independent` erzeugt unabhängige Kandidaten; `revision`
 darf eigenen vorherigen Code und dessen A-Mittelwert verwenden. Das ist keine
 weitere interaktive Werkzeugstufe.

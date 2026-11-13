@@ -8,9 +8,10 @@ import math
 
 def start_conditions(contract, seeds):
     """Public pairing identity for fixed starts under the current reset protocol."""
+    ordered = sorted(seeds)
     return {
-        'seeds': sorted(seeds),
-        'environment_seeds': [contract.get('evaluation_start_seed', seed) for seed in sorted(seeds)],
+        'seeds': ordered,
+        'environment_seeds': ordered,
         **{key: contract.get(key) for key in (
             'game', 'upstream_commit', 'action_repeat', 'sticky_probability',
             'startup',
@@ -18,13 +19,18 @@ def start_conditions(contract, seeds):
     }
 
 
-def score_panel(rows, seeds, *, metric, frames=None):
+def validate_return(metric, frames, *, label='scoring'):
     if metric not in ('horizon_return', 'episode_return'):
-        raise ValueError('explicit horizon_return or episode_return required')
+        raise ValueError(label + '.metric must be horizon_return or episode_return')
     if metric == 'horizon_return' and (type(frames) is not int or frames <= 0 or frames % 4):
-        raise ValueError('horizon_return requires a positive repeat-four frame horizon')
+        raise ValueError(label + '.frames must be a positive integer divisible by action repeat four')
     if metric == 'episode_return' and frames is not None:
-        raise ValueError('episode_return has no scoring horizon')
+        raise ValueError(label + '.frames is only for horizon_return')
+
+
+def score_panel(rows, seeds, *, metric, frames=None, cap_frames=None):
+    validate_return(metric, frames)
+    limit = frames if metric == 'horizon_return' else cap_frames
     if not seeds or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds) or len(set(seeds)) != len(seeds):
         raise ValueError('explicit distinct uint32 panel starts required')
     episodes = []
@@ -39,7 +45,7 @@ def score_panel(rows, seeds, *, metric, frames=None):
                        (decisions > 0 and (decisions - 1) * 4 < policy_frames <= decisions * 4)))
         reached = natural or (metric == 'horizon_return' and horizon and
                               policy_frames == frames and decisions * 4 == frames)
-        if metric == 'horizon_return' and policy_frames > frames:
+        if limit is not None and policy_frames > limit:
             reached = False
         value = row.get('return')
         valid = (row.get('status') == 'completed' and not row.get('error') and not row.get('cleanup_error')
@@ -61,7 +67,8 @@ def score_panel(rows, seeds, *, metric, frames=None):
     return {'status': 'completed' if complete else 'completed_with_limitations',
             'episodes': episodes, 'expected_episodes': len(seeds),
             'episode_end_counts': dict(Counter(row['episode_end'] for row in episodes)),
-            'scoring': {'metric': metric, 'frames': frames, 'status': 'complete' if complete else 'incomplete',
+            'scoring': {'metric': metric, 'frames': frames,
+                        **({'cap_frames': cap_frames} if cap_frames is not None else {}), 'status': 'complete' if complete else 'incomplete',
                         'primary_mean': mean if complete else None, 'planned_denominator': len(seeds),
                         'valid_n': len(values),
                         'available_case_mean': mean, 'available_case_scope': 'Descriptive subset only',

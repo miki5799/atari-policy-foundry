@@ -44,9 +44,9 @@ def _assets(contract):
     return paths
 
 
-def inspect(profile, config, *, require_auth=False, parent_environment=None):
+def inspect(contract, config, *, require_auth=False, parent_environment=None):
     """Source identity gate before allocation and again during preparation."""
-    paths = _assets(profile)
+    paths = _assets(contract)
     executable = Path(config["codex_executable"]).expanduser().resolve(strict=True)
     if not executable.is_file() or not os.access(executable, os.X_OK):
         raise ValueError("Codex executable is not an executable file: " + str(executable))
@@ -75,11 +75,11 @@ def inspect(profile, config, *, require_auth=False, parent_environment=None):
     return identity
 
 
-def prepare(profile, config, private, *, parent_environment=None, copy_auth=True):
+def prepare(contract, config, private, *, parent_environment=None, copy_auth=True):
     """Source fresh private CODEX_HOME and persistent session; auth is never hashed."""
-    paths = _assets(profile)
+    paths = _assets(contract)
     parent = dict(os.environ if parent_environment is None else parent_environment)
-    identity = inspect(profile, config, require_auth=copy_auth, parent_environment=parent)
+    identity = inspect(contract, config, require_auth=copy_auth, parent_environment=parent)
     home = Path(private).resolve() / "codex-home"
     home.mkdir(mode=0o700, parents=False, exist_ok=False)
     copied_catalog = home / "model-catalog.json"
