@@ -48,7 +48,6 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32):
         "log_bytes":log_bytes, "event_slots":event_slots, "streams":streams,
         "max_event_bytes":16384, "control_bytes":64*1024,
         "native_stdout_bytes":256*MiB, "native_stderr_bytes":16*MiB,
-        "archive_reserve_bytes":(log_bytes+272*MiB)*9//8 + 64*MiB,
         "admission":"conservative-nonrefundable-worst-case-event-slots",
         "write_failure":"terminal-poison-preserve-accounted-effects",
         "disk_admission":"conservative-current-free-space-not-exclusive-reservation"}
@@ -96,7 +95,7 @@ def ensure_disk(private, selected, storage_config):
         if used_native > selected[key]: raise TelemetryQuotaError("Native telemetry byte ceiling exceeded")
         native_remaining += selected[key]-used_native
     required = (max(0, storage_config["database_bytes"]-db_used) + db_reserve
-        + native_remaining + selected["log_bytes"]-used + selected["control_bytes"] + selected["archive_reserve_bytes"])
+        + native_remaining + selected["log_bytes"]-used + selected["control_bytes"])
     free = shutil.disk_usage(existing).free
     if free < required: raise TelemetryQuotaError("Insufficient free disk for declared DB and telemetry headroom")
     return {"required_free_bytes":required,"observed_free_bytes":free,"exclusive_host_reservation":False}
