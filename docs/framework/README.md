@@ -16,8 +16,7 @@ für ein Atari-Spiel entwickelt. Der Forscher bestimmt die Bedingungen; der
 Learner erhält eine abgegrenzte Arbeitsumgebung und öffentliche Werkzeuge.
 Nach der Abgabe kann die eingefrorene Policy unabhängig bewertet werden.
 
-**Geltungsbereich:** der ausführbare Stand im gleichen Quellbaum auf
-`work/redesign-core-20261111`. Die Kapitel sind für die Koordination geschrieben.
+Die Kapitel beschreiben den ausführbaren Stand im gleichen Quellbaum.
 Unabhängige Learner erhalten ihre eigenen öffentlichen Instruktionen und Werkzeuge.
 
 ## In fünf Minuten verstehen
@@ -50,14 +49,9 @@ Bedingungen; eine belastbare Vergleichsstudie muss der Forscher weiterhin planen
 | Ein erstes Experiment portieren | [05 Betrieb und Portierung](05-betrieb-und-portierung.md) |
 | Den Code erweitern oder prüfen | [06 Codekarte](06-codekarte.md) |
 
-[Redaktionsplan und Grafikkonzept](00-REDAKTIONSPLAN.md) erklären den Aufbau.
-Jedes Kapitel nennt die maßgeblichen Quellmodule. Die Dokumentation lässt sich
-im Repository lesen; Mermaid-Diagramme benötigen einen entsprechenden Renderer.
-
-## Was diese Dokumentation nicht behauptet
-
-Ein im Compiler gültiges Rezept ist noch kein erfolgreich gestartetes Experiment.
-Ein synthetisch ausführbarer Pfad belegt noch keine zuverlässige Zusammenarbeit
-mit einem echten Learner und Simulator. Der normale Starter wählt standardmäßig
-lokales `main`; dieser Kandidat muss ausdrücklich ausgewählt werden. Die
-[Portierungsanleitung](05-betrieb-und-portierung.md) behandelt genau diese Grenze.
+Jedes Kapitel nennt die maßgeblichen Quellmodule. Der
+[Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)
+ordnet frühere Läufe ein. Die bisherigen Funktionsprüfungen nutzten synthetische
+Läufe und Paketinspektionen. Die Qualifikation mit echtem Learner und Simulator
+ist offen. Zur Auswahl der tatsächlich ausgeführten Quelle siehe
+[Portierung](05-betrieb-und-portierung.md).

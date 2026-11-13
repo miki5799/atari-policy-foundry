@@ -44,7 +44,8 @@ exklusive Namensraum beginnt bei 100.000.000. Der Broker reserviert frische
 Lernstarts bei Bedarf in Blöcken von 4.096 und gibt sie lokal aus.
 `private/learning-starts.json` hält beim Schließen fest, wie viele Starts er
 ausgegeben hat. Das Register behält alle reservierten Seeds einschließlich
-ungenutzter Blockreste und fehlgeschlagener Reservierungen. Eine fehlende Registry wird nicht als leere Registry ersetzt.
+ungenutzter Blockreste und fehlgeschlagener Reservierungen. Eine fehlende Registry
+wird nicht als leere Registry ersetzt.
 Fresh-Repeat verweist auf die ursprüngliche Train-History; freie fremde Seeds
 sind kein zulässiger Wiederholungszugang.
 
@@ -126,6 +127,19 @@ Ein lokaler Instrumententest trennt außerdem **Ausführungsstatus**, **Beobacht
 und **Urteil** (`pass`, `fail`, `unknown`). Ein ausbleibender Erfolg innerhalb
 eines kurzen Tests bedeutet nicht automatisch eine beobachtete Verletzung.
 Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
+
+## Frühere Ergebnisse mit dem neuen Vertrag vergleichen
+
+| Vertragsstelle | Änderung, die einen Vergleich beeinflusst |
+|---|---|
+| Journal und Kontext | Journal und Validation sind freiwillig für die Abgabe. Der optionale native OpenCode-Snapshot enthält bereits öffentlich beobachtete Ergebnisse. Ältere Kontextvarianten behalten ihre eigene Informationsgrenze. |
+| Spielstart | Zufällige 1–30 NOOPs sind Standard. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
+| Testhorizont | Die freien Nachfolger im Crosswalk setzen 12.000 native Policyframes für Entwicklungstests. Rollout-Nachfolger übernehmen die dokumentierte Testlänge. Der allgemeine Standard für `policy-tests` beträgt 100.000. |
+| Bewertung | Frische Panels verwenden getrennte Seeds. Development-Bewertungen sind diagnostisch. Der Hauptwert ist der Mittelwert des vollständigen Fresh-Panels; frühere Fixed- und IQM-Verfahren behalten ihren ursprünglichen Vertrag. |
+
+Für einen Vergleich die aufgelösten Rezepte und die tatsächlich ausgeführten
+Bedingungen heranziehen. Der [Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)
+verbindet frühere Evidenz mit möglichen neuen Rezepten.
 
 ## Transfer
 

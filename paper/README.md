@@ -37,6 +37,5 @@ git show origin/history/2026-10-08/jaxatari-scaffold-v4.1.4:research/jaxatari/an
 ```
 
 These drafts preserve their original scope. This documentation import ran no
-learners or evaluations and creates no new scientific claims. The
-[research lineage](../docs/RESEARCH_LINEAGE.md) and [current method note](../docs/METHOD.md)
-explain the project boundaries and remaining validation work.
+learners or evaluations and creates no new scientific claims. See the [project overview](../README.md) for the research
+scope and the [archive](../archive/README.md) for source provenance.

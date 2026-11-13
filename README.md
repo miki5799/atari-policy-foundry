@@ -2,26 +2,16 @@
 
 **Learning executable game policies through experiments, models and code.**
 
-Start on local `main` with [PROJECT_STATE.md](PROJECT_STATE.md) and
-[the developer workflow](AGENT_START.md). The common runtime automatically uses
-an immutable snapshot of committed main:
+A coding agent develops an executable Python policy by probing an Atari game,
+forming explanations and revising its code. We study how the tools, feedback and
+interaction budget shape that process and how the resulting policy performs under
+separate evaluation. JAXAtari and historical ALE/OCAtari results retain their own
+simulator and observation contracts.
 
-```sh
-python3 tools/run.py offers
-python3 tools/run.py inspect configs/runs/seaquest-free.json
-```
-
-A new game needs its trusted binding and one public manual/schema; capsules are
-composed from shared method components. Normal starts require no package build,
-installation, routing or profile approval. See [configuration](docs/RUN_CONFIGURATION.md),
-[supported conditions](docs/SUPPORTED_CONDITIONS.md) and [storage](docs/RUN_STORAGE.md).
-The [paper procedures](docs/PAPER_SCAFFOLDS.md) and older research records retain
-their dated exploratory scope. Historical foundries remain separate.
-
-An agent observes a game, proposes a policy, probes its mistakes and revises its
-Python code. This research explores how far that loop can go with a limited
-interaction budget, and where the simulator or evaluation contract changes the
-answer.
+Start with [current project state](PROJECT_STATE.md) and
+[working together](CONTRIBUTING.md). The [framework guide](docs/framework/README.md)
+describes the redesign in this source tree. The normal launcher uses committed
+local `main`; see [run storage](docs/RUN_STORAGE.md) for source selection.
 
 > **Retained overview snapshot · 13 October 2026.** Results are exploratory placeholders
 > for the final scientific protocols. The figures describe retained runs;
@@ -50,23 +40,16 @@ replays its original panel. Scores across games use different scales.
 | Start here | What it contains |
 |---|---|
 | [Results](results/README.md) | Episode distributions, six game pages, complete central-run inventory and qualifications |
-| [Method](docs/METHOD.md) | The learning loop, observation boundary and scaffold variants |
 | [Implementation snapshots](implementations/README.md) | Two small, pinned source selections for code review |
-| [Research lineage](docs/RESEARCH_LINEAGE.md) | Foundry scope, historical method studies and selected material formerly stored in NUDGE |
 | [Manuscript drafts](paper/README.md) | Proposed method and retrospective case studies, with their original limits |
 | [History & provenance](archive/README.md) | Preserved branches, original evidence and the scope of this cleanup |
-| [Working together](CONTRIBUTING.md) | Shared branch roles, local execution and publishing research artifacts |
 
 This repository concerns **coding-agent discovery of executable Atari policies**.
 NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain
 independent projects. The [selected historical imports](archive/nudge-foundry/README.md)
 preserve Foundry-related author material with exact source manifests.
 
-`main` is the same coordination and overview branch locally and on GitHub.
-[PROJECT_STATE.md](PROJECT_STATE.md) records current implementation and decisions;
-[BRANCHES.md](BRANCHES.md) maps the implementation and historical branches.
-Experiments run on the designated local research machine. Other environments
-can review code, propose changes and inspect the [retained run artifacts](results/runs/README.md).
-
-These result previews retain their dated selection criteria. Current studies,
-scientific limits and decisions are recorded in [PROJECT_STATE.md](PROJECT_STATE.md).
+The preview reports variation across episodes of each frozen policy. Its episode
+counts do not measure independent learner replication. The
+[recorded run artifacts](results/runs/README.md) carry the original source and
+evaluation details.

@@ -1,13 +1,26 @@
 # Repository onboarding
 
 `main` is the canonical coordination and common-core entry. Read
-[PROJECT_STATE.md](PROJECT_STATE.md), then [AGENT_START.md](AGENT_START.md) and
-only evidence relevant to the task. These rules also apply to maintenance.
+[PROJECT_STATE.md](PROJECT_STATE.md), then only evidence relevant to the task.
+Use [CONTRIBUTING.md](CONTRIBUTING.md) for branch and development workflow.
+These rules also apply to maintenance.
+
+## Research and engineering judgment
+
+- Prefer clear research questions and a small executable experiment that a
+  researcher can trace and change. Add machinery when a research question or
+  execution requirement calls for it.
+- Simplify the implementation while preserving meaningful experimental choices.
+  Make changes to information access, budget, policy identity, evaluation and
+  provenance explicit.
+- Match claims to evidence, including failures and limits. Keep earlier results
+  readable under their original contracts.
+
+## Repository rules
 
 - Inspect branch, working-tree status and registered worktrees before changing
-  checkouts. Preserve unrelated work. Develop common-core changes from main;
-  read [CONTRIBUTING.md](CONTRIBUTING.md) and [BRANCHES.md](BRANCHES.md) before
-  creating an implementation branch. Routine run selection needs no new checkout.
+  checkouts. Preserve unrelated work. Develop common-core changes from main.
+  Routine run selection needs no new checkout.
 - Normal new starts use `tools/run.py`, which selects committed local main and
   automatically exports/reuses an immutable source snapshot. Explicit fixed
   package tags use the same lifecycle. See [RUN_STORAGE.md](docs/RUN_STORAGE.md).

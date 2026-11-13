@@ -22,13 +22,15 @@ Quellpaket. Standard ist der Commit von lokalem `main`. Das Aufrufen von
 automatisch aus. Auch `inspect` und `export` laufen durch diese Quellauswahl.
 `execute` verwendet das Paket der vorhandenen Reservierung.
 
-Für die bewusste lokale Auswahl dieses Kandidaten bietet der Code:
+Für die bewusste lokale Auswahl eines anderen Quellstands den gewünschten
+Commit zuerst im entsprechenden Worktree prüfen. Das folgende Beispiel
+registriert den aktuellen Commit dieses Worktrees unter einem festen Tag:
 
 ```sh
-python3 tools/run.py package redesign-a490e98b --commit a490e98b
-python3 tools/run.py --package redesign-a490e98b offers
-python3 tools/run.py --package redesign-a490e98b inspect docs/framework/beispiele/free.json
-python3 tools/run.py --package redesign-a490e98b export docs/framework/beispiele/free.json /tmp/seaquest-redesign-capsule
+python3 tools/run.py package redesign-pilot --commit "$(git rev-parse HEAD)"
+python3 tools/run.py --package redesign-pilot offers
+python3 tools/run.py --package redesign-pilot inspect docs/framework/beispiele/free.json
+python3 tools/run.py --package redesign-pilot export docs/framework/beispiele/free.json /tmp/seaquest-redesign-capsule
 ```
 
 Diese Befehle sind Anleitungen, keine im Rahmen dieser Dokumentation erfolgte
@@ -64,7 +66,7 @@ Rezept garantiert nicht, dass ein Learner in der Zeit eine gültige Policy abgib
 Nach bewusster Auswahl von Forschungsbedingung, Budget und Laufidentität:
 
 ```sh
-python3 tools/run.py --package redesign-a490e98b reserve docs/framework/beispiele/portierung-pilot.json --run-id seaquest-redesign-pilot
+python3 tools/run.py --package redesign-pilot reserve docs/framework/beispiele/portierung-pilot.json --run-id seaquest-redesign-pilot
 # Der vorherige Befehl gibt das verbindliche Run-Verzeichnis aus.
 python3 tools/run.py execute /ABSOLUTER/PFAD/ZUM/RUN
 ```
@@ -84,8 +86,8 @@ Versuch braucht eine ausdrückliche neue Laufidentität und passende Reservierun
 ## Separate Evaluation
 
 ```sh
-python3 tools/evaluate.py --package redesign-a490e98b inspect docs/framework/beispiele/evaluation.json
-python3 tools/evaluate.py --package redesign-a490e98b reserve docs/framework/beispiele/evaluation.json --run /ABSOLUTER/PFAD/ZUM/LERNLAUF --evaluation-id seaquest-redesign-eval
+python3 tools/evaluate.py --package redesign-pilot inspect docs/framework/beispiele/evaluation.json
+python3 tools/evaluate.py --package redesign-pilot reserve docs/framework/beispiele/evaluation.json --run /ABSOLUTER/PFAD/ZUM/LERNLAUF --evaluation-id seaquest-redesign-eval
 python3 tools/evaluate.py execute /ABSOLUTER/PFAD/ZUR/EVALUATION
 ```
 
@@ -129,6 +131,9 @@ vorhandener Runs. Auch Compilerzulässigkeit prüft nicht alle wirtschaftlichen
 Fragen: Ein Budget kann für die gewünschte Anzahl kompletter Episoden zu klein
 sein. Modellverfügbarkeit, Laufzeitverhalten und Forschungsäquivalenz müssen am
 konkreten Portierungsfall beurteilt werden.
+
+[Run-Speicherung und Quellauswahl](../RUN_STORAGE.md) beschreiben Registry,
+Archivierung und gemeinsame Artefakte im Detail.
 
 **Quellen:** [run.py](../../tools/run.py), [evaluate.py](../../tools/evaluate.py),
 [Dispatcher](../../src/jaxatari_harness/launcher.py),

@@ -10,4 +10,4 @@ inspectable from other environments:
 The designated runner's `.local/jaxatari/run-registry.json` and current working
 ledger remain authoritative for execution. These snapshots do not allocate
 seeds, certify panel freshness, or replace missing local state. Do not reconstruct
-a registry as empty from a fresh clone. [Storage rules](../docs/STORAGE.md).
+a registry as empty from a fresh clone. [Storage rules](../docs/RUN_STORAGE.md).
