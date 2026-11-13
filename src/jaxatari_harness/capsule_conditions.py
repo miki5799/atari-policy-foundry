@@ -171,21 +171,10 @@ def document(contract):
             lines.append(scope)
         lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
                      'the last saved policy. Measured test prefixes and actual frame use are retained.')
-    evaluation = contract['evaluation']
-    lines += ['', '## Independent final evaluation', '']
-    if evaluation:
-        role, count = next(iter(evaluation['starts'].items()))
-        lines += [f'After freeze: {count} {role} starts scored on {_goal(evaluation)}.']
-        if (evaluation['metric'], evaluation.get('frames')) != (contract['objective']['metric'],
-                                                                contract['objective'].get('frames')):
-            lines.append('This final score differs from the learning objective stated above.')
-        if 'cap_frames' in evaluation:
-            lines.append(f'Episode cap: {evaluation["cap_frames"]:,} native policy frames. '
-                         'Reaching the cap ends the episode; its return up to the cap counts in full.')
-        lines.append('A complete fresh panel is needed for a primary mean. Development starts are diagnostic.')
-        if 'sticky' in evaluation or 'startup' in evaluation:
-            lines.append(f'Final sticky-action probability: {evaluation.get("sticky", contract["sticky_probability"])}. '
-                         f'Final startup NOOPs: {evaluation.get("startup", "noops" if noop_frames else "none")}.')
-    else:
-        lines += ['This run learns and freezes a policy. A final evaluation can be selected separately.']
+    lines += ['', '## Independent final evaluation', '',
+              'After learning, the frozen policy is evaluated separately on starts it has not seen. '
+              'That evaluation is configured outside this run and gives you no feedback.']
+    if contract['objective']['metric'] == 'episode_return':
+        lines.append('Episodes are capped at 108,000 native policy frames by default; '
+                     'reaching the cap ends the episode and its return up to the cap counts in full.')
     return '\n'.join(lines) + '\n'

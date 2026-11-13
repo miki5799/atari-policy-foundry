@@ -57,8 +57,9 @@ Venv-Symlink ist nicht generell dasselbe wie der Venv-Pfad.
 
 Das [Pilotrezept](beispiele/portierung-pilot.json) macht den technischen Umfang
 explizit: 600 Sekunden Lernzeit, 50.000 Lernframes, zwei feste Train-Starts,
-keine Validation, 12.000-Frame-Tests und anschließend zwei frische
-12.000-Frame-Evaluationsepisoden. Es ist ein Beispiel für eine kleine
+keine Validation und feste 12.000-Frame-Tests. Die
+[Pilotevaluation](beispiele/portierung-pilot-evaluation.json) bewertet danach
+zwei frische 12.000-Frame-Episoden. Es ist ein Beispiel für eine kleine
 Funktionsqualifikation, keine wissenschaftlich aussagekräftige Vergleichsstudie.
 Die Evaluation ist ein separater Aufwand zusätzlich zum Lernbudget. Auch dieses
 Rezept garantiert nicht, dass ein Learner in der Zeit eine gültige Policy abgibt.

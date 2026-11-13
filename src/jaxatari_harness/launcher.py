@@ -43,18 +43,16 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
 
 
 def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=None,
-                      identity_provider=None, evaluator=None):
+                      identity_provider=None):
     """Shared registered lifecycle; dependency injection is for synthetic checks."""
     from .preparation import load_reserved
     from .backends.factory import build_backend
     from .autonomous import AutonomousRun
-    from .evaluation import SubprocessFinalEvaluator
     from .terminal import execute_registered
     from .installation import install_root, local_root
     directory = Path(directory).resolve()
     recipe, reservation = load_reserved(directory)
     p = recipe.contract
-    evaluator = evaluator or SubprocessFinalEvaluator(reservation['python'])
     if identity_provider is None:
         from .identity import snapshot
         identity_provider = snapshot
@@ -72,16 +70,8 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
         run = AutonomousRun(directory, backend,
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
             identity_provider=identity_provider)
-    result = execute_registered(recipe, run, reservation)
-    protocol = p['evaluation']
-    if (protocol and result.get('status') in ('completed', 'completed_with_limitations')
-            and result.get('policy_status') != 'no_evaluable_policy'):
-        from . import assessments
-        evaluation = assessments.reserve(protocol, directory, reservation['run_id'] + '-evaluation',
-                                         python=reservation['python'])
-        assessments.execute(evaluation, evaluator=evaluator, identity_provider=identity_provider)
-        storage.atomic_json(directory / 'evaluation-link.json', {'path': str(evaluation)})
-    return result
+    # Evaluation is a separate, explicitly configured step (tools/evaluate.py).
+    return execute_registered(recipe, run, reservation)
 
 
 def execute_directory(directory, **dependencies):

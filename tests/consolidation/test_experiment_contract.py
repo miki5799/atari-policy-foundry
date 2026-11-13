@@ -314,15 +314,18 @@ assert.equal(calls, 4);
                             'starts': ({'mode': 'fresh'} if fresh else
                                        {'train': 2, 'validation_panels': 1, 'validation_size': 1}),
                             'budget': {'frames': 1000, 'seconds': 60},
-                            'evaluation': {**metric, 'starts': {'fresh': 1 if free else 2},
-                                           **({'startup': 'none'} if free else {})},
                         })
                         identity['upstream_commit'] = recipe.contract['upstream_commit']
                         directory = preparation.reserve(recipe, 'toy-' + tool,
                                                         executable=sys.executable, python=sys.executable)
                         backend, evaluator = Backend(), Evaluator()
-                        result = execute_directory(directory, backend=backend, evaluator=evaluator, runtime=Runtime(),
+                        result = execute_directory(directory, backend=backend, runtime=Runtime(),
                                                    policy_factory=Policy, identity_provider=lambda: dict(identity))
+                        self.assertFalse((directory.parent / (directory.name + '-evaluation')).exists())
+                        evaluation = assessments.reserve(
+                            {**metric, 'starts': {'fresh': 1 if free else 2}, **({'startup': 'none'} if free else {})},
+                            directory, directory.name + '-evaluation', python=sys.executable)
+                        assessments.execute(evaluation, evaluator=evaluator, identity_provider=lambda: dict(identity))
                         self.assertEqual(result['learner_status'], 'submitted')
                         tested = backend.result['test']
                         self.assertEqual(tested['policy_sha256'], result['policy_sha256'])

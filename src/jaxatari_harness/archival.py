@@ -16,7 +16,7 @@ CONTROL_FILES = frozenset({
     'archive.json', 'manifest.json', 'runtime-before.json', 'runtime-after.json',
     'run.json', 'study.json', 'capsule-manifest.json', 'policy-manifest.json',
     'public-history.sqlite.gz.manifest.json', 'budget-ledger.sqlite.gz.manifest.json',
-    'sqlite-archive-report.json', 'runtime.json', 'evaluation.json', 'evaluation-link.json',
+    'sqlite-archive-report.json', 'runtime.json', 'evaluation.json',
     'learner-status.json', 'learner-launch.json', 'terminal-report.json', 'closure.json',
 })
 # Backend homes and policy sources stay byte-exact; neither compression nor upload touches them.

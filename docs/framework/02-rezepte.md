@@ -46,7 +46,6 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
 | `learner.transport` | OpenCode: `"shell"` | `shell` oder `native` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `evaluation` | keine | Optionales Objekt für eine separate automatische Bewertung nach Freeze |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit
@@ -108,10 +107,11 @@ oder direkte Kompilieren dieser Dateien nicht aus.
 }
 ```
 
-Dieses Objekt kann als `evaluation` in ein Lernrezept eingebettet oder separat
-an `tools/evaluate.py` gegeben werden. Ohne eingebettete Evaluation endet der
-Lernlauf mit dem Freeze. Eine automatische Evaluation setzt einen geeigneten
-Lernabschluss und eine auswertbare Policy voraus.
+Dieses Objekt gehört nicht zum Lernrezept. Ein Lernlauf endet mit dem Freeze;
+die Evaluation wird danach ausdrücklich mit `tools/evaluate.py` und einer eigenen
+Konfiguration reserviert und ausgeführt. So beschreibt das Lernrezept nur, was
+der Learner erlebt, und eine Policy kann mehrfach und unterschiedlich bewertet
+werden, etwa auf einer Spielvariante.
 
 | Feld | Regel |
 |---|---|
@@ -135,7 +135,7 @@ und Vergleichbarkeit stehen in [Kapitel 04](04-ausfuehrung-und-evidenz.md).
 ## Sonderfall externe Suche
 
 Bei `search: independent` oder `search: revision` sind ausschließlich `task`,
-`search`, `learner`, `budget` und `evaluation` erlaubt. Die Generierung
+`search`, `learner` und `budget` erlaubt. Die Generierung
 erhält die öffentlichen Spiel- und Beobachtungsdokumente des gewählten Spiels
 sowie die aufgelösten Run-Bedingungen. `learner` enthält nur `model` und
 `reasoning`. Frühere King-Kong-Ergebnisse behalten ihr eigenes, im

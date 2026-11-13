@@ -113,9 +113,9 @@ keine auswertbare Policy. Journal und benutzte Validation sind keine Pflicht.
 
 Der Freeze speichert Rezept- und Policyhash, Quellenmanifest, Abschlussgrund und
 Budgetstand. Eine unabhängige Evaluation verifiziert diese Quelle und hat eine
-eigene Reservierung, Konfiguration und Ergebnisablage. Ein eingebetteter
-Evaluationsauftrag wird erst nach geeignetem Lernabschluss ausgeführt;
-`evaluation-link.json` verbindet den Lernlauf mit dieser Bewertung.
+eigene Reservierung, Konfiguration und Ergebnisablage. Sie wird nach dem
+Lernlauf ausdrücklich mit `tools/evaluate.py` gestartet und verweist über ihre
+Reservierung auf den Elternlauf.
 
 ## Resultate lesen
 
@@ -186,7 +186,6 @@ vom Entwicklungsworktree. Für autonome Läufe sind besonders wichtig:
       policy-sources/         lesbare Originalquellen
       policy-manifest.json    Dateihashes
       freeze.json             Herkunft und Abschluss
-  evaluation-link.json        falls automatische Bewertung erfolgreich angelegt/ausgeführt
 ```
 
 Weitere private Historien, Job- und Backendartefakte werden während der Arbeit

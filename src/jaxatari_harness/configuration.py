@@ -1,4 +1,4 @@
-"""Grouped research inputs, one defaults resolver, independent evaluations."""
+"""Grouped research inputs and one defaults resolver; evaluations are configured separately."""
 from copy import deepcopy
 from hashlib import sha256
 
@@ -168,7 +168,7 @@ def _autonomous(config, contract):
 
 
 def _search(config, contract):
-    _object(config, {'task', 'search', 'learner', 'budget', 'evaluation'}, {'task', 'search'})
+    _object(config, {'task', 'search', 'learner', 'budget'}, {'task', 'search'})
     arm = _choice(config['search'], ('independent', 'revision'), 'search')
     from .controllers.search_contracts import PANEL_FRAMES
     search = contract['search_contract'] = {
@@ -193,7 +193,7 @@ def _search(config, contract):
 
 def compile_run(config):
     _object(config, {'task', 'learner', 'tools', 'feedback', 'instructions', 'journal', 'starts',
-                     'tests', 'objective', 'budget', 'evaluation', 'search'}, {'task'})
+                     'tests', 'objective', 'budget', 'search'}, {'task'})
     task = config['task']
     _object(task, {'game', 'sticky', 'startup'}, {'game'}, 'task')
     game = task['game']
@@ -206,13 +206,11 @@ def compile_run(config):
     budget = _section(config, 'budget', DEFAULT_BUDGET)
     for key, value in budget.items():
         _positive(value, 'budget.' + key)
-    evaluation = config.get('evaluation')
     contract = {
         'game': game, 'controller': 'controlled-search' if search else 'autonomous',
         'action_repeat': 4, 'sticky_probability': sticky, 'upstream_commit': UPSTREAM_COMMIT,
         'startup': startup,
         'learning_native_frames': budget['frames'], 'learning_seconds': budget['seconds'],
-        'evaluation': validate_evaluation(evaluation) if evaluation is not None else None,
     }
     if search:
         _search(config, contract)

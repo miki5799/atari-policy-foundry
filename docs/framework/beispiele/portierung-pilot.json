@@ -15,11 +15,7 @@
     "frames": 50000,
     "seconds": 600
   },
-  "evaluation": {
-    "metric": "horizon_return",
-    "frames": 12000,
-    "starts": {
-      "fresh": 2
-    }
+  "tests": {
+    "frames": 12000
   }
 }
