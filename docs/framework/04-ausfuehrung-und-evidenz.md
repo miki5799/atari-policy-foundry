@@ -144,7 +144,7 @@ Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
 |---|---|
 | Journal und Kontext | Journal und Validation sind freiwillig für die Abgabe. Der optionale native OpenCode-Snapshot enthält bereits öffentlich beobachtete Ergebnisse. Ältere Kontextvarianten behalten ihre eigene Informationsgrenze. |
 | Spielstart | Zufällige 1–30 NOOPs sind Standard. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
-| Testhorizont | Die freien Nachfolger im Crosswalk setzen 12.000 native Policyframes für Entwicklungstests. Rollout-Nachfolger übernehmen die dokumentierte Testlänge. Der allgemeine Standard für `policy-tests` beträgt 100.000. |
+| Testhorizont | Die freien Nachfolger im Crosswalk setzen 12.000 native Policyframes für Entwicklungstests. Rollout-Nachfolger übernehmen die dokumentierte Testlänge. Neue Läufe lassen die Testlänge standardmäßig vom Learner wählen. |
 | Bewertung | Frische Panels verwenden getrennte Seeds. Development-Bewertungen sind diagnostisch. Der Hauptwert ist der Mittelwert des vollständigen Fresh-Panels; frühere Fixed- und IQM-Verfahren behalten ihren ursprünglichen Vertrag. |
 
 Für einen Vergleich die aufgelösten Rezepte und die tatsächlich ausgeführten

@@ -65,9 +65,11 @@ Nicht verwechseln:
 - **Lernziel / unabhängige Evaluation:** Return bis zum natürlichen Ende oder
   bis zu einem ausdrücklich benannten Horizont.
 
-Ein Learner kann auf natürlichen Episodenreturn optimieren und zunächst kurze
-12.000-Frame-Tests durchführen. Diese Tests sind dann begrenzte Messungen,
-keine bereits abgeschlossenen Bewertungen des vollständigen Lernziels.
+Ein Learner kann auf natürlichen Episodenreturn optimieren und dennoch kurze
+Tests wählen. Diese Tests sind dann begrenzte Messungen, keine abgeschlossenen
+Bewertungen des vollständigen Lernziels. Standardmäßig wählt der Learner die
+Länge jedes Tests selbst; wie er kurze und lange Tests verteilt, ist damit
+selbst eine Beobachtung.
 
 ## Zwei Controller
 

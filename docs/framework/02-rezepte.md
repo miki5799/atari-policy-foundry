@@ -35,7 +35,7 @@ Unbekannte Felder werden abgewiesen.
 | `starts.validation_panels` | `4` | Nichtnegative Zahl einmaliger Validation-Panels; 0 schaltet sie ab |
 | `starts.validation_size` | `4` | Positive Größe eines Validation-Panels |
 | `tests.mode` | interaktiv `"async"`, sonst `"sync"` | Gemeinsame Testausführung mit sofortiger Jobantwort oder Warten |
-| `tests.frames` | interaktiv `12000`, sonst `100000` | Positive native Framezahl, durch 4 teilbar, oder `"chosen"` |
+| `tests.frames` | `"chosen"` | Learner wählt die Länge jedes Tests; alternativ eine feste native Framezahl, durch 4 teilbar |
 | `objective.metric` | erforderlich | `episode_return` oder `horizon_return` |
 | `objective.frames` | nur für Horizont erforderlich | Positive native Framezahl, durch 4 teilbar |
 | `budget.frames` | `1000000` | Positives gemeinsames Lern-Framebudget, einschließlich Startarbeit |
@@ -69,10 +69,11 @@ bereits praktisch qualifiziert wurde.
   Es gibt dann keine separate Validation. Feste Startzahlen zusammen dürfen
   höchstens 100.000 ergeben; ihre IDs werden fortlaufend ab 0 aufgebaut.
 - `tests.frames: chosen` verlangt beim einzelnen Test `decisions=N`.
-- Policytests dürfen weniger messen als das Lernziel zählt, etwa 12.000 Frames bei
-  `episode_return`. Das ist gewollt: ganze Episoden bis 108.000 Frames würden das
-  Lernbudget schnell aufbrauchen. Die Capsule nennt diese Lücke dann ausdrücklich,
-  ebenso eine Abweichung der finalen Bewertung vom Lernziel.
+- Standardmäßig legt der Learner die Länge jedes Tests selbst fest. So lässt sich
+  beobachten, ob er kurze Tests für viele und vielfältige Erfahrungen und lange Tests
+  für ganze Episoden gezielt einsetzt. Ganze Episoden bis 108.000 Frames verbrauchen
+  schnell das Lernbudget. Misst ein Test weniger als das Lernziel zählt, nennt die
+  Capsule das ausdrücklich, ebenso eine Abweichung der finalen Bewertung.
   Entscheidungen und native Frames sind unterschiedliche Einheiten: regulär
   entsprechen N Entscheidungen höchstens 4N Policyframes.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.

@@ -26,8 +26,12 @@ def _test_scope(contract):
     """State plainly when policy tests measure less than the objective counts."""
     horizon, objective = contract['test_frames'], contract['objective']
     if horizon == 'chosen':
-        return ('You choose each policy test\'s length. A test shorter than the objective '
-                'measures only the opening part of what the objective counts.')
+        counted = ('the whole episode' if objective['metric'] == 'episode_return'
+                   else f'{objective["frames"]:,} native frames')
+        return ('You set the length of every policy test (`decisions=N`, N decisions of four native '
+                'frames each). Longer tests show more of an episode but use more of the learning '
+                'budget; shorter tests leave budget for more and more varied experience. The '
+                f'objective counts {counted}; a shorter test measures only its opening part.')
     if objective['metric'] == 'episode_return':
         return (f'Policy tests stop after {horizon:,} native frames, so their returns cover only the '
                 'opening part of an episode. The objective counts the whole episode. A policy that '
@@ -72,7 +76,8 @@ def tools(contract):
              'Python modules. Implement `make_policy()` or `Policy()`, then '
              '`act(observation)` and optionally `reset()`. Return an action ID or exact action name. '
              'See SCHEMA.md. The test and submission capture immutable policy sources.', '',
-             'Fixed test lengths are automatic. For a chosen horizon, pass `--decisions N`.']
+             ('Every policy test needs an explicit length: pass `--decisions N`.'
+              if contract['test_frames'] == 'chosen' else 'The test length is fixed by the run.')]
     fresh = contract['panels'].get('fresh')
     if fresh:
         lines.append('`python lab.py test --fresh N` draws N new Train episodes.')

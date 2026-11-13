@@ -151,8 +151,9 @@ def _autonomous(config, contract):
     journal = _choice(config.get('journal', 'off'), ('off', 'notes', 'structured'), 'journal')
     if journal == 'structured' and tools == 'policy-tests':
         raise ValueError('structured journal requires interactive tools')
+    # Learners choose each test's length by default; a fixed length stays selectable.
     tests = _section(config, 'tests', {'mode': 'sync' if tools == 'policy-tests' else 'async',
-                                      'frames': 100_000 if tools == 'policy-tests' else 12_000})
+                                      'frames': 'chosen'})
     mode = _choice(tests['mode'], ('sync', 'async'), 'tests.mode')
     if tools == 'policy-tests' and mode != 'sync':
         raise ValueError('policy-tests requires synchronous execution')
