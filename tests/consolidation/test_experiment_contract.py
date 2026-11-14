@@ -169,6 +169,36 @@ class Evaluator:
 
 
 class ExperimentContract(unittest.TestCase):
+    def test_dispatch_audit_identifies_allowed_and_rejected_operations(self):
+        recipe = compile_run({'task': {'game': 'seaquest'}, 'tools': 'free',
+                              'objective': {'metric': 'episode_return'}})
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            capsule, private = root / 'capsule', root / 'private'
+            export(recipe, capsule)
+            instance = open_broker(recipe, capsule, private, time.time() + 30,
+                                   runtime=Runtime, policy_factory=Policy)
+            requests = [({'op': 'status'}, True),
+                        ({'op': 'experiment', 'method': 'clone'}, False),
+                        ({'op': 'experiment', 'method': 'private\n' + 'x' * 200}, False)]
+            try:
+                for index, (request, accepted) in enumerate(requests):
+                    rid = f'{index:032x}'
+                    (capsule / 'mailbox/requests' / (rid + '.json')).write_text(json.dumps(request))
+                    self.assertTrue(instance.poll_once())
+                    response = json.loads((capsule / 'mailbox/responses' / (rid + '.json')).read_text())
+                    self.assertEqual(response['ok'], accepted)
+            finally:
+                instance.close()
+            events = [json.loads(line) for line in (private / 'telemetry-v2/events.jsonl').read_text().splitlines()]
+            for index, (request, accepted) in enumerate(requests):
+                related = [event for event in events if event['correlation'].get('request_id') == f'{index:032x}']
+                started = next(event['details'] for event in related if event['type'] == 'effect_started')
+                committed = next(event['details'] for event in related if event['type'] == 'effect_committed')
+                self.assertEqual(started, {'operation': request['op'],
+                                          'method': request.get('method') if index < 2 else None})
+                self.assertEqual(committed['succeeded'], accepted)
+
     def test_exports_keep_offer_and_public_inputs_aligned(self):
         with tempfile.TemporaryDirectory() as folder:
             for path in sorted((ROOT / 'configs/runs').glob('*.json')):

@@ -120,6 +120,13 @@ Reservierung auf den Elternlauf.
 
 ## Resultate lesen
 
+Die private Brokertelemetrie hält bei `effect_started` die begrenzten Felder
+`operation` und `method` fest. Über `request_id` verbindet man sie mit dem
+Erfolg oder Fehler in `effect_committed` und der veröffentlichten Antwort in
+`response_published`. Die Labels enthalten nur kurze Operationsnamen, keine
+Requestinhalte oder Policyquellen; ungültige Labels sind `null`. Frühere
+Quellpakete ohne diese Felder erlauben diesen direkten Berechtigungsaudit nicht.
+
 `episode_return` endet mit dem natürlichen Spielende oder an der Episodenkappe,
 standardmäßig nach 108.000 Policyframes. Wie im üblichen Atari-Protokoll zählt
 der Return bis zur Kappe als vollständiger Episodenwert; die Episode wird als

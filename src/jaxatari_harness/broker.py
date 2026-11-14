@@ -497,7 +497,11 @@ class Broker:
                         self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
                 storage.ensure_database_capacity(self.private, self.storage_contract)
-                self._telemetry_event("effect_started", boundary="broker_dispatch", correlation={"request_id": rid})
+                # Retain bounded dispatch labels, never request bodies or policy sources.
+                def label(value):
+                    return value if isinstance(value, str) and re.fullmatch(r"[a-z_]{1,32}", value) else None
+                self._telemetry_event("effect_started", boundary="broker_dispatch", correlation={"request_id": rid},
+                    operation=label(request.get("op")), method=label(request.get("method")))
                 dispatched = True
                 response = {"ok": True, "result": self.public_dispatch(request, rid)}
             except Exception as exc:

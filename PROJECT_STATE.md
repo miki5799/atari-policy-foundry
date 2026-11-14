@@ -30,8 +30,9 @@ New starts use `tools/run.py` on an immutable snapshot of committed local main.
 Historical runs keep their original contracts and results; none was migrated or
 restarted.
 
-Verification so far is synthetic: no real game, learner or evaluation run has gone
-through this contract, and no panel was consumed by building it.
+Live qualification is in progress on 14 November. The first pilot has exercised
+real Seaquest interaction and asynchronous policy tests; freeze and independent
+evaluation still need their completed evidence.
 
 ## In progress
 
@@ -40,15 +41,12 @@ through this contract, and no panel was consumed by building it.
 
 ## Open
 
-- **Live qualification.** A separately mandated real run on the redesigned core is
-  still needed. Until the work is merged, the installation selects main's earlier
-  preset core. Synthetic evidence must not be cited as qualification.
-  The first attempt on 13 November stopped before reserving: the Codex learner
-  context is pinned to `codex-cli 0.160.0`, and `codex` on `PATH` is `0.157.1`.
-  The pinned binary is on the machine at
-  `~/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex`
-  with the qualified hash; pass it with `--learner`. Through the package,
-  `inspect` of the pilot run and its evaluation resolves; nothing is reserved yet.
+- **Live qualification.** Authorized pilot `seaquest-redesign-pilot-20261114-01`
+  runs from package `redesign-pilot-20261113` with the pinned Codex 0.160.0 binary.
+  Its private telemetry omits dispatch operation/method labels. The branch adds
+  bounded labels to existing events; the immutable pilot keeps its original
+  source. Qualification must distinguish those source identities. Until merge,
+  the default launcher still selects main's earlier preset core.
 - **Documentation language.** The framework guide is German, most other documents
   are English. Not yet decided; translation is deferred.
 - **Learner design.** Test length and evaluation are settled. Remaining questions
