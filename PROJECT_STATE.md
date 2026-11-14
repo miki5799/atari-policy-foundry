@@ -30,9 +30,10 @@ New starts use `tools/run.py` on an immutable snapshot of committed local main.
 Historical runs keep their original contracts and results; none was migrated or
 restarted.
 
-Live qualification is in progress on 14 November. The first pilot has exercised
-real Seaquest interaction and asynchronous policy tests; freeze and independent
-evaluation still need their completed evidence.
+The Seaquest/free/Codex pilot completes learning, freeze and independent
+fresh-seed evaluation. See the [14 November qualification record](research/jaxatari/coordination/redesign-live-qualification-20261114/README.md)
+for source identities, checks and limits. The later private audit-label fix has
+synthetic evidence only.
 
 ## In progress
 
@@ -41,12 +42,13 @@ evaluation still need their completed evidence.
 
 ## Open
 
-- **Live qualification.** Authorized pilot `seaquest-redesign-pilot-20261114-01`
-  runs from package `redesign-pilot-20261113` with the pinned Codex 0.160.0 binary.
-  Its private telemetry omits dispatch operation/method labels. The branch adds
-  bounded labels to existing events; the immutable pilot keeps its original
-  source. Qualification must distinguish those source identities. Until merge,
-  the default launcher still selects main's earlier preset core.
+- **Adoption qualification.** The live pilot and its evaluation pass on package
+  `redesign-pilot-20261113`. The bounded dispatch-label fix is committed and
+  packaged as `redesign-pilot-20261114-audit`; its targeted synthetic check
+  passes. A second learner was not started at the user's usage limit. Decide
+  whether this metadata-only fix needs live requalification before merge.
+  The default route still selects main's earlier preset core. No merge or push
+  has occurred. Details and evidence are in the qualification record above.
 - **Documentation language.** The framework guide is German, most other documents
   are English. Not yet decided; translation is deferred.
 - **Learner design.** Test length and evaluation are settled. Remaining questions
