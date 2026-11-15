@@ -1,1 +1,0 @@
-{"status": "completed", "fold": "validation-a", "policy_sha256": "39586bb1b3f45b43329f0bf9760c9f996a4962effb66e416e7c8992f0ed30426", "budget": {"seconds_remaining": 6516.178265810013, "attempts_consumed": {"exploration": 1, "validation-a": 1, "validation-b": 0}}, "job": "7b79922cedf1358642e8292bc77021d3"}

@@ -102,13 +102,14 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are unimplemented proposals.
 - **Backlog notes (15 November).**
-  - Git retention: 103 commits cited by records are reachable from no ref, 89 of
-    them from 39 `history/2026-10-08` refs that no longer exist. Do not run
-    `git gc` or `git maintenance` until the
-    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) is
-    resolved. Its proposal for the remaining unmerged branches (drop 56 aliases
-    of history refs, replace the other names with archive tags) awaits a
-    decision.
+  - Git retention: the records that cited the 103 unreachable commits were
+    removed on 15 November (harness-causal, run-storage inventory, porting
+    matrix; still readable at commit `ed816101`), and no bundle or archive
+    repository is kept for them. Those commits and the 39 missing
+    `history/2026-10-08` refs are not preserved; a `git gc` may delete them. The
+    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) is a
+    dated record whose proposal for the remaining unmerged branches is
+    superseded by pruning on the user's decision.
   - External evaluation compute (GitHub Actions, Google Colab or similar) is
     needed later so that any game can be evaluated in reasonable time; the
     batched-evaluator and external-compute analyses are the starting points.

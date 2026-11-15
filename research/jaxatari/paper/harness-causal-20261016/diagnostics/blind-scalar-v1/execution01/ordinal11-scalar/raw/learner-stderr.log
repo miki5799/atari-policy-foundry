@@ -1,3 +1,0 @@
-2026-10-18T13:05:08.466525Z  WARN codex_models_manager::model_info: Unknown model gpt-5.6-luna is used. This will use fallback model metadata.
-2026-10-18T13:08:57.669257Z  WARN codex_sandboxing::violation: recorded sandbox violation: resource=filesystem backend=seatbelt reason=operation_not_permitted path=unknown
-2026-10-18T13:16:46.592822Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid patch: multiple operations target /Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/paper-blind-scalar-v1-20261018/runs/3da260efa58d4e91b57f7f445471f1cc/capsule/policy.py

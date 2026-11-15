@@ -77,21 +77,20 @@ claims no stronger than the evidence.
   worktree in the same step; do not leave either for later. Whenever branches
   or worktrees are touched, also prune those already merged into `main`. Before
   removing a worktree, check that it has no uncommitted or ignored-but-unique
-  files and no live process. Never delete `history/` or `history-local/` refs,
-  and delete an unmerged branch only on the user's decision.
+  files and no live process. Delete an unmerged branch only on the user's
+  decision.
 - Commit substantive work on the appropriate branch and state its limitations.
   Update PROJECT_STATE when the working picture changes. Run config, reservation, status and the
   generated index replace hand-maintained launch plans. Registry exports are
   read-only evidence, not allocation authority.
-- `history/` and `history-local/` refs are never rewritten or force-pushed.
-  Historical implementations remain separate unless explicitly integrated.
+- Historical implementations remain separate unless explicitly integrated.
   Cross-branch reading is allowed.
 - Keep the original Seaquest repository available for Claude Code. Imports are
   snapshots, not automatic synchronization. NUDGE and symbolic-ce-repair remain
   independent. Coordinator evidence is never discovery input.
 - Local/GitHub main share their coordination role. New local maintenance work
-  is not published without explicit instructions. Never force-push historical
-  snapshots or copy local credentials/assets into shared research records.
+  is not published without explicit instructions. Never copy local
+  credentials/assets into shared research records.
 
 A newer user instruction or declared run contract takes precedence. Carry current
 onboarding when working on older branches.

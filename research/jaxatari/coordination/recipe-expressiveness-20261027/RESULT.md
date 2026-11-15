@@ -21,10 +21,10 @@ liegende Bedingung braucht ein frei editierbares Feld.
 
 ## Evidenz und Geltungsbereich
 
-- [Historisches Inventar](../scaffold-porting-matrix-20261019/MATRIX.md),
-  insbesondere [CLASSIC](../scaffold-porting-matrix-20261019/CLASSIC.md),
-  [RECENT](../scaffold-porting-matrix-20261019/RECENT.md) und
-  [OPERATIONS](../scaffold-porting-matrix-20261019/OPERATIONS.md): belegte
+- [Historisches Inventar](https://github.com/miki5799/atari-policy-foundry/blob/ed816101583c7c8f02295d7d17bb0b8d34693b32/research/jaxatari/coordination/scaffold-porting-matrix-20261019/MATRIX.md),
+  insbesondere [CLASSIC](https://github.com/miki5799/atari-policy-foundry/blob/ed816101583c7c8f02295d7d17bb0b8d34693b32/research/jaxatari/coordination/scaffold-porting-matrix-20261019/CLASSIC.md),
+  [RECENT](https://github.com/miki5799/atari-policy-foundry/blob/ed816101583c7c8f02295d7d17bb0b8d34693b32/research/jaxatari/coordination/scaffold-porting-matrix-20261019/RECENT.md) und
+  [OPERATIONS](https://github.com/miki5799/atari-policy-foundry/blob/ed816101583c7c8f02295d7d17bb0b8d34693b32/research/jaxatari/coordination/scaffold-porting-matrix-20261019/OPERATIONS.md): belegte
   Unterschiede und genaue Quellpins; damalige Portierungsvorschläge bleiben
   historische Planungen. Kein aktueller Auftrag, alle Varianten nachzubauen.
 - Ausführbarer heutiger Vertrag:
@@ -95,7 +95,7 @@ lesbare Orientierung, aber kein Ersatz für eine versionierte Capability-Angabe.
 | Foundation, OpenCode, Pi, Journal | Dauerhafte Zustände, Budget-/Fehlerabschluss und Telemetrie einerseits; andere Agenten-Backends/Tooltransporte/Kontextansichten andererseits. Journal bindet akzeptierte Quellbytes und Abgabezustand verbindlich und ist damit mehr als Logging. |
 
 Quellen der Paper-/Search-Bedingungen: [PAPER_SCAFFOLDS](../../../../docs/PAPER_SCAFFOLDS.md),
-[RECENT](../scaffold-porting-matrix-20261019/RECENT.md),
+[RECENT](https://github.com/miki5799/atari-policy-foundry/blob/ed816101583c7c8f02295d7d17bb0b8d34693b32/research/jaxatari/coordination/scaffold-porting-matrix-20261019/RECENT.md),
 [information.py](../../../../src/jaxatari_harness/capabilities/information.py),
 [Search-Controller](../../../../src/jaxatari_harness/controllers/search.py)
 und die gleichnamigen JSON-Profile. Historische Fundorte sind Evidenz, keine

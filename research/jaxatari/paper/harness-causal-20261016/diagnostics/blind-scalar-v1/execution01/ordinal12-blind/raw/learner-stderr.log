@@ -1,2 +1,0 @@
-2026-10-18T13:21:21.920685Z  WARN codex_models_manager::model_info: Unknown model gpt-5.6-luna is used. This will use fallback model metadata.
-2026-10-18T13:29:41.461456Z  WARN codex_sandboxing::violation: recorded sandbox violation: resource=filesystem backend=seatbelt reason=operation_not_permitted path=unknown
