@@ -45,12 +45,11 @@ that uses each of these qualifies it.
 ## In progress
 
 - [Custom learner](docs/framework/07-custom-learner.md), Issue #10. The
-  topic branch exercises the shared lifecycle with scripted SIWC responses
-  and separate synthetic evaluation of the submitted source. The local
-  registration and renewal path has offline tests. Existing-account Codex
-  usage is a hard requirement. Exact quota semantics, live model and tool
-  compatibility, context capacity and pilot qualification remain open in the
-  [access discussion](https://github.com/miki5799/atari-policy-foundry/issues/10#issuecomment-6896144016).
+  [synthetic qualification](research/jaxatari/coordination/custom-harness-qualification-20261115/README.md)
+  covers the shared lifecycle, isolated account setup and immutable package.
+  The account owner still needs to consent and confirm use of the existing
+  Codex allowance with credit fallback disabled. The bounded model exchange,
+  context capacity and separate Seaquest qualification remain open.
   The proposed
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
   uses the existing fixed/chosen test-horizon contract.
