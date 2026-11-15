@@ -118,28 +118,27 @@ class Broker:
                 self.budget_ledger = None
             raise
         self._record_folds()
-        if self.telemetry is not None:
-            self.telemetry.budget = lambda: {**self.status(), "wall_deadline_unix": self.deadline}
-            try:
-                self._telemetry_event("broker_opened", boundary="broker_dispatch", resumed=False)
-            except BaseException as original:
-                # The lifecycle owns the writer. Release native/database owners
-                # without pretending a graceful finish after a failed open hook.
-                cleanup_errors = []
-                for call in (self.evaluations.close, lambda: self.experiments.close(commit=False), self.budget_ledger.close):
-                    try:
-                        call()
-                    except BaseException as error:
-                        cleanup_errors.append(type(error).__name__)
-                self.budget_ledger = None
-                self._closed = True
-                self.telemetry.budget = None
-                if cleanup_errors:
-                    original.add_note("Telemetry initialization cleanup errors: " + ",".join(cleanup_errors))
-                raise
+        self.telemetry.budget = lambda: {**self.status(), "wall_deadline_unix": self.deadline}
+        try:
+            self._telemetry_event("broker_opened", boundary="broker_dispatch", resumed=False)
+        except BaseException as original:
+            # The lifecycle owns the writer. Release native/database owners
+            # without pretending a graceful finish after a failed open hook.
+            cleanup_errors = []
+            for call in (self.evaluations.close, lambda: self.experiments.close(commit=False), self.budget_ledger.close):
+                try:
+                    call()
+                except BaseException as error:
+                    cleanup_errors.append(type(error).__name__)
+            self.budget_ledger = None
+            self._closed = True
+            self.telemetry.budget = None
+            if cleanup_errors:
+                original.add_note("Telemetry initialization cleanup errors: " + ",".join(cleanup_errors))
+            raise
 
     def require_telemetry(self):
-        if self.telemetry is not None and self._telemetry_error is None and self._external_telemetry_check is not None:
+        if self._telemetry_error is None and self._external_telemetry_check is not None:
             try:
                 self._external_telemetry_check()
             except Exception as original:
@@ -156,8 +155,6 @@ class Broker:
         self.require_telemetry()
 
     def _telemetry_event(self, *args, admission=None, **kwargs):
-        if self.telemetry is None:
-            return None
         self.require_telemetry()
         rid = kwargs.get("correlation", {}).get("request_id")
         admission = admission or self._dispatch_telemetry.get(rid)
@@ -167,8 +164,6 @@ class Broker:
             self.poison_telemetry(original)
 
     def _admit_telemetry(self, count):
-        if self.telemetry is None:
-            return None
         self.require_telemetry()
         try:
             return self.telemetry.admit(count)
@@ -237,8 +232,7 @@ class Broker:
                 "storage_contract": self.storage_contract,
                 "broker_database_bytes": storage.database_size(self.private),
                 "broker_close_errors": list(self._close_errors),
-                **({"telemetry_failure_type": type(self._telemetry_error).__name__ if self._telemetry_error is not None else None}
-                   if self.telemetry_contract is not None else {}),
+                "telemetry_failure_type": type(self._telemetry_error).__name__ if self._telemetry_error is not None else None,
                 "broker_state_contract": "ledger-history-v2"}
 
     def reserve(self, decisions, request_id):
@@ -252,12 +246,11 @@ class Broker:
             if time.time() >= self.deadline:
                 raise ExperimentError("learning deadline reached")
             lease = None
-            if self.telemetry is not None:
-                parent = self._dispatch_telemetry.get(request_id)
-                try:
-                    lease = parent.split(1) if parent is not None else self._admit_telemetry(1)
-                except Exception as original:
-                    self.poison_telemetry(original)
+            parent = self._dispatch_telemetry.get(request_id)
+            try:
+                lease = parent.split(1) if parent is not None else self._admit_telemetry(1)
+            except Exception as original:
+                self.poison_telemetry(original)
             if self.budget_ledger is not None:
                 try:
                     reservation = self.budget_ledger.reserve(frames, request_id)
@@ -276,19 +269,17 @@ class Broker:
         request_id = None
         with self.budget_lock:
             if self.budget_ledger is not None:
-                if self.telemetry is not None:
-                    row = self.budget_ledger.db.execute("SELECT request FROM reservations WHERE id=?", (reserved.token,)).fetchone()
-                    request_id = row[0] if row else None
+                row = self.budget_ledger.db.execute("SELECT request FROM reservations WHERE id=?", (reserved.token,)).fetchone()
+                request_id = row[0] if row else None
                 self.budget_ledger.settle(reserved, used, failed=failed)
                 self._sync_budget()
             else:
                 self.completed_frames += used
                 if not failed:
                     self.charged_frames -= reserved-used
-        if self.telemetry is not None:
-            lease = self._settlement_telemetry.pop(reserved.token, None)
-            self._telemetry_event("budget_settled", admission=lease, boundary="broker_dispatch", succeeded=not failed,
-                correlation={"request_id": request_id} if request_id else {}, commit_scope="budget_ledger_only")
+        lease = self._settlement_telemetry.pop(reserved.token, None)
+        self._telemetry_event("budget_settled", admission=lease, boundary="broker_dispatch", succeeded=not failed,
+            correlation={"request_id": request_id} if request_id else {}, commit_scope="budget_ledger_only")
 
     def reconcile(self, reserved, before):
         self.settle(reserved, self.runtime.total_native_frames - before)
@@ -334,7 +325,7 @@ class Broker:
                 attempt(lambda: atomic_json(self.private / "learning-starts.json", {
                     "reserved_ranges": self._fresh_blocks, "issued_starts": self._fresh_issued,
                 }))
-        if self.telemetry is not None and self._telemetry_error is None:
+        if self._telemetry_error is None:
             attempt(lambda: self._telemetry_event("broker_closed", boundary="broker_dispatch", succeeded=not errors))
         self._close_errors = [type(error).__name__ for error in errors]
         if errors:
@@ -482,8 +473,7 @@ class Broker:
                 continue
             dispatched = False
             request = {}
-            if self.telemetry is not None:
-                self._dispatch_telemetry[rid] = self._admit_telemetry(5)
+            self._dispatch_telemetry[rid] = self._admit_telemetry(5)
             try:
                 if path.is_symlink() or path.stat().st_size > 300_000:
                     raise ValueError("invalid request file")
@@ -491,10 +481,9 @@ class Broker:
                 if not isinstance(request, dict):
                     request = {}
                     raise ValueError("invalid request object")
-                if self.telemetry is not None:
-                    slots = self._settlement_slots(request)
-                    if slots:
-                        self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
+                slots = self._settlement_slots(request)
+                if slots:
+                    self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
                 storage.ensure_database_capacity(self.private, self.storage_contract)
                 # Retain bounded dispatch labels, never request bodies or policy sources.
