@@ -61,9 +61,9 @@ Erweiterungen als gewöhnlichen, lesbaren Python-Code nachvollziehbar.
   öffentlichen Auswahlmechanismus.
 - `free` liefert interaktive Sessions, aber keine Checkpoints. Der gemeinsame
   Client enthält trotzdem die Methoden; Zulässigkeit entscheidet die Operationstabelle.
-- Die generierte allgemeine Forschungsanweisung nennt `policy.py`; der
-  Werkzeugtext und die Implementierung erlauben auch `policy/`. Für die Abgabe
-  gilt die strengere Eindeutigkeitsregel: genau eine Auswahl.
+- `RUN.md` and `TOOLS.md` both name `policy.py` or a `policy/` directory; a
+  submission needs exactly one of them. `TOOLS.md` also states the limits on
+  active test jobs and workers (`Evaluations.MAX_ACTIVE_JOBS`, `WORKERS`).
 - Der Compiler setzt für autonome und Suchrezepte immer `python-bundle`; der
   isolierte Policy-Worker (`policy_process.py`, `policy_worker.py`) akzeptiert
   nur dieses Format. Die Policy-Bundlebibliothek enthält weiterhin einen

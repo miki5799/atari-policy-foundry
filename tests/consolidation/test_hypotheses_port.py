@@ -46,8 +46,6 @@ def measure(initial, rows, context):
             "position": rows[-1]["next_observation"]["episode_step"]
                         if len(rows) == context["requested_steps"] else None}
 
-probe = lab.request(op="probe", checkpoint=cp.id, actions=[[1], [2]])
-assert [branch[0]["reward"] for branch in probe["branches"]] == [1, 2]
 report = test_predictions(env, cp, [1] * 4,
                           {4: {"position": 4, "reward": 3, "terminated": True}},
                           measure=measure)
@@ -116,13 +114,6 @@ from repair import record_case, replay_case, test_decisions
 class Driver:
     def act(self, obs):
         return 1
-
-try:
-    lab.request(op="probe", checkpoint=cp.id, actions=[[1], [2]])
-except ValueError:
-    pass
-else:
-    raise AssertionError("instrument offer must not add the classic RPC")
 
 success = lambda context: context["step"] == 1
 violation = run_contract(env, Driver(), success=success, violation=success, max_steps=4)

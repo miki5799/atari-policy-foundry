@@ -156,7 +156,6 @@ Repeat-Zugang; Fresh-Policytests ziehen jeweils neue Starts.
 | Modul / Funktion | Zweck und wichtige Grenze |
 |---|---|
 | `predictions.test_predictions` | Vorab deklarierte Vorhersagen aus einem Checkpoint testen; nicht gemessene Ziele bleiben unbekannt |
-| Classic-`probe` | Aktionszweige aus einem Checkpoint über den Broker vergleichen |
 | `instruments.find_state` | Einen Zustand anhand öffentlicher Prädikate suchen; begrenzte erfolglose Suche ist kein Nichtexistenzbeweis |
 | `instruments.run_contract` | Erfolg und Verletzung lokal prüfen; beobachtete Verletzung hat Vorrang vor gleichzeitigem Erfolg |
 | `compare_policies` | Policyzweige mit expliziter Gedächtnisherkunft vergleichen |
@@ -178,8 +177,9 @@ automatisch die vollständige Abhängigkeit aller Python-Callbacks.
 
 ## Journal und OpenCode-Snapshot
 
-Bei `notes` bittet die Instruktion um Frage und Vorhersage vor einer Messung
-sowie Beobachtung und Konsequenz danach. Bei `structured` stehen die RPCs
+The instruction asks for a question and prediction before a measurement and the
+observation and consequence afterwards, for `notes` and for `structured` alike
+(`structured` words it for the journal tool). Only `structured` adds a tool: the RPCs
 `research/declare`, `research/result` und `research/context` zur Verfügung.
 Resultate verweisen auf gemessene Belege nach der Deklaration. Das strukturiert
 Herkunft, bestätigt aber nicht die Wahrheit einer Hypothese und blockiert die

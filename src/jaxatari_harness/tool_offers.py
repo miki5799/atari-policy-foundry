@@ -25,8 +25,6 @@ def operations(contract):
         rpc['experiment'] += CHECKPOINTS
         if contract['panels'].get('fresh'):
             rpc['experiment'] += ('repeat',)
-    if offer == 'classic':
-        rpc['probe'] = (None,)
     if contract['journal'] == 'structured':
         rpc['research'] = JOURNAL
     return rpc

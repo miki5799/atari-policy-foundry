@@ -76,7 +76,7 @@ class Journal:
         if len(self.receipts) >= self.MAX_RECEIPTS:
             return None  # never block environment access for bookkeeping quota
         receipt = "r-" + request_id
-        measured = (request.get("op") in ("evaluate", "probe") or
+        measured = (request.get("op") == "evaluate" or
                     (request.get("op") == "experiment" and request.get("method") == "steps") or
                     (request.get("op") == "evaluation" and result.get("status") == "completed"))
         execution_sequence = self.sequence + 1

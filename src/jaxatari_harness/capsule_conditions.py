@@ -1,5 +1,6 @@
 """English instructions and public values derived from the experiment."""
 from .environments.actions import ACTION_NAMES
+from .capabilities.evaluations import Evaluations
 from .tool_offers import operations
 
 
@@ -46,7 +47,8 @@ def instructions(contract):
     objective = _goal(contract['objective'])
     parts = ['# Research task',
              f'Write a Python policy for {contract["game"]} that maximizes {objective}. '
-             'Save your selected policy as policy.py, then run `python finish.py`.']
+             'Save your selected policy as policy.py or as a policy/ directory (see TOOLS.md), '
+             'then run `python finish.py`.']
     mode = contract['instructions']
     if mode == 'model':
         parts.append('Develop a useful model of the game mechanics. Choose experiments that distinguish '
@@ -64,6 +66,10 @@ def instructions(contract):
     if contract['journal'] == 'notes':
         parts.append('Keep a short research journal. Before a measurement, record the question and your '
                      'prediction. Afterward, record the observed result and the decision it informs.')
+    if contract['journal'] == 'structured':
+        parts.append('Keep a research journal with the journal operations in TOOLS.md. Before a '
+                     'measurement, declare the question and your prediction. Afterward, record the '
+                     'observed result and the decision it informs.')
     return '\n\n'.join(parts) + '\n'
 
 
@@ -86,9 +92,14 @@ def tools(contract):
                      'to select IDs or `--validation` to take the next available protected panel.')
     if 'evaluation' in rpc:
         lines.append('Tests return a background job. Use `python lab.py result ID` to retrieve it '
-                     'or `python lab.py cancel ID` to stop pending work. Completed results remain retrievable.')
+                     'or `python lab.py cancel ID` to stop pending work. Completed results remain retrievable. '
+                     f'At most {Evaluations.MAX_ACTIVE_JOBS} test jobs are active and {Evaluations.WORKERS} '
+                     'run at once; a further submission is refused until one finishes.')
     else:
         lines.append('Tests wait for completion.')
+    lines.append('`python lab.py status` shows the remaining budget and wall time'
+                 + ('; `environment.limits()` shows the session limits.' if contract['tools'] != 'policy-tests'
+                    else '.'))
     if contract['tools'] == 'policy-tests':
         feedback = {'blind': 'Feedback is admission and source identity.',
                     'scalar': 'Feedback includes scalar returns and episode completion for the selected panel.',
@@ -111,9 +122,6 @@ def tools(contract):
         if contract['tools'] in ('classic', 'instruments', 'hypotheses'):
             lines.append('Use `predictions.test_predictions` to test predeclared forecasts on '
                          'a restored checkpoint. The report distinguishes observed targets from unknown values.')
-        if 'probe' in rpc:
-            lines.append('Use `lab.request(op="probe", checkpoint=checkpoint.id, actions=[[0], [1]])` '
-                         'to compare action-only branches from a checkpoint.')
         if contract['tools'] in ('instruments', 'hypotheses'):
             lines.append('See INSTRUMENTS.md and REPAIR.md for executable public helpers.')
         if contract['tools'] == 'hypotheses':
