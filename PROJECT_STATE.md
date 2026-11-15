@@ -62,10 +62,13 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
   are English. Not yet decided; translation is deferred.
 - **Learner design.** Test length and evaluation are settled. Remaining questions
   on instructions and tools are unsettled; decisions go into the framework guide.
-- **Residue.** The unused `single-file` policy format in the policy worker,
-  placeholder learner fields in the search contract, always-true telemetry checks
-  in the broker, and the names `profile` (in `tools/run.py`) and `foundation`
-  (for the Codex learner context).
+- **Residue.** The `single-file` freeze path in `policy_bundle.py` (the worker
+  accepts only `python-bundle`; the file ships into every autonomous capsule,
+  so removing the path changes learner-visible bytes and needs a decision),
+  two always-true telemetry checks outside the broker
+  (`capabilities/evaluations.py`, `controllers/search_evaluator.py`), and the
+  names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
+  context).
 - **Historical runs.** The crosswalk maps retained runs to new configurations and
   marks divergences. Running or migrating historical conditions through this
   framework has not started.
