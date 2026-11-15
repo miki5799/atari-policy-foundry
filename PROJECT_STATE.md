@@ -84,6 +84,20 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
   [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are unimplemented proposals.
+- **Backlog notes (15 November).**
+  - Git retention: 103 commits cited by records are reachable from no ref, 89 of
+    them from 39 `history/2026-10-08` refs that no longer exist. Do not run
+    `git gc` or `git maintenance` until the
+    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) (branch
+    `work/branch-triage-20261115`) is resolved.
+  - External evaluation compute (GitHub Actions, Google Colab or similar) is
+    needed later so that any game can be evaluated in reasonable time; the
+    batched-evaluator and external-compute analyses are the starting points.
+  - Sticky actions: learners have used 0.25 or none and the framework does not
+    learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
+    results under sticky actions; not yet investigated.
+  - Case studies from earlier runs are used on the assumption that a rerun in this
+    framework would give similar results; a rerun is to do.
 - **Out of scope for now.** A direct LLM transport, further agent backends, new
   search strategies and Pi. Sticky actions during the start prelude are lower
   priority than the rest of the consolidation.
