@@ -1,6 +1,8 @@
 """Read bounded Responses SSE bytes through a single terminal event."""
 from dataclasses import dataclass
+from io import BytesIO
 
+from ...foundation_telemetry.telemetry import usage
 from .context import decode, InvalidResponse
 
 
@@ -81,3 +83,35 @@ def read_stream(source, limit):
             return Stream('terminal_response', bytes(received), response)
         fields.clear()
         event_name = None
+
+
+def completed_response(exchange, limit):
+    if len(exchange.payload) > limit:
+        return None, 'response_limit'
+    if exchange.outcome != 'terminal_response':
+        return None, exchange.outcome
+    stream = read_stream(BytesIO(exchange.payload), limit)
+    if stream.outcome != 'terminal_response':
+        return None, stream.outcome
+    response = stream.response
+    status = response.get('status')
+    if status == 'completed':
+        return response, None
+    if status == 'incomplete':
+        return response, 'incomplete_response'
+    return response, provider_error(response, 'provider_failed')
+
+
+def response_usage(response, synthetic):
+    reported = (response or {}).get('usage')
+    if not isinstance(reported, dict):
+        return usage()
+    values = {key: reported.get(key) for key in ('input_tokens', 'output_tokens', 'total_tokens')}
+    for field, key, target in (('input_tokens_details', 'cached_tokens', 'cached_input_tokens'),
+                               ('output_tokens_details', 'reasoning_tokens', 'reasoning_output_tokens')):
+        sub = reported.get(field)
+        if isinstance(sub, dict):
+            values[target] = sub.get(key)
+    values = {k: v for k, v in values.items() if type(v) is int and 0 <= v < 2**63}
+    origin = 'transport_synthetic' if synthetic else 'transport_reported'
+    return usage(values, origin=origin)

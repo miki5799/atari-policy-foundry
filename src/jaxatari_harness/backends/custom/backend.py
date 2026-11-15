@@ -1,5 +1,4 @@
 """A serial model/action loop on the existing autonomous broker lifecycle."""
-from io import BytesIO
 from pathlib import Path
 import shlex
 import sys
@@ -7,12 +6,11 @@ import time
 
 from ...autonomous import LearnerOutcome
 from ...broker import write_json
-from ...foundation_telemetry.telemetry import usage
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import context
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
-from .sse import provider_error, read_stream
+from .sse import completed_response, response_usage
 from .transport import Exchange, ResponsesAPI
 
 
@@ -72,38 +70,6 @@ def _wait(pending, stop, broker):
         broker.learner_checkpoint = None
         if not closed:
             close('coordinator_error')
-
-
-def _response(exchange, limit):
-    if len(exchange.payload) > limit:
-        return None, 'response_limit'
-    if exchange.outcome != 'terminal_response':
-        return None, exchange.outcome
-    stream = read_stream(BytesIO(exchange.payload), limit)
-    if stream.outcome != 'terminal_response':
-        return None, stream.outcome
-    response = stream.response
-    status = response.get('status')
-    if status == 'completed':
-        return response, None
-    if status == 'incomplete':
-        return response, 'incomplete_response'
-    return response, provider_error(response, 'provider_failed')
-
-
-def _usage(response, synthetic):
-    reported = (response or {}).get('usage')
-    if not isinstance(reported, dict):
-        return usage()
-    values = {key: reported.get(key) for key in ('input_tokens', 'output_tokens', 'total_tokens')}
-    for field, key, target in (('input_tokens_details', 'cached_tokens', 'cached_input_tokens'),
-                               ('output_tokens_details', 'reasoning_tokens', 'reasoning_output_tokens')):
-        sub = reported.get(field)
-        if isinstance(sub, dict):
-            values[target] = sub.get(key)
-    values = {k: v for k, v in values.items() if type(v) is int and 0 <= v < 2**63}
-    origin = 'transport_synthetic' if synthetic else 'transport_reported'
-    return usage(values, origin=origin)
 
 
 class CustomBackend:
@@ -238,7 +204,7 @@ class CustomBackend:
                     return Exchange('transport_interrupted')
 
                 stop, exchange = _wait(pending, cancel, broker)
-        response, reason = _response(exchange, limits['response_bytes'])
+        response, reason = completed_response(exchange, limits['response_bytes'])
         items = action = None
         if stop is None and reason is None:
             try:
@@ -248,7 +214,7 @@ class CustomBackend:
             except context.InvalidResponse:
                 reason = 'invalid_response'
         payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
-        observed_usage = _usage(response, self.synthetic)
+        observed_usage = response_usage(response, self.synthetic)
         transcript.append('model_exchange', attempt=attempt, transport_outcome=exchange.outcome,
             http_status=exchange.http_status, response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,

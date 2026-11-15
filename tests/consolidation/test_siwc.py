@@ -3,7 +3,11 @@ import base64
 import hashlib
 import http.client
 import importlib.util
+import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 from threading import Thread
 import time
@@ -11,7 +15,7 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from jaxatari_harness.backends.custom import siwc
+from jaxatari_harness.backends.custom import siwc, transport
 
 
 def grant(access='access-original', refresh='refresh-original', **extra):
@@ -44,6 +48,22 @@ class LocalAccount(unittest.TestCase):
         siwc._save(self.home, 'connection.json', {**row, 'scopes': ['openid']})
         with self.assertRaisesRegex(siwc.AccountError, 'lacks ChatGPT plan permission'):
             siwc.authorized_connection(self.home)
+
+    def test_packaged_worker_starts_without_foundry_installation_context(self):
+        package = self.home / 'package'
+        harness = Path(siwc.__file__).resolve().parents[2]
+        shutil.copytree(harness, package / 'src' / harness.name,
+                        ignore=shutil.ignore_patterns('__pycache__'))
+        (package / '.jaxatari-package.json').write_text('{}')
+        worker = package / 'src' / harness.name / 'backends/custom/transport.py'
+        result = subprocess.run(
+            [sys.executable, '-I', '-B', str(worker), '2', '1024', '1',
+             str(self.home), '0' * 32],
+            input=b'{}', capture_output=True, timeout=5, check=True, env=transport.CLEAN_ENV,
+        )
+        self.assertEqual(json.loads(result.stdout), {
+            'outcome': 'account_access_unavailable', 'http_status': None, 'length': 0,
+        })
 
     def test_issued_client_survives_failed_exchange_without_granting_access(self):
         callback = {'client_id': 'oaiapp_fixture', 'code': 'synthetic-code'}
