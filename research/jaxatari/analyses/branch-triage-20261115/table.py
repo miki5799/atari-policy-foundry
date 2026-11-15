@@ -59,6 +59,48 @@ def klass(x, g):
     return "HISTORICAL"
 
 
+WORK = {
+    "work/harness-pi-adapter-20261014": "done; Pi backend not on main (out of scope)",
+    "work/harness-pi-events-20261015": "done; Pi backend not on main (out of scope)",
+    "work/harness-foundation-pi-20261016": "done; Pi backend not on main (out of scope)",
+    "work/harness-foundation-pi-conformance-20261016": "done; Pi backend not on main (out of scope)",
+    "work/harness-workspace-seal-20261016": "done; no module of that name on main",
+    "work/harness-production-resume-20261015": "done; no module of that name on main",
+    "work/harness-research-20261014": "done; journal pilot closed, O02 left unmet",
+    "work/kingkong-freshness-audit-20261015": "done; 68/70 files on main",
+    "work/paper-feedback-core-20261016": "done (study stopped); search arm B not on main",
+    "work/paper-sbr-reservation-20261017": "done (study stopped); search arm B not on main",
+    "work/paper-regime-bridge-20261017": "done (study stopped); C4 bridge not on main",
+    "work/paper-info-ablation-20261018": "done (study stopped); info arms on main, C4 base not",
+    "work/paper-blind-scalar-20261018": "done (study stopped); info arms on main, C4 base not",
+    "work/run-storage-information-20261019": "done; info arms on main, C4 base not",
+    "work/paper-independent-revision-20261018": "done (study stopped); S/R-K4 on main",
+    "work/paper-search-storage-20261019": "done (study stopped); S/R-K4 on main",
+    "work/paper-scaffold-consolidation-20261019": "done; S/R-K4 profiles on main",
+    "work/run-storage-foundation-20261019": "done; storage successor (matrix: implemented)",
+    "work/run-storage-standard-20261019": "done; storage successor (matrix: implemented)",
+    "work/run-automatic-finish-foundation-20261019": "UNFINISHED: fork guard not integrated, not on main",
+    "work/jaxatari-core-consolidation-20261019": "done; src/ on main by copy (at 33b228a7)",
+    "work/kangaroo-mod-transfer-20261027": "done; intervention adapter not on main",
+    "work/frostbite-mspacman-mod-transfer-20261027": "stopped (8 of 9 cells); adapter not on main",
+    "eval/frozen-noop-20261020": "done; results on main, runner not on main",
+    "work/residue-cleanup-20261115": "reviewed: merge",
+}
+
+
+def work_state(x, g):
+    if x["name"] in WORK:
+        return WORK[x["name"]]
+    return {
+        "G1": "closed; content held by history ref",
+        "G2": "closed; adds export removal only",
+        "G3": "done; program closed 16 Oct; code on main not established",
+        "G6": "done; patches on main",
+        "G7": "UNFINISHED exploration",
+        "G8": "open",
+    }[g]
+
+
 def wt(x):
     if not x["worktree"]:
         return "none"
@@ -83,13 +125,14 @@ out = []
 for gid, title in GROUPS:
     rs = sorted((x for x in rows if x["group"] == gid), key=lambda x: x["name"])
     out.append(f"### {gid}. {title} ({len(rs)})\n")
-    out.append("| Branch | Tip | Tip date | Ahead / behind main | `git cherry` + / − | Squash probe | Contained in other heads/tags | Recorded commits (via / only via) | Worktree | Class |")
-    out.append("|---|---|---|---|---|---|---|---|---|---|")
+    out.append("| Branch | Tip | Tip date | Ahead / behind main | `git cherry` + / − | Squash probe | Contained in other heads/tags | Recorded commits (via / only via) | Worktree | Class | Work state |")
+    out.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for x in rs:
         out.append(
             f"| `{x['name']}` | `{x['sha'][:8]}` | {x['date']} | {x['ahead']} / {x['behind']} | "
             f"{x['cherry_plus']} / {x['cherry_minus']} | {'on main' if x['squash'] == 'on-main' else 'not on main'} | "
-            f"{x['n_other_cont']} | {x['recorded_reach']} / {x['recorded_unique']} | {wt(x)} | {x['class']} |"
+            f"{x['n_other_cont']} | {x['recorded_reach']} / {x['recorded_unique']} | {wt(x)} | {x['class']} | "
+            f"{work_state(x, x['group'])} |"
         )
     out.append("")
 print("\n".join(out))
