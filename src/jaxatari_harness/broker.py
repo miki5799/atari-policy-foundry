@@ -183,10 +183,6 @@ class Broker:
             chunk = self.evaluations.CHUNK
             return selection.count * ((limit + chunk - 1) // chunk +
                                            int(has_start_frames))
-        if op == "probe":
-            # One settlement per action sequence, at most eight; shape is validated later.
-            actions = request.get("actions")
-            return min(len(actions), 8) if isinstance(actions, list) else 0
         return int(op == "experiment" and (method == "steps" or method in ("reset", "repeat") and has_start_frames))
 
     def release_telemetry_admission(self, rid):
@@ -390,27 +386,6 @@ class Broker:
         return self.evaluations.result(token)
 
 
-    def probe(self, request, request_id):
-        # CLI convenience only: exactly the same handles, history and accounting
-        # as Environment.restore/actions. No automatic checkpoint lifecycle.
-        api = self.experiments
-        handle, seqs = request.get("checkpoint"), request.get("actions")
-        api._checkpoint(handle)
-        if not isinstance(seqs, list) or not 1 <= len(seqs) <= 8 or any(
-                not isinstance(seq, list) or not 1 <= len(seq) <= api.ACTION_CHUNK or any(
-                    type(a) is not int or not 0 <= a < 18 for a in seq) for seq in seqs):
-            raise ExperimentError("one to eight sequences of 1..256 actions in 0..17 required")
-        sid = api.open()["session"]
-        branches = []
-        try:
-            for seq in seqs:
-                api.restore(sid, handle)
-                branches.append(api.steps(sid, seq, None, request_id)["rows"])
-        finally:
-            api.dispatch({"method": "close", "session": sid}, request_id)
-        return {"branches": branches, "budget": self.public_status(),
-                "note": "Action-only probe; policy memory is not restored."}
-
     def submit_policy(self, request, rid):
         if request != {"op": "finish"}:
             raise ExperimentError("invalid submission request")
@@ -442,8 +417,6 @@ class Broker:
             result = self.public_status()
         elif op == "evaluate":
             result = self.evaluate(request, rid)
-        elif op == "probe":
-            result = self.probe(request, rid)
         elif op == "evaluation":
             result = self.evaluations.dispatch(request, rid)
         else:

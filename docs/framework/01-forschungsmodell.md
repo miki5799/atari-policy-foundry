@@ -31,14 +31,23 @@ gewählten Policyquelle. **Assessment:** eine eigene Bewertung nach dem Freeze.
 |---|---|---|
 | `policy-tests` | Vollständige Policy einreichen und synchron testen; bei Trajectory auch öffentliche Testhistorien lesen | Lernen über Policyversuche mit kontrollierter Rückgabe |
 | `free` | Policytests und interaktive Sessions mit Schritten, Rollouts und Historien | Freie Untersuchung aus öffentlichen Beobachtungen |
-| `classic` | Zusätzlich Checkpoints, Restore, Vorhersagetests und Broker-Probes | Wiederholbare lokale Verzweigungen |
+| `classic` | Zusätzlich Checkpoints, Restore und Vorhersagetests | Wiederholbare lokale Verzweigungen |
 | `instruments` | Checkpoints, Vorhersagetests und öffentliche Instrument-/Repair-Helfer | Fehlerfälle und lokale Entscheidungsverträge untersuchen |
 | `hypotheses` | Instrumente plus ausführbare Hypothesenvergleiche | Konkurrierende Vorhersagen an passenden Zuständen prüfen |
 
-Die Angebote sind keine einfache Rangfolge: Der spezielle Broker-`probe` gehört
-zu `classic`; `instruments` und `hypotheses` bauen ihre Vergleiche aus öffentlichen
-Sessions und Restore zusammen. Mehrere Helfer sind gewöhnlicher Python-Code in
-der Capsule, keine zusätzlichen privilegierten Simulatoroperationen.
+Offers are three nested levels of rights: policy tests, sessions, and sessions
+with checkpoints (`classic`, `instruments` and `hypotheses` grant the same
+operations). Above `classic` an offer adds files only: instrument, repair and
+hypothesis helpers are ordinary Python in the capsule, not extra privileged
+simulator operations. The broker operation `probe` no longer exists; a
+comparison of branches is a loop of restore and actions, or `compare_actions`.
+A comparison between `policy-tests` and an interactive offer sets
+`tests.mode: sync` and `feedback: trajectory` on both arms, otherwise the arms
+also differ in test mode.
+
+The capsule states the conditions. Only `instructions` and `journal` ask for a
+way of working. Only the contract grants rights. Instruction comparisons hold the
+offer fixed.
 
 ## Werkzeuge, Information und Anleitung getrennt wählen
 

@@ -169,6 +169,20 @@ class Evaluator:
 
 
 class ExperimentContract(unittest.TestCase):
+    def test_offers_are_nested_levels(self):
+        # Rights form three nested levels; above `classic` an offer adds files only.
+        def rights(offer):
+            recipe = compile_run({'task': {'game': 'seaquest'}, 'tools': offer,
+                                  'tests': {'mode': 'sync'}, 'feedback': 'trajectory',
+                                  'objective': {'metric': 'episode_return'}})
+            return {key: set(value) for key, value in operations(recipe.contract).items()}
+        ladder = [rights(o) for o in ('policy-tests', 'free', 'classic')]
+        for lower, upper in zip(ladder, ladder[1:]):
+            self.assertTrue(all(upper[key] >= value for key, value in lower.items()))
+        self.assertEqual(rights('classic'), rights('instruments'))
+        self.assertEqual(rights('classic'), rights('hypotheses'))
+        self.assertNotIn('probe', rights('classic'))
+
     def test_dispatch_audit_identifies_allowed_and_rejected_operations(self):
         recipe = compile_run({'task': {'game': 'seaquest'}, 'tools': 'free',
                               'objective': {'metric': 'episode_return'}})
