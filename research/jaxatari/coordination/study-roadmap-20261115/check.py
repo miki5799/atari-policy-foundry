@@ -37,6 +37,12 @@ for label, a, b in PAIRS:
     print(f'  {label}: {a} {recipes[a].sha256[:12]} vs {b} {recipes[b].sha256[:12]}: '
           f'contract fields {fields}; operation groups {ops}')
 
+print('Second game: the S1 arms compiled for Ms. Pac-Man against the Seaquest contracts')
+for name in ('free/sync', 'tests/trajectory'):
+    other = compile_run({**BASE, **ARMS[name], 'task': {'game': 'mspacman'}})
+    ca, cb = recipes[name].as_dict()['contract'], other.as_dict()['contract']
+    print(f'  {name}: mspacman {other.sha256[:12]}; contract fields differing from seaquest:',
+          sorted(k for k in set(ca) | set(cb) if ca.get(k) != cb.get(k)))
 search = compile_run({'task': {'game': 'kingkong'}, 'search': 'independent',
                       'budget': {'frames': 2_001_000, 'seconds': 7200}}).as_dict()['contract']
 revision = compile_run({'task': {'game': 'kingkong'}, 'search': 'revision',
@@ -107,23 +113,28 @@ print('\nBetween-run CV, n=3 each: Donkey Kong %.2f, King Kong %.2f'
 # --- 5. Cost arithmetic from recorded figures ---
 LEARN_S, LEARN_F, CAP_F, EPISODES = 7200, 1_000_000, 108_000, 20
 eval_frames = EPISODES * CAP_F
-slow_rate = 63_983_831 / (24 * 3600 + 31 * 60 + 37)       # mod-transfer diagnostic, 27-28 Oct, startup included
-slow = eval_frames / slow_rate
+# Three recorded rates, none of them a measurement of a capped 20-episode evaluation in this framework:
+pilot = (10_316 / 13.399, 10_526 / 28.545)                 # the two pilot evaluation episodes, whole-episode seconds
+diagnostic = 63_983_831 / (24 * 3600 + 31 * 60 + 37)        # mod-transfer diagnostic, 27-28 October, startup included
 decisions = CAP_F // 4
-fast = (EPISODES * (13.4 + decisions * 279.2e-6), EPISODES * (28.5 + decisions * 412.9e-6))
-print(f'\nEvaluation per run: at most {eval_frames:,} frames; slow bound {slow_rate:.0f} frames/s -> {slow:.0f} s '
-      f'({slow / 60:.0f} min); fast bound {fast[0]:.0f}-{fast[1]:.0f} s ({fast[0] / 60:.0f}-{fast[1] / 60:.0f} min)')
-print(f'Evaluation share of serial wall-clock: {fast[0] / (LEARN_S + fast[0]):.0%} to {slow / (LEARN_S + slow):.0%}; '
-      f'halving it saves at most {slow / 2 / (LEARN_S + slow):.0%}')
-print(f'800,000-frame horizon instead: {EPISODES * 800_000:,} frames, {EPISODES * 800_000 / slow_rate / 3600:.1f} h per policy at the slow bound')
-print('runs: learning cap h / learning frames / evaluation seeds / evaluation frames / evaluation h / serial total h')
+warmed = EPISODES * (13.4 + decisions * 279.2e-6)           # 6 October warmed cost plus the shorter pilot episode
+times = {'warmed': warmed, 'diagnostic': eval_frames / diagnostic, 'pilot, slower episode': eval_frames / min(pilot)}
+print(f'\nPilot evaluation episodes: {pilot[0]:.0f} and {pilot[1]:.0f} frames/s; diagnostic aggregate {diagnostic:.0f} frames/s')
+print(f'Evaluation per run: at most {eval_frames:,} frames')
+for label, seconds in times.items():
+    print(f'  {label}: {seconds:.0f} s ({seconds / 60:.0f} min); share of serial wall-clock {seconds / (LEARN_S + seconds):.0%}; '
+          f'halving evaluation saves {seconds / 2 / (LEARN_S + seconds):.0%}')
+print(f'800,000-frame horizon instead: {EPISODES * 800_000:,} frames, '
+      f'{EPISODES * 800_000 / diagnostic / 3600:.1f} h per policy at the diagnostic rate')
+print('runs: learning cap h / learning frames / evaluation seeds / evaluation frames / '
+      'evaluation h and serial total h at the warmed, diagnostic and slower pilot rates')
 for label, runs in (('S1 one game x 5', 10), ('S1 two games x 4', 16), ('S1+S2 two games x 4', 24), ('S3 one game x 5', 10)):
     print(f'  {label}: {runs} runs: {runs * LEARN_S / 3600:.0f} / {runs * LEARN_F / 1e6:.0f}M / {runs * EPISODES} / '
-          f'{runs * eval_frames / 1e6:.2f}M / {runs * fast[0] / 3600:.1f}-{runs * slow / 3600:.1f} / '
-          f'{runs * (LEARN_S + fast[0]) / 3600:.0f}-{runs * (LEARN_S + slow) / 3600:.0f}')
+          f'{runs * eval_frames / 1e6:.2f}M / ' + ', '.join(f'{runs * s / 3600:.1f}' for s in times.values()) + ' / '
+          + ', '.join(f'{runs * (LEARN_S + s) / 3600:.0f}' for s in times.values()))
 print(f'  S4: 16 policies x 2 changed conditions = 32 evaluations: {32 * eval_frames / 1e6:.2f}M frames, '
-      f'{32 * fast[0] / 3600:.1f}-{32 * slow / 3600:.1f} h')
+      + ', '.join(f'{32 * s / 3600:.1f}' for s in times.values()) + ' h')
 FREE, PREFLIGHT = 16.0, 3.8                                 # GiB; df on 15 November 2026
-pilot = 38 / 1024 * LEARN_F / 49_753                        # GiB per 1M frames, linear from the 38 MiB pilot
-for label, kept in (('preflight sizing 3.5 GiB/run', 3.5), (f'pilot extrapolation {pilot:.2f} GiB/run', pilot)):
+kept_pilot = 38 / 1024 * LEARN_F / 49_753                   # GiB per 1M frames, linear from the 38 MiB pilot
+for label, kept in (('preflight sizing 3.5 GiB/run', 3.5), (f'pilot extrapolation {kept_pilot:.2f} GiB/run', kept_pilot)):
     print(f'Disk, {label}: {int((FREE - PREFLIGHT) // kept) + 1} runs start before the {PREFLIGHT} GiB preflight fails')
