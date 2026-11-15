@@ -64,9 +64,11 @@ Erweiterungen als gewöhnlichen, lesbaren Python-Code nachvollziehbar.
 - Die generierte allgemeine Forschungsanweisung nennt `policy.py`; der
   Werkzeugtext und die Implementierung erlauben auch `policy/`. Für die Abgabe
   gilt die strengere Eindeutigkeitsregel: genau eine Auswahl.
-- Die Policy-Bundlebibliothek enthält weiterhin einen `single-file`-Pfad.
-  Neue autonome und Suchrezepte wählen `python-bundle`; nicht jeder im Modul
-  vorhandene Pfad ist eine aktuelle Forschungsoption.
+- Der Compiler setzt für autonome und Suchrezepte immer `python-bundle`; der
+  isolierte Policy-Worker (`policy_process.py`, `policy_worker.py`) akzeptiert
+  nur dieses Format. Die Policy-Bundlebibliothek enthält weiterhin einen
+  `single-file`-Pfad zum Einfrieren. Sie liegt jeder autonomen Capsule bei, ihre
+  Bytes sind also Teil der Learnersicht; der Pfad ist keine Forschungsoption.
 - Die Fresh-Option bedeutet neue Train-Starts, keine automatische frische
   Validation und keinen universellen Wiederholungszugang für jedes Angebot.
 - Snapshot, Journal und Quellenmanifeste sind Herkunfts-/Darstellungshilfen;

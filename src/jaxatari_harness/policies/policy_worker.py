@@ -1,7 +1,8 @@
 """Private JSONL worker for policy_process; run only behind its OS sandbox.
 
-A trusted argv contract selects Policy()/integer actions or the richer
-make_policy()/Policy()/action-name interface. Both optionally define reset().
+A trusted argv value names the policy contract; only python-bundle exists:
+make_policy() or Policy() returning an object whose act() yields an action ID or
+action name, with an optional reset().
 The observation contains objects and episode_step only.
 No simulator, episode seed, clone handle or evaluation metadata is transferred.
 """
@@ -25,7 +26,7 @@ def main():
     error = ctypes.c_char_p()
     profile = sys.argv[1].encode()
     policy_contract = sys.argv[2]
-    if policy_contract not in ("single-file", "python-bundle"):
+    if policy_contract != "python-bundle":
         raise ValueError("Invalid policy contract")
     if library.sandbox_init(profile, 0, ctypes.byref(error)) != 0:
         raise RuntimeError("Cannot seal worker process permissions")
@@ -57,12 +58,10 @@ def main():
                     exec(code, namespace)
                     category = "interface"
                     factory = namespace.get("Policy")
-                    if policy_contract == "python-bundle" and callable(namespace.get("make_policy")):
+                    if callable(namespace.get("make_policy")):
                         factory = namespace["make_policy"]
                     if not callable(factory):
-                        message = ("A callable Policy() is required" if policy_contract == "single-file"
-                                   else "A callable make_policy() or Policy() is required")
-                        raise TypeError(message)
+                        raise TypeError("A callable make_policy() or Policy() is required")
                     category = "initialization"
                     policy = factory()
                     category = "interface"
@@ -77,7 +76,7 @@ def main():
                     response = {"ok": True}
                 elif request["op"] == "act" and policy is not None:
                     action = policy.act(request["observation"])
-                    if policy_contract == "python-bundle" and isinstance(action, str):
+                    if isinstance(action, str):
                         names = ("NOOP", "FIRE", "UP", "RIGHT", "LEFT", "DOWN", "UPRIGHT", "UPLEFT", "DOWNRIGHT", "DOWNLEFT", "UPFIRE", "RIGHTFIRE", "LEFTFIRE", "DOWNFIRE", "UPRIGHTFIRE", "UPLEFTFIRE", "DOWNRIGHTFIRE", "DOWNLEFTFIRE")
                         action = names.index(action)
                     if type(action) is not int or not 0 <= action <= 17:

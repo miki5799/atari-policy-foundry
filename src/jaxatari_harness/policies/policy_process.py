@@ -1,8 +1,8 @@
 """Fail-closed macOS Seatbelt isolation for public-observation policies.
 
 PolicyProcess(source).act({"objects": [...], "episode_step": n}) -> int.
-The trusted caller selects single-file (Policy/int) or python-bundle
-(make_policy or Policy/action names) before the worker reads submitted source.
+The trusted caller passes the policy contract, python-bundle (make_policy or
+Policy; action IDs or names), before the worker reads submitted source.
 Call reset() between episodes and close() when done, or use a context manager.
 The worker receives source over stdin and can read only the trusted worker,
 Python runtime and system libraries. It cannot read the repo, write files,
@@ -53,7 +53,7 @@ class PolicyProcess:
         self.selector = None
         self.buffer = bytearray()
         self.timeout = float(timeout)
-        if policy_contract not in ("single-file", "python-bundle"):
+        if policy_contract != "python-bundle":
             raise ValueError("Invalid policy contract")
         if not 0 < self.timeout <= 30:
             raise ValueError("Invalid policy response timeout")
