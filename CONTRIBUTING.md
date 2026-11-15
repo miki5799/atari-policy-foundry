@@ -26,6 +26,9 @@ the installation interpreter:
 `cd tests/consolidation && PYTHONPATH=../../src:. <python> -m unittest discover`.
 Add a test only for such a guarantee, not for operational tooling.
 
+New documents and significant updates are written in English, also where they
+stand beside German text. The German framework guide is not translated for now.
+
 The [framework guide](docs/framework/README.md) explains the research conditions
 and links to the [code map](docs/framework/06-codekarte.md) and
 [porting instructions](docs/framework/05-betrieb-und-portierung.md).

@@ -35,8 +35,11 @@ fresh-seed evaluation. See the [14 November qualification record](research/jaxat
 for source identities, checks and limits. The later private audit-label fix
 (`a8c73450`) is accepted on synthetic evidence: it adds two bounded labels to a
 private telemetry event and changes no contract field, accounting or learner
-view. The full synthetic suite (`tests/consolidation`, 23/23) passes at
-`2ef0a050`. Not live-qualified: the audit labels themselves (so "every
+view. The full synthetic suite (`tests/consolidation`, 24/24) passes on `main`
+after the 15 November merges. Not live-qualified: the learner-facing text
+changed on 15 November (`RUN.md` and `TOOLS.md` of every capsule, the removed
+`probe` operation, the journal request for `structured`), the audit labels
+themselves (so "every
 dispatched operation was permitted" is not yet shown on a real run), OpenCode,
 checkpoint offers, fresh starts, protected Validation with scalar feedback,
 external search and maintenance (compression and upload). The first real run
@@ -44,8 +47,21 @@ that uses each of these qualifies it.
 
 ## In progress
 
-Nothing. The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback
-is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
+- **First study.** The [study roadmap](research/jaxatari/coordination/study-roadmap-20261115/README.md)
+  proposes interactive access against whole-policy tests (S1) as the first study
+  and lists thirteen decisions (U1 to U13). None is recorded as decided and no
+  study contract exists. Whether short pilots precede it (U9) is open. The
+  alternative under discussion is none: the first run of each arm qualifies that
+  arm, and a run that fails for a cause outside the condition is excluded before
+  evaluation, with its claim preserved. That rule would have to stand in the
+  study contract before the first reservation. A later revision
+  of the roadmap's `check.py` is uncommitted in the worktree of
+  `work/study-roadmap-20261115`.
+- **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10)).
+  `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
+
+The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
+`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
 
 ## Open
 
@@ -57,29 +73,30 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
   parent run's exact interpreter and packages, so no installation upgrade may
   fall between a study's learning runs and its evaluations. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
-  whose causes are not established.
-- **Documentation language.** The framework guide is German, most other documents
-  are English. Not yet decided; translation is deferred.
-- **Learner design.** Test length and evaluation are settled. Remaining questions
-  on instructions and tools are unsettled; decisions go into the framework guide.
+  whose causes are not established. Upload is enabled in the installation
+  (`.local/jaxatari/hf-archive.json`), so the first
+  `tools/maintain_runs.py --pending` call compresses and uploads real evidence,
+  beginning with the pilot's, with code that has run only synthetically.
+- **Learner design.** Test length, evaluation, the offer ladder, the journal
+  levels and the capsule text are settled and in the framework guide. Of the
+  [learner-docs plan](research/jaxatari/coordination/learner-docs-plan-20261115/README.md),
+  A2, A3 and D3 are not recorded as decided; each recommends no change.
+- **Documents against code.** The
+  [mismatch record](research/jaxatari/analyses/docs-code-mismatch-20261115.md)
+  lists statements in living documents that did not match the code at
+  `23f02191`. It has not been re-checked since; the 15 November learner-text
+  merge edited guide chapters 01, 03 and 06.
 - **Residue.** The `single-file` freeze path in `policy_bundle.py` (the worker
   accepts only `python-bundle`; the file ships into every autonomous capsule,
   so removing the path changes learner-visible bytes and needs a decision),
   two always-true telemetry checks outside the broker
   (`capabilities/evaluations.py`, `controllers/search_evaluator.py`), and the
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
-  context).
+  context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
+  no rename decided).
 - **Historical runs.** The crosswalk maps retained runs to new configurations and
   marks divergences. Running or migrating historical conditions through this
   framework has not started.
-- **Frostbite / Ms. Pac-Man mod transfer**
-  (`.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01`,
-  [contract](research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/README.md)).
-  Stopped: the 44 reserved seeds and up to 864M evaluation frames would take days
-  locally. Eight of nine cells finished; Ms. Pac-Man `random_ghost_navigation` did
-  not. It will not be continued. `queue-status.json` still reads "running" but no
-  process exists. A short result note beside the data is still to be written; after
-  that, remove this item.
 - **Compute.** Execution is local only. The
   [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
@@ -88,8 +105,10 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
   - Git retention: 103 commits cited by records are reachable from no ref, 89 of
     them from 39 `history/2026-10-08` refs that no longer exist. Do not run
     `git gc` or `git maintenance` until the
-    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) (branch
-    `work/branch-triage-20261115`) is resolved.
+    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) is
+    resolved. Its proposal for the remaining unmerged branches (drop 56 aliases
+    of history refs, replace the other names with archive tags) awaits a
+    decision.
   - External evaluation compute (GitHub Actions, Google Colab or similar) is
     needed later so that any game can be evaluated in reasonable time; the
     batched-evaluator and external-compute analyses are the starting points.
@@ -98,6 +117,14 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
     results under sticky actions; not yet investigated.
   - Case studies from earlier runs are used on the assumption that a rerun in this
     framework would give similar results; a rerun is to do.
+  - Study design beyond the roadmap: the roadmap sets aside autonomous learning
+    against external search (twelve differing contract fields) and transfer
+    until S1 has policies, and reports return only because behavioural
+    measures are not built. Reference policies are not planned anywhere.
+  - Tracked as GitHub issues only: telemetry size per run
+    ([#9](https://github.com/miki5799/atari-policy-foundry/issues/9)) and a
+    replay-video exporter for new runs
+    ([#7](https://github.com/miki5799/atari-policy-foundry/issues/7)).
 - **Out of scope for now.** A direct LLM transport, further agent backends, new
   search strategies and Pi. Sticky actions during the start prelude are lower
   priority than the rest of the consolidation.

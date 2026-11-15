@@ -72,6 +72,13 @@ claims no stronger than the evidence.
   test must answer a concrete question whose outcome can change implementation.
   Reuse evidence for unchanged components; repeat only after relevant changes
   or failures. No real game/model/evaluation runs without a separate mandate.
+- A branch and its worktree end with their task. When work finishes, merge it
+  or record why it is not merged, then delete the branch and remove the
+  worktree in the same step; do not leave either for later. Whenever branches
+  or worktrees are touched, also prune those already merged into `main`. Before
+  removing a worktree, check that it has no uncommitted or ignored-but-unique
+  files and no live process. Never delete `history/` or `history-local/` refs,
+  and delete an unmerged branch only on the user's decision.
 - Commit substantive work on the appropriate branch and state its limitations.
   Update PROJECT_STATE when the working picture changes. Run config, reservation, status and the
   generated index replace hand-maintained launch plans. Registry exports are
