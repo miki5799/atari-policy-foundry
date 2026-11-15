@@ -102,14 +102,19 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are unimplemented proposals.
 - **Backlog notes (15 November).**
-  - Git retention: the records that cited the 103 unreachable commits were
-    removed on 15 November (harness-causal, run-storage inventory, porting
-    matrix; still readable at commit `ed816101`), and no bundle or archive
-    repository is kept for them. Those commits and the 39 missing
-    `history/2026-10-08` refs are not preserved; a `git gc` may delete them. The
+  - Git retention and branch set: on 15 November all history, harness, King
+    Kong, run-storage and per-run branches were deleted locally and on
+    `github-review`, together with the records that cited unreachable commits
+    (harness-causal, run-storage inventory, porting matrix; still readable at
+    published commit `ed816101`). No bundle or archive repository is kept. The 39
+    missing `history/2026-10-08` refs and the commits only those branches held
+    are not preserved; a `git gc` may delete them. The repository keeps `main`,
+    current `work/` branches, `eval/frozen-noop-20261020` and
+    `publication/supervisor-review-20261008`. The
     [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) is a
-    dated record whose proposal for the remaining unmerged branches is
-    superseded by pruning on the user's decision.
+    dated record of the state before this pruning. Living documents that still
+    cite commit identifiers of deleted refs, and `tools/sync_branches.py` (which
+    describes publishing every local branch), are not yet revised.
   - External evaluation compute (GitHub Actions, Google Colab or similar) is
     needed later so that any game can be evaluated in reasonable time; the
     batched-evaluator and external-compute analyses are the starting points.

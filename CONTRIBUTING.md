@@ -4,9 +4,9 @@
 branch from `main` for common-core development. For a historical policy or
 runtime, start from the matching implementation, pin its commit and record the
 inherited contract. The two original foundries remain separate. The
-[history index](archive/README.md) locates immutable `history/` and
-`history-local/` refs, and [implementation snapshots](implementations/README.md)
-provide two small source selections for review.
+[archive note](archive/README.md) describes what was removed from the branch
+set, and [implementation snapshots](implementations/README.md) provide two small
+source selections for review.
 
 ## Develop and inspect
 

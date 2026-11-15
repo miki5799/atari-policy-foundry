@@ -24,18 +24,12 @@ links are retained verbatim and may depend on source checkouts or local
 archives. See the [archive note](https://github.com/miki5799/atari-policy-foundry/blob/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry/research/README.md).
 
 Foundry's [21 September counterexample case-study manuscript](https://github.com/miki5799/atari-policy-foundry/blob/523a1016dcf3d2c14b3f406e4f2e2c7af36c9069/research/jaxatari/analysis/counterexamples-20260921/paper/REPORT.md)
-is retained in its own history at
-`history/2026-10-08/jaxatari-scaffold-v4.1.4` (source tip `523a101`). It analyses
+was retained on the history branch `history/2026-10-08/jaxatari-scaffold-v4.1.4`
+(source tip `523a101`), which was deleted on 15 November. It analyses
 three selected cases from two archived JAXAtari learning runs. Its observations
 separate prediction validity, local repair and episode performance; they do not
-establish controlled effectiveness of the method. The linked commit fixes the
-exact historical version.
-
-For a clone containing the history branches:
-
-```sh
-git show origin/history/2026-10-08/jaxatari-scaffold-v4.1.4:research/jaxatari/analysis/counterexamples-20260921/paper/REPORT.md
-```
+establish controlled effectiveness of the method. The link above fixes the
+exact historical version and works only while GitHub still holds that commit.
 
 These drafts preserve their original scope. This documentation import ran no
 learners or evaluations and creates no new scientific claims. See the [project overview](../README.md) for the research
