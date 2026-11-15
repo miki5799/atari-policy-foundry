@@ -44,8 +44,16 @@ that uses each of these qualifies it.
 
 ## In progress
 
-Nothing. The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback
-is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
+- [Custom learner](docs/framework/07-custom-learner.md), Issue #10. The
+  topic branch exercises the shared lifecycle with scripted SIWC responses
+  and separate synthetic evaluation of the submitted source. The local
+  registration and renewal path has offline tests. Existing-account Codex
+  usage is a hard requirement. Exact quota semantics, live model and tool
+  compatibility, context capacity and pilot qualification remain open in the
+  [access discussion](https://github.com/miki5799/atari-policy-foundry/issues/10#issuecomment-6896144016).
+  The proposed
+  [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
+  uses the existing fixed/chosen test-horizon contract.
 
 ## Open
 
@@ -81,8 +89,8 @@ is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
   [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are unimplemented proposals.
-- **Out of scope for now.** A direct LLM transport, further agent backends, new
-  search strategies and Pi. Sticky actions during the start prelude are lower
+- **Out of scope for now.** Further agent backends, new search strategies and Pi.
+  Sticky actions during the start prelude are lower
   priority than the rest of the consolidation.
 
 ## Research direction

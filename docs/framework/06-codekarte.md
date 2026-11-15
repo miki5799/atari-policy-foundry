@@ -45,6 +45,7 @@ Für einen autonomen Run ist diese Reihenfolge besonders ergiebig:
 | Testjobs oder Feedback | `capabilities/evaluations.py`, `capabilities/information.py` | Teilresultate, Projektion und Historienbesitz |
 | Journal | `capabilities/journal.py` | Deklaration vor Belegen und deren Herkunft |
 | Backendintegration | `backends/` | Prozessende, Authentifizierung, öffentlicher Transport |
+| Custom Learner | [`backends/custom/`](../../src/jaxatari_harness/backends/custom/) | Requests, explizite Historie, Shell-Aufrufe und privates Transcript |
 | Externe Suche | `controllers/search*.py` | Gelegenheiten, A/V-Information, Auswahl und Freeze |
 | Paket-/Laufidentität | `runtime_package.py`, `identity.py`, `preparation.py` | Exakte Quelle, Interpreter, Simulator und Manifest |
 | Speicherung / betriebliche Grenzen | `foundation_storage/`, `foundation_telemetry/`, `runtime_resources.py` | Dauerhafte Messungen und begrenzte Ressourcen |

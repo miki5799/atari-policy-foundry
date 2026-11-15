@@ -1,0 +1,120 @@
+"""The complete v1 model-facing request, independent of launch credentials."""
+import json
+import re
+
+ROUTE = 'siwc-responses-sse-v1'
+LIMITS = {
+    'requests': (128, 1, 2048),
+    'request_bytes': (1024**2, 1024, 16 * 1024**2),
+    'response_bytes': (512 * 1024, 1024, 8 * 1024**2),
+    'tool_seconds': (30, 1, 120),
+    'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
+    'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
+}
+
+INSTRUCTIONS = (
+    'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '
+    'Use capsule_shell to work with capsule files and the public experiment client. '
+    'Write the selected executable policy and submit it with python3 finish.py. '
+    'Your final message does not submit a policy.'
+)
+TOOL = {
+    'type': 'function',
+    'name': 'capsule_shell',
+    'description': 'Run a shell command in the experiment capsule and return bounded combined output.',
+    'strict': True,
+    'parameters': {
+        'type': 'object', 'properties': {'command': {'type': 'string'}},
+        'required': ['command'], 'additionalProperties': False,
+    },
+}
+NAMESPACE = 'capsule'
+COMMAND_BYTES = 64 * 1024
+
+
+class InvalidResponse(ValueError):
+    pass
+
+
+def _unique_fields(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise InvalidResponse('Repeated JSON member')
+    return result
+
+
+def decode(payload):
+    def reject_constant(value):
+        raise InvalidResponse('Nonfinite JSON value')
+
+    try:
+        return json.loads(payload.decode('utf-8'), object_pairs_hook=_unique_fields, parse_constant=reject_constant)
+    except (ValueError, RecursionError) as error:
+        raise InvalidResponse('Invalid response JSON') from error
+
+
+def next_action(response, used_call_ids):
+    """Validate the entire completed output before exposing any executable call."""
+    items = response.get('output')
+    if not isinstance(items, list) or not items:
+        raise InvalidResponse('Completed response requires output items')
+    action = None
+    for item in items:
+        if not isinstance(item, dict):
+            raise InvalidResponse('Invalid output item')
+        kind = item.get('type')
+        if kind == 'reasoning':
+            if not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']:
+                raise InvalidResponse('Missing stateless reasoning continuation')
+        elif kind == 'message':
+            content = item.get('content')
+            if (item.get('role') != 'assistant' or item.get('status') != 'completed'
+                    or not isinstance(content, list) or any(
+                        not isinstance(part, dict) or part.get('type') not in ('output_text', 'refusal')
+                        or not isinstance(part.get('text' if part['type'] == 'output_text' else 'refusal'), str)
+                        for part in content)):
+                raise InvalidResponse('Invalid assistant message')
+        elif kind == 'function_call':
+            call_id, arguments = item.get('call_id'), item.get('arguments')
+            if (action is not None or item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE
+                    or item.get('status', 'completed') != 'completed'
+                    or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
+                    or call_id in used_call_ids or not isinstance(arguments, str)):
+                raise InvalidResponse('Invalid or nonserial function call')
+            try:
+                args = decode(arguments.encode())
+                command = args.get('command') if isinstance(args, dict) and set(args) == {'command'} else None
+                if (not isinstance(command, str) or not command.strip() or '\x00' in command
+                        or len(command.encode()) > COMMAND_BYTES):
+                    raise InvalidResponse('Invalid shell command')
+            except UnicodeError as error:
+                raise InvalidResponse('Invalid function argument encoding') from error
+            action = call_id, command
+        else:
+            raise InvalidResponse('Unexpected output item type')
+    return items, action
+
+
+def allowed_model(value):
+    # A Responses identifier has no provider prefix. Model access and reasoning
+    # compatibility are checked by a separately authorized live qualification.
+    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}', value) is not None
+
+
+def wire(value):
+    return json.dumps(value, ensure_ascii=True, separators=(',', ':'), allow_nan=False).encode()
+
+
+def initial_history():
+    return [{'role': 'user', 'content': 'Begin the policy discovery task in the capsule.'}]
+
+
+def request(contract, history):
+    return {
+        'model': contract['model'], 'instructions': INSTRUCTIONS, 'input': history,
+        'tools': [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
+                   'tools': [TOOL]}],
+        'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False, 'stream': True,
+        'reasoning': {'effort': contract['reasoning_effort']},
+        'include': ['reasoning.encrypted_content'],
+    }

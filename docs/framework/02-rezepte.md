@@ -40,11 +40,11 @@ Unbekannte Felder werden abgewiesen.
 | `objective.frames` | nur für Horizont erforderlich | Positive native Framezahl, durch 4 teilbar |
 | `budget.frames` | `1000000` | Positives gemeinsames Lern-Framebudget, einschließlich Startarbeit |
 | `budget.seconds` | `7200` | Positives Lernzeitbudget in Sekunden |
-| `learner.backend` | `"codex"` | `codex` oder `opencode` |
+| `learner.backend` | `"codex"` | `codex`, `opencode` oder `custom` |
 | `learner.model` | Codex: `gpt-6.1-sol`; OpenCode: `openai/gpt-5.6-sol` | Nichtleere Modellkennung; Verfügbarkeit prüft der Betriebsweg |
 | `learner.reasoning` | `"xhigh"` | Nichtleere Reasoning-Einstellung; kein Wirksamkeitsnachweis durch den Compiler |
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
-| `learner.transport` | OpenCode: `"shell"` | `shell` oder `native` |
+| `learner.transport` | OpenCode und Custom: `"shell"` | OpenCode: `shell` oder `native`; Custom: `shell` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
@@ -76,7 +76,9 @@ bereits praktisch qualifiziert wurde.
   Entscheidungen und native Frames sind unterschiedliche Einheiten: regulär
   entsprechen N Entscheidungen höchstens 4N Policyframes.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
-- `transport` und `context_view` gehören nur zu OpenCode; `context` nur zu Codex.
+- OpenCode unterstützt `context_view`, Codex unterstützt `context`. Für
+  [Custom](07-custom-learner.md) sind Modell und Reasoning explizit erforderlich.
+  Die optionalen Grenzen stehen in `learner.limits`.
   Der Snapshot benötigt `transport: native`.
 
 ## Beispiele und die jeweilige Fragestellung

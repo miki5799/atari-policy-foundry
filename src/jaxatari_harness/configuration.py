@@ -97,8 +97,31 @@ def _aligned_frames(value, label):
 
 def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
-                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view'})
-    backend = _choice(options['backend'], ('codex', 'opencode'), 'learner.backend')
+                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits'})
+    backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
+    if backend == 'custom':
+        from .backends.custom.context import ROUTE, LIMITS, allowed_model
+        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits'},
+                {'model', 'reasoning'}, label='custom learner')
+        model = options['model']
+        if not allowed_model(model):
+            raise ValueError('custom learner requires an explicit Responses API model ID')
+        reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
+                            'learner.reasoning')
+        _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
+        custom_limits = options.get('limits', {})
+        _object(custom_limits, LIMITS, label='learner.limits')
+        limits = {}
+        for name, (default, minimum, maximum) in LIMITS.items():
+            value = custom_limits.get(name, default)
+            if type(value) is not int or not minimum <= value <= maximum:
+                raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
+            limits[name] = value
+        contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
+                        model_route=ROUTE, learner_limits=limits)
+        return
+    if 'limits' in options:
+        raise ValueError('learner.limits requires custom')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):

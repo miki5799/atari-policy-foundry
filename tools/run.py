@@ -58,8 +58,10 @@ def main():
         print(json.dumps(export(recipe, args.output), indent=2)); return
     profile = recipe.contract
     backend = profile['backend']
-    learner = args.learner or shutil.which(backend)
-    if not learner:
+    learner = None if backend == 'custom' else args.learner or shutil.which(backend)
+    if backend == 'custom' and args.learner is not None:
+        raise ValueError('--learner is for external learner backends')
+    if backend != 'custom' and not learner:
         raise ValueError('Learner executable unavailable: ' + backend)
     run_id = args.run_id or datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:8]
     from jaxatari_harness.preparation import reserve

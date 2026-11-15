@@ -6,4 +6,7 @@ from .foundation_telemetry import telemetry_contract
 def bounded_resources(contract):
     """Every run uses the same durable accounting and telemetry, whatever its backend."""
     frames = contract['learning_native_frames']
-    return storage_contract.profile(frames), telemetry_contract.profile(frames)
+    transcript_bytes = None
+    if contract['backend'] == 'custom':
+        transcript_bytes = contract['learner_limits']['transcript_bytes']
+    return storage_contract.profile(frames), telemetry_contract.profile(frames, custom_transcript_bytes=transcript_bytes)

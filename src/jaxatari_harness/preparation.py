@@ -26,14 +26,19 @@ def _package_identity():
     return {'path': str(REPOSITORY), 'manifest_sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
-def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_home=None):
+def reserve(recipe, run_id, *, executable=None, python, auth_file=None, learner_auth_home=None):
     if recipe.as_dict().get('schema_version') != 3:
         raise ValueError('New reservations require a compiled run configuration')
     root,commit=qualified_source()
     contract=recipe.contract;game=contract['game']
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,79}',run_id):
         raise ValueError('invalid run ID')
-    executable=Path(executable).resolve(strict=True)
+    custom = contract['backend'] == 'custom'
+    if custom:
+        if executable is not None:
+            raise ValueError('custom backend runs with the reserved Python interpreter')
+    else:
+        executable = Path(executable).resolve(strict=True)
     # Resolving a venv executable changes Python startup semantics. Preserve the
     # selected path while pinning its symlink target and executable bytes.
     python=Path(python).absolute()
@@ -58,6 +63,14 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
             model=contract['model'], reasoning_effort=contract['reasoning_effort'])
         search_identity = {**snapshot(), 'source_commit': commit}
     foundation_config = None
+    custom_runtime = None
+    if custom:
+        from .backends.custom.transport import runtime_identity
+        from .foundation_telemetry import telemetry_contract
+        from .runtime_resources import bounded_resources
+        selected_storage, selected_telemetry = bounded_resources(contract)
+        telemetry_contract.ensure_disk(storage.run_path(game, run_id, root), selected_telemetry, selected_storage)
+        custom_runtime = runtime_identity(contract, python, root)
     if contract.get('context') == 'foundation':
         import os
         from .identity import snapshot
@@ -88,8 +101,13 @@ def reserve(recipe, run_id, *, executable, python, auth_file=None, learner_auth_
         seeds=[]
         record={'run_id':run_id,'game':game,'path':str(directory),'source_commit':commit,
                 'recipe_sha256':recipe.sha256,'evaluation_seeds':seeds,'status':'reserved',
-                'backend':contract['backend'],'learner_executable':str(executable),'learner_sha256':hashlib.sha256(executable.read_bytes()).hexdigest(),
+                'backend':contract['backend'],
                 'python':str(python),'python_target':str(python_target),'python_sha256':hashlib.sha256(python.read_bytes()).hexdigest()}
+        if custom:
+            record['custom_runtime'] = custom_runtime
+        else:
+            record.update(learner_executable=str(executable),
+                          learner_sha256=hashlib.sha256(executable.read_bytes()).hexdigest())
         package_identity = _package_identity()
         if package_identity is not None:
             record['source_package'] = package_identity
@@ -139,8 +157,16 @@ def load_reserved(directory):
             from .identity import snapshot
             if reservation['foundation_config']['core_source_identity'] != snapshot():
                 raise ValueError('runtime changed after Foundation reservation')
-        learner_fields = ('learner_executable', 'learner_sha256')
-        for field,key in [learner_fields,('python','python_sha256')]:
+        executable_fields = [('python','python_sha256')]
+        if recipe.contract['backend'] == 'custom':
+            import sys
+            from .backends.custom.transport import runtime_identity
+            if (Path(sys.executable).absolute() != Path(reservation['python'])
+                    or reservation['custom_runtime'] != runtime_identity(recipe.contract, reservation['python'], root)):
+                raise ValueError('reserved custom runtime changed')
+        else:
+            executable_fields.insert(0, ('learner_executable', 'learner_sha256'))
+        for field,key in executable_fields:
             if hashlib.sha256(Path(reservation[field]).read_bytes()).hexdigest()!=reservation[key]:
                 raise ValueError('reserved executable changed')
         if (directory/'capsule').exists() or (directory/'private').exists():
