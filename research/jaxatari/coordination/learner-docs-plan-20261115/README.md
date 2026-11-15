@@ -59,9 +59,11 @@ With synchronous tests and trajectory feedback, the offers compile to this:
 Only `probe` keeps the offers from being nested. The broker implements it as a
 convenience over the same handles, history and accounting as restore and actions
 (`broker.py:402`): one call compares up to eight action sequences from a
-checkpoint. Its absence from `instruments` is deliberate and guarded by a test
-(`test_hypotheses_port.py`: "instrument offer must not add the classic RPC");
-there, `compare_actions` does the same from public sessions.
+checkpoint. The split is deliberate: `test_hypotheses_port.py` asserts that
+`probe` works under `classic` and is refused under `instruments`, where
+`compare_actions` does the same from public sessions. Six earlier source
+declarations list `probe` among their capabilities (v3.0.2, v4, v5.1.2, v5.2
+and two OpenCode sources, in `configs/scaffolds/bindings/source-catalog-20261019.json`).
 
 - **Remove `probe` (recommended).** Rights are then exactly three levels (tests,
   sessions, sessions with checkpoints) and above `classic` a step adds files
@@ -69,11 +71,14 @@ there, `compare_actions` does the same from public sessions.
   Python over public operations. A `classic` learner writes the comparison as a
   short loop of restore and actions. No run in this framework uses `classic`,
   and the crosswalk proposes only `free` and `policy-tests` recipes. It is a
-  capability drop, so the user's call.
-- **Leave it.** Right if earlier `classic` conditions are to be rerun with their
-  original operations. The guide keeps explaining why the offers are no ranking.
-- **Admit `probe` wherever checkpoints are admitted.** Also nested, but it
-  reverses the guarded decision and gives `instruments` two routes to one result.
+  capability drop and changes a tested property, so the user's call.
+- **Leave it.** Right if earlier conditions that had `probe` are to run through
+  this framework with their original operations. That is PROJECT_STATE's open
+  "Historical runs" item, and it decides between removing and leaving. The guide
+  keeps explaining why the offers are no ranking.
+- **Admit `probe` wherever checkpoints are admitted.** Also nested and drops
+  nothing, but it changes the other half of the tested property and gives
+  `instruments` two routes to one result.
 - **Split `tools` into access and materials.** The cleanest factorisation, but a
   new schema and a new hash for every recipe. Premature until a study varies
   materials independently of access.
@@ -289,12 +294,14 @@ the old paths from code or run records.
 
 ### Brief 2: learner-facing text and the offer ladder
 
-Needs decisions A1, A4, D1 and D2; implement only the accepted items. Runs after
-Brief 1, so that the guide is edited once and in English.
+Needs decisions A1, A4, D1 and D2. Each change and each check below carries its
+decision; implement and check only the accepted ones. Runs after Brief 1, so
+that the guide is edited once and in English; if decision B is declined, edit
+the German chapters under their current names.
 
-**Goal.** Rights form three nested levels, the journal levels are ordered, and
-`RUN.md` and `TOOLS.md` agree with what the broker enforces. The guide states
-the result as present-tense fact.
+**Goal.** Rights form three nested levels (A1), the journal levels are ordered
+(A4), and `RUN.md` and `TOOLS.md` agree with what the broker enforces (D1, D2).
+The guide states the result as present-tense fact.
 
 **Files.** `src/jaxatari_harness/tool_offers.py`, `capsule_conditions.py`,
 `broker.py` and `capabilities/journal.py`;
@@ -306,9 +313,10 @@ guide chapters 01, 02, 03 and 06.
 - A1: remove the `probe` operation: its entry in `tool_offers.py`, the broker
   method with its admission count and dispatch branch, its mention among the
   measured operations in `journal.py`, its line in `TOOLS.md`, and its uses in
-  `test_hypotheses_port.py`. In chapter 01, replace the paragraph on why the
-  offers are no ranking by the three levels and their files; drop the `probe`
-  row in chapter 03; add to chapter 02 that a comparison of `policy-tests` with
+  `test_hypotheses_port.py`. In chapter 01, remove broker probes from the
+  `classic` row of the offer table and replace the paragraph on why the offers
+  are no ranking by the three levels and their files; drop the `probe` row in
+  chapter 03; add to chapter 02 that a comparison of `policy-tests` with
   an interactive offer sets `tests.mode: sync` and `feedback: trajectory` on
   both arms.
 - A4: emit the journal request for `structured` as well, worded for the tool.
@@ -322,7 +330,8 @@ guide chapters 01, 02, 03 and 06.
   `python lab.py status` for every offer and `environment.limits()` for
   interactive offers. The numbers come from `Evaluations.WORKERS` and
   `Evaluations.MAX_ACTIVE_JOBS` (`capabilities/evaluations.py`, importable
-  without the simulator), not typed into the text.
+  without the simulator and without loading a capsule module), not typed into
+  the text.
 - Guide only, chapter 01: the rule "The capsule states the conditions. Only
   `instructions` and `journal` ask for a way of working. Only the contract
   grants rights."; that instruction comparisons hold the offer fixed, because
@@ -334,14 +343,15 @@ guide chapters 01, 02, 03 and 06.
 
 **Acceptance checks.**
 
-- Render check before and after: every recipe hash is unchanged. Capsule files
-  differ only in `RUN.md` and `TOOLS.md`, plus `run_conditions.py` for
-  `classic`. Attach the diff of the rendered texts to the report; the user
-  confirms the wording.
-- A new assertion in `test_experiment_contract.py`: with synchronous tests and
-  trajectory feedback, the operations of each offer contain those of the offer
-  before it, and `classic`, `instruments` and `hypotheses` have the same
-  operations.
+- All: render check before and after. Every recipe hash is unchanged. Capsule
+  files differ only in `RUN.md` (A4, D1) and `TOOLS.md` (A1, D2), plus
+  `run_conditions.py` for `classic` (A1). Attach the diff of the rendered texts
+  to the report; the user confirms the wording.
+- A1: a new assertion in `test_experiment_contract.py`: with synchronous tests
+  and trajectory feedback, the operations of each offer contain those of the
+  offer before it, and `classic`, `instruments` and `hypotheses` have the same
+  operations. No reference to the `probe` operation remains in `src/`, `tests/`,
+  `configs/scaffolds/templates/` or the guide.
 - `tests/consolidation` passes with the installation interpreter, as described
   in `CONTRIBUTING.md`.
 
