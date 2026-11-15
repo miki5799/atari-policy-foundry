@@ -24,17 +24,18 @@ and the framework guide states it. Code residue is out of scope.
 
 | # | Question | Recommendation | Learner sees a change |
 |---|---|---|---|
-| A1 | Are the five offers a ladder? | Admit `probe` wherever checkpoints are admitted | `instruments`, `hypotheses` |
+| A1 | Are the five offers a ladder? | Remove `probe`; rights are then three levels, the rest is files | `classic` |
 | A2 | Is `instructions` an axis of its own? | Yes, at a fixed offer; keep values and constraint | no |
 | A3 | Does the baseline instruction give advice? | No; it stays two sentences | no |
 | A4 | What do the journal levels add? | `structured` also carries the request | `journal: structured` |
 | D1 | `RUN.md` and `TOOLS.md` disagree on the policy format | Name both formats in `RUN.md` | every autonomous run |
-| D2 | Status and limits are enforced but mostly unstated | State them in `TOOLS.md` | every autonomous run |
+| D2 | Job and worker limits are enforced but unstated | State them in `TOOLS.md`; name `status` for every offer | every autonomous run |
 | D3 | Launcher prompt and capsule `AGENTS.md` list different files | Leave the prompt | no |
 | B | Documentation language | Living documents in English; dated records untouched | no |
 
-All accepted changes to learner-facing text land in one commit before the first
-study run, so that no study spans two capsule texts.
+A1 drops a capability and A4 drops an expressible condition; both are scope
+decisions for the user. All accepted changes to learner-facing text land in one
+commit before the first study run, so that no study spans two capsule texts.
 
 ## Part A: learner design
 
@@ -57,17 +58,22 @@ With synchronous tests and trajectory feedback, the offers compile to this:
 
 Only `probe` keeps the offers from being nested. The broker implements it as a
 convenience over the same handles, history and accounting as restore and actions
-(`broker.py:402`), so it reaches no information and no budget that a checkpoint
-offer lacks.
+(`broker.py:402`): one call compares up to eight action sequences from a
+checkpoint. Its absence from `instruments` is deliberate and guarded by a test
+(`test_hypotheses_port.py`: "instrument offer must not add the classic RPC");
+there, `compare_actions` does the same from public sessions.
 
-- **Admit `probe` wherever checkpoints are admitted (recommended).** The offers
-  become a strict ladder: each step adds one nameable thing, and from `classic`
-  upward that thing is shipped files only. The permission table of two offers
-  changes. Neither has a run in this framework, so no result is reinterpreted.
-  Recipe hashes stay; the source commit distinguishes the two tables.
-- **Remove `probe`.** Also a strict ladder, with less code. It drops a
-  convenience from `classic`, the offer the crosswalk maps earlier runs to. A
+- **Remove `probe` (recommended).** Rights are then exactly three levels (tests,
+  sessions, sessions with checkpoints) and above `classic` a step adds files
+  only. It follows the direction the guide already states: helpers are ordinary
+  Python over public operations. A `classic` learner writes the comparison as a
+  short loop of restore and actions. No run in this framework uses `classic`,
+  and the crosswalk proposes only `free` and `policy-tests` recipes. It is a
   capability drop, so the user's call.
+- **Leave it.** Right if earlier `classic` conditions are to be rerun with their
+  original operations. The guide keeps explaining why the offers are no ranking.
+- **Admit `probe` wherever checkpoints are admitted.** Also nested, but it
+  reverses the guarded decision and gives `instruments` two routes to one result.
 - **Split `tools` into access and materials.** The cleanest factorisation, but a
   new schema and a new hash for every recipe. Premature until a study varies
   materials independently of access.
@@ -116,15 +122,17 @@ exist. Guide chapter 06 lists the mismatch. Recommendation: `RUN.md` names both.
 
 ### D2. Status and limits
 
-`status` is admitted in every offer and returns remaining seconds, frames, start
-folds and history storage; `TOOLS.md` mentions it only under `policy-tests`.
-`environment.limits()` returns the session, checkpoint and history limits and is
-not mentioned. The limits of four active test jobs and two workers are in guide
-chapter 03 but not in the capsule. The lessons record a run that stopped at a
-quota before its budget and a supervisor whose field names were unpublished.
+The limits of four active test jobs and two workers are in guide chapter 03 but
+not in the capsule, and neither `status` nor `environment.limits()` returns them.
+The lessons record a run that stopped at a quota before its budget and a
+supervisor whose field names were unpublished. `status` itself is admitted in
+every offer, yet `TOOLS.md` names it only under `policy-tests`. It is listed by
+`lab.py --help`, and the pilot learner called it under `free` (n=1), so this
+second point is consistency, not a blocked path.
 
-Recommendation: `TOOLS.md` names all three, with numbers generated from the
-constants the broker enforces. Cost: two or three more lines in each capsule.
+Recommendation: `TOOLS.md` states the job and worker limits from the constants
+the broker enforces, and names `status` for every offer and
+`environment.limits()` for interactive ones. Cost: two or three lines per capsule.
 
 ### D3. Reading list
 
@@ -169,8 +177,66 @@ German part is the entry path).
 
 ### Paths
 
-`docs/framework/README.md` keeps its path, which PROJECT_STATE, `README.md` and
-`CONTRIBUTING.md` link to. The rest is renamed:
+The chapters, the example directory and the two pilot examples get English names
+(table in Brief 1). `docs/framework/README.md` keeps its path, which
+PROJECT_STATE, `README.md` and `CONTRIBUTING.md` link to. The 14 November
+qualification record names the old pilot paths and stays unchanged. Renaming
+changes no provenance: the pilot's run records identify the recipe by hash, and
+the file compiles today to the recorded hash `c18074862f2f…`. No code or test
+refers to the paths.
+
+### Order
+
+1. Translate the guide and rename its files, with no change of content.
+2. Translate the optional investigations the same way.
+3. Correct stale statements in a separate commit (two are known, see Brief 1).
+4. Write the accepted learner-design decisions into the English guide.
+
+The translation never runs alongside another edit under `docs/framework/`. The
+residue work also touches chapters 02 and 06; whichever lands second rebases on
+the first. Translating first is cheapest, because it depends on no decision.
+
+## Opus-ready briefs
+
+Each brief is complete when handed over with the render check. Both need the
+user's acceptance of the named decisions first; this plan authorises neither.
+
+**Render check.** It compiles the example recipes and one recipe per offer, and
+hashes the capsule files from the worktree source. `tools/run.py` selects
+committed main and would verify the wrong tree. Pass the examples directory
+under its current name.
+
+```sh
+PYTHONPATH=src python3 - docs/framework/examples <<'EOF'
+import hashlib, json, pathlib, sys
+from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.capsules import render
+configs = {path.name: json.loads(path.read_text())
+           for path in sorted(pathlib.Path(sys.argv[1]).glob('*.json'))}
+for offer in ('policy-tests', 'free', 'classic', 'instruments', 'hypotheses'):
+    configs[offer] = {'task': {'game': 'seaquest'}, 'tools': offer,
+                      'objective': {'metric': 'episode_return'}}
+for name, config in configs.items():
+    if 'task' in config:
+        recipe = compile_run(config)
+        print(name, recipe.sha256[:12], {file: hashlib.sha256(text.encode()).hexdigest()[:10]
+                                         for file, text in sorted(render(recipe).items())})
+EOF
+```
+
+### Brief 1: translate the framework guide
+
+Needs decision B. Documentation only, so a cheaper model may take it.
+
+**Goal.** The framework guide and the optional investigations read in English,
+under English file names, and say exactly what the German says at `23f02191`.
+
+**Files.** `docs/framework/` and `docs/OPTIONAL_INVESTIGATIONS.md`, plus the
+inbound links in `CONTRIBUTING.md`, `tools/README.md`,
+`docs/CORE_CONSOLIDATION.md`, `docs/RUN_CONFIGURATION.md`,
+`docs/SUPPORTED_CONDITIONS.md` and `docs/RUN_STORAGE.md` (the last links to the
+anchor `#starts-und-reservierungen`). Rename with `git mv`;
+`docs/framework/README.md` keeps its path:
 
 | Now | Then |
 |---|---|
@@ -183,63 +249,6 @@ German part is the entry path).
 | `beispiele/` | `examples/` |
 | `portierung-pilot.json`, `portierung-pilot-evaluation.json` | `porting-pilot.json`, `porting-pilot-evaluation.json` |
 
-The 14 November qualification record names the old pilot paths and stays
-unchanged; it is read at its commit `ebaa7ff5`. Renaming changes no provenance:
-the pilot's run records identify the recipe by hash, and the file compiles today
-to the recorded hash `c18074862f2f…`. No code or test refers to the paths.
-
-### Order
-
-1. Translate the guide and rename its files, with no change of content.
-2. Translate the optional investigations the same way.
-3. Correct stale statements in a separate commit. Two are known: the guide README
-   says qualification with a real learner is open, though the pilot of
-   14 November is recorded; the optional investigations name fixed default test
-   lengths of 12K and 100K frames, though learners choose the length by default
-   since `22755af6`.
-4. Write the accepted learner-design decisions into the English guide.
-
-The translation never runs alongside another edit under `docs/framework/`. The
-residue work also touches chapters 02 and 06; whichever lands second rebases on
-the first. Translating first is cheapest, because it depends on no decision.
-
-## Opus-ready briefs
-
-Each brief is complete when handed over with the render check. Both need the
-user's acceptance of the named decisions first; this plan authorises neither.
-
-**Render check.** It compiles every example recipe and hashes its capsule files
-from the worktree source. `tools/run.py` selects committed main and would verify
-the wrong tree. Pass the examples directory under its current name.
-
-```sh
-PYTHONPATH=src python3 - docs/framework/examples <<'EOF'
-import hashlib, json, pathlib, sys
-from jaxatari_harness.configuration import compile_run
-from jaxatari_harness.capsules import render
-for path in sorted(pathlib.Path(sys.argv[1]).glob('*.json')):
-    config = json.loads(path.read_text())
-    if 'task' in config:
-        recipe = compile_run(config)
-        print(path.name, recipe.sha256[:12], {name: hashlib.sha256(text.encode()).hexdigest()[:10]
-                                              for name, text in sorted(render(recipe).items())})
-EOF
-```
-
-### Brief 1: translate the framework guide
-
-Needs decision B. Documentation only, so a cheaper model may take it.
-
-**Goal.** The framework guide and the optional investigations read in English,
-under English file names, and say exactly what the German says at `23f02191`.
-
-**Files.** `docs/framework/*.md`, `docs/framework/beispiele/` (rename only),
-`docs/OPTIONAL_INVESTIGATIONS.md`, and the inbound links in `CONTRIBUTING.md`,
-`tools/README.md`, `docs/CORE_CONSOLIDATION.md`, `docs/RUN_CONFIGURATION.md`,
-`docs/SUPPORTED_CONDITIONS.md` and `docs/RUN_STORAGE.md` (the last links to the
-anchor `#starts-und-reservierungen`). Use the rename table under "Paths" and
-`git mv`.
-
 **Terms.** Rezept: recipe. Vertrag: contract. Angebot: offer. Abgabe:
 submission. Lernziel: objective. Lernbudget: learning budget. Policytest: policy
 test. Historie: history. Quellpaket: source package. Portierung: porting.
@@ -247,8 +256,11 @@ Vorhersage: prediction. Beleg: evidence. Learner, capsule, broker, start, panel,
 freeze, assessment and all field names stay as they are.
 
 **Commits.** One for the guide with its renames and links, one for the optional
-investigations, then one that corrects the two stale statements listed under
-"Order" and nothing else.
+investigations, then one that corrects two stale statements and nothing else:
+the guide README says qualification with a real learner is open, though the
+[pilot of 14 November](../redesign-live-qualification-20261114/README.md) is
+recorded; the optional investigations name fixed default test lengths of 12K and
+100K frames, though learners choose the length by default since `22755af6`.
 
 **Acceptance checks.**
 
@@ -280,20 +292,25 @@ the old paths from code or run records.
 Needs decisions A1, A4, D1 and D2; implement only the accepted items. Runs after
 Brief 1, so that the guide is edited once and in English.
 
-**Goal.** The offers form a strict ladder, the journal levels are ordered, and
+**Goal.** Rights form three nested levels, the journal levels are ordered, and
 `RUN.md` and `TOOLS.md` agree with what the broker enforces. The guide states
-the result and the rule from Part A as present-tense fact.
+the result as present-tense fact.
 
-**Files.** `src/jaxatari_harness/tool_offers.py`,
-`src/jaxatari_harness/capsule_conditions.py`,
-`tests/consolidation/test_experiment_contract.py`, guide chapters 01, 02, 03
-and 06.
+**Files.** `src/jaxatari_harness/tool_offers.py`, `capsule_conditions.py`,
+`broker.py` and `capabilities/journal.py`;
+`tests/consolidation/test_experiment_contract.py` and `test_hypotheses_port.py`;
+guide chapters 01, 02, 03 and 06.
 
 **Changes.**
 
-- A1: admit `probe` for `classic`, `instruments` and `hypotheses`. Rewrite the
-  paragraph in chapter 01 that explains why the offers are no ranking, and add
-  the note on matched test mode and feedback to chapter 02.
+- A1: remove the `probe` operation: its entry in `tool_offers.py`, the broker
+  method with its admission count and dispatch branch, its mention among the
+  measured operations in `journal.py`, its line in `TOOLS.md`, and its uses in
+  `test_hypotheses_port.py`. In chapter 01, replace the paragraph on why the
+  offers are no ranking by the three levels and their files; drop the `probe`
+  row in chapter 03; add to chapter 02 that a comparison of `policy-tests` with
+  an interactive offer sets `tests.mode: sync` and `feedback: trajectory` on
+  both arms.
 - A4: emit the journal request for `structured` as well, worded for the tool.
   Proposed: "Keep a research journal with the journal operations in TOOLS.md.
   Before a measurement, declare the question and your prediction. Afterward,
@@ -301,22 +318,30 @@ and 06.
 - D1: `RUN.md` reads "Save your selected policy as policy.py or as a policy/
   directory (see TOOLS.md), then run `python finish.py`." Remove the matching
   note from chapter 06.
-- D2: `TOOLS.md` names `python lab.py status` for every offer,
-  `environment.limits()` for interactive offers, and the limits on active test
-  jobs and workers. The numbers are read from the enforcing constants
-  (`capabilities/evaluations.py`), not typed into the text.
-- A2, A3 and D3 change no code: state them in chapters 01 and 03.
+- D2: `TOOLS.md` states the limits on active test jobs and workers, names
+  `python lab.py status` for every offer and `environment.limits()` for
+  interactive offers. The numbers come from `Evaluations.WORKERS` and
+  `Evaluations.MAX_ACTIVE_JOBS` (`capabilities/evaluations.py`, importable
+  without the simulator), not typed into the text.
+- Guide only, chapter 01: the rule "The capsule states the conditions. Only
+  `instructions` and `journal` ask for a way of working. Only the contract
+  grants rights."; that instruction comparisons hold the offer fixed, because
+  `repair` and `hypothesis` require the offers that ship their guides while
+  every offer also runs with `instructions: free`; that the baseline `RUN.md`
+  states only the task and the submission step. Chapter 03: that the capsule's
+  `AGENTS.md` is the reading list and the launcher prompt names four of its six
+  files.
 
 **Acceptance checks.**
 
 - Render check before and after: every recipe hash is unchanged. Capsule files
   differ only in `RUN.md` and `TOOLS.md`, plus `run_conditions.py` for
-  `instruments` and `hypotheses`. Attach the diff of the rendered texts to the
-  report; the user confirms the wording.
+  `classic`. Attach the diff of the rendered texts to the report; the user
+  confirms the wording.
 - A new assertion in `test_experiment_contract.py`: with synchronous tests and
   trajectory feedback, the operations of each offer contain those of the offer
-  before it. The broker accepts `probe` under `instruments` and still rejects it
-  under `free`.
+  before it, and `classic`, `instruments` and `hypotheses` have the same
+  operations.
 - `tests/consolidation` passes with the installation interpreter, as described
   in `CONTRIBUTING.md`.
 
@@ -324,10 +349,13 @@ and 06.
 change to the launcher prompt or any hash-pinned asset, to `GAME.md` or
 `SCHEMA.md`, to feedback projections, budgets, accounting or the value of any
 limit. No real learner, simulator or evaluation run. Do not edit
-`PROJECT_STATE.md`; report that its "Learner design" item is ready to close.
+`PROJECT_STATE.md`; report that its "Learner design" item is ready to close and
+that its sentence on three access levels then holds without qualification.
 
-**Escalate.** Evidence that `probe` is not charged or recorded exactly like
-restore and actions (A1 would then change budget and must stop). Any wish to
-reword learner-facing text beyond the sentences above. A test that fails for a
-reason other than the change. Whether the changed capsule text needs a live
-check before the first study is the user's decision.
+**Escalate.** Any use of the `probe` operation outside the files above (the
+dated `configs/scaffolds/bindings/source-catalog-20261019.json` lists it for
+earlier sources and stays as it is), or evidence that it does more than restore
+and actions (A1 would then drop more than a convenience
+and must stop). Any wish to reword learner-facing text beyond the sentences
+above. A test that fails for a reason other than the change. Whether the changed
+capsule text needs a live check before the first study is the user's decision.
