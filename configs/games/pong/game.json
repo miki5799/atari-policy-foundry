@@ -1,4 +1,8 @@
 {
+  "actions": {
+    "expected": [0, 1, 3, 4, 11, 12],
+    "mapping": [0, 1, 0, 2, 3, 0, 2, 3, 2, 3, 1, 4, 5, 1, 4, 5, 4, 5]
+  },
   "native_variation": false,
   "runtime_class": "JaxPong",
   "title": "Pong"

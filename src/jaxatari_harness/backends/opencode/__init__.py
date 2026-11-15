@@ -1,5 +1,4 @@
-"""Pinned OpenCode shell and native adapters; imports never start a model."""
+"""OpenCode shell and native presentations of the common public client."""
 from .backend import OpenCodeBackend
-from .contracts import JOURNAL_HOOKS, bridge_contract, validate_broker_contract
 
-__all__ = ['OpenCodeBackend', 'JOURNAL_HOOKS', 'bridge_contract', 'validate_broker_contract']
+__all__ = ['OpenCodeBackend']

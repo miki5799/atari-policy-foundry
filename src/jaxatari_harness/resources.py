@@ -1,25 +1,51 @@
-"""Shared game documents and generic capsule components."""
+"""Public game documents, shared capsule files and private adapter assets."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-
+TEMPLATES = ROOT / 'configs/scaffolds/templates'
+SHARED = ROOT / 'configs/learners/shared'
+TRUSTED = {
+    'trusted/learner-model-catalog.json': 'b7fef442e226-learner-model-catalog.json',
+    'trusted/learner-context-qualification.json': '17060f391b86-learner-context-qualification.json',
+    'trusted/learner_context.py': 'f597c68c7f16-learner_context.py',
+}
 
 
 def game_spec(game):
-    import json
     if not isinstance(game, str) or not game.isidentifier():
         raise ValueError('invalid game identifier')
     return json.loads((ROOT / 'configs/games' / game / 'game.json').read_text())
 
 
-def asset(profile, name):
-    relative = profile['capsule']['resources'][name].replace('{{GAME}}', profile['game'])
-    path = ROOT / relative
-    if not path.resolve().is_relative_to((ROOT / 'configs').resolve()):
-        raise ValueError('capsule resource must remain within configs')
-    return path
+def public_assets(contract):
+    game = ROOT / 'configs/games' / contract['game']
+    game_docs = {'GAME.md': game / 'GAME.md', 'SCHEMA.md': game / 'SCHEMA.md'}
+    if contract['controller'] == 'controlled-search':
+        return {**game_docs, 'SEARCH.md': TEMPLATES / 'SEARCH.md'}
+    paths = {**game_docs, 'lab.py': TEMPLATES / 'lab.py', 'finish.py': TEMPLATES / 'finish.py',
+             'reports.py': TEMPLATES / 'reports.py',
+             'policy_bundle.py': ROOT / 'src/jaxatari_harness/policies/policy_bundle.py'}
+    if contract['tools'] != 'policy-tests':
+        paths['environment.py'] = TEMPLATES / 'environment.py'
+    if contract['tools'] in ('classic', 'instruments', 'hypotheses'):
+        paths['predictions.py'] = TEMPLATES / 'predictions.py'
+    if contract['tools'] in ('instruments', 'hypotheses'):
+        for name in ('instruments.py', 'repair.py', 'INSTRUMENTS.md', 'REPAIR.md'):
+            paths[name] = TEMPLATES / name
+    if contract['tools'] == 'hypotheses':
+        for name in ('hypotheses.py', 'HYPOTHESES.md'):
+            paths[name] = TEMPLATES / name
+    return paths
 
 
-def text(profile, name):
-    return asset(profile, name).read_text().replace('{{GAME}}', profile['game']).replace(
-        '{{GAME_TITLE}}', game_spec(profile['game']).get('title', profile['game']))
+def asset(contract, name):
+    if name in TRUSTED:
+        return SHARED / TRUSTED[name]
+    return public_assets(contract)[name]
+
+
+def text(contract, name):
+    game = contract['game']
+    return asset(contract, name).read_text().replace('{{GAME}}', game).replace(
+        '{{GAME_TITLE}}', game_spec(game).get('title', game))

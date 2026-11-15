@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 
+from .recipes import recorded_contract
 from . import storage
 
 SCHEMA = "jaxatari-core-run-metadata-v1"
@@ -68,8 +69,8 @@ def _owner(recipe, reservation, directory, repository):
     root = storage.install_root(repository or directory)
     directory = Path(directory).absolute()
     resolved = recipe.as_dict()
-    profile = resolved["profile"]
-    run_id, game = reservation["run_id"], profile["game"]
+    contract = recorded_contract(resolved)
+    run_id, game = reservation["run_id"], contract["game"]
     if (directory != storage.run_path(game, run_id, root) or directory.is_symlink() or
             not directory.is_dir() or not directory.resolve().is_relative_to((root / ".runs").resolve())):
         raise ValueError("Run metadata requires the canonical existing core owner")
@@ -85,7 +86,7 @@ def _owner(recipe, reservation, directory, repository):
                    config.get("recipe_sha256") != recipe.sha256 or
                    config.get("source_commit") != reservation["source_commit"]):
         raise ValueError("Refusing to overwrite a historical or conflicting config")
-    return root, directory, resolved, profile, row, config
+    return root, directory, resolved, contract, row, config
 
 
 def _seeds(value):
@@ -96,55 +97,50 @@ def _seeds(value):
     return [value] if type(value) is int else []
 
 
-def _config(resolved, profile, reservation):
-    startup = profile.get("startup_noops")
-    panels = profile.get("panels", {})
-    if profile["controller"] == "controlled-search":
-        # Named profile panels are placeholders. Only the atomically reserved
+def _config(resolved, contract, reservation):
+    panels = contract.get("panels", {})
+    if contract["controller"] == "controlled-search":
+        # Named contract panels are placeholders. Only the atomically reserved
         # starts describe the experiment that actually executes.
         assigned = reservation.get("panel_starts", {})
         panels = {role: [row["seed"] for row in assigned[role]] for role in ("A", "V")}
     config = {
         "schema": SCHEMA, "metadata_schema": SCHEMA,
-        "run_id": reservation["run_id"], "game": profile["game"],
+        "run_id": reservation["run_id"], "game": contract["game"],
         "source_commit": reservation["source_commit"],
-        "scaffold_base_commit": profile.get("source_commit"),
-        "scaffold_version": profile["id"], "recipe_sha256": reservation["recipe_sha256"],
-        "backend": profile["backend"], "model": resolved.get("model"),
-        "reasoning_effort": resolved.get("reasoning_effort"),
-        "controller": profile["controller"], "selection": profile.get("selection"),
-        "run_kind": "technical-qualification" if profile.get("technical_only") else profile.get("run_kind", "core-research-attempt"),
-        "technical_only": profile.get("technical_only", False),
-        "parent_profile": profile.get("parent_profile"),
-        "learning_seconds": profile["learning_seconds"],
-        "native_frame_budget": profile["learning_native_frames"],
+        "scaffold_base_commit": contract.get("source_commit"),
+        "scaffold_version": contract["id"], "recipe_sha256": reservation["recipe_sha256"],
+        "backend": contract["backend"], "model": contract.get("model"),
+        "reasoning_effort": contract.get("reasoning_effort"),
+        "controller": contract["controller"], "selection": contract.get("selection"),
+        "run_kind": "technical-qualification" if contract.get("technical_only") else contract.get("run_kind", "core-research-attempt"),
+        "technical_only": contract.get("technical_only", False),
+        "parent_profile": contract.get("parent_profile"),
+        "learning_seconds": contract["learning_seconds"],
+        "native_frame_budget": contract["learning_native_frames"],
         "development_folds": panels,
         "development_seeds": sorted(set(_seeds(panels))),
         "evaluation_seeds": list(reservation["evaluation_seeds"]),
-        "evaluation_max_decisions": profile["final_max_decisions"],
-        "evaluation_episode_timeout_seconds": profile["final_timeout_seconds"],
-        "final_panel_size": profile["final_panel_size"],
-        "action_repeat": profile["action_repeat"],
-        "sticky_probability": profile["sticky_probability"],
-        "startup_noop_frames": startup,
-        # The existing dashboard accepts scalar no-op counts only. A random
-        # distribution remains unknown there, and its full contract is retained.
-        "random_noop_start": 0 if startup is None else None,
-        "native_seed_mapping": profile.get("native_seed_mapping"),
-        "observation_version": profile.get("observation_version",
-            "jaxatari-" + profile["game"] + "-semantic-objects-v1"),
-        "upstream_commit": profile.get("upstream_commit"),
-        "require_research_artifacts": profile.get("research_artifacts_required", False),
+        "evaluation_max_decisions": contract.get("final_max_decisions"),
+        "evaluation_episode_timeout_seconds": contract.get("final_timeout_seconds"),
+        "final_panel_size": contract.get("final_panel_size"),
+        "action_repeat": contract["action_repeat"],
+        "sticky_probability": contract["sticky_probability"],
+        "startup": contract.get("startup"),
+        "observation_version": contract.get("observation_version",
+            "jaxatari-" + contract["game"] + "-semantic-objects-v1"),
+        "upstream_commit": contract.get("upstream_commit"),
+        "require_research_artifacts": contract.get("research_artifacts_required", False),
     }
     # Explicit selected scientific/resource contracts only; never copy auth or
     # native launch configuration out of the private reservation.
     for key in ("supplemental_final_development_seeds",
-                "information_contract", "information", "public_api", "policy_format",
+                "tools", "feedback", "instructions", "objective", "test_mode", "test_frames", "policy_format",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
                 "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile"):
-        if key in profile:
-            config[key] = profile[key]
-    if profile["controller"] == "controlled-search":
+        if key in contract:
+            config[key] = contract[key]
+    if contract["controller"] == "controlled-search":
         config["panel_starts"] = reservation["panel_starts"]
     return config
 
@@ -156,9 +152,9 @@ def register_prepared(recipe, reservation, directory, *, repository=None):
     admission. A preexisting minimal core catalog row is upgraded in place.
     Existing registry bytes and historical records are never written.
     """
-    root, directory, resolved, profile, row, config = _owner(recipe, reservation, directory, repository)
-    projected = _config(resolved, profile, reservation)
-    controller = profile["controller"]
+    root, directory, resolved, contract, row, config = _owner(recipe, reservation, directory, repository)
+    projected = _config(resolved, contract, reservation)
+    controller = contract["controller"]
     if controller not in ("autonomous", "controlled-search"):
         raise ValueError("Unsupported run metadata controller")
     if config and config != projected:
@@ -167,13 +163,13 @@ def register_prepared(recipe, reservation, directory, *, repository=None):
         storage.atomic_json(directory / "config.json", projected)
     row = {**row, "metadata_schema": SCHEMA, "record_id": reservation["run_id"],
         "catalog_id": reservation["run_id"], "run_id": reservation["run_id"],
-        "game": profile["game"], "family": profile["id"],
+        "game": contract["game"], "family": contract["id"],
         "kind": "research_run" if controller == "autonomous" else "controlled_search",
-        "technical_only": profile.get("technical_only", False),
-        "parent_profile": profile.get("parent_profile"),
+        "technical_only": contract.get("technical_only", False),
+        "parent_profile": contract.get("parent_profile"),
         "current_path": str(directory), "source_commit": reservation["source_commit"],
-        "source_profile_commit": profile.get("source_commit"), "controller": controller,
-        "model": resolved.get("model"), "reasoning_effort": resolved.get("reasoning_effort"),
+        "source_profile_commit": contract.get("source_commit"), "controller": controller,
+        "model": contract.get("model"), "reasoning_effort": contract.get("reasoning_effort"),
         "recipe_sha256": recipe.sha256, "recipe_path": str(directory / "recipe.json"),
         "recipe_file_sha256": _sha(directory / "recipe.json"),
         "config_path": str(directory / "config.json"), "config_sha256": _sha(directory / "config.json"),
@@ -207,7 +203,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
     forces operational failure while retaining any existing scientific result.
     Missing artifacts stay missing. No closure/compression attestation is made.
     """
-    root, directory, resolved, profile, row, config = _owner(recipe, reservation, directory, repository)
+    root, directory, resolved, contract, row, config = _owner(recipe, reservation, directory, repository)
     if not config or row.get("metadata_schema") != SCHEMA:
         raise ValueError("register_prepared must publish core ownership first")
     private = _inside(directory / "private", directory)
@@ -331,7 +327,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
     if recorded_result:
         status["evaluation_total"] = len(reservation["evaluation_seeds"])
         status["evaluation_completed"] = sum(e.get("status") == "completed" for e in episodes)
-        for key in ("gameplay_status", "learner_status", "controller_status", "reporting_status", "reporting_errors", "final_panel_incomplete"):
+        for key in ("gameplay_status", "learner_status", "controller_status", "policy_status", "reporting_status", "reporting_errors", "final_panel_incomplete"):
             if key in recorded_result:
                 status[key] = recorded_result[key]
     if failure_record is not None:
@@ -346,7 +342,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
                     **{key: runtime_identity[key] for key in ("upstream_commit", "python", "python_sha256", "limitation") if key in runtime_identity}}
         if (private / "runtime-before.json").is_file():
             identity["runtime_identity_reference"] = _reference(private / "runtime-before.json", directory)
-        elif (profile["controller"] == "controlled-search" and
+        elif (contract["controller"] == "controlled-search" and
                 runtime_identity == reservation.get("core_source_identity")):
             identity["runtime_identity_reference"] = {
                 **_reference(directory / "reservation.json", directory), "json_field": "core_source_identity"}
@@ -385,16 +381,16 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
 
 
 def publish_terminal_report(recipe, reservation, directory, report, *, repository=None):
-    """Publish a written receipt's adapter-scoped closure/archive projection.
+    """Publish a written end-of-run report, including its maintenance stage.
 
-    This catalog update does not alter controller status/result or attest any
-    host-wide process state. Its own failure is reported by the caller.
+    Called when a run ends and again after each maintenance step. It never alters
+    the controller's status or result. Its own failure is reported by the caller.
     """
     root, directory, _, _, row, config = _owner(recipe, reservation, directory, repository)
     if not config or row.get("metadata_schema") != SCHEMA:
         raise ValueError("Terminal reporting requires the prepared core owner")
     receipt = directory / "terminal-report.json"
-    if (_read(receipt) != report or report.get("schema") != "jaxatari-core-terminal-report-v1" or
+    if (_read(receipt) != report or report.get("schema") != "jaxatari-core-terminal-report-v2" or
             report.get("run_id") != reservation["run_id"] or report.get("recipe_sha256") != recipe.sha256):
         raise ValueError("Terminal report differs from its registered owner")
     closed = report["lifecycle"]["owned_close_succeeded"] is True
@@ -407,7 +403,8 @@ def publish_terminal_report(recipe, reservation, directory, report, *, repositor
         current_writer_state={"value": "adapter_owned_closed" if closed else "adapter_owned_close_failed",
             "scope": "adapter-owned writers only; no host-wide process attestation", "checked_at": _now()},
         compression={"status": compression, "files": len(report["compression"].get("files", [])),
-                     "receipt": str(receipt)})
+                     "receipt": str(receipt)},
+        maintenance=report["maintenance"])
     return storage.register_run(row, root)
 
 
@@ -416,11 +413,12 @@ def register_evaluation(recipe, reservation, directory, *, state, result=None, r
     from copy import deepcopy
     directory = Path(directory)
     resolved = deepcopy(recipe)
-    profile = resolved['profile']
-    profile.update(controller='autonomous', run_kind='frozen-policy-evaluation',
+    contract = recorded_contract(resolved)
+    contract.update(controller='autonomous', run_kind='frozen-policy-evaluation',
                    learning_seconds=0, learning_native_frames=0, panels={})
-    projected = _config(resolved, profile, reservation)
+    projected = _config(resolved, contract, reservation)
     projected['parent_run'] = reservation['parent']
+    projected['evaluation'] = contract['evaluation_contract']
     storage.atomic_json(directory / 'config.json', projected)
     record = {**reservation, 'record_id': reservation['run_id'],
         'catalog_id': reservation['run_id'], 'family': 'evaluation',

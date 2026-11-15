@@ -1,0 +1,21 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "free",
+  "starts": {
+    "train": 2,
+    "validation_panels": 0
+  },
+  "objective": {
+    "metric": "horizon_return",
+    "frames": 12000
+  },
+  "budget": {
+    "frames": 50000,
+    "seconds": 600
+  },
+  "tests": {
+    "frames": 12000
+  }
+}

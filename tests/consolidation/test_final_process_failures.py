@@ -1,4 +1,3 @@
-from method_fixtures import recipe as resolve
 """Changed process wrapper: preserve timeout prefixes; no invented success."""
 import hashlib
 import json
@@ -7,13 +6,19 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.recipes import ResolvedRecipe, canonical
 from jaxatari_harness.evaluation import SubprocessFinalEvaluator
 from jaxatari_harness.execution import FrozenPolicy
 
 class FinalFailures(unittest.TestCase):
 
     def test_timeout_and_missing_terminal_result_are_explicit(self):
-        recipe = resolve('v412', model='fixture', reasoning_effort='fixture', game='frostbite')
+        base = compile_run({'task': {'game': 'frostbite'},
+                            'objective': {'metric': 'episode_return'}}).contract
+        profile = {**base, 'final_timeout_seconds': 7200,
+                   'evaluation_contract': {'metric': 'episode_return'}}
+        recipe = ResolvedRecipe(canonical({'contract': profile}))
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             policy = root / 'policy.py'
@@ -25,7 +30,8 @@ class FinalFailures(unittest.TestCase):
                     pid = 987654321
                     returncode = 0
 
-                    def __init__(self, command, **kwargs):
+                    def __init__(self, command, *, env, **kwargs):
+                        self_test.assertTrue(env['PYTHONPATH'].endswith('/fixture/simulator/upstream/src'))
                         self.first = True
                         if timeout:
                             Path(command[-1]).write_text(json.dumps({'seed': 100, 'status': 'running', 'return': 7}))
@@ -35,8 +41,10 @@ class FinalFailures(unittest.TestCase):
                             self.first = False
                             raise subprocess.TimeoutExpired('fixture', timeout)
                         return self.returncode
-                outer_timeout = timeout
-                with patch('jaxatari_harness.evaluation.subprocess.Popen', Process), patch('jaxatari_harness.evaluation.os.killpg') as kill:
+                outer_timeout, self_test = timeout, self
+                with patch('jaxatari_harness.evaluation.subprocess.Popen', Process), \
+                     patch('jaxatari_harness.evaluation.local_root', return_value=Path('/fixture/simulator')), \
+                     patch('jaxatari_harness.evaluation.os.killpg') as kill:
                     result = SubprocessFinalEvaluator('/fixture/python').evaluate(recipe, frozen, (100,), root / str(timeout))
                     self.assertEqual(kill.call_args.args[0], 987654321)
                 row = result['episodes'][0]

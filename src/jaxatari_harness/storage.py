@@ -275,6 +275,41 @@ def starts_lock(repository=None):
             fcntl.flock(handle, fcntl.LOCK_UN)
 
 
+def take_seeds(registry, count):
+    """Advance the exclusive seed cursor while the caller holds starts_lock."""
+    if type(count) is not int or count < 0:
+        raise StorageError('seed claim count must be a nonnegative integer')
+    first = registry['next_seed']
+    if type(first) is not int or not 100_000_000 <= first <= 2**32 - count:
+        raise StorageError('invalid or exhausted exclusive seed namespace')
+    registry['next_seed'] = first + count
+    return range(first, first + count)
+
+
+def reserve_learning_starts(run, count, repository=None):
+    """Claim a range for one registered learning run before any reset."""
+    if not count:
+        raise StorageError('fresh start claim must be nonempty')
+    root = install_root(repository)
+    run = Path(run).resolve()
+    registry_path = root / '.local/jaxatari/run-registry.json'
+    with starts_lock(root):
+        registry = _load(registry_path)
+        record = registry['runs'].get(run.name)
+        if (not record or record.get('path') != str(run)
+                or record.get('kind') == 'evaluation'):
+            raise StorageError('fresh starts require a registered learning run')
+        seeds = take_seeds(registry, count)
+        # Keep the pinned reservation row unchanged.
+        blocks = registry.setdefault('learning_seed_ranges', {}).setdefault(run.name, [])
+        if blocks and blocks[-1][1] == seeds.start:
+            blocks[-1][1] = seeds.stop
+        else:
+            blocks.append([seeds.start, seeds.stop])
+        atomic_json(registry_path, registry)
+    return seeds
+
+
 def overview_path(owner_path, kind="run"):
     """Do not overwrite an original run.json/study.json with generated metadata."""
     owner_path = Path(owner_path)

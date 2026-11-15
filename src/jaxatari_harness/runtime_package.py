@@ -98,7 +98,7 @@ def build(repository, commit, output):
              'configs/learners/', 'configs/scaffolds/templates/')
     paths = {name for name in tree if name.startswith(roots) and '__pycache__' not in name}
     paths.update(('tools/run.py', 'tools/evaluate.py'))
-    if not any(name.startswith('configs/methods/') for name in paths):
+    if not {'configs/methods/catalog.json', 'src/jaxatari_harness/tool_offers.py'} & paths:
         raise ValueError('Source does not implement the consolidated runtime contract')
     for name in paths:
         _relative(name)
@@ -159,9 +159,12 @@ def available(directory, *, commit=None):
     value = json.loads((directory / MANIFEST).read_bytes())
     if value.get('schema') != SCHEMA or (commit is not None and value['source_commit'] != commit):
         raise ValueError('Runtime source identity differs')
-    for name in ('tools/run.py', 'tools/evaluate.py', 'src/jaxatari_harness/configuration.py', 'configs/methods/catalog.json'):
+    for name in ('tools/run.py', 'tools/evaluate.py', 'src/jaxatari_harness/configuration.py'):
         if not (directory / name).is_file():
             raise ValueError('Runtime source is incomplete: ' + name)
+    if not any((directory / name).is_file() for name in (
+            'configs/methods/catalog.json', 'src/jaxatari_harness/tool_offers.py')):
+        raise ValueError('Runtime source is missing its learning contract')
     return value
 
 

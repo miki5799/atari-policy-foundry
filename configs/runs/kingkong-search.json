@@ -1,8 +1,8 @@
 {
   "task": {
-    "game": "kingkong"
+    "game": "kingkong",
+    "startup": "none"
   },
-  "experiment": {
-    "profile": "search-independent"
-  }
+  "budget": {"frames": 2001000},
+  "search": "independent"
 }

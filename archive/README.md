@@ -82,9 +82,9 @@ The completed coordination entry is also exported separately as
 `history/2026-10-09/coordination@7d34c82`. The immutable 8 October snapshot above
 continues to identify the pre-cleanup state.
 
-Selected [Foundry research material from NUDGE](nudge-foundry/README.md) is
-preserved as exact author-file snapshots with original source manifests. NUDGE
-and symbolic-ce-repair remain independent repositories. The publication event
+Selected Foundry research material from NUDGE was removed from the current
+tree on 13 November 2026; it remains at [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
+NUDGE and symbolic-ce-repair remain independent repositories. The publication event
 is recorded in [publication-20261012.json](publication-20261012.json).
 
 The completed 12 October publication entry is retained separately at

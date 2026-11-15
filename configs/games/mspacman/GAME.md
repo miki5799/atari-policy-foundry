@@ -3,7 +3,7 @@
 The following is the original-console manual transcript supplied for this run.
 Its gameplay claims are reference information to test in this reimplementation.
 Console switches, game selection and two-player controls are not exposed by this
-interface. Use the actions and observation schema in TOOLS.md.
+interface. Use the action IDs in CONDITIONS.md and observations in SCHEMA.md.
 
 The primary objective is cumulative return over complete episodes. Track maze
 completion separately when supported by public observations.

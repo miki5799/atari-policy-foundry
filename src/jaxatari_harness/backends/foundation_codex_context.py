@@ -1,10 +1,4 @@
-"""The qualified Foundation Codex context from 9e4afc0452305f2c.
-
-Source context semantics remain separate from the older isolated A3.2 adapter.
-The integration supplies the selected Foundation instrumentation implementation;
-missing validate_config/preflight hooks fail before CLI or private-home creation.
-Owned termination reuses the byte-identical, pinned source process-tree helper.
-"""
+"""Qualified private Codex context and the pinned owned-process helper."""
 import hashlib
 import json
 import os
@@ -36,60 +30,23 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _source_variant(profile):
-    contract = profile.get("learner_context")
-    current = isinstance(contract, dict) and contract.get("kind") == "isolated-codex-current-paper"
-    source = "393103abec904160477d7af1774167aa7024caa6" if current else SOURCE_COMMIT
-    termination = "verified-known-owned-tree-current-paper" if current else TERMINATION_CONTRACT
-    if (not isinstance(contract, dict) or contract.get("kind") not in (KIND, "isolated-codex-current-paper")
-            or profile.get("source_runtime_commit") != source
-            or profile.get("termination_contract") != termination):
-        raise ValueError("Foundation requires its exact context/runtime/termination source variant")
-
-
-def _assets(profile):
-    _source_variant(profile)
-    contract = profile["learner_context"]
-    if contract.get("cli_version") != CLI_VERSION:
-        raise ValueError("Foundation requires its exact declared CLI version")
-    from ..resources import asset as resource
+def _assets(contract):
+    from ..resources import asset
     expected = {
-        "model_catalog": {"asset": "trusted/learner-model-catalog.json",
-            "source_path": "research/jaxatari/scaffolds/learner-model-catalog.json", "sha256": CATALOG_SHA256},
-        "source_adapter": {"asset": "trusted/learner_context.py",
-            "source_path": "research/jaxatari/scaffolds/common/learner_context.py", "sha256": ADAPTER_SHA256},
-        "qualification": {"asset": "trusted/learner-context-qualification.json", "source_commit": profile["source_runtime_commit"],
-            "source_path": "research/jaxatari/scaffolds/learner-context-qualification.json", "sha256": QUALIFICATION_SHA256},
+        "model_catalog": ("trusted/learner-model-catalog.json", CATALOG_SHA256),
+        "source_adapter": ("trusted/learner_context.py", ADAPTER_SHA256),
+        "qualification": ("trusted/learner-context-qualification.json", QUALIFICATION_SHA256),
     }
-    paths = {}
-    for key, record in expected.items():
-        if contract.get(key) != record:
-            raise ValueError("Foundation requires its exact pinned " + key)
-        path = resource(profile, record["asset"])
-        if sha(path) != record["sha256"]:
+    paths = {key: asset(contract, name) for key, (name, _) in expected.items()}
+    for key, path in paths.items():
+        if sha(path) != expected[key][1]:
             raise ValueError("Foundation pinned context asset changed: " + key)
-        paths[key] = path
     return paths
 
 
-def validate_contract(profile):
-    """Read-only declaration/assets gate; no CLI, auth or process enumeration."""
-    _assets(profile)
-    if sha(process_tree.__file__) != PROCESS_TREE_SHA256:
-        raise ValueError("Foundation pinned process-tree implementation changed")
-
-
-def _instrumentation(hooks):
-    if hooks is None or any(not callable(getattr(hooks, name, None))
-                            for name in ("validate_config", "preflight")):
-        raise ValueError("Foundation context requires instrumentation validate_config/preflight hooks")
-    return hooks
-
-
-def inspect(profile, config, *, require_auth=False, parent_environment=None, instrumentation=None):
+def inspect(contract, config, *, require_auth=False, parent_environment=None):
     """Source identity gate before allocation and again during preparation."""
-    paths = _assets(profile)
-    _instrumentation(instrumentation).validate_config(config)
+    paths = _assets(contract)
     executable = Path(config["codex_executable"]).expanduser().resolve(strict=True)
     if not executable.is_file() or not os.access(executable, os.X_OK):
         raise ValueError("Codex executable is not an executable file: " + str(executable))
@@ -118,13 +75,11 @@ def inspect(profile, config, *, require_auth=False, parent_environment=None, ins
     return identity
 
 
-def prepare(profile, config, private, *, parent_environment=None, copy_auth=True, instrumentation=None):
+def prepare(contract, config, private, *, parent_environment=None, copy_auth=True):
     """Source fresh private CODEX_HOME and persistent session; auth is never hashed."""
-    paths = _assets(profile)
-    hooks = _instrumentation(instrumentation)
-    hooks.preflight(config, private)
+    paths = _assets(contract)
     parent = dict(os.environ if parent_environment is None else parent_environment)
-    identity = inspect(profile, config, require_auth=copy_auth, parent_environment=parent, instrumentation=hooks)
+    identity = inspect(contract, config, require_auth=copy_auth, parent_environment=parent)
     home = Path(private).resolve() / "codex-home"
     home.mkdir(mode=0o700, parents=False, exist_ok=False)
     copied_catalog = home / "model-catalog.json"
@@ -182,9 +137,8 @@ def validate(context):
         raise ValueError("Foundation prepared qualified context changed")
 
 
-def launch(config, capsule, private, public_python, context, *, instrumentation=None):
+def launch(config, capsule, private, public_python, context):
     """Build the source persistent-session command; never execute the learner."""
-    _instrumentation(instrumentation).preflight(config, private, opening_stream=False)
     command = [config["codex_executable"], "exec", "--ignore-user-config", "--ignore-rules",
                "--skip-git-repo-check", "-C", str(capsule),
                "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
@@ -196,15 +150,13 @@ def launch(config, capsule, private, public_python, context, *, instrumentation=
     return command, environment
 
 
-def stop_owned(profile, proc):
+def stop_owned(proc):
     """Return source termination evidence; persist it before require_verified."""
-    _source_variant(profile)
     if sha(process_tree.__file__) != PROCESS_TREE_SHA256:
         raise ValueError("Foundation pinned process-tree implementation changed")
     return process_tree.stop(proc, force=True)
 
 
-def require_verified_termination(profile, receipt):
+def require_verified_termination(receipt):
     """Natural root exit is unqualified in this source revision; refuse freeze."""
-    _source_variant(profile)
     process_tree.require_verified(receipt)

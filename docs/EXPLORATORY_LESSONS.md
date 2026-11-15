@@ -1,0 +1,93 @@
+# Lessons from the exploratory runs
+
+13 November 2026. A short summary of what earlier exploratory work taught us,
+written when its source reports were removed from the current tree. All runs
+behind it are exploratory: conditions, models, budgets and panels differed, and
+most conditions had a single learning run. Nothing here is a controlled
+comparison. The original reports remain unchanged at published main
+[`32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c):
+
+- `research/synthesis/2026-09-12/BERICHT.md`: synthesis up to 12 September 2026
+- `research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md`: Frostbite and Seaquest v4.2 against earlier JAX runs
+- `archive/nudge-foundry/research/source/docs/research/mechanics-first-programmatic-agents/REPORT.md`: NUDGE mechanics-first report, 7 September 2026
+
+## Capability is better supported than reliability
+
+Coding agents produced executable and sometimes strong policies. Examples are a
+JAX Seaquest policy with a final mean of 152,897.5, a Pong policy that won all 20
+final episodes, and two independent Ms. Pac-Man v4 discoveries with means of
+6,565.5 and 6,062. Independent rediscovery was not reliable. Seaquest v4.2 reached
+24,886.5. Ms. Pac-Man v4.2 reached 1,850.5, and the three v5.x runs reached
+1,394.9 to 1,744.5. Results also did not improve monotonically across contract
+versions: Frostbite v4.2 (5,406.5) beat every earlier JAX Frostbite run, while
+Seaquest v4.2 fell far below its first JAX run.
+
+Twenty final episodes measure one frozen policy. They are not twenty
+discoveries. Statements about a learning condition need several independent
+learning runs.
+
+## Development scores overstate final performance
+
+The Ms. Pac-Man v3.0.1 policy selected on development starts scored 4,013.75
+there and 2,468.5 in the final evaluation. In the NUDGE work, a Montezuma's
+Revenge policy fell from a search IQM of 34,256 to a held-out IQM of 9,490: 27.7%
+retention, with 10 of 20 held-out episodes censored by the guard. Different
+panels and episode variance contribute, so neither gap alone proves
+overfitting. Both show why the framework keeps one-use Validation panels, freezes
+the policy before evaluation and evaluates on freshly reserved starts.
+
+## Score and intended behaviour can diverge
+
+A Kangaroo policy scored 30,600 by repeatedly punching monkeys without completing
+screen 2. Return alone did not measure progress through the game. Behavioural
+measures such as cleared mazes, rooms reached, rescues and avoidable collisions
+belong next to the return.
+
+## Representation is a plausible bottleneck
+
+The strong Ms. Pac-Man v4 policies planned on a graph of walkable pellet positions.
+The v5.x policies recomputed pixel routes from approximate wall rectangles, which
+proved fragile: a free path is not yet a turn that executes at four frames per
+action. Frostbite v4.2 predicted landing positions on moving floes. In the NUDGE
+work, the largest gains followed discrete mechanics discoveries. Modelling the
+Seaquest surfacing restock raised IQM from 64,958 to 104,416, and entering the
+finished Frostbite igloo raised it from 240 to 2,989. This is an explanatory
+hypothesis supported by code and learning notes, not a tested cause.
+
+## More scaffold is not automatically more success
+
+The strong v4 runs had mandatory model and frontier documents, but those documents
+were not shown to cause the result. v5.2 removed them and stayed weak, so the
+documentation load does not explain the weak runs either. Many conditions changed
+between versions at once. The current framework makes such documents optional;
+their effect is an open question.
+
+## Sticky actions did not explain the weak runs
+
+Both fixed Ms. Pac-Man v4 policies were evaluated on the same 20 fresh starts with
+and without sticky actions (0.25). Means were 5,389 against 4,901 and 5,560.5
+against 5,523. The paired 95% bootstrap intervals both include zero. Strong play
+without sticky actions is possible. Whether stickiness during learning helps
+discovery remains open.
+
+## Extra interaction alone did not explain the gaps
+
+Cumulative continuations improved the final mean by 31.0% (v3.0.1 to v3.0.2) and
+28.5% (v4.2 to its continuation), on different panels. The second v4 discovery
+used 586,183 learning frames and stayed well ahead of the v4.2 line after
+1,472,372 charged frames.
+
+## Human-normalised scores need a narrow reading
+
+Frostbite v4.2 reached 125.10% HNS and Seaquest v4.2 59.11% on the original Atari
+reference scale. JAXAtari differs from ALE in dynamics, sensors and run
+conditions. HNS therefore places a result on a familiar scale. It does not make
+it a comparison under identical conditions.
+
+## Infrastructure failures are results
+
+The v4 supervisor rejected sensible stop requests because the exact JSON field
+names were not published. Ms. Pac-Man v3.0.1 stopped at its history quota before
+its game budget was used. Neither is a policy weakness or a completed attempt.
+The framework now publishes its operation contract and accounts frames and
+failures explicitly.

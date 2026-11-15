@@ -1,0 +1,88 @@
+# Forschungsmodell
+
+```mermaid
+flowchart TB
+    T[Spiel und Dynamik] --> V[Experimentvertrag]
+    W[Werkzeugangebot] --> V
+    I[Feedback und Instruktionen] --> V
+    S[Starts und Budget] --> V
+    L[Learner und Backend] --> V
+    Z[Lernziel und Evaluation] --> V
+    V --> P[Zulässige Handlungen und dokumentierte Bedingungen]
+```
+
+## Die Begriffe
+
+**Experiment / Run:** eine reservierte Ausführung mit festgelegter Konfiguration,
+Quellpaket und Laufzeitidentität. **Learner:** der Agent, der während des
+Lernbudgets Code schreibt und öffentliche Experimente durchführt. **Policy:** das
+abgegebene Python-Programm, das aus Beobachtungen Spielaktionen bestimmt.
+Learner und Policy haben unterschiedliche Aufgaben und Ausführungsumgebungen.
+
+**Capsule:** das exportierte Arbeitsverzeichnis des Learners. **Broker:** die
+vertrauenswürdige Instanz, die erlaubte Anfragen ausführt und Ressourcen zählt.
+**Start:** ein Anfang einer Spielepisode. **Panel:** eine festgelegte Menge solcher
+Starts für einen gemeinsamen Test. **Freeze:** die unveränderliche Erfassung der
+gewählten Policyquelle. **Assessment:** eine eigene Bewertung nach dem Freeze.
+
+## Fünf Werkzeugangebote
+
+| Angebot | Tatsächlicher Zugang | Geeignete Arbeitsweise |
+|---|---|---|
+| `policy-tests` | Vollständige Policy einreichen und synchron testen; bei Trajectory auch öffentliche Testhistorien lesen | Lernen über Policyversuche mit kontrollierter Rückgabe |
+| `free` | Policytests und interaktive Sessions mit Schritten, Rollouts und Historien | Freie Untersuchung aus öffentlichen Beobachtungen |
+| `classic` | Zusätzlich Checkpoints, Restore, Vorhersagetests und Broker-Probes | Wiederholbare lokale Verzweigungen |
+| `instruments` | Checkpoints, Vorhersagetests und öffentliche Instrument-/Repair-Helfer | Fehlerfälle und lokale Entscheidungsverträge untersuchen |
+| `hypotheses` | Instrumente plus ausführbare Hypothesenvergleiche | Konkurrierende Vorhersagen an passenden Zuständen prüfen |
+
+Die Angebote sind keine einfache Rangfolge: Der spezielle Broker-`probe` gehört
+zu `classic`; `instruments` und `hypotheses` bauen ihre Vergleiche aus öffentlichen
+Sessions und Restore zusammen. Mehrere Helfer sind gewöhnlicher Python-Code in
+der Capsule, keine zusätzlichen privilegierten Simulatoroperationen.
+
+## Werkzeuge, Information und Anleitung getrennt wählen
+
+`feedback` bestimmt bei `policy-tests`, was aus einem Test zurückkommt:
+`blind` zeigt Zulassung und Quellenidentität, `scalar` zusätzlich skalare
+Episodenresultate, `trajectory` außerdem öffentliche Historien. Interaktive
+Angebote benötigen `trajectory`, weil sie Beobachtungen direkt liefern.
+
+`instructions` verändert die Aufgabe: freie Policyentwicklung, Modellbildung,
+Repair oder Hypothesenarbeit. Eine Modellinstruktion verleiht keine neuen Rechte.
+Repair- und Hypotheseninstruktionen benötigen die passenden Werkzeuge.
+
+`journal` ist davon unabhängig: `off`, Hinweise zu Notizen oder strukturierte
+Deklarationen mit später zugeordneten Belegen. Ein Journal ist kein Abgabegate.
+Backend und Transport bestimmen, wie der Learner angesprochen wird; sie ersetzen
+nicht die Prüfung der Werkzeugrechte durch den Broker.
+
+## Drei verschiedene Horizonte
+
+Nicht verwechseln:
+
+- **Lernbudget:** insgesamt verfügbare native Spielframes und Wandzeit.
+- **Policytest:** begrenzte Messung während des Lernens, mit eigener Länge.
+- **Lernziel / unabhängige Evaluation:** Return bis zum natürlichen Ende oder
+  bis zu einem ausdrücklich benannten Horizont.
+
+Ein Learner kann auf natürlichen Episodenreturn optimieren und dennoch kurze
+Tests wählen. Diese Tests sind dann begrenzte Messungen, keine abgeschlossenen
+Bewertungen des vollständigen Lernziels. Standardmäßig wählt der Learner die
+Länge jedes Tests selbst; wie er kurze und lange Tests verteilt, ist damit
+selbst eine Beobachtung.
+
+## Zwei Controller
+
+Der autonome Controller lässt einen Learner innerhalb seines Budgets arbeiten.
+Die externe Suche verwendet vier werkzeugfreie Generierungsgelegenheiten,
+private A-/V-Panels
+und externe Auswahl. `independent` erzeugt unabhängige Kandidaten; `revision`
+darf eigenen vorherigen Code und dessen A-Mittelwert verwenden. Das ist keine
+weitere interaktive Werkzeugstufe.
+
+**Quellen:** [Compiler](../../src/jaxatari_harness/configuration.py),
+[Operationsrechte](../../src/jaxatari_harness/tool_offers.py),
+[Capsule-Inhalte](../../src/jaxatari_harness/resources.py),
+[generierte Instruktionen](../../src/jaxatari_harness/capsule_conditions.py).
+
+Weiter: [Rezepte](02-rezepte.md).

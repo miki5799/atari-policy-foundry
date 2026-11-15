@@ -1,8 +1,0 @@
-{
-  "task": {
-    "game": "seaquest"
-  },
-  "experiment": {
-    "profile": "rollout"
-  }
-}

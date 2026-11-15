@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package', help='Explicit fixed runtime tag; otherwise committed local main')
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('methods')
+    commands.add_parser('offers')
     for name in ('inspect', 'export', 'reserve', 'start'):
         command = commands.add_parser(name)
         command.add_argument('config', type=Path)
@@ -46,16 +46,17 @@ def main():
     if args.command == 'execute':
         execute_directory(args.directory)
         return
-    from jaxatari_harness.configuration import compile_run, method_names
-    if args.command == 'methods':
-        print(json.dumps(method_names(), indent=2)); return
+    from jaxatari_harness.configuration import compile_run
+    from jaxatari_harness.tool_offers import OFFERS
+    if args.command == 'offers':
+        print(json.dumps(OFFERS, indent=2)); return
     recipe = compile_run(json.loads(args.config.read_text()))
     if args.command == 'inspect':
         print(json.dumps(recipe.as_dict(), indent=2)); return
     if args.command == 'export':
         from jaxatari_harness.capsules import export
         print(json.dumps(export(recipe, args.output), indent=2)); return
-    profile = recipe.as_dict()['profile']
+    profile = recipe.contract
     backend = profile['backend']
     learner = args.learner or shutil.which(backend)
     if not learner:

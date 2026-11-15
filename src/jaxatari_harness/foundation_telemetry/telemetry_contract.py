@@ -33,7 +33,10 @@ def identity(value):
 def profile(frames, *, log_bytes=None, event_slots=None, streams=32):
     if type(frames) is not int or frames <= 0:
         raise ValueError("Positive native-frame budget required")
-    log_bytes = (1024 if frames <= 100_000 else 4096) * MiB if log_bytes is None else log_bytes
+    # Event volume follows learner activity over wall time, not frames: a 100K-frame,
+    # two-hour run wrote 54,601 events, and each admitted event reserves 16 KiB.
+    scale = max(1, (frames + 999_999) // 1_000_000)
+    log_bytes = 2048 * MiB * min(scale, 8) if log_bytes is None else log_bytes
     event_slots = log_bytes // 16384 if event_slots is None else event_slots
     if type(log_bytes) is not int or not 3*16384 <= log_bytes <= 16*1024*MiB:
         raise ValueError("Explicit bounded telemetry log bytes required")
@@ -45,7 +48,6 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32):
         "log_bytes":log_bytes, "event_slots":event_slots, "streams":streams,
         "max_event_bytes":16384, "control_bytes":64*1024,
         "native_stdout_bytes":256*MiB, "native_stderr_bytes":16*MiB,
-        "archive_reserve_bytes":(log_bytes+272*MiB)*9//8 + 64*MiB,
         "admission":"conservative-nonrefundable-worst-case-event-slots",
         "write_failure":"terminal-poison-preserve-accounted-effects",
         "disk_admission":"conservative-current-free-space-not-exclusive-reservation"}
@@ -84,7 +86,7 @@ def ensure_disk(private, selected, storage_config):
     used = log.stat().st_size if log.exists() else 0
     if used > selected["log_bytes"]: raise TelemetryQuotaError("Telemetry physical byte ceiling exceeded")
     db_used = storage.database_size(private)
-    db_reserve = storage_config["checkpoint_bytes"] + storage.encoded_bound(storage_config["response_raw_bytes"]) + 64*MiB
+    db_reserve = storage.DATABASE_HEADROOM
     native_remaining = 0
     for name,key in (("learner-events.jsonl","native_stdout_bytes"),("learner-stderr.log","native_stderr_bytes")):
         path = private/name
@@ -93,7 +95,7 @@ def ensure_disk(private, selected, storage_config):
         if used_native > selected[key]: raise TelemetryQuotaError("Native telemetry byte ceiling exceeded")
         native_remaining += selected[key]-used_native
     required = (max(0, storage_config["database_bytes"]-db_used) + db_reserve
-        + native_remaining + selected["log_bytes"]-used + selected["control_bytes"] + selected["archive_reserve_bytes"])
+        + native_remaining + selected["log_bytes"]-used + selected["control_bytes"])
     free = shutil.disk_usage(existing).free
     if free < required: raise TelemetryQuotaError("Insufficient free disk for declared DB and telemetry headroom")
     return {"required_free_bytes":required,"observed_free_bytes":free,"exclusive_host_reservation":False}

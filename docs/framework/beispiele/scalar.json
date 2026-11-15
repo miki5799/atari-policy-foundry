@@ -1,0 +1,11 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "policy-tests",
+  "feedback": "scalar",
+  "objective": {
+    "metric": "horizon_return",
+    "frames": 100000
+  }
+}

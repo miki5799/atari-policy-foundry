@@ -2,7 +2,7 @@
   "task": {
     "game": "seaquest"
   },
-  "experiment": {
-    "profile": "free"
+  "objective": {
+    "metric": "episode_return"
   }
 }

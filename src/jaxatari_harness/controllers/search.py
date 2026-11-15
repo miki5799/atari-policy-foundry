@@ -5,40 +5,25 @@ Reservations, the source installation and the A/V starts come from the common
 starter. This module cannot allocate seeds, resume or replace consumed slots.
 """
 import copy
-import hashlib
 from pathlib import Path
 import time
 
 from ..execution import FrozenPolicy
-from ..policies.policy_bundle import freeze_single_source, verify_frozen_policy
+from ..policies.policy_bundle import freeze_policy_source, verify_frozen_policy
 from .search_evaluator import _write, open_candidate_evaluator
 from .search_generation import build_prompt, syntax_status
 from .search_panels import _plan
 from .search_rules import candidate_sha, new_slots
 from .search_contracts import limits_for
-from ..resources import text
 
 
-BRIEF_SHA256 = "c0823557836a1aec711d793d0ac6c64c41539d9fefc696585ab0eae4933d810a"
-
-
-def validate_profile(profile):
+def validate_search_contract(contract):
     """Read-only admission for the declared candidate-generation and selection conditions."""
-    from ..foundation_storage import storage_contract
-    from ..foundation_telemetry import telemetry_contract
     from .search_generation import _asset
-    limits = limits_for(profile)
-    if profile['controller'] != 'controlled-search':
+    limits_for(contract)
+    if contract['controller'] != 'controlled-search':
         raise ValueError('controlled-search controller required')
-    storage_contract.validate(profile["storage_contract"],limits.learning_frames)
-    telemetry_contract.validate_contract(profile["telemetry_contract"],limits.learning_frames)
-    if (profile["storage_contract_sha256"] != storage_contract.identity(profile["storage_contract"])
-            or profile["telemetry_contract_sha256"] != telemetry_contract.identity(profile["telemetry_contract"])):
-        raise ValueError("current search storage/telemetry selection changed")
-    for key in ("model_catalog","qualification"): _asset(profile,key)
-    brief = text(profile, "KINGKONG_BASE_BRIEF.md").encode()
-    if hashlib.sha256(brief).hexdigest() != BRIEF_SHA256:
-        raise ValueError("current search sanitized base brief changed")
+    for key in ("model_catalog","qualification"): _asset(contract,key)
 
 
 def validate_assignment(panel_starts):
@@ -99,10 +84,10 @@ class SearchRun:
             raise TimeoutError("no new controlled-search start after the prefinal deadline")
 
     def prepare(self, recipe):
-        self.recipe, self.profile = recipe, recipe.as_dict()["profile"]
-        validate_profile(self.profile)
-        self.limits = limits_for(self.profile)
-        self.arm = self.profile.get("search_contract", {}).get("arm")
+        self.recipe, self.contract = recipe, recipe.contract
+        validate_search_contract(self.contract)
+        self.limits = limits_for(self.contract)
+        self.arm = self.contract.get("search_contract", {}).get("arm")
         if not self.directory.is_dir() or self.private.exists():
             raise ValueError("fresh centrally reserved run directory required; no resume")
         if self.reservation.get("recipe_sha256") != recipe.sha256:
@@ -117,16 +102,14 @@ class SearchRun:
             raise ValueError("four fresh canonical generation roots required")
         self.runtime_identity = copy.deepcopy(self.reservation["core_source_identity"])
         self._identity()
-        raw = text(self.profile, "KINGKONG_BASE_BRIEF.md").encode()
-        if hashlib.sha256(raw).hexdigest() != BRIEF_SHA256:
-            raise ValueError("frozen sanitized shared KingKong brief changed")
         from ..capsules import render
         public = render(recipe)
-        self.brief = public["CONDITIONS.md"] + "\n" + public["KINGKONG_BASE_BRIEF.md"]
+        self.brief = "\n\n".join(public[name] for name in (
+            "CONDITIONS.md", "SEARCH.md", "GAME.md", "SCHEMA.md"))
         self.generator.validate()
         if self.policy_factory is None:
             from ..policies.policy_process import PolicyProcess
-            self.policy_factory = lambda source: PolicyProcess(source, python=self.reservation["python"], policy_contract="single-file")
+            self.policy_factory = lambda source: PolicyProcess(source, python=self.reservation["python"], policy_contract=self.contract["policy_format"])
         self.private.mkdir(mode=0o700)
         (self.directory / "generations").mkdir(mode=0o700)
         self.state.update(phase="prepared", arm=self.arm, recipe_sha256=recipe.sha256,
@@ -146,12 +129,12 @@ class SearchRun:
 
     def learn(self):
         if self.state["phase"] != "prepared": raise RuntimeError("matching search preparation required")
-        self.prefinal_deadline = self.monotonic()+self.profile["learning_seconds"]
+        self.prefinal_deadline = self.monotonic()+self.contract["learning_seconds"]
         self.state.update(phase="generation", prefinal_deadline_monotonic=self.prefinal_deadline)
         self._save()
         self.candidates = self.evaluator_factory(self.private / "evaluation", recipe=self.recipe, arm=self.arm,
             panel_starts=self.panel_starts,
-            deadline=self.wall_time()+self.profile["learning_seconds"],
+            deadline=self.wall_time()+self.contract["learning_seconds"],
             runtime_identity=self.runtime_identity, runtime=self.runtime, policy_factory=self.policy_factory)
         self.telemetry = self.candidates.telemetry
         for slot in range(1,5):
@@ -209,15 +192,15 @@ class SearchRun:
         if candidate_sha(row["code"]) != selected["candidate_sha"]:
             raise RuntimeError("private selection differs from immutable candidate bank")
         self.frozen = self.private / "frozen"
-        self.policy_manifest = freeze_single_source(row["code"].encode(), self.frozen)
-        policy = FrozenPolicy(str(self.frozen / "policy.py"), selected["candidate_sha"], "single-file")
+        self.policy_manifest = freeze_policy_source(row["code"], self.frozen)
+        policy = FrozenPolicy(str(self.frozen / "policy.py"), selected["candidate_sha"], self.contract["policy_format"])
         _write(self.frozen / "freeze.json", {"recipe_sha256":self.recipe.sha256, "selection":selected,
             "policy_sha256":policy.sha256, "prefinal_budget":self.state["prefinal_budget"],
             "runtime_identity":self.runtime_identity, "bank_sha":self.state["bank_sha"],
             "policy_manifest": self.policy_manifest})
         return policy
 
-    def evaluate_final(self, policy):
+    def learning_result(self, policy):
         """Finish selection; the shared launcher owns independent evaluation."""
         if policy is not None and not verify_frozen_policy(self.frozen, self.policy_manifest):
             raise RuntimeError('selected policy changed')

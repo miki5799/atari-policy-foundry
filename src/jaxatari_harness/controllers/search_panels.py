@@ -1,14 +1,11 @@
 """Pure mapping of common async Broker snapshots to private search panels."""
 
 from .search_rules import SchemaError, candidate_sha as source_sha
-from .search_contracts import limits_for
-from ..evaluation_foundation import scored_panel
+from .search_contracts import PANEL_COUNTS, limits_for
+from ..scoring import score_panel
 
 
-MAX_DECISIONS = 2500
-NATIVE_FRAME_HORIZON = 10000
 WORKERS = 1
-PANEL_COUNTS = {"A": 2, "V": 3}
 JOB_STATUSES = {"queued", "running", "completed", "failed", "cancelled"}
 
 
@@ -46,16 +43,16 @@ def _plan(panel_starts, role):
     return normalized[role]
 
 
-def build_request(role, *, code, candidate_sha, panel_starts, profile=None):
+def build_request(role, *, code, candidate_sha, panel_starts, contract):
     """Build only the fixed A2/V3 exploration job; never submit it."""
     starts = _plan(panel_starts, role)
-    limits = limits_for(profile)
+    limits = limits_for(contract)
     digest = source_sha(code)
     _require(candidate_sha == digest, "candidate_sha must bind the frozen source")
     _require(code.strip() and len(code.encode("utf-8")) <= 200_000,
              "nonempty source of at most 200000 UTF-8 bytes required")
     return {"op": "evaluation", "method": "submit", "source": code,
-            "fold": "exploration", "seeds": [start["seed"] for start in starts],
+            "fold": "train", "seeds": [start["seed"] for start in starts],
             "max_decisions": limits.panel_decisions, "workers": WORKERS}
 
 
@@ -66,7 +63,7 @@ def _seed_roster(value, expected, label):
     _require(value == expected, label + " differs from the ordered assigned starts")
 
 
-def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, profile=None):
+def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expected_job, contract):
     """Validate a native Evaluations.result snapshot and produce a private panel.
 
     The caller supplies the frozen source/hash, assigned A/V plan and job receipt.
@@ -74,16 +71,16 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
     reporting failures become technical_error; their raw/prefix returns are
     never scores. Missing episodes remain absent, never synthesized as zeros.
     """
-    limits = limits_for(profile)
+    limits = limits_for(contract)
     request = build_request(role, code=code, candidate_sha=candidate_sha,
-                            panel_starts=panel_starts, profile=profile)
+                            panel_starts=panel_starts, contract=contract)
     starts = _plan(panel_starts, role)
     expected_seeds = request["seeds"]
     _require(type(expected_job) is str and bool(expected_job), "expected job receipt required")
     _require(type(snapshot) is dict, "native job snapshot must be an object")
     _require(snapshot.get("job") == expected_job, "job does not match the submission receipt")
     _require(snapshot.get("policy_sha256") == candidate_sha, "job policy_sha256 mismatch")
-    _require(snapshot.get("fold") == "exploration", "only reusable exploration jobs are allowed")
+    _require(snapshot.get("fold") == "train", "only reusable Train jobs are allowed")
     for name, expected in (("max_decisions", limits.panel_decisions), ("workers", WORKERS)):
         _require(type(snapshot.get(name)) is int and snapshot[name] == expected,
                  "job " + name + " violates the fixed panel contract")
@@ -103,9 +100,8 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
     try:
         # Do not trust primary/available-case means or a pre-labelled eligibility
         # bit. Reuse the actual runtime's pure accounting/end/scoring rules.
-        checked = scored_panel(episodes, expected_seeds=expected_seeds,
-                               native_frame_horizon=limits.panel_frames,
-                               max_decisions=limits.panel_decisions)
+        checked = score_panel(episodes, expected_seeds, metric="horizon_return",
+                              frames=limits.panel_frames)
     except (TypeError, ValueError, OverflowError) as error:
         raise SchemaError("malformed native scoring evidence") from error
     mapped = {row["seed"]: row for row in checked["episodes"]}
@@ -120,7 +116,6 @@ def adapt_job_result(snapshot, *, role, code, candidate_sha, panel_starts, expec
                         "return": row["bounded_return"] if valid else None})
     technical = (status in {"failed", "cancelled"}
                  or snapshot.get("reporting_status") == "failed" or bool(reporting_errors)
-                 or checked["reporting_status"] == "failed"
                  or any(row["status"] == "technical_error" for row in results))
     panel_status = ("technical_error" if technical else "complete"
                     if status == "completed" and checked["scoring"]["status"] == "complete"

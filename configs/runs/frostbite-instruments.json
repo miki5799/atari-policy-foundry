@@ -2,7 +2,9 @@
   "task": {
     "game": "frostbite"
   },
-  "experiment": {
-    "profile": "v412"
+  "tools": "instruments",
+  "instructions": "repair",
+  "objective": {
+    "metric": "episode_return"
   }
 }

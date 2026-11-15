@@ -1,0 +1,10 @@
+{
+  "task": {
+    "game": "kingkong"
+  },
+  "search": "independent",
+  "budget": {
+    "frames": 2001000,
+    "seconds": 7200
+  }
+}

@@ -10,15 +10,14 @@ import uuid
 
 SCHEMA = "foundry-event-v2"
 BUDGET = {"charged_native_frames", "completed_native_frames", "execution_observed_native_frames",
-          "uncertain_charged_native_frames", "uncertain_settled_native_frames", "uncertain_reserved_native_frames",
-          "uncheckpointed_settled_native_frames", "native_frame_budget", "public_history_native_frames",
+          "native_frame_budget", "public_history_native_frames",
           "public_history_bytes", "seconds_remaining", "wall_deadline_unix"}
 METRICS = ("input_tokens", "uncached_input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens",
            "reasoning_output_tokens", "total_tokens")
 DETAILS = {"source_line", "native_type", "native_item_type", "execution_status", "exit_code", "succeeded",
            "error_type", "http_status", "reason", "next_attempt", "input_characters", "input_utf8_bytes",
            "before_characters", "after_characters", "before_utf8_bytes", "after_utf8_bytes", "context_sha256",
-           "local_input_tokens", "commit_scope", "outcome", "resumed", "stop_reason",
+           "local_input_tokens", "commit_scope", "outcome", "resumed", "stop_reason", "operation", "method",
            "state", "learner_status", "gameplay_status", "reporting_status", "primary_failure", "correlation_status"}
 CORRELATION = {"request_id", "attempt", "session_id", "tool_call_id", "item_id"}
 BOUNDARIES = {"native_cli", "sdk_call", "http_attempt", "broker_dispatch", "explicit_projection", "coordinator_run"}

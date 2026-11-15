@@ -32,7 +32,10 @@ def snapshot():
             'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest()}}
         hashes.update({str(repository / name): record['sha256'] for name, record in selected['files'].items()})
         hashes[str(manifest)] = package_identity['runtime_package']['manifest_sha256']
-    return {**package_identity,'files':hashes,'upstream_commit':subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip(),
+    git = ['git', '-C', str(upstream)]
+    return {**package_identity,'files':hashes,
+            'upstream_commit':subprocess.check_output([*git, 'rev-parse', 'HEAD'],text=True).strip(),
+            'upstream_clean':not subprocess.check_output([*git, 'status', '--porcelain', '--untracked-files=normal']),
             'python':sys.version,'python_sha256':hashlib.sha256(Path(sys.executable).resolve().read_bytes()).hexdigest(),
             'packages':dict(sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions())),
             'limitation':'Selected source/assets/interpreter hashes and package metadata; not full dependency bytes or OS.'}

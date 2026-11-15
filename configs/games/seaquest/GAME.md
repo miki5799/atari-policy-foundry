@@ -1,4 +1,4 @@
-> Provenance and applicability: Retained concise manual paraphrase, not a full original booklet. Original-console claims are unverified hypotheses for this JAXAtari implementation. No prior policies, measured mechanics or run findings are included. Action mapping is specified in TOOLS.md.
+> Provenance and applicability: Retained concise manual paraphrase, not a full original booklet. Original-console claims are unverified hypotheses for this JAXAtari implementation. No prior policies, measured mechanics or run findings are included. Public action IDs are listed in CONDITIONS.md.
 
 # Seaquest
 

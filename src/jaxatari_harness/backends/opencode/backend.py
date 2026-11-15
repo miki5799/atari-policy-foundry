@@ -15,7 +15,7 @@ from ...broker import write_json
 from ...installation import local_root
 from ..codex import PROMPT, stop_group, utc
 from . import runtime
-from .contracts import TOOL_NAMES, bridge_contract, validate_broker_contract
+from ...tool_offers import operations
 
 
 class OpenCodeBackend:
@@ -60,39 +60,17 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
 
     def prepare(self, recipe, capsule, private):
         self._prepared = None
-        value = recipe.as_dict()
-        profile = value['profile']
+        contract = recipe.contract
         capsule, private = Path(capsule).resolve(), Path(private).resolve()
-        if profile['controller'] != 'autonomous' or profile['backend'] != 'opencode':
-            raise ValueError('OpenCodeBackend requires an autonomous OpenCode recipe')
-        options = profile.get('backend_options', {})
-        transport = options.get('transport')
-        context = options.get('context_profile', 'legacy')
-        if transport not in ('shell', 'native'):
-            raise ValueError('explicit OpenCode shell/native transport required')
-        if context not in ('legacy', 'integrated', 'full', 'compact'):
-            raise ValueError('unknown OpenCode context profile')
-        contract = None
-        if transport == 'native':
-            if profile['policy_format'] != 'single-file':
-                raise ValueError('ported OpenCode native bridge requires single-file policy contract')
-            contract = bridge_contract(options.get('bridge_contract'))
-            if context != 'legacy' and 'context' not in contract['research_methods']:
-                raise ValueError('journal context requires the separate journal context method')
-        elif context != 'legacy' or options.get('bridge_contract') is not None:
-            raise ValueError('shell transport has no native/journal context contract')
+        rpc = operations(contract) if contract['transport'] == 'native' else None
         try:
             self._check_executable()
-            model = value['model']
+            model = contract['model']
             if '/' not in model:
                 model = 'openai/' + model
-            hashes = {name: runtime.sha(capsule/name) for name in
-                      (contract['required_research_artifacts'] if contract else []) if (capsule/name).is_file()}
             manifest = runtime.prepare(capsule, self.python, self.executable, private/'opencode-host',
-                model=model, effort=value['reasoning_effort'], context_profile=context,
-                extra_plugin=Path(__file__).with_name('native_plugin.mjs') if contract else None,
-                extra_tools=[TOOL_NAMES[operation] for operation in contract['operations']] if contract else (),
-                native_contract=contract, initial_artifact_hashes=hashes)
+                model=model, effort=contract['reasoning_effort'],
+                native_operations=rpc, context_view=contract['context_view'])
             # Record shared runtime routing privately; never serialize it into
             # public native bridge args or context snapshots.
             write_json(private/'opencode-installation.json', {'local_root': str(local_root())})
@@ -102,7 +80,7 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
             self._check_executable()
             write_json(private/'learner-python-preflight.json', proof)
             write_json(private/'opencode-catalog-preflight.json', catalog)
-            self._prepared = (recipe.sha256, capsule, private, manifest, contract, context)
+            self._prepared = (recipe.sha256, capsule, private, manifest)
         except BaseException as exc:
             write_json(private/'learner-status.json', {'state': 'preflight_failed',
                 'error_type': type(exc).__name__, 'error': str(exc), 'learner_started': False})
@@ -113,14 +91,13 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
         prepared, self._prepared = self._prepared, None
         if prepared is None or prepared[:3] != (recipe.sha256, capsule, private):
             raise RuntimeError('matching OpenCodeBackend.prepare is required before learning')
-        _, _, _, manifest, contract, context = prepared
+        _, _, _, manifest = prepared
+        contract = recipe.contract
         child = None
         status_path = private/'learner-status.json'
         try:
-            if contract:
-                validate_broker_contract(contract, broker, context_profile=context)
             deadline = broker.deadline
-            start = deadline - recipe.as_dict()['profile']['learning_seconds']
+            start = deadline - contract['learning_seconds']
             if time.time() >= deadline:
                 raise TimeoutError('learning deadline reached before learner launch')
             self._check_executable()
@@ -135,16 +112,12 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
                 auth.parent.mkdir(parents=True, exist_ok=True)
                 auth.touch(mode=0o600, exist_ok=False)
                 auth.write_bytes(data)
-            for name in ('RUN.md', 'TOOLS.md'):
-                path = capsule/name
-                path.write_text(path.read_text().replace('{{LEARNING_START_UTC}}', utc(start))
-                                .replace('{{LEARNING_DEADLINE_UTC}}', utc(deadline)))
             write_json(private/'capsule-inputs.json', {str(path.relative_to(capsule)): runtime.sha(path)
                 for path in capsule.rglob('*') if path.is_file() and '.git' not in path.parts})
-            command = runtime.command(manifest, PROMPT, recipe.as_dict()['profile']['id'])
-            write_json(private/'learner-launch.json', {'command': command, 'transport': 'native' if contract else 'shell',
+            command = runtime.command(manifest, PROMPT, contract['id'])
+            write_json(private/'learner-launch.json', {'command': command, 'transport': contract['transport'],
                 'started_at': utc(start), 'model': manifest['model'], 'reasoning_effort': manifest['reasoning_effort'],
-                'cli_sha256': manifest['opencode_sha256'], 'context_profile': context})
+                'cli_sha256': manifest['opencode_sha256'], 'context_view': contract['context_view']})
             with ExitStack() as streams:
                 log = streams.enter_context((private/'learner-events.jsonl').open('w'))
                 stderr = streams.enter_context((private/'learner-stderr.log').open('w'))
@@ -155,8 +128,7 @@ print(json.dumps({'denied_source_reads':len(sys.argv)-1,'stdlib_imports':True}))
                         'started_at':utc(start),'learning_deadline':utc(deadline)})
                     while child.poll() is None and time.time() < deadline:
                         worked = broker.poll_once()
-                        journal = getattr(broker, 'journal', None)
-                        if journal is not None and journal.accepted_event.is_set():
+                        if broker.finish_request is not None:
                             time.sleep(.5)  # source grace for delivery of the acceptance response
                             break
                         if not worked:
