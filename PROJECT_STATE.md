@@ -32,23 +32,34 @@ restarted.
 
 The Seaquest/free/Codex pilot completes learning, freeze and independent
 fresh-seed evaluation. See the [14 November qualification record](research/jaxatari/coordination/redesign-live-qualification-20261114/README.md)
-for source identities, checks and limits. The later private audit-label fix has
-synthetic evidence only.
+for source identities, checks and limits. The later private audit-label fix
+(`a8c73450`) is accepted on synthetic evidence: it adds two bounded labels to a
+private telemetry event and changes no contract field, accounting or learner
+view. The full synthetic suite (`tests/consolidation`, 23/23) passes at
+`2ef0a050`. Not live-qualified: the audit labels themselves (so "every
+dispatched operation was permitted" is not yet shown on a real run), OpenCode,
+checkpoint offers, fresh starts, protected Validation with scalar feedback,
+external search and maintenance (compression and upload). The first real run
+that uses each of these qualifies it.
 
 ## In progress
 
-- Adopting the redesign on `main` (draft PR #8). Order: live pilot from the
-  package `redesign-pilot-20261113`, then merge, then push `main`.
+- **Publishing the redesign.** Local `main` carries the redesign as a merge
+  commit of PR #8 and its default route resolves the new core. Pushing `main`
+  awaits explicit authorization; the push closes PR #8. Rollback is
+  `git revert -m 1` of the merge, or `--package preset-core-20261114` per run.
 
 ## Open
 
-- **Adoption qualification.** The live pilot and its evaluation pass on package
-  `redesign-pilot-20261113`. The bounded dispatch-label fix is committed and
-  packaged as `redesign-pilot-20261114-audit`; its targeted synthetic check
-  passes. A second learner was not started at the user's usage limit. Decide
-  whether this metadata-only fix needs live requalification before merge.
-  The default route still selects main's earlier preset core. No merge or push
-  has occurred. Details and evidence are in the qualification record above.
+- **Known limits carried into the first study.** Results report a mean with
+  per-episode returns but no dispersion and no replicate concept; a single
+  run's mean is not a condition's score. Feedback is a real axis only for
+  `policy-tests`; the five offers are three access levels (tests; sessions;
+  sessions with checkpoints) plus shipped materials. Evaluation requires the
+  parent run's exact interpreter and packages, so no installation upgrade may
+  fall between a study's learning runs and its evaluations. The CLI stderr of
+  the pilot shows an auxiliary-model metadata warning and one sandbox denial
+  whose causes are not established.
 - **Documentation language.** The framework guide is German, most other documents
   are English. Not yet decided; translation is deferred.
 - **Learner design.** Test length and evaluation are settled. Remaining questions
