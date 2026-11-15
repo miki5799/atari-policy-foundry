@@ -44,10 +44,8 @@ that uses each of these qualifies it.
 
 ## In progress
 
-- **Publishing the redesign.** Local `main` carries the redesign as a merge
-  commit of PR #8 and its default route resolves the new core. Pushing `main`
-  awaits explicit authorization; the push closes PR #8. Rollback is
-  `git revert -m 1` of the merge, or `--package preset-core-20261114` per run.
+Nothing. The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback
+is `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
 
 ## Open
 
