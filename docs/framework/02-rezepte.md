@@ -138,7 +138,10 @@ Bei `search: independent` oder `search: revision` sind ausschließlich `task`,
 `search`, `learner` und `budget` erlaubt. Die Generierung
 erhält die öffentlichen Spiel- und Beobachtungsdokumente des gewählten Spiels
 sowie die aufgelösten Run-Bedingungen. `learner` enthält nur `model` und
-`reasoning`. Frühere King-Kong-Ergebnisse behalten ihr eigenes, im
+`reasoning`. Der aufgelöste Suchvertrag enthält keine Felder für
+Learnerwerkzeuge, Rückmeldung, Testmodus oder Journal (`tools`, `feedback`,
+`test_mode`, `journal`); er legt `test_frames` und `objective` fest, nach denen
+der Controller die Panels misst. Frühere King-Kong-Ergebnisse behalten ihr eigenes, im
 damaligen Quellstand eingefrorenes Briefing.
 Vier Gelegenheiten, zwei A-Starts und drei V-Starts, 900 Sekunden Generierungsgrenze und 100.000 Policyframes
 pro Testepisode sind fest im Controllervertrag. Der Controller wählt den besten

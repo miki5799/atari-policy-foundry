@@ -173,9 +173,7 @@ def _search(config, contract):
     from .controllers.search_contracts import PANEL_FRAMES, search_contract
     search = contract['search_contract'] = search_contract('R' if arm == 'revision' else 'S')
     contract.update(id='search-' + arm, backend='codex', selection=search['selection'],
-                    generation_tools=[], policy_format='python-bundle',
-                    tools='policy-tests', feedback='trajectory', test_mode='async',
-                    test_frames=PANEL_FRAMES, journal='off',
+                    generation_tools=[], policy_format='python-bundle', test_frames=PANEL_FRAMES,
                     objective={'metric': 'horizon_return', 'frames': PANEL_FRAMES})
     options = _section(config, 'learner', DEFAULT_LEARNER)
     if any(not isinstance(value, str) or not value.strip() for value in options.values()):
