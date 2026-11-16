@@ -1,8 +1,0 @@
-{
-  "cause": "ast.dump serialization differs by Python version. Initial HostPython AST digest32f833… is not the runtime Python3.12 digest.",
-  "correct_qualified_ast_sha256": "179d521e5bb47333ae9913ed424c0002959de518af3bce3c353a2d2cefa1e2f2",
-  "initial_host_python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
-  "initial_readonly_assembly": "Stopped at AST digest comparison, after copying19 unchanged raw evidence files. No runtime/SDK/worker ran.",
-  "resolution": "Reconstruct the original AST with the pinned Python3.12.14; no source change, no qualifier repetition.",
-  "selected_python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]"
-}

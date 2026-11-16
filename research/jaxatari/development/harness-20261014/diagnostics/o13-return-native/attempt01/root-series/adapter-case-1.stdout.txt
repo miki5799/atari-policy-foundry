@@ -1,1 +1,0 @@
-{"candidate_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/case-1-COMMIT_CANDIDATE.json", "candidate_sha256": "e07ec859b92d3d9ea7d8da7cdc319955e34e4f7ec03f2d3a34888bf4693a3741", "case": 1, "real_root_commit_created": false}

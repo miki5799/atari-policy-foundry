@@ -1,6 +1,0 @@
-test_initial_cas_after_write_error_is_unknown_never_unconsumed (__main__.ReportingCases.test_initial_cas_after_write_error_is_unknown_never_unconsumed) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 0.002s
-
-OK

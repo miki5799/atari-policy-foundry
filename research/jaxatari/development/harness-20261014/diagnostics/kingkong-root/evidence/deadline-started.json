@@ -1,1 +1,0 @@
-{"case_safety_seconds":120,"fixture_only":true,"known_process_group_empty":false,"observed_lifetimes":[],"root":{"parent_pid":45770,"pgid":45791,"pid":45791,"started_at":[1792068697,342819],"uid":501},"series_safety_seconds":600,"status":"failed"}

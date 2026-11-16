@@ -1,6 +1,0 @@
-test_host_result_failure_keeps_original_and_failed_fallback (__main__.ReportingCases.test_host_result_failure_keeps_original_and_failed_fallback) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 0.003s
-
-OK

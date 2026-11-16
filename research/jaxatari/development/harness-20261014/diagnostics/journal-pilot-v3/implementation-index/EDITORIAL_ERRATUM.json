@@ -1,9 +1,0 @@
-{
-  "schema": "implementation-index-editorial-erratum-v1",
-  "source_index_manifest_sha256": "4ecda023fba96aef6d1ce4f13e60d3a419cd56b1dbc48790afc0b047862a7800",
-  "correction": "Short prose mnemonic effe0733 means ffe0733a. All full SHA256 fields and acceptance table already contain the correct ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3. Original index bytes retained.",
-  "scope": "Historical source/navigation cut had reducer-pending state. Final reduction and program status are in Root final handoff, not inferred from this earlier cut.",
-  "root_verified_metadata_source_refs": 64,
-  "bytes_verified": 8170562,
-  "new_qualifications_or_execution": false
-}
