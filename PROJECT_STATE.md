@@ -57,6 +57,8 @@ that uses each of these qualifies it.
   The proposed
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
   uses the existing fixed/chosen test-horizon contract.
+  The [next qualification schedule](research/jaxatari/coordination/custom-harness-qualification-20261116/SCHEDULE.md)
+  prioritizes the adjusted custom pilot while S1 and S2 are on hold.
 
 ## Open
 
