@@ -18,6 +18,7 @@ CONTROL_FILES = frozenset({
     'public-history.sqlite.gz.manifest.json', 'budget-ledger.sqlite.gz.manifest.json',
     'sqlite-archive-report.json', 'runtime.json', 'evaluation.json',
     'learner-status.json', 'learner-launch.json', 'terminal-report.json', 'closure.json',
+    'usage.json', 'launch-state.json',
 })
 # Backend homes and policy sources stay byte-exact; neither compression nor upload touches them.
 LOCAL_ONLY_PARTS = frozenset({'codex-home', 'opencode-host', 'policy-sources', 'frozen'})

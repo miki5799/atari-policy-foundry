@@ -7,7 +7,7 @@ later through maintenance.py.
 """
 from pathlib import Path
 
-from . import archival, maintenance, run_metadata, storage
+from . import archival, maintenance, run_metadata, storage, usage
 from .execution import execute
 
 
@@ -70,6 +70,7 @@ def execute_registered(recipe, run, reservation, *, repository=None):
                       "owned_close_succeeded": observed.close_succeeded,
                       "ownership_scope": "adapter-owned writers only"},
         "metadata": {"status": "pending"}, "cleanup": {"status": "skipped"},
+        "usage": {"status": "pending"},
         "compression": {"status": "not_started"}, "upload": {"status": "not_started"},
         "maintenance": maintenance.initial(lifecycle_succeeded=primary is None,
                                            closed=observed.close_succeeded, result=result),
@@ -104,6 +105,13 @@ def execute_registered(recipe, run, reservation, *, repository=None):
             operational.append("cleanup")
             report["cleanup"] = {"status": "failed"}
             report["errors"].append(_error("cleanup", error))
+    try:
+        usage.write_usage_report(run.directory)
+        report["usage"] = {"status": "completed"}
+    except Exception as error:
+        operational.append("usage")
+        report["usage"] = {"status": "failed"}
+        report["errors"].append(_error("usage", error))
     report["reporting_status"] = "failed" if operational else "completed"
     storage.atomic_json(Path(run.directory) / "terminal-report.json", report)
     try:
