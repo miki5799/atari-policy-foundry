@@ -129,7 +129,7 @@ def reproduce(run, count=1):
     """Replay recorded evaluation episodes; equal returns show equal observations and dynamics."""
     from jaxatari_harness.evaluation import final_episode
     run = Path(run).resolve()
-    recipe = _read(run / 'recipe.json')
+    recipe = _read(run / 'recipe.json') if (run / 'recipe.json').exists() else {}
     if recipe.get('schema_version') != 3:
         recipe, _ = derive(run)
     config = _read(run / 'config.json')
