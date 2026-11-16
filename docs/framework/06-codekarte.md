@@ -46,7 +46,7 @@ Für einen autonomen Run ist diese Reihenfolge besonders ergiebig:
 | Journal | `capabilities/journal.py` | Deklaration vor Belegen und deren Herkunft |
 | Backendintegration | `backends/` | Prozessende, Authentifizierung, öffentlicher Transport |
 | Externe Suche | `controllers/search*.py` | Gelegenheiten, A/V-Information, Auswahl und Freeze |
-| Paket-/Laufidentität | `runtime_package.py`, `identity.py`, `preparation.py` | Exakte Quelle, Interpreter, Simulator und Manifest |
+| Paket-/Laufidentität | `runtime_package.py`, `identity.py`, `installation.py`, `preparation.py` | Exact source, manifest and dependency lock; locked-environment check |
 | Speicherung / betriebliche Grenzen | `foundation_storage/`, `foundation_telemetry/`, `runtime_resources.py` | Dauerhafte Messungen und begrenzte Ressourcen |
 
 Ein neuer lokaler Messcallback benötigt oft keine Brokeroperation. Erst wenn

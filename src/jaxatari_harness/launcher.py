@@ -31,7 +31,7 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
         source, _ = select(root, tag)
     from .installation import framework_environment
     if reserved is not None: python = row['python']
-    selected_python = Path(python).absolute() if python else root / '.local/jaxatari/venv/bin/python'
+    selected_python = Path(python).absolute() if python else root / '.venv/bin/python'
     if not selected_python.is_file():
         if python: raise ValueError('Selected Python unavailable')
         selected_python = Path(sys.executable)
@@ -49,7 +49,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
     from .backends.factory import build_backend
     from .autonomous import AutonomousRun
     from .terminal import execute_registered
-    from .installation import install_root, local_root
+    from .installation import install_root, simulator_source
     directory = Path(directory).resolve()
     recipe, reservation = load_reserved(directory)
     p = recipe.contract
@@ -66,7 +66,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
             runtime=runtime, policy_factory=policy_factory)
     else:
         backend = backend or build_backend(recipe, reservation,
-            [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', local_root()/'upstream/pyproject.toml'])
+            [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', simulator_source()])
         run = AutonomousRun(directory, backend,
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
             identity_provider=identity_provider)

@@ -339,7 +339,7 @@ def update_terminal(recipe, reservation, directory, *, policy=None, result=None,
     if runtime_identity:
         identity = {"metadata_schema": SCHEMA, "commit": reservation["source_commit"],
                     "dirty": runtime_identity.get("dirty"), "recipe_sha256": recipe.sha256,
-                    **{key: runtime_identity[key] for key in ("upstream_commit", "python", "python_sha256", "limitation") if key in runtime_identity}}
+                    **{key: runtime_identity[key] for key in ("lock_sha256", "upstream_commit", "python", "python_sha256", "limitation") if key in runtime_identity}}
         if (private / "runtime-before.json").is_file():
             identity["runtime_identity_reference"] = _reference(private / "runtime-before.json", directory)
         elif (contract["controller"] == "controlled-search" and

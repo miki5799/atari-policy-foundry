@@ -8,7 +8,7 @@ import subprocess
 import time
 
 from .broker import write_json
-from .installation import local_root
+from .installation import environment_python
 from .scoring import score_panel
 
 
@@ -68,7 +68,7 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
 
 class SubprocessFinalEvaluator:
     def __init__(self, python=None):
-        self.python=Path(python) if python else local_root()/'venv/bin/python'
+        self.python=Path(python) if python else environment_python()
 
     def evaluate(self, recipe, frozen, seeds, output):
         output=Path(output);output.mkdir(exist_ok=False)
@@ -87,8 +87,7 @@ class SubprocessFinalEvaluator:
         def launch(seed):
             target=output/f'seed-{seed}.json'
             command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(seed),str(target)]
-            sources = (Path(__file__).resolve().parents[1], local_root() / 'upstream/src')
-            env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, sources)))
+            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
             with (output/f'seed-{seed}.log').open('w') as log:
                 proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
                 timed_out=False

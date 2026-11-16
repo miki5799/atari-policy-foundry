@@ -4,7 +4,7 @@
   "source_branch": "v412-20m-three-bindings-20261007",
   "source_commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
   "file_integrity": "Every listed file is byte-identical to its source Git blob; new README and manifest files are editorial additions.",
-  "selection": "Shared code, tests/fixtures, learner templates, public schemas, experiment configuration and dependency/manual provenance. Original repository-relative paths are retained within this folder.",
+  "selection": "Shared code, tests/fixtures, learner templates, public schemas, experiment configuration and manual provenance. Original repository-relative paths are retained within this folder.",
   "omitted": {
     "manuals": [
       {
@@ -58,13 +58,6 @@
   },
   "files": [
     {
-      "path": "research/jaxatari/install_alternative_assets.py",
-      "git_blob": "bf4fabeb194c297903cf9e0713a141cd98c8d44c",
-      "sha256": "db6573b2d02fca3c65da6db4be1c66fc2ecd4bd4755ee72b722bbf96dd703c5c",
-      "bytes": 553,
-      "git_mode": "100644"
-    },
-    {
       "path": "research/jaxatari/local_runtime.py",
       "git_blob": "22d4009d86743ce2b2b4ac10d5a12021d554f1ae",
       "sha256": "f8f9b190070bfda73b6335e5ecdb68646a88572b9806e40673aca8fc078cc3d9",
@@ -83,13 +76,6 @@
       "git_blob": "f2a392524210d7fd3dc22571cfa80df6693cba49",
       "sha256": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
       "bytes": 4490,
-      "git_mode": "100644"
-    },
-    {
-      "path": "research/jaxatari/requirements-cpu.lock.txt",
-      "git_blob": "94cc9267102f8a6885cd37f8e98e8fda1e5276f4",
-      "sha256": "1e3a32cfb55a258d05671509d3487b972c56f5662062cd942d200d529807c971",
-      "bytes": 1063,
       "git_mode": "100644"
     },
     {

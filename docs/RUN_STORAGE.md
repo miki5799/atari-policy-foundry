@@ -16,10 +16,12 @@ A running/reserved run keeps its source path and manifest identity after main
 changes. Dirty files never enter the snapshot.
 
 Snapshot contents: `src/jaxatari_harness/`, `configs/games/`,
-`configs/learners/`, `configs/scaffolds/templates/`, and the two public CLI files.
+`configs/learners/`, `configs/scaffolds/templates/`, the two public CLI files,
+`pyproject.toml` and `uv.lock`.
 Research records, old implementations, study directories, results and development
-checkouts are not exported. Python, simulator/assets and learner executables
-remain installation dependencies; their relevant identities are recorded.
+checkouts are not exported. The Python environment, sprite assets and learner
+executables remain installation dependencies; see [SETUP.md](SETUP.md) for what
+runs record about them.
 
 For an intentionally separate runtime, publish a **fixed**, readable tag once:
 
@@ -41,8 +43,9 @@ The dispatcher passes its absolute root into a snapshot using the internal
 registry, run store and local dependency root. It is stripped from learner
 environments. It is not a research field and does not select a family route.
 
-The framework normally uses `.local/jaxatari/venv/bin/python`; `--python` can
-explicitly select another available interpreter. Learner workspaces and private
+The framework normally uses `.venv/bin/python` of the primary checkout, created
+by `uv sync --locked` ([SETUP.md](SETUP.md)); `--python` can explicitly select
+another interpreter, which must match the lock. Learner workspaces and private
 homes are created inside each run, separate from framework installation.
 Authentication paths are operational launcher options, never capsule inputs.
 
@@ -106,7 +109,6 @@ No upload or external run is required to inspect/export a recipe.
 | Frozen policies and final episode results | `results/runs/`, identities and source checksums | Development histories, private events and model transcripts |
 | Frozen learner models, memory, learning reports and stop records | `results/learning-notes/`, exact bytes and freeze/source identities | In-progress notes and unbounded conversation/event streams |
 | Reports, manuscripts and explanatory figures | `research/`, `paper/`, `docs/`, `assets/`, indexed archives | Build caches and duplicate exports |
-| External simulator changes | `archive/source-workspaces/`, exact bases, patches and source selections | Full source checkouts and installed runtimes |
 | Seed consumption and coordination | Dated read-only registry snapshots; the former consumed-panel ledger remains in Git history | Authoritative `.local/jaxatari/run-registry.json`, locks and process state |
 | Evaluation diagnostics | Topic branch, report and essential trace summaries | Replay dumps, cloned-state blobs and large traces |
 | Selected explanatory media | Small original clips and images under `results/`, with hashes and source report | Unselected recordings and large render/replay stores |

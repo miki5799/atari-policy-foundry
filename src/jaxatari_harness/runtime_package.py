@@ -97,7 +97,7 @@ def build(repository, commit, output):
     roots = ('src/jaxatari_harness/', 'configs/games/', 'configs/methods/',
              'configs/learners/', 'configs/scaffolds/templates/')
     paths = {name for name in tree if name.startswith(roots) and '__pycache__' not in name}
-    paths.update(('tools/run.py', 'tools/evaluate.py'))
+    paths.update(('tools/run.py', 'tools/evaluate.py', 'pyproject.toml', 'uv.lock'))
     if not {'configs/methods/catalog.json', 'src/jaxatari_harness/tool_offers.py'} & paths:
         raise ValueError('Source does not implement the consolidated runtime contract')
     for name in paths:
@@ -132,7 +132,7 @@ def build(repository, commit, output):
             raise ValueError('Git export omitted selected files')
         manifest = {'schema': SCHEMA, 'source_commit': exact,
                     'files': records,
-                    'external_dependencies': ['installation simulator, assets and Python environment', 'selected learner executable']}
+                    'external_dependencies': ['Python environment synced from the included uv.lock', 'JAXAtari sprite assets', 'selected learner executable']}
         manifest_data = _json_bytes(manifest)
         (staging / MANIFEST).write_bytes(manifest_data)
         (staging / MANIFEST).chmod(0o444)

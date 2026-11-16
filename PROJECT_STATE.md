@@ -52,11 +52,28 @@ that uses each of these qualifies it.
   The queue places a separate S2 feedback comparison with new controls after
   S1. First runs qualify their arms. The shared run store records attempts,
   evaluations and operational holds.
+- **Old installation kept for pinned packages.** Since the locked setup
+  ([setup](docs/SETUP.md), issue #14), new starts use `.venv` from
+  `uv sync --locked`. Packages built before it (`s1-s2-20261116`,
+  `preset-core-20261114`) still need `.local/jaxatari/venv` and
+  `.local/jaxatari/upstream` and are started with
+  `--python .local/jaxatari/venv/bin/python`; the S1/S2 scheduler does so for
+  all its learners and evaluations. Remove the old installation only after
+  those evaluations. Not yet exercised against the new environment: the
+  Seatbelt policy worker, the learner sandbox and its forbidden-path probe;
+  the first real run on new main qualifies them. The branch removed the
+  evaluation transfer option (`evaluation.upstream_commit`); a policy is now
+  evaluable only on the simulator commit it learned with. Restoring transfer
+  for modified-game studies is a pending scope decision.
+- **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
+  after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
+  experimental condition.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10)).
   `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
-`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
+`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with
+the old interpreter, see above).
 
 ## Open
 
@@ -64,9 +81,11 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for
   `policy-tests`; the five offers are three access levels (tests; sessions;
-  sessions with checkpoints) plus shipped materials. Evaluation requires the
-  parent run's exact interpreter and packages, so no installation upgrade may
-  fall between a study's learning runs and its evaluations. The CLI stderr of
+  sessions with checkpoints) plus shipped materials. A study on a pinned
+  package (S1/S2) evaluates with that package's exact interpreter and
+  packages, so its old installation must stay unchanged until its evaluations
+  end; on current main an evaluation needs the parent's simulator commit and
+  an environment matching `uv.lock`. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
   whose causes are not established. Upload is enabled in the installation
   (`.local/jaxatari/hf-archive.json`), so the first

@@ -23,8 +23,9 @@ may be removed by `git gc` and are not preserved elsewhere.
   scope: branch tips, dirty-worktree snapshots, the hygiene scan and the
   publication event. They record what the export contained, not what is on any
   branch today.
-- The [external-source archive](source-workspaces/jaxatari-fidelity/README.md)
-  and the [run-artifact collection](../results/runs/README.md).
+- The [run-artifact collection](../results/runs/README.md).
+- The JAXAtari fork-change archive, removed from the tree on 16 November 2026,
+  is at [published main `8f1b19b3`](https://github.com/miki5799/atari-policy-foundry/tree/8f1b19b3d9c0ecf4c76575761fb6e660796b8b06/archive/source-workspaces/jaxatari-fidelity).
 - Selected NUDGE material removed from the tree on 13 November 2026 is at
   [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
   NUDGE and symbolic-ce-repair remain independent repositories.

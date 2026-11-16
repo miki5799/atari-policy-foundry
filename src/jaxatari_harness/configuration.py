@@ -3,8 +3,8 @@ from copy import deepcopy
 from hashlib import sha256
 
 import json
-import re
 
+from .installation import locked_simulator_commit
 from .recipes import ResolvedRecipe, canonical
 from .resources import game_spec, public_assets
 from .scoring import validate_return
@@ -31,7 +31,7 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'upstream_commit'},
+    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup'},
             {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
     _return({key: result[key] for key in ('metric', 'frames') if key in result}, 'evaluation')
@@ -51,15 +51,12 @@ def validate_evaluation(value):
         raise ValueError('invalid evaluation sticky probability')
     if 'startup' in result:
         _choice(result['startup'], ('none', 'noops'), 'evaluation.startup')
-    if 'upstream_commit' in result:
-        commit = result['upstream_commit']
-        if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
-            raise ValueError('evaluation.upstream_commit must be an exact installed Git commit')
     return result
 
 
 INSTRUCTIONS = ('free', 'model', 'repair', 'hypothesis')
-UPSTREAM_COMMIT = 'c805a3db961c9d1a503af5791b320965d337b02c'
+# The simulator version is a run condition; its single source is uv.lock.
+UPSTREAM_COMMIT = locked_simulator_commit()
 
 
 def startup_protocol(game, mode):
