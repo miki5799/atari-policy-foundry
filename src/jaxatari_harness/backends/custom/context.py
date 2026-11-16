@@ -1,8 +1,8 @@
-"""The complete v1 model-facing request, independent of launch credentials."""
+"""The complete model-facing logical request, independent of launch credentials and transport framing."""
 import json
 import re
 
-ROUTE = 'siwc-responses-sse-v2'
+ROUTE = 'siwc-responses-ws-v1'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -114,7 +114,7 @@ def request(contract, history, session):
         'model': contract['model'], 'instructions': INSTRUCTIONS, 'input': history,
         'tools': [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
                    'tools': [TOOL]}],
-        'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False, 'stream': True,
+        'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False,
         'reasoning': {'effort': contract['reasoning_effort']},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
     }

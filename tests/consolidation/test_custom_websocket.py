@@ -1,0 +1,329 @@
+"""The persistent WebSocket worker against a loopback fake provider (no network, synthetic account)."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import socket
+import struct
+import sys
+import tempfile
+from threading import Thread
+import time
+import unittest
+from unittest.mock import patch
+
+from jaxatari_harness.backends.custom import context, siwc, wsclient
+from jaxatari_harness.backends.custom.transport import ResponsesAPI
+from jaxatari_harness.autonomous import AutonomousRun
+from jaxatari_harness.backends.custom.backend import CustomBackend
+from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.execution import execute
+from test_custom_learner import CONTINUATION, call, config, records
+from test_experiment_contract import Policy, Runtime
+
+SESSION = '11111111-2222-4333-8444-555555555555'
+TOKEN = 'synthetic-do-not-export'
+
+
+def completed(identifier, *output, **response):
+    return {'type': 'response.completed', 'response': {'id': identifier, 'status': 'completed',
+            'output': list(output), 'usage': {'input_tokens': 10, 'output_tokens': 2}, **response}}
+
+
+class FakeProvider:
+    """Accepts WebSocket upgrades and answers each client message from a script.
+
+    `script` holds one list of actions per received message (across connections):
+    ('send', event, fragments, ping), ('close',) for a close frame, ('drop',) for a cut socket.
+    """
+
+    def __init__(self, script, reject=None):
+        self.script, self.reject = list(script), reject
+        self.handshakes, self.messages, self.connections = [], [], 0
+        self.listener = socket.socket()
+        self.listener.bind(('127.0.0.1', 0))
+        self.listener.listen()
+        self.port = self.listener.getsockname()[1]
+        self.sockets = []
+        Thread(target=self._accept, daemon=True).start()
+
+    def close(self):
+        self.listener.close()
+        for sock in self.sockets:
+            sock.close()
+
+    def _accept(self):
+        while True:
+            try:
+                sock, _ = self.listener.accept()
+            except OSError:
+                return
+            self.sockets.append(sock)
+            Thread(target=self._serve, args=(sock,), daemon=True).start()
+
+    def _read(self, sock, count):
+        data = b''
+        while len(data) < count:
+            chunk = sock.recv(count - len(data))
+            if not chunk:
+                raise EOFError
+            data += chunk
+        return data
+
+    def _serve(self, sock):
+        try:
+            head = b''
+            while b'\r\n\r\n' not in head:
+                chunk = sock.recv(4096)
+                if not chunk:
+                    return
+                head += chunk
+            lines = head.split(b'\r\n\r\n')[0].decode().split('\r\n')
+            headers = {n.lower(): v.strip() for n, _, v in (line.partition(':') for line in lines[1:])}
+            self.handshakes.append({'line': lines[0], **headers})
+            if self.reject:
+                body = json.dumps(self.reject[1]).encode()
+                sock.sendall(f'HTTP/1.1 {self.reject[0]} X\r\nContent-Length: {len(body)}\r\n\r\n'.encode() + body)
+                return
+            accept = base64.b64encode(hashlib.sha1((headers['sec-websocket-key'] +
+                                                    wsclient.GUID).encode()).digest()).decode()
+            sock.sendall(('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n'
+                          f'Sec-WebSocket-Accept: {accept}\r\n\r\n').encode())
+            self.connections += 1
+            number = self.connections
+            while True:
+                first, second = self._read(sock, 2)
+                size = second & 127
+                if size == 126:
+                    size = struct.unpack('!H', self._read(sock, 2))[0]
+                elif size == 127:
+                    size = struct.unpack('!Q', self._read(sock, 8))[0]
+                mask = self._read(sock, 4)
+                data = bytes(b ^ mask[i % 4] for i, b in enumerate(self._read(sock, size)))
+                opcode = first & 15
+                if opcode in (8, 10):
+                    continue
+                self.messages.append((number, json.loads(data)))
+                actions = self.script.pop(0) if self.script else []
+                for action in actions:
+                    if action[0] == 'send':
+                        self._send(sock, json.dumps(action[1]).encode(), *action[2:])
+                    elif action[0] == 'close':
+                        sock.sendall(b'\x88\x02\x03\xe8')
+                    elif action[0] == 'drop':
+                        sock.close()
+                        return
+        except (OSError, EOFError):
+            pass
+
+    def _frame(self, opcode, data, fin=True):
+        size = len(data)
+        head = bytes([(0x80 if fin else 0) | opcode])
+        head += bytes([size]) if size < 126 else bytes([126]) + struct.pack('!H', size) if size < 65536 \
+            else bytes([127]) + struct.pack('!Q', size)
+        return head + data
+
+    def _send(self, sock, data, fragments=1, ping=False):
+        step = max(1, -(-len(data) // fragments))
+        pieces = [data[i:i + step] for i in range(0, len(data), step)]
+        for index, piece in enumerate(pieces):
+            opcode = 1 if index == 0 else 0
+            sock.sendall(self._frame(opcode, piece, fin=index == len(pieces) - 1))
+            if ping and index == 0:
+                sock.sendall(self._frame(9, b'ping'))
+
+
+def request_body(history, effort='low'):
+    return context.wire(context.request({'model': 'gpt-6.1-sol', 'reasoning_effort': effort}, history, SESSION))
+
+
+class Account:
+    """Synthetic account home, fake provider and a driver for one worker exchange."""
+
+    def setUp(self):
+        self.home = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.enterContext(patch.dict('os.environ', {siwc.HOME_ENV: str(self.home)}))
+        self.save(TOKEN)
+
+    def save(self, token):
+        siwc._save(self.home, 'connection.json', {'schema': 1, 'registration': 'c' * 32, 'client_id': 'oaiapp_fixture',
+            'subject': 'synthetic-subject', 'access_token': token, 'refresh_token': 'synthetic-refresh',
+            'expires_at': int(time.time()) + 3600, 'refresh_at': int(time.time()), 'scopes': [siwc.GRANT]})
+
+    def provider(self, script, **options):
+        server = FakeProvider(script, **options)
+        self.addCleanup(server.close)
+        api = ResponsesAPI('c' * 32, endpoint=('127.0.0.1', server.port, False), interpreter=sys.executable)
+        self.addCleanup(api.close)
+        return server, api
+
+    def exchange(self, api, body, response_bytes=64 * 1024):
+        pending = api.start(body, response_bytes=response_bytes, timeout=10, session=SESSION)
+        end = time.time() + 10
+        while (result := pending.poll()) is None:
+            self.assertLess(time.time(), end)
+            time.sleep(.002)
+        return result
+
+
+class WebSocketTransport(Account, unittest.TestCase):
+    def test_incremental_continuation_headers_fragments_and_pings(self):
+        first, second = call('a', 'printf one'), call('b', 'printf two')
+        server, api = self.provider([
+            [('send', {'type': 'response.output_text.delta', 'delta': 'x'}),
+             ('send', completed('resp_1', CONTINUATION, first), 3, True)],
+            [('send', completed('resp_2', second), 2)],
+            [('send', completed('resp_3', first))],
+        ])
+        history = context.initial_history()
+        one = self.exchange(api, request_body(history))
+        self.assertEqual(one.outcome, 'terminal_response')
+        self.assertEqual((one.connection, one.incremental), ('opened', False))
+        handshake = server.handshakes[0]
+        self.assertEqual(handshake['line'], 'GET /v1/responses HTTP/1.1')
+        self.assertEqual((handshake['authorization'], handshake['session-id']), ('Bearer ' + TOKEN, SESSION))
+        self.assertEqual(handshake['openai-beta'], 'responses_websockets=2026-02-06')
+        sent = server.messages[0][1]
+        self.assertEqual((sent['type'], sent['input'], sent['prompt_cache_key']), ('response.create', history, SESSION))
+        self.assertNotIn('previous_response_id', sent)
+        self.assertNotIn('stream', sent)
+        self.assertEqual(json.loads(one.sent), sent)
+        events = [json.loads(line) for line in one.payload.splitlines()]
+        self.assertEqual([e['type'] for e in events], ['response.output_text.delta', 'response.completed'])
+        history += [CONTINUATION, first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'ok'}]
+        two = self.exchange(api, request_body(history))
+        self.assertEqual((two.connection, two.incremental), ('reused', True))
+        sent = server.messages[1][1]
+        self.assertEqual((sent['input'], sent['previous_response_id']), (history[-1:], 'resp_1'))
+        self.assertLess(len(two.sent), len(request_body(history)))
+        # A changed non-input field cannot continue: the full history goes out again.
+        history += [second, {'type': 'function_call_output', 'call_id': 'call_b', 'output': 'ok'}]
+        three = self.exchange(api, request_body(history, effort='high'))
+        self.assertEqual((three.connection, three.incremental), ('reused', False))
+        sent = server.messages[2][1]
+        self.assertEqual(sent['input'], history)
+        self.assertNotIn('previous_response_id', sent)
+        self.assertEqual(len(server.handshakes), 1)
+
+    def test_closed_idle_connection_and_new_token_reconnect_with_full_history(self):
+        first = call('a', 'printf one')
+        server, api = self.provider([
+            [('send', completed('resp_1', first)), ('close',)], [('send', completed('resp_2', first))],
+            [('send', completed('resp_3', first))]])
+        history = context.initial_history()
+        self.exchange(api, request_body(history))
+        time.sleep(.3)
+        history += [first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'ok'}]
+        two = self.exchange(api, request_body(history))
+        self.assertEqual((two.connection, two.incremental), ('opened', False))
+        self.assertEqual(server.messages[1][1]['input'], history)
+        self.assertNotIn('previous_response_id', server.messages[1][1])
+        self.assertEqual(len(server.handshakes), 2)
+        self.save('synthetic-renewed-token')
+        history += [first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'again'}]
+        three = self.exchange(api, request_body(history))
+        self.assertEqual((three.connection, three.incremental), ('opened', False))
+        self.assertEqual(server.handshakes[2]['authorization'], 'Bearer synthetic-renewed-token')
+
+    def test_outcomes_are_never_partial_results(self):
+        call_a = call('a', 'touch forbidden')
+        usage = {'type': 'error', 'status': 429, 'error': {'code': 'subscription_sharing_usage_limit_exceeded'}}
+        cases = [
+            ('stream_interrupted', [('send', {'type': 'response.output_item.done', 'item': call_a}), ('drop',)], 64 * 1024),
+            ('stream_interrupted', [('send', {'type': 'response.output_item.done', 'item': call_a}), ('close',)], 64 * 1024),
+            ('response_limit', [('send', {'type': 'response.output_text.delta', 'delta': 'x' * 4000}, 4)], 1024),
+            ('account_usage_limit', [('send', usage)], 64 * 1024),
+            ('provider_error', [('send', {'type': 'error', 'error': {'code': 'other'}})], 64 * 1024),
+            ('invalid_stream', [('send', {'type': 'response.completed', 'response': {'status': 'failed'}})], 64 * 1024),
+        ]
+        for outcome, actions, limit in cases:
+            with self.subTest(outcome=outcome, actions=actions[-1][0]):
+                server, api = self.provider([actions])
+                result = self.exchange(api, request_body(context.initial_history()), limit)
+                self.assertEqual(result.outcome, outcome)
+                self.assertLessEqual(len(result.payload), limit)
+                self.assertTrue(result.sent)
+
+    def test_handshake_rejection_maps_to_account_outcomes(self):
+        for status, body, outcome in ((401, {}, 'account_auth_rejected'),
+                                      (429, {'error': {'code': 'subscription_sharing_usage_limit_exceeded'}},
+                                       'account_usage_limit'), (302, {}, 'http_rejected')):
+            with self.subTest(status=status):
+                _, api = self.provider([], reject=(status, body))
+                result = self.exchange(api, request_body(context.initial_history()))
+                self.assertEqual((result.outcome, result.http_status, result.sent), (outcome, status, b''))
+
+    def test_cancel_kills_worker_and_unreachable_provider_is_not_dispatched(self):
+        server, api = self.provider([[]])
+        pending = api.start(request_body(context.initial_history()), response_bytes=1024, timeout=10, session=SESSION)
+        deadline = time.time() + 5
+        while not pending.sent and time.time() < deadline:
+            pending.poll()
+            time.sleep(.005)
+        self.assertTrue(pending.sent)
+        process = api.process
+        pending.close()
+        self.assertIsNotNone(process.poll())
+        self.assertIsNone(api.process)
+        server.close()
+        _, other = self.provider([])
+        other.endpoint = ('127.0.0.1', server.port, False)
+        self.assertEqual(self.exchange(other, request_body(context.initial_history())).outcome, 'transport_unavailable')
+
+
+@unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
+class WebSocketRun(Account, unittest.TestCase):
+    """The real worker and fake provider through the backend loop and its private evidence."""
+
+    def run_backend(self, script, label, limits=None):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        protected = root / 'protected'
+        protected.write_text('protected fixture')
+        identity = {'synthetic': True, 'upstream_commit': compile_run(config()).contract['upstream_commit'],
+                    'files': {'/fixture/upstream/runtime.py': 'c' * 64},
+                    'packages': {}, 'python_sha256': hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest()}
+        server, api = self.provider(script)
+        settings = config()
+        settings['learner']['limits'] = limits or {}
+        backend = CustomBackend(sys.executable, [protected], transport=api)
+        run = AutonomousRun(root / label, backend, runtime=Runtime(), policy_factory=Policy,
+                            identity_provider=lambda: identity)
+        result = execute(compile_run(settings), run)
+        return server, run, result, records(run.private / 'custom-transcript.jsonl')
+
+    def test_run_sends_deltas_and_records_exact_messages(self):
+        done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                'content': [{'type': 'output_text', 'text': 'done'}]}
+        server, run, result, transcript = self.run_backend([
+            [('send', completed('resp_1', CONTINUATION, call('a', 'printf one')))],
+            [('send', completed('resp_2', call('b', 'printf two')))],
+            [('send', completed('resp_3', done))]], 'delta')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+        exchanges = [row for row in transcript if row['kind'] == 'model_exchange']
+        self.assertEqual([row['incremental'] for row in exchanges], [False, True, True])
+        self.assertEqual([row['connection'] for row in exchanges], ['opened', 'reused', 'reused'])
+        sent = [base64.b64decode(row['sent_b64']) for row in exchanges]
+        self.assertEqual([json.loads(raw) for raw in sent], [m for _, m in server.messages])
+        self.assertEqual([m.get('previous_response_id') for _, m in server.messages], [None, 'resp_1', 'resp_2'])
+        self.assertLess(len(sent[2]), len(sent[0]) + 2048)
+        requests = [row for row in transcript if row['kind'] == 'model_request']
+        self.assertGreater(requests[2]['request_bytes'], requests[0]['request_bytes'])
+        self.assertNotIn(TOKEN.encode(), (run.private / 'custom-transcript.jsonl').read_bytes())
+        launch = json.loads((run.private / 'learner-launch.json').read_text())
+        self.assertEqual(server.handshakes[0]['session-id'], launch['session_id'])
+        self.assertEqual(len(server.handshakes), 1)
+
+    def test_disconnect_and_oversize_response_execute_no_tool(self):
+        tool = call('forbidden', 'touch unexpectedly_executed')
+        cases = [('stream_interrupted', [('send', {'type': 'response.output_item.done', 'item': tool}), ('drop',)], {}),
+                 ('response_limit', [('send', completed('resp_1', tool, padding='x' * 4000), 3)],
+                  {'response_bytes': 1024}),
+                 ('account_usage_limit', [('send', {'type': 'error', 'status': 429,
+                  'error': {'code': 'subscription_sharing_usage_limit_exceeded'}})], {})]
+        for index, (stop, actions, limits) in enumerate(cases):
+            with self.subTest(stop=stop):
+                server, run, result, transcript = self.run_backend([actions], f'stop{index}', limits)
+                self.assertEqual(result['completion']['learner_stop_reason'], stop)
+                self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
+                self.assertEqual(len(server.messages), 1)
+                self.assertFalse(any(row['kind'] == 'tool_started' for row in transcript))

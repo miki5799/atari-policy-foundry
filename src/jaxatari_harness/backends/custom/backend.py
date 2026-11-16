@@ -1,5 +1,6 @@
 """A serial model/action loop on the existing autonomous broker lifecycle."""
 from pathlib import Path
+import hashlib
 import shlex
 import sys
 import time
@@ -11,8 +12,8 @@ from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import context
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
-from .sse import completed_response, response_usage
-from .transport import Exchange, ResponsesAPI
+from .events import completed_response, response_usage
+from .transport import Exchange, ResponsesAPI, WIRE_SLACK
 
 
 TOOL_PROBE = '''import errno,os,socket,statistics,sys
@@ -176,6 +177,8 @@ class CustomBackend:
         except OSError as error:
             broker.poison_telemetry(error)
             raise
+        finally:
+            self.transport.close()
         submission = broker.finish_request
         broker._telemetry_event('custom_learner_stopped', admission=terminal, boundary='coordinator_run',
             stop_reason=reason, correlation={'attempt': attempt})
@@ -187,10 +190,13 @@ class CustomBackend:
                               reason == 'wall_deadline', stop_reason=reason)
 
     def _model(self, body, session, attempt, transcript, limits, broker, used_calls):
-        transcript.require(payload_room(len(body)) + payload_room(limits['response_bytes']) + 2048)
+        transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(limits['response_bytes']) + 2048)
         lease = broker._admit_telemetry(2)
         correlation = {'request_id': f'custom-model-{attempt}', 'attempt': 1}
-        transcript.append('model_request', attempt=attempt, correlation=correlation, body_b64=encoded_payload(body))
+        # The transcript holds the message actually sent, once per exchange. The
+        # request record fixes the logical full request by size and digest.
+        transcript.append('model_request', attempt=attempt, correlation=correlation, request_bytes=len(body),
+                          request_sha256=hashlib.sha256(body).hexdigest())
         broker._telemetry_event('request_started', admission=lease, boundary='http_attempt',
             correlation=correlation, input_utf8_bytes=len(body), observation='transport_dispatch_requested')
         time_left = broker.deadline - time.time()
@@ -205,7 +211,7 @@ class CustomBackend:
             else:
                 def cancel(reason):
                     pending.close()
-                    return Exchange('transport_interrupted')
+                    return Exchange('transport_interrupted', sent=getattr(pending, 'sent', b''))
 
                 stop, exchange = _wait(pending, cancel, broker)
         response, reason = completed_response(exchange, limits['response_bytes'])
@@ -220,7 +226,9 @@ class CustomBackend:
         payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
         observed_usage = response_usage(response, self.synthetic)
         transcript.append('model_exchange', attempt=attempt, transport_outcome=exchange.outcome,
-            http_status=exchange.http_status, response_b64=encoded_payload(payload) if payload else None,
+            http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
+            sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
+            response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,
             call_id=action[0] if action is not None else None)
         broker._telemetry_event('request_completed', admission=lease, boundary='http_attempt',

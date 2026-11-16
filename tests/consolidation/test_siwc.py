@@ -56,13 +56,14 @@ class LocalAccount(unittest.TestCase):
                         ignore=shutil.ignore_patterns('__pycache__'))
         (package / '.jaxatari-package.json').write_text('{}')
         worker = package / 'src' / harness.name / 'backends/custom/transport.py'
+        request = json.dumps({'length': 2, 'response_bytes': 1024, 'timeout': 1}).encode() + b'\n{}'
         result = subprocess.run(
-            [sys.executable, '-I', '-B', str(worker), '2', '1024', '1',
-             str(self.home), '0' * 32],
-            input=b'{}', capture_output=True, timeout=5, check=True, env=transport.CLEAN_ENV,
+            [sys.executable, '-I', '-B', str(worker), str(self.home), '0' * 32, 'session-fixture',
+             '127.0.0.1', '9', 'plain'],
+            input=request, capture_output=True, timeout=5, check=True, env=transport.CLEAN_ENV,
         )
         self.assertEqual(json.loads(result.stdout), {
-            'outcome': 'account_access_unavailable', 'http_status': None, 'length': 0,
+            'frame': 'result', 'outcome': 'account_access_unavailable', 'http_status': None, 'length': 0,
         })
 
     def test_issued_client_survives_failed_exchange_without_granting_access(self):

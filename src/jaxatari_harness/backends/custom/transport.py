@@ -1,10 +1,9 @@
-"""One ChatGPT plan usage Responses POST in a cancellable host process."""
+"""ChatGPT plan usage Responses over one persistent WebSocket in a cancellable host process."""
 from dataclasses import dataclass
-import http.client
 import json
 import os
 from pathlib import Path
-import ssl
+import re
 import subprocess
 import sys
 import time
@@ -14,20 +13,30 @@ if not __package__:
 from jaxatari_harness.backends.custom.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
-from jaxatari_harness.backends.custom.sse import provider_error, read_stream
+from jaxatari_harness.backends.custom import wsclient
+from jaxatari_harness.backends.custom.context import wire
+from jaxatari_harness.backends.custom.events import provider_error, scan
 
 
 HOST = 'api.openai.com'
 PATH = '/v1/responses'
+ENDPOINT = (HOST, 443, True)
+BETA = 'responses_websockets=2026-02-06'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
 HEADER_BYTES = 512
+WIRE_SLACK = 512  # `type`, `previous_response_id` and framing around the logical request
 
 
 @dataclass(frozen=True)
 class Exchange:
+    """`payload` holds the received event messages, each terminated by a newline.
+    `sent` is the exact message put on the wire (delta or full request)."""
     outcome: str
     payload: bytes = b''
     http_status: int | None = None
+    sent: bytes = b''
+    connection: str | None = None
+    incremental: bool | None = None
 
 
 def _account_runtime(home):
@@ -63,134 +72,265 @@ def runtime_identity(contract, python, repository):
     row = authorized_connection(home)
     return {'python': python_identity(python), 'account_runtime': _account_runtime(home),
             'registration': row['registration'], 'host_platform': os.uname().release,
-            'seatbelt_sha256': sha(SEATBELT), 'endpoint': 'https://' + HOST + PATH,
+            'seatbelt_sha256': sha(SEATBELT), 'endpoint': 'wss://' + HOST + PATH,
             'route': contract['model_route'], 'model': contract['model'],
             'reasoning_effort': contract['reasoning_effort']}
 
 
 class ResponsesAPI:
-    def __init__(self, registration):
+    """Owns one long-lived worker per run. The worker holds the connection and the access token."""
+
+    def __init__(self, registration, *, endpoint=ENDPOINT, interpreter=None):
         self.registration = registration
         self.home = account_home()
         self.protected_path = self.home / 'connection.json'
+        self.endpoint = endpoint  # host, port, TLS: overridden only by tests against a loopback server
+        self.interpreter = interpreter or self.home / 'venv/bin/python'
+        self.process = None
+        self.session = None
 
     def prepare(self):
         authorized_connection(self.home, self.registration)
 
     def start(self, body, *, response_bytes, timeout, session):
-        return PendingHTTP(self.home, self.registration, body, response_bytes, timeout, session)
+        if self.process is not None and (self.process.poll() is not None or self.session != session):
+            self.close()
+        if self.process is None:
+            host, port, tls = self.endpoint
+            self.process = subprocess.Popen(
+                [str(self.interpreter), '-I', '-B', str(Path(__file__).resolve()), str(self.home),
+                 self.registration, session, host, str(port), 'tls' if tls else 'plain'],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                env=CLEAN_ENV, close_fds=True)
+            self.session = session
+            for pipe in (self.process.stdin, self.process.stdout):
+                os.set_blocking(pipe.fileno(), False)
+        return PendingExchange(self, body, response_bytes, timeout)
+
+    def close(self):
+        process, self.process = self.process, None
+        if process is not None:
+            process.kill()
+            try:
+                process.wait(timeout=5)
+            finally:
+                process.stdin.close()
+                process.stdout.close()
 
 
-class PendingHTTP:
-    def __init__(self, home, registration, body, response_bytes, timeout, session):
-        self.process = subprocess.Popen(
-            [str(home / 'venv/bin/python'), '-I', '-B', str(Path(__file__).resolve()), str(len(body)),
-             str(response_bytes), str(max(0.001, timeout)), str(home), registration, session],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            env=CLEAN_ENV, close_fds=True)
-        self.sent = 0
-        self.body = body
+class PendingExchange:
+    """One request/response on the worker pipes, advanced by non-blocking polls."""
+
+    def __init__(self, api, body, response_bytes, timeout):
+        self.api, self.process = api, api.process
+        header = json.dumps({'length': len(body), 'response_bytes': response_bytes,
+                             'timeout': max(0.001, timeout)}).encode() + b'\n'
+        self.frame, self.written = header + body, 0
         self.raw = bytearray()
-        self.limit = response_bytes + HEADER_BYTES
-        for pipe in (self.process.stdin, self.process.stdout):
-            os.set_blocking(pipe.fileno(), False)
+        self.sent_limit = len(body) + WIRE_SLACK
+        self.response_bytes = response_bytes
+        self.dispatch = None
+        self.sent = b''
+
+    def _protocol_error(self):
+        self.close()
+        return Exchange('transport_protocol_error', sent=self.sent)
+
+    def _frames(self):
+        """Parse worker frames: a header line, then a binary body of the declared length."""
+        while True:
+            end = self.raw.find(b'\n')
+            if end < 0:
+                return 'more' if len(self.raw) < HEADER_BYTES else 'bad'
+            try:
+                header = json.loads(self.raw[:end])
+                size = header['sent_length' if header['frame'] == 'dispatch' else 'length']
+                limit = self.sent_limit if header['frame'] == 'dispatch' else self.response_bytes
+                if header['frame'] not in ('dispatch', 'result') or type(size) is not int or not 0 <= size <= limit:
+                    return 'bad'
+            except (ValueError, KeyError, TypeError):
+                return 'bad'
+            if len(self.raw) < end + 1 + size:
+                return 'more'
+            body = bytes(self.raw[end + 1:end + 1 + size])
+            del self.raw[:end + 1 + size]
+            if header['frame'] == 'dispatch':
+                if self.dispatch is not None or header.get('connection') not in ('opened', 'reused'):
+                    return 'bad'
+                self.dispatch, self.sent = header, body
+                continue
+            if self.raw or not isinstance(header.get('outcome'), str):
+                return 'bad'
+            self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
+                                   (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'))
+            return 'done'
 
     def poll(self):
         process = self.process
-        if not process.stdin.closed:
+        if self.written < len(self.frame):
             try:
-                self.sent += os.write(process.stdin.fileno(), memoryview(self.body)[self.sent:])
+                self.written += os.write(process.stdin.fileno(), memoryview(self.frame)[self.written:])
             except BlockingIOError:
                 pass
             except BrokenPipeError:
-                process.stdin.close()
-            if self.sent == len(self.body):
-                process.stdin.close()
+                self.written = len(self.frame)
         try:
-            block = os.read(process.stdout.fileno(), min(65536, self.limit + 1 - len(self.raw)))
+            block = os.read(process.stdout.fileno(), 65536)
         except BlockingIOError:
             return None
-        if block:
-            self.raw.extend(block)
-            if len(self.raw) <= self.limit:
-                return None
+        if not block:
+            # A worker that stops after dispatch cannot say whether the provider accepted the request.
             self.close()
-            return Exchange('transport_protocol_error')
-        # The worker closes stdout only as it exits. Never accept an incomplete
-        # pipe frame as evidence of a model response.
-        try:
-            process.wait(timeout=0.1)
-            header, payload = self.raw.split(b'\n', 1)
-            meta = json.loads(header)
-            if (process.returncode != 0 or len(header) >= HEADER_BYTES
-                    or len(payload) != meta['length']):
-                return Exchange('transport_protocol_error')
-            return Exchange(meta['outcome'], bytes(payload), meta.get('http_status'))
-        except (ValueError, KeyError, subprocess.TimeoutExpired):
-            return Exchange('transport_protocol_error')
-        finally:
-            self.close()
+            return Exchange('transport_uncertain' if self.dispatch else 'transport_protocol_error', sent=self.sent)
+        self.raw.extend(block)
+        if len(self.raw) > self.sent_limit + self.response_bytes + 4 * HEADER_BYTES:
+            return self._protocol_error()
+        state = self._frames()
+        if state == 'bad':
+            return self._protocol_error()
+        return self.result if state == 'done' else None
 
     def close(self):
-        process = self.process
-        process.kill()
+        """Cancelling a request ends the worker and with it the connection."""
+        if self.api.process is self.process:
+            self.api.close()
+
+
+def _rejected(error):
+    outcome = 'account_auth_rejected' if error.status in (401, 403) else 'http_rejected'
+    if error.status in (400, 401, 403, 429, 503):
         try:
-            process.wait(timeout=5)
-        finally:
-            process.stdin.close()
-            process.stdout.close()
+            outcome = provider_error(json.loads(error.body), outcome)
+        except ValueError:
+            pass
+    return Exchange(outcome, http_status=error.status)
 
 
-def _post(body, key, session, response_bytes, timeout):
-    """The worker never persists headers, provider errors, or credentials."""
-    connection = http.client.HTTPSConnection(HOST, timeout=timeout, context=ssl.create_default_context())
+class _Link:
+    """The worker's connection plus what the provider last completed on it."""
+
+    def __init__(self, endpoint, session):
+        self.endpoint, self.session = endpoint, session
+        self.connection = self.token = self.last = None
+
+    def drop(self):
+        connection, self.connection, self.last = self.connection, None, None
+        if connection is not None:
+            connection.close()
+
+    def connect(self, token, deadline):
+        host, port, tls = self.endpoint
+        self.connection = wsclient.Connection(host, port, tls, PATH, {
+            'Authorization': 'Bearer ' + token, 'OpenAI-Beta': BETA, 'session-id': self.session}, deadline)
+        self.token = token
+
+    def message(self, request):
+        """Codex-style continuation: only the new items when this connection's last
+        completed response and every non-input field still match, else the full request."""
+        items = request['input']
+        fields = {name: value for name, value in request.items() if name != 'input'}
+        last, delta = self.last, None
+        if last is not None and last['fields'] == fields:
+            known = len(last['input']) + len(last['output'])
+            if (len(items) > known and items[:len(last['input'])] == last['input']
+                    and items[len(last['input']):known] == last['output']):
+                delta = items[known:]
+        message = {'type': 'response.create', **{n: v for n, v in request.items() if n != 'input'},
+                   'input': items if delta is None else delta}
+        if delta is not None:
+            message['previous_response_id'] = last['id']
+        return wire(message), delta is not None, fields, items
+
+
+def _roundtrip(link, token, body, response_bytes, deadline, emit):
+    connection = link.connection
+    if connection is not None and (link.token != token or not connection.alive()):
+        link.drop()
+    opened = link.connection is None
+    if opened:
+        try:
+            link.connect(token, deadline)
+        except wsclient.Rejected as error:
+            return _rejected(error)
+        except (OSError, wsclient.ProtocolError):
+            return Exchange('transport_unavailable')
     try:
-        connection.request('POST', PATH, body=body, headers={
-            'Authorization': 'Bearer ' + key,
-            'Content-Type': 'application/json',
-            'Accept': 'text/event-stream',
-            'Accept-Encoding': 'identity',
-            'session-id': session,
-        })
-        response = connection.getresponse()
-        if response.status != 200:
-            outcome = 'account_auth_rejected' if response.status in (401, 403) else 'http_rejected'
-            if response.status in (400, 401, 403, 429, 503):
-                try:
-                    outcome = provider_error(json.loads(response.read(16384)), outcome)
-                except ValueError:
-                    pass
-            return Exchange(outcome, http_status=response.status)
-        content_type = response.getheader('Content-Type', '').partition(';')[0].strip().lower()
-        if content_type and content_type != 'text/event-stream':
-            return Exchange('invalid_stream', http_status=200)
-        stream = read_stream(response, response_bytes)
-        if key.encode() in stream.payload:
-            return Exchange('credential_echo', http_status=200)
-        return Exchange(stream.outcome, stream.payload, 200)
-    except (OSError, http.client.HTTPException):
-        # The host cannot know whether the provider accepted or charged this POST.
-        return Exchange('transport_uncertain')
-    finally:
-        connection.close()
+        message, incremental, fields, items = link.message(json.loads(body))
+    except (ValueError, KeyError, TypeError):
+        return Exchange('transport_protocol_error')
+    emit({'frame': 'dispatch', 'sent_length': len(message), 'connection': 'opened' if opened else 'reused',
+          'incremental': incremental}, message)
+    events = bytearray()
+    outcome, response = 'stream_interrupted', None
+    try:
+        link.connection.send_text(message, deadline)
+        while True:
+            data = link.connection.message(response_bytes - len(events) - 1, deadline)
+            if b'\n' in data:
+                outcome = 'invalid_stream'
+                break
+            if token.encode() in data:
+                link.drop()
+                return Exchange('credential_echo')
+            events += data + b'\n'
+            stream = scan(data)
+            if stream is not None:
+                outcome, response = stream.outcome, stream.response
+                break
+    except wsclient.MessageLimit:
+        outcome = 'response_limit'
+    except wsclient.Closed:
+        outcome = 'stream_interrupted'
+    except wsclient.ProtocolError:
+        outcome = 'invalid_stream'
+    except OSError:
+        # The host cannot know whether the provider accepted or charged this request.
+        outcome = 'transport_uncertain'
+    identifier = response.get('id') if response is not None else None
+    if (outcome == 'terminal_response' and response['status'] == 'completed' and isinstance(identifier, str)
+            and re.fullmatch(r'[A-Za-z0-9_-]{1,128}', identifier) and isinstance(response.get('output'), list)):
+        link.last = {'fields': fields, 'input': items, 'output': response['output'], 'id': identifier}
+    else:
+        link.drop()  # nothing but a completed response may be continued
+    return Exchange(outcome, bytes(events))
 
 
 def _worker():
-    length, limit = map(int, sys.argv[1:3])
-    timeout = float(sys.argv[3])
-    deadline = time.monotonic() + timeout
-    body = sys.stdin.buffer.read(length + 1)
-    if len(body) != length:
+    home, registration, session, host, port, mode = sys.argv[1:7]
+    link = _Link((host, int(port), mode == 'tls'), session)
+    if mode != 'tls' and host != '127.0.0.1':
         return
+    stdin, stdout = sys.stdin.buffer, sys.stdout.buffer
+
+    def emit(header, payload=b''):
+        stdout.write(json.dumps(header).encode() + b'\n' + payload)
+        stdout.flush()
+
     try:
-        key = access_token(Path(sys.argv[4]), sys.argv[5], timeout=timeout)
-    except (AccountError, OSError, ImportError):
-        result = Exchange('account_access_unavailable')
-    else:
-        remaining = deadline - time.monotonic()
-        result = _post(body, key, sys.argv[6], limit, remaining) if remaining > 0 else Exchange('not_dispatched')
-    header = {'outcome': result.outcome, 'http_status': result.http_status, 'length': len(result.payload)}
-    sys.stdout.buffer.write(json.dumps(header).encode() + b'\n' + result.payload)
+        while True:
+            line = stdin.readline(HEADER_BYTES + 1)
+            if not line.endswith(b'\n') or len(line) > HEADER_BYTES:
+                return
+            request = json.loads(line)
+            body = stdin.read(request['length'])
+            if len(body) != request['length']:
+                return
+            deadline = time.monotonic() + request['timeout']
+            try:
+                token = access_token(Path(home), registration, timeout=request['timeout'])
+            except (AccountError, OSError, ImportError):
+                result = Exchange('account_access_unavailable')
+            else:
+                if time.monotonic() >= deadline:
+                    result = Exchange('not_dispatched')
+                else:
+                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit)
+                if result.outcome != 'terminal_response':
+                    link.drop()
+            emit({'frame': 'result', 'outcome': result.outcome, 'http_status': result.http_status,
+                  'length': len(result.payload)}, result.payload)
+    finally:
+        link.drop()
 
 
 if __name__ == '__main__':

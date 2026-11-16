@@ -1,8 +1,8 @@
 """Synthetic provider and simulator through the registered custom learner path."""
 import base64
 import hashlib
-from io import BytesIO
 import json
+from dataclasses import replace
 from pathlib import Path
 import shlex
 import sqlite3
@@ -19,8 +19,8 @@ from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends import sandbox_tools
 from jaxatari_harness.backends.custom import context, siwc
 from jaxatari_harness.backends.custom.backend import CustomBackend
-from jaxatari_harness.backends.custom.sse import read_stream
-from jaxatari_harness.backends.custom.transport import Exchange, _post
+from jaxatari_harness.backends.custom.events import completed_response
+from jaxatari_harness.backends.custom.transport import Exchange
 from jaxatari_harness.backends.factory import build_backend
 from jaxatari_harness.backends.opencode import runtime as opencode
 from jaxatari_harness.capsules import export
@@ -50,11 +50,12 @@ def response(*items, **fields):
     payload = {'id': 'resp_fixture', 'status': 'completed', 'model': 'gpt-6.1-sol',
         'output': list(items), 'usage': {'input_tokens': 100, 'output_tokens': 25, 'total_tokens': 125},
         **fields}
-    return Exchange('terminal_response', sse('response.' + payload['status'], response=payload), 200)
+    return Exchange('terminal_response', event('response.' + payload['status'], response=payload))
 
 
-def sse(kind, **fields):
-    return b'event: ' + kind.encode() + b'\r\ndata: ' + context.wire({'type': kind, **fields}) + b'\r\n\r\n'
+def event(kind, **fields):
+    """One received event message as recorded: JSON terminated by a newline."""
+    return context.wire({'type': kind, **fields}) + b'\n'
 
 
 def python(source):
@@ -88,7 +89,12 @@ class Scripted:
         self.sessions.append(session)
         self.requests.append(json.loads(body))
         reply = self.replies[index]
-        return reply if isinstance(reply, Pending) else Pending(reply)
+        pending = reply if isinstance(reply, Pending) else Pending(reply)
+        pending.value = replace(pending.value, sent=body)
+        return pending
+
+    def close(self):
+        self.closed = True
 
 
 class CustomContract(unittest.TestCase):
@@ -99,12 +105,12 @@ class CustomContract(unittest.TestCase):
         self.assertEqual(contract['backend'], 'custom')
         self.assertEqual(contract['learner_limits']['requests'], 128)
         request = context.request(contract, context.initial_history(), 'session-fixture')
-        self.assertTrue(request['stream'])
+        self.assertNotIn('stream', request)
         self.assertFalse(request['store'])
         self.assertFalse({'truncation', 'max_output_tokens', 'previous_response_id'} & request.keys())
         self.assertEqual(request['tools'][0]['tools'], [context.TOOL])
         self.assertEqual(request['prompt_cache_key'], 'session-fixture')
-        self.assertEqual(context.ROUTE, 'siwc-responses-sse-v2')
+        self.assertEqual(context.ROUTE, 'siwc-responses-ws-v1')
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch('jaxatari_harness.backends.custom.transport.authorized_connection', side_effect=AssertionError):
@@ -117,57 +123,6 @@ class CustomContract(unittest.TestCase):
                         {**settings['learner'], 'limits': {'output_tokens': 8192}}):
             with self.assertRaises(ValueError):
                 compile_run({**settings, 'learner': options})
-
-    def test_post_is_one_bounded_call_and_discards_error_bodies(self):
-        class Reply:
-            status = 200
-
-            def getheader(self, name, default):
-                return 'text/event-stream'
-
-            def read(self, size):
-                self.requested = size
-                return b'b' * size
-
-            readline = read
-
-        reply = Reply()
-        with patch('http.client.HTTPSConnection') as connect:
-            conn = connect.return_value
-            conn.getresponse.return_value = reply
-            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('response_limit', b'b' * 1024, 200))
-            self.assertEqual(reply.requested, 1025)
-            conn.request.assert_called_once()
-            self.assertEqual(conn.request.call_args.args, ('POST', '/v1/responses'))
-            self.assertEqual(conn.request.call_args.kwargs['headers']['session-id'], 'session-fixture')
-            reply.status = 302
-            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('http_rejected', http_status=302))
-            self.assertEqual(conn.request.call_count, 2)
-            reply.status = 200
-            conn.getresponse.side_effect = ConnectionResetError()
-            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('transport_uncertain'))
-            self.assertEqual(conn.request.call_count, 3)
-
-    def test_stream_requires_terminal_event_and_recovers_original_items(self):
-        prefix = sse('response.function_call_arguments.delta', delta='{"command":')
-        expected = response(CONTINUATION, call('one', 'printf ok'))
-
-        class Fragmented(BytesIO):
-            def readline(self, size=-1):
-                return super().readline(min(7, size))
-
-        raw = prefix + expected.payload
-        stream = read_stream(Fragmented(raw), len(raw))
-        self.assertEqual(stream.outcome, 'terminal_response')
-        self.assertEqual(stream.payload, raw)
-        self.assertEqual(stream.response['output'], [CONTINUATION, call('one', 'printf ok')])
-        for payload, outcome in (
-            (prefix, 'stream_interrupted'),
-            (prefix + b'data: [DONE]\n\n', 'stream_interrupted'),
-            (prefix + b'data: {\n\n', 'invalid_stream'),
-            (sse('error', code='subscription_sharing_usage_limit_exceeded'), 'account_usage_limit'),
-        ):
-            self.assertEqual(read_stream(Fragmented(payload), len(payload)).outcome, outcome)
 
 
 @unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
@@ -283,7 +238,10 @@ class CustomLifecycle(unittest.TestCase):
         self.assertEqual(settled['policy_sha256'], result['policy_sha256'])
         self.assertIsNone(tools[2]['model_history_output'])
         self.assertGreaterEqual(tools[2]['observed_descendants'], 1)
-        self.assertEqual(json.loads(base64.b64decode(transcript[0]['body_b64'])), exchange.requests[0])
+        exchanges = [r for r in transcript if r['kind'] == 'model_exchange']
+        self.assertEqual([json.loads(base64.b64decode(r['sent_b64'])) for r in exchanges], exchange.requests)
+        self.assertEqual(transcript[0]['request_sha256'],
+                         hashlib.sha256(context.wire(exchange.requests[0])).hexdigest())
         receipts = records(private / 'telemetry-v2/events.jsonl')
         self.assertTrue(any(row['type'] == 'policy_submitted' for row in receipts))
         self.assertTrue(any(row['correlation'].get('tool_call_id') == 'call_prepare' and
@@ -331,7 +289,7 @@ class CustomLifecycle(unittest.TestCase):
             self.assertEqual(str(uuid.UUID(session, version=4)), session)
             self.assertEqual({r['prompt_cache_key'] for r in transport.requests}, {session})
             self.assertEqual(json.loads((run.private / 'learner-launch.json').read_text())['session_id'], session)
-            sent = [json.loads(base64.b64decode(r['body_b64'])) for r in transcript if r['kind'] == 'model_request']
+            sent = [json.loads(base64.b64decode(r['sent_b64'])) for r in transcript if r['kind'] == 'model_exchange']
             self.assertEqual({r['prompt_cache_key'] for r in sent}, {session})
             sessions.append(session)
         self.assertNotEqual(*sessions)
@@ -345,7 +303,7 @@ class CustomLifecycle(unittest.TestCase):
                  incomplete_details={'reason': 'max_output_tokens'})), 1),
             ('response_limit', {'response_bytes': 1024}, Scripted(Exchange('response_limit', b'x' * 1024, 200)), 1),
             ('stream_interrupted', {}, Scripted(Exchange('stream_interrupted',
-                 sse('response.output_item.done', item=tool), 200)), 1),
+                 event('response.output_item.done', item=tool))), 1),
             ('context_limit', {}, Scripted(Exchange('context_limit', http_status=400)), 1),
             ('transcript_limit', {'transcript_bytes': 4096}, Scripted(), 0),
             ('request_limit', {'requests': 1}, Scripted(response(call('test', 'printf ok'))), 1),
