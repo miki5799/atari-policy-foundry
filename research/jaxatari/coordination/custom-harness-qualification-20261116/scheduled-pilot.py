@@ -1,4 +1,4 @@
-"""Run the adjusted Seaquest learning pilot once in the scheduled window."""
+"""Run the adjusted Seaquest learning pilot once."""
 
 from datetime import datetime
 import fcntl
@@ -39,9 +39,10 @@ def main():
         verify()
         print('Pinned package and learner recipe verified.')
         return 0
-    if sys.argv[1:]:
-        raise SystemExit('Usage: scheduled-pilot.py [--verify]')
-    if not START <= datetime.now(ZONE) < CUTOFF:
+    immediate = sys.argv[1:] == ['--start-now']
+    if sys.argv[1:] and not immediate:
+        raise SystemExit('Usage: scheduled-pilot.py [--verify | --start-now]')
+    if not immediate and not START <= datetime.now(ZONE) < CUTOFF:
         print('Outside the approved launch window.')
         return 0
     os.umask(0o077)
@@ -51,20 +52,21 @@ def main():
         if any(row['outcome'] == 'running' for row in progress['attempts']):
             raise SystemExit('Study has an unresolved running attempt.')
         command, env = verify()
-        if not START <= datetime.now(ZONE) < CUTOFF:
+        if not immediate and not START <= datetime.now(ZONE) < CUTOFF:
             raise SystemExit('Launch window elapsed during preflight.')
+        run_id = 'seaquest-custom-qualification-20261116-free-01' if immediate else RUN_ID
         try:
             with (STATE / 'attempt.json').open('x') as receipt:
-                json.dump({'run_id': RUN_ID, 'launched_at': datetime.now(ZONE).isoformat()}, receipt)
+                json.dump({'run_id': run_id, 'launched_at': datetime.now(ZONE).isoformat()}, receipt)
                 receipt.write('\n')
                 receipt.flush()
                 os.fsync(receipt.fileno())
         except FileExistsError:
             print('This schedule already attempted the pilot.')
             return 0
-        result = subprocess.run([*command, 'start', str(RECIPE), '--run-id', RUN_ID,
+        result = subprocess.run([*command, 'start', str(RECIPE), '--run-id', run_id,
                                  '--python', sys.executable], env=env, check=False)
-        evidence = ROOT / '.runs/seaquest' / RUN_ID
+        evidence = ROOT / '.runs/seaquest' / run_id
         print(f'Launcher exit {result.returncode}. Review the qualification evidence at {evidence}.')
         return result.returncode
 
