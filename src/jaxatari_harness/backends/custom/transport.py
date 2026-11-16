@@ -3,9 +3,11 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+import queue
 import re
 import subprocess
 import sys
+import threading
 import time
 
 if not __package__:
@@ -25,6 +27,7 @@ BETA = 'responses_websockets=2026-02-06'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
 HEADER_BYTES = 512
 WIRE_SLACK = 512  # `type`, `previous_response_id` and framing around the logical request
+IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
 
 @dataclass(frozen=True)
@@ -295,17 +298,8 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit):
     return Exchange(outcome, bytes(events))
 
 
-def _worker():
-    home, registration, session, host, port, mode = sys.argv[1:7]
-    link = _Link((host, int(port), mode == 'tls'), session)
-    if mode != 'tls' and host != '127.0.0.1':
-        return
-    stdin, stdout = sys.stdin.buffer, sys.stdout.buffer
-
-    def emit(header, payload=b''):
-        stdout.write(json.dumps(header).encode() + b'\n' + payload)
-        stdout.flush()
-
+def _requests(stdin, inbox):
+    """Reader thread: framed requests from the host, then None at end or on bad framing."""
     try:
         while True:
             line = stdin.readline(HEADER_BYTES + 1)
@@ -315,6 +309,43 @@ def _worker():
             body = stdin.read(request['length'])
             if len(body) != request['length']:
                 return
+            inbox.put((request, body))
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    finally:
+        inbox.put(None)
+
+
+def _idle(link):
+    """Between requests (the learner's tool calls), answer server pings so the connection
+    and its continuation survive; drop it once the peer closes or sends anything else."""
+    if link.connection is not None and not link.connection.alive():
+        link.drop()
+
+
+def _worker():
+    home, registration, session, host, port, mode = sys.argv[1:7]
+    link = _Link((host, int(port), mode == 'tls'), session)
+    if mode != 'tls' and host != '127.0.0.1':
+        return
+    stdout = sys.stdout.buffer
+    inbox = queue.Queue()
+    threading.Thread(target=_requests, args=(sys.stdin.buffer, inbox), daemon=True).start()
+
+    def emit(header, payload=b''):
+        stdout.write(json.dumps(header).encode() + b'\n' + payload)
+        stdout.flush()
+
+    try:
+        while True:
+            try:
+                received = inbox.get(timeout=IDLE_POLL)
+            except queue.Empty:
+                _idle(link)
+                continue
+            if received is None:
+                return
+            request, body = received
             deadline = time.monotonic() + request['timeout']
             try:
                 token = access_token(Path(home), registration, timeout=request['timeout'])

@@ -7,7 +7,7 @@ import socket
 import struct
 import sys
 import tempfile
-from threading import Thread
+from threading import Thread, Timer
 import time
 import unittest
 from unittest.mock import patch
@@ -39,7 +39,7 @@ class FakeProvider:
 
     def __init__(self, script, reject=None):
         self.script, self.reject = list(script), reject
-        self.handshakes, self.messages, self.connections = [], [], 0
+        self.handshakes, self.messages, self.connections, self.pongs = [], [], 0, 0
         self.listener = socket.socket()
         self.listener.bind(('127.0.0.1', 0))
         self.listener.listen()
@@ -101,6 +101,8 @@ class FakeProvider:
                 mask = self._read(sock, 4)
                 data = bytes(b ^ mask[i % 4] for i, b in enumerate(self._read(sock, size)))
                 opcode = first & 15
+                if opcode == 10:
+                    self.pongs += 1
                 if opcode in (8, 10):
                     continue
                 self.messages.append((number, json.loads(data)))
@@ -110,6 +112,8 @@ class FakeProvider:
                         self._send(sock, json.dumps(action[1]).encode(), *action[2:])
                     elif action[0] == 'close':
                         sock.sendall(b'\x88\x02\x03\xe8')
+                    elif action[0] == 'idle_ping':  # a keepalive while the client has nothing in flight
+                        Timer(action[1], lambda s=sock: s.sendall(self._frame(9, b'keepalive'))).start()
                     elif action[0] == 'drop':
                         sock.close()
                         return
@@ -203,6 +207,23 @@ class WebSocketTransport(Account, unittest.TestCase):
         sent = server.messages[2][1]
         self.assertEqual(sent['input'], history)
         self.assertNotIn('previous_response_id', sent)
+        self.assertEqual(len(server.handshakes), 1)
+
+    def test_idle_ping_is_answered_and_continuation_survives(self):
+        # Without an idle pong a real provider may close the socket during a long tool call,
+        # forcing the next request to resend the full history on a new connection.
+        first = call('a', 'printf one')
+        server, api = self.provider([[('send', completed('resp_1', first)), ('idle_ping', .1)],
+                                     [('send', completed('resp_2', first))]])
+        history = context.initial_history()
+        self.exchange(api, request_body(history))
+        end = time.time() + 5
+        while server.pongs == 0:
+            self.assertLess(time.time(), end, 'idle ping was not answered before the next request')
+            time.sleep(.02)
+        history += [first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'ok'}]
+        two = self.exchange(api, request_body(history))
+        self.assertEqual((two.connection, two.incremental), ('reused', True))
         self.assertEqual(len(server.handshakes), 1)
 
     def test_closed_idle_connection_and_new_token_reconnect_with_full_history(self):
