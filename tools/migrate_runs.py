@@ -2,7 +2,9 @@
 """Give historical runs the current run format so the current tools can read them.
 
   plan                 list every historical run with a frozen policy and its derived contract
-  apply [RUN ...]      write the current-format recipe.json (all planned runs if none named)
+  apply [RUN ...]      write the current-format recipe.json, config.current.json (closest
+                       current run config) and ATTENTION.md (differences); without
+                       arguments, every run the triage keeps
   reproduce RUN [N] [STICKY]
                        replay the N shortest recorded evaluation episodes under the
                        current runtime and compare returns and decision counts (default 1)
@@ -14,6 +16,7 @@ starts); the learning conditions stay in the run's original config.json.
 """
 from copy import deepcopy
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -30,10 +33,15 @@ STORE = install_root(ROOT) / '.runs'
 TRIAGE = ROOT / 'research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.jsonl'
 
 
-def _triage_sticky():
+def triage():
+    """Triage rows by run path relative to the store (verdict, new_config, differences)."""
     rows = [json.loads(line) for line in TRIAGE.read_text().splitlines() if line.strip()]
-    return {r['original_path'].split('/.runs/')[-1]: r['new_config']['task']['sticky'] for r in rows
-            if r.get('original_path') and (r.get('new_config') or {}).get('task', {}).get('sticky') is not None}
+    return {r['original_path'].split('/.runs/')[-1]: r for r in rows if r.get('original_path')}
+
+
+def _triage_sticky(run):
+    config = (triage().get(str(run.relative_to(STORE))) or {}).get('new_config') or {}
+    return config.get('task', {}).get('sticky')
 
 
 def _read(path):
@@ -67,7 +75,7 @@ def derive(run):
     sticky = _first(config.get('sticky_probability'), profile.get('sticky_probability'))
     if sticky is None:
         # The learner's capsule (TOOLS.md) states it; the triage recorded it from there.
-        sticky = _triage_sticky().get(str(run.relative_to(STORE)))
+        sticky = _triage_sticky(run)
         notes.append('sticky probability from the learner capsule, not from config.json'
                      if sticky is not None else 'sticky probability not recorded; 0.0 assumed')
         sticky = 0.0 if sticky is None else sticky
@@ -116,12 +124,32 @@ def apply(run):
     (run / 'recipe.json').write_text(json.dumps(recipe, indent=2, sort_keys=True) + '\n')
     freeze_path = run / 'private/frozen/freeze.json'
     freeze = _read(freeze_path)
-    freeze.setdefault('original_recipe_sha256', freeze['recipe_sha256'])
+    freeze.setdefault('original_recipe_sha256', freeze.get('recipe_sha256'))
     freeze['recipe_sha256'] = digest(recipe)
+    manifest_path = run / 'private/frozen/policy-manifest.json'
+    if 'policy_manifest' not in freeze:
+        if not manifest_path.exists():
+            # Older freezes kept only the single policy file and its hash.
+            policy = hashlib.sha256((run / 'private/frozen/policy.py').read_bytes()).hexdigest()
+            if policy != freeze['policy_sha256']:
+                raise ValueError('frozen policy does not match its recorded hash')
+            manifest_path.write_text(json.dumps({'format': 'single-file', 'entrypoint': 'policy.py',
+                'files': {'policy.py': policy}, 'packed_sha256': policy}, indent=2) + '\n')
+        freeze['policy_manifest'] = json.loads(manifest_path.read_text())
     freeze_path.write_text(json.dumps(freeze, indent=2) + '\n')
-    if notes:
-        (run / 'MIGRATION_NOTES.md').write_text(
-            '# Migration notes\n\n' + ''.join('- ' + n + '\n' for n in notes))
+    row = triage().get(str(run.relative_to(STORE))) or {}
+    differences = row.get('learner_differences') or []
+    if notes or differences:
+        text = '# Attention\n\nThis run was recorded before the current framework and migrated to its format.\n'
+        if differences:
+            text += ('\nIts learning conditions differ from the closest current configuration '
+                     '(`legacy/` and `config.json` hold the originals):\n\n'
+                     + ''.join('- ' + d + '\n' for d in differences))
+        if notes:
+            text += '\nMigration notes:\n\n' + ''.join('- ' + n + '\n' for n in notes)
+        (run / 'ATTENTION.md').write_text(text)
+    if row.get('new_config'):
+        (run / 'config.current.json').write_text(json.dumps(row['new_config'], indent=2) + '\n')
     return recipe, notes
 
 
@@ -182,7 +210,10 @@ def main(argv):
             except Exception as error:
                 print(run.relative_to(STORE), 'NOT MIGRATABLE', type(error).__name__, error)
     elif command == 'apply':
-        for run in ([Path(a) for a in args] or list(historical_runs())):
+        kept = triage()
+        default = [r for r in historical_runs()
+                   if (kept.get(str(r.relative_to(STORE))) or {}).get('verdict') in ('port', 'port_with_attention')]
+        for run in ([Path(a) for a in args] or default):
             print(run, json.dumps(apply(run)[1]))
     elif command == 'reproduce':
         print(json.dumps(reproduce(Path(args[0]), int(args[1]) if len(args) > 1 else 1,
