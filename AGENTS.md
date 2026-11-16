@@ -39,7 +39,8 @@ framework exists so that the researcher can run, review and analyse runs quickly
   recreate it as empty. Claimed IDs and seeds are never reused, also after a run
   is deleted.
 - Historical runs may be migrated to the current format (`tools/migrate_runs.py`)
-  and failed ones deleted. Never touch a run that is currently executing.
+  and failed ones deleted. Never touch a run that is currently executing, and do
+  not adopt, restart or resume old reserved runs.
 - A learner receives only its capsule and assigned conditions: never historical
   policies, findings, project notes or conversation history.
 - Never copy credentials or local assets into research records.
@@ -49,6 +50,9 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - `main` is the only long-lived branch. Work on short-lived `work/<topic>-<date>`
   branches; when the task ends, merge or delete the branch and remove its
   worktree. Delete an unmerged branch only on the user's decision.
+- Check branch, status and registered worktrees before changing checkouts, and
+  preserve other worktrees' uncommitted work. Remove a worktree only when it has
+  no uncommitted or unique ignored files and no live process.
 - Publish (push) only when the user asks.
 
 A newer user instruction takes precedence.

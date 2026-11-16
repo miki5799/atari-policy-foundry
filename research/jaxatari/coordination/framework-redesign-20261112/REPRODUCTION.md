@@ -9,8 +9,12 @@ policy saw the same observations, took the same actions and the game evolved the
 same way; any difference in observation code, action mapping, start protocol or
 sticky actions makes episodes diverge within a few hundred decisions.
 
-Interpreter: `.local/jaxatari/venv` (same JAXAtari commit). The `jaxatari-setup`
-environment cannot import Donkey Kong yet (`pygame` is missing from `uv.lock`).
+Interpreter: `.local/jaxatari/venv`, an editable install of
+`.local/jaxatari/upstream` whose `jaxatari` sources are byte-identical to the
+`c805a3db` package that `jaxatari-setup` locks. Four replays (Frostbite, Seaquest
+v4.1.4, King Kong A3, Seaquest A2 at 0.25) were repeated in the locked
+environment with the same exact matches. That environment cannot import Donkey
+Kong yet: `pygame` is missing from `uv.lock`.
 
 ## One run per game and observation-code version
 
@@ -58,6 +62,17 @@ recorded episodes match exactly in return and decisions, across all six games.
 `jaxatari-seaquest-baseline-a2-sol-xhigh-20260923-01` has no recorded episodes
 (its final evaluation crashed) and needs a new evaluation. The migration takes
 0.25 for these runs from the triage.
+
+## The real evaluation path
+
+On migrated copies of five runs, one per historical config shape (schema 2 with
+and without development starts, the core run metadata of October, Donkey Kong
+and others), `assessments.reserve` and `execute` ran in a disposable
+installation with the real runtime and policy sandbox on a 4,000-frame horizon:
+a fresh held-out evaluation (two starts) and a development evaluation (one
+start) completed for each and were registered. Runs that recorded no
+development starts reject development evaluations. Frostbite ran in the locked
+environment, Donkey Kong in the old one.
 
 ## Limits
 

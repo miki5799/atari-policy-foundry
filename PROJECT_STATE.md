@@ -60,7 +60,10 @@ that uses each of these qualifies it.
   `s1-s2-20261116` package, and when the old `.local/jaxatari/venv` and
   `upstream/` checkout are removed. Packages built before the lock (S1/S2,
   `preset-core-20261114`) still need that old installation and must be started
-  with `--python .local/jaxatari/venv/bin/python`.
+  with `--python .local/jaxatari/venv/bin/python`. **Blocks evaluation of
+  every Donkey Kong policy:** `pygame` is missing from `uv.lock`, and
+  JAXAtari's Donkey Kong module imports it, so the locked environment cannot
+  load the game (found 16 November; the old environment can).
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
@@ -102,17 +105,22 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
   no rename decided).
 - **Historical runs** (branch `work/run-migration-20261116`, built on
-  `jaxatari-setup`). `tools/migrate_runs.py` gives the 132 historical runs with
-  a frozen policy a current-format contract so that `tools/evaluate.py` accepts
-  them; replaced files move to `legacy/` in each run. Not yet applied to the run
-  store. Its `reproduce` command replays recorded evaluation episodes under the
-  current runtime; results per game and observation-code version are in
-  `research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md`.
-  A triage of all 251 crosswalk rows (port, port with limits, drop; viable
-  policy or learner failure) is in progress. Deleting failed runs is planned
-  after the triage. The JAXtari v0.2.0 migration (#15) changes Seaquest and
-  Ms. Pac-Man dynamics, so historical policies of those games must be
-  re-evaluated on `c805a3d` before it, or evaluation must keep that simulator.
+  `jaxatari-setup`; not applied to `.runs/` yet). The
+  [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
+  of all 251 crosswalk rows keeps 124 (83 port, 41 port with attention) and
+  would drop 127, including six zero-score King Kong blind/scalar runs whose
+  removal would bias the feedback comparison. `tools/migrate_runs.py apply`
+  migrates the 127 historical runs with a frozen policy and a current config
+  (the 5 others are qualifications and superseded OpenCode prefixes): current
+  contract in `recipe.json`, `config.current.json`, `ATTENTION.md`, replaced
+  files in `legacy/`. It deletes nothing. Under the current runtime, recorded
+  evaluation episodes replay exactly for every game and observation-code
+  version, and the real evaluation path runs on migrated copies
+  ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
+  Open: when to apply (after `jaxatari-setup` and this branch merge), which
+  runs to delete, and the JAXtari v0.2.0 migration (#15), which changes
+  Seaquest and Ms. Pac-Man dynamics: historical policies of those games must be
+  evaluated on `c805a3d` before it, or evaluation must keep that simulator.
 - **Compute.** Execution is local only. The
   [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
