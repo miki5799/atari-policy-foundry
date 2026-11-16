@@ -1,0 +1,13 @@
+{
+  "task": {
+    "game": "seaquest"
+  },
+  "tools": "policy-tests",
+  "tests": {
+    "mode": "sync"
+  },
+  "feedback": "scalar",
+  "objective": {
+    "metric": "episode_return"
+  }
+}

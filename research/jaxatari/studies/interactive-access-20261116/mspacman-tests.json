@@ -1,0 +1,13 @@
+{
+  "task": {
+    "game": "mspacman"
+  },
+  "tools": "policy-tests",
+  "tests": {
+    "mode": "sync"
+  },
+  "feedback": "trajectory",
+  "objective": {
+    "metric": "episode_return"
+  }
+}

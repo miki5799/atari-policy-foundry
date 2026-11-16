@@ -47,16 +47,11 @@ that uses each of these qualifies it.
 
 ## In progress
 
-- **First study.** The [study roadmap](research/jaxatari/coordination/study-roadmap-20261115/README.md)
-  proposes interactive access against whole-policy tests (S1) as the first study
-  and lists thirteen decisions (U1 to U13). None is recorded as decided and no
-  study contract exists. Whether short pilots precede it (U9) is open. The
-  alternative under discussion is none: the first run of each arm qualifies that
-  arm, and a run that fails for a cause outside the condition is excluded before
-  evaluation, with its claim preserved. That rule would have to stand in the
-  study contract before the first reservation. A later revision
-  of the roadmap's `check.py` is uncommitted in the worktree of
-  `work/study-roadmap-20261115`.
+- **First study.** The [interactive access contract](research/jaxatari/studies/interactive-access-20261116/README.md)
+  fixes S1 at four learners per arm and game in Seaquest and Ms. Pac-Man.
+  The queue places a separate S2 feedback comparison with new controls after
+  S1. First runs qualify their arms. The shared run store records attempts,
+  evaluations and operational holds.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10)).
   `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
 

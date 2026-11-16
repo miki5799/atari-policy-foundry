@@ -1,0 +1,6 @@
+{
+  "metric": "episode_return",
+  "starts": {
+    "fresh": 20
+  }
+}
