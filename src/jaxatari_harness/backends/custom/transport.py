@@ -77,15 +77,15 @@ class ResponsesAPI:
     def prepare(self):
         authorized_connection(self.home, self.registration)
 
-    def start(self, body, *, response_bytes, timeout):
-        return PendingHTTP(self.home, self.registration, body, response_bytes, timeout)
+    def start(self, body, *, response_bytes, timeout, session):
+        return PendingHTTP(self.home, self.registration, body, response_bytes, timeout, session)
 
 
 class PendingHTTP:
-    def __init__(self, home, registration, body, response_bytes, timeout):
+    def __init__(self, home, registration, body, response_bytes, timeout, session):
         self.process = subprocess.Popen(
             [str(home / 'venv/bin/python'), '-I', '-B', str(Path(__file__).resolve()), str(len(body)),
-             str(response_bytes), str(max(0.001, timeout)), str(home), registration],
+             str(response_bytes), str(max(0.001, timeout)), str(home), registration, session],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             env=CLEAN_ENV, close_fds=True)
         self.sent = 0
@@ -141,7 +141,7 @@ class PendingHTTP:
             process.stdout.close()
 
 
-def _post(body, key, response_bytes, timeout):
+def _post(body, key, session, response_bytes, timeout):
     """The worker never persists headers, provider errors, or credentials."""
     connection = http.client.HTTPSConnection(HOST, timeout=timeout, context=ssl.create_default_context())
     try:
@@ -150,6 +150,7 @@ def _post(body, key, response_bytes, timeout):
             'Content-Type': 'application/json',
             'Accept': 'text/event-stream',
             'Accept-Encoding': 'identity',
+            'session-id': session,
         })
         response = connection.getresponse()
         if response.status != 200:
@@ -187,7 +188,7 @@ def _worker():
         result = Exchange('account_access_unavailable')
     else:
         remaining = deadline - time.monotonic()
-        result = _post(body, key, limit, remaining) if remaining > 0 else Exchange('not_dispatched')
+        result = _post(body, key, sys.argv[6], limit, remaining) if remaining > 0 else Exchange('not_dispatched')
     header = {'outcome': result.outcome, 'http_status': result.http_status, 'length': len(result.payload)}
     sys.stdout.buffer.write(json.dumps(header).encode() + b'\n' + result.payload)
 

@@ -2,7 +2,7 @@
 import json
 import re
 
-ROUTE = 'siwc-responses-sse-v1'
+ROUTE = 'siwc-responses-sse-v2'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -109,12 +109,12 @@ def initial_history():
     return [{'role': 'user', 'content': 'Begin the policy discovery task in the capsule.'}]
 
 
-def request(contract, history):
+def request(contract, history, session):
     return {
         'model': contract['model'], 'instructions': INSTRUCTIONS, 'input': history,
         'tools': [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
                    'tools': [TOOL]}],
         'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False, 'stream': True,
         'reasoning': {'effort': contract['reasoning_effort']},
-        'include': ['reasoning.encrypted_content'],
+        'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
     }

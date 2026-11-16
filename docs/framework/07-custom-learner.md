@@ -64,6 +64,13 @@ Modellwechsel oder automatische Wiederholung.
 [SIWC-Modelltransport](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference),
 [Preview-Grenzen](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations).
 
+Route `siwc-responses-sse-v2` adds a cache-affinity session. The run creates
+one random UUID4 at start, independent of the account identity. Every request of
+the run carries it as `prompt_cache_key` in the body and as the `session-id`
+HTTP header, so the recorded request reconstructs the key. The ID is stored in
+the private `learner-launch.json`. Route `v1` runs sent neither and obtained
+almost no provider prompt-cache hits.
+
 Das einzige Modellwerkzeug ist `capsule_shell` im Namespace `capsule`. Es
 akzeptiert `command: string` (maximal 64 KiB) und führt `/bin/sh -c` mit einer
 expliziten Prozessumgebung unter macOS Seatbelt aus. Der Hauptthread bedient

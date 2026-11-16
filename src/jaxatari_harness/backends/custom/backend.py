@@ -3,6 +3,7 @@ from pathlib import Path
 import shlex
 import sys
 import time
+import uuid
 
 from ...autonomous import LearnerOutcome
 from ...broker import write_json
@@ -136,12 +137,14 @@ class CustomBackend:
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
         history = context.initial_history()
+        # One fresh random session per run: provider cache affinity key, never account-derived.
+        session = str(uuid.uuid4())
         used_calls = set()
         attempt = 0
         terminal = broker._admit_telemetry(1)
         write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
-            'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
+            'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
         try:
             with Transcript(private, limits['transcript_bytes']) as transcript:
                 reason = 'request_limit'
@@ -149,11 +152,11 @@ class CustomBackend:
                     if time.time() >= broker.deadline:
                         reason = 'wall_deadline'
                         break
-                    body = context.wire(context.request(contract, history))
+                    body = context.wire(context.request(contract, history, session))
                     if len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
-                    reason, items, action = self._model(body, index, transcript, limits, broker, used_calls)
+                    reason, items, action = self._model(body, session, index, transcript, limits, broker, used_calls)
                     attempt = index
                     if reason is not None:
                         break
@@ -183,7 +186,7 @@ class CustomBackend:
         return LearnerOutcome(0 if reason == 'accepted_submission' else 1,
                               reason == 'wall_deadline', stop_reason=reason)
 
-    def _model(self, body, attempt, transcript, limits, broker, used_calls):
+    def _model(self, body, session, attempt, transcript, limits, broker, used_calls):
         transcript.require(payload_room(len(body)) + payload_room(limits['response_bytes']) + 2048)
         lease = broker._admit_telemetry(2)
         correlation = {'request_id': f'custom-model-{attempt}', 'attempt': 1}
@@ -195,7 +198,8 @@ class CustomBackend:
             stop, exchange = 'wall_deadline', Exchange('not_dispatched')
         else:
             try:
-                pending = self.transport.start(body, response_bytes=limits['response_bytes'], timeout=time_left)
+                pending = self.transport.start(body, response_bytes=limits['response_bytes'], timeout=time_left,
+                                              session=session)
             except OSError:
                 stop, exchange = None, Exchange('transport_launch_error')
             else:

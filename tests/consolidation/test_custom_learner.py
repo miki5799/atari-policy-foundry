@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+import uuid
 from unittest.mock import patch
 
 from jaxatari_harness import assessments, completion, preparation, storage
@@ -77,13 +78,14 @@ class Pending:
 
 class Scripted:
     def __init__(self, *replies):
-        self.replies, self.requests = replies, []
+        self.replies, self.requests, self.sessions = replies, [], []
 
     def prepare(self):
         pass
 
-    def start(self, body, **_):
+    def start(self, body, *, session, **_):
         index = len(self.requests)
+        self.sessions.append(session)
         self.requests.append(json.loads(body))
         reply = self.replies[index]
         return reply if isinstance(reply, Pending) else Pending(reply)
@@ -96,11 +98,13 @@ class CustomContract(unittest.TestCase):
         contract = recipe.contract
         self.assertEqual(contract['backend'], 'custom')
         self.assertEqual(contract['learner_limits']['requests'], 128)
-        request = context.request(contract, context.initial_history())
+        request = context.request(contract, context.initial_history(), 'session-fixture')
         self.assertTrue(request['stream'])
         self.assertFalse(request['store'])
         self.assertFalse({'truncation', 'max_output_tokens', 'previous_response_id'} & request.keys())
         self.assertEqual(request['tools'][0]['tools'], [context.TOOL])
+        self.assertEqual(request['prompt_cache_key'], 'session-fixture')
+        self.assertEqual(context.ROUTE, 'siwc-responses-sse-v2')
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch('jaxatari_harness.backends.custom.transport.authorized_connection', side_effect=AssertionError):
@@ -131,16 +135,17 @@ class CustomContract(unittest.TestCase):
         with patch('http.client.HTTPSConnection') as connect:
             conn = connect.return_value
             conn.getresponse.return_value = reply
-            self.assertEqual(_post(b'{}', 'synthetic-token', 1024, 1), Exchange('response_limit', b'b' * 1024, 200))
+            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('response_limit', b'b' * 1024, 200))
             self.assertEqual(reply.requested, 1025)
             conn.request.assert_called_once()
             self.assertEqual(conn.request.call_args.args, ('POST', '/v1/responses'))
+            self.assertEqual(conn.request.call_args.kwargs['headers']['session-id'], 'session-fixture')
             reply.status = 302
-            self.assertEqual(_post(b'{}', 'synthetic-token', 1024, 1), Exchange('http_rejected', http_status=302))
+            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('http_rejected', http_status=302))
             self.assertEqual(conn.request.call_count, 2)
             reply.status = 200
             conn.getresponse.side_effect = ConnectionResetError()
-            self.assertEqual(_post(b'{}', 'synthetic-token', 1024, 1), Exchange('transport_uncertain'))
+            self.assertEqual(_post(b'{}', 'synthetic-token', 'session-fixture', 1024, 1), Exchange('transport_uncertain'))
             self.assertEqual(conn.request.call_count, 3)
 
     def test_stream_requires_terminal_event_and_recovers_original_items(self):
@@ -313,6 +318,23 @@ class CustomLifecycle(unittest.TestCase):
         self.assertNotIn('history', value['episodes'][0])
         self.assertEqual(transcript[-1]['usage']['origin'], 'unobserved')
         self.assertTrue(all(n is None for n in transcript[-1]['usage']['metrics'].values()))
+
+    def test_session_is_fresh_per_run_and_constant_within_it(self):
+        sessions = []
+        for label in ('first', 'second'):
+            transport = Scripted(response(call(label + '1', 'printf a')), response(call(label + '2', 'printf b')),
+                                 response())
+            run, _, transcript = self._run(compile_run(config()), transport, label)
+            self.assertEqual(len(transport.requests), 3)
+            self.assertEqual(len({*transport.sessions}), 1)
+            session = transport.sessions[0]
+            self.assertEqual(str(uuid.UUID(session, version=4)), session)
+            self.assertEqual({r['prompt_cache_key'] for r in transport.requests}, {session})
+            self.assertEqual(json.loads((run.private / 'learner-launch.json').read_text())['session_id'], session)
+            sent = [json.loads(base64.b64decode(r['body_b64'])) for r in transcript if r['kind'] == 'model_request']
+            self.assertEqual({r['prompt_cache_key'] for r in sent}, {session})
+            sessions.append(session)
+        self.assertNotEqual(*sessions)
 
     def test_response_limits_and_no_partial_action(self):
         tool = call('forbidden', 'touch unexpectedly_executed')
