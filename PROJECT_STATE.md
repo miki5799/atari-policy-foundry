@@ -111,10 +111,11 @@ the old interpreter, see above).
 - **Historical runs.** The crosswalk maps retained runs to new configurations and
   marks divergences. Running or migrating historical conditions through this
   framework has not started.
-- **Compute.** Execution is local only. The
-  [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
+- **Compute.** Learning is local only. Evaluation episodes can run on a
+  GitHub-hosted macOS runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
+  The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
-  analyses are unimplemented proposals.
+  analyses are otherwise unimplemented proposals.
 - **Backlog notes (15 November).**
   - Git retention and branch set: on 15 November all history, harness, King
     Kong, run-storage and per-run branches were deleted locally and on
@@ -129,9 +130,10 @@ the old interpreter, see above).
     dated record of the state before this pruning. Living documents that still
     cite commit identifiers of deleted refs, and `tools/sync_branches.py` (which
     describes publishing every local branch), are not yet revised.
-  - External evaluation compute (GitHub Actions, Google Colab or similar) is
-    needed later so that any game can be evaluated in reasonable time; the
-    batched-evaluator and external-compute analyses are the starting points.
+  - External evaluation compute: macOS GitHub Actions evaluation exists (see
+    SETUP.md). Open: a Linux runner (needs non-Seatbelt policy isolation;
+    follow-up issue to be created), Google Colab, sharding of large panels and
+    memory measurement.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
     results under sticky actions; not yet investigated.

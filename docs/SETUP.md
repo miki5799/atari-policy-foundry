@@ -85,7 +85,55 @@ evaluable only in an environment synced from a lock that pins it.
 The install steps and the check are the same on any host with uv. Runs need
 more: the policy worker requires macOS Seatbelt (`sandbox-exec`) and has no
 unsandboxed fallback, and learners need their executable and authentication.
-JAX runs on CPU (`JAX_PLATFORMS=cpu`).
+JAX runs on CPU (`JAX_PLATFORMS=cpu`). Evaluation episodes can also run on a
+GitHub-hosted macOS runner (next section); learners run only locally.
+
+## Remote evaluation (GitHub Actions)
+
+```
+tools/evaluate.py start CONFIG --run RUN --remote macos-15
+tools/evaluate.py reserve ...            # then:
+tools/evaluate.py execute DIR --remote macos-15
+```
+
+Requirements: `gh` authenticated with the `repo` and `workflow` scopes, the
+reserved source commit pushed to GitHub, and `.github/workflows/evaluate.yml` on
+the default branch.
+
+**Local:** reservation, seeds from the local registry, consumption, status,
+result and run record. A remote execute holds no local run slot.
+**Remote:** the recipe, frozen policy source, seeds and a sprite digest, sent as
+one gzip+base64 `workflow_dispatch` input. GitHub limits all inputs together to
+65,535 characters; current policies of about 28 KB fit.
+
+The runner checks out the reserved commit, runs `uv sync --locked` and installs
+the sprites under the operator's ROM-ownership declaration (repository variable
+`JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the operator on 16 November 2026). It
+refuses to play unless its sprite digest equals the reserving installation's.
+It then plays the seeds with the unchanged `SubprocessFinalEvaluator` and
+Seatbelt policy worker and uploads `out/` as artifact `evaluation`.
+
+Recorded: `private/remote.json` (runner, ref, run URL; written right after
+dispatch) and `result['host']` (image, platform, machine, CPUs, Python build,
+lock and sprite digests, run URL). The runner interpreter is uv-managed CPython
+3.12.10; the local one is Homebrew 3.12.14.
+
+Recovery limit: if the local process is interrupted, the evaluation stays
+`evaluating`. The run URL in `private/remote.json` locates the remote job.
+There is no automatic resume or retry; consumed seeds are never replayed.
+
+Qualification (16 November 2026): a development evaluation of policy
+`frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave
+identical episodes locally (`remote-probe-20261116-local`) and on `macos-15`
+(`remote-probe-20261116-remote`, image macos15 20261104.0514.1, arm64, 3 CPUs):
+return 5080, 1000 decisions, 4029 native frames, outcome `frame_horizon`. Remote
+end to end took 78 s (setup about 50 s including about 29 s sprite download;
+episode 13.9 s versus 15.3 s locally). Limits: one episode on one game; peak
+memory not measured; macOS minutes on private repositories are billed at a
+multiple of Linux minutes.
+
+Only macOS is qualified. Linux needs a non-Seatbelt policy isolation and is a
+follow-up.
 
 ## Troubleshooting
 
