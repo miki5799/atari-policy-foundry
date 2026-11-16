@@ -336,8 +336,7 @@ assert.equal(calls, 4);
                                 {'schema': 'foundry-run-index-v1', 'records': []})
             commit = 'a' * 40
             source = {'path': str(root), 'manifest_sha256': 'b' * 64}
-            identity = {'synthetic': True, 'files': {'/fixture/upstream/runtime.py': 'c' * 64},
-                        'packages': {}, 'python_sha256': sha256(Path(sys.executable).read_bytes()).hexdigest()}
+            identity = {'synthetic': True, 'files': {}, 'lock_sha256': 'c' * 64}
             with patch.object(storage, 'install_root', return_value=root), \
                  patch.object(preparation, 'qualified_source', return_value=(root, commit)), \
                  patch.object(assessments, 'qualified_source', return_value=(root, commit)), \
@@ -359,7 +358,6 @@ assert.equal(calls, 4);
                                        {'train': 2, 'validation_panels': 1, 'validation_size': 1}),
                             'budget': {'frames': 1000, 'seconds': 60},
                         })
-                        identity['upstream_commit'] = recipe.contract['upstream_commit']
                         directory = preparation.reserve(recipe, 'toy-' + tool,
                                                         executable=sys.executable, python=sys.executable)
                         backend, evaluator = Backend(), Evaluator()
@@ -426,24 +424,8 @@ assert.equal(calls, 4);
                             self.assertEqual(final['scoring']['planned_denominator'], 2)
                             self.assertEqual(final['scoring']['available_case_mean'], 3)
 
-                # A held-out transfer run must explicitly choose the installed modification.
-                old_commit = identity['upstream_commit']
-                modified = 'd' * 40
-                identity['upstream_commit'] = modified
-                identity['files']['/fixture/upstream/runtime.py'] = 'e' * 64
+                # A policy is evaluated only under the dependency lock it learned with.
+                identity['lock_sha256'] = 'e' * 64
                 protocol = {'metric': 'horizon_return', 'frames': 8, 'starts': {'fresh': 1}}
-                with self.assertRaisesRegex(ValueError, 'evaluation revision'):
-                    assessments.reserve(protocol, directory, 'missing-transfer-pin', python=sys.executable)
-                explicit = {**protocol, 'upstream_commit': modified}
-                with self.assertRaisesRegex(ValueError, 'clean committed simulator'):
-                    assessments.reserve(explicit, directory, 'dirty-transfer-pin', python=sys.executable)
-                identity['upstream_clean'] = True
-                transfer = assessments.reserve(explicit, directory,
-                                                'toy-transfer', python=sys.executable)
-                assessments.execute(transfer, evaluator=evaluator, identity_provider=lambda: dict(identity))
-                result = json.loads((transfer / 'private/result.json').read_text())
-                original = json.loads((directory / 'recipe.json').read_text())
-                self.assertEqual(original['contract']['upstream_commit'], old_commit)
-                self.assertEqual(result['starts']['upstream_commit'], modified)
-                self.assertEqual(result['policy_sha256'], evaluator.digest)
-                self.assertEqual(result['starts']['seeds'], [end + 1])
+                with self.assertRaisesRegex(ValueError, 'dependency lock differs'):
+                    assessments.reserve(protocol, directory, 'changed-lock', python=sys.executable)

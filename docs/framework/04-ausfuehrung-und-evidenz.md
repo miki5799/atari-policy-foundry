@@ -163,15 +163,12 @@ Für einen Vergleich die aufgelösten Rezepte und die tatsächlich ausgeführten
 Bedingungen heranziehen. Der [Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)
 verbindet frühere Evidenz mit möglichen neuen Rezepten.
 
-## Transfer
+## Evaluation environment
 
-Eine separate Bewertung kann einen exakten `upstream_commit` verlangen. Policy,
-Pythonidentität und Paketabhängigkeiten bleiben gebunden. Bei derselben
-Simulatorrevision müssen auch erfasste Simulator-/Assetdateien unverändert sein.
-Eine andere Revision verlangt einen sauberen, eingecheckten Simulatorstand und
-dokumentiert dessen tatsächliche Identität. Das erlaubt Transfermessungen;
-es beweist nicht, dass veränderte Umgebungen wissenschaftlich direkt vergleichbar
-sind oder identische Seeds identische Ereignisfolgen ergeben.
+A separate evaluation runs under the dependency lock the policy learned with,
+and therefore under the same simulator commit. Evaluating under a different
+simulator version is not an evaluation option; see
+[SETUP.md](../SETUP.md#evaluation-environment).
 
 ## Wo die Evidenz liegt
 

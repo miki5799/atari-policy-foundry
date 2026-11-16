@@ -42,10 +42,11 @@ die Beispielrezepte; die Konfigurationsdateien werden als externe Eingaben geles
 
 ## Voraussetzungen für reale Ausführung
 
-Die vorhandene gemeinsame Installation muss verfügbar sein: Registry,
-Simulator mit passenden Assets und Revision, geeigneter Python-Interpreter mit
-Abhängigkeiten sowie Learnerexecutable und Authentifizierung. Das Paket liefert
-nicht automatisch diese externen Bestandteile mit.
+Die vorhandene gemeinsame Installation muss verfügbar sein: Registry, die mit
+`uv sync --locked` erzeugte Umgebung, installierte Sprite-Assets sowie
+Learnerexecutable und Authentifizierung. Das Paket liefert diese externen
+Bestandteile nicht mit. Installation, sprite assets and the setup check are
+described in [SETUP.md](../SETUP.md).
 
 Der Policyworker verlangt in diesem Stand macOS Seatbelt (`sandbox-exec`);
 es gibt keinen ungeschützten Fallback. Ein erfolgreicher Konfigurationsexport

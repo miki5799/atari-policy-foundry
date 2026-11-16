@@ -69,8 +69,6 @@ class AutonomousRun:
     def learn(self):
         self.backend.prepare(self.recipe, self.capsule, self.private)
         self.runtime_identity = self.identity_provider()
-        if self.contract.get('upstream_commit') is not None and self.runtime_identity.get('upstream_commit') != self.contract['upstream_commit']:
-            raise ValueError('configured simulator commit differs from installed upstream')
         write_json(self.private/'runtime-before.json', self.runtime_identity)
         storage, telemetry = bounded_resources(self.contract)
         from .foundation_telemetry import BoundedEventWriter

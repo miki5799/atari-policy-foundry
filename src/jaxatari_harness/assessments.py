@@ -7,6 +7,7 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 from . import storage, run_metadata
 from .configuration import digest, startup_protocol, validate_evaluation
@@ -40,28 +41,12 @@ def _policy(run):
     return original, policy, freeze['policy_sha256']
 
 
-def _environment(parent, current, requested_commit=None):
-    """Match the training simulator or an explicitly selected transfer revision."""
-    for key in ('python_sha256', 'packages'):
-        if key not in parent or parent[key] != current.get(key):
-            raise ValueError('parent environment differs: ' + key)
-    old_commit = parent.get('upstream_commit')
-    commit = requested_commit or old_commit
-    if not old_commit or current.get('upstream_commit') != commit:
-        raise ValueError('installed simulator does not match the evaluation revision')
-
-    def simulator_files(identity):
-        return {name: value for name, value in identity.get('files', {}).items()
-                if any(part in name for part in ('/upstream/', '/sprites/', '/states/'))}
-
-    before, now = simulator_files(parent), simulator_files(current)
-    if not before or not now:
-        raise ValueError('simulator or asset identity is unavailable')
-    if commit != old_commit and current.get('upstream_clean') is not True:
-        raise ValueError('transfer requires a clean committed simulator revision')
-    if commit == old_commit and before != now:
-        raise ValueError('parent simulator or assets changed without a transfer revision')
-    return commit
+def _environment(parent, current):
+    """Evaluate only under the dependency lock, and so the simulator, the parent learned with."""
+    if 'lock_sha256' not in parent:
+        raise ValueError('parent run predates the locked dependency setup')
+    if parent['lock_sha256'] != current.get('lock_sha256'):
+        raise ValueError('installed dependency lock differs from the parent run')
 
 
 def reserve(config, run, evaluation_id, *, python):
@@ -73,13 +58,11 @@ def reserve(config, run, evaluation_id, *, python):
     original, policy, policy_hash = _policy(run)
     from .identity import snapshot
     identity = snapshot()
-    upstream = _environment(_read(run / 'private/runtime-before.json'), identity,
-                            config.get('upstream_commit'))
+    _environment(_read(run / 'private/runtime-before.json'), identity)
     python = Path(python).absolute()
-    if _sha(python) != identity['python_sha256']:
-        raise ValueError('selected evaluator Python differs from preflight interpreter')
+    if python != Path(sys.executable).absolute():
+        raise ValueError('selected evaluator Python differs from the checked interpreter')
     contract = deepcopy(original['contract'])
-    contract['upstream_commit'] = upstream
     game = contract['game']
     if 'startup' in config:
         contract['startup'] = startup_protocol(game, config['startup'])

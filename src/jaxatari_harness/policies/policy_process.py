@@ -19,10 +19,10 @@ import subprocess
 import sys
 import time
 
-from ..installation import local_root
+from ..installation import environment_python
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_PYTHON = local_root() / "venv/bin/python"
+DEFAULT_PYTHON = environment_python()
 
 
 class PolicyError(RuntimeError):

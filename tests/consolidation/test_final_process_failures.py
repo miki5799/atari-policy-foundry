@@ -31,7 +31,8 @@ class FinalFailures(unittest.TestCase):
                     returncode = 0
 
                     def __init__(self, command, *, env, **kwargs):
-                        self_test.assertTrue(env['PYTHONPATH'].endswith('/fixture/simulator/upstream/src'))
+                        # The simulator comes from the locked environment, not a source path.
+                        self_test.assertEqual(Path(env['PYTHONPATH']).name, 'src')
                         self.first = True
                         if timeout:
                             Path(command[-1]).write_text(json.dumps({'seed': 100, 'status': 'running', 'return': 7}))
@@ -43,7 +44,6 @@ class FinalFailures(unittest.TestCase):
                         return self.returncode
                 outer_timeout, self_test = timeout, self
                 with patch('jaxatari_harness.evaluation.subprocess.Popen', Process), \
-                     patch('jaxatari_harness.evaluation.local_root', return_value=Path('/fixture/simulator')), \
                      patch('jaxatari_harness.evaluation.os.killpg') as kill:
                     result = SubprocessFinalEvaluator('/fixture/python').evaluate(recipe, frozen, (100,), root / str(timeout))
                     self.assertEqual(kill.call_args.args[0], 987654321)

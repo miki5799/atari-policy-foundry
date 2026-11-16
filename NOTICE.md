@@ -16,8 +16,10 @@ result summaries. No repository-wide open-source license has been assigned.
   [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
   Those notices apply to their original sources and do not assign a license to
   all new reports, game screenshots or the repository as a whole.
-- External JAXAtari source changes retain their original license and exact
-  source/patch manifests under [the simulator-source archive](archive/source-workspaces/jaxatari-fidelity/README.md).
+- The author's JAXAtari fork changes (Frostbite and Montezuma's Revenge fidelity)
+  are no longer in the current tree. Their source/patch manifests with the
+  original license remain at
+  [published main `8f1b19b3`](https://github.com/miki5799/atari-policy-foundry/tree/8f1b19b3d9c0ecf4c76575761fb6e660796b8b06/archive/source-workspaces/jaxatari-fidelity).
 
 A public release still needs an explicit code-license decision and a review of
 third-party material in the historical branches. Private visibility does not

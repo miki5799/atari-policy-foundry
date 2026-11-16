@@ -22,8 +22,8 @@ source selections for review.
 The synthetic tests in `tests/consolidation/` guard what a run measures and what
 a learner may see: the run contract and permissions, information projection,
 start and frame accounting, the budget ledger, freeze and scoring. Run them with
-the installation interpreter:
-`cd tests/consolidation && PYTHONPATH=../../src:. <python> -m unittest discover`.
+the locked environment ([setup](docs/SETUP.md)):
+`cd tests/consolidation && PYTHONPATH=../../src:. ../../.venv/bin/python -m unittest discover`.
 Add a test only for such a guarantee, not for operational tooling.
 
 New documents and significant updates are written in English, also where they

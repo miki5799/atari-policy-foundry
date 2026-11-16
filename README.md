@@ -10,8 +10,9 @@ simulator and observation contracts.
 
 Start with [current project state](PROJECT_STATE.md) and
 [working together](CONTRIBUTING.md). The [framework guide](docs/framework/README.md)
-describes the redesign in this source tree. The normal launcher uses committed
-local `main`; see [run storage](docs/RUN_STORAGE.md) for source selection.
+describes the redesign in this source tree. Install with `uv sync --locked` and
+a one-time sprite installation ([setup](docs/SETUP.md)). The normal launcher uses
+committed local `main`; see [run storage](docs/RUN_STORAGE.md) for source selection.
 
 > **Retained overview snapshot · 13 October 2026.** Results are exploratory placeholders
 > for the final scientific protocols. The figures describe retained runs;

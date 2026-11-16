@@ -52,6 +52,18 @@ that uses each of these qualifies it.
   The queue places a separate S2 feedback comparison with new controls after
   S1. First runs qualify their arms. The shared run store records attempts,
   evaluations and operational holds.
+- **Locked setup** ([issue #14](https://github.com/miki5799/atari-policy-foundry/issues/14),
+  branch `jaxatari-setup`). JAXAtari `c805a3d` becomes an ordinary `uv.lock`
+  dependency ([setup](docs/SETUP.md)); the lock reproduces the previous package
+  versions. Open before merge: whether and how runs recorded before the lock
+  (including S1's first frozen run) are evaluated, when S1 moves off the
+  `s1-s2-20261116` package, and when the old `.local/jaxatari/venv` and
+  `upstream/` checkout are removed. Packages built before the lock (S1/S2,
+  `preset-core-20261114`) still need that old installation and must be started
+  with `--python .local/jaxatari/venv/bin/python`.
+- **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
+  after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
+  experimental condition.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10)).
   `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
 
@@ -65,8 +77,8 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   run's mean is not a condition's score. Feedback is a real axis only for
   `policy-tests`; the five offers are three access levels (tests; sessions;
   sessions with checkpoints) plus shipped materials. Evaluation requires the
-  parent run's exact interpreter and packages, so no installation upgrade may
-  fall between a study's learning runs and its evaluations. The CLI stderr of
+  parent run's dependency lock, so no lock change may fall between a study's
+  learning runs and its evaluations. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
   whose causes are not established. Upload is enabled in the installation
   (`.local/jaxatari/hf-archive.json`), so the first

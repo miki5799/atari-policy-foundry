@@ -121,16 +121,14 @@ werden, etwa auf einer Spielvariante.
 | `starts` | Genau eine positive Anzahl unter `fresh` oder `development`. Standard `fresh: 20`. |
 | `sticky` | Optionaler expliziter Override von 0 bis 1 |
 | `startup` | Optional `none` oder `noops`; sonst vom Lernlauf geerbt |
-| `upstream_commit` | Optionaler exakter Simulatorcommit: 40 kleine Hex-Zeichen |
 
 `fresh` reserviert einen eigenen Seed je Episode. `development` nutzt die
 ersten N wiederverwendbaren Train-Starts des Elternlaufs. Das Ergebnis trägt
 `held_out: false` und enthält nur deskriptive Werte. Diese Diagnose setzt
 einen festen Train-Pool voraus.
 
-Transfer setzt die gewünschte Simulatorrevision bereits installiert voraus.
-Der Evaluator installiert oder checkt sie nicht selbst aus. Details zu Identität
-und Vergleichbarkeit stehen in [Kapitel 04](04-ausfuehrung-und-evidenz.md).
+The evaluation always uses the simulator commit and dependency lock the policy
+learned with; see [chapter 04](04-ausfuehrung-und-evidenz.md#evaluation-environment).
 
 ## Sonderfall externe Suche
 
