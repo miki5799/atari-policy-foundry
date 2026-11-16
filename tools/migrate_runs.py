@@ -4,7 +4,7 @@
   plan                 list every historical run with a frozen policy and its derived contract
   apply [RUN ...]      write the current-format recipe.json, config.current.json (closest
                        current run config) and ATTENTION.md (differences); without
-                       arguments, every run the triage keeps
+                       arguments, every run the triage gives a current configuration
   reproduce RUN [N] [STICKY]
                        replay the N shortest recorded evaluation episodes under the
                        current runtime and compare returns and decision counts (default 1)
@@ -25,7 +25,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from jaxatari_harness.configuration import digest, startup_protocol  # noqa: E402
+from jaxatari_harness.configuration import compile_run, digest, startup_protocol  # noqa: E402
 from jaxatari_harness.installation import install_root  # noqa: E402
 from jaxatari_harness.recipes import ResolvedRecipe, canonical  # noqa: E402
 
@@ -92,20 +92,23 @@ def derive(run):
     validation = [panel for name, panels in folds.items() if name.startswith('validation')
                   for panel in panels]
     panels = {'train': list(train), **({'validation': validation} if validation else {})}
-    contract = {
-        'game': game, 'upstream_commit': config['upstream_commit'],
-        'action_repeat': config.get('action_repeat', 4), 'sticky_probability': sticky,
-        'startup': startup, 'panels': panels, 'policy_format': 'python-bundle',
-        'controller': config.get('controller', profile.get('controller', 'autonomous')),
-        'backend': _first(config.get('backend'), profile.get('backend')),
+    # Start from the closest current configuration, so the contract has every field
+    # the current tools read; then restore what the run actually had.
+    current = (triage().get(str(run.relative_to(STORE))) or {}).get('new_config')
+    if current is None:
+        raise ValueError('no current configuration in the triage')
+    contract = compile_run({k: v for k, v in current.items() if k != 'evaluation'}).contract
+    learner = {key: value for key, value in {
         'model': _first(config.get('model'), profile.get('model')),
         'reasoning_effort': _first(config.get('reasoning_effort'), profile.get('reasoning_effort')),
         'learning_seconds': config.get('learning_seconds'),
         'learning_native_frames': config.get('native_frame_budget'),
-        'migrated_from': {'family': config.get('scaffold_version') or config.get('family'),
-                          'source_commit': config.get('source_commit'),
-                          'original_config': 'config.json'},
-    }
+    }.items() if value is not None}
+    contract.update(learner, upstream_commit=config['upstream_commit'], sticky_probability=sticky,
+                    startup=startup, panels=panels, policy_format='python-bundle',
+                    migrated_from={'family': config.get('scaffold_version') or config.get('family'),
+                                   'source_commit': config.get('source_commit'),
+                                   'original_config': 'config.json'})
     return {'schema_version': 3, 'contract': contract}, notes
 
 
@@ -211,8 +214,9 @@ def main(argv):
                 print(run.relative_to(STORE), 'NOT MIGRATABLE', type(error).__name__, error)
     elif command == 'apply':
         kept = triage()
-        default = [r for r in historical_runs()
-                   if (kept.get(str(r.relative_to(STORE))) or {}).get('verdict') in ('port', 'port_with_attention')]
+        # Every run with a current configuration, including those the triage would drop:
+        # deleting runs is a separate decision.
+        default = [r for r in historical_runs() if (kept.get(str(r.relative_to(STORE))) or {}).get('new_config')]
         for run in ([Path(a) for a in args] or default):
             print(run, json.dumps(apply(run)[1]))
     elif command == 'reproduce':
