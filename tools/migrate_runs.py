@@ -3,8 +3,9 @@
 
   plan                 list every historical run with a frozen policy and its derived contract
   apply [RUN ...]      write the current-format recipe.json (all planned runs if none named)
-  reproduce RUN [N]    replay N recorded evaluation episodes under the current runtime
-                       and compare their returns with the recorded ones (default 1)
+  reproduce RUN [N] [STICKY]
+                       replay the N shortest recorded evaluation episodes under the
+                       current runtime and compare returns and decision counts (default 1)
 
 A migrated run keeps everything it had. Files the migration replaces move to
 `legacy/` in the run directory. The derived contract carries what evaluation
@@ -26,6 +27,13 @@ from jaxatari_harness.installation import install_root  # noqa: E402
 from jaxatari_harness.recipes import ResolvedRecipe, canonical  # noqa: E402
 
 STORE = install_root(ROOT) / '.runs'
+TRIAGE = ROOT / 'research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.jsonl'
+
+
+def _triage_sticky():
+    rows = [json.loads(line) for line in TRIAGE.read_text().splitlines() if line.strip()]
+    return {r['original_path'].split('/.runs/')[-1]: r['new_config']['task']['sticky'] for r in rows
+            if r.get('original_path') and (r.get('new_config') or {}).get('task', {}).get('sticky') is not None}
 
 
 def _read(path):
@@ -58,8 +66,11 @@ def derive(run):
     game = config['game']
     sticky = _first(config.get('sticky_probability'), profile.get('sticky_probability'))
     if sticky is None:
-        sticky = 0.0
-        notes.append('sticky probability not recorded; 0.0 assumed')
+        # The learner's capsule (TOOLS.md) states it; the triage recorded it from there.
+        sticky = _triage_sticky().get(str(run.relative_to(STORE)))
+        notes.append('sticky probability from the learner capsule, not from config.json'
+                     if sticky is not None else 'sticky probability not recorded; 0.0 assumed')
+        sticky = 0.0 if sticky is None else sticky
     noops = _first(config.get('random_noop_start'), config.get('startup_noop_frames'),
                    profile.get('startup_noops'))
     if noops not in (None, 0):
@@ -125,8 +136,12 @@ def recorded_episodes(run):
     return []
 
 
-def reproduce(run, count=1):
-    """Replay recorded evaluation episodes; equal returns show equal observations and dynamics."""
+def reproduce(run, count=1, sticky=None):
+    """Replay recorded evaluation episodes; equal returns show equal observations and dynamics.
+
+    sticky overrides the contract's value: a few historical final evaluations used
+    a different sticky probability than learning.
+    """
     from jaxatari_harness.evaluation import final_episode
     run = Path(run).resolve()
     recipe = _read(run / 'recipe.json') if (run / 'recipe.json').exists() else {}
@@ -135,13 +150,16 @@ def reproduce(run, count=1):
     config = _read(run / 'config.json')
     frames = config.get('final_episode_native_frames', 800_000)
     contract = deepcopy(recipe['contract'])
+    if sticky is not None:
+        contract['sticky_probability'] = sticky
     contract.update(final_max_decisions=frames // contract['action_repeat'],
                     evaluation_contract={'metric': 'horizon_return', 'frames': frames})
     resolved = ResolvedRecipe(canonical({'schema_version': 3, 'contract': contract}))
     source = (run / 'private/frozen/policy.py').read_text()
     rows = []
     with tempfile.TemporaryDirectory() as scratch:
-        for episode in recorded_episodes(run)[:count]:
+        episodes = sorted(recorded_episodes(run), key=lambda e: e.get('decisions') or 10**12)
+        for episode in episodes[:count]:
             result = final_episode(resolved, source, episode['seed'], Path(scratch) / 'episode.json')
             rows.append({'seed': episode['seed'], 'recorded': episode['return'], 'replayed': result['return'],
                          'recorded_decisions': episode.get('decisions'), 'replayed_decisions': result['decisions'],
@@ -167,7 +185,8 @@ def main(argv):
         for run in ([Path(a) for a in args] or list(historical_runs())):
             print(run, json.dumps(apply(run)[1]))
     elif command == 'reproduce':
-        print(json.dumps(reproduce(Path(args[0]), int(args[1]) if len(args) > 1 else 1), indent=2))
+        print(json.dumps(reproduce(Path(args[0]), int(args[1]) if len(args) > 1 else 1,
+                                   float(args[2]) if len(args) > 2 else None), indent=2))
     else:
         raise SystemExit(__doc__)
 
