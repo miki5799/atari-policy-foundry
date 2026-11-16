@@ -58,7 +58,13 @@ that uses each of these qualifies it.
   The first
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
   [feasibility block](research/jaxatari/studies/custom-harness-horizon/pilot-20261116/README.md)
-  uses the existing fixed/chosen test-horizon contract. S1 and S2 remain on hold.
+  uses the existing fixed/chosen test-horizon contract.
+
+- **Codex S1 first block.** The
+  [scoped continuation](research/jaxatari/studies/s1-first-block-resumption-20261116.py)
+  uses the original study snapshot, retry windows and progress record. Finish
+  the three outstanding learner slots and then evaluate eligible frozen
+  policies in this block. Later S1 blocks and S2 remain on hold.
 
 ## Open
 
