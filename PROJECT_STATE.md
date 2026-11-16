@@ -47,9 +47,13 @@ that uses each of these qualifies it.
 - [Custom learner](docs/framework/07-custom-learner.md), Issue #10. The
   [synthetic qualification](research/jaxatari/coordination/custom-harness-qualification-20261115/README.md)
   covers the shared lifecycle, isolated account setup and immutable package.
-  The account owner still needs to consent and confirm use of the existing
-  Codex allowance with credit fallback disabled. The bounded model exchange,
-  context capacity and separate Seaquest qualification remain open.
+  The [access probe](research/jaxatari/coordination/custom-harness-qualification-20261115/ACCESS_PROBE_RESULT_2026-11-15.md)
+  passes after the account owner confirms the included allowance and disabled
+  credit fallback. The
+  [Seaquest pilot](research/jaxatari/coordination/custom-harness-qualification-20261115/SEAQUEST_PILOT_RESULT_2026-11-15.md)
+  executes live interaction and settles 622 frames, then reaches the 64 KiB
+  SSE limit before submission. Live policy testing, freeze, held-out
+  evaluation and context capacity remain open.
   The proposed
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
   uses the existing fixed/chosen test-horizon contract.
