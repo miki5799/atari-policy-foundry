@@ -112,7 +112,7 @@ the old interpreter, see above).
   marks divergences. Running or migrating historical conditions through this
   framework has not started.
 - **Compute.** Learning is local only. Evaluation episodes can run on a
-  GitHub-hosted macOS runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
+  GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
   The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are otherwise unimplemented proposals.
@@ -130,10 +130,11 @@ the old interpreter, see above).
     dated record of the state before this pruning. Living documents that still
     cite commit identifiers of deleted refs, and `tools/sync_branches.py` (which
     describes publishing every local branch), are not yet revised.
-  - External evaluation compute: macOS GitHub Actions evaluation exists (see
-    SETUP.md). Open: a Linux runner (needs non-Seatbelt policy isolation;
-    follow-up issue to be created), Google Colab, sharding of large panels and
-    memory measurement.
+  - External evaluation compute: GitHub Actions evaluation exists for macOS and
+    Linux (see SETUP.md; Linux issue #18). Open: Google Colab, sharding of large
+    panels and recovery from an interrupted remote execution. AGENTS.md still
+    says execution requires the designated local machine; whether it should
+    cover remote evaluation is for the user to decide.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
     results under sticky actions; not yet investigated.

@@ -1,4 +1,5 @@
-"""Private JSONL worker for policy_process; run only behind its OS sandbox.
+"""Private JSONL worker for policy_process; run only behind its OS sandbox
+(Seatbelt on macOS, Landlock and seccomp on x86-64 Linux).
 
 A trusted argv value names the policy contract; only python-bundle exists:
 make_policy() or Policy() returning an object whose act() yields an action ID or
@@ -10,26 +11,95 @@ import contextlib
 import ctypes
 import inspect
 import json
+import os
 import resource
 import sys
 
 
-def main():
-    # Only this trusted bootstrap executes before Seatbelt is installed. The
-    # profile arrives as an argv value, before any submitted source is read.
-    # Homebrew Python needs directory access during startup that no submitted
-    # policy should receive, so enforce the boundary after trusted imports.
+def seal_macos(profile):
     library = ctypes.CDLL("/usr/lib/libsandbox.dylib")
     library.sandbox_init.argtypes = [ctypes.c_char_p, ctypes.c_uint64,
                                     ctypes.POINTER(ctypes.c_char_p)]
     library.sandbox_init.restype = ctypes.c_int
     error = ctypes.c_char_p()
-    profile = sys.argv[1].encode()
+    if library.sandbox_init(profile.encode(), 0, ctypes.byref(error)) != 0:
+        raise RuntimeError("Cannot seal worker process permissions")
+
+
+def _readable(paths, hidden):
+    """Landlock only allows: grant every sibling on the way down to a hidden path."""
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        if not any(h.startswith(path + "/") for h in hidden):
+            yield path
+            continue
+        for name in os.listdir(path):
+            child = os.path.join(path, name)
+            if child not in hidden:
+                yield from _readable([child], hidden)
+
+
+def seal_linux(rules):
+    """Landlock: read-only access to the listed paths, no execution or writes.
+    seccomp: no sockets or io_uring, x86-64 system calls only."""
+    rules = json.loads(rules)
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.syscall.restype = ctypes.c_long
+    abi = libc.syscall(444, None, 0, 1)  # landlock_create_ruleset(..., VERSION)
+    if abi < 1:
+        raise RuntimeError("Landlock is unavailable")
+    # Every filesystem right this ABI knows: 13 bits, then REFER, TRUNCATE, IOCTL_DEV.
+    handled = (1 << {1: 13, 2: 14, 3: 15, 4: 15}.get(abi, 16)) - 1
+    read_file, read_dir = 1 << 2, 1 << 3
+    ruleset = libc.syscall(444, ctypes.byref(ctypes.c_uint64(handled)), 8, 0)
+    if ruleset < 0:
+        raise RuntimeError("Cannot create Landlock ruleset")
+
+    class PathBeneath(ctypes.Structure):
+        _pack_ = 1
+        _fields_ = [("allowed_access", ctypes.c_uint64), ("parent_fd", ctypes.c_int32)]
+
+    for path in _readable(rules["read"], set(rules["hide"])):
+        descriptor = os.open(path, os.O_PATH | os.O_CLOEXEC)
+        access = read_file | read_dir if os.path.isdir(path) else read_file
+        if libc.syscall(445, ruleset, 1, ctypes.byref(PathBeneath(access, descriptor)), 0) != 0:
+            raise RuntimeError("Cannot add Landlock rule")
+        os.close(descriptor)
+    if libc.prctl(38, 1, 0, 0, 0) != 0 or libc.syscall(446, ruleset, 0) != 0:  # NO_NEW_PRIVS, restrict_self
+        raise RuntimeError("Cannot seal worker process permissions")
+    os.close(ruleset)
+
+    class Instruction(ctypes.Structure):
+        _fields_ = [("code", ctypes.c_uint16), ("jt", ctypes.c_uint8), ("jf", ctypes.c_uint8), ("k", ctypes.c_uint32)]
+
+    class Program(ctypes.Structure):
+        _fields_ = [("len", ctypes.c_uint16), ("filter", ctypes.POINTER(Instruction))]
+
+    deny = 0x00050000 | 1  # SECCOMP_RET_ERRNO | EPERM
+    program = (Instruction * 9)(
+        Instruction(0x20, 0, 0, 4),            # load arch
+        Instruction(0x15, 1, 0, 0xC000003E),   # x86-64?
+        Instruction(0x06, 0, 0, 0x80000000),   # otherwise kill the process
+        Instruction(0x20, 0, 0, 0),            # load system call number
+        Instruction(0x35, 3, 0, 0x40000000),   # x32 numbers: deny
+        Instruction(0x15, 2, 0, 41),           # socket: deny
+        Instruction(0x15, 1, 0, 425),          # io_uring_setup: deny
+        Instruction(0x06, 0, 0, 0x7FFF0000),   # allow
+        Instruction(0x06, 0, 0, deny))
+    if libc.prctl(22, 2, ctypes.byref(Program(9, program)), 0, 0) != 0:  # PR_SET_SECCOMP, FILTER
+        raise RuntimeError("Cannot install seccomp filter")
+
+
+def main():
+    # Only this trusted bootstrap executes before the sandbox is installed. Its
+    # rules arrive as an argv value, before any submitted source is read.
+    # Homebrew Python needs directory access during startup that no submitted
+    # policy should receive, so enforce the boundary after trusted imports.
     policy_contract = sys.argv[2]
     if policy_contract != "python-bundle":
         raise ValueError("Invalid policy contract")
-    if library.sandbox_init(profile, 0, ctypes.byref(error)) != 0:
-        raise RuntimeError("Cannot seal worker process permissions")
+    (seal_linux if sys.platform == "linux" else seal_macos)(sys.argv[1])
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
     # macOS rejects finite RLIMIT_DATA/RLIMIT_AS on this host. Check the RSS
@@ -46,7 +116,8 @@ def main():
             raise RuntimeError("Oversized protocol request")
         category = None
         try:
-            if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 512 * 1024**2:
+            # ru_maxrss is in bytes on macOS and in KiB on Linux.
+            if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1024 if sys.platform == "linux" else 1) > 512 * 1024**2:
                 raise MemoryError("Policy exceeded resident memory budget")
             request = json.loads(line)
             with contextlib.redirect_stdout(sys.stderr):

@@ -29,6 +29,7 @@ jobs:
         run: .venv/bin/install-sprites
         env:
           JAXATARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
+      - run: .venv/bin/python tools/check_isolation.py
       - name: Play episodes
         run: printf '%s' "$JOB" > job.b64 && .venv/bin/python -m jaxatari_harness.remote job.b64 out
         env:
