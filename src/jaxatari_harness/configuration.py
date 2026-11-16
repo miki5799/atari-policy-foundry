@@ -100,7 +100,7 @@ def _learner(config, contract):
                        allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
     if backend == 'custom':
-        from .backends.custom.context import ROUTE, LIMITS, allowed_model
+        from .backends.custom.context import ROUTE, LIMITS, RETRIES, allowed_model
         _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits'},
                 {'model', 'reasoning'}, label='custom learner')
         model = options['model']
@@ -118,7 +118,7 @@ def _learner(config, contract):
                 raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
             limits[name] = value
         contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
-                        model_route=ROUTE, learner_limits=limits)
+                        model_route=ROUTE, model_retries=RETRIES, learner_limits=limits)
         return
     if 'limits' in options:
         raise ValueError('learner.limits requires custom')

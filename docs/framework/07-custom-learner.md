@@ -60,7 +60,9 @@ round is the full history: the original output items in their order, including
 encrypted reasoning items, and the tool result as `function_call_output` with
 its `call_id`. Provider-side context truncation remains to be qualified because
 the SIWC preview does not offer the `truncation` parameter. The client controls
-its history without a conversation ID, summary, model switch or automatic retry.
+its history without a conversation ID, summary or model switch. Failed requests
+are retried as Codex 0.160 retries them (contract field `model_retries:
+codex-0.160`, below).
 [SIWC model transport](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference),
 [preview limits](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations).
 
@@ -100,17 +102,50 @@ previous input, the previous output items and the new items. Otherwise it
 sends the full history without `previous_response_id`. This applies to the
 first request, after the server closed an idle connection, after a token
 change, and after any response that was not completed (the connection is then
-closed). A request that was dispatched is never repeated. A disconnect, a
-protocol violation or a timeout after dispatch ends the run
-(`stream_interrupted`, `invalid_stream`, `transport_uncertain`) and no partial
-tool call is executed. A connection that cannot be opened is
-`transport_unavailable`, an upgrade rejection maps to `account_auth_rejected`,
-`http_rejected` or the provider error code. Provider error events map to
-`context_limit`, `account_usage_limit`, `account_usage_unavailable`,
-`account_permission_missing` and `account_auth_rejected`, otherwise to
-`provider_error`. A message that contains the access token ends the run as
-`credential_echo`. A race in which the server closes the connection between the
-idle check and the send surfaces as an interrupted exchange, not as a retry.
+closed). No partial tool call is ever executed: tools run only after a
+completed response.
+
+### Failures and retries
+
+Failure handling is not a research variable, so it follows Codex 0.160
+(`codex-rs` `responses_retry.rs`, `CodexErr::retry_delay`, the `codex-api` error
+mapping and the provider defaults in `model-provider-info`):
+
+| Failure | Handling |
+|---|---|
+| Disconnect, reset, protocol violation or timeout after dispatch (`stream_interrupted`, `invalid_stream`, `transport_uncertain`) | Stream retry |
+| No event for 300 s while a response is streaming (`stream_idle_timeout`) | Stream retry |
+| `response.failed` other than the terminal codes below; `response.incomplete` other than `interrupted`; error events with status 5xx, `websocket_connection_limit_reached`, `previous_response_not_found`; `rate_limit_exceeded` and `slow_down` | Stream retry |
+| Connection cannot be opened (`transport_unavailable`) | Connection retry |
+| `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 and 429 | Ends the run with its stop reason |
+
+Stream retries share a budget of five per model request and wait 0.2 s,
+doubling with ±10 % jitter, or the server's advice for rate limits ("try again
+in 1.5s"). Connection retries have no count limit, as with Codex's default
+`unbounded_connection_retries`, and wait 5 s doubling up to 60 s. Every retry
+sends the same full logical request on a new connection, because a connection
+whose response did not complete is closed. A retry that cannot start before the
+wall deadline is not attempted, and the run ends with the failure's stop reason.
+A 401 is not retried here: Codex forces a token refresh, which SIWC permits
+only at its refresh time. Codex's fallback from WebSocket to HTTPS after
+exhausted retries does not exist on this route (HTTP requires `stream: true`
+and has no continuation), and the content-filter guidance that Codex adds
+before such a retry is not added.
+
+The bounds of this harness stay terminal and have no Codex counterpart:
+`response_limit`, `credential_echo`, `transport_protocol_error`. Between
+requests the worker answers server pings. A connection that the server or a
+middlebox drops silently while idle (observed live after 150-420 s) fails on
+the next send and is retried as a stream failure on a new connection.
+
+Each try is recorded: `model_request` and `model_exchange` carry the request
+`attempt` and the `try_number`, a `model_retry` record holds the failure, the
+kind of retry, the counters and the delay, and telemetry correlates tries by
+`attempt`. Usage of an interrupted try is unknown and can have been charged.
+Error events map to `context_limit`, `account_usage_limit`,
+`account_usage_unavailable`, `account_permission_missing` and
+`account_auth_rejected`, otherwise to `provider_error`. An upgrade rejection
+maps to `account_auth_rejected`, `http_rejected` or the provider error code.
 
 The only model tool is `capsule_shell` in the namespace `capsule`. It accepts
 `command: string` (at most 64 KiB) and runs `/bin/sh -c` with an explicit
@@ -121,7 +156,7 @@ work of the backend and then captures the selected policy in the private area.
 
 | `learner.limits` | Default | Meaning |
 |---|---:|---|
-| `requests` | 128 | Number of attempted model requests |
+| `requests` | 128 | Number of model requests; retries of one request count once |
 | `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message |
 | `response_bytes` | 512 KiB | Received event-message bytes (plus one newline each) up to the terminal event |
 | `tool_seconds` | 30 | Runtime per shell call |
@@ -167,7 +202,9 @@ scripted provider and a simulator stand-in with the actual Seatbelt shell and
 public mailbox. The [WebSocket checks](../../tests/consolidation/test_custom_websocket.py)
 run the real worker against a loopback fake provider: upgrade headers,
 incremental and full requests, reconnect after an idle close or token change,
-fragments and pings, disconnects, oversize responses and error events. The
+fragments and pings, disconnects, oversize responses and error events, Codex
+retry classification and delays, retry after a silently dropped idle connection
+and after a stalled stream. The
 [study draft](../../research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
 describes the next research comparison. Still open live: the quota assignment,
 model and tool compatibility, the acceptance of the `response.create` message

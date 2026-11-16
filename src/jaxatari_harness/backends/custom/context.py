@@ -3,6 +3,9 @@ import json
 import re
 
 ROUTE = 'siwc-responses-ws-v1'
+# Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
+# this field (earlier runs) ended at the first stream or connection failure.
+RETRIES = 'codex-0.160'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),

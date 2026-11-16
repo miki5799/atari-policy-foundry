@@ -12,7 +12,8 @@ from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import context
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
-from .events import completed_response, response_usage
+from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
+                     response_usage, retry_delay, retry_kind)
 from .transport import Exchange, ResponsesAPI, WIRE_SLACK
 
 
@@ -72,6 +73,16 @@ def _wait(pending, stop, broker):
         broker.learner_checkpoint = None
         if not closed:
             close('coordinator_error')
+
+
+class _Delay:
+    """A retry backoff that keeps pumping the broker like any other pending exchange."""
+
+    def __init__(self, seconds):
+        self.end = time.monotonic() + seconds
+
+    def poll(self):
+        return True if time.monotonic() >= self.end else None
 
 
 class CustomBackend:
@@ -144,6 +155,7 @@ class CustomBackend:
         attempt = 0
         terminal = broker._admit_telemetry(1)
         write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
+            'model_retries': contract['model_retries'],
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
         try:
@@ -190,13 +202,43 @@ class CustomBackend:
                               reason == 'wall_deadline', stop_reason=reason)
 
     def _model(self, body, session, attempt, transcript, limits, broker, used_calls):
+        """One model request with Codex 0.160's retry policy. A retryable failure sends the
+        same full request again after Codex's backoff, on a new connection because a failed
+        one is never continued. Tools run only after a completed response, so a retry never
+        repeats a game effect; each try is its own transcript and telemetry attempt."""
+        stream_retries = connection_retries = try_number = 0
+        while True:
+            try_number += 1
+            stop, reason, items, action, exchange = self._model_try(
+                body, session, attempt, try_number, transcript, limits, broker, used_calls)
+            if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
+                return stop or reason, items, action
+            kind = retry_kind(exchange)
+            if kind == CONNECTION:
+                connection_retries += 1
+                delay = connection_delay(connection_retries)
+            elif kind == STREAM and stream_retries < STREAM_MAX_RETRIES:
+                stream_retries += 1
+                delay = retry_delay(exchange, stream_retries)
+            else:
+                return reason, None, None
+            if time.time() + delay >= broker.deadline:
+                return reason, None, None
+            transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
+                              retry_kind=kind, stream_retries=stream_retries,
+                              connection_retries=connection_retries, delay_seconds=round(delay, 3))
+            stop, _ = _wait(_Delay(delay), lambda why: None, broker)
+            if stop is not None:
+                return stop, None, None
+
+    def _model_try(self, body, session, attempt, try_number, transcript, limits, broker, used_calls):
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(limits['response_bytes']) + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'attempt': 1}
+        correlation = {'request_id': f'custom-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
         # request record fixes the logical full request by size and digest.
-        transcript.append('model_request', attempt=attempt, correlation=correlation, request_bytes=len(body),
-                          request_sha256=hashlib.sha256(body).hexdigest())
+        transcript.append('model_request', attempt=attempt, try_number=try_number, correlation=correlation,
+                          request_bytes=len(body), request_sha256=hashlib.sha256(body).hexdigest())
         broker._telemetry_event('request_started', admission=lease, boundary='http_attempt',
             correlation=correlation, input_utf8_bytes=len(body), observation='transport_dispatch_requested')
         time_left = broker.deadline - time.time()
@@ -225,7 +267,8 @@ class CustomBackend:
                 reason = 'invalid_response'
         payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
         observed_usage = response_usage(response, self.synthetic)
-        transcript.append('model_exchange', attempt=attempt, transport_outcome=exchange.outcome,
+        transcript.append('model_exchange', attempt=attempt, try_number=try_number,
+            transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
@@ -234,7 +277,7 @@ class CustomBackend:
         broker._telemetry_event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
-        return stop or reason, items, action
+        return stop, reason, items, action, exchange
 
     def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, broker):
         # A byte of captured stdout can expand to six escaped characters,

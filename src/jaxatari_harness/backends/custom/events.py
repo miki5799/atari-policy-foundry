@@ -1,5 +1,7 @@
 """Classify Responses event messages up to a single terminal event."""
 from dataclasses import dataclass
+import random
+import re
 
 from ...foundation_telemetry.telemetry import usage
 from .context import decode, InvalidResponse
@@ -74,6 +76,111 @@ def completed_response(exchange, limit):
             return response, 'incomplete_response'
         return response, provider_error(response, 'provider_failed')
     return None, 'stream_interrupted'
+
+
+# Codex 0.160 retry decisions (`CodexErr::retry_delay`, `codex-api` error mapping), restated
+# for the outcomes this transport reports. `stream` retries share a budget of
+# STREAM_MAX_RETRIES with exponential backoff; `connection` failures retry without a
+# count limit (feature `unbounded_connection_retries`, on by default) until the wall deadline.
+STREAM, CONNECTION = 'stream', 'connection'
+STREAM_MAX_RETRIES = 5  # model-provider-info DEFAULT_STREAM_MAX_RETRIES
+STREAM_IDLE_SECONDS = 300  # model-provider-info DEFAULT_STREAM_IDLE_TIMEOUT_MS
+RETRIED_TRANSPORT = {'stream_interrupted', 'invalid_stream', 'transport_uncertain', 'stream_idle_timeout'}
+# Never retried by Codex: context window, quota, plan usage, policy and invalid-prompt
+# failures, overload; plus the SIWC account codes this route reports instead of Codex's.
+TERMINAL_CODES = {
+    'context_length_exceeded', 'insufficient_quota', 'credit_balance_exhausted',
+    'organization_spend_limit_exceeded', 'project_spend_limit_exceeded', 'organization_usage_limit_exceeded',
+    'usage_not_included', 'usage_limit_reached', 'cyber_policy', 'bio_policy',
+    'misalignment_policy_violation', 'invalid_prompt', 'server_is_overloaded', *ERRORS,
+}
+# Outcomes of our own bounds and checks, which Codex has no counterpart for.
+NEVER_RETRIED = {'credential_echo', 'response_limit', 'transport_protocol_error', 'transport_launch_error',
+                 'account_access_unavailable', 'not_dispatched', 'transport_interrupted'}
+RETRIED_CODES = {'websocket_connection_limit_reached', 'previous_response_not_found'}
+
+
+def _status_retry(status, code):
+    """Codex's mapping of an HTTP status (handshake or wrapped WebSocket error) to a retry."""
+    if code in TERMINAL_CODES or status in (400, 401, 429):
+        # 400 invalid request; 401 needs a forced token refresh, which SIWC permits only at
+        # its refresh time; a 429 that is not a usage limit is Codex's exhausted RetryLimit.
+        return None
+    return STREAM if status is None or status >= 300 else None
+
+
+def _error_fields(source):
+    error = source.get('error') if isinstance(source, dict) else None
+    error = error if isinstance(error, dict) else {}
+    code = error.get('code') if isinstance(error.get('code'), str) else None
+    kind = error.get('type') if isinstance(error.get('type'), str) else None
+    return code, kind, error.get('message') if isinstance(error.get('message'), str) else ''
+
+
+def _last_event(exchange):
+    last = exchange.payload.rstrip(b'\n').rsplit(b'\n', 1)[-1] if exchange.payload else b''
+    if not last:
+        return None
+    try:
+        event = decode(last)
+    except InvalidResponse:
+        return 'invalid'
+    return event if isinstance(event, dict) else 'invalid'
+
+
+def retry_kind(exchange):
+    """`stream`, `connection` or None (terminal) for one failed exchange, as Codex decides it."""
+    outcome = exchange.outcome
+    if outcome in NEVER_RETRIED:
+        return None
+    if outcome == 'transport_unavailable':
+        return CONNECTION
+    if outcome in RETRIED_TRANSPORT:
+        return STREAM
+    if outcome in ('http_rejected', 'account_auth_rejected') and exchange.http_status is not None:
+        return _status_retry(exchange.http_status, exchange.error_code)
+    event = _last_event(exchange)
+    if event == 'invalid':
+        return STREAM
+    if event is None:
+        return None
+    if event.get('type') == 'error':
+        code, kind, _ = _error_fields(event)
+        if code in RETRIED_CODES:
+            return STREAM
+        if code in TERMINAL_CODES or kind in TERMINAL_CODES:
+            return None
+        status = event.get('status', event.get('status_code'))
+        return _status_retry(status if type(status) is int else None, code)
+    response = event.get('response') if isinstance(event.get('response'), dict) else {}
+    if event.get('type') == 'response.failed':
+        code, _, _ = _error_fields(response)
+        return None if code in TERMINAL_CODES else STREAM
+    if event.get('type') == 'response.incomplete':
+        # Codex retries every incomplete reason except `interrupted` (an ended turn) and
+        # re-asks after `content_filter` with a guidance message this route does not add.
+        details = response.get('incomplete_details')
+        reason = details.get('reason') if isinstance(details, dict) else None
+        return None if reason == 'interrupted' else STREAM
+    return None
+
+
+def retry_delay(exchange, retry):
+    """Server advice for rate limits ("try again in 1.5s"), else 0.2 s doubling with ±10% jitter."""
+    event = _last_event(exchange)
+    if isinstance(event, dict):
+        source = event.get('response') if event.get('type') == 'response.failed' else event
+        code, _, message = _error_fields(source)
+        found = re.search(r'(?i)try again in\s*(\d+(?:\.\d+)?)\s*(ms|s)\b', message)
+        if code in ('rate_limit_exceeded', 'slow_down') and found:
+            value = float(found.group(1))
+            return value / 1000 if found.group(2).lower() == 'ms' else value
+    return 0.2 * 2 ** (retry - 1) * random.uniform(0.9, 1.1)
+
+
+def connection_delay(retry):
+    """Codex's reconnect wait: 5 s, doubling, at most 60 s."""
+    return min(5 * 2 ** (retry - 1), 60)
 
 
 def response_usage(response, synthetic):

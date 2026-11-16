@@ -263,9 +263,14 @@ class CustomLifecycle(unittest.TestCase):
             "assert not json.loads(reply.read_text())['ok']\n"
             "Path('policy.py').write_text('class Policy:\\n def act(self, observation): return 1\\n')\n"
             "print(json.dumps(lab.test(validation=True)))")
-        transport = Scripted(response(call('scalar', command)), Exchange('transport_uncertain'))
-        run, result, transcript = self._run(recipe, transport, 'scalar')
-        self.assertEqual(len(transport.requests), 2)
+        # Codex retries an uncertain stream five times before the turn fails.
+        transport = Scripted(response(call('scalar', command)), *[Exchange('transport_uncertain')] * 6)
+        with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01):
+            run, result, transcript = self._run(recipe, transport, 'scalar')
+        self.assertEqual(len(transport.requests), 7)
+        retries = [row for row in transcript if row['kind'] == 'model_retry']
+        self.assertEqual([row['stream_retries'] for row in retries], [1, 2, 3, 4, 5])
+        self.assertEqual({row['attempt'] for row in retries}, {2})
         self.assertFalse(run.outcome.deadline_reached)
         self.assertEqual(result['status'], 'completed_with_limitations')
         self.assertEqual(result['completion']['learner_stop_reason'], 'transport_uncertain')
@@ -300,10 +305,8 @@ class CustomLifecycle(unittest.TestCase):
             ('invalid_response', {}, Scripted(response(tool, tool)), 1),
             ('invalid_response', {}, Scripted(response({**tool, 'namespace': 'wrong'})), 1),
             ('incomplete_response', {}, Scripted(response(tool, status='incomplete',
-                 incomplete_details={'reason': 'max_output_tokens'})), 1),
+                 incomplete_details={'reason': 'interrupted'})), 1),
             ('response_limit', {'response_bytes': 1024}, Scripted(Exchange('response_limit', b'x' * 1024, 200)), 1),
-            ('stream_interrupted', {}, Scripted(Exchange('stream_interrupted',
-                 event('response.output_item.done', item=tool))), 1),
             ('context_limit', {}, Scripted(Exchange('context_limit', http_status=400)), 1),
             ('transcript_limit', {'transcript_bytes': 4096}, Scripted(), 0),
             ('request_limit', {'requests': 1}, Scripted(response(call('test', 'printf ok'))), 1),
@@ -321,6 +324,52 @@ class CustomLifecycle(unittest.TestCase):
                 self.assertEqual(run.budget['charged_native_frames'], 0)
                 if stop == 'incomplete_response':
                     self.assertEqual(transcript[-1]['usage']['metrics']['output_tokens'], 25)
+
+    def test_codex_retries_send_the_same_request_and_execute_no_partial_action(self):
+        tool = call('forbidden', 'touch unexpectedly_executed')
+        done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                'content': [{'type': 'output_text', 'text': 'done'}]}
+        failures = [
+            Exchange('stream_interrupted', event('response.output_item.done', item=tool)),
+            response(tool, status='incomplete', incomplete_details={'reason': 'max_output_tokens'}),
+            Exchange('terminal_response', event('response.failed', response={
+                'status': 'failed', 'error': {'code': 'server_error', 'message': 'retry'}})),
+            Exchange('stream_idle_timeout'),
+            Exchange('transport_unavailable'),
+        ]
+        transport = Scripted(*failures, response(done))
+        with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01), \
+                patch('jaxatari_harness.backends.custom.backend.connection_delay', return_value=0.01):
+            run, result, transcript = self._run(compile_run(config()), transport, 'retries')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+        self.assertEqual(len(transport.requests), 6)
+        self.assertEqual(len({json.dumps(r, sort_keys=True) for r in transport.requests}), 1)
+        self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
+        exchanges = [row for row in transcript if row['kind'] == 'model_exchange']
+        self.assertEqual([(row['attempt'], row['try_number']) for row in exchanges], [(1, n) for n in range(1, 7)])
+        retries = [row for row in transcript if row['kind'] == 'model_retry']
+        self.assertEqual([row['retry_kind'] for row in retries], ['stream'] * 4 + ['connection'])
+        self.assertEqual(retries[-1]['stream_retries'], 4)
+
+    def test_codex_terminal_errors_are_not_retried(self):
+        failed = lambda code: Exchange('terminal_response', event('response.failed', response={
+            'status': 'failed', 'error': {'code': code}}))
+        cases = [
+            ('context_limit', failed('context_length_exceeded')),
+            ('provider_failed', failed('server_is_overloaded')),
+            ('provider_failed', failed('insufficient_quota')),
+            ('account_usage_limit', Exchange('account_usage_limit', event('error', status=429,
+                error={'code': 'subscription_sharing_usage_limit_exceeded'}))),
+            ('account_auth_rejected', Exchange('account_auth_rejected', http_status=401)),
+            ('http_rejected', Exchange('http_rejected', http_status=400)),
+        ]
+        for index, (stop, failure) in enumerate(cases):
+            with self.subTest(stop=stop, index=index):
+                transport = Scripted(failure)
+                _, result, transcript = self._run(compile_run(config()), transport, f'terminal-{index}')
+                self.assertEqual(result['completion']['learner_stop_reason'], stop)
+                self.assertEqual(len(transport.requests), 1)
+                self.assertFalse(any(row['kind'] == 'model_retry' for row in transcript))
 
     def test_tool_timeout_output_and_wall_cancellation(self):
         settings = config(budget={'frames': 500, 'seconds': 2})
