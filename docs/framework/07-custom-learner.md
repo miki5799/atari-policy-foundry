@@ -166,7 +166,57 @@ Error events map to `context_limit`, `account_usage_limit`,
 `account_auth_rejected`, otherwise to `provider_error`. An upgrade rejection
 maps to `account_auth_rejected`, `http_rejected` or the provider error code.
 
-The only model tool is `capsule_shell` in the namespace `capsule`. It accepts
+### Learner profiles
+
+`learner.profile` selects what the model sees and which tools it has. The
+default `codex-0.160` gives the custom learner the same instructions, opening
+context and shell tools as Codex 0.160 in our Codex runs; `minimal` is the
+original short instructions with one `capsule_shell` tool. Contracts without
+the field (earlier runs) are `minimal`. The profile is an information-access
+condition and is recorded in the contract and `learner-launch.json`.
+
+Under `codex-0.160`:
+
+- **Base instructions** are the pinned catalog's `instructions_template` for
+  the model (21,769 characters for gpt-6.1-sol), the text Codex sent in our
+  runs. The catalog file is checked against its pinned SHA-256.
+- **Opening items** are a developer message with Codex's `<permissions
+  instructions>` (workspace-write, approval policy never, the capsule as
+  writable root, the denied reads) and the catalog's default
+  `<collaboration_mode>`, a user message with Codex's `<environment_context>`
+  (cwd, shell, date, timezone, the file-system entries of the sandbox), and
+  the Codex backend's prompt "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in
+  this capsule and carry out RUN.md." Rendered for the capsule of the Codex
+  run `s1-b1-seaquest-free-20261116-a02`, these texts equal what Codex sent
+  there, except that the shell is `/bin/zsh` instead of Codex's bundled zsh
+  and Codex's internal helper path is absent.
+- **Tools** are Codex's unified exec function tools `exec_command` and
+  `write_stdin` with Codex's descriptions and parameters, in the `functions`
+  namespace as in Codex's Responses Lite form (`unified_exec.py`). A command
+  runs as `zsh -lc` under the capsule's Seatbelt profile with Codex's
+  environment additions (`NO_COLOR`, `TERM=dumb`, pagers set to `cat`, …). It
+  returns once it exits or after `yield_time_ms` (default 10 s, 0.25-30 s); a
+  command still running keeps its session, and `write_stdin` polls it or, with
+  `tty: true`, writes to its terminal (empty polls wait 5-300 s). At most 64
+  sessions exist; the least recently used one is ended first. Output reaches
+  the model as Codex's plain-text response (chunk ID, wall time, exit code or
+  session ID, original token count) and is middle-truncated at
+  `max_output_tokens` (default and cap 10,000 approximate tokens of 4 bytes).
+  A session buffers at most 1 MiB per collection, keeping head and tail.
+  Invalid arguments, unknown session IDs and requests for escalated
+  permissions return Codex's error text to the model; nothing is executed.
+  Background sessions keep running and are drained while the model thinks,
+  and all of them end at an accepted submission, the wall deadline or the end
+  of the run.
+
+Not reproduced: Codex's `code_mode_only` form for this model, in which the
+model writes JavaScript for a V8 `exec` tool that calls these tools
+(`tools.exec_command(...)`) and the `wait` tool, and the freeform
+`apply_patch` tool. The base instructions mention only `exec_command`, so the
+direct function tools match them. `learner.limits.tool_seconds` and
+`tool_output_bytes` apply only to `minimal`.
+
+The `minimal` tool is `capsule_shell` in the namespace `capsule`. It accepts
 `command: string` (at most 64 KiB) and runs `/bin/sh -c` with an explicit
 process environment under macOS Seatbelt. During the model and shell wait the
 main thread serves the public mailbox, so asynchronous test jobs keep running.
@@ -178,8 +228,8 @@ work of the backend and then captures the selected policy in the private area.
 | `requests` | 128 | Number of model requests; retries of one request count once |
 | `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message |
 | `response_bytes` | 512 KiB | Received event-message bytes (plus one newline each) up to the terminal event |
-| `tool_seconds` | 30 | Runtime per shell call |
-| `tool_output_bytes` | 48 KiB | Captured combined shell output |
+| `tool_seconds` | 30 | Runtime per shell call (`minimal`) |
+| `tool_output_bytes` | 48 KiB | Captured combined shell output (`minimal`) |
 | `transcript_bytes` | 64 MiB | Private JSONL evidence per run |
 
 `budget.seconds` additionally bounds the learning run. Tool timeout and output

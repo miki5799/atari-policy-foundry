@@ -36,7 +36,7 @@ CONTINUATION = {'type': 'reasoning', 'id': 'rs_fixture', 'summary': [],
 
 def config(**overrides):
     return {'task': {'game': 'seaquest'}, 'objective': {'metric': 'horizon_return', 'frames': 8},
-            'learner': {'backend': 'custom', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh'},
+            'learner': {'backend': 'custom', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'profile': 'minimal'},
             'starts': {'train': 1, 'validation_panels': 1, 'validation_size': 1},
             'tests': {'frames': 8}, 'budget': {'frames': 500, 'seconds': 10}, **overrides}
 

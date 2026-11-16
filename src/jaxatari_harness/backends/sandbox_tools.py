@@ -11,7 +11,7 @@ import time
 SEATBELT = "/usr/bin/sandbox-exec"
 
 
-def sandbox_profile(capsule, identity):
+def sandbox_profile(capsule, identity, *, pty=False):
     capsule = Path(capsule).resolve(strict=True)
     prefix = Path(identity["base_prefix"]).resolve(strict=True)
     q = lambda p: json.dumps(str(p))
@@ -31,6 +31,8 @@ def sandbox_profile(capsule, identity):
         f'(deny file-read* (subpath {q(prefix / "lib/python3.12/site-packages")}))',
         f'(allow file-read* file-write* (subpath {q(capsule)}))',
         '(deny network*)',
+        # Pseudo-terminals for unified exec sessions with `tty: true` (custom codex-0.160 profile).
+        *(['(allow file-read* file-write* file-ioctl (regex #"^/dev/ttys[0-9]+$"))'] if pty else []),
     ]) + "\n"
 
 

@@ -97,12 +97,14 @@ def _aligned_frames(value, label):
 
 def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
-                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits'})
+                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits',
+                                'profile'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
     if backend == 'custom':
-        from .backends.custom.context import ROUTE, LIMITS, RETRIES, allowed_model
-        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits'},
+        from .backends.custom.context import ROUTE, LIMITS, RETRIES, PROFILES, DEFAULT_PROFILE, allowed_model
+        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile'},
                 {'model', 'reasoning'}, label='custom learner')
+        learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
         model = options['model']
         if not allowed_model(model):
             raise ValueError('custom learner requires an explicit Responses API model ID')
@@ -118,10 +120,11 @@ def _learner(config, contract):
                 raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
             limits[name] = value
         contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
-                        model_route=ROUTE, model_retries=RETRIES, learner_limits=limits)
+                        model_route=ROUTE, model_retries=RETRIES, learner_profile=learner_profile,
+                        learner_limits=limits)
         return
-    if 'limits' in options:
-        raise ValueError('learner.limits requires custom')
+    if 'limits' in options or 'profile' in options:
+        raise ValueError('learner.limits and learner.profile require custom')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):
