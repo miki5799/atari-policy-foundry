@@ -1,0 +1,47 @@
+# Plays the episodes of one locally reserved evaluation (src/jaxatari_harness/remote.py).
+# Started by `tools/evaluate.py execute DIR --remote RUNNER`, never by hand.
+name: evaluate
+run-name: ${{ inputs.evaluation || 'setup check' }}
+
+on:
+  push:  # TEMPORARY: registers the workflow for dispatch from this branch; removed before merge.
+    branches: [work/remote-eval-macos-20261116]
+  workflow_dispatch:
+    inputs:
+      evaluation: {description: Reserved evaluation id, required: true}
+      commit: {description: Reserved source commit, required: true}
+      runner: {description: GitHub-hosted runner label, default: macos-15}
+      job: {description: Episodes to play (gzip and base64 JSON), required: true}
+
+permissions:
+  contents: read
+
+jobs:
+  episodes:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Install sprites (ROM ownership is declared by the repository variable)
+        run: .venv/bin/install-sprites
+        env:
+          JAXATARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
+      - name: Sprite digest  # TEMPORARY, with the push trigger
+        if: ${{ !inputs.job }}
+        run: PYTHONPATH=src .venv/bin/python -c 'from jaxatari_harness.remote import sprites_sha256; print(sprites_sha256())'
+      - name: Play episodes
+        if: ${{ inputs.job }}
+        run: printf '%s' "$JOB" > job.b64 && .venv/bin/python -m jaxatari_harness.remote job.b64 out
+        env:
+          JOB: ${{ inputs.job }}
+          PYTHONPATH: src
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.job }}
+        with:
+          name: evaluation
+          path: out

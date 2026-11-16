@@ -24,6 +24,9 @@ def main():
             command.add_argument('--python')
     command = commands.add_parser('execute')
     command.add_argument('directory', type=Path)
+    for name in ('start', 'execute'):
+        commands.choices[name].add_argument(
+            '--remote', metavar='RUNNER', help='GitHub-hosted runner label that plays the episodes, e.g. macos-15')
     args = parser.parse_args()
     from jaxatari_harness.launcher import dispatch
     if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], tag=args.package,
@@ -32,7 +35,7 @@ def main():
         return
     if args.command == 'execute':
         from jaxatari_harness.assessments import execute
-        print(json.dumps(execute(args.directory), indent=2))
+        print(json.dumps(execute(args.directory, remote=args.remote), indent=2))
         return
     config = validate_evaluation(json.loads(args.config.read_text()))
     if args.command == 'inspect':
@@ -43,7 +46,7 @@ def main():
     directory = reserve(config, args.run, evaluation_id, python=args.python or sys.executable)
     print(directory, flush=True)
     if args.command == 'start':
-        print(json.dumps(execute(directory), indent=2))
+        print(json.dumps(execute(directory, remote=args.remote), indent=2))
 
 
 if __name__ == '__main__':
