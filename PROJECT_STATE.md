@@ -52,13 +52,13 @@ that uses each of these qualifies it.
   credit fallback. The
   [Seaquest pilot](research/jaxatari/coordination/custom-harness-qualification-20261115/SEAQUEST_PILOT_RESULT_2026-11-15.md)
   executes live interaction and settles 622 frames, then reaches the 64 KiB
-  SSE limit before submission. Live policy testing, freeze, held-out
-  evaluation and context capacity remain open.
-  The proposed
+  SSE limit before submission. The [follow-up qualification](research/jaxatari/coordination/custom-harness-qualification-20261116/RESULT_2026-11-16.md)
+  completes real Train tests, policy freezes and fresh-start evaluation in all
+  three scoped Seaquest conditions. Long-context operation remains open.
+  The first
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
-  uses the existing fixed/chosen test-horizon contract.
-  The [next qualification schedule](research/jaxatari/coordination/custom-harness-qualification-20261116/SCHEDULE.md)
-  prioritizes the adjusted custom pilot while S1 and S2 are on hold.
+  [feasibility block](research/jaxatari/studies/custom-harness-horizon/pilot-20261116/README.md)
+  uses the existing fixed/chosen test-horizon contract. S1 and S2 remain on hold.
 
 ## Open
 
