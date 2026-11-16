@@ -184,3 +184,7 @@ x86-64 and arm64 is shown for this episode only.
 | `Python environment differs from uv.lock` | The environment is out of date or was changed by hand. Run `uv sync --locked`. Extra packages also fail the check. |
 | `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
 | `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
+| `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
+| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `tools/check_isolation.py` output. |
+| `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |
+| Remote checkout fails for the reserved commit | Push the commit (normally `main`) to GitHub before `--remote`. |

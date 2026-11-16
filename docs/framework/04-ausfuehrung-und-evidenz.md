@@ -116,7 +116,8 @@ Der Freeze speichert Rezept- und Policyhash, Quellenmanifest, Abschlussgrund und
 Budgetstand. Eine unabhängige Evaluation verifiziert diese Quelle und hat eine
 eigene Reservierung, Konfiguration und Ergebnisablage. Sie wird nach dem
 Lernlauf ausdrücklich mit `tools/evaluate.py` gestartet und verweist über ihre
-Reservierung auf den Elternlauf.
+Reservierung auf den Elternlauf. Ihre Episoden können auf einem GitHub-Runner
+laufen (`--remote`); der Host steht dann in `result['host']`.
 
 ## Resultate lesen
 

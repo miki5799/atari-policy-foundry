@@ -61,7 +61,11 @@ claims no stronger than the evidence.
   never reuse them. Reconcile new imported experiments before allocating.
   Routine starts consult this register; repository-wide seed scans are unnecessary.
 - Execution requires an authorized research task and the designated local
-  machine. Commit relevant implementation before starting. Existing active
+  machine, which keeps all reservations, seeds and run records. Only the
+  episodes of a reserved evaluation may run elsewhere: on a GitHub-hosted runner
+  via `tools/evaluate.py … --remote RUNNER` (see [SETUP.md](docs/SETUP.md)),
+  with the reserved commit pushed. Learning stays local. Commit relevant
+  implementation before starting. Existing active
   processes and old reserved runs are not automatically adopted, restarted or
   resumed. For an explicitly requested historical recovery, preserve its original
   contract/source identity rather than silently porting it.

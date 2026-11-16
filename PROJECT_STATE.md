@@ -132,9 +132,7 @@ the old interpreter, see above).
     describes publishing every local branch), are not yet revised.
   - External evaluation compute: GitHub Actions evaluation exists for macOS and
     Linux (see SETUP.md; Linux issue #18). Open: Google Colab, sharding of large
-    panels and recovery from an interrupted remote execution. AGENTS.md still
-    says execution requires the designated local machine; whether it should
-    cover remote evaluation is for the user to decide.
+    panels and recovery from an interrupted remote execution.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
     results under sticky actions; not yet investigated.
