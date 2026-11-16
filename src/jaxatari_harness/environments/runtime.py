@@ -86,7 +86,8 @@ class Runtime:
         if startup is None:
             startup = startup_protocol(game, 'noops')
         mode = 'none' if startup.get('noop_native_frames') is None else 'noops'
-        if startup != startup_protocol(game, mode):
+        # Runs recorded before the activation protocol started without it.
+        if startup not in (startup_protocol(game, mode), {**startup_protocol(game, mode), 'activation': None}):
             raise ValueError("unsupported start protocol for this game")
         self._activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
         self._noop_range = startup['noop_native_frames']

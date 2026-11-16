@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Give historical runs the current run format so the current tools can read them.
+
+  plan                 list every historical run with a frozen policy and its derived contract
+  apply [RUN ...]      write the current-format recipe.json (all planned runs if none named)
+  reproduce RUN [N]    replay N recorded evaluation episodes under the current runtime
+                       and compare their returns with the recorded ones (default 1)
+
+A migrated run keeps everything it had. Files the migration replaces move to
+`legacy/` in the run directory. The derived contract carries what evaluation
+needs (game, simulator commit, sticky actions, start protocol, development
+starts); the learning conditions stay in the run's original config.json.
+"""
+from copy import deepcopy
+import gzip
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
+from jaxatari_harness.configuration import digest, startup_protocol  # noqa: E402
+from jaxatari_harness.installation import install_root  # noqa: E402
+from jaxatari_harness.recipes import ResolvedRecipe, canonical  # noqa: E402
+
+STORE = install_root(ROOT) / '.runs'
+
+
+def _read(path):
+    path = Path(path)
+    if not path.exists() and Path(str(path) + '.gz').exists():
+        return json.loads(gzip.decompress(Path(str(path) + '.gz').read_bytes()))
+    return json.loads(path.read_text())
+
+
+def _first(*values):
+    return next((v for v in values if v is not None), None)
+
+
+def historical_runs():
+    for freeze in sorted(STORE.glob('*/*/private/frozen/freeze.json')):
+        run = freeze.parents[2]
+        recipe = run / 'recipe.json'
+        if recipe.exists() and _read(recipe).get('schema_version') == 3:
+            continue
+        yield run
+
+
+def derive(run):
+    """The current-format contract of one historical run, with any open points."""
+    config = _read(run / 'config.json')
+    profiles = [_read(p).get('profile', {}) for p in (run / 'recipe.json', run / 'private/recipe.json')
+                if p.exists() or Path(str(p) + '.gz').exists()]
+    profile = profiles[0] if profiles else {}
+    notes = []
+    game = config['game']
+    sticky = _first(config.get('sticky_probability'), profile.get('sticky_probability'))
+    if sticky is None:
+        sticky = 0.0
+        notes.append('sticky probability not recorded; 0.0 assumed')
+    noops = _first(config.get('random_noop_start'), config.get('startup_noop_frames'),
+                   profile.get('startup_noops'))
+    if noops not in (None, 0):
+        notes.append('learned with random no-op starts ' + json.dumps(noops)
+                     + '; evaluation uses the current protocol unless configured otherwise')
+    startup = startup_protocol(game, 'noops' if noops not in (None, 0) else 'none')
+    if noops in (None, 0):
+        startup['activation'] = None  # historical runs had no activation press
+    folds = config.get('development_folds') or {}
+    train = folds.get('exploration') or folds.get('train') or []
+    validation = [panel for name, panels in folds.items() if name.startswith('validation')
+                  for panel in panels]
+    panels = {'train': list(train), **({'validation': validation} if validation else {})}
+    contract = {
+        'game': game, 'upstream_commit': config['upstream_commit'],
+        'action_repeat': config.get('action_repeat', 4), 'sticky_probability': sticky,
+        'startup': startup, 'panels': panels, 'policy_format': 'python-bundle',
+        'controller': config.get('controller', profile.get('controller', 'autonomous')),
+        'backend': _first(config.get('backend'), profile.get('backend')),
+        'model': _first(config.get('model'), profile.get('model')),
+        'reasoning_effort': _first(config.get('reasoning_effort'), profile.get('reasoning_effort')),
+        'learning_seconds': config.get('learning_seconds'),
+        'learning_native_frames': config.get('native_frame_budget'),
+        'migrated_from': {'family': config.get('scaffold_version') or config.get('family'),
+                          'source_commit': config.get('source_commit'),
+                          'original_config': 'config.json'},
+    }
+    return {'schema_version': 3, 'contract': contract}, notes
+
+
+def apply(run):
+    run = Path(run).resolve()
+    recipe, notes = derive(run)
+    legacy = run / 'legacy'
+    legacy.mkdir(exist_ok=True)
+    for name in ('recipe.json', 'private/frozen/freeze.json'):
+        source = run / name
+        target = legacy / name.replace('private/frozen/', '')
+        if source.exists() and not target.exists():
+            shutil.copy2(source, target)
+    if (run / 'recipe.json').exists():
+        (run / 'recipe.json').unlink()
+    (run / 'recipe.json').write_text(json.dumps(recipe, indent=2, sort_keys=True) + '\n')
+    freeze_path = run / 'private/frozen/freeze.json'
+    freeze = _read(freeze_path)
+    freeze.setdefault('original_recipe_sha256', freeze['recipe_sha256'])
+    freeze['recipe_sha256'] = digest(recipe)
+    freeze_path.write_text(json.dumps(freeze, indent=2) + '\n')
+    if notes:
+        (run / 'MIGRATION_NOTES.md').write_text(
+            '# Migration notes\n\n' + ''.join('- ' + n + '\n' for n in notes))
+    return recipe, notes
+
+
+def recorded_episodes(run):
+    for path in (run / 'private/result.json', run / 'result.json'):
+        try:
+            episodes = _read(path).get('episodes')
+        except (OSError, ValueError):
+            continue
+        if episodes:
+            return [e for e in episodes if e.get('status') == 'completed']
+    return []
+
+
+def reproduce(run, count=1):
+    """Replay recorded evaluation episodes; equal returns show equal observations and dynamics."""
+    from jaxatari_harness.evaluation import final_episode
+    run = Path(run).resolve()
+    recipe = _read(run / 'recipe.json')
+    if recipe.get('schema_version') != 3:
+        recipe, _ = derive(run)
+    config = _read(run / 'config.json')
+    frames = config.get('final_episode_native_frames', 800_000)
+    contract = deepcopy(recipe['contract'])
+    contract.update(final_max_decisions=frames // contract['action_repeat'],
+                    evaluation_contract={'metric': 'horizon_return', 'frames': frames})
+    resolved = ResolvedRecipe(canonical({'schema_version': 3, 'contract': contract}))
+    source = (run / 'private/frozen/policy.py').read_text()
+    rows = []
+    with tempfile.TemporaryDirectory() as scratch:
+        for episode in recorded_episodes(run)[:count]:
+            result = final_episode(resolved, source, episode['seed'], Path(scratch) / 'episode.json')
+            rows.append({'seed': episode['seed'], 'recorded': episode['return'], 'replayed': result['return'],
+                         'recorded_decisions': episode.get('decisions'), 'replayed_decisions': result['decisions'],
+                         'match': result['return'] == episode['return']
+                         and result['decisions'] == episode.get('decisions'),
+                         **({'error': result['error']} if 'error' in result else {})})
+    return rows
+
+
+def main(argv):
+    command, *args = argv or ['plan']
+    if command == 'plan':
+        for run in historical_runs():
+            try:
+                recipe, notes = derive(run)
+                c = recipe['contract']
+                print(run.relative_to(STORE), c['game'], c['sticky_probability'],
+                      'noops' if c['startup']['noop_native_frames'] else 'none',
+                      len(recorded_episodes(run)), '; '.join(notes))
+            except Exception as error:
+                print(run.relative_to(STORE), 'NOT MIGRATABLE', type(error).__name__, error)
+    elif command == 'apply':
+        for run in ([Path(a) for a in args] or list(historical_runs())):
+            print(run, json.dumps(apply(run)[1]))
+    elif command == 'reproduce':
+        print(json.dumps(reproduce(Path(args[0]), int(args[1]) if len(args) > 1 else 1), indent=2))
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
