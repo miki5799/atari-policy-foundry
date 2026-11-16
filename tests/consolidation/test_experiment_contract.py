@@ -424,8 +424,8 @@ assert.equal(calls, 4);
                             self.assertEqual(final['scoring']['planned_denominator'], 2)
                             self.assertEqual(final['scoring']['available_case_mean'], 3)
 
-                # A policy is evaluated only under the dependency lock it learned with.
-                identity['lock_sha256'] = 'e' * 64
+                # A policy is evaluated only on the simulator commit it learned with.
                 protocol = {'metric': 'horizon_return', 'frames': 8, 'starts': {'fresh': 1}}
-                with self.assertRaisesRegex(ValueError, 'dependency lock differs'):
-                    assessments.reserve(protocol, directory, 'changed-lock', python=sys.executable)
+                with patch.object(assessments, 'locked_simulator_commit', return_value='f' * 40), \
+                     self.assertRaisesRegex(ValueError, 'simulator commit differs'):
+                    assessments.reserve(protocol, directory, 'changed-simulator', python=sys.executable)

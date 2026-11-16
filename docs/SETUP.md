@@ -66,17 +66,19 @@ lock exactly, including the installed JAXAtari commit, and refuses otherwise.
 
 ## Evaluation environment
 
-A frozen policy is evaluated only under the dependency lock it learned with: the
-parent's recorded `lock_sha256` must equal the current one. Runs recorded before
-the locked setup carry no lock hash and are refused. The evaluator interpreter
-is the one that performed the check.
+A frozen policy is evaluated only on the simulator it learned with: the parent's
+contract field `upstream_commit` must equal the JAXAtari commit pinned in the
+current `uv.lock`, and the evaluator environment must match that lock. Other
+dependency changes do not block an evaluation. This also covers runs recorded
+before the locked setup, since their contracts carry the same field. The
+evaluator interpreter is the one that performed the check.
 
 ## Changing dependencies
 
-Edit `pyproject.toml`, run `uv lock` and commit both files. A new lock is a new
-environment: policies frozen under the old lock are no longer evaluable under
-the new one. A different JAXAtari commit changes the simulator itself and is a
-change of experimental condition, to be stated with the runs that use it.
+Edit `pyproject.toml`, run `uv lock` and commit both files. A different JAXAtari
+commit changes the simulator itself and is a change of experimental condition,
+to be stated with the runs that use it; policies frozen on the old commit are
+evaluable only in an environment synced from a lock that pins it.
 
 ## Local macOS and other hosts
 
@@ -91,5 +93,4 @@ JAX runs on CPU (`JAX_PLATFORMS=cpu`).
 |---|---|
 | `Python environment differs from uv.lock` | The environment is out of date or was changed by hand. Run `uv sync --locked`. Extra packages also fail the check. |
 | `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
-| `parent run predates the locked dependency setup` | The parent learned before the locked setup; it has no lock hash. |
-| `installed dependency lock differs from the parent run` | The lock changed after the parent learned. Its policy is evaluable only in an environment synced from the parent's lock. |
+| `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
