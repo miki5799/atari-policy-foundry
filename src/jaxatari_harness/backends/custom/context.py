@@ -1,8 +1,9 @@
 """The complete model-facing logical request, independent of launch credentials and transport framing."""
 import json
 import re
+import uuid
 
-ROUTE = 'siwc-responses-ws-v1'
+ROUTE = 'siwc-responses-ws-v2'
 # Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
 # this field (earlier runs) ended at the first stream or connection failure.
 RETRIES = 'codex-0.160'
@@ -112,12 +113,31 @@ def initial_history():
     return [{'role': 'user', 'content': 'Begin the policy discovery task in the capsule.'}]
 
 
+def _prefix(instructions, tools, session):
+    """Codex 0.160's Responses Lite prefix (`client.rs` `build_responses_request`): the tools as
+    an `additional_tools` developer item and the base instructions as a developer message,
+    each with an ID derived from the session and its own content, instead of the
+    `tools` and `instructions` fields."""
+    namespace = uuid.uuid5(uuid.NAMESPACE_OID, session)
+    listed = json.dumps(tools, separators=(',', ':'))
+    items = [{'type': 'additional_tools', 'id': f'at_{uuid.uuid5(namespace, listed)}',
+              'role': 'developer', 'tools': tools}]
+    if instructions:
+        items.append({'type': 'message', 'id': f'msg_{uuid.uuid5(namespace, instructions)}', 'role': 'developer',
+                      'content': [{'type': 'input_text', 'text': instructions}]})
+    return items
+
+
 def request(contract, history, session):
+    """The request fields Codex 0.160 sends for a `use_responses_lite` model with
+    `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
+    pinned catalog). Codex's `client_metadata` and its `generate: false` warm-up are omitted."""
+    tools = [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
+              'tools': [TOOL]}]
     return {
-        'model': contract['model'], 'instructions': INSTRUCTIONS, 'input': history,
-        'tools': [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
-                   'tools': [TOOL]}],
-        'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False,
-        'reasoning': {'effort': contract['reasoning_effort']},
+        'model': contract['model'], 'input': [*_prefix(INSTRUCTIONS, tools, session), *history],
+        'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
+        'reasoning': {'effort': contract['reasoning_effort'], 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
+        'text': {'verbosity': 'low'},
     }

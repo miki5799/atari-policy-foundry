@@ -105,12 +105,25 @@ class CustomContract(unittest.TestCase):
         self.assertEqual(contract['backend'], 'custom')
         self.assertEqual(contract['learner_limits']['requests'], 128)
         request = context.request(contract, context.initial_history(), 'session-fixture')
-        self.assertNotIn('stream', request)
-        self.assertFalse(request['store'])
-        self.assertFalse({'truncation', 'max_output_tokens', 'previous_response_id'} & request.keys())
-        self.assertEqual(request['tools'][0]['tools'], [context.TOOL])
+        # Codex 0.160's fields for gpt-6.1-sol (Responses Lite, low verbosity, all-turn reasoning).
+        self.assertEqual((request['stream'], request['store'], request['parallel_tool_calls']), (True, False, False))
+        self.assertFalse({'instructions', 'tools', 'truncation', 'max_output_tokens', 'previous_response_id'}
+                         & request.keys())
+        self.assertEqual(request['reasoning'], {'effort': 'xhigh', 'context': 'all_turns'})
+        self.assertEqual(request['text'], {'verbosity': 'low'})
+        listed, instructions, first = request['input']
+        self.assertEqual((listed['type'], listed['role']), ('additional_tools', 'developer'))
+        self.assertEqual(listed['tools'][0]['tools'], [context.TOOL])
+        self.assertEqual((instructions['role'], instructions['content']),
+                         ('developer', [{'type': 'input_text', 'text': context.INSTRUCTIONS}]))
+        self.assertTrue(listed['id'].startswith('at_') and instructions['id'].startswith('msg_'))
+        self.assertEqual(first, context.initial_history()[0])
+        again = context.request(contract, context.initial_history(), 'session-fixture')['input'][:2]
+        other = context.request(contract, context.initial_history(), 'other-session')['input'][:2]
+        self.assertEqual(again, [listed, instructions])
+        self.assertNotEqual(other[0]['id'], listed['id'])
         self.assertEqual(request['prompt_cache_key'], 'session-fixture')
-        self.assertEqual(context.ROUTE, 'siwc-responses-ws-v1')
+        self.assertEqual(context.ROUTE, 'siwc-responses-ws-v2')
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch('jaxatari_harness.backends.custom.transport.authorized_connection', side_effect=AssertionError):
@@ -227,8 +240,9 @@ class CustomLifecycle(unittest.TestCase):
         self.assertEqual(result['completion']['learner_stop_reason'], 'accepted_submission')
         transcript = records(private / 'custom-transcript.jsonl')
         tools = [record for record in transcript if record['kind'] == 'tool_result']
-        later = exchange.requests[1]['input']
-        self.assertEqual(later[:1], exchange.requests[0]['input'])
+        later = exchange.requests[1]['input'][2:]
+        self.assertEqual(exchange.requests[1]['input'][:2], exchange.requests[0]['input'][:2])
+        self.assertEqual(later[:1], exchange.requests[0]['input'][2:])
         self.assertEqual(later[1], CONTINUATION)
         self.assertEqual(later[2], call('prepare', prepare))
         self.assertEqual(later[3], {'type': 'function_call_output', 'call_id': 'call_prepare',
@@ -310,7 +324,7 @@ class CustomLifecycle(unittest.TestCase):
             ('context_limit', {}, Scripted(Exchange('context_limit', http_status=400)), 1),
             ('transcript_limit', {'transcript_bytes': 4096}, Scripted(), 0),
             ('request_limit', {'requests': 1}, Scripted(response(call('test', 'printf ok'))), 1),
-            ('request_bytes_limit', {'request_bytes': 1024}, Scripted(response(call('test', 'printf ok'))), 1),
+            ('request_bytes_limit', {'request_bytes': 1400}, Scripted(response(call('test', 'printf ok'))), 1),
         ]
         for index, (stop, limits, transport, attempts) in enumerate(cases):
             with self.subTest(stop=stop):

@@ -53,8 +53,27 @@ identity again. The reservation holds only the random local registration
 identifier. Identity and token remain in the private setup.
 
 The first request points to the files of the fresh capsule. The route is
-`siwc-responses-ws-v1`. Each round sends one `response.create` message over a
-WebSocket to `wss://api.openai.com/v1/responses` with `store: false`. Only a
+`siwc-responses-ws-v2`. Each round sends one `response.create` message over a
+WebSocket to `wss://api.openai.com/v1/responses` with `store: false`.
+
+### Request fields
+
+The request carries the fields Codex 0.160 sends for this model's pinned
+catalog entry (`use_responses_lite: true`, `default_verbosity: low`,
+`default_reasoning_summary: none`): `stream: true`, `tool_choice: auto`,
+`parallel_tool_calls: false`, `reasoning: {effort, context: all_turns}`,
+`include: [reasoning.encrypted_content]`, `text: {verbosity: low}` and
+`prompt_cache_key`. As in Codex's Responses Lite form there are no
+`instructions` and `tools` fields. The input instead begins with two developer
+items: `additional_tools` with the tool list, and a message with the base
+instructions. Both IDs (`at_…`, `msg_…`) are UUIDv5 values of the session and
+the item's content, so the prefix is identical across the requests of a run and
+different between runs, as with Codex's thread ID. Codex's `client_metadata`
+(its turn and installation identifiers) and its `generate: false` warm-up
+request are not sent. Route `siwc-responses-ws-v1` sent `instructions` and
+`tools` as fields, no `stream`, `text` or `reasoning.context`. A live check on
+2026-11-16 found `v1` accepted on this endpoint; acceptance of the `v2` shape is
+not yet verified live. Only a
 valid `response.completed` permits a tool call. The logical request of each
 round is the full history: the original output items in their order, including
 encrypted reasoning items, and the tool result as `function_call_output` with
@@ -207,6 +226,6 @@ retry classification and delays, retry after a silently dropped idle connection
 and after a stalled stream. The
 [study draft](../../research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
 describes the next research comparison. Still open live: the quota assignment,
-model and tool compatibility, the acceptance of the `response.create` message
-without `stream`, the cache-hit rate of the final contract, context capacity and
+model and tool compatibility, the acceptance of the Responses Lite request
+shape of route `v2`, the cache-hit rate of the final contract, context capacity and
 reliable policy generation.

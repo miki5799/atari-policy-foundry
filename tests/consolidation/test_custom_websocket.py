@@ -197,9 +197,9 @@ class WebSocketTransport(Account, unittest.TestCase):
         self.assertEqual((handshake['authorization'], handshake['session-id']), ('Bearer ' + TOKEN, SESSION))
         self.assertEqual(handshake['openai-beta'], 'responses_websockets=2026-02-06')
         sent = server.messages[0][1]
-        self.assertEqual((sent['type'], sent['input'], sent['prompt_cache_key']), ('response.create', history, SESSION))
+        self.assertEqual((sent['type'], sent['input'][2:], sent['prompt_cache_key']), ('response.create', history, SESSION))
         self.assertNotIn('previous_response_id', sent)
-        self.assertNotIn('stream', sent)
+        self.assertIs(sent['stream'], True)
         self.assertEqual(json.loads(one.sent), sent)
         events = [json.loads(line) for line in one.payload.splitlines()]
         self.assertEqual([e['type'] for e in events], ['response.output_text.delta', 'response.completed'])
@@ -214,7 +214,7 @@ class WebSocketTransport(Account, unittest.TestCase):
         three = self.exchange(api, request_body(history, effort='high'))
         self.assertEqual((three.connection, three.incremental), ('reused', False))
         sent = server.messages[2][1]
-        self.assertEqual(sent['input'], history)
+        self.assertEqual(sent['input'][2:], history)
         self.assertNotIn('previous_response_id', sent)
         self.assertEqual(len(server.handshakes), 1)
 
@@ -246,7 +246,7 @@ class WebSocketTransport(Account, unittest.TestCase):
         history += [first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'ok'}]
         two = self.exchange(api, request_body(history))
         self.assertEqual((two.connection, two.incremental), ('opened', False))
-        self.assertEqual(server.messages[1][1]['input'], history)
+        self.assertEqual(server.messages[1][1]['input'][2:], history)
         self.assertNotIn('previous_response_id', server.messages[1][1])
         self.assertEqual(len(server.handshakes), 2)
         self.save('synthetic-renewed-token')
