@@ -111,9 +111,9 @@ the old interpreter, see above).
 - **Historical runs** (branch `work/run-migration-20261116`, merged with
   main; not applied to `.runs/` yet). The
   [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
-  of all 251 crosswalk rows keeps 124 (83 port, 41 port with attention) and
-  would drop 127, including six zero-score King Kong blind/scalar runs whose
-  removal would bias the feedback comparison. `tools/migrate_runs.py apply`
+  of all 251 crosswalk rows keeps 130 (83 port, 47 port with attention) and
+  would drop 121. The six zero-score King Kong blind/scalar runs are kept: their
+  zero score is a result of the condition, not a learner failure. `tools/migrate_runs.py apply`
   migrates the 127 historical runs with a frozen policy and a current config
   (the 5 others are qualifications and superseded OpenCode prefixes): current
   contract in `recipe.json`, `config.current.json`, `ATTENTION.md`, replaced

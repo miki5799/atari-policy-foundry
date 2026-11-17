@@ -1,26 +1,32 @@
 # Triage summary
 
+Revised 17 November 2026: the six zero-score King Kong information-arm runs
+(`paper-blind-scalar-v1-*`, `paper-info-repl-v1-4aeaa61ddc9f`) are kept as
+port with attention. Their zero score is a result of the condition, not a
+learner failure; dropping them would bias the feedback comparison. The blind run
+that failed before freezing a policy stays dropped.
+
 Rows: 251. Read-only triage of the 251 crosswalk rows; no run store writes.
 
 ### Verdicts
 
-- drop: 127
+- drop: 121
 - port: 83
-- port_with_attention: 41
+- port_with_attention: 47
 
 ### Viable policy
 
-- yes: 128
-- no: 94
+- yes: 134
+- no: 88
 - unknown: 29
 
 ### By game (port / port_with_attention / drop)
 
-- None: 0 / 0 / 4
+- None: 0 / 0 / 21
 - donkeykong: 10 / 5 / 7
 - frostbite: 11 / 5 / 4
 - kangaroo: 7 / 4 / 7
-- kingkong: 35 / 7 / 81
+- kingkong: 35 / 13 / 75
 - mspacman: 9 / 16 / 14
 - seaquest: 11 / 4 / 10
 
@@ -41,7 +47,7 @@ Rows: 251. Read-only triage of the 251 crosswalk rows; no run store writes.
 - jaxatari-baseline-A3: 6 / 0 / 0
 - jaxatari-baseline-A3.1: 3 / 0 / 0
 - jaxatari-baseline-A3.2: 11 / 0 / 0
-- jaxatari-baseline-A3.2-foundation-telemetry-completion.1: 25 / 1 / 8
+- jaxatari-baseline-A3.2-foundation-telemetry-completion.1: 25 / 7 / 2
 - jaxatari-scaffold-v4-donkeykong: 0 / 1 / 0
 - jaxatari-scaffold-v4-kingkong: 0 / 1 / 0
 - journal-operational-loading-gate: 0 / 0 / 7
@@ -157,7 +163,7 @@ Rows: 251. Read-only triage of the 251 crosswalk rows; no run store writes.
 
 ## Uncertain, surprising or needs the owner's decision
 
-1. **Zero-score runs were dropped as "no viable policy" (6 rows).** All are King Kong 100k-frame information-arm runs whose frozen policy scored 0.0 on every final episode: 4 of the 6 evaluated blind-arm runs and 2 of the 13 evaluated scalar-arm runs (trajectory arm: 0 of 7): paper-blind-scalar-v1-25b13df0e1d5, -05777f34690a, -5fb27be48426, -b278c9804b30, -b502061a212f and paper-info-repl-v1-4aeaa61ddc9f, all 2026-10-18. Dropping on outcome biases any blind-versus-scalar-versus-trajectory comparison against the low-information arms. Their `new_config` is kept in TRIAGE.jsonl; flipping them to `port` is a one-line change. The 3 technical qualification rows also scored 0 and are dropped for that and for their 4000-frame budget.
+1. **Zero-score runs (6 rows), first dropped as "no viable policy", kept since 17 November.** All are King Kong 100k-frame information-arm runs whose frozen policy scored 0.0 on every final episode: 4 of the 6 evaluated blind-arm runs and 2 of the 13 evaluated scalar-arm runs (trajectory arm: 0 of 7): paper-blind-scalar-v1-25b13df0e1d5, -05777f34690a, -5fb27be48426, -b278c9804b30, -b502061a212f and paper-info-repl-v1-4aeaa61ddc9f, all 2026-10-18. Dropping on outcome biases any blind-versus-scalar-versus-trajectory comparison against the low-information arms. Their `new_config` is kept in TRIAGE.jsonl; flipping them to `port` is a one-line change. The 3 technical qualification rows also scored 0 and are dropped for that and for their 4000-frame budget.
 2. **Sticky actions differ between A2 and A3.** A2 configs record `sticky_probability` as null, but the capsule TOOLS.md given to the learner states probability 0.25; no structured file confirms it. The same holds for 4.0.0, the v4 donkeykong/kingkong scaffolds and opencode-reimagined (25 rows with 0.25 in new_config; 4.1.x, 5.x and A3.x record 0). A2 (0.25) and A3/A3.1/A3.2 (0) must not be pooled as one condition.
 3. **OpenCode recovery rows are port_with_attention, interrupted parents are dropped.** The two `opencode-reimagined-recovery-v1` rows continued from a handoff of the prior journal and candidate files (cumulative 1M frames / 7200 s, only about 5.7k s and 900k frames left); I kept them with that difference named. Their two parents (sol compact/full r1, status completed_with_limitations) ended after about 25 minutes through a host suspension at roughly 8-10 percent of the frame budget and are dropped as superseded prefixes. If the owner prefers whole-run pairs, merge each parent/recovery pair into one row.
 4. **Briefing text is the main approximate dimension.** 4.0.0/5.x/v4 (model-building brief with MODEL.md/FRONTIERS.md and a STOP.json stop certificate), 4.1.2 and 4.1.2-20M (German repair brief), 4.1.4 (hypothesis brief) and opencode-reimagined (research-loop brief that gates submission on a resolved research record plus validation and promotion folds) are mapped to the nearest new `instructions`/`journal`; none are text-identical (41 port_with_attention rows). Tool offers were inferred from capsule files and TOOLS.md (clone/restore/predictions mean `classic`, instruments.py/repair.py mean `instruments`, HYPOTHESES.md means `hypotheses`). The task brief calls the second offer `experiments`; the worktree code and docs use `classic`, which I used.
