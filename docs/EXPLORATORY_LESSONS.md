@@ -126,7 +126,7 @@ journal arm kept memory files.
 
 JAXAtari matches ALE neither in dynamics nor in every reward rule. At the pinned
 commit `c805a3d`, King Kong never adds the rescue timer bonus (initially 990), so
-no King Kong score in this project includes it
+no King Kong score in this project includes it ([JAXtari #392](https://github.com/k4ntz/JAXtari/issues/392))
 ([reward alignment](../research/jaxatari/analysis/reward-alignment-20260928/)).
 Montezuma's Revenge changed its collision maps when the sprite assets were
 switched on 8 September
