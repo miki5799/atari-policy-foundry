@@ -194,5 +194,7 @@ def response_usage(response, synthetic):
         if isinstance(sub, dict):
             values[target] = sub.get(key)
     values = {k: v for k, v in values.items() if type(v) is int and 0 <= v < 2**63}
+    if 'input_tokens' in values and values.get('cached_input_tokens', -1) in range(values['input_tokens'] + 1):
+        values['uncached_input_tokens'] = values['input_tokens'] - values['cached_input_tokens']
     origin = 'transport_synthetic' if synthetic else 'transport_reported'
     return usage(values, origin=origin)
