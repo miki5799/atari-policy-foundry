@@ -327,11 +327,15 @@ def sign_in(home):
         (home / 'pending-registration.json').unlink(missing_ok=True)
 
 
-def access_token(home, registration, *, timeout):
+def access_token(home, registration, *, timeout, rejected=None):
+    """The current access token, renewed when it is about to expire. With `rejected` (a token the
+    provider answered with 401) the stored token counts as expired: another process's newer token
+    is returned, else the token is refreshed, which SIWC permits only from `refresh_at`
+    (the `earliest_refresh_at` of the last token response), before which this raises."""
     row = authorized_connection(home, registration)
     now = int(time.time())
     if 'pending' not in row and row['expires_at'] > now and (
-            row['expires_at'] > now + 60 or row['refresh_at'] > now):
+            row['expires_at'] > now + 60 or row['refresh_at'] > now) and row['access_token'] != rejected:
         return row['access_token']
     timeout = min(10, timeout)
     with _locked(home, timeout):
@@ -339,10 +343,11 @@ def access_token(home, registration, *, timeout):
         now = int(time.time())
         pending = row.get('pending')
         if pending is None:
-            if row['expires_at'] > now + 60:
+            stale = row['access_token'] == rejected
+            if row['expires_at'] > now + 60 and not stale:
                 return row['access_token']
             if row['refresh_at'] > now:
-                if row['expires_at'] > now:
+                if row['expires_at'] > now and not stale:
                     return row['access_token']
                 raise AccountError('SIWC refresh is unavailable until the permitted time')
             try:
