@@ -171,7 +171,7 @@ class CustomBackend:
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
         try:
-            with Transcript(private, limits['transcript_bytes']) as transcript:
+            with Transcript(private, context.limit(contract, 'transcript_bytes')) as transcript:
                 reason = 'request_limit'
                 # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
@@ -258,7 +258,8 @@ class CustomBackend:
                 return stop, None, None
 
     def _model_try(self, body, session, attempt, try_number, transcript, limits, broker, used_calls):
-        transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(limits['response_bytes']) + 2048)
+        response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
+        transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = broker._admit_telemetry(2)
         correlation = {'request_id': f'custom-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
@@ -272,7 +273,7 @@ class CustomBackend:
             stop, exchange = 'wall_deadline', Exchange('not_dispatched')
         else:
             try:
-                pending = self.transport.start(body, response_bytes=limits['response_bytes'], timeout=time_left,
+                pending = self.transport.start(body, response_bytes=response_bytes, timeout=time_left,
                                               session=session)
             except OSError:
                 stop, exchange = None, Exchange('transport_launch_error')
@@ -283,7 +284,7 @@ class CustomBackend:
                     return Exchange('transport_interrupted', sent=getattr(pending, 'sent', b''))
 
                 stop, exchange = _wait(pending, cancel, broker, self._pump)
-        response, reason = completed_response(exchange, limits['response_bytes'])
+        response, reason = completed_response(exchange, response_bytes)
         items = action = None
         if stop is None and reason is None:
             try:
@@ -293,7 +294,7 @@ class CustomBackend:
                     reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
-        payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
+        payload = exchange.payload if response_bytes is None or len(exchange.payload) <= response_bytes else b''
         observed_usage = response_usage(response, self.synthetic)
         if items is not None:
             total = ((response or {}).get('usage') or {}).get('total_tokens')

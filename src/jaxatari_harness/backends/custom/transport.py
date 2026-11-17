@@ -135,7 +135,7 @@ class PendingExchange:
         self.frame, self.written = header + body, 0
         self.raw = bytearray()
         self.sent_limit = len(body) + WIRE_SLACK
-        self.response_bytes = response_bytes
+        self.response_bytes = response_bytes  # None: no limit on the received events
         self.dispatch = None
         self.sent = b''
 
@@ -153,7 +153,8 @@ class PendingExchange:
                 header = json.loads(self.raw[:end])
                 size = header['sent_length' if header['frame'] == 'dispatch' else 'length']
                 limit = self.sent_limit if header['frame'] == 'dispatch' else self.response_bytes
-                if header['frame'] not in ('dispatch', 'result') or type(size) is not int or not 0 <= size <= limit:
+                if (header['frame'] not in ('dispatch', 'result') or type(size) is not int or size < 0
+                        or limit is not None and size > limit):
                     return 'bad'
             except (ValueError, KeyError, TypeError):
                 return 'bad'
@@ -194,7 +195,7 @@ class PendingExchange:
             self.close()
             return Exchange('transport_uncertain' if self.dispatch else 'transport_protocol_error', sent=self.sent)
         self.raw.extend(block)
-        if len(self.raw) > self.sent_limit + self.response_bytes + 4 * HEADER_BYTES:
+        if self.response_bytes is not None and len(self.raw) > self.sent_limit + self.response_bytes + 4 * HEADER_BYTES:
             return self._protocol_error()
         state = self._frames()
         if state == 'bad':
@@ -286,7 +287,8 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
             # Codex's stream idle timeout: no event for 300 s is a retryable stream error.
             idle = time.monotonic() + stream_idle
             try:
-                data = link.connection.message(response_bytes - len(events) - 1, min(deadline, idle))
+                data = link.connection.message(None if response_bytes is None else response_bytes - len(events) - 1,
+                                              min(deadline, idle))
             except socket.timeout:
                 if idle < deadline and time.monotonic() >= idle:
                     outcome = 'stream_idle_timeout'

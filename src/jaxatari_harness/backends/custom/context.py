@@ -21,10 +21,17 @@ LIMITS = {
     'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
     'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
 }
-# Codex 0.160 has neither a request count limit nor a request size limit; its context is
-# bounded by the model's token window (`codex_context.compaction_limit`). The `codex-0.160`
-# profile therefore has neither; `minimal` contracts keep both.
-NOT_IN_CODEX = ('requests', 'request_bytes')
+# Codex 0.160 has no request count or size limit, no limit on a received response, no tool
+# timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
+# local cap on tool output beyond the unified exec buffer and token truncation that
+# `unified_exec.py` reproduces. Its context is bounded by the model's token window
+# (`codex_context.compaction_limit`). The `codex-0.160` profile therefore has none of these
+# limits; `minimal` contracts keep them. The private transcript is bounded for the host's disk
+# like Codex's own learner event stream, by the fixed telemetry ceiling below, not by a limit
+# of the learner.
+NOT_IN_CODEX = ('requests', 'request_bytes', 'response_bytes', 'tool_seconds', 'tool_output_bytes',
+                'transcript_bytes')
+CODEX_TRANSCRIPT_BYTES = 256 * 1024**2  # `native_stdout_bytes` of the telemetry profile
 
 INSTRUCTIONS = (
     'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '
@@ -71,6 +78,14 @@ def profile(contract):
     return contract.get('learner_profile', 'minimal')
 
 
+def limit(contract, name):
+    """One learner limit; None where the contract's profile has none (an unbounded response)."""
+    limits = contract['learner_limits']
+    if name == 'transcript_bytes':
+        return limits.get(name, CODEX_TRANSCRIPT_BYTES)
+    return limits.get(name)
+
+
 def _tool_call(item, codex):
     """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
     arguments = item.get('arguments')
@@ -78,7 +93,8 @@ def _tool_call(item, codex):
         from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE
         if item.get('name') not in NAMES or item.get('namespace') not in (None, CODEX_NAMESPACE):
             raise InvalidResponse('Invalid or nonserial function call')
-        if len(arguments.encode()) > COMMAND_BYTES or '\x00' in arguments:
+        # Codex has no size limit on call arguments; only a NUL byte cannot reach an exec.
+        if '\x00' in arguments:
             raise InvalidResponse('Invalid function arguments')
         return item['name'], arguments
     if item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE:

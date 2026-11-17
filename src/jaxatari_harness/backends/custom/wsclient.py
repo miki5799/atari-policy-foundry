@@ -145,10 +145,10 @@ class Connection:
         return bool(first & 0x80), opcode, self._recv(size, deadline)
 
     def message(self, limit, deadline):
-        """The next text message of at most `limit` bytes. Pings are answered."""
+        """The next text message of at most `limit` bytes (any size for None). Pings are answered."""
         parts, total, open_message = [], 0, False
         while True:
-            fin, opcode, data = self._frame(deadline, limit - total)
+            fin, opcode, data = self._frame(deadline, float('inf') if limit is None else limit - total)
             if opcode == 9:
                 self._send(10, data, deadline)
             elif opcode == 10:

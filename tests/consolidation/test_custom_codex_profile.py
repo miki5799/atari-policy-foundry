@@ -96,11 +96,21 @@ class CodexProfileContract(unittest.TestCase):
     def test_no_request_limits_and_codex_context_threshold(self):
         limits = compile_run(codex_config()).contract['learner_limits']
         self.assertFalse(set(context.NOT_IN_CODEX) & set(limits))
-        settings = codex_config()
-        settings['learner']['limits'] = {'requests': 10}
-        with self.assertRaises(ValueError):
-            compile_run(settings)
-        self.assertEqual(compile_run(config()).contract['learner_limits']['requests'], 128)
+        for name in context.NOT_IN_CODEX:
+            settings = codex_config()
+            settings['learner']['limits'] = {name: context.LIMITS[name][0]}
+            with self.assertRaises(ValueError):
+                compile_run(settings)
+        minimal = compile_run(config()).contract
+        self.assertEqual(minimal['learner_limits']['requests'], 128)
+        self.assertEqual(context.limit(minimal, 'response_bytes'), 512 * 1024)
+        self.assertEqual(limits, {})
+        contract = compile_run(codex_config()).contract
+        self.assertEqual((context.limit(contract, 'response_bytes'), context.limit(contract, 'transcript_bytes')),
+                         (None, context.CODEX_TRANSCRIPT_BYTES))
+        # Codex has no size limit on call arguments.
+        big = {'id': 'r', 'status': 'completed', 'output': [call('a', 'exec_command', cmd='x' * 100_000)]}
+        self.assertEqual(context.next_action(big, set(), codex=True)[1][1], 'exec_command')
         # 90 % of gpt-6.1-sol's 272,000-token catalog window, as `auto_compact_token_limit`.
         self.assertEqual(codex_context.compaction_limit('gpt-6.1-sol'), 244_800)
         self.assertEqual(codex_context.context_tokens(100, [{'output': 'x' * 30}]), 100 + 11)  # 43 bytes
