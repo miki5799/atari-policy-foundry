@@ -1,4 +1,10 @@
-"""Classify Responses event messages up to a single terminal event."""
+"""Classify Responses event messages up to a single terminal event.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the retry classification and
+delays (`core/src/responses_retry.rs`, `protocol/src/error.rs` `CodexErr::retry_delay`, the
+`codex-api` error mapping and `model-provider-info` defaults).
+"""
 from dataclasses import dataclass
 import random
 import re

@@ -1,4 +1,11 @@
-"""A serial model/action loop on the existing autonomous broker lifecycle."""
+"""A serial model/action loop on the existing autonomous broker lifecycle.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the retry loop and its
+HTTPS fallback (`core/src/responses_retry.rs`, `core/src/client.rs`) and the code-mode call
+handling (`core/src/tools/code_mode/execute_handler.rs`, `wait_handler.rs`,
+`core/src/tools/handlers/sleep.rs`).
+"""
 from pathlib import Path
 import hashlib
 import itertools

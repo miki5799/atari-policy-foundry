@@ -11,7 +11,10 @@ runs. Capsule, public clients, broker rights, frame accounting, policy freeze
 and separate evaluation follow the shared run contract. Codex and OpenCode stay
 selectable as backends. The timing and order of experiments require their own
 study intervention. The fixed and selectable test horizons are already
-configurable through `tests.frames`.
+configurable through `tests.frames`. The code is the subpackage
+[`backends/custom`](../../src/jaxatari_harness/backends/custom/README.md), whose
+README lists its files, its interfaces to the harness and the Apache-2.0
+attribution of the Codex code it contains.
 
 ## Access on the host machine
 

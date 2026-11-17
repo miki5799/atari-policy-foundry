@@ -1,4 +1,11 @@
-"""ChatGPT plan usage Responses over one persistent WebSocket in a cancellable host process."""
+"""ChatGPT plan usage Responses over one persistent WebSocket in a cancellable host process.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the WebSocket connect
+timeout, stream idle timeout, `generate: false` prewarm, sticky routing token, HTTPS fallback
+and 401 recovery (`core/src/client.rs`, `core/src/session/startup_prewarm.rs`,
+`codex-api/src/endpoint/responses_websocket.rs`, `model-provider-info`).
+"""
 from dataclasses import dataclass
 import http.client
 import json

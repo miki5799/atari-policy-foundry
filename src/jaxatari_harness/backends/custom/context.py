@@ -1,4 +1,9 @@
-"""The complete model-facing logical request, independent of launch credentials and transport framing."""
+"""The complete model-facing logical request, independent of launch credentials and transport framing.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the Responses Lite request
+shape and fields (`core/src/client.rs` `build_responses_request`).
+"""
 import json
 import re
 import uuid

@@ -5,6 +5,13 @@ Restated from `codex-rs` `core/src/unified_exec`, `core/src/tools/handlers/shell
 or its yield time passes; a running command keeps going and is reached again through its
 session ID. Output reaches the model as Codex's plain-text response, middle-truncated by
 approximate tokens (4 bytes each).
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the tool definitions
+(`core/src/tools/handlers/shell_spec.rs`), sessions, output buffer, yields and limits
+(`core/src/unified_exec/`), result texts and objects (`core/src/tools/context.rs`), error texts
+(`core/src/unified_exec/errors.rs`, `core/src/tools/handlers/unified_exec*.rs`) and truncation
+(`utils/string/src/truncate.rs`, `utils/output-truncation/src/lib.rs`).
 """
 import json
 import os
