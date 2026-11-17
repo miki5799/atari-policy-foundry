@@ -10,6 +10,8 @@ dependencies = [
     "numpy",
     "platformdirs",
     "matplotlib",
+    # Imported by JAXAtari's Donkey Kong module; the version of the earlier installation.
+    "pygame==2.6.1",
 ]
 
 [tool.uv]
