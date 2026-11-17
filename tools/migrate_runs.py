@@ -88,7 +88,8 @@ def derive(run):
     if noops in (None, 0):
         startup['activation'] = None  # historical runs had no activation press
     folds = config.get('development_folds') or {}
-    train = folds.get('exploration') or folds.get('train') or []
+    # 4.1.x runs recorded one reusable development pool instead of folds.
+    train = folds.get('exploration') or folds.get('train') or config.get('development_seeds') or []
     validation = [panel for name, panels in folds.items() if name.startswith('validation')
                   for panel in panels]
     panels = {'train': list(train), **({'validation': validation} if validation else {})}
