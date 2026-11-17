@@ -178,7 +178,7 @@ mapping and the provider defaults in `model-provider-info`):
 | Disconnect, reset, protocol violation or timeout after dispatch (`stream_interrupted`, `invalid_stream`, `transport_uncertain`) | Stream retry |
 | No event for 300 s while a response is streaming (`stream_idle_timeout`) | Stream retry |
 | `response.failed` other than the terminal codes below; `response.incomplete` other than `interrupted`; error events with status 5xx, `websocket_connection_limit_reached`, `previous_response_not_found`; `rate_limit_exceeded` and `slow_down` | Stream retry |
-| Connection cannot be opened (`transport_unavailable`) | Connection retry |
+| Connection cannot be opened (`transport_unavailable`); under `codex-0.160` this includes a WebSocket handshake that takes longer than Codex's 15 s connect timeout | Connection retry |
 | `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 (after the one permitted replacement under `codex-0.160`) and 429 | Ends the run with its stop reason |
 
 Stream retries share a budget of five per model request and wait 0.2 s,

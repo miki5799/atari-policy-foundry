@@ -31,7 +31,10 @@ HEADER_BYTES = 512
 REQUEST_HEADER_BYTES = 8192  # a request frame's header line, with the run's request metadata
 # `type`, `previous_response_id`, `generate`, the server's turn state and the start time around the logical request
 WIRE_SLACK = 32 * 1024
-WARMUP_SECONDS = 15  # Codex's websocket connect timeout, which bounds its startup prewarm
+# Codex 0.160's WebSocket connect timeout (`DEFAULT_WEBSOCKET_CONNECT_TIMEOUT_MS`): it bounds every
+# connection handshake and the startup prewarm of the codex-0.160 profile. A timed-out connect is a
+# connection failure and is retried as one.
+CONNECT_SECONDS = 15
 CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
@@ -345,7 +348,7 @@ def _warmup(link, token, request, meta, deadline, emit):
     bounded by the WebSocket connect timeout; a failure discards the connection and the run's
     routing state, and the first request then connects on its own."""
     started = time.monotonic()
-    limit = min(deadline, started + WARMUP_SECONDS)
+    limit = min(deadline, started + CONNECT_SECONDS)
     prefix = request['input'][:meta['warmup_items']]
     sent = b''
     outcome = 'failed'
@@ -387,8 +390,9 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
         link.drop()
     opened = link.connection is None
     if opened:
+        limit = deadline if meta is None else min(deadline, time.monotonic() + CONNECT_SECONDS)
         try:
-            link.connect(token, deadline, meta)
+            link.connect(token, limit, meta)
         except wsclient.Rejected as error:
             return _rejected(error)
         except (OSError, wsclient.ProtocolError):
