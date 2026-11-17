@@ -13,8 +13,9 @@ Interpreter: `.local/jaxatari/venv`, an editable install of
 `.local/jaxatari/upstream` whose `jaxatari` sources are byte-identical to the
 `c805a3db` package that `jaxatari-setup` locks. Four replays (Frostbite, Seaquest
 v4.1.4, King Kong A3, Seaquest A2 at 0.25) were repeated in the locked
-environment with the same exact matches. That environment cannot import Donkey
-Kong yet: `pygame` is missing from `uv.lock`.
+environment with the same exact matches. After `pygame` 2.6.1 was added to the
+lock (17 November), two Donkey Kong replays (A2 at 0.25 and v4.1.2-20M) matched
+exactly in the locked environment too.
 
 ## One run per game and observation-code version
 

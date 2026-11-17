@@ -64,10 +64,7 @@ that uses each of these qualifies it.
   the first real run on new main qualifies them. The branch removed the
   evaluation transfer option (`evaluation.upstream_commit`); a policy is now
   evaluable only on the simulator commit it learned with. Restoring transfer
-  for modified-game studies is a pending scope decision. **Blocks evaluation of every Donkey Kong
-  policy** (locally and on remote runners): `pygame` is missing from `uv.lock`,
-  and JAXAtari's Donkey Kong module imports it, so `.venv` cannot load the game
-  (checked 17 November on main; the old installation can).
+  for modified-game studies is a pending scope decision.
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
@@ -124,7 +121,7 @@ the old interpreter, see above).
   evaluation episodes replay exactly for every game and observation-code
   version, and the real evaluation path runs on migrated copies
   ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
-  Open: when to apply (after this branch merges and `pygame` is locked), which
+  Open: when to apply (after this branch merges and `uv sync --locked` in the primary checkout), which
   runs to delete, and the JAXtari v0.2.0 migration (#15), which changes
   Seaquest and Ms. Pac-Man dynamics: historical policies of those games must be
   evaluated on `c805a3d` before it, or evaluation must keep that simulator.
