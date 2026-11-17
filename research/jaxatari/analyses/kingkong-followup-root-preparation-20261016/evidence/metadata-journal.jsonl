@@ -1,5 +1,0 @@
-{"case":{"case_id":"original-policy-A"},"event":"case_started","recorded_monotonic":1.0,"sequence":0}
-{"case":{"case_id":"original-policy-A"},"event":"case_finished","recorded_monotonic":2.0,"sequence":1}
-{"case":{"case_id":"original-policy-B"},"event":"case_started","recorded_monotonic":3.0,"sequence":2}
-{"case":{"case_id":"original-policy-B"},"event":"case_finished","recorded_monotonic":4.0,"sequence":3}
-{"case":{"case_id":"original-policy-A"},"event":"case_started","recorded_monotonic":5.0,"sequence":4}

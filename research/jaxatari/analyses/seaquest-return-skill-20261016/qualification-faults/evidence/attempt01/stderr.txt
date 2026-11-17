@@ -1,8 +1,0 @@
-test_runtime_primary_survives_both_implicit_stream_closes (__main__.TargetedFaults.test_runtime_primary_survives_both_implicit_stream_closes) ... ok
-test_worker_close_is_technical_cleanup_failure_not_reporting_failure (__main__.TargetedFaults.test_worker_close_is_technical_cleanup_failure_not_reporting_failure) ... ok
-test_writer_after_effect_leaves_no_successor_authority (__main__.TargetedFaults.test_writer_after_effect_leaves_no_successor_authority) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.009s
-
-OK
