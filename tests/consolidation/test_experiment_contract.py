@@ -503,3 +503,24 @@ assert.equal(calls, 4);
                     assessments.reserve(
                         {'metric': 'episode_return', 'starts': {'panel': [seed_after_reserve + 10]}},
                         directory, 'toy-unallocated-panel', python=sys.executable)
+
+                # Issue #22: dynamic persistent queue shared across local and remote/Colab workers.
+                from jaxatari_harness.remote import parse_remote_spec
+                self.assertEqual(parse_remote_spec('ubuntu-24.04'), ('github-actions', 'ubuntu-24.04'))
+                self.assertEqual(parse_remote_spec('github:macos-15'), ('github-actions', 'macos-15'))
+                self.assertEqual(parse_remote_spec('colab:cpu'), ('colab', 'cpu'))
+                q_eval_1 = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-queue-1', python=sys.executable)
+                q_eval_2 = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-queue-2', python=sys.executable)
+                q_file = root / '.runs/_control/evaluation-queue.json'
+                q_state = assessments.enqueue([panel_eval, q_eval_1, q_eval_2], status_file=q_file)
+                self.assertEqual([Path(c['directory']).name for c in q_state['completed']], ['toy-panel-retry'])
+                self.assertEqual([Path(p).name for p in q_state['pending']], ['toy-queue-1', 'toy-queue-2'])
+                claimed_remote = assessments.claim_next(worker='remote:ubuntu-24.04', status_file=q_file)
+                claimed_local = assessments.claim_next(worker='local', status_file=q_file)
+                self.assertEqual(claimed_remote.name, 'toy-queue-1')
+                self.assertEqual(claimed_local.name, 'toy-queue-2')
+                self.assertIsNone(assessments.claim_next(worker='remote:colab', status_file=q_file))
