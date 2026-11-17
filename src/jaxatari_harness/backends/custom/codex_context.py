@@ -34,6 +34,21 @@ def base_instructions(model):
     return _catalog_model(model)['model_messages']['instructions_template']
 
 
+def compaction_limit(model):
+    """Codex 0.160's auto-compaction threshold (`ModelInfo::auto_compact_token_limit`): 90% of
+    the catalog context window, which lies below the 95% effective window. Codex compacts once
+    the context reaches it; this profile has no compaction, so the run ends there instead."""
+    return _catalog_model(model)['context_window'] * 9 // 10
+
+
+def context_tokens(last_total_tokens, items_since):
+    """Codex 0.160's `get_total_token_usage`: the last response's reported `total_tokens` plus
+    an estimate of the items added since (model-visible bytes / 4, rounded up), with the
+    items' serialized JSON standing in for Codex's model-visible byte estimate."""
+    estimate = sum(len(json.dumps(item, separators=(',', ':')).encode()) for item in items_since)
+    return last_total_tokens + (estimate + 3) // 4
+
+
 def _denied(identity):
     return [('path', str(Path(identity['base_prefix']) / 'lib/python3.12/site-packages')),
             ('glob', '/private/tmp/**'), ('glob', '/tmp/**')]

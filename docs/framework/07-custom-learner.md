@@ -225,12 +225,21 @@ work of the backend and then captures the selected policy in the private area.
 
 | `learner.limits` | Default | Meaning |
 |---|---:|---|
-| `requests` | 128 | Number of model requests; retries of one request count once |
-| `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message |
+| `requests` | 128 | Number of model requests; retries of one request count once (`minimal` only) |
+| `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message (`minimal` only) |
 | `response_bytes` | 512 KiB | Received event-message bytes (plus one newline each) up to the terminal event |
 | `tool_seconds` | 30 | Runtime per shell call (`minimal`) |
 | `tool_output_bytes` | 48 KiB | Captured combined shell output (`minimal`) |
 | `transcript_bytes` | 64 MiB | Private JSONL evidence per run |
+
+Like Codex 0.160, the `codex-0.160` profile has no request count or request
+size limit. Its context is bounded in tokens as in Codex: before each further
+request the learner counts the last response's reported `total_tokens` plus an
+estimate of the tool output added since (serialized bytes / 4). Codex compacts
+the history once this reaches 90 % of the catalog context window (244,800 of
+272,000 tokens for `gpt-6.1-sol`). The custom learner has no compaction, so the
+run ends there with `learner_stop_reason` `context_window_limit`. Observed Codex
+runs have not reached this threshold.
 
 `budget.seconds` additionally bounds the learning run. Tool timeout and output
 limit end the respective tool process and produce a marked tool value. A

@@ -93,6 +93,18 @@ class CodexProfileContract(unittest.TestCase):
         with self.assertRaises(context.InvalidResponse):
             context.next_action({'output': [shell]}, set(), codex=True)
 
+    def test_no_request_limits_and_codex_context_threshold(self):
+        limits = compile_run(codex_config()).contract['learner_limits']
+        self.assertFalse(set(context.NOT_IN_CODEX) & set(limits))
+        settings = codex_config()
+        settings['learner']['limits'] = {'requests': 10}
+        with self.assertRaises(ValueError):
+            compile_run(settings)
+        self.assertEqual(compile_run(config()).contract['learner_limits']['requests'], 128)
+        # 90 % of gpt-6.1-sol's 272,000-token catalog window, as `auto_compact_token_limit`.
+        self.assertEqual(codex_context.compaction_limit('gpt-6.1-sol'), 244_800)
+        self.assertEqual(codex_context.context_tokens(100, [{'output': 'x' * 30}]), 100 + 11)  # 43 bytes
+
 
 @unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
 class CodexProfileLifecycle(unittest.TestCase):
@@ -100,6 +112,15 @@ class CodexProfileLifecycle(unittest.TestCase):
 
     def outputs(self, transcript):
         return {row['call_id']: row['model_history_output'] for row in transcript if row['kind'] == 'tool_result'}
+
+    def test_run_ends_where_codex_would_compact(self):
+        near = {'input_tokens': 244_000, 'output_tokens': 790, 'total_tokens': 244_790}  # +~30 for the tool output
+        transport = Scripted(response(call('first', 'exec_command', cmd='printf ok'), usage=near),
+                             response(DONE))
+        run, result, transcript = self._run(compile_run(codex_config()), transport, 'context')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'context_window_limit')
+        self.assertEqual(len(transport.requests), 1)
+        self.assertEqual(len([r for r in transcript if r['kind'] == 'tool_started']), 1)
 
     def test_unified_exec_sessions_stdin_and_errors(self):
         transport = Scripted(

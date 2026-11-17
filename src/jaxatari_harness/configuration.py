@@ -101,7 +101,8 @@ def _learner(config, contract):
                                 'profile'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
     if backend == 'custom':
-        from .backends.custom.context import ROUTE, LIMITS, RETRIES, PROFILES, DEFAULT_PROFILE, allowed_model
+        from .backends.custom.context import (ROUTE, LIMITS, NOT_IN_CODEX, RETRIES, PROFILES, DEFAULT_PROFILE,
+                                              allowed_model)
         _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile'},
                 {'model', 'reasoning'}, label='custom learner')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
@@ -112,9 +113,11 @@ def _learner(config, contract):
                             'learner.reasoning')
         _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
         custom_limits = options.get('limits', {})
-        _object(custom_limits, LIMITS, label='learner.limits')
+        allowed_limits = {name: bounds for name, bounds in LIMITS.items()
+                          if learner_profile == 'minimal' or name not in NOT_IN_CODEX}
+        _object(custom_limits, allowed_limits, label='learner.limits')
         limits = {}
-        for name, (default, minimum, maximum) in LIMITS.items():
+        for name, (default, minimum, maximum) in allowed_limits.items():
             value = custom_limits.get(name, default)
             if type(value) is not int or not minimum <= value <= maximum:
                 raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')

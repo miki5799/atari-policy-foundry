@@ -21,6 +21,10 @@ LIMITS = {
     'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
     'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
 }
+# Codex 0.160 has neither a request count limit nor a request size limit; its context is
+# bounded by the model's token window (`codex_context.compaction_limit`). The `codex-0.160`
+# profile therefore has neither; `minimal` contracts keep both.
+NOT_IN_CODEX = ('requests', 'request_bytes')
 
 INSTRUCTIONS = (
     'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '

@@ -3,8 +3,7 @@
   "learner": {
     "backend": "custom",
     "model": "gpt-6.1-sol",
-    "reasoning": "xhigh",
-    "limits": {"requests": 64}
+    "reasoning": "xhigh"
   },
   "tools": "free",
   "starts": {"train": 2, "validation_panels": 0},

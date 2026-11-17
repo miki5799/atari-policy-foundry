@@ -1,6 +1,7 @@
 """A serial model/action loop on the existing autonomous broker lifecycle."""
 from pathlib import Path
 import hashlib
+import itertools
 import shlex
 import sys
 import time
@@ -172,12 +173,22 @@ class CustomBackend:
         try:
             with Transcript(private, limits['transcript_bytes']) as transcript:
                 reason = 'request_limit'
-                for index in range(1, limits['requests'] + 1):
+                # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
+                indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
+                if codex:
+                    from .codex_context import compaction_limit, context_tokens
+                    context_limit = compaction_limit(contract['model'])
+                self.last_total_tokens = 0
+                for index in indexes:
                     if time.time() >= broker.deadline:
                         reason = 'wall_deadline'
                         break
+                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[-1:]) >= context_limit:
+                        # Where Codex 0.160 would compact before its next request.
+                        reason = 'context_window_limit'
+                        break
                     body = context.wire(context.request(contract, history, session))
-                    if len(body) > limits['request_bytes']:
+                    if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
                     reason, items, action = self._model(body, session, index, transcript, limits, broker, used_calls)
@@ -284,6 +295,9 @@ class CustomBackend:
                 reason = 'invalid_response'
         payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
         observed_usage = response_usage(response, self.synthetic)
+        if items is not None:
+            total = ((response or {}).get('usage') or {}).get('total_tokens')
+            self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
             transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
