@@ -1,0 +1,161 @@
+{
+  "actual_game_frames": 0,
+  "actual_reservations": 0,
+  "auth_imports": 0,
+  "base_foundation": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "errors": [],
+  "external_provider_requests": 0,
+  "facts": {
+    "capture": [
+      {
+        "complete_provider_transport": null,
+        "drain_threads_stopped": true,
+        "error_type": null,
+        "status": "drained",
+        "stderr_bytes": 4,
+        "stdout_bytes": 32
+      },
+      {
+        "complete_provider_transport": null,
+        "drain_threads_stopped": true,
+        "error_type": "TelemetryQuotaError",
+        "status": "failed_prefix_incomplete",
+        "stderr_bytes": 4,
+        "stdout_bytes": 32
+      }
+    ],
+    "cleanup": {
+      "descriptor_closed_after_unlock_failure": true,
+      "primary_owner_preserved": true,
+      "primary_save_preserved": true
+    },
+    "disk": {
+      "exclusive_reservation": false,
+      "output_created": false,
+      "pre_auth": true,
+      "pre_registry_open": true
+    },
+    "identity": {
+      "freeze_uses_validated_composition": true,
+      "reservation_fields_checked": [
+        "telemetry_revision",
+        "telemetry_contract",
+        "telemetry_contract_sha256",
+        "telemetry_source_closure"
+      ],
+      "runtime_byte_drift_rejected": 4
+    },
+    "layout": {
+      "dangling_log_alias_rejected": true,
+      "unresolved_temp_rejected_pre_auth": true
+    },
+    "quota_before_effect": {
+      "admitted_event_slots": 8,
+      "fold_claims": 0,
+      "poisoned": true,
+      "receipts": 0,
+      "replies": 0,
+      "synthetic_units": 0
+    },
+    "quotas": {
+      "byte": {
+        "admitted_event_slots": 3,
+        "charged_max_event_bytes": 49152,
+        "observed_log_bytes": 1477,
+        "streams": 1,
+        "unused_slots_refunded": false
+      },
+      "event": {
+        "admitted_event_slots": 3,
+        "charged_max_event_bytes": 49152,
+        "observed_log_bytes": 1477,
+        "streams": 1,
+        "unused_slots_refunded": false
+      },
+      "reopen": {
+        "admitted_event_slots": 11,
+        "charged_max_event_bytes": 180224,
+        "observed_log_bytes": 0,
+        "streams": 2,
+        "unused_slots_refunded": false
+      }
+    },
+    "replay": {
+      "before_reopen_admission": {
+        "admitted_event_slots": 9,
+        "charged_max_event_bytes": 147456,
+        "observed_log_bytes": 9375,
+        "streams": 1,
+        "unused_slots_refunded": false
+      },
+      "charged_toy_units": 4,
+      "fold_consumed": 1,
+      "provider_requests": null,
+      "replays": 1,
+      "settlements": 1
+    },
+    "selection": {
+      "composition_fields": 22,
+      "pre_cli_drift_rejected": [
+        "telemetry_revision",
+        "telemetry_contract",
+        "telemetry_contract_sha256",
+        "telemetry_source_closure"
+      ],
+      "private_exported": false,
+      "public_files": [
+        "AGENTS.md",
+        "RUN.md",
+        "GAME.md",
+        "TOOLS.md",
+        "lab.py",
+        "environment.py"
+      ],
+      "unselected_fields": 18
+    },
+    "sink_fault": {
+      "known_charge": 4,
+      "known_observed": 4,
+      "original_error_preserved": true,
+      "reopen_interrupted": true,
+      "rerun": false,
+      "success_reply": false
+    }
+  },
+  "failures": [],
+  "limitations": [
+    "Conservative event slots can bind before learning-frame ceiling.",
+    "Disk admission is a current-space check, not an exclusive multi-run reservation.",
+    "Native byte prefix completeness does not establish complete provider traffic or usage.",
+    "Telemetry is not atomic with effects; known budget/folds/history remain authoritative.",
+    "No O17 production resume/natural completion or Pi live-v2 integration."
+  ],
+  "o18_component": "bb9074e7244f0494706529cbd56c95258eba8e1d",
+  "real_model_requests": 0,
+  "schema": "a32-foundation-telemetry-qualification-v1",
+  "scope": "Actual local Python/SQLite/FakeRuntime, bounded native byte subprocesses, disabled exports, synthetic reservation documents and read-only source gates. No production CLI/model/Pi/runtime/game evaluation or resource-capacity promise.",
+  "source_commit": "9ecb998bc38ad936d00989627d6b5ee6e1ec9a1b",
+  "source_hashes": {
+    "research/jaxatari/scaffolds/common/broker.py": "7b57965b3a2a929bbc2b7a950de3980c3df8394191cf92733815f16d61fda2af",
+    "research/jaxatari/scaffolds/common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+    "research/jaxatari/scaffolds/common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+    "research/jaxatari/scaffolds/common/supervisor.py": "ca3a2a37d0cbc6e854ecca4ff82f220728a859e2b38753d4522b49defc3537bc",
+    "research/jaxatari/scaffolds/common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+    "research/jaxatari/scaffolds/common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py": "d909633a7023979855c55238576b32ac4a65c6852fed6155e35cb4608c8a39bd",
+    "research/jaxatari/scaffolds/common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+    "research/jaxatari/scaffolds/prepare.py": "787602b4b0c2a8f6b1245ed41fca05f8bbbe2bde19bd4e68885b7910e3268a9a",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/CONTRACT.md": "eeacf8d24e2117856a8fb783701f0b2e27206ec1d1bdbc6f27328e44c5c94eb2",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/qualify.py": "c80b139c47651abd8a5969356e15c5a5a96edb2008d81bfb4bd704ec7ebb02f2",
+    "research/jaxatari/scaffolds/telemetry_foundation_checks/test_adoption.py": "cba8eacbdbfe0002b2b64520e749dfb1f255bcfde07691a62698645beca40522"
+  },
+  "status": "passed",
+  "tests_run": 10,
+  "unchanged_semantic_source_hashes": {
+    "durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+    "experiments.py": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+    "result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+    "storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891"
+  }
+}

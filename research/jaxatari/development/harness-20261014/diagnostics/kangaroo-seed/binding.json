@@ -1,0 +1,33 @@
+{
+  "diagnostic_id": "harness-kangaroo-seed-diagnosis-20261014",
+  "game": "kangaroo",
+  "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+  "runtime_manifest_sha256": "79f94536f64bafee576fca1ee48980899b990e86604c6279262691d874812d4d",
+  "broker_sha256": "b217e52de7d34435aecfa0377783d72be42ec703799b8f76dfca2477c23b550f",
+  "capsule_manifest_sha256": "80969384450116d603ca44c28e4004069f1242541ef6e71a7d3da0e4a8183b4e",
+  "root_runtime_qualification_sha256": "8e24db98df3036032720b5bd2eaad6fd56e187bc98610789fe24bbf4407b4185",
+  "seeds": [
+    100001791,
+    100001792,
+    100001793
+  ],
+  "action_repeat": 4,
+  "max_decisions": 512,
+  "repeats": 2,
+  "max_native_frames": 24576,
+  "startup_noop_frames": 0,
+  "ledger_revision": "eee7627c4498a4f4384817c2d2d5e2c6690a15a8",
+  "diagnostic_wall_safety_seconds": 600,
+  "registry_record": "harness-kangaroo-seed-diagnosis-20261014",
+  "execution_authorized": true,
+  "status": "frozen",
+  "runner_sha256": "e47f79543fb6628e9e66ed213e295c49ff086cf682c365624a19714f0ba088c5",
+  "runner_source_commit": "a1338908e908a89a1f1895ec6c8ddc63fecc9dda",
+  "coordinator_driver_sha256": "5528bfcba9c4ba9571b33443ce11ad61de2fb056b02526fc1b2be23b1c660bf4",
+  "reservation_sha256": "5d23ce2dae9cc034279cd7fa12dc16cd326f96f150995df9a3702cfc1cf9d6ce",
+  "config_sha256": "f9ff19744e103988072bf4d53c0a609ee91a4e7ef9af15191d2786116f5e2092",
+  "protected_reserved_unused_seeds": [
+    100001794,
+    100001795
+  ]
+}

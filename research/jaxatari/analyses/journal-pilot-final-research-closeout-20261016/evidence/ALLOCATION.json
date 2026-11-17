@@ -1,0 +1,44 @@
+{
+  "B1": {
+    "state": "allocated",
+    "seeds": [
+      100001806,
+      100001807,
+      100001808,
+      100001809
+    ],
+    "root_reservation_sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+    "actual_run_ids": {
+      "control": "kingkong-journal-v3-b1-control-20261016-01",
+      "journal_instruction": "kingkong-journal-v3-b1-journal-20261016-01"
+    }
+  },
+  "B2": {
+    "state": "allocated",
+    "seeds": [
+      100001810,
+      100001811,
+      100001812,
+      100001813
+    ],
+    "root_reservation_sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+    "actual_run_ids": {
+      "control": "kingkong-journal-v3-b2-control-20261016-01",
+      "journal_instruction": "kingkong-journal-v3-b2-journal-20261016-01"
+    }
+  },
+  "B3": {
+    "state": "allocated",
+    "seeds": [
+      100001814,
+      100001815,
+      100001816,
+      100001817
+    ],
+    "root_reservation_sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+    "actual_run_ids": {
+      "control": "kingkong-journal-v3-b3-control-20261016-01",
+      "journal_instruction": "kingkong-journal-v3-b3-journal-20261016-01"
+    }
+  }
+}

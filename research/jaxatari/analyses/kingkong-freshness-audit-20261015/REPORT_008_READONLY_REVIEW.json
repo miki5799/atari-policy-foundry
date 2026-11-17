@@ -1,0 +1,117 @@
+{
+  "checks": {
+    "kernel": "EPERM occurred before own child launch; libproc component stays unqualified/parked; no adopted kernel retry.",
+    "o07": "Original plan requires versioned finite investigated-game findings. Reproduction and measured relevant fixed-action variation satisfy that scope; global seed diversity/independent learner variance are not asserted.",
+    "o08": "Policy was run only onR; no policyA/B comparison or adaptation benefit is claimed; O08 remains open.",
+    "o27": "Nine-game role/question/variation/readiness/cost/limit/revision-trigger matrix matches OriginalO27 completion criterion and is explicitly adopted by Root; this planning deliverable requires no extra gameframes or prior completion ofO03/O08/O24.",
+    "o27_limits": "KingKong core, Pong not-ready reactive extension, optional DonkeyKong replication; six-game cohort stays exploratory, O03 equality and O24 binding remain open, no externalALE/globalbenchmark claim.",
+    "phase_costs": "Six4096-frame/1024-decision horizons;24576 charged/observed/completed;6144 reservation rows;0uncertainty,models,auth,newlearners.",
+    "phase_returns": [
+      475,
+      475,
+      475,
+      0,
+      0,
+      50
+    ],
+    "portable_raw_hashes": "ROOT_RESULT/HOST_RESULT/ROOT_CLAIM/execution-receipt bytes checked against ROOT_NATIVE_REVIEW. No new raw trajectory scan or recomputation by reviewer.",
+    "reproduction": "Root bound equal threeR trace hashes and equal twoA hashes; Bsingle stays explicit.",
+    "reservation_and_authority": "Report chronology matches c18c9de pre/post allocation review and committed5d193c7 before game effect; consumed development starts and unused guards remain explicit.",
+    "scope": "No additional closure, all-games, global determinism or final-superiority completion gate is invented.",
+    "seaquest": "35c Toy/JAX128syntheticunits stay0gameframes. Metadata fixes f4d/27e and source reviewa31d remain separate; actual native continuation/freeze/reservation not done at report cut.",
+    "variation": "Root review records Princess-only firstdiff90, bombdiff152 and predeclared relevant exposureA336/B352 with dx0/dy24 and common following observation; no collision/feedback/learner inference."
+  },
+  "decision": "no-required-factual-count-or-scope-fix",
+  "input_hashes": {
+    "PROJECT_STATE.md": {
+      "bytes": 236400,
+      "sha256": "4d173cf6b07382df7371c228fa8171961a44932b5c8b034d7bf1e6583bfc7dd9"
+    },
+    "consolidation/CONSUMED_PANELS.json": {
+      "bytes": 683159,
+      "sha256": "aa666290fbfebd00ad368a71087d8f8754020f1a7ed936835235edfa02e3fcef"
+    },
+    "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md": {
+      "bytes": 43050,
+      "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996"
+    },
+    "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json": {
+      "bytes": 18468,
+      "sha256": "4f6ed840a7cb7f28016e8f085c578a016e14d8412db64f50ae54d121799e2074"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kernel-snapshot-attempt01/ROOT_REVIEW.json": {
+      "bytes": 912,
+      "sha256": "2918dcdbdaee12dcae25865d53d97fa7a5faa1236544f89b75f4aa8233dbfeaa"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/HOST_RESULT.json": {
+      "bytes": 1330,
+      "sha256": "5dae93b35b3186d9cf9acf65f1c58ffbcaa9b0a274ed72ba35ae45fd6870b228"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json": {
+      "bytes": 1279,
+      "sha256": "01d1d2656d6f945276e6d884f0ece24afc60e6c19d08ab54dd7f57ba456130f0"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_CLAIM.json": {
+      "bytes": 164,
+      "sha256": "90042338745bd546961b13d3a0ef8d0812e3e40d14aed2e729e0cca95bf21654"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_NATIVE_REVIEW.json": {
+      "bytes": 4498,
+      "sha256": "ed1609835916358917ab014050638a1f69c321a0b153e2d02d7dea5026be7467"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/ROOT_RESULT.json": {
+      "bytes": 2178,
+      "sha256": "bde004e9a6c98646f6b701629d421e68fc1b248f5e083195259f96d9cc78e245"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/execution-receipt.json": {
+      "bytes": 865,
+      "sha256": "303f2fbaba30e1e122e97a23b789983b2362dcbf572fab716fade228c07d9867"
+    },
+    "research/jaxatari/development/harness-20261014/reports/REPORT_008.md": {
+      "bytes": 11062,
+      "sha256": "ba5f3ea8a6ee1faeaff19ec96177030f7d50b29b8882d6c1336b839c86959770"
+    },
+    "research/jaxatari/development/harness-20261014/status.json": {
+      "bytes": 37595,
+      "sha256": "7e639f3b3288f7be59f8689278ea18964f57c72d1b081fdc84a6acc61cb693dd"
+    }
+  },
+  "limits": [
+    "This record reviews the exact identified draft bytes; later report changes need their own attribution.",
+    "The reviewer did not rerun the native series, qualification workers, analyzer or full freeze; the report is checked against bound retained records and original completion criteria."
+  ],
+  "open_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "O08",
+    "O13",
+    "O15",
+    "O17",
+    "O20",
+    "O24"
+  ],
+  "point_count": 27,
+  "prior_own_source_review_commit": "a31d24ff79cc28a479eb3402613f7f79a19c4c78",
+  "recorded_at_utc": "2026-10-16T11:20:39.631056+00:00",
+  "required_corrections": [],
+  "research_matrix_commit": "91ae644efc507d26d683d96d228bc564580ebed2",
+  "review_actions": {
+    "auth_access": 0,
+    "file_json_git_reads": true,
+    "native_gameframes": 0,
+    "new_tests": 0,
+    "provider_requests": 0,
+    "registry_writes": 0,
+    "reservations": 0,
+    "root_edits": 0,
+    "runtime_imports": 0,
+    "workers": 0
+  },
+  "reviewed_document": "research/jaxatari/development/harness-20261014/reports/REPORT_008.md",
+  "reviewed_document_sha256": "ba5f3ea8a6ee1faeaff19ec96177030f7d50b29b8882d6c1336b839c86959770",
+  "reviewed_document_state": "uncommitted Root draft after explicit O27 adoption; historical cuts retain their original scope",
+  "reviewed_root_head": "5d193c7e75ff81c8bc1e4d22814aa8debe25f857",
+  "schema": "report-008-readonly-scope-review-v1",
+  "verified_count": 18
+}

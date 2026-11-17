@@ -1,0 +1,29 @@
+{
+  "changed_driver_function_asts": [
+    "execute"
+  ],
+  "foundation_git_records_sha256": "8e7f5b087b43d4717eb7f5ed9559f57ba82bec629734bc658ed00a5e6df49e54",
+  "inputs_outer_byte_identical": true,
+  "previous_source": "267c6bff230df9f9fa8f4e096fafd6812e280ac1",
+  "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+  "source_hashes": {
+    "CONTRACT.md": "f4aaa6f3371a83f51f1d21cebb47971b1de9592a051c49a3df301a9b42f2dd56",
+    "driver.py": "11043a06fc3c366a2d930eede50fb979b7f54f6ce8c1269eebcb201f3ea166b9",
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+    "qualify_errors.py": "02ee0792ae2d4f70881bb7ecbaaff7b2553da80ac98929d6f46ce56ef924d6d7"
+  },
+  "unchanged_driver_function_asts": [
+    "account",
+    "client_arguments",
+    "client_preflight",
+    "host",
+    "main",
+    "registry_change",
+    "retain_failure",
+    "validate_authority_header",
+    "validate_registry_claim",
+    "verify_authority"
+  ],
+  "unchanged_foundation_git_records": 138
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "followup-terminal-metadata-normalization-v1",
+  "at": "2026-10-16T12:49:51.365448+00:00",
+  "diagnostic_id": "harness-kingkong-policy-followup-20261016",
+  "registry_before_sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+  "registry_planned_after_sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+  "root_result_sha256": "a8bdaa74d469de654e2a4e540e9401b27bcf5a019318a8dcdfd372479ddfc64f",
+  "original_root_terminal_receipt_sha256": "a3dcb2af3c902d76ac1107015c34b01a341606011ac19c37326a0d7b768f492e",
+  "original_root_terminal_receipt_registry_scope": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+  "preserved_allocation_snapshot": {
+    "state": "reserved-unused",
+    "native_frames": 0,
+    "runtime_started": false
+  },
+  "current_fields": {
+    "state": "consumed-terminal",
+    "native_frames": 8192,
+    "runtime_started": true
+  },
+  "helper_sha256": "3427021e8b3c154e7cfedc79a9c48133e332557619c247e57a014ed5557369b0",
+  "new_game_frames": 0,
+  "new_seed_allocations": 0,
+  "new_runs": 0,
+  "source_runtime_model_auth_effects": 0,
+  "status": "terminal-metadata-normalized-no-new-execution",
+  "registry_after_sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+  "run_count": 148,
+  "next_seed": 100001806,
+  "existing_lock_exclusive": true,
+  "all_other_records_and_accounting_unchanged": true,
+  "historical_receipts_unchanged": true
+}

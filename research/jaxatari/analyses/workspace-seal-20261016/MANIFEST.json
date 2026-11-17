@@ -1,0 +1,70 @@
+{
+  "files": {
+    "RESULT.json": {
+      "bytes": 3195,
+      "sha256": "ea7b00b6c89fff420feebcbe21f4bdd09990e67feaf4c4d34066475adee59022"
+    },
+    "RESULT.md": {
+      "bytes": 3888,
+      "sha256": "1f2f98eb0c1b967fa071d8261122fe117a7028f6b4c22db5dd227ae7d277385d"
+    },
+    "SOURCE_COMPARISON.json": {
+      "bytes": 24973,
+      "sha256": "8809ccd4af053b018ff1bda783efbe82631cd9262b62ddf9aa6cd1853a36840e"
+    },
+    "evidence/attempt01/qualification.json": {
+      "bytes": 3334,
+      "sha256": "543a852777d743203ff846cb899c170b474121134e0297e50f01293e9cd862bd"
+    },
+    "evidence/attempt01/unittest.log": {
+      "bytes": 3101,
+      "sha256": "36e40de196b750633e0289725ca62905ab5c7de8c741a361897ccafd895df4e9"
+    },
+    "evidence/attempt02/qualification.json": {
+      "bytes": 1690,
+      "sha256": "af42f1ccf2890a0fdea491015dfd9eb9aea44d636c30c86202bd6e1fa95e0efd"
+    },
+    "evidence/attempt02/unittest.log": {
+      "bytes": 246,
+      "sha256": "bcdb8efe7ef5d42a7893db2c92d9973949792f06883ccea0db47da961c276fbb"
+    },
+    "evidence/example-workspace-manifest.json": {
+      "bytes": 4615,
+      "sha256": "7dcd4ec995f8fbe6c7978fc82c74757c3f6464bca1b3dec68db9e87a84b067bb"
+    },
+    "prepared-export/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "21812b1980583d124f0f98b19c2718f258e306a6934a9395aba7212923acede7"
+    },
+    "prepared-export/capsule/AGENTS.md": {
+      "bytes": 143,
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7"
+    },
+    "prepared-export/capsule/GAME.md": {
+      "bytes": 2584,
+      "sha256": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba"
+    },
+    "prepared-export/capsule/RUN.md": {
+      "bytes": 1753,
+      "sha256": "c16eb648bbf0ff906bda6a6b53b44017ee5f06752a77d7d968cf55919015f1af"
+    },
+    "prepared-export/capsule/TOOLS.md": {
+      "bytes": 12393,
+      "sha256": "4aaf3617d42377c319f279329f3fd35326f77caf0b542882c0332249cf9a40a8"
+    },
+    "prepared-export/capsule/environment.py": {
+      "bytes": 7178,
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7"
+    },
+    "prepared-export/capsule/lab.py": {
+      "bytes": 5721,
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91"
+    },
+    "prepared-export/config.json": {
+      "bytes": 11880,
+      "sha256": "58f2ccd1e58331a9d198f293a30a145aa90c879b7b1f786f3498d1667326a936"
+    }
+  },
+  "qualified_source": "792c2f561e5987ac96d2f0313dc78110dd6ff3d3",
+  "schema": "workspace-seal-evidence-manifest-v1"
+}

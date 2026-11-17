@@ -1,0 +1,91 @@
+{
+  "base_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "qualification_source_commit": "aafd398a6242f7f8fff9ff9e593398d1cd3cce47",
+  "unchanged_files": {
+    "research/jaxatari/policy_process.py": {
+      "foundation_sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "selected_sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "byte_identical": true
+    },
+    "research/jaxatari/policy_worker.py": {
+      "foundation_sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "selected_sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/learner-model-catalog.json": {
+      "foundation_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "selected_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/learner-context-qualification.json": {
+      "foundation_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "selected_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/runtime.py": {
+      "foundation_sha256": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+      "selected_sha256": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/learner_runtime.py": {
+      "foundation_sha256": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+      "selected_sha256": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/learner_context.py": {
+      "foundation_sha256": "591db31868bdab8b49af23a03c225acef66d94d7cddb2529fd165ebfaa4414ef",
+      "selected_sha256": "591db31868bdab8b49af23a03c225acef66d94d7cddb2529fd165ebfaa4414ef",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/learner_session.py": {
+      "foundation_sha256": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+      "selected_sha256": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/broker.py": {
+      "foundation_sha256": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+      "selected_sha256": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/durable_broker.py": {
+      "foundation_sha256": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "selected_sha256": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/experiments.py": {
+      "foundation_sha256": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+      "selected_sha256": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/evaluations.py": {
+      "foundation_sha256": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+      "selected_sha256": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/folds.py": {
+      "foundation_sha256": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+      "selected_sha256": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/storage_contract.py": {
+      "foundation_sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "selected_sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/scoring_contract.py": {
+      "foundation_sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+      "selected_sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/result_contract.py": {
+      "foundation_sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "selected_sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "byte_identical": true
+    },
+    "research/jaxatari/scaffolds/common/process_tree.py": {
+      "foundation_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "selected_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "byte_identical": true
+    }
+  }
+}

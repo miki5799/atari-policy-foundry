@@ -1,0 +1,1619 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-14",
+  "timezone": "Europe/Berlin",
+  "base_commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+  "input": {
+    "path": "outputs/chat-inventory-20261013/harness-scaffolds-open-points.json",
+    "sha256": "19c619b2e39c5dd99d3b53186f9a4ad06a1e8f6e44a44ac112015c33d4eb18d1",
+    "original_date": "2026-10-13",
+    "count": 27
+  },
+  "scope": "Coordinator repository/source/artifact audit. No discovery context, implementation changes, new inference, game execution, reservations or panel consumption.",
+  "status_definitions": {
+    "done": "The named requirement is satisfied within its explicitly stated reporting/contract/result scope; not a universal readiness claim.",
+    "partial": "Implemented evidence or results exist, but an identified remainder or current runtime gate remains.",
+    "open": "The original requirement has no completed implementation or qualifying experiment in the inspected scope."
+  },
+  "counts": {
+    "partial": 12,
+    "open": 11,
+    "done": 4
+  },
+  "items": [
+    {
+      "id": "O01",
+      "title": "Unabhängige Discovery-Wiederholungen",
+      "group": "design",
+      "original_source_ids": [
+        "5.1",
+        "6.1",
+        "8.1"
+      ],
+      "status": "partial",
+      "verdict": "Mehrere Replikationen vorhanden, kein ausgewogener Methodenvergleich.",
+      "current_evidence": "A3.2 hat je drei unabhängige Donkey-Kong- und King-Kong-Learner. Im sechs Spiele umfassenden v4.1.2-20M-Kohort steht weiterhin ein Learner pro Spiel. Die drei A3.2-Werte sind keine Replikation beider Vergleichsarme.",
+      "next_step": "Pro Arm mehrere frische Learner unter gleichen Bedingungen planen; bestehende Replikationen vollständig einbeziehen.",
+      "evidence_ids": [
+        "a32_results",
+        "results"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O02",
+      "title": "Journal, Kontextprojektion und Stoppregeln ablatieren",
+      "group": "design",
+      "original_source_ids": [
+        "22.1"
+      ],
+      "status": "open",
+      "verdict": "Journal-, Projektions- und Stoppkomponenten sind weiterhin vermischt.",
+      "current_evidence": "Die OpenCode-Piloten variieren mehrere Komponenten und enthalten einen Learner pro Arm. Das Journal wurde tatsächlich genutzt; sein eigener Leistungsbeitrag ist nicht isoliert.",
+      "next_step": "Zuerst eine einzelne Intervention auswählen und ihr Kontrollarm samt Replikationsplan festlegen.",
+      "evidence_ids": [
+        "opencode_comparison"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O03",
+      "title": "Aktions- und Vergleichsprotokolle angleichen",
+      "group": "design",
+      "original_source_ids": [
+        "6.1",
+        "8.3",
+        "10.2"
+      ],
+      "status": "partial",
+      "verdict": "Protokolle dokumentiert, für einen kausalen Vergleich noch nicht angeglichen.",
+      "current_evidence": "Aktuelle Tabellen nennen Modelle, Sticky Actions, Lernbudget und Finalhorizont. A3.2 erlaubt 1M Lernframes und 800K Finalframes, v4.1.2-20M 20M/20M. Alte A2-v4-Vergleiche enthalten zusätzlich Sticky-Unterschiede.",
+      "next_step": "Gleiche Dynamik, Sensoren, Budget, Finalhorizont und Auswahlregeln im Vergleichsvertrag festschreiben.",
+      "evidence_ids": [
+        "results",
+        "a32_results",
+        "consistency"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O04",
+      "title": "Lernbudget und Finalhorizont getrennt bewerten",
+      "group": "design",
+      "original_source_ids": [
+        "12.3",
+        "16.3"
+      ],
+      "status": "done",
+      "verdict": "Lernbudget und Finalhorizont werden im veröffentlichten Bericht getrennt.",
+      "current_evidence": "Die Ergebnisübersicht zeigt konfigurierte Obergrenzen und tatsächlich verbrauchte Lernframes; der A3.2-Kontext nennt den abweichenden Finalhorizont und untersagt daraus eine kausale Rangfolge. Dies erledigt die Berichtsregel, nicht einen Budgetwirkungsversuch.",
+      "next_step": "Diese Darstellung bei künftigen Vergleichen beibehalten.",
+      "evidence_ids": [
+        "results",
+        "a32_results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O05",
+      "title": "Fortschritt statt Dokumentmenge messen",
+      "group": "design",
+      "original_source_ids": [
+        "5.3"
+      ],
+      "status": "done",
+      "verdict": "Dokumentmenge wird nicht als Leistungsbeleg verwendet.",
+      "current_evidence": "v5.2 erklärt Dokumentations-, Hypothesen- und Validierungsanzahlen ausdrücklich nicht zu Erfolgskriterien und bevorzugt neue Spielphasen/Fähigkeiten. Veröffentlichte Ergebnisse verwenden Returns, tatsächliche Frames und Episodenenden; Learnernotizen bleiben unvalidierte Artefakte.",
+      "next_step": "Return, Fortschritt und Abschluss getrennt berichten; keine Erfolgsbehauptung aus Pflichtdateien ableiten.",
+      "evidence_ids": [
+        "v52_prompt",
+        "results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O06",
+      "title": "Abbrüche und Ergebnisaggregation unterscheiden",
+      "group": "design",
+      "original_source_ids": [
+        "6.2",
+        "11.1"
+      ],
+      "status": "partial",
+      "verdict": "Rohdaten und Publikation unterscheiden Zensierung; generische Baseline-Aggregation bleibt irreführend.",
+      "current_evidence": "A2/A3/A3.1/A3.2 stehen unverändert auf den im Konsistenzaudit geprüften Commits. Der Broker bezeichnet Guard-Episoden weiterhin als completed, der Supervisor aggregiert deren Returns. Natürliche Teilmengen und Ausfälle sind separat vorhanden; die Publikation erhält diese Grenzen.",
+      "next_step": "Technischen Abschluss, natürliche Enden, Horizonte, Betriebsfehler und Reportingfehler in neuen Metadaten ausdrücklich trennen.",
+      "evidence_ids": [
+        "consistency",
+        "a32_supervisor",
+        "a32_broker",
+        "results"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O07",
+      "title": "Wirksame Seedvariation empirisch belegen",
+      "group": "random",
+      "original_source_ids": [
+        "7.1"
+      ],
+      "status": "open",
+      "verdict": "Seedwirkung ist nicht systematisch mit identischen Aktionen nachgewiesen.",
+      "current_evidence": "Codebefunde und deterministische Kangaroo-Identität liegen vor. Ein spielübergreifender, versionierter Test gleicher Aktionsfolgen mit ausgewiesenen Trajektoriendifferenzen wurde im geprüften Bestand nicht gefunden.",
+      "next_step": "Kleine vorab budgetierte Mehrseed-Prüfung nach Protokollfestlegung vorbereiten.",
+      "evidence_ids": [
+        "kangaroo_protocol",
+        "consistency",
+        "results"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O08",
+      "title": "Policy gegen Aktionsreplay vergleichen",
+      "group": "random",
+      "original_source_ids": [
+        "7.2"
+      ],
+      "status": "open",
+      "verdict": "Policy und festes Aktionsreplay wurden nicht unter variierenden Starts kontrolliert verglichen.",
+      "current_evidence": "Clone-Replay und Simulator-Fidelity-Diagnosen sind vorhanden, beantworten aber diese Robustheitsfrage nicht. Kein entsprechender Vergleichsdatensatz im geprüften Bestand.",
+      "next_step": "Nach bestätigter Startvariation Policy und Replay mit derselben Eingangssequenz und klarer Framegrenze vergleichen.",
+      "evidence_ids": [
+        "kangaroo_protocol",
+        "results"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O09",
+      "title": "Deterministische Panels richtig interpretieren",
+      "group": "random",
+      "original_source_ids": [
+        "7.3",
+        "11.2"
+      ],
+      "status": "partial",
+      "verdict": "Deterministische Finals korrekt eingeordnet; Trainings-Folds bleiben unverändert.",
+      "current_evidence": "Neun kanonische Fixed-start/Sticky0-Kangaroo-Scaffolds verwenden einen Finalseed. Ergebnisse nennen Reproduktion und retrospektive Reduktion. A3.x behält dennoch A/B-Folds mit seedidentischen Starts; Donkey-Kong-Finals werden ebenfalls nicht zu unabhängigen Lernreplikaten.",
+      "next_step": "Fold-Interpretation und gegebenenfalls ein eigenes deterministisches Trainingsprotokoll korrigieren; historische Panels erhalten.",
+      "evidence_ids": [
+        "kangaroo_protocol",
+        "consistency",
+        "results"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O10",
+      "title": "Historyquote beim größeren Framebudget prüfen",
+      "group": "random",
+      "original_source_ids": [
+        "11.2"
+      ],
+      "status": "open",
+      "verdict": "512-MiB-Limit bei A3.1/20M weiterhin unverändert.",
+      "current_evidence": "Der aktuelle A3.1-Code begründet 512 MiB weiterhin anhand von 1M Lernframes. Der Speicher-Reaudit betrifft Dateiblöcke/Kompression, belegt aber keine vollständige praktische Nutzbarkeit dieses 20M-Vertrags.",
+      "next_step": "Vorhandene History-/Budgetdaten zuerst auswerten; erst dann eine versionierte Kapazitätsänderung oder Auslagerung entwerfen.",
+      "evidence_ids": [
+        "a31_history",
+        "consistency"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O11",
+      "title": "Startpfad und Freeze-Metadaten korrigieren",
+      "group": "scaffold",
+      "original_source_ids": [
+        "11.1"
+      ],
+      "status": "open",
+      "verdict": "A2-Startpfad und History-Freeze-Vertrag sind weiterhin falsch.",
+      "current_evidence": "Der A2-Default zeigt auf eine heute fehlende CLI-Datei. A3.x nutzt den vorhandenen Pfad. Alle vier Baseline-Heads sind unverändert; die Freeze-Zeile behauptet weiterhin reset/step/evaluate only und unterschlägt die öffentliche History.",
+      "next_step": "Versionierte Wartungsrevision: CLI-Pfad/Version vor Reservierung prüfen und neue Freeze-Verträge um History ergänzen.",
+      "evidence_ids": [
+        "a2_prepare",
+        "a32_supervisor",
+        "consistency"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O12",
+      "title": "Fehlanreiz zum absichtlichen Sterben beheben",
+      "group": "scaffold",
+      "original_source_ids": [
+        "5.2"
+      ],
+      "status": "open",
+      "verdict": "Kein belegter Fix des Montezuma-Fehlanreizes zum absichtlichen Sterben.",
+      "current_evidence": "Das erhaltene v5.1-Scoring priorisiert natürliche vollständige Episodenreturns. v5.2 ändert den Arbeitsauftrag, liefert aber keinen eigenständigen, dokumentierten Nachweis einer Reparatur dieses Fehlanreizes.",
+      "next_step": "Bewertungsziel und Definition von Spielfortschritt für einen künftigen Vertrag klären; alte Scores erhalten.",
+      "evidence_ids": [
+        "v51_scoring",
+        "v52_prompt"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O13",
+      "title": "Wiederverwendbare Skills und längere Planung",
+      "group": "scaffold",
+      "original_source_ids": [
+        "5.2"
+      ],
+      "status": "partial",
+      "verdict": "Fähigkeitsportfolio unterstützt, Nutzen längerer Planung unbewiesen.",
+      "current_evidence": "v4.1.4 ermöglicht ausführbare Hypothesenfälle und das Bewahren eigener Driver. Die Anleitung sagt ausdrücklich, dass das Portfolio nicht automatisch gelernt oder komponiert wird. v5.2 erlaubt leichte wiederverwendbare Steuerung.",
+      "next_step": "Konkrete Kompositions-/Planungsfrage erst nach kontrollierter Vergleichsbasis auswählen.",
+      "evidence_ids": [
+        "v414",
+        "v52_prompt"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O14",
+      "title": "Seaquest: vertikal bewegte Haie",
+      "group": "scaffold",
+      "original_source_ids": [
+        "8.2"
+      ],
+      "status": "open",
+      "verdict": "Vertikale Haie bleiben für die untersuchte Seaquest-Policy eine dokumentierte Grenze.",
+      "current_evidence": "Die gespeicherte Analyse nennt die vertikale Hai-Bewegung im finalen v4.1.2-Modell ungelöst. Neuere Seaquest-Runs existieren; ihre Scores sind kein spezifischer Nachweis einer Reparatur dieses Verhaltens.",
+      "next_step": "Vorhandene neuere Policies/Traces gezielt darauf prüfen, bevor eine Policy-Reparatur beauftragt wird.",
+      "evidence_ids": [
+        "seaquest_findings",
+        "results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O15",
+      "title": "Äquivalenten Pi-Adapter entwickeln und prüfen",
+      "group": "harness",
+      "original_source_ids": [
+        "22.2"
+      ],
+      "status": "open",
+      "verdict": "Pi ist installiert, ein äquivalenter Forschungsadapter fehlt.",
+      "current_evidence": "Lokale Pi-Version 1.0.2 bestätigt. Die vorhandene Bewertung ist ein Adaptervorschlag; im geprüften Forschungsquellbestand kein implementierter Pi-Adapter oder Pi-Learnervergleich.",
+      "next_step": "Pi erst nach gemeinsamem Budget-/Evidenzvertrag als austauschbaren Adapter entwickeln.",
+      "evidence_ids": [
+        "pi_review"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O16",
+      "title": "Pi-Architekturbefunde aktualisieren",
+      "group": "harness",
+      "original_source_ids": [
+        "22.4"
+      ],
+      "status": "open",
+      "verdict": "Architekturreview für die installierte Pi-Version fehlt.",
+      "current_evidence": "Die erhaltenen Quellenreviews gelten für Pi 0.85.1; die lokale Installation meldet 1.0.2. Installation ist keine Revalidierung von Lifecycle, Session-API oder Defaultaufrufen.",
+      "next_step": "Bei Adapterentscheidung die konkret installierte Version pinnen und die relevanten API-/Abbruchpfade erneut prüfen.",
+      "evidence_ids": [
+        "pi_review",
+        "harness_review"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O17",
+      "title": "Budgetcheckpoint und Isolation vervollständigen",
+      "group": "harness",
+      "original_source_ids": [
+        "22.3"
+      ],
+      "status": "partial",
+      "verdict": "Isolation und harte Budgetkontrolle existieren; gemeinsamer Pause-/Resume-Checkpoint fehlt.",
+      "current_evidence": "Aktuelle Supervisoren prüfen Sandbox/Runtime und schreiben Budget-/Freeze-Evidenz. Sie verwenden weiterhin absolute Fristen und bieten keinen atomaren Checkpoint von Learner, Broker, Foldverbrauch und Restbudget.",
+      "next_step": "Eine gemeinsame Zustandsmaschine nur dann implementieren, wenn echte Pause/Resume-Fähigkeit benötigt wird; Fehler zwischen Toolabschluss und Persistenz abdecken.",
+      "evidence_ids": [
+        "a32_supervisor",
+        "v414_supervisor",
+        "pi_review"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O18",
+      "title": "Request-, Retry- und Compaction-Telemetrie",
+      "group": "harness",
+      "original_source_ids": [
+        "22.3"
+      ],
+      "status": "partial",
+      "verdict": "CLI-Ereignisse und Tokens vorhanden, Request-/Retry-/Compaction-Evidenz unvollständig.",
+      "current_evidence": "Zwei aktuelle abgeschlossene Runs enthalten komprimierte native CLI-Ereignisse und Turn-Usage. Das sind keine vollständigen effektiven Providerrequests; einheitliche Request-, Retry- und Compaction-Telemetrie ist im geprüften Supervisor nicht umgesetzt.",
+      "next_step": "Einheitliche, nicht geheime Request-/Tool-/Retry-/Compaction-IDs und Budgetbezüge festlegen; zuerst ohne Gameplay qualifizieren.",
+      "evidence_ids": [
+        "v414_supervisor",
+        "a32_supervisor",
+        "harness_review"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O19",
+      "title": "A3.1-Flags: spätere Lösung berücksichtigen",
+      "group": "context",
+      "original_source_ids": [
+        "16.1",
+        "23.1"
+      ],
+      "status": "partial",
+      "verdict": "A3.2-Kontextbereinigung umgesetzt, auf dem heutigen Host nicht startfähig.",
+      "current_evidence": "Frischer privater Home, Skillabschaltung und gepinnter Katalog lösen die alte Diagnose für CLI 0.160.0. Der konfigurierte Hostpfad meldet heute 0.162.0-alpha.17.2; der aktuelle A3.2-Versionscheck verwirft diesen Start. Historische Nachweise bleiben gültig.",
+      "next_step": "Entweder die qualifizierte CLI bereitstellen oder eine neue CLI-/Katalogrevision samt Requestprüfung vorbereiten.",
+      "evidence_ids": [
+        "a32_context",
+        "a32_guide",
+        "a32_checks"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O20",
+      "title": "Produktive Startrequests nachweisen",
+      "group": "context",
+      "original_source_ids": [
+        "16.2",
+        "23.1"
+      ],
+      "status": "partial",
+      "verdict": "Produktive Launch-Evidenz vorhanden; vollständiger effektiver Folgekontext unbewiesen.",
+      "current_evidence": "Abgeschlossene A3.2-Runs bewahren Launcher/Context/Sandbox-Belege. Die First-request-Captures endeten vor Inferenz; Requests nach Capsule-Lektüre wurden nicht erfasst. Beim Upgrade auf 0.160.0 wurde Sol5.6 nicht erneut qualifiziert. Die nun installierte CLI braucht eigene Prüfung.",
+      "next_step": "In einer neuen Revision den tatsächlich verwendeten Launchpfad und Kontext nach Dokumentlektüre prüfen; Zeichen und Tokens getrennt messen.",
+      "evidence_ids": [
+        "a32_context",
+        "a32_guide",
+        "a32_checks"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "O21",
+      "title": "Verbleibende Anweisungsquellen getrennt behandeln",
+      "group": "context",
+      "original_source_ids": [
+        "23.2"
+      ],
+      "status": "done",
+      "verdict": "Allgemeine Anweisungen, Tools und Umgebung bleiben getrennte Quellen.",
+      "current_evidence": "A3.2 dokumentiert den alleinigen Katalogeingriff multi_agent_version=null. model_instructions_file wird nicht überschrieben; allgemeine Instruktionen bleiben unverändert, während privater Home und Launcher separat beschrieben werden. Das ist eine erfüllte Dokumentations-/Vertragsregel.",
+      "next_step": "Diese Trennung bei einer CLI-Aktualisierung erneut belegen.",
+      "evidence_ids": [
+        "a32_context",
+        "a32_guide",
+        "a32_checks"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O22",
+      "title": "Docs-Ausgaben begrenzen und wiederverwenden",
+      "group": "context",
+      "original_source_ids": [
+        "23.3"
+      ],
+      "status": "partial",
+      "verdict": "Persönlicher Docs-Skill begrenzt Referenzlektüre; Ausgabefilter nicht belegt.",
+      "current_evidence": "Der heute installierte Skill verlangt knappe Suchanfragen und höchstens eine primäre Skill-Referenz. Eine versionierte Foundry-Integration mit begrenzten Such-/Fetch-Ausgaben und Wiederverwendung bereits gelesener Quellen ist nicht dokumentiert.",
+      "next_step": "Ausgabebegrenzung und Quellenwiederverwendung konkret implementieren, wenn der persönliche Docs-Arbeitsablauf weiter optimiert werden soll.",
+      "evidence_ids": [
+        "docs_skill"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O23",
+      "title": "Finals der gestarteten 20M-Runs nachtragen",
+      "group": "coverage",
+      "original_source_ids": [
+        "12.1"
+      ],
+      "status": "done",
+      "verdict": "Die drei fehlenden 20M-Finals sind abgeschlossen und archiviert.",
+      "current_evidence": "Ms. Pac-Man: Mean 5759.5; Donkey Kong: 56900; King Kong: 1332.5. Je 20 natürliche Finals. Die aktuellen lokalen Rohresultate stimmen mit dem veröffentlichten Katalog bei Mittelwert, Episodenanzahl und Abschlussstatus überein.",
+      "next_step": "Nicht neu starten; vorhandene Artefakte in weitere Vergleiche einbeziehen.",
+      "evidence_ids": [
+        "results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O24",
+      "title": "Weitere Spielanbindungen und Runs",
+      "group": "coverage",
+      "original_source_ids": [
+        "12.2"
+      ],
+      "status": "partial",
+      "verdict": "Pong vorbereitet; Asterix fehlt in der aktuellen Bindungsfamilie.",
+      "current_evidence": "Pong ist im v4.1.2-/20M-Exporter enthalten, aber kein entsprechender abgeschlossener Run im zentralen Katalog. Asterix fehlt im überprüften v4.1.2-20M-Exporter; ältere Asterix-Befunde sind kein neuer Adapter.",
+      "next_step": "Spielabdeckung erst nach begründeter Auswahl erweitern; keinen Start aus diesem Audit ableiten.",
+      "evidence_ids": [
+        "v20m_prepare",
+        "results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O25",
+      "title": "A3.2-Runumfang klären und Finals erfassen",
+      "group": "coverage",
+      "original_source_ids": [
+        "24.1",
+        "24.2"
+      ],
+      "status": "partial",
+      "verdict": "Alle sechs A3.2-Finals vorhanden; ursprüngliche Umfangsfrage bleibt eine Planungsentscheidung.",
+      "current_evidence": "Drei Donkey-Kong- und drei King-Kong-Runs sind vollständig erhalten, je 20 natürliche Finals. Donkey-Kong-Means: 103600 / 261700 / 115500; King-Kong-Means: 1666.25 / 1378.75 / 1386.25. Das Repository begründet keinen allgemein ausreichenden Stichprobenumfang und beantwortet keine ursprüngliche Nutzerabsicht.",
+      "next_step": "Bestehende sechs Runs auswerten; den Umfang künftiger Wiederholungen im Vergleichsplan begründen.",
+      "evidence_ids": [
+        "a32_results",
+        "results"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "O26",
+      "title": "Literaturhöchstwerte absichern",
+      "group": "coverage",
+      "original_source_ids": [
+        "10.1"
+      ],
+      "status": "open",
+      "verdict": "Kein abgesicherter weltweiter Rekordanspruch.",
+      "current_evidence": "Die vorhandene Literatursammlung enthält Paperwerte mit Quellen-/Protokollunterschieden. Die aktuelle Publikation verwendet ausdrücklich kein externes Leaderboard; eine vollständige aktuelle Einzelspielrekordprüfung ist kein abgeschlossenes Repository-Ergebnis.",
+      "next_step": "Erst nach festem Evaluationsvertrag aktuelle Primärquellen und deren Protokolle systematisch ergänzen.",
+      "evidence_ids": [
+        "literature",
+        "results"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "O27",
+      "title": "Finale Spielauswahl begründen",
+      "group": "coverage",
+      "original_source_ids": [
+        "10.3"
+      ],
+      "status": "open",
+      "verdict": "Sechs Spiele als explorativer Kohort, keine finale wissenschaftliche Shortlist.",
+      "current_evidence": "Die aktuelle Auswahl ist ein datierter Supervisor-Review-Kohort. Gleiches Trainingsbudget, reale Startvariation und ALE/JAX-Mechanikparität sind nicht insgesamt belegt; daraus folgt keine abschließende Spielauswahl.",
+      "next_step": "Auswahlkriterien mit Variation, Adapterreife, Mechanikgrenzen und gemeinsamem Budget festlegen.",
+      "evidence_ids": [
+        "results",
+        "a32_results"
+      ],
+      "priority": 2
+    }
+  ],
+  "sources": {
+    "results": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "results/README.md",
+      "sha256": "64abaaa103a7f4ed19cfe122e5775ef28486f92fb309b840d36bf40beb9df911",
+      "matching_lines": [
+        {
+          "line": 3,
+          "text": "**Supervisor review snapshot · 8 October 2026.** These are exploratory results,"
+        },
+        {
+          "line": 15,
+          "text": "limit per episode. The caps are allowances, not actual compute spent."
+        },
+        {
+          "line": 17,
+          "text": "| Game | Final mean | Final median | Natural / horizon | Learning frames used |"
+        },
+        {
+          "line": 29,
+          "text": "20-million-frame horizon return after a retrospective panel reduction. It is not"
+        },
+        {
+          "line": 30,
+          "text": "a natural complete-game score; original timeouts and cancellations remain in the"
+        },
+        {
+          "line": 34,
+          "text": "mean twenty independent learner replications, and deterministic games can repeat"
+        },
+        {
+          "line": 35,
+          "text": "the same trajectory. Game score scales differ. Original Atari / ALE parity has"
+        },
+        {
+          "line": 61,
+          "text": "Catalog scope: **76 recorded runs** — 63 completed, 6 failed, 4 cancelled, and 3 recorded as active/unknown. Status labels are retained metadata, not proof that a process is currently running. Missing fields remain null. Historical score su"
+        }
+      ]
+    },
+    "a32_results": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "results/context/README.md",
+      "sha256": "4e918aea5f40e073c287d33b48dddae93a7a7815db9e4cb4c88f45d26af77f22",
+      "matching_lines": [
+        {
+          "line": 5,
+          "text": "Learning allowance: two hours / one million native frames. The final horizon"
+        },
+        {
+          "line": 6,
+          "text": "is 800,000 native frames, versus 20 million in the displayed v4.1.2–20M cohort."
+        },
+        {
+          "line": 9,
+          "text": "replications. No best replication is selected."
+        },
+        {
+          "line": 13,
+          "text": "| Donkey Kong | 2026-10-06 / 01 | 103,600 | 103,600 | 20 / 0 |"
+        },
+        {
+          "line": 14,
+          "text": "| Donkey Kong | 2026-10-06 / 02 | 261,700 | 261,700 | 20 / 0 |"
+        },
+        {
+          "line": 15,
+          "text": "| Donkey Kong | 2026-10-06 / 03 | 115,500 | 115,500 | 20 / 0 |"
+        },
+        {
+          "line": 18,
+          "text": "| King Kong | 2026-10-06 / 01 | 1,666.25 | 1,725 | 20 / 0 |"
+        },
+        {
+          "line": 19,
+          "text": "| King Kong | 2026-10-06 / 02 | 1,378.75 | 1,400 | 20 / 0 |"
+        },
+        {
+          "line": 20,
+          "text": "| King Kong | 2026-10-06 / 03 | 1,386.25 | 1,325 | 20 / 0 |"
+        }
+      ]
+    },
+    "consistency": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/jaxatari/analyses/baseline-consistency-20261007/RESULT.md",
+      "sha256": "487fb9223d35cd0961277e78cbd1ee8675c2854b6a58cbd7e8b0ac8b8fe8eabd",
+      "matching_lines": [
+        {
+          "line": 24,
+          "text": "| History-Speicher | 512 MiB | 512 MiB | 512 MiB | 512 MiB |"
+        },
+        {
+          "line": 29,
+          "text": "Alle behalten sechs öffentliche Dateien, öffentliche History, Exploration 0–7,"
+        },
+        {
+          "line": 35,
+          "text": "### 1. P1: A2-Standardexport ist auf dem aktuellen Host nicht startfähig"
+        },
+        {
+          "line": 41,
+          "text": "Die Reservierung erfolgt vor dem Supervisor-Preflight: Ein unveränderter Standardstart"
+        },
+        {
+          "line": 47,
+          "text": "### 2. P2: Horizon-Censors können als uneingeschränkt completed erscheinen"
+        },
+        {
+          "line": 82,
+          "text": "### 4. P2, Kapazitätsrisiko: A3.1 erhöht Frames ohne History-Kapazität"
+        },
+        {
+          "line": 92,
+          "text": "Die unveränderte Speichergrenze ist öffentlich dokumentiert, aber die behauptete"
+        },
+        {
+          "line": 97,
+          "text": "### 5. P3: Freeze-Metadaten unterschlagen die A2-History-Fähigkeit"
+        },
+        {
+          "line": 101,
+          "text": "Seit A2 erlaubt `Broker.public_dispatch` zusätzlich öffentliche History,"
+        },
+        {
+          "line": 104,
+          "text": "Empfehlung: Neue Freeze-Metadaten um History ergänzen; historische Dateien nicht"
+        },
+        {
+          "line": 115,
+          "text": "First-request-Qualifikation gilt für Sol6.1; Sol5.6 wurde bei diesem CLI-Upgrade"
+        }
+      ]
+    },
+    "a2_prepare": {
+      "ref": "jaxatari-baseline-A2",
+      "commit": "ae47b81d815d35fda7899e4dd7ea9b35e62e1ce1",
+      "path": "research/jaxatari/scaffolds/prepare.py",
+      "sha256": "efa763ee8289d99d7798750a468e1bcf01b36e04d6ab855e1c6994c03b023925",
+      "matching_lines": [
+        {
+          "line": 15,
+          "text": "GAMES = (\"mspacman\", \"frostbite\", \"seaquest\", \"kangaroo\", \"kingkong\")"
+        },
+        {
+          "line": 39,
+          "text": "reservation_path=None, codex_executable=\"/Applications/ChatGPT.app/Contents/Resources/codex\")"
+        }
+      ]
+    },
+    "a32_supervisor": {
+      "ref": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "cc4a7d1f07f0cd0330c4da9a69c14a3bdc69ed0f8d760a42f9299777a2a1538e",
+      "matching_lines": [
+        {
+          "line": 250,
+          "text": "start=time.time();deadline=start+config['learning_seconds']"
+        },
+        {
+          "line": 253,
+          "text": "run.write_text(run.read_text().replace(\"{{LEARNING_START_UTC}}\",utc(start)).replace(\"{{LEARNING_DEADLINE_UTC}}\",utc(deadline)))"
+        },
+        {
+          "line": 256,
+          "text": "broker=Broker(capsule,private,deadline,config['native_frame_budget'], game=config['game'],"
+        },
+        {
+          "line": 260,
+          "text": "\"learning_deadline\":utc(deadline),\"pid\":os.getpid(),\"capsule\":str(capsule)}"
+        },
+        {
+          "line": 279,
+          "text": "while child.poll() is None and time.time()<deadline:"
+        },
+        {
+          "line": 316,
+          "text": "\"information_contract\":(\"public objects + own memory at evaluation; learning reset/step/evaluate only; fresh context; \""
+        },
+        {
+          "line": 356,
+          "text": "values=sorted(r['return'] for r in results if r.get('status')=='completed')"
+        },
+        {
+          "line": 362,
+          "text": "\"completed_returns_mean\":sum(values)/len(values) if values else None,"
+        },
+        {
+          "line": 375,
+          "text": "natural_mean_scope=\"conditional subset if any episodes are censored or failed\","
+        },
+        {
+          "line": 389,
+          "text": "# leave the latest uncommitted history batch; runs are not resumable."
+        }
+      ]
+    },
+    "a32_broker": {
+      "ref": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "50c1dd3dbf3e2d8a7ebb0e328ed234886f086ca1d492632667859a1ac0b7784c",
+      "matching_lines": [
+        {
+          "line": 214,
+          "text": "def public_dispatch(self, request, rid):"
+        },
+        {
+          "line": 246,
+          "text": "response=self.public_dispatch(request,rid)"
+        },
+        {
+          "line": 275,
+          "text": "result.update(status=\"completed\",outcome=tr[\"termination_reason\"])"
+        }
+      ]
+    },
+    "a31_history": {
+      "ref": "jaxatari-baseline-A3.1",
+      "commit": "45a5d44027ecaac03b5efebb2e175abeae26891c",
+      "path": "research/jaxatari/scaffolds/common/experiments.py",
+      "sha256": "f82e6dcd9af5d3259480f4b97a336788cb6455600fa2d13372c4fc3a061e252b",
+      "matching_lines": [
+        {
+          "line": 31,
+          "text": "# 178,130 rows / 712,585 charged frames. 512 MiB retains every public row"
+        },
+        {
+          "line": 32,
+          "text": "# while covering the declared 1M-frame run at the observed worst row size."
+        },
+        {
+          "line": 33,
+          "text": "MAX_HISTORY_BYTES = 512 * 1024**2  # compressed public rows, per run"
+        },
+        {
+          "line": 61,
+          "text": "history_bytes=self.history_bytes, max_history_bytes=self.MAX_HISTORY_BYTES,"
+        },
+        {
+          "line": 68,
+          "text": "if self.history_bytes + 256 > self.MAX_HISTORY_BYTES:"
+        },
+        {
+          "line": 95,
+          "text": "if self.history_bytes + len(body) > self.MAX_HISTORY_BYTES:"
+        },
+        {
+          "line": 136,
+          "text": "if self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:"
+        },
+        {
+          "line": 173,
+          "text": "if self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:"
+        },
+        {
+          "line": 182,
+          "text": "if self.history_bytes + self.MAX_ROW_BYTES > self.MAX_HISTORY_BYTES:"
+        }
+      ]
+    },
+    "a32_context": {
+      "ref": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "path": "research/jaxatari/scaffolds/common/learner_context.py",
+      "sha256": "db945a137494de51b385f28d98389209e2c3b9c8f45d1aed91b93ccf4f397b2f",
+      "matching_lines": [
+        {
+          "line": 4,
+          "text": "changing only multi_agent_version. Authentication is the sole user-state import."
+        },
+        {
+          "line": 14,
+          "text": "CLI_VERSION = \"codex-cli 0.160.0\""
+        },
+        {
+          "line": 37,
+          "text": "if version != CLI_VERSION:"
+        },
+        {
+          "line": 38,
+          "text": "raise ValueError(\"A3.2 Codex/model catalog requires \" + CLI_VERSION + \"; found \" + version)"
+        },
+        {
+          "line": 41,
+          "text": "if len(selected) != 1 or selected[0].get(\"multi_agent_version\") is not None:"
+        },
+        {
+          "line": 61,
+          "text": "options += [\"--enable\", \"skip_host_skill_discovery\", \"-c\", \"skills.include_instructions=false\","
+        },
+        {
+          "line": 65,
+          "text": "metadata = {\"codex_home\": str(home), \"cli_version\": version,"
+        },
+        {
+          "line": 67,
+          "text": "\"multi_agent_version\": None, \"auth_file_copied\": copied_auth,"
+        },
+        {
+          "line": 69,
+          "text": "\"skills_include_instructions\": False,"
+        },
+        {
+          "line": 70,
+          "text": "\"model_instructions_file\": None}"
+        }
+      ]
+    },
+    "a32_guide": {
+      "ref": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "path": "research/jaxatari/scaffolds/BASELINE_A3_2.md",
+      "sha256": "735da7566778fe30bafd3e9d6cf3899cc0ec25d2009c16d010d932e4835c2012",
+      "matching_lines": [
+        {
+          "line": 4,
+          "text": "startup ablation. A3.1's20M-frame budgets are not adopted: learning remains7200s/"
+        },
+        {
+          "line": 7,
+          "text": "remain A3's. All six-file capsule templates and game manuals are unchanged."
+        },
+        {
+          "line": 12,
+          "text": "CLI0.160.0 is required; a version mismatch stops before learning. The versioned"
+        },
+        {
+          "line": 14,
+          "text": "records, changing only multi_agent_version from v2 to null. All other model"
+        },
+        {
+          "line": 16,
+          "text": "not overridden. Other models require an updated and verified pinned catalog."
+        },
+        {
+          "line": 21,
+          "text": "remain absent, and sleep/view_image remain available. This qualification does not"
+        },
+        {
+          "line": 32,
+          "text": "was not exercised during preparation. Use another source home to select another"
+        },
+        {
+          "line": 33,
+          "text": "file login before reservation; do not modify frozen run configurations."
+        },
+        {
+          "line": 59,
+          "text": "Settings and catalog fields are version-specific, so upgrading requires a fresh"
+        },
+        {
+          "line": 60,
+          "text": "request audit. The CLI version, catalog hash, home path, flags and non-secret auth"
+        }
+      ]
+    },
+    "a32_checks": {
+      "ref": "jaxatari-baseline-A3.2",
+      "commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+      "path": "research/jaxatari/scaffolds/baseline_a3_2_checks/RESULT.md",
+      "sha256": "ce60ae19fe45390be346c6b0dc2e1042c8274baf0fa1e52d3047f5b792739f58",
+      "matching_lines": [
+        {
+          "line": 15,
+          "text": "cache. No account credentials were copied in the actual diagnostic captures;"
+        },
+        {
+          "line": 52,
+          "text": "returned HTTP400 before inference. Exit1 is the intentional diagnostic outcome."
+        },
+        {
+          "line": 56,
+          "text": "| Message-text characters |25,699|20,745|"
+        },
+        {
+          "line": 57,
+          "text": "| Tool-definition characters, including schemas |11,357|9,024|"
+        },
+        {
+          "line": 59,
+          "text": "| General model-instruction characters |21,769|17,730|"
+        },
+        {
+          "line": 88,
+          "text": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/a32-launch-context-20261005-accepted."
+        },
+        {
+          "line": 97,
+          "text": "The provider/compression overrides are diagnostic-only. Authentication, productive"
+        },
+        {
+          "line": 98,
+          "text": "model inference, the second request after document reads and learning quality were"
+        },
+        {
+          "line": 99,
+          "text": "not tested. No current frozen run was modified. The internal switches/catalog"
+        }
+      ]
+    },
+    "kangaroo_protocol": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/jaxatari/analyses/kangaroo-final-seed-policy-20261005/RESULT.md",
+      "sha256": "ab5dc4481e26ee0f23d941a8fbce02524aee1aa4b76c6849ac7bea71a22d84c7",
+      "matching_lines": [
+        {
+          "line": 1,
+          "text": "# Kangaroo final seed0 policy — 5 October 2026"
+        },
+        {
+          "line": 3,
+          "text": "User requested one final seed0 for non-sticky Kangaroo scaffolds, treating removal"
+        },
+        {
+          "line": 4,
+          "text": "of redundant deterministic episodes as evaluator maintenance, not a version bump."
+        },
+        {
+          "line": 6,
+          "text": "Implemented in all nine canonical scaffolds with sticky0 and identical starts:"
+        },
+        {
+          "line": 8,
+          "text": "Exact branch commits and paths: branches.json. No scaffold version increment."
+        },
+        {
+          "line": 13,
+          "text": "sources, runtime, broker, development pools/folds and budgets are unchanged."
+        },
+        {
+          "line": 18,
+          "text": "before reuse. This is a declared deterministic-trajectory exception to freshness,"
+        },
+        {
+          "line": 30,
+          "text": "random.Random(seed ^ 0xA57A_2026).randrange(31): seed0 gives28 NOOP decisions,"
+        },
+        {
+          "line": 34,
+          "text": "old results as seed0. A single v5 seed would select one start instead of sampling"
+        },
+        {
+          "line": 38,
+          "text": "verified in the pinned c805a3d evaluator audit. Deterministic actions, fixed runtime"
+        },
+        {
+          "line": 45,
+          "text": "development seeds is redundant. Fold labels do not create separate validation"
+        },
+        {
+          "line": 47,
+          "text": "candidate once on seed0, retain frame-horizon coverage, and spend remaining budget"
+        },
+        {
+          "line": 54,
+          "text": "Changing learner-visible pools/folds, evaluation cost/accounting, cached reuse,"
+        },
+        {
+          "line": 57,
+          "text": "new scaffold/training revision with game-specific scope, unchanged total frame"
+        },
+        {
+          "line": 59,
+          "text": "is discussed here, not modified by this maintenance request. Merely removing"
+        }
+      ]
+    },
+    "v414": {
+      "ref": "jaxatari-scaffold-v4.1.4",
+      "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "path": "research/jaxatari/scaffolds/V4_1_4.md",
+      "sha256": "a157b9678e278ffae55743821fcf36a59006a4188cd12342f9bd8c7333d5a127",
+      "matching_lines": [
+        {
+          "line": 18,
+          "text": "aber keine automatische Abhängigkeits- oder kausale Modellnutzungsgarantie."
+        },
+        {
+          "line": 21,
+          "text": "begrenzt, kein vollständiger Verifier. Modellübereinstimmung ist kein Korrektheitsbeweis."
+        },
+        {
+          "line": 26,
+          "text": "Fähigkeitsportfolio wird durch das Bewahren geeigneter eigener Driver ermöglicht,"
+        },
+        {
+          "line": 27,
+          "text": "nicht automatisch gelernt oder komponiert. Keine Pflichtzahl oder lokale Übernahmegate."
+        }
+      ]
+    },
+    "v52_prompt": {
+      "ref": "jaxatari-scaffold-v5.2",
+      "commit": "6b16431706f7fd5aa723be18794ed5010e074ea0",
+      "path": "research/jaxatari/scaffolds/template/RUN.md",
+      "sha256": "1a835395445d673b85175187130295e80602516ee0d926c6f54c36d00f3e91e2",
+      "matching_lines": [
+        {
+          "line": 2,
+          "text": "expected cumulative raw return. There is no target saturation: 100%, 150%,"
+        },
+        {
+          "line": 10,
+          "text": "reporting distinguishes natural game-over from decision guards and operational"
+        },
+        {
+          "line": 11,
+          "text": "timeouts; censored episodes are never presented as natural returns."
+        },
+        {
+          "line": 16,
+          "text": "failure cause, transition, reward mechanism or new capability. Accept"
+        },
+        {
+          "line": 18,
+          "text": "2. Consolidation: turn a useful discovery into a reusable closed-loop policy and"
+        },
+        {
+          "line": 25,
+          "text": "prediction, counterfactual reasoning, planning and transfer. It may be policy"
+        },
+        {
+          "line": 36,
+          "text": "selected candidate. Natural seed and no-op variation are the default robustness"
+        },
+        {
+          "line": 42,
+          "text": "documentation volume, hypothesis counts and validation counts are not success"
+        }
+      ]
+    },
+    "v51_scoring": {
+      "ref": "montezuma-v5.1",
+      "commit": "a11b776c5bd76e3682b0d33b14ca80d1fcd55ad8",
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "420d2286b3ab2ef122494ee121c6d97ea2f896e88336ad0961f0344019f9c86c",
+      "matching_lines": [
+        {
+          "line": 364,
+          "text": "mean_return=sum(values)/len(values) if values else None"
+        },
+        {
+          "line": 372,
+          "text": "\"primary_metric\":\"complete_natural_episode_return\","
+        },
+        {
+          "line": 375,
+          "text": "\"completed_returns_mean\":mean_return,"
+        },
+        {
+          "line": 378,
+          "text": "\"hns_percent\":{\"mean\":hns(mean_return),\"median\":hns(median_return),\"iqm\":hns(iqm_return)},"
+        }
+      ]
+    },
+    "seaquest_findings": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/jaxatari/analyses/seaquest-sol-policies-20261001/findings.json",
+      "sha256": "41679d7ad25299aa6ad11d147e6435bbb5e9b820c0960efc00ead3e10129b549",
+      "matching_lines": [
+        {
+          "line": 17,
+          "text": "\"Horizontale Extrapolation vernachlässigt vertikale Hai-Bewegung.\","
+        },
+        {
+          "line": 43,
+          "text": "\"Keine Torpedo-Trefferzeit und kein Taucher-Abfangmodell.\","
+        },
+        {
+          "line": 45,
+          "text": "\"Vertikale Hai-Bewegung im finalen Modell ungelöst.\","
+        },
+        {
+          "line": 54,
+          "text": "\"Gefahrenprüfung nur im lokalen Fenster; wählt primär maximalen vertikalen Abstand, dann Risiko und Bewegungspräferenz.\","
+        },
+        {
+          "line": 55,
+          "text": "\"Horizontaler Fluchtreflex bei vertikalem Abstand unter14; alle Bewegungsaktionen enthalten Feuer.\""
+        }
+      ]
+    },
+    "pi_review": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/jaxatari/coordination/pi-review-20260913/ASSESSMENT.md",
+      "sha256": "c0ac024d1a77e25245ccd5e9eda5aa862d19b18ccfefd360747f4d0e25861c22",
+      "matching_lines": [
+        {
+          "line": 6,
+          "text": "Ein Vorteil bei Spielscore, Tokenverbrauch oder Zuverlässigkeit ist ungemessen."
+        },
+        {
+          "line": 8,
+          "text": "Geprüft: veröffentlichter Release **v0.85.1**, Commit"
+        },
+        {
+          "line": 13,
+          "text": "[Release](https://github.com/earendil-works/pi/releases/tag/v0.85.1),"
+        },
+        {
+          "line": 24,
+          "text": "[Pi SDK](https://github.com/earendil-works/pi/blob/v0.85.1/packages/coding-agent/docs/sdk.md),"
+        },
+        {
+          "line": 32,
+          "text": "| Unterbrechen und fortsetzen | Sitzungsformat und Lifecycle-Primitiven direkt nutzbar | Kein gemeinsamer Checkpoint unserer externen Prozesse |"
+        },
+        {
+          "line": 43,
+          "text": "[Agentenkern](https://github.com/earendil-works/pi/blob/v0.85.1/packages/agent/src/agent.ts),"
+        },
+        {
+          "line": 44,
+          "text": "[Aufrufreihenfolge](https://github.com/earendil-works/pi/blob/v0.85.1/packages/agent/src/agent-loop.ts)."
+        },
+        {
+          "line": 57,
+          "text": "[Extensions](https://github.com/earendil-works/pi/blob/v0.85.1/packages/coding-agent/docs/extensions.md)."
+        },
+        {
+          "line": 64,
+          "text": "[Sessionformat](https://github.com/earendil-works/pi/blob/v0.85.1/packages/coding-agent/docs/session-format.md)."
+        },
+        {
+          "line": 83,
+          "text": "Unser Pausefehler lag in Supervisor und Broker: deren absolute Fristen liefen trotz"
+        },
+        {
+          "line": 91,
+          "text": "einer gemeinsamen Checkpoint-ID sichern."
+        },
+        {
+          "line": 93,
+          "text": "nicht doppelt ausführen und die finale Evaluation nicht durch eine Pause auslösen."
+        },
+        {
+          "line": 106,
+          "text": "[Provider](https://github.com/earendil-works/pi/blob/v0.85.1/packages/coding-agent/docs/providers.md),"
+        },
+        {
+          "line": 107,
+          "text": "[Modelländerungen](https://github.com/earendil-works/pi/blob/v0.85.1/packages/ai/CHANGELOG.md)."
+        },
+        {
+          "line": 108,
+          "text": "Der Codex-Adapter hat eigene SSE/WebSocket-, Cache- und Reasoning-Behandlung."
+        }
+      ]
+    },
+    "harness_review": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/harness-analysis/2026-09-14/README.md",
+      "sha256": "2dc3d6bd42749b74279db4af2cfdbe2af100744752f61a379e20539a51cf0864",
+      "matching_lines": [
+        {
+          "line": 4,
+          "text": "OpenCode 1.18.31, Pi 0.85.1. Reine Quellenanalyse, keine Modellaufrufe,"
+        },
+        {
+          "line": 6,
+          "text": "Tool-Routing und Kompaktierung sind hier absichtlich ausgenommen."
+        },
+        {
+          "line": 12,
+          "text": "Skill-/Toolinventar und Modus können die tatsächliche Eingabe verändern."
+        },
+        {
+          "line": 36,
+          "text": "Umgebungs-/Projekt-/Skillanteile bleiben. Plugins können System und Tools verändern."
+        },
+        {
+          "line": 56,
+          "text": "Planung, Delegation). tool.definition kann Beschreibungen/Schemas verändern."
+        },
+        {
+          "line": 59,
+          "text": "Eigene Extensions können diese Fähigkeiten hinzufügen. Tooltexte konzentrieren"
+        },
+        {
+          "line": 64,
+          "text": "Shell oder wissenschaftlicher Algorithmus. Dynamische Tools: eigene registrierte"
+        },
+        {
+          "line": 67,
+          "text": "## Parallelität und Abbruch"
+        },
+        {
+          "line": 69,
+          "text": "Codex serialisiert nicht-parallel deklarierte Aufrufe über eine Ausführungssperre;"
+        },
+        {
+          "line": 70,
+          "text": "parallel deklarierte teilen sich den parallelen Zugang. Code Mode kann Calls"
+        },
+        {
+          "line": 72,
+          "text": "externe Tools müssen mit mehreren gleichzeitig aktiven Aufrufen umgehen können."
+        },
+        {
+          "line": 73,
+          "text": "Pi-Agentenkern default parallel; global toolExecution=sequential oder ein als"
+        },
+        {
+          "line": 76,
+          "text": "Ein abgebrochener Modell-/Toolaufruf bedeutet keinen Rollback externer Effekte."
+        },
+        {
+          "line": 77,
+          "text": "Pi reicht AbortSignal an Tools weiter; sein lokales bash beendet den Prozessbaum."
+        },
+        {
+          "line": 79,
+          "text": "OpenCode führt Abort-Signale und persistierte interrupted-Toolzustände."
+        }
+      ]
+    },
+    "opencode_comparison": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/jaxatari/coordination/opencode-three-arm-20260912/INTERPRETATION.md",
+      "sha256": "a93670228ea23f80d01ca476289b91fe7e30c87fdc4db3747fd2e80e059854da",
+      "matching_lines": [
+        {
+          "line": 18,
+          "text": "diesem Pilot in allen drei Kennzahlen stärker. Es gibt **einen Lernlauf je Arm**;"
+        },
+        {
+          "line": 20,
+          "text": "Außerdem sind die finalen Panels disjunkt und mehrere Komponenten gleichzeitig"
+        },
+        {
+          "line": 106,
+          "text": "nur ergänzbares Forschungsjournal:"
+        },
+        {
+          "line": 108,
+          "text": "1. Hypothese, Vorhersage und geplanter Test werden vor der Messung registriert."
+        },
+        {
+          "line": 110,
+          "text": "3. Der Kontext erhält eine kompakte Auswahl aus Hypothesen, Ergebnissen,"
+        },
+        {
+          "line": 117,
+          "text": "blieb leer. Das Journal wurde also wirklich als Arbeitsgedächtnis benutzt."
+        },
+        {
+          "line": 119,
+          "text": "Eine plausible Hypothese ist, dass diese Verbindung zwischen Frage, Messung und"
+        },
+        {
+          "line": 122,
+          "text": "Die ursprüngliche v4-Methode verlangte ebenfalls Hypothesen und Vorhersagetests."
+        },
+        {
+          "line": 123,
+          "text": "Neu ist vor allem ihre Speicherung und Durchsetzung im Ablauf. Das Journal"
+        },
+        {
+          "line": 149,
+          "text": "Journal den produktiven Suchverlauf über mehrere frische Learner? Und trägt die"
+        },
+        {
+          "line": 151,
+          "text": "Dafür wären getrennte, vorab eingefrorene Komponentenvergleiche sinnvoll. Diese"
+        }
+      ]
+    },
+    "v414_supervisor": {
+      "ref": "jaxatari-scaffold-v4.1.4",
+      "commit": "523a1016dcf3d2c14b3f406e4f2e2c7af36c9069",
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "ad7bc7dd704a7b1eb24d8983a967bc7ac720fe24536eb8f4cbdd30b446ecbd28",
+      "matching_lines": [
+        {
+          "line": 191,
+          "text": "start=time.time();deadline=start+config['learning_seconds']"
+        },
+        {
+          "line": 194,
+          "text": "run.write_text(run.read_text().replace(\"{{LEARNING_START_UTC}}\",utc(start)).replace(\"{{LEARNING_DEADLINE_UTC}}\",utc(deadline)))"
+        },
+        {
+          "line": 202,
+          "text": "broker=Broker(capsule,private,deadline,config['native_frame_budget'], game=config['game'],"
+        },
+        {
+          "line": 206,
+          "text": "\"learning_deadline\":utc(deadline),\"pid\":os.getpid(),\"capsule\":str(capsule),"
+        },
+        {
+          "line": 228,
+          "text": "log=(private/\"learner-events.jsonl\").open(\"w\")"
+        },
+        {
+          "line": 238,
+          "text": "while child.poll() is None and time.time()<deadline:"
+        },
+        {
+          "line": 249,
+          "text": "for name in (\"learner-events.jsonl\", \"public-history.sqlite\"):"
+        },
+        {
+          "line": 268,
+          "text": "\"stop_reason\":\"deadline\" if timed_out else \"learner_exit\","
+        },
+        {
+          "line": 326,
+          "text": "# leave the latest uncommitted history batch; runs are not resumable."
+        },
+        {
+          "line": 330,
+          "text": "for name in (\"learner-events.jsonl\", \"public-history.sqlite\"):"
+        }
+      ]
+    },
+    "v20m_prepare": {
+      "ref": "v412-20m-three-bindings-20261007",
+      "commit": "67180a1e0e6458e02dcf59c3c2efeefb858d91ca",
+      "path": "research/jaxatari/scaffolds/prepare.py",
+      "sha256": "37fbdc88479d049bf205839348213dcdb113c948b6ca258b6e1c5770d5f138d9",
+      "matching_lines": [
+        {
+          "line": 13,
+          "text": "GAMES = (\"donkeykong\", \"kingkong\", \"pong\", \"frostbite\", \"kangaroo\", \"montezumarevenge\", \"mspacman\", \"seaquest\")"
+        }
+      ]
+    },
+    "literature": {
+      "ref": "main",
+      "commit": "ca1dfeed123677eed76d692d029772b1b9994531",
+      "path": "research/atari-paper-scores-20260928/README.md",
+      "sha256": "51dc8a720e2ef9dc00607e40c235c44efedacbba49d52eac90aa3cb7faa5a8d2",
+      "matching_lines": [
+        {
+          "line": 10,
+          "text": "- [DQN, PPO, Human und Random für alle 47 IDs](REFERENZEN.md), mit Quellen und fehlenden Werten: [CSV](environment_references.csv) / [JSON](environment_references.json)."
+        },
+        {
+          "line": 11,
+          "text": "- [Alle abweichenden Werte, nach Spiel und Methodenfamilie gruppiert](differing_scores.csv): 31 Gruppen. Varianten und Protokolle bleiben ausdrücklich getrennt."
+        },
+        {
+          "line": 12,
+          "text": "- [NUDGE-/SCoBots-Extraktionsbericht](nudge_scobots_notes.md), [BlendRL-/GRAIL-/ESBM-Extraktionsbericht](blend_grail_esbm_notes.md), [externe Referenzquellen](references/SOURCES_REFERENCES.md)."
+        },
+        {
+          "line": 32,
+          "text": "- **GRAIL:** Stage1 verwendet vereinfachte Umgebungen; Stage2 ist eine weitere Versuchsbedingung mit aktivierten Gegnern. Die unter BlendRL aufgeführten Vergleichswerte dürfen nicht mit der ursprünglichen BlendRL-Haupttabelle zu einem einze"
+        },
+        {
+          "line": 38,
+          "text": "| Asterix, DQN | NUDGE: **124,5**; ursprüngliches Nature-DQN: **6011,67**; DQN-Vergleich aus Wang2016: **4359** | 124,5 wurde in der Originaltabelle visuell bestätigt. Auffällig und möglicherweise ein Quellenfehler; nicht still korrigiert. "
+        },
+        {
+          "line": 39,
+          "text": "| Kangaroo, PPO | SCoBots-v5: **790 ± 280,8**; SCoBots-v4: **13296,7 ± 1111,1**; PPO2017: **9928,7** | Größere Protokoll-/Versionsabhängigkeit. SCoBots rundet den zitierten PPO2017-Wert auf9929. |"
+        },
+        {
+          "line": 57,
+          "text": "Die ausgewählten Human-/Random-Werte stammen aus dem versionierten [DeepMind-dqn_zoo-Datensatz](https://github.com/google-deepmind/dqn_zoo/blob/359945dcb6f6a04f16e380b210c4f22b57681905/dqn_zoo/atari_data.py), gegengeprüft mit [Agent57](http"
+        },
+        {
+          "line": 61,
+          "text": "**151 Zeilen erhalten eine rechnerische Normalisierung. Diese sind nicht alle methodisch valide ALE-HNS-Vergleiche.** `hns_status` markiert JAXAtari, modifizierte Umgebungen und unklare Reward-Protokolle ausdrücklich als **NUR NOMINAL**. Fü"
+        },
+        {
+          "line": 68,
+          "text": "| ESBM, Pong31 / Skiing20 / Freeway80 | Kein ALE-HNS berichtet | Nur formal, kein validierter ALE-Vergleich | Andere JAXAtari-Scoreskalen und20k-Frame-Cap. |"
+        },
+        {
+          "line": 74,
+          "text": "Die relevanten Tabellenköpfe und Werte wurden visuell geprüft; Quellenversionen, Seiten und URLs stehen an den Datensätzen. Reproduzierbare Extraktions-/Zusammenführungsskripte und Quelldatei-Hashes sind beigelegt. Der Workbook-Build prüft "
+        }
+      ]
+    },
+    "docs_skill": {
+      "scope": "Installed personal skill; not a versioned Foundry change or proof of use in historical runs",
+      "path": "/Users/mikaelhailu/.codex/skills/.system/openai-docs/SKILL.md",
+      "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45",
+      "matching_lines": [
+        {
+          "line": 10,
+          "text": "Provide current, cited OpenAI product, API, model, and Codex guidance. Read zero or one primary reference."
+        },
+        {
+          "line": 12,
+          "text": "**First substantive action:** Search the user's exact requested official OpenAI documentation topic and any explicitly named model using a concise, topic-specific query of 2-6 essential terms. When an already-available direct official docum"
+        },
+        {
+          "line": 30,
+          "text": "Read at most one primary reference. Do not open every route, bundled model guide, or helper script. Read a supporting reference or run a helper only when the chosen workflow demonstrably needs it."
+        }
+      ]
+    }
+  },
+  "verification": {
+    "raw_archive_checks": [
+      {
+        "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 103600.0,
+        "policy_sha256": "803c2578b5d0398db11acb2df378e91d3bc44e38ed1d941306f50b3d664401f3",
+        "raw_result_sha256": "bcac4f314bb1dd2c8984bdff03e378e08397162500424cc2329b3eb648cfda1b",
+        "raw_status_sha256": "f38937b134325b33887fda8db6966519c1e4b436cf83c0ded5129443da9e5497",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-02",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 261700.0,
+        "policy_sha256": "fbffab336059a6cd11b1975dd16244adfd60ba23c71858d27419e6194f0386f8",
+        "raw_result_sha256": "5105de9d598f627eaab20ef32d2cac3c93be19cf714a2dbbf6403061800fa865",
+        "raw_status_sha256": "d0b059d93f2efe57e738d67eee2a26779e042eabb5c0228985d40e0c0ea5f6a2",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-03",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 115500.0,
+        "policy_sha256": "88fcfc5ccd33eaa1069380d5abe085de8efce6a5b1e2a92049f36a31db0e9b2a",
+        "raw_result_sha256": "0885853f08e3b6300d443bfc9f4b0c3f9713d934eb96e5943ccce6537a48d386",
+        "raw_status_sha256": "4d5e1a6613872912b73876d4fbc233815c0ef9cd2eae3ca1ca55202c132a974c",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 56900.0,
+        "policy_sha256": "87cf4bdc2582981701b3e6240df893164e0adb37d2d3fa086980649f38774692",
+        "raw_result_sha256": "93d7ecb515e1f8affeace62435ab2b2187eca1d478bb4d5b0c33394c9aa8b3c4",
+        "raw_status_sha256": "6283ad5f9e9e7c83b0403f4230e22e3bc6f6fd1403afdb5138154ea7df3e3776",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 1666.25,
+        "policy_sha256": "cea5150c7bb9d703e93fd4ef379796464296ba913a516b63063e30c163c612be",
+        "raw_result_sha256": "e9e6ccb84d483599a2c6085e832ec64391bf66c1084f31fce7ebf506e2dce288",
+        "raw_status_sha256": "68d2fb25a7771625f6ce877f09e02dfd1b6d76d64de00ea237f22f280243030b",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-02",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 1378.75,
+        "policy_sha256": "2194bc73fa2613f870cb8fbf709e7d6369c490c4dc21448cafb8914e375c7877",
+        "raw_result_sha256": "83d6009a1fdf25684dd124d4265bd89718f1d8bbc1594f1c2d0fa10aa1b8fb40",
+        "raw_status_sha256": "31f6cca7ec2f4c8aab63e085961d8a649d13497ddfba424eb46db848d201595e",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-03",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 1386.25,
+        "policy_sha256": "256aa5fa30f4c2ebbff335beaf6acd80f4cdc7bdd831e5abc5634c1e21d358f2",
+        "raw_result_sha256": "e161c63b5217800ef52a340bac15eccdf7d77b5cd84906b55d2e5dc6a6e84bd6",
+        "raw_status_sha256": "33bb41a70e876024eeba46c0d3450a2ca51e543c287286814c02305c46078e70",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 1332.5,
+        "policy_sha256": "6934dc92b568188a9944fbd755cce124e8cfc53e55f523f10cae62999263ce26",
+        "raw_result_sha256": "e09f896c702a4f32bd4f02d335f773e89d8b386765e5cf9a05554399a5c65f60",
+        "raw_status_sha256": "f661dd2f46c715182717979e8522b02b9ad32fe3b2b0503db28dcff11473810d",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "state": "completed",
+        "episodes": 20,
+        "natural": 20,
+        "mean": 5759.5,
+        "policy_sha256": "787ef8f62577354ef00a28ebdd3ab7d10779ddf4890329008e4de20d93853565",
+        "raw_result_sha256": "59641204d957552419b135192d392300120cbd06df36680f2ec8fec49f2b1cef",
+        "raw_status_sha256": "f26e14c0a5e7413e3be2b8f3b19ebbdf3c9264a309bb658cfbcaf80d857a8e09",
+        "agreement": "Raw result mean, natural endings, count and frozen policy agree with retained catalog"
+      }
+    ],
+    "telemetry_samples": [
+      {
+        "run_id": "jaxatari-donkeykong-a32-sol61-xhigh-20261006-01",
+        "event_types": {
+          "thread.started": 1,
+          "item.completed": 140,
+          "turn.started": 1,
+          "item.started": 124,
+          "turn.completed": 1
+        },
+        "usage_fields": [
+          "cache_write_input_tokens",
+          "cached_input_tokens",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_output_tokens"
+        ],
+        "scope": "CLI event/usage sample, not effective outgoing provider request logging"
+      },
+      {
+        "run_id": "jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01",
+        "event_types": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 201,
+          "item.started": 184,
+          "turn.completed": 1
+        },
+        "usage_fields": [
+          "cache_write_input_tokens",
+          "cached_input_tokens",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_output_tokens"
+        ],
+        "scope": "CLI event/usage sample, not effective outgoing provider request logging"
+      }
+    ],
+    "host_cli": {
+      "path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+      "version": "codex-cli 0.162.0-alpha.17.2",
+      "sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+      "a2_default_exists": false,
+      "a32_required": "codex-cli 0.160.0",
+      "a32_version_matches": false
+    },
+    "installed_pi": {
+      "name": "@earendil-works/pi-coding-agent",
+      "version": "1.0.2",
+      "package_sha256": "17739a1faa0f13a6d43a6db5b9ec57d7210e0b3ad6eacd0e46614224908bd3d2"
+    }
+  },
+  "limitations": [
+    "No new gameplay or model calls; unchanged implementation tests reused from the dated 7 October audit.",
+    "Absence findings apply to named branch tips, tracked research records and selected local artifacts, not every unknown external repository.",
+    "Finished raw results verified for the three 20M additions and six A3.2 repetitions; no full 76-run recomputation.",
+    "Provider request bodies after capsule reading, OS scheduling effects and new-CLI behavior remain untested.",
+    "Personal Docs skill and installed Pi metadata are supplementary local evidence outside Foundry Git history."
+  ],
+  "next_work": [
+    {
+      "order": 1,
+      "title": "Startfähigkeit und Ergebnisverträge reparieren",
+      "items": [
+        "O11",
+        "O19",
+        "O20",
+        "O06"
+      ],
+      "deliverable": "Versionierte Wartungsänderungen auf passenden Implementierungsbranches: Preflight vor Reservierung, qualifizierte CLI/Katalogbindung, vollständiger Informationsvertrag und getrennte Abschluss-/Horizontstatus."
+    },
+    {
+      "order": 2,
+      "title": "Aus vorhandenen Daten belastbare Messung aufbauen",
+      "items": [
+        "O18",
+        "O10",
+        "O09"
+      ],
+      "deliverable": "Einheitlicher Ereignisvertrag, History-/Budgetauswertung vorhandener Runs und explizite deterministische Fold-Grenzen."
+    },
+    {
+      "order": 3,
+      "title": "Einen kontrollierten Vergleich vorbereiten",
+      "items": [
+        "O01",
+        "O02",
+        "O03",
+        "O07",
+        "O08",
+        "O25",
+        "O27"
+      ],
+      "deliverable": "Eine Intervention, gleiche Spiel-/Sensor-/Start-/Budget-/Finalbedingungen, begründete unabhängige Learnerzahl und vorab deklarierte Startvariation."
+    },
+    {
+      "order": 4,
+      "title": "Gezielte Erweiterungen danach entscheiden",
+      "items": [
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O22",
+        "O24",
+        "O26"
+      ],
+      "deliverable": "Policy-/Planungsreparaturen, Pi-Adapter, weitere Spiele und Rekordrecherche nach Nutzen und passendem Evidenzvertrag auswählen."
+    }
+  ]
+}

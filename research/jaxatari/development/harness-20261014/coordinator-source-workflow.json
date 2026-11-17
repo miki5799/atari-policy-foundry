@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-14T17:42:10.781730+00:00",
+  "source": {
+    "key": "plan-1e1a0a0",
+    "source": "git:main@1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "version": "1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "immutable": true,
+    "snapshot": "development-plan-1e1a0a0.md",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "retrieved_at": "2026-10-14T17:42:10.538500+00:00",
+    "reason": "Implementation acceptance for coordinator bounded-source workflow"
+  },
+  "source_chars": 42501,
+  "section_view": {
+    "key": "plan-1e1a0a0",
+    "source": "git:main@1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "version": "1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "retrieved_at": "2026-10-14T17:42:10.538500+00:00",
+    "selected_chars": 1154,
+    "returned_chars": 600,
+    "offset": 0,
+    "truncated": true,
+    "next_offset": 600,
+    "total_hits": null
+  },
+  "expanded_view": {
+    "key": "plan-1e1a0a0",
+    "source": "git:main@1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "version": "1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "retrieved_at": "2026-10-14T17:42:10.538500+00:00",
+    "selected_chars": 1154,
+    "returned_chars": 554,
+    "offset": 600,
+    "truncated": false,
+    "next_offset": 1154,
+    "total_hits": null
+  },
+  "bounded_search": {
+    "key": "plan-1e1a0a0",
+    "source": "git:main@1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "version": "1e1a0a056ee62a4a827d408318aef882ac32b5b4",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "retrieved_at": "2026-10-14T17:42:10.538500+00:00",
+    "selected_chars": 1935,
+    "returned_chars": 400,
+    "offset": 0,
+    "truncated": true,
+    "next_offset": 400,
+    "total_hits": 7
+  },
+  "changed_snapshot_rejected": true,
+  "stale_source_rejected": true,
+  "repeat_network_fetches": 0,
+  "context": "Coordinator documentation only; no learner export, provider inference or frames.",
+  "immutable_metadata_drift_rejected": true,
+  "peer_review_fenced_heading_case": {
+    "fenced_false_heading_ignored": true,
+    "fenced_heading_inside_selected_section_retained": true,
+    "literal_trailing_hash_preserved": true
+  }
+}

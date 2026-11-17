@@ -1,0 +1,62 @@
+{
+  "actual_selected_import_bytes": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/276f06f2912f2b75162b366d07a514ad3391222d/research/jaxatari/diagnostics/kingkong_followup/client.py": {
+      "bytes": 15305,
+      "sha256": "559e1f6fbd4c4c5033004b338e89aeccfd2b2da4d2331c2246d1743fc9f7e2e6"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/276f06f2912f2b75162b366d07a514ad3391222d/research/jaxatari/diagnostics/kingkong_followup/contract.py": {
+      "bytes": 6318,
+      "sha256": "2fa0e3660d17f7d5d14ef48e36391865ed60fcee321e1cef79681e8a29fe1bee"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/5eef3127f96284290db908b9bace1c65a1573987/research/jaxatari/scaffolds/common/storage_contract.py": {
+      "bytes": 3244,
+      "sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-followup-root-20261016/research/jaxatari/scaffolds/common/process_tree.py": {
+      "bytes": 6729,
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/research/jaxatari/diagnostics/kingkong_root/inputs.py": {
+      "bytes": 7857,
+      "sha256": "586b38ebbafcd534dd7e938ff6fbd9923c8678f076cdc729950b780bcd24a5df"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/research/jaxatari/diagnostics/kingkong_variation/contract.py": {
+      "bytes": 8017,
+      "sha256": "dcb182a9caeaa821f25f04ddb614cdef4be1c0e5a8e0c1915760a8ca410af242"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/research/jaxatari/diagnostics/kingkong_variation/loading_closure.py": {
+      "bytes": 7081,
+      "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4"
+    }
+  },
+  "qualified_root_source": "81de1ec4e56af882a8327c34cea65e6d4968a9c9",
+  "qualified_source_bridge": {
+    "client_source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+    "followup_files": {
+      "client.py": "559e1f6fbd4c4c5033004b338e89aeccfd2b2da4d2331c2246d1743fc9f7e2e6",
+      "contract.py": "2fa0e3660d17f7d5d14ef48e36391865ed60fcee321e1cef79681e8a29fe1bee"
+    },
+    "followup_source_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
+    "foundation_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+    "foundation_files": 138,
+    "foundation_git_records_sha256": "8e7f5b087b43d4717eb7f5ed9559f57ba82bec629734bc658ed00a5e6df49e54",
+    "inherited_freeze_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+    "maximum_native_frames": 8192,
+    "phases": [
+      "original-policy-A",
+      "original-policy-B"
+    ],
+    "root_adapter_files": {
+      "research/jaxatari/diagnostics/kingkong_followup_root/driver.py": "e6093232a54b86a45ea8a68ff5395200fad2fa2e36e7474e2cda340860862ad4",
+      "research/jaxatari/diagnostics/kingkong_followup_root/inputs.py": "a5ceac687da906bd025dc2dbe9298fa46b48c9f48f37befdec1e7c189d4e949c",
+      "research/jaxatari/diagnostics/kingkong_followup_root/outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+      "research/jaxatari/diagnostics/kingkong_followup_root/qualify_metadata.py": "42791d294bf5a5f3bae0529c95fce8a3e35820f171d1d7066e7a06ffa16ced07"
+    },
+    "root_adapter_source_commit": "81de1ec4e56af882a8327c34cea65e6d4968a9c9",
+    "root_base_commit": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+    "schema": "kingkong-two-case-source-bridge-v1",
+    "scope": "Static source bridge only;875 freeze/OS proofs keep their historical sources.",
+    "status": "source-only-no-execution-authority"
+  },
+  "runtime_loading_policy_worker_not_executed": true
+}

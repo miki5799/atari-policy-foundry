@@ -1,0 +1,35 @@
+{
+  "schema": "o13-analyzer-producer-delta-operations-review-v1",
+  "at_utc": "2026-10-16T14:27:05.579755+00:00",
+  "source_commit": "57c3455cefadb4fa21dd11eb2edd6d4df7c874b3",
+  "prior_source_commit": "6851d93b8a733e5f28e9080eb5603a15eed091af",
+  "prior_review_commit": "9975d8979cf6fa526a37578cb312809fc0902ce8",
+  "compared_cost_producer": "4fe4f057041c8674c467ce89eff8f106631c0fb9",
+  "verdict": "no-required-correction-in-three-narrow-producer-deltas",
+  "source_files": {
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/analyze.py": {
+      "bytes": 45167,
+      "sha256": "d3fccec8e0d6b953c516f41bd08e5527c8bdbe1b1e4244055898805a5fa39387"
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/README.md": {
+      "bytes": 13763,
+      "sha256": "21b4b6639923a6d6d90ef0531923f1ddf85917db031881caca843b89b0bb1610"
+    },
+    "research/jaxatari/analyses/o13-four-case-analyzer-20261016/MANIFEST.json": {
+      "bytes": 2124,
+      "sha256": "425227a327fdd88bb420935467ed6addce2dd68c1d6bbd4be2442cff4981761e"
+    }
+  },
+  "delta_review": [
+    "Zero-byte stdout stays explicitly hash-bound evidence without a JSON ACK claim; missing ACK does not erase a separately verified progress prefix.",
+    "Raw Outer source/case invocation and empty remaining-member list now mirror the selected producer; present-but-unreadable optional result/ACK is retained as an issue.",
+    "A present ACK checks every persisted result field except the deliberately changed reporting_status, including exact result-byte hash."
+  ],
+  "scope": "Read-only delta against the selected finite receipt rule; no independent Rootcontrolflow, kernelownership or authority proof.",
+  "qualification_boundary": "New qualify_synthetic.py and its three groups were not executed or accepted as results here; this small record reviews analyze.py producer deltas, not the new testdriver.",
+  "effects": {
+    "analyzer_import_or_invocation": 0,
+    "tests": 0,
+    "datasets_runtime_policy_sdk_auth_registry_authority_game_frames": 0
+  }
+}

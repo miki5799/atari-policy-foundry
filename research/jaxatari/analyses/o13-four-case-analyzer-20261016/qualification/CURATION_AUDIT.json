@@ -1,0 +1,11 @@
+{
+  "schema": "o13-analyzer-curation-byte-audit-v1",
+  "status": "passed",
+  "source_commit": "57c3455cefadb4fa21dd11eb2edd6d4df7c874b3",
+  "archive_files_checked": 183,
+  "archive_total_bytes_checked": 134674,
+  "source_snapshots_checked": 4,
+  "analyzer_or_qualifier_reexecution": false,
+  "actual_native_data_reads": 0,
+  "scope": "Byte/hash/archive membership audit only, no qualification repeat"
+}

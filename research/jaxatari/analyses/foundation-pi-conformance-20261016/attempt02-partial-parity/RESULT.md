@@ -1,0 +1,11 @@
+# Attempt02: public parity passed, post-effect fixture mismatch retained
+
+Clean source `2126031b889763ba8c693f2f8e05daea0511e636` changed only creation of the fresh empty CODEX_HOME and its lockhash relative to1847. The single authorized retry passed the three metadata drift gates and the actual direct-versus-SDK public reset/observe/three-step/history/status comparison, including zero-effect budget/forbidden-operation refusals.
+
+The later Runtime after-effect error is a known failed operation, durably checkpointed by unchanged Foundation code. The ledger preserves12 charged/4 observed/**4 completed**/0 uncertain/0 public Toyunits. The fixture incorrectly expected a settlement/checkpoint gap (0 completed/12 uncertain); its public-client budget assertion failed. The SDK `isError=false` assertion and outer generic subprocess error follow that original fixture failure. The original private ArithmeticError and sanitized public failure remain retained independently.
+
+Read-only reconciliation of copied SQLite metadata and retained budgets gives total36 charged/28 observed/28 completed/0 uncertain/24 public Toyunits. Exactly2 SDK sessions/4 Faux callbacks,3 Broker roots,3 Node roots,6 sandbox Python preflights and3 fixed sandbox tools ran. Models, providers, network attempts, auth imports, native game frames, Registry operations, policy workers and finals stayed0. No private checkpoint pickle was deserialized.
+
+The same immutable request ID was replayed before the failing budget assertion. The actually executed byte-equality assertion passed; the retained final response bytes independently equal the exact serialized committed failed receipt. No separately written pre-replay response snapshot is invented. One reservation, one Toy step, four observed units and12 charge remain; no replay effect or extra reservation appears.
+
+All own tracked roots were reaped with no reported cleanup error. Direct and SDK Brokers closed normally; the post-effect Broker was stopped on series failure, so no graceful-close receipt is claimed. Abort and artifact freeze never ran. This is a failed partial qualification, not a full conformance pass or production/final/unknown-lineage approval. Root requested a separate abort-only source/plan, with no repeat of these two Broker cases.

@@ -1,0 +1,26 @@
+{
+  "scope": "Original unpublished22-of27 Report011 draft, PiAttempts01..03 only; superseding04/finalstatus review pending",
+  "report_sha256_reviewed": "663c767ffb37d90e356570fc94e16a7a74b9925e9f1b659ea765a9b4b22a08ca",
+  "raw_snapshot_saved": true,
+  "current_report_sha256_at_record": "663c767ffb37d90e356570fc94e16a7a74b9925e9f1b659ea765a9b4b22a08ca",
+  "text_result": "No required factual report-text correction found in this draft. O08authority chronology error found in separate acceptanceJSON; Root accepts unpublished wording correction.",
+  "reviewed_game_frames": 8192,
+  "reviewed_pi_scope": {
+    "attempts": [
+      1,
+      2,
+      3
+    ],
+    "sdk_sessions": 3,
+    "faux_callbacks": 5,
+    "charged_toy_units": 36,
+    "observed_completed_toy_units": 28,
+    "uncertain_toy_units": 0,
+    "public_toy_units": 24,
+    "game_frames": 0,
+    "status": "failed-partial, O15open"
+  },
+  "status_ledger_project_deltas": "Not finalized or accepted in this draft review; previousReport010state intentionally not relabeled.",
+  "new_execution_by_reviewer": false,
+  "root_direction": "Preserve this original draftscope; review only subsequent Pi04/O15disposition/count/status/Project deltas after final pins."
+}

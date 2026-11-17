@@ -1,0 +1,15 @@
+test_absent_unclaimed_or_deadline_before_callbacks (__main__.ContractTests.test_absent_unclaimed_or_deadline_before_callbacks) ... ok
+test_actual_source_and_exact_helper_gate_then_fixed_callbacks (__main__.ContractTests.test_actual_source_and_exact_helper_gate_then_fixed_callbacks) ... ok
+test_bad_public_sensor_stops_series (__main__.ContractTests.test_bad_public_sensor_stops_series) ... ok
+test_budget_disagreement_is_unknown_and_stops_series (__main__.ContractTests.test_budget_disagreement_is_unknown_and_stops_series) ... ok
+test_midcase_deadline_keeps_prefix_and_no_next_effect (__main__.ContractTests.test_midcase_deadline_keeps_prefix_and_no_next_effect) ... ok
+test_natural_early_end_preserves_lower_cost_and_typed_horizon (__main__.ContractTests.test_natural_early_end_preserves_lower_cost_and_typed_horizon) ... ok
+test_postgate_and_reporting_keep_original (__main__.ContractTests.test_postgate_and_reporting_keep_original) ... ok
+test_runtime_public_and_control_plane_drift (__main__.ContractTests.test_runtime_public_and_control_plane_drift) ... ok
+test_source_sensor_chain_and_hidden_field_refusal (__main__.ContractTests.test_source_sensor_chain_and_hidden_field_refusal) ... ok
+test_throwing_step_keeps_pending_ceiling_and_primary (__main__.ContractTests.test_throwing_step_keeps_pending_ceiling_and_primary) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.595s
+
+OK

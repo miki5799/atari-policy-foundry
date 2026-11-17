@@ -1,0 +1,64 @@
+{
+  "authentication_imported": false,
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/tools/qualify_kingkong_runtime.py",
+    "--draft",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/kingkong-qualifier-forged-draft-20261015-01/forged/DRAFT_FREEZE.json",
+    "--output",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/kingkong-qualifier-forged-draft-20261015-01/qualifier-output-must-not-exist",
+    "--diagnostic-id",
+    "forged-subset-hash-gate-20261015-01"
+  ],
+  "driver_bytes_metadata_unchanged": true,
+  "elapsed_seconds": 0.14174354200076777,
+  "expected_refusal": "ValueError: Only the exact reviewed complete Freeze03 draft is qualified",
+  "forged_artifacts": {
+    "loading-manifest.json": "9af175e7b9c7b0e2b55131589949e5a0b53d9ba1843b12ea345dd3e0ffde73a4",
+    "loading-scan-input.json": "ffc5afd1a1821cbac69b7b5e17ee9f197eb320a661cee1607577baca3680653b",
+    "runtime-manifest.json": "83cbaec0425bead0f4bdeb61be00f7b2b09ed28f231057e9806f36e78784e4b1",
+    "static-macho.json": "bf87f7a5f80ab196afbdb90d972006a0c83b7a5de31aa052459d6c3f5f4187f7"
+  },
+  "forged_draft_sha256": "ef42d9155ca6497ffa2a62dfb8b970f24a78b41c5d0849a4f24d060b828824e2",
+  "forged_file_counts": {
+    "loading-manifest.json": 1,
+    "runtime-manifest.json": 1
+  },
+  "model_provider_requests": 0,
+  "new_game_frames": 0,
+  "observation_limit": "Zero worker/runtime effects follow from the exact traceback at the source-pinned hash gate before draft parsing/import/output creation; no independent whole-host process monitor or successful isolation qualification is claimed.",
+  "original_artifacts": {
+    "loading-manifest.json": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac",
+    "loading-scan-input.json": "ffc5afd1a1821cbac69b7b5e17ee9f197eb320a661cee1607577baca3680653b",
+    "runtime-manifest.json": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112",
+    "static-macho.json": "bf87f7a5f80ab196afbdb90d972006a0c83b7a5de31aa052459d6c3f5f4187f7"
+  },
+  "original_draft_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+  "original_file_counts": {
+    "loading-manifest.json": 12,
+    "runtime-manifest.json": 144
+  },
+  "post_source_clean": true,
+  "post_source_commit_unchanged": true,
+  "post_tool_bytes_unchanged": true,
+  "probe_driver_sha256": "1879d63a4acae077179cfb447e845cabe35ea0ecd8bce4d53ffbfe5e3979f82a",
+  "python_invocation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+  "python_resolved": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+  "qualifier_invocations": 1,
+  "qualifier_output_directory_exists": false,
+  "qualifier_sha256": "fef5f5f2f5a7d85c34ce4bce64df3e49a3a2a53a4f28ed73a65f57ead8a56167",
+  "reservations_created": 0,
+  "returncode": 1,
+  "runtime_imports": 0,
+  "schema": "kingkong-qualifier-subset-refusal-v1",
+  "self_consistent_artifact_hashes": true,
+  "source_commit": "7446cfd3da6becec30be6728ae3109cf67288468",
+  "source_pins_unchanged": true,
+  "status": "passed",
+  "stderr_sha256": "18c3571856e3d7e0de4aa9e7cf4a12b0233d11404f01d1f1d11e3818cb231fae",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "workers_created": 0
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "root-journal-v3-start-prerequisites-review-v1",
+  "at": "2026-10-16T16:47:11.403201+00:00",
+  "status": "prepared-for-local-allocation-only-no-provider-or-run-authority",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "selected_model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "freeze": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/runtime-freeze01/runtime-freeze.json",
+    "sha256": "da3a36b6db2fd32078d3c949aa2eb672d40deedbb3bf361ad8b1c9a68c8c0c6b",
+    "bytes": 7762576
+  },
+  "loading_recheck": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/runtime-freeze01/LOADING_RECHECK.json",
+    "sha256": "632c747085708f4f5978a506e05be657d2faa019263fc00671cf7d3b446d09a8",
+    "bytes": 923
+  },
+  "freeze_evidence_commit": "e9f861b202571a438fcd437ab188b442f0796559",
+  "freeze_evidence": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-loading-freeze-20261016/EVIDENCE.json",
+    "sha256": "99a4e3d8c46d28a3c4f8256901954f78fb827ce6ec23768cdd3a04f7402f24be",
+    "bytes": 3150
+  },
+  "export_review_commit": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+  "export_review": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/REVIEW.json",
+    "sha256": "a30f2ee70306e67624e56a85829fa52559d68c1541ad8613533297a7925fef10",
+    "bytes": 28692
+  },
+  "export_review_document": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/EXPORT_REVIEW.md",
+    "sha256": "c161e8605c76c8cd48d562998882459fee48113b60e1b87cb6e0d4d32d0f3f67",
+    "bytes": 11548
+  },
+  "freshness_snapshot": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/FRESHNESS_SNAPSHOT.json",
+    "sha256": "c0bab3109fe9fb24adc51fa358731e0a4954de3ef957efc1794885f9c9b91fad",
+    "bytes": 18092
+  },
+  "allocator": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/allocator/reserve_six.py",
+    "sha256": "a9f387c596273318a1c1fe5c39b81af53013b436bf2532fe101953257cbe8529",
+    "bytes": 15892
+  },
+  "allocator_single_component_qualification": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/allocator/QUALIFICATION.json",
+    "sha256": "330e82e637e7cb5902093241aa6e6bd0fb0fff10697ca5b850467b13c4f5b209",
+    "bytes": 1483
+  },
+  "review_decision": "Adopt the exact reviewed mutator for one local allocation under a separately hashed current Main/Ledger precondition record. No retry of a retained allocation intent.",
+  "launch_method": "Direct existing Supervisor.main for each exact SERIAL_LAUNCH_PLAN command, one actual exec session at a time. No generic prepare.start or new scheduler.",
+  "run_gates": [
+    "Actual locked Registry allocation and canonical Main reservation",
+    "Existing check-prepared with actual hash-bound Registry snapshot and committed Main receipt",
+    "External current source/loading/evaluator freeze bound to unchanged configs",
+    "Separate explicit consent for concrete six-Learner provider contents and destination",
+    "Root per-slot exclusive claim, fresh source/loading/disk admission and actual terminal reconciliation"
+  ],
+  "scope_limits": [
+    "Finite selected loading closure: no continuous filesystem, OS/dlopen or universal descendant claim",
+    "Selected 6.1 O20 context proof and two actual native/Toy completion cases are not full Supervisor/game/final evidence",
+    "O20-specific export permission is consumed by that completed diagnostic; no pilot export permission in this record",
+    "No hard numerical provider-request or token cap in the pilot; six 7200-second learning safety caps are not monetary caps"
+  ],
+  "actual_effects_here": {
+    "auth": 0,
+    "models": 0,
+    "learners": 0,
+    "game_frames": 0,
+    "registry_mutations": 0
+  },
+  "execution_authorized": false
+}

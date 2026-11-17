@@ -1,0 +1,52 @@
+{
+  "schema": "root-human-execution-authorization-v1",
+  "recorded_at": "2026-10-16T15:28:51.632030+00:00",
+  "source": "Direct human message in this thread on16October2026",
+  "user_message": "Ich glaube ich habe meine vorgabe zu breit klingen lassen. Das war kein projektweises verbot sämtlicher modell- und learner runs, aber ich schätze dass du diese vorgabe gewahrt hast. Du kannst sie nun als aufgehoben betrachten",
+  "effect": "Prior local-tests-only restriction lifted; resume the original full development plan with existing contracts and preexecution gates.",
+  "prior_decision_preserved_in_history": true,
+  "o20": {
+    "destination": "https://chatgpt.com/backend-api/codex/responses",
+    "review_manifest_sha256": "889ee808ab5c8d10fc38e5aa0e3b4289c77bb71d736625b1b917404060aba442",
+    "payload": "Previously explained sanitized AGENTS/RUN/GAME/TOOLS plus diagnostic prompt, preserved general model instructions and tool definitions. Existing ChatGPT authentication remains private.",
+    "models": [
+      {
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh"
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "high"
+      }
+    ],
+    "max_requests_per_model": 3,
+    "max_seconds_per_model": 180,
+    "native_frames": 0,
+    "retry_or_fallback": "None; retain every attempted outcome."
+  },
+  "pilot": {
+    "contract_source": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+    "contract_sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+    "fresh_independent_learners": 6,
+    "paired_blocks": 3,
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "learning_frames_per_run": 100000,
+    "learning_frames_total": 600000,
+    "safety_seconds_per_run": 7200,
+    "final_episodes_per_run": 4,
+    "native_frames_per_final_episode": 200000,
+    "max_final_frames_total": 4800000,
+    "later_learning_frames_per_run_ceiling": 1000000,
+    "automatic_expansion": false,
+    "execution_requires": "Correct study export, actual identity/isolation freeze, fresh paired-panel allocation, canonical reservation and explicit Root authority."
+  },
+  "execution_at_record_creation": {
+    "provider_requests": 0,
+    "auth_imports": 0,
+    "learner_runs": 0,
+    "native_frames": 0,
+    "reservations": 0
+  },
+  "completion": "O01/O02/O20 remain incomplete until actual evidence; prior24scoped completions preserved."
+}

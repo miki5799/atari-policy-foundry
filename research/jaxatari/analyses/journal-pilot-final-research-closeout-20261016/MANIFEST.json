@@ -1,0 +1,119 @@
+{
+  "schema": "finite-research-closeout-manifest-v1",
+  "files": {
+    "ASSESSMENT.json": {
+      "sha256": "a8a361367e3ac5fff879e9d8983aa974c23a0fb8a41ed00cd8e02f7391bf9ded",
+      "bytes": 4596
+    },
+    "HANDOFF.md": {
+      "sha256": "51130a00e9f9382f930f730ee1e9671cdb1cb1cf67e044b87ec742b038a48049",
+      "bytes": 3032
+    },
+    "INPUTS.json": {
+      "sha256": "65a27428131bed06abd42af2e683afce199c8d438d6556905bde63b0f1f3a943",
+      "bytes": 8376
+    },
+    "OBJECTIVES.json": {
+      "sha256": "f340eff203727a6ae5f5989f8d47464de638fd9bfc502053220ee9d3f895cc99",
+      "bytes": 86868
+    },
+    "REDUCER_LIMITATION.json": {
+      "sha256": "9cbef0c9842c516f5193d4633b7612089f25ca3c5159d771912ab31c4c3e2e2f",
+      "bytes": 2805
+    },
+    "RESULT.md": {
+      "sha256": "6949a9c750e8f5fb3d426a0330b61e378d9a1ffc5623068d533d287aecd7b478",
+      "bytes": 9146
+    },
+    "TABLES.json": {
+      "sha256": "69ba4eb67893ce6e49811858bf0531187df7a90cd1e5305d370970845bfe88af",
+      "bytes": 13933
+    },
+    "evidence/33f_build_study.py": {
+      "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+      "bytes": 21718
+    },
+    "evidence/33f_contract.json": {
+      "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+      "bytes": 25115
+    },
+    "evidence/33f_v2_pure.py": {
+      "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+      "bytes": 7194
+    },
+    "evidence/ALLOCATION.json": {
+      "sha256": "60ea5f4fd29ce867aa9b43fff79d500938acd7c76e95b7349ea302484cd25445",
+      "bytes": 1191
+    },
+    "evidence/ASSEMBLY.json": {
+      "sha256": "afd1bcc00c417dc3f1bedeb653e22f1dd31bb83d657fed2a1434f8a768b2f8aa",
+      "bytes": 3688
+    },
+    "evidence/DEVELOPMENT_PLAN_original.md": {
+      "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+      "bytes": 43050
+    },
+    "evidence/MATRIX_prior.json": {
+      "sha256": "a3d49c80a91311103c66abfd8083e778221c5cd09ccc1ec516fca78f30af3360",
+      "bytes": 89177
+    },
+    "evidence/MATRIX_prior.md": {
+      "sha256": "44e5afb09f115f3b716a0fe64285a163b9d486b0332b61edd7ac152192b8bd08",
+      "bytes": 14688
+    },
+    "evidence/PROCESS_CODING.json": {
+      "sha256": "3bcbe650d11473bc5806a52cf7771c6c88b4bf94b3c1fae21d57b17823727cb2",
+      "bytes": 89923
+    },
+    "evidence/PROCESS_CODING_MANIFEST.json": {
+      "sha256": "7451dffbd768e196357ef43809b65a8bd8486acb9454c2de313c2e5d9a2ef585",
+      "bytes": 5010
+    },
+    "evidence/RECORDS.json": {
+      "sha256": "850ed6c187efbb345e415b879c7e739b7c71ea9930326c35b9bf30a1965f1155",
+      "bytes": 74863
+    },
+    "evidence/REDUCER_ACTUAL_EXIT.json": {
+      "sha256": "eeb96d630251d28c08ba30fc91505dc57ea9f835e9d182854a712eae1f2e9a38",
+      "bytes": 1318
+    },
+    "evidence/REDUCER_INVOCATION.json": {
+      "sha256": "1e5d56fe1aefac29d0f202189a667be6758621cfec4c55485600c8fdf5e043bd",
+      "bytes": 2277
+    },
+    "evidence/REDUCTION.json": {
+      "sha256": "0385aa093bdc7def41a19bd016fa795417fa33e372187579c5d3ce0b1247942c",
+      "bytes": 10751
+    },
+    "evidence/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+      "bytes": 5612
+    },
+    "evidence/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+      "bytes": 5513
+    },
+    "evidence/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+      "bytes": 5551
+    },
+    "evidence/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+      "bytes": 5894
+    },
+    "evidence/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "babb458daecdbb2f943bb48aa9de13fa9a5d936427a53977b3003ac528c15dbb",
+      "bytes": 6059
+    },
+    "evidence/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+      "bytes": 8162
+    },
+    "evidence/assemble_original_six.py": {
+      "sha256": "71c188d9990754bba07c2cd6bc1fc296df8349699a68e9d710c8a977b5164471",
+      "bytes": 5207
+    }
+  },
+  "file_count": 28,
+  "total_bytes": 560717
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "harness-27-completion-audit-files-v1",
+  "files": {
+    "AUDIT.json": {
+      "sha256": "797bd1b6ba018e0da70a08d6992fe18e51c33f2e24b1788648b3a17174baf1e9",
+      "bytes": 54602
+    },
+    "AUDIT.md": {
+      "sha256": "af4c7f70efa99ecc781bcddc31cb082a33db7b38fb95d5f46fa7d40b1d77d188",
+      "bytes": 59027
+    },
+    "INPUTS.json": {
+      "sha256": "a4fa9387bc43efc9910d762834d10c9e69cc43a280865bf0074237e364826c73",
+      "bytes": 67534
+    },
+    "READBACK.json": {
+      "sha256": "03ec8c733855681182d515e986af8167be1364091245b8287f4373452890966a",
+      "bytes": 61646
+    }
+  },
+  "original_plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "coordination_index_commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+  "read_only": true,
+  "sanitized_documentation_secret_pattern_check_passed": true
+}

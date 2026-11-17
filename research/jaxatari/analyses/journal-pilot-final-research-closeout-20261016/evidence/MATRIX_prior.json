@@ -1,0 +1,1581 @@
+{
+  "schema": "original-27-final-evidence-matrix-draft-v1",
+  "status": "INCOMPLETE-DRAFT",
+  "created_at": "2026-10-16T18:59:03.107770+00:00",
+  "analysis_base_commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
+  "scope": "Explicitly unfinished assembly of existing accepted scopes. Not a new acceptance, rerun, freshness, launch authorization or historical audit rewrite.",
+  "original_plan": {
+    "commit": "61947251b02660b956b2e22bdc7b7e71c1b87838",
+    "path": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "bytes": 43050,
+    "modified": false
+  },
+  "provenance": {
+    "historical_audit_commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+    "historical_accepted": 23,
+    "historical_open": [
+      "O01",
+      "O02",
+      "O13",
+      "O20"
+    ],
+    "later_O13_acceptance_commit": "8b78a690bee5a90435c852ae21a24dac1fe82c1f",
+    "later_O20_acceptance_commit": "52a05084af50133f5294ef3add34926c50b0a390",
+    "current_root_status_commit": "61947251b02660b956b2e22bdc7b7e71c1b87838",
+    "current_root_status_sha256": "d59520cafba34139326b654520b83d720c6cf97859b7b05b88c0ef8b5272f4df",
+    "accepted_existing_scopes": 25,
+    "open": [
+      "O01",
+      "O02"
+    ],
+    "all27_finally_verified": false
+  },
+  "study_source": "33f87a14622ade465a31c5c049758bb912c61026",
+  "study_file_pins": {
+    "contract.json": {
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+      "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+      "bytes": 25115
+    },
+    "JOURNAL_INSTRUCTION.txt": {
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/JOURNAL_INSTRUCTION.txt",
+      "sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+      "bytes": 566
+    },
+    "v2_pure.py": {
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py",
+      "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+      "bytes": 7194
+    },
+    "build_study.py": {
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+      "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+      "bytes": 21718
+    }
+  },
+  "points": [
+    {
+      "id": "O01",
+      "title": "Unabhängige Discovery-Wiederholungen planen",
+      "original_goal": "Streuung des Lernverfahrens und Unsicherheit eines Methodenunterschieds werden sichtbar.",
+      "original_completion": {
+        "line": 211,
+        "text": "Ergebnisse und Ausfälle aller vorgesehenen Learner werden gemeinsam ausgewertet. Finalepisoden sind Messungen innerhalb eines Learners; sie ersetzen keine Learnerreplikationen. Unsicherheit berücksichtigt diese Struktur und mögliche deterministische Wiederholungen."
+      },
+      "status": "open",
+      "accepted_scope_category": "OFFEN",
+      "bounded_evidence_claim": "Alle sechs ursprünglichen Learner samt Ausfällen gemeinsam; Finals sind verschachtelt, Unsicherheit auf Learner-/Paarebene.",
+      "scope_limit": "Nach allen sechs terminalen Rootbelegen: ursprünglicher Reducer, drei Paare, Kosten/Missingness; keine Episode als Learner.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/0",
+        "accepted_at_that_cut": false,
+        "verdict": "teilweise; nutzerseitig zurückgestellt",
+        "limits": "0 unabhängige neue Learner. Die sechs historischen A3.2-Replikationen beantworten nicht den neuen Journalvergleich; Finalepisoden sind keine Ersatzreplikationen.",
+        "evidence_keys": [
+          "study_design",
+          "journal_contract",
+          "journal_checks",
+          "journal_failed01",
+          "journal_failed02"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": null,
+      "primary_existing_evidence": [
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+          "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+          "bytes": 25115
+        },
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py",
+          "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+          "bytes": 7194
+        },
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+          "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+          "bytes": 21718
+        },
+        {
+          "commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
+          "path": "research/jaxatari/analyses/journal-pilot-o02-slots01-03-20261016/CODING.json",
+          "sha256": "5a819eba9685b688b383fe78c747db1722846aac3788f739cb3ec0de515bb0c1",
+          "bytes": 40761
+        }
+      ],
+      "future_final_evidence": {
+        "all_six_terminal_assignment_records": null,
+        "original_reducer_all_six_slot_output": null,
+        "all_three_pair_uncertainty_output": null,
+        "all_six_assigned_arm_o02_coding": null,
+        "root_final_criterion_decision": null
+      }
+    },
+    {
+      "id": "O02",
+      "title": "Journal, Kontextprojektion und Stoppregeln getrennt ablatieren",
+      "original_goal": "Der Beitrag einer bestimmten Scaffold-Komponente zum Lernprozess und Ergebnis wird verständlich.",
+      "original_completion": {
+        "line": 221,
+        "text": "Eingefrorener Vertrag, belegte Intervention und mehrere Learner je Arm beantworten die erklärte Frage einschließlich Unsicherheit. Nutzung eines Journals allein belegt keinen Leistungsgewinn; ein Null- oder Negativbefund ist ein gültiges Ergebnis."
+      },
+      "status": "open",
+      "accepted_scope_category": "OFFEN",
+      "bounded_evidence_claim": "Einzelvergleich der Journalinstruktion; tatsächliche Intervention/Nutzung transparent, ITT; Null-/Negativbefund gültig.",
+      "scope_limit": "Nach allen sechs: kumulative Codierung und gleicher Auswertungsvertrag; keine lückenlosen Patch-/Read-Reuse-Pflichten oder volle Faktorialstudie.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/1",
+        "accepted_at_that_cut": false,
+        "verdict": "teilweise; nutzerseitig zurückgestellt",
+        "limits": "Metadaten und deaktivierte Exporte belegen Isolation der beabsichtigten Intervention, keine tatsächliche Nutzung oder Leistungswirkung. Andere Faktoren sind bewusst nicht gleichzeitig geändert.",
+        "evidence_keys": [
+          "journal_contract",
+          "journal_study",
+          "journal_checks",
+          "study_design"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": null,
+      "primary_existing_evidence": [
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+          "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+          "bytes": 25115
+        },
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py",
+          "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+          "bytes": 7194
+        },
+        {
+          "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+          "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+          "bytes": 21718
+        },
+        {
+          "commit": "76162afbb8e7a3db0bec3d0f44942bcee31a0ba0",
+          "path": "research/jaxatari/analyses/journal-pilot-o02-slots01-03-20261016/CODING.json",
+          "sha256": "5a819eba9685b688b383fe78c747db1722846aac3788f739cb3ec0de515bb0c1",
+          "bytes": 40761
+        }
+      ],
+      "future_final_evidence": {
+        "all_six_terminal_assignment_records": null,
+        "original_reducer_all_six_slot_output": null,
+        "all_three_pair_uncertainty_output": null,
+        "all_six_assigned_arm_o02_coding": null,
+        "root_final_criterion_decision": null
+      }
+    },
+    {
+      "id": "O03",
+      "title": "Aktions-, Ressourcen- und Evaluationsprotokolle angleichen",
+      "original_goal": "Ein beobachteter Unterschied lässt sich der untersuchten Intervention zuordnen, soweit das Studiendesign diese Aussage trägt.",
+      "original_completion": {
+        "line": 201,
+        "text": "Eine Vergleichsmatrix erklärt sämtliche relevanten Gleichheiten und Unterschiede; aus ihr lassen sich prüfbare Runbedingungen ableiten. Derselbe qualifizierte Evaluator wird für vergleichbare Arme verwendet. Bestehende A3.2-/20M-Kohorten bleiben deskriptiv, wenn ihre Budgets und Horizonte abweichen."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Vertrag / Vergleichsmatrix",
+      "bounded_evidence_claim": "Modell, Information, Aktionen, Ressourcen, Kandidat und Evaluation explizit angeglichen.",
+      "scope_limit": "Vertrags-/Vorbereitungsabschluss; historische Kohorten bleiben bei abweichenden Budgets/Horizonten deskriptiv. V3 ist separat gebunden.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/2",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: Vergleichs- und Vorbereitungsvertrag",
+        "limits": "Providerdefaults bleiben unbekannt. RunIDs, zwölf private Starts und der tatsächliche Loading-/Providerfreeze sind noch unallokiert. Versuch01 scheiterte an138 statt145 Inventareinträgen, Versuch02 an9 statt14 Storagequellen. Beide bleiben Fehlversuche; nur03 besteht die sieben Checks. Keine Learnerleistung.",
+        "evidence_keys": [
+          "journal_contract",
+          "journal_study",
+          "journal_checks_source",
+          "journal_checks",
+          "journal_manifest",
+          "journal_failed01",
+          "journal_failed02",
+          "scoring_contract"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "journal_contract",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+          "path": "research/jaxatari/studies/kingkong-journal-pilot-v2/contract.json",
+          "sha256": "dbb6afb66ff98a84f71e599a2c00a11e82488cd1907b3b3e0a7940ea6fb5ba06",
+          "bytes": 19548,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "journal_checks",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/journal-contract-qualification-20261016/attempt03/QUALIFICATION.json",
+          "sha256": "93d28d08be45fd0857331a99f262c977cf0be5f3a53c940b40f0b8b9ea125ac6",
+          "bytes": 1071,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O04",
+      "title": "Lernbudget, tatsächlichen Aufwand und Finalhorizont getrennt berichten",
+      "original_goal": "Leistung bei einer bestimmten Laufdauer und der dafür aufgewendete Lernprozess sind verständlich auseinandergehalten.",
+      "original_completion": {
+        "line": 231,
+        "text": "Jeder neue Ergebnisbericht enthält diese Größen und seine Zensierungsgrenzen. Eine Budgetwirkungsbehauptung stützt sich auf dafür geeignete Runs, nicht allein auf unterschiedliche Finalreturns bei unterschiedlichen Horizonten."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Berichtsregel",
+      "bounded_evidence_claim": "Lerncap, Istkosten und Finalhorizont getrennt.",
+      "scope_limit": "Kein kausaler Budgeteffekt aus ungleichen historischen Läufen; fortlaufende Regel.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/3",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: beibehaltene Berichtspflicht",
+        "limits": "Verschiedene historische Budgets/Horizonte erlauben keinen kausalen Budgeteffekt. Laufende Berichtspflicht, kein Beweis über beliebige künftige Berichte.",
+        "evidence_keys": [
+          "retained_rules",
+          "result_catalog",
+          "inventory",
+          "retained_run_07",
+          "retained_run_08",
+          "retained_run_09",
+          "fixed_replay_result",
+          "game_checkpoint"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "retained_rules",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+          "sha256": "bacf4cfbe672f999cf6cf552e0361f1e44aaf0d38b89f768eea2d0bfacd64ad3",
+          "bytes": 7170,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "inventory",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/harness-research-milestone-20261014/inventory_analysis.json",
+          "sha256": "6fd9de72492ab7d3857fc8c31511725e54830352a86bf6d01564182e6f633ecb",
+          "bytes": 54122,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "title": "Spielfortschritt und Fähigkeiten statt Dokumentmenge messen",
+      "original_goal": "Erfolg wird anhand Leistung und zuverlässig ausführbarer Spielkompetenz beurteilt.",
+      "original_completion": {
+        "line": 241,
+        "text": "Fähigkeitsbehauptungen haben passende Traces oder reproduzierbare Fälle. Neue Berichte unterscheiden beobachtete Kompetenz, unvalidierte Learnernotizen und Interpretationen des Koordinators. Pflichtdateien oder Testanzahl werden nicht als Leistungsbeweis verwendet."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Mess-/Evidenzregel",
+      "bounded_evidence_claim": "Return, Endklassen und belegte Kompetenz statt Notiz-/Dateimenge.",
+      "scope_limit": "Notizen, lokale Mechanik und Leistungsnachweis getrennt; keine allgemeine Kompetenzmetrik behauptet.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/4",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: beibehaltene Mess- und Evidenzregel",
+        "limits": "Notes/Hypothesen bleiben Prozessartefakte. Lokale Mechanik und Performance sind verschiedene Aussagen; kein allgemeiner Kompetenz-/Transferbeweis aus Anzahl bestandener Checks.",
+        "evidence_keys": [
+          "v52_RUN",
+          "retained_rules",
+          "fixed_replay_result",
+          "seaquest_fix",
+          "seaquest_fix_raw02"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "retained_rules",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+          "sha256": "bacf4cfbe672f999cf6cf552e0361f1e44aaf0d38b89f768eea2d0bfacd64ad3",
+          "bytes": 7170,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "seaquest_fix",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/seaquest-quantized-motion/RESULT.json",
+          "sha256": "e15f6db0233c2b08868344b0c45810f62ae0a3390969e9ee450d7b726174a862",
+          "bytes": 2449,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O06",
+      "title": "Abschluss, Zensierung und Fehler korrekt aggregieren",
+      "original_goal": "Technischer Abschluss und wissenschaftlich relevante Episodenenden werden über die gesamte Berichtskette korrekt behandelt.",
+      "original_completion": {
+        "line": 107,
+        "text": "Wenige gezielte Fälle verfolgen jede relevante Endklasse durch die Berichtskette. Ein Reportingfehler entwertet kein korrekt abgeschlossenes Gameplay; Zensierung wird nicht als natürliche Episode dargestellt. Retrospektive Ableitungen aus alten Daten sind versioniert und erhalten die Originale."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Ergebnisrevision",
+      "bounded_evidence_claim": "Technische Fehler, Endklassen, Zensierung und Reporting getrennt bis Export/Consumer.",
+      "scope_limit": "Ausgewählter Semantikpfad mit gezielten Fällen; kein pauschaler neuer Gameplay-/Deploymentbeweis.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/5",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: deklarierte Ergebnis- und Consumerrevisionen",
+        "limits": "AST-extrahierte Produktionsfunktionen mit Fakeabhängigkeiten und echte Pure-Exporter/Consumer belegen den ausgewählten Semantikpfad. Sie sind keine komplette neue Gameplay- oder Browserdeploymentqualifikation. Nicht aufklärbare asynchrone Fehler bleiben konservativ unbekannt.",
+        "evidence_keys": [
+          "result_contract",
+          "scoring_contract",
+          "scoring_broker",
+          "scoring_supervisor",
+          "scoring_evaluations",
+          "scoring_cases_source",
+          "scoring_cases",
+          "scoring_exporter",
+          "scoring_pipeline",
+          "scoring_dashboard_cases",
+          "dashboard_server",
+          "dashboard_focus",
+          "dashboard_classic"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "scoring_contract",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "0e7c8b3a382503daec9ab9a6e9d1966e4a71bdec",
+          "path": "research/jaxatari/scaffolds/common/scoring_contract.py",
+          "sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+          "bytes": 6709,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "scoring_pipeline",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard/pipeline.json",
+          "sha256": "6a0cd7685fda592882706e9ed059c839886e2c1cbc431ba180fe931b7b863d35",
+          "bytes": 2456,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "scoring_dashboard_cases",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/scoring-dashboard/checks.json",
+          "sha256": "dbfc8ddb4ee86f9a5c70de800ed6d7c417656cf98150f18ec69c67711fc042e0",
+          "bytes": 3753,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O07",
+      "title": "Wirksame Seedvariation empirisch belegen",
+      "original_goal": "Bekannt ist, welche Seeds unter dem gewählten Runtimevertrag tatsächlich unterschiedliche Spielsituationen erzeugen.",
+      "original_completion": {
+        "line": 149,
+        "text": "Versionierter Befund je untersuchtem Spiel: reproduzierbar, wirksam variierend oder im untersuchten Umfang identisch. Beobachtete Effekte und nicht erreichte Phasen werden genannt. Zufällige Policies und Prozessnondeterminismus werden als getrennte Variationsquellen behandelt."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Endliche Variation",
+      "bounded_evidence_claim": "Kangaroo im untersuchten Scope identisch; King Kong mit reproduzierter relevanter Hazardvariation.",
+      "scope_limit": "Keine globale Seedvielfalt oder Aussage über unerreichte Phasen; Zufall der Policy getrennt.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/6",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: endliche native Variationsbefunde",
+        "limits": "Die Princessabweichung bei90 beantwortet die Hazardfrage nicht. Keine globale Seeddiversität oder Aussage über unerreichte Phasen. Zufällige Policies und Prozessnondeterminismus sind getrennte Variationsquellen; Spiel- und Versionsscope bleiben benannt.",
+        "evidence_keys": [
+          "kangaroo_finite",
+          "kangaroo_actual",
+          "kingkong_variation_analysis",
+          "kingkong_variation_raw",
+          "kingkong_variation_analyzer",
+          "kingkong_variation_cases",
+          "kingkong_native_review"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "kangaroo_finite",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/summary.json",
+          "sha256": "246e835d99d29dfbe8e997ecbe32df42ebdd97c76f6378a9a5d68109e5d3e899",
+          "bytes": 8393,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "kingkong_variation_analysis",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/analysis.json",
+          "sha256": "a7d001656a3062f7c7d1ca281f63cd1c76ad346ee653cfb5f1a27e1ec69113b9",
+          "bytes": 12677,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "title": "Beobachtungsabhängige Policy gegen festes Aktionsreplay vergleichen",
+      "original_goal": "Erkennbar ist, ob eine Policy unter relevanter Startvariation durch Beobachtungen erfolgreich adaptiert oder vor allem eine feste Folge reproduziert.",
+      "original_completion": {
+        "line": 159,
+        "text": "Gepaarte Returns und geeignete Traces zeigen Anpassungen, Fehlstellen und Reichweite der Aussage. Ohne nachgewiesene Startvariation ist nur Reproduktion belegt. Replay wird nach Einblick in Finalergebnisse nicht nachgebessert."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Endlicher Vergleich",
+      "bounded_evidence_claim": "Originalpolicy gegen vorab eingefrorenes Replay auf A/B-Entwicklungsstarts.",
+      "scope_limit": "Bewusst gesehene Starts; keine neue Policyselektion, unabhängigen Learner oder Finalüberlegenheit.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/7",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: vorab festgelegter endlicher Policy-/Replayvergleich",
+        "limits": "Die bereits diagnostizierten Developmentstarts wurden absichtlich wiederverwendet. Durchführung zu verschiedenen Zeiten und Worker-Scheduling begrenzen kausale Attribution. Kein Nachweis eines bestimmten Bombenmechanismus, frischer Starts, unabhängiger Learner oder Finalüberlegenheit. Zwei Analysefehler bleiben erhalten: sieben erfolgreiche Vorstufen aus01 und nur SQL/Reconciliation aus03, kein neuer gemeinsamer Gesamtdurchlauf.",
+        "evidence_keys": [
+          "fixed_replay_result",
+          "fixed_replay_manifest",
+          "fixed_replay_attempt01",
+          "fixed_replay_sql03",
+          "fixed_replay_analyzer",
+          "kingkong_variation_analysis"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "fixed_replay_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/kingkong-policy-followup-analysis-20261016/RESULT.json",
+          "sha256": "f3b4e0e901b68aa772f14a0df3dea923aaff5c27d1919b64c2d51df332407851",
+          "bytes": 8808,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "fixed_replay_manifest",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/kingkong-policy-followup-analysis-20261016/MANIFEST.json",
+          "sha256": "6d52fdce7ce60aff73cc10aa13f5f3f77e708052f1b41f067a873feb90275278",
+          "bytes": 1682,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O09",
+      "title": "Deterministische Panels und Trainings-Folds richtig behandeln",
+      "original_goal": "Trajektorienreproduktion, Startvariation und unabhängige Learnerstreuung werden auseinandergehalten; redundante Arbeit erhält keinen falschen Validierungswert.",
+      "original_completion": {
+        "line": 169,
+        "text": "Vertrag und Bericht benennen die drei verschiedenen Einheiten. Änderungen an Foldzugang, Kandidatenauswahl, Caching oder effektivem Suchbudget sind versioniert. Historische Reservierungen, Ergebnisse und retrospektive Panelentscheidungen bleiben nachvollziehbar."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Einheiten / No-Cache",
+      "bounded_evidence_claim": "Reservierte, ausgeführte und wirksam unterschiedliche Episoden auseinandergehalten.",
+      "scope_limit": "Optionaler Cache nicht adoptiert; keine Cacheersparnis oder Seedlabel-Pseudoreplikation.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/8",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: expliziter No-Cache-/Einheitenvertrag",
+        "limits": "Optionale deterministic_cache.py ist nicht adoptiert; keine Cacheersparnis/-leistung behauptet. Konservative failed/uncertain Charge kann höher als beobachtete Arbeit bleiben.",
+        "evidence_keys": [
+          "no_cache_contract",
+          "foundation_evaluations",
+          "kangaroo_finite",
+          "inventory",
+          "fixed_replay_result"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "no_cache_contract",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/no-cache-contract/CONTRACT.md",
+          "sha256": "431110b53325a4803becee9eb009b05b1ca3405d90bc3c4507744d62b98d385c",
+          "bytes": 4445,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O10",
+      "title": "History-Kapazität zum zugesagten Budget passend gestalten",
+      "original_goal": "Speichergrenzen und Datenzugriff sind ein transparenter Teil des Lernvertrags; zugesagte größere Budgets scheitern nicht unerwartet an einer ungeprüften Historyannahme.",
+      "original_completion": {
+        "line": 117,
+        "text": "Reproduzierbare Analyse und gezielte Prüfung zeigen die Tragfähigkeit der gewählten Lösung. Verfügbare Information und Quoten bleiben erhalten oder werden als methodische Änderung deklariert. Eine Hochrechnung von 1M auf 20M ohne Daten genügt nicht."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Begrenzte Kapazität",
+      "bounded_evidence_claim": "Gewählte Storage-/Quotenlösung an deklariertem Korpus und Budgets geprüft.",
+      "scope_limit": "Keine beliebigen Payloads, 20M-Hochrechnung oder exklusive Hostdiskzusage.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/9",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: deklarierte begrenzte Speicherkapazität",
+        "limits": "Ein fester historischer Korpus und Batchcommits belegen nicht jede denkbare Durablelast. Unabhängige Quoten können vor1M Frames binden. Keine Zusage für beliebige Payloads, vollen Learnerdurchsatz,20M Kapazität oder exklusive Hostdiskreservierung.",
+        "evidence_keys": [
+          "storage100k",
+          "storage1m",
+          "storage_adoption",
+          "storage_contract_text",
+          "storage_code",
+          "storage_tests"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "storage100k",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/storage-capacity/storage-100k-qualification.json",
+          "sha256": "c7076eadc67655e9160c4d5226b80e4e22be436f12e619d58fe57b6eb679410b",
+          "bytes": 3753,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "storage1m",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/storage-capacity/storage-1m-qualification.json",
+          "sha256": "b3580099f34b408f77eedfb0eb0489fe0eee77823a287437e4ad25bccf088b52",
+          "bytes": 3767,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "storage_adoption",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/storage-capacity/storage-adoption-evidence.json",
+          "sha256": "688c6e29b434daf9da3a157b81528d0f32d6d2bea7640a3b12e898f675c4d5d5",
+          "bytes": 4553,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O11",
+      "title": "Startpfad und Freeze-Metadaten korrigieren",
+      "original_goal": "Ein vorbereiteter Run verwendet die beabsichtigte Runtime, und sein Informationsvertrag beschreibt alle tatsächlich erlaubten Zugriffe.",
+      "original_completion": {
+        "line": 55,
+        "text": "Startmanifest und Freeze-Vertrag stimmen mit dem realen Launcher und den verfügbaren Tools überein. Gezielte Fehlerszenarien zeigen die frühe Ablehnung. Historische Freeze-Dateien bleiben unverändert; nötige Erläuterungen werden als datierte Ergänzungen geführt."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Getrennte Startrevisionen",
+      "bounded_evidence_claim": "Start-/Freezeidentität und Frühablehnung für gewählte A2-/A3.2-Familien.",
+      "scope_limit": "Keine A2/A3.2-Kontextgleichsetzung oder automatische Geltung für spätere Quellen.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/10",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: getrennte A2-/A3.2-Startrevisionen",
+        "limits": "A2 bewahrt seine eigene Home- und Toolrezeptur. Die A3.2-Kontextqualifikation belegt keine A2-Kontextequivalenz. Spätere Quellenstände brauchen ihre explizite Start-/Freezeidentität; historische Runs werden nicht umetikettiert.",
+        "evidence_keys": [
+          "context_prepare",
+          "context_launcher",
+          "context_supervisor",
+          "context_tests",
+          "context_result",
+          "a2_launcher",
+          "a2_prepare",
+          "a2_startup_result"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "context_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+          "path": "research/jaxatari/scaffolds/context_maintenance_checks/RESULT.md",
+          "sha256": "5b7e345ffb0de2c03fa8adea54db168145158f85ece8f0fe7ac3541c56a3a768",
+          "bytes": 6986,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "a2_startup_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "9a454a8ff5d76e5b600275172061cc792ceada03",
+          "path": "research/jaxatari/scaffolds/startup_maintenance_checks/RESULT.md",
+          "sha256": "193d246c0f31e384520f44be03bb4f4724a25d1fcdf849966fe9710272ec1933",
+          "bytes": 2519,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O12",
+      "title": "Bewertungsfehlanreiz zum absichtlichen Sterben klären und beheben",
+      "original_goal": "Die Bewertung bevorzugt kein künstlich frühes Game-over allein durch ihre Ausschluss- oder Aggregationsregeln; legitime Returnmaximierung bleibt beurteilbar.",
+      "original_completion": {
+        "line": 273,
+        "text": "Der Vergleichsfall zeigt die Wirkung der gewählten Regel und keine unbeabsichtigte Bevorteilung bloß hergestellter natürlicher Enden. Ein Überlebensbonus oder Sterbeverbot wird nicht ohne Begründung eingeführt. Falls die Diagnose keinen Bewertungsfehler zeigt, wird dieser Befund festgehalten und die ursprüngliche Behauptung korrigiert."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Bewertungsregel",
+      "bounded_evidence_claim": "Natürliche Enden und voller gemeinsamer Horizont gleichberechtigt; vollständiges Panel zählt.",
+      "scope_limit": "Synthetischer Regelbeleg, kein historischer Suizidnachweis; kein Überlebensbonus/Sterbeverbot oder Umschreiben alter Scores.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/11",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: explizite gemeinsame Horizontbewertung",
+        "limits": "Synthetischer Regel- und Fehlanreizbeleg; kein Nachweis absichtlichen Suizids historischer Learner. Kein neuer Überlebensbonus oder Sterbeverbot. Historische Ergebnisse behalten ihre ursprüngliche Bewertung.",
+        "evidence_keys": [
+          "scoring_diagnosis",
+          "scoring_contract",
+          "scoring_cases_source",
+          "scoring_cases",
+          "scoring_pipeline"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "scoring_diagnosis",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/scoring-revision-20261015/HISTORICAL_SCORING_DIAGNOSIS.json",
+          "sha256": "0490ae5765e22cefe9098364872c3830278a22d06ee790f5bb65968eac72e06f",
+          "bytes": 4739,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "scoring_cases",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/scoring-revision-20261015/CHECKS.json",
+          "sha256": "07e733332bfa3b6a13d183aff67359fb1f61a1331b0aa84b76ce8b189d0d87cf",
+          "bytes": 29155,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O13",
+      "title": "Wiederverwendbare Fähigkeiten und längere Planung entwickeln",
+      "original_goal": "Nützliche erlernte Verhaltensbausteine lassen sich wiederverwenden, kombinieren oder auf längere Aufgabenfolgen übertragen.",
+      "original_completion": {
+        "line": 283,
+        "text": "Ausführbare Fähigkeiten und nachvollziehbare Fälle belegen Wiederverwendung oder Komposition. Ein kontrollierter Vergleich zeigt Reichweite, Kosten und möglichen Nutzen unter erklärten Budgets. Eine Skillsammlung allein erfüllt das Leistungsziel nicht; ausbleibender Nutzen wird ebenfalls dokumentiert."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Spätere endliche Abnahme",
+      "bounded_evidence_claim": "Learner-authored return_position gegen exakten Koordinator-Bypass: vier Fälle, zwei feste Paare, Reichweite/Kosten/Nutzen.",
+      "scope_limit": "Zwei wiederverwendete Entwicklungsstarts, gemischte Effekte; kein frischer Final-/Learner- oder allgemeiner Überlegenheitsbeweis.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/12",
+        "accepted_at_that_cut": false,
+        "verdict": "teilweise; konkreter Leistungsnachweis fehlt",
+        "limits": "Weder Sammlung noch Oracle-, Quellen- oder Exportprüfung belegt kontrollierten Nutzen oder tatsächlich ausgeführte Wiederverwendung. Der neue Collector bleibt Vorbereitung: keine neuen Spielframes, Modelle oder Authority.",
+        "evidence_keys": [
+          "capability_component",
+          "postcut_O13_design"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "Later Root acceptance; not accepted by6819dd4",
+      "later_acceptance": {
+        "commit": "8b78a690bee5a90435c852ae21a24dac1fe82c1f",
+        "path": "research/jaxatari/development/harness-20261014/diagnostics/O13_ACCEPTANCE.json",
+        "sha256": "70710f22b8153474bf3f677733ce6d71a77930a74391db469d3c6922dda7b4cc",
+        "bytes": 4948,
+        "local_copy": "evidence/O13_ACCEPTANCE.json"
+      },
+      "primary_existing_evidence": [
+        {
+          "commit": "e7f660480f41b029beebb15890fe1cd937aa8bef",
+          "path": "research/jaxatari/analyses/o13-return-actual-analysis-20261016/outputs/ANALYSIS.json",
+          "sha256": "8a8b803ed2d2970ebf825a1bcd758a0d23b072a19830f6009fca91d6352137d1",
+          "bytes": 66773
+        },
+        {
+          "commit": "d95bf311dbb73318fc3cd87da0d285af952ff515",
+          "path": "research/jaxatari/analyses/o13-native-operations-review-20261016/REVIEW.json",
+          "sha256": "210d78a1b1bb603b7ad917857ebfceacdc2802422f137b06db6dd590cc1854c5",
+          "bytes": 7993
+        },
+        {
+          "commit": "5ce853d3e0ebae4262079e56b9b19a8379e28c12",
+          "path": "research/jaxatari/analyses/o13-return-actual-analysis-20261016/interpretation-correction/CORRECTION.md",
+          "sha256": "607ee964b76f7aa89d0a05091793bd3d06ccb08993db48e2831df3b949058429",
+          "bytes": 1262
+        }
+      ],
+      "historical_note": "The O13 acceptance record still describes then-current O20/user restrictions; those dated fields are not current authorization or current O20 status."
+    },
+    {
+      "id": "O14",
+      "title": "Seaquest-Verhalten bei vertikal bewegten Haien verbessern",
+      "original_goal": "Die dokumentierte Verhaltensgrenze wird konkret verstanden und bei fortbestehendem Fehler gezielt repariert.",
+      "original_completion": {
+        "line": 293,
+        "text": "Geeignete Situationen belegen Verhalten vor und nach der Änderung, inklusive relevanter Regressionen. Höhere Gesamtscores allein gelten nicht als Nachweis. Reichweite des lokalen Fixes und unabhängige finale Leistung werden getrennt berichtet."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Lokaler Mechanikfix",
+      "bounded_evidence_claim": "Vertikale/quantisierte Sharkbewegung mit geeigneten Gegenfällen und Regressionen.",
+      "scope_limit": "Öffentliches Teacherforcing belegt lokalen Fix, keine neuen nativen Folgezustände oder unabhängige Gesamtscoreüberlegenheit.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/13",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: endlicher lokaler Mechanik-/Controllerfix",
+        "limits": "Teacherforcing öffentlicher Eingaben ist keine neue native Nachfolgetrajektorie und kein Hit-, Lebens- oder Scorebeweis. Der schwache generische Stopfall ohne aktivierte Wirkung bleibt erhalten. Lokaler Fix und unabhängige finale Leistung sind ausdrücklich getrennt.",
+        "evidence_keys": [
+          "seaquest_fix",
+          "seaquest_fix_text",
+          "seaquest_fix_review",
+          "seaquest_fix_policy",
+          "seaquest_fix_raw02",
+          "seaquest_fix_expiry_raw"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "seaquest_fix",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/seaquest-quantized-motion/RESULT.json",
+          "sha256": "e15f6db0233c2b08868344b0c45810f62ae0a3390969e9ee450d7b726174a862",
+          "bytes": 2449,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "seaquest_fix_review",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/seaquest-quantized-motion/ROOT_REVIEW.json",
+          "sha256": "7e95df0b32e5e7780c0aa58ddfbbda03f9d6b50b32aa0db45d336cc89ee9c0ce",
+          "bytes": 1767,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O15",
+      "title": "Einen äquivalenten Pi-Forschungsadapter entwickeln und vergleichen",
+      "original_goal": "Pi kann als austauschbare Harness untersucht werden, ohne dabei die Forschungsfrage durch zusätzliche Informations- oder Budgetänderungen zu verschieben.",
+      "original_completion": {
+        "line": 315,
+        "text": "Gleiche zulässige Aufgaben führen zu vergleichbaren öffentlichen Brokerwirkungen und Abrechnungen; relevante Fehler-/Abbruchpfade erhalten korrekte Evidenz. Erst unabhängige Runs nach O01/O03 beantworten Fragen zu Effizienz, Zuverlässigkeit oder Policyqualität. Ein funktionierender Adapter ist ein eigener technischer Meilenstein."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Technischer Pi-Meilenstein",
+      "bounded_evidence_claim": "Vergleichbare öffentliche Brokerwirkungen/Abrechnung und begrenzte Fehler-/Abbruchkonformität.",
+      "scope_limit": "Kein empirischer Effizienz-/Policyvergleich, ganzer Supervisor-/Final-/Naturalclosurebeweis; SDKspan ist kein HTTPversuch.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/14",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: endliche technische Pi-Adapterkonformität",
+        "limits": "01 bis03 bleiben failed-retained;04 qualifiziert gezielt den betroffenen Endpfad. Kein gemeinsamer Gesamtsuitenpass, ganzer Supervisor, Final- oder Naturalclosurepass. SDKspan ist kein HTTPrequest; synthetische Usage ist keine Providerusage. Python3.12-ASTserialisierung und LF-Dateihash sind getrennt. Keine empirische Pi-Effizienz oder Policyqualität.",
+        "evidence_keys": [
+          "pi_adapter",
+          "pi_runner",
+          "pi_qualification",
+          "pi_closure_qualification",
+          "pi_assembly",
+          "pi_assembly_manifest",
+          "pi04_evidence",
+          "pi04_manifest",
+          "pi04_actual_result",
+          "pi_v2_adoption",
+          "pi_foundation_code",
+          "pi_foundation_contract",
+          "pi_foundation_supervisor"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "pi04_actual_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/RESULT.json",
+          "sha256": "b6d2e8e2153bba86ee8a6ace9fa20bcc7b07f5c6e8c5b0afb008e6fad70b3ad6",
+          "bytes": 2983,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "pi_v2_adoption",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json",
+          "sha256": "ef3cba579f11a18942c90cde9f492298df0caaec6cbbad1ef0cfad45f5faffe5",
+          "bytes": 2471,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O16",
+      "title": "Pi-Architekturbefunde für die gewählte Version aktualisieren",
+      "original_goal": "Integrationsentscheidungen beruhen auf der tatsächlich verwendeten Version und ihren relevanten Schnittstellen.",
+      "original_completion": {
+        "line": 305,
+        "text": "Versionierter, quellenbezogener Befund benennt die adapterrelevanten Möglichkeiten und Grenzen. Offene Integrationsrisiken werden konkret genug beschrieben, um den Umfang von O15 zu wählen."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Gepinnte Architektur",
+      "bounded_evidence_claim": "Gewählte Pi 1.0.2 und adapterrelevante APIs/Defaults/Lifecycle quellenbezogen.",
+      "scope_limit": "Keine Latest-/Hostvollständigkeit oder volle Pi-Crashresumequalifikation.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/15",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: ausgewählte Pi1.0.2-Architektur",
+        "limits": "Ausgewählte installierte Version, kein Anspruch auf neueste Version oder vollständige OS-/Providerreproduzierbarkeit. Persistenz finalisierter Toolreplays ist keine volle Pi-Forschungs-Crashresumequalifikation.",
+        "evidence_keys": [
+          "pi_review",
+          "pi_pin",
+          "pi_adapter",
+          "pi_runner",
+          "pi_qualification",
+          "pi_closure_qualification"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "pi_review",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+          "path": "research/jaxatari/pi-adapter/REVIEW.md",
+          "sha256": "07a3c065676fb10e2424f9246ceef02a2c7b6ffd0898c1c128995ae843c4e54d",
+          "bytes": 12350,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "pi_pin",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+          "path": "research/jaxatari/pi-adapter/runtime-pin.json",
+          "sha256": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+          "bytes": 3252,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O17",
+      "title": "Budgetcheckpoint, Unterbrechungen und Isolation absichern",
+      "original_goal": "Unterbrechungen verursachen weder verlorenes Restbudget noch doppelte Wirkungen oder unbemerkte Änderungen des Forschungszustands.",
+      "original_completion": {
+        "line": 127,
+        "text": "Relevante Unterbrechungen, insbesondere zwischen Toolwirkung und Persistenz, zeigen korrekte Abrechnung und keine erneute Nutzung verbrauchter Folds. Alte Jobs werden nicht doppelt ausgeführt und Pause löst keine unbeabsichtigte finale Evaluation aus. Nicht fortsetzbare Fehler behalten vollständige terminale Artefakte."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Begrenzte Recovery",
+      "bounded_evidence_claim": "Kontrollierte in-place Learning-Recovery und endlicher nativer committed-prefix-Checkpoint.",
+      "scope_limit": "Keine universelle unbekannte Lineage; Asyncjobs terminal statt transparent fortgesetzt; unklare Wirkung konservativ charged.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/16",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: kontrollierte in-place Learning-Recovery",
+        "limits": "Bei unaufgeklärter Wirkung ist Restbudget nicht verlustfrei rekonstruierbar: Charge bleibt konservativ. Kontrollierter eigener bekannter Popen und deklarierte Tree-/Lifetimegates; natürliche oder unbekannte Lineage autorisiert keine Finals. Asyncjobs werden terminal cancelled mit Policy-, Fold- und Präfixbelegen, nicht transparent fortgesetzt. Fullinventory ist keine atomare FSsnapshot-, Backup- oder Totaldiskzusage. PreCAS-Admissionrefusal bewahrt den alten Checkpoint; ein Stop-Sealfehler behält terminale Artefakte und Primary.",
+        "evidence_keys": [
+          "native_resume02",
+          "native_resume_failed01",
+          "game_checkpoint",
+          "game_checkpoint_manifest",
+          "workspace_result",
+          "workspace_manifest",
+          "workspace_sources",
+          "workspace_test01",
+          "workspace_test02",
+          "resume_code",
+          "workspace_code",
+          "durable_code"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "native_resume02",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/controlled-learning-native02/evidence/native-attempt02-qualified.json",
+          "sha256": "aa031b3a03d704b9016f929f0c40faa61c2d294e33291b578f4c62a77042e7a5",
+          "bytes": 26013,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "game_checkpoint",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/seaquest-committed-checkpoint-analysis-20261016/RESULT.md",
+          "sha256": "5ba2dd539b7f90e8d780a0b658539af54191428af879302f9a6597fe276e85d6",
+          "bytes": 3681,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "workspace_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/workspace-seal-20261016/RESULT.json",
+          "sha256": "ea7b00b6c89fff420feebcbe21f4bdd09990e67feaf4c4d34066475adee59022",
+          "bytes": 3195,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O18",
+      "title": "Request-, Retry-, Tool- und Compaction-Telemetrie vereinheitlichen",
+      "original_goal": "Forschungsaufwand und Kontextentwicklung lassen sich über Runs und Harnesses hinweg rekonstruieren.",
+      "original_completion": {
+        "line": 137,
+        "text": "Ein synthetischer Ablauf einschließlich relevanter Fehler lässt sich konsistent rekonstruieren. Retry, Compaction, Toolwirkung und Abschluss sind unterscheidbar; rekonstruierter Aufwand stimmt mit den verfügbaren Budget- und Usagebelegen überein. Geheimnisse und private Evaluationsdaten gelangen nicht in öffentliche Logs."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Lokale Telemetrie",
+      "bounded_evidence_claim": "Relevante synthetische Fehlerabläufe rekonstruierbar, Kosten/Usage getrennt und private Daten geschützt.",
+      "scope_limit": "Keine vollständige native HTTP-/Retry-/Providerinnensicht; fehlende IDs/Usage bleiben unbekannt.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/17",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: gemeinsame lokale Telemetrie und explizite Unknowns",
+        "limits": "Keine vollständige Sicht auf native HTTPversuche, versteckte Retries/Compaction oder Providerusage. Importzeit ist keine Sourceclock; fehlende IDs bleiben unkorreliert. Piinput ist uncached, inclusive input unbekannt. Log- und Effektcommit sind nicht atomar; Ledger/Publichistory bleiben autoritativ. Keine Gesamtdisk-/exklusive Spacezusage oder Studienleistung.",
+        "evidence_keys": [
+          "telemetry_contract",
+          "telemetry_qualification",
+          "telemetry_manifest",
+          "telemetry_fault_before",
+          "telemetry_code",
+          "telemetry_broker",
+          "http_observer",
+          "telemetry_foundation_result",
+          "telemetry_foundation_attempt02",
+          "telemetry_foundation_attempt03",
+          "telemetry_admission_code",
+          "telemetry_capture_code",
+          "pi_v2_adoption",
+          "pi04_evidence"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "telemetry_qualification",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/telemetry/evidence/qualification.json",
+          "sha256": "12fe2a816bd3d6b1444251e2b7e2d5b3817d65e9497f8e5973ef7482937f9232",
+          "bytes": 29670,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "telemetry_foundation_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/RESULT.md",
+          "sha256": "a8fa83d726a632a31c46c28d66cbe1ca389efc729c32908255bf36300efb7e08",
+          "bytes": 5097,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O19",
+      "title": "Kontextbereinigung unter einer verfügbaren CLI qualifizieren",
+      "original_goal": "Die vorgesehenen Kontextbedingungen lassen sich mit einer verfügbaren, eindeutig identifizierten CLI reproduzieren.",
+      "original_completion": {
+        "line": 65,
+        "text": "Runtime und Katalog sind gepinnt, der Startpfad akzeptiert die qualifizierte Kombination, und der gewünschte Kontextumfang ist durch Request-/Kontextbelege dokumentiert. Frühere Nachweise bleiben ihren damaligen Versionen zugeordnet."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Historischer Kontextumfang",
+      "bounded_evidence_claim": "Gepinnte CLI/Katalog-/Quellenrezeptur und initiale/geskriptete Folgecaptures.",
+      "scope_limit": "Historischer a0af-Scope; HTTP400 vor Folgeinferenz ist kein produktiver O20-Beweis oder pauschale spätere Bytegleichheit.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/18",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: gepinnter lokaler Kontextumfang",
+        "limits": "Der Loopback liefert den gescripteten Toolaufruf. Der Folgerequest endet mit HTTP400 vor Inferenz. Das belegt nativen Transport und Instruktionsquellen, keinen modellgewählten produktiven Folgeaufruf. Der historische a0af-Scope gilt nicht automatisch für jede spätere Composition.",
+        "evidence_keys": [
+          "context_launcher",
+          "context_prepare",
+          "context_result",
+          "context_summary",
+          "context_tests",
+          "context_request_kangaroo-1",
+          "context_request_kangaroo-2",
+          "context_request_frostbite-1",
+          "context_request_frostbite-2"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "context_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+          "path": "research/jaxatari/scaffolds/context_maintenance_checks/RESULT.md",
+          "sha256": "5b7e345ffb0de2c03fa8adea54db168145158f85ece8f0fe7ac3541c56a3a768",
+          "bytes": 6986,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "context_summary",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+          "path": "research/jaxatari/scaffolds/context_maintenance_checks/summary.json",
+          "sha256": "9f030c7feaac8b89efff1ff92e7c396bcfa474a9c8f6a616ac3c6fb6085fbc59",
+          "bytes": 24710,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O20",
+      "title": "Produktive Requests und Folgekontext nachweisen",
+      "original_goal": "Nachvollziehbar ist, welche Anweisungen und Werkzeuge der Learner im tatsächlichen Ablauf erhält, einschließlich der erlaubten Capsule-Lektüre.",
+      "original_completion": {
+        "line": 75,
+        "text": "Erfassungspunkt, Runtimeidentität, Kontextquellen und beobachtbare Tooldefinitionen sind belegt. Zeichen, lokale Tokenmessung und Provider-Usage werden korrekt bezeichnet. Nicht einsehbare providerseitige Zusätze bleiben eine erklärte Grenze."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Spätere Modellabnahme",
+      "bounded_evidence_claim": "Tatsächlicher Initial-/Dokumentfolgekontext und Inferenz für ausgewähltes 6.1/xhigh-Profil.",
+      "scope_limit": "5.6 bleibt unqualifiziert; Diagnose/Gateway ist keine Gameplay-/Performancequalifikation, providerseitige Zusätze bleiben unbekannt.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/19",
+        "accepted_at_that_cut": false,
+        "verdict": "teilweise; nutzerseitig zurückgestellt",
+        "limits": "Kein tatsächlich inferierter produktiver Folgeaufruf/keine realeProviderusage. Synthetischer Tooltransport reicht für dieses anders formulierte Ziel nicht. Kein neuer Egressversuch oder automatisch erneute Genehmigungsfrage.",
+        "evidence_keys": [
+          "provider_deferred_contract",
+          "context_result",
+          "context_request_kangaroo-2",
+          "context_request_frostbite-2"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "Later selected-model Root acceptance; not accepted by6819dd4",
+      "later_acceptance": {
+        "commit": "52a05084af50133f5294ef3add34926c50b0a390",
+        "path": "research/jaxatari/development/harness-20261014/diagnostics/o20-foundation-native/ROOT_ACCEPTANCE.json",
+        "sha256": "1c1f10554bb5ec20c06602760ba0d2d6842390ab6b947b2fd3daa3b03fd166ff",
+        "bytes": 6364,
+        "local_copy": "evidence/O20_ROOT_ACCEPTANCE.json"
+      },
+      "primary_existing_evidence": [
+        {
+          "commit": "60306f5dcd5f5040231c7b6cd194a9bdcb08df54",
+          "path": "research/jaxatari/analyses/o20-actual-reconstruction-20261016/MANIFEST.json",
+          "sha256": "3fbc0da75bb579769042da2ce9f19aedb5ff442fbba4199d05e301f6fea7d5e8"
+        },
+        {
+          "commit": "60306f5dcd5f5040231c7b6cd194a9bdcb08df54",
+          "path": "research/jaxatari/analyses/o20-actual-reconstruction-20261016/FINDINGS.json",
+          "sha256": "d09d26b9fb8d984383bee34e6d8f12a7819d8b1e2f678123c3b61151fd7e32ec"
+        }
+      ]
+    },
+    {
+      "id": "O21",
+      "title": "Anweisungsquellen getrennt halten",
+      "original_goal": "Eine Kontextänderung ist einer bestimmten Quelle zurechenbar.",
+      "original_completion": {
+        "line": 85,
+        "text": "Ein Quellenmanifest und eine Änderungsliste machen die Bedingungen verständlich. Für unveränderte Komponenten genügt vorhandene Verifikation; neue relevante Änderungen werden gezielt geprüft."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Quellenprovenienz",
+      "bounded_evidence_claim": "Allgemeine Modellinstruktion, Tools, Launcher/Home und öffentliche Kapsel getrennt.",
+      "scope_limit": "Gleiche Quellhashes beweisen keinen identischen verborgenen Providerprompt; relevante spätere Deltas separat.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/20",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: getrennte Anweisungsprovenienz",
+        "limits": "Gleiche Quellhashes begründen Wiederverwendung innerhalb ihres erklärten Scopes, keinen pauschal gleichen providerinternen Prompt. Produktiver Folgekontext ist O20.",
+        "evidence_keys": [
+          "retained_rules",
+          "context_launcher",
+          "context_summary",
+          "context_result",
+          "context_supervisor",
+          "journal_contract"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "retained_rules",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/retained-requirements-20261015.json",
+          "sha256": "bacf4cfbe672f999cf6cf552e0361f1e44aaf0d38b89f768eea2d0bfacd64ad3",
+          "bytes": 7170,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "context_summary",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror",
+          "commit": "a0af1c53490e6c86d7fbd4a85c3a9bf5388452e2",
+          "path": "research/jaxatari/scaffolds/context_maintenance_checks/summary.json",
+          "sha256": "9f030c7feaac8b89efff1ff92e7c396bcfa474a9c8f6a616ac3c6fb6085fbc59",
+          "bytes": 24710,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O22",
+      "title": "Dokumentrecherche begrenzen und Quellen wiederverwenden",
+      "original_goal": "Dokumentrecherche bleibt überprüfbar und aktuell, ohne unnötige Ausgabe oder wiederholte Lektüre.",
+      "original_completion": {
+        "line": 95,
+        "text": "Ein typischer Ablauf zeigt, wie begrenzte Ausgaben, Quellenverweise und Aktualitätsprüfung zusammenarbeiten. Aufwand kann durch Ausgabeumfang, wiederholte Abrufe oder Kontextverbrauch beurteilt werden; bloße Anzahl gelesener Dateien ist kein Qualitätsmaß."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Rechercheworkflow",
+      "bounded_evidence_claim": "Begrenzte Ausgaben, Quellenpins und Aktualitäts-/Driftregeln an typischem Koordinatorablauf.",
+      "scope_limit": "Keine Learnerintervention oder allgemeine Effizienzstudie; wenig Dateien ist kein Qualitätsmaß.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/21",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: begrenzter Koordinator-Rechercheworkflow",
+        "limits": "Koordinatorwerkzeug, keine Learnerintervention oder Gleichsetzung weniger gelesener Dateien mit Qualität. Ein gezielter Workflow, keine Studie über beliebige Rechercheeffizienz.",
+        "evidence_keys": [
+          "bounded_research_tool",
+          "bounded_research_workflow"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "bounded_research_workflow",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/coordinator-source-workflow.json",
+          "sha256": "d4e6daab59d5b3af0df56317c947f151a7473e5e42672114ec7f1bc7458a71b7",
+          "bytes": 2348,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O23",
+      "title": "Vorhandene 20M-Finals als vollständigen Bestand weiterführen",
+      "original_goal": "Folgeanalysen nutzen die abgeschlossenen Ergebnisse samt Provenienz und Grenzen.",
+      "original_completion": {
+        "line": 251,
+        "text": "Ein Nutzer der Ergebnisbasis findet alle drei abgeschlossenen Runartefakte und kann ihren Vertrag nachvollziehen. Je 20 natürliche Finals und die Rohdaten-/Katalogübereinstimmung sind bereits belegt; ein Nachtrag benötigt keinen neuen Run."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Bestandserhaltung",
+      "bounded_evidence_claim": "Alle drei 20M-Cap-Finalartefakte mit je 20 natürlichen Finals und Provenienz erhalten.",
+      "scope_limit": "Cap ist keine gemessene Lernarbeit; keine nachträgliche neue Scoringbewertung oder Trajektorienidentität aus gleichen Returns.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/22",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: vollständig beibehaltener 20M-Ergebnisbestand",
+        "limits": "20M bezeichnet den Lerncap und den separaten Finalhorizont bei fünf Millionen Entscheidungen, nicht gemessenes Training. Gleiche DonkeyKong-Returns beweisen keine unabhängigen Trajektorien. Keine Neubewertung unter der neuen Scoringrevision.",
+        "evidence_keys": [
+          "retained_rules",
+          "result_catalog",
+          "context_catalog",
+          "retained_run_07",
+          "retained_run_08",
+          "retained_run_09",
+          "raw20m_mspacman_result.json",
+          "raw20m_donkeykong_result.json",
+          "raw20m_kingkong_result.json"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "raw20m_mspacman_result.json",
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "59641204d957552419b135192d392300120cbd06df36680f2ec8fec49f2b1cef",
+          "bytes": 3338,
+          "read_mode": "retained result/status metadata only; no auth/session deserialization"
+        },
+        {
+          "key": "raw20m_donkeykong_result.json",
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "93d7ecb515e1f8affeace62435ab2b2187eca1d478bb4d5b0c33394c9aa8b3c4",
+          "bytes": 3411,
+          "read_mode": "retained result/status metadata only; no auth/session deserialization"
+        },
+        {
+          "key": "raw20m_kingkong_result.json",
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/runs/jaxatari-kingkong-v412-20m-gpt61-sol-xhigh-20261007-01/private/result.json",
+          "sha256": "e09f896c702a4f32bd4f02d335f773e89d8b386765e5cf9a05554399a5c65f60",
+          "bytes": 3369,
+          "read_mode": "retained result/status metadata only; no auth/session deserialization"
+        }
+      ]
+    },
+    {
+      "id": "O24",
+      "title": "Weitere Spielanbindungen und qualifizierte Runs vorbereiten",
+      "original_goal": "Die Abdeckung wächst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik ergänzt.",
+      "original_completion": {
+        "line": 189,
+        "text": "Für tatsächlich ausgewählte Spiele sind Bindung und Aktions-/Sensorsemantik belegt; ein später beauftragter Run besitzt vollständige Abrechnung, Runtimeidentität und korrekt berichtete Finals. Vorbereitung und abgeschlossener Lernlauf bleiben getrennte Meilensteine."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Ausgewählte Vorbereitung",
+      "bounded_evidence_claim": "Pong-Bindung, Aktion/Sensor und begrenzter Runvertrag quellen-/synthetisch vorbereitet.",
+      "scope_limit": "Kein nativer Pong-/Learnerqualifikationslauf oder Pflicht, alle Spiele zu starten; spätere Runs getrennte Meilensteine.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/23",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: ausgewählte Pong-Source-/Vertragsvorbereitung",
+        "limits": "Getter, JAXpack und native Numerik werden nicht ausgeführt; Loadingchecker hier über synthetische Abhängigkeiten, keine neue Spielqualifikation. Die normale Foundation verweigert Pong weiterhin. JSONclaims beweisen weder legitime Main-/Registryautorität noch einen laufenden OuterSupervisor; das bleibt spätere Rootpflicht.192 synthetische Einheiten sind kein Nativergebnis.",
+        "evidence_keys": [
+          "pong_sensor_code",
+          "pong_run_code",
+          "pong_prepare_code",
+          "pong_checks_source",
+          "pong_result",
+          "pong_checks",
+          "pong_manifest",
+          "game_selection"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "pong_result",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/pong-contract-20261016/RESULT.json",
+          "sha256": "952b2d08fd95970f589bc3d9d8b0f0139a1a03d49566c19c0f17a4e6eed40ad1",
+          "bytes": 8506,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "pong_checks",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/pong-contract-20261016/evidence/attempt01/qualification.json",
+          "sha256": "117c9c3ef098f4a424a2e30edcf97313240537bd37918c2fedea17add3852db2",
+          "bytes": 5756,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O25",
+      "title": "Vorhandene A3.2-Replikationen auswerten und weiteren Umfang begründen",
+      "original_goal": "Die vorhandene Learnerstreuung wird genutzt, und künftige Wiederholungszahlen sind nachvollziehbar gewählt.",
+      "original_completion": {
+        "line": 261,
+        "text": "Alle sechs Finals werden einbezogen; kein bester Learner wird als alleiniger Vertreter ausgewählt. Zusätzliche Wiederholungen haben eine erklärte Frage, Anzahl beziehungsweise Erweiterungsregel und Ressourcenbegründung."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Bestandsanalyse / Umfang",
+      "bounded_evidence_claim": "Alle sechs A3.2-Learner samt Kosten/Verträgen; begründete spätere kleine Replikationsserie.",
+      "scope_limit": "Kein bester Vertreter, keine n=3-Powergarantie oder erfundene frühere Nutzerabsicht.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/24",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: alle sechs Replikationen und erklärter Folgestudienumfang",
+        "limits": "Kleines n. Illustrative Intervalle und Varianz älterer1M-Runs geben keine Powergarantie für100K. Kein bester Learner als alleiniger Vertreter und kein erfundener ursprünglicher Nutzerzweck. Die neue Studie ist noch nicht ausgeführt.",
+        "evidence_keys": [
+          "inventory",
+          "study_design",
+          "journal_contract",
+          "retained_run_01",
+          "retained_run_02",
+          "retained_run_03",
+          "retained_run_04",
+          "retained_run_05",
+          "retained_run_06"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "inventory",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/harness-research-milestone-20261014/inventory_analysis.json",
+          "sha256": "6fd9de72492ab7d3857fc8c31511725e54830352a86bf6d01564182e6f633ecb",
+          "bytes": 54122,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "study_design",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
+          "sha256": "efaf50cdc1880fecce6ea9dd600dc67ad964e54400ca9bc0448afd83b097d879",
+          "bytes": 13043,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O26",
+      "title": "Literaturhöchstwerte und Vergleichsprotokolle absichern",
+      "original_goal": "Eigene Leistung wird anhand passender Referenzen eingeordnet, ohne einen ungestützten Rekord- oder Benchmarkanspruch.",
+      "original_completion": {
+        "line": 327,
+        "text": "Eine quellenbelegte Referenztabelle erklärt ihren Rechercheumfang und fehlende Protokollinformationen. Relative Einordnung nennt die konkrete Vergleichsbasis. Ein weltweiter Rekordanspruch folgt weder aus einer unvollständigen Sammlung noch aus nominaler ALE-Normalisierung eines JAXAtari-Scores."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Begrenzte Referenztabelle",
+      "bounded_evidence_claim": "Datierte Primärquellen und konkrete eigene Protokollvergleiche mit Unknowns.",
+      "scope_limit": "Keine weltweite Vollständigkeit, Rekorde oder JAX/ALE-Äquivalenz durch nominalen HNS.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/25",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: begrenzte datierte Primärreferenz-/Protokolltabelle",
+        "limits": "Begrenzte historische Recherche vom 14./15. Oktober. Dieser Audit führt keine neue Internetprüfung durch und erhebt keinen weltweiten Rekord- oder Vollständigkeitsanspruch. Fehlende ALE-, NOOP-, Sticky- oder Auswahlparameter bleiben unbekannt. Nominale HNS sind keine JAX/ALE-Äquivalenz.",
+        "evidence_keys": [
+          "literature_table",
+          "literature_inventory",
+          "literature_primary",
+          "literature_scope",
+          "literature_review",
+          "own_protocol"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "literature_table",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/LITERATURE.md",
+          "sha256": "d5a58bc67534a17762eabb05f76ad3326e27c7350a89b0597549808ff227cb90",
+          "bytes": 6803,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "own_protocol",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/own-protocol-comparison.json",
+          "sha256": "f6c4ae5e4ae10eeda2d7ba218d43fdd35909576e9a20b176114d876103a4a21d",
+          "bytes": 84096,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    },
+    {
+      "id": "O27",
+      "title": "Eine begründete Kernauswahl von Spielen treffen",
+      "original_goal": "Eine kleine, aussagekräftige Spielauswahl trägt die Forschungsfrage und entsteht nicht bloß aus den vorhandenen Runhistorien.",
+      "original_completion": {
+        "line": 179,
+        "text": "Entscheidungsmatrix mit Ein-/Ausschlussgründen und Anlässen für Revision. Der vorhandene Sechs-Spiele-Kohort behält seinen explorativen Status. Ein interner JAXAtari-Methodenvergleich darf auf einem einheitlichen qualifizierten Runtimevertrag stattfinden; externe ALE-Leistungsbehauptungen erfordern zusätzlich passende Mechanik- und Evaluationsbelege."
+      },
+      "status": "accepted-existing-finite-scope",
+      "accepted_scope_category": "Auswahlentscheidung",
+      "bounded_evidence_claim": "Begründete Kern-/Erweiterungsauswahl mit Ein-/Ausschlüssen und Revisionsanlässen.",
+      "scope_limit": "Kein fertiger Pilot, externer ALEvergleich oder native Pongleistung; alter Sechserkohort bleibt explorativ.",
+      "final_reassessment": null,
+      "historical_audit": {
+        "commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+        "json_pointer": "/points/26",
+        "accepted_at_that_cut": true,
+        "verdict": "belegt: begründete Kern-/Erweiterungsauswahl",
+        "limits": "Die Auswahlentscheidung belegt keinen fertigen Pilot, externen ALEvergleich oder native Pongleistung. Die zeitlich ältere Bereitschaftsmatrix wird nicht als aktueller Qualifikationsstand gelesen.",
+        "evidence_keys": [
+          "game_matrix",
+          "game_selection",
+          "kingkong_variation_analysis",
+          "journal_contract",
+          "pong_result"
+        ]
+      },
+      "carryover_is_new_test_or_acceptance": false,
+      "acceptance_origin": "6819dd4 historical 23-point acceptance, unchanged scope",
+      "primary_existing_evidence": [
+        {
+          "key": "game_selection",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json",
+          "sha256": "01d1d2656d6f945276e6d884f0ece24afc60e6c19d08ab54dd7f57ba456130f0",
+          "bytes": 1279,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        },
+        {
+          "key": "game_matrix",
+          "repository": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014",
+          "commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+          "path": "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json",
+          "sha256": "4f6ed840a7cb7f28016e8f085c578a016e14d8412db64f50ae54d121799e2074",
+          "bytes": 18468,
+          "read_mode": "immutable Git blob; same bytes hashed and parsed/read"
+        }
+      ]
+    }
+  ],
+  "six_slot_final_placeholders": [
+    {
+      "slot": "B1.journal_instruction",
+      "assigned_arm": "journal_instruction",
+      "current_closed_evidence_status": "accepted-closed-own-artifacts",
+      "existing_root_acceptance_sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+      "final_study_assembly": null
+    },
+    {
+      "slot": "B1.control",
+      "assigned_arm": "control",
+      "current_closed_evidence_status": "accepted-closed-own-artifacts",
+      "existing_root_acceptance_sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+      "final_study_assembly": null
+    },
+    {
+      "slot": "B2.control",
+      "assigned_arm": "control",
+      "current_closed_evidence_status": "accepted-closed-own-artifacts",
+      "existing_root_acceptance_sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+      "final_study_assembly": null
+    },
+    {
+      "slot": "B2.journal_instruction",
+      "assigned_arm": "journal_instruction",
+      "current_closed_evidence_status": "unknown",
+      "existing_root_acceptance_sha256": null,
+      "final_study_assembly": null
+    },
+    {
+      "slot": "B3.journal_instruction",
+      "assigned_arm": "journal_instruction",
+      "current_closed_evidence_status": "unknown",
+      "existing_root_acceptance_sha256": null,
+      "final_study_assembly": null
+    },
+    {
+      "slot": "B3.control",
+      "assigned_arm": "control",
+      "current_closed_evidence_status": "unknown",
+      "existing_root_acceptance_sha256": null,
+      "final_study_assembly": null
+    }
+  ],
+  "predeclared_interpretation": [
+    "Three learner pairs are descriptive; four finals are nested within each learner.",
+    "Null/negative outcomes are valid. Journal use does not itself prove benefit.",
+    "Assigned-arm ITT remains despite different use; controls with notes remain controls.",
+    "No new requirement for exhaustive prediction patch histories, explicit journal rereads/reuse or full factorial. Unknown remains unknown, no use-based exclusion.",
+    "All six slots/failures retained. Complete-panel primary per learner; full-study pair primary/min/max/SD/SE remain null without three complete pairs. Available-pair summaries remain separate with denominator.",
+    "No replacement/retry/seed/horizon/budget extension or feedback is added by this draft."
+  ],
+  "new_execution": {
+    "tests": 0,
+    "runtime_imports": 0,
+    "workers": 0,
+    "cli_or_sdk_calls": 0,
+    "model_provider_requests": 0,
+    "game_frames": 0,
+    "registry_reads_or_writes": 0,
+    "live_capsule_reads": 0
+  },
+  "next_recommendations": [
+    "After the remaining authorized original slots have terminal Root evidence, fill the existing six-slot placeholders without selecting on outcome or use.",
+    "Apply the already accepted original reducer and cumulative O02 rubric; preserve failures, complete-panel missingness, pair structure, actual learning/final costs and provider Unknowns.",
+    "Only then decide O01/O02 against the unchanged original criteria and assemble the final27-point conclusion; broader component/game/harness studies remain separately contracted optional next questions."
+  ]
+}

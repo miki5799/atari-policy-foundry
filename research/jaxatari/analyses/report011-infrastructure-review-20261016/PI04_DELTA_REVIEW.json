@@ -1,0 +1,469 @@
+{
+  "schema": "report011-pi04-independent-readonly-delta-review-v1",
+  "reviewer": "plan_infrastructure",
+  "date": "2026-10-16",
+  "result": "no-required-corrections-within-declared-local-component-scope",
+  "root_acceptance_reserved": true,
+  "source_commit": "a86435e9571d015d56ea16e62a9df1bbc0504059",
+  "evidence_commit": "d7b40cd8073aaecf1e843df5e5a06d7ad467899e",
+  "evidence_sha256": "0019d28c37277e671e07d2ee029ae572c46e02bf398f72e4d94be75f2bf984ca",
+  "assembly_sha256": "e35260570bcf0e93e1233a9ce19a2607c7ef38515ae6c096811151913e1f0747",
+  "read_only_checks": {
+    "attempt_manifest_files_byte_and_git_equal": 24,
+    "assembly_manifest_files_byte_and_git_equal": 93,
+    "current_source_files_equal_runtime_commit_and_declared_hash": 38,
+    "production_files_unchanged_from_a4ff": 15,
+    "event_count": 9,
+    "single_stream_and_clock": true,
+    "sequence_contiguous_and_monotonic_nondecreasing": true,
+    "sdk_request_started_completed_pairs": 2,
+    "request_ids_distinct_and_correlated": true,
+    "faux_callback_count": 1,
+    "second_setup_result_error_with_zero_synthetic_usage": true,
+    "inclusive_input_and_reasoning_tokens_unknown": true,
+    "validated_abort_ack_separate_from_earlier_effect_record": true,
+    "observed_pre_abort_path": [
+      20830,
+      20829,
+      20816
+    ],
+    "known_node_stop": "stopped/live_owned_tree_verified=true; SIGKILL-of-stopped-owned-tree",
+    "post_tool_evidence": "runtime absent-or-zombie guard; no raw post-stop kernel identity retained",
+    "original_supervisor_statements_selected": 5,
+    "synthetic_policy_and_frozen_bytes_equal": true,
+    "policy_sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060",
+    "ast_dump_no_lf_sha256": "179d521e5bb47333ae9913ed424c0002959de518af3bce3c353a2d2cefa1e2f2",
+    "ast_text_file_with_lf_sha256": "5f8e4e51600a5fa3c8c12a8cb996df95bf5aa072b05231e71aa4584a2c1a8170",
+    "ast_serialization_scope": "Retained original Python3.12.14 ast.dump bytes inspected and hashed; no host AST reserialization or runtime repetition by reviewer."
+  },
+  "attempt04_added_actual": {
+    "sdk_sessions": 1,
+    "faux_callbacks": 1,
+    "sdk_stream_attempts": 2,
+    "node_roots": 1,
+    "sandbox_python_preflights": 2,
+    "hold_tools": 1,
+    "broker_roots": 0,
+    "toy_units": 0,
+    "game_frames": 0,
+    "models": 0,
+    "providers": 0,
+    "network_requests": 0,
+    "auth_imports": 0,
+    "real_registry_operations": 0
+  },
+  "all_attempts01_04_actual": {
+    "sdk_sessions": 4,
+    "faux_callbacks": 6,
+    "sdk_stream_attempts": 8,
+    "broker_roots": 3,
+    "node_roots": 5,
+    "sandbox_python_preflight_attempts": 11,
+    "sandbox_python_preflight_successes": 10,
+    "fixed_tools": 5,
+    "charged_toy_units": 36,
+    "execution_observed_toy_units": 28,
+    "completed_toy_units": 28,
+    "uncertain_charged_toy_units": 0,
+    "public_history_toy_units": 24,
+    "game_frames": 0
+  },
+  "original_plan_alignment": "O15 requires comparable public Broker effects/accounting and correct failure/abort evidence. Its later independent O01/O03 runs answer efficiency, reliability and policy quality; actual model inference is not added as a technical adapter completion requirement.",
+  "limits": [
+    "Attempts01/02/03 retain failed original status; no full same-source suite pass.",
+    "Only exact original five Singlefile statements; not whole Supervisor/final/runtime-freeze metadata/protected admission.",
+    "Synthetic input policy is not learner output; no empirical harness superiority.",
+    "Known live Node stop and observed tool path, not unknown/natural/full-host lineage closure.",
+    "Hardkill leaves writer ownership unclosed; no session_closed or orderly writer reopen/takeover proof.",
+    "Faux callbacks and SDK stream attempts are not HTTP/provider requests."
+  ],
+  "reviewer_effects": {
+    "runtime_or_test_or_sdk_or_cli_or_worker_runs": 0,
+    "game_frames": 0,
+    "models": 0,
+    "auth": 0,
+    "registry_reads_or_writes": 0,
+    "input_mutations": 0
+  },
+  "auxiliary_readback_hiccups": [
+    "Two stdout-only reviewer projection errors (event_type key versus type; wrong CURATION_NOTES parent) were corrected with metadata reads. Manifest/Git checking had already succeeded; no qualifier, SDK, AST execution or input mutation occurred."
+  ],
+  "inputs": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/MANIFEST.json": {
+      "bytes": 4021,
+      "sha256": "c911cee2d3ae60d796670167fc2f0513995eb9e0eebb3cf49617bfbd0d6b65f0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/CURATION_NOTES.json": {
+      "bytes": 708,
+      "sha256": "7fa6ae36c8b5dd1fe964681d9acc9f655c5e7eafa71bf3cd579f330cfafb582c"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/EVIDENCE.json": {
+      "bytes": 18743,
+      "sha256": "0019d28c37277e671e07d2ee029ae572c46e02bf398f72e4d94be75f2bf984ca"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/RESULT.md": {
+      "bytes": 2261,
+      "sha256": "2107b25f2389e6ff6bf2712f9a249713e12b7d084ed7d572c6040610db324686"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/RESULT.json": {
+      "bytes": 2983,
+      "sha256": "b6d2e8e2153bba86ee8a6ace9fa20bcc7b07f5c6e8c5b0afb008e6fad70b3ad6"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "c6e00ba1db018662e6976ca1d5802aaf218073e26bc40b4f5b460a6cb3cf7df2"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/capsule/policy.py": {
+      "bytes": 81,
+      "sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/capsule/tool-live.json": {
+      "bytes": 35,
+      "sha256": "32696b9c3c86a3ec427d2fdeaa3ab4f6b67f1722ef448c7c2ceb70686184dda1"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/config.json": {
+      "bytes": 7171,
+      "sha256": "dc36f39b203cb6a451132de4b09170e1f338247668f79927d5c6ecee31a41f88"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/abort-effect.json": {
+      "bytes": 269,
+      "sha256": "759dc57b70c408b5937a0a21702ab96fd05e8e646eb74048e52a6e491b25215d"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/abort-observed": {
+      "bytes": 123,
+      "sha256": "1c892179b056f50ac440ada113beb3a49fcb2a6c797fceaf66ac2fb5e72327e6"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/abort-request": {
+      "bytes": 6,
+      "sha256": "4910bd3d9e27163d050a46d66a357f6215f1b91e6a08566fd0f1d51e539e1f4f"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/frozen/policy.py": {
+      "bytes": 81,
+      "sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/node.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/pi-adapter-manifest.json": {
+      "bytes": 4316,
+      "sha256": "7af0294fca336273a34048a1fd7275d748cbc5f4c38bcec35d7a0ff3b8f54dc8"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/pi-events-v2/budget.json": {
+      "bytes": 679,
+      "sha256": "652c3e940c75334d29d4538fbd58480b820dc8620c6f2d971b91699a22583328"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/pi-events-v2/events.jsonl": {
+      "bytes": 14281,
+      "sha256": "81263d587b862370e2af173d04268375d9aab0e01659d5328ea2e0ca42d649cf"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/pi-events-v2/writer.json": {
+      "bytes": 102,
+      "sha256": "d9cd2c0424c51f42e3d86550e7e583d6402141e0bb5f242c4c0639dfa882ffd0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/public-python.json": {
+      "bytes": 9862,
+      "sha256": "c20fb06aa80d6e37eec0eb9e37bed967f20a44bb2c9607e2be62697d0926b23a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/sdk-result.json": {
+      "bytes": 649,
+      "sha256": "06637d2736be171d8a0156371dcd85fffa6f16cd6dc5e8b99a5acd60f04869a2"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/selected.json": {
+      "bytes": 7302,
+      "sha256": "a403500507543dd68e523a0e97678826fac57e7dfa792788ce1965b238959e5e"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/abort/qualification-private/tool-ownership.json": {
+      "bytes": 827,
+      "sha256": "f994286e3265c19c096a389b90b7f0ceee30c356b35f1372c4536cbf63e558fd"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/selected-supervisor-ast.txt": {
+      "bytes": 1398,
+      "sha256": "5f8e4e51600a5fa3c8c12a8cb996df95bf5aa072b05231e71aa4584a2c1a8170"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt04-abort-stop-freeze/evidence/selected-synthetic-session-metadata.json": {
+      "bytes": 1465,
+      "sha256": "eb42cd440bc5eb6f5e04edacf1add13f850e3adba4a6c8ccd9bfd34aa91a055a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/ASSEMBLY_MANIFEST.json": {
+      "sha256": "fea97714b0bbd81583eb92bb2b0f5a85c99decd3bb9ca51e66219cb599b6886b",
+      "bytes": 17348
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/ASSEMBLY.json": {
+      "bytes": 3207,
+      "sha256": "e35260570bcf0e93e1233a9ce19a2607c7ef38515ae6c096811151913e1f0747"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/RESULT.md": {
+      "bytes": 1242,
+      "sha256": "21a45db5be3e20ad19c657d15d750645e8c8a379d65246917c2f728bd6cd40ea"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/EVIDENCE.json": {
+      "bytes": 10056,
+      "sha256": "80872a843e1376c476db78440916bff986b3162e51edbd229482b7e32fb3ad32"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/MANIFEST.json": {
+      "bytes": 972,
+      "sha256": "9b06c18ac858a33dada2f7d098497d5123e1ffb877712002dd8cab317913ef16"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/RESULT.md": {
+      "bytes": 1391,
+      "sha256": "130dab41de4d177af4815976abd200558f28edb4d619715a068866661e23bf2c"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/evidence/RESULT.json": {
+      "bytes": 1685,
+      "sha256": "9c88efe0e91ae23bf8b49cfbf19035bbd135754ed6d20f29480d79da0a3c2ee4"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "9d3283ebd252fe8ece8b62a622ec99a3ea9d93396477ebc8e315136d010528ab"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/evidence/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt01-preflight-failure/evidence/export-config.json": {
+      "bytes": 7152,
+      "sha256": "6d78b140ab9895fcc9ee7a5299c1a7cff9acb30fc0fec612a1cb8aa1d56b92c5"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/EVIDENCE.json": {
+      "bytes": 25827,
+      "sha256": "12c6ad930fbc816b4a56a3cb54b4635be00d06a09c11007e680e196c5d44a7a1"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/MANIFEST.json": {
+      "bytes": 7131,
+      "sha256": "06036eec28cb0e15a24fe790ab1740abcf54901940056874449e7e20da5ad6b8"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/RESULT.md": {
+      "bytes": 2291,
+      "sha256": "3c6606078b6fe3a7bf8cc9a902e7c3c81e2508c11b2041dc0f502dff02dfc804"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/RESULT.json": {
+      "bytes": 27136,
+      "sha256": "95cc75d90cb4f302022d1435db63ba092f0397adad3d2d9555de318bd401a553"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "f8274f0faf85059b8d6b5709c9dbad0d39542fac618978a9414dcb75f3d43fe7"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/broker-private/budget-ledger.sqlite": {
+      "bytes": 28672,
+      "sha256": "5e64de9ef776a5b3e5d483009c01a440cf4cef691ffc047a99c74325bcbc273a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/broker-private/budget.json": {
+      "bytes": 1309,
+      "sha256": "dcc27a2a7e6bfca2eec51a3aed579f28ffef29781f97c378ba8188d9dfcb363e"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/broker-private/closed.json": {
+      "bytes": 1209,
+      "sha256": "b4d49ea738ece409ec4a527bea268c1eb08924529af75825d1ce69ddc9a5ba6d"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/broker-private/public-history.sqlite": {
+      "bytes": 53248,
+      "sha256": "fd366f12e225821c40932341210189476db9c379949cb7ef228258db8ab0898d"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/broker-private/training-events.jsonl": {
+      "bytes": 342,
+      "sha256": "2c63289525e1957ecd0bf14efab6ec431a599b23e863a232607df3a5eb134f00"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/config.json": {
+      "bytes": 7152,
+      "sha256": "251790a299256f9bfb28fd8e7407bf31767db2d3771081a0b1f374ccf4c6a23e"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/qualification-private/broker.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/qualification-private/node.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/qualification-private/public-python.json": {
+      "bytes": 9762,
+      "sha256": "7ef498eeef5e31e9b21b0a7cbce0584de2def4cf8ce0955cf5caf869899cf66a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/direct/qualification-private/sdk-result.json": {
+      "bytes": 8711,
+      "sha256": "c7f356f1f38479eb395f7c699a1a7093127662671bc4882d8671b8ea5c605e51"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect-retained-tool-error.json": {
+      "bytes": 1482,
+      "sha256": "ece9f20de059fb4f5f1f40353b312a450f43a4824dc7f852537d3ca1b2dcbfae"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/broker-private/budget-ledger.sqlite": {
+      "bytes": 28672,
+      "sha256": "d407e2d12159f75c5532a9a2e583f24cc20ce34de639c5adfb18ba36b9e2086a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/broker-private/budget.json": {
+      "bytes": 1305,
+      "sha256": "a2831c0e67aad8cbe4fb3d968143c90cfc1eb26fb66e9809f72a3ee1c29aaa34"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/broker-private/public-history.sqlite": {
+      "bytes": 45056,
+      "sha256": "3eb2ffca25ddab434d6f17305051f967c52afb49c17a54fa36c35a0e687724a7"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/broker-private/training-events.jsonl": {
+      "bytes": 166,
+      "sha256": "5438b0e6a05806fe0e79ad709f365e5826b9dcfb2225f5268395faf5b48c07eb"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/capsule/mailbox/responses/fea847b8a4064a619dd8e6d9b38ca21d.json": {
+      "bytes": 109,
+      "sha256": "acfbb90fdc7f9ffb52f3fd30c6a6b1f319cb07c6e1c1372ee6243533a7cf9b51"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/config.json": {
+      "bytes": 7167,
+      "sha256": "c7e2e525d491d4fa897b47e1a7ca768a842d9cd3acddd3052753c96e18476441"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/broker.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/node.log": {
+      "bytes": 568,
+      "sha256": "cc7ce8f7218e370fbe882b589817d2f46501ae0f220c4c019f9c7ecc8cc24da0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/pi-events-v2/budget.json": {
+      "bytes": 685,
+      "sha256": "2b54b32d42fbe58558f4d60cc6b3400bfaef10cf2e27fbb8a6419c4e6eb52c45"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/pi-events-v2/events.jsonl": {
+      "bytes": 14187,
+      "sha256": "b243ab547bb914dda0d34f498d8cdcdc9c99f3c5cd151126b3d0599cdae9a7a3"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/public-python.json": {
+      "bytes": 9812,
+      "sha256": "ce0661fe409ef025a06a9f302010e9833ec915595b3fa5a81c89d28040fc7241"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/post-effect/qualification-private/sdk-result.json": {
+      "bytes": 423,
+      "sha256": "de48acec9bac39b26fb238643058489215729aaa3db43107d88d7a9b6c54dec4"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/broker-private/budget-ledger.sqlite": {
+      "bytes": 28672,
+      "sha256": "be393874f13131a067a193857b5f7222751852dcbf16cc860760a5049df21873"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/broker-private/budget.json": {
+      "bytes": 1308,
+      "sha256": "f467650a9a135cb046f154fe438e9ff9992cb581780cfe86826f3827ae20ba48"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/broker-private/closed.json": {
+      "bytes": 1210,
+      "sha256": "f715ec02c4cb9e06e2e8eab3a803cf4b6af5267ad0ec922a448adc2bf7ba5b35"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/broker-private/public-history.sqlite": {
+      "bytes": 53248,
+      "sha256": "47ca0dbdc032ffe3bc09d49b0ac2ec6e98cef5a7c958f9ef35812b206078627e"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/broker-private/training-events.jsonl": {
+      "bytes": 705,
+      "sha256": "893c265ec422f5f6740cb38d068e9d2e2541a7d27da925d7afbbbb799e1b1c71"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/config.json": {
+      "bytes": 7143,
+      "sha256": "9faba4632caa805ae2915066122c2b1414a5246fd3df1961f4b5800c1272b7de"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/broker.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/node.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/pi-events-v2/budget.json": {
+      "bytes": 677,
+      "sha256": "baf33da89bc045d27ff48f3ed0da0e3a74b0b9b9e9930cf89e428cd3daf9c4f4"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/pi-events-v2/events.jsonl": {
+      "bytes": 15675,
+      "sha256": "f4e491068dc6d40899efefba90009af782e5e34f852869a8d6427a09624e2e2f"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/public-python.json": {
+      "bytes": 9732,
+      "sha256": "c895e13850d9a3bf5c3990f9734b849cd77de83ad420535502e2c6e8ea4e950a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt02-partial-parity/evidence/sdk/qualification-private/sdk-result.json": {
+      "bytes": 8931,
+      "sha256": "b428b433482b56ac2e34982e52fdf431268ecdae21680c68ea22ca0042f71fa2"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/EVIDENCE.json": {
+      "bytes": 14195,
+      "sha256": "a2d4207ad936a13b067c653dd016c8d3b73e2c4fc72a39dcb062334ba08e508a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/MANIFEST.json": {
+      "bytes": 2499,
+      "sha256": "8faf7ac4adbcb3489364f5469adb15856f21f0d00a6f03efc7fda6a9450ebc13"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/RESULT.md": {
+      "bytes": 1879,
+      "sha256": "84f00e40d54f34334102942b6cbeb35a051cb31ae86b59f27ccfc1bce435d9db"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/RESULT.json": {
+      "bytes": 804,
+      "sha256": "991d0086ad29a9f0e33903a7754dc21452b24d0144f555d1f6caf796d8354eda"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/SOURCE_LOCK.json": {
+      "bytes": 9173,
+      "sha256": "bd58ae78e200253f891266a49d6b1c2219d84bed9135a8804d4c1d07530a98b5"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/capsule-manifest.json": {
+      "bytes": 497,
+      "sha256": "d28613f19d8b5a8d30ba745c22cf2d12ffee1b18404ed9ed78acee58fc3ccc25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/capsule/policy.py": {
+      "bytes": 81,
+      "sha256": "c79202f83f5e185fd0a7fda5a8a67b4c1e780caede0f49adea9eb2b9de197060"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/capsule/tool-live.json": {
+      "bytes": 35,
+      "sha256": "a6d33c63ac733b97cb6d1bca4f70152ab40675bfce04017f7d7d5edd3e76d136"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/config.json": {
+      "bytes": 7171,
+      "sha256": "c14930761d62b9d454fb9f6f786654bf6129aa31baf0f7dce3c9875bea4712fb"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/abort-request": {
+      "bytes": 6,
+      "sha256": "4910bd3d9e27163d050a46d66a357f6215f1b91e6a08566fd0f1d51e539e1f4f"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/node.log": {
+      "bytes": 746,
+      "sha256": "164bdeda0f0bc435fcc37158966fbda74bae91f190381a9eb8417762d586f58b"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/pi-events-v2/budget.json": {
+      "bytes": 679,
+      "sha256": "6996bd6a0dffc96b58bb33665d88d807f7c729580af1b96ed004bc58d89f1f25"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/pi-events-v2/events.jsonl": {
+      "bytes": 15749,
+      "sha256": "25c0be491311f81ecb5c44dfac0184a2498cd11adf9cbbd137c09814bb09ff1c"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/public-python.json": {
+      "bytes": 9862,
+      "sha256": "56dacb4e64febef3e254cc75d9bc11ad2be8000a2016831275a652d0542780c6"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/abort/qualification-private/sdk-result.json": {
+      "bytes": 486,
+      "sha256": "cfd7ea4e96ae75bc5f8ae999cf213d62db168eb56ee3265a2583640a1521c305"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-foundation-pi-conformance-20261016/research/jaxatari/analyses/foundation-pi-conformance-20261016/attempt03-abort-partial/evidence/selected-synthetic-session-metadata.json": {
+      "bytes": 1495,
+      "sha256": "28b30ba3db6a053fa7f0bc1823439a7259f256267b855d326bb20feb0342c6b9"
+    }
+  }
+}

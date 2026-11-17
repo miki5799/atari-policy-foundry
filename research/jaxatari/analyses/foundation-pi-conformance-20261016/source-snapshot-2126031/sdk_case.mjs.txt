@@ -1,0 +1,108 @@
+/** Actual pinned SDK/Faux lifecycle. Never invoked by the production runner. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import https from 'node:https';
+import net from 'node:net';
+import dns from 'node:dns';
+import tls from 'node:tls';
+import http2 from 'node:http2';
+import dgram from 'node:dgram';
+import {syncBuiltinESMExports} from 'node:module';
+import {createFoundrySession,inspectRuntime,sandboxExecutor,verifySourceClosure} from '../adapter.mjs';
+
+const [mode,configPath]=process.argv.slice(2);
+assert.ok(['conformance','post-effect','abort','direct'].includes(mode));
+const config=JSON.parse(fs.readFileSync(configPath));
+assert.equal(config.allocation,'synthetic-unallocated-no-shared-registry');
+const dirs={capsule:config.capsule_dir,privateDir:config.private_dir};
+const result={schema:'foundation-pi-local-conformance-case-v1',mode,status:'failed',sdk_sessions:0,
+  faux_callbacks:0,network_attempts:0,actual_game_frames:0,provider_requests:0,model_requests:0,auth_imports:0};
+const deny=()=>{result.network_attempts++;throw Error('Network forbidden in local Faux qualification');};
+globalThis.fetch=deny;globalThis.WebSocket=class{constructor(){deny()}};
+http.request=deny;http.get=deny;https.request=deny;https.get=deny;net.Socket.prototype.connect=deny;
+net.connect=deny;net.createConnection=deny;tls.connect=deny;http2.connect=deny;dgram.createSocket=deny;
+dns.lookup=deny;dns.resolve=deny;dns.promises.lookup=deny;dns.promises.resolve=deny;
+syncBuiltinESMExports();
+const proof=JSON.parse(fs.readFileSync(path.join(dirs.privateDir,'public-python.json')));
+const execute=sandboxExecutor(config,dirs.capsule,proof);
+const command={cmd:'python3 public_client.py '+(mode==='abort'?'hold':mode),timeout_ms:45000};
+let adapter=null,primary=null,faux=null,activeToolResult=null;
+const save=()=>fs.writeFileSync(path.join(dirs.privateDir,'sdk-result.json'),JSON.stringify(result,null,2)+'\n');
+function observedEvents(){
+  const raw=fs.readFileSync(path.join(dirs.privateDir,'pi-events-v2/events.jsonl'),'utf8');
+  const events=raw.trim().split('\n').filter(Boolean).map(JSON.parse);
+  const starts=events.filter(e=>e.type==='request_started'),ends=events.filter(e=>e.type==='request_completed');
+  assert.equal(starts.length,faux.state.callCount);assert.equal(ends.length,starts.length);
+  assert.deepEqual(new Set(starts.map(e=>e.correlation.request_id)),new Set(ends.map(e=>e.correlation.request_id)));
+  assert.equal(events.filter(e=>e.type==='tool_started').length,1);
+  assert.equal(events.filter(e=>e.type==='tool_completed').length,1);
+  assert.ok(ends.every(e=>e.usage.origin==='sdk_synthetic'&&e.usage.metrics.input_tokens===null));
+  return {events:events.length,request_starts:starts.length,request_ends:ends.length,
+    observed_http_attempts:false,provider_usage_claimed:false};
+}
+try{
+  verifySourceClosure(config); // Qualification injection does not waive the driver's closure gate.
+  if(mode==='direct'){
+    const tool=await execute({cmd:'python3 public_client.py conformance',timeout_ms:45000},null);
+    assert.equal(tool.isError,false);result.public_result=JSON.parse(tool.content[0].text);
+  }else{
+    const pin=inspectRuntime(config.pi_sdk_root);
+    const sdk=await import(path.join(pin.root,'dist/index.js'));
+    const ai=await import(path.join(pin.root,'node_modules/@earendil-works/pi-ai/dist/index.js'));
+    const runtime=await sdk.ModelRuntime.create({credentials:new ai.InMemoryCredentialStore(),modelsPath:null,
+      modelsStore:new ai.InMemoryModelsStore(),refreshOnCreate:false,allowModelNetwork:false});
+    const originalStream=runtime.streamSimple;let attemptedCallbacks=0;
+    runtime.streamSimple=function(...args){if(++attemptedCallbacks>2)throw Error('Fixed two-callback case ceiling');return originalStream.call(this,...args);};
+    faux=ai.fauxProvider({provider:'foundry-synthetic',models:[{id:'no-inference',reasoning:true}]});
+    faux.models[0].thinkingLevelMap={xhigh:'xhigh'};runtime.registerNativeProvider(faux.provider);
+    faux.setResponses([ai.fauxAssistantMessage(ai.fauxToolCall('exec_command',command)),ai.fauxAssistantMessage('fixed local case complete')]);
+    let effects=0;
+    result.sdk_session_attempts=1;
+    adapter=await createFoundrySession({config,...dirs,systemPrompt:'Explicit local SDK/Faux conformance only.',
+      qualification:true,modelRuntime:runtime,model:faux.getModel(),budget:()=>{
+        const file=path.join(dirs.privateDir,'broker-budget.json');return fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):null;
+      },execute:async(args,signal)=>{
+        effects++;assert.equal(effects,1);activeToolResult=await execute(args,signal);
+        return activeToolResult;
+      }});
+    result.sdk_sessions=1;
+    const pending=adapter.session.prompt('Perform the single predeclared synthetic tool operation.');
+    if(mode==='abort'){
+      assert.equal(result.network_attempts,0);
+      const until=Date.now()+45000;
+      while(!fs.existsSync(path.join(dirs.privateDir,'abort-request'))){
+        if(Date.now()>=until)throw Error('No outer abort request before original case timeout');
+        await new Promise(resolve=>setTimeout(resolve,5));
+      }
+      await adapter.session.abort();await pending;adapter.check();
+      assert.equal(adapter.session.isStreaming,false);assert.ok(activeToolResult?.details.aborted);
+      result.actual_sdk_abort=true;result.actual_tool_abort=true;
+    }else{
+      await pending;adapter.check();assert.equal(activeToolResult.isError,false);
+      result.public_result=JSON.parse(activeToolResult.content[0].text);
+      assert.equal(adapter.session.messages.filter(m=>m.role==='toolResult').length,1);
+    }
+    result.tool_calls=effects;result.faux_callbacks=faux.state.callCount;
+    assert.ok(result.faux_callbacks<=2);
+    adapter.finish({learner_status:mode==='abort'?'aborted':'completed',gameplay_status:'unknown',reporting_status:'succeeded'});
+    result.event_observation=observedEvents();
+    // Keep this known Popen root alive after actual SDK/tool abort. The outer
+    // Foundation stop gate, not an inferred naturally exited lineage, closes it.
+    if(mode==='abort'){
+      result.status='abort-observed-awaiting-owned-stop';save();
+      fs.writeFileSync(path.join(dirs.privateDir,'abort-observed'),'ready\n');
+      setInterval(()=>{},1000);
+      await new Promise(()=>{});
+    }
+  }
+  assert.equal(result.network_attempts,0);result.status='passed';
+}catch(error){primary=error;result.error={type:error.constructor.name,message:error.message};throw error;}
+finally{
+  result.faux_callbacks=faux?.state.callCount??0;
+  let cleanupError=null;
+  try{adapter?.dispose()}catch(error){if(primary)(primary.cleanup_errors??=[]).push(error.constructor.name);else{result.cleanup_error=error.constructor.name;primary=cleanupError=error;}}
+  try{save()}catch(error){if(primary)(primary.cleanup_errors??=[]).push(error.constructor.name);else throw error;}
+  if(cleanupError)throw cleanupError;
+}

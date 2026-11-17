@@ -1,0 +1,249 @@
+{
+  "schema": "pong-contract-local-source-synthetic-result-v1",
+  "at": "2026-10-16T12:30:48.448745+00:00",
+  "source_commit": "4ce8a1165861ee14df3a12caacbdf3889cc7e0db",
+  "raw_attempt_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-contract-20261016/.local/pong-contract-checks/attempt01",
+  "raw_inputs": [
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-contract-20261016/.local/pong-contract-checks/attempt01/qualification.json",
+      "sha256": "117c9c3ef098f4a424a2e30edcf97313240537bd37918c2fedea17add3852db2",
+      "bytes": 5756
+    },
+    {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-pong-contract-20261016/.local/pong-contract-checks/attempt01/unittest.log",
+      "sha256": "3831f038ace1193bf37bf49b0b477cec980c4b83f0ac38286c7e6077f5bf90c3",
+      "bytes": 1433
+    }
+  ],
+  "status": "10-of10-targeted-checks-passed",
+  "tests": 10,
+  "actual": {
+    "Broker_instances": 0,
+    "CLI": 0,
+    "SDK": 0,
+    "auth": 0,
+    "gameframes": 0,
+    "models": 0,
+    "native_game_calls": 0,
+    "real_authorities_created": 0,
+    "real_registry_reads_or_writes": 0,
+    "real_reservations": 0,
+    "runtime_imports": 0,
+    "workers": 0
+  },
+  "main_evidence": {
+    "bad_sensor": {
+      "new_field_refused": true,
+      "series_stopped": true,
+      "synthetic_charge_kept": 4
+    },
+    "budget_disagreement": {
+      "charged_synthetic_units": 36,
+      "exact_actual_frames": null,
+      "later_cases_started": 0,
+      "trace_synthetic_units": 32
+    },
+    "deadline_prefix": {
+      "exact_actual_frames": null,
+      "new_effects_after_expiry": 0,
+      "synthetic_reported_units": 4
+    },
+    "drift": [
+      "runtime dependency/outer source",
+      "public capsule",
+      "claimed control-plane record"
+    ],
+    "early_natural": {
+      "actual_gameframes": 0,
+      "ceiling": 192,
+      "natural_cases": 6,
+      "synthetic_reported_units": 24
+    },
+    "failure": {
+      "actual_frame_exact": null,
+      "original_error_preserved": true,
+      "pending_effect_ceiling": 4,
+      "retry": false,
+      "synthetic_authoritative_charge": 4
+    },
+    "fixed_callbacks": {
+      "actual_gameframes": 0,
+      "cases": 6,
+      "exact_historical_loading_checker": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+      "steps": 48,
+      "synthetic_reported_units": 192
+    },
+    "pre_admission": {
+      "changed_allocation_refused": true,
+      "expired_no_calls": true
+    },
+    "reporting": {
+      "attempt_retained": true,
+      "partial_result_unwritable_limit": true,
+      "primary_preserved": true
+    },
+    "sensor": {
+      "gameframes": 0,
+      "geometry_source_mapping": {
+        "ball": {
+          "height": "self.consts.BALL_SIZE[1]",
+          "width": "self.consts.BALL_SIZE[0]",
+          "x": "state.ball_x",
+          "y": "state.ball_y"
+        },
+        "enemy": {
+          "height": "self.consts.ENEMY_SIZE[1]",
+          "width": "self.consts.ENEMY_SIZE[0]",
+          "x": "self.consts.ENEMY_X",
+          "y": "state.enemy_y"
+        },
+        "player": {
+          "height": "self.consts.PLAYER_SIZE[1]",
+          "width": "self.consts.PLAYER_SIZE[0]",
+          "x": "self.consts.PLAYER_X",
+          "y": "state.player_y"
+        }
+      },
+      "limit": "Selected source grammar and synthetic decoder only; no native/JAX numeric trajectory or cartridge-equivalence claim.",
+      "native_game_calls": 0,
+      "native_getter_or_pack_executed": false,
+      "native_state_fields_read": [
+        "ball_x",
+        "ball_y",
+        "enemy_score",
+        "enemy_y",
+        "player_score",
+        "player_y"
+      ],
+      "natural_end_source": "jnp.logical_or(jnp.greater_equal(state.player_score, 21), jnp.greater_equal(state.enemy_score, 21))",
+      "public_fields": [
+        "category",
+        "height",
+        "hud",
+        "orientation",
+        "value",
+        "width",
+        "x",
+        "y"
+      ],
+      "reward_source": "state.player_score - state.enemy_score - (previous_state.player_score - previous_state.enemy_score)",
+      "roles": [
+        "Player",
+        "Opponent",
+        "Ball",
+        "PlayerScore",
+        "OpponentScore"
+      ],
+      "schema": "pong-source-synthetic-sensor-v1",
+      "source_sha256": {
+        "environment": "3ec59320cb8ea91aaa9c47a2c3237871d47b79428baba7662d91313226891320",
+        "native": "241c40ccd2b931218f47ee560fc33b72e81c51a6ca21899c96e9413f48bfddcd",
+        "projection": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8"
+      },
+      "synthetic_decoded": {
+        "episode_step": 8,
+        "objects": [
+          {
+            "category": "Player",
+            "height": 16,
+            "hud": false,
+            "orientation": null,
+            "value": null,
+            "width": 4,
+            "x": 140,
+            "y": 96
+          },
+          {
+            "category": "Opponent",
+            "height": 16,
+            "hud": false,
+            "orientation": null,
+            "value": null,
+            "width": 4,
+            "x": 16,
+            "y": 115
+          },
+          {
+            "category": "Ball",
+            "height": 4,
+            "hud": false,
+            "orientation": null,
+            "value": null,
+            "width": 2,
+            "x": 78,
+            "y": 115
+          },
+          {
+            "category": "PlayerScore",
+            "height": 0,
+            "hud": true,
+            "orientation": null,
+            "value": 3,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "category": "OpponentScore",
+            "height": 0,
+            "hud": true,
+            "orientation": null,
+            "value": 2,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        ]
+      }
+    }
+  },
+  "unchanged_foundation_file_count": 36,
+  "source_binding": [
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/CONTRACT.md",
+      "sha256": "9a65f77955eeb7e73cad10dd7ecbeb7df4e5fbd72c562da828ac5b12cf4205d2",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": true
+    },
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/DIAGNOSTIC_CONTRACT.md",
+      "sha256": "f6a511c9c5f67c37490ec11553a82a4080fd73a9b9eeff80d0f6633fc4090184",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": true
+    },
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/qualify_contract.py",
+      "sha256": "366cb7a2f93ef9e3da6808c1e6016c507c736261979d6eece809dd01ff74b3ff",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": true
+    },
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/run_contract.py",
+      "sha256": "16c19eef0e2445f994f7e6c7f595b2030edfe966fc244fdc06d79a43ab565ccc",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": true
+    },
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/sensor_source.py",
+      "sha256": "a46c0d4b3effd54b6acffe84580f3022f16e3f2d82b04bda4cc1ca6e185cd515",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": true
+    },
+    {
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/prepare.py",
+      "sha256": "b36b5332d21923e66c1d817841755f8d898b38ecdb698b4270e71547ff5f90ab",
+      "exact_source_git_bytes": true,
+      "changed_from9a8": false
+    }
+  ],
+  "known_limits": [
+    "Getter/pack/JAX numeric kernels not executed; unchanged pure Python decoder on explicit synthetic packed rows only.",
+    "Actual875 checker executed over synthetic one-file dependency; no new loading/package/staticMachO/OS/process-closure qualification.",
+    "Root-provided metadata fixture labels are synthetic_non_authority; no real reservation/authority/control-plane construction or registry read.",
+    "Native use still requires Root-reviewed canonical allocation/runtime identity/invocation/outer supervisor. Pinned source declaration here does not prove actual outer preemption.",
+    "192 reported callback units and24 early-terminal units are synthetic; actual gameframes0. No mandatory future192 or14976 run.",
+    "No learner/final/default-Pong/other-game/O17/O18/Pi enablement; existing ordinary launcher still rejects Pong.",
+    "Finite metadata/input/output limits are not a complete private disk/host guarantee.",
+    "Failure keeps known reported prefix, authoritative budget snapshot and pending ceiling; no exactness from a failed producer or retry."
+  ]
+}

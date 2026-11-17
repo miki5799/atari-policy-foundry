@@ -1,0 +1,57 @@
+{
+  "accepted_in_scope": [
+    "Exact fixed original-policy-A then original-policy-B on diagnosed799/800; at most8192frames, no replacement or new guards/finals.",
+    "Separate source bridge and Rootauthority preserve875/5eef/276f identities; historical native/loading/OS qualification retains original sources.",
+    "Binding/Reservation precede Main/Registry/Authority; intent precedes consumed-CAS, final execution receipt seals postclaimRegistry without backward hash cycle.",
+    "Completion correction requires no pending/uncheckpointed reservation rows and exact matching Ledger/Host/Client/two-case known effects, zero uncertainty/inflight.",
+    "Two accepted and seven rejected synthetic completion records retained separately from81de initial metadata evidence.",
+    "Research276f/b3d5004 Buffer fix binds Binding/Reservation parsed values, hashes and receipts to one initial raw map; separate Ledgerbytes and pre/post substitutions refuse."
+  ],
+  "actual_gameframes": 0,
+  "actual_models": 0,
+  "actual_runtime_imports": 0,
+  "actual_workers": 0,
+  "auth_reads": 0,
+  "decision": "concrete-reporting-error-preservation-fix-required",
+  "evidence_commit": "ba34e166e5ffba9128b0fe402f984cd6c6c97f4d",
+  "findings": [
+    {
+      "id": "O08-ROOT-REPORTING-PRIMARY",
+      "locations": {
+        "account_final_close": 166,
+        "host_final_save": 211,
+        "registry_terminal": 280,
+        "root_result_save": 273
+      },
+      "mechanism": "HOST_RESULT save in finally can raise before the stored primary is re-raised. The outer execute finally can itself abort during account close, ROOT_RESULT persistence or terminal Registry CAS, obscuring its previously recorded result.error and leaving terminal artifacts incomplete.",
+      "priority": 2,
+      "requested_change": "Preserve original host exception and prior result.error. Record secondary accounting/reporting/terminal failures separately best effort, retain conservative unknown cost bounds, leave claimed work consumed with no automatic retry, never report incomplete terminal state as completed.",
+      "scope": "No runtime or actual Registry fault was injected during review; direct source control-flow finding.",
+      "source": "research/jaxatari/diagnostics/kingkong_followup_root/driver.py"
+    }
+  ],
+  "independently_compared_outer_function_asts": [
+    "members",
+    "observe",
+    "kill_group",
+    "stop_unqualified_root",
+    "supervise"
+  ],
+  "nonclaims": [
+    "No new authority/reservation/runtime/loading scan/worker/CLI/native/game execution.",
+    "No new all-host or unknown-lineage closure requirement.",
+    "No O08 empirical benefit or completion before actual paired comparison."
+  ],
+  "registry_writes": 0,
+  "review_type": "read-only-no-import-or-test-execution",
+  "schema": "kingkong-two-case-root-peer-review-v1",
+  "source_commit": "acd57d76acdf38b60d4f0a3150d430bca640447c",
+  "source_files_sha256": {
+    "CONTRACT.md": "470ce03201413ecaa6e3e852f3bfd5f790ef3386531ab2f88b37e5c6c0fa6c46",
+    "driver.py": "7b53acb6c71ebb602308899ee8f2ef4f3c85d597c6ea83b1cb716938d0d81d33",
+    "inputs.py": "098159738d2666359289ec4b82f69c6a966e281db156d31d560c57f750ad0b4a",
+    "outer.py": "0905671fe0c2076e1317ccb388037123d759386c14e929396c3979e9a2b4f52a",
+    "qualify_completion.py": "ff44173803342a37b6dee6a93bc0648a0a9f2627e64f4a6b427329e21e6cad4f",
+    "qualify_metadata.py": "42791d294bf5a5f3bae0529c95fce8a3e35820f171d1d7066e7a06ffa16ced07"
+  }
+}

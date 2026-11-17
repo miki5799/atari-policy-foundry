@@ -1,0 +1,136 @@
+class Policy:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.facing = 1
+        self.last_lives = 3
+        self.surface = False
+        self.previous_bodies = []
+        self.body_speed = 1.33
+        self.return_x = None
+        self.patrol_previous = None
+        self.patrol_vx = -1
+        self.last_x = None
+
+    def firing_factor(self,e,x,y,nx,ny,dx,face,bullet,enemies):
+        if e['category'] not in ('Shark','Submarine'):
+            return 1
+        side=1 if e['x']>x else -1
+        if face!=side or not e['y'] <= ny+7 <= e['y']+e['height']:
+            return 1
+        gap=e['x']-(nx+16) if side>0 else nx-(e['x']+e['width'])
+        if gap <= 5:
+            return 1
+        speed=max(1,e.get('speed',self.body_speed))
+        hit_time=.4+max(0,gap-8)/(20+speed)
+        if bullet:
+            heading=1 if bullet['x']>x+8 else -1
+            if heading==side and (e['x']-bullet['x'])*side>=-4:
+                hit_time=max(.1,(e['x']-bullet['x'])*side/(20+speed))
+            else:
+                delay=((168-bullet['x']) if heading>0 else bullet['x']+8)/20
+                hit_time=max(.2,delay)+max(0,gap-8)/(20+speed)
+        copies=sum(z['category']==e['category'] and abs(z['x']-e['x'])<10 and abs(z['y']-e['y'])<5 for z in enemies)
+        hit_time+=max(0,copies-1)*1.5
+        collision_time=gap/(speed+max(0,4*dx*side))
+        return .45 if hit_time+.2 < collision_time else 1
+
+    def return_position(self,x,y,oxygen,carried,patrol):
+        return x
+
+    def act(self, observation):
+        objects = observation['objects']
+        player = next((o for o in objects if o['category'] == 'Player'), None)
+        if player is None:
+            return 1
+        hud = {o['category']: o['value'] for o in objects if o['hud']}
+        x, y = player['x'], player['y']
+        oxygen, carried = hud['OxygenBar'], hud['CollectedDivers']
+        if hud['Lives'] != self.last_lives:
+            self.surface = False
+            self.return_x = None
+            if hud['Lives'] < self.last_lives:
+                self.facing = 1
+                self.last_x = x
+        self.last_lives = hud['Lives']
+        if self.last_x is not None and 21 <= x <= 134:
+            delta=x-self.last_x
+            if 0<abs(delta)<=5:
+                self.facing=1 if delta>0 else -1
+        if 21<=x<=134:
+            self.last_x=x
+        if carried == 6 or (oxygen < 10 and y > 46):
+            self.surface = True
+        if y <= 46 and oxygen >= 63:
+            self.surface = False
+        divers = [o for o in objects if o['category'] == 'Diver']
+        enemies = [o for o in objects if o['category'] in ('Shark', 'Submarine', 'EnemyMissile', 'SurfaceSubmarine')]
+        bodies=[]
+        for e in enemies:
+            speed=self.body_speed
+            if e['category'] in ('Shark','Submarine'):
+                p=min((p for p in self.previous_bodies if p['category']==e['category'] and abs(p['y']-e['y'])<8),
+                      key=lambda p:abs(p['x']-e['x']),default=None)
+                if p:
+                    delta=abs(e['x']-p['x'])
+                    if 0<delta<=10:
+                        speed=.5*p.get('speed',speed)+.5*delta
+                        self.body_speed=.98*self.body_speed+.02*speed
+                bodies.append(dict(e,speed=speed))
+        self.previous_bodies=bodies
+        enemies=[dict(e,speed=next((p['speed'] for p in bodies if p['category']==e['category'] and p['x']==e['x'] and p['y']==e['y']),self.body_speed)) for e in enemies]
+        bullet=next((o for o in objects if o['category']=='PlayerMissile'),None)
+        patrol=next((o for o in enemies if o['category']=='SurfaceSubmarine'),None)
+        if patrol is not None:
+            if self.patrol_previous is not None:
+                difference=patrol['x']-self.patrol_previous
+                if 0<abs(difference)<=4:
+                    self.patrol_vx=.5*self.patrol_vx+.5*difference
+            self.patrol_previous=patrol['x']
+        else:
+            self.patrol_previous=None
+        if not self.surface or y<=46:
+            self.return_x=None
+        if self.surface:
+            if self.return_x is None and y>46:
+                self.return_x=self.return_position(x,y,oxygen,carried,patrol)
+            tx, ty = self.return_x if self.return_x is not None else x, 46
+        elif y < 60:
+            tx, ty = x, 66
+        elif divers:
+            target = min(divers, key=lambda d: abs(d['x']-x) + 1.2*abs(d['y']-y))
+            tx, ty = min(123,max(32,target['x']-4)), target['y']-3
+        else:
+            target = min((e for e in enemies if e['category'] in ('Shark','Submarine')),
+                         key=lambda e:abs(e['x']-x)+2*abs(e['y']-y),default=None)
+            tx = 76
+            ty = min((69,93,117,137),key=lambda z:abs(z-target['y']))-4 if target else y
+        best = None
+        for dx, dy, action in ((0,0,1),(0,-1,10),(1,0,11),(-1,0,12),
+                                (0,1,13),(1,-1,14),(-1,-1,15),
+                                (1,1,16),(-1,1,17)):
+            nx, ny = min(134,max(21,x+4*dx)), min(141,max(46,y+4*dy))
+            cost = abs(nx-tx) + 1.2*abs(ny-ty)
+            face = dx if dx else self.facing
+            for e in enemies:
+                ex, ey = e['x'], e['y']
+                gapx = max(0, ex-(nx+16), nx-(ex+e['width']))
+                gapy = max(0, ey-(ny+11), ny-(ey+e['height']))
+                if gapx < 22 and gapy < 10:
+                    factor=self.firing_factor(e,x,y,nx,ny,dx,face,bullet,enemies)
+                    cost += factor*180*(1-gapx/22)*(1-gapy/10)
+            face = dx if dx else self.facing
+            for e in enemies:
+                if e['category'] != 'EnemyMissile' and abs(e['y']-y) < 8:
+                    side = 1 if e['x'] > x else -1
+                    distance = abs(e['x']-x)
+                    if face != side and distance < 65:
+                        cost += (65-distance)*.7
+            cost += .05*(dx != 0 and dx != self.facing)
+            if best is None or cost < best[0]:
+                best = cost, action, dx
+        return best[1]
+
+def make_policy():
+    return Policy()

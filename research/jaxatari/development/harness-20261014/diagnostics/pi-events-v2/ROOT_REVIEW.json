@@ -1,0 +1,40 @@
+{
+  "schema": "harness-root-pi-events-component-review-v1",
+  "result": "accepted_local_component_only",
+  "evidence_branch_commit": "87e8df5097cc5220bb3b664edbe36aadaabf78ec",
+  "runtime_source": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+  "sdk_export_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+  "later_zero_sdk_metadata_sources": [
+    "cb0371c6f5a8c7ac34e5589a7fdcef93da5ef18b",
+    "e9ab284b5a91736ad9779a97decc3d80fe13726b",
+    "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a"
+  ],
+  "curated_manifest_sha256": "9f3390335a3a8e1d74e13476a9cc7604aaf0b0636c4b5d7c98e336c71ca0f6fd",
+  "independent_root_checks": {
+    "portable_files": 18,
+    "runtime_source_files_per_pin": 13,
+    "runtime_source_pins": 4,
+    "unchanged_scaffold_files": 127,
+    "actual_public_capsule_files": 15,
+    "raw_identical_logs": 5,
+    "exact_reconstructor_reproductions": 5,
+    "raw_origin_hashes": 6,
+    "sdk_native_result_projection_exact": true,
+    "selected_export_config_fields": 7,
+    "config_derived_freeze_whitelist_fields": 7
+  },
+  "findings": [
+    "Actual nine SDK/Faux calls and thirteen SDK checks remain source57331b1; six disabled export checks share that source.",
+    "Later metadata checks6/7/8 retain their own cb0371c/e9ab284/c322de3 sources; no full SDK rerun on the final runtime is asserted.",
+    "Root found writer.close cleanup could skip the closed state after owner-release failure; e9ab284 adds terminal/idempotent cleanup coverage.",
+    "Ops subsequently fixed SDK setup/manager cleanup preserving the original error; c322de3 has a separate zero-SDK callbackfixture.",
+    "Unknown/late/duplicate request ends stay unattributed; synthetic uncached-input usage is not relabeled inclusive input or actual provider usage.",
+    "Separate persistent event admission, privacy projection and source identity compose locally; SDK session/tool-output bytes remain outside this metadata quota."
+  ],
+  "limits": [
+    "No provider inference, authentication inspection/import, native gameframe or actual reservation performed by Root review.",
+    "No complete O15 comparison, general O17 recovery, unknown/natural lineage closure, complete final lifecycle or Foundation adoption accepted.",
+    "Only source/hash/count/control metadata and explicitly whitelisted event logs were copied; raw requests, SDK sessions and auth remain excluded.",
+    "Export freeze projection is a config-derived whitelist proof, not execution of SupervisorFreeze."
+  ]
+}

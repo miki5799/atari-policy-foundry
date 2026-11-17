@@ -1,0 +1,20 @@
+{
+  "cost": {
+    "actual_native_frames": 0,
+    "actual_toy_frames": 0,
+    "cli_or_workers": 0,
+    "model_or_auth": 0,
+    "real_reservations_or_authorities": 0,
+    "registry_calls": 0,
+    "runtime_imports": 0
+  },
+  "countercase": "Callback sets synthetic entry consumed-before-attempt then raises OSError. Actual filesystem ROOT_RESULT retains primary error, reservation_consumed=null and unknown claim state; accounting unknown with0..8192 ceiling.",
+  "decision": "After an attempted initialCAS without successful return, consumption is unknown/null, never false/unused. Intent/output remain; no execution receipt, terminalCAS or automatic retry.",
+  "previous_reporting_qualification": "../RESULT.json",
+  "raw_output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-followup-errors-20261016/.local/kingkong-followup-error-qualification-20261016/attempt03",
+  "schema": "kingkong-initial-claim-fix-result-v1",
+  "selected_test": "test_initial_cas_after_write_error_is_unknown_never_unconsumed",
+  "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+  "source_delta": "Only execute claim-state accounting changes; other driver function ASTs and inputs/outer/138 Foundation records remain identical. No previous tests repeated.",
+  "status": "one-targeted-synthetic-metadata-case-passed-awaiting-peer"
+}

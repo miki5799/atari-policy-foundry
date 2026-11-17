@@ -1,0 +1,30 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:21:30.214344+00:00",
+  "imports": [
+    {
+      "commit": "9975d8979cf6fa526a37578cb312809fc0902ce8",
+      "directory": "research/jaxatari/analyses/o13-four-case-analyzer-source-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "2ac7f59bd623444b93ebabf9d76555279951b8da80779ae5f6a7107cb69bf1b0",
+          "bytes": 197
+        },
+        "REVIEW.json": {
+          "sha256": "ed7db39707a8f2a75ada89cae3301f15440d06c4b55df9d3870b4b36ad31ff03",
+          "bytes": 3899
+        },
+        "follow-up-6851/MANIFEST.json": {
+          "sha256": "3194f112939378452a87c0250d59c3e36077ad0043a42744ac7120ca1cf18fce",
+          "bytes": 197
+        },
+        "follow-up-6851/REVIEW.json": {
+          "sha256": "a604e24c3e69b74ee706e7d95352c4361cec8305c5b0869aaf4cfe283476e600",
+          "bytes": 4546
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

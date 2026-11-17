@@ -1,0 +1,167 @@
+{
+  "status": "passed",
+  "command": [
+    "source-repo:/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/recheck_runtime_freeze.py",
+    "--diagnostic-root",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015",
+    "--closure",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/external-library-closure-normalized.json"
+  ],
+  "checker_source_commit": "b1502ddf111f9254776e3fa36b8a8539d03bebc2",
+  "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+  "executable_resolved": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "roots": [
+    {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12",
+      "file_count": 3274
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/venv/lib/python3.12/site-packages",
+      "file_count": 10596
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/upstream/src/jaxatari",
+      "file_count": 186
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/data",
+      "file_count": 3951
+    },
+    {
+      "path": "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014",
+      "file_count": 24
+    },
+    {
+      "path": "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/scaffolds/common",
+      "file_count": 26
+    }
+  ],
+  "package_snapshot_file_count": 18007,
+  "package_snapshot_logical_bytes": 788214008,
+  "package_snapshot_pyc_count": 1215,
+  "preview_file_count": 18064,
+  "preview_extra_file_count": 57,
+  "external_canonical_file_count": 5,
+  "external_load_path_count": 6,
+  "final_runtime_file_count": 18074,
+  "final_runtime_logical_bytes_path_counted": 803660235,
+  "checks": {
+    "package_files_missing": [],
+    "package_files_added": [],
+    "source_tree_files_missing": [],
+    "source_tree_files_added": [],
+    "file_set_changed_during_hashing": [],
+    "manifest_hash_conflicts": [],
+    "unreadable_files": [],
+    "byte_hash_mismatches": [],
+    "snapshot_size_mismatches": [],
+    "file_changed_during_read": [],
+    "loader_alias_errors": [],
+    "evidence_input_changed": [],
+    "source_head_mismatch": false,
+    "source_dirty": false,
+    "snapshot_count_mismatch": false,
+    "snapshot_logical_bytes_mismatch": false,
+    "closure_snapshot_mismatch": false,
+    "closure_scanner_mismatch": false,
+    "closure_otool_mismatch": false,
+    "closure_image_hash_conflicts": [],
+    "python_invocation_mismatch": false,
+    "python_resolved_binary_mismatch": false,
+    "closure_status_invalid": false,
+    "closure_unresolved": [],
+    "closure_rpath_errors": [],
+    "closure_tool_errors": [],
+    "closure_snapshot_mismatches": [],
+    "closure_system_path_normalization_errors": []
+  },
+  "closure_scope": "Complete chosen package/data roots and selected source bytes; selected-arm64 static LC_LOAD non-system closure",
+  "limitations": [
+    "Selected package/data/source byte closure excludes OS image and system libraries. No continuous filesystem immutability or host power-loss guarantee.",
+    "Actual OS qualifier used9dba2c5; current outer supervisor differs only by862b0ce reporting-write error handling, separately counterchecked.",
+    "Static LC_LOAD_DYLIB/WEAK/REEXPORT/UPWARD/LAZY and LC_RPATH inspection only; no actual runtime import or simulator execution.",
+    "Arbitrary computed dlopen and plugin discovery are outside this closure; /usr/lib, /System/Library and the OS/dyld-cache image are excluded.",
+    "This finite read/check is not continuous filesystem immutability; Root must recheck bytes and loader alias targets immediately before each case.",
+    "Existing .pyc files remain included unchanged. The evaluator invocation remains the venv Python path; only its resolved binary is hashed.",
+    "The freeze creates no reservation or execution authorization. Binding, reservation, shared registry and canonical Main ledger are untouched."
+  ],
+  "native_frames": 0,
+  "runtime_imports": 0,
+  "simulator_resets": 0,
+  "seeds": [],
+  "provider_requests": 0,
+  "model_requests": 0,
+  "credentials_used": false,
+  "reservations_created": 0,
+  "schema": "foundry-root-freeze-curated-evidence-v1",
+  "artifacts": {
+    "dependency-byte-snapshot.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/dependency-byte-snapshot.json",
+      "sha256": "ed15a53399977a0c917c255b170222cc3bc058fa360403fc8368273f92d178af"
+    },
+    "external-library-closure-normalized.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/external-library-closure-normalized.json",
+      "sha256": "79686c413f5c38dd8791ac412acda00d92388b163497afb97e6be19e30ec26a5"
+    },
+    "root-freeze-recheck.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/root-freeze-recheck.json",
+      "sha256": "7c0541f83c63cbe091a2ec731b2ca83cf57b5058ff8b97137e4fe8151d744dfd"
+    },
+    "runtime-freeze.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze.json",
+      "sha256": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423"
+    },
+    "root-freeze-recheck.attempt-01.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/root-freeze-recheck.attempt-01.json",
+      "sha256": "307b053e6d229771ea25030c3d26ffe13034fbb7137a3a324f844b960d26e537"
+    },
+    "runtime-freeze.attempt-01.json": {
+      "path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze.attempt-01.json",
+      "sha256": "23fca924b2d97892052721f8e0cd01a793037f22e219bf3607b8b12d1722846b"
+    }
+  },
+  "external_files": {
+    "/opt/homebrew/Cellar/mpdecimal/4.0.1/lib/libmpdec.4.0.1.dylib": "14286ba02244c25537b3b5c74902c5fa81959d5d2c1fcf06f89808badb67dea8",
+    "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libcrypto.3.dylib": "bae675614cd791d37ec35416ea9f87edcc85407d020810504cf458119b63522c",
+    "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libssl.3.dylib": "c6ee373222087cf31bc2f3817537d268b3c23e56b7fadd44bbf5c2317caed349",
+    "/opt/homebrew/Cellar/sqlite/3.53.4/lib/libsqlite3.3.53.4.dylib": "6b8bb64feced74cd0766990ad5e089566be6fec655a6c96d4cc1358325afb35a",
+    "/opt/homebrew/Cellar/xz/5.8.4/lib/liblzma.5.dylib": "41cdf225f3e10fb54f952c8eca11c8a847d095470540dc42736ae7bd761beaa4"
+  },
+  "external_load_paths": {
+    "/opt/homebrew/opt/openssl@3/lib/libssl.3.dylib": {
+      "sha256": "c6ee373222087cf31bc2f3817537d268b3c23e56b7fadd44bbf5c2317caed349",
+      "resolved": "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libssl.3.dylib"
+    },
+    "/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib": {
+      "sha256": "bae675614cd791d37ec35416ea9f87edcc85407d020810504cf458119b63522c",
+      "resolved": "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libcrypto.3.dylib"
+    },
+    "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libcrypto.3.dylib": {
+      "sha256": "bae675614cd791d37ec35416ea9f87edcc85407d020810504cf458119b63522c",
+      "resolved": "/opt/homebrew/Cellar/openssl@3/3.6.4/lib/libcrypto.3.dylib"
+    },
+    "/opt/homebrew/opt/sqlite/lib/libsqlite3.dylib": {
+      "sha256": "6b8bb64feced74cd0766990ad5e089566be6fec655a6c96d4cc1358325afb35a",
+      "resolved": "/opt/homebrew/Cellar/sqlite/3.53.4/lib/libsqlite3.3.53.4.dylib"
+    },
+    "/opt/homebrew/opt/xz/lib/liblzma.5.dylib": {
+      "sha256": "41cdf225f3e10fb54f952c8eca11c8a847d095470540dc42736ae7bd761beaa4",
+      "resolved": "/opt/homebrew/Cellar/xz/5.8.4/lib/liblzma.5.dylib"
+    },
+    "/opt/homebrew/opt/mpdecimal/lib/libmpdec.4.dylib": {
+      "sha256": "14286ba02244c25537b3b5c74902c5fa81959d5d2c1fcf06f89808badb67dea8",
+      "resolved": "/opt/homebrew/Cellar/mpdecimal/4.0.1/lib/libmpdec.4.0.1.dylib"
+    }
+  },
+  "retained_attempt_01": "Observed checks passed, but first parsed-input/hash identity was not established from identical bytes. Superseded by corrected b1502dd recheck; never reserved/executed.",
+  "normalization_countercase": {
+    "path": "/usr/lib/../../X",
+    "system_excluded": false,
+    "passed": true
+  },
+  "secret_check_passed": true
+}

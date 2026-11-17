@@ -1,0 +1,1 @@
+{"tests": 3, "failures": 0, "errors": 0, "forbidden_implementation_modules_loaded": [], "native_frames": 0, "workers_sdk_auth_registry_models": 0, "scope": "Three affected canned metadata cases including Rootreceipt schema roundtrip; no real authority"}

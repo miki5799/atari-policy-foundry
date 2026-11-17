@@ -1,0 +1,71 @@
+{
+  "files": {
+    "RESULT.json": {
+      "bytes": 3722,
+      "sha256": "7d1ce30b9b42ff211854bb1b3b81e7622f2ef597a9b9e38ddb6a877b0c996957"
+    },
+    "RESULT.md": {
+      "bytes": 5103,
+      "sha256": "8dcbcfa23ad49e262d25ddc5b422fa192c73260a51e550339b20514780bde28e"
+    },
+    "SOURCE_COMPARISON.json": {
+      "bytes": 20628,
+      "sha256": "15e574ebd44a894a69e20f2572e9727a3c40a30458f3f8d262f8152fec031cf0"
+    },
+    "evidence/DRAFT_FREEZE.json": {
+      "bytes": 4073,
+      "encoding": "identity",
+      "original_bytes": 4073,
+      "original_name": "DRAFT_FREEZE.json",
+      "original_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+      "sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc"
+    },
+    "evidence/POSTCHECK.json": {
+      "bytes": 1194,
+      "encoding": "identity",
+      "original_bytes": 1194,
+      "original_name": "POSTCHECK.json",
+      "original_sha256": "171cc7cae55bff252e99cec96fb7b00b2c2fc88264956141050a85080d06533d",
+      "sha256": "171cc7cae55bff252e99cec96fb7b00b2c2fc88264956141050a85080d06533d"
+    },
+    "evidence/loading-manifest.json": {
+      "bytes": 3130,
+      "encoding": "identity",
+      "original_bytes": 3130,
+      "original_name": "loading-manifest.json",
+      "original_sha256": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac",
+      "sha256": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac"
+    },
+    "evidence/loading-scan-input.json.gz": {
+      "bytes": 816199,
+      "encoding": "gzip",
+      "original_bytes": 3685328,
+      "original_name": "loading-scan-input.json",
+      "original_sha256": "ffc5afd1a1821cbac69b7b5e17ee9f197eb320a661cee1607577baca3680653b",
+      "sha256": "eeb1ce64ab174e65799a913c2db36aad65e27a4ddacb6ee7903b668242295c15"
+    },
+    "evidence/runtime-manifest.json": {
+      "bytes": 35660,
+      "encoding": "identity",
+      "original_bytes": 35660,
+      "original_name": "runtime-manifest.json",
+      "original_sha256": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112",
+      "sha256": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112"
+    },
+    "evidence/static-macho.json.gz": {
+      "bytes": 72731,
+      "encoding": "gzip",
+      "original_bytes": 1025897,
+      "original_name": "static-macho.json",
+      "original_sha256": "bf87f7a5f80ab196afbdb90d972006a0c83b7a5de31aa052459d6c3f5f4187f7",
+      "sha256": "c3f606e074fb7ff683fdb86746e6a5f7a0fc3de1ac662732d779307c004f2e0a"
+    },
+    "verify_evidence.py": {
+      "bytes": 2942,
+      "sha256": "0c5103d456a8ac298360e40f14e530bb837a9932af1749c94b1e7409c187f59f"
+    }
+  },
+  "private_payloads_exported": false,
+  "schema": "kingkong-raw-alias-freeze-evidence-v1",
+  "scope": "Retained bytefreeze/static-loading metadata only; no new runtime/frames or reservation."
+}

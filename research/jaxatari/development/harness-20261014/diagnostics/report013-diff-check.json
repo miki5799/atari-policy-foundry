@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-10-16T14:56:02.173367+00:00",
+  "initial_diff_check_exit_code": 2,
+  "preserved_literal_source_members": {
+    "research/jaxatari/analyses/o13-original-criteria-review-20261016/ORIGINAL_O13.md": "d50c96a0746b5ea7b7faca77d6c30ca5f05efb5223899cd78793dbc988172dc4",
+    "research/jaxatari/analyses/o13-original-criteria-review-20261016/POLICY_DIFF.txt": "1f97f53cd8e52a319e631cf308f766dd8ae2c800304af4de128c4cb7be93a476"
+  },
+  "source_commit": "298ba9aefc58bd014926b4d5dac57f3514fb782e",
+  "diagnostics": [
+    "ORIGINAL_O13.md:10:new blank line at EOF",
+    "POLICY_DIFF.txt:5:trailing whitespace in literal diff context",
+    "POLICY_DIFF.txt:30:trailing whitespace in literal diff context"
+  ],
+  "scope": "Literal criterion excerpt and Git policy diff retained byte-exact with original manifests. These two provenance files are excluded from the separate remaining diff whitespace check; no source/output rewriting."
+}

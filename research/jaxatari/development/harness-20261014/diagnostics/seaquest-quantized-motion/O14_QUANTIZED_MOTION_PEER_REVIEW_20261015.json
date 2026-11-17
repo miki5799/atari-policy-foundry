@@ -1,0 +1,56 @@
+{
+  "review_revision": "o14-quantized-motion-read-only-review-v1",
+  "plan_path": "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
+  "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "reviewed_evidence_commit": "2156b9219b52fea88434e1f3c8ab0491b26411b4",
+  "reviewed_checkout": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/seaquest-quantized-motion-20261015",
+  "reviewed_manifest_sha256": "7eb7c1ea28ba328653dd46410c39fd6bb347f02744ec3f751a63e0f9c636a2a1",
+  "bound_files_checked": 15,
+  "base_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "policy_and_initial_contract_commit": "5dd6fa81727b027755ea84e9f5db4d912e6165a5",
+  "three_worker_qualification_commit": "a6d3e916d020f7416dcb68ed9452262d7f847b42",
+  "two_worker_activated_expiry_commit": "50cba2a1a74011e29aa1d582820aa36584367d13",
+  "policy_sha256": "6317c8bfa03640ab9b625dd91ab9cc77e8654ea8f2667438c00e5f2129fddbd3",
+  "status": "accepted_finite_local_mechanics_scope",
+  "required_corrections": [],
+  "readback": {
+    "clean_evidence_pin": true,
+    "all_manifest_file_sizes_and_hashes_match": true,
+    "three_curated_raw_results_byte_equal": true,
+    "policy_identical_at_all_three_qualification_pins": true,
+    "historical_driver_and_contract_hashes_match": true,
+    "both_prefixes_exact_first_88_chronological_public_inputs": true,
+    "original_and_current_own_88_recorded_actions_reproduced": true,
+    "new_current_difference_inputs_each_path": [86],
+    "current_path_new_current_same_history_through_input": 85,
+    "primary_modeled_gap_current": 9,
+    "primary_modeled_gap_new": 13,
+    "activated_stop_current_actions": [13, 13, 13],
+    "activated_stop_new_actions": [1, 13, 13],
+    "generic_all15_case_retained_as_weak": true,
+    "failed_first_constructor_attempt_retained": true
+  },
+  "plan_assessment": {
+    "local_before_after_and_regressions": "Satisfied for the declared finite public-input and authored-geometry scope.",
+    "independent_final_superiority": "Separate and unmeasured; not invented as an additional local-fix completion gate.",
+    "native_new_policy_before_after": "Not measured; stronger in-game behavioral repair remains unestablished.",
+    "overall_status_decision": "Root coordinates scoped O14 acceptance; this peer record does not change Main."
+  },
+  "limitations": [
+    "Public mutual box matching is a bounded identity heuristic, not stable object identity.",
+    "Teacher forcing after divergent actions and synthetic stationary suffix are not new native successor trajectories.",
+    "Modeled vertical gap and conservative fireline conditions do not establish collisions, shots, survival or score benefit.",
+    "Identical early retained Seaquest threats are not independent hazard replicates.",
+    "No automatic native follow-up, reservation, policy iteration or broader runtime adoption."
+  ],
+  "review_actions": {
+    "git_and_byte_metadata_reads": true,
+    "policy_worker_or_sdk_execution": false,
+    "runtime_imports_or_native_resets": 0,
+    "native_gameframes": 0,
+    "real_reservations": 0,
+    "model_or_provider_requests": 0,
+    "auth_inspections_or_imports": 0,
+    "reviewed_checkout_edits": 0
+  }
+}

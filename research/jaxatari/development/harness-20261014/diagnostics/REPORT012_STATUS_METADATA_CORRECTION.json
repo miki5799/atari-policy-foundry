@@ -1,0 +1,88 @@
+{
+  "schema": "root-program-current-metadata-correction-v1",
+  "at": "2026-10-16T13:32:20.349330+00:00",
+  "prior_committed_status_commit": "4900b94aafacab4eed3ea0d72c22758c637a1a46",
+  "prior_status_sha256": "756f2ddf3026091fe858ab3700f07b851cd1a612ad59bba8682f9206c31607ba",
+  "updated_status_sha256": "e86368ffb25bcc47602393649a759735ea82057d0c747261e64da712cf48c1a4",
+  "verified_unchanged": 23,
+  "remaining_open": [
+    "O01",
+    "O02",
+    "O13",
+    "O20"
+  ],
+  "before": {
+    "O13": {
+      "status": "empty-own-run-capability-capsule-qualified-benefit-open",
+      "remaining": "Technical opt-in eight-file empty capability capsule, finite canonical packing/static freeze, isolated workers and Toy broker are locally accepted. O13 still requires learner-authored reuse/composition/planning cost and controlled benefit comparison. The extra capsule files/TOOLS are a new context factor; full Supervisor lifecycle not qualified.",
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
+        "research/jaxatari/development/harness-20261014/diagnostics/own-capabilities/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md"
+      ]
+    },
+    "O18": {
+      "status": "verified-local-events-foundation-and-pi-components",
+      "remaining": "Maintain accepted local v2 semantics and explicit unknown provider usage. Foundation telemetry9e4afc0 and separate Pi-v2 c322de3 have scoped local evidence; controlled resume composition native attempt failed and actual study selection remain separate. No full provider/runtime storage claim.",
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/O18_COMPONENT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/evidence/manifest.json",
+        "work/harness-telemetry-20261015@5540c491",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
+      ]
+    },
+    "O27": {
+      "status": "verified-adopted-question-driven-core-selection",
+      "remaining": "Maintain the adopted nine-game question/readiness/cost/exclusion/revision matrix. KingKong is initial internal journal/component core; Pong reactive extension remains unready under O24; DonkeyKong optional learner replication. Old six-game cohort exploratory, no external ALE claim. This planning completion does not complete the actual pilot, O08 or future binding qualification.",
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
+        "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json"
+      ]
+    }
+  },
+  "after": {
+    "O13": {
+      "status": "historical-learner-return-planner-question-adopted-source-synthetic-preparation",
+      "remaining": "OriginalO13 remains open until executable historical return_position reuse/current-x ablation is qualified and the controlled fixed four-case comparison establishes declared range,costs and possible null/negative benefit. Correctedbacd proposal,edfc peer and2c997 historical public-window oracle are source/preparation only; isolated40786-family collector in progress,not yet qualified or native-authorized. Prior empty capability capsule is separate technical evidence,not a mandatory context/architecture factor.",
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/worker-qualification-20261015",
+        "research/jaxatari/development/harness-20261014/diagnostics/own-capabilities/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.md",
+        "research/jaxatari/analyses/o13-return-planner-proposal-20261016",
+        "research/jaxatari/analyses/o13-return-planner-peer-review-20261016",
+        "research/jaxatari/analyses/o13-publictrace-oracle-20261016",
+        "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/ROOT_DESIGN_ADOPTION.json"
+      ]
+    },
+    "O18": {
+      "status": "verified-local-events-foundation-and-pi-components",
+      "remaining": "Maintain accepted finite local v2 semantics and explicit unknown provider usage. Foundation9e4 and Pi-v2c322 evidence retain their scopes; the earlier failed native resume composition is preserved historically, while later c086 actual localCLI/Toy,725 actualSeaquest128-frame checkpoint and792 controlled workspace seal are accepted separately underO17. Actual independent study selection/provider usage remain deferred. No full provider/runtime storage or new complete integration claim.",
+      "evidence": [
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/O18_COMPONENT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry/evidence/manifest.json",
+        "work/harness-telemetry-20261015@5540c491",
+        "research/jaxatari/development/harness-20261014/diagnostics/telemetry-foundation/ROOT_REVIEW.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/pi-events-v2/ROOT_REVIEW.json"
+      ]
+    },
+    "O27": {
+      "status": "verified-adopted-question-driven-core-selection",
+      "remaining": "Maintain the adopted nine-game question/readiness/cost/exclusion/revision matrix. KingKong is initial internal journal/component core; its finite O08 development policy/replay comparison is now accepted. Pong selected source/synthetic binding/sensor/run-contract preparation is now accepted underO24, without new native Pong or learner performance. Actual pilot remains unexecuted; later commissioned runs need their own runtime/loading/reservation gates. DonkeyKong optional learner replication; old six-game cohort exploratory, no external ALE claim.",
+      "evidence": [
+        "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/LOCAL_VARIATION_CONTRACT_DRAFT.md",
+        "research/jaxatari/development/harness-20261014/diagnostics/local-variation-plan/ROOT_REVIEW.json",
+        "research/jaxatari/analyses/kingkong-six-phase-analysis-20261016/PLAN_IMPACT.json",
+        "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json"
+      ]
+    }
+  },
+  "reason": "Independent whole-plan read-only audit found stale current O18/O27 crossreferences; update current O13 preparation pointers without altering historical failures,report cuts or completion claims.",
+  "new_runtime_execution": 0
+}

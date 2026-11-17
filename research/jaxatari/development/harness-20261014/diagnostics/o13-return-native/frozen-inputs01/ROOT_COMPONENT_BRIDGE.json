@@ -1,0 +1,62 @@
+{
+  "schema": "o13-root-finite-components-v1",
+  "status": "root-adopted-components-for-fixed-local-series",
+  "at_utc": "2026-10-16T14:35:04.911607+00:00",
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "adapter_controller_clean_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+  "current_loading_candidate_sha256": "1f41add6fca0f541e6499ff7d8096433223b8f90155e4587110a4de4a89bb62d",
+  "current_loading_recheck_sha256": "ddc4de7e6c397cacf1e5ffde8c1bc7022020a89a27d9c0295b548c2d67619179",
+  "evidence": {
+    "historical_os": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/OS_QUALIFICATION.json",
+      "sha256": "4ae42151960ca1519262c3903ffb0b93e98909c1b3525c085ebe0b15524d0240",
+      "bytes": 17447
+    },
+    "collector_faults": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/analyses/seaquest-return-skill-20261016/qualification-faults/EVIDENCE.json",
+      "sha256": "881c97b8f39adf932c906e1631b11801643f58e7841042af769a80eca537dcc9",
+      "bytes": 6464
+    },
+    "collector_peer": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/analyses/o13-return-skill-source-review-20261016/fault-fix/REVIEW.json",
+      "sha256": "adf80cf3800da4e08b20f714474d078d6e4c216cd8cc4fbcae5bc58f77d2952e",
+      "bytes": 4038
+    },
+    "adapter_five_groups": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/qualification/EVIDENCE.json",
+      "sha256": "11e42cdeddccf03032e6c20f88088be2245d1e0c526dc656dbcd6220462c1bec",
+      "bytes": 2450
+    },
+    "adapter_peer": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/analyses/o13-outer-source-review-20261016/REVIEW.json",
+      "sha256": "56d1643c0f80b872f234eba11b1f78d1eb9673e4d5653ca8c10657e0095ddc53",
+      "bytes": 9158
+    },
+    "controller_five_groups": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/controller-qualification/EVIDENCE.json",
+      "sha256": "2d65b4141e3920461dd0e39a83e5fcc34723edb149b9d5f230a5cfa4ac833999",
+      "bytes": 5535
+    },
+    "controller_peer": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/analyses/o13-controller-source-review-20261016/REVIEW.json",
+      "sha256": "66df58f324fbb27b1083a9f116fa1a0715b67ea1be07aae72309de075255b3e7",
+      "bytes": 7347
+    }
+  },
+  "source_inventory_same_buffer_and_expected_set_verified": true,
+  "baseline_same_buffer_hash_verified": true,
+  "adoption": "Actual unchanged v412 PolicyProcess/worker and owned-group helper retain historical isolation/topology proof. Adapter9353 and Controller4fe4 runtime bytes remain exact in051b. Read source and independent reviews plus separately executed pure groups bridge Collector47d to this finite scripted topology. No old evaluator or policy result is relabeled as a new run.",
+  "preparation_cuts": {
+    "preparation02": "Loading passed; builder exec buffer was not independently hash-bound at compile. Retained, not adopted as final.",
+    "preparation03": "Compile buffer bound. Later Root single-buffer checks close source-inventory and baseline attestation without another full loading pass."
+  },
+  "limitations": [
+    "Finite selected package/data/source/alias closure, static selected-arm64 LC_LOAD; OS, dyldcache, computed dlopen excluded.",
+    "Historical120s hardkill proof uses the unchanged trusted evaluator/worker process-group topology, not arbitrary descendants or a new joint suite.",
+    "No host crash, power loss, atomic filesystem or universal I/O guarantee. Actual before/after execution loading/source checks remain mandatory.",
+    "No authority, reservation, runtime import, new game frames, models, authentication, learners or finals in this adoption."
+  ],
+  "native_frames": 0,
+  "execution_authorized": false,
+  "root_script_sha256": "9631b8fac7c6c6667642f93fd7a62fb292e6e1fdb45431bd16f74faf03d7dbcb"
+}

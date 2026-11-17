@@ -1,0 +1,121 @@
+{
+  "evidence_commit": "9771b646d535be050cd9c18c0c6ade49cdc3cebf",
+  "evidence_manifest_sha256": "552c5fb18cb753ff1ccd08f14769d1d85557cc270d4dff270b4e33f8ed6acbdd",
+  "findings": [],
+  "limits": [
+    "Read-only source/Git/hash review, no tests or synthetic callbacks rerun.",
+    "No Runtime/Broker/JAX/native/CLI/SDK/worker/auth/Registry/realauthority/reservation/gameframes.",
+    "Future native invocation still needs actual canonical reservation, runtime/outer invocation identity, accounting/terminal evidence and correct finals if that commissioned contract has finals.",
+    "No new ALE-equivalence, independent learner, score advantage or complete native operating-system qualification.",
+    "Root owns canonical O24/status adoption."
+  ],
+  "original_o24_section": "Weitere Spielanbindungen und qualifizierte Runs vorbereiten\n\n**Intendiertes Ziel:** Die Abdeckung w\u00e4chst dort, wo ein weiteres Spiel eine konkrete Forschungsfrage oder relevante Mechanik erg\u00e4nzt.\n\n**Arbeitsauftrag:** Anhand O27 entscheiden, ob Pong, Asterix oder andere Spiele gebraucht werden. F\u00fcr Pong vorhandene Bindung und neuen Laufvertrag qualifizieren. F\u00fcr Asterix zuerst passende Bindung samt Aktionsdecoder, \u00f6ffentlichen Sensoren und Manual herstellen. Bestehende \u00e4ltere Befunde d\u00fcrfen die gezielte Pr\u00fcfung informieren, werden aber nicht zu einem neuen Ergebnis umgedeutet.\n\n**Abschluss:** F\u00fcr tats\u00e4chlich ausgew\u00e4hlte Spiele sind Bindung und Aktions-/Sensorsemantik belegt; ein sp\u00e4ter beauftragter Run besitzt vollst\u00e4ndige Abrechnung, Runtimeidentit\u00e4t und korrekt berichtete Finals. Vorbereitung und abgeschlossener Lernlauf bleiben getrennte Meilensteine.\n\n**Gestaltung und Abh\u00e4ngigkeit:** Kein Auftrag, automatisch alle verf\u00fcgbaren Spiele zu starten. Adapterarbeit kann vorgezogen werden, wenn sie die Auswahlfrage kosteng\u00fcnstig kl\u00e4rt. Lernruns folgen erst nach Start-/Ergebnisgrundlagen und festem Spielvertrag.\n",
+  "original_plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+  "reasoning": [
+    "Public sensor claim is explicitly source grammar plus unchanged pure Python decoder on synthetic rows. Native getter, JAX pack, trajectories, native loading and performance are not claimed.",
+    "Gate reconstructs six actual public buffers from their bound source bytes; source_identity checks exact committed selected/Core sources and native_identity pins the actual two native files. It preserves historical loading scope and separately binds the current adapter.",
+    "Authority/control-plane refs are immutable hash/parse gates, not proof that arbitrary metadata is a legitimate canonical allocation. Contract explicitly assigns real freshness/claims and actual outer invocation to Root; no actual control-plane mechanism is advertised as implemented here.",
+    "Before-effect prefix/pending ceiling, returned producer count, authoritative seven-dimensional budget and exact successful cost are separate. Throwing/invalid/late replies stop later cases and cannot become exact0 actual cost.",
+    "Primary step/close exceptions propagate; cleanup, final budget, post-gate and failed result writes remain secondary where a primary exists. Closing=None-before-close avoids a duplicate close on an already failing close.",
+    "Selected source/synthetic preparation can satisfy original O24 binding/action/sensor and run-contract preparation. Original plan separates preparation from a later commissioned learning run; it does not require an extra192-frame or14976-frame experiment as universal closure gate."
+  ],
+  "result": "no-required-fix-found-in-selected-source-synthetic-scope",
+  "schema": "foundry-pong-read-only-peer-review-v1",
+  "selected_source": [
+    {
+      "changed_from9a8": true,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/CONTRACT.md",
+      "sha256": "9a65f77955eeb7e73cad10dd7ecbeb7df4e5fbd72c562da828ac5b12cf4205d2"
+    },
+    {
+      "changed_from9a8": true,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/DIAGNOSTIC_CONTRACT.md",
+      "sha256": "f6a511c9c5f67c37490ec11553a82a4080fd73a9b9eeff80d0f6633fc4090184"
+    },
+    {
+      "changed_from9a8": true,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/qualify_contract.py",
+      "sha256": "366cb7a2f93ef9e3da6808c1e6016c507c736261979d6eece809dd01ff74b3ff"
+    },
+    {
+      "changed_from9a8": true,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/run_contract.py",
+      "sha256": "16c19eef0e2445f994f7e6c7f595b2030edfe966fc244fdc06d79a43ab565ccc"
+    },
+    {
+      "changed_from9a8": true,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/sensor_source.py",
+      "sha256": "a46c0d4b3effd54b6acffe84580f3022f16e3f2d82b04bda4cc1ca6e185cd515"
+    },
+    {
+      "changed_from9a8": false,
+      "exact_source_git_bytes": true,
+      "path": "research/jaxatari/scaffolds/pong_diagnostic/prepare.py",
+      "sha256": "b36b5332d21923e66c1d817841755f8d898b38ecdb698b4270e71547ff5f90ab"
+    }
+  ],
+  "source_commit": "4ce8a1165861ee14df3a12caacbdf3889cc7e0db",
+  "unchanged_foundation_records": 36,
+  "verified_curated_files": [
+    {
+      "bytes": 8506,
+      "path": "RESULT.json",
+      "sha256": "952b2d08fd95970f589bc3d9d8b0f0139a1a03d49566c19c0f17a4e6eed40ad1"
+    },
+    {
+      "bytes": 3124,
+      "path": "RESULT.md",
+      "sha256": "ef344389090238d9633f061feff748ab4eb5cc4a8487e656a6bfd21fa33c7c9a"
+    },
+    {
+      "bytes": 10058,
+      "path": "SOURCE_COMPARISON.json",
+      "sha256": "b189c9bd1e8eac99d17bc3b633195046be6e20067f51271cfc3e214636f2df00"
+    },
+    {
+      "bytes": 5756,
+      "path": "evidence/attempt01/qualification.json",
+      "sha256": "117c9c3ef098f4a424a2e30edcf97313240537bd37918c2fedea17add3852db2"
+    },
+    {
+      "bytes": 1433,
+      "path": "evidence/attempt01/unittest.log",
+      "sha256": "3831f038ace1193bf37bf49b0b477cec980c4b83f0ac38286c7e6077f5bf90c3"
+    },
+    {
+      "bytes": 5856,
+      "path": "source-snapshot/CONTRACT.md.txt",
+      "sha256": "9a65f77955eeb7e73cad10dd7ecbeb7df4e5fbd72c562da828ac5b12cf4205d2"
+    },
+    {
+      "bytes": 10046,
+      "path": "source-snapshot/DIAGNOSTIC_CONTRACT.md.txt",
+      "sha256": "f6a511c9c5f67c37490ec11553a82a4080fd73a9b9eeff80d0f6633fc4090184"
+    },
+    {
+      "bytes": 9794,
+      "path": "source-snapshot/prepare.py.txt",
+      "sha256": "b36b5332d21923e66c1d817841755f8d898b38ecdb698b4270e71547ff5f90ab"
+    },
+    {
+      "bytes": 17261,
+      "path": "source-snapshot/qualify_contract.py.txt",
+      "sha256": "366cb7a2f93ef9e3da6808c1e6016c507c736261979d6eece809dd01ff74b3ff"
+    },
+    {
+      "bytes": 19695,
+      "path": "source-snapshot/run_contract.py.txt",
+      "sha256": "16c19eef0e2445f994f7e6c7f595b2030edfe966fc244fdc06d79a43ab565ccc"
+    },
+    {
+      "bytes": 6226,
+      "path": "source-snapshot/sensor_source.py.txt",
+      "sha256": "a46c0d4b3effd54b6acffe84580f3022f16e3f2d82b04bda4cc1ca6e185cd515"
+    }
+  ]
+}

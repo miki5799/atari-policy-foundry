@@ -1,0 +1,20 @@
+{
+  "status": "operations-proposal-not-root-authority",
+  "method": "one128-bit OS-random metadata draw; independent low three bits select arm order, bit0=control-first, bit1=journal-first",
+  "draw_hex": "a52a092cc2c7de4e22b8dfbcfa067ff1",
+  "bits_B1_B2_B3": [
+    1,
+    0,
+    1
+  ],
+  "serial_slot_order": [
+    "B1.journal_instruction",
+    "B1.control",
+    "B2.control",
+    "B2.journal_instruction",
+    "B3.journal_instruction",
+    "B3.control"
+  ],
+  "discard_or_redraw_after_learning_outcomes": false,
+  "scope": "Prospective within-block order only; not game seed allocation, authentication or inference"
+}

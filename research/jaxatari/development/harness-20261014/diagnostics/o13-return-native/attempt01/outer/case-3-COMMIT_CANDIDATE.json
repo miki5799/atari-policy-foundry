@@ -1,0 +1,29 @@
+{
+  "schema": "o13-root-commit-candidate-v1",
+  "status": "awaiting-external-root-exit-ack",
+  "index": 3,
+  "proposed_root_commit": {
+    "schema": "seaquest-return-case-root-commit-v1",
+    "status": "committed",
+    "contract_id": "seaquest-return-skill-v1",
+    "index": 3,
+    "pair": 1,
+    "mode": "original",
+    "seed": 100001797,
+    "result_sha256": "d48de379c343c10e5709b3d999c09900da34b3859404ba913af7c4b90572a337",
+    "child_exit_code": 0,
+    "known_worker_closure": true,
+    "leaf_result_write_acknowledged": true,
+    "source_runtime_postcheck_passed": true,
+    "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "runtime_manifest_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+    "root_authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+    "leaf_write_ack_sha256": "02644c4bbcea1c236744134667d5fa29c44946ee2eaed29c1707804adafe8414",
+    "postfreeze_receipt_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+  },
+  "raw_outer": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-3/outer-result.json",
+    "sha256": "e84f010a02d99db3fd700ef45c928401ba1eb78c48d71fba35e198de116f93d1"
+  },
+  "real_root_commit_created": false
+}

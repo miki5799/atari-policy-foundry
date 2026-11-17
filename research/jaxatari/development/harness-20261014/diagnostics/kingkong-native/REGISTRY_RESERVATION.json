@@ -1,0 +1,85 @@
+{
+  "status": "registry-reserved-unused",
+  "allocated_at": "2026-10-16T11:05:35.516295+00:00",
+  "registry_before_sha256": "3cfccc22897b3c48771213e7a15d71d9c2316f823d7d2e4ddefa0c4d5db5d094",
+  "registry_after_sha256": "3e5745e36f8e9f8c0642e399c16317a17fe25583e5e314ec43543e9acdbf6ac6",
+  "run_count_before": 145,
+  "run_count_after": 146,
+  "next_seed_before": 100001798,
+  "next_seed_after": 100001803,
+  "existing_lock_exclusive": true,
+  "registry_created": false,
+  "all_reserved_seeds": [
+    100001798,
+    100001799,
+    100001800,
+    100001801,
+    100001802
+  ],
+  "record": {
+    "contract_sha256": "dcb182a9caeaa821f25f04ddb614cdef4be1c0e5a8e0c1915760a8ca410af242",
+    "diagnostic_id": "harness-kingkong-public-variation-20261015",
+    "freshness_audit_commit": "f85229804af471e868ec37d3fba1d124bf55d1ac",
+    "freshness_audit_scope": "Declared current refs/metadata/retained source records; no worldwide usage claim. Root must recheck under existing exclusive registry lock.",
+    "game": "kingkong",
+    "ledger_before_sha256": "ca9b25496b6ee109b3671ca6ae50fb09b045d41e470138b9351d39f097c70aeb",
+    "main_before_commit": "7446cfd3da6becec30be6728ae3109cf67288468",
+    "max_native_frames": 24576,
+    "protected_reserved_unused_seeds": [
+      100001801,
+      100001802
+    ],
+    "registry_before_sha256": "3cfccc22897b3c48771213e7a15d71d9c2316f823d7d2e4ddefa0c4d5db5d094",
+    "reserved_at": "2026-10-15T14:05:03.746414+00:00",
+    "revision": "kingkong-public-variation-six-phase-v3-raw-alias-components",
+    "runner_sha256": "0f8a6c9b3c407adeff18b07d2ddd98cfa407b4592765807dec11b82cacba36f1",
+    "scope": "Exactly one six-phase local native public-API diagnostic, <=24576 frames; no models/auth/learner/finals/retry/replacement/extension. Guards reserved-unused.",
+    "seeds": {
+      "A": 100001799,
+      "B": 100001800,
+      "R": 100001798
+    },
+    "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+    "state": "reserved-unused",
+    "status": "reserved-unused",
+    "registry_reserved_at": "2026-10-16T11:05:35.516295+00:00",
+    "prepared_reservation_at": "2026-10-15T14:05:03.746414+00:00",
+    "all_reserved_seeds": [
+      100001798,
+      100001799,
+      100001800,
+      100001801,
+      100001802
+    ],
+    "evaluation_seeds": [],
+    "development_folds": {
+      "exploration": [
+        100001798,
+        100001799,
+        100001800
+      ],
+      "validation-a": [
+        [
+          100001801
+        ]
+      ],
+      "validation-b": [
+        [
+          100001802
+        ]
+      ]
+    },
+    "binding_sha256": "c08c96bbdf91d90e79e7fa896bce41723c49a5a8de068707d22a9bb425c327e3",
+    "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/frozen-inputs-01/reservation.json",
+    "config_sha256": "9059669722cf5f53252480957edc8cc7f5e5c0375db4cf150aa1bb1f5d8e921a",
+    "runtime_receipt_sha256": "a30d8803dd3f014334d75915306fb9d1fcc57e2bcfd25d64d7707aa207d6a8fd",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015"
+  },
+  "canonical_ledger_at_allocation": "7446cfd3da6becec30be6728ae3109cf67288468",
+  "canonical_ledger_sha256": "ca9b25496b6ee109b3671ca6ae50fb09b045d41e470138b9351d39f097c70aeb",
+  "canonical_commit_pending": true,
+  "runtime_imports": 0,
+  "gameframes": 0,
+  "model_requests": 0,
+  "auth_imports": 0
+}

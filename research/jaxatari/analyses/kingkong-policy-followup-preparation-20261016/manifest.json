@@ -1,0 +1,19 @@
+{
+  "actual_native_frames": 0,
+  "actual_toy_frames": 0,
+  "authority_created": false,
+  "files": {
+    "RESULT.md": "7c4e94a485a39d7f9773b000dd8475b9d1efc28c5f20c97398ffaa7c7fa366b0",
+    "SOURCE_COMPARISON.json": "dbb19f6b6964b55195b0669e41d8a568d61261cb5ff6b1ff9e546c3bfe43f4a3",
+    "evidence/metadata-complete-journal.jsonl": "da0a3ae1add9ea7c0ecfda732da635f9d0299911b6d5eaa1d4b12717a1eccf3c",
+    "evidence/metadata-complete-result.json": "6fb6ad6e69244528630fe6965c4abd54236ef2a3cc73169432ec5fbfc3de7f8f",
+    "evidence/metadata-failed-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/metadata-failed-result.json": "5b2138474e1e7fbcb336196b361bcf322ee910d58fb99339059816d5e33f2b1e",
+    "evidence/qualification.json": "d3a1148606d27294ef6d483c5247025cb489194f2abf2e4e257539c18d15f269",
+    "verify_evidence.py": "101baa00126f391c66e7c5bc08ae39a124e84830546594c236ed9336727823ff"
+  },
+  "policy_workers": 0,
+  "qualification": "metadata-only; actual collect_case was not called",
+  "reservations_created": 0,
+  "source_commit": "d915ee40b818464eb2d079c24ca39780c89d0b16"
+}

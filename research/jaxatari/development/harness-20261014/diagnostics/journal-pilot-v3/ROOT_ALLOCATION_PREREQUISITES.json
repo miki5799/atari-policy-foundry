@@ -1,0 +1,25 @@
+{
+  "schema": "root-journal-v3-allocation-prerequisites-v1",
+  "state": "root-adopted-one-local-allocation-only",
+  "allocation_execution_authorized": true,
+  "mutator_sha256": "a9f387c596273318a1c1fe5c39b81af53013b436bf2532fe101953257cbe8529",
+  "main_commit": "3c34206b0e040b0f0cf1088938c27f4d44da0a75",
+  "ledger_sha256": "35e4c2dcdfff1aa5a56ee3370f0f64ffaac8365d58b7069365c1d693dc02d9e5",
+  "fixed_registry_before": {
+    "sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+    "run_count": 149,
+    "next_seed": 100001806
+  },
+  "existing_lock": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+    "device": 16777233,
+    "inode": 256448974
+  },
+  "actual_root_spec_sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+  "actual_prepared_sha256": "e4a7c85d524116744f7d4bb0aafa918353c074ffbe3583a1273c95b81b6b3660",
+  "actual_registry_proposal_sha256": "5cf1ed9fec7709cf206b007520503bc5b5f2c3cfa0bc20d072dc9dd463cee5d2",
+  "at": "2026-10-16T16:47:45.995050+00:00",
+  "root_review_sha256": "4883419eb16cd192f27f3f69998ca5c04d5c72041a9819ff74abff88826a63e1",
+  "current_freeze_sha256": "da3a36b6db2fd32078d3c949aa2eb672d40deedbb3bf361ad8b1c9a68c8c0c6b",
+  "scope": "One six-record local Registry reservation, then canonical Main reservation. Zero provider/Auth/CLI/learner/game execution. Separate export consent and per-slot run authority remain required."
+}

@@ -1,0 +1,281 @@
+{
+  "status": "passed",
+  "identity": {
+    "source_root": "source-repo:/.local/seaquest-vertical-shark-repair-20261014",
+    "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+    "files": {
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_eval.py": "41d9ab75e5d098152113768b9f656b3e022c11050290db17555648c3ee53674e",
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+      "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+    },
+    "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+    "binary_resolved_pin": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "installation_root": "source-repo:/.local/jaxatari",
+    "outer_supervisor_sha256": "a6f0e2825dcd5cd1b13404deb56dc99aaf482768951af7d739ed858f1203ab86",
+    "owned_process_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "known_topology": "Pinned trusted evaluator; PolicyProcess worker inherits evaluator PGID; Seatbelt policy cannot start processes",
+    "qualification_source_commit": "9dba2c5e801e1d9b5a16f60d411cfdffd153de75",
+    "qualification_files": {
+      "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/qualify_zero_frame.py": "a2ddd56351b6e7274fd969272312c3975c9d9d4c98b5e8c4ce32283748f8f750",
+      "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/stall_evaluator.py": "3e7280279e4a0fa3e5d1afa75df47ea6cdb74ff428d7e35011ecaafc1e8710d7",
+      "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/outer_supervisor.py": "a6f0e2825dcd5cd1b13404deb56dc99aaf482768951af7d739ed858f1203ab86",
+      "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+    }
+  },
+  "native_policy_isolation": {
+    "status": "passed",
+    "policy_source_sha256": "717a12572e9cccfe92f3acc3c08de9ae6cb4c06ad6ea57945bba51ce74a9cb0e",
+    "actual_native_game_frames": 0,
+    "simulator_reset": false,
+    "seeds": [],
+    "provider_requests": 0,
+    "model_requests": 0,
+    "credentials_used": false,
+    "public_observation": {
+      "objects": [
+        {
+          "category": "Player",
+          "x": 7,
+          "y": 19,
+          "width": 8,
+          "height": 6,
+          "hud": false,
+          "orientation": 0,
+          "value": null
+        }
+      ],
+      "episode_step": 3
+    },
+    "public_action": 17,
+    "worker_identity": {
+      "pid": 16720,
+      "parent_pid": 16704,
+      "uid": 501,
+      "started_at": [
+        1792062040,
+        763178
+      ]
+    },
+    "denied_reads": [
+      "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/isolation/private-sentinel.txt",
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014/PROJECT_STATE.md",
+      "source-repo:/.local/jaxatari/upstream/src/jaxatari/games/jax_seaquest.py"
+    ],
+    "denied_write": true,
+    "denied_network": true,
+    "loopback_listener_observed_no_connection": true,
+    "denied_process_start": true,
+    "stripped_home_auth_and_pythonpath": true,
+    "worker_exit_code": -9,
+    "worker_waited": true,
+    "sentinel_still_exists": true,
+    "forbidden_write_exists": false
+  },
+  "native_stall_supervision": {
+    "status": "hardkilled_at_operational_deadline",
+    "identity": {
+      "source_root": "source-repo:/.local/seaquest-vertical-shark-repair-20261014",
+      "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+      "files": {
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_eval.py": "41d9ab75e5d098152113768b9f656b3e022c11050290db17555648c3ee53674e",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+        "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+      },
+      "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+      "binary_resolved_pin": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "installation_root": "source-repo:/.local/jaxatari",
+      "outer_supervisor_sha256": "a6f0e2825dcd5cd1b13404deb56dc99aaf482768951af7d739ed858f1203ab86",
+      "owned_process_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "known_topology": "Pinned trusted evaluator; PolicyProcess worker inherits evaluator PGID; Seatbelt policy cannot start processes",
+      "qualification_source_commit": "9dba2c5e801e1d9b5a16f60d411cfdffd153de75",
+      "qualification_files": {
+        "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/qualify_zero_frame.py": "a2ddd56351b6e7274fd969272312c3975c9d9d4c98b5e8c4ce32283748f8f750",
+        "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/stall_evaluator.py": "3e7280279e4a0fa3e5d1afa75df47ea6cdb74ff428d7e35011ecaafc1e8710d7",
+        "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/outer_supervisor.py": "a6f0e2825dcd5cd1b13404deb56dc99aaf482768951af7d739ed858f1203ab86",
+        "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+      }
+    },
+    "command": [
+      "source-repo:/.local/jaxatari/venv/bin/python",
+      "-I",
+      "-B",
+      "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/stall_evaluator.py",
+      "--source-root",
+      "source-repo:/.local/seaquest-vertical-shark-repair-20261014",
+      "--ready",
+      "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/stall-ready.json"
+    ],
+    "case_safety_seconds": 120,
+    "fixture_only": true,
+    "environment": {
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "LANG": "C",
+      "HOME": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/private-home",
+      "TMPDIR": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/tmp",
+      "JAXATARI_INSTALL_ROOT": "source-repo:/.local/jaxatari"
+    },
+    "clock": "monotonic; deadline measured from immediately before Popen",
+    "automatic_retry": false,
+    "root": {
+      "pid": 16721,
+      "parent_pid": 16704,
+      "uid": 501,
+      "started_at": [
+        1792062040,
+        995275
+      ]
+    },
+    "evaluator_pgid": 16721,
+    "hardkill_started_after_seconds": 120.00167770799999,
+    "termination": {
+      "root_pid": 16721,
+      "signal": "SIGKILL-of-stopped-owned-tree",
+      "identity": "PID+UID+Darwin-kernel-start-seconds-and-microseconds; no names/commands/environments retained",
+      "owned": [
+        {
+          "pid": 16721,
+          "parent_pid": 16704,
+          "uid": 501,
+          "started_at": [
+            1792062040,
+            995275
+          ]
+        },
+        {
+          "pid": 16726,
+          "parent_pid": 16721,
+          "uid": 501,
+          "started_at": [
+            1792062041,
+            220703
+          ]
+        }
+      ],
+      "ownership_lost_before_stop": [],
+      "status": "stopped",
+      "live_owned_tree_verified": true
+    },
+    "evaluator_exit_code": -9,
+    "deadline_reached": true,
+    "hardkill_performed": true,
+    "elapsed_seconds": 120.37797775000035,
+    "remaining_live_process_group_members": [],
+    "known_process_group_empty": true
+  },
+  "observed_topology": {
+    "status": "native-wait-with-real-policy-worker",
+    "identity": {
+      "source_root": "source-repo:/.local/seaquest-vertical-shark-repair-20261014",
+      "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+      "files": {
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_eval.py": "41d9ab75e5d098152113768b9f656b3e022c11050290db17555648c3ee53674e",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/policy_worker.py": "a596cd03d94ad3926d2cf3861a928d05cb8ef884326b19b53e342c20a62bd7c8",
+        "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+      },
+      "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+      "binary_resolved_pin": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "installation_root": "source-repo:/.local/jaxatari",
+      "outer_supervisor_sha256": "a6f0e2825dcd5cd1b13404deb56dc99aaf482768951af7d739ed858f1203ab86",
+      "owned_process_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "known_topology": "Pinned trusted evaluator; PolicyProcess worker inherits evaluator PGID; Seatbelt policy cannot start processes"
+    },
+    "evaluator_pid": 16721,
+    "evaluator_pgid": 16721,
+    "worker_pid": 16726,
+    "worker_pgid": 16721,
+    "public_action": 0,
+    "actual_native_game_frames": 0,
+    "runtime_imported": false,
+    "simulator_reset": false
+  },
+  "actual_native_game_frames": 0,
+  "simulator_reset": false,
+  "seeds": [],
+  "provider_requests": 0,
+  "model_requests": 0,
+  "credentials_used": false,
+  "scope": "Actual pinned PolicyProcess/worker and120s outer kill, self-authored public observation; evaluator loaded only for identity, no run_case/Runtime/reset. Full dependency closure and four real cases remain Root gates.",
+  "evidence_export": {
+    "date": "2026-10-15",
+    "qualification_record_original": {
+      "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/qualification-result.json",
+      "sha256": "a4e76a1169910c0edd696c5476ee24ce5c3a4a3ffaf7f66e4b633e153f7e95b6",
+      "bytes": 12460
+    },
+    "raw_originals": [
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/qualification-identity.json",
+        "sha256": "b6cc0edc796577a55bc241e1e2ee8656639ef414564986ba14d88a0d8b5d036a",
+        "bytes": 2773
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/isolation/isolation-result.json",
+        "sha256": "493248ee939a8a2c66c84f3bcb9836654670e42a5c0e4acd227658392f9d855c",
+        "bytes": 1462
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/isolation/self-authored-probe-policy.py",
+        "sha256": "717a12572e9cccfe92f3acc3c08de9ae6cb4c06ad6ea57945bba51ce74a9cb0e",
+        "bytes": 1368
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/stall-ready.json",
+        "sha256": "22de7216f99ecfefdf94fea5de2ad2b5766ef3b63c47d1298a656603c4a34c46",
+        "bytes": 2022
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/OUTER_CLAIM.json",
+        "sha256": "246c2d85356ad5c73c8c4a95734be5ec6f049ae01e1c0f86da2771103b7f9317",
+        "bytes": 4215
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/started.json",
+        "sha256": "3241c4ba46dca8d0c68cb4482271d3735b6e2847ea110ae796069f540000ca93",
+        "bytes": 4375
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/outer-result.json",
+        "sha256": "8e73b30c66f08d5ed3cbc9c67e8ae6ceec326a8d82542d0704c265a19bd9fe20",
+        "bytes": 5320
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "source-repo:/.local/harness-o14-qualification-20261015/.local/jaxatari/diagnostics/o14-os-qualification-20261015-01/outer-native-stall/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "no_private_home_contents_exported": true,
+    "no_authentication_or_provider_data_used": true,
+    "repair_source_still_clean": true,
+    "secret_like_values_found": false
+  },
+  "postqualification_reporting_fix": {
+    "source_commit": "862b0cedb1e8720b04ed228af432c1b9254f5326",
+    "scope": "Receipt-write error handling only; no changes to kill, deadline, command/environment, source pins or policy isolation",
+    "targeted_test": "OuterGates.test_receipt_io_failure_preserves_primary_error_and_never_silences_success",
+    "status": "passed",
+    "current_outer_supervisor_sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+    "owned_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+  },
+  "metadata_gates": {
+    "source_commit": "9dba2c5e801e1d9b5a16f60d411cfdffd153de75",
+    "count": 3,
+    "status": "passed",
+    "scope": "Venv invocation versus binary pin, non120s rejection, frozen binding and immutable case claim; no processes or frames"
+  },
+  "remaining_limits": [
+    "Actual evaluator file loaded only for identity; no evaluator run_case, simulator Runtime/reset/native frames or real cases",
+    "Known trusted evaluator/worker process topology only; no generic CLI, unknown orphan or host-crash recovery",
+    "Root must block further cases when group/ownership closure fails",
+    "Full dependency/assets, committed ledger and shared registry binding remain Root responsibilities",
+    "Hardkill initiates at operational120s with measured scheduling/termination latency; no instantaneous effect cutoff claim"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "approved_transport_binding": {
+    "claim_sha256": "60dd926adf3953458f9dcf1379f620720940693d69e32b82f12ff41960f8f16e",
+    "prepared_config_sha256": "09f58106f20cf215b8c81d61b9fa9d7a98a3620ef9702d1653bab2a94cbb27e1",
+    "root_authority_sha256": "e3481f90ed21513a9523869271142a72b9b3ba4806bbef283f043170fade44e8",
+    "scope": "Existing Root-authorized selected model/launcher metadata only; no credentials, transport environment, provider logs or request counts read/inferred."
+  },
+  "cost_cut_from_status": {
+    "broker_close_errors": [],
+    "broker_database_bytes": 1736704,
+    "charged_native_frames": 480,
+    "completed_native_frames": 480,
+    "durable_checkpoint_failed": false,
+    "durable_receipt_bytes": 9711,
+    "durable_receipts": 4,
+    "execution_observed_native_frames": 480,
+    "native_frame_budget": 100000,
+    "public_history_bytes": 56785,
+    "public_history_native_frames": 480,
+    "seconds_remaining": 7167.880902767181,
+    "telemetry_failure_type": null,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "launch_public_metadata": {
+    "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "started_at": "2026-10-16T20:00:57.184807+00:00"
+  },
+  "learner_context_public_metadata": {
+    "auth_file_copied": true,
+    "cli_sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+    "cli_version": "codex-cli 0.160.0",
+    "model": "gpt-6.1-sol",
+    "model_catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+    "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
+  },
+  "limits": [
+    "One metadata cut; recorded PIDs/state do not independently prove current OS liveness.",
+    "No Auth/codex-home/native-sessionfiles, eventlogs or capsule contents read.",
+    "No provider requests/usage inferred from CLI events; usage unknown."
+  ],
+  "model": "gpt-6.1-sol",
+  "native_capture_status_metadata": null,
+  "protected_fold_status": {
+    "validation-a": {
+      "folds_consumed": 0,
+      "folds_remaining": 2,
+      "folds_total": 2
+    },
+    "validation-b": {
+      "folds_consumed": 0,
+      "folds_remaining": 2,
+      "folds_total": 2
+    }
+  },
+  "provider_requests": null,
+  "provider_usage": null,
+  "read_at_utc": "2026-10-16T20:01:31.357718+00:00",
+  "reasoning_effort": "xhigh",
+  "references": {
+    "authority": {
+      "bytes": 3707,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SLOT06_EXECUTION_AUTHORITY.json",
+      "present_at_cut": true,
+      "sha256": "e3481f90ed21513a9523869271142a72b9b3ba4806bbef283f043170fade44e8"
+    },
+    "context": {
+      "bytes": 1719,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/learner-context.json",
+      "present_at_cut": true,
+      "sha256": "e279cc67c0a8bda7f902d846e9a9ec57dcfe419eb2bab18d75b5d16a5b330359"
+    },
+    "launch": {
+      "bytes": 15374,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/learner-launch.json",
+      "present_at_cut": true,
+      "sha256": "d9107dc9edb8b40c78c9f9fc95e753242565c477b925cc741fd7bc81382bd877"
+    },
+    "prepared_config": {
+      "bytes": 10187,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/config.json",
+      "present_at_cut": true,
+      "sha256": "09f58106f20cf215b8c81d61b9fa9d7a98a3620ef9702d1653bab2a94cbb27e1"
+    },
+    "root_claim": {
+      "bytes": 2421,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/root-claims/kingkong-journal-v3-b3-control-20261016-01.json",
+      "present_at_cut": true,
+      "sha256": "60dd926adf3953458f9dcf1379f620720940693d69e32b82f12ff41960f8f16e"
+    },
+    "run_config": {
+      "bytes": 9103,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/run-config.json",
+      "present_at_cut": true,
+      "sha256": "4eeaa371fe13a697630f23d614a1296a5f257d3fdb6fe1e28c4959e2b4316aae"
+    },
+    "status": {
+      "bytes": 1759,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/status.json",
+      "present_at_cut": true,
+      "sha256": "3ad64db5fa5eeb3d49be5861dab34234cd6fa3fbe47816449d34c01b5e03644a"
+    },
+    "supervisor_claim": {
+      "bytes": 5,
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/supervisor.claim",
+      "present_at_cut": true,
+      "sha256": "d7a68d87912000f6baf22edc8b9f001ce9186de16c711e8a6cc5d5ad0786fe89"
+    }
+  },
+  "resource_contract_projection": {
+    "completion_protocol": null,
+    "completion_revision": "a3.2-held-finish.1",
+    "final_episode_native_frames": 200000,
+    "final_panel_size": 4,
+    "learning_seconds": 7200,
+    "native_frame_budget": 100000,
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "storage_contract": {
+      "checkpoint_bytes": 536870912,
+      "database_bytes": 3221225472,
+      "history_branches": 4096,
+      "history_bytes": 536870912,
+      "history_rows": 104096,
+      "learning_frame_ceiling": 100000,
+      "ledger_reservations": 100000,
+      "receipt_bytes": 1073741824,
+      "receipts": 116384,
+      "request_raw_bytes": 300000,
+      "response_raw_bytes": 314572800,
+      "schema": "foundry-bounded-storage-v1"
+    },
+    "storage_revision": "a3.2-bounded-storage.1",
+    "telemetry_contract": {
+      "admission": "conservative-nonrefundable-worst-case-event-slots",
+      "archive_reserve_bytes": 1595932672,
+      "control_bytes": 65536,
+      "disk_admission": "conservative-current-free-space-not-exclusive-reservation",
+      "event_slots": 65536,
+      "learning_frame_ceiling": 100000,
+      "log_bytes": 1073741824,
+      "max_event_bytes": 16384,
+      "native_stderr_bytes": 16777216,
+      "native_stdout_bytes": 268435456,
+      "schema": "foundry-bounded-telemetry-v1",
+      "streams": 32,
+      "write_failure": "terminal-poison-preserve-accounted-effects"
+    },
+    "telemetry_revision": "a3.2-bounded-telemetry.1"
+  },
+  "reviewer_effects": {
+    "game_execution": 0,
+    "main_writes": 0,
+    "model_or_cli_starts": 0,
+    "registry_writes": 0,
+    "root_session_polls": 0,
+    "signals": 0,
+    "tests": 0
+  },
+  "root_dispatch_reference": {
+    "exec_session": 36276,
+    "source": "Root dispatch statement; not polled by reviewer"
+  },
+  "root_main_commit": "3bad60fd7fd076c65ab0e5f3e14817ebf119ac7b",
+  "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-slot-start-receipt-v1",
+  "slot": "B3.control",
+  "status": {
+    "learner_pid": 99082,
+    "learning_deadline": "2026-10-16T22:00:57.184807+00:00",
+    "pid": 99055,
+    "started_at": "2026-10-16T20:00:57.184807+00:00",
+    "state": "learning",
+    "updated_at": "2026-10-16T20:01:29.304486+00:00"
+  },
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "supervisor_claim_pid": 99055
+}

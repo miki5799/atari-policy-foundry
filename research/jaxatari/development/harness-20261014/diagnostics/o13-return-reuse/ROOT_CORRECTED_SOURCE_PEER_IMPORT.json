@@ -1,0 +1,26 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T13:49:18.306564+00:00",
+  "imports": [
+    {
+      "commit": "3124750ce578558bd572e33056afffb4c0ddc689",
+      "directory": "research/jaxatari/analyses/o13-return-skill-source-review-20261016/fault-fix",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "5fedb90672221b451e9bf54925551d1a8d2e7ef23a411a44dfe4b081f0e6a7e1",
+          "bytes": 456
+        },
+        "RESULT.md": {
+          "sha256": "0a485adfd567ae97bc28e1cca29199f6939632c2d35f5e3cd52e09fa0d1af706",
+          "bytes": 3873
+        },
+        "REVIEW.json": {
+          "sha256": "adf80cf3800da4e08b20f714474d078d6e4c216cd8cc4fbcae5bc58f77d2952e",
+          "bytes": 4038
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

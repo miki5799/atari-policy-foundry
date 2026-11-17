@@ -1,0 +1,13 @@
+{
+  "schema": "o13-proposal-peer-manifest-v1",
+  "files": {
+    "RESULT.md": {
+      "bytes": 7726,
+      "sha256": "d11dd0df5cef10f6351a610e23ccd558d2619290513a5264f021c049082202b6"
+    },
+    "REVIEW.json": {
+      "bytes": 4613,
+      "sha256": "1bee75423e46072205e50341f994d062bde028ce71681ddd7504525b2a4028bd"
+    }
+  }
+}

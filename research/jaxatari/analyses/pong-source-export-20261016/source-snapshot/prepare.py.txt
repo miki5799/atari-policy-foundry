@@ -1,0 +1,148 @@
+"""Opt-in disabled Pong metadata/capsule preparation; stdlib only.
+
+No Runtime/JAX, native calls, CLI, auth, models, allocation or execution adapter.
+Normal Foundation prepare.start/export continue to reject Pong.
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+HERE=Path(__file__).resolve().parent
+BASE=HERE.parent
+ROOT=BASE.parents[2]
+FOUNDATION='1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc'
+REVISION='a3.2-pong-public-semantics-preparation.1'
+UPSTREAM_COMMIT='c805a3db961c9d1a503af5791b320965d337b02c'
+NATIVE_PINS={'src/jaxatari/games/jax_pong.py':'241c40ccd2b931218f47ee560fc33b72e81c51a6ca21899c96e9413f48bfddcd',
+             'src/jaxatari/environment.py':'3ec59320cb8ea91aaa9c47a2c3237871d47b79428baba7662d91313226891320'}
+PUBLIC_FILES=('AGENTS.md','RUN.md','GAME.md','TOOLS.md','environment.py','lab.py')
+PROBES=(('noop',0),('right',3),('left',4),('up',2),('rightfire',11),('leftfire',12))
+
+
+def need(value,message):
+    if not value:raise ValueError(message)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encoded(value):return json.dumps(value,sort_keys=True,indent=2,allow_nan=False).encode()+b'\n'
+def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args])
+
+
+def source_identity():
+    commit=git(ROOT,'rev-parse','HEAD').decode().strip()
+    need(not git(ROOT,'status','--porcelain','--untracked-files=no').strip(),'Commit tracked source changes before preparation')
+    paths=sorted((BASE/'common').glob('*.py'))+[BASE/'prepare.py',BASE/'template/environment.py',BASE/'template/lab.py']
+    paths+=sorted(HERE.glob('*.py'))+sorted(HERE.glob('*.md'))
+    paths+=[BASE/'games/pong'/n for n in ('GAME.md','SCHEMA.md','EXPERIMENT.json')]
+    files={}
+    for path in paths:
+        relative=str(path.relative_to(ROOT));raw=path.read_bytes()
+        need(raw==git(ROOT,'show',commit+':'+relative),'Uncommitted source member:'+relative)
+        files[relative]=sha(raw)
+    # This revision never changes the existing runtime, decoder, public API,
+    # normal launcher or development-fold/storage/scoring implementations.
+    for path in [*sorted((BASE/'common').glob('*.py')),BASE/'prepare.py',BASE/'template/environment.py',BASE/'template/lab.py']:
+        need(path.read_bytes()==git(ROOT,'show',FOUNDATION+':'+str(path.relative_to(ROOT))),
+             'Pong preparation requires unchanged Foundation implementation')
+    return {'source_commit':commit,'source_branch':git(ROOT,'rev-parse','--abbrev-ref','HEAD').decode().strip(),
+            'foundation_commit':FOUNDATION,'files':files}
+
+
+def native_identity(upstream):
+    upstream=Path(upstream).resolve(strict=True)
+    need(git(upstream,'rev-parse','HEAD').decode().strip()==UPSTREAM_COMMIT,'Native upstream commit changed')
+    for relative,expected in NATIVE_PINS.items():
+        raw=(upstream/relative).read_bytes()
+        need(sha(raw)==expected and raw==git(upstream,'show',UPSTREAM_COMMIT+':'+relative),
+             'Pinned native/action-enum bytes changed')
+    return {'upstream_commit':UPSTREAM_COMMIT,'source_root':str(upstream),'files':dict(NATIVE_PINS),
+            'scope':'Pong and action-enum source only; no package/asset/loader/runtime freeze'}
+
+
+def fold_metadata(value):
+    if value is None:return None
+    # Exact existing stdlib fold implementation; this imports no simulator.
+    path=BASE/'common/folds.py';spec=importlib.util.spec_from_file_location('pong_preparation_folds',path)
+    module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module
+    try:spec.loader.exec_module(module);exploration,protected=module.normalize_folds(value)
+    finally:sys.modules.pop(spec.name,None)
+    need(len(exploration)==1 and all(len(groups)==1 and len(groups[0])==1 for groups in protected.values()),
+         'This finite plan needs one exploration and one unused guard per protected kind')
+    need(all(type(s) is int and 0<=s<2**32 for s in (*exploration,*protected['validation-a'][0],*protected['validation-b'][0])),
+         'Diagnostic fold assignments must be uint32')
+    return json.loads(json.dumps(value))
+
+
+def case_plan():
+    return {'schema':'pong-six-action-semantics-metadata-v1','execution_authorized':False,
+            'maximum_native_frames':192,'action_repeat':4,'max_decisions_per_case':8,
+            'seed_assignment':'one Root-reserved exploration seed, deliberately reused across all cases',
+            'fresh_reset_each_case':True,'protected_folds':'reserved-unused; never executed by this plan',
+            'cases':[{'case_id':'pong-semantics-'+name,'action':action,'decisions_ceiling':8,'native_frame_ceiling':32}
+                     for name,action in PROBES],
+            'accounting':'All actual prefix/early-terminal/failed/uncertain work remains charged and separately reported; no independent-panel mean.',
+            'failure':'Retain result and costs. No retry, replacement seed, in-run manual/controller repair or horizon extension.',
+            'evidence_reuse':'192 is a proposed ceiling, not a mandatory expenditure. Root may first accept equivalent existing exact-source evidence under a separate decision.',
+            'followup':'The14976-frame controller/replay draft is a separate unallocated contract, not enabled here.'}
+
+
+def configuration(*,opt_in=False,upstream,development_folds=None):
+    need(opt_in is True,'Explicit Pong diagnostic-preparation opt-in required')
+    source=source_identity();native=native_identity(upstream);folds=fold_metadata(development_folds)
+    return {'schema':'disabled-pong-diagnostic-preparation-v1','diagnostic_revision':REVISION,
+            'game':'pong','status':'prepared-not-authorized','execution_authorized':False,
+            'learner_enabled':False,'final_evaluation_enabled':False,'model':None,'auth_imports':False,
+            'reservation_path':None,'runtime_freeze':None,'wall_safety_seconds':None,
+            'source_identity':source,'native_source_identity':native,
+            'development_folds':folds,'fold_assignment_is_reservation':False,
+            'development_fold_request':{'exploration':1,'validation-a':1,'validation-b':1,'protected_usage':'reserved-unused'},
+            'action_repeat':4,'sticky_probability':0.0,'startup_noop_frames':0,
+            'native_frame_budget':192,'budget_status':'unallocated ceiling; no frames authorized',
+            'public_observation_version':'jaxatari-pong-semantic-objects-v1','case_plan':case_plan()}
+
+
+def export(destination,*,opt_in=False,upstream,development_folds=None):
+    # All source/fold checks precede output creation. No shared registry is read.
+    config=configuration(opt_in=opt_in,upstream=upstream,development_folds=development_folds)
+    destination=Path(destination).absolute()
+    need(not destination.exists() and not destination.is_symlink(),'Export destination must be new')
+    fold=config['development_folds'];exploration=fold['exploration'][0] if fold else 'UNASSIGNED; Root must reserve and bind before any use'
+    pins={'revision':REVISION,'source_commit':config['source_identity']['source_commit'],
+          'foundation_commit':FOUNDATION,'native_commit':UPSTREAM_COMMIT,'native_sha256':NATIVE_PINS['src/jaxatari/games/jax_pong.py'],
+          'runtime_sha256':config['source_identity']['files'][str((BASE/'common/runtime.py').relative_to(ROOT))],
+          'projection_decoder_sha256':config['source_identity']['files'][str((BASE/'common/projection.py').relative_to(ROOT))]}
+    source_paths={name:HERE/name for name in ('AGENTS.md','RUN.md','TOOLS.md')}
+    source_paths.update({'GAME.md':BASE/'games/pong/GAME.md','environment.py':BASE/'template/environment.py','lab.py':BASE/'template/lab.py'})
+    public={}
+    for name,path in source_paths.items():
+        raw=path.read_bytes()
+        if path.suffix=='.md':
+            raw=raw.replace(b'{{PUBLIC_EXPLORATION_SEED}}',str(exploration).encode()).replace(b'{{SOURCE_PINS}}',encoded(pins).rstrip())
+        public[name]=raw
+    need(set(public)==set(PUBLIC_FILES),'Public file set differs')
+    # Detect a source/native change during construction before retaining export.
+    need(source_identity()==config['source_identity'] and native_identity(upstream)==config['native_source_identity'],
+         'Preparation source changed during export')
+    destination.mkdir(parents=True,exist_ok=False);capsule=destination/'capsule';capsule.mkdir()
+    for name,raw in public.items():
+        with (capsule/name).open('xb') as stream:stream.write(raw)
+    for name,value in [('config.json',config),('case-plan.json',config['case_plan']),
+                       ('capsule-manifest.json',{n:sha(b) for n,b in sorted(public.items())})]:
+        with (destination/name).open('xb') as stream:stream.write(encoded(value))
+    return config
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--opt-in-diagnostic-preparation',action='store_true',required=True)
+    parser.add_argument('--upstream',type=Path,required=True);parser.add_argument('--destination',type=Path,required=True)
+    parser.add_argument('--development-folds',type=Path,help='Optional Root-assigned metadata only, never a reservation')
+    args=parser.parse_args()
+    folds=json.loads(args.development_folds.read_bytes()) if args.development_folds else None
+    config=export(args.destination,opt_in=args.opt_in_diagnostic_preparation,upstream=args.upstream,development_folds=folds)
+    print(json.dumps({'status':config['status'],'execution_authorized':False,'maximum_native_frames':192,'public_files':len(PUBLIC_FILES)}))
+
+
+if __name__=='__main__':main()

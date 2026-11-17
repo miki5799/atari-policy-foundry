@@ -1,0 +1,30 @@
+{
+  "schema": "o13-four-case-analysis-inputs-v1",
+  "expected_execution_source": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "cases": [
+    {
+      "index": 0,
+      "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/result.json",
+      "public_trace_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-0-original/public_trace.jsonl.gz"
+    },
+    {
+      "index": 1,
+      "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/result.json",
+      "public_trace_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-1-bypass/public_trace.jsonl.gz"
+    },
+    {
+      "index": 2,
+      "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/result.json",
+      "public_trace_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-2-bypass/public_trace.jsonl.gz"
+    },
+    {
+      "index": 3,
+      "result_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/result.json",
+      "public_trace_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases/case-3-original/public_trace.jsonl.gz"
+    }
+  ],
+  "root_costs_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/root-series/OPERATION_COSTS.json",
+  "binding_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/binding.json",
+  "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/reservation.json",
+  "runtime_freeze_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/runtime-freeze.json"
+}

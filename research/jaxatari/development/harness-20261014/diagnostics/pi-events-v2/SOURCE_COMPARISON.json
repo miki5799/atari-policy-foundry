@@ -1,0 +1,607 @@
+{
+  "actual_public_capsule_hashes": {
+    "AGENTS.md": "c11542c6069cff5dc02fe0df16c46d1cb3812b4cbccfb4569c3676dde9a89a42",
+    "FRONTIERS.md": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+    "GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+    "INSTRUMENTS.md": "ecbfb57a246983cded6b93f02406fe4d399f11508beb513d4f168f8464676c69",
+    "MEMORY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "MODEL.md": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+    "REPAIR.md": "af7afcda36c4eb60bdf1edc123c3bfb97dfc6f312d517327369f152f2b853747",
+    "RUN.md": "cb93337eda0b2e1d00cf29425231d6cf3c320f259a30f40cc43ae3a7d05b03f1",
+    "STOP.json": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+    "TOOLS.md": "d2253dbb2d0f275184681b3bbcd8a1d31174a28696fbea6f620af04dfb6cb8f7",
+    "environment.py": "ec3ed00054e380d7bc872095e4d233dc6a46b773527787a3fe5839054391f228",
+    "instruments.py": "9b10a9812bdc4b917d217ae71670f1375086d532b5acb12cec31c2a34f988358",
+    "lab.py": "e0feb00336c24604f4aa178e1ab16f202ca8641c3e73ba325d346740e1b1ba15",
+    "policy_bundle.py": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+    "repair.py": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942"
+  },
+  "base": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+  "final_runtime_source": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+  "limits": "Only prepare/supervisor compose event fields; 127 other selected v4.1.2 scaffold bytes unchanged. Actual SDK run uses explicit Faux injection; production source gates are separate disabled-export/static cases.",
+  "metadata_sources": [
+    "cb0371c6f5a8c7ac34e5589a7fdcef93da5ef18b",
+    "e9ab284b5a91736ad9779a97decc3d80fe13726b",
+    "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a"
+  ],
+  "no_foundation_or_O17_port": true,
+  "runtime_files_changed_after_sdk": [
+    "pi-adapter/adapter.mjs",
+    "pi-adapter/events-v2.mjs"
+  ],
+  "sdk_export_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+  "source_closures": {
+    "57331b12c51744c7a7184b547e79fb4f20106857": {
+      "pi-adapter/adapter.mjs": "76a1e10027029c33665a762f03d35a65de724690cd07df728924e0e466e79ccc",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af",
+      "pi-adapter/events-v2.mjs": "bc5d638515e9c0d9b9ce479cb6e07172c6f77a0f0056e1ce851edfae1b47d74f",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8"
+    },
+    "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a": {
+      "pi-adapter/adapter.mjs": "48e571c8c46edb20271c2b9ccbd29ffae488d5cdf04507cdb7db1e530817c208",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af",
+      "pi-adapter/events-v2.mjs": "03322222b9c8dc3ed81c3568f9059493edeef5688019b90784c2986f79db0e70",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8"
+    },
+    "cb0371c6f5a8c7ac34e5589a7fdcef93da5ef18b": {
+      "pi-adapter/adapter.mjs": "76a1e10027029c33665a762f03d35a65de724690cd07df728924e0e466e79ccc",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af",
+      "pi-adapter/events-v2.mjs": "9e660ffe02d14231a89fdad5efe44d36c11c55b356f41273c8fe45460b926eda",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8"
+    },
+    "e9ab284b5a91736ad9779a97decc3d80fe13726b": {
+      "pi-adapter/adapter.mjs": "76a1e10027029c33665a762f03d35a65de724690cd07df728924e0e466e79ccc",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af",
+      "pi-adapter/events-v2.mjs": "03322222b9c8dc3ed81c3568f9059493edeef5688019b90784c2986f79db0e70",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8"
+    }
+  },
+  "source_lists_match": true,
+  "status": "passed",
+  "unchanged_base_scaffold_files": {
+    "research/jaxatari/scaffolds/CE_REPAIR_RESEARCH.md": {
+      "sha256": "b1ea36925f2bf22faffc24e6e969958b2ed52c60ddf81e08acf567915c029df9",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/CONSOLIDATION.md": {
+      "sha256": "6cadd863e21be4b55fac0e171d8260a17b40dfeabf9a7fc83a6f8ea82ac0b922",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/DESIGN_AUDIT.md": {
+      "sha256": "89f089f097dfb93585c9c4787850e114788352ffa79db85bf29b2ef232152609",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/DEVELOPMENT_POOL.md": {
+      "sha256": "7c33aee0fd5736dc923eea5b126fede4fe73228053b7067af515863fa056c3b4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/EXPERIMENT.json": {
+      "sha256": "51f25a276434876d55b7c11259f9c8af495d794bc5517573f95b462f03851aa9",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/IDEENKATALOG.md": {
+      "sha256": "7cdb8ed0b28b52c6411e034ce8d9c5ca3046e0735107b7c4ba9eb83fb741bcab",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/MANUAL_PROVENANCE.json": {
+      "sha256": "953c0f0c1ff94cef419df496f0254007fcf9da9a8574a214bc829efa99ee60d7",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/OCATARI_UEBERNAHMEN.md": {
+      "sha256": "fb0b883c50fc6ea4c2db721715c646dfc73e1074c4140990c4370c9e51b32748",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/README.md": {
+      "sha256": "0727cdb03f6eb604bd5234cc75e5ce81597595c81409f760644115bbcaa7815a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/SENSOR.md": {
+      "sha256": "3d349367b73f5665d58f9691531f2c3574ce83ed682b00ae0cd567923808b133",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V3.md": {
+      "sha256": "050e798b01d80c97c6aeed517dff13b37db159a4a00819ea9eb6f0dfed14b1b4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4.md": {
+      "sha256": "215aded72de90643ffcbb96291b100db6aaaf3d46916f4062744d71164c5d943",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4_1.md": {
+      "sha256": "8021e8cbd16f9670f3a636df9f5f25d88e2bcf9f801be5ac6dcf7cabaec447c4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4_1_2.md": {
+      "sha256": "87854b963177b644e135b39925896f7d582895d50901462f091b196cdc0c988b",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4_1_2_20M.md": {
+      "sha256": "b4214b24d6f4fc9236ca31fca507e335b4d881611b43e2256d353a302a81492f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4_1_2_20M_THREE_BINDINGS.md": {
+      "sha256": "e4e8be5caa9566de3de2896a96e387bad708b9cadfe61f4b96517000ab9b3c78",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/V4_2.md": {
+      "sha256": "33e07f0e6b4558d87ba1cb17a9a0f2d1e171551f63c85992c015144b660c7bce",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/balanced_checks/benchmark.json.gz": {
+      "sha256": "3268489a51183bd361ff9b22a44852b8f895cdd26ca0f7957e870832f0dfca7f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/balanced_checks/benchmark.py": {
+      "sha256": "904901d62347cf91e0307873c7704ab3e1b7c500c7f6713a0be0c470777b55c5",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/balanced_checks/capsules.json.gz": {
+      "sha256": "6371e1dd01ba80e098ed882ef4024f4b1049b950a68ba74a32f4f5953183fbe3",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/balanced_checks/development-checks.json.gz": {
+      "sha256": "a99f31a96586329ba320ad46188b6498258dc38a3f0034cc1a676d9a0e853853",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/balanced_checks/suite.log": {
+      "sha256": "b04e775166da0954647002be0a32822bd05693f835db4eb03e08b53538d330b0",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/checks/three-bindings-20261007/RESULT.md": {
+      "sha256": "a96ba2b12660191cff8813c235c62adff31ed2cc14dfedba6db086d6140b5b55",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/checks/three-bindings-20261007/corrected-tests.log": {
+      "sha256": "cdcde5f78eb517416eac18c64ddbe420f7c15a04de58284fbe02cb6351ed05c5",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/checks/three-bindings-20261007/first-attempt.log": {
+      "sha256": "508c8a0f60cf746a729d148620ec4eb63294a76bbf0827af95e32b149fa2f935",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/broker.py": {
+      "sha256": "be8d33e5a4fa33bd0bca7ed1f0746a0b6d6447260c4bf05ab85e50f5c0a5600f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/check_public_python.py": {
+      "sha256": "a0beb64f2041a6533fe2a9e7c5358eb89d47f70ac787fde1097783b0dcdbc5ae",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/donkeykong_sensor.py": {
+      "sha256": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/durable_broker.py": {
+      "sha256": "c813c8dd9c7113dd5550a5d926ce7d8aa1d686ff8f129119a1a4535012c03c12",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/evaluations.py": {
+      "sha256": "646cd87ce649cab9d65d45577b2c37354feef35c850e3bc01d598a95e9746607",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/experiments.py": {
+      "sha256": "0926337d37e83e776b96941732ccea6c7e24df12840ad4a23c93ba321a96c52c",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/history_capacity.py": {
+      "sha256": "a0f5cf4dd6a85ba7905bc064bcfc7b0367001785219380e9af54c2a97b90d368",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/kingkong_sensor.py": {
+      "sha256": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/learner_runtime.py": {
+      "sha256": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/mspacman_sensor.py": {
+      "sha256": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/pause_control.py": {
+      "sha256": "8122994200a5fd4f237e8d5eaaf7635617efe64ac7c0072bdd3b97805d44fe0d",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/process_tree.py": {
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/projection.py": {
+      "sha256": "c60d2097a2e64722a7896092912dc70b60c5f073d86b3a7fde440fd66ee9f400",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/result_contract.py": {
+      "sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/runtime.py": {
+      "sha256": "8d76764814da3d174597296ededf5b4e02c5c5082b2c152a523abfd68749c6e3",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/seeds.py": {
+      "sha256": "4d9faedf4650cb7902f2048e2256f65e354f084eaad0beb089df26085d5caf3d",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/telemetry.py": {
+      "sha256": "d1e4e4024f1fb18c86d167b88b6406b95008e6d17de48efd7b9248b2e240ad98",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_client.py": {
+      "sha256": "a574fb25456a36caae671893c2317ceb7bc11e4b7100aa32725827f0d9a5240e",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_controls.py": {
+      "sha256": "4367fdde8ceeae7668c267808eff6d5d114c74b7abb818fdfa55fb605a7b9dd4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_durable_broker.py": {
+      "sha256": "0ecd050f2ff91b3b5f7cc55a2034e02b6d6f79255c864bc33985b2705f5ccf9a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_evaluations.py": {
+      "sha256": "bb029a5109234235c9cd315397b779dc8bc498e43519a39fca214c1955574d65",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_experiments.py": {
+      "sha256": "b1db64509f016df3f33f701fe4996f89abc4641afbb715fce91a2a8c0f00b1e6",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_final_panel.py": {
+      "sha256": "8107b9cdc0791498f8f87fe15a1af125ad478dde5ab915e80678bf15304fc308",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_history_capacity.py": {
+      "sha256": "c68d9e7b22511298812e3318d0781f3c8071bd530cac5734cdbbf70ea850f5fd",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_instruments.py": {
+      "sha256": "c0b3eb77cb046ba5c5af0e7248cf7dc919e2ee91c165d12464a7451f7a976c1d",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_isolation.py": {
+      "sha256": "5133421efca33efcab5f0e829f00e97de94ce462c326cfe7b0fafcd88e83cb3b",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_kingkong.py": {
+      "sha256": "062744116d1e251f11f7b3b8317e4101f47bacec655dffff9aaff2caa61213fc",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_pause_control.py": {
+      "sha256": "7992f7facd1e743e552b3969706f6e9c3e7e420a805af77d4f44dcf4938b587f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_policy_bundle.py": {
+      "sha256": "72979657766512dda349f6d2ec44f287ae868358c3746d0ee6e52a6eabb84724",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_process_tree.py": {
+      "sha256": "93f82f267db92e76804db55c5deb2905cb3e00d02f744d64e11aa466459bd6f5",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_repair.py": {
+      "sha256": "7e04050fa1bd9c45669d943f49e3657259a0eee3ac8328e6b2b284e23257be37",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_result_contract.py": {
+      "sha256": "d24f1dfa7d2a4497cd633cbcc6a2158ad6e883155973a6c95bc33e51ba9e479e",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_retention.py": {
+      "sha256": "59d04ae582a001a688f7e097711a709d32a9ce347cc5a5286fd8e367f2f9caae",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_seaquest.py": {
+      "sha256": "bd3d96a047aa0e3b7cf1c1f58ea87888ee73859e8fcff21625f3f08ed2134fcd",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_seeds.py": {
+      "sha256": "8e8da98bb33a11381a9153d7ff0afc19187e074255b9dcc06448e439d6fbce33",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_support.py": {
+      "sha256": "0f20dae67002309e935b3855e430e393faad01436834a2239d61ba4411899e43",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_telemetry.py": {
+      "sha256": "5c1cc3e9aba00aa6b5e149e777213b2056a7a98200c2e5e8239d3635c5d8c02a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/test_transport_observer.py": {
+      "sha256": "5ad21785b629f8f13d6f68a100e5ed093652a7d215c2f7bd1b7ee9598f2156f7",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/common/transport_observer.py": {
+      "sha256": "848a5fb1823b4f71f60ce32679004d4d9998c509e181bf886ddd66426e50f256",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/donkeykong/GAME.md": {
+      "sha256": "e81d240b435b6c663edc0b9f6f816751493ce86304fc80422f9d37aab03748e4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/donkeykong/SCHEMA.md": {
+      "sha256": "0c5650a69d2905caa55a062330f61f86b1921963ce46db41b389fcd61d3181b5",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/frostbite/GAME.md": {
+      "sha256": "8ba1419cf3db6bb9f487babfeda04e9109431a0b6e5b22aa78109981cba01e49",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/frostbite/SCHEMA.md": {
+      "sha256": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/kangaroo/GAME.md": {
+      "sha256": "841a6a4b680ad8bd5d9a9768fb7a6f6513e852ff1cb3af14050c76c9b767dd89",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/kangaroo/SCHEMA.md": {
+      "sha256": "c360a2601d7a8870200af25cf17f5f4c11bff234c22a370ddfa09a245d048338",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/kingkong/GAME.md": {
+      "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/kingkong/SCHEMA.md": {
+      "sha256": "3f842a5637051c2912069dec1a63bbf06dbd2cf0dd2249030ebe83ca65526965",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/montezumarevenge/GAME.md": {
+      "sha256": "6cc94cfa0839b33e7b71037068bfae189890fd6648228b0499d685d03b30dc10",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/montezumarevenge/SCHEMA.md": {
+      "sha256": "1e7692b850a71f6a94de44ab35face96ef855be49995b7de5de7213e4ea286bf",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/mspacman/GAME.md": {
+      "sha256": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/mspacman/SCHEMA.md": {
+      "sha256": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/pong/GAME.md": {
+      "sha256": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/pong/SCHEMA.md": {
+      "sha256": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/seaquest/GAME.md": {
+      "sha256": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/games/seaquest/SCHEMA.md": {
+      "sha256": "47baffb4943ed70f9dafbe03e095058c1c3750b665accb0234ba6aef021db33a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/operations-20261014/RESULT.md": {
+      "sha256": "06d6e40fef393e7845b74ecf07ade1efbd018d2679f9b9dd06c31ef62711eaeb",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/operations-20261014/history-capacity.json": {
+      "sha256": "9b0819799600f1947c218042570989d8690721f472e66f9e937cc2727bc8809e",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/operations-20261014/jaxatari-donkeykong-v412-20m-gpt61-sol-xhigh-20261007-01-telemetry.jsonl": {
+      "sha256": "790c4456e18072d9a44781b61f4096fba44e86bff58e45d4622b017324215a5f",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/operations-20261014/jaxatari-mspacman-v412-20m-gpt61-sol-xhigh-20261007-01-telemetry.jsonl": {
+      "sha256": "3f4152999ae502bfbc7ddbef7b513dadedebbdb08adbe3d8ea38ee9dabc0d7da",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/operations-20261014/native-telemetry-evidence.json": {
+      "sha256": "afdb6f5b8e22909e142a39ee5b93465f378aa2190cb09ae9d320dee4bc86b2e0",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v2_checks/RESULT.md": {
+      "sha256": "21b5a0286352e1c9ab66ff740284ea76e83e1478ea39b0de2c31d885aff08b6a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v3_0_1_checks/RESULT.md": {
+      "sha256": "03aceae831d844945f9fe602362e78167712aa35d64a6d94e7ffa9b5b0358102",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v3_0_1_checks/metrics.json": {
+      "sha256": "370d16f12c485663e4ad48a6ff0807798cfe811ff05b9f2ea298dcaeafcd30bb",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v3_0_2_checks/RESULT.md": {
+      "sha256": "b588127d28a7279eb3c2b4e55ad881376cf352beca5639587564cd925c1672ae",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v3_checks/RESULT.md": {
+      "sha256": "39e8b890fd591c11bb8a17e587f6a031a7f50ba215af4df07981f490c6f8a030",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v412_checks/capsules.json.gz": {
+      "sha256": "662c32fecae3c55e2856c66b8c7e12cd025b31947ce4e6f57b1fcfdf7771f40d",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v412_checks/suite.log": {
+      "sha256": "6a6c41f9fdb9f3e4476ba9897f924aaefcdffedc5554c35b048c77561dbfeb7e",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/excluded-temp-preflight.json": {
+      "sha256": "ace48308fc8d2bc55e1e6961f93893917d362da15e03461638402368bccfe6ea",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/excluded-temp-preflight.log": {
+      "sha256": "d39b69c7097bed441c19cf900e1542bbadb418d442cb3b1c38dcf8e4632f4fc4",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/initial-instrument-tests.log": {
+      "sha256": "9afa079c0978c0e3372fd1b6fdae6a2399af0e1da35407de6af65f735542275c",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/public-capsules.json": {
+      "sha256": "3862a39aeff351a02b28ecc205468be8d59cf23461477e5bfbb001972e855d6a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/public-capsules.log": {
+      "sha256": "814c3e2fce8304043090e9ab89b4e875165eecf24ccd1fdcc74704c477015a11",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/seatbelt-suite.log": {
+      "sha256": "b3eae3fd34fdf15d74828a36a9863a5429d461bcd83db33cd572e16b7a7b1b95",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_instruments_checks/synthetic-suite.log": {
+      "sha256": "66905758c5b9dd6b6ea6315eb319a79e17a3997241e49daefaa7e3e35ca914e2",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_minimal_checks/public-capsules.json.gz": {
+      "sha256": "05fff9434fb891935d721b6657928796e0dcbe670b4e55137bf5e793bedebfdb",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_minimal_checks/suite.log": {
+      "sha256": "90a100e0697329030273069f452dd123f408ac6a798e7b1f6ad47efac70d7b8e",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_ocatari_checks/final-seatbelt-suite.log": {
+      "sha256": "d456bd2c38c84234cec9f47578bae976ef1f8cc00de15ee0c1d5fb8d3cadc905",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_ocatari_checks/final-synthetic-suite.log": {
+      "sha256": "439ed038a9021d0cea446da57937508af569fe643768e091204482c90e2ba9ae",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_ocatari_checks/initial-synthetic-suite.log": {
+      "sha256": "e19bb0838d494f569295bd24ec54a677326dd56ed1a6fa8297989c704dbde756",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_ocatari_checks/verification-core.json": {
+      "sha256": "510233f9de0aee058a5063742af7e22fedb902116f6118119f0b2d61cd165371",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_unified_checks/earlier-attempts.json.gz": {
+      "sha256": "8f174e6b44f24d5bc9a249ccce2487253f23d559d0230af635e4acb0eb3b1e8c",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_unified_checks/public-capsules.json.gz": {
+      "sha256": "24402469505fa93c1da6f1890176f33c6d2e4504582745d10090b5a4e909de79",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v41_unified_checks/suite.log": {
+      "sha256": "d11fdca74f3fbdd8b0bdaa10c16464e32dbb4551bb843a29f40d32a172913be0",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v4_2_checks/RESULT.md": {
+      "sha256": "0cd166974b98b0e5558b2df01e3ce75d795e36b6d76c3ff0180e01228eefa4d0",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v4_2_checks/audit.py": {
+      "sha256": "891ab4702274866dcf72e534c6910cab9fe41f6c57e852220657dacdf68cd3e1",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/revision_v4_2_checks/evidence.json": {
+      "sha256": "661ef13c4be37402e7a50d4f43d93e225776c2c91644284c418db5c6653d3939",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/simplification_checks/RESULT.md": {
+      "sha256": "87c70c4d8428c93f64c76708576b323529580ef062aa79d6af6ebe08f4eaa97b",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/AGENTS.md": {
+      "sha256": "c11542c6069cff5dc02fe0df16c46d1cb3812b4cbccfb4569c3676dde9a89a42",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/FRONTIERS.md": {
+      "sha256": "fd41ea2652166ae15533dde04d60eb52701888d7795812599fba0b42e3ecef70",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/INSTRUMENTS.md": {
+      "sha256": "ecbfb57a246983cded6b93f02406fe4d399f11508beb513d4f168f8464676c69",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/MEMORY.md": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/MODEL.md": {
+      "sha256": "745357c7f6a3cbb0684b2ef975f6172bc30255e8e5ea5bd1dbccb71ce136323a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/REPAIR.md": {
+      "sha256": "af7afcda36c4eb60bdf1edc123c3bfb97dfc6f312d517327369f152f2b853747",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/RUN.md": {
+      "sha256": "06b1d59bdef792caad52980a98f80e33970ff0c600e70f210d626f36fea106a1",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/STOP.json": {
+      "sha256": "b982904a47b33b0f2cc018b5e4bd859426fdb8d04fd8369585e1a78fa3c95a40",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/TOOLS.md": {
+      "sha256": "ac9cb0839bbe86b7d2e2e1dc58cb6ceff5846e6feae3362e95b2f032132a23f9",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/environment.py": {
+      "sha256": "ec3ed00054e380d7bc872095e4d233dc6a46b773527787a3fe5839054391f228",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/instruments.py": {
+      "sha256": "9b10a9812bdc4b917d217ae71670f1375086d532b5acb12cec31c2a34f988358",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/lab.py": {
+      "sha256": "e0feb00336c24604f4aa178e1ab16f202ca8641c3e73ba325d346740e1b1ba15",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/policy_bundle.py": {
+      "sha256": "1959f6e83009d985680c20e469fa4ac846b21a9b40cefad3e2b0ef026af59f7a",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/template/repair.py": {
+      "sha256": "ea4c5769724e1a7a7c8027082399d771d918e8cbbe0d0a1f15b7e651b9b1d942",
+      "unchanged": true
+    },
+    "research/jaxatari/scaffolds/verification.json": {
+      "sha256": "22ac880b01be0e3ad691ae00c030fb8552b337942375324369dfe656b2bd876d",
+      "unchanged": true
+    }
+  }
+}

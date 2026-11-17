@@ -1,0 +1,16 @@
+test_ablation_bytes (__main__.PureChecks.test_ablation_bytes) ... ok
+test_bonus_then_loss_and_public_gap_na (__main__.PureChecks.test_bonus_then_loss_and_public_gap_na) ... ok
+test_complete_gameplay_survives_close_failure_and_blocks_next (__main__.PureChecks.test_complete_gameplay_survives_close_failure_and_blocks_next) ... ok
+test_confirmed_gameplay_survives_observer_reporting_fault (__main__.PureChecks.test_confirmed_gameplay_survives_observer_reporting_fault) ... ok
+test_confirmed_partial_repeat_natural_end (__main__.PureChecks.test_confirmed_partial_repeat_natural_end) ... ok
+test_fixed_pairs_preserve_null_benefit_and_missingness (__main__.PureChecks.test_fixed_pairs_preserve_null_benefit_and_missingness) ... ok
+test_pending_primary_survives_close_and_result_write (__main__.PureChecks.test_pending_primary_survives_close_and_result_write) ... ok
+test_retained_public_windows_against_independent_oracle (__main__.PureChecks.test_retained_public_windows_against_independent_oracle) ... ok
+test_short_guard_and_expired_admission_are_not_completion (__main__.PureChecks.test_short_guard_and_expired_admission_are_not_completion) ... ok
+test_surface_cache_life_reset_and_missing_player (__main__.PureChecks.test_surface_cache_life_reset_and_missing_player) ... ok
+test_window_256_includes_last_after_success_and_censor (__main__.PureChecks.test_window_256_includes_last_after_success_and_censor) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.239s
+
+OK

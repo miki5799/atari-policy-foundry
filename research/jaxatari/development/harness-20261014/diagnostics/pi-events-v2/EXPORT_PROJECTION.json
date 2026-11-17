@@ -1,0 +1,119 @@
+{
+  "schema": "harness-pi-event-metadata-export-projection-v1",
+  "source": "Actual retained disabled export on57331b1; Root whitelist projection only, no new SDK/runtime/auth/reservation",
+  "config_keys_verified": [
+    "learner_backend",
+    "pi_adapter_revision",
+    "pi_source_closure",
+    "pi_pre_reservation_identity",
+    "pi_event_revision",
+    "pi_event_contract",
+    "pi_event_contract_sha256"
+  ],
+  "freeze_metadata_keys_verified": [
+    "learner_backend",
+    "provider",
+    "pi_source_closure",
+    "pi_runtime_identity",
+    "pi_event_revision",
+    "pi_event_contract",
+    "pi_event_contract_sha256"
+  ],
+  "config_projection": {
+    "learner_backend": "pi",
+    "pi_adapter_revision": "foundry-pi-adapter-event-v2.1",
+    "pi_source_closure": {
+      "pi-adapter/adapter.mjs": "76a1e10027029c33665a762f03d35a65de724690cd07df728924e0e466e79ccc",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "pi-adapter/events-v2.mjs": "bc5d638515e9c0d9b9ce479cb6e07172c6f77a0f0056e1ce851edfae1b47d74f",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af"
+    },
+    "pi_pre_reservation_identity": {
+      "schema": "foundry-pi-pre-reservation-v1",
+      "sdk_tree_sha256": "b205c1e0cb1dbe98c3950883b42596778fd3942aee3a0b061fc29fd495d73cc1",
+      "node_sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253",
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "api": "openai-codex-responses",
+      "effort": "xhigh",
+      "model_definition_sha256": "4a7c9dfbfe96f138b12c96b5ad5fb4509814e66b36dd283ab01ba85b51073ba7",
+      "credential_access": false,
+      "provider_requests": 0,
+      "model_requests": 0
+    },
+    "pi_event_revision": "foundry-pi-events-v2.1",
+    "pi_event_contract": {
+      "schema": "foundry-pi-event-storage-v1",
+      "log_bytes": 67108864,
+      "event_slots": 4096,
+      "streams": 16,
+      "max_event_bytes": 16384,
+      "control_bytes": 65536,
+      "archive_reserve_bytes": 76546048,
+      "admission": "nonrefundable-worst-case-event-slots",
+      "reopen": "orderly-closed-writer-only-crash-owner-unknown-refused",
+      "scope": "metadata-only-SDK-session-tool-output-and-other-run-storage-excluded"
+    },
+    "pi_event_contract_sha256": "9a8e368eba4b024852e787eafaf78ff2e29d2dbbc58d001314ec7648ed03d4be"
+  },
+  "freeze_projection": {
+    "learner_backend": "pi",
+    "provider": "openai-codex",
+    "pi_source_closure": {
+      "pi-adapter/adapter.mjs": "76a1e10027029c33665a762f03d35a65de724690cd07df728924e0e466e79ccc",
+      "pi-adapter/runner.mjs": "b606e1ca0977e0445f99eb7876c7f3af27708b1641d7c51d80c723edc4096c93",
+      "pi-adapter/runtime-pin.json": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086",
+      "pi-adapter/os-qualification.json": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924",
+      "pi-adapter/source_closure.py": "ed3521aea5855ae497ec9a2861f137b353397e3728c7c8632ae563ba5059beba",
+      "pi-adapter/inspect_model.mjs": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722",
+      "scaffolds/prepare.py": "fa5d4c3fd2d31afdbc00d13c8fe373a252ecf5dc7c0422c7153454b619bd95b8",
+      "scaffolds/common/supervisor.py": "17cfa7250ba5419a69cfdad8ad9767404e72d6fb3452000434eb819e0682d6f1",
+      "scaffolds/common/learner_runtime.py": "3152bc17c777f2f6473b0f382f62b8ee42597d4cbd07f9f3610c3e4b749683c9",
+      "scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "pi-adapter/events-v2.mjs": "bc5d638515e9c0d9b9ce479cb6e07172c6f77a0f0056e1ce851edfae1b47d74f",
+      "pi-adapter/event-bridge.mjs": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04",
+      "pi-adapter/event_contract.py": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af"
+    },
+    "pi_runtime_identity": {
+      "schema": "foundry-pi-pre-reservation-v1",
+      "sdk_tree_sha256": "b205c1e0cb1dbe98c3950883b42596778fd3942aee3a0b061fc29fd495d73cc1",
+      "node_sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253",
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "api": "openai-codex-responses",
+      "effort": "xhigh",
+      "model_definition_sha256": "4a7c9dfbfe96f138b12c96b5ad5fb4509814e66b36dd283ab01ba85b51073ba7",
+      "credential_access": false,
+      "provider_requests": 0,
+      "model_requests": 0
+    },
+    "pi_event_revision": "foundry-pi-events-v2.1",
+    "pi_event_contract": {
+      "schema": "foundry-pi-event-storage-v1",
+      "log_bytes": 67108864,
+      "event_slots": 4096,
+      "streams": 16,
+      "max_event_bytes": 16384,
+      "control_bytes": 65536,
+      "archive_reserve_bytes": 76546048,
+      "admission": "nonrefundable-worst-case-event-slots",
+      "reopen": "orderly-closed-writer-only-crash-owner-unknown-refused",
+      "scope": "metadata-only-SDK-session-tool-output-and-other-run-storage-excluded"
+    },
+    "pi_event_contract_sha256": "9a8e368eba4b024852e787eafaf78ff2e29d2dbbc58d001314ec7648ed03d4be"
+  },
+  "coordinator_exporter_sha256": "1ae9b8fa1d18566fd851db190a0e9ce6036a4b0b131e5b926fdda50839b8e525",
+  "new_provider_model_auth_frames_reservations": 0,
+  "excluded_auth_and_installation_paths": true,
+  "runtime_identity_note": "Pi inspection identities report read-only inspection calls, not usage totals from later SDK execution.",
+  "freeze_projection_scope": "Constructed from the actual disabled-export config for whitelist preservation only; no executed SupervisorFreeze or actual runtime freeze is claimed."
+}

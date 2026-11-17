@@ -1,0 +1,15 @@
+{
+  "status": "passed-local-metadata-only",
+  "study_source_commit": "7c9f4f7a81b1df7984a800ed61aef992c2e70b34",
+  "exit_code": 0,
+  "stdout": "{\"status\": \"passed-local-metadata-only\", \"checks\": 7, \"native_frames\": 0, \"provider_requests\": 0}\n",
+  "exactly_one_invocation_this_source_output": true,
+  "metadata_checks": 7,
+  "disabled_exports": 2,
+  "actual_native_frames": 0,
+  "actual_toy_frames": 0,
+  "runtime_broker_worker_cli_sdk": 0,
+  "model_provider_auth": 0,
+  "registry_reservation_authority": 0,
+  "not_a_real_learner_or_study_result": true
+}

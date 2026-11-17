@@ -1,0 +1,60 @@
+{
+  "status": "exited",
+  "identity": {
+    "source_root": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror",
+    "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "installation_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari",
+    "executable_invocation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "binary_resolved_pin": {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+    },
+    "outer_supervisor_sha256": "f3815358e02417c5bef14354589bce4ea8526007e6074f53b6106d2671322143",
+    "owned_process_helper_sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "root_authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+    "known_topology": "Collector47d trusted root; selected synchronous PolicyProcess inherits PGID; Seatbelt policy cannot start processes"
+  },
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/collector.py",
+    "--execute-case",
+    "2",
+    "--binding",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/binding.json",
+    "--reservation",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/reservation.json",
+    "--runtime-freeze",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/runtime-freeze.json",
+    "--output-root",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/cases"
+  ],
+  "case_safety_seconds": 120,
+  "fixture_only": false,
+  "environment": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "C",
+    "HOME": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/private-home",
+    "TMPDIR": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/outer/outer-case-2/tmp",
+    "JAXATARI_INSTALL_ROOT": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari"
+  },
+  "clock": "monotonic; deadline measured from immediately before Popen",
+  "automatic_retry": false,
+  "root": {
+    "pid": 36166,
+    "parent_pid": 36136,
+    "uid": 501,
+    "started_at": [
+      1792161676,
+      777770
+    ]
+  },
+  "evaluator_pgid": 36166,
+  "evaluator_exit_code": 0,
+  "deadline_reached": false,
+  "hardkill_performed": false,
+  "elapsed_seconds": 9.649255208001705,
+  "remaining_live_process_group_members": [],
+  "known_process_group_empty": true
+}

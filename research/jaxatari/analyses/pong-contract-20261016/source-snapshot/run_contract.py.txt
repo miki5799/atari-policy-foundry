@@ -1,0 +1,281 @@
+"""Trusted Root-only Pong diagnostic gates around public callbacks; stdlib only.
+
+No allocator, authority builder, Broker/Runtime/worker or CLI launcher exists here.
+Native use requires a separately frozen Root outer process supervisor. This local
+contract checks its pinned declaration; it does not itself preempt a blocked call.
+"""
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import time
+import types
+
+_spec=importlib.util.spec_from_file_location('exact_pong_preparation',Path(__file__).with_name('prepare.py'))
+pong_prepare=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(pong_prepare)
+
+REVISION='pong-root-scripted-public-semantics-v1'
+HELPER_COMMIT='87585956a85fe5298f0a2e0dcf86259b05bda6a0'
+HELPER_RELATIVE='research/jaxatari/diagnostics/kingkong_variation/loading_closure.py'
+CASES=tuple((f'pong-semantics-{name}',action) for name,action in pong_prepare.PROBES)
+ROLES=('Player','Opponent','Ball','PlayerScore','OpponentScore')
+FRAME_CEILING=192
+
+
+def need(value,message):
+    if not value:raise ValueError(message)
+def encoded(value):return json.dumps(value,sort_keys=True,indent=2,allow_nan=False).encode()+b'\n'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def integer(value,minimum=0,maximum=2**32-1):
+    need(type(value) is int and minimum<=value<=maximum,'Invalid typed integer');return value
+
+
+def regular(path,ceiling=32*1024**2):
+    path=Path(path)
+    need(path.is_absolute() and path.resolve(strict=True)==path and not path.is_symlink(),'Canonical input required')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        before=os.fstat(fd);need(stat.S_ISREG(before.st_mode) and before.st_size<=ceiling,'Nonregular or oversized input')
+        chunks=[];remaining=before.st_size
+        while remaining:
+            piece=os.read(fd,min(65536,remaining));need(piece,'Input shrank');chunks.append(piece);remaining-=len(piece)
+        after=os.fstat(fd);fields=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        need(not os.read(fd,1) and fields(before)==fields(after)==fields(path.lstat()),'Input changed while reading')
+        return b''.join(chunks)
+    finally:
+        original=sys.exc_info()[1]
+        try:os.close(fd)
+        except BaseException as error:
+            if original is None:raise
+            original.add_note('Input cleanup: '+type(error).__name__)
+
+
+def sealed(ref):
+    need(isinstance(ref,dict) and set(ref)=={'path','sha256'},'Exact sealed reference required')
+    raw=regular(ref['path']);need(sha(raw)==ref['sha256'],'Sealed input drift')
+    return json.loads(raw)
+
+
+def write(path,value):
+    raw=encoded(value);need(len(raw)<=2*1024**2,'Diagnostic record ceiling')
+    path=Path(path)
+    with path.open('xb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
+    descriptor=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(descriptor)
+    finally:
+        primary=sys.exc_info()[1]
+        try:os.close(descriptor)
+        except BaseException as error:
+            if primary is None:raise
+            primary.add_note('Record-directory cleanup: '+type(error).__name__)
+
+
+def observation(value):
+    need(isinstance(value,dict) and set(value)=={'objects','episode_step'},'Public observation shape differs')
+    integer(value['episode_step']);objects=value['objects'];need(isinstance(objects,list) and len(objects)==5,'Five public roles required')
+    need([o.get('category') for o in objects]==list(ROLES),'Public role ordering differs')
+    for index,obj in enumerate(objects):
+        need(set(obj)=={'category','x','y','width','height','hud','orientation','value'},'Public allowlist differs')
+        need(all(type(obj[k]) is int for k in ('x','y','width','height')) and obj['width']>=0 and obj['height']>=0,'Integer geometry required')
+        need(type(obj['hud']) is bool and obj['hud']==(index>=3) and obj['orientation'] is None,'HUD/orientation differs')
+        need((type(obj['value']) is int and obj['value']>=0) if index>=3 else obj['value'] is None,'Public value differs')
+    return json.loads(json.dumps(value))
+
+
+def public_buffers(source,exploration):
+    """Reconstruct the six revision2 exports from their actually read bound bytes."""
+    p=pong_prepare
+    pins={'revision':p.REVISION,'source_commit':source['source_commit'],
+          'foundation_commit':p.FOUNDATION,'native_commit':p.UPSTREAM_COMMIT,'native_sha256':p.NATIVE_PINS['src/jaxatari/games/jax_pong.py'],
+          'runtime_sha256':source['files'][str((p.BASE/'common/runtime.py').relative_to(p.ROOT))],
+          'projection_decoder_sha256':source['files'][str((p.BASE/'common/projection.py').relative_to(p.ROOT))]}
+    paths={name:p.HERE/name for name in ('AGENTS.md','RUN.md','TOOLS.md')}
+    paths.update({'GAME.md':p.BASE/'games/pong/GAME.md','environment.py':p.BASE/'template/environment.py','lab.py':p.BASE/'template/lab.py'})
+    result={}
+    for name,path in paths.items():
+        raw=regular(path);need(sha(raw)==source['files'].get(str(path.relative_to(p.ROOT))),'Public source buffer bridge drift')
+        if path.suffix=='.md':raw=raw.replace(b'{{PUBLIC_EXPLORATION_SEED}}',str(exploration).encode()).replace(b'{{SOURCE_PINS}}',p.encoded(pins).rstrip())
+        result[name]=raw
+    return result
+
+
+class Gate:
+    def __init__(self,authority_ref,*,clock=time.time):
+        self.authority_ref=authority_ref;self.clock=clock
+        self.authority=sealed(authority_ref);self.selection=sealed(self.authority['selection'])
+        self.allocation=sealed(self.authority['allocation']);self.base=sealed(self.selection['runtime_base'])
+        self.selection_identity=sha(encoded(self.selection))
+        self.validate();self.check(full=True)
+
+    def validate(self):
+        a,s,r=self.authority,self.selection,self.allocation
+        need(a.get('schema')==REVISION+'-authority' and s.get('schema')==REVISION,'Explicit selected Root contract required')
+        identifier=s.get('diagnostic_id');need(isinstance(identifier,str) and bool(identifier),'Diagnostic identity required')
+        need(all(v.get('diagnostic_id')==identifier for v in (a,r)),'Authority/allocation/run differs')
+        need(a.get('state')=='consumed-before-attempt' and r.get('state')=='consumed-before-attempt','Root allocation must already be claimed')
+        need(a.get('output_root')==s.get('output_root') and s['game']=='pong','Output/game differs')
+        need(a.get('attempt_receipt')==s.get('attempt_receipt') and isinstance(s.get('attempt_receipt'),str),'External once-only attempt path required')
+        need(s.get('source_identity') and s.get('native_source_identity'),'Explicit source identities required')
+        need(s.get('runtime_reuse')=='historical-loading-bytes-only-new-adapter-source-bridge','No old game qualification transfer')
+        need(s.get('maximum_native_frames')==r.get('maximum_native_frames')==FRAME_CEILING,'Exact finite ceiling required')
+        need(s.get('action_repeat')==4 and s.get('sticky_probability')==0 and s.get('startup_noop_frames')==0,'Action protocol differs')
+        need(s.get('cases')==[{'case_id':name,'action':action,'decisions_ceiling':8} for name,action in CASES],'Fixed case order required')
+        seed=integer(r.get('exploration_seed'));protected=r.get('protected_unused')
+        need(isinstance(protected,list) and len(protected)==2 and len({seed,*[integer(x) for x in protected]})==3,'DevelopmentFolds roles differ')
+        need(s.get('exploration_seed')==seed and r.get('intentional_same_seed_reuse') is True,'Declared reuse required')
+        need(pong_prepare.fold_metadata(s.get('development_folds'))=={'exploration':[seed],'validation-a':[[protected[0]]],'validation-b':[[protected[1]]]},'Matching private DevelopmentFolds required')
+        need(s.get('models')==0 and s.get('auth_imports')==0 and s.get('learners')==0 and s.get('finals') is False,'Diagnostic-only contract required')
+        need(s.get('case_safety_seconds')==120 and s.get('series_safety_seconds')==600,'Original safety ceilings differ')
+        start,deadline=s.get('original_start_epoch'),s.get('absolute_deadline')
+        need(all(type(v) in (int,float) and math.isfinite(v) for v in (start,deadline)) and 0<deadline-start<=600,'Original absolute deadline required')
+        need(a.get('absolute_deadline')==r.get('absolute_deadline')==deadline,'Deadline allocation differs')
+        need(a.get('control_plane') and set(a['control_plane'])=={'main_ledger','claimed_registry'},'Root control-plane seals required')
+        need(s.get('outer_supervisor') and set(s['outer_supervisor'])=={'path','sha256'},'Separate outer supervisor source pin required')
+        # No current Registry is created/claimed here. These are immutable claimed
+        # input byte references prepared by the trusted Root before execution.
+        for ref in a['control_plane'].values():sealed(ref)
+
+    def check(self,*,full=False):
+        need(sealed(self.authority_ref)==self.authority,'Root authority drift')
+        need(sealed(self.authority['selection'])==self.selection and sealed(self.authority['allocation'])==self.allocation,'Selection/allocation drift')
+        for ref in self.authority['control_plane'].values():sealed(ref)
+        s=self.selection
+        need(self.clock()<s['absolute_deadline'],'Original absolute deadline expired')
+        need(self.clock()>=s['original_start_epoch'],'Original start has not arrived')
+        need(sha(regular(s['outer_supervisor']['path']))==s['outer_supervisor']['sha256'],'Outer supervisor source drift')
+        manifest=sealed(s['capsule_manifest']);need(set(manifest)==set(pong_prepare.PUBLIC_FILES),'Six-file public manifest required')
+        capsule=Path(s['capsule'])
+        public=public_buffers(s['source_identity'],s['exploration_seed'])
+        for name,expected in manifest.items():
+            raw=regular(capsule/name)
+            need(sha(raw)==expected and raw==public[name],'Public capsule source drift')
+        if full:
+            need(pong_prepare.source_identity()==s['source_identity'],'Adapter source bridge drift')
+            need(pong_prepare.native_identity(s['native_source_identity']['source_root'])==s['native_source_identity'],'Native source drift')
+            need(sealed(s['runtime_base'])==self.base,'Historical loading record drift')
+            helper=s['loading_helper'];path=Path(helper['path']);raw=regular(path,2*1024**2)
+            need(helper.get('source_commit')==HELPER_COMMIT and helper.get('relative')==HELPER_RELATIVE,'Exact historical loading checker required')
+            need(raw==subprocess.check_output(['git','-C',helper['root'],'show',HELPER_COMMIT+':'+HELPER_RELATIVE]) and sha(raw)==helper['sha256'],'Loading checker source drift')
+            module=types.ModuleType('exact_pong_loading_bridge');module.__file__=str(path);exec(compile(raw,str(path),'exec'),module.__dict__)
+            loading=sealed({'path':self.base['loading_closure']['manifest_path'],'sha256':self.base['loading_closure']['manifest_sha256']})
+            module.verify_manifest(loading)
+            # Old qualification's chosen bytes/scope remain old. Current adapter
+            # sources are separately above, never assigned the historical ID.
+            for item in self.base['files']:need(module.file_sha(Path(item['path']))==item['sha256'],'Frozen base file drift')
+            external=self.base['external_library_closure'];sealed({'path':external['record_path'],'sha256':external['record_sha256']})
+            for name,item in external['external_load_paths'].items():
+                need(str(Path(name).resolve(strict=True))==item['resolved'] and module.file_sha(Path(item['resolved']))==item['sha256'],'External loader alias drift')
+        return self.selection_identity
+
+
+def budget(value):
+    keys=('charged_native_frames','execution_observed_native_frames','completed_native_frames',
+          'uncertain_reserved_native_frames','uncertain_settled_native_frames','uncheckpointed_settled_native_frames','uncertain_charged_native_frames')
+    need(isinstance(value,dict),'Authoritative budget snapshot required')
+    need(value.get('native_frame_budget')==FRAME_CEILING,'Original Broker frame ceiling differs')
+    return {key:integer(value.get(key)) for key in keys}
+
+
+def reconcile(value,reported):
+    need(value['charged_native_frames']==value['execution_observed_native_frames']==value['completed_native_frames']==reported,'Budget/trace mismatch')
+    need(not any(value[key] for key in value if key.startswith(('uncertain','uncheckpointed'))),'Uncertain budget cannot complete a case')
+
+
+def run(gate,make_public,read_budget):
+    """Run only the fixed public API cases inside a separately owned outer host.
+
+    make_public(case) returns unchanged Environment-compatible reset/step/close.
+    read_budget supplies the public authoritative Broker status. Neither object
+    is constructed/imported here. Qualifiers pass synthetic callbacks only.
+    """
+    gate.check(full=True);s=gate.selection;output=Path(s['output_root'])
+    need(output.is_absolute() and not output.exists() and not output.is_symlink(),'New retained output required')
+    need(output.parent.resolve(strict=True)==output.parent and output.parent.is_dir(),'Canonical output parent required')
+    attempt=Path(s['attempt_receipt'])
+    need(attempt.is_absolute() and attempt.parent.resolve(strict=True)==attempt.parent and not attempt.is_relative_to(output),'Attempt must be outside output in canonical existing parent')
+    write(attempt,{'schema':REVISION+'-attempt','authority':gate.authority_ref,'selection_identity':gate.selection_identity})
+    output.mkdir(exist_ok=False)
+    report={'schema':REVISION+'-result','diagnostic_id':s['diagnostic_id'],'state':'in-progress','cases':[],
+            'reported_native_frames':0,'pending_native_frame_ceiling':0,'actual_native_frames_exact':None,
+            'models':0,'auth_imports':0,'learners':0,'finals':False,'selection_identity':gate.selection_identity}
+    public=None;primary=None
+    try:
+        initial=budget(read_budget());report['initial_budget']=initial
+        need(all(v==0 for v in initial.values()),'Fresh diagnostic accounting required')
+        for case_id,action in CASES:
+            gate.check(full=True);started=gate.clock();case_deadline=min(s['absolute_deadline'],started+120)
+            case={'case_id':case_id,'action':action,'state':'in-progress','rows':[],'reported_native_frames':0,'return':0.0}
+            report['cases'].append(case)
+            def before():
+                gate.check();need(gate.clock()<case_deadline,'Case safety deadline expired')
+            before();public=make_public(case_id)
+            before();case['reset_observation']=observation(public.reset(seed=s['exploration_seed'],max_decisions=8))
+            need(case['reset_observation']['episode_step']==0,'Reset clock differs')
+            previous=case['reset_observation']
+            for decision in range(8):
+                before();need(report['reported_native_frames']+4<=FRAME_CEILING,'Finite frame ceiling exhausted')
+                write(output/(case_id+'-before-%d.json'%decision),{'case_id':case_id,'decision':decision,'reserved_effect_ceiling':4,'reported_prefix':report['reported_native_frames']})
+                report['pending_native_frame_ceiling']=4
+                row=public.step(action)
+                frames=integer(row.get('native_frames'),1,4)
+                # Once validated, observed producer counters survive later parse,
+                # deadline/reporting failures. They do not prove global exactness.
+                report['reported_native_frames']+=frames;case['reported_native_frames']+=frames
+                report['pending_native_frame_ceiling']=0
+                need(type(row.get('terminated')) is bool and type(row.get('truncated')) is bool,'Typed end class required')
+                need(not(row['terminated'] and row['truncated']),'Conflicting end class')
+                reward=row.get('reward');need(type(reward) in (int,float) and math.isfinite(reward),'Finite reward required')
+                clean={'observation':observation(row['observation']),'next_observation':observation(row['next_observation']),
+                       'native_frames':frames,'reward':reward,'terminated':row['terminated'],'truncated':row['truncated'],
+                       'termination_reason':row.get('termination_reason'),'action':integer(row.get('action'),0,17),
+                       'episode_native_frames':integer(row.get('episode_native_frames'))}
+                need(clean['action']==action,'Returned action differs')
+                need(clean['observation']==previous and clean['next_observation']['episode_step']==decision+1,'Public trajectory clock/continuity differs')
+                before_score=previous['objects'][3]['value']-previous['objects'][4]['value']
+                after_score=clean['next_observation']['objects'][3]['value']-clean['next_observation']['objects'][4]['value']
+                need(reward==after_score-before_score,'Reward/HUD score delta differs')
+                natural=max(o['value'] for o in clean['next_observation']['objects'][3:])>=21
+                need(clean['terminated']==natural,'Public match end differs')
+                need(clean['truncated']==(decision==7 and not natural),'Decision guard differs')
+                need(clean['episode_native_frames']==case['reported_native_frames'],'Episode frame clock differs')
+                expected_reason='game_over' if natural else 'decision_guard' if clean['truncated'] else None
+                need(clean['termination_reason']==expected_reason and (frames==4 or natural),'End reason/frame count differs')
+                case['rows'].append(clean);case['return']+=reward
+                previous=clean['next_observation']
+                before()
+                if row['terminated'] or row['truncated']:break
+            closing=public;public=None;closing.close()
+            case['state']='natural_game_over' if case['rows'][-1]['terminated'] else 'diagnostic_horizon'
+            case['budget']=budget(read_budget())
+            reconcile(case['budget'],report['reported_native_frames'])
+            gate.check(full=True)
+        report['state']='completed-finite-diagnostic';report['actual_native_frames_exact']=report['reported_native_frames']
+        return report
+    except BaseException as error:
+        primary=error;report['state']='failed-retained';report['error_type']=type(error).__name__;raise
+    finally:
+        errors=[]
+        if public is not None:
+            try:public.close()
+            except BaseException as error:errors.append('public-close:'+type(error).__name__)
+        try:
+            report['last_budget_snapshot']=budget(read_budget())
+            if primary is None:reconcile(report['last_budget_snapshot'],report['reported_native_frames'])
+        except BaseException as error:errors.append('budget-snapshot:'+type(error).__name__)
+        try:gate.check(full=True)
+        except BaseException as error:errors.append('post-gate:'+type(error).__name__)
+        if errors:
+            report['actual_native_frames_exact']=None;report['secondary_errors']=errors
+            if primary is None:report['state']='failed-retained'
+        try:write(output/'result.json',report)
+        except BaseException as error:
+            if primary is not None:primary.add_note('Result reporting: '+type(error).__name__)
+            else:raise
+        if errors:
+            if primary is not None:primary.add_note('Diagnostic cleanup: '+','.join(errors))
+            else:raise RuntimeError('Diagnostic cleanup failed: '+','.join(errors))

@@ -1,0 +1,24 @@
+{
+  "actual_native_frames": 128,
+  "all_reserved_seeds": [
+    100001803,
+    100001804,
+    100001805
+  ],
+  "at": "2026-10-16T11:39:22.107737+00:00",
+  "existing_lock_exclusive": true,
+  "main_terminal_commit_pending": true,
+  "next_seed": 100001806,
+  "protected_reserved_unused_seeds": [
+    100001804,
+    100001805
+  ],
+  "registry_after_sha256": "b149eaa0ecfbd604140e4bd32010244c4f5f37172f82db2803c4a49a55a17908",
+  "registry_before_sha256": "8f8f1b854846d5ad0e29ddfd5d798ac7be87dc127f5c20a66cf642920a5c2bab",
+  "root_review_sha256": "3cf0ffb9b0754f86b7d71675154e86df2a44fc3b12c72590a3d0c781fc5f03d2",
+  "run_count": 147,
+  "schema": "root-local-diagnostic-terminal-registry-v1",
+  "sealed_inputs_verified_before_terminal_mutation": true,
+  "status": "consumed-terminal",
+  "uncertain_native_frames": 0
+}

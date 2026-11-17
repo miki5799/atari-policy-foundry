@@ -1,0 +1,312 @@
+{
+  "accepted_o17_reference": [
+    "db09e70",
+    "a690521",
+    "920dda5"
+  ],
+  "actual_game_frames": 0,
+  "actual_reservations": 0,
+  "auth_imports": 0,
+  "base_telemetry": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "errors": [],
+  "facts": {
+    "broker": {
+      "committed": {
+        "admission_after_reopen": {
+          "admitted_event_slots": 17,
+          "charged_max_event_bytes": 278528,
+          "observed_log_bytes": 13928,
+          "streams": 2,
+          "unused_slots_refunded": false
+        },
+        "admission_before": {
+          "admitted_event_slots": 9,
+          "charged_max_event_bytes": 147456,
+          "observed_log_bytes": 6218,
+          "streams": 1,
+          "unused_slots_refunded": false
+        },
+        "budget": {
+          "broker_close_errors": [],
+          "broker_database_bytes": 65536,
+          "broker_state_contract": "a3.2-durable-storage-v1",
+          "charged_native_frames": 4,
+          "completed_native_frames": 4,
+          "development_folds": {
+            "exploration": {
+              "reusable": true,
+              "seeds": [
+                0
+              ]
+            },
+            "validation-a": {
+              "folds_consumed": 1,
+              "folds_remaining": 0,
+              "folds_total": 1
+            },
+            "validation-b": {
+              "folds_consumed": 0,
+              "folds_remaining": 1,
+              "folds_total": 1
+            }
+          },
+          "durable_checkpoint_failed": false,
+          "durable_receipt_bytes": 1770,
+          "durable_receipts": 1,
+          "execution_observed_native_frames": 4,
+          "native_frame_budget": 120,
+          "public_history_byte_budget": 536870912,
+          "public_history_bytes": 500,
+          "public_history_native_frames": 4,
+          "resource_contract": "native-frames-primary-wall-safety-v1",
+          "seconds_remaining": 59.967869997024536,
+          "storage_contract": {
+            "checkpoint_bytes": 536870912,
+            "database_bytes": 3221225472,
+            "history_branches": 4096,
+            "history_bytes": 536870912,
+            "history_rows": 4216,
+            "learning_frame_ceiling": 120,
+            "ledger_reservations": 120,
+            "receipt_bytes": 1073741824,
+            "receipts": 16504,
+            "request_raw_bytes": 300000,
+            "response_raw_bytes": 314572800,
+            "schema": "foundry-bounded-storage-v1"
+          },
+          "telemetry_failure_type": null,
+          "uncertain_charged_native_frames": 0,
+          "uncertain_reserved_native_frames": 0,
+          "uncertain_settled_native_frames": 0,
+          "uncheckpointed_settled_native_frames": 0
+        },
+        "consumed_fold": 1,
+        "native_repeat_effect": 0,
+        "public_toy_units": 4,
+        "reply_ok": true,
+        "same_absolute_deadline": true
+      },
+      "settled_gap": {
+        "admission_after_reopen": {
+          "admitted_event_slots": 17,
+          "charged_max_event_bytes": 278528,
+          "observed_log_bytes": 12320,
+          "streams": 2,
+          "unused_slots_refunded": false
+        },
+        "admission_before": {
+          "admitted_event_slots": 9,
+          "charged_max_event_bytes": 147456,
+          "observed_log_bytes": 4619,
+          "streams": 1,
+          "unused_slots_refunded": false
+        },
+        "budget": {
+          "broker_close_errors": [],
+          "broker_database_bytes": 65536,
+          "broker_state_contract": "a3.2-durable-storage-v1",
+          "charged_native_frames": 4,
+          "completed_native_frames": 0,
+          "development_folds": {
+            "exploration": {
+              "reusable": true,
+              "seeds": [
+                0
+              ]
+            },
+            "validation-a": {
+              "folds_consumed": 1,
+              "folds_remaining": 0,
+              "folds_total": 1
+            },
+            "validation-b": {
+              "folds_consumed": 0,
+              "folds_remaining": 1,
+              "folds_total": 1
+            }
+          },
+          "durable_checkpoint_failed": false,
+          "durable_receipt_bytes": 538,
+          "durable_receipts": 1,
+          "execution_observed_native_frames": 4,
+          "native_frame_budget": 120,
+          "public_history_byte_budget": 536870912,
+          "public_history_bytes": 0,
+          "public_history_native_frames": 0,
+          "resource_contract": "native-frames-primary-wall-safety-v1",
+          "seconds_remaining": 59.98193383216858,
+          "storage_contract": {
+            "checkpoint_bytes": 536870912,
+            "database_bytes": 3221225472,
+            "history_branches": 4096,
+            "history_bytes": 536870912,
+            "history_rows": 4216,
+            "learning_frame_ceiling": 120,
+            "ledger_reservations": 120,
+            "receipt_bytes": 1073741824,
+            "receipts": 16504,
+            "request_raw_bytes": 300000,
+            "response_raw_bytes": 314572800,
+            "schema": "foundry-bounded-storage-v1"
+          },
+          "telemetry_failure_type": null,
+          "uncertain_charged_native_frames": 4,
+          "uncertain_reserved_native_frames": 0,
+          "uncertain_settled_native_frames": 4,
+          "uncheckpointed_settled_native_frames": 0
+        },
+        "consumed_fold": 1,
+        "native_repeat_effect": 0,
+        "public_toy_units": 0,
+        "reply_ok": false,
+        "same_absolute_deadline": true
+      }
+    },
+    "capture": {
+      "generations": [
+        {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": null,
+          "generation_start_offsets": [
+            0,
+            0
+          ],
+          "prior_capture_prefix_complete": null,
+          "status": "drained",
+          "stderr_bytes": 3,
+          "stdout_bytes": 20
+        },
+        {
+          "complete_provider_transport": null,
+          "drain_threads_stopped": true,
+          "error_type": "TelemetryQuotaError",
+          "generation_start_offsets": [
+            20,
+            3
+          ],
+          "prior_capture_prefix_complete": false,
+          "status": "failed_prefix_incomplete",
+          "stderr_bytes": 5,
+          "stdout_bytes": 32
+        }
+      ],
+      "native_cli": false,
+      "retained_stderr": 5,
+      "retained_stdout": 32,
+      "third_start_refused": true
+    },
+    "cas": {
+      "after": {
+        "admitted_event_slots": 11,
+        "charged_max_event_bytes": 180224,
+        "observed_log_bytes": 1477,
+        "streams": 2,
+        "unused_slots_refunded": false
+      },
+      "authority_ownership": "mocked; actual canonical files and flock CAS",
+      "before": {
+        "admitted_event_slots": 8,
+        "charged_max_event_bytes": 131072,
+        "observed_log_bytes": 1477,
+        "streams": 1,
+        "unused_slots_refunded": false
+      },
+      "claimants": 2,
+      "losers_before_broker_popen": 1,
+      "old_generation_archived": true,
+      "winners": 1
+    },
+    "cleanup": {
+      "cleanup_error_retained": [
+        "RuntimeError"
+      ],
+      "known_tracker_used": true,
+      "original_error_preserved": true,
+      "root_already_exited": true
+    },
+    "deadline": {
+      "broker_closed": true,
+      "capture_closed": true,
+      "clock_after_restore": 11,
+      "initial_clock": 9,
+      "native_starts": 0,
+      "original_deadline": 10
+    },
+    "seal": {
+      "broker_starts": 0,
+      "capacity_refused_before_cas": true,
+      "mutated_original_files_refused": 5,
+      "ownership_authority": "mocked; no OS closure proof"
+    },
+    "selection": {
+      "automatic_final_routes": 0,
+      "composition_fields": [
+        18,
+        22,
+        26
+      ],
+      "drift_before_cli_auth": [
+        "resume_contract",
+        "resume_source_closure",
+        "ownership_contract",
+        "ownership_source_closure"
+      ],
+      "private_capsule_export": false
+    },
+    "temporary": {
+      "existing_owner_unchanged": true,
+      "existing_unresolved_temporary_unchanged": true,
+      "original_eexist_preserved": true
+    }
+  },
+  "failures": [],
+  "limitations": [
+    "No native CLI resume qualification at this source.",
+    "No natural/unknown process closure or automatic final eligibility.",
+    "Interrupted capture prefix explicitly incomplete.",
+    "No exclusive host disk reservation, full private byte closure or lossless uncertain rest-budget claim."
+  ],
+  "model_requests": 0,
+  "native_cli_probes": 0,
+  "preserved_source_hashes": {
+    "broker.py": "33ac064cdaf0dddca8ef49d20c3aed5b1afaa5b235da281ced1212ca47a2f41c",
+    "durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+    "evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+    "experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+    "learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+    "learner_runtime.py": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+    "learner_session.py": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+    "process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+    "result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+    "scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+    "storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891"
+  },
+  "provider_requests": 0,
+  "schema": "a32-controlled-learning-local-qualification-v1",
+  "scope": "Actual Python byte subprocesses, cumulative file capture, SQLite ToyRuntime, sealed metadata and flock CAS; authority/OS ownership explicitly mocked for CAS/error tests.",
+  "selected_tests": [
+    "test_cumulative_native_bytes_actual_local_process",
+    "test_deadline_after_restore_before_native_popen",
+    "test_exactly_one_cas_winner_and_cumulative_admission",
+    "test_existing_unresolved_temporary_is_preserved",
+    "test_explicit_composition_closure_and_no_final_route",
+    "test_original_broker_receipt_replay_and_uncertain_gap",
+    "test_root_exit_cleanup_and_original_failure_preserved",
+    "test_sealed_prefix_drift_and_capacity_refuse_before_cas"
+  ],
+  "source_commit": "0d8db108ec97cf4e10d7975e58b4b3f5ae875337",
+  "source_hashes": {
+    "research/jaxatari/scaffolds/common/natural_exit.py": "db35c4f106fab83f3ed0c65f98351afaa3603e41abda70f48edddcf5f6529270",
+    "research/jaxatari/scaffolds/common/production_resume.py": "d3d9c9cbe72e62079abc0579e7fdb416b8494d54c46e26f81fb7f4d2bdcdb908",
+    "research/jaxatari/scaffolds/common/supervisor.py": "5279a7b3820873256b8a790bd9be52c55705d8d8de40b46b4ffa942204b1c271",
+    "research/jaxatari/scaffolds/common/telemetry_capture.py": "15aac1d9189be55e10673e84ffa60c752c226bb536d33f71c387e9d55dab7faf",
+    "research/jaxatari/scaffolds/common/telemetry_contract.py": "b5136e67170492b78db58cacb93208608ce5f51881807b6d07b327f49f1bc121",
+    "research/jaxatari/scaffolds/controlled_learning_checks/CONTRACT.md": "31234ddecc1d3c7b501b1502d82f6373370a1e4ed89db8605d161f3124d01aa5",
+    "research/jaxatari/scaffolds/controlled_learning_checks/qualify.py": "652e912a5a1cca23020780715cdf857f15e4d9346ee257693f61aea2122e39a1",
+    "research/jaxatari/scaffolds/controlled_learning_checks/test_composition.py": "03cc07062d48329b0b1ed9fcce4320e2cf08679a9635e1b97104495c54adcc20",
+    "research/jaxatari/scaffolds/prepare.py": "3df4bead99d30b8248fb9be0d0fe08746b1b29eb32900e80f7016911f1fa17e8"
+  },
+  "status": "passed",
+  "tests_run": 8
+}

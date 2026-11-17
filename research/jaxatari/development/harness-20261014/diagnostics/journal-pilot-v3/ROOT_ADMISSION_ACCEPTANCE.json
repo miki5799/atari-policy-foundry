@@ -1,0 +1,55 @@
+{
+  "schema": "root-journal-v3-reservation-admission-acceptance-v1",
+  "at": "2026-10-16T16:55:00.950120+00:00",
+  "status": "reserved-unused-metadata-admission-accepted-no-run-authority",
+  "actual_allocator_exit": 0,
+  "actual_allocator_invocations": 1,
+  "main_reservation_commit": "c231e1f9ac0c9167fe19ab71404ad5be1719d903",
+  "ledger_sha256": "1b31ff8937e0817a30215e225337302e9fe66017dc781cf948f0b2d41f42d022",
+  "registry_at_reservation_sha256": "88b8949e8d740c953cf3812503dce593f44d80fadeaffbe84b3da780567dbf69",
+  "independent_readback": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ALLOCATION_INDEPENDENT_READBACK.json",
+    "sha256": "512ccec14462d0897fd653f4465e67708a321065f6f1100475fe6d740fb025b4",
+    "bytes": 10677
+  },
+  "main_receipt": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_MAIN_RESERVATION.json",
+    "sha256": "095b61a2dbdb884ec0b13f9407b649ecabfca3f843fdf4976d5d1c3470669e33",
+    "bytes": 1698
+  },
+  "actual_check_prepared": {
+    "invocations": 1,
+    "actual_exit_code": 0,
+    "wall_time_seconds": 1.139424,
+    "retained_result": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PASSIVE_ADMISSION_READBACK.json",
+      "sha256": "8839a187a26ca350f362964c6634a67463434e05adea44dcab47c64a49ad7f5a",
+      "bytes": 1108
+    },
+    "six_bindings_match": true,
+    "scope": "Actual existing passive check-prepared with actual SH-read Registry bytes and committed Main receipt; not a learner/Runtime/Game test"
+  },
+  "series_readiness": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_SERIES_READINESS.json",
+    "sha256": "f05cefd72fdea10b64941ee38617f3688dbffb59289410c13e42bb16f093416e",
+    "bytes": 8453
+  },
+  "productive_export_review_commit": "0ed124257effb5650e56c5cbbd774236d0ebcf8f",
+  "export_decision": "Explicit concrete six-Learner export question presented; no answer at this cut. O20-specific consent is not reused.",
+  "execution_authorized": false,
+  "provider_export_authorized": false,
+  "actual_effects": {
+    "new_registry_records": 6,
+    "distinct_private_starts_reserved": 12,
+    "models": 0,
+    "auth_imports": 0,
+    "learners": 0,
+    "learning_frames": 0,
+    "final_frames": 0
+  },
+  "limitations": [
+    "Old 149-row preservation is confirmed by executed pinned deepcopy/assert/CAS mutator; independent complete before buffer not retained",
+    "Finite selected loading and component native/Toy qualification do not replace actual Supervisor/learner/final outcomes",
+    "Fresh per-slot source/loading/disk/Root authority and actual terminal reconciliation still apply at actual dispatch"
+  ]
+}

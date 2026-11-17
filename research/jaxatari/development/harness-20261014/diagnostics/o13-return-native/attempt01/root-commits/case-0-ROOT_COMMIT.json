@@ -1,0 +1,19 @@
+{
+  "schema": "seaquest-return-case-root-commit-v1",
+  "status": "committed",
+  "contract_id": "seaquest-return-skill-v1",
+  "index": 0,
+  "pair": 0,
+  "mode": "original",
+  "seed": 100001796,
+  "result_sha256": "426a5b51f84eef3728d09564093fdfb166855d035ce6eaf069abe8e87f483c07",
+  "child_exit_code": 0,
+  "known_worker_closure": true,
+  "leaf_result_write_acknowledged": true,
+  "source_runtime_postcheck_passed": true,
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "runtime_manifest_sha256": "5ade945670bf6d583b81861e57298ab1649529561b53ef37161ae314317c4369",
+  "root_authority_sha256": "3726002a8d7a2de718bc35b354f159ea5dce92eec2cdba3c9e22d3c2481b17e7",
+  "leaf_write_ack_sha256": "97285d654537b05b9d658abe40665197618bbc710aff321c8a2de8b1a13a6dd7",
+  "postfreeze_receipt_sha256": "e8cf23fde81868e44dc4bf95cc2b963451748f2409779e9e0625a511e09d7cd5"
+}

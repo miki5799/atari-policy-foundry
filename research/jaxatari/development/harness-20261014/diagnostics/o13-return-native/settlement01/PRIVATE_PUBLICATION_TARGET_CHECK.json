@@ -1,0 +1,9 @@
+{
+  "at_utc": "2026-10-16T14:44:04.488426+00:00",
+  "remote": "github-review",
+  "remote_url": "https://github.com/miki5799/atari-policy-foundry.git",
+  "nameWithOwner": "miki5799/atari-policy-foundry",
+  "isPrivate": true,
+  "viewerPermission": "ADMIN",
+  "scope": "Read-only gh repo view and git remote get-url verified. Publication applies to the explicitly authorized documentation branch only; no Main/runtime/dashboard push."
+}

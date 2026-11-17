@@ -1,0 +1,56 @@
+"""Actual Foundation Broker/mailbox/SQLite with the explicit ToyRuntime only."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import time
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fixture import ToyRuntime, broker_module
+
+
+def main(config_path):
+    config = json.loads(config_path.read_bytes())
+    assert config['allocation'] == 'synthetic-unallocated-no-shared-registry'
+    module = broker_module()
+    import storage_contract as storage
+    ToyRuntime.fail_after_effect = config['mode'] == 'post-effect'
+    broker = module.Broker(config['capsule'], config['private'], config['deadline'], 12,
+        game='explicit-local-arithmetic-only', development_folds={
+            'exploration': [0], 'validation-a': [[1]], 'validation-b': [[2]]},
+        durable=True, runtime_identity=config['source_identity'], storage_contract=storage.profile(12))
+    private = Path(config['private'])
+    def snapshot():
+        value = broker.status()
+        value.update(actual_game_frames=0, synthetic_units=True,
+            toy_step_calls=broker.runtime.total_decisions,
+            history_rows=broker.experiments.history_rows,
+            receipt_rows=broker.durable.receipt_count)
+        return value
+    primary = None
+    try:
+        module.write_json(private / 'ready.json', snapshot())
+        while not (private / 'stop').exists():
+            if time.time() >= config['deadline']:
+                raise TimeoutError('Original 60-second case deadline reached')
+            if broker.poll_once():
+                module.write_json(private / 'budget.json', snapshot())
+            time.sleep(.002)
+        module.write_json(private / 'before-close.json', snapshot())
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        try:
+            broker.close()
+            module.write_json(private / 'closed.json', broker.status())
+        except BaseException as cleanup:
+            if primary:
+                primary.add_note('Broker cleanup: ' + type(cleanup).__name__)
+            else:
+                raise
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    main(parser.parse_args().config)

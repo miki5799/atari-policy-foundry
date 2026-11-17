@@ -1,0 +1,22 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:38:56.185777+00:00",
+  "imports": [
+    {
+      "commit": "b74df853c4ca9d338ca611fafb6e59cbacc145de",
+      "directory": "research/jaxatari/analyses/o13-reused-development-consumption-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "318c5f78833ec512d13f70518b90d94e4422007a590ad6641c643bad06387d5d",
+          "bytes": 198
+        },
+        "REVIEW.json": {
+          "sha256": "5393c3009952e192a8b94f35ece426bf9719f9458a08225499e6344248b8bda8",
+          "bytes": 13925
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

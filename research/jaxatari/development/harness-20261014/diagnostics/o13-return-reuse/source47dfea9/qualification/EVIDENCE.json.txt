@@ -1,0 +1,115 @@
+{
+  "schema": "o13-return-skill-pure-qualification-v1",
+  "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+  "base_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "proposal_corrected_source": "bacdffb6f4c859b7cabc325ec2d7b6f1b854d5b3",
+  "independent_oracle_commit": "2c9979a9fa36d96aaaf9c8ac8f6f307fe31c3a97",
+  "oracle_sha256": "e13cb5514698109f6f821c8aac6709e5902985afab94f074d4a13cd641ebd831",
+  "source_closure_sha256": "86a92a7a4da08a878d4e55fcf0446b190505866ad2bb8b9ebceaa322c74ddfdc",
+  "execution": {
+    "returncode": 0,
+    "elapsed_seconds": 0.5120408535003662,
+    "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+    "native_frames": 0,
+    "sdk_models_auth_registry": 0,
+    "stdout_sha256": "89b9d10e4882bfb4c2a993146ebbb6210fa3f7e00561b2000b94b2f3267981f3",
+    "stderr_sha256": "a51f567d9d5dc89cedd3ec0541a537323a193031d1f0f18eb6ac90ba613a3cba"
+  },
+  "asserted_results": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "actual_policy_calls": 0,
+    "actual_runtime_imports": 0,
+    "native_frames": 0,
+    "models_auth_sdk_registry": 0,
+    "forbidden_implementation_modules_loaded": [],
+    "scope": "Pure source/observer/canned metadata callbacks only"
+  },
+  "historical_oracle_agreement": {
+    "cases": 2,
+    "public_inputs_each": 4096,
+    "events": 17,
+    "outcomes": {
+      "success": 13,
+      "life_loss": 3,
+      "expiry": 1
+    },
+    "fields_asserted": [
+      "activation_input",
+      "outcome",
+      "end_transition",
+      "window_transitions",
+      "minimum_public_refill_patrol_gap",
+      "surface_sample_count",
+      "missing_player_count"
+    ],
+    "skill_calls_in_new_game": 0,
+    "new_utility_measured": false
+  },
+  "fault_scope": {
+    "confirmed_terminal_partial_repeat": 2,
+    "failed_step_confirmed_frames": 0,
+    "failed_step_uncertain_upper_bound": 4,
+    "primary_error_survives_close_and_persistence": true,
+    "confirmed_return_survives_close_or_observer_error": true,
+    "unknown_close_blocks_next_case": true,
+    "expired_admission_calls_factories": false,
+    "null_paired_delta": 0,
+    "incomplete_paired_delta": null,
+    "real_toy_or_game_backend": false
+  },
+  "unchanged_selected_source_trees": {
+    "research/jaxatari/scaffolds": "git diff base..source empty",
+    "research/jaxatari/policy_process.py": "git diff base..source empty",
+    "research/jaxatari/policy_worker.py": "git diff base..source empty"
+  },
+  "source_files": {
+    "collector.py": {
+      "bytes": 21591,
+      "sha256": "cf1bb62443ef2530d339d228ee2d2434b8796ff77c5f369e724175f45d878f77"
+    },
+    "observer.py": {
+      "bytes": 4932,
+      "sha256": "7e9cd23991078dbd67b1f1bf00ab3055d41dbee49a6e3339c8b039606f312411"
+    },
+    "qualify_pure.py": {
+      "bytes": 13279,
+      "sha256": "1068d320f7f90839012df196f38404e62b4191cdcb023aad16facf50772914ed"
+    },
+    "CONTRACT.md": {
+      "bytes": 8799,
+      "sha256": "3472fd97d2213f160e870d4a9d04b97ca9f42c0afe54b52aeb9b5747dfc42405"
+    },
+    "contract.json": {
+      "bytes": 1946,
+      "sha256": "e93bbd30540637f3df0a6a1b3c8f6ad84ac40d50081dc9ec3e3688471c293fbb"
+    },
+    "original_policy.py": {
+      "bytes": 6955,
+      "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3"
+    },
+    "bypass_policy.py": {
+      "bytes": 6139,
+      "sha256": "48c1d5b2c30fe1431105e848be5fb924b3d7bca997959b92a6f06c394b2462a8"
+    },
+    "SOURCE_CLOSURE.json": {
+      "bytes": 3134,
+      "sha256": "86a92a7a4da08a878d4e55fcf0446b190505866ad2bb8b9ebceaa322c74ddfdc"
+    }
+  },
+  "raw_output": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-20261016-pure-attempt01",
+  "limits": [
+    "Pure checks, not real PolicyProcess/Runtime/OS qualification",
+    "No Rootclaim/authority/registry/loading supervisor composition performed",
+    "No actual ablation trajectories or utility measured",
+    "No O13 closure from this source/pure stage",
+    "No repeated test or automatic retry"
+  ],
+  "post_test_read_only_peer_findings": [
+    "After-write result persistence error may leave stale positive next_case_allowed in file; separate actual Root commit boundary required",
+    "Technical completion must fail on worker/result errors while confirmed gameplay stays valid; pure worker-close failure is cleanup, not reporting",
+    "Implicit gzip/progress __exit__ may replace body primary exception; preserve stream close errors separately"
+  ],
+  "source_accepted_for_native": false
+}

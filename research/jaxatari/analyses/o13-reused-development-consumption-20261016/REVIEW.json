@@ -1,0 +1,281 @@
+{
+  "schema": "o13-reused-development-consumption-snapshot-v1",
+  "curated_at_utc": "2026-10-16T14:37:19.996197+00:00",
+  "verdict": "intentionally-reused-development-not-fresh",
+  "selected_diagnostic": {
+    "collector_source": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+    "cases": [
+      {
+        "index": 0,
+        "mode": "original",
+        "seed": 100001796
+      },
+      {
+        "index": 1,
+        "mode": "bypass",
+        "seed": 100001796
+      },
+      {
+        "index": 2,
+        "mode": "bypass",
+        "seed": 100001797
+      },
+      {
+        "index": 3,
+        "mode": "original",
+        "seed": 100001797
+      }
+    ],
+    "maximum_native_frames": 65536,
+    "new_seeds": [],
+    "final_seeds": [],
+    "new_models_auth_learners": 0
+  },
+  "canonical_main_snapshot": {
+    "commit": "6abebd068ad24baf4fab61bd85efdb4726ca7b0c",
+    "ledger_path": "consolidation/CONSUMED_PANELS.json",
+    "bytes": 695193,
+    "sha256": "6f117bb89c5846c8241f31448864006a3c6122d544fa9d339c65dcdd844b2950",
+    "imported_refs": {
+      "bytes": 3303,
+      "sha256": "c88054f6744f11a6cfb7736a075c371a2ca6859383cf8d133cbb0922b32e2a78"
+    },
+    "previous_actual_use": {
+      "date": "2026-10-15",
+      "kind": "local-existing-policy-mechanism-diagnosis",
+      "status": "completed",
+      "binding_sha256": "37d3f3ce5f2798736368386f7ca31e49ad049335ecaeb84b0fa2781ab7b4397a",
+      "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+      "seeds": [
+        100001796,
+        100001797
+      ],
+      "evaluation_seeds": [],
+      "maximum_total_native_frames": 131072,
+      "native_frames_consumed": 104870,
+      "model_inferences": 0,
+      "new_learner_runs": 0,
+      "reservation_registry_record": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+      "reserved_at": "2026-10-15T11:23:10.551288+00:00",
+      "reservation_sha256": "b80350de61a3fef0843c9d5567f90159d0c728bc03792a67ebb9106e4da7c0f1",
+      "runtime_freeze_sha256": "29d53305377920bcbf27695bb27bdb6af825f784a7dfc8099f5d12afdde4b423",
+      "evidence": "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair",
+      "limitations": "Two starts paired intentionally across original/candidate; four serial32768-frame maxima; no independent learner or superiority claim. All failures retained; no retry or seed substitution.",
+      "completed_native_frames": 104870,
+      "uncertain_native_frames": 0,
+      "finished_at": "2026-10-15T11:29:54.257599+00:00",
+      "analysis_sha256": "0b1282fcbf3b41db54cca9b18ff82dec65e88ed6eeb425509317f834e9d32106",
+      "post_execution_identity_sha256": "6ac6ed5d370451df95f94deb2c1274b79440bf44b6fff8c9d45b6636c11219bf",
+      "outcome": "Public moving-shark-dependent action change reproduced before trajectory divergence; no demonstrated avoidance advantage in the predeclared first80-decision windows; paired total-return directions conflict.",
+      "initial_analysis_sha256": "acf9dbb947e99b9b878c2421e801de2ae78b4478a887c8cf432093570d5b2467"
+    },
+    "current_o13_preparation": {
+      "date": "2026-10-16",
+      "kind": "read-only-original-criteria-audit-and-local-o13-component-preparation",
+      "evidence": "research/jaxatari/development/harness-20261014/reports/REPORT_012.md",
+      "status_index": "research/jaxatari/development/harness-20261014/status.json",
+      "point_count": 27,
+      "verified_items_in_scope": 23,
+      "open_items": 4,
+      "newly_verified": [],
+      "native_frames_consumed": 0,
+      "new_seed_reservations": 0,
+      "new_execution_reservations": 0,
+      "model_inferences": 0,
+      "auth_imports": 0,
+      "new_learner_runs": 0,
+      "sdk_sessions": 0,
+      "initial_pure_checks_source1834": 11,
+      "corrected_targeted_groups_source47d": 3,
+      "corrected_canned_collector_calls": 4,
+      "joint_full_suite_on_corrected_source": false,
+      "original_criteria_audit_commit": "6819dd4c84fe0fb63e60b56d23a931cd63031e02",
+      "o13_component_source": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "o13_component_evidence": "bf415e7c5f918cd21a7df25dcde99e9030cf6681",
+      "o13_component_peer": "3124750ce578558bd572e33056afffb4c0ddc689",
+      "prospective_native_ceiling_not_a_reservation": 65536,
+      "limits": "Historical17-event Publicoracle and pure callbacks are not new gameplay or measuredutility. Actual native source/loading/outer/Rootauthority and declared reuse reservation remain future. Original test pins and3peerfindings preserved; no new models/auth/learners/finals. O01/O02/O20user-deferred, O13stillopen; full goal active."
+    }
+  },
+  "registry_snapshot_before_new_allocation": {
+    "observed_at_utc": "2026-10-16T14:33:23.958429+00:00",
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "lock_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock",
+    "lock_mode": "LOCK_SH on existing O_RDONLY descriptor; no create, initialization or writes",
+    "bytes": 161886,
+    "sha256": "0c4ebb36e74bf63268f9e5b14f7235ed10b483c6699d69bd801983af012e8da0",
+    "run_records": 148,
+    "next_seed": 100001806,
+    "target_matching_run_n": 1,
+    "matching_run_id": "seaquest-vertical-shark-local-mechanism-v1-20261015",
+    "status": "completed",
+    "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+    "charged_native_frames": 104870,
+    "completed_native_frames": 104870,
+    "uncertain_native_frames": 0,
+    "prior_cases": [
+      {
+        "index": 0,
+        "seed": 100001796,
+        "mode": "original",
+        "completed_native_frames": 29023,
+        "status": "consumed-terminal",
+        "episode_end": "game_over",
+        "closure_verified": true
+      },
+      {
+        "index": 1,
+        "seed": 100001796,
+        "mode": "candidate",
+        "completed_native_frames": 23648,
+        "status": "consumed-terminal",
+        "episode_end": "game_over",
+        "closure_verified": true
+      },
+      {
+        "index": 2,
+        "seed": 100001797,
+        "mode": "candidate",
+        "completed_native_frames": 31868,
+        "status": "consumed-terminal",
+        "episode_end": "game_over",
+        "closure_verified": true
+      },
+      {
+        "index": 3,
+        "seed": 100001797,
+        "mode": "original",
+        "completed_native_frames": 20331,
+        "status": "consumed-terminal",
+        "episode_end": "game_over",
+        "closure_verified": true
+      }
+    ]
+  },
+  "selected_branch_records": [
+    {
+      "ref_or_component": "work/seaquest-vertical-shark-repair-20261014",
+      "head": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+      "path": "research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014/repair_contract.json",
+      "bytes": 6925,
+      "sha256": "01454eed41953b6e52e1ed0f508cddacb99b3bcc1a505b7f98c922e2bb5cc242",
+      "status": "draft-unreserved",
+      "schema": 1,
+      "source_commit": null,
+      "no_effect_scope": null
+    },
+    {
+      "ref_or_component": "collector47d",
+      "head": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "path": "research/jaxatari/analyses/seaquest-return-skill-20261016/contract.json",
+      "bytes": 1979,
+      "sha256": "4b5b4885fa5e54e0a94b0343a11d0be9cc445f973312f75ef36b37223829c363",
+      "status": "disabled-source-preparation-not-reserved",
+      "schema": "seaquest-return-skill-v1",
+      "source_commit": null,
+      "no_effect_scope": null
+    },
+    {
+      "ref_or_component": "work/harness-o13-return-20261016",
+      "head": "be791c80b2d6fbd7eac4f7ce33226dc6a16e712a",
+      "path": "research/jaxatari/analyses/seaquest-return-skill-20261016/qualification-faults/EVIDENCE.json",
+      "bytes": 6464,
+      "sha256": "881c97b8f39adf932c906e1631b11801643f58e7841042af769a80eca537dcc9",
+      "status": null,
+      "schema": "o13-return-skill-targeted-fault-qualification-v1",
+      "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+      "no_effect_scope": null
+    },
+    {
+      "ref_or_component": "work/harness-o13-outer-20261016",
+      "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "path": "research/jaxatari/analyses/o13-outer-preparation-20261016/controller-qualification/EVIDENCE.json",
+      "bytes": 5535,
+      "sha256": "2d65b4141e3920461dd0e39a83e5fcc34723edb149b9d5f230a5cfa4ac833999",
+      "status": "five-synthetic-groups-passed",
+      "schema": "o13-controller-local-qualification-evidence-v1",
+      "source_commit": "4fe4f057041c8674c467ce89eff8f106631c0fb9",
+      "no_effect_scope": {
+        "actual_qualified_popen": 0,
+        "kernel_runtime_worker_sdk_cli_model_auth_registry_authority_game_frames": 0,
+        "qualification_driver_invocations": 1
+      }
+    }
+  ],
+  "number_context": {
+    "old40786": "Actual prior four native cases;104870 frames, all natural, compared original/candidate vertical-shark repair. Not the new return-position ablation.",
+    "47d_and_newer_own_source": "The same796/797 numbers in disabled contract/pure canned evidence describe the predeclared prospective four slots; they are not fresh numbers or a new native use.",
+    "051b": "Later controllerqualification retains exactly5synthetic groups on4fe4 with fake process handles and0actual native/authority effects; no new game execution follows from a completed synthetic status.",
+    "historical_public_oracle": "Retained17-event Publictrace analysis is reused historical evidence, not new frames or independent learner data."
+  },
+  "retained_originals": [
+    {
+      "repository": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation",
+      "head_observed_before_registry_snapshot": "0d95aafc3ed415c65057d0b72097d030ef4105ae",
+      "branch": "main",
+      "status_observed": "",
+      "current_branch_refs_observed": {
+        "main": "0d95aafc3ed415c65057d0b72097d030ef4105ae"
+      },
+      "same_as_main_imported_refs": true,
+      "known_local_registry_paths_observed_absent": [
+        "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/.local/jaxatari/run-registry.json",
+        "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/.local/run-registry.json"
+      ],
+      "prior_public_record_catalog_file_n": 21,
+      "incremental_scope": "Current retained HEAD/refs/status matched IMPORTED_REFS; no new tracked commits or dirty run/reservation files. Earlier public game/panel/JSON artifact catalog is referenced, not relabeled as a newly rehashed dataset.",
+      "limits": "Ignored metadata outside the two checked known .local paths was not globally rescanned; no global freshness/absence claim."
+    },
+    {
+      "repository": "/Users/mikaelhailu/dev/asterix_discovery",
+      "head_observed_before_registry_snapshot": "d9bd75696330b3f2430235058e97e61af74a92d3",
+      "branch": "pixels-only-discovery",
+      "status_observed": "",
+      "current_branch_refs_observed": {
+        "main": "f541d666fb582df0c20a1a0e7346ec28611f81ee",
+        "pixels-only-discovery": "d9bd75696330b3f2430235058e97e61af74a92d3",
+        "privileged-oracle": "f541d666fb582df0c20a1a0e7346ec28611f81ee"
+      },
+      "same_as_main_imported_refs": true,
+      "known_local_registry_paths_observed_absent": [
+        "/Users/mikaelhailu/dev/asterix_discovery/.local/jaxatari/run-registry.json",
+        "/Users/mikaelhailu/dev/asterix_discovery/.local/run-registry.json"
+      ],
+      "prior_public_record_catalog_file_n": 11,
+      "incremental_scope": "Current retained HEAD/refs/status matched IMPORTED_REFS; no new tracked commits or dirty run/reservation files. Earlier public game/panel/JSON artifact catalog is referenced, not relabeled as a newly rehashed dataset.",
+      "limits": "Ignored metadata outside the two checked known .local paths was not globally rescanned; no global freshness/absence claim."
+    }
+  ],
+  "retained_public_record_catalog_reference": {
+    "commit": "c18c9de",
+    "path": "research/jaxatari/analyses/kingkong-freshness-audit-20261015/ORIGINAL_RECORDS.json",
+    "bytes": 16890,
+    "sha256": "55fd8d928d719b6758987219bf58d1bd2867e7a987b88fc61fbd46c463450bd1",
+    "scope": "Historical public game config/frozen panels/JSON game artifact catalog; no NPZ/images/auth/session/rawlearner reads."
+  },
+  "subsequent_state_change": {
+    "reported_by_root": true,
+    "independently_reaudited_here": false,
+    "root_reported_reserved_at_utc": "2026-10-16T14:35:37+00:00",
+    "root_reported_run_id": "harness-seaquest-return-skill-20261016",
+    "root_reported_registry_sha256": "bb8c759d1ae551ef8a271666c2b79e0eaf603bdda567e6fc0356caa9e4784214",
+    "root_reported_run_records": 149,
+    "root_reported_next_seed": 100001806,
+    "root_reported_status": "reserved-unused",
+    "root_reported_native_frames": 0,
+    "review_guard": "A later readonly persistence script detected changed target-match cardinality and aborted before creating review files. It did not overwrite or reinterpret the earlier148snapshot. Root requested no further scan."
+  },
+  "coverage_limits": [
+    "Time-bounded selected Main/Registry/40786/47d/051b/retained-original metadata review; no general inventory of136worktrees.",
+    "Earlier actual seed use is positive evidence. This is a deliberately reused development comparison, never fresh/final/independent discovery.",
+    "Current source/input/loading freeze, canonical new reuse reservation and live Rootauthority are separate Root actions; this review creates none.",
+    "Retained originals were revalidated at HEAD/refs/status and known registry-path level; historical public records are not falsely labeled newly rehashed.",
+    "No current or historical gameplay trace corpus, private session/Auth/native states, SDK or Runtime imported."
+  ],
+  "reviewer_effects": {
+    "native_frames_models_auth_sdk_runtime_worker_cli_tests": 0,
+    "registry_main_authority_writes": 0,
+    "new_seed_or_final_reservation": 0,
+    "only_mutation": "Separate review JSON/manifest in own Operationsbranch."
+  }
+}

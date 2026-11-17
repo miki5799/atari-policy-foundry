@@ -1,0 +1,198 @@
+{
+  "schema": "harness-o03-next-contract-work-v1",
+  "review_mode": "read-only-source-and-existing-artifacts",
+  "plan": {
+    "commit": "f17c24c19e6d3a88a705e27da8771bd32818a673",
+    "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+    "criterion": "Comparison matrix states relevant equalities/differences and yields checkable run conditions; same qualified evaluator; historical budget/horizon-mismatched cohorts stay descriptive."
+  },
+  "decision": "O03 remains partial; no new completion claim",
+  "inputs": {
+    "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md": {
+      "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+      "bytes": 43050,
+      "last_change_commit": "f17c24c19e6d3a88a705e27da8771bd32818a673"
+    },
+    "research/jaxatari/analyses/harness-research-milestone-20261014/journal_pilot_contract.json": {
+      "sha256": "625536ff331e498cb0833c8d5ec0b5816fe1389ec0d1368ddb9a5a951c20aacd",
+      "bytes": 7153,
+      "last_change_commit": "07d1f4188b5e7d60693660efef8c9486a1548581"
+    },
+    "research/jaxatari/analyses/harness-research-milestone-20261014/pilot_budget_decision.json": {
+      "sha256": "d7205307bce54264104e3ec4bf65303c0b7a3cbbe3fd5319dc9848c3807fc65f",
+      "bytes": 1597,
+      "last_change_commit": "07d1f4188b5e7d60693660efef8c9486a1548581"
+    },
+    "research/jaxatari/analyses/harness-research-milestone-20261014/STUDY_DESIGN.md": {
+      "sha256": "efaf50cdc1880fecce6ea9dd600dc67ad964e54400ca9bc0448afd83b097d879",
+      "bytes": 13043,
+      "last_change_commit": "07d1f4188b5e7d60693660efef8c9486a1548581"
+    },
+    "research/jaxatari/analyses/harness-research-milestone-20261014/inventory_analysis.json": {
+      "sha256": "6fd9de72492ab7d3857fc8c31511725e54830352a86bf6d01564182e6f633ecb",
+      "bytes": 54122,
+      "last_change_commit": "af5037e9e767d843f9f432bd3fc1aa773d46dad3"
+    },
+    "research/jaxatari/analyses/harness-research-milestone-20261014/study_tools.py": {
+      "sha256": "92c7219f25d2012a111742f9ffabdf66eb88d8a4986a5aade08847772ac46690",
+      "bytes": 9734,
+      "last_change_commit": "07d1f4188b5e7d60693660efef8c9486a1548581"
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/kingkong-native/O27_ROOT_ADOPTION.json": {
+      "sha256": "01d1d2656d6f945276e6d884f0ece24afc60e6c19d08ab54dd7f57ba456130f0",
+      "bytes": 1279,
+      "last_change_commit": "b4aad387bde458fcac3ea48c76a7fd455ac377eb"
+    }
+  },
+  "existing_pilot": {
+    "study_id": "kingkong-journal-instruction-pilot-20261014",
+    "source_commit": "ee7fe749692107f20bfc4d3956f57666a991fa70",
+    "status": "draft",
+    "null_identity_fields": [
+      "cli_sha256",
+      "catalog_sha256",
+      "runtime_manifest_sha256",
+      "context_manifest_sha256",
+      "evaluator_sha256",
+      "sensor_sha256",
+      "manual_sha256"
+    ],
+    "paired_panels": [],
+    "legacy_seed_status": "pending-root-reserved-bounded-diagnosis",
+    "historical_file_unchanged": true
+  },
+  "recommended_next_local_deliverable": "New separately versioned no-resume journal-pilot contract + equality/difference matrix and disabled two-arm export manifests on the already accepted9e4afc0 instrumented Foundation source. Preserve old ee7 contract; no provider, real reservation or run.",
+  "recommended_common_base": {
+    "source_commit": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+    "evidence_commit": "02de758a772d1109dc9e7cb3fe84bd79e83dc9ce",
+    "scaffold_revision": "jaxatari-baseline-A3.2-foundation-telemetry.1",
+    "selection_status": "recommendation-only; not silently selected or frozen into old pilot",
+    "why": "Existing coherent storage/scoring/telemetry composition, no resume/Pi/capability factor required; same common quota/tool text on both arms",
+    "source_pins": {
+      "research/jaxatari/scaffolds/prepare.py": {
+        "sha256": "bdfc52208706f5c055e1deb0a64f4d1b7b5c04c5214a2dbea84124146ff6be78",
+        "byte_equal_5eef": false
+      },
+      "research/jaxatari/scaffolds/common/supervisor.py": {
+        "sha256": "87863e21e9751821dbf50576e1e71c06827db12860f481bf9c38223600281f70",
+        "byte_equal_5eef": false
+      },
+      "research/jaxatari/scaffolds/common/learner_context.py": {
+        "sha256": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "byte_equal_5eef": false
+      },
+      "research/jaxatari/scaffolds/learner-model-catalog.json": {
+        "sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/learner-context-qualification.json": {
+        "sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/runtime.py": {
+        "sha256": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/projection.py": {
+        "sha256": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/kingkong_sensor.py": {
+        "sha256": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/evaluations.py": {
+        "sha256": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+        "byte_equal_5eef": false
+      },
+      "research/jaxatari/scaffolds/common/scoring_contract.py": {
+        "sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/result_contract.py": {
+        "sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/common/storage_contract.py": {
+        "sha256": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/games/kingkong/GAME.md": {
+        "sha256": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/games/kingkong/SCHEMA.md": {
+        "sha256": "3f842a5637051c2912069dec1a63bbf06dbd2cf0dd2249030ebe83ca65526965",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/scaffolds/games/kingkong/EXPERIMENT.json": {
+        "sha256": "7bf42c3fe16902eed99b4ab212b6210375d1572faa25ea06c230b043e3fa14b5",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/policy_process.py": {
+        "sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "byte_equal_5eef": true
+      },
+      "research/jaxatari/policy_worker.py": {
+        "sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "byte_equal_5eef": true
+      }
+    }
+  },
+  "fixed_scientific_choices_from_existing_contract": {
+    "factor": "Only study_tools.JOURNAL_INSTRUCTION appended to RUN.md; voluntary manipulation check, no forced journal/new tools/projection/stop change",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "learning_frames_per_learner": 100000,
+    "learning_wall_safety_seconds": 7200,
+    "learner_pairs": 3,
+    "final_episodes_per_learner": 4,
+    "final_episode_native_frames": 200000,
+    "final_max_decisions": 50000,
+    "final_timeout_seconds": 7200,
+    "maximum_learning_frames_series": 600000,
+    "maximum_final_frames_series": 4800000,
+    "schedule": "Three sequential blocks, randomize arm order in each; no simultaneous CPU competition",
+    "scoring": "jaxatari-bounded-raw-return-v1; complete typed panel primary only; natural/horizon both valid, failure retained separately",
+    "replication_unit": "Independent learner; final episodes nested, shared panel within block, disjoint panels between blocks; descriptive pilot only",
+    "resume": false,
+    "future_learning_ceiling_per_learner": 1000000
+  },
+  "concrete_remaining_local_contract_fields": [
+    {
+      "gap": "Common source and resource revision not adopted into a new study; old ee7 draft lacks Foundation result/storage/telemetry identities",
+      "smallest_step": "New version references9e4 source/scoring+storage+telemetry profiles and no-resume selection; no family integration."
+    },
+    {
+      "gap": "CLI/catalog hashes left null despite accepted historical identity records; provider/sampling text remains generic",
+      "smallest_step": "Fill known CLI112fae/catalogb7fef/qualification17060 pins, Sol6.1/xhigh and exact launcher; declare same route/defaults and absent temperature/token override. Provider-side hidden settings remain unknown, O20 deferred; never infer auth secrets."
+    },
+    {
+      "gap": "Runtime/evaluator/context/sensor/manual hashes and the actual two-arm input manifests are null",
+      "smallest_step": "Bind selected source helper/sensor/manual/worker bytes now; create disabled fresh six-file exports and control-vs-journal manifests with only RUN.md intervention, no historical inputs. Actual host loading/Python manifest is an explicit later executionfreeze slot, not historical O19 proof."
+    },
+    {
+      "gap": "Start-variation status is stale; pairing/schedule lacks a concrete prospective assignment artifact",
+      "smallest_step": "Reference existing finite KingKong5eef relevant Bomb evidence and O27 adoption with exact scope; declare0..23 learner development folds unchanged, typed three future four-start block slots/private reservation record dependencies. Root allocates fresh panels only before actual runs; A799/B800 stay diagnosed development, not pilot finals."
+    },
+    {
+      "gap": "Legacy reducer accepts pre-reduced generic status/mean, not the new declared complete-panel result schema or absent planned learners",
+      "smallest_step": "Specify planned six-run denominator and scoring.status=complete / scoring.primary_mean extraction, missing entire runs, reporting-vs-gameplay independence, costs and no fallback; natural-only diagnostic secondary. No new statistical test or power claim."
+    }
+  ],
+  "existing_o08_partial_support": {
+    "binding_sha256": "37ab3f9a18b4b871fb71fdc276565e370e5d8c8712a55e87f81b99f438cb0375",
+    "source_bridge_sha256": "57d7377dd0d72be4316b0723ece6319ac35c9efb2b99d53bc6f6f24f1a4396f6",
+    "client_source": "276f06f2912f2b75162b366d07a514ad3391222d",
+    "root_source": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+    "reference_result_sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+    "use": "A small explicit matrix can state same old5eef collector/Worker/public inputs/4096 case horizon and different closedPolicy vs frozenReplay, intentional known-start reuse, historical scheduling and series-cost8192vs24576. It does not replace any learner pilot model/provider/budget/final field."
+  },
+  "scope_boundaries": [
+    "No tests, disabled exports, workers, SDK/CLI/Runtime/JAX/game execution, provider/Auth access or Registry/reservation/Authority action performed.",
+    "No need for O17 resume or Pi/capability adoption to define the no-resume journal comparison.",
+    "O03 documentation/configuration can progress locally while productive O20 and independent learner execution remain user-deferred.",
+    "Do not turn O08 zero-inference N/A into filled pilot model/provider identities, or source-byte equality into productive context qualification.",
+    "Old6 A3.2 repetitions and20M cohorts remain descriptive; no best-rep selection or final replacement."
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "effects": {
+    "native_frames": 0,
+    "new_reservations": 0,
+    "runtime_imports": 0
+  },
+  "original_repository_status_after": {
+    "/Users/mikaelhailu/dev/asterix_discovery": "",
+    "/Users/mikaelhailu/dev/seaquest_counterexample_distillation": ""
+  },
+  "records": [
+    {
+      "files": [
+        {
+          "bytes": 276,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/bankheist/frozen/driver-v1.json",
+          "sha256": "6908d45adbee795589942d215d95d226d2e1cc0037ff628700cd60cee07b215b"
+        },
+        {
+          "bytes": 326,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/bankheist/frozen/panels.json",
+          "sha256": "4b1e6d94682a104c7ca195c1544838456d81145179289067a9b38bd6c19a93aa"
+        },
+        {
+          "bytes": 926,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/bankheist/game.json",
+          "sha256": "6071f337c9f6bbb1306746b9fe1bbc9b7f13d036e3afa1cc5229f00040c957a9"
+        },
+        {
+          "bytes": 4688,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/bankheist/out/held_out_driver-v1.summary.json",
+          "sha256": "78243f3a5e35a8af1dab1116a869704e6818276b3b60a8e17633c2128a4fd1c6"
+        },
+        {
+          "bytes": 22381,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/bankheist/out/town1_map.json",
+          "sha256": "38f153bf4a892ed7f6ce89e9889a08516e483ef91611dade25463551f20b6f02"
+        },
+        {
+          "bytes": 276,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/frostbite/frozen/ladder-v1.json",
+          "sha256": "73328692d134b49c7cda2d6582825c40b29993125ecda44bf93eba48c877636b"
+        },
+        {
+          "bytes": 326,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/frostbite/frozen/panels.json",
+          "sha256": "fee80d81b52e40abfa326f1683f439d7411a851171bd36fff152925e79324c99"
+        },
+        {
+          "bytes": 926,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/frostbite/game.json",
+          "sha256": "7c34d6d8008ae43cfe97a88cc846d183b9ab6086d6cc0417d2900304a6fbfd15"
+        },
+        {
+          "bytes": 4754,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/frostbite/out/held_out_ladder-v1.summary.json",
+          "sha256": "1963992cfb93bfcb0f0f00e42c1be6ffb5d9e3469252e18e8f0499a2f3be9ff0"
+        },
+        {
+          "bytes": 2039,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/frostbite/out/ladder.summary.json",
+          "sha256": "78eb69d8d35baddae44a59fd8613545f8e4c131f6c822a4d1d5864d08634690f"
+        },
+        {
+          "bytes": 325,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/kangaroo/frozen/panels.json",
+          "sha256": "d0cd488128429794ef63ddc9942fa4bdde14cd786dcc078b68e48bd8315bda29"
+        },
+        {
+          "bytes": 274,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/kangaroo/frozen/router-v1.json",
+          "sha256": "0508a803e4e9e946d03da5e024aab0c6679f2d1d49719c5a550667cd9bff8486"
+        },
+        {
+          "bytes": 916,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/kangaroo/game.json",
+          "sha256": "595c1ce7b32b0d6f467522a3fb031920130228d92317fc630558fe1d8aa7b1b1"
+        },
+        {
+          "bytes": 4732,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/kangaroo/out/held_out_router-v1.summary.json",
+          "sha256": "325ed11d008bd0b687aa553062dd604b34ef7b2e8d36e598d317ecf0488bfba5"
+        },
+        {
+          "bytes": 923,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/seaquest/game.json",
+          "sha256": "b6069cf6cfe9b46e88f254f9beccb8a8c706432cdf1c85bf4c434c4b547d93da"
+        },
+        {
+          "bytes": 2085,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/seaquest/out/lane_planner_search.summary.json",
+          "sha256": "7a234ec9d44bd8dd06b27cf26225d0d4c0aa6bc67707e21dd7ee0bf2981ac5dc"
+        },
+        {
+          "bytes": 324,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/venture/frozen/panels.json",
+          "sha256": "8df8f0de7825ccaa65d78d5a1232ac4e860def04f88559aa06994d70c20d433d"
+        },
+        {
+          "bytes": 272,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/venture/frozen/warden-v1.json",
+          "sha256": "6de2fdfb1ec6138fe3a996753d40392faa2ca1c99a50eb8be31d51fe91f3685c"
+        },
+        {
+          "bytes": 773,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/venture/game.json",
+          "sha256": "86ea8bfc4cbdd1fc9d40e422a906660c1967cfd8bf247c4c51262e60b4c9e838"
+        },
+        {
+          "bytes": 123785,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/venture/out/hall_map.json",
+          "sha256": "a241f8bfdd081488d8aac24c78be02ce793a2eed8c6278895459fba64fe65aa1"
+        },
+        {
+          "bytes": 4676,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007,
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017,
+            1018,
+            1019
+          ],
+          "path": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs/venture/out/held_out_warden-v1.summary.json",
+          "sha256": "b85f31e03188b7d165740b667225d9bd4a354ab03606d22de247eb1b32592976"
+        }
+      ],
+      "json_files": 21,
+      "observed_explicit_seed_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019
+      ],
+      "root": "/Users/mikaelhailu/dev/seaquest_counterexample_distillation/envs"
+    },
+    {
+      "files": [
+        {
+          "bytes": 801,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/diagnostics/seed_1_planning.json",
+          "sha256": "5d56cf7813a07d005dc0729ba856ceb312959b2524bfd95a34ceded6d8cb0a8a"
+        },
+        {
+          "bytes": 405,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/diagnostics/seed_1_planning_greedy.json",
+          "sha256": "09524719cc2918e8e0bee5daba06b8d467436bec741c9c5dcb66f106aac8333b"
+        },
+        {
+          "bytes": 402,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/diagnostics/seed_1_planning_max.json",
+          "sha256": "404a41bd1c2ff7e9474c096a32ad07d81118dc4e5364a3451a271c9855e03ab9"
+        },
+        {
+          "bytes": 403,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/diagnostics/seed_1_planning_safe.json",
+          "sha256": "f7eccd9d31931755151885792eafabec19e597c130c44a89ad93bdaad7d9dcea"
+        },
+        {
+          "bytes": 370,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/probe/seed_0_events.json",
+          "sha256": "f9e2cdf7f32e84261462d0c49391f3e0f86671909a3365ea79ad780b953c02dc"
+        },
+        {
+          "bytes": 520,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            1
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/probe/seed_1_events.json",
+          "sha256": "102772632fbe84783b7f45654367e74504f50cceb18c645634c7801a709647ba"
+        },
+        {
+          "bytes": 520,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            2
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/probe/seed_2_events.json",
+          "sha256": "53110ce2410ddf7f2639f3bb114f162b47c0e65594ef2d870190fda22af0e8de"
+        },
+        {
+          "bytes": 232,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/trajectories/seed_0_noop.json",
+          "sha256": "cd9bc0b5023f346877e36f57cd6e52deb1a922e6cb3cf5d45474f904cec34b72"
+        },
+        {
+          "bytes": 1119,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/trajectories/seed_0_planning.json",
+          "sha256": "14dc455178ac6dcf8589ef70c10a9d7a046db6663a3fb5bef5f00c031258c70a"
+        },
+        {
+          "bytes": 1159,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/trajectories/seed_0_policy.json",
+          "sha256": "1968ba1d8233016424a360cd3516ffb681124ce2da9ef676c1d947499204d305"
+        },
+        {
+          "bytes": 1236,
+          "candidate_occurrences": [],
+          "explicit_seed_numbers": [
+            0
+          ],
+          "path": "/Users/mikaelhailu/dev/asterix_discovery/artifacts/trajectories/seed_0_survival.json",
+          "sha256": "94caf86235ac1fc0e6f114ea35492c2b7e4daf4813b041745cc53701adff766a"
+        }
+      ],
+      "json_files": 11,
+      "observed_explicit_seed_numbers": [
+        0,
+        1,
+        2
+      ],
+      "root": "/Users/mikaelhailu/dev/asterix_discovery/artifacts"
+    }
+  ],
+  "scope": "Only public game configuration, frozen panels and JSON game artifacts; no NPZ/image loading or raw learner/auth/session data."
+}

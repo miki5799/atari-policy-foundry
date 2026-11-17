@@ -1,0 +1,106 @@
+{
+  "schema": "root-native-scripted-checkpoint-review-v1",
+  "status": "verified-in-declared-finite-scope",
+  "reviewed_at": "2026-10-16T11:38:57.601658+00:00",
+  "source_commit": "7252985f8f1aefed375e8a0d30fd37a66ad246f0",
+  "wrapper_commit": "e6af6f9853e72d1a7ff99d04febb0807610318e3",
+  "analysis_source_sha256": "75f662508a7838fedecb5d847e411b85658e2b0bec0a3c27e6e12a41b74b7534",
+  "binding_sha256": "1a58a52574337adb56e1775aa524a67dd0ec26b3a7d055e33d966f0cff660704",
+  "raw_records": {
+    "execution01/probe-result.json": {
+      "bytes": 8008,
+      "sha256": "590dcfde8e8862ed4d9a62cf7896bac31d40e0e35eb59438600507858d9560e3"
+    },
+    "execution01/reference/result.json": {
+      "bytes": 285980,
+      "sha256": "48ad44cdee8cfc38b522e56c23d30b396c5488939cc35253e7d11725371838e9"
+    },
+    "execution01/crash-resume/result.json": {
+      "bytes": 335932,
+      "sha256": "ccb20264fee8648fcf10dc1a958415780d1ce8a7f6953f3f5bc8a61f8decb81f"
+    },
+    "execution01.wrapper-report.json": {
+      "bytes": 2469,
+      "sha256": "1a0129f34dfeca1116ed2ea78894cd320149d6a62a0e35ee4d26aa3b5ffb6117"
+    },
+    "execution01.attempt.json": {
+      "bytes": 1769,
+      "sha256": "00c112a5e937b39c29399d14242f0ddaeb514f71bcdb6a6bf8f1220984cda340"
+    },
+    "frozen-inputs01/ROOT_INTENT.json": {
+      "bytes": 2883,
+      "sha256": "dd6d4b8d47400eefd27003789f96191abe88d0e286ca6d0ee5d6ec70bd62fab4"
+    },
+    "frozen-inputs01/ROOT_CLAIM.json": {
+      "bytes": 3246,
+      "sha256": "366fbdac09d883ee24cc7398cedc2005bddcfafcfe0214f9a210190a13d214da"
+    },
+    "frozen-inputs01/binding.json": {
+      "bytes": 9093,
+      "sha256": "1a58a52574337adb56e1775aa524a67dd0ec26b3a7d055e33d966f0cff660704"
+    }
+  },
+  "actual_native_frames": 128,
+  "charged_native_frames": 128,
+  "completed_native_frames": 128,
+  "uncertain_frames": 0,
+  "arms": [
+    {
+      "arm": "reference",
+      "reservation_rows": 2,
+      "charged": 64,
+      "observed": 64,
+      "unconfirmed": 0,
+      "sqlite_sha256": "65b7150ea83787bcbb9d1d6605f8806efcc393230fd45f00718fa01bfdfa4d52",
+      "prefix_frames_decisions_history": [
+        32,
+        8,
+        9
+      ],
+      "final_frames_decisions_history": [
+        64,
+        16,
+        17
+      ],
+      "known_roots": 2
+    },
+    {
+      "arm": "crash-resume",
+      "reservation_rows": 2,
+      "charged": 64,
+      "observed": 64,
+      "unconfirmed": 0,
+      "sqlite_sha256": "a1acbe87f040d630b1da2aa5b54a1c204a6860d75d7549f434a5693c10dba597",
+      "prefix_frames_decisions_history": [
+        32,
+        8,
+        9
+      ],
+      "final_frames_decisions_history": [
+        64,
+        16,
+        17
+      ],
+      "known_roots": 3
+    }
+  ],
+  "original_receipt_same_request_no_new_effect_or_charge": true,
+  "restored_session_branch_state_history_budget_deadline_equal": true,
+  "all_public_fields_equal_across_arms": true,
+  "full_private_prefix_and_final_fingerprints_equal": true,
+  "known_roots_reaped": 5,
+  "full_loading_gate_receipts": 3,
+  "sealed_registry_main_reservation_unchanged_after_run": true,
+  "protected_folds_consumed": 0,
+  "models": 0,
+  "auth_imports": 0,
+  "cli_launches": 0,
+  "learner_runs": 0,
+  "read_only_analysis_correction": "Initial inline read-only analysis expected16 budget rows and failed on actual2. Corrected to two32-frame Lab.steps reservations per arm; native run unchanged, never repeated.",
+  "limitations": [
+    "One actual committed-prefix interactive Seaquest continuation pair.",
+    "No native CLI+game composition, uncertain in-flight restore, asynchronous PolicyProcess restore, natural/unknown-lineage closure or full O17 completion.",
+    "Selected finite loading scope; no atomic or complete host guarantee.",
+    "Absolute180s deadline per arm retained; no retries or replacement."
+  ]
+}

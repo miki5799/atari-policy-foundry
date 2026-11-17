@@ -1,0 +1,29 @@
+{
+  "files": {
+    "QUALIFICATION.json": {
+      "bytes": 1439,
+      "sha256": "0c1d0ced15dbdc2f07959c132b5cb99fe10a8f263098c28680d7b2f47893a325"
+    },
+    "RESULT.json": {
+      "bytes": 1342,
+      "sha256": "efadda1e541601916c77545469594f10cc61c8c214c552bb0c0d82769bb23fd9"
+    },
+    "RESULT.md": {
+      "bytes": 1541,
+      "sha256": "503279008853145ebf803610ab45ee1f32c2d2e8e086277c2bce7de51bd392db"
+    },
+    "SOURCE_COMPARISON.json": {
+      "bytes": 1092,
+      "sha256": "3fe1218417c73083717977ba8425ee26c3a090a95dc5d9408b7b78cc70760dc9"
+    },
+    "synthetic-unknown-initial-cas-result.json": {
+      "bytes": 670,
+      "sha256": "4d7eba3330180c11e2ce040225bfc2e9cc7268123ed58ba7290aae3e1f6ed5f6"
+    },
+    "unittest.log": {
+      "bytes": 256,
+      "sha256": "584f9cc65b80f1ab469486519155ba16ffa798e0a745001c196f8537a510e922"
+    }
+  },
+  "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61"
+}

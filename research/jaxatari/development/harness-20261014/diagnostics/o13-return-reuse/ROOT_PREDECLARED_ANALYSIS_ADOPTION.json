@@ -1,0 +1,20 @@
+{
+  "schema": "root-o13-predeclared-analysis-adoption-v1",
+  "at": "2026-10-16T14:00:01.801071+00:00",
+  "status": "fixed-analysis-scope-adopted-before-new-gameplay",
+  "source": "c9de586a28fe6ce5f8041334bd539e4422ffdf31",
+  "analysis_sha256": "792f456adc22399a30e3d8864ed0d4887ef1488c3bb5f49425a293eaa9ba4278",
+  "canonical_before": "6abebd068ad24baf4fab61bd85efdb4726ca7b0c",
+  "planned_cases": 4,
+  "planned_pairs": 2,
+  "complete_pair_delta_only_when_both_pairs_complete": true,
+  "null_negative_inactive_and_missing_valid": true,
+  "public_events_are_own_trajectory_nested_source_reconstructions_not_method_telemetry": true,
+  "runtime_cost_includes_start_jit_reporting_not_causal_skill_cpu": true,
+  "all_actual_costs_and_failures_retained": true,
+  "native_reservation_or_authority_created": false,
+  "native_execution_authorized": false,
+  "actual_new_game_frames": 0,
+  "models_auth_learners_finals": 0,
+  "O13_complete": false
+}

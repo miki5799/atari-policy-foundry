@@ -1,0 +1,19 @@
+{
+  "analyzer_or_data_runs": 0,
+  "correction_scope": "Definition and calculation were predeclared; the zero-based result indices were measured after execution. No numerical or data/output change.",
+  "date": "2026-10-16",
+  "files": {
+    "CORRECTION.md": {
+      "bytes": 1262,
+      "sha256": "607ee964b76f7aa89d0a05091793bd3d06ccb08993db48e2831df3b949058429"
+    }
+  },
+  "historical_commit": "e7f660480f41b029beebb15890fe1cd937aa8bef",
+  "historical_result": {
+    "bytes": 6573,
+    "path": "research/jaxatari/analyses/o13-return-actual-analysis-20261016/RESULT.md",
+    "sha256": "5859d46ecaae3adedc781f6a288b3ca30020ccbd77ca14553fd17f7bc743880d",
+    "unchanged": true
+  },
+  "schema": "o13-interpretation-correction-v1"
+}

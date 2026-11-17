@@ -1,0 +1,22 @@
+{
+  "diagnostic_id": "harness-kingkong-policy-followup-20261016",
+  "revision": "kingkong-original-policy-replay-followup-v1",
+  "source_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+  "followup_source_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
+  "seeds": {
+    "A": 100001799,
+    "B": 100001800
+  },
+  "max_native_frames": 8192,
+  "prior_diagnostic_id": "harness-kingkong-public-variation-20261015",
+  "reference_result_sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+  "start_class": "deliberately-reused-diagnosed-development",
+  "state": "reserved-unused",
+  "intentional_start_reuse": true,
+  "new_seeds": [],
+  "new_guard_reservations": 0,
+  "protected_calls_allowed": false,
+  "final_calls_allowed": false,
+  "prepared_at": "2026-10-16T12:22:19.393156+00:00",
+  "scope": "Prepared execution claim only; no shared Registry allocation or Root authority exists yet."
+}

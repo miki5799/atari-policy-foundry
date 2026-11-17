@@ -1,0 +1,134 @@
+{
+  "schema": "root-original-six-program-handoff-v1",
+  "at": "2026-10-16T20:36:14.775182+00:00",
+  "program_status": "complete-under-amended-closeout",
+  "all_original_plan_goals_fulfilled": false,
+  "accepted_original_items_finite_scope": 26,
+  "unmet_original_items": [
+    "O02"
+  ],
+  "bound_files": [
+    {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_CLOSEOUT_CONTRACT_20261016.md",
+      "sha256": "0f102b453db5cebd6b2a2e516030f7c9620be0ccfe4de2439327ec6b61259bdf",
+      "bytes": 3017
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/MANIFEST.json",
+      "sha256": "a90539e180d4e58bfe106b5a3963d7d3c381c7c545f5e0b5d4e655b361e6ff77",
+      "bytes": 4295
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/RESULT.md",
+      "sha256": "6949a9c750e8f5fb3d426a0330b61e378d9a1ffc5623068d533d287aecd7b478",
+      "bytes": 9146
+    },
+    {
+      "path": "research/jaxatari/analyses/journal-pilot-final-research-closeout-20261016/OBJECTIVES.json",
+      "sha256": "f340eff203727a6ae5f5989f8d47464de638fd9bfc502053220ee9d3f895cc99",
+      "bytes": 86868
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "7c1312cf48a35463cb71b10cb1a23a2f22b45b28fc36be427088ffd9d3afcdfe",
+      "bytes": 2868
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_REDUCTION_ACCEPTANCE.json",
+      "sha256": "cfd3a18908c9e3649f78caa722d3a1dd90ffdc913992261ed811eb58c9eca348",
+      "bytes": 5399
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json",
+      "sha256": "f9e886e1fbe912978491bb4c0e746b66fd076ba45cbd306faa7753bd07c54229",
+      "bytes": 8643
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/RESEARCH_WORDING_ERRATUM.json",
+      "sha256": "9e7bd58a79d5bf010baaf1720f42efa83257abae5bb90eb239100e65026fd9e2",
+      "bytes": 888
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/final-closeout/RESOURCES.json",
+      "sha256": "153aeb0ccb332ab919fe2069f900dc65405e0e0938760572ac6ac851ccea12ce",
+      "bytes": 7793
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_TERMINAL_REGISTRY_RECEIPT.json",
+      "sha256": "cb65cc3b013ee0cfc682336804dabbd97654dd44cc9d7a34fa16243ad50292d9",
+      "bytes": 928
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_AFTER_SERIES_CLOSE_GATE.json",
+      "sha256": "6875377d2ca73b0cac249a690fea01959ebfc4388628fedf2c366a9e4ca0dc9f",
+      "bytes": 4163
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/implementation-index/IMPLEMENTATION_INDEX.json",
+      "sha256": "3730b33861c95ec7f9a44721207b27e4ace3f14c3d5031bc66a87a5d5dc2b96c",
+      "bytes": 148593
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/implementation-index/EDITORIAL_ERRATUM.json",
+      "sha256": "c63aabc9a9b05f3b161254ec02dde3cbd1aa0e8f40af3aab8f41eb3cac9573ec",
+      "bytes": 685
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/PROGRAM_HANDOFF.md",
+      "sha256": "88d051728df6e38961c8dc27e3809077c651d72b496e52787b4898bea83871c4",
+      "bytes": 8162
+    }
+  ],
+  "terminal_slots": [
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+      "bytes": 5612
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+      "bytes": 5513
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+      "bytes": 5551
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+      "bytes": 5894
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "babb458daecdbb2f943bb48aa9de13fa9a5d936427a53977b3003ac528c15dbb",
+      "bytes": 6059
+    },
+    {
+      "path": "research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+      "bytes": 8162
+    }
+  ],
+  "registry": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+    "sha256": "72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5",
+    "bytes": 241596
+  },
+  "source_pins": {
+    "study": "33f87a14622ade465a31c5c049758bb912c61026",
+    "runtime": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+    "context": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+    "adapter": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+    "process": "708d045641016feecb5f3d47b64a83823f39b4d0",
+    "finding": "8f9ccfb0842cd772e1a936ce0ad4568884d0c683"
+  },
+  "local_study_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016",
+  "code_and_process_history_retention": "Pinned local study/runtime Git objects, Research process history, and hash-bound local raw archives remain required for full source/process resolution. Documentation publication is not a standalone runtime installation.",
+  "current_reducer_complete": true,
+  "implementation_index_is_historical_pre_reducer_cut": true,
+  "remaining_original_slots": 0,
+  "new_experiments_or_provider_calls_authorized": false,
+  "future_proposals_only": true
+}

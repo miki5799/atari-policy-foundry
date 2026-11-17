@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Synthetic Root/Host reporting faults only; never a real Registry or Runtime."""
+import argparse
+import copy
+import hashlib
+import importlib.abc
+import importlib.util
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import types
+import unittest
+from contextlib import ExitStack
+from unittest.mock import Mock, patch
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+OUTPUT=None
+FACTS={}
+
+
+class NoRuntimeImports(importlib.abc.MetaPathFinder):
+    def find_spec(self,fullname,path=None,target=None):
+        if fullname.split('.')[0] in {'jax','jaxlib','jaxatari','numpy','runtime','broker','prepare',
+                                    'environment','lab','policy_process','policy_worker','openai','anthropic'}:
+            raise AssertionError('Forbidden reporting-check import: '+fullname)
+
+
+sys.meta_path.insert(0,NoRuntimeImports())
+spec=importlib.util.spec_from_file_location('kingkong_root_reporting_under_test',HERE/'driver.py')
+driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+inputs=driver.inputs
+
+
+def counters():
+    actual=20
+    account=inputs.accounting_rows([(12,12,12,'settled',1),(8,8,8,'settled',1)],closure=True)
+    host={'status':'client-returned','client_exit_code':0,'budget':{
+        **{key:actual for key in ('charged_native_frames','execution_observed_native_frames',
+                                  'completed_native_frames','public_history_native_frames')},
+        **{key:0 for key in ('uncertain_charged_native_frames','uncertain_reserved_native_frames',
+                             'uncertain_settled_native_frames','uncheckpointed_settled_native_frames')},
+        'native_frame_budget':8192,'durable_checkpoint_failed':False,'broker_close_errors':[]}}
+    client={'status':'completed','missing_cases':[],
+        'budget':{'maximum':8192,'known_native_frames':actual,'inflight_native_upper':0},
+        'cases':[{'case_id':name,'status':'completed','cleanup_errors':[],
+                  'native_frames':n,'decisions':n//4,'episode_end':'natural'}
+                 for name,n in zip(inputs.PHASES,(12,8))]}
+    return account,host,client
+
+
+class ReportingCases(unittest.TestCase):
+    def setUp(self):
+        self.root=OUTPUT/self._testMethodName;self.root.mkdir()
+
+    def test_host_result_failure_keeps_original_and_failed_fallback(self):
+        for fallback_fails in (False,True):
+            with self.subTest(fallback_fails=fallback_fails):
+                place=self.root/str(fallback_fails);place.mkdir();output=place/'output';output.mkdir()
+                authority=place/'synthetic-input.json';raw=b'{}\n'
+                a={'output':str(output),'source_bridge':'bridge','source_bridge_sha256':'0'*64,
+                   'config_sha256':'1'*64,'driver_source_commit':'synthetic',
+                   'root_base':'synthetic-base','followup_source_root':'synthetic-followup',
+                   'config':'config','source_root':str(place/'source'),'capsule':str(place/'capsule')}
+                config={'private_dir':str(output/'broker-private'),'development_folds':{},'storage_contract':{}}
+                receipt={'authority_sha256':inputs.digest(raw),'claim_state':'consumed-before-attempt','binding_sha256':'a'*64}
+                frozen=Mock();frozen.raw={authority.resolve():raw}
+                frozen.read.side_effect=lambda p,*args:a if Path(p)==authority else (
+                    receipt if Path(p).name=='execution-receipt.json' else config if p=='config' else {})
+                primary=RuntimeError('synthetic original host failure')
+                fake_broker=types.SimpleNamespace(Broker=Mock(side_effect=primary))
+                fake_prepare=types.SimpleNamespace(validate_resources=Mock())
+                real_save=inputs.save
+                def save(path,value):
+                    name=Path(path).name
+                    if name=='HOST_RESULT.json' or fallback_fails and name=='HOST_REPORTING_FAILURE.json':
+                        raise OSError('synthetic host sink failure')
+                    return real_save(path,value)
+                with patch.object(driver,'FrozenReads',return_value=frozen), \
+                     patch.object(inputs,'clean_source'),patch.object(inputs,'source_bridge',return_value={}), \
+                     patch.object(inputs,'bases',return_value=(Mock(),Mock())),patch.object(driver,'client_preflight'), \
+                     patch.object(inputs,'save',side_effect=save),patch.object(sys,'path',list(sys.path)), \
+                     patch.dict(sys.modules,{'broker':fake_broker,'prepare':fake_prepare}), \
+                     patch.object(driver.subprocess,'Popen') as popen:
+                    with self.assertRaises(RuntimeError) as error:driver.host(authority)
+                self.assertIs(error.exception,primary);popen.assert_not_called()
+                self.assertTrue(any('Host result reporting: OSError' in n for n in primary.__notes__))
+                if fallback_fails:self.assertTrue(any('Host fallback reporting: OSError' in n for n in primary.__notes__))
+                else:
+                    record=json.loads((output/'HOST_REPORTING_FAILURE.json').read_bytes())
+                    self.assertEqual(record['error']['message'],str(primary))
+                    self.assertEqual(record['reporting_error']['type'],'OSError')
+        FACTS['host']={'original_exception_object_retained':True,'primary_and_fallback_write_faults':'synthetic','native_starts':0}
+
+    def accounting_fixture(self,query_error=None):
+        private=self.root/'private';private.mkdir();(private/'budget-ledger.sqlite').write_bytes(b'synthetic-not-a-database')
+        connection=Mock();connection.close.side_effect=OSError('synthetic close failure')
+        if query_error is None:connection.execute.return_value.fetchall.return_value=[(20,20,20,'settled',1)]
+        else:connection.execute.side_effect=query_error
+        with patch.object(driver.sqlite3,'connect',return_value=connection):result=driver.account(private,closure=True)
+        return result
+
+    def test_account_close_failure_retains_observed_snapshot_and_unknown_bound(self):
+        result=self.accounting_fixture()
+        self.assertEqual(result['status'],'unavailable');self.assertIsNone(result['completed_native_frames'])
+        self.assertEqual(result['actual_native_frame_upper_bound'],8192)
+        self.assertEqual(result['observed_ledger_snapshot']['execution_observed_native_frames'],20)
+        self.assertEqual(result['cleanup_error']['type'],'OSError')
+        FACTS['account_close']={'actual_database_opened':False,'observed_synthetic_counter_retained':20,'known_actual_gameframes':0,'uncertain_upper_bound':8192}
+
+    def test_account_query_error_stays_primary_when_close_also_fails(self):
+        result=self.accounting_fixture(ValueError('synthetic original query failure'))
+        self.assertEqual(result['error']['type'],'ValueError')
+        self.assertEqual(result['error']['message'],'synthetic original query failure')
+        self.assertEqual(result['cleanup_error']['type'],'OSError')
+        self.assertIsNone(result['charged_native_frames']);self.assertEqual(result['actual_native_frame_upper_bound'],8192)
+
+    def execute_fixture(self,label='case',*,success=False,save_fault=None,terminal_fault=False,account_fault=False,fallback_fault=False,initial_claim_fault=False):
+        place=self.root/label;place.mkdir();output=place/'output';authority=place/'synthetic-input.json'
+        raw=b'{}\n'
+        a={'output':str(output),'binding_sha256':'a'*64,'reservation_sha256':'b'*64,
+           'canonical_ledger_path':'synthetic-ledger-not-opened','canonical_ledger_commit':'d'*40,
+           'canonical_entry_key':'synthetic-only','diagnostic_id':'synthetic-reporting-only',
+           'draft_freeze':'draft','runtime_manifest':'runtime','loading_manifest':'loading','macho_manifest':'macho',
+           'source_bridge':'bridge','root_base':'synthetic-base','followup_source_root':'synthetic-followup',
+           'driver_source_commit':'synthetic-driver','source_root':'synthetic-source','policy':'synthetic-policy',
+           'python_invocation':'not-executed'}
+        binding={'diagnostic_id':a['diagnostic_id']};config={'private_dir':str(output/'broker-private')}
+        frozen=Mock();frozen.raw={authority.resolve():raw}
+        frozen.read.side_effect=lambda name,*args: {'installation_root':'synthetic-unused'} if name=='draft' else {}
+        base=Mock();client=Mock();client.followup.PRIOR_HASHES={'reference_result':'e'*64}
+        account,host,client_record=counters();real_save=inputs.save;registry_calls=[]
+        simulated_entry={'status':'reserved-unused'}
+        first=RuntimeError('synthetic original preflight failure')
+        def registry(*args,**kwargs):
+            registry_calls.append(kwargs['expected_sha'])
+            if len(registry_calls)==1 and initial_claim_fault:
+                simulated_entry['status']='consumed-before-attempt'
+                raise OSError('synthetic initial CAS error after replacement')
+            if len(registry_calls)==2 and terminal_fault:raise OSError('synthetic terminal CAS failure')
+            return 'c'*64 if len(registry_calls)==1 else 'f'*64
+        a['registry_reserved_sha256']='0'*64
+        def supervise(*args,**kwargs):
+            (output/'client').mkdir()
+            real_save(output/'HOST_RESULT.json',host);real_save(output/'client/result.json',client_record)
+            return {'known_process_group_empty':True,'exit_code':0,'finished_cases':2}
+        def save(path,value):
+            if Path(path).name==save_fault or fallback_fault and Path(path).name=='ROOT_REPORTING_FAILURE.json':
+                raise OSError('synthetic '+Path(path).name+' failure')
+            return real_save(path,value)
+        with ExitStack() as stack:
+            replacements=[(driver,'verify_authority',Mock(return_value=(a,binding,{},config,frozen,base,client))),
+                          (driver,'registry_change',Mock(side_effect=registry)),
+                          (driver,'client_preflight',Mock(return_value=None) if success else Mock(side_effect=first)),
+                          (inputs,'clean_source',Mock()),(inputs,'source_bridge',Mock(return_value={})),
+                          (driver.outer,'supervise',Mock(side_effect=supervise)),
+                          (driver,'account',Mock(side_effect=OSError('synthetic accounting failure')) if account_fault else
+                           Mock(return_value=copy.deepcopy(account) if success else inputs.accounting_rows([],closure=False))),
+                          (inputs,'save',Mock(side_effect=save)),(driver.subprocess,'Popen',Mock())]
+            for target,name,value in replacements:stack.enter_context(patch.object(target,name,value))
+            result=driver.execute(authority)
+            driver.subprocess.Popen.assert_not_called()
+        if initial_claim_fault:self.assertEqual(simulated_entry['status'],'consumed-before-attempt')
+        return result,output,registry_calls
+
+    def test_initial_cas_after_write_error_is_unknown_never_unconsumed(self):
+        result,output,calls=self.execute_fixture(initial_claim_fault=True)
+        self.assertEqual(len(calls),1);self.assertEqual(result['status'],'failed')
+        self.assertTrue(result['claim_attempted']);self.assertIsNone(result['reservation_consumed'])
+        self.assertEqual(result['claim_state'],'unknown-after-initial-cas-error')
+        self.assertFalse(result['automatic_retry']);self.assertFalse(result['terminal_complete'])
+        self.assertFalse((output/'execution-receipt.json').exists())
+        self.assertFalse((output/'ROOT_TERMINAL_RECEIPT.json').exists())
+        self.assertEqual(result['error']['message'],'synthetic initial CAS error after replacement')
+        self.assertIsNone(result['accounting']['charged_native_frames'])
+        self.assertEqual(result['accounting']['actual_native_frame_upper_bound'],8192)
+        saved=json.loads((output/'ROOT_RESULT.json').read_bytes())
+        self.assertIsNone(saved['reservation_consumed']);self.assertEqual(saved['claim_state'],result['claim_state'])
+        FACTS['initial_cas_after_replacement']={'synthetic_entry_was_mutated':True,'reservation_consumed':None,
+            'claim_state':result['claim_state'],'automatic_retry':False,'terminal_callback_calls':0,
+            'actual_registry_calls':0,'native_starts':0}
+
+    def test_account_exception_keeps_prior_root_error(self):
+        result,output,calls=self.execute_fixture(account_fault=True)
+        self.assertEqual(result['error']['message'],'synthetic original preflight failure')
+        self.assertEqual(result['secondary_errors'][0]['stage'],'accounting')
+        self.assertIsNone(result['accounting']['charged_native_frames'])
+        self.assertEqual(result['accounting']['actual_native_frame_upper_bound'],8192)
+        self.assertEqual(result['status'],'failed');self.assertTrue(result['reservation_consumed'])
+
+    def test_root_result_sink_failure_retains_error_and_prevents_terminal_cas(self):
+        for success in (False,True):
+            with self.subTest(previous_success=success):
+                result,output,calls=self.execute_fixture(str(success),success=success,save_fault='ROOT_RESULT.json',fallback_fault=True)
+                self.assertEqual(len(calls),1);self.assertEqual(result['status'],'failed')
+                self.assertFalse(result['terminal_complete']);self.assertTrue(result['reservation_consumed'])
+                self.assertFalse(result['automatic_retry']);self.assertFalse((output/'ROOT_TERMINAL_RECEIPT.json').exists())
+                if not success:self.assertEqual(result['error']['message'],'synthetic original preflight failure')
+                else:self.assertEqual(result['error']['stage'],'root-result-reporting')
+                self.assertTrue(any(row['stage']=='root-fallback-reporting' for row in result['secondary_errors']))
+        FACTS['root_result_sink']={'terminal_cas_after_failed_persistence':0,'consumed':True,'automatic_retry':False,'fallback_also_failed':True}
+
+    def test_terminal_cas_failure_keeps_prior_root_error(self):
+        result,output,calls=self.execute_fixture(terminal_fault=True)
+        self.assertEqual(result['error']['message'],'synthetic original preflight failure')
+        self.assertEqual(len(calls),2);self.assertEqual(result['status'],'failed')
+        self.assertEqual(result['secondary_errors'][0]['stage'],'registry-terminal-or-receipt')
+        self.assertFalse(result['terminal_complete']);self.assertTrue((output/'ROOT_REPORTING_FAILURE.json').is_file())
+
+    def test_terminal_cas_failure_cannot_complete_even_after_known_effects(self):
+        result,output,calls=self.execute_fixture(success=True,terminal_fault=True)
+        self.assertEqual(result['status'],'failed');self.assertFalse(result['terminal_complete'])
+        self.assertEqual(result['accounting']['execution_observed_native_frames'],20)
+        before=json.loads((output/'ROOT_RESULT.json').read_bytes())
+        self.assertFalse(before['terminal_complete'])
+        self.assertEqual(result['terminal_registry_state'],'unknown-after-terminal-error')
+        self.assertFalse(result['automatic_retry']);self.assertTrue(result['reservation_consumed'])
+        FACTS['terminal_cas']={'failed_even_after_reconciled_synthetic20':True,'known_observation_preserved':True,'real_registry_calls':0}
+
+    def test_terminal_receipt_failure_retains_known_successful_cas_hash(self):
+        result,output,calls=self.execute_fixture(success=True,save_fault='ROOT_TERMINAL_RECEIPT.json')
+        self.assertEqual(result['status'],'failed');self.assertFalse(result['terminal_complete'])
+        self.assertEqual(result['terminal_registry_sha256'],'f'*64)
+        self.assertEqual(result['terminal_registry_state'],'consumed-terminal-receipt-unconfirmed')
+        self.assertEqual(len(calls),2);self.assertFalse(result['automatic_retry'])
+
+    def test_metadata_only_success_seals_pending_result_exactly_once(self):
+        result,output,calls=self.execute_fixture(success=True)
+        self.assertEqual(result['status'],'completed');self.assertTrue(result['terminal_complete']);self.assertEqual(len(calls),2)
+        receipt=json.loads((output/'ROOT_TERMINAL_RECEIPT.json').read_bytes())
+        self.assertEqual(receipt['root_result_sha256'],inputs.sha(output/'ROOT_RESULT.json'))
+        self.assertEqual(receipt['terminal_registry_sha256'],'f'*64)
+        self.assertTrue(receipt['terminal_complete']);self.assertFalse(receipt['automatic_retry'])
+        self.assertFalse(json.loads((output/'ROOT_RESULT.json').read_bytes())['terminal_complete'])
+        FACTS['terminal_roundtrip']={'actual_native_frames':0,'synthetic_counter':20,'registry_callback_only':True,'immutable_preterminal_result_and_bound_receipt':True}
+
+
+def main():
+    global OUTPUT
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--test',action='append',choices=unittest.defaultTestLoader.getTestCaseNames(ReportingCases))
+    args=parser.parse_args();OUTPUT=args.output.resolve()
+    source=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip():
+        raise ValueError('Committed clean source before error injection')
+    for name in ('driver.py','inputs.py','outer.py','qualify_errors.py'):
+        if (HERE/name).read_bytes()!=subprocess.check_output(['git','-C',str(ROOT),'show',source+':'+str((HERE/name).relative_to(ROOT))]):
+            raise ValueError('Exact committed error-qualification inputs')
+    OUTPUT.mkdir(parents=True,exist_ok=False)
+    selected=args.test or unittest.defaultTestLoader.getTestCaseNames(ReportingCases)
+    stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=2).run(
+        unittest.TestSuite(ReportingCases(name) for name in selected))
+    (OUTPUT/'unittest.log').write_text(stream.getvalue())
+    record={'schema':'kingkong-root-reporting-error-qualification-v1','source_commit':source,
+        'status':'passed' if result.wasSuccessful() else 'failed','tests':result.testsRun,
+        'failures':len(result.failures),'errors':len(result.errors),'selected_tests':selected,'facts':FACTS,
+        'source_hashes':{name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in ('driver.py','inputs.py','outer.py','qualify_errors.py')},
+        'actual_native_frames':0,'actual_toy_frames':0,'actual_workers':0,'actual_runtime_imports':0,
+        'actual_registry_calls':0,'actual_authorities_created':0,'actual_reservations':0,'models':0,'auth_reads':0,
+        'scope':'Actual fresh local metadata files plus declared synthetic callbacks/mocks for HostBroker, process start, accounting/SQLite and RegistryCAS. No Runtime or real authority/registry imported or executed.'}
+    (OUTPUT/'QUALIFICATION.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+    print(json.dumps({key:record[key] for key in ('source_commit','status','tests','failures','errors','actual_native_frames','actual_registry_calls')}))
+    if not result.wasSuccessful():raise SystemExit(1)
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,231 @@
+{
+  "schema": "o13-original-criterion-review-v1",
+  "status": "original-finite-criterion-satisfied-recommend-root-acceptance",
+  "scope": "Independent criteria/plan/analysis read-only review, not a27-point audit or independent Raw reanalysis",
+  "inputs": {
+    "original_plan": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md",
+      "sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996",
+      "bytes": 43050
+    },
+    "predeclared_analysis_plan": {
+      "commit": "c9de586a28fe6ce5f8041334bd539e4422ffdf31",
+      "path": "research/jaxatari/analyses/o13-return-skill-analysis-plan-20261016/ANALYSIS.md",
+      "sha256": "792f456adc22399a30e3d8864ed0d4887ef1488c3bb5f49425a293eaa9ba4278",
+      "bytes": 7723
+    },
+    "historical_learner_selection": {
+      "commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/PROPOSAL.md",
+      "sha256": "0bd89bc6aba3ad347cc8170ee24b5643df0844a3bdb7527c0493b875b6164f79",
+      "bytes": 8799
+    },
+    "research_primary_analysis": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/o13-return-actual-analysis/attempt01/ANALYSIS.json",
+      "sha256": "8a8b803ed2d2970ebf825a1bcd758a0d23b072a19830f6009fca91d6352137d1",
+      "bytes": 66773
+    },
+    "research_tables": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/o13-return-actual-analysis/attempt01/TABLES.md",
+      "sha256": "c92b24ba84067d446e399eac9da8d4c390a89588bd7ef1f46f89f577802a62a2",
+      "bytes": 2999
+    },
+    "research_public_windows": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/o13-return-actual-analysis/attempt01/PUBLIC_WINDOWS.md",
+      "sha256": "7abb6dce558c3808f859da3b51c8cadd89ce157612d3b2d39dd05ee86cd5eed1",
+      "bytes": 2817
+    },
+    "actual_original_source": {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/original_policy.py",
+      "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+      "bytes": 6955
+    },
+    "actual_bypass_source": {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/bypass_policy.py",
+      "sha256": "48c1d5b2c30fe1431105e848be5fb924b3d7bca997959b92a6f06c394b2462a8",
+      "bytes": 6139
+    },
+    "actual_source_contract": {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/CONTRACT.md",
+      "sha256": "442714145974067794d74be843086920bc6fcf15438d674a21441eb92392df76",
+      "bytes": 11261
+    },
+    "actual_case_contract": {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/contract.json",
+      "sha256": "4b5b4885fa5e54e0a94b0343a11d0be9cc445f973312f75ef36b37223829c363",
+      "bytes": 1979
+    },
+    "source_closure": {
+      "path": "/Users/mikaelhailu/.codex/worktrees/harness-o13-runtime/atari_policy_foundry_mirror/research/jaxatari/analyses/seaquest-return-skill-20261016/SOURCE_CLOSURE.json",
+      "sha256": "4e0f8f397a6d22a33ac0c55aad352e5adf088106657d5b4b233f24b5f10761a0",
+      "bytes": 3477
+    }
+  },
+  "original_plan_lines": [
+    277,
+    285
+  ],
+  "criteria": [
+    {
+      "criterion": "Original goal/choice",
+      "judgment": "fulfilled-within-selected-finite-reuse-question",
+      "evidence": "OriginalO13 permits choosing reuse, composition OR planning horizon. Existing learner-authored return_position was selected prospectively; coordinator return-x ablation is explicitly separate.",
+      "limit": "No new learner discovery or general skill architecture is inferred."
+    },
+    {
+      "criterion": "Executable ability and traceable cases",
+      "judgment": "fulfilled",
+      "evidence": "Pinned47d executable original method and body-only bypass were used on the fixed four cases; Research trace totals/returns agree with all four eligible results. Root separately reports actual controller exit0 and four Root commits.",
+      "limit": "This review did not repeat gameplay or independently reread raw execution/Root authority. Root lifecycle confirmation and Ops independent raw review remain separate evidence."
+    },
+    {
+      "criterion": "Inputs, expected behavior and successes",
+      "judgment": "fulfilled",
+      "evidence": "Source and prospective plan declare six-diver/low-oxygen returns, patrol-aware column selection, cached return target, refill success/life loss/expiry/censor windows. All33 reconstructed windows on own public trajectories are shown.",
+      "limit": "Reconstructed activations are not observed private method calls or independent task/learner replications."
+    },
+    {
+      "criterion": "Controlled comparison",
+      "judgment": "fulfilled",
+      "evidence": "Only return_position body differs; fixed original796,bypass796,bypass797,original797 order, common Runtime/worker/sensor/action/horizon rules, two complete paired returns.",
+      "limit": "These are already-seen development starts. After action divergence the events belong to different own trajectories, not paired identical counterfactual states."
+    },
+    {
+      "criterion": "Reach",
+      "judgment": "fulfilled",
+      "evidence": "Activation counts8/9/7/9, both trigger types, patrol-present cases, successes/losses/expiry and one right-censor remain visible. Initial public states match; action/public divergence2988/2989 and1612/1613 is reported.",
+      "limit": "Reach is bounded to observed conditions and fixed256-transition windows; no extrapolation to unseen games/tasks or longer horizons."
+    },
+    {
+      "criterion": "Costs under declared budgets",
+      "judgment": "fulfilled",
+      "evidence": "Research derives64425 charged=observed=completed,0uncertain, below65536. Per-case frames include natural game_over15273. Case outer sum40.503479333s and actual series160.093748916s are separate.",
+      "limit": "These are total operating costs, not isolated or causal skill-CPU overhead; repeated learning/search costs were not newly incurred or inferred."
+    },
+    {
+      "criterion": "Possible utility; null/negative allowed",
+      "judgment": "fulfilled",
+      "evidence": "Original-bypass deltas are -6000 and+14560; preregistered two-pair mean4280. Both directions, four individual values, natural/horizon endpoints and denominators are preserved.",
+      "limit": "Mixed evidence does not prove broad benefit, statistical superiority, learner generalization or architecture advantage. A positive mean is not a new closure requirement."
+    }
+  ],
+  "analysis_summary": {
+    "case_count": 4,
+    "eligible_case_n": 4,
+    "complete_pair_n": 2,
+    "returns_by_index": [
+      20060.0,
+      26060.0,
+      11450.0,
+      26010.0
+    ],
+    "frames_by_index": [
+      16384,
+      16384,
+      15273,
+      16384
+    ],
+    "decisions_by_index": [
+      4096,
+      4096,
+      3819,
+      4096
+    ],
+    "end_by_index": [
+      "decision_guard",
+      "decision_guard",
+      "game_over",
+      "decision_guard"
+    ],
+    "paired_original_minus_bypass": [
+      -6000.0,
+      14560.0
+    ],
+    "predeclared_mean_paired_delta": 4280.0,
+    "activation_counts_by_index": [
+      8,
+      9,
+      7,
+      9
+    ],
+    "outcomes_by_index": [
+      {
+        "refill_success": 6,
+        "window_expired": 1,
+        "life_loss": 1
+      },
+      {
+        "refill_success": 5,
+        "window_expired": 1,
+        "life_loss": 2,
+        "right_censored": 1
+      },
+      {
+        "life_loss": 3,
+        "refill_success": 4
+      },
+      {
+        "life_loss": 2,
+        "refill_success": 7
+      }
+    ],
+    "first_action_difference_by_pair": [
+      2988,
+      1612
+    ],
+    "first_public_difference_by_pair": [
+      2989,
+      1613
+    ],
+    "first_action_has_shared_public_prefix": [
+      true,
+      true
+    ],
+    "analysis_trace_errors": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "analysis_warnings": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "frame_cost_sums": {
+      "charged_native_frames": 64425,
+      "observed_native_frames": 64425,
+      "completed_native_frames": 64425,
+      "uncertain_native_frames_upper_bound": 0
+    },
+    "sum_outer_case_seconds": 40.50347933300509,
+    "series_seconds": 160.09374891599873
+  },
+  "smallest_required_criterion_rest": null,
+  "root_execution_confirmation": {
+    "provenance": "Parent coordinator task message; not independently raw-verified in this review",
+    "actual_controller_exit_code": 0,
+    "root_commit_count": 4,
+    "exact_native_frames": 64425,
+    "uncertain_native_frames": 0,
+    "automatic_retries": false
+  },
+  "separation": {
+    "research": "Primary57c analyzer and derived TABLES/PUBLIC_WINDOWS/ANALYSIS; its provenance/limitations retained.",
+    "operations": "Independent actual Raw review is separately assigned; neither its work nor Root authority is claimed as this review."
+  },
+  "activities": {
+    "game_frames": 0,
+    "models_auth_sdk_workers_runtime_imports": 0,
+    "registry_mutations": 0,
+    "tests_or_native_runs": 0,
+    "active_outer_checkout_edits": 0
+  },
+  "limits": [
+    "Only this historical learned return planner versus the exact coordinator current-x ablation, on two reused development starts.",
+    "Own-trajectory outcomes after divergence and reconstructed activation counts are descriptive.",
+    "No advantage proof, new independent learner, generic skill architecture, unseen transfer, final panel or additional game is required by the original selected criterion.",
+    "A future improvement or fresh study is a new question, not unfinished work needed to make a mixed finite result positive."
+  ]
+}

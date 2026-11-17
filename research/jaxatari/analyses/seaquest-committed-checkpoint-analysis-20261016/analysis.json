@@ -1,0 +1,258 @@
+{
+  "actual_native_frames": 128,
+  "analysis_source_commit": "895a8f9304c1411a6a7adb1b609fe70522c68ed3",
+  "analyzed_at_utc": "2026-10-16T11:41:21.807935+00:00",
+  "checks": {
+    "all_public_game_fields_equal": true,
+    "final_live_seals_unchanged": {
+      "binding": {
+        "bytes": 9093,
+        "sha256": "1a58a52574337adb56e1775aa524a67dd0ec26b3a7d055e33d966f0cff660704",
+        "unchanged": true
+      },
+      "loading_helper": {
+        "bytes": 7081,
+        "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4",
+        "unchanged": true
+      },
+      "main_ledger": {
+        "bytes": 685112,
+        "sha256": "0aa12c79ad33138ce7bab3986c320ec87ba104b5a358361c5b91dc150bede45a",
+        "unchanged": true
+      },
+      "probe": {
+        "bytes": 20575,
+        "sha256": "2f9f0aa36e5255d750277cb0ba50305a3f4f90dc205234a57c88e63a2ee72419",
+        "unchanged": true
+      },
+      "reservation": {
+        "bytes": 2822,
+        "sha256": "663d7b688ece20c53832e9c34102ff46c27c253094a74e9b6e4ac46b10e6d3e0",
+        "unchanged": true
+      },
+      "root_intent": {
+        "bytes": 2883,
+        "sha256": "dd6d4b8d47400eefd27003789f96191abe88d0e286ca6d0ee5d6ec70bd62fab4",
+        "unchanged": true
+      },
+      "runtime_freeze": {
+        "bytes": 4510951,
+        "sha256": "b8771eb4f9f572a4184c56a3f971e57990647783137b8ac883f3469312d976e0",
+        "unchanged": true
+      },
+      "shared_registry": {
+        "claimed_sha256": "8f8f1b854846d5ad0e29ddfd5d798ac7be87dc127f5c20a66cf642920a5c2bab",
+        "intentional_root_terminal_transition": true,
+        "terminal_sha256": "b149eaa0ecfbd604140e4bd32010244c4f5f37172f82db2803c4a49a55a17908"
+      },
+      "wrapper": {
+        "bytes": 13595,
+        "sha256": "e7a39d84e99b98d3b4f33b60c39214f1cef8395f5e3ea3fa0ec276c9e29cb93b",
+        "unchanged": true
+      }
+    },
+    "known_roots_reaped": 5,
+    "private_prefix_suffix_equal": true,
+    "protected_consumption": 0,
+    "read_only_budget_sqlite_recomputed": true,
+    "replay_cost_or_state_effect": false,
+    "restored_session_branch_reservations_deadline_pytree": true,
+    "same_rid_receipt_replay": true,
+    "two_before_arm_and_one_post_byte_gates": true
+  },
+  "diagnostic_id": "harness-seaquest-checkpoint-20261016",
+  "limitations": [
+    "One fixed scripted prefix/checkpoint/suffix on one intentionally shared development seed.",
+    "Private comparison uses recorded structure/dtype/shape/leaf-byte fingerprints, not imported/restored pickle state.",
+    "Finite committed-prefix checkpoint only; no native-CLI+game, arbitrary interruption, full O17 or unknown-lineage closure proof.",
+    "Frozen claim and unchanged Main/reservation are distinguished from the explicit Root-only terminal registry transition."
+  ],
+  "new_native_frames_from_analysis": 0,
+  "per_arm": {
+    "crash-resume": {
+      "cleanup": [
+        {
+          "pid": 95083,
+          "returncode": -9
+        },
+        {
+          "pid": 95085,
+          "returncode": 0
+        },
+        {
+          "pid": 95096,
+          "returncode": 0
+        }
+      ],
+      "decisions": 16,
+      "frames": 64,
+      "history_rows": 17,
+      "prefix_decisions": 8,
+      "prefix_frames": 32,
+      "prefix_history_rows": 9,
+      "prefix_state_sha256": "cb620cb7cdf824ead7edc69556b998404d0a7294606eaf58167dfde2b585bd84",
+      "protected_calls": 0,
+      "public_game_sha256": "97cbfe475f9fe9fc28636bf8f0870b52b3e47d8839a2966ca366ad2ad8fd9918",
+      "public_return": 0.0,
+      "suffix_state_sha256": "756cfd8947bb69c4c289f148fc026808aba322b837e7f61ce08229fa43cd7010"
+    },
+    "reference": {
+      "cleanup": [
+        {
+          "pid": 95038,
+          "returncode": 0
+        },
+        {
+          "pid": 95052,
+          "returncode": 0
+        }
+      ],
+      "decisions": 16,
+      "frames": 64,
+      "history_rows": 17,
+      "prefix_decisions": 8,
+      "prefix_frames": 32,
+      "prefix_history_rows": 9,
+      "prefix_state_sha256": "cb620cb7cdf824ead7edc69556b998404d0a7294606eaf58167dfde2b585bd84",
+      "protected_calls": 0,
+      "public_game_sha256": "97cbfe475f9fe9fc28636bf8f0870b52b3e47d8839a2966ca366ad2ad8fd9918",
+      "public_return": 0.0,
+      "suffix_state_sha256": "756cfd8947bb69c4c289f148fc026808aba322b837e7f61ce08229fa43cd7010"
+    }
+  },
+  "producer_source_commit": "7252985f8f1aefed375e8a0d30fd37a66ad246f0",
+  "raw_inventory": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-controlled-learning-20261015/research/jaxatari/analyses/seaquest-checkpoint-bytefreeze-20261016/root_wrapper.py": {
+      "bytes": 13595,
+      "sha256": "e7a39d84e99b98d3b4f33b60c39214f1cef8395f5e3ea3fa0ec276c9e29cb93b"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-game-checkpoint-20261016/research/jaxatari/scaffolds/game_checkpoint_checks/probe.py": {
+      "bytes": 20575,
+      "sha256": "2f9f0aa36e5255d750277cb0ba50305a3f4f90dc205234a57c88e63a2ee72419"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01.attempt.json": {
+      "bytes": 1769,
+      "sha256": "00c112a5e937b39c29399d14242f0ddaeb514f71bcdb6a6bf8f1220984cda340"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01.wrapper-report.json": {
+      "bytes": 2469,
+      "sha256": "1a0129f34dfeca1116ed2ea78894cd320149d6a62a0e35ee4d26aa3b5ffb6117"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/capsule/client-prefix.json": {
+      "bytes": 12652,
+      "sha256": "62c7503e216990578944b3855f6cf1b8ba79a65df0761ccf7fd1b8d2c48e7ef9"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/capsule/client-result.json": {
+      "bytes": 48702,
+      "sha256": "7e1f102799f71b8510747ec11610848daa2aca24e51f054e2dcf89cb8360e692"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/config.json": {
+      "bytes": 1279,
+      "sha256": "8ad7d37d11ab41f48a1afcfa2a3c4befe1c74b8164311db73f6266e312d1a9ab"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/private/budget-ledger.sqlite": {
+      "bytes": 28672,
+      "sha256": "a1acbe87f040d630b1da2aa5b54a1c204a6860d75d7549f434a5693c10dba597"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/private/final.json": {
+      "bytes": 55179,
+      "sha256": "a7a4f5800cef326784b86a841e7ef85be559852d633f5755bdbd14b6ac29f1ea"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/private/prefix-committed.json": {
+      "bytes": 19920,
+      "sha256": "7bcf0066e18fdc3c7fbb65b6eb6960d1ad05979ea4a2126165cdc480f19259a2"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/private/resumed.json": {
+      "bytes": 19873,
+      "sha256": "00995140d131271860efdcf43a59421c2e446fc5f7776e44d73f7a321914bc0d"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/private/suffix-committed.json": {
+      "bytes": 31873,
+      "sha256": "83aa0d9fe141efac2732e28b96e2d0ae9ce72d83da4aa009859f7a33f33a13b4"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/crash-resume/result.json": {
+      "bytes": 335932,
+      "sha256": "ccb20264fee8648fcf10dc1a958415780d1ce8a7f6953f3f5bc8a61f8decb81f"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/probe-result.json": {
+      "bytes": 8008,
+      "sha256": "590dcfde8e8862ed4d9a62cf7896bac31d40e0e35eb59438600507858d9560e3"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/capsule/client-prefix.json": {
+      "bytes": 12652,
+      "sha256": "4c7805e3665ddf951856f8fc40a08b39aba5686099c9299b77518207cafb28d3"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/capsule/client-result.json": {
+      "bytes": 48702,
+      "sha256": "33c35a355bb43f6694185ab6d6647ba6bcd35d26e35c199d866dd943966ac447"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/config.json": {
+      "bytes": 1273,
+      "sha256": "f317d4a35672033e23160c3cb45abae33fa07c570faf5b48c0c9e644ec86b841"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/private/budget-ledger.sqlite": {
+      "bytes": 28672,
+      "sha256": "65b7150ea83787bcbb9d1d6605f8806efcc393230fd45f00718fa01bfdfa4d52"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/private/final.json": {
+      "bytes": 55182,
+      "sha256": "e1c5b3a9099e4862981a1b2a289a8779671055f4800912afc34c90b6b39fe3cc"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/private/prefix-committed.json": {
+      "bytes": 19921,
+      "sha256": "6325422581b4df644ec5ce94e95d11dbb2eb8224e83412d0a0e9587dc2bae594"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/private/suffix-committed.json": {
+      "bytes": 31873,
+      "sha256": "a3c593ce5ecbf86f274981e641a0212901e8bfa90167e3adcf5c62a815a2dedf"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/execution01/reference/result.json": {
+      "bytes": 285980,
+      "sha256": "48ad44cdee8cfc38b522e56c23d30b396c5488939cc35253e7d11725371838e9"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/freeze01/runtime-freeze.json": {
+      "bytes": 4510951,
+      "sha256": "b8771eb4f9f572a4184c56a3f971e57990647783137b8ac883f3469312d976e0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/CLAIMED_REGISTRY.json": {
+      "bytes": 157493,
+      "sha256": "8f8f1b854846d5ad0e29ddfd5d798ac7be87dc127f5c20a66cf642920a5c2bab"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/REGISTRY_TERMINAL_SYNC.json": {
+      "bytes": 812,
+      "sha256": "7b51b8cea03eef2cf41cb4ef3bb7572f58e8c21e59798bcca6c61d8ad89e162a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/ROOT_CLAIM.json": {
+      "bytes": 3246,
+      "sha256": "366fbdac09d883ee24cc7398cedc2005bddcfafcfe0214f9a210190a13d214da"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/ROOT_INTENT.json": {
+      "bytes": 2883,
+      "sha256": "dd6d4b8d47400eefd27003789f96191abe88d0e286ca6d0ee5d6ec70bd62fab4"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/binding.json": {
+      "bytes": 9093,
+      "sha256": "1a58a52574337adb56e1775aa524a67dd0ec26b3a7d055e33d966f0cff660704"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-seaquest-checkpoint-20261016/frozen-inputs01/reservation.json": {
+      "bytes": 2822,
+      "sha256": "663d7b688ece20c53832e9c34102ff46c27c253094a74e9b6e4ac46b10e6d3e0"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json": {
+      "bytes": 158318,
+      "sha256": "b149eaa0ecfbd604140e4bd32010244c4f5f37172f82db2803c4a49a55a17908"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/coordination-main-v42/consolidation/CONSUMED_PANELS.json": {
+      "bytes": 685112,
+      "sha256": "0aa12c79ad33138ce7bab3986c320ec87ba104b5a358361c5b91dc150bede45a"
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/kingkong-root-driver-20261015/research/jaxatari/diagnostics/kingkong_variation/loading_closure.py": {
+      "bytes": 7081,
+      "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4"
+    }
+  },
+  "registry_writes": 0,
+  "runtime_imports": 0,
+  "status": "verified-scoped",
+  "wrapper_source_commit": "e6af6f9853e72d1a7ff99d04febb0807610318e3"
+}

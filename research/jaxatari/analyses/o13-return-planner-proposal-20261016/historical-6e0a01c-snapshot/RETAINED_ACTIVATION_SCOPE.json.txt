@@ -1,0 +1,211 @@
+{
+  "scope": "Pure Publictrace JSON/byte readback and source-derived finite surface/cache/life state, no policy source execution or Actionreplay; selection/budget rationale only",
+  "selected_policy_sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+  "activations_are_reconstructed_not_direct_method_telemetry": true,
+  "same_cycle_invocations_not_independent": true,
+  "new_native_frames": 0,
+  "new_runtime_imports_or_workers": 0,
+  "cases": [
+    {
+      "case": "case-0-original",
+      "seed": 100001796,
+      "source_trace": ".local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/cases/case-0-original/public_trace.jsonl.gz",
+      "compressed_bytes": 450109,
+      "compressed_sha256": "aaf1e734960e6662239223fc0e433e6a15f2b9bbd7e0e94af9c25a1c28c88201",
+      "read_prefix_decisions": 4096,
+      "retained_prefix_native_frames": 16384,
+      "reconstructed_method_activation_n": 8,
+      "six_diver_trigger_n": 6,
+      "low_oxygen_trigger_n": 2,
+      "patrol_present_n": 4,
+      "activations": [
+        {
+          "decision": 436,
+          "x": 32,
+          "y": 139,
+          "oxygen": 13,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false
+        },
+        {
+          "decision": 953,
+          "x": 76,
+          "y": 114,
+          "oxygen": 9,
+          "carried": 3,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false
+        },
+        {
+          "decision": 1418,
+          "x": 76,
+          "y": 129,
+          "oxygen": 9,
+          "carried": 5,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false
+        },
+        {
+          "decision": 1842,
+          "x": 60,
+          "y": 112,
+          "oxygen": 40,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false
+        },
+        {
+          "decision": 2543,
+          "x": 38,
+          "y": 113,
+          "oxygen": 16,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 2988,
+          "x": 34,
+          "y": 68,
+          "oxygen": 18,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 3374,
+          "x": 42,
+          "y": 66,
+          "oxygen": 24,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 3841,
+          "x": 31,
+          "y": 114,
+          "oxygen": 16,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        }
+      ]
+    },
+    {
+      "case": "case-3-original",
+      "seed": 100001797,
+      "source_trace": ".local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/cases/case-3-original/public_trace.jsonl.gz",
+      "compressed_bytes": 312463,
+      "compressed_sha256": "0b6b61bce2771c2707e3e4281d43b10e176427537b72b870dce2c30568a63ecd",
+      "read_prefix_decisions": 4096,
+      "retained_prefix_native_frames": 16384,
+      "reconstructed_method_activation_n": 9,
+      "six_diver_trigger_n": 7,
+      "low_oxygen_trigger_n": 3,
+      "patrol_present_n": 5,
+      "activations": [
+        {
+          "decision": 465,
+          "x": 76,
+          "y": 119,
+          "oxygen": 9,
+          "carried": 5,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": false
+        },
+        {
+          "decision": 681,
+          "x": 124,
+          "y": 138,
+          "oxygen": 52,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false
+        },
+        {
+          "decision": 1144,
+          "x": 124,
+          "y": 138,
+          "oxygen": 19,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false
+        },
+        {
+          "decision": 1612,
+          "x": 122,
+          "y": 137,
+          "oxygen": 19,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 2132,
+          "x": 34,
+          "y": 66,
+          "oxygen": 9,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": true,
+          "patrol_present": true
+        },
+        {
+          "decision": 2471,
+          "x": 122,
+          "y": 113,
+          "oxygen": 29,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 2990,
+          "x": 38,
+          "y": 114,
+          "oxygen": 9,
+          "carried": 5,
+          "six_divers_trigger": false,
+          "low_oxygen_trigger": true,
+          "patrol_present": true
+        },
+        {
+          "decision": 3277,
+          "x": 32,
+          "y": 112,
+          "oxygen": 54,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": true
+        },
+        {
+          "decision": 3895,
+          "x": 32,
+          "y": 67,
+          "oxygen": 12,
+          "carried": 6,
+          "six_divers_trigger": true,
+          "low_oxygen_trigger": false,
+          "patrol_present": false
+        }
+      ]
+    }
+  ],
+  "warning": "No bypass trajectory or new utility measured; original early encounters and repeated calls are not independent learner replications."
+}

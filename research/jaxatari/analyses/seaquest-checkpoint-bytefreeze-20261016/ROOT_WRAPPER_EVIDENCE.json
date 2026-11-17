@@ -1,0 +1,78 @@
+{
+  "actual_counts": {
+    "actual_full_loading_closure_scans_in_tests": 0,
+    "auth_imports": 0,
+    "models": 0,
+    "native_cli": 0,
+    "provider_requests": 0,
+    "real_game_frames": 0,
+    "registry_writes": 0,
+    "reservations": 0,
+    "runtime_or_jax_imports": 0,
+    "synthetic_runtime_frames": 0
+  },
+  "at_utc": "2026-10-16T11:34:45.454300+00:00",
+  "checks": [
+    {
+      "command": "python3 -I -B research/jaxatari/analyses/seaquest-checkpoint-bytefreeze-20261016/test_root_wrapper.py",
+      "duration_seconds": 0.012,
+      "errors": 1,
+      "exit_code": 1,
+      "passed": 4,
+      "passed_names": [
+        "test_claim_intent_and_binding_identities",
+        "test_gate_refusal_never_starts_arm_and_exclusive_attempt_blocks_retry",
+        "test_gate_surrounds_each_arm_and_whole_run",
+        "test_primary_survives_postcheck_and_reporting_failure"
+      ],
+      "retained_error": {
+        "cause": "TemporaryDirectory fixture used /var path keys while the tested gate deliberately resolves to /private/var. Corrected fixture only; wrapper bytes unchanged.",
+        "message": "Selected resolved file set/bytes changed",
+        "test": "test_full_gate_checks_current_file_set_and_actual_loader_target",
+        "type": "ValueError"
+      },
+      "source_commit": "e6af6f9853e72d1a7ff99d04febb0807610318e3",
+      "tests_run": 5
+    },
+    {
+      "command": "python3 -I -B research/jaxatari/analyses/seaquest-checkpoint-bytefreeze-20261016/test_root_wrapper.py RootWrapperTests.test_full_gate_checks_current_file_set_and_actual_loader_target",
+      "duration_seconds": 0.011,
+      "errors": 0,
+      "exit_code": 0,
+      "passed": 1,
+      "source_commit": "44b2f4647ba1cdebbd3d671bead30db416c1eb8b",
+      "tests_run": 1
+    }
+  ],
+  "limits": [
+    "Metadata and mocked-arm qualification only; Root must perform actual bound readonly/full closure gate and separately authorize the reserved native pair.",
+    "Unchanged helper/static arm64 evidence reused without a new Mach-O scan or OS qualification.",
+    "No claim of atomic host snapshots, full host/dlopen/system closure, unknown lineage, native-CLI-plus-game recovery or complete O17."
+  ],
+  "metadata_fixture_commit": "44b2f4647ba1cdebbd3d671bead30db416c1eb8b",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_invocation": "python3 -I -B",
+  "python_resolved": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+  "qualifications": {
+    "gate_before_each_of_two_mocked_arms_and_after_whole_run": true,
+    "gate_refusal_blocks_arm_and_retains_exclusive_attempt": true,
+    "miniature_current_file_set_addition_rejected": true,
+    "original_arms_mocked": true,
+    "other_venv_same_binary_rejected": true,
+    "primary_retained_despite_postgate_and_reporting_faults": true,
+    "same_byte_external_alias_retarget_rejected": true,
+    "sealed_intent_drift_and_binding_hash_cycle_rejected": true
+  },
+  "runtime_source_commit": "e6af6f9853e72d1a7ff99d04febb0807610318e3",
+  "schema": "scripted-checkpoint-root-wrapper-local-evidence-v1",
+  "source_sha256": {
+    "ROOT_WRAPPER_CONTRACT.md": "02f8a996c67bddd9db99b5f2418e620d1927451ba5dd9feff764a490f737ad02",
+    "root_wrapper.py": "e7a39d84e99b98d3b4f33b60c39214f1cef8395f5e3ea3fa0ec276c9e29cb93b",
+    "test_root_wrapper.py": "15995203eccf36cfa5f0a6bececd8338acf538625de1cda1550a7bfe28d355ee"
+  },
+  "unchanged_probe": {
+    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-game-checkpoint-20261016",
+    "source_commit": "7252985f8f1aefed375e8a0d30fd37a66ad246f0",
+    "tracked_and_untracked_status_empty": true
+  }
+}

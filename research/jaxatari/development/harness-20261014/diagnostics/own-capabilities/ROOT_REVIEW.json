@@ -1,0 +1,233 @@
+{
+  "schema": "harness-empty-capabilities-root-review-v1",
+  "reviewed_at": "2026-10-15T12:28:40.277112+00:00",
+  "decision": "technical-empty-capsule-component-accepted-O13-benefit-remains-open",
+  "qualification_source_commit": "aafd398a6242f7f8fff9ff9e593398d1cd3cce47",
+  "base_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "evidence_commit": "0e2cef1e62abf2d25d700412abf0b3efe7503bb1",
+  "source_closure_files_verified": 7,
+  "origin_manifest_files_verified": 11,
+  "empty_capsule_files_verified": 8,
+  "portable_files_equal_origin": {
+    "CONTRACT.md": {
+      "sha256": "79070d3d1cef7f7c07a02393d8a3cc22e1ca6b017c6f1b427a0c3d1d6f267730",
+      "bytes": 3850
+    },
+    "RESULT.json": {
+      "sha256": "8a90db75328e74fe0d724999c6315efdb1fb3656399e01fcdb247832022baa83",
+      "bytes": 24973
+    },
+    "RESULT.md": {
+      "sha256": "22b4dc87db4ee5c124f2825369e4c424b0e4111926c6534b947e39505d6f536c",
+      "bytes": 3927
+    },
+    "capture_capabilities.py": {
+      "sha256": "f39e76b584b60cc036534a9405f2ee77055374395dc094afa2ef9f091c8b46ff",
+      "bytes": 13790
+    },
+    "empty-capsule/AGENTS.md": {
+      "sha256": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+      "bytes": 143
+    },
+    "empty-capsule/GAME.md": {
+      "sha256": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+      "bytes": 2584
+    },
+    "empty-capsule/RUN.md": {
+      "sha256": "9c2293f1d623402df05699c337b8f3c3d602d03a0387b3288956abb7e593500f",
+      "bytes": 1766
+    },
+    "empty-capsule/TOOLS.md": {
+      "sha256": "2f771bbf5d0f85244457403ee60e07e916e4006879f94d8573b400e023b4c7a3",
+      "bytes": 11339
+    },
+    "empty-capsule/capabilities.json": {
+      "sha256": "4234823f8d09a392b72216cae69d2ef5c046837631d117dfbe9f12bc803003ec",
+      "bytes": 101
+    },
+    "empty-capsule/capabilities.py": {
+      "sha256": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+      "bytes": 11004
+    },
+    "empty-capsule/environment.py": {
+      "sha256": "e8905ad02d5f0ff812749afb3ffd94dac4c4c523643436f5ab23a6c7b9e89be7",
+      "bytes": 7178
+    },
+    "empty-capsule/lab.py": {
+      "sha256": "8001ead987b1f5bf48a0051cd01b873dc86d4f2b1a31a4fc2759c0933fa31f91",
+      "bytes": 5721
+    },
+    "evidence.json": {
+      "sha256": "4c8df268dfe0e863cdc0cc722ae5795d4e24563e32613d237d1e13b496dd30d0",
+      "bytes": 3825
+    },
+    "source-comparison.json": {
+      "sha256": "802e3b95b0f34f6de1fe0350e2142e5f417b1900c8e71e58e86317e15ff0c8b8",
+      "bytes": 4983
+    }
+  },
+  "raw_result_sha256": "8a90db75328e74fe0d724999c6315efdb1fb3656399e01fcdb247832022baa83",
+  "coordinator_exporter_sha256": "60c5cfefc6796374c140a7c39db0de74d4516cad048aad7b1382b22c6908a66d",
+  "actual_metadata_projection": {
+    "source": "actual prepare.configuration/contract_metadata; no output/auth/reservation/learner",
+    "composition_fields": 21,
+    "configuration_and_freeze_preserve_all_fields": true,
+    "projected": {
+      "configuration": {
+        "scaffold_version": "jaxatari-baseline-A3.2-foundation.1",
+        "scaffold_revision": "jaxatari-baseline-A3.2-foundation.1",
+        "learning_seconds": 7200,
+        "native_frame_budget": 100000,
+        "evaluation_max_decisions": 50000,
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "startup_noop_frames": 0,
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "final_episode_native_frames": 200000,
+        "final_panel_size": 4,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 200000,
+          "max_decisions": 50000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "storage_contract": {
+          "schema": "foundry-bounded-storage-v1",
+          "learning_frame_ceiling": 100000,
+          "history_bytes": 536870912,
+          "history_rows": 104096,
+          "history_branches": 4096,
+          "receipt_bytes": 1073741824,
+          "receipts": 116384,
+          "request_raw_bytes": 300000,
+          "response_raw_bytes": 314572800,
+          "checkpoint_bytes": 536870912,
+          "ledger_reservations": 100000,
+          "database_bytes": 3221225472
+        },
+        "storage_revision": "a3.2-bounded-storage.1",
+        "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+        "storage_source_closure": {
+          "prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+          "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+          "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+          "common/broker.py": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+          "common/experiments.py": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+          "common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+          "common/evaluations.py": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+          "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+          "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd"
+        },
+        "broker_state_contract": "a3.2-durable-storage-v1",
+        "public_history_bytes": 536870912,
+        "capsule_revision": "a3.2-own-capabilities.1",
+        "capability_contract": {
+          "revision": "a3.2-own-capabilities.1",
+          "initial_capabilities": "empty-own-run-registry",
+          "policy_boundary": "standalone200KB-stdlib-public-observations-and-own-state",
+          "activation": "explicit-with-precondition-postcondition-reset-and-decision-bound",
+          "accounting": "unchanged-public-broker-frame-fold-and-storage-contract",
+          "provenance": "declared-own-run-artifacts-not-independent-authorship-proof"
+        },
+        "capability_source_closure": {
+          "research/jaxatari/scaffolds/prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+          "research/jaxatari/scaffolds/common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+          "research/jaxatari/scaffolds/common/capability_contract.py": "bae8c70afc021e443244c0c6d7b827c1c8cec1ed2007d742e69e9bf872fae531",
+          "research/jaxatari/scaffolds/template/capabilities.py": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+          "research/jaxatari/scaffolds/template/capabilities.json": "6ac3ddd8f1606c629d7a5cee866aa642f5fcc949fe6f36d83602138eb401a509",
+          "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+          "research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+        }
+      },
+      "freeze": {
+        "resource_contract": "native-frames-primary-wall-safety-v1",
+        "final_episode_native_frames": 200000,
+        "final_panel_size": 4,
+        "scoring_contract": {
+          "revision": "jaxatari-bounded-raw-return-v1",
+          "native_frame_horizon": 200000,
+          "max_decisions": 50000,
+          "action_repeat": 4,
+          "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+          "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+          "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+          "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score"
+        },
+        "storage_contract": {
+          "schema": "foundry-bounded-storage-v1",
+          "learning_frame_ceiling": 100000,
+          "history_bytes": 536870912,
+          "history_rows": 104096,
+          "history_branches": 4096,
+          "receipt_bytes": 1073741824,
+          "receipts": 116384,
+          "request_raw_bytes": 300000,
+          "response_raw_bytes": 314572800,
+          "checkpoint_bytes": 536870912,
+          "ledger_reservations": 100000,
+          "database_bytes": 3221225472
+        },
+        "storage_revision": "a3.2-bounded-storage.1",
+        "storage_contract_sha256": "5a12a4292f75d2adfb683855196ad30f331a13bd19d1b423aa86e6e8938086c6",
+        "storage_source_closure": {
+          "prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+          "common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+          "common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+          "common/broker.py": "e0d6153035037017f47971d237adabe5e70b447945ac629315fb24989b920b93",
+          "common/experiments.py": "945c7f0cff0f290e908261aaaa29d534adc100be6564c8d77ecac048d95126b7",
+          "common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+          "common/evaluations.py": "35baf6dca250677356730955a09916984c7ec886a112c9861337f7a4b700b5c8",
+          "common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+          "common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd"
+        },
+        "scaffold_version": "jaxatari-baseline-A3.2-foundation.1",
+        "scaffold_revision": "jaxatari-baseline-A3.2-foundation.1",
+        "native_frame_budget": 100000,
+        "learning_seconds": 7200,
+        "evaluation_max_decisions": 50000,
+        "action_repeat": 4,
+        "sticky_probability": 0.0,
+        "startup_noop_frames": 0,
+        "public_history_bytes": 536870912,
+        "broker_state_contract": "a3.2-durable-storage-v1",
+        "capsule_revision": "a3.2-own-capabilities.1",
+        "capability_contract": {
+          "revision": "a3.2-own-capabilities.1",
+          "initial_capabilities": "empty-own-run-registry",
+          "policy_boundary": "standalone200KB-stdlib-public-observations-and-own-state",
+          "activation": "explicit-with-precondition-postcondition-reset-and-decision-bound",
+          "accounting": "unchanged-public-broker-frame-fold-and-storage-contract",
+          "provenance": "declared-own-run-artifacts-not-independent-authorship-proof"
+        },
+        "capability_source_closure": {
+          "research/jaxatari/scaffolds/prepare.py": "187cc1bfdb6c2dc002480db402833dd66d07f708b5216667e0d0d83638e19a83",
+          "research/jaxatari/scaffolds/common/supervisor.py": "b1f905ad53b6eb7501dc40d8a823c8a87ae5262f5945ed14e1e6a4323440d5af",
+          "research/jaxatari/scaffolds/common/capability_contract.py": "bae8c70afc021e443244c0c6d7b827c1c8cec1ed2007d742e69e9bf872fae531",
+          "research/jaxatari/scaffolds/template/capabilities.py": "c01f8e7a9ba288ad579cddf63b3d090fdb6e9ef6d2de471bd33c4826b038a8f7",
+          "research/jaxatari/scaffolds/template/capabilities.json": "6ac3ddd8f1606c629d7a5cee866aa642f5fcc949fe6f36d83602138eb401a509",
+          "research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+          "research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818"
+        }
+      }
+    }
+  },
+  "independent_root_source_review": "Read canonical pack/validation, local activation/pre/post/reset/data/size/error paths, trusted static freeze and selective export integration. No controller runs during coordinator registration/pack/freeze. Actual own synthetic controller workers and Toy accounting retain their original qualification scope.",
+  "remaining": [
+    "O13 learner-authored reuse/composition/planning costs and controlled empirical comparison; full Supervisor lifecycle remains unqualified."
+  ],
+  "new_native_game_frames": 0,
+  "model_inferences": 0,
+  "auth_imported": false,
+  "real_reservations_created": 0,
+  "unchanged_foundation_file_comparisons_verified": 17,
+  "independent_peer_review": {
+    "commit": "5808370096ee2db6ce158f8e487abab83a232c4e",
+    "path": "../local-acceptance-review/LOCAL_ACCEPTANCE_REVIEWS_20261015.json"
+  },
+  "capability_peer_metadata_commit": "73a90e5f6c4d1860a9bc061dae1ebba95ffaac8e",
+  "capability_peer_note_sha256": "95eb67d45b79a41861f233e84b66fbff86572d720e19d0a5fa080e091f1269d3"
+}

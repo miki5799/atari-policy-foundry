@@ -1,0 +1,87 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T13:25:03.298402+00:00",
+  "imports": [
+    {
+      "commit": "bacdffb6f4c859b7cabc325ec2d7b6f1b854d5b3",
+      "directory": "research/jaxatari/analyses/o13-return-planner-proposal-20261016",
+      "files": {
+        "DOCUMENTATION_CORRECTION.json": {
+          "sha256": "9a2c9c79ce8af190a12ccb4b48d73f479fb20336ab69089565c474351f91400b",
+          "bytes": 2277
+        },
+        "MANIFEST.json": {
+          "sha256": "2ab093b2b1631017994f2a6cd83e0b45de51197c8c6116ca2d495b9dcf2295f2",
+          "bytes": 1034
+        },
+        "PROPOSAL.md": {
+          "sha256": "f695493efc7f0af558bbceba4d2d08ec8eec712b686266071b5dde759efa2c36",
+          "bytes": 10525
+        },
+        "RETAINED_ACTIVATION_SCOPE.json": {
+          "sha256": "20635f90406dd56b4561a446574b9de85a1d5a4aae4aad2d0bca8d4dbdbb4748",
+          "bytes": 5985
+        },
+        "SOURCE_INVENTORY.json": {
+          "sha256": "4f73969b60307ff438e67b692a6503571eaeed0b35366665d39aac66f7be39c5",
+          "bytes": 5644
+        },
+        "design.json": {
+          "sha256": "aadf4620ce556c56dec5969ded22ff724c7f0567cf3405cda1a9c865b33346be",
+          "bytes": 4603
+        }
+      }
+    },
+    {
+      "commit": "edfc46632ab6fd705c662370428325cd4fae3b2f",
+      "directory": "research/jaxatari/analyses/o13-return-planner-peer-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "ad1f7c1a631d6ce23ee7b5c30470e2e7acdc9cd1dd1f20a1f34d1578e81b1023",
+          "bytes": 327
+        },
+        "RESULT.md": {
+          "sha256": "d11dd0df5cef10f6351a610e23ccd558d2619290513a5264f021c049082202b6",
+          "bytes": 7726
+        },
+        "REVIEW.json": {
+          "sha256": "1bee75423e46072205e50341f994d062bde028ce71681ddd7504525b2a4028bd",
+          "bytes": 4613
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {
+    "research/jaxatari/analyses/o13-return-planner-proposal-20261016/historical-6e0a01c-snapshot/MANIFEST.json.txt": {
+      "source_commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "source_path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/MANIFEST.json",
+      "sha256": "6ca8cb5cfa436ec5b2720ce3bcfb3c262b2c703979271776f77e3f432d7700a2",
+      "bytes": 676
+    },
+    "research/jaxatari/analyses/o13-return-planner-proposal-20261016/historical-6e0a01c-snapshot/PROPOSAL.md.txt": {
+      "source_commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "source_path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/PROPOSAL.md",
+      "sha256": "0bd89bc6aba3ad347cc8170ee24b5643df0844a3bdb7527c0493b875b6164f79",
+      "bytes": 8799
+    },
+    "research/jaxatari/analyses/o13-return-planner-proposal-20261016/historical-6e0a01c-snapshot/RETAINED_ACTIVATION_SCOPE.json.txt": {
+      "source_commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "source_path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/RETAINED_ACTIVATION_SCOPE.json",
+      "sha256": "20635f90406dd56b4561a446574b9de85a1d5a4aae4aad2d0bca8d4dbdbb4748",
+      "bytes": 5985
+    },
+    "research/jaxatari/analyses/o13-return-planner-proposal-20261016/historical-6e0a01c-snapshot/SOURCE_INVENTORY.json.txt": {
+      "source_commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "source_path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/SOURCE_INVENTORY.json",
+      "sha256": "8df0e3bc7361828fb745a271dc02f35ae7e23091f86a88d257e44521554cd90b",
+      "bytes": 5130
+    },
+    "research/jaxatari/analyses/o13-return-planner-proposal-20261016/historical-6e0a01c-snapshot/design.json.txt": {
+      "source_commit": "6e0a01cd5f5a20790c0634a8407cb086890cdc1d",
+      "source_path": "research/jaxatari/analyses/o13-return-planner-proposal-20261016/design.json",
+      "sha256": "c0a8f679ada88b5e71ff9ea8d1bc5eadb23af584b6db732812397e6c61f34705",
+      "bytes": 3021
+    }
+  },
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

@@ -1,0 +1,316 @@
+{
+  "schema": "harness-local-variation-qualification-draft-v1",
+  "date": "2026-10-15",
+  "status": "draft_unreserved_unfrozen_not_executable",
+  "execution_authorized": false,
+  "new_native_frames_executed": 0,
+  "new_model_requests": 0,
+  "new_auth_imports": 0,
+  "new_reservations": 0,
+  "scope": "Coordinator local mechanism diagnosis, not a learner or method comparison; no independent discovery contexts are created.",
+  "foundation_source_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "foundation_revision": "jaxatari-baseline-A3.2-foundation.1",
+  "root_review_commit": "f9fd7c8efc573441888cfcf9578e7883097022bb",
+  "historical_evidence": {
+    "root_commit": "87371be55b74e89bad824f2af8441156cc66d62b",
+    "files_sha256": {
+      "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/RESULT.md": "c9e0d99846108f6607bdbc63bc12c78127fce504982dabae34fd085223d03845",
+      "research/jaxatari/development/harness-20261014/diagnostics/kangaroo-seed/summary.json": "246e835d99d29dfbe8e997ecbe32df42ebdd97c76f6378a9a5d68109e5d3e899",
+      "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/RESULT.md": "0848c70e28882ff62247716af08f80177c60af001e01e0b5214d4e41362a4e8b",
+      "research/jaxatari/development/harness-20261014/diagnostics/seaquest-repair/analysis-reviewed.json": "0b1282fcbf3b41db54cca9b18ff82dec65e88ed6eeb425509317f834e9d32106",
+      "research/jaxatari/analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996"
+    },
+    "kangaroo": "12 fixed-sequence cases,16764 actual frames; no seed trace difference in tested scope; do not repeat same design.",
+    "seaquest": "Old repair source40786df, four paired cases104870 actual frames; earliest between-seed public variation103. Same early threat at decision85 across both pairs is one common configuration, not two independent threat situations. Positive finite variation is not a Foundation bridge or benefit claim."
+  },
+  "source_compatibility": {
+    "legacy_A3_2_commit": "5bf7f669a7a6cdc128c3db3031f3c51c844e436e",
+    "foundation_bytes_equal": {
+      "research/jaxatari/scaffolds/common/runtime.py": {
+        "sha256": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "equal_to_legacy_A3_2_source": true
+      },
+      "research/jaxatari/scaffolds/common/projection.py": {
+        "sha256": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "equal_to_legacy_A3_2_source": true
+      },
+      "research/jaxatari/scaffolds/common/kingkong_sensor.py": {
+        "sha256": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "equal_to_legacy_A3_2_source": true
+      },
+      "research/jaxatari/policy_process.py": {
+        "sha256": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "equal_to_legacy_A3_2_source": true
+      },
+      "research/jaxatari/policy_worker.py": {
+        "sha256": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "equal_to_legacy_A3_2_source": true
+      }
+    },
+    "kind": "read-only file equality; no new runtime execution or full dependency closure claim"
+  },
+  "available_instrumentation": {
+    "research_commit": "6b6f2f347e3a27f92d01439dfa09ab8c417cc122",
+    "helper_sha256": {
+      "research/jaxatari/analyses/harness-research-milestone-20261014/seed_diagnosis.py": "e47f79543fb6628e9e66ed213e295c49ff086cf682c365624a19714f0ba088c5",
+      "research/jaxatari/analyses/harness-research-milestone-20261014/replay_diagnosis.py": "ac324804ec73a54a052f8ec3cd0ed1f9737fceb05fc28522e87c8562e436543c",
+      "research/jaxatari/analyses/harness-research-milestone-20261014/qualify_local_workers.py": "b74124747d547e363b3793e654523a004a9d70347abc42eddabee859f7c06cbb"
+    },
+    "worker_qualification_result_sha256": "2900d6a539ddcd2338f690d965a8d875ecadd631734f5c0c63b60c1fa889c344",
+    "worker_qualification": "Three actual isolated workers on synthetic public observations; no Runtime/broker/game/capsule/model.",
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+      "version": "3.12.14",
+      "current_live_bytes_requalified": false
+    },
+    "policy_constructor": "PolicyProcess(source: str, *, python=explicit_shared_pin, timeout=...)",
+    "qualified_multigame_phased_driver_exists": false,
+    "root_old_seed_driver": "Kangaroo-specific driver is not usable unchanged; no bypass of existing replay qualification gate."
+  },
+  "native_sources": {
+    "kingkong": {
+      "local_path": ".local/jaxatari/upstream/src/jaxatari/games/jax_kingkong.py",
+      "sha256": "41109b8ec8d6b98082c7deec370ed9b1cce49db2f97cf96e2486c6bf3fe1aa9b",
+      "runtime_dependency_closure_frozen": false
+    },
+    "pong": {
+      "local_path": ".local/jaxatari/upstream/src/jaxatari/games/jax_pong.py",
+      "sha256": "241c40ccd2b931218f47ee560fc33b72e81c51a6ca21899c96e9413f48bfddcd",
+      "runtime_dependency_closure_frozen": false
+    }
+  },
+  "budget": {
+    "primary_unit": "native simulator frames, including every diagnostic prefix and failed/uncertain case",
+    "initial_maximum": 39552,
+    "kingkong": 24576,
+    "pong": 14976,
+    "learning_frames": 0,
+    "final_frames": 0,
+    "automatic_extension": false,
+    "separate_root_contract_and_main_reservation_per_game": true,
+    "case_operational_safety_seconds": 120,
+    "series_operational_safety_seconds": 600,
+    "safety_limits_confirmed_by_zero_frame_preflight": false
+  },
+  "kingkong": {
+    "question": "Do the chosen fresh seeds produce reproducible nondecorative Bomb/MagicBomb differences under the same frozen action sequence in the reached early player-interaction region?",
+    "policy": {
+      "run_id": "jaxatari-kingkong-a32-sol61-xhigh-20261006-01",
+      "selection": "Chronologically first A3.2 replication, not best return",
+      "path": ".local/jaxatari/runs/jaxatari-kingkong-a32-sol61-xhigh-20261006-01/private/frozen/policy.py",
+      "sha256": "cea5150c7bb9d703e93fd4ef379796464296ba913a516b63063e30c163c612be",
+      "unchanged": true
+    },
+    "seeds": {
+      "R": null,
+      "A": null,
+      "B": null,
+      "assignment": "New exploration seeds assigned by Root after canonical and retained-source ledger checks",
+      "optional_protected_guard_seeds": 2,
+      "guard_seeds_executed": false
+    },
+    "per_case": {
+      "max_decisions": 1024,
+      "native_frame_horizon": 4096,
+      "action_repeat": 4,
+      "sticky_probability": 0,
+      "startup_noops": 0,
+      "fresh_runtime_and_worker": true
+    },
+    "cases": [
+      {
+        "id": "kk-reference-policy-R",
+        "seed_label": "R",
+        "mode": "unchanged_policy",
+        "freeze_actions_before": "kk-repeat-policy-R"
+      },
+      {
+        "id": "kk-repeat-policy-R",
+        "seed_label": "R",
+        "mode": "unchanged_policy"
+      },
+      {
+        "id": "kk-reference-replay-R",
+        "seed_label": "R",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "kk-replay-A",
+        "seed_label": "A",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "kk-repeat-replay-A",
+        "seed_label": "A",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "kk-replay-B",
+        "seed_label": "B",
+        "mode": "frozen_reference_replay"
+      }
+    ],
+    "replay": {
+      "padding_action": 0,
+      "source_selection_locked_before_variants": true,
+      "same_executed_action_prefix_required_for_seed_variation": true,
+      "early_natural_end": "Stop; zero reward thereafter by convention; no reset/refill/replacement."
+    },
+    "variation_gate": {
+      "same_seed_repeatable_R_and_A": true,
+      "requires_bomb_or_magicbomb_public_box_or_type_difference": true,
+      "maximum_box_gap_x_pixels": 40,
+      "maximum_box_gap_y_pixels": 24,
+      "interpretation": "Prespecified exposure proxy only, not collision proof or necessity-of-feedback proof; Princess-only variation does not qualify bomb robustness.",
+      "required_following_public_observation": true,
+      "lack_of_exposure": "Not qualified for this question/horizon; no automatic extension."
+    },
+    "technical_stop": "Stop remaining cases on failed same-seed reproduction or source/worker/budget/trace ambiguity; retain missing planned cases.",
+    "optional_later_O08": {
+      "not_in_current_budget": true,
+      "additional_maximum_frames": 8192,
+      "cases": [
+        "unchanged_policy_A",
+        "unchanged_policy_B"
+      ],
+      "requires_positive_variation_gate_and_new_root_decision_reservation": true,
+      "reuse": "Intentional reuse of consumed diagnostic A/B, declared in ledger; never untouched final starts."
+    }
+  },
+  "pong": {
+    "question": "Does a minimal frozen public ball-tracker adapt to deliberately action-generated different paddle starts relative to one frozen reference replay?",
+    "pre_frame_source_gate": "New narrow diagnostic revision from Foundation, with Pong export/fold/action/sensor qualification. Existing EXPERIMENT4.0.0 is not a current Foundation start contract.",
+    "existing_pong_file_sha256": {
+      "research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "5cfcc21befdd80eb95cad134edd8897768790e3f3b7129456731a9dbb8ffd27d",
+      "research/jaxatari/scaffolds/games/pong/SCHEMA.md": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc",
+      "research/jaxatari/scaffolds/games/pong/GAME.md": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c"
+    },
+    "native_seed_variation_assumed": false,
+    "seed": null,
+    "base_seed_reuse": "One Root-reserved fresh base seed deliberately shared for all semantic probes and prefix/controller/replay cases; not independent seed replicates.",
+    "semantic_probes": {
+      "actions": [
+        0,
+        3,
+        4,
+        2,
+        11,
+        12
+      ],
+      "decisions_per_probe": 8,
+      "native_maximum": 192,
+      "fresh_reset_per_probe": true,
+      "assertions": "Player/Ball/Opponent public boxes, paddle direction/clipping and accounting; UP paddle motion matches NOOP. FIRE aliases qualify paddle motion only, not future ball-contact equivalence.",
+      "failure": "Stop before controller cases; no in-run manual/controller repair."
+    },
+    "start_variants": {
+      "noop": 0,
+      "paddle_up": 3,
+      "paddle_down": 4
+    },
+    "prefix": {
+      "decisions": 16,
+      "native_frames": 64,
+      "paid": true,
+      "equal_elapsed_time": true,
+      "eligibility": "At activation require distinct Player boxes, equal public Ball/Opponent geometry and scores, and no termination. Otherwise stop body comparison and retain observations/cost.",
+      "causal_scope": "Publicly generated starts include prefix-induced paddle dynamics; not an isolated y-position effect."
+    },
+    "controller": {
+      "source_sha256": null,
+      "author": "developer; no model/learner",
+      "rule": "Exactly one Player and Ball: if Player.cy > Ball.cy+4 -> RIGHT(3); if Player.cy < Ball.cy-4 -> LEFT(4); otherwise NOOP(0). Missing Player or Ball -> NOOP; ambiguous multiples -> technical error.",
+      "public_inputs_only": true,
+      "fire": false
+    },
+    "case_body": {
+      "max_decisions": 512,
+      "native_frame_horizon": 2048,
+      "runtime_guard_decisions_from_reset": 528,
+      "runtime_guard_frames_from_reset": 2112,
+      "reset_at_activation": "Only own Worker history/body counters; never simulator state."
+    },
+    "cases": [
+      {
+        "id": "pong-reference-controller-noop",
+        "prefix": "noop",
+        "mode": "controller",
+        "freeze_actions_before": "pong-reference-replay-noop"
+      },
+      {
+        "id": "pong-reference-replay-noop",
+        "prefix": "noop",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "pong-replay-up",
+        "prefix": "paddle_up",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "pong-controller-up",
+        "prefix": "paddle_up",
+        "mode": "controller"
+      },
+      {
+        "id": "pong-controller-down",
+        "prefix": "paddle_down",
+        "mode": "controller"
+      },
+      {
+        "id": "pong-replay-down",
+        "prefix": "paddle_down",
+        "mode": "frozen_reference_replay"
+      },
+      {
+        "id": "pong-repeat-replay-noop",
+        "prefix": "noop",
+        "mode": "frozen_reference_replay"
+      }
+    ],
+    "main_native_maximum": 14784,
+    "total_native_maximum": 14976,
+    "padding_action": 0,
+    "measurement": "Actual activation public boxes, input-sensitive actions, first divergence, public ball approach/paddle-contact geometry, point difference, body return, end class and all prefix/body/uncertain costs.",
+    "return_scope": "Declared diagnostic activation/body segment: cumulative reward difference with explicit activation snapshot and complete body accounting. Not an unchanged Foundation-final score or unique-seed scored_panel.",
+    "limits": "No learned skill or independent learner count. No natural unseen-start claim. No relevant ball approach means no informative performance conclusion; no automatic extension."
+  },
+  "common_freeze_and_reporting": {
+    "before_any_frame": [
+      "Root-approved exact phased runner/policy source and zero-frame qualification",
+      "Current explicit Python/Worker/Runtime/Native/assets/load-dependency closure",
+      "Sanitized capsule or explicitly declared policy-only public-input path",
+      "Frame/safety/result/trace contract, first replay fixed before variants",
+      "Canonical Main and relevant retained-source ledger check; Root reservation"
+    ],
+    "trace": "Before and after public observations, canonical public object sets, requested/executed action, reward delta/cumulative reward, termination reason, native/decision counters, source identities; no hidden state in public report.",
+    "complete_return_eligibility": "Natural end or exact declared horizon; technical/operational prefixes remain ineligible and separately visible; reporting error does not erase known gameplay.",
+    "case_identity": "Typed predeclared case IDs include mode/start variant/repetition. Repeated seed labels never create independent folds or a unique-seed complete-panel primary.",
+    "no_overall_panel_primary": true,
+    "no_replacement_or_optional_stopping": true,
+    "no_cache_identity_claim": true,
+    "no_automatic_O17_O18_adoption": true,
+    "preserve": [
+      "all planned denominators/failures/missing cases",
+      "prefix and body and uncertain costs",
+      "historical contracts/results",
+      "Kangaroo protected100001794/100001795 remain unused"
+    ]
+  },
+  "deferred_games": {
+    "seaquest": "Positive old-family variation; first zero-frame source/public-input bridge, no new frames now.",
+    "donkeykong": "Deterministic reproduction/learner question remains possible; no new start-variation run now.",
+    "mspacman": "Require a concrete later memory/variation question and contract.",
+    "frostbite": "Require a concrete later cyclic-geometry question and contract.",
+    "kangaroo": "Do not repeat finite identical-sequence result.",
+    "asterix": "Adapter missing; no added present question beyond Pong.",
+    "montezumarevenge": "Different scoring/mechanism question; no frames in this block."
+  },
+  "critical_remaining": [
+    "Neither multigame phased client nor Pong/controller diagnostic revision is frozen/qualified.",
+    "No seed assignment or Root reservation; no execution permission follows from this draft.",
+    "KingKong exposure/variation and Pong adaptation are open empirical questions.",
+    "O08 useful adaptation, O13 learner utility and O24 learned-method coverage remain open."
+  ]
+}

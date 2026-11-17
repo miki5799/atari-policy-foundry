@@ -1,0 +1,13 @@
+{
+  "source_commit": "47dfea900c668865ccde4c707f4f4a5cf0b669a6",
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-return-20261016/research/jaxatari/analyses/seaquest-return-skill-20261016/qualify_faults.py"
+  ],
+  "python_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
+  "scope": "Only three affected canned metadata test groups; no actual Runtime/worker/Native/SDK/Auth/Registry/model",
+  "automatic_retry": false,
+  "started_unix": 1792158301.90253
+}

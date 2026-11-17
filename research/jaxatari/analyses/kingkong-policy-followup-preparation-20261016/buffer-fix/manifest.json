@@ -1,0 +1,14 @@
+{
+  "actual_native_frames": 0,
+  "files": {
+    "RESULT.md": "ad52856f2c9b680f2f719533b3dfa74877f534ca41b457415986950822d68e26",
+    "orchestration-complete-journal.jsonl": "e33e08e432efe76fb7d4f44e5a958b24b14a9597d1571b32460d037e60813606",
+    "orchestration-complete-result.json": "12b2300237acdac06359451ba1c3ab7397c5575e8a553e3d73213451c229bca6",
+    "orchestration-failed-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orchestration-failed-result.json": "5aa2e46af19345a4cf704b9061db2892fb37425be7960cd55e3b928df49ed6b8",
+    "qualification.json": "d14fb448bb43de62d64132ddcdf4de29a9fcbd6d0454e168b31ae8f952ab8fab"
+  },
+  "policy_workers": 0,
+  "qualification_sha256": "d14fb448bb43de62d64132ddcdf4de29a9fcbd6d0454e168b31ae8f952ab8fab",
+  "source_commit": "276f06f2912f2b75162b366d07a514ad3391222d"
+}

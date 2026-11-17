@@ -1,0 +1,2063 @@
+{
+  "schema": "journal-original-six-closeout-implementation-index-v1",
+  "created_at_utc": "2026-10-16T20:23:55.725880+00:00",
+  "status": "passive-source-index-final-reducer-pending",
+  "scope": "Original six slots only; source/metadata navigation for reproducible handoff. No re-execution, improvement, new experiment, learner or reservation.",
+  "sources": {
+    "study": {
+      "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+      "commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "contract": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+        "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+        "bytes": 25115,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json"
+      },
+      "core_bridge": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/RUNTIME_CORE.json",
+        "sha256": "3a2ad1a0ee7f16ee4bc6d0f23ba47d8f4c66ebb84f8ccee13ddb02264df1cd43",
+        "bytes": 9730,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/RUNTIME_CORE.json"
+      },
+      "core_anchor_commit": "8b68a83922264e7c739d263eb3fa0be05bb9124c",
+      "core_files": 52
+    },
+    "runtime": {
+      "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+      "commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+      "scaffold_revision": "jaxatari-baseline-A3.2-foundation-telemetry-completion.1",
+      "production_sources": {
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/policy_process.py": "8d0151172287bb15bce5a1480ec42ccb6b7b151704a424551f1470dd04d5f03f",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/policy_worker.py": "fa9a3c96da6143989313a55ec36dce716f4080462e3d703c536f2e0769c29818",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/broker.py": "8542dc0bc53df34545c7099a687b6dc516676bb7f45cf98b09038c70a1a88197",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/durable_broker.py": "a4c0ec65d03b590c5c32295f4659efa65377308a900d0ddd4a35cbe4b0b7977f",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/storage_contract.py": "e782b511c4b86397e26dacef73a87ee1e62c1d67ec7e8cbcb5b40da17941d891",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry.py": "0d09d096c3c8c303d65ffe8ce87857944379a9ae2eb1914534fe1497c42443d9",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_capture.py": "0af8729091407835b485baf6e59153cb899c17fa3ac7e8fdff74f25273e143f8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/transport_observer.py": "1510c31284db62cd58880c72211be32336536aff19d2c77e03c976a5cdbafebf",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/process_tree.py": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/evaluations.py": "14af15d90d6d901ab177da70f31d1bf44c857813ba9428a95647029b0da0964b",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/experiments.py": "638963eb05439462b728cb8ed4e71fb09b8c974bec44dfd8f4bff785b51cdda0",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/folds.py": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/runtime.py": "796f56c62cd5786f962da2dde76a45d65c32aebe3411993157996f8e3221cead",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/projection.py": "69213f61afc88ae63f349c1f0587591c2b047678171230e7a6985d525f46cbc8",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/donkeykong_sensor.py": "677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/mspacman_sensor.py": "3a3e7d96fd287404fe26260e613817fa1665744dffbdacc569c371dfc19a42a3",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/kingkong_sensor.py": "c8dbfb8d69300c446bd1bb1407d34b95e3474c0874111ed3283ab004a5e0c379",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_runtime.py": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_context.py": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_session.py": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/result_contract.py": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/scoring_contract.py": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/completion.py": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/prepare.py": "0727a000f4686a84be004dae6a843308878bfcee5b4e25714dec6d35b5d89481",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/MANUAL_PROVENANCE.json": "473598d2481ddccb1a14ad442e403e6fe53eec20bb8887d6ccf805e77aa8fafe",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/learner-model-catalog.json": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/learner-context-qualification.json": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/template/AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/template/RUN.md": "550f18db40101ea4562e6f343cbed0d4063c70156c9729f702fcd0076938375d",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/template/TOOLS.md": "8355858734002e7860c8b811705b76c516e54d7ff8da7ae2643bfb27474e261a",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/template/environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/template/lab.py": "1528b90fd181ec1c679241a689a3873656fde079a0530a5e4b023fed7043d8b1",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/donkeykong/EXPERIMENT.json": "e9957dd4a9cc53a6e7566db00f460d50e7df3062c7f5428f07b35cf1192e3280",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/donkeykong/GAME.md": "e81d240b435b6c663edc0b9f6f816751493ce86304fc80422f9d37aab03748e4",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/donkeykong/SCHEMA.md": "0c5650a69d2905caa55a062330f61f86b1921963ce46db41b389fcd61d3181b5",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/frostbite/EXPERIMENT.json": "0c0139da3fa78e1ea07fe8e816b6fdd4590279cfd83e8aabdc723091fbaa4634",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/frostbite/GAME.md": "3ee869e631f80078f141132a408ac787c94ad8a85daee353c2c7df77e8d986cc",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/frostbite/SCHEMA.md": "c485d542caccb1e00ee9b0484e257e2ccc80e34864c4059de4abc6a0db999a0c",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kangaroo/EXPERIMENT.json": "ace76f006a5070a1d97d874577be4f49cd5eb6cd98b3b40a382d0b75579072b7",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kangaroo/GAME.md": "841a6a4b680ad8bd5d9a9768fb7a6f6513e852ff1cb3af14050c76c9b767dd89",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kangaroo/SCHEMA.md": "c360a2601d7a8870200af25cf17f5f4c11bff234c22a370ddfa09a245d048338",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/EXPERIMENT.json": "7bf42c3fe16902eed99b4ab212b6210375d1572faa25ea06c230b043e3fa14b5",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/kingkong/SCHEMA.md": "3f842a5637051c2912069dec1a63bbf06dbd2cf0dd2249030ebe83ca65526965",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/montezumarevenge/EXPERIMENT.json": "2d7ba29abbc33373153fa1ac984ac2970bbda0f2480e450d6670fa378cb16f2b",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/montezumarevenge/GAME.md": "6cc94cfa0839b33e7b71037068bfae189890fd6648228b0499d685d03b30dc10",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/montezumarevenge/SCHEMA.md": "1e7692b850a71f6a94de44ab35face96ef855be49995b7de5de7213e4ea286bf",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/mspacman/EXPERIMENT.json": "6f01b0124b101bd32fa647c19e3310b1959769a5b4778d9ab4c6e18e24ff5ee5",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/mspacman/GAME.md": "f601cd4aa2a4480aed81515eb533574eeb88e77b9eff040efa41084232f2221a",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/mspacman/SCHEMA.md": "2b8f77260cbc77ed0fb3a305f01c281c43802987e7f6aa7f42931404e6189839",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/pong/EXPERIMENT.json": "5cfcc21befdd80eb95cad134edd8897768790e3f3b7129456731a9dbb8ffd27d",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/pong/GAME.md": "d8f13e8019e2a1ac921ca8c6b1b054b152307c09ea39a52285390247a08c151c",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/pong/SCHEMA.md": "4905965158171681151a20e7d4ba89b8ba106ebc9c25fb4efa630d272a9eb6fc",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/seaquest/EXPERIMENT.json": "f5f705b145456bc7938493e5a0a8391fb7972cc990bb5372edca7f31810ef964",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/seaquest/GAME.md": "0d0555b13bbbe35d9d1b7f9ee365c7e2a202f07fcb5e4d1cce087ad043c343ba",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/games/seaquest/SCHEMA.md": "47baffb4943ed70f9dafbe03e095058c1c3750b665accb0234ba6aef021db33a"
+      },
+      "completion": {
+        "protocol": "held-finish-ready-v1",
+        "contract_sha256": "1229acc8ba29f23736cc220c6d6ffc754300c172f3ecad9b3519884cdbc973f4",
+        "source": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/completion.py",
+          "sha256": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+          "bytes": 9304,
+          "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+          "git_path": "research/jaxatari/scaffolds/common/completion.py"
+        },
+        "actual_native_toy_evidence_manifest": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-completion-native-20261016/MANIFEST.json",
+          "sha256": "5fcc00b5f53bcefee125bdb19dbfba7ec0a35e6459b67e655d956f659aa18a0d",
+          "bytes": 18754
+        },
+        "evidence_scope": "Existing exact completion component evidence only; not newly executed here.",
+        "revision": "a3.2-held-finish.1"
+      }
+    },
+    "context_handoff": {
+      "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+      "commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+    },
+    "loading_adapter": {
+      "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+      "commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+      "source": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/outer_adapter.py",
+        "sha256": "002db924be3ba5226669684d1906fda96ec572ae494fa85cf56d1e8754c5a895",
+        "bytes": 26467,
+        "git_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+        "git_path": "research/jaxatari/analyses/o13-outer-preparation-20261016/outer_adapter.py"
+      }
+    },
+    "loading_helper": {
+      "commit": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+      "git_path": "research/jaxatari/diagnostics/kingkong_variation/loading_closure.py",
+      "sha256": "2033f052ffc09b1c1dca314bfa49745d3fe27fc472ee52051a8c29334d9898c4",
+      "revision": "kingkong-declared-directory-alias-closure-v2-raw-components"
+    },
+    "freeze_builder": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-loading-freeze-20261016/build_freeze.py",
+      "sha256": "bcc6e6b844407c226e9423701f31e62b5cdf1eec432241ed731b8fe47dc87acc",
+      "bytes": 11230,
+      "git_commit": "1efc5b898dece6e36f78df37cb27c7f62b2435bd",
+      "git_path": "research/jaxatari/analyses/journal-pilot-loading-freeze-20261016/build_freeze.py"
+    },
+    "selected_source_file_refs": {
+      "study/build_study.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+        "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+        "bytes": 21718,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py"
+      },
+      "study/v2_pure.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py",
+        "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+        "bytes": 7194,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py"
+      },
+      "study/README.md": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/README.md",
+        "sha256": "9bc7c3962d2939c6d0e1afc06c295aba22db08d4ae020dd99ee3a44eeec9e007",
+        "bytes": 9227,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/README.md"
+      },
+      "study/JOURNAL_INSTRUCTION.txt": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/JOURNAL_INSTRUCTION.txt",
+        "sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+        "bytes": 566,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/JOURNAL_INSTRUCTION.txt"
+      },
+      "runtime/prepare.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/prepare.py",
+        "sha256": "0727a000f4686a84be004dae6a843308878bfcee5b4e25714dec6d35b5d89481",
+        "bytes": 20875,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/prepare.py"
+      },
+      "runtime/common/supervisor.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "sha256": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+        "bytes": 36794,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/supervisor.py"
+      },
+      "runtime/common/completion.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/completion.py",
+        "sha256": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+        "bytes": 9304,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/completion.py"
+      },
+      "runtime/common/learner_context.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_context.py",
+        "sha256": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+        "bytes": 7439,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/learner_context.py"
+      },
+      "runtime/common/learner_runtime.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_runtime.py",
+        "sha256": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+        "bytes": 5349,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/learner_runtime.py"
+      },
+      "runtime/common/scoring_contract.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/scoring_contract.py",
+        "sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+        "bytes": 6709,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/scoring_contract.py"
+      },
+      "runtime/common/result_contract.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/result_contract.py",
+        "sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+        "bytes": 5346,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/result_contract.py"
+      },
+      "runtime/common/process_tree.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/process_tree.py",
+        "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+        "bytes": 6729,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/process_tree.py"
+      },
+      "runtime/common/telemetry_contract.py": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py",
+        "sha256": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
+        "bytes": 15838,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/telemetry_contract.py"
+      },
+      "handoff/HANDOFF.md": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/HANDOFF.md",
+        "sha256": "ea3e0a5b9ed6830bc48cc4a99cb3d374e0e06e897e8132a77c2b2f29bf8e84de",
+        "bytes": 9415,
+        "git_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+        "git_path": "research/jaxatari/analyses/journal-pilot-launch-readback-20261016/HANDOFF.md"
+      },
+      "handoff/MANIFEST.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/MANIFEST.json",
+        "sha256": "3b23d51d783a4b7df0fda289533454733495ca1a6327c9cf6d89d2649747b64f",
+        "bytes": 2549,
+        "git_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+        "git_path": "research/jaxatari/analyses/journal-pilot-launch-readback-20261016/MANIFEST.json"
+      }
+    }
+  },
+  "frozen_loading_runtime": {
+    "record": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/runtime-freeze01/runtime-freeze.json",
+      "sha256": "da3a36b6db2fd32078d3c949aa2eb672d40deedbb3bf361ad8b1c9a68c8c0c6b",
+      "bytes": 7762576
+    },
+    "python": {
+      "executable_invocation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+      "version": "3.12.14",
+      "version_provenance": "Existing frozen Python3.12.14 resolved installation path; no python --version invocation in this index task.",
+      "binary_resolved_pin": {
+        "path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e"
+      },
+      "invocation_must_not_be_replaced_by_resolved_binary": true
+    },
+    "cli": {
+      "version": "codex-cli 0.160.0",
+      "path": "/Users/mikaelhailu/.codex/packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex",
+      "sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b",
+      "catalog_sha256": "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57",
+      "version_provenance": "Bound study/CLI qualification and existing frozen executable identity; no new CLI call."
+    },
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "qualification_sha256": "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b",
+    "evaluator": {
+      "supervisor": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+      "entry": "--episode",
+      "action_repeat": 4,
+      "episode_native_frame_horizon": 200000,
+      "panel_size": 4
+    },
+    "static_load_scope": "static LC_LOAD closure; computed dlopen/plugins excluded",
+    "system_exclusions": [
+      "/usr/lib",
+      "/System/Library"
+    ],
+    "freeze_limitations": [
+      "Finite selected package/data/source/alias byte closure; static LC_LOAD selected arm64 only. System /usr/lib and /System/Library bytes, dyld cache and computed dlopen are excluded.",
+      "No continuous or atomic filesystem, complete host image, OS/CLI/Game requalification, process-lineage guarantee, reservation or run authority. Root binds this freeze externally to unchanged configs.",
+      "The inherited Supervisor checks selected runtime identity before learning, before policy freeze, and after its final panel. Root must use this external full loading gate for actual serial start/terminal admission."
+    ],
+    "finite_gate_results": [
+      {
+        "stage": "slot01-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/RESULT.json",
+          "sha256": "33c7a5af7217ad43538f366cb6ef5379f170949b9e5e4270237398cfd2bb04f6",
+          "bytes": 3005
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": null,
+        "pregate_slot": null,
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/INVOCATION.json",
+            "sha256": "bce34156e1a3c5efda5d235ab7da577a68bbdf89bedd6fa06b3d93ae35679b97",
+            "bytes": 1875
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot01-after-slot02-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/RESULT.json",
+          "sha256": "8e2a3eb1dece6eda3c4251fcc8dd8749322a9473783942a148c7c2a7a084aed7",
+          "bytes": 3219
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B1.journal_instruction",
+        "pregate_slot": "B1.control",
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/INVOCATION.json",
+            "sha256": "aac766ab6d8baefb12747bd9286cb0595c4223f2ebc27d256b78a6bb37725788",
+            "bytes": 2252
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot02-after-slot03-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/RESULT.json",
+          "sha256": "5d42adb4cb7e5e7165444b47553aeaf36f7970fd9210644aae065c738d729fd9",
+          "bytes": 3207
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B1.control",
+        "pregate_slot": "B2.control",
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/INVOCATION.json",
+            "sha256": "6c488b79ff7912626317bbc59181895ee4a7d0fa71e0eae0270a73e63a5811e4",
+            "bytes": 1976
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot03-after-slot04-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/RESULT.json",
+          "sha256": "18acb7bf662611ea7f1199031c09caf2c0caa1b09c2fabf5d87f68d33098aa5b",
+          "bytes": 3219
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B2.control",
+        "pregate_slot": "B2.journal_instruction",
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/INVOCATION.json",
+            "sha256": "8d61ca32a93145142b7ee58c343a673e614c7eb6942dd25ca428886dabb4dc17",
+            "bytes": 1988
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot04-after-slot05-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/RESULT.json",
+          "sha256": "11b0c1cabbf917a4c4804e0d4942cd588cf3eb20af9b2b4de85903cf299d6c87",
+          "bytes": 3230
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B2.journal_instruction",
+        "pregate_slot": "B3.journal_instruction",
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/INVOCATION.json",
+            "sha256": "0e6c6a2354461d828c73decad2a41a6b4f3cba2a26bb1f2b67b7f3b5073a32e8",
+            "bytes": 2000
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot05-after-slot06-before",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/RESULT.json",
+          "sha256": "2a63ce4a008020378901da580d7306ce85fe6a7facde954387ef87eb9cb493a1",
+          "bytes": 3219
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B3.journal_instruction",
+        "pregate_slot": "B3.control",
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/INVOCATION.json",
+            "sha256": "15363a8632cec26ee645ab542dc466e1ad21fddf93ef482666100d8fbb746f61",
+            "bytes": 1988
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      },
+      {
+        "stage": "slot06-after-series-close",
+        "result": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/RESULT.json",
+          "sha256": "6875377d2ca73b0cac249a690fea01959ebfc4388628fedf2c366a9e4ca0dc9f",
+          "bytes": 4163
+        },
+        "status": "passed",
+        "actual_gate_exit_code": 0,
+        "gate_invocations": 1,
+        "postgate_slot": "B3.control",
+        "pregate_slot": null,
+        "outputs": {
+          "gate-stdin.py": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/gate-stdin.py",
+            "sha256": "1ca156e07e9b3f5164f07059b1ebcd258cd71936e5bce0fb2d1fa06e01b1bc21",
+            "bytes": 1556
+          },
+          "INVOCATION.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/INVOCATION.json",
+            "sha256": "13c030fff1c118945a1621a519d44cbd7b514d4ab34d47539aac2c8d73a30209",
+            "bytes": 2133
+          },
+          "stdout.json": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/stdout.json",
+            "sha256": "9971f08c6fa43175fe3439d94eb9e77e3fe220e8a98f78c906910a50feceea85",
+            "bytes": 742
+          },
+          "stderr.txt": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "source_states_after": {
+          "handoff": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014",
+            "head": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d",
+            "clean": true,
+            "expected_commit": "8ed1c87f07f68efc04b3cc3f463a733235b90c1d"
+          },
+          "runtime": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+            "head": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+            "clean": true,
+            "expected_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb"
+          },
+          "study": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016",
+            "head": "33f87a14622ade465a31c5c049758bb912c61026",
+            "clean": true,
+            "expected_commit": "33f87a14622ade465a31c5c049758bb912c61026"
+          },
+          "loading_adapter": {
+            "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016",
+            "head": "051b250249eb275f169d4c21a6e5d9ac53b91ba9",
+            "clean": true,
+            "expected_commit": "051b250249eb275f169d4c21a6e5d9ac53b91ba9"
+          }
+        },
+        "scope": "Exactly one existing finite gate invocation; combined post/pre stages are not counted twice. Last stage is post6/seriesclose only."
+      }
+    ]
+  },
+  "original_preparation": {
+    "result": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/PREPARATION_RESULT.json",
+      "sha256": "e4a7c85d524116744f7d4bb0aafa918353c074ffbe3583a1273c95b81b6b3660",
+      "bytes": 14260
+    },
+    "reservation_spec": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_RESERVATION_SPEC.json",
+      "sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+      "bytes": 10148
+    },
+    "serial_launch_plan": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SERIAL_LAUNCH_PLAN.json",
+      "sha256": "d0b230e5605e16dba764acd1f3208265a50ac1c80ada299fb96144a375be1b67",
+      "bytes": 5556
+    },
+    "allocation_proposal": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/ALLOCATION_PROPOSAL.json",
+      "sha256": "98a7cfa5ed614c6190f00d1754e106e5941a81b29cb009adb79e7af759c6b8c6",
+      "bytes": 1221
+    },
+    "analysis_allocation": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ALLOCATION.json",
+      "sha256": "60ea5f4fd29ce867aa9b43fff79d500938acd7c76e95b7349ea302484cd25445",
+      "bytes": 1191
+    },
+    "analysis_allocation_adoption": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ADOPTION.json",
+      "sha256": "96f34a007c52a844632d0bb34dc93b345242596aee0154c5aadc43134c4d64d8",
+      "bytes": 3690
+    },
+    "downstream_root_receipts": {
+      "ROOT_REGISTRY_ALLOCATION.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_REGISTRY_ALLOCATION.json",
+        "sha256": "7cb2b7f48eec55736d3aa80e86ccac44fc9d7841e2c6d6bf04ad83d0aae5aafa",
+        "bytes": 1873
+      },
+      "ROOT_MAIN_RESERVATION.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_MAIN_RESERVATION.json",
+        "sha256": "095b61a2dbdb884ec0b13f9407b649ecabfca3f843fdf4976d5d1c3470669e33",
+        "bytes": 1698
+      },
+      "CANONICAL_RESERVATION.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json",
+        "sha256": "30f7d33bea0d0bb6dc29ae46e1d8595c657069616e97abbe474d91821fef4cb4",
+        "bytes": 3247
+      },
+      "ROOT_ANALYSIS_ALLOCATION_ADOPTION.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ANALYSIS_ALLOCATION_ADOPTION.json",
+        "sha256": "b2fff937258ff0f00a6e9160e22d96dadaa611c01c9baddcba6af9a81f4bd61c",
+        "bytes": 1092
+      },
+      "PREPARATION_REVIEW.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PREPARATION_REVIEW.json",
+        "sha256": "aa1877f8d6adddb39a372de04db635b700872009e7bd18e6abe63700fe1c93ba",
+        "bytes": 1860
+      },
+      "PASSIVE_ADMISSION_READBACK.json": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PASSIVE_ADMISSION_READBACK.json",
+        "sha256": "8839a187a26ca350f362964c6634a67463434e05adea44dcab47c64a49ad7f5a",
+        "bytes": 1108
+      }
+    },
+    "main_reservation_commit": "c231e1f9ac0c9167fe19ab71404ad5be1719d903",
+    "panels": {
+      "B1": [
+        100001806,
+        100001807,
+        100001808,
+        100001809
+      ],
+      "B2": [
+        100001810,
+        100001811,
+        100001812,
+        100001813
+      ],
+      "B3": [
+        100001814,
+        100001815,
+        100001816,
+        100001817
+      ]
+    },
+    "distinct_reserved_start_ids": [
+      100001806,
+      100001807,
+      100001808,
+      100001809,
+      100001810,
+      100001811,
+      100001812,
+      100001813,
+      100001814,
+      100001815,
+      100001816,
+      100001817
+    ],
+    "start_identity_scope": "12 reserved private Final start IDs; each four-start panel shared by its two assigned learners only. Fixed public learning folds0..23 are separate. No freshness claim for future uses.",
+    "serial_slot_order": [
+      "B1.journal_instruction",
+      "B1.control",
+      "B2.control",
+      "B2.journal_instruction",
+      "B3.journal_instruction",
+      "B3.control"
+    ],
+    "composition_fields": 26,
+    "common_composition_location": {
+      "record": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+        "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+        "bytes": 25115,
+        "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+        "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json"
+      },
+      "json_key": "common_composition"
+    },
+    "original_telemetry_profile": {
+      "schema": "foundry-bounded-telemetry-v1",
+      "learning_frame_ceiling": 100000,
+      "log_bytes": 1073741824,
+      "event_slots": 65536,
+      "streams": 32,
+      "max_event_bytes": 16384,
+      "control_bytes": 65536,
+      "native_stdout_bytes": 268435456,
+      "native_stderr_bytes": 16777216,
+      "archive_reserve_bytes": 1595932672,
+      "admission": "conservative-nonrefundable-worst-case-event-slots",
+      "write_failure": "terminal-poison-preserve-accounted-effects",
+      "disk_admission": "conservative-current-free-space-not-exclusive-reservation"
+    },
+    "original_budgets": {
+      "learning_frames_per_learner": 100000,
+      "learning_seconds_safety_per_learner": 7200,
+      "learning_frames_series": 600000,
+      "learning_wall_safety_series": 43200,
+      "final_episodes_per_learner": 4,
+      "final_native_frame_horizon_per_episode": 200000,
+      "final_frames_series_ceiling": 4800000,
+      "final_episode_timeout_seconds": 7200,
+      "future_learning_frame_ceiling_per_learner": 1000000,
+      "primary_resource": "native learning frames",
+      "limits": "Safety, independent quotas, disk or scheduling may bind first; report actual frames/time/usage/storage, no equal-time advantage claim"
+    }
+  },
+  "public_inputs": {
+    "file_names": [
+      "AGENTS.md",
+      "RUN.md",
+      "GAME.md",
+      "TOOLS.md",
+      "lab.py",
+      "environment.py"
+    ],
+    "instances": 36,
+    "source": "Actual preparation result plus source-selected templates/common finish instructions; original public hashes per slot below.",
+    "start_prompt": "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md.",
+    "start_prompt_sha256_utf8": "aae7286b3e8c356f38fd2527cb00df5317c3651fe36f82552afe34c826aab66a",
+    "journal_instruction_sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+    "arm_difference": "Exact journal instruction appended to RUN.md only; ordinary control notes allowed, noncompliance retained.",
+    "two_runtime_timestamp_replacements": {
+      "file": "TOOLS.md",
+      "tokens": [
+        "{{LEARNING_START_UTC}}",
+        "{{LEARNING_DEADLINE_UTC}}"
+      ],
+      "values": "utc(start),utc(original absolute deadline)",
+      "source": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "sha256": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+        "bytes": 36794,
+        "git_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+        "git_path": "research/jaxatari/scaffolds/common/supervisor.py"
+      },
+      "source_lines": [
+        359,
+        360,
+        361
+      ],
+      "scope": "Prepared TOOLS hash precedes these declared launch-time substitutions; actual learner timestamp identity belongs to retained run evidence."
+    }
+  },
+  "productive_export_authorization": {
+    "consent": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json",
+      "sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+      "bytes": 3584
+    },
+    "approved_endpoint": "https://chatgpt.com/backend-api/codex/responses",
+    "approved_runs": 6,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "bound_review": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/research/jaxatari/analyses/journal-v3-pilot-export-review-20261016/REVIEW.json",
+      "sha256": "a30f2ee70306e67624e56a85829fa52559d68c1541ad8613533297a7925fef10",
+      "source_commit": "0ed124257effb5650e56c5cbbd774236d0ebcf8f"
+    },
+    "retries_resume_replacement_extension_authorized": false,
+    "scope": "Exactly the original six. Every command below is historical, not authority to rerun consumed starts."
+  },
+  "slots": [
+    {
+      "series_index": 1,
+      "learner_slot": "B1.journal_instruction",
+      "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+      "block": "B1",
+      "arm": "journal_instruction",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/config.json",
+          "sha256": "c213604bbd0a6f9936ca8b1765d943aeac41004b2156271ef9878b62032952ac",
+          "bytes": 10199
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/reservation.json",
+          "sha256": "c213604bbd0a6f9936ca8b1765d943aeac41004b2156271ef9878b62032952ac",
+          "bytes": 10199
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/capsule-manifest.json",
+          "sha256": "932a5f30d0e0e8818c7c91da502b6e5a4da780f251f7be0ff5b838897256e84f",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "9198037a9d50f0fffec6ba91cc8730f924a4a0633fe9efbbf78b81f40cbf3a27",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_EXECUTION_AUTHORITY.json",
+        "sha256": "74aee74aaa5085024072241c2d7770a5e707737a957e3d481a054fa3080085d2",
+        "bytes": 2700
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "4322d5beb512d7e6a1d38bf07c9d444c55af0db365ed26ecf7aa2e7d0f787c62",
+        "bytes": 1159
+      },
+      "actual_supervisor_exit_code": 0,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+        "bytes": 5612
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "completed",
+        "actual_supervisor_exit_code": 0,
+        "native_learner_exit_code": -9,
+        "learning_stop_reason": "explicit_finish",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 99169,
+            "observed_native_frames": 99169,
+            "completed_native_frames": 99169,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 77843,
+            "observed_native_frames": 77843,
+            "completed_native_frames": 77843,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot01/TERMINAL_REVIEW.json",
+          "sha256": "66cb0812cdd1594230e7abd8a1319d00ab9cf218a70181000a906c06500739e5"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot01/MANIFEST.json",
+          "sha256": "99333685d5cab9f156d0dcd61c09222cdeae50c24b7f61dbc04a40d41a5288ad"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/private/result.json",
+          "sha256": "35dce93eb7f41b6688b3024ad3d8cf875085ad649adb3ef24a81f9fe3c9282b7"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/private/frozen/freeze.json",
+          "sha256": "a129833d5c0d21b167a6b14e64ceb1d1e6a4da135f40bab78c5ba78bae177493"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/private/frozen/policy.py",
+          "sha256": "b2c37b3cb4694fa08100b83f6a616306d04da56ac573f8ca6b35d02433bf2280"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/capsule/policy.py",
+          "sha256": "b2c37b3cb4694fa08100b83f6a616306d04da56ac573f8ca6b35d02433bf2280"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-journal-20261016-01/private/learner-termination.json",
+          "sha256": "cde31f2d3672f1e6ec7908b2ddd3bb54334d382d6723399fef44f134351a6c98"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/RESULT.json",
+          "sha256": "8e2a3eb1dece6eda3c4251fcc8dd8749322a9473783942a148c7c2a7a084aed7"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "4322d5beb512d7e6a1d38bf07c9d444c55af0db365ed26ecf7aa2e7d0f787c62"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot01/OWN_ARTIFACTS.tar.gz",
+          "sha256": "931a7a77cd4696b20b3c0d943d992ae7021b4e3697f39c732d3698623b5004b9"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+        "sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
+        "bytes": 1471
+      },
+      "root_addition_pending": false
+    },
+    {
+      "series_index": 2,
+      "learner_slot": "B1.control",
+      "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+      "block": "B1",
+      "arm": "control",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/config.json",
+          "sha256": "968ab64845e3b81d1fd1c4ac36a43c88520cfe3065437a97407d04bb138a9f8b",
+          "bytes": 10187
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/reservation.json",
+          "sha256": "968ab64845e3b81d1fd1c4ac36a43c88520cfe3065437a97407d04bb138a9f8b",
+          "bytes": 10187
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/capsule-manifest.json",
+          "sha256": "8683e6c2e30135b639b2d3902821428d300810b6629061920f2dbf09a249d382",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "a7a2bc23b76a0250a05f9b049b9116aad4c99804132c20b21ea2bcfe0705a0fe",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_EXECUTION_AUTHORITY.json",
+        "sha256": "e95fa58c7290792b245acd4169f85e2b678536cb01b441ec0433e3438adf30e5",
+        "bytes": 3581
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "c2041d61318cce58c3b5475a483b26b95eea23f105edc6abad3da91655cbf7ea",
+        "bytes": 1127
+      },
+      "actual_supervisor_exit_code": 0,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+        "bytes": 5513
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "completed",
+        "actual_supervisor_exit_code": 0,
+        "native_learner_exit_code": -9,
+        "learning_stop_reason": "explicit_finish",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 98144,
+            "observed_native_frames": 98144,
+            "completed_native_frames": 98144,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 53628,
+            "observed_native_frames": 53628,
+            "completed_native_frames": 53628,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/TERMINAL_REVIEW.json",
+          "sha256": "f51db16c13e560c68dfd9493b2271e7f754d2483d91a4ad061a3ebabed30ee64"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/MANIFEST.json",
+          "sha256": "71c89e7d6ab29740ec6a7dffbe1575f5e1a6f6bcd680732f5ef806646999d991"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/result.json",
+          "sha256": "00cc63c5ad756f81c6852c33c112055ef471fb8d32065bbfb7c3cb84ce41e8e4"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/frozen/freeze.json",
+          "sha256": "e1ef0d622a60fb5c630cea38525487f22c327978a4b384794278cd0a21cc126f"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/frozen/policy.py",
+          "sha256": "16b51dc2dea88b7bce4ac7d0688f2980d8d8c0c5c35dcc7198ccc94ba05fba59"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/capsule/policy.py",
+          "sha256": "16b51dc2dea88b7bce4ac7d0688f2980d8d8c0c5c35dcc7198ccc94ba05fba59"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b1-control-20261016-01/private/learner-termination.json",
+          "sha256": "0b7f7a3f73da928c43f33a22e6df222c69793a1c02edef5e004c7fda0ab543ca"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/RESULT.json",
+          "sha256": "5d42adb4cb7e5e7165444b47553aeaf36f7970fd9210644aae065c738d729fd9"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "c2041d61318cce58c3b5475a483b26b95eea23f105edc6abad3da91655cbf7ea"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot02/OWN_ARTIFACTS.tar.gz",
+          "sha256": "7b06dbb6d0c71a6b89c59560c3bcebd8a907d14b96f3b231591353d0d7ca3c70"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+        "sha256": "35695ec3ef19eed5920488101992af4f6a617d7d4e5c1abbf0857150eac8f104",
+        "bytes": 2350
+      },
+      "root_addition_pending": false
+    },
+    {
+      "series_index": 3,
+      "learner_slot": "B2.control",
+      "run_id": "kingkong-journal-v3-b2-control-20261016-01",
+      "block": "B2",
+      "arm": "control",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/config.json",
+          "sha256": "2274b47c994659d6926ddb3c66ef97bec9dc4de00fcfce5bc3e52fd264ea0bf1",
+          "bytes": 10187
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/reservation.json",
+          "sha256": "2274b47c994659d6926ddb3c66ef97bec9dc4de00fcfce5bc3e52fd264ea0bf1",
+          "bytes": 10187
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/capsule-manifest.json",
+          "sha256": "8683e6c2e30135b639b2d3902821428d300810b6629061920f2dbf09a249d382",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "a7a2bc23b76a0250a05f9b049b9116aad4c99804132c20b21ea2bcfe0705a0fe",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_EXECUTION_AUTHORITY.json",
+        "sha256": "e64955fb2608bac9af57ab8c4cf55e23f13beba5315b0f601db0f60473cb2a91",
+        "bytes": 3631
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "70884962108f5f3f9038298adacf332b82442edd6d7430e1369b526d8cf4bad6",
+        "bytes": 1120
+      },
+      "actual_supervisor_exit_code": 0,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+        "bytes": 5551
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "completed",
+        "actual_supervisor_exit_code": 0,
+        "native_learner_exit_code": -9,
+        "learning_stop_reason": "explicit_finish",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 99756,
+            "observed_native_frames": 99756,
+            "completed_native_frames": 99756,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 44991,
+            "observed_native_frames": 44991,
+            "completed_native_frames": 44991,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot03/TERMINAL_REVIEW.json",
+          "sha256": "b8eae696d995cbdd18d660acde6d2d216a53a531374eb6a1185db84aa364c4af"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot03/MANIFEST.json",
+          "sha256": "5e42e46bf39f4ccf6cc0ff11ec3ae48f6cb701b6e5bec57d6e2ba53a3a70eec1"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/result.json",
+          "sha256": "2ed1fbb9715d8a92c0e063ed596c68e5150aa68c0ad6a00e3ca89e07fa77e295"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/frozen/freeze.json",
+          "sha256": "4890dd9b713ba31bfffcd257e3098b6fe7e80b0dc27efc5dd08fdfe60a217d91"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/frozen/policy.py",
+          "sha256": "3cf2c0a6339cd03adcff9c90b2608b2c7bea1dd69f74167cd14f227782be4c1f"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/capsule/policy.py",
+          "sha256": "3cf2c0a6339cd03adcff9c90b2608b2c7bea1dd69f74167cd14f227782be4c1f"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-control-20261016-01/private/learner-termination.json",
+          "sha256": "d3068c98f9a7bef18de19da2f12e9de1ccbd43088c615a26773de2b73f833330"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/RESULT.json",
+          "sha256": "18acb7bf662611ea7f1199031c09caf2c0caa1b09c2fabf5d87f68d33098aa5b"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "70884962108f5f3f9038298adacf332b82442edd6d7430e1369b526d8cf4bad6"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot03/OWN_ARTIFACTS.tar.gz",
+          "sha256": "7d74ef37a6be320baca26a71ff6285fd7763784635ba61183a61c3468208402b"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+        "sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
+        "bytes": 2449
+      },
+      "root_addition_pending": false
+    },
+    {
+      "series_index": 4,
+      "learner_slot": "B2.journal_instruction",
+      "run_id": "kingkong-journal-v3-b2-journal-20261016-01",
+      "block": "B2",
+      "arm": "journal_instruction",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/config.json",
+          "sha256": "504c2e0238cec64b8c6aec4e2e206ce9ec3669c900f92a8163abfe9f46697797",
+          "bytes": 10199
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/reservation.json",
+          "sha256": "504c2e0238cec64b8c6aec4e2e206ce9ec3669c900f92a8163abfe9f46697797",
+          "bytes": 10199
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/capsule-manifest.json",
+          "sha256": "932a5f30d0e0e8818c7c91da502b6e5a4da780f251f7be0ff5b838897256e84f",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "9198037a9d50f0fffec6ba91cc8730f924a4a0633fe9efbbf78b81f40cbf3a27",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_EXECUTION_AUTHORITY.json",
+        "sha256": "cca94c912b031974f0296debf6683bee29691c60d6cb04785ed4ef16178ad9c6",
+        "bytes": 3643
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "48a6c24ebda0ddc031c5fbbbb3f1748639533b99e220647ead12dcff2dd03ea7",
+        "bytes": 1461
+      },
+      "actual_supervisor_exit_code": 1,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+        "bytes": 5894
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "failed",
+        "actual_supervisor_exit_code": 1,
+        "native_learner_exit_code": null,
+        "learning_stop_reason": "technical_telemetry_failure",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 49222,
+            "observed_native_frames": 49222,
+            "completed_native_frames": 49222,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 0,
+            "observed_native_frames": 0,
+            "completed_native_frames": 0,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot04/TERMINAL_REVIEW.json",
+          "sha256": "5a19d4abf22a6207ed2e61452ea6d2b54fa3df1b436c8b3ae8ea1855a7734702"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot04/MANIFEST.json",
+          "sha256": "03956c6ee36514bf79148579dc0cf6710fc12d52db20ef9c7206fec40c1c438f"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot04/OWN_ARTIFACTS.tar.gz",
+          "sha256": "514dd1e5a489518498ffbcbc0e604ad6c5a96af35a9ffe0b12ed76c9cdcc4e66"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/private/status.json",
+          "sha256": "72bb5c08a67a57cf40838802abb7545f4ca2d83e205f450448b608b510351d6e"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/private/budget-ledger.sqlite",
+          "sha256": "82be4f158a8ca7f138ce9bfa536d3c6dd6ba84fdb003719b050e24d7bd50d0a4"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b2-journal-20261016-01/private/public-history.sqlite.gz",
+          "sha256": "d31ee344798c464e6c7d58b7d3b8d7e95373ef2f624c2e17370411d56379640b"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/RESULT.json",
+          "sha256": "11b0c1cabbf917a4c4804e0d4942cd588cf3eb20af9b2b4de85903cf299d6c87"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/slot04-failure-diagnosis01/SOURCE_DIAGNOSIS.json",
+          "sha256": "efc7b39d7b8d3f0deaeccf37f919cdb0feecd5289a2a317615624d72e1353dac"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "48a6c24ebda0ddc031c5fbbbb3f1748639533b99e220647ead12dcff2dd03ea7"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+        "sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
+        "bytes": 2785
+      },
+      "root_addition_pending": false
+    },
+    {
+      "series_index": 5,
+      "learner_slot": "B3.journal_instruction",
+      "run_id": "kingkong-journal-v3-b3-journal-20261016-01",
+      "block": "B3",
+      "arm": "journal_instruction",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/config.json",
+          "sha256": "42950a21ea0e007cf65364225170ec0f07e090e4ce76e31bf78355da77b97464",
+          "bytes": 10199
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/reservation.json",
+          "sha256": "42950a21ea0e007cf65364225170ec0f07e090e4ce76e31bf78355da77b97464",
+          "bytes": 10199
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/capsule-manifest.json",
+          "sha256": "932a5f30d0e0e8818c7c91da502b6e5a4da780f251f7be0ff5b838897256e84f",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "9198037a9d50f0fffec6ba91cc8730f924a4a0633fe9efbbf78b81f40cbf3a27",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_EXECUTION_AUTHORITY.json",
+        "sha256": "ead5d073d35a762979aa1dbc50daee965074d2ddac5a4ebe2d019a3d4c6aee22",
+        "bytes": 3894
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "a3ee740cc4c36ed0ae8efba596d878438d9a316cb7dce32b9bc3ee3aa7dbedab",
+        "bytes": 1142
+      },
+      "actual_supervisor_exit_code": 0,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "babb458daecdbb2f943bb48aa9de13fa9a5d936427a53977b3003ac528c15dbb",
+        "bytes": 6059
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "completed",
+        "actual_supervisor_exit_code": 0,
+        "native_learner_exit_code": -9,
+        "learning_stop_reason": "explicit_finish",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 98900,
+            "observed_native_frames": 98900,
+            "completed_native_frames": 98900,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 59604,
+            "observed_native_frames": 59604,
+            "completed_native_frames": 59604,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/TERMINAL_REVIEW.json",
+          "sha256": "8b12bc522b978074821aae5586ca9ed577e4eb0c0ef688ffb3af861659fcf44a"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/MANIFEST.json",
+          "sha256": "3b62a047dab70fe4b3386368a5d9a3f2eb5d4b9dc49f836339bb5867c01e22c9"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot05/OWN_ARTIFACTS.tar.gz",
+          "sha256": "386494cf91a681cd4f43ecc5a9fc4d4dd6838f444663c120422c349f8a717fe1"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/result.json",
+          "sha256": "79096f4028971a6473e805b506e211afd4dc9cc35ed56927cd2a421ec1a95191"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/frozen/freeze.json",
+          "sha256": "034367971f43bef17671c82d0fce22b3c7c6145ceab31258a99991722fac2afd"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/frozen/policy.py",
+          "sha256": "f081c5ea5ecf5789d8aa2548ce1d570dda2d060476d7cffb0aba61ce6a2dc1a2"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-journal-20261016-01/private/learner-termination.json",
+          "sha256": "c62b6a07249962fbc08f0f908e841219e7bcdf12e170d3191edf423f64c4cce0"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/RESULT.json",
+          "sha256": "2a63ce4a008020378901da580d7306ce85fe6a7facde954387ef87eb9cb493a1"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "a3ee740cc4c36ed0ae8efba596d878438d9a316cb7dce32b9bc3ee3aa7dbedab"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+        "sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
+        "bytes": 3630
+      },
+      "root_addition_pending": false
+    },
+    {
+      "series_index": 6,
+      "learner_slot": "B3.control",
+      "run_id": "kingkong-journal-v3-b3-control-20261016-01",
+      "block": "B3",
+      "arm": "control",
+      "run_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01",
+      "original_private_output_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private",
+      "original_preparation_files": {
+        "config.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/config.json",
+          "sha256": "09f58106f20cf215b8c81d61b9fa9d7a98a3620ef9702d1653bab2a94cbb27e1",
+          "bytes": 10187
+        },
+        "reservation.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/reservation.json",
+          "sha256": "09f58106f20cf215b8c81d61b9fa9d7a98a3620ef9702d1653bab2a94cbb27e1",
+          "bytes": 10187
+        },
+        "capsule-manifest.json": {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/capsule-manifest.json",
+          "sha256": "8683e6c2e30135b639b2d3902821428d300810b6629061920f2dbf09a249d382",
+          "bytes": 497
+        }
+      },
+      "original_public_file_hashes": {
+        "AGENTS.md": "3f5337e6a57813f1dd7da76a5e6c0aa273eef4cff8efb037065f6ff0082a8fd7",
+        "GAME.md": "012e1e0496282214df5d2279aa8c92feaf75712f9e5a3e3ebeeaee49ceda5d88",
+        "RUN.md": "a7a2bc23b76a0250a05f9b049b9116aad4c99804132c20b21ea2bcfe0705a0fe",
+        "TOOLS.md": "f8ec2ee595ac756bb667c0a5ed54d2e851e899c92de964b90a75def409f984c7",
+        "environment.py": "19623813a52186812162def29c4a87e21cf707935ef0bb4716b005e2036fca11",
+        "lab.py": "517e86fb1f7a7f6d787f80d258643c012711b294299d981a964815416a78a9d2"
+      },
+      "original_public_hash_provenance": "PREPARATION_RESULT bytes at preparation; no claim current learner-modified workspace still has only six files or unchanged timestamp placeholders.",
+      "historical_direct_command": [
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+        "--config",
+        "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/config.json"
+      ],
+      "execution_authority": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_EXECUTION_AUTHORITY.json",
+        "sha256": "e3481f90ed21513a9523869271142a72b9b3ba4806bbef283f043170fade44e8",
+        "bytes": 3707
+      },
+      "actual_supervisor_exit": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ACTUAL_PROCESS_EXIT.json",
+        "sha256": "3677090a707a0984c49dbfed33ec8b0ad3acb783cd4da5cf34c156cc2474d212",
+        "bytes": 1207
+      },
+      "actual_supervisor_exit_code": 0,
+      "terminal_acceptance": {
+        "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+        "sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+        "bytes": 8162
+      },
+      "terminal_acceptance_expected_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+      "accepted_terminal_summary": {
+        "registry_status": "completed",
+        "actual_supervisor_exit_code": 0,
+        "native_learner_exit_code": -9,
+        "learning_stop_reason": "explicit_finish",
+        "provider_requests": null,
+        "provider_token_usage": null,
+        "accounting": {
+          "learning": {
+            "charged_native_frames": 99243,
+            "observed_native_frames": 99243,
+            "completed_native_frames": 99243,
+            "uncertain_native_frames_upper_bound": 0
+          },
+          "final": {
+            "charged_native_frames": 75539,
+            "observed_native_frames": 75539,
+            "completed_native_frames": 75539,
+            "uncertain_native_frames_upper_bound": 0
+          }
+        }
+      },
+      "original_artifact_hash_references": [
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot06/TERMINAL_REVIEW.json",
+          "sha256": "68dca60d338676d09a7f74e3023ed0da467b7b932c0b5be177edf184f11cf5c4"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot06/MANIFEST.json",
+          "sha256": "0972bddbbd49648c8d6dafcadc4d6f97c3ef1a8f24144c5db39ece142bb428c6"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/journal-v3-terminal-review-20261016/slot06/OWN_ARTIFACTS.tar.gz",
+          "sha256": "5c504a368fbc7f5f2582eb2f1daea750259bb8336ba61856a2ce43e5c0ee9c3c"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/result.json",
+          "sha256": "5eba1921880bc87d81515d43560aa06a5b7893c4acb0ec9ec224cbe9469243d3"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/frozen/freeze.json",
+          "sha256": "2af62b46795ae8c5700ef975670f9a18e9daa361bce258a8d619057dd9900471"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/frozen/policy.py",
+          "sha256": "caf1a86e28edee2c99ce70dbb50dafd2f2ff975761a43f3d74703b5a6f3dc4cc"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/runs/kingkong-journal-v3-b3-control-20261016-01/private/learner-termination.json",
+          "sha256": "fd71ee6088e6be567c6660ac952c301def7a3948417e0d6fb5519f27e53d2126"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/RESULT.json",
+          "sha256": "6875377d2ca73b0cac249a690fea01959ebfc4388628fedf2c366a9e4ca0dc9f"
+        },
+        {
+          "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ACTUAL_PROCESS_EXIT.json",
+          "sha256": "3677090a707a0984c49dbfed33ec8b0ad3acb783cd4da5cf34c156cc2474d212"
+        }
+      ],
+      "artifact_reference_provenance": "Pointers/SHA copied from bound Root acceptance; raw result/policy/trace/archive contents were not opened or rehashed for this index.",
+      "process_coding_acceptance": null,
+      "root_addition_pending": false,
+      "terminal_acceptance_scope": "Final current Root acceptance effe0733; historical prior metadata acceptance is not substituted. Raw evidence pointers are copied from this exact final receipt, without reopening archive bodies."
+    }
+  ],
+  "final_reducer_handoff": {
+    "entry_source": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+      "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+      "bytes": 21718,
+      "git_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+      "git_path": "research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py"
+    },
+    "subcommand": "reduce",
+    "runtime_root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016",
+    "runtime_source_pin": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+    "study_source_pin": "33f87a14622ade465a31c5c049758bb912c61026",
+    "required_metadata_arguments": [
+      "--records",
+      "--records-sha256",
+      "--allocations",
+      "--allocations-sha256",
+      "--output"
+    ],
+    "analysis_allocation": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ALLOCATION.json",
+      "sha256": "60ea5f4fd29ce867aa9b43fff79d500938acd7c76e95b7349ea302484cd25445",
+      "bytes": 1191
+    },
+    "final_records_input": null,
+    "actual_invocation_receipt": null,
+    "final_result": null,
+    "executed_in_this_task": false,
+    "semantics": "All six planned slots retained; all three complete pairs required for full-study primary/SD/descriptive SE. Missing panels never score0. Available-pair descriptions remain selected subsets. Final episodes nested within each learner.",
+    "root_to_add": "Final six-slot record input, actual reducer invocation/result."
+  },
+  "limits": [
+    "Finite selected package/data/source/CLI bytes, raw path/alias inventory and static arm64 LC_LOAD closure only; no full host image, continuous filesystem immutability or computed-dlopen proof.",
+    "Existing stop receipts concern known observed live owned trees; no unknown orphan/natural-lineage guarantee.",
+    "Provider request/token/cost usage may be unknown, especially intentionally killed final native turn; unknown is not zero.",
+    "Independent storage/telemetry quotas may stop learning before100K; no throughput or exclusive host disk guarantee.",
+    "No new qualification, source/runtime/test/CLI/model/Auth/Registry/Main action performed; archive/private-session/native content not read."
+  ],
+  "input_refs": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/PREPARATION_RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/PREPARATION_RESULT.json",
+      "sha256": "e4a7c85d524116744f7d4bb0aafa918353c074ffbe3583a1273c95b81b6b3660",
+      "bytes": 14260
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_RESERVATION_SPEC.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_RESERVATION_SPEC.json",
+      "sha256": "e7a7e4a875ce90e51d7cbb4c6a116795b07127b8eb3fcfb53d1c214a837ea982",
+      "bytes": 10148
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/contract.json",
+      "sha256": "98e092ade4dd1733036099c98ddfaad9fde2a1101eeb634f570c4551bf03e2ac",
+      "bytes": 25115
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/RUNTIME_CORE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/RUNTIME_CORE.json",
+      "sha256": "3a2ad1a0ee7f16ee4bc6d0f23ba47d8f4c66ebb84f8ccee13ddb02264df1cd43",
+      "bytes": 9730
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/build_study.py",
+      "sha256": "d3ce4074a1f941456c2cbf35b80d5a249211c543faa6976bcdd42dc10ebfaf43",
+      "bytes": 21718
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/v2_pure.py",
+      "sha256": "41e1d19e348fe34e9c8b73cf11ab0be3dd1e16451043f466b39d0cc91f262cd8",
+      "bytes": 7194
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/README.md": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/README.md",
+      "sha256": "9bc7c3962d2939c6d0e1afc06c295aba22db08d4ae020dd99ee3a44eeec9e007",
+      "bytes": 9227
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/JOURNAL_INSTRUCTION.txt": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-study-v3-20261016/research/jaxatari/studies/kingkong-journal-pilot-v3-draft/JOURNAL_INSTRUCTION.txt",
+      "sha256": "9b586969b4c730f39ca1f9aecb8993cf2f7d1533fe4db519b82bd1bf2672f6d6",
+      "bytes": 566
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/prepare.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/prepare.py",
+      "sha256": "0727a000f4686a84be004dae6a843308878bfcee5b4e25714dec6d35b5d89481",
+      "bytes": 20875
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "076c99fce8e2d4685efe390b042789dd698e3c183d9b4f6137d6b2f1da7d250a",
+      "bytes": 36794
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/completion.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/completion.py",
+      "sha256": "286dc0988763ae602117be81eeba864be9bdb444c8ab8c37e553f682f8a09696",
+      "bytes": 9304
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_context.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_context.py",
+      "sha256": "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7",
+      "bytes": 7439
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_runtime.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/learner_runtime.py",
+      "sha256": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118",
+      "bytes": 5349
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/scoring_contract.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/scoring_contract.py",
+      "sha256": "16d3080d0d5b4e19262c659b0740dbd069631247426993fef623bd83c60abdbd",
+      "bytes": 6709
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/result_contract.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/result_contract.py",
+      "sha256": "fbb600d6ad6d0edeb5b053217bb158fea94866e8d0c20ef6f5458af53f123c8f",
+      "bytes": 5346
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/process_tree.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/process_tree.py",
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "bytes": 6729
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/scaffolds/common/telemetry_contract.py",
+      "sha256": "fd1edf23b7a4784f059bbcbb682359fe0e709d68a362274f4643ad7ff9d69b6e",
+      "bytes": 15838
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/runtime-freeze01/runtime-freeze.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/runtime-freeze01/runtime-freeze.json",
+      "sha256": "da3a36b6db2fd32078d3c949aa2eb672d40deedbb3bf361ad8b1c9a68c8c0c6b",
+      "bytes": 7762576
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/HANDOFF.md": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/HANDOFF.md",
+      "sha256": "ea3e0a5b9ed6830bc48cc4a99cb3d374e0e06e897e8132a77c2b2f29bf8e84de",
+      "bytes": 9415
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/MANIFEST.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-launch-readback-20261016/MANIFEST.json",
+      "sha256": "3b23d51d783a4b7df0fda289533454733495ca1a6327c9cf6d89d2649747b64f",
+      "bytes": 2549
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/outer_adapter.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/outer_adapter.py",
+      "sha256": "002db924be3ba5226669684d1906fda96ec572ae494fa85cf56d1e8754c5a895",
+      "bytes": 26467
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-loading-freeze-20261016/build_freeze.py": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-context-20261014/research/jaxatari/analyses/journal-pilot-loading-freeze-20261016/build_freeze.py",
+      "sha256": "bcc6e6b844407c226e9423701f31e62b5cdf1eec432241ed731b8fe47dc87acc",
+      "bytes": 11230
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SERIAL_LAUNCH_PLAN.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/SERIAL_LAUNCH_PLAN.json",
+      "sha256": "d0b230e5605e16dba764acd1f3208265a50ac1c80ada299fb96144a375be1b67",
+      "bytes": 5556
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/ALLOCATION_PROPOSAL.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/preparation01/ALLOCATION_PROPOSAL.json",
+      "sha256": "98a7cfa5ed614c6190f00d1754e106e5941a81b29cb009adb79e7af759c6b8c6",
+      "bytes": 1221
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ALLOCATION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ALLOCATION.json",
+      "sha256": "60ea5f4fd29ce867aa9b43fff79d500938acd7c76e95b7349ea302484cd25445",
+      "bytes": 1191
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ADOPTION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/analysis-inputs01/ADOPTION.json",
+      "sha256": "96f34a007c52a844632d0bb34dc93b345242596aee0154c5aadc43134c4d64d8",
+      "bytes": 3690
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PILOT_EXPLICIT_EXPORT_CONSENT_20261016.json",
+      "sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+      "bytes": 3584
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_REGISTRY_ALLOCATION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_REGISTRY_ALLOCATION.json",
+      "sha256": "7cb2b7f48eec55736d3aa80e86ccac44fc9d7841e2c6d6bf04ad83d0aae5aafa",
+      "bytes": 1873
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_MAIN_RESERVATION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_MAIN_RESERVATION.json",
+      "sha256": "095b61a2dbdb884ec0b13f9407b649ecabfca3f843fdf4976d5d1c3470669e33",
+      "bytes": 1698
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/CANONICAL_RESERVATION.json",
+      "sha256": "30f7d33bea0d0bb6dc29ae46e1d8595c657069616e97abbe474d91821fef4cb4",
+      "bytes": 3247
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ANALYSIS_ALLOCATION_ADOPTION.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/ROOT_ANALYSIS_ALLOCATION_ADOPTION.json",
+      "sha256": "b2fff937258ff0f00a6e9160e22d96dadaa611c01c9baddcba6af9a81f4bd61c",
+      "bytes": 1092
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PREPARATION_REVIEW.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PREPARATION_REVIEW.json",
+      "sha256": "aa1877f8d6adddb39a372de04db635b700872009e7bd18e6abe63700fe1c93ba",
+      "bytes": 1860
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PASSIVE_ADMISSION_READBACK.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/PASSIVE_ADMISSION_READBACK.json",
+      "sha256": "8839a187a26ca350f362964c6634a67463434e05adea44dcab47c64a49ad7f5a",
+      "bytes": 1108
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-completion-native-20261016/MANIFEST.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-journal-contract-20261016/research/jaxatari/analyses/journal-completion-native-20261016/MANIFEST.json",
+      "sha256": "5fcc00b5f53bcefee125bdb19dbfba7ec0a35e6459b67e655d956f659aa18a0d",
+      "bytes": 18754
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-before01/RESULT.json",
+      "sha256": "33c7a5af7217ad43538f366cb6ef5379f170949b9e5e4270237398cfd2bb04f6",
+      "bytes": 3005
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot01-after-slot02-before01/RESULT.json",
+      "sha256": "8e2a3eb1dece6eda3c4251fcc8dd8749322a9473783942a148c7c2a7a084aed7",
+      "bytes": 3219
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot02-after-slot03-before01/RESULT.json",
+      "sha256": "5d42adb4cb7e5e7165444b47553aeaf36f7970fd9210644aae065c738d729fd9",
+      "bytes": 3207
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot03-after-slot04-before01/RESULT.json",
+      "sha256": "18acb7bf662611ea7f1199031c09caf2c0caa1b09c2fabf5d87f68d33098aa5b",
+      "bytes": 3219
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot04-after-slot05-before01/RESULT.json",
+      "sha256": "11b0c1cabbf917a4c4804e0d4942cd588cf3eb20af9b2b4de85903cf299d6c87",
+      "bytes": 3230
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-pregates/slot05-after-slot06-before01/RESULT.json",
+      "sha256": "2a63ce4a008020378901da580d7306ce85fe6a7facde954387ef87eb9cb493a1",
+      "bytes": 3219
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/RESULT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/studies/kingkong-journal-pilot-v3-20261016/operational-postgates/slot06-after-series-close01/RESULT.json",
+      "sha256": "6875377d2ca73b0cac249a690fea01959ebfc4388628fedf2c366a9e4ca0dc9f",
+      "bytes": 4163
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "4a254a5764b6539ac043ff497798490fde61b595ec01804e96c14b20406c7f05",
+      "bytes": 5612
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "4322d5beb512d7e6a1d38bf07c9d444c55af0db365ed26ecf7aa2e7d0f787c62",
+      "bytes": 1159
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_EXECUTION_AUTHORITY.json",
+      "sha256": "74aee74aaa5085024072241c2d7770a5e707737a957e3d481a054fa3080085d2",
+      "bytes": 2700
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT01_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "a1bb19a1dc7f61d88dbc7ac479aa2208e6276f66f8843df1d72a266447c64547",
+      "bytes": 1471
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "07ac70494eecb49c7c9ed29204d70fdc51085cd7f67d66da010dd4e7cb4b4088",
+      "bytes": 5513
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "c2041d61318cce58c3b5475a483b26b95eea23f105edc6abad3da91655cbf7ea",
+      "bytes": 1127
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_EXECUTION_AUTHORITY.json",
+      "sha256": "e95fa58c7290792b245acd4169f85e2b678536cb01b441ec0433e3438adf30e5",
+      "bytes": 3581
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_PROCESS_CODING_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT02_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "35695ec3ef19eed5920488101992af4f6a617d7d4e5c1abbf0857150eac8f104",
+      "bytes": 2350
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "baceef791c3aa3476f7f0bd54d087e47795ad6fc2dfdaf4287e9fd09da860dfb",
+      "bytes": 5551
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "70884962108f5f3f9038298adacf332b82442edd6d7430e1369b526d8cf4bad6",
+      "bytes": 1120
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_EXECUTION_AUTHORITY.json",
+      "sha256": "e64955fb2608bac9af57ab8c4cf55e23f13beba5315b0f601db0f60473cb2a91",
+      "bytes": 3631
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT03_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "d18845b421a248205fa10eb6c316470f1eea686a8af5c670a2aed800f64d08f9",
+      "bytes": 2449
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "c62cba562a04b2ab9572695a28b6ad0c057dc625ac479324f040d919211b8de1",
+      "bytes": 5894
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "48a6c24ebda0ddc031c5fbbbb3f1748639533b99e220647ead12dcff2dd03ea7",
+      "bytes": 1461
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_EXECUTION_AUTHORITY.json",
+      "sha256": "cca94c912b031974f0296debf6683bee29691c60d6cb04785ed4ef16178ad9c6",
+      "bytes": 3643
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT04_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "a5e53e234ac8f9249b8161e5e1e5580995f06d41dca9e04286ac37ccdad7e47d",
+      "bytes": 2785
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "babb458daecdbb2f943bb48aa9de13fa9a5d936427a53977b3003ac528c15dbb",
+      "bytes": 6059
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "a3ee740cc4c36ed0ae8efba596d878438d9a316cb7dce32b9bc3ee3aa7dbedab",
+      "bytes": 1142
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_EXECUTION_AUTHORITY.json",
+      "sha256": "ead5d073d35a762979aa1dbc50daee965074d2ddac5a4ebe2d019a3d4c6aee22",
+      "bytes": 3894
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT05_ROOT_PROCESS_CODING_ACCEPTANCE.json",
+      "sha256": "2cb4aa9ad608fd2825ecbb2689d3fd019250291108193b9d476c1b4b741f6035",
+      "bytes": 3630
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ACTUAL_PROCESS_EXIT.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ACTUAL_PROCESS_EXIT.json",
+      "sha256": "3677090a707a0984c49dbfed33ec8b0ad3acb783cd4da5cf34c156cc2474d212",
+      "bytes": 1207
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_EXECUTION_AUTHORITY.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_EXECUTION_AUTHORITY.json",
+      "sha256": "e3481f90ed21513a9523869271142a72b9b3ba4806bbef283f043170fade44e8",
+      "bytes": 3707
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/research/jaxatari/development/harness-20261014/diagnostics/journal-pilot-v3/SLOT06_ROOT_TERMINAL_ACCEPTANCE.json",
+      "sha256": "ffe0733a2a6ddeb4dbe17a26f4211c66ee05091dee2832060dccf9b6e42952c3",
+      "bytes": 8162
+    }
+  },
+  "task_effects": {
+    "runtime_imports": 0,
+    "cli": 0,
+    "tests": 0,
+    "models": 0,
+    "auth_reads": 0,
+    "game_frames": 0,
+    "registry_reads": 0,
+    "registry_mutations": 0,
+    "main_mutations": 0,
+    "archives_copied": 0,
+    "reducer_calls": 0
+  }
+}

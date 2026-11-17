@@ -1,0 +1,40 @@
+# Übergabe des abgeschlossenen Entwicklungsprogramms
+
+Die ursprüngliche Sechs-Learner-Serie ist beendet: fünf erfolgreiche Abschlüsse und ein technischer Ausfall. Der menschlich begrenzte [Abschlussauftrag](PROGRAM_CLOSEOUT_CONTRACT_20261016.md) ist erfüllt. Der [Originalplan](../../analyses/harness-open-points-20261014/DEVELOPMENT_PLAN.md) bleibt unverändert: O01 ist in seinem endlichen Auswertungsumfang angenommen; O02 bleibt als vollständige Journaleffektfrage unerfüllt. Die 25 übrigen Abnahmen gelten ausschließlich in ihren bisherigen Grenzen. Das ist kein Nachweis, dass sämtliche breiten Forschungsziele erreicht wären.
+
+## Einstieg und vollständige Zuweisung
+
+[Bericht 021](reports/REPORT_021.md) enthält Ergebnis, Kosten, Fehler, alle 27 Zielstände und Teambeurteilung. Der [Forschungsbefund](../../analyses/journal-pilot-final-research-closeout-20261016/RESULT.md) und seine [versiegelte 28-Dateien-Bindung](../../analyses/journal-pilot-final-research-closeout-20261016/MANIFEST.json) wurden unverändert aus Research `8f9ccfb0842cd772e1a936ce0ad4568884d0c683` übernommen. Eine [separate Wortlautkorrektur](diagnostics/journal-pilot-v3/final-closeout/RESEARCH_WORDING_ERRATUM.json) stellt klar: Die Journalinstruktion war fest zugewiesen, keine freiwillige Armwahl. Die originale Formulierung bleibt im versiegelten Befund sichtbar.
+
+Die sechs [Originalwrapper](../../analyses/journal-pilot-final-research-closeout-20261016/evidence/RECORDS.json) enthalten fünf unveränderte vollständige Ergebnisobjekte und den fehlgeschlagenen B2-Journalslot mit `final:null`, Originalfehlern und Kosten. Die sechs Root-Terminalabnahmen stehen unter `diagnostics/journal-pilot-v3/SLOT01_ROOT_TERMINAL_ACCEPTANCE.json` bis `SLOT06_ROOT_TERMINAL_ACCEPTANCE.json`; [PROGRAM_HANDOFF.json](PROGRAM_HANDOFF.json) bindet alle Dateien vollständig per SHA256. Die letzte gültige Abnahme beginnt mit `ffe0733a`; die vorangegangene Metadatenfassung und deren Reissue bleiben daneben erhalten.
+
+Die originale Reservierung umfasst B1 100001806–809, B2 100001810–813 und B3 100001814–817. Starts werden ausschließlich innerhalb ihres originalen Paares geteilt; alle zwölf verschiedenen Starts wurden von mindestens einem ursprünglichen Arm verbraucht. Die Registry hat 155 Records und Cursor 100001818, sechs Terminalstatus, SHA256 `72e1f316872b9bc8b2ca8acc3a9a20dd3f298a1f4742a5ff9f910f71af0036e5`. [Verbrauchsledger](../../../../consolidation/CONSUMED_PANELS.json) und Status bewahren historische Schnitte und ergänzen den finalen Serienstand. Keine neue Allokation, Rückerstattung oder Wiederholungsautorität entsteht.
+
+## Auswertung und tatsächlich verwendete Quellen
+
+Der [Originaloutput](../../analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCTION.json), [vollständige argv](../../analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCER_INVOCATION.json), [tatsächliche Exitquittung](../../analyses/journal-pilot-final-research-closeout-20261016/evidence/REDUCER_ACTUAL_EXIT.json) und [Rootabnahme](diagnostics/journal-pilot-v3/final-closeout/FINAL_REDUCTION_ACCEPTANCE.json) belegen genau einen unveränderten Reduceraufruf, Exit 0. B1 +412,5; B2 fehlend; B3 −275. Vollständige Drei-Paar-Primary, Minimum/Maximum, SD und deskriptiver SE bleiben `null`. 68,75 beschreibt ausschließlich zwei verfügbare vollständige Paare mit Selektionswarnung. Der [Metadatenquirk](../../analyses/journal-pilot-final-research-closeout-20261016/REDUCER_LIMITATION.json) erklärt das frühe `unallocated`-Label bei `final:null`; die tatsächliche fehlgeschlagene Zuweisung bleibt belegt.
+
+| Rolle | Tatsächlich gepinnter Stand |
+| --- | --- |
+| Studienbuilder/Reducer/Vertrag | `33f87a14622ade465a31c5c049758bb912c61026` |
+| Runtime einschließlich vorhandener Abschlussbelege | `898ed7484edd9293fc19c03b80a0ea1d693e78fb` |
+| Kontext-/Loadinggate | `8ed1c87f07f68efc04b3cc3f463a733235b90c1d` |
+| Äußerer Adapter | `051b250249eb275f169d4c21a6e5d9ac53b91ba9` |
+| Finale Prozesscodierung | `708d045641016feecb5f3d47b64a83823f39b4d0` |
+| Finaler Forschungsbefund | `8f9ccfb0842cd772e1a936ce0ad4568884d0c683` |
+
+Vertragsbytes, Builder, Purehelper und archivalische Allocationbytekopie liegen im Forschungsbundle; tatsächlich benutzt wurde die bereits adoptierte lokale `analysis-inputs01/ALLOCATION.json` unverändert. Die genaue Umgebung und alle 64 Referenzen des [Implementierungsindex](diagnostics/journal-pilot-v3/implementation-index/IMPLEMENTATION_INDEX.json) bleiben nachvollziehbar. Dessen `reducer_pending` ist ausdrücklich der historische Schnitt vor Auswertung, kein aktueller Programmstatus. Das [Indexerratum](diagnostics/journal-pilot-v3/implementation-index/EDITORIAL_ERRATUM.json) korrigiert nur das kurze SHA-Merkwort; vollständige Hashfelder waren korrekt. Sieben endliche operative Loadinggates umfassen einen Pregate, fünf gemeinsame Übergänge und den einmaligen [Serienpostgate](diagnostics/journal-pilot-v3/SLOT06_AFTER_SERIES_CLOSE_GATE.json). Letzterer ist keine Freigabe für einen Nachfolger.
+
+Die lokale Quelleninstallation samt Gitobjekten bleibt erforderlich, um den gepinnten Reducer außerhalb dieses Dokumentationsbundles aufzulösen. `main` ist Koordination und kein neu integrierter Runtimeersatz. Veröffentlicht wird nur der freigegebene private Dokumentationsbranch; Runtime-, Dashboard- und Researchbranches werden nicht dadurch veröffentlicht oder integriert. Der ursprüngliche Seaquestcheckout bleibt erhalten.
+
+## Ressourcen und Prozessbelege
+
+[RESOURCES.json](diagnostics/journal-pilot-v3/final-closeout/RESOURCES.json) bindet alle sechs Originalstatusdateien und tatsächlichen Zeitintervalle: 544.434 Lernframes, 311.605 separate Finalframes, 856.039 insgesamt. Die Summe der Supervisorintervalle beträgt 6.146,29253 Sekunden (102,44 Minuten) einschließlich Modellwarten, Tools, Abschluss und Finals; sie ist weder reine Modellrechenzeit noch Journalzeit oder Gesamtprojektaufwand. Beim Fehlslot ist kein separater Lernendzeitpunkt vorhanden. Providerrequests, Tokens und Geldkosten sind unbekannt und bleiben `null`.
+
+Die [Prozessabnahme](diagnostics/journal-pilot-v3/SLOT06_ROOT_PROCESS_CODING_ACCEPTANCE.json) bindet alle sechs Zeilen unter unveränderten Definitionen. Journalarm: drei terminale MEMORY-Dateien, wiederholte Änderungen, konkrete Frage–Messung–Entscheidung-Ketten. Kontrollen: erlaubte eigene Berichte/Analysen/Notizen, keine MEMORY-Datei in den vollständigen Endinventaren, ebenfalls konkrete Arbeitsketten. Exakte frühere Patchinhalte, prospektive Zeitzuordnung, tatsächliches Wiederlesen oder kausaler Nutzen bleiben teilweise unbekannt. Keine Nutzungsauswahl oder Armänderung. Für die vollständigen nativen Einzelauszüge bleibt der lokale Research-Gitverlauf aus dem Prozessmanifest erforderlich; dieser Bericht kopiert keine Auth-/CLI-Sessiondateien oder privaten Zugangsdaten.
+
+## Ende und verbleibende Fragen
+
+Die [finale Rootentscheidung](diagnostics/journal-pilot-v3/final-closeout/FINAL_RESEARCH_CLOSEOUT_ACCEPTANCE.json) belegt die fünf menschlichen Abschlusskriterien. Fehlender B2-Score ist weder Nullscore noch Null-/Negativbefund. Aufbewahrte abgeschlossene Job-/Session-/Checkpointdaten sind keine aktiven Tasks. Die Runtime garantiert hier keinen OS-weiten Orphannachweis, beliebige dynamische Bibliotheksladungen oder universellen 100K-Durchsatz unter beliebigen Telemetrieanfragen. Technische Pi-Konformität ist keine empirische Harnessüberlegenheit, Pongvorbereitung kein nativer Pong-Learner, begrenzte Recovery kein beliebiger transparenter Resume und Literaturabgleich keine universelle JAX/ALE-Gleichwertigkeit.
+
+Für einen späteren, getrennt beauftragten Paperauftrag bleiben die vollständige Journalwirkung, Übertragbarkeit auf andere Spiele/Modelle und empirische Harnessvergleiche Forschungsfragen. Zusätzliche Experimente, Integration und Robustheitsarbeit sind hier ausschließlich mögliche spätere Vorschläge; kein Teil dieses Auftrags und keine neue Ausführungsfreigabe. Die sechs produktiven Starts sind verbraucht. Dieses Entwicklungsprogramm endet mit der vorliegenden Übergabe.

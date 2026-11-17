@@ -1,0 +1,36 @@
+{
+  "status": "local_component_qualified_with_separate_sources",
+  "base": "7b4f7a75c9e62e84a32317db5c286508e3c8247f",
+  "sdk_export_source": "57331b12c51744c7a7184b547e79fb4f20106857",
+  "metadata_sources": [
+    "cb0371c6f5a8c7ac34e5589a7fdcef93da5ef18b",
+    "e9ab284b5a91736ad9779a97decc3d80fe13726b",
+    "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a"
+  ],
+  "selected_runtime_source": "c322de3ad93deba4f0dcd2da8e0fe08e562e8c0a",
+  "actual_sdk_calls": 9,
+  "actual_sdk_checks": 13,
+  "disabled_export_checks": 6,
+  "latest_zero_sdk_metadata_checks": 8,
+  "independent_source_files": 13,
+  "unchanged_base_scaffold_files": 127,
+  "identical_public_files": 15,
+  "reconstructed_raw_logs": 5,
+  "real_models": 0,
+  "external_provider_requests": 0,
+  "auth_inspections_or_imports": 0,
+  "native_gameframes": 0,
+  "real_reservations": 0,
+  "full_O15_closed": false,
+  "general_O17_closed": false,
+  "natural_full_closure": false,
+  "peer_review": "independent_read_only_no_required_correction",
+  "documents": [
+    "RESULT.md",
+    "SOURCE_COMPARISON.json",
+    "RECONSTRUCTION.json",
+    "NATIVE_STATE_HASHES.json",
+    "MANIFEST.json",
+    "PEER_REVIEW.json"
+  ]
+}

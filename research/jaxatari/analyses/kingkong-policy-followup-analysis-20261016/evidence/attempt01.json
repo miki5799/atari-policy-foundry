@@ -1,0 +1,239 @@
+{
+  "schema": "o08-independent-readonly-terminal-analysis-v1",
+  "analyzer_commit": "713483cd9d3e1d17db2c0c76bb76ddc757514fe0",
+  "analyzer_sha256": "9b1bbd62fe02158f4461188ea302427ee1ead2f54c127efe10ceebdd9a8a28f6",
+  "input_manifest_sha256": "0ef7a3cdb9d67b1b4af851303e80e67201412665e84ddcd1b6c2d70f1cdfc4fc",
+  "stages": {
+    "registry_before": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+      "sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+      "bytes": 121814,
+      "lock": "existing LOCK_SH",
+      "content_parsed": false
+    },
+    "identities": {
+      "source_commit": "e0301d1328f5f87ec9ee33b39a8a82fe53483d61",
+      "followup_commit": "276f06f2912f2b75162b366d07a514ad3391222d",
+      "collector_commit": "5eef3127f96284290db908b9bace1c65a1573987",
+      "policy_sha256": "cea5150c7bb9d703e93fd4ef379796464296ba913a516b63063e30c163c612be",
+      "canonical_preexecution_commit": "42767400f6b2e2895cc6b73d9fd1e5dbfad6f3d1",
+      "terminal_registry_sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+      "shared_registry_reread": false,
+      "new_seeds": [],
+      "new_guards": 0,
+      "protected_execution": false,
+      "final_execution": false
+    },
+    "case_0": {
+      "case_id": "original-policy-A",
+      "seed": 100001799,
+      "status": "completed",
+      "decisions": 1024,
+      "native_frames": 4096,
+      "return_recomputed": 450.0,
+      "episode_end": "horizon",
+      "trace_sha256_recomputed": "7f7cafaaabc4de0a5dfc517269a09128411df6071a09b96b5861746952d73a40",
+      "actions_histogram": {
+        "0": 875,
+        "1": 19,
+        "3": 63,
+        "4": 67
+      },
+      "errors": {}
+    },
+    "case_1": {
+      "case_id": "original-policy-B",
+      "seed": 100001800,
+      "status": "completed",
+      "decisions": 1024,
+      "native_frames": 4096,
+      "return_recomputed": 350.0,
+      "episode_end": "horizon",
+      "trace_sha256_recomputed": "42b4b5b42fcd709dad17ceea9d25b6323364339b569b5f985b324247260f6fa5",
+      "actions_histogram": {
+        "0": 905,
+        "1": 12,
+        "3": 43,
+        "4": 64
+      },
+      "errors": {}
+    },
+    "comparisons": [
+      {
+        "seed": 100001799,
+        "policy_case_id": "original-policy-A",
+        "replay_case_id": "replay-A",
+        "chronological_prior_index": 3,
+        "common_decisions": 1024,
+        "first_action_difference": 338,
+        "first_public_observation_difference": 340,
+        "same_public_prefix_through_first_different_action_input": true,
+        "policy_return": 450.0,
+        "replay_return": 0.0,
+        "paired_bounded_return_difference": 450.0,
+        "policy_end": "horizon",
+        "replay_end": "horizon"
+      },
+      {
+        "seed": 100001800,
+        "policy_case_id": "original-policy-B",
+        "replay_case_id": "replay-B",
+        "chronological_prior_index": 5,
+        "common_decisions": 1024,
+        "first_action_difference": 354,
+        "first_public_observation_difference": 356,
+        "same_public_prefix_through_first_different_action_input": true,
+        "policy_return": 350.0,
+        "replay_return": 50.0,
+        "paired_bounded_return_difference": 300.0,
+        "policy_end": "horizon",
+        "replay_end": "horizon"
+      }
+    ],
+    "journal": {
+      "rows": 4104,
+      "finished_cases": 2,
+      "known_native_frames_recomputed": 8192,
+      "pending_effect_ceiling": 0,
+      "case_wall_seconds": {
+        "original-policy-A": 20.455347250004706,
+        "original-policy-B": 15.241849792000721
+      }
+    },
+    "registry_after": {
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json",
+      "sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+      "bytes": 121814,
+      "lock": "existing LOCK_SH",
+      "content_parsed": false
+    },
+    "inputs_stable_at_end": true
+  },
+  "errors": [
+    {
+      "stage": "sql",
+      "type": "UnicodeDecodeError",
+      "message": "'utf-8' codec can't decode byte 0x9c in position 22: invalid start byte"
+    },
+    {
+      "stage": "reconciliation",
+      "type": "KeyError",
+      "message": "'sql'"
+    }
+  ],
+  "actual": {
+    "frames": 0,
+    "runtime_calls": 0,
+    "models": 0,
+    "auth": 0,
+    "registry_writes": 0,
+    "registry_hash_reads": 2,
+    "registry_json_parses": 0,
+    "tests": 0
+  },
+  "limitations": [
+    "Two deliberately reused diagnosed development starts; no fresh, independent or final superiority claim.",
+    "Original policy versus fixed reference-R actions is the selected intervention. No best-of phase selection.",
+    "Runs occurred at different times; worker scheduling, wall-time and implementation scope bound causal interpretation.",
+    "No native/controller execution, retry, additional reservation or pickle/checkpoint deserialization."
+  ],
+  "inputs": [
+    {
+      "role": "authority",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01/ROOT_AUTHORITY.json",
+      "sha256": "41bef1f7a3ca372d2e9953dd1463825c9fbd873e135c6b355625c5510e2a424e",
+      "bytes": 5490
+    },
+    {
+      "role": "binding",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01/binding.json",
+      "sha256": "37ab3f9a18b4b871fb71fdc276565e370e5d8c8712a55e87f81b99f438cb0375",
+      "bytes": 2629
+    },
+    {
+      "role": "reservation",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01/reservation.json",
+      "sha256": "8ba35140b83406e89bda122f1cde849adced7d0b0ebed0599915fcefa6392964",
+      "bytes": 920
+    },
+    {
+      "role": "source_bridge",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01/SOURCE_BRIDGE.json",
+      "sha256": "57d7377dd0d72be4316b0723ece6319ac35c9efb2b99d53bc6f6f24f1a4396f6",
+      "bytes": 1959
+    },
+    {
+      "role": "execution_receipt",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/execution-receipt.json",
+      "sha256": "04157ca256d7211192a0b357bf9dbf21278d55c324e48049949e225883da4a13",
+      "bytes": 1169
+    },
+    {
+      "role": "root_intent",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_INTENT.json",
+      "sha256": "5dbeeb3d16b69b85592e9c50b869e3d989e3544dc60cbaa5af4f8c66d86c7a18",
+      "bytes": 340
+    },
+    {
+      "role": "terminal",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_TERMINAL_RECEIPT.json",
+      "sha256": "a3dcb2af3c902d76ac1107015c34b01a341606011ac19c37326a0d7b768f492e",
+      "bytes": 463
+    },
+    {
+      "role": "root",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_RESULT.json",
+      "sha256": "a8bdaa74d469de654e2a4e540e9401b27bcf5a019318a8dcdfd372479ddfc64f",
+      "bytes": 2214
+    },
+    {
+      "role": "client",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/client/result.json",
+      "sha256": "af0b7cad1eda4f03f5c83dc5739d011360ecdff87ae5f5b2ed45e70394cce8e6",
+      "bytes": 15694301
+    },
+    {
+      "role": "reference_result",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/result.json",
+      "sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+      "bytes": 46108709
+    },
+    {
+      "role": "reference_replay",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/frozen-replay.json",
+      "sha256": "4a35509ffc1569837ccc33d65fae55d47363bd4bd0ef6e663e4a4cd35d1a6a95",
+      "bytes": 5726
+    },
+    {
+      "role": "journal",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/client/journal.jsonl",
+      "sha256": "506fc49c7e99a5f3f708ca7483121ec43b6de9edc41a75ce02d1a3cf936b45ee",
+      "bytes": 24059299
+    },
+    {
+      "role": "budget_sqlite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/broker-private/budget-ledger.sqlite",
+      "sha256": "18b4bead0f13b66a9ad8ed2dc50ea5356009c3d7456425c7809356d4bbf2e0d5",
+      "bytes": 327680
+    },
+    {
+      "role": "history_sqlite",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/broker-private/public-history.sqlite",
+      "sha256": "df9364b392635f763d1f2ebe20129feb12d4ca32d7e46803d94aef6a71344bcc",
+      "bytes": 5496832
+    },
+    {
+      "role": "host",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/HOST_RESULT.json",
+      "sha256": "743fec4db63688e87492b9e92e588078cd0e75ad9154700facc7a6e61265c944",
+      "bytes": 1322
+    },
+    {
+      "role": "after_identity",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/client/after-identity.json",
+      "sha256": "4036e085da4116e75bd1b138e36a20b6de032bd10c15b21b9e51315674d808de",
+      "bytes": 51
+    }
+  ],
+  "status": "analysis-failed-retained"
+}

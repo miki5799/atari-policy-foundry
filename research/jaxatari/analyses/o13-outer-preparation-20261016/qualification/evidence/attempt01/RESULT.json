@@ -1,0 +1,27 @@
+{
+  "schema": "o13-adapter-metadata-qualification-invocation-v1",
+  "source_commit": "9353e04e13d067305ad577d81390016839aa6815",
+  "command": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-o13-outer-20261016/research/jaxatari/analyses/o13-outer-preparation-20261016/qualify_adapter.py"
+  ],
+  "qualifier_sha256": "13bc986531d4f881582a493dd6098aef9f697cf6e8f3518ad6756fe62efbb2fc",
+  "source_map_sha256": "64aaee7de04b78de1ef0ae5fb93edc09424b2732e9b25e958eb5048eb8983604",
+  "scope": "Exactly five synthetic metadata groups, no actual game/model/auth/Registry/Rootauthority",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2590039999995497,
+  "source_head_after": "9353e04e13d067305ad577d81390016839aa6815",
+  "source_clean_after": true,
+  "outputs": {
+    "stdout.txt": {
+      "sha256": "981e7a9c012119d206d5ecf0f7f3944025693b4fb72f51bbcca93d82be4b4bf8",
+      "bytes": 264
+    },
+    "stderr.txt": {
+      "sha256": "d63651f8b4b2d9d8734559c1734970199e32033342bc722fe519fa649c8648df",
+      "bytes": 850
+    }
+  }
+}

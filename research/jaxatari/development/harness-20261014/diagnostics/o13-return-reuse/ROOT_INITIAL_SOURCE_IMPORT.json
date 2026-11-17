@@ -1,0 +1,109 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T13:41:10.975612+00:00",
+  "imports": [
+    {
+      "commit": "67478ec451dc461ef10dd571f1ecb69cde5e3f03",
+      "directory": "research/jaxatari/analyses/seaquest-return-skill-20261016/qualification",
+      "files": {
+        "EVIDENCE.json": {
+          "sha256": "2ea1c47fb331713f5a8450f4190cdb53b7ff363dc2f81b0234b2f8f09d56544a",
+          "bytes": 4494
+        },
+        "MANIFEST.json": {
+          "sha256": "915e04810eb60ab2d058327e6eabab8449a351a8c42a96764b8b656a82369aa5",
+          "bytes": 1008
+        },
+        "RESULT.md": {
+          "sha256": "36f57d1580f6afd8f4ce8e73081a41c3c95b872166355970e97c1b55c0f25770",
+          "bytes": 3414
+        },
+        "evidence/attempt01/INVOCATION.json": {
+          "sha256": "d711090be4120faaeedc6a260e902c8452d8a51c3b732de7c694f411ec0804a0",
+          "bytes": 621
+        },
+        "evidence/attempt01/RESULT.json": {
+          "sha256": "e68bd571a009c1ae64f68ad421a0e16f598d03bf01e67f05f5c4ab85a8f3dc73",
+          "bytes": 355
+        },
+        "evidence/attempt01/stderr.txt": {
+          "sha256": "a51f567d9d5dc89cedd3ec0541a537323a193031d1f0f18eb6ac90ba613a3cba",
+          "bytes": 1512
+        },
+        "evidence/attempt01/stdout.txt": {
+          "sha256": "89b9d10e4882bfb4c2a993146ebbb6210fa3f7e00561b2000b94b2f3267981f3",
+          "bytes": 259
+        }
+      }
+    },
+    {
+      "commit": "7539eadb5d81dfa84a4a0bb89534fb1776dddef8",
+      "directory": "research/jaxatari/analyses/o13-return-skill-source-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "93b888773324b1a9adce3fbdfef6d8aa5ae04b727de8bb9ff4b57afc0d23cb04",
+          "bytes": 388
+        },
+        "RESULT.md": {
+          "sha256": "a6e98ae8cccb9e2fa96949fa323a943eddf7df2956271c552483533bb3b95daa",
+          "bytes": 7170
+        },
+        "REVIEW.json": {
+          "sha256": "b457c78c6481ac578889c54bff68505361399f8816e4c44cea381e75092d5035",
+          "bytes": 4004
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/CONTRACT.md.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/CONTRACT.md",
+      "sha256": "3472fd97d2213f160e870d4a9d04b97ca9f42c0afe54b52aeb9b5747dfc42405",
+      "bytes": 8799
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/SOURCE_CLOSURE.json.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/SOURCE_CLOSURE.json",
+      "sha256": "86a92a7a4da08a878d4e55fcf0446b190505866ad2bb8b9ebceaa322c74ddfdc",
+      "bytes": 3134
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/bypass_policy.py.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/bypass_policy.py",
+      "sha256": "48c1d5b2c30fe1431105e848be5fb924b3d7bca997959b92a6f06c394b2462a8",
+      "bytes": 6139
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/collector.py.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/collector.py",
+      "sha256": "cf1bb62443ef2530d339d228ee2d2434b8796ff77c5f369e724175f45d878f77",
+      "bytes": 21591
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/contract.json.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/contract.json",
+      "sha256": "e93bbd30540637f3df0a6a1b3c8f6ad84ac40d50081dc9ec3e3688471c293fbb",
+      "bytes": 1946
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/observer.py.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/observer.py",
+      "sha256": "7e9cd23991078dbd67b1f1bf00ab3055d41dbee49a6e3339c8b039606f312411",
+      "bytes": 4932
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/original_policy.py.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/original_policy.py",
+      "sha256": "e21f2876d0816d0fdf571271b268fa19289125ce46222772b016a8310f40baa3",
+      "bytes": 6955
+    },
+    "research/jaxatari/development/harness-20261014/diagnostics/o13-return-reuse/source1834/qualify_pure.py.txt": {
+      "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
+      "source_path": "research/jaxatari/analyses/seaquest-return-skill-20261016/qualify_pure.py",
+      "sha256": "1068d320f7f90839012df196f38404e62b4191cdcb023aad16facf50772914ed",
+      "bytes": 13279
+    }
+  },
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

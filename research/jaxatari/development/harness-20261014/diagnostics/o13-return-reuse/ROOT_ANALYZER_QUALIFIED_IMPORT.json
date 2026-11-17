@@ -1,0 +1,82 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T14:35:36.934126+00:00",
+  "imports": [
+    {
+      "commit": "149be8b73e9af85d728e0c7efbab34db264e60b1",
+      "directory": "research/jaxatari/analyses/o13-four-case-analyzer-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "425227a327fdd88bb420935467ed6addce2dd68c1d6bbd4be2442cff4981761e",
+          "bytes": 2124
+        },
+        "README.md": {
+          "sha256": "21b4b6639923a6d6d90ef0531923f1ddf85917db031881caca843b89b0bb1610",
+          "bytes": 13763
+        },
+        "analyze.py": {
+          "sha256": "d3fccec8e0d6b953c516f41bd08e5527c8bdbe1b1e4244055898805a5fa39387",
+          "bytes": 45167
+        },
+        "qualification/CURATION_AUDIT.json": {
+          "sha256": "1cf1ecae537e9e78c42074b39dc93cf7a5c53e4788bffb2e74fdbfc0c099d063",
+          "bytes": 403
+        },
+        "qualification/EVIDENCE.json": {
+          "sha256": "6703ad25a199c11df4b3905421f3e2918dfc682c29af5a4f3beeca32b05ade00",
+          "bytes": 2006
+        },
+        "qualification/INVOCATION.json": {
+          "sha256": "79cd5ac2f41ec09438507acb1232396303f438a462d63622f24c9a616d0ed43e",
+          "bytes": 1050
+        },
+        "qualification/MANIFEST.json": {
+          "sha256": "990cfa1315a39fd2d402db4aafd389500b4212a0b7ef18fa6e9ab6fcc45554fd",
+          "bytes": 1858
+        },
+        "qualification/QUALIFICATION.json": {
+          "sha256": "0bae9b863f50135902475d30d4616b192afd130a95b27b7504e3848b87251ff2",
+          "bytes": 1379
+        },
+        "qualification/RAW_FILES.json": {
+          "sha256": "3fc8d0e120317cb189727b131853705c640f2764492f6b49af1c10e1b5a0ac90",
+          "bytes": 31509
+        },
+        "qualification/RESULT.md": {
+          "sha256": "d3211e8c0fd1fa7ec31523bd48c604b87804ae3a68b65995ca4cee664e556812",
+          "bytes": 3708
+        },
+        "qualification/TOOL_COMBINED_OUTPUT.txt": {
+          "sha256": "c61e18e6a0eaea0208a1072fb3dedf22c1551c987856d26a02313e3b7969d870",
+          "bytes": 61
+        },
+        "qualification/attempt01-all-synthetic-raw.tar.gz": {
+          "sha256": "fe02a6cbcd48852342f8997f9abec3742d23c88a6be1c10e430734939b1fa7ed",
+          "bytes": 19415
+        },
+        "qualification/source-snapshot/MANIFEST.json": {
+          "sha256": "425227a327fdd88bb420935467ed6addce2dd68c1d6bbd4be2442cff4981761e",
+          "bytes": 2124
+        },
+        "qualification/source-snapshot/README.md": {
+          "sha256": "21b4b6639923a6d6d90ef0531923f1ddf85917db031881caca843b89b0bb1610",
+          "bytes": 13763
+        },
+        "qualification/source-snapshot/analyze.py": {
+          "sha256": "d3fccec8e0d6b953c516f41bd08e5527c8bdbe1b1e4244055898805a5fa39387",
+          "bytes": 45167
+        },
+        "qualification/source-snapshot/qualify_synthetic.py": {
+          "sha256": "86eb67a0f693f41151aba65f500e4a0b3c5d175e1900889c0ea3101bf7a14f46",
+          "bytes": 25191
+        },
+        "qualify_synthetic.py": {
+          "sha256": "86eb67a0f693f41151aba65f500e4a0b3c5d175e1900889c0ea3101bf7a14f46",
+          "bytes": 25191
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

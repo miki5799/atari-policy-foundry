@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/research/jaxatari/analyses/o13-four-case-analyzer-20261016/analyze.py",
+    "--analyze",
+    "--inputs",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ANALYSIS_INPUTS.json",
+    "--output",
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014/.local/o13-return-actual-analysis/attempt01"
+  ],
+  "capture_scope": "Tool-provided combined output; separate stdout/stderr files were not captured.",
+  "clean_invocation_head": "149be8b73e9af85d728e0c7efbab34db264e60b1",
+  "cwd": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-research-20261014",
+  "elapsed_scope": "Tool wait chunks do not measure exact total analyzer duration. Native controller/case times are independently retained in actual raw cost records.",
+  "exact_analysis_elapsed_seconds": null,
+  "exit_code": 0,
+  "invocation_n": 1,
+  "new_native_frames": 0,
+  "provider_model_auth_registry_mutations": 0,
+  "runtime_policy_observer_imports": 0,
+  "schema": "o13-actual-analysis-invocation-v1",
+  "source_commit": "57c3455cefadb4fa21dd11eb2edd6d4df7c874b3",
+  "tool_results": [
+    {
+      "chunk_id": "e7160e",
+      "output": "",
+      "session_id": 58273,
+      "wall_time_seconds": 1.001890625
+    },
+    {
+      "chunk_id": "ce0d4b",
+      "exit_code": 0,
+      "output": "{\"status\": \"read-only-four-case-analysis\", \"complete_pairs\": 2, \"native_frames_executed\": 0}\n",
+      "wall_time_seconds": 1.7166e-05
+    }
+  ],
+  "tool_session_id": 58273
+}

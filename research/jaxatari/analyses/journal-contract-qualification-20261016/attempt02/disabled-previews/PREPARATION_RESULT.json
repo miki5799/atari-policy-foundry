@@ -1,0 +1,14 @@
+{
+  "study_source_commit": "4751bf27b7717c626347710c577f7fc7f295b664",
+  "runtime_base_commit": "9e4afc0452305f2cf712a25a36833309c4c8a6ac",
+  "runtime_records": 145,
+  "runtime_records_sha256": "cde71caee14cc757a9a74365b5fad29751f364fb46ac030546b8f4363dcdddfe",
+  "contract_sha256": "1d61759b4047a2eead89cecdc64f61692848195db1191860e5067a1c564e2e84",
+  "status": "failed",
+  "execution_authorized": false,
+  "arms": {},
+  "error": {
+    "type": "ValueError",
+    "message": "All22 selected fields/quotas must match exact common contract"
+  }
+}

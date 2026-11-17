@@ -1,0 +1,6 @@
+{
+  "checked_refs": 488,
+  "mismatches": [],
+  "runtime_imports": 0,
+  "scope": "Read-only immutable-object crosscheck of every saved ref mapping against scanned inventories; no audit replay."
+}

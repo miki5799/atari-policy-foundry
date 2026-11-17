@@ -1,0 +1,42 @@
+{
+  "diagnostic_id": "harness-kangaroo-seed-diagnosis-20261014",
+  "status": "completed",
+  "model_requests": 0,
+  "authentication_imported": false,
+  "client_exit_code": 0,
+  "budget": {
+    "seconds_remaining": 562.8392877578735,
+    "charged_native_frames": 16764,
+    "completed_native_frames": 16764,
+    "native_frame_budget": 24576,
+    "resource_contract": "native-frames-primary-wall-safety-v1",
+    "public_history_bytes": 1735296,
+    "public_history_byte_budget": 536870912,
+    "development_folds": {
+      "exploration": {
+        "seeds": [
+          100001791,
+          100001792,
+          100001793
+        ],
+        "reusable": true
+      },
+      "validation-a": {
+        "folds_total": 1,
+        "folds_consumed": 0,
+        "folds_remaining": 1
+      },
+      "validation-b": {
+        "folds_total": 1,
+        "folds_consumed": 0,
+        "folds_remaining": 1
+      }
+    }
+  },
+  "actual_native_frames": 16764,
+  "runtime_identity_verified_after": true,
+  "protected_reserved_unused_seeds": [
+    100001794,
+    100001795
+  ]
+}

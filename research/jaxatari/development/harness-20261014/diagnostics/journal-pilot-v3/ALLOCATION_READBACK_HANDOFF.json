@@ -1,0 +1,54 @@
+{
+  "allocator_source": {
+    "path": "/private/tmp/journal-pilot-registry-mutator-20261016/reserve_six.py",
+    "sha256": "a9f387c596273318a1c1fe5c39b81af53013b436bf2532fe101953257cbe8529"
+  },
+  "checks": [
+    "Six actual Registry rows exactly match the pinned proposal plus the declared allocation fields.",
+    "Six config/reservation byte pairs and 36 public files match the actual preparation;26 composition fields and selected6.1/xhigh identity agree.",
+    "Slot order J,C,C,J,J,C; B1=806..809/B2=810..813/B3=814..817, twelve distinct starts, shared only by two arms of each block.",
+    "No run private directory exists. Intent/prerequisites/receipt/Mainreceipt and actual committed canonical Main reservation agree."
+  ],
+  "effects": {
+    "allocator_calls": 0,
+    "auth": 0,
+    "check_prepared_calls": 0,
+    "cli": 0,
+    "game_frames": 0,
+    "main_writes": 0,
+    "models": 0,
+    "registry_writes": 0,
+    "tests": 0
+  },
+  "execution_authorized": false,
+  "main": {
+    "canonical_reservation_record_sha256": "30f7d33bea0d0bb6dc29ae46e1d8595c657069616e97abbe474d91821fef4cb4",
+    "commit": "c231e1f9ac0c9167fe19ab71404ad5be1719d903",
+    "ledger_sha256": "1b31ff8937e0817a30215e225337302e9fe66017dc781cf948f0b2d41f42d022",
+    "record_key": "harness_journal_v3_pilot_reservation_20261016"
+  },
+  "prior_149": {
+    "comparison_state": "mutator-confirmed-no-independent-before-row-copy",
+    "note": "Prior Ops snapshot and Root retain the before raw hash, not original bytes or per-row hashes. The executed pinned mutator deep-copied the before JSON, compared every prior row and other metadata, then exact-read-back verified intended after bytes. Independent present-byte inspection verifies six declared rows and 149 others remain, not a separate before/after row comparison.",
+    "previous_raw_sha256": "b5aa349a6e7cb6b8c3ced7307431538adddff8d18b4418a9f8735ce148f4ccf1",
+    "remaining_old_record_count": 149
+  },
+  "registry_snapshot": {
+    "bytes": 218358,
+    "lock": {
+      "device": 16777233,
+      "inode": 256448974,
+      "mode": "existing O_RDONLY|O_NOFOLLOW, LOCK_SH",
+      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.lock"
+    },
+    "next_seed": 100001818,
+    "readback_equal_under_lock": true,
+    "records": 155,
+    "sha256": "88b8949e8d740c953cf3812503dce593f44d80fadeaffbe84b3da780567dbf69",
+    "snapshot_path": "/private/tmp/journal-pilot-allocation-readback-20261016/REGISTRY_AFTER.json",
+    "source_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json"
+  },
+  "schema": "journal-v3-allocation-readback-handoff-v1",
+  "scope": "Present-byte passive readback. The actual pinned mutator supplies the before-row preservation claim; this review has no independent before-row copy. Existing historical cuts unchanged.",
+  "state": "six-reserved-unused-main-committed-no-run-authority"
+}

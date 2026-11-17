@@ -1,0 +1,50 @@
+{
+  "schema": "root-harness-exact-evidence-import-v1",
+  "at": "2026-10-16T13:32:20.340084+00:00",
+  "imports": [
+    {
+      "commit": "2c9979a9fa36d96aaaf9c8ac8f6f307fe31c3a97",
+      "directory": "research/jaxatari/analyses/o13-publictrace-oracle-20261016",
+      "files": {
+        "BOUNDARY_EXPECTATIONS.json": {
+          "sha256": "5dd98ca87b3976679b6e4b4dcc6d32340aa9d627540f0e1c41b853207f52c85d",
+          "bytes": 4143
+        },
+        "MANIFEST.json": {
+          "sha256": "b38d5f84cc011b5969ea29575139200a8de1399bbea788df30a1d26dc4dacb6f",
+          "bytes": 1310
+        },
+        "ORACLE.json": {
+          "sha256": "e13cb5514698109f6f821c8aac6709e5902985afab94f074d4a13cd641ebd831",
+          "bytes": 107376
+        },
+        "PUBLIC_GOLDEN_ROWS.jsonl.gz": {
+          "sha256": "20655d48f264aee276303cc00acb5a165353e912bcbc556ddf3d3046b31c21a2",
+          "bytes": 6855
+        },
+        "READBACK.json": {
+          "sha256": "6f00f18a2c12239a2abb7820c245157a1567e66f7275bafcccc06dea84803385",
+          "bytes": 1844
+        },
+        "README.md": {
+          "sha256": "5aac744048f8e3297767a1002e4eabfe0b3d34c31481af06ebc2ab288380ff1a",
+          "bytes": 2658
+        },
+        "RESULT.md": {
+          "sha256": "7a049a89a2fbc6820e62b2c69cfae3945f29f0b8bdf8eacb9cf47d3f83853f1f",
+          "bytes": 3454
+        },
+        "TABLE.md": {
+          "sha256": "2cadb792ba750809eabc85b18a26b15f6e608c48538ac67f0aa2fc0a9d45f327",
+          "bytes": 2092
+        },
+        "build_oracle.py": {
+          "sha256": "76e136565ab0627f9ad8af3ea37e5a8e25b4b4c86570b427bd7e1e071cfdcb09",
+          "bytes": 10126
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

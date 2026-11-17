@@ -1,0 +1,112 @@
+{
+  "schema": "foundry-root-freeze-recheck-v1",
+  "status": "passed",
+  "started_utc": "2026-10-15T11:20:10.907440+00:00",
+  "completed_utc": "2026-10-15T11:20:18.496729+00:00",
+  "command": [
+    "source-repo:/.local/jaxatari/venv/bin/python",
+    "-I",
+    "-B",
+    "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/recheck_runtime_freeze.py",
+    "--diagnostic-root",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015",
+    "--closure",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/external-library-closure-normalized.json"
+  ],
+  "checker_source_commit": "1fb751853dbcf416e63c4f1d83229b0bcec5ced6",
+  "evidence_input_sha256": {
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/dependency-byte-snapshot.json": "ed15a53399977a0c917c255b170222cc3bc058fa360403fc8368273f92d178af",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze-preview.json": "30141f947f1e03e93812c352a9d5fbe42a99c5d2650b11316e03ec20aa725d63",
+    "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/external-library-closure-normalized.json": "79686c413f5c38dd8791ac412acda00d92388b163497afb97e6be19e30ec26a5",
+    "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/external_libraries.py": "5f6d7b1553c9e1a553267d01e2ac2ff2cd185eb0b8d21b9002bd8b683d4a3e3b",
+    "source-repo:/.local/harness-o14-qualification-20261015/research/jaxatari/analyses/o14-os-qualification-20261015/recheck_runtime_freeze.py": "8c433d454c59b81e5d92b69d5a43a3d5e0b581cb104d21961ecf7184740db6b4"
+  },
+  "source_commit": "40786dfbf43ae2ceb391d3915a3658a60e769469",
+  "executable_invocation": "source-repo:/.local/jaxatari/venv/bin/python",
+  "executable_resolved": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "roots": [
+    {
+      "path": "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12",
+      "file_count": 3274
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/venv/lib/python3.12/site-packages",
+      "file_count": 10596
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/upstream/src/jaxatari",
+      "file_count": 186
+    },
+    {
+      "path": "source-repo:/.local/jaxatari/data",
+      "file_count": 3951
+    },
+    {
+      "path": "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/analyses/seaquest-vertical-shark-repair-20261014",
+      "file_count": 24
+    },
+    {
+      "path": "source-repo:/.local/seaquest-vertical-shark-repair-20261014/research/jaxatari/scaffolds/common",
+      "file_count": 26
+    }
+  ],
+  "package_snapshot_file_count": 18007,
+  "package_snapshot_logical_bytes": 788214008,
+  "package_snapshot_pyc_count": 1215,
+  "preview_file_count": 18064,
+  "preview_extra_file_count": 57,
+  "external_canonical_file_count": 5,
+  "external_load_path_count": 6,
+  "final_runtime_file_count": 18074,
+  "final_runtime_logical_bytes_path_counted": 803660235,
+  "checks": {
+    "package_files_missing": [],
+    "package_files_added": [],
+    "source_tree_files_missing": [],
+    "source_tree_files_added": [],
+    "file_set_changed_during_hashing": [],
+    "manifest_hash_conflicts": [],
+    "unreadable_files": [],
+    "byte_hash_mismatches": [],
+    "snapshot_size_mismatches": [],
+    "file_changed_during_read": [],
+    "loader_alias_errors": [],
+    "evidence_input_changed": [],
+    "source_head_mismatch": false,
+    "source_dirty": false,
+    "snapshot_count_mismatch": false,
+    "snapshot_logical_bytes_mismatch": false,
+    "closure_snapshot_mismatch": false,
+    "closure_scanner_mismatch": false,
+    "closure_otool_mismatch": false,
+    "closure_image_hash_conflicts": [],
+    "python_invocation_mismatch": false,
+    "python_resolved_binary_mismatch": false,
+    "closure_status_invalid": false,
+    "closure_unresolved": [],
+    "closure_rpath_errors": [],
+    "closure_tool_errors": [],
+    "closure_snapshot_mismatches": [],
+    "closure_system_path_normalization_errors": []
+  },
+  "closure_scope": "Complete chosen package/data roots and selected source bytes; selected-arm64 static LC_LOAD non-system closure",
+  "limitations": [
+    "Selected package/data/source byte closure excludes OS image and system libraries. No continuous filesystem immutability or host power-loss guarantee.",
+    "Actual OS qualifier used9dba2c5; current outer supervisor differs only by862b0ce reporting-write error handling, separately counterchecked.",
+    "Static LC_LOAD_DYLIB/WEAK/REEXPORT/UPWARD/LAZY and LC_RPATH inspection only; no actual runtime import or simulator execution.",
+    "Arbitrary computed dlopen and plugin discovery are outside this closure; /usr/lib, /System/Library and the OS/dyld-cache image are excluded.",
+    "This finite read/check is not continuous filesystem immutability; Root must recheck bytes and loader alias targets immediately before each case.",
+    "Existing .pyc files remain included unchanged. The evaluator invocation remains the venv Python path; only its resolved binary is hashed.",
+    "The freeze creates no reservation or execution authorization. Binding, reservation, shared registry and canonical Main ledger are untouched."
+  ],
+  "native_frames": 0,
+  "runtime_imports": 0,
+  "simulator_resets": 0,
+  "seeds": [],
+  "provider_requests": 0,
+  "model_requests": 0,
+  "credentials_used": false,
+  "reservations_created": 0,
+  "runtime_freeze_path": "source-repo:/.local/jaxatari/diagnostics/seaquest-vertical-shark-local-20261015/runtime-freeze.json",
+  "runtime_freeze_sha256": "23fca924b2d97892052721f8e0cd01a793037f22e219bf3607b8b12d1722846b"
+}

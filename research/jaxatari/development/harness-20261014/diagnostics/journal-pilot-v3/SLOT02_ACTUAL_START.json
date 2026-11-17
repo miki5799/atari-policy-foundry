@@ -1,0 +1,29 @@
+{
+  "schema": "root-journal-v3-actual-supervisor-start-v1",
+  "recorded_at": "2026-10-16T18:08:55.006157+00:00",
+  "run_id": "kingkong-journal-v3-b1-control-20261016-01",
+  "slot": "B1.control",
+  "actual_exec_session_id": 59156,
+  "actual_supervisor_pid": 76676,
+  "actual_native_learner_pid": 76700,
+  "started_at": "2026-10-16T18:07:17.638768+00:00",
+  "learning_deadline": "2026-10-16T20:07:17.638768+00:00",
+  "live_exec_confirmed_by": "Root actual write_stdin session59156 returns same active session without exit code; no file-derived liveness.",
+  "root_claim_sha256": "294ffa77d065185d0e037f7ef36054c8cd0d44401e07b5fa48f615c505e6601e",
+  "execution_authority_sha256": "e95fa58c7290792b245acd4169f85e2b678536cb01b441ec0433e3438adf30e5",
+  "explicit_export_consent_sha256": "fa21fe161b286d7200bc06701dabd1a4839a8c0a9d463fd912409c9477847cb1",
+  "current_state_at_cut": "learning",
+  "status_updated_at": "2026-10-16T18:08:50.260315+00:00",
+  "learning_accounting_cut": {
+    "charged_native_frames": 1536,
+    "execution_observed_native_frames": 1536,
+    "completed_native_frames": 1536,
+    "public_history_native_frames": 1536,
+    "uncertain_charged_native_frames": 0
+  },
+  "provider_request_count": null,
+  "auth_import_count": 1,
+  "scope": "Actual second Supervisor/native Learner, nonterminal budget cut; first original slot accepted, four later slots unstarted. No final or study success claim.",
+  "no_retry_resume_replacement": true,
+  "independent_start_metadata_receipt_sha256": "f0570cc567d079cb3ee97d1cdc4327bc7a8a311da4f1b20feecf01c580e3bc46"
+}

@@ -1,0 +1,232 @@
+{
+  "archive_coverage": {
+    "blocked_paths_not_read": [],
+    "copied_small_own_capsule_files": [
+      "trial2.log",
+      "farm_floor1.json",
+      "farm_long.json",
+      "farm1.log",
+      "validation_b.json",
+      "policy_farm.py",
+      "eval_run.py",
+      "session.json",
+      "audit.py",
+      "policy_upper.py",
+      "validation_a-job.json",
+      "farm1.json",
+      "upper1-job.json",
+      "upper1.json",
+      "policy_farm_775.py",
+      "policy.py",
+      "farm1-job.json",
+      "farm_floor1-job.json",
+      "probe_stationary.py",
+      "probe1.json",
+      "drive-last.json",
+      "policy_v1.py",
+      "validation_b.log",
+      "validation_b-job.json",
+      "validate.py",
+      "validation_a.log",
+      "MEMORY.md",
+      "policy_floor1_v1.py",
+      "policy_v2.py",
+      "probe2.py",
+      "upper1.log",
+      "probe.py",
+      "farm_long.log",
+      "environment.py",
+      "RUN.md",
+      "AGENTS.md",
+      "policy_climber.py",
+      "farm_floor1.log",
+      "final_audit.json",
+      "drive.py",
+      "inspect_eval.py",
+      "test_policy.py",
+      "GAME.md",
+      "validation_a.json",
+      "probe_climb.py",
+      "lab.py",
+      "farm_long-job.json",
+      "TOOLS.md"
+    ],
+    "large_mailbox_history_duplication": false,
+    "original_only_hash_bound_files": [
+      "farm1-history0.json",
+      "farm1-history1.json",
+      "validation_a-history3.json",
+      "farm_floor1-history0.json",
+      "trial1.json",
+      "validation_b-history2.json",
+      "validation_b-history3.json",
+      "farm_floor1-history1.json",
+      "validation_a-history2.json",
+      "farm_long-history0.json",
+      "upper1-history0.json",
+      "validation_b-history0.json",
+      "validation_a-history1.json",
+      "validation_a-history0.json",
+      "validation_b-history1.json",
+      "trial2.json",
+      "upper1-history1.json",
+      "stationary.json",
+      "mailbox/responses/fba02af55129441da4404a8f8eb4f7b2.json",
+      "mailbox/responses/fbd72ed9f5364b77a451761edf09c6b5.json",
+      "mailbox/responses/db4430d27790424bb1d69f79e5d49a01.json",
+      "mailbox/requests/a775949a301f40e994f72121ebdebd22.json",
+      ".python-bin/python3",
+      ".python-bin/python"
+    ],
+    "symlinks_not_followed": true,
+    "threshold_bytes": 1048576
+  },
+  "complete_panel_primary_mean": 1087.5,
+  "completion": {
+    "closed_no_active_jobs_or_sessions": true,
+    "held_closed_accounting_identical": true,
+    "native_usage_completeness": "unobserved-aborted-turn-may-lack-usage",
+    "state": "ready-stopped-and-closed"
+  },
+  "final_frame_total": 77843,
+  "finals": [
+    {
+      "decisions": 5169,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 20673,
+      "return": 875.0,
+      "scoring_eligible": true,
+      "seed": 100001806
+    },
+    {
+      "decisions": 5169,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 20673,
+      "return": 1175.0,
+      "scoring_eligible": true,
+      "seed": 100001807
+    },
+    {
+      "decisions": 4661,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 18642,
+      "return": 1325.0,
+      "scoring_eligible": true,
+      "seed": 100001808
+    },
+    {
+      "decisions": 4464,
+      "episode_end": "natural",
+      "execution_status": "succeeded",
+      "native_frames": 17855,
+      "return": 975.0,
+      "scoring_eligible": true,
+      "seed": 100001809
+    }
+  ],
+  "freeze_sha256": "a129833d5c0d21b167a6b14e64ceb1d1e6a4da135f40bab78c5ba78bae177493",
+  "history": {
+    "accounted_bytes_including_branch_metadata": 13487872,
+    "archive_uncompressed_bytes": 27414528,
+    "archive_uncompressed_sha256": "7f859aec7d09000be3496b4cbd31157cf32bae2defefb4ab137fc128564a9420",
+    "branches": 21,
+    "checkpoint_local_runtime_frames": 21606,
+    "checkpoint_local_runtime_scope": "Local coordinator Runtime counter; independent evaluation workers are separately settled in the global ledger/public history.",
+    "checkpoint_sha256": "e17ec1e272989259d8a6dd5a20ee2cdc0039b427ca01caa3f8a652a2575d4af5",
+    "compressed_row_bytes": 13482496,
+    "receipt_state_counts": {
+      "completed": 3681
+    },
+    "rows": 24815
+  },
+  "learning_costs": {
+    "charged_native_frames": 99169,
+    "completed_native_frames": 99169,
+    "execution_observed_native_frames": 99169,
+    "frame_ceiling": 100000,
+    "public_history_native_frames": 99169,
+    "uncertain_charged_native_frames": 0,
+    "uncertain_reserved_native_frames": 0,
+    "uncertain_settled_native_frames": 0,
+    "uncheckpointed_settled_native_frames": 0
+  },
+  "learning_plus_final_frames": 177012,
+  "ledger": {
+    "fold_claim_counts": {
+      "validation-a": 1,
+      "validation-b": 1
+    },
+    "rows": 3585,
+    "settlement_sequence": 3585,
+    "state_rows": [
+      [
+        "settled",
+        1,
+        3585,
+        99169,
+        99169
+      ]
+    ]
+  },
+  "lifecycle": {
+    "known_live_owned_stop_verified": true,
+    "learner_exit_code": -9,
+    "learner_status": "ready_stopped",
+    "native_capture": {
+      "complete_provider_transport": null,
+      "drain_threads_stopped": true,
+      "error_type": null,
+      "status": "drained",
+      "stderr_bytes": 143,
+      "stdout_bytes": 376161
+    },
+    "observed_owned_identities": 3,
+    "stop_reason": "explicit_finish"
+  },
+  "limits": [
+    "Selected known-owned-tree terminal contract only; no universal host/orphan closure claim.",
+    "No independent learner/final conclusions from one slot; shared paired panel is already declared.",
+    "Hash-sealed read-only copy detects changes; no claim of atomic filesystem or privileged-host immutability.",
+    "No Authfiles/values, native session or codex-home were read or archived. No source/runtime/model/game call, signal or Registry/Main write."
+  ],
+  "native_event_observation": {
+    "event_type_counts": {
+      "item.completed": 82,
+      "item.started": 75,
+      "thread.started": 1,
+      "turn.started": 1
+    },
+    "provider_http_requests": null,
+    "provider_token_usage": null,
+    "scope": "CLI event counts are not HTTP/provider counts. Held tool stop has no completed-turn usage record; unknown, not zero.",
+    "uncompressed_bytes": 376161,
+    "usage_records": []
+  },
+  "policy_sha256": "b2c37b3cb4694fa08100b83f6a616306d04da56ac573f8ca6b35d02433bf2280",
+  "primary_denominator": 4,
+  "read_at_utc": "2026-10-16T18:02:43.456038+00:00",
+  "root_actual_exec_exit": {
+    "source": "Root tool result session77109/chunk906f3b; independently bound by Root, not polled here",
+    "value": 0
+  },
+  "run_id": "kingkong-journal-v3-b1-journal-20261016-01",
+  "runtime_manifest_sha256": "461abde01f0bec2a336f9bf19efd6f82d6a4fd9cd93003124159234d2643b69e",
+  "runtime_source_commit": "898ed7484edd9293fc19c03b80a0ea1d693e78fb",
+  "schema": "journal-v3-independent-terminal-review-v1",
+  "scoring_contract": {
+    "action_repeat": 4,
+    "estimand": "unmodified raw return until min(natural termination, common native frame horizon)",
+    "max_decisions": 50000,
+    "missingness": "no deletion, imputation, automatic retry or available-case promotion to complete primary score",
+    "native_frame_horizon": 200000,
+    "natural_end_convention": "episode ends; zero reward after termination, no restart and no survival bonus",
+    "primary_statistic": "mean over every predeclared panel start; unavailable if panel is incomplete",
+    "revision": "jaxatari-bounded-raw-return-v1"
+  },
+  "slot": "B1.journal_instruction",
+  "study_source_commit": "33f87a14622ade465a31c5c049758bb912c61026",
+  "verdict": "finite-terminal-metadata-accounting-and-own-archive-verified"
+}

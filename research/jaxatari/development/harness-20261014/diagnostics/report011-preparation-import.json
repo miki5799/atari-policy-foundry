@@ -1,0 +1,144 @@
+{
+  "schema": "root-report011-preparation-import-v1",
+  "at": "2026-10-16T12:48:17.787475+00:00",
+  "imports": [
+    {
+      "evidence_commit": "9771b646d535be050cd9c18c0c6ade49cdc3cebf",
+      "directory": "research/jaxatari/analyses/pong-contract-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "552c5fb18cb753ff1ccd08f14769d1d85557cc270d4dff270b4e33f8ed6acbdd",
+          "bytes": 1944
+        },
+        "RESULT.json": {
+          "sha256": "952b2d08fd95970f589bc3d9d8b0f0139a1a03d49566c19c0f17a4e6eed40ad1",
+          "bytes": 8506
+        },
+        "RESULT.md": {
+          "sha256": "ef344389090238d9633f061feff748ab4eb5cc4a8487e656a6bfd21fa33c7c9a",
+          "bytes": 3124
+        },
+        "SOURCE_COMPARISON.json": {
+          "sha256": "b189c9bd1e8eac99d17bc3b633195046be6e20067f51271cfc3e214636f2df00",
+          "bytes": 10058
+        },
+        "evidence/attempt01/qualification.json": {
+          "sha256": "117c9c3ef098f4a424a2e30edcf97313240537bd37918c2fedea17add3852db2",
+          "bytes": 5756
+        },
+        "evidence/attempt01/unittest.log": {
+          "sha256": "3831f038ace1193bf37bf49b0b477cec980c4b83f0ac38286c7e6077f5bf90c3",
+          "bytes": 1433
+        },
+        "source-snapshot/CONTRACT.md.txt": {
+          "sha256": "9a65f77955eeb7e73cad10dd7ecbeb7df4e5fbd72c562da828ac5b12cf4205d2",
+          "bytes": 5856
+        },
+        "source-snapshot/DIAGNOSTIC_CONTRACT.md.txt": {
+          "sha256": "f6a511c9c5f67c37490ec11553a82a4080fd73a9b9eeff80d0f6633fc4090184",
+          "bytes": 10046
+        },
+        "source-snapshot/prepare.py.txt": {
+          "sha256": "b36b5332d21923e66c1d817841755f8d898b38ecdb698b4270e71547ff5f90ab",
+          "bytes": 9794
+        },
+        "source-snapshot/qualify_contract.py.txt": {
+          "sha256": "366cb7a2f93ef9e3da6808c1e6016c507c736261979d6eece809dd01ff74b3ff",
+          "bytes": 17261
+        },
+        "source-snapshot/run_contract.py.txt": {
+          "sha256": "16c19eef0e2445f994f7e6c7f595b2030edfe966fc244fdc06d79a43ab565ccc",
+          "bytes": 19695
+        },
+        "source-snapshot/sensor_source.py.txt": {
+          "sha256": "a46c0d4b3effd54b6acffe84580f3022f16e3f2d82b04bda4cc1ca6e185cd515",
+          "bytes": 6226
+        }
+      }
+    },
+    {
+      "evidence_commit": "080c3623afbb65ab95814a10e32a045857ea7eeb",
+      "directory": "research/jaxatari/analyses/pong-contract-peer-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "7f01fa04d9a0a524c491f1c243e049b4835ac38e9973e920c3d6591b9c8f1210",
+          "bytes": 410
+        },
+        "RESULT.md": {
+          "sha256": "593b6a6045f36c236a8186bd70fb4ceff6074ec76b1327d9554a970c03994e88",
+          "bytes": 1336
+        },
+        "REVIEW.json": {
+          "sha256": "c7d44095363f6994df9aee0aea3faec2eba1f5c23f6562adf1ad10917e8580b9",
+          "bytes": 7193
+        }
+      }
+    },
+    {
+      "evidence_commit": "fd486b4123f311013165729f5a72da6d80f045a0",
+      "directory": "research/jaxatari/analyses/foundation-pi-preparation-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "0a84e568f8412e4262931ba8a02bea49e2001572b3f5fce980563605c3bef5d7",
+          "bytes": 780
+        },
+        "PUBLIC_EXPORT_HASHES.json": {
+          "sha256": "5260d34807cf14b3574e6a805c9cf83298d13c209ebdcb494e25066b9aadce32",
+          "bytes": 1874
+        },
+        "QUALIFICATION.json": {
+          "sha256": "91117444ab92e14546aa2fe2fb8acf7607f91130982b5f717ceb71e338b16fa6",
+          "bytes": 2936
+        },
+        "RESULT.md": {
+          "sha256": "36b74a405a40762a3a7952c3dd1452256e1c29974c500f15ca8b966259840198",
+          "bytes": 2578
+        },
+        "SOURCE_COMPARISON.json": {
+          "sha256": "20483fe4b9279d2537b2d147c249d3f033435ca1d65624dda7df92994a1aef25",
+          "bytes": 5029
+        },
+        "verify_evidence.py": {
+          "sha256": "305fd26c53b6878449f45c25b4effc8ac6548a5a7f66ab3e11ceb5504ad1557f",
+          "bytes": 1159
+        }
+      }
+    },
+    {
+      "evidence_commit": "e009c81330fba450502b1477106b6f40f6d659cb",
+      "directory": "research/jaxatari/analyses/foundation-pi-preparation-peer-review-20261016",
+      "files": {
+        "MANIFEST.json": {
+          "sha256": "a201715fec232a00d981d8bcff65bfcd80ddfce4dbe339d6a9ac560581be8ded",
+          "bytes": 410
+        },
+        "RESULT.md": {
+          "sha256": "870141fcc1af6512e57a96de628a0a283f7c411815a14f8ccb6a98d9c47b6c87",
+          "bytes": 1572
+        },
+        "REVIEW.json": {
+          "sha256": "98faa8bcc13b9211f330e664f0d39a7dbfa6e40c0f77c51e07b6e390c3ee8173",
+          "bytes": 7030
+        }
+      }
+    },
+    {
+      "evidence_commit": "7dac88b4ddf72c0807a83003f624f10f4fc9219b",
+      "directory": "research/jaxatari/analyses/o03-next-contract-work-20261016",
+      "files": {
+        "RESULT.md": {
+          "sha256": "38cd1151c33c45ca246c92c996a260088e22f2c3fc1759a8304e635f652d0336",
+          "bytes": 5389
+        },
+        "REVIEW.json": {
+          "sha256": "d6ebd55ec2cbd81f5a2bccc9acb3d71dabb1b29ac81a7e8b036887b8799f6ae7",
+          "bytes": 11716
+        }
+      }
+    }
+  ],
+  "scope": "Exact Git/source bytes and curated manifests only; no project/runtime/test imports or reexecution",
+  "new_game_frames": 0,
+  "new_model_requests": 0,
+  "new_auth_imports": 0
+}

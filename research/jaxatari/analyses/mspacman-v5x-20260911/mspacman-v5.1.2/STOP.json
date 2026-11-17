@@ -1,0 +1,36 @@
+{
+  "decision": "stop",
+  "reason": "The final candidate completed eight natural exploration episodes and both protected stages, and the remaining wall-clock time is insufficient to design, replay, and broadly validate another structural navigation model without risking an unvalidated regression.",
+  "unresolved_high_value_uncertainties": [
+    "Native buffered-turn acceptance is only approximated by semantic wall rectangles and still causes route instability.",
+    "The duration and safe chase boundary of BlueGhost and WhiteGhost phases are not predicted from history.",
+    "No candidate cleared the first maze, reached later fruit phases, or tested the 10000-point extra-life feedback loop.",
+    "The post-promotion stall-recovery improvement has eight-seed exploration evidence but no remaining protected fold."
+  ],
+  "candidate_experiments": [
+    {
+      "experiment": "Clone several diagnosed exact-position stall arrivals and compare persistent junction-route memory against cycling recovery.",
+      "estimated_native_frames": 12000,
+      "expected_information": "Would identify native turn windows and whether stable route commitment removes 79-81 decision stalls without disrupting ghost chains.",
+      "reason_not_run": "Implementing a trustworthy arrival detector and then validating complete episodes would exceed the remaining wall-clock window."
+    },
+    {
+      "experiment": "Replace Euclidean ghost rings with short-horizon maze-distance fields and visible velocity extrapolation.",
+      "estimated_native_frames": 40000,
+      "expected_information": "Could reduce head-on deaths while preserving profitable routes that radius 40 incorrectly rejects.",
+      "reason_not_run": "The earlier naive velocity tube disconnected escape paths, so this requires a new model and broad matched testing rather than a safe final tweak."
+    },
+    {
+      "experiment": "Add persistent selected-goal and junction-route memory, then run complete episodes on all eight exploration seeds.",
+      "estimated_native_frames": 30000,
+      "expected_information": "Would test the main progression hypothesis that replanning instability, rather than map connectivity, prevents first-maze completion.",
+      "reason_not_run": "There is not enough time left to implement route-memory invalidation around deaths, edible phases, and blinking pills and still perform broad validation."
+    },
+    {
+      "experiment": "Develop a safe transient-fruit pursuit rule and continue successful episodes through maze completion and the extra-life threshold.",
+      "estimated_native_frames": 120000,
+      "expected_information": "Would measure later fruit values, maze-repeat reward, and whether 10000-point extra lives create multiplicative return.",
+      "reason_not_run": "No current candidate reliably reaches those phases, so the navigation capability must be solved first and the remaining time cannot support both stages."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "o13-launch-source-review-manifest-v1",
+  "files": {
+    "REVIEW.json": {
+      "sha256": "b0a898046004bf3f30ce2566b355fae0a09cac813568e5ec5bffeffe042cc31c",
+      "bytes": 5975
+    },
+    "REVIEW.md": {
+      "sha256": "c2e608d8259ebe0f57d9f0a1927691bef261466429ac9e588838cc14448d0a25",
+      "bytes": 1246
+    },
+    "ROOT_COMPONENT_BRIDGE.json": {
+      "sha256": "b1b36ddd8dd770ecf442ba7588a6fa15acc51889e644d253514792161937aaec",
+      "bytes": 4388
+    },
+    "ROOT_QUALIFICATION.json": {
+      "sha256": "0c21d226ed75616a4e67b28caca078b5d5894fc294e97b2b21b7bf6541471904",
+      "bytes": 514
+    },
+    "run-o13-authorized-once.py.txt": {
+      "sha256": "f7b9fbcaabe9e339fab78261a99623e52b0ac19371ed2a7f9f55bf9cfbc9e092",
+      "bytes": 8614
+    }
+  }
+}

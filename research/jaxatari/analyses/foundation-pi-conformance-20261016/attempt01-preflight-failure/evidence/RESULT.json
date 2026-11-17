@@ -1,0 +1,37 @@
+{
+  "actual_game_frames": 0,
+  "all_own_popen_roots_reaped": true,
+  "allocation": "synthetic-unallocated-no-shared-registry",
+  "auth_imports": 0,
+  "automatic_retry": false,
+  "cases": {},
+  "cleanup_errors": [],
+  "error": {
+    "message": "Learner Python/profile preflight failed: WARNING: proceeding, even though we could not create PATH aliases: CODEX_HOME points to \"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/foundation-pi-conformance-20261016-attempt01/direct/qualification-private/fresh-os-home/.codex\", but that path does not exist\nError: CODEX_HOME points to \"/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/foundation-pi-conformance-20261016-attempt01/direct/qualification-private/fresh-os-home/.codex\", but that path does not exist\n",
+    "type": "RuntimeError"
+  },
+  "external_provider_requests": 0,
+  "finals": 0,
+  "gate_refusals": [
+    {
+      "case": "reservation",
+      "refusal": "Pi reservation/config mismatch: model"
+    },
+    {
+      "case": "source",
+      "refusal": "Pi adapter/source gate changed after export; prepare a new declared export before reservation"
+    },
+    {
+      "case": "profile",
+      "refusal": "Pi event profile/revision identity changed"
+    }
+  ],
+  "model_requests": 0,
+  "network_requests": 0,
+  "partial_cost_rule": "Retained per-arm budget/SQLite is evidence; missing Toy cost is unknown, never zero.",
+  "real_reservations": 0,
+  "schema": "foundation-pi-conformance-v1",
+  "source_commit": "1847a0642fbadf785eaadd8bb4c49385ff0595da",
+  "source_lock_sha256": "9d3283ebd252fe8ece8b62a622ec99a3ea9d93396477ebc8e315136d010528ab",
+  "status": "failed"
+}

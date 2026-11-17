@@ -1,0 +1,151 @@
+{
+  "schema": "root-o20-selected-model-acceptance-v1",
+  "recorded_at": "2026-10-16T16:32:45.500633+00:00",
+  "status": "accepted-selected-6.1-xhigh-profile-only",
+  "original_criterion": "DEVELOPMENT_PLAN.md O20 lines69-77: initial actual inference and research-relevant productive document follow-context; combinations individually where selected for use",
+  "accepted_model": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "cli_version": "0.160.0",
+    "runtime_profile": "jaxatari-baseline-A3.2-foundation-telemetry-completion.1",
+    "scope": "Actual Foundation prepare/context/runtime/launch call form, diagnostic prompt and buffered read-only gateway; finite document-access context qualification. Pilot uses only this model/catalog combination."
+  },
+  "unqualified_model": {
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "high",
+    "status": "initial-inference-only-guard-refused-no-productive-follow",
+    "productive_use_allowed": false,
+    "reason": "Literal-cat diagnostic guard correctly refused sed before tool delivery; no retry or retrospective guard relaxation."
+  },
+  "evidence": {
+    "execution_source_commit": "a03f3cf77ee2642ea901cd7948af405ed6beebe8",
+    "collector_code_commit": "27a9d6d54834ad3ba8b54288af8c1b536c87ce27",
+    "review_manifest_sha256": "ea04e6680977c12857e47050bdb310f2e91aec789bfbe1558f337dcb48426b6e",
+    "explicit_export_consent_sha256": "b4ba8f740c732668001bf67d1cf6f391762f950f888771f7146cacee18b54e15",
+    "curation_commit": "60306f5dcd5f5040231c7b6cd194a9bdcb08df54",
+    "curation_manifest_sha256": "3fbc0da75bb579769042da2ce9f19aedb5ff442fbba4199d05e301f6fea7d5e8",
+    "curated_findings_sha256": "d09d26b9fb8d984383bee34e6d8f12a7819d8b1e2f678123c3b61151fd7e32ec",
+    "raw_summary_sha256": "03ce8dd10fb471715eee9b7db4efe4fe1f5eef8b6d1fc96fc1a1d7855c4376d2",
+    "root_git_bound_curation_files_checked": 7,
+    "root_same_byte_input_hashes_checked": 72,
+    "raw_inputs_remain_private": true
+  },
+  "actual_execution": {
+    "provider_http_attempts": 3,
+    "native_cli_sessions": 2,
+    "private_auth_imports": 2,
+    "admitted_document_tool_calls": 1,
+    "diagnostic_series": 1,
+    "automatic_retries": 0,
+    "game_frames": 0,
+    "learner_runs": 0,
+    "final_episodes": 0,
+    "reservations": 0,
+    "actual_exec_session": 6914,
+    "actual_series_process_exit": 0
+  },
+  "provider_usage_total": {
+    "input_tokens": 26871,
+    "output_tokens": 354,
+    "total_tokens": 27225,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "reasoning_output_tokens": 0
+  },
+  "measurements": {
+    "source": "actual outgoing request measurements; character counts are not tokens",
+    "gpt61_initial": {
+      "model": "gpt-6.1-sol",
+      "reasoning": {
+        "effort": "xhigh",
+        "context": "all_turns"
+      },
+      "message_characters": 26501,
+      "tool_characters": 11357,
+      "tool_output_characters": 0,
+      "content_and_tools_characters": 37858,
+      "general_instruction_sha256": "e1bdd4f8f0df4b20f4a0ffc8a861ce819df45325d8cecdfb92e80379cf8d142e",
+      "general_instruction_characters": 21769,
+      "direct_tools": [
+        "functions.exec",
+        "functions.wait",
+        "functions.request_user_input_async",
+        "clock.sleep"
+      ],
+      "skills_catalog_present": false,
+      "delegation_present": false,
+      "view_image_present": true,
+      "tokens_measured": false
+    },
+    "gpt61_follow": {
+      "model": "gpt-6.1-sol",
+      "reasoning": {
+        "effort": "xhigh",
+        "context": "all_turns"
+      },
+      "message_characters": 26611,
+      "tool_characters": 11357,
+      "tool_output_characters": 19354,
+      "content_and_tools_characters": 57322,
+      "general_instruction_sha256": "e1bdd4f8f0df4b20f4a0ffc8a861ce819df45325d8cecdfb92e80379cf8d142e",
+      "general_instruction_characters": 21769,
+      "direct_tools": [
+        "functions.exec",
+        "functions.wait",
+        "functions.request_user_input_async",
+        "clock.sleep"
+      ],
+      "skills_catalog_present": false,
+      "delegation_present": false,
+      "view_image_present": true,
+      "tokens_measured": false
+    },
+    "gpt56_initial": {
+      "model": "gpt-5.6-sol",
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "message_characters": 21542,
+      "tool_characters": 9024,
+      "tool_output_characters": 0,
+      "content_and_tools_characters": 30566,
+      "general_instruction_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "general_instruction_characters": 17730,
+      "direct_tools": [
+        "functions.exec",
+        "functions.wait"
+      ],
+      "skills_catalog_present": false,
+      "delegation_present": false,
+      "view_image_present": true,
+      "tokens_measured": false
+    },
+    "local_tokenizer_used": false
+  },
+  "historical_summary_preserved": {
+    "collector_success_flags": [
+      false,
+      false
+    ],
+    "gpt61_full_read_false": "Measurement false negative: tool input_text contains plain text, detector expected JSON-wrapped exit_code/output. Raw native output and all four document bytes match actual request2, with inferred final answer.",
+    "gpt56_response_prefix_and_usage_null": "Guard/delivery refusal was conflated with provider-terminal completeness. Retained terminal SSE provides usage; independent socket-EOF field was not recorded.",
+    "raw_summary_rewritten": false
+  },
+  "limits": [
+    "Only selected6.1/xhigh combination accepted;5.6 remains explicitly unqualified and unused for pilot.",
+    "Diagnostic prompt and buffered gateway differ from normal learning; no gameplay or performance qualification.",
+    "Unknown provider-side additions remain unobservable; outgoing requests and responses are observed.",
+    "Normal native exit does not qualify unknown/natural process-tree closure; stable native drains and registered handler completion are confirmed.",
+    "Char counts, local token measurement absence, provider usage and missing5.6CLIusage remain distinct.",
+    "This acceptance gives no learner payload export, run authority, seed allocation or budget expansion."
+  ],
+  "program_status": {
+    "verified_items": 25,
+    "open_items": [
+      "O01",
+      "O02"
+    ],
+    "plan_sha256": "5cdf5fda53f9769408f20aff4f14b31bd6f794c06870d57e7b6a34774b011996"
+  }
+}

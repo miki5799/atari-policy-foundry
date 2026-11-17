@@ -1,0 +1,37 @@
+{
+  "schema": "o13-root-settlement-evidence-v1",
+  "at_utc": "2026-10-16T14:47:19.904168+00:00",
+  "files": {
+    "ANALYSIS_INPUTS.json": {
+      "sha256": "7cecf4839a56e440c4f3f26641f9d26749d82ece6c7930f3c884314f2f68e2c0",
+      "bytes": 2332,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ANALYSIS_INPUTS.json"
+    },
+    "ROOT_TERMINAL_VERIFICATION.json": {
+      "sha256": "64c9cdcda00b2a325fae5ad6e711c106a4a0d2e38025d62e1b11ce3c2c492fa7",
+      "bytes": 9009,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/ROOT_TERMINAL_VERIFICATION.json"
+    },
+    "REGISTRY_TERMINAL_INTENT.json": {
+      "sha256": "f8477a59e331c9a6baa40cab2cba87a256426e5378ba54db8b4df80ae0889a9e",
+      "bytes": 385,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/REGISTRY_TERMINAL_INTENT.json"
+    },
+    "REGISTRY_TERMINAL.json": {
+      "sha256": "c3387318cc64769547499a1bf046668555003ce3f52600dcc1f1aa0d68ee26dc",
+      "bytes": 4840,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/REGISTRY_TERMINAL.json"
+    },
+    "PRIVATE_PUBLICATION_TARGET_CHECK.json": {
+      "sha256": "44f786f9b502a5a6ec54d89d7c1ea278385a1b73ca8b6f432c0863bf59e44656",
+      "bytes": 434,
+      "original_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-o13-return-native-20261016/PRIVATE_PUBLICATION_TARGET_CHECK.json"
+    },
+    "settle-o13-local-series-20261016.py.txt": {
+      "sha256": "7cf39d8da8ee7a0cc198b2d69a7b4dd684acce303a67add208c681b0b08484ee",
+      "bytes": 6279,
+      "original_path": "/private/tmp/settle-o13-local-series-20261016.py"
+    }
+  },
+  "scope": "Actual terminal settlement after one local series; scientific peerreview pending at this historical cut, not an O13 closure or new execution."
+}

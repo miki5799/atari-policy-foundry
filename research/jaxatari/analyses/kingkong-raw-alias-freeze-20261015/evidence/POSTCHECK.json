@@ -1,0 +1,31 @@
+{
+  "actual_native_game_frames": 0,
+  "actual_native_resets": 0,
+  "all_four_artifact_hashes_match": true,
+  "all_root_driver_files_tracked_byte_equal": true,
+  "artifact_sha256": {
+    "loading-manifest.json": "e61a87a5a9efb07f793d85033342039e4d88768d962367d57a90cdbba1399eac",
+    "loading-scan-input.json": "ffc5afd1a1821cbac69b7b5e17ee9f197eb320a661cee1607577baca3680653b",
+    "runtime-manifest.json": "be450dd008104168087cba470843ef6110a3d2fe8c1e9b88891cd61761707112",
+    "static-macho.json": "bf87f7a5f80ab196afbdb90d972006a0c83b7a5de31aa052459d6c3f5f4187f7"
+  },
+  "draft_sha256": "12d4f5be9b98dde7222f04d08417b0cec943cf32a16ea1b38e0185525baeb9bc",
+  "draft_status": "draft-unreserved",
+  "new_worker_or_cli_actions": 0,
+  "provider_or_model_or_auth_actions": 0,
+  "real_reservations": 0,
+  "runtime_and_loading_manifests_rechecked_inside_freeze": true,
+  "source_checks": {
+    "client": {
+      "clean": true,
+      "head": "5eef3127f96284290db908b9bace1c65a1573987",
+      "status_porcelain": ""
+    },
+    "root": {
+      "clean": true,
+      "head": "87585956a85fe5298f0a2e0dcf86259b05bda6a0",
+      "status_porcelain": ""
+    }
+  },
+  "status": "post-source-byte-check-passed"
+}

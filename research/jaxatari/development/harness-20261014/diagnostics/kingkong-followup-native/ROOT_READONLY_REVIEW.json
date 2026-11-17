@@ -1,0 +1,84 @@
+{
+  "status": "root-terminal-and-paired-trace-review-passed",
+  "at": "2026-10-16T12:35:37.416087+00:00",
+  "files": {
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_RESULT.json": {
+      "sha256": "a8bdaa74d469de654e2a4e540e9401b27bcf5a019318a8dcdfd372479ddfc64f",
+      "bytes": 2214
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_TERMINAL_RECEIPT.json": {
+      "sha256": "a3dcb2af3c902d76ac1107015c34b01a341606011ac19c37326a0d7b768f492e",
+      "bytes": 463
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/HOST_RESULT.json": {
+      "sha256": "743fec4db63688e87492b9e92e588078cd0e75ad9154700facc7a6e61265c944",
+      "bytes": 1322
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/client/result.json": {
+      "sha256": "af0b7cad1eda4f03f5c83dc5739d011360ecdff87ae5f5b2ed45e70394cce8e6",
+      "bytes": 15694301
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-public-variation-20261015/execution/client/result.json": {
+      "sha256": "1ca93c340ad3e9dba7f44bcd31a7fc2be477ed15a241c7ca77e4c6d98d3f08d4",
+      "bytes": 46108709
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/frozen-inputs01/ROOT_AUTHORITY.json": {
+      "sha256": "41bef1f7a3ca372d2e9953dd1463825c9fbd873e135c6b355625c5510e2a424e",
+      "bytes": 5490
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/execution-receipt.json": {
+      "sha256": "04157ca256d7211192a0b357bf9dbf21278d55c324e48049949e225883da4a13",
+      "bytes": 1169
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/harness-kingkong-policy-followup-20261016/execution01/ROOT_INTENT.json": {
+      "sha256": "5dbeeb3d16b69b85592e9c50b869e3d989e3544dc60cbaa5af4f8c66d86c7a18",
+      "bytes": 340
+    },
+    "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-registry.json": {
+      "sha256": "ed06b6724174a379971af8a47f560ea874c12efcec50217e0f843e4c349db057",
+      "bytes": 121814
+    }
+  },
+  "paired": [
+    {
+      "label": "A",
+      "seed": 100001799,
+      "policy_return": 450.0,
+      "replay_return": 0.0,
+      "paired_difference": 450.0,
+      "first_action_difference_zero_based": 338,
+      "same_initial_and_public_prefix_through_first_changed_action": true,
+      "policy_trace_sha256": "7f7cafaaabc4de0a5dfc517269a09128411df6071a09b96b5861746952d73a40",
+      "policy_native_frames": 4096,
+      "replay_native_frames": 4096,
+      "end": "horizon"
+    },
+    {
+      "label": "B",
+      "seed": 100001800,
+      "policy_return": 350.0,
+      "replay_return": 50.0,
+      "paired_difference": 300.0,
+      "first_action_difference_zero_based": 354,
+      "same_initial_and_public_prefix_through_first_changed_action": true,
+      "policy_trace_sha256": "42b4b5b42fcd709dad17ceea9d25b6323364339b569b5f985b324247260f6fa5",
+      "policy_native_frames": 4096,
+      "replay_native_frames": 4096,
+      "end": "horizon"
+    }
+  ],
+  "actual_native_frames": 8192,
+  "uncertain_native_frames": 0,
+  "new_seeds": 0,
+  "root_result_is_preterminal_immutable_evidence": true,
+  "terminal_receipt_separate_and_verified": true,
+  "known_observed_process_lifetimes": 8,
+  "known_process_group_empty": true,
+  "registry_allocation_snapshot_note": "state/reservation metadata and native_frames=0/runtime_started=false retain allocation snapshot; current status=consumed-terminal and accounting8192 are authoritative. Canonical terminal ledger must publish actual8192 explicitly.",
+  "model_requests": 0,
+  "authentication_imported": false,
+  "native_reexecutions": 0,
+  "analysis_native_frames": 0,
+  "helper_sha256": "ce452c4946836a1311267ad475f410b2a7f93529ec61367846aa8df78e0b8fa0",
+  "scope": "Two previously diagnosed development starts; chronological frozen prior replays. No fresh/unseen/final/independent-learners or general performance inference. Independent raw SQL/history review remains separate."
+}

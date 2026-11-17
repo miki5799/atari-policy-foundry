@@ -1,0 +1,518 @@
+{
+  "qualification_source_commit": "518ecf06c930861f5000dd488a201793d2f92f62",
+  "date": "2026-10-15",
+  "cli": {
+    "version": "codex-cli 0.160.0",
+    "sha256": "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
+  },
+  "operations_port": {
+    "source_commit": "bd57d12d8ec1e100fd72c85de3d71d9c2bd1cd58",
+    "source_module_sha256": "13f50023c95f720a122271a83e73d48ffb22b11ae4cf38aff8567010d82e6c8b",
+    "adaptation": "A3.2 max_decisions/decisions/fold job codec only; no scaffold-family merge"
+  },
+  "source_files": [
+    {
+      "path": "research/jaxatari/scaffolds/common/broker.py",
+      "sha256": "208eae3ddb27bde62739fb496ed6ab257bf74220e31e979888ff4c93211a910a",
+      "bytes": 17654
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/durable_broker.py",
+      "sha256": "ad9f84b8662fcfbf8286eac61ac283cb52bfba81f74bb8717c34e75b8efba4b1",
+      "bytes": 16165
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/experiments.py",
+      "sha256": "1583491283e816177f94dd3cdcad8454634dd5a48b05d195b069606b851bd9a7",
+      "bytes": 15010
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/evaluations.py",
+      "sha256": "1c8d60436a1b6975371bb776a48626b1188aa7905fd930f163d5a15f60b5cf21",
+      "bytes": 12961
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/folds.py",
+      "sha256": "25c81390c1543b49a53b52907416a3f099f97e011e358538ee1c6fe8ba779d61",
+      "bytes": 4271
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/process_tree.py",
+      "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8",
+      "bytes": 6729
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/supervisor.py",
+      "sha256": "e82ab4c1192305cad0340fa861b4688895920b7bdaf19c2dcda9149c68e9e632",
+      "bytes": 29291
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/learner_context.py",
+      "sha256": "0e504d9b89a5826bc8dedc0d3952369354418e9c86a01280f1203fc50a244ffb",
+      "bytes": 7235
+    },
+    {
+      "path": "research/jaxatari/scaffolds/common/learner_session.py",
+      "sha256": "bf2780bb581527d6ed67f9918f612d719cc42b75a7d5b7bcd2d951befb5e3952",
+      "bytes": 3998
+    },
+    {
+      "path": "research/jaxatari/scaffolds/context_maintenance_checks/capture_integrated_recovery.py",
+      "sha256": "b2b0caba5d38011da6df82e9d23f0d1fbb358fd0b63daf71ec2fe25234b8a891",
+      "bytes": 16129
+    },
+    {
+      "path": "research/jaxatari/scaffolds/context_maintenance_checks/recovery_fixture_worker.py",
+      "sha256": "602f5a2f85c0989b23d9ac53d15183e0d80cb0d0a9193e951185709dbc85486c",
+      "bytes": 4157
+    }
+  ],
+  "original_current_summary": {
+    "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/summary.json",
+    "sha256": "0d33ef51f65f127b987e3b8166b3daeb9acc50b4137daa6a00097ea58f481ee2",
+    "bytes": 24856
+  },
+  "artifacts": [
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "committed",
+      "number": 1,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/request-1.json",
+        "sha256": "3adaf68b3db6e162a0054a6c0f59a3db481b0469594d9d6929815237d04fd3d1",
+        "bytes": 20898
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-committed-request-1.json.gz",
+      "export_sha256": "a9d6571da8fce1a48dc787d0780042980d8bfd6d236c6425638a70e39a98c082"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "committed",
+      "number": 2,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/request-2.json",
+        "sha256": "f80ebead534c5e942b01b7ce53f05b0181316e48701c7c5ec8fd92c2a10709d6",
+        "bytes": 35500
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-committed-request-2.json.gz",
+      "export_sha256": "15324ebc9fa9f267c43d8e32cc338490cb282c222d7fa815c2ba12267c5cb38b"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "committed",
+      "number": 3,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/request-3.json",
+        "sha256": "e23b4aee2a9f91575662cfcd93312eba55b13df6360ececddf5dbfdc34dfaf0e",
+        "bytes": 38534
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-committed-request-3.json.gz",
+      "export_sha256": "8f8e8faf93e11da04f0f83e502ec2c66b853f0dbeabf77763c30cb2ca705c3d3"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "committed",
+      "number": 4,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/request-4.json",
+        "sha256": "6f55c82ba94508eaffd0e7aa97f746fb47aa052e9f050934390ba49dc2ac3b7e",
+        "bytes": 44087
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-committed-request-4.json.gz",
+      "export_sha256": "50591d95d4caea3352afcc3c3a1dafcdacc1cb35a2da09533e825b7290804812"
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/crash-boundary.json",
+      "sha256": "45be15f1a998eb841367ddf8f6e021a9b9251e54378f79c02941bbf684fba832",
+      "bytes": 1872
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/started-broker.json",
+      "sha256": "52a62093e80b85b45d4a3e156848adfbf98b3ab87a53ba974f9aa664fa6e9975",
+      "bytes": 853
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resumed-broker.json",
+      "sha256": "ec6587537c0aa2f4c0a4a8c025c41e6f3ac4189838c8c96cf1c059b855f6b39c",
+      "bytes": 1808
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/last-broker.json",
+      "sha256": "ac17e78472104152475926653541ba3bc10b3d87124ac013619f0be0ee46055b",
+      "bytes": 3809
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/final-broker.json",
+      "sha256": "7484e85c5a9583c02988c65e7d82d2e5a66b351645e6613d35b8553778d6a1c2",
+      "bytes": 3809
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/owned-process-stop.json",
+      "sha256": "afb150dde5fad45188bac14b986c460277d846dfd4cc2d69e73aef03d4bd607c",
+      "bytes": 1289
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/learner-session.json",
+      "sha256": "96a721aa7f35b23073a5b6002fbd2900d1be1d379038d9b68ac71f040443c91c",
+      "bytes": 5480
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/broker-config.json",
+      "sha256": "ef4d7435fc293be77f6b6114c58334f7cacd0446ca8a78797d2e39fcb48a87f4",
+      "bytes": 1688
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/bootstrap-command.json",
+      "sha256": "544b0063c65a66d3b780be49665214dbad2ab24a5d154a700a23bdbcd0378323",
+      "bytes": 3203
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resume-command.json",
+      "sha256": "fa73e62db1a3fbd6f49742ee29f5487f5efa0546e1e6a98a30b3f05893895675",
+      "bytes": 3257
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/bootstrap-cli-events.jsonl",
+      "sha256": "5141d51d9d99ceec8306bb75175f4d974b1c6d3b67c7b7e979f743d17dfeb188",
+      "bytes": 14998
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resume-cli-events.jsonl",
+      "sha256": "72139640dc1a8c84409f227c46862bf0112a5d5c233a86abfceeecff8a4f8ff3",
+      "bytes": 5795
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/bootstrap-cli-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resume-cli-stderr.log",
+      "sha256": "544943f7ae5ee3b2b14dd4f0f2afeb06b75c604ff0d01eeb26147c314aaaa326",
+      "bytes": 236
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/bootstrap-broker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/resumed-broker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-native-session",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/run/private/codex-home/sessions/2026/10/15/rollout-2026-10-15T12-47-14-01a13f2c-5bf9-7663-9468-9be16a1e6a38.jsonl",
+      "sha256": "51b18b2824b819764c2954c69984df5909bd80907524754e57c65bc1d3b0f6b7",
+      "bytes": 111666,
+      "session_id": "01a13f2c-5bf9-7663-9468-9be16a1e6a38",
+      "content_not_exported": true
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "settlement_gap",
+      "number": 1,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/request-1.json",
+        "sha256": "25780aea04ec932b9bd948e792ef5d13902da713d5bf7f12928655e59dbab75f",
+        "bytes": 20923
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-settlement_gap-request-1.json.gz",
+      "export_sha256": "5d59000e6ee54dd3d5ca4180453aaca6440330e3a65ac53f787f0aada9c677f4"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "settlement_gap",
+      "number": 2,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/request-2.json",
+        "sha256": "9f3559df0079ebf212137e67fe6dd229809af170765284afb5aec71510865ac2",
+        "bytes": 35525
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-settlement_gap-request-2.json.gz",
+      "export_sha256": "bcbe7244a587f2af154d4e60254a3c4c6ad831d3453f282045217fcf0ead3e5d"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "settlement_gap",
+      "number": 3,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/request-3.json",
+        "sha256": "204594ff7ca7b418c29a421a2c820931c0f9392a8087f799b0089a107b2e5740",
+        "bytes": 38574
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-settlement_gap-request-3.json.gz",
+      "export_sha256": "858a0a688ce3a2d40a9a169aa09008c3670b9d8f8907fa1b94f145f87f26b518"
+    },
+    {
+      "kind": "sanitized-loopback-request",
+      "mode": "settlement_gap",
+      "number": 4,
+      "original": {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/request-4.json",
+        "sha256": "392d5a346bee4c3553724504f41edc1ad92012843e220c914dd875c33211c93f",
+        "bytes": 41785
+      },
+      "export_path": "research/jaxatari/scaffolds/context_maintenance_checks/requests/integrated-recovery-settlement_gap-request-4.json.gz",
+      "export_sha256": "0a0f32b0538549ae08b96978020e87a48d5afa960433ee7a9ea0a8d06a5c37d7"
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/crash-boundary.json",
+      "sha256": "c9607707cadfd08af34e0b6f71d3cf4bfdbf8c7b2d501e38ae8ea07fa0cc13da",
+      "bytes": 1014
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/started-broker.json",
+      "sha256": "f8485f7ab373ae49193ff422bba3e9fbd7455ddf5609da74972227e19861f764",
+      "bytes": 852
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resumed-broker.json",
+      "sha256": "0a0c630d062c169e3e5fc45fff281c1718e1b19211d51ef2bd9e39cbcd798c8e",
+      "bytes": 1184
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/last-broker.json",
+      "sha256": "764e35a8cf6c84a9522674454f58990dbfc9b03855fda259d0bb8429a2cc4ab8",
+      "bytes": 2121
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/final-broker.json",
+      "sha256": "835601ae8724fcc35e18f4822e41b4c5b998ceed770f12e1876d194c3585daaf",
+      "bytes": 2121
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/owned-process-stop.json",
+      "sha256": "ccfc3e5c8b25c0e33b4040251a6d6602f3886dc5e8a53ef541cd05459be63c3c",
+      "bytes": 1290
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/learner-session.json",
+      "sha256": "d253e3c495e68696e448499dfc26076be596fffa97443bf23cea203fe1e0ce8d",
+      "bytes": 5515
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/broker-config.json",
+      "sha256": "5500c354e5915800113d399cf3bc2cfa60cb5c74f819d4dd6690da1bd82d58f8",
+      "bytes": 1697
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/bootstrap-command.json",
+      "sha256": "f150776ec416d8ff6afcc20cea5aff2a823a71b13ed9993a5f2c06063f73af40",
+      "bytes": 3228
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resume-command.json",
+      "sha256": "5e428127ffa936ebbb851d1c702c98344860c8c1251a612305d9aa9d1100fc9c",
+      "bytes": 3282
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/bootstrap-cli-events.jsonl",
+      "sha256": "30c5e098c4d9902a0e5aec9291bf83bbb67a5205d967b2c4e64ff8d851017451",
+      "bytes": 15003
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resume-cli-events.jsonl",
+      "sha256": "2c2c01e90bb9e9e61253849b0ac92fb7bdd8532dcca82404d4519e44fc0e930c",
+      "bytes": 3858
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/bootstrap-cli-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resume-cli-stderr.log",
+      "sha256": "75955e0a252d5e885886f1c50d4ab61a52b5868563e8b1681e11ecd1f5def890",
+      "bytes": 236
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/bootstrap-broker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-receipt",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/resumed-broker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "private-unexported-native-session",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/run/private/codex-home/sessions/2026/10/15/rollout-2026-10-15T12-47-18-01a13f2c-6e9b-72f3-accc-4a00698ea171.jsonl",
+      "sha256": "08ce370bd2ac553507575020f2cd23ea0f8b6d6fd4cdb12b23db318bc817a24b",
+      "bytes": 103698,
+      "session_id": "01a13f2c-6e9b-72f3-accc-4a00698ea171",
+      "content_not_exported": true
+    },
+    {
+      "kind": "local-fixture-catalog-pin",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/fixture-catalog.json",
+      "sha256": "c6b9d0e0ec6f0c2d3684568f0b51de64e7a0676d8b2d536c5a0a12ca9e708e19",
+      "bytes": 37952
+    },
+    {
+      "kind": "local-fixture-catalog-pin",
+      "mode": "committed",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/committed/fixture-qualification.json",
+      "sha256": "ab18f6ad553f9b115c023ce890a504bc989a568a43560d613027ed042375fe4d",
+      "bytes": 304
+    },
+    {
+      "kind": "local-fixture-catalog-pin",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/fixture-catalog.json",
+      "sha256": "c6b9d0e0ec6f0c2d3684568f0b51de64e7a0676d8b2d536c5a0a12ca9e708e19",
+      "bytes": 37952
+    },
+    {
+      "kind": "local-fixture-catalog-pin",
+      "mode": "settlement_gap",
+      "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-03/settlement_gap/fixture-qualification.json",
+      "sha256": "ab18f6ad553f9b115c023ce890a504bc989a568a43560d613027ed042375fe4d",
+      "bytes": 304
+    }
+  ],
+  "peer_counterexample": {
+    "source_commit": "66b86d6",
+    "helper_sha256": "b6289589d04c0c779182c2d23314bc7d73848f9f6acc7a7c74e235fcaefa8d0d",
+    "reported_by": "implementation_operations",
+    "mechanism": "SIGTERM handler spawned a new detached child before parent exit; graceful branch falsely verified old PID set",
+    "disposition": "Strict SIGKILL of stable SIGSTOP-owned tree, force=False rejected before signals; peer retained original probe evidence",
+    "evidence_commit": "ad052a4",
+    "reproducer": "research/jaxatari/scaffolds/operations-20261014/stop-helper-handler-diagnosis.py",
+    "result": "research/jaxatari/scaffolds/operations-20261014/stop-helper-handler-diagnosis.json"
+  },
+  "retained_failed_attempt": {
+    "status": "retained_failed_attempt",
+    "attempt": "integrated-recovery-20261015-01",
+    "source_commit": "bfa24771ca26d9db1c6a873a8ab9d253c49a9b83",
+    "mode": "committed",
+    "error": "TimeoutError: Synthetic broker did not reach the declared boundary",
+    "cause": "killpg(CLI) left separate-session shell/python tool alive; it consumed/deleted the already replayed mailbox files",
+    "budget_after_replay": {
+      "charged_native_frames": 12,
+      "execution_observed_native_frames": 12,
+      "completed_native_frames": 12,
+      "uncertain_charged_native_frames": 0
+    },
+    "public_history_rows": 4,
+    "effect_receipt_completed": true,
+    "scope": {
+      "actual_native_game_frames": 0,
+      "provider_requests": 0,
+      "model_inferences": 0,
+      "authentication_imported": false,
+      "authoritative_registry_reservations": 0
+    },
+    "original_receipts": [
+      {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-01/committed/summary.json",
+        "sha256": "63fcd7e6a7b7d058b068717015d7aec49904c0600bc7006cfd2b86da2582057c",
+        "bytes": 397
+      },
+      {
+        "path": ".local/jaxatari/diagnostics/integrated-recovery-20261015-01/committed/run/private/last-broker.json",
+        "sha256": "1c0d3eaf096a5d8b22c4c05ed9dd19c00f56a28d71d9b393976b2a808e4dcd28",
+        "bytes": 1808
+      }
+    ],
+    "top_level_empty_summary_is_not_no_failure": true
+  },
+  "secret_scan": {
+    "scope": "Sanitized request bodies and these curated JSON artifacts before export/tracking",
+    "secret_like_values_found": false,
+    "auth_homes_and_native_sessions_exported": false
+  },
+  "source_files_apply_to": "qualification_source_commit, not necessarily later branch HEAD",
+  "postqualification_errorpath_fix": {
+    "source_commit": "e3c6dbe218622ef431c97dd3b7925a9f4cea8fee",
+    "scope": "Failure status-write error preserves original exception with bounded stderr fallback; no Broker/stop/session semantics changed",
+    "targeted_countercase": "passed",
+    "files": [
+      {
+        "path": "research/jaxatari/scaffolds/common/supervisor.py",
+        "sha256": "7c238797b8a826d59e5669d587aad0fc916bd5cb2edcdf39f43afe2572e39438",
+        "bytes": 29873
+      },
+      {
+        "path": "research/jaxatari/scaffolds/context_maintenance_checks/test_integrated_recovery.py",
+        "sha256": "5ff47351ead95e2a0d76126b12e9fe3d9851f0bbdcabf1dc42745e97c2f8ca96",
+        "bytes": 7093
+      }
+    ]
+  },
+  "host_scope": {
+    "platform": "darwin",
+    "macos_version": "27.0.1",
+    "machine": "arm64",
+    "limitation": "Not a full OS image hash or atomic kernel process handle"
+  }
+}

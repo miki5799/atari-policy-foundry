@@ -1,0 +1,42 @@
+{
+  "schema": "root-report011-final-import-v1",
+  "at": "2026-10-16T13:18:03.309843+00:00",
+  "imports": [
+    {
+      "commit": "8549c4b7736ffe3fa9fc8842938a1c44569aa2d2",
+      "directory": "research/jaxatari/analyses/report011-infrastructure-review-20261016",
+      "files": {
+        "DRAFT_22_01_03.md": {
+          "sha256": "663c767ffb37d90e356570fc94e16a7a74b9925e9f1b659ea765a9b4b22a08ca",
+          "bytes": 13760
+        },
+        "DRAFT_22_01_03_REVIEW.json": {
+          "sha256": "1caa76d50b99f2f1064fbe0a033be9e23970e395cb9755a2aeaecee92079b6a6",
+          "bytes": 1222
+        },
+        "FINAL_23_01_04.md": {
+          "sha256": "66d28d8b5f798b837e7b469011704590947c8bfa6092d69df14704a696c8dc79",
+          "bytes": 15525
+        },
+        "FINAL_REVIEW.json": {
+          "sha256": "3fb1142b5d832e8d7f69a1895f3b853b65ed6cc014d67fa587e79052d861581c",
+          "bytes": 7619
+        },
+        "MANIFEST.json": {
+          "sha256": "82445351124a8d5c650fd6c5464cbb2106721f8d658477ae4dd001a923bfcceb",
+          "bytes": 953
+        },
+        "PI04_DELTA_REVIEW.json": {
+          "sha256": "a6034a19d49e651663d47330e80808007526f93e67ae0d2d66aac08d6d722b7b",
+          "bytes": 37078
+        },
+        "REVIEW.md": {
+          "sha256": "b01f0178c4f76d3011e024304eee78722ff646304a7ef41cce80a9ab4e315fc1",
+          "bytes": 3986
+        }
+      }
+    }
+  ],
+  "passive_source_snapshots": {},
+  "scope": "Read-only exact Git/manifest curation; no tests, exports, model/auth or runtime execution."
+}

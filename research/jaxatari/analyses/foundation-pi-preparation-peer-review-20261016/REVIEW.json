@@ -1,0 +1,123 @@
+{
+  "coverage": {
+    "base_records": 138,
+    "changed_base_paths": [
+      "research/jaxatari/scaffolds/common/supervisor.py",
+      "research/jaxatari/scaffolds/prepare.py"
+    ],
+    "cross_language_closure_exact": true,
+    "evidence_files": {
+      "research/jaxatari/analyses/foundation-pi-preparation-20261016/PUBLIC_EXPORT_HASHES.json": {
+        "bytes": 1874,
+        "sha256": "5260d34807cf14b3574e6a805c9cf83298d13c209ebdcb494e25066b9aadce32"
+      },
+      "research/jaxatari/analyses/foundation-pi-preparation-20261016/QUALIFICATION.json": {
+        "bytes": 2936,
+        "sha256": "91117444ab92e14546aa2fe2fb8acf7607f91130982b5f717ceb71e338b16fa6"
+      },
+      "research/jaxatari/analyses/foundation-pi-preparation-20261016/RESULT.md": {
+        "bytes": 2578,
+        "sha256": "36b74a405a40762a3a7952c3dd1452256e1c29974c500f15ca8b966259840198"
+      },
+      "research/jaxatari/analyses/foundation-pi-preparation-20261016/SOURCE_COMPARISON.json": {
+        "bytes": 5029,
+        "sha256": "20483fe4b9279d2537b2d147c249d3f033435ca1d65624dda7df92994a1aef25"
+      },
+      "research/jaxatari/analyses/foundation-pi-preparation-20261016/verify_evidence.py": {
+        "bytes": 1159,
+        "sha256": "305fd26c53b6878449f45c25b4effc8ac6548a5a7f66ab3e11ceb5504ad1557f"
+      }
+    },
+    "evidence_manifest_sha256": "0a84e568f8412e4262931ba8a02bea49e2001572b3f5fce980563605c3bef5d7",
+    "new_core_paths": [],
+    "pi_closure_files": {
+      "research/jaxatari/pi-adapter/adapter.mjs": {
+        "bytes": 17124,
+        "sha256": "465ac195b585e557ebaf3d378a6ffc11fb3939b328682b6ffcd7369abe76305d"
+      },
+      "research/jaxatari/pi-adapter/event-bridge.mjs": {
+        "bytes": 5031,
+        "sha256": "a70cc1554510d2d1f6dd842fcc002c9f106776771aca01109f697204751efa04"
+      },
+      "research/jaxatari/pi-adapter/event_contract.py": {
+        "bytes": 2709,
+        "sha256": "91701fded6cec9ff1e2e847a60cbbe9baa63eab3c39420f96166b724648735af"
+      },
+      "research/jaxatari/pi-adapter/events-v2.mjs": {
+        "bytes": 15442,
+        "sha256": "03322222b9c8dc3ed81c3568f9059493edeef5688019b90784c2986f79db0e70"
+      },
+      "research/jaxatari/pi-adapter/foundation.py": {
+        "bytes": 7635,
+        "sha256": "da6892201ebd82217f4603a9b1f39ec3238b23895be79d92ce5c2119e82ddf88"
+      },
+      "research/jaxatari/pi-adapter/inspect_model.mjs": {
+        "bytes": 1536,
+        "sha256": "92651754fa47ab2177dcee26e5a35bb3a9a07c7d745c4460e6f10a992cd48722"
+      },
+      "research/jaxatari/pi-adapter/os-qualification.json": {
+        "bytes": 540,
+        "sha256": "264f6fdad54bacddda151eacfcc528b80c36d797579a85afcf598b4f5de36924"
+      },
+      "research/jaxatari/pi-adapter/runner.mjs": {
+        "bytes": 3402,
+        "sha256": "424c0e2d091dc70730d96af1efccbf6b5b7c7160b0944b9ad9c5ea7d2e75c733"
+      },
+      "research/jaxatari/pi-adapter/runtime-pin.json": {
+        "bytes": 3252,
+        "sha256": "e153e1c0db5e2fad19ab83ded0a56ba2531557e3973ab87614123b4ed8b28086"
+      },
+      "research/jaxatari/pi-adapter/source_closure.py": {
+        "bytes": 3368,
+        "sha256": "0ae4873536ac872b3490294276ffe9a22dc989dd9edfbb55eecaf2f11fec528f"
+      },
+      "research/jaxatari/scaffolds/common/learner_context.py": {
+        "bytes": 7237,
+        "sha256": "591db31868bdab8b49af23a03c225acef66d94d7cddb2529fd165ebfaa4414ef"
+      },
+      "research/jaxatari/scaffolds/common/learner_runtime.py": {
+        "bytes": 5349,
+        "sha256": "ca5a652d85246f2a3dafc659844e82cd3010e048e67647448501c462df1fb118"
+      },
+      "research/jaxatari/scaffolds/common/process_tree.py": {
+        "bytes": 6729,
+        "sha256": "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
+      },
+      "research/jaxatari/scaffolds/common/supervisor.py": {
+        "bytes": 32188,
+        "sha256": "83df20f168882cafaa7d94de7b004ee57f05d663c8f3e4e98a5def0a58810e3a"
+      },
+      "research/jaxatari/scaffolds/prepare.py": {
+        "bytes": 18764,
+        "sha256": "5ef30c0fb4e2c739231edb5ab006e0c76bbe942d03d15b43cd68e0608a19b31c"
+      }
+    },
+    "public_export_scope": "Retained hash records and export-driver source reviewed; reviewer did not regenerate exports or read unavailable original output capsules.",
+    "public_exports_hash_records_equal": true,
+    "public_files_per_export": 6,
+    "unchanged_base_records": 136
+  },
+  "evidence_commit": "fd486b4123f311013165729f5a72da6d80f045a0",
+  "findings": [],
+  "foundation_commit": "1d7cc0a46fd4dc71360074a54f5b4ebb71439ebc",
+  "limits": [
+    "Read-only source/Git/hash/AST review; no new tests or exports executed.",
+    "Existing metadata qualification uses fabricated identity and mocked inspection; it does not qualify the composed SDK/Broker/Abort/Freeze lifecycle.",
+    "Historical SDK/Faux evidence remains on its original source; a separately pinned local SDK/Faux/Toy conformance run is the next finite technical question.",
+    "No auth/session/provider access, actual SDK/CLI/worker/Runtime/Broker/Toy execution, gameframes, reservation or Registry writes by reviewer.",
+    "No O15 empirical model/method comparison or whole-goal completion inferred."
+  ],
+  "result": "no-required-source-or-launch-boundary-fix-found",
+  "reviewer": "implementation_operations (independent of this Pi implementation)",
+  "schema": "foundry-read-only-peer-review-v1",
+  "source_commit": "a4ff24c1d8c82c93f86fab38e3bd2f769452c1ce",
+  "source_reasoning": [
+    "foundation.configure/export is static and leaves pi_pre_reservation_identity null; validate rejects credential imports/custom model registries and undeclared revisions.",
+    "prepare.start calls Pi pre_reservation before registry allocation/output creation. Foundation.verify_start compares all 14 transport fields before native inspection; supervisor calls it before private context/claim.",
+    "Python and JavaScript bind the same 15-file closure; Node/SDK/model definition identity is rechecked by inspection and the adapter, and source closure is rechecked before production SDK requests.",
+    "production runner rejects qualification_mode and supplies no Faux runtime. SDK injection requires the explicit synthetic qualification flag, provider/model and mode. Callback fixtures are also restricted to that synthetic path.",
+    "launch builds a whitelisted environment and a fresh private Pi home. Resource loader, built-in tools, extensions, skills, provider retry and automatic compaction are disabled; only the declared capsule sandbox tool is selected.",
+    "freeze compares the actual adapter manifest and exact selected identity after the inherited verified known-owned-tree stop; absent session receipt remains explicit. Natural-exit/unknown-orphan closure is not granted.",
+    "Foundation Runtime/Broker/Folds/Storage/Scoring/Publictemplates/Policyworker are among the 136 unchanged records. The bounded event writer/bridge retain their previous c322 source bytes; SDK boundary/usage observations do not become HTTP-attempt or provider-completion facts."
+  ]
+}

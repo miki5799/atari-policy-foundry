@@ -1,0 +1,22 @@
+{
+  "schema": "o13-source-design-record-v1",
+  "scope": "Read-only source choice and proposal only",
+  "files": {
+    "PROPOSAL.md": {
+      "bytes": 8799,
+      "sha256": "0bd89bc6aba3ad347cc8170ee24b5643df0844a3bdb7527c0493b875b6164f79"
+    },
+    "RETAINED_ACTIVATION_SCOPE.json": {
+      "bytes": 5985,
+      "sha256": "20635f90406dd56b4561a446574b9de85a1d5a4aae4aad2d0bca8d4dbdbb4748"
+    },
+    "SOURCE_INVENTORY.json": {
+      "bytes": 5130,
+      "sha256": "8df0e3bc7361828fb745a271dc02f35ae7e23091f86a88d257e44521554cd90b"
+    },
+    "design.json": {
+      "bytes": 3021,
+      "sha256": "c0a8f679ada88b5e71ff9ea8d1bc5eadb23af584b6db732812397e6c61f34705"
+    }
+  }
+}
