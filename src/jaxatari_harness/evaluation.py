@@ -28,8 +28,10 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     started = time.monotonic()
     worker = rt = None
     try:
+        mods = {'mods': contract['mods']} if contract.get('mods') else {}
         rt = runtime_factory(contract['game'], training=False, max_decisions=max_decisions,
-                             sticky_probability=contract['sticky_probability'], startup=contract['startup'])
+                             sticky_probability=contract['sticky_probability'], startup=contract['startup'],
+                             **mods)
         worker = policy_factory(source, policy_contract=contract['policy_format'])
         worker.reset()
         observation = rt.reset(seed)
@@ -82,6 +84,8 @@ class SubprocessFinalEvaluator:
                'policy_sha256':frozen.sha256,'recipe_sha256':recipe.sha256}
         panel.update(action_repeat=contract['action_repeat'], sticky_probability=contract['sticky_probability'],
                      startup=contract['startup'])
+        if contract.get('mods'):
+            panel['mods'] = list(contract['mods'])
         panel['evaluation'] = config
         write_json(output/'panel.json',panel)
         def launch(seed):
