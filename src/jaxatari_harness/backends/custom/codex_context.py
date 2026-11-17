@@ -6,6 +6,12 @@ Codex sends them. The opening items follow what Codex 0.160 sent in our Codex ru
 as the writable root): a developer message with the permissions and default collaboration
 mode, a user message with the environment context, and the same task prompt as the Codex
 backend. Values describe this run's capsule and Seatbelt profile.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the permission instructions
+(`prompts/templates/permissions/`), the environment context (`core/src/context/`) and the
+compaction threshold and token estimate (`protocol/src/openai_models.rs`
+`auto_compact_token_limit`, `core/src/context_manager/history.rs`).
 """
 import hashlib
 import json

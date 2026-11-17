@@ -1,0 +1,15 @@
+This directory (the custom learner of Atari Policy Foundry) contains code copied or ported
+from OpenAI Codex 0.160.0 (https://github.com/openai/codex, tag rust-v0.160.0), licensed under
+the Apache License, Version 2.0 (see LICENSE-codex). The files that contain such code name
+their Codex source paths in their module docstrings and state that they were modified. The
+custom learner also runs the unmodified pinned Codex 0.160.0 executables `codex` (as
+`apply_patch`) and `codex-code-mode-host`; they are not part of this repository.
+
+The NOTICE of OpenAI Codex reads:
+
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers

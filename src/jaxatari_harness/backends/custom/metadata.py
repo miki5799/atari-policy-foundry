@@ -9,6 +9,10 @@ itself or the user's machine are not reproduced: the client names itself honestl
 (`ORIGINATOR`, `USER_AGENT`), and the Git workspace details, the beta-feature list, the tool
 inventory and analytics flags of Codex's turn metadata are left out. The thread is the session
 (Codex's root thread has the same identifier), and one run is one turn in one context window.
+
+Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
+`NOTICE` in this directory), modified for this harness: the request metadata and
+headers (`core/src/responses_metadata.rs`, `core/src/client.rs`).
 """
 import json
 import uuid
