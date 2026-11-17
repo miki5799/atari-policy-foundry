@@ -1,0 +1,15 @@
+{
+  "source_commit": "ff43e5679259e5ea87000d1d49ef3a395f38f6dc",
+  "package": "custom-s1-s2-20261118",
+  "start_at": "2026-11-18T01:00:00+01:00",
+  "blocks": [
+    {
+      "id": "s1-b1",
+      "cells": ["seaquest-free", "seaquest-tests", "mspacman-free", "mspacman-tests"]
+    },
+    {
+      "id": "s2-b1",
+      "cells": ["seaquest-tests", "mspacman-scalar", "seaquest-scalar", "mspacman-tests"]
+    }
+  ]
+}
