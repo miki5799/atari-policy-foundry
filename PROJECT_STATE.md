@@ -58,7 +58,11 @@ that uses each of these qualifies it.
   The first
   [horizon study](research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
   [feasibility block](research/jaxatari/studies/custom-harness-horizon/pilot-20261116/README.md)
-  uses the existing fixed/chosen test-horizon contract.
+  uses the existing fixed/chosen test-horizon contract. The default
+  `codex-0.160` profile now gives the model Codex 0.160's code mode, run by the
+  pinned `codex-code-mode-host` (checked offline against the pinned Codex
+  executable); the earlier direct tools remain as `codex-0.160-direct`. A
+  bounded live probe of code mode on the SIWC route is open.
 
 - **Codex S1 and S2 first blocks.** S1 block one produced four frozen
   policies. Three evaluations have complete panels. The Seaquest policy-tests
