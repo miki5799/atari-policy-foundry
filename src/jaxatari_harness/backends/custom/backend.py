@@ -11,7 +11,7 @@ from ...autonomous import LearnerOutcome
 from ...broker import write_json
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, context, metadata
+from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -124,12 +124,22 @@ class CustomBackend:
             path = bindir / name
             path.write_text(launcher)
             path.chmod(0o755)
-        codex = context.profile(recipe.contract) == 'codex-0.160'
-        # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`).
+        tools = context.learner_tools(recipe.contract)
+        if tools == context.LEGACY_TOOLS:
+            raise ValueError('this contract predates code mode; run it from its own source snapshot')
+        codex = tools is not None
+        # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`); code
+        # mode runs scripts in the pinned `codex-code-mode-host` (`code_mode_host.py`).
         patcher = apply_patch.executable_identity() if codex else None
+        host = code_mode_host.host_identity() if context.code_mode(recipe.contract) else None
+        entry = apply_patch.install_entry_point(private, patcher['path']) if codex else None
         profile = private / 'custom-learner.sb'
         profile.write_text(sandbox_profile(capsule, identity, pty=codex,
-                                           executables=(patcher['path'],) if patcher else ()))
+                                           executables=(patcher['path'], str(entry)) if patcher else ()))
+        self.host_profile = None
+        if host is not None:
+            self.host_profile = private / 'code-mode-host.sb'
+            self.host_profile.write_text(code_mode_host.host_profile(host['path']))
         targets[-1].write_text('private sandbox probe')
         probe = None
         try:
@@ -145,10 +155,12 @@ class CustomBackend:
             targets[-1].unlink()
         write_json(private / 'learner-python-preflight.json', {
             'identity': identity, 'profile_sha256': sha(profile), 'apply_patch_executable': patcher,
+            'code_mode_host': host and {**host, 'profile_sha256': sha(self.host_profile)},
             'source_paths_denied': len(targets), 'network_denied': True, 'native_frames': 0,
         })
         self.prepared = (recipe.sha256, capsule, private, profile, sha(profile), identity)
         self.patcher_identity = patcher
+        self.host_identity = host
 
     def run(self, recipe, capsule, private, broker):
         capsule, private = capsule.resolve(), private.resolve()
@@ -161,15 +173,21 @@ class CustomBackend:
             raise ValueError('custom learner sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        codex = context.profile(contract) == 'codex-0.160'
+        codex = context.learner_tools(contract) is not None
+        self.mode = 'code' if context.code_mode(contract) else 'direct' if codex else None
+        self.host = None
         if codex:
             from .codex_context import opening
             history = opening(contract['model'], capsule, identity)
-            self.unified = UnifiedExec(capsule, profile)
+            # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
+            self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
                                                   self.patcher_identity['path'])
         else:
             history = context.initial_history()
+        if self.mode == 'code':
+            if sha(self.host_identity['path']) != self.host_identity['sha256']:
+                raise ValueError('codex-code-mode-host changed')
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
         # The `codex-0.160` profile sends Codex's request metadata, warms the connection up and may
@@ -185,11 +203,18 @@ class CustomBackend:
         terminal = broker._admit_telemetry(1)
         write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
             'model_retries': contract['model_retries'], 'learner_profile': context.profile(contract),
+            'learner_tools': context.learner_tools(contract),
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
             'request_identity': self.meta and self.meta['identity']})
         try:
             with Transcript(private, context.limit(contract, 'transcript_bytes')) as transcript:
+                self.nested_context = (transcript, 0, None)
+                if self.mode == 'code':
+                    # One host and session per run, as Codex keeps one code-mode session per thread.
+                    nested = code_mode_tools.NestedTools(capsule, self.unified, self.patcher, self._record_nested)
+                    self.host = code_mode_host.HostSession(self.host_identity['path'], self.host_profile,
+                                                           nested.dispatch)
                 reason = 'request_limit'
                 # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
@@ -197,11 +222,13 @@ class CustomBackend:
                     from .codex_context import compaction_limit, context_tokens
                     context_limit = compaction_limit(contract['model'])
                 self.last_total_tokens = 0
+                since = len(history)
                 for index in indexes:
                     if time.time() >= broker.deadline:
                         reason = 'wall_deadline'
                         break
-                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[-1:]) >= context_limit:
+                    self._notifications(history)
+                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[since:]) >= context_limit:
                         # Where Codex 0.160 would compact before its next request.
                         reason = 'context_window_limit'
                         break
@@ -216,17 +243,22 @@ class CustomBackend:
                     call_id, name, payload = action
                     used_calls.add(call_id)
                     history.extend(items)
+                    since = len(history)
                     if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
                         raise ValueError('custom learner tool runtime changed')
-                    if codex:
+                    if self.mode == 'code':
+                        reason, delivered = self._code(name, payload, call_id, attempt, transcript, broker)
+                    elif codex:
                         reason, delivered = self._unified(name, payload, call_id, attempt, transcript, broker)
                     else:
                         reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
                                                        transcript, limits, broker)
                     if reason is not None:
                         break
-                    kind = 'custom_tool_call_output' if codex and name == 'apply_patch' else 'function_call_output'
+                    custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
+                    kind = 'custom_tool_call_output' if custom else 'function_call_output'
                     history.append({'type': kind, 'call_id': call_id, 'output': delivered})
+                    self._notifications(history)
                     reason = 'request_limit'
         except TranscriptLimit:
             reason = 'transcript_limit'
@@ -321,7 +353,7 @@ class CustomBackend:
         if stop is None and reason is None:
             try:
                 items, action = context.next_action(response, used_calls,
-                                                    codex=self.unified is not None)
+                                                    codex='code' if self.mode == 'code' else self.unified is not None)
                 if action is None:
                     reason = 'model_stopped'
             except context.InvalidResponse:
@@ -348,10 +380,117 @@ class CustomBackend:
     def _pump(self):
         if self.unified is not None:
             self.unified.pump()
+        if self.host is not None:
+            self.host.pump()  # nested calls of yielded cells also run while the model thinks
 
     def _close_sessions(self):
+        if self.host is not None:
+            self.host.close()  # running cells end with the learner's turn, like Codex's interrupt
+            self.host = None
         if self.unified is not None:
             self.unified.close()
+
+    def _notifications(self, history):
+        """Exec notifications enter the history as Codex injects them: after the step's outputs."""
+        if self.host is not None:
+            history.extend(code_mode_tools.notification_item(call_id, text)
+                           for call_id, text in self.host.take_notifications())
+
+    def _record_nested(self, invocation, raw, record, seconds):
+        transcript, attempt, call_id = self.nested_context
+        transcript.require(payload_room(4 * 1024**2) + 2048)
+        transcript.append('nested_tool_result', attempt=attempt, call_id=call_id, cell_id=invocation['cell_id'],
+                          runtime_tool_call_id=invocation['runtime_tool_call_id'], tool=invocation['tool_name'],
+                          input=invocation.get('input'), seconds=round(seconds, 6), **record,
+                          captured_b64=encoded_payload(raw[:4 * 1024**2]))
+
+    def _code(self, name, payload, call_id, attempt, transcript, broker):
+        """One call of the `codex-0.160` profile: `exec`, `wait`, `clock.sleep` or
+        `request_user_input_async` (`code_mode_tools.py`)."""
+        transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
+        lease = broker._admit_telemetry(2)
+        correlation = {'request_id': f'custom-model-{attempt}', 'tool_call_id': call_id}
+        transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=payload)
+        broker._telemetry_event('custom_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        if time.time() >= broker.deadline:
+            transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
+            broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+                correlation=correlation, stop_reason='wall_deadline')
+            return 'wall_deadline', None
+        self.nested_context = (transcript, attempt, call_id)
+        stop, record = None, {}
+        try:
+            if name == code_mode.PUBLIC_TOOL_NAME:
+                delivered, stop, record = self._cell(payload, call_id, broker)
+            elif name == code_mode.WAIT_TOOL_NAME:
+                delivered, stop, record = self._cell_wait(payload, call_id, broker)
+            elif name == 'sleep':
+                delivered, stop = self._sleep(payload, broker)
+            else:
+                delivered = code_mode_tools.request_user_input(payload)
+        except ToolError as error:
+            delivered = str(error)
+        transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
+                          model_history_output=delivered)
+        broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+            correlation=correlation, exit_code=None, stop_reason=stop or record.get('status'))
+        return stop, delivered
+
+    def _host_result(self, pending, call_id, broker, max_tokens):
+        """Await one host operation while the broker, unified exec and nested calls keep running;
+        (model output, stop reason, record)."""
+        broker.mailbox_tool_call = call_id
+        try:
+            stop, result = _wait(pending, lambda reason: reason, broker, self._pump)
+        finally:
+            broker.mailbox_tool_call = None
+        if stop is not None:
+            return None, stop, {'stop': stop}
+        status, value = result
+        if status != 'ok':
+            return value, None, {'status': 'host_error'}  # Codex: `RespondToModel(error)`
+        (kind, body), = value.items()
+        seconds = body['code_mode_host_duration_ns'] / 1e9
+        return (code_mode.runtime_output(value, max_tokens, seconds), None,
+                {'status': kind, 'cell_id': body['cell_id'], 'host_seconds': seconds})
+
+    def _cell(self, source, call_id, broker):
+        try:
+            code, yield_ms, max_tokens = code_mode.parse_exec_source(source)
+        except ValueError as error:
+            return str(error), None, {'status': 'rejected'}
+        try:
+            pending = self.host.execute(call_id, code_mode.host_tool_definitions(), code,
+                                        code_mode.DEFAULT_EXEC_YIELD_TIME_MS if yield_ms is None else yield_ms,
+                                        max_tokens)
+        except code_mode_host.HostError as error:
+            return str(error), None, {'status': 'host_error'}
+        return self._host_result(pending, call_id, broker, max_tokens)
+
+    def _cell_wait(self, arguments, call_id, broker):
+        cell_id, yield_ms, max_tokens, terminate = code_mode_tools.wait_arguments(arguments)
+        try:
+            pending = self.host.terminate(cell_id) if terminate else self.host.wait(cell_id, yield_ms)
+        except code_mode_host.HostError as error:
+            return str(error), None, {'status': 'host_error'}
+        return self._host_result(pending, call_id, broker, max_tokens)
+
+    def _sleep(self, arguments, broker):
+        """`clock.sleep`: ends early when an exec notification arrives, Codex's new turn input."""
+        duration = code_mode_tools.sleep_arguments(arguments)
+        started = time.monotonic()
+        host = self.host
+
+        class Sleep(_Delay):
+            def poll(self):
+                if host is not None and host.notifications:
+                    return 'interrupted'
+                return 'completed' if time.monotonic() >= self.end else None
+
+        stop, outcome = _wait(Sleep(duration / 1000), lambda reason: None, broker, self._pump)
+        if stop is not None:
+            return None, stop
+        return code_mode_tools.sleep_output(time.monotonic() - started, outcome == 'interrupted'), None
 
     def _unified(self, name, arguments, call_id, attempt, transcript, broker):
         """One Codex unified exec call. A running command keeps its session between calls;

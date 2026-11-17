@@ -56,21 +56,32 @@ _APPROVALS = {
                     'items': {'type': 'string'}},
 }
 _OUTPUT_TOKENS = _number('Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy.')
-# `create_exec_command_tool` (macOS: shell parameter, login shell allowed, no permission requests).
-EXEC_COMMAND = {
-    'type': 'function', 'name': 'exec_command',
-    'description': 'Runs a command in a PTY, returning output or a session ID for ongoing interaction.',
-    'strict': False,
-    'parameters': _object({
-        'cmd': _string('Shell command to execute.'),
-        'workdir': _string('Working directory for the command. Defaults to the turn cwd.'),
-        'tty': _boolean('True allocates a PTY for the command; false or omitted uses plain pipes.'),
-        'yield_time_ms': _number('Wait before yielding output. Defaults to 10000 ms; effective range is 250-30000 ms.'),
-        'max_output_tokens': _OUTPUT_TOKENS,
-        'shell': _string("Shell binary to launch. Defaults to the user's default shell."),
-        'login': _boolean('True runs the shell with -l/-i semantics; false disables them. Defaults to true.'),
-        **_APPROVALS}, ['cmd']),
-}
+
+
+def exec_command_tool(allow_login_shell):
+    """`create_exec_command_tool` (macOS: shell parameter, no permission requests). Our Codex
+    backend runs with `allow_login_shell=false`, which removes the `login` parameter."""
+    login = {'login': _boolean('True runs the shell with -l/-i semantics; false disables them. Defaults to true.')}
+    return {
+        'type': 'function', 'name': 'exec_command',
+        'description': 'Runs a command in a PTY, returning output or a session ID for ongoing interaction.',
+        'strict': False,
+        'parameters': _object({
+            'cmd': _string('Shell command to execute.'),
+            'workdir': _string('Working directory for the command. Defaults to the turn cwd.'),
+            'tty': _boolean('True allocates a PTY for the command; false or omitted uses plain pipes.'),
+            'yield_time_ms': _number('Wait before yielding output. Defaults to 10000 ms; effective range is '
+                                     '250-30000 ms.'),
+            'max_output_tokens': _OUTPUT_TOKENS,
+            'shell': _string("Shell binary to launch. Defaults to the user's default shell."),
+            **(login if allow_login_shell else {}),
+            **_APPROVALS}, ['cmd']),
+    }
+
+
+# The `codex-0.160-direct` profile keeps the login parameter it was introduced with; the
+# code-mode profile matches our Codex runs (`allow_login_shell=false`).
+EXEC_COMMAND = exec_command_tool(True)
 WRITE_STDIN = {
     'type': 'function', 'name': 'write_stdin',
     'description': 'Writes characters to an existing unified exec session and returns recent output.',
@@ -129,18 +140,24 @@ def truncate_tokens(text, max_tokens):
     return _truncate_middle(text, 4 * max_tokens)
 
 
+def rust_line_count(text):
+    """`str::lines().count()`: lines end at `\n`; a final unterminated line counts."""
+    return text.count('\n') + (0 if not text or text.endswith('\n') else 1)
+
+
 def formatted_truncate(text, max_tokens):
     if len(text.encode()) <= 4 * max_tokens:
         return text
     return (f'Warning: truncated output (original token count: {approx_tokens(len(text.encode()))})\n'
-            f'Total output lines: {len(text.splitlines())}\n\n{truncate_tokens(text, max_tokens)}')
+            f'Total output lines: {rust_line_count(text)}\n\n{truncate_tokens(text, max_tokens)}')
 
 
 def _omission_marker(omitted):
-    return f'... {omitted} bytes omitted ...'
+    return f'... {omitted} bytes omitted ...'  # `format_output_omission_marker`
 
 
-def _with_omission(text, omitted, max_tokens):
+def _with_omission(text, omitted, max_tokens, original):
+    """`truncated_output_with_policy`: `text` already carries the omission marker between head and tail."""
     if not omitted:
         return formatted_truncate(text, max_tokens)
     marker = _omission_marker(omitted)
@@ -148,29 +165,47 @@ def _with_omission(text, omitted, max_tokens):
         return text if marker in text else f'{marker}\n{text}'
     truncated = truncate_tokens(text, max_tokens)
     notice = '' if marker in truncated else f'{marker}\n'
-    return (f'Warning: truncated output (original token count: {approx_tokens(len(text.encode()))})\n'
-            f'{notice}\n{truncated}')
+    return f'Warning: truncated output (original token count: {original})\n{notice}\n{truncated}'
 
 
-def response_text(raw, omitted, wall, max_output_tokens, *, exit_code=None, session_id=None):
-    """`ExecCommandToolOutput::response_text` for one collected chunk."""
-    sections = [f'Chunk ID: {"".join(random.choice("0123456789abcdef") for _ in range(6))}',
-                f'Wall time: {wall:.4f} seconds']
+def chunk_id():
+    return ''.join(random.choice('0123456789abcdef') for _ in range(6))  # `generate_chunk_id`
+
+
+def response_text(raw, omitted, wall, max_output_tokens, *, total=None, exit_code=None, session_id=None):
+    """`ExecCommandToolOutput::response_text` for one collected chunk (direct tools)."""
+    original = approx_tokens(len(raw) + omitted if total is None else total)
+    sections = [f'Chunk ID: {chunk_id()}', f'Wall time: {wall:.4f} seconds']
     if exit_code is not None:
         sections.append(f'Process exited with code {exit_code}')
     if session_id is not None:
         sections.append(f'Process running with session ID {session_id}')
-    sections.append(f'Original token count: {approx_tokens(len(raw) + omitted)}')
+    sections.append(f'Original token count: {original}')
     sections.append('Output:')
     header = '\n'.join(sections)
     text = raw.decode('utf-8', 'replace')
     tokens = min(max_output_tokens, POLICY_TOKENS)
     budget = max(0, int(POLICY_TOKENS * 1.2) * 4 - len(header.encode()) - 1)
-    output = _with_omission(text, omitted, tokens)
+    output = _with_omission(text, omitted, tokens, original)
     while len(output.encode()) > budget and tokens > 0:
         tokens = max(0, tokens - approx_tokens(len(output.encode()) - budget))
-        output = _with_omission(text, omitted, tokens)
+        output = _with_omission(text, omitted, tokens, original)
     return f'{header}\n{output}'
+
+
+def code_mode_result(raw, omitted, total, wall, max_output_tokens, *, exit_code=None, session_id=None):
+    """`ExecCommandToolOutput::code_mode_result`: the object a nested call returns to the script.
+    Without `max_output_tokens` the collected output is returned untruncated."""
+    original = approx_tokens(total)
+    text = raw.decode('utf-8', 'replace')
+    result = {'chunk_id': chunk_id(), 'wall_time_seconds': wall}
+    if exit_code is not None:
+        result['exit_code'] = exit_code
+    if session_id is not None:
+        result['session_id'] = session_id
+    result['original_token_count'] = original
+    result['output'] = text if max_output_tokens is None else _with_omission(text, omitted, max_output_tokens, original)
+    return result
 
 
 # --- processes ----------------------------------------------------------------------------------
@@ -193,9 +228,13 @@ class _Buffer:
             del self.tail[:cut]
 
     def take(self):
+        """`to_bytes_with_omission_marker`: the marker sits between head and tail."""
         raw, omitted = bytes(self.head + self.tail), self.omitted
+        if omitted:
+            raw = bytes(self.head) + b'\n' + _omission_marker(omitted).encode() + b'\n' + bytes(self.tail)
+        total = len(self.head) + len(self.tail) + omitted
         self.head, self.tail, self.omitted = bytearray(), bytearray(), 0
-        return raw, omitted
+        return raw, omitted, total
 
 
 class Session(CapsuleCommand):
@@ -284,98 +323,91 @@ class Collect:
         return reason
 
 
-def _number_arg(args, name, default):
-    value = args.get(name, default)
-    if value is None:
-        return default
-    if type(value) not in (int, float) or value != value or value < 0:
-        raise ToolError(f'failed to parse function arguments: invalid {name}')
-    return int(value)
-
-
 class UnifiedExec:
-    """The run's unified exec sessions under the capsule's Seatbelt profile."""
+    """The run's unified exec sessions under the capsule's Seatbelt profile. `allow_login_shell`
+    is Codex's config of the same name: False (our Codex runs, the code-mode profile) runs `zsh -c`
+    and rejects `login: true`; True (the `codex-0.160-direct` profile) defaults to `zsh -lc`."""
 
-    def __init__(self, capsule, profile):
+    def __init__(self, capsule, profile, *, allow_login_shell=True):
         self.capsule, self.profile = Path(capsule), profile
+        self.allow_login_shell = allow_login_shell
         self.sessions = {}
 
     def parse(self, name, arguments):
-        """Validate one call before anything runs; returns the decoded arguments."""
-        try:
-            args = json.loads(arguments)
-        except ValueError:
-            raise ToolError('failed to parse function arguments') from None
-        if not isinstance(args, dict):
-            raise ToolError('failed to parse function arguments')
+        """Validate one call before anything runs (`parse_arguments`, `get_command`); returns
+        the decoded arguments or raises ToolError with Codex's model-visible message."""
+        from . import arguments as schema
         if name == 'exec_command':
-            if not isinstance(args.get('cmd'), str) or not args['cmd'].strip():
-                raise ToolError('missing command line for unified exec request')
-            for field in ('workdir', 'shell', 'justification', 'sandbox_permissions'):
-                if field in args and args[field] is not None and not isinstance(args[field], str):
-                    raise ToolError(f'failed to parse function arguments: invalid {field}')
+            args = schema.parse(arguments, schema.EXEC_COMMAND_FIELDS)
+            if args.get('login') is True and not self.allow_login_shell:
+                raise ToolError('login shell is disabled by config; omit `login` or set it to false.')
             if args.get('sandbox_permissions') == 'require_escalated':
                 # approval_policy "never": Codex rejects escalation requests outright.
                 raise ToolError('approval policy is Never; reject command — you cannot ask for escalated '
                                 'permissions if the approval policy is Never')
         else:
-            if type(args.get('session_id')) not in (int, float):
-                raise ToolError('failed to parse function arguments: missing session_id')
-            if 'chars' in args and args['chars'] is not None and not isinstance(args['chars'], str):
-                raise ToolError('failed to parse function arguments: invalid chars')
+            args = schema.parse(arguments, schema.WRITE_STDIN_FIELDS)
         return args
 
-    def begin(self, name, args):
-        """Start the call; returns (pending, finish) where finish(reason) gives the model text."""
+    def begin(self, name, args, *, structured=False):
+        """Start the call; returns (pending, finish) where finish(reason) gives (model value, raw,
+        record): Codex's response text, or with `structured` the object a code-mode script receives."""
         if name == 'exec_command':
-            return self._exec(args)
-        return self._write(args)
+            return self._exec(args, structured)
+        return self._write(args, structured)
 
-    def _exec(self, args):
+    def _exec(self, args, structured):
         workdir = Path(args.get('workdir') or self.capsule)
         workdir = workdir if workdir.is_absolute() else self.capsule / workdir
         shell = args.get('shell') or SHELL
-        login = args.get('login', True) is not False
+        login = args.get('login')
+        login = self.allow_login_shell if login is None else login
         argv = [shell, '-lc' if login else '-c', args['cmd']]
-        yield_ms = min(max(_number_arg(args, 'yield_time_ms', EXEC_YIELD_MS), MIN_YIELD_MS), MAX_YIELD_MS)
-        tokens = _number_arg(args, 'max_output_tokens', DEFAULT_MAX_OUTPUT_TOKENS)
+        yield_ms = min(max(args.get('yield_time_ms', EXEC_YIELD_MS), MIN_YIELD_MS), MAX_YIELD_MS)
+        tokens = args.get('max_output_tokens')
         self._prune()
         try:
             session = Session(self.capsule, self.profile, argv, cwd=workdir, tty=args.get('tty') is True)
         except OSError as error:
-            raise ToolError(f'Failed to create unified exec process: {error}') from None
+            raise ToolError(f'exec_command failed: CreateProcess {{ message: {json.dumps(str(error))} }}') from None
         identifier = self._allocate()
         self.sessions[identifier] = session
-        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason)
+        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason, structured)
 
-    def _write(self, args):
-        identifier = int(args['session_id'])
+    def _write(self, args, structured):
+        identifier = args['session_id']
         session = self.sessions.get(identifier)
         if session is None:
-            raise ToolError(f'Unknown process id {identifier}')
+            raise ToolError(f'write_stdin failed: Unknown process id {identifier}')
         chars = args.get('chars') or ''
         if chars:
-            session.write(chars)
-        requested = max(_number_arg(args, 'yield_time_ms', WRITE_YIELD_MS), MIN_YIELD_MS)
+            try:
+                session.write(chars)
+            except ToolError as error:
+                raise ToolError(f'write_stdin failed: {error}') from None
+        requested = max(args.get('yield_time_ms', WRITE_YIELD_MS), MIN_YIELD_MS)
         yield_ms = min(max(requested, MIN_EMPTY_YIELD_MS), MAX_EMPTY_YIELD_MS) if not chars \
             else min(requested, MAX_YIELD_MS)
-        tokens = _number_arg(args, 'max_output_tokens', DEFAULT_MAX_OUTPUT_TOKENS)
+        tokens = args.get('max_output_tokens')
         session.last_used = time.monotonic()
-        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason)
+        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason, structured)
 
-    def _finish(self, identifier, tokens, reason):
+    def _finish(self, identifier, tokens, reason, structured=False):
         session = self.sessions[identifier]
-        raw, omitted = session.buffer.take()
+        raw, omitted, total = session.buffer.take()
         wall = time.monotonic() - session.collect_started
-        if session.result is not None:
+        ended = session.result is not None
+        if ended:
             del self.sessions[identifier]
-            text = response_text(raw, omitted, wall, tokens, exit_code=session.result['exit_code'])
+        status = {'exit_code': session.result['exit_code']} if ended else {'session_id': identifier}
+        if structured:
+            value = code_mode_result(raw, omitted, total, wall, tokens, **status)
         else:
-            text = response_text(raw, omitted, wall, tokens, session_id=identifier)
+            value = response_text(raw, omitted, wall, DEFAULT_MAX_OUTPUT_TOKENS if tokens is None else tokens,
+                                  total=total, **status)
         record = {'session_id': identifier, 'stop': reason, 'raw_bytes': len(raw), 'omitted_bytes': omitted,
-                  'exit_code': session.result['exit_code'] if session.result else None,
-                  'running': session.result is None}
-        return text, raw, record
+                  'exit_code': session.result['exit_code'] if ended else None, 'running': not ended}
+        return value, raw, record
 
     def _allocate(self):
         while True:

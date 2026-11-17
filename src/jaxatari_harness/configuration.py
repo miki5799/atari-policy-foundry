@@ -102,7 +102,7 @@ def _learner(config, contract):
     backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
     if backend == 'custom':
         from .backends.custom.context import (route, LIMITS, NOT_IN_CODEX, retries, PROFILES, DEFAULT_PROFILE,
-                                              allowed_model)
+                                              LEARNER_TOOLS, allowed_model)
         _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile'},
                 {'model', 'reasoning'}, label='custom learner')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
@@ -125,6 +125,8 @@ def _learner(config, contract):
         contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
                         model_route=route(learner_profile), model_retries=retries(learner_profile), learner_profile=learner_profile,
                         learner_limits=limits)
+        if learner_profile in LEARNER_TOOLS:
+            contract['learner_tools'] = LEARNER_TOOLS[learner_profile]
         return
     if 'limits' in options or 'profile' in options:
         raise ValueError('learner.limits and learner.profile require custom')

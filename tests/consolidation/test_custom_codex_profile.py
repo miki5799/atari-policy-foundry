@@ -1,4 +1,5 @@
-"""The custom learner's `codex-0.160` profile: Codex's prompt, opening context and unified exec tools."""
+"""The custom learner's `codex-0.160-direct` profile: Codex's prompt, opening context and unified exec tools
+as direct function tools (the `codex-0.160` code-mode profile is tested in `test_custom_code_mode.py`)."""
 import json
 from pathlib import Path
 import sys
@@ -17,7 +18,7 @@ from test_custom_learner import Scripted, config, response
 
 def codex_config(**overrides):
     settings = config(**overrides)
-    settings['learner'].pop('profile')
+    settings['learner']['profile'] = 'codex-0.160-direct'
     return settings
 
 
@@ -60,7 +61,8 @@ class CodexTruncation(unittest.TestCase):
 class CodexProfileContract(unittest.TestCase):
     def test_default_profile_sends_codex_instructions_tools_and_opening(self):
         contract = compile_run(codex_config()).contract
-        self.assertEqual(contract['learner_profile'], 'codex-0.160')
+        self.assertEqual((contract['learner_profile'], contract['learner_tools']),
+                         ('codex-0.160-direct', 'codex-0.160-direct-v2'))
         capsule = Path('/fixture/capsule')
         identity = {'base_prefix': '/fixture/python'}
         history = codex_context.opening(contract['model'], capsule, identity, today='2026-11-16',
@@ -149,9 +151,16 @@ class CodexProfileLifecycle(unittest.TestCase):
         # The second hunk cannot match: Codex verifies first, so the first hunk is not applied either.
         atomic = ('*** Begin Patch\n*** Add File: notes/b.txt\n+x\n*** Update File: notes/a.txt\n@@\n'
                   '-missing\n+y\n*** End Patch')
+        # Codex checks hunk by hunk: the missing update target (hunk 2) comes before the repeat (hunk 3).
+        order = ('*** Begin Patch\n*** Update File: notes/a.txt\n@@\n-one\n+uno\n*** Update File: q.txt\n@@\n-z\n'
+                 '+y\n*** Add File: notes/a.txt\n+y\n*** End Patch')
+        # Verification reads under the capsule sandbox: a protected file cannot serve as an oracle.
+        hidden = f'*** Begin Patch\n*** Update File: {self.protected}\n@@\n-protected fixture\n+x\n*** End Patch'
         transport = Scripted(response(patch('ok', ok)), response(patch('update', update)),
                              response(patch('atomic', atomic)), response(patch('bad', 'not a patch')),
                              response(patch('gone', '*** Begin Patch\n*** Delete File: gone.txt\n*** End Patch')),
+                             response(patch('order', order)), response(patch('hidden', hidden)),
+                             response(patch('nul', '*** Begin Patch\n*** Add File: n.bin\n+a\x00b\n*** End Patch')),
                              response(DONE))
         run, result, transcript = self._run(compile_run(codex_config()), transport, 'patch')
         self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
@@ -166,6 +175,11 @@ class CodexProfileLifecycle(unittest.TestCase):
                                           "the patch must be '*** Begin Patch'")
         self.assertEqual(out['call_gone'], f'apply_patch verification failed: Failed to read {run.capsule}/gone.txt: '
                                            'No such file or directory (os error 2)')
+        self.assertEqual(out['call_order'], f'apply_patch verification failed: Failed to read file to update '
+                                            f'{run.capsule}/q.txt: No such file or directory (os error 2)')
+        self.assertEqual(out['call_hidden'], 'apply_patch verification failed: Failed to read file to update '
+                                             f'{self.protected}: Operation not permitted (os error 1)')
+        self.assertEqual((run.capsule / 'n.bin').read_bytes(), b'a\x00b\n')
         later = transport.requests[1]['input']
         self.assertEqual(later[-1]['type'], 'custom_tool_call_output')
 
@@ -254,7 +268,7 @@ class CodexProfileLifecycle(unittest.TestCase):
         self.assertIn('got abc', out['call_write'])
         self.assertEqual(out['call_escalate'], 'approval policy is Never; reject command — you cannot ask for '
                                                'escalated permissions if the approval policy is Never')
-        self.assertEqual(out['call_unknown'], 'Unknown process id 7')
+        self.assertEqual(out['call_unknown'], 'write_stdin failed: Unknown process id 7')
         self.assertIn('Process running with session ID', out['call_background'])
         # The background `sleep 30` ended with the run: no process still runs in the capsule.
         import subprocess
@@ -263,7 +277,7 @@ class CodexProfileLifecycle(unittest.TestCase):
         started = [row for row in transcript if row['kind'] == 'tool_started']
         self.assertEqual(len(started), 8)
         launch = json.loads((run.private / 'learner-launch.json').read_text())
-        self.assertEqual(launch['learner_profile'], 'codex-0.160')
+        self.assertEqual(launch['learner_profile'], 'codex-0.160-direct')
         sent = transport.requests[0]['input']
         self.assertEqual(sent[0]['type'], 'additional_tools')
         self.assertEqual(sent[4]['content'][0]['text'], PROMPT)

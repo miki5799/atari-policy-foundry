@@ -11,11 +11,20 @@ ROUTE = 'siwc-responses-ws-v2'
 # contracts of earlier runs and the `minimal` profile keep `ROUTE`.
 CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
-# context and unified exec tools (`codex_context.py`, `unified_exec.py`); `minimal` is the
-# original short instructions and the single `capsule_shell` tool. Contracts without the
-# field (earlier runs) are `minimal`.
-PROFILES = ('codex-0.160', 'minimal')
+# context and the tools Codex 0.160 shows gpt-6.1-sol: code mode (`exec`, `wait`, run by the
+# pinned `codex-code-mode-host`, `code_mode.py`) and its direct-only tools. `codex-0.160-direct`
+# has the same instructions with the unified exec tools and `apply_patch` as direct function tools
+# (`unified_exec.py`). `minimal` is the original short instructions and the single
+# `capsule_shell` tool. Contracts without the field (earlier runs) are `minimal`.
+PROFILES = ('codex-0.160', 'codex-0.160-direct', 'minimal')
 DEFAULT_PROFILE = 'codex-0.160'
+CODEX_PROFILES = ('codex-0.160', 'codex-0.160-direct')
+# The tool surface of a Codex profile, recorded in the contract as `learner_tools`. Contracts of
+# the `codex-0.160` profile without the field (runs before code mode) had the direct unified exec
+# tools with the first `apply_patch` (`codex-0.160-direct-v1`: a whole-patch dry run, a 60 s
+# bound, Codex's error texts only for parse, duplicate and delete errors).
+LEARNER_TOOLS = {'codex-0.160': 'codex-0.160-code-mode-v1', 'codex-0.160-direct': 'codex-0.160-direct-v2'}
+LEGACY_TOOLS = 'codex-0.160-direct-v1'
 # Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
 # this field (earlier runs) ended at the first stream or connection failure.
 RETRIES = 'codex-0.160'
@@ -88,11 +97,23 @@ def profile(contract):
 
 
 def retries(learner_profile):
-    return CODEX_RETRIES if learner_profile == 'codex-0.160' else RETRIES
+    return CODEX_RETRIES if learner_profile in CODEX_PROFILES else RETRIES
 
 
 def route(learner_profile):
-    return CODEX_ROUTE if learner_profile == 'codex-0.160' else ROUTE
+    return CODEX_ROUTE if learner_profile in CODEX_PROFILES else ROUTE
+
+
+def learner_tools(contract):
+    """The contract's tool surface: `codex-0.160-code-mode-v1`, `codex-0.160-direct-v2`,
+    `codex-0.160-direct-v1` (earlier `codex-0.160` contracts) or None (`minimal`)."""
+    if profile(contract) not in CODEX_PROFILES:
+        return None
+    return contract.get('learner_tools', LEGACY_TOOLS)
+
+
+def code_mode(contract):
+    return learner_tools(contract) == LEARNER_TOOLS['codex-0.160']
 
 
 def limit(contract, name):
@@ -106,6 +127,13 @@ def limit(contract, name):
 def _tool_call(item, codex):
     """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
     arguments = item.get('arguments')
+    if codex == 'code':
+        from .code_mode import CALLS
+        namespace = item.get('namespace')
+        key = (None if namespace in (None, 'functions') else namespace, item.get('name'))
+        if CALLS.get(key) != 'function':
+            raise InvalidResponse('Invalid or nonserial function call')
+        return item['name'], arguments
     if codex:
         from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE
         if item.get('name') not in NAMES or item.get('namespace') not in (None, CODEX_NAMESPACE):
@@ -129,7 +157,8 @@ def _tool_call(item, codex):
 
 def next_action(response, used_call_ids, codex=False):
     """Validate the entire completed output before exposing any executable call:
-    (items, None) or (items, (call_id, tool name, command or raw arguments))."""
+    (items, None) or (items, (call_id, tool name, command or raw arguments)). `codex` is False
+    (`minimal`), True (`codex-0.160-direct`) or 'code' (`codex-0.160`)."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -157,16 +186,19 @@ def next_action(response, used_call_ids, codex=False):
                 raise InvalidResponse('Invalid or nonserial function call')
             action = (call_id, *_tool_call(item, codex))
         elif kind == 'custom_tool_call' and codex:
-            # Codex's freeform `apply_patch` (`codex-0.160` profile): the raw patch text is the input.
+            # Freeform tools: `apply_patch` (`codex-0.160-direct`) or `exec` (`codex-0.160`); the
+            # raw text is the input.
             from .patch_tool import NAME as PATCH
+            from .code_mode import PUBLIC_TOOL_NAME
             from .unified_exec import NAMESPACE as CODEX_NAMESPACE
-            call_id, patch = item.get('call_id'), item.get('input')
+            call_id, text = item.get('call_id'), item.get('input')
             if (action is not None or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
-                    or call_id in used_call_ids or not isinstance(patch, str) or item.get('name') != PATCH
+                    or call_id in used_call_ids or not isinstance(text, str)
+                    or item.get('name') != (PUBLIC_TOOL_NAME if codex == 'code' else PATCH)
                     or item.get('namespace') not in (None, CODEX_NAMESPACE)):
                 raise InvalidResponse('Invalid or nonserial custom tool call')
-            action = (call_id, PATCH, patch)
+            action = (call_id, item['name'], text)
         else:
             raise InvalidResponse('Unexpected output item type')
     return items, action
@@ -206,9 +238,12 @@ def request(contract, history, session, identity=None):
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
     pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
     Codex's `client_metadata` (`metadata.py`)."""
-    if profile(contract) == 'codex-0.160':
+    if profile(contract) in CODEX_PROFILES:
         from .codex_context import base_instructions
-        from .unified_exec import TOOLS
+        if code_mode(contract):
+            from .code_mode import TOOLS
+        else:
+            from .unified_exec import TOOLS
         instructions, tools = base_instructions(contract['model']), TOOLS
     else:
         instructions = INSTRUCTIONS
