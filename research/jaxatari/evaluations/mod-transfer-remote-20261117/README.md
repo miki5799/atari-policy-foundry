@@ -107,19 +107,79 @@ commit `adb85e78d015ecd86ecca6f906cae5f987df529f`):
   `mspacman/set_maze_2/v412` seed `100002525`: 330 decisions, return `620.0`;
   `mspacman/random_ghost_navigation/broad8_rollout` seed `100002514`: 5,680 decisions,
   return `34,300.0`).
-- **58/58 cross-platform (macOS arm64 vs GitHub Actions Ubuntu x86-64) full-episode parity**:
-  across the first six completed 20-seed evaluations on `ubuntu-24.04`
-  (`mod-transfer-oct27-mspacman-base-fixed0-rollout`: `13,945.0`;
-  `mod-transfer-oct27-mspacman-base-a3`: `7,395.0`;
-  `mod-transfer-oct27-mspacman-rgn-fixed0-rollout`: `56,257.5`;
-  `mod-transfer-oct27-mspacman-rgn-broad8-rollout`: `47,911.0`;
-  `mod-transfer-oct27-mspacman-rgn-v412`: `44,054.0`;
-  `mod-transfer-oct27-mspacman-rgn-broad8-free`: `41,823.0`), all **58 of 58**
-  episodes that had completed on local macOS on 27–28 October (38 in `base` and 20 in
-  `random_ghost_navigation`) produced **identical decision counts, native frames and
-  returns** on Linux x86-64, and all timed-out / unstarted seeds completed cleanly.
+- **199/199 cross-platform (macOS arm64 vs GitHub Actions Ubuntu x86-64) full-episode parity**:
+  across all 15 completed 20-seed evaluations on `ubuntu-24.04` (300 episodes total),
+  all **199 of 199** episodes that had previously completed on local macOS (`arm64`,
+  Python 3.12.14) produced **identical decision counts, native frames and returns** on
+  GitHub Actions Ubuntu (`x86_64`, Python 3.12.3), including stochastic
+  `random_ghost_navigation` and `early_bear` modded episodes, and all 300 episodes
+  finished with **0 execution failures and 0 policy timeouts**.
 
-## 3. Dynamic Local + Remote + Colab Queue
+## 3. Completed Remote Evaluations (15 / 15)
+
+| # | Evaluation ID | GitHub Actions Run | Primary Mean | Median | Min | Max | Ends (`natural` / `cap`) | Cross-Platform Parity |
+|---:|---|---|---:|---:|---:|---:|---|---|
+| 1 | `mod-transfer-oct27-mspacman-base-fixed0-rollout` | [`44111637866`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44111637866) | 13,945.0 | 15,455.0 | 4,260.0 | 28,550.0 | 20 / 0 | 19/19 |
+| 2 | `mod-transfer-oct27-mspacman-rgn-fixed0-rollout` | [`44111766562`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44111766562) | 56,257.5 | 57,270.0 | 30,240.0 | 85,720.0 | 20 / 0 | 5/5 |
+| 3 | `mod-transfer-oct27-mspacman-base-a3` | [`44113394176`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44113394176) | 7,395.0 | 6,370.0 | 2,380.0 | 14,360.0 | 20 / 0 | 19/19 |
+| 4 | `mod-transfer-oct27-mspacman-rgn-broad8-rollout` | [`44113428583`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44113428583) | 47,911.0 | 47,395.0 | 28,630.0 | 76,180.0 | 20 / 0 | 5/5 |
+| 5 | `mod-transfer-oct27-mspacman-rgn-v412` | [`44113466558`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44113466558) | 44,054.0 | 48,650.0 | 15,260.0 | 61,680.0 | 20 / 0 | 5/5 |
+| 6 | `mod-transfer-oct27-mspacman-rgn-broad8-free` | [`44113502762`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44113502762) | 41,823.0 | 40,945.0 | 5,940.0 | 77,520.0 | 20 / 0 | 5/5 |
+| 7 | `mod-transfer-oct27-mspacman-rgn-a3` | [`44114569033`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44114569033) | 74,089.0 | 65,035.0 | 35,100.0 | 176,220.0 | 20 / 0 | 5/5 |
+| 8 | `mod-transfer-oct27-mspacman-rgn-fixed0-free` | [`44115096511`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44115096511) | 142,149.0 | 87,795.0 | 51,700.0 | 633,680.0 | 18 / 2 | 5/5 |
+| 9 | `mod-transfer-oct27-frostbite-base-broad8-free` | [`44117888798`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44117888798) | 420,006.5 | 514,175.0 | 43,240.0 | 539,700.0 | 15 / 5 | 19/19 |
+| 10 | `mod-transfer-oct27-frostbite-base-broad8-rollout` | [`44117926107`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44117926107) | 488,493.5 | 535,025.0 | 59,540.0 | 728,810.0 | 20 / 0 | 18/18 |
+| 11 | `mod-transfer-oct27-frostbite-early-bear-broad8-rollout` | [`44118311552`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44118311552) | 547,571.5 | 529,455.0 | 418,210.0 | 681,170.0 | 20 / 0 | 18/18 |
+| 12 | `mod-transfer-oct27-frostbite-early-bear-v412` | [`44179853302`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44179853302) | 108,835.0 | 103,805.0 | 4,920.0 | 186,860.0 | 3 / 17 | 19/19 |
+| 13 | `mod-transfer-nov16-mspacman-rgn-a3` | [`44179883596`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44179883596) | 62,326.0 | 63,970.0 | 23,580.0 | 113,650.0 | 20 / 0 | 19/19 |
+| 14 | `mod-transfer-nov16-frostbite-early-bear-broad8-rollout` | [`44179912303`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44179912303) | 475,440.5 | 534,610.0 | 73,940.0 | 653,780.0 | 20 / 0 | 19/19 |
+| 15 | `mod-transfer-nov16-frostbite-early-bear-v412` | [`44179942326`](https://github.com/miki5799/atari-policy-foundry/actions/runs/44179942326) | 100,917.5 | 111,270.0 | 4,870.0 | 163,610.0 | 4 / 16 | 19/19 |
+
+## 4. Consolidated Primary Means Across Panels
+
+Descriptive means of raw returns over the 20 paired native seeds per panel (`(n cap)`
+marks episodes ending at the 800,000-native-frame horizon cap). Bold entries were
+completed remotely on `ubuntu-24.04` in this campaign; all other entries are retained
+from the original local runs without recomputation.
+
+### 27 October panels (54 / 54 groups complete)
+
+**Frostbite** (paired panel `100002488..100002507`)
+
+| Condition | fixed0 Free | fixed0 Rollout | broad8 Free | broad8 Rollout | v4.1.2 | A3-family |
+|---|---:|---:|---:|---:|---:|---:|
+| `base` | 147,585.5 (2 cap) | 66,278.0 (2 cap) | **420,006.5 (5 cap)** | **488,493.5** | 116,071.5 (16 cap) | 170,236.0 |
+| `left_igloo` | 462.0 | 131.0 | 160.0 | 160.0 | 160.0 | 169.5 |
+| `early_bear` | 77,673.5 (1 cap) | 132,033.0 (3 cap) | 333,969.0 (6 cap) | **547,571.5** | **108,835.0 (17 cap)** | 167,756.0 |
+
+**Ms. Pac-Man** (paired panel `100002510..100002529`)
+
+| Condition | fixed0 Free | fixed0 Rollout | broad8 Free | broad8 Rollout | v4.1.2 | A3-family |
+|---|---:|---:|---:|---:|---:|---:|
+| `base` | 13,515.5 | **13,945.0** | 9,378.0 | 24,162.5 | 13,456.5 | **7,395.0** |
+| `set_maze_1` | 17,159.0 | 15,240.5 | 10,205.5 | 47,001.5 | 14,610.0 | 8,662.5 |
+| `set_maze_2` | 8,555.0 | 10,905.5 | 7,996.5 | 14,100.5 | 9,373.0 | 6,694.0 |
+| `set_maze_3` | 7,533.5 | 9,196.0 | 5,144.0 | 9,729.0 | 8,085.5 | 6,825.5 |
+| `set_maze_4` | 26,437.0 | 18,748.0 | 15,252.5 | 25,922.0 | 11,206.0 | 26,865.0 |
+| `random_ghost_navigation` | **142,149.0 (2 cap)** | **56,257.5** | **41,823.0** | **47,911.0** | **44,054.0** | **74,089.0** |
+
+### 16 November follow-up panels (18 / 18 groups complete)
+
+**Frostbite subset** (paired panel `100002726..100002745`)
+
+| Condition | broad8 Free | broad8 Rollout | v4.1.2 |
+|---|---:|---:|---:|
+| `base` | 452,223.0 (3 cap) | 479,990.5 | 117,451.0 (18 cap) |
+| `early_bear` | 369,939.5 (5 cap) | **475,440.5** | **100,917.5 (16 cap)** |
+
+**Ms. Pac-Man subset** (paired panel `100002544..100002563`)
+
+| Condition | fixed0 Free | fixed0 Rollout | broad8 Free | broad8 Rollout | v4.1.2 | A3-family |
+|---|---:|---:|---:|---:|---:|---:|
+| `base` | 11,506.5 | 15,322.5 | 10,668.5 | 27,387.0 | 13,911.0 | 7,908.0 |
+| `random_ghost_navigation` | 132,419.5 (1 cap) | 55,307.5 | 45,117.5 | 45,782.0 | 46,030.0 | **62,326.0** |
+
+## 5. Dynamic Local + Remote + Colab Queue
 
 The canonical queue file is `.runs/_control/evaluation-queue.json` (protected by
 `flock` on `.runs/_control/evaluation-queue.json.lock`):

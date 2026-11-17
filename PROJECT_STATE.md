@@ -130,9 +130,12 @@ the old interpreter, see above).
   game modifications (`mods`, `#11`), and a dynamic `flock`-protected queue
   (`.runs/_control/evaluation-queue.json`, `tools/evaluate.py enqueue|pull|queue`,
   `#22`) shared across remote runners, idle local time windows (`--local-window`)
-  and a provider-neutral bundle adapter for Google Colab (`colab`). The remaining
-  Frostbite / Ms. Pac-Man mod-transfer evaluations are running through this queue
-  on `ubuntu-24.04` ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
+  and a provider-neutral bundle adapter for Google Colab (`colab`). All 15
+  remaining Frostbite / Ms. Pac-Man mod-transfer evaluations completed through
+  this queue on `ubuntu-24.04` with 0 failures and 199/199 bit-for-bit
+  cross-platform episode parity, completing all 54/54 groups of the 27 October
+  panels and all 18/18 groups of the 16 November follow-up panels
+  ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
   The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   analysis remains an unimplemented proposal.
 - **Backlog notes (15 November).**

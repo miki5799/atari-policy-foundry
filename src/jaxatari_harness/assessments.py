@@ -318,7 +318,7 @@ def execute(directory, *, remote=None, detach=False, rerun=False, evaluator=None
         if rerun:
             cmd.append('--rerun')
         out = subprocess.check_output(cmd, env=framework_environment(storage.install_root(), packaged=True), text=True)
-        return json.loads(out)
+        return json.loads(out[out.find('{'):])
     if remote:
         from .remote import remote_evaluator
         evaluator = remote_evaluator(remote, detach=detach)
