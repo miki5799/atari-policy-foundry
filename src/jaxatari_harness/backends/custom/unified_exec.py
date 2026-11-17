@@ -82,8 +82,12 @@ WRITE_STDIN = {
                                  '30000 ms; empty polls wait 5000-300000 ms by default.'),
         'max_output_tokens': _OUTPUT_TOKENS}, ['session_id']),
 }
-# Codex's Responses Lite form puts plain function tools into the `functions` namespace.
-TOOLS = [{'type': 'namespace', 'name': 'functions', 'description': '', 'tools': [EXEC_COMMAND, WRITE_STDIN]}]
+# Codex's Responses Lite form puts plain function tools and freeform tools into the `functions`
+# namespace (`create_tools_json_for_responses_lite`), in registration order: unified exec, then
+# `apply_patch` (`tools/spec_plan.rs`).
+from .patch_tool import TOOL as APPLY_PATCH  # noqa: E402
+TOOLS = [{'type': 'namespace', 'name': 'functions', 'description': '',
+          'tools': [EXEC_COMMAND, WRITE_STDIN, APPLY_PATCH]}]
 NAMESPACE = 'functions'
 NAMES = ('exec_command', 'write_stdin')
 

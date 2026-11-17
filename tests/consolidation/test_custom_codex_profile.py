@@ -68,7 +68,9 @@ class CodexProfileContract(unittest.TestCase):
         request = context.request(contract, history, 'session-fixture')
         listed, instructions, permissions, environment, prompt = request['input']
         self.assertEqual(listed['tools'], unified_exec.TOOLS)
-        self.assertEqual([t['name'] for t in listed['tools'][0]['tools']], ['exec_command', 'write_stdin'])
+        self.assertEqual([t['name'] for t in listed['tools'][0]['tools']], ['exec_command', 'write_stdin', 'apply_patch'])
+        patch_tool = listed['tools'][0]['tools'][2]
+        self.assertEqual((patch_tool['type'], patch_tool['format']['syntax']), ('custom', 'lark'))
         catalog = json.loads(codex_context.CATALOG.read_text())
         template = next(m for m in catalog['models'] if m['slug'] == 'gpt-6.1-sol')['model_messages']
         self.assertEqual(instructions['content'][0]['text'], template['instructions_template'])
@@ -137,6 +139,35 @@ class CodexProfileLifecycle(unittest.TestCase):
 
     def outputs(self, transcript):
         return {row['call_id']: row['model_history_output'] for row in transcript if row['kind'] == 'tool_result'}
+
+    def test_apply_patch_matches_codex_verification_and_output(self):
+        def patch(name, text):
+            return {'type': 'custom_tool_call', 'id': 'ctc_' + name, 'call_id': 'call_' + name,
+                    'name': 'apply_patch', 'status': 'completed', 'input': text}
+        ok = '*** Begin Patch\n*** Add File: notes/a.txt\n+one\n+two\n*** End Patch'
+        update = '*** Begin Patch\n*** Update File: notes/a.txt\n@@\n-two\n+three\n*** End Patch'
+        # The second hunk cannot match: Codex verifies first, so the first hunk is not applied either.
+        atomic = ('*** Begin Patch\n*** Add File: notes/b.txt\n+x\n*** Update File: notes/a.txt\n@@\n'
+                  '-missing\n+y\n*** End Patch')
+        transport = Scripted(response(patch('ok', ok)), response(patch('update', update)),
+                             response(patch('atomic', atomic)), response(patch('bad', 'not a patch')),
+                             response(patch('gone', '*** Begin Patch\n*** Delete File: gone.txt\n*** End Patch')),
+                             response(DONE))
+        run, result, transcript = self._run(compile_run(codex_config()), transport, 'patch')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+        out = self.outputs(transcript)
+        self.assertRegex(out['call_ok'], r'^Exit code: 0\nWall time: [0-9.]+ seconds\nOutput:\n'
+                                         r'Success. Updated the following files:\nA notes/a.txt\n$')
+        self.assertEqual((run.capsule / 'notes/a.txt').read_text(), 'one\nthree\n')
+        self.assertTrue(out['call_atomic'].startswith('apply_patch verification failed: Failed to find expected '
+                                                      f'lines in {run.capsule}/notes/a.txt'))
+        self.assertFalse((run.capsule / 'notes/b.txt').exists())
+        self.assertEqual(out['call_bad'], "apply_patch verification failed: invalid patch: The first line of "
+                                          "the patch must be '*** Begin Patch'")
+        self.assertEqual(out['call_gone'], f'apply_patch verification failed: Failed to read {run.capsule}/gone.txt: '
+                                           'No such file or directory (os error 2)')
+        later = transport.requests[1]['input']
+        self.assertEqual(later[-1]['type'], 'custom_tool_call_output')
 
     def test_run_ends_where_codex_would_compact(self):
         near = {'input_tokens': 244_000, 'output_tokens': 790, 'total_tokens': 244_790}  # +~30 for the tool output

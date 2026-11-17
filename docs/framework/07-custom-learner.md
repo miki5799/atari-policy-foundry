@@ -267,12 +267,30 @@ Under `codex-0.160`:
   Background sessions keep running and are drained while the model thinks,
   and all of them end at an accepted submission, the wall deadline or the end
   of the run.
+- **`apply_patch`** is Codex's freeform tool with its Lark grammar, listed
+  after `write_stdin` in the same namespace (`patch_tool.py`). The model sends
+  the patch text as a `custom_tool_call`; the result returns as a
+  `custom_tool_call_output`. The pinned Codex 0.160 executable applies it
+  (`codex --codex-run-as-apply-patch PATCH`, the Codex backend's executable,
+  checked by version and SHA-256 at preparation), so parsing, line matching and
+  the success text are Codex's own library. It runs in the capsule under the
+  capsule's Seatbelt profile, which additionally allows reading that one
+  executable. Like Codex, the learner verifies the whole patch before changing
+  anything: parse and update errors come from a dry run of the same executable
+  on copies of the targeted files in a private scratch directory, and duplicate
+  targets and unreadable delete targets are checked directly. A failed
+  verification returns `apply_patch verification failed: …` and changes no
+  file; a verified patch returns Codex's exec format (`Exit code`, `Wall time`,
+  `Output:`) truncated at 10,000 approximate tokens (`apply_patch.py`).
+  Remaining differences: with several faulty hunks the reported error can name
+  a different hunk than Codex; patches with absolute paths outside the capsule,
+  `..` or symbolic links skip the dry run and are applied directly, bounded by
+  the sandbox; one application is bounded by 60 s.
 
 Not reproduced: Codex's `code_mode_only` form for this model, in which the
 model writes JavaScript for a V8 `exec` tool that calls these tools
-(`tools.exec_command(...)`) and the `wait` tool, and the freeform
-`apply_patch` tool. The base instructions mention only `exec_command`, so the
-direct function tools match them. The tool limits
+(`tools.exec_command(...)`, `apply_patch`) and the `wait` tool. The base
+instructions mention only `exec_command`, so the direct tools match them. The tool limits
 `learner.limits.tool_seconds` and `tool_output_bytes` exist only for `minimal`.
 Codex has no cap on call arguments either, and the profile accepts any size
 (a NUL byte, which no process argument can carry, is still refused).

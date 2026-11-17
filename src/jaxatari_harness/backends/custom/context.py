@@ -156,6 +156,17 @@ def next_action(response, used_call_ids, codex=False):
                     or call_id in used_call_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
             action = (call_id, *_tool_call(item, codex))
+        elif kind == 'custom_tool_call' and codex:
+            # Codex's freeform `apply_patch` (`codex-0.160` profile): the raw patch text is the input.
+            from .patch_tool import NAME as PATCH
+            from .unified_exec import NAMESPACE as CODEX_NAMESPACE
+            call_id, patch = item.get('call_id'), item.get('input')
+            if (action is not None or item.get('status', 'completed') != 'completed'
+                    or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
+                    or call_id in used_call_ids or not isinstance(patch, str) or item.get('name') != PATCH
+                    or item.get('namespace') not in (None, CODEX_NAMESPACE)):
+                raise InvalidResponse('Invalid or nonserial custom tool call')
+            action = (call_id, PATCH, patch)
         else:
             raise InvalidResponse('Unexpected output item type')
     return items, action

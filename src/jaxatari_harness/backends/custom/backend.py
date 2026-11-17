@@ -11,7 +11,7 @@ from ...autonomous import LearnerOutcome
 from ...broker import write_json
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import context, metadata
+from . import apply_patch, context, metadata
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -124,8 +124,12 @@ class CustomBackend:
             path = bindir / name
             path.write_text(launcher)
             path.chmod(0o755)
+        codex = context.profile(recipe.contract) == 'codex-0.160'
+        # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`).
+        patcher = apply_patch.executable_identity() if codex else None
         profile = private / 'custom-learner.sb'
-        profile.write_text(sandbox_profile(capsule, identity, pty=context.profile(recipe.contract) == 'codex-0.160'))
+        profile.write_text(sandbox_profile(capsule, identity, pty=codex,
+                                           executables=(patcher['path'],) if patcher else ()))
         targets[-1].write_text('private sandbox probe')
         probe = None
         try:
@@ -140,10 +144,11 @@ class CustomBackend:
                 probe.close('probe_cleanup')
             targets[-1].unlink()
         write_json(private / 'learner-python-preflight.json', {
-            'identity': identity, 'profile_sha256': sha(profile),
+            'identity': identity, 'profile_sha256': sha(profile), 'apply_patch_executable': patcher,
             'source_paths_denied': len(targets), 'network_denied': True, 'native_frames': 0,
         })
         self.prepared = (recipe.sha256, capsule, private, profile, sha(profile), identity)
+        self.patcher_identity = patcher
 
     def run(self, recipe, capsule, private, broker):
         capsule, private = capsule.resolve(), private.resolve()
@@ -161,6 +166,8 @@ class CustomBackend:
             from .codex_context import opening
             history = opening(contract['model'], capsule, identity)
             self.unified = UnifiedExec(capsule, profile)
+            self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
+                                                  self.patcher_identity['path'])
         else:
             history = context.initial_history()
         # One fresh random session per run: provider cache affinity key, never account-derived.
@@ -218,7 +225,8 @@ class CustomBackend:
                                                        transcript, limits, broker)
                     if reason is not None:
                         break
-                    history.append({'type': 'function_call_output', 'call_id': call_id, 'output': delivered})
+                    kind = 'custom_tool_call_output' if codex and name == 'apply_patch' else 'function_call_output'
+                    history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     reason = 'request_limit'
         except TranscriptLimit:
             reason = 'transcript_limit'
@@ -359,26 +367,37 @@ class CustomBackend:
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         stop, raw, record = None, b'', {}
-        try:
-            pending, finish = self.unified.begin(name, self.unified.parse(name, arguments))
-        except ToolError as error:
-            delivered = str(error)
+        if name == 'apply_patch':
+            # Applied synchronously by the pinned Codex executable (`apply_patch.py`).
+            delivered, raw, record = self.patcher.apply(arguments)
         else:
-            def close(reason):
-                self._close_sessions()
-                return reason
-
-            broker.mailbox_tool_call = call_id
-            try:
-                stop, reason = _wait(pending, close, broker, self._pump)
-            finally:
-                broker.mailbox_tool_call = None
-            delivered, raw, record = finish(reason) if stop is None else (None, b'', {'stop': stop})
+            delivered, stop, raw, record = self._exec_call(name, arguments, call_id, broker)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
                           captured_b64=encoded_payload(raw[:4 * 1024**2]), model_history_output=delivered)
         broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=record.get('exit_code'), stop_reason=stop or record.get('stop'))
         return stop, delivered
+
+    def _exec_call(self, name, arguments, call_id, broker):
+        """One `exec_command` or `write_stdin` call: (model text, stop, captured bytes, record)."""
+        try:
+            pending, finish = self.unified.begin(name, self.unified.parse(name, arguments))
+        except ToolError as error:
+            return str(error), None, b'', {}
+
+        def close(reason):
+            self._close_sessions()
+            return reason
+
+        broker.mailbox_tool_call = call_id
+        try:
+            stop, reason = _wait(pending, close, broker, self._pump)
+        finally:
+            broker.mailbox_tool_call = None
+        if stop is not None:
+            return None, stop, b'', {'stop': stop}
+        delivered, raw, record = finish(reason)
+        return delivered, None, raw, record
 
     def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, broker):
         # A byte of captured stdout can expand to six escaped characters,
