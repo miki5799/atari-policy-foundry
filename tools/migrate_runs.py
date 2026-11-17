@@ -151,6 +151,7 @@ def apply(run):
     freeze_path.write_text(json.dumps(freeze, indent=2) + '\n')
     row = triage().get(str(run.relative_to(STORE))) or {}
     differences = row.get('learner_differences') or []
+    notes = list(notes) + list(row.get('attention_notes') or [])
     if notes or differences:
         text = '# Attention\n\nThis run was recorded before the current framework and migrated to its format.\n'
         if differences:
