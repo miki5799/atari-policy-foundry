@@ -53,8 +53,10 @@ identity again. The reservation holds only the random local registration
 identifier. Identity and token remain in the private setup.
 
 The first request points to the files of the fresh capsule. The route is
-`siwc-responses-ws-v3` for the `codex-0.160` profile and `siwc-responses-ws-v2`
-for `minimal` (and for earlier contracts). Each round sends one
+`siwc-responses-ws-v3` for the Codex profiles `codex-0.160` and
+`codex-0.160-direct` and `siwc-responses-ws-v2` for `minimal` (and for earlier
+contracts). Where this section says `codex-0.160`, it applies to both Codex
+profiles. Each round sends one
 `response.create` message over a WebSocket to
 `wss://api.openai.com/v1/responses` with `store: false`.
 
@@ -228,13 +230,23 @@ maps to `account_auth_rejected`, `http_rejected` or the provider error code.
 ### Learner profiles
 
 `learner.profile` selects what the model sees and which tools it has. The
-default `codex-0.160` gives the custom learner the same instructions, opening
-context and shell tools as Codex 0.160 in our Codex runs; `minimal` is the
-original short instructions with one `capsule_shell` tool. Contracts without
-the field (earlier runs) are `minimal`. The profile is an information-access
-condition and is recorded in the contract and `learner-launch.json`.
+profile is an information-access condition and is recorded in the contract and
+`learner-launch.json`; for the Codex profiles the contract also records the
+tool surface as `learner_tools`.
 
-Under `codex-0.160`:
+| Profile | `learner_tools` | Tools the model sees |
+|---|---|---|
+| `codex-0.160` (default) | `codex-0.160-code-mode-v1` | Codex 0.160's code mode for gpt-6.1-sol: `exec`, `wait`, `request_user_input_async`, `clock.sleep` |
+| `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools |
+| `minimal` | none | `capsule_shell` |
+
+Contracts without `learner.profile` (earlier runs) are `minimal`. Contracts of
+the `codex-0.160` profile without `learner_tools` predate code mode: they had
+the direct tools with the first `apply_patch` (`codex-0.160-direct-v1`, below)
+and run from their own source snapshot; the current backend refuses to start
+them.
+
+Both Codex profiles share the prompt:
 
 - **Base instructions** are the pinned catalog's `instructions_template` for
   the model (21,769 characters for gpt-6.1-sol), the text Codex sent in our
@@ -249,51 +261,128 @@ Under `codex-0.160`:
   run `s1-b1-seaquest-free-20261116-a02`, these texts equal what Codex sent
   there, except that the shell is `/bin/zsh` instead of Codex's bundled zsh
   and Codex's internal helper path is absent.
-- **Tools** are Codex's unified exec function tools `exec_command` and
-  `write_stdin` with Codex's descriptions and parameters, in the `functions`
-  namespace as in Codex's Responses Lite form (`unified_exec.py`). A command
-  runs as `zsh -lc` under the capsule's Seatbelt profile with Codex's
-  environment additions (`NO_COLOR`, `TERM=dumb`, pagers set to `cat`, …). It
-  returns once it exits or after `yield_time_ms` (default 10 s, 0.25-30 s); a
-  command still running keeps its session, and `write_stdin` polls it or, with
-  `tty: true`, writes to its terminal (empty polls wait 5-300 s). At most 64
-  sessions exist; the least recently used one is ended first. Output reaches
-  the model as Codex's plain-text response (chunk ID, wall time, exit code or
-  session ID, original token count) and is middle-truncated at
-  `max_output_tokens` (default and cap 10,000 approximate tokens of 4 bytes).
-  A session buffers at most 1 MiB per collection, keeping head and tail.
-  Invalid arguments, unknown session IDs and requests for escalated
-  permissions return Codex's error text to the model; nothing is executed.
-  Background sessions keep running and are drained while the model thinks,
-  and all of them end at an accepted submission, the wall deadline or the end
-  of the run.
-- **`apply_patch`** is Codex's freeform tool with its Lark grammar, listed
-  after `write_stdin` in the same namespace (`patch_tool.py`). The model sends
-  the patch text as a `custom_tool_call`; the result returns as a
-  `custom_tool_call_output`. The pinned Codex 0.160 executable applies it
-  (`codex --codex-run-as-apply-patch PATCH`, the Codex backend's executable,
-  checked by version and SHA-256 at preparation), so parsing, line matching and
-  the success text are Codex's own library. It runs in the capsule under the
-  capsule's Seatbelt profile, which additionally allows reading that one
-  executable. Like Codex, the learner verifies the whole patch before changing
-  anything: parse and update errors come from a dry run of the same executable
-  on copies of the targeted files in a private scratch directory, and duplicate
-  targets and unreadable delete targets are checked directly. A failed
-  verification returns `apply_patch verification failed: …` and changes no
-  file; a verified patch returns Codex's exec format (`Exit code`, `Wall time`,
-  `Output:`) truncated at 10,000 approximate tokens (`apply_patch.py`).
-  Remaining differences: with several faulty hunks the reported error can name
-  a different hunk than Codex; patches with absolute paths outside the capsule,
-  `..` or symbolic links skip the dry run and are applied directly, bounded by
-  the sandbox; one application is bounded by 60 s.
 
-Not reproduced: Codex's `code_mode_only` form for this model, in which the
-model writes JavaScript for a V8 `exec` tool that calls these tools
-(`tools.exec_command(...)`, `apply_patch`) and the `wait` tool. The base
-instructions mention only `exec_command`, so the direct tools match them. The tool limits
-`learner.limits.tool_seconds` and `tool_output_bytes` exist only for `minimal`.
-Codex has no cap on call arguments either, and the profile accepts any size
-(a NUL byte, which no process argument can carry, is still refused).
+#### Code mode (`codex-0.160`)
+
+The catalog gives gpt-6.1-sol `tool_mode: code_mode_only`, so Codex 0.160
+offers the model JavaScript instead of shell tools. Under our Codex backend's
+configuration it lists, in the `functions` namespace, the freeform tool `exec`
+(Lark grammar with an optional first-line `// @exec:` pragma), the function
+tools `wait` and `request_user_input_async`, and a `clock` namespace with
+`sleep` (`code_mode.py`). A script calls the nested tools `apply_patch`,
+`exec_command`, `view_image`, `write_stdin` and `clock__curr_time` on the
+global `tools` object; the `exec` description declares them in TypeScript.
+`exec_command` has no `login` parameter, because our Codex runs set
+`allow_login_shell=false`; commands run as `zsh -c` and `login: true` is
+rejected with Codex's message. A unit test runs the pinned Codex 0.160
+executable against a loopback provider with the Codex backend's flags (the
+network outside localhost denied by Seatbelt, no account) and requires its
+listed tools and the nested tool metadata (`ALL_TOOLS`) to equal ours.
+
+Scripts run in Codex's own runtime: the `codex-code-mode-host` executable of
+the pinned 0.160.0 release, checked by SHA-256 next to the pinned `codex`
+executable (`code_mode_host.py`). The learner is the host's client, as Codex
+is: it starts one host per run, negotiates protocol version 1 over
+length-prefixed JSON frames on the host's stdin and stdout, opens one session
+and sends each `exec` call as an execute request with the nested tool
+definitions. The host returns the script's output when it completes, fails,
+or yields (after `yield_time_ms`, default 30 s, or at `yield_control()`); a
+yielded cell keeps running and `wait` (default 10 s) collects more output or,
+with `terminate: true`, stops it. Nested tool calls arrive as delegate
+requests and run concurrently, also while the model thinks; each is answered
+with Codex's code-mode result or rejected with Codex's error text, which the
+script receives as a rejected promise. `exec_command` and `write_stdin` return
+Codex's result object (`chunk_id`, `wall_time_seconds`, `exit_code` or
+`session_id`, `original_token_count`, `output`; output is truncated only when
+the call sets `max_output_tokens`), `apply_patch` returns `{}`, `curr_time`
+the UTC time. `notify()` adds an extra `exec` output to the history after the
+current step, as Codex injects it.
+
+The `exec` and `wait` results reach the model as Codex formats them: a header
+`Script completed|failed|terminated` or `Script running with cell ID N`, the
+host's wall time and `Output:`, then the script's text items, middle-truncated
+together to `max_output_tokens` (default 10,000), `Script error:` with the
+error text after a failure, and the history truncation of 12,000 tokens that
+Codex applies to every tool output. A pragma or empty-input error returns
+Codex's message alone. `clock.sleep` returns `Wall time: … seconds` and `Sleep
+completed.` (or `interrupted by new input.` when a notification arrives);
+`request_user_input_async` returns `{"accepted":true}` and reaches no one.
+
+Codex starts the host as an unsandboxed child. Here it runs under a
+deny-default Seatbelt profile: it may execute and read only its own file, read
+the root directory entry, the metadata of `/etc/localtime` (so scripts see the
+local time zone, as under Codex) and sysctl values; it has no other file
+access, no network and cannot start processes. V8's JIT needs no further
+permission. The script reaches the capsule only through the nested tools,
+which run under the capsule profile like every tool. The transcript records
+each nested call (`nested_tool_result`) with its cell and runtime call IDs.
+
+#### Direct tools (`codex-0.160-direct`)
+
+The unified exec function tools `exec_command` and `write_stdin` with Codex's
+descriptions and parameters and the freeform `apply_patch`, in the `functions`
+namespace as in Codex's Responses Lite form (`unified_exec.py`,
+`patch_tool.py`). This is not what Codex shows gpt-6.1-sol; Codex's own direct
+form for this model would also list `request_user_input_async`, `view_image`
+and the `clock` tools. The profile keeps the `login` parameter and runs
+`zsh -lc` by default, as introduced. A command runs under the capsule's
+Seatbelt profile with Codex's environment additions (`NO_COLOR`, `TERM=dumb`,
+pagers set to `cat`, …). It returns once it exits or after `yield_time_ms`
+(default 10 s, 0.25-30 s); a command still running keeps its session, and
+`write_stdin` polls it or, with `tty: true`, writes to its terminal (empty
+polls wait 5-300 s). At most 64 sessions exist; the least recently used one is
+ended first. Output reaches the model as Codex's plain-text response (chunk
+ID, wall time, exit code or session ID, original token count) and is
+middle-truncated at `max_output_tokens` (default and cap 10,000 approximate
+tokens of 4 bytes). A session buffers at most 1 MiB per collection, keeping
+head and tail with Codex's omission marker between them. Invalid arguments
+return serde's message as Codex does (``failed to parse function arguments:
+missing field `cmd` at line 1 column 2``), unknown session IDs `write_stdin
+failed: Unknown process id N`, and requests for escalated permissions Codex's
+rejection; nothing is executed. Background sessions keep running and are
+drained while the model thinks, and all of them end at an accepted
+submission, the wall deadline or the end of the run. Code mode uses the same
+sessions.
+
+#### `apply_patch` (both Codex profiles)
+
+The pinned Codex 0.160 executable applies patches, invoked under the name
+`apply_patch` (its arg0 entry, reading the patch from stdin) under the
+capsule's Seatbelt profile, which additionally allows reading that one
+executable and its entry link (`apply_patch.py`). Parsing, line matching, the
+update errors and the success text are therefore Codex's own library. Like
+Codex, the learner verifies the whole patch before changing anything: a parse
+error comes from a run of the same executable in an empty private scratch
+directory; then every hunk is checked in order against the files as they are
+before the patch, and the first failure is reported: a repeated target, an
+unreadable delete target, or an update that does not apply, the last from a
+run of the executable on a scratch copy of that one file. The copies are read
+by a process under the capsule profile, so verification sees exactly what the
+model may read and cannot reveal protected files. A failed verification
+returns `apply_patch verification failed: …` and changes no file. A verified
+patch is applied in the capsule without a time limit; the direct tool returns
+Codex's exec format (`Exit code`, `Wall time`, `Output:`), code mode `{}`, and
+a nonzero exit becomes the error text. The first `apply_patch`
+(`codex-0.160-direct-v1`) instead dry-ran the whole patch at once, checked
+repeated targets and delete targets after it, and bounded each run by 60 s;
+with several faulty hunks it could name a different hunk than Codex.
+
+#### Remaining differences from Codex 0.160
+
+- History items carry no item IDs; Codex adds IDs to the items it records
+  (for example `ctco_…` on tool outputs and `msg_…` on its opening messages).
+- `view_image` returns the file as Codex's data URL but reads it in the
+  capsule only, and the image is not resized when it enters the history.
+- serde's messages are restated for the fields of these tools; malformed
+  `request_user_input_async` questions and pragmas with invalid JSON use this
+  harness's wording after Codex's prefix.
+- Unknown-cell and transport failures of the host use Codex's texts where
+  they are known; the host's 60 s transport deadline is not applied.
+
+The tool limits `learner.limits.tool_seconds` and `tool_output_bytes` exist
+only for `minimal`. Codex has no cap on call arguments either, and the Codex
+profiles accept any size (a NUL byte in direct function arguments, which no
+process argument can carry, is still refused).
 
 The `minimal` tool is `capsule_shell` in the namespace `capsule`. It accepts
 `command: string` (at most 64 KiB) and runs `/bin/sh -c` with an explicit
@@ -311,7 +400,7 @@ work of the backend and then captures the selected policy in the private area.
 | `tool_output_bytes` | 48 KiB | Captured combined shell output |
 | `transcript_bytes` | 64 MiB | Private JSONL evidence per run |
 
-Like Codex 0.160, the `codex-0.160` profile has none of these six limits, and
+Like Codex 0.160, the Codex profiles have none of these six limits, and
 the contract does not carry them; configuring one is refused. A response of any
 size is received. Two bounds remain because they protect the host and not the
 model loop. The private transcript is capped at 256 MiB, the ceiling of the
@@ -371,6 +460,10 @@ retry classification and delays, retry after a silently dropped idle connection
 and after a stalled stream, and for `codex-0.160` the request metadata, the
 warm-up and its failure, the sticky token, the HTTPS transport against a
 loopback server, the fallback decisions and the 401 replacement. The
+[code-mode checks](../../tests/consolidation/test_custom_code_mode.py) run the
+pinned host under its Seatbelt profile (framing, concurrent nested calls,
+notifications, yield and wait), a scripted run through every code-mode tool,
+and the comparison with the pinned Codex executable described above. The
 [study draft](../../research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
 describes the next research comparison. Still open live: the quota assignment,
 model and tool compatibility, the acceptance on `api.openai.com/v1/responses` of
@@ -378,4 +471,5 @@ the route `v3` additions (`client_metadata` and its keys, the Codex upgrade
 headers, the `generate: false` warm-up response and the `x-codex-turn-state`
 token), the HTTPS transport with the Responses Lite request, whether a refresh
 or the 401 replacement is permitted at the moment of a rejection, the cache-hit
-rate of the final contract, context capacity and reliable policy generation.
+rate of the final contract, context capacity and reliable policy generation,
+and the model's use of code mode through this route.
