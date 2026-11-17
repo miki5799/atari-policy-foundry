@@ -1,8 +1,18 @@
 """The complete model-facing logical request, independent of launch credentials and transport framing."""
 import json
 import re
+import uuid
 
-ROUTE = 'siwc-responses-ws-v1'
+ROUTE = 'siwc-responses-ws-v2'
+# Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
+# context and unified exec tools (`codex_context.py`, `unified_exec.py`); `minimal` is the
+# original short instructions and the single `capsule_shell` tool. Contracts without the
+# field (earlier runs) are `minimal`.
+PROFILES = ('codex-0.160', 'minimal')
+DEFAULT_PROFILE = 'codex-0.160'
+# Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
+# this field (earlier runs) ended at the first stream or connection failure.
+RETRIES = 'codex-0.160'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -11,6 +21,10 @@ LIMITS = {
     'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
     'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
 }
+# Codex 0.160 has neither a request count limit nor a request size limit; its context is
+# bounded by the model's token window (`codex_context.compaction_limit`). The `codex-0.160`
+# profile therefore has neither; `minimal` contracts keep both.
+NOT_IN_CODEX = ('requests', 'request_bytes')
 
 INSTRUCTIONS = (
     'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '
@@ -53,8 +67,36 @@ def decode(payload):
         raise InvalidResponse('Invalid response JSON') from error
 
 
-def next_action(response, used_call_ids):
-    """Validate the entire completed output before exposing any executable call."""
+def profile(contract):
+    return contract.get('learner_profile', 'minimal')
+
+
+def _tool_call(item, codex):
+    """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
+    arguments = item.get('arguments')
+    if codex:
+        from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE
+        if item.get('name') not in NAMES or item.get('namespace') not in (None, CODEX_NAMESPACE):
+            raise InvalidResponse('Invalid or nonserial function call')
+        if len(arguments.encode()) > COMMAND_BYTES or '\x00' in arguments:
+            raise InvalidResponse('Invalid function arguments')
+        return item['name'], arguments
+    if item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE:
+        raise InvalidResponse('Invalid or nonserial function call')
+    try:
+        args = decode(arguments.encode())
+        command = args.get('command') if isinstance(args, dict) and set(args) == {'command'} else None
+        if (not isinstance(command, str) or not command.strip() or '\x00' in command
+                or len(command.encode()) > COMMAND_BYTES):
+            raise InvalidResponse('Invalid shell command')
+    except UnicodeError as error:
+        raise InvalidResponse('Invalid function argument encoding') from error
+    return item['name'], command
+
+
+def next_action(response, used_call_ids, codex=False):
+    """Validate the entire completed output before exposing any executable call:
+    (items, None) or (items, (call_id, tool name, command or raw arguments))."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -76,20 +118,11 @@ def next_action(response, used_call_ids):
                 raise InvalidResponse('Invalid assistant message')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
-            if (action is not None or item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE
-                    or item.get('status', 'completed') != 'completed'
+            if (action is not None or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
                     or call_id in used_call_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
-            try:
-                args = decode(arguments.encode())
-                command = args.get('command') if isinstance(args, dict) and set(args) == {'command'} else None
-                if (not isinstance(command, str) or not command.strip() or '\x00' in command
-                        or len(command.encode()) > COMMAND_BYTES):
-                    raise InvalidResponse('Invalid shell command')
-            except UnicodeError as error:
-                raise InvalidResponse('Invalid function argument encoding') from error
-            action = call_id, command
+            action = (call_id, *_tool_call(item, codex))
         else:
             raise InvalidResponse('Unexpected output item type')
     return items, action
@@ -109,12 +142,37 @@ def initial_history():
     return [{'role': 'user', 'content': 'Begin the policy discovery task in the capsule.'}]
 
 
+def _prefix(instructions, tools, session):
+    """Codex 0.160's Responses Lite prefix (`client.rs` `build_responses_request`): the tools as
+    an `additional_tools` developer item and the base instructions as a developer message,
+    each with an ID derived from the session and its own content, instead of the
+    `tools` and `instructions` fields."""
+    namespace = uuid.uuid5(uuid.NAMESPACE_OID, session)
+    listed = json.dumps(tools, separators=(',', ':'))
+    items = [{'type': 'additional_tools', 'id': f'at_{uuid.uuid5(namespace, listed)}',
+              'role': 'developer', 'tools': tools}]
+    if instructions:
+        items.append({'type': 'message', 'id': f'msg_{uuid.uuid5(namespace, instructions)}', 'role': 'developer',
+                      'content': [{'type': 'input_text', 'text': instructions}]})
+    return items
+
+
 def request(contract, history, session):
+    """The request fields Codex 0.160 sends for a `use_responses_lite` model with
+    `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
+    pinned catalog). Codex's `client_metadata` and its `generate: false` warm-up are omitted."""
+    if profile(contract) == 'codex-0.160':
+        from .codex_context import base_instructions
+        from .unified_exec import TOOLS
+        instructions, tools = base_instructions(contract['model']), TOOLS
+    else:
+        instructions = INSTRUCTIONS
+        tools = [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
+                  'tools': [TOOL]}]
     return {
-        'model': contract['model'], 'instructions': INSTRUCTIONS, 'input': history,
-        'tools': [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
-                   'tools': [TOOL]}],
-        'parallel_tool_calls': False, 'tool_choice': 'auto', 'store': False,
-        'reasoning': {'effort': contract['reasoning_effort']},
+        'model': contract['model'], 'input': [*_prefix(instructions, tools, session), *history],
+        'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
+        'reasoning': {'effort': contract['reasoning_effort'], 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
+        'text': {'verbosity': 'low'},
     }

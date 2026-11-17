@@ -1,6 +1,7 @@
 """A serial model/action loop on the existing autonomous broker lifecycle."""
 from pathlib import Path
 import hashlib
+import itertools
 import shlex
 import sys
 import time
@@ -11,8 +12,10 @@ from ...broker import write_json
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import context
+from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
-from .events import completed_response, response_usage
+from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
+                     response_usage, retry_delay, retry_kind)
 from .transport import Exchange, ResponsesAPI, WIRE_SLACK
 
 
@@ -37,8 +40,9 @@ print('sandbox probe ok')
 '''
 
 
-def _wait(pending, stop, broker):
-    """Pump the broker on its owning thread while another process is pending."""
+def _wait(pending, stop, broker, tick=None):
+    """Pump the broker on its owning thread while another process is pending. `tick` keeps
+    background unified exec sessions drained meanwhile."""
     closed = False
     stop_reason = None
     result = None
@@ -64,6 +68,8 @@ def _wait(pending, stop, broker):
     try:
         while not closed:
             checkpoint()
+            if tick is not None and not closed:
+                tick()
             if not closed and not broker.poll_once():
                 time.sleep(.005)
         return stop_reason, result
@@ -72,6 +78,16 @@ def _wait(pending, stop, broker):
         broker.learner_checkpoint = None
         if not closed:
             close('coordinator_error')
+
+
+class _Delay:
+    """A retry backoff that keeps pumping the broker like any other pending exchange."""
+
+    def __init__(self, seconds):
+        self.end = time.monotonic() + seconds
+
+    def poll(self):
+        return True if time.monotonic() >= self.end else None
 
 
 class CustomBackend:
@@ -83,6 +99,7 @@ class CustomBackend:
         self.synthetic = transport is not None
         self.transport = transport if self.synthetic else ResponsesAPI(registration)
         self.prepared = None
+        self.unified = None
 
     def prepare(self, recipe, capsule, private):
         self.prepared = None
@@ -106,7 +123,7 @@ class CustomBackend:
             path.write_text(launcher)
             path.chmod(0o755)
         profile = private / 'custom-learner.sb'
-        profile.write_text(sandbox_profile(capsule, identity))
+        profile.write_text(sandbox_profile(capsule, identity, pty=context.profile(recipe.contract) == 'codex-0.160'))
         targets[-1].write_text('private sandbox probe')
         probe = None
         try:
@@ -137,37 +154,57 @@ class CustomBackend:
             raise ValueError('custom learner sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        history = context.initial_history()
+        codex = context.profile(contract) == 'codex-0.160'
+        if codex:
+            from .codex_context import opening
+            history = opening(contract['model'], capsule, identity)
+            self.unified = UnifiedExec(capsule, profile)
+        else:
+            history = context.initial_history()
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
         used_calls = set()
         attempt = 0
         terminal = broker._admit_telemetry(1)
         write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
+            'model_retries': contract['model_retries'], 'learner_profile': context.profile(contract),
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
         try:
             with Transcript(private, limits['transcript_bytes']) as transcript:
                 reason = 'request_limit'
-                for index in range(1, limits['requests'] + 1):
+                # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
+                indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
+                if codex:
+                    from .codex_context import compaction_limit, context_tokens
+                    context_limit = compaction_limit(contract['model'])
+                self.last_total_tokens = 0
+                for index in indexes:
                     if time.time() >= broker.deadline:
                         reason = 'wall_deadline'
                         break
+                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[-1:]) >= context_limit:
+                        # Where Codex 0.160 would compact before its next request.
+                        reason = 'context_window_limit'
+                        break
                     body = context.wire(context.request(contract, history, session))
-                    if len(body) > limits['request_bytes']:
+                    if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
                     reason, items, action = self._model(body, session, index, transcript, limits, broker, used_calls)
                     attempt = index
                     if reason is not None:
                         break
-                    call_id, command = action
+                    call_id, name, payload = action
                     used_calls.add(call_id)
                     history.extend(items)
                     if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
                         raise ValueError('custom learner tool runtime changed')
-                    reason, delivered = self._tool(capsule, profile, command, call_id, attempt,
-                                                   transcript, limits, broker)
+                    if codex:
+                        reason, delivered = self._unified(name, payload, call_id, attempt, transcript, broker)
+                    else:
+                        reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
+                                                       transcript, limits, broker)
                     if reason is not None:
                         break
                     history.append({'type': 'function_call_output', 'call_id': call_id, 'output': delivered})
@@ -178,6 +215,7 @@ class CustomBackend:
             broker.poison_telemetry(error)
             raise
         finally:
+            self._close_sessions()
             self.transport.close()
         submission = broker.finish_request
         broker._telemetry_event('custom_learner_stopped', admission=terminal, boundary='coordinator_run',
@@ -190,13 +228,43 @@ class CustomBackend:
                               reason == 'wall_deadline', stop_reason=reason)
 
     def _model(self, body, session, attempt, transcript, limits, broker, used_calls):
+        """One model request with Codex 0.160's retry policy. A retryable failure sends the
+        same full request again after Codex's backoff, on a new connection because a failed
+        one is never continued. Tools run only after a completed response, so a retry never
+        repeats a game effect; each try is its own transcript and telemetry attempt."""
+        stream_retries = connection_retries = try_number = 0
+        while True:
+            try_number += 1
+            stop, reason, items, action, exchange = self._model_try(
+                body, session, attempt, try_number, transcript, limits, broker, used_calls)
+            if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
+                return stop or reason, items, action
+            kind = retry_kind(exchange)
+            if kind == CONNECTION:
+                connection_retries += 1
+                delay = connection_delay(connection_retries)
+            elif kind == STREAM and stream_retries < STREAM_MAX_RETRIES:
+                stream_retries += 1
+                delay = retry_delay(exchange, stream_retries)
+            else:
+                return reason, None, None
+            if time.time() + delay >= broker.deadline:
+                return reason, None, None
+            transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
+                              retry_kind=kind, stream_retries=stream_retries,
+                              connection_retries=connection_retries, delay_seconds=round(delay, 3))
+            stop, _ = _wait(_Delay(delay), lambda why: None, broker)
+            if stop is not None:
+                return stop, None, None
+
+    def _model_try(self, body, session, attempt, try_number, transcript, limits, broker, used_calls):
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(limits['response_bytes']) + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'attempt': 1}
+        correlation = {'request_id': f'custom-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
         # request record fixes the logical full request by size and digest.
-        transcript.append('model_request', attempt=attempt, correlation=correlation, request_bytes=len(body),
-                          request_sha256=hashlib.sha256(body).hexdigest())
+        transcript.append('model_request', attempt=attempt, try_number=try_number, correlation=correlation,
+                          request_bytes=len(body), request_sha256=hashlib.sha256(body).hexdigest())
         broker._telemetry_event('request_started', admission=lease, boundary='http_attempt',
             correlation=correlation, input_utf8_bytes=len(body), observation='transport_dispatch_requested')
         time_left = broker.deadline - time.time()
@@ -211,21 +279,27 @@ class CustomBackend:
             else:
                 def cancel(reason):
                     pending.close()
+                    self._close_sessions()  # background unified exec work ends with the learner's turn
                     return Exchange('transport_interrupted', sent=getattr(pending, 'sent', b''))
 
-                stop, exchange = _wait(pending, cancel, broker)
+                stop, exchange = _wait(pending, cancel, broker, self._pump)
         response, reason = completed_response(exchange, limits['response_bytes'])
         items = action = None
         if stop is None and reason is None:
             try:
-                items, action = context.next_action(response, used_calls)
+                items, action = context.next_action(response, used_calls,
+                                                    codex=self.unified is not None)
                 if action is None:
                     reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
         payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
         observed_usage = response_usage(response, self.synthetic)
-        transcript.append('model_exchange', attempt=attempt, transport_outcome=exchange.outcome,
+        if items is not None:
+            total = ((response or {}).get('usage') or {}).get('total_tokens')
+            self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
+        transcript.append('model_exchange', attempt=attempt, try_number=try_number,
+            transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
@@ -234,7 +308,50 @@ class CustomBackend:
         broker._telemetry_event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
-        return stop or reason, items, action
+        return stop, reason, items, action, exchange
+
+    def _pump(self):
+        if self.unified is not None:
+            self.unified.pump()
+
+    def _close_sessions(self):
+        if self.unified is not None:
+            self.unified.close()
+
+    def _unified(self, name, arguments, call_id, attempt, transcript, broker):
+        """One Codex unified exec call. A running command keeps its session between calls;
+        every session ends at an accepted submission, the wall deadline or the end of the run."""
+        transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
+        lease = broker._admit_telemetry(2)
+        correlation = {'request_id': f'custom-model-{attempt}', 'tool_call_id': call_id}
+        transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=arguments)
+        broker._telemetry_event('custom_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        if time.time() >= broker.deadline:
+            transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
+            broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+                correlation=correlation, stop_reason='wall_deadline')
+            return 'wall_deadline', None
+        stop, raw, record = None, b'', {}
+        try:
+            pending, finish = self.unified.begin(name, self.unified.parse(name, arguments))
+        except ToolError as error:
+            delivered = str(error)
+        else:
+            def close(reason):
+                self._close_sessions()
+                return reason
+
+            broker.mailbox_tool_call = call_id
+            try:
+                stop, reason = _wait(pending, close, broker, self._pump)
+            finally:
+                broker.mailbox_tool_call = None
+            delivered, raw, record = finish(reason) if stop is None else (None, b'', {'stop': stop})
+        transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
+                          captured_b64=encoded_payload(raw[:4 * 1024**2]), model_history_output=delivered)
+        broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+            correlation=correlation, exit_code=record.get('exit_code'), stop_reason=stop or record.get('stop'))
+        return stop, delivered
 
     def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, broker):
         # A byte of captured stdout can expand to six escaped characters,

@@ -34,7 +34,9 @@ class FakeProvider:
     """Accepts WebSocket upgrades and answers each client message from a script.
 
     `script` holds one list of actions per received message (across connections):
-    ('send', event, fragments, ping), ('close',) for a close frame, ('drop',) for a cut socket.
+    ('send', event, fragments, ping), ('close',) for a close frame, ('drop',) for a cut socket,
+    ('vanish',) to drop the connection silently: nothing reaches the idle client, and the next
+    message it sends on that connection is answered by a reset (the 23:27 live observation).
     """
 
     def __init__(self, script, reject=None):
@@ -91,6 +93,7 @@ class FakeProvider:
                           f'Sec-WebSocket-Accept: {accept}\r\n\r\n').encode())
             self.connections += 1
             number = self.connections
+            vanished = False
             while True:
                 first, second = self._read(sock, 2)
                 size = second & 127
@@ -106,6 +109,10 @@ class FakeProvider:
                 if opcode in (8, 10):
                     continue
                 self.messages.append((number, json.loads(data)))
+                if vanished:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
+                    sock.close()
+                    return
                 actions = self.script.pop(0) if self.script else []
                 for action in actions:
                     if action[0] == 'send':
@@ -114,6 +121,8 @@ class FakeProvider:
                         sock.sendall(b'\x88\x02\x03\xe8')
                     elif action[0] == 'idle_ping':  # a keepalive while the client has nothing in flight
                         Timer(action[1], lambda s=sock: s.sendall(self._frame(9, b'keepalive'))).start()
+                    elif action[0] == 'vanish':
+                        vanished = True
                     elif action[0] == 'drop':
                         sock.close()
                         return
@@ -188,9 +197,9 @@ class WebSocketTransport(Account, unittest.TestCase):
         self.assertEqual((handshake['authorization'], handshake['session-id']), ('Bearer ' + TOKEN, SESSION))
         self.assertEqual(handshake['openai-beta'], 'responses_websockets=2026-02-06')
         sent = server.messages[0][1]
-        self.assertEqual((sent['type'], sent['input'], sent['prompt_cache_key']), ('response.create', history, SESSION))
+        self.assertEqual((sent['type'], sent['input'][2:], sent['prompt_cache_key']), ('response.create', history, SESSION))
         self.assertNotIn('previous_response_id', sent)
-        self.assertNotIn('stream', sent)
+        self.assertIs(sent['stream'], True)
         self.assertEqual(json.loads(one.sent), sent)
         events = [json.loads(line) for line in one.payload.splitlines()]
         self.assertEqual([e['type'] for e in events], ['response.output_text.delta', 'response.completed'])
@@ -205,7 +214,7 @@ class WebSocketTransport(Account, unittest.TestCase):
         three = self.exchange(api, request_body(history, effort='high'))
         self.assertEqual((three.connection, three.incremental), ('reused', False))
         sent = server.messages[2][1]
-        self.assertEqual(sent['input'], history)
+        self.assertEqual(sent['input'][2:], history)
         self.assertNotIn('previous_response_id', sent)
         self.assertEqual(len(server.handshakes), 1)
 
@@ -237,7 +246,7 @@ class WebSocketTransport(Account, unittest.TestCase):
         history += [first, {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'ok'}]
         two = self.exchange(api, request_body(history))
         self.assertEqual((two.connection, two.incremental), ('opened', False))
-        self.assertEqual(server.messages[1][1]['input'], history)
+        self.assertEqual(server.messages[1][1]['input'][2:], history)
         self.assertNotIn('previous_response_id', server.messages[1][1])
         self.assertEqual(len(server.handshakes), 2)
         self.save('synthetic-renewed-token')
@@ -336,8 +345,7 @@ class WebSocketRun(Account, unittest.TestCase):
 
     def test_disconnect_and_oversize_response_execute_no_tool(self):
         tool = call('forbidden', 'touch unexpectedly_executed')
-        cases = [('stream_interrupted', [('send', {'type': 'response.output_item.done', 'item': tool}), ('drop',)], {}),
-                 ('response_limit', [('send', completed('resp_1', tool, padding='x' * 4000), 3)],
+        cases = [('response_limit', [('send', completed('resp_1', tool, padding='x' * 4000), 3)],
                   {'response_bytes': 1024}),
                  ('account_usage_limit', [('send', {'type': 'error', 'status': 429,
                   'error': {'code': 'subscription_sharing_usage_limit_exceeded'}})], {})]
@@ -348,3 +356,85 @@ class WebSocketRun(Account, unittest.TestCase):
                 self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
                 self.assertEqual(len(server.messages), 1)
                 self.assertFalse(any(row['kind'] == 'tool_started' for row in transcript))
+
+
+@unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
+class CodexRetries(Account, unittest.TestCase):
+    """Codex 0.160 retry semantics through the real worker and backend loop."""
+
+    run_backend = WebSocketRun.run_backend
+
+    def test_retry_classification_and_delays_follow_codex(self):
+        from jaxatari_harness.backends.custom.events import retry_delay, retry_kind
+        from jaxatari_harness.backends.custom.transport import Exchange
+        error = lambda **fields: Exchange('provider_error', context.wire({'type': 'error', **fields}) + b'\n')
+        cases = [
+            (Exchange('http_rejected', http_status=503), 'stream'),
+            (Exchange('http_rejected', http_status=500), 'stream'),
+            (Exchange('http_rejected', http_status=503, error_code='server_is_overloaded'), None),
+            (Exchange('http_rejected', http_status=429), None),
+            (Exchange('http_rejected', http_status=400), None),
+            (Exchange('account_auth_rejected', http_status=401), None),
+            (Exchange('transport_unavailable'), 'connection'),
+            (Exchange('response_limit', b'x'), None),
+            (Exchange('credential_echo'), None),
+            (error(error={'code': 'websocket_connection_limit_reached'}), 'stream'),
+            (error(error={'code': 'previous_response_not_found'}), 'stream'),
+            (error(status=429, error={'type': 'usage_limit_reached'}), None),
+            (error(status=502, error={'code': 'bad_gateway'}), 'stream'),
+        ]
+        for exchange, kind in cases:
+            with self.subTest(exchange=exchange):
+                self.assertEqual(retry_kind(exchange), kind)
+        limited = error(error={'code': 'rate_limit_exceeded', 'message': 'Please try again in 1.5s.'})
+        self.assertEqual(retry_kind(limited), 'stream')
+        self.assertEqual(retry_delay(limited, 1), 1.5)
+        self.assertTrue(0.18 <= retry_delay(Exchange('stream_interrupted'), 1) <= 0.22)
+        self.assertTrue(1.44 <= retry_delay(Exchange('stream_interrupted'), 4) <= 1.76)
+
+    def test_silently_dropped_idle_connection_retries_full_history_on_new_connection(self):
+        tool = call('a', 'printf one')
+        done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                'content': [{'type': 'output_text', 'text': 'done'}]}
+        # Request 2 continues on the vanished connection, gets a reset, and is retried.
+        server, run, result, transcript = self.run_backend([
+            [('send', completed('resp_1', CONTINUATION, tool)), ('vanish',)],
+            [('send', completed('resp_2', done))]], 'vanish')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+        exchanges = [row for row in transcript if row['kind'] == 'model_exchange']
+        self.assertEqual([(r['attempt'], r['try_number'], r['connection'], r['incremental']) for r in exchanges],
+                         [(1, 1, 'opened', False), (2, 1, 'reused', True), (2, 2, 'opened', False)])
+        self.assertIn(exchanges[1]['transport_outcome'], ('stream_interrupted', 'transport_uncertain'))
+        retry = next(row for row in transcript if row['kind'] == 'model_retry')
+        self.assertEqual((retry['attempt'], retry['after_try'], retry['retry_kind']), (2, 1, 'stream'))
+        self.assertEqual(len(server.handshakes), 2)
+        (_, first), (_, lost), (connection, again) = server.messages
+        self.assertEqual(lost['previous_response_id'], 'resp_1')
+        self.assertEqual(connection, 2)
+        self.assertNotIn('previous_response_id', again)
+        self.assertEqual(again['input'][:len(first['input'])], first['input'])
+        self.assertEqual(len(again['input']), len(first['input']) + 3)
+        self.assertEqual(sum(row['kind'] == 'tool_started' for row in transcript), 1)
+
+    def test_dropped_stream_executes_no_tool_and_is_retried(self):
+        tool = call('forbidden', 'touch unexpectedly_executed')
+        done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                'content': [{'type': 'output_text', 'text': 'done'}]}
+        server, run, result, transcript = self.run_backend([
+            [('send', {'type': 'response.output_item.done', 'item': tool}), ('drop',)],
+            [('send', completed('resp_1', done))]], 'drop')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+        self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
+        self.assertEqual([m['input'] for _, m in server.messages][0], [m['input'] for _, m in server.messages][1])
+        self.assertFalse(any(row['kind'] == 'tool_started' for row in transcript))
+
+    def test_stalled_stream_times_out_and_retries(self):
+        done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                'content': [{'type': 'output_text', 'text': 'done'}]}
+        server, api = self.provider([[('send', {'type': 'response.created', 'response': {'id': 'r'}})],
+                                     [('send', completed('resp_1', done))]])
+        api.stream_idle = 0.3
+        stalled = self.exchange(api, request_body(context.initial_history()))
+        self.assertEqual(stalled.outcome, 'stream_idle_timeout')
+        again = self.exchange(api, request_body(context.initial_history()))
+        self.assertEqual((again.outcome, again.connection, again.incremental), ('terminal_response', 'opened', False))

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import queue
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -17,7 +18,7 @@ from jaxatari_harness.backends.custom.siwc import (
 )
 from jaxatari_harness.backends.custom import wsclient
 from jaxatari_harness.backends.custom.context import wire
-from jaxatari_harness.backends.custom.events import provider_error, scan
+from jaxatari_harness.backends.custom.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
 HOST = 'api.openai.com'
@@ -27,6 +28,7 @@ BETA = 'responses_websockets=2026-02-06'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
 HEADER_BYTES = 512
 WIRE_SLACK = 512  # `type`, `previous_response_id` and framing around the logical request
+CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
 
@@ -40,6 +42,7 @@ class Exchange:
     sent: bytes = b''
     connection: str | None = None
     incremental: bool | None = None
+    error_code: str | None = None  # `error.code` (or `type`) of a rejected handshake body
 
 
 def _account_runtime(home):
@@ -91,6 +94,7 @@ class ResponsesAPI:
         self.interpreter = interpreter or self.home / 'venv/bin/python'
         self.process = None
         self.session = None
+        self.stream_idle = STREAM_IDLE_SECONDS  # shortened only by tests
 
     def prepare(self):
         authorized_connection(self.home, self.registration)
@@ -127,7 +131,7 @@ class PendingExchange:
     def __init__(self, api, body, response_bytes, timeout):
         self.api, self.process = api, api.process
         header = json.dumps({'length': len(body), 'response_bytes': response_bytes,
-                             'timeout': max(0.001, timeout)}).encode() + b'\n'
+                             'timeout': max(0.001, timeout), 'stream_idle': api.stream_idle}).encode() + b'\n'
         self.frame, self.written = header + body, 0
         self.raw = bytearray()
         self.sent_limit = len(body) + WIRE_SLACK
@@ -164,8 +168,12 @@ class PendingExchange:
                 continue
             if self.raw or not isinstance(header.get('outcome'), str):
                 return 'bad'
+            code = header.get('error_code')
+            if code is not None and (not isinstance(code, str) or not CODE.fullmatch(code)):
+                return 'bad'
             self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
-                                   (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'))
+                                   (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'),
+                                   code)
             return 'done'
 
     def poll(self):
@@ -201,12 +209,19 @@ class PendingExchange:
 
 def _rejected(error):
     outcome = 'account_auth_rejected' if error.status in (401, 403) else 'http_rejected'
-    if error.status in (400, 401, 403, 429, 503):
-        try:
-            outcome = provider_error(json.loads(error.body), outcome)
-        except ValueError:
-            pass
-    return Exchange(outcome, http_status=error.status)
+    code = None
+    try:
+        detail = json.loads(error.body)
+    except ValueError:
+        detail = None
+    if isinstance(detail, dict):
+        if error.status in (400, 401, 403, 429, 503):
+            outcome = provider_error(detail, outcome)
+        found = detail.get('error')
+        if isinstance(found, dict):
+            found = found.get('code') or found.get('type')
+        code = found if isinstance(found, str) and CODE.fullmatch(found) else None
+    return Exchange(outcome, http_status=error.status, error_code=code)
 
 
 class _Link:
@@ -245,7 +260,7 @@ class _Link:
         return wire(message), delta is not None, fields, items
 
 
-def _roundtrip(link, token, body, response_bytes, deadline, emit):
+def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=STREAM_IDLE_SECONDS):
     connection = link.connection
     if connection is not None and (link.token != token or not connection.alive()):
         link.drop()
@@ -268,7 +283,15 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit):
     try:
         link.connection.send_text(message, deadline)
         while True:
-            data = link.connection.message(response_bytes - len(events) - 1, deadline)
+            # Codex's stream idle timeout: no event for 300 s is a retryable stream error.
+            idle = time.monotonic() + stream_idle
+            try:
+                data = link.connection.message(response_bytes - len(events) - 1, min(deadline, idle))
+            except socket.timeout:
+                if idle < deadline and time.monotonic() >= idle:
+                    outcome = 'stream_idle_timeout'
+                    break
+                raise
             if b'\n' in data:
                 outcome = 'invalid_stream'
                 break
@@ -355,11 +378,13 @@ def _worker():
                 if time.monotonic() >= deadline:
                     result = Exchange('not_dispatched')
                 else:
-                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit)
+                    idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
+                    idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
+                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit, idle)
                 if result.outcome != 'terminal_response':
                     link.drop()
             emit({'frame': 'result', 'outcome': result.outcome, 'http_status': result.http_status,
-                  'length': len(result.payload)}, result.payload)
+                  'error_code': result.error_code, 'length': len(result.payload)}, result.payload)
     finally:
         link.drop()
 

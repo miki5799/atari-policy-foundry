@@ -63,7 +63,8 @@ class LocalAccount(unittest.TestCase):
             input=request, capture_output=True, timeout=5, check=True, env=transport.CLEAN_ENV,
         )
         self.assertEqual(json.loads(result.stdout), {
-            'frame': 'result', 'outcome': 'account_access_unavailable', 'http_status': None, 'length': 0,
+            'frame': 'result', 'outcome': 'account_access_unavailable', 'http_status': None, 'error_code': None,
+            'length': 0,
         })
 
     def test_issued_client_survives_failed_exchange_without_granting_access(self):
