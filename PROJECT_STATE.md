@@ -123,15 +123,23 @@ the old interpreter, see above).
   45 source snapshots in `.local/jaxatari/sources` after checking which tools
   read them, moving the remaining S1/S2 runs to the new installation as a last
   edit, and a name and location for the crosswalk that match its purpose.
-- **Compute.** Learning is local only. Evaluation episodes can run on a
-  GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
+- **Compute.** Learning is local only. Evaluation episodes can run locally or on
+  a GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)),
+  with immutable evaluation panels separated from repeatable execution attempts
+  (`#21`), automatic reattachment to interrupted remote jobs (`#12`), evaluation-only
+  game modifications (`mods`, `#11`), and a dynamic `flock`-protected queue
+  (`.runs/_control/evaluation-queue.json`, `tools/evaluate.py enqueue|pull|queue`,
+  `#22`) shared across remote runners, idle local time windows (`--local-window`)
+  and a provider-neutral bundle adapter for Google Colab (`colab`). The remaining
+  Frostbite / Ms. Pac-Man mod-transfer evaluations are running through this queue
+  on `ubuntu-24.04` ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
   The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
-  and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
-  analyses are otherwise unimplemented proposals.
+  analysis remains an unimplemented proposal.
 - **Backlog notes (15 November).**
-  - External evaluation compute: GitHub Actions evaluation exists for macOS and
-    Linux (see SETUP.md; Linux issue #18). Open: Google Colab, sharding of large
-    panels and recovery from an interrupted remote execution.
+  - External evaluation compute: GitHub Actions evaluation and interrupted-job
+    recovery are on `main` (see SETUP.md); the Colab CLI adapter is wired to the
+    same remote job bundle and awaits live account qualification; sharding of
+    single panels larger than one 6 h runner job remains open.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
     results under sticky actions; not yet investigated.
