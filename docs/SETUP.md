@@ -145,7 +145,9 @@ tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
 tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
 tools/evaluate.py reserve ...            # then:
 tools/evaluate.py execute DIR --remote ubuntu-24.04 [--detach] [--rerun]
-tools/evaluate.py queue DIR ... --remote ubuntu-24.04 --max-parallel 4
+tools/evaluate.py enqueue DIR ...
+tools/evaluate.py pull [--remote RUNNER] [--local-window 02:00-08:00] [--batch]
+tools/evaluate.py queue [DIR ...] --remote ubuntu-24.04 --max-parallel 5 --local-window 02:00-08:00
 ```
 
 Linux standard runners for private repositories have 2 CPUs and are billed far
@@ -189,9 +191,17 @@ technically or leaves an incomplete panel, running `execute DIR` archives the
 failed attempt under `attempts/attempt-XX/` and retries on the same panel. Once
 a panel completes, accidental re-execution is rejected; `--rerun` records a
 reproducibility attempt under `attempts/` without overwriting the declared
-reported result. `tools/evaluate.py queue` progresses unattended through a list
-of reserved evaluation directories with bounded concurrency (`--max-parallel`)
-or a local time window (`--local-window HH:MM-HH:MM`).
+reported result.
+
+**Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
+evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
+or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
+(`tools/evaluate.py pull`) claim remaining evaluations dynamically from that list
+under `flock`, preventing duplicate execution across local, GitHub Actions
+(`ubuntu-24.04` / `macos-15`) and Google Colab (`colab`) workers. When
+`--local-window HH:MM-HH:MM` (e.g. `02:00-08:00`) is set alongside `--remote`,
+idle local capacity runs evaluations in a `caffeinate`-protected child process
+in parallel with remote jobs and stops claiming new local work at window end.
 
 Qualification (16 November 2026): a development evaluation of policy
 `frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave
