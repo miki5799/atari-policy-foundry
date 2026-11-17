@@ -1,3 +1,0 @@
-{"time": 1792154827.536612, "type": "request_failed", "request": "298251b6292e46b8b4cfa95a35187b62", "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/diagnostics/foundation-pi-conformance-20261016-attempt02/sdk/capsule/mailbox/requests/298251b6292e46b8b4cfa95a35187b62.json'"}
-{"time": 1792154827.607035, "type": "request_failed", "request": "b1f49b3063f14d9e877c7f0f63df9c7e", "error": "ExperimentError: native-frame budget exhausted; request a smaller experiment"}
-{"time": 1792154827.6154041, "type": "request_failed", "request": "52da90a0563e41e982a8e4c874f672ea", "error": "ExperimentError: operation unavailable"}

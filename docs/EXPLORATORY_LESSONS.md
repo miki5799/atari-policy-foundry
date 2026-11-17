@@ -11,6 +11,11 @@ comparison. The original reports remain unchanged at published main
 - `research/jaxatari/analyses/frostbite-seaquest-predecessors-20260914/BERICHT.md`: Frostbite and Seaquest v4.2 against earlier JAX runs
 - `archive/nudge-foundry/research/source/docs/research/mechanics-first-programmatic-agents/REPORT.md`: NUDGE mechanics-first report, 7 September 2026
 
+The sections on start variation, skill reuse, the journal pilot and simulator
+fidelity summarise the October harness programme and its analyses, removed from
+the tree on 17 November 2026; they remain in Git history before that date under
+`research/jaxatari/analyses/` and `research/jaxatari/development/harness-20261014/`.
+
 ## Capability is better supported than reliability
 
 Coding agents produced executable and sometimes strong policies. Examples are a
@@ -24,7 +29,10 @@ Seaquest v4.2 fell far below its first JAX run.
 
 Twenty final episodes measure one frozen policy. They are not twenty
 discoveries. Statements about a learning condition need several independent
-learning runs.
+learning runs. In early A3.2 replications the spread between learners was large
+in Donkey Kong (coefficient of variation 54.9%) and smaller in King Kong (11.1%),
+on very few runs. Deterministic games make some evaluation episodes redundant:
+non-sticky Kangaroo was evaluated on a single start from 5 October.
 
 ## Development scores overstate final performance
 
@@ -52,7 +60,10 @@ action. Frostbite v4.2 predicted landing positions on moving floes. In the NUDGE
 work, the largest gains followed discrete mechanics discoveries. Modelling the
 Seaquest surfacing restock raised IQM from 64,958 to 104,416, and entering the
 finished Frostbite igloo raised it from 240 to 2,989. This is an explanatory
-hypothesis supported by code and learning notes, not a tested cause.
+hypothesis supported by code and learning notes, not a tested cause. The
+successful Seaquest policies of October were stateful heuristic short-horizon
+planners with diver interception and a persistent surfacing mode
+([analysis](../research/jaxatari/analyses/seaquest-sol-policies-20261001/)).
 
 ## More scaffold is not automatically more success
 
@@ -60,7 +71,9 @@ The strong v4 runs had mandatory model and frontier documents, but those documen
 were not shown to cause the result. v5.2 removed them and stayed weak, so the
 documentation load does not explain the weak runs either. Many conditions changed
 between versions at once. The current framework makes such documents optional;
-their effect is an open question.
+their effect is an open question. The A2 to A3.2 baselines also differed in
+several fields at once, sticky actions among them (0.25 in A2, 0 afterwards), so
+no single change explains their differences.
 
 ## Sticky actions did not explain the weak runs
 
@@ -84,10 +97,51 @@ reference scale. JAXAtari differs from ALE in dynamics, sensors and run
 conditions. HNS therefore places a result on a familiar scale. It does not make
 it a comparison under identical conditions.
 
+## Start variation matters, and policies react to what they see
+
+On Kangaroo, three fresh seeds produced identical public traces under a NOOP and
+a fixed movement sequence (12 cases): a new seed label alone did not vary the
+start there. In King Kong it did. A frozen replay of the actions one policy took
+on its own start reproduced that start exactly (475), but scored 0 and 50 on two
+other starts, where the policy itself scored 450 and 350. The policy used its
+observations rather than a memorised action sequence, and a study's start
+protocol has to produce real variation in each game.
+
+## Reusing a learned skill gave mixed results
+
+In one controlled comparison, a learner-written Seaquest return planner was
+replaced by a simple bypass on two development starts. Original minus bypass was
+−6,000 and +14,560 (mean +4,280). Two pairs establish no effect in either
+direction.
+
+## The first journal pilot was inconclusive
+
+Six King Kong learners (100,000 frames each) were paired into journal and control
+arms; one journal run failed before its final evaluation. Journal minus control
+was +412.5 and −275 in the two complete pairs, so the pre-declared primary is
+missing and no effect is established. Both arms wrote working notes; only the
+journal arm kept memory files.
+
+## The simulator is not the original game
+
+JAXAtari matches ALE neither in dynamics nor in every reward rule. At the pinned
+commit `c805a3d`, King Kong never adds the rescue timer bonus (initially 990), so
+no King Kong score in this project includes it
+([reward alignment](../research/jaxatari/analysis/reward-alignment-20260928/)).
+Montezuma's Revenge changed its collision maps when the sprite assets were
+switched on 8 September
+([fidelity audit](../research/jaxatari/analysis/ocatari-fidelity-20260926/)).
+A Frostbite igloo-entry/bear-collision deadlock stopped an evaluation in October
+and is tracked on GitHub.
+
 ## Infrastructure failures are results
 
 The v4 supervisor rejected sensible stop requests because the exact JSON field
 names were not published. Ms. Pac-Man v3.0.1 stopped at its history quota before
 its game budget was used. Neither is a policy weakness or a completed attempt.
 The framework now publishes its operation contract and accounts frames and
-failures explicitly.
+failures explicitly. The October harness programme set 27 objectives for the old
+runtime; 23 closed as bounded technical results (most of them qualifications,
+not experiments) and 4 stayed open, among them independent discovery
+repetitions and the journal comparison. A hard kill and resume reproduced the
+committed prefix of a Seaquest run exactly, the basis for checkpoint offers.

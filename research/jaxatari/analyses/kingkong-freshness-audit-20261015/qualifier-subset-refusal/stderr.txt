@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/tools/qualify_kingkong_runtime.py", line 218, in <module>
-    result = qualify(parser.parse_args())
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/harness-open-points-audit-20261014/tools/qualify_kingkong_runtime.py", line 75, in qualify
-    raise ValueError("Only the exact reviewed complete Freeze03 draft is qualified")
-ValueError: Only the exact reviewed complete Freeze03 draft is qualified

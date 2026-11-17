@@ -95,19 +95,17 @@ the old interpreter, see above).
   levels and the capsule text are settled and in the framework guide. Of the
   [learner-docs plan](research/jaxatari/coordination/learner-docs-plan-20261115/README.md),
   A2, A3 and D3 are not recorded as decided; each recommends no change.
-- **Documents against code.** The
-  [mismatch record](research/jaxatari/analyses/docs-code-mismatch-20261115.md)
-  lists statements in living documents that did not match the code at
-  `23f02191`. It has not been re-checked since; the 15 November learner-text
-  merge edited guide chapters 01, 03 and 06.
+- **Documents against code.** A mismatch record of 15 November (in Git history
+  before 17 November) listed statements in living documents that did not match
+  the code at `23f02191`. Not re-checked since; guide chapters 01, 03 and 06
+  changed after it.
 - **Residue.** The `single-file` freeze path in `policy_bundle.py` (the worker
   accepts only `python-bundle`; the file ships into every autonomous capsule,
   so removing the path changes learner-visible bytes and needs a decision),
   two always-true telemetry checks outside the broker
   (`capabilities/evaluations.py`, `controllers/search_evaluator.py`), and the
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
-  context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
-  no rename decided).
+  context; no rename decided).
 - **Historical runs.** Migrated on 17 November: `tools/migrate_runs.py apply`
   gave the 127 historical runs with a frozen policy and a current config the
   current run format (current contract in `recipe.json`, `config.current.json`,
@@ -121,9 +119,7 @@ the old interpreter, see above).
   ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
   Open: which runs to delete (nothing is deleted yet); the JAXtari v0.2.0
   migration (#15), which changes Seaquest and Ms. Pac-Man dynamics, so their
-  historical policies must be evaluated on `c805a3d` before it; the audits of
-  the analyses (`research/jaxatari/analyses`, `analysis`) and development notes
-  (`research/jaxatari/development`), both restored for that; later, deleting the
+  historical policies must be evaluated on `c805a3d` before it; later, deleting the
   45 source snapshots in `.local/jaxatari/sources` after checking which tools
   read them, moving the remaining S1/S2 runs to the new installation as a last
   edit, and a name and location for the crosswalk that match its purpose.

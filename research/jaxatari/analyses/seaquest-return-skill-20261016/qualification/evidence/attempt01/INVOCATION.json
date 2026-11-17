@@ -1,9 +1,0 @@
-{
-  "source_commit": "1834baccff7b59773f31e75e9b679150d639b499",
-  "qualifier_sha256": "1068d320f7f90839012df196f38404e62b4191cdcb023aad16facf50772914ed",
-  "python_invocation": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-  "python_binary_sha256": "30b2a6bf9706029b609327ca5db722cd458239df96efc87e1f8e37beed49db2e",
-  "python_version": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
-  "scope": "11 pure/source/PublicJSON/canned metadata checks; no real Runtime/Policy/worker/SDK/Auth/Registry/native effects",
-  "started_unix": 1792157610.2849972
-}

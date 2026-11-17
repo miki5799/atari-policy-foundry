@@ -19,3 +19,12 @@ CPU, repeat four, sticky probability zero, no random startup NOOPs.
 
 [Episode returns and provenance](result.json) · [Frozen policy](policy/policy.py) ·
 [Six-game overview](../README.md)
+
+## Contract versions and sticky ablation
+
+[`versions-and-sticky-ablation.json`](versions-and-sticky-ablation.json) holds the
+final means of the Ms. Pac-Man contract versions (v3.0.1 to v5.x) and the paired
+sticky-action ablation of both v4 policies, as compiled for the synthesis of
+12 September 2026 (originally `research/synthesis/2026-09-12/metrics.json`, still
+readable at published main `32f24def`). The thesis figures on Ms. Pac-Man versions
+and the sticky ablation read it.
