@@ -53,8 +53,10 @@ identity again. The reservation holds only the random local registration
 identifier. Identity and token remain in the private setup.
 
 The first request points to the files of the fresh capsule. The route is
-`siwc-responses-ws-v2`. Each round sends one `response.create` message over a
-WebSocket to `wss://api.openai.com/v1/responses` with `store: false`.
+`siwc-responses-ws-v3` for the `codex-0.160` profile and `siwc-responses-ws-v2`
+for `minimal` (and for earlier contracts). Each round sends one
+`response.create` message over a WebSocket to
+`wss://api.openai.com/v1/responses` with `store: false`.
 
 ### Request fields
 
@@ -68,12 +70,13 @@ catalog entry (`use_responses_lite: true`, `default_verbosity: low`,
 items: `additional_tools` with the tool list, and a message with the base
 instructions. Both IDs (`at_…`, `msg_…`) are UUIDv5 values of the session and
 the item's content, so the prefix is identical across the requests of a run and
-different between runs, as with Codex's thread ID. Codex's `client_metadata`
-(its turn and installation identifiers) and its `generate: false` warm-up
-request are not sent. Route `siwc-responses-ws-v1` sent `instructions` and
+different between runs, as with Codex's thread ID. Under
+`codex-0.160` the request also carries Codex's `client_metadata`, described
+under request metadata below; `minimal` sends none. Route
+`siwc-responses-ws-v1` sent `instructions` and
 `tools` as fields, no `stream`, `text` or `reasoning.context`. A live check on
-2026-11-16 found `v1` accepted on this endpoint; acceptance of the `v2` shape is
-not yet verified live. Only a
+2026-11-16 found `v1` accepted on this endpoint, and one on 2026-11-17 `v2`.
+Only a
 valid `response.completed` permits a tool call. The logical request of each
 round is the full history: the original output items in their order, including
 encrypted reasoning items, and the tool result as `function_call_output` with
@@ -96,6 +99,45 @@ route found no prompt-cache hits with plain HTTP requests (route
 continuation. Route `siwc-responses-sse-v2` added the key and header to HTTP
 and is retired together with `v1`.
 
+### Request metadata, warm-up and sticky token (`codex-0.160`)
+
+Codex 0.160 labels each Responses request, and the `codex-0.160` profile
+reproduces this (`metadata.py`). The values come from the run, not from the
+machine's user:
+
+- `client_metadata` on every request: `x-codex-installation-id` (a one-way hash
+  of the local registration identifier), `session_id` and `thread_id` (the run's
+  session UUID, which is Codex's root thread), `x-codex-window-id`
+  (`<session>:0`), `turn_id` (one random UUID per run, as one run is one turn),
+  and `x-codex-turn-metadata`, a JSON object with the same identifiers, the
+  window number and context window ID, `request_kind`, `sandbox: seatbelt`,
+  `sandbox_mode: workspace-write`, the turn start time, the model and the
+  reasoning effort. Codex's Git workspace details, beta-feature list, tool
+  inventory and analytics flags are not sent. The worker adds
+  `x-codex-ws-stream-request-start-ms` when it sends a message, and the sticky
+  token below. `client_metadata` is not part of the continuation comparison
+  and is never part of the cached prefix.
+- Upgrade headers besides `Authorization`, `OpenAI-Beta` and `session-id`:
+  `thread-id` and `x-client-request-id` (the session UUID),
+  `x-codex-window-id`, `x-codex-turn-metadata` and
+  `x-codex-routing-hint: model=<model>`. The client does not present itself as
+  Codex: `originator` is `atari_policy_foundry` and `User-Agent` is
+  `atari-policy-foundry-custom-learner/1`.
+- Sticky routing: the server's `x-codex-turn-state` token, from the upgrade
+  response or a `response.metadata` event, is kept for the run (the first one
+  wins, tokens over 16 KiB are ignored) and sent back in `client_metadata` of
+  every later request, as Codex does within a turn.
+- Warm-up: before the first request the worker sends a `response.create` with
+  `generate: false`, the request's fixed prefix (the `additional_tools` and base
+  instruction items) as input and `request_kind: prewarm`, and waits for its
+  completion, as Codex's startup prewarm does. The first request then continues
+  from the warm-up response with only the opening items. It is one attempt of at
+  most 15 s (Codex's connect timeout). If it fails in any way, the connection
+  and the routing token are discarded and the run goes on: the first request
+  connects by itself and sends the full request, which is Codex's behaviour.
+  The transcript records the warm-up message and its outcome (`warmup`,
+  `warmup_sent_b64`) in the first exchange.
+
 ### WebSocket worker and incremental continuation
 
 A worker process runs per run in the isolated setup interpreter with a clean
@@ -107,7 +149,8 @@ request, the wall deadline and the end of the run kill the worker and with it
 the connection.
 
 The upgrade request carries `Authorization`, `OpenAI-Beta:
-responses_websockets=2026-02-06` and `session-id`. The client is a small RFC
+responses_websockets=2026-02-06` and `session-id` (plus the headers above under
+`codex-0.160`). The client is a small RFC
 6455 implementation (`wsclient.py`) that answers pings, reassembles fragmented
 messages and checks the size of every message from its frame header before
 reading it. Before each request the worker obtains the access token (renewing it
@@ -119,7 +162,7 @@ one that completed the previous response, that response was `completed`, the
 non-input fields of the request are unchanged, and the new input equals the
 previous input, the previous output items and the new items. Otherwise it
 sends the full history without `previous_response_id`. This applies to the
-first request, after the server closed an idle connection, after a token
+first request (unless the warm-up completed), after the server closed an idle connection, after a token
 change, and after any response that was not completed (the connection is then
 closed). No partial tool call is ever executed: tools run only after a
 completed response.
@@ -136,7 +179,7 @@ mapping and the provider defaults in `model-provider-info`):
 | No event for 300 s while a response is streaming (`stream_idle_timeout`) | Stream retry |
 | `response.failed` other than the terminal codes below; `response.incomplete` other than `interrupted`; error events with status 5xx, `websocket_connection_limit_reached`, `previous_response_not_found`; `rate_limit_exceeded` and `slow_down` | Stream retry |
 | Connection cannot be opened (`transport_unavailable`) | Connection retry |
-| `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 and 429 | Ends the run with its stop reason |
+| `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 (after the one permitted replacement under `codex-0.160`) and 429 | Ends the run with its stop reason |
 
 Stream retries share a budget of five per model request and wait 0.2 s,
 doubling with ±10 % jitter, or the server's advice for rate limits ("try again
@@ -145,11 +188,27 @@ in 1.5s"). Connection retries have no count limit, as with Codex's default
 sends the same full logical request on a new connection, because a connection
 whose response did not complete is closed. A retry that cannot start before the
 wall deadline is not attempted, and the run ends with the failure's stop reason.
-A 401 is not retried here: Codex forces a token refresh, which SIWC permits
-only at its refresh time. Codex's fallback from WebSocket to HTTPS after
-exhausted retries does not exist on this route (HTTP requires `stream: true`
-and has no continuation), and the content-filter guidance that Codex adds
-before such a retry is not added.
+Under `codex-0.160` two further Codex rules apply (`model_retries:
+codex-0.160-https-fallback`):
+
+- **HTTPS fallback.** When the five stream retries of a request are exhausted,
+  or the upgrade is answered with 426, the rest of the run uses HTTPS, without a
+  wait and with a fresh retry budget. Every request is then a stateless
+  `POST /v1/responses` of the full logical request (`stream: true`,
+  `store: false`, no `previous_response_id`), answered by a server-sent event
+  stream with the same events, the same Codex headers and the sticky token as a
+  header. The WebSocket state is discarded and not used again. Connection
+  failures never trigger the fallback, as in Codex. The `minimal` profile has no
+  HTTPS transport.
+- **401.** A 401 on the upgrade or the POST is answered once with a replacement
+  token and the same request again. A token another process stored in the
+  meantime is used; otherwise the token is refreshed, which SIWC permits only
+  from the `earliest_refresh_at` of the last token response. Before that time
+  the rejection stands and ends the run with `account_auth_rejected`. The
+  `minimal` profile does not retry a 401.
+
+The content-filter guidance that Codex adds before retrying a content-filtered
+response is not added.
 
 The bounds of this harness stay terminal and have no Codex counterpart:
 `response_limit`, `credential_echo`, `transport_protocol_error`. Between
@@ -213,8 +272,10 @@ Not reproduced: Codex's `code_mode_only` form for this model, in which the
 model writes JavaScript for a V8 `exec` tool that calls these tools
 (`tools.exec_command(...)`) and the `wait` tool, and the freeform
 `apply_patch` tool. The base instructions mention only `exec_command`, so the
-direct function tools match them. `learner.limits.tool_seconds` and
-`tool_output_bytes` apply only to `minimal`.
+direct function tools match them. The tool limits
+`learner.limits.tool_seconds` and `tool_output_bytes` exist only for `minimal`.
+Codex has no cap on call arguments either, and the profile accepts any size
+(a NUL byte, which no process argument can carry, is still refused).
 
 The `minimal` tool is `capsule_shell` in the namespace `capsule`. It accepts
 `command: string` (at most 64 KiB) and runs `/bin/sh -c` with an explicit
@@ -223,17 +284,24 @@ main thread serves the public mailbox, so asynchronous test jobs keep running.
 `python3 finish.py` reports the submission. The broker first closes the active
 work of the backend and then captures the selected policy in the private area.
 
-| `learner.limits` | Default | Meaning |
+| `learner.limits` | Default | Meaning (all `minimal` only) |
 |---|---:|---|
-| `requests` | 128 | Number of model requests; retries of one request count once (`minimal` only) |
-| `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message (`minimal` only) |
+| `requests` | 128 | Number of model requests; retries of one request count once |
+| `request_bytes` | 1 MiB | Serialized logical request including history, not the wire message |
 | `response_bytes` | 512 KiB | Received event-message bytes (plus one newline each) up to the terminal event |
-| `tool_seconds` | 30 | Runtime per shell call (`minimal`) |
-| `tool_output_bytes` | 48 KiB | Captured combined shell output (`minimal`) |
+| `tool_seconds` | 30 | Runtime per shell call |
+| `tool_output_bytes` | 48 KiB | Captured combined shell output |
 | `transcript_bytes` | 64 MiB | Private JSONL evidence per run |
 
-Like Codex 0.160, the `codex-0.160` profile has no request count or request
-size limit. Its context is bounded in tokens as in Codex: before each further
+Like Codex 0.160, the `codex-0.160` profile has none of these six limits, and
+the contract does not carry them; configuring one is refused. A response of any
+size is received. Two bounds remain because they protect the host and not the
+model loop. The private transcript is capped at 256 MiB, the ceiling of the
+telemetry profile for a learner's event stream (`native_stdout_bytes`), which
+is also what bounds a Codex learner's events; reaching it ends the run with
+`transcript_limit`. The harness also keeps its own checks that Codex lacks
+(`credential_echo`, `transport_protocol_error`, a response or call identifier
+of at most 128 characters in `[A-Za-z0-9_-]`). Its context is bounded in tokens as in Codex: before each further
 request the learner counts the last response's reported `total_tokens` plus an
 estimate of the tool output added since (serialized bytes / 4). Codex compacts
 the history once this reaches 90 % of the catalog context window (244,800 of
@@ -282,9 +350,14 @@ run the real worker against a loopback fake provider: upgrade headers,
 incremental and full requests, reconnect after an idle close or token change,
 fragments and pings, disconnects, oversize responses and error events, Codex
 retry classification and delays, retry after a silently dropped idle connection
-and after a stalled stream. The
+and after a stalled stream, and for `codex-0.160` the request metadata, the
+warm-up and its failure, the sticky token, the HTTPS transport against a
+loopback server, the fallback decisions and the 401 replacement. The
 [study draft](../../research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
 describes the next research comparison. Still open live: the quota assignment,
-model and tool compatibility, the acceptance of the Responses Lite request
-shape of route `v2`, the cache-hit rate of the final contract, context capacity and
-reliable policy generation.
+model and tool compatibility, the acceptance on `api.openai.com/v1/responses` of
+the route `v3` additions (`client_metadata` and its keys, the Codex upgrade
+headers, the `generate: false` warm-up response and the `x-codex-turn-state`
+token), the HTTPS transport with the Responses Lite request, whether a refresh
+or the 401 replacement is permitted at the moment of a rejection, the cache-hit
+rate of the final contract, context capacity and reliable policy generation.
