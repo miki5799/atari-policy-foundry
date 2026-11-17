@@ -116,7 +116,8 @@ Der Freeze speichert Rezept- und Policyhash, Quellenmanifest, Abschlussgrund und
 Budgetstand. Eine unabhängige Evaluation verifiziert diese Quelle und hat eine
 eigene Reservierung, Konfiguration und Ergebnisablage. Sie wird nach dem
 Lernlauf ausdrücklich mit `tools/evaluate.py` gestartet und verweist über ihre
-Reservierung auf den Elternlauf.
+Reservierung auf den Elternlauf. Ihre Episoden können auf einem GitHub-Runner
+laufen (`--remote`); der Host steht dann in `result['host']`.
 
 ## Resultate lesen
 
@@ -165,9 +166,11 @@ verbindet frühere Evidenz mit möglichen neuen Rezepten.
 
 ## Evaluation environment
 
-A separate evaluation runs under the dependency lock the policy learned with,
-and therefore under the same simulator commit. Evaluating under a different
-simulator version is not an evaluation option; see
+A separate evaluation runs on the simulator commit the policy learned with: the
+parent's contract field `upstream_commit` must equal the JAXAtari commit in the
+current `uv.lock`, and the evaluator environment must match that lock. Other
+dependency changes do not block an evaluation. Evaluating under a different
+simulator version (transfer) is not an evaluation option; see
 [SETUP.md](../SETUP.md#evaluation-environment).
 
 ## Wo die Evidenz liegt

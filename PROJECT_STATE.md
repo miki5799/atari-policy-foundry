@@ -52,18 +52,22 @@ that uses each of these qualifies it.
   The queue places a separate S2 feedback comparison with new controls after
   S1. First runs qualify their arms. The shared run store records attempts,
   evaluations and operational holds.
-- **Locked setup** ([issue #14](https://github.com/miki5799/atari-policy-foundry/issues/14),
-  branch `jaxatari-setup`). JAXAtari `c805a3d` becomes an ordinary `uv.lock`
-  dependency ([setup](docs/SETUP.md)); the lock reproduces the previous package
-  versions. Open before merge: whether and how runs recorded before the lock
-  (including S1's first frozen run) are evaluated, when S1 moves off the
-  `s1-s2-20261116` package, and when the old `.local/jaxatari/venv` and
-  `upstream/` checkout are removed. Packages built before the lock (S1/S2,
-  `preset-core-20261114`) still need that old installation and must be started
-  with `--python .local/jaxatari/venv/bin/python`. **Blocks evaluation of
-  every Donkey Kong policy:** `pygame` is missing from `uv.lock`, and
-  JAXAtari's Donkey Kong module imports it, so the locked environment cannot
-  load the game (found 16 November; the old environment can).
+- **Old installation kept for pinned packages.** Since the locked setup
+  ([setup](docs/SETUP.md), issue #14), new starts use `.venv` from
+  `uv sync --locked`. Packages built before it (`s1-s2-20261116`,
+  `preset-core-20261114`) still need `.local/jaxatari/venv` and
+  `.local/jaxatari/upstream` and are started with
+  `--python .local/jaxatari/venv/bin/python`; the S1/S2 scheduler does so for
+  all its learners and evaluations. Remove the old installation only after
+  those evaluations. Not yet exercised against the new environment: the
+  Seatbelt policy worker, the learner sandbox and its forbidden-path probe;
+  the first real run on new main qualifies them. The branch removed the
+  evaluation transfer option (`evaluation.upstream_commit`); a policy is now
+  evaluable only on the simulator commit it learned with. Restoring transfer
+  for modified-game studies is a pending scope decision. **Blocks evaluation of every Donkey Kong
+  policy** (locally and on remote runners): `pygame` is missing from `uv.lock`,
+  and JAXAtari's Donkey Kong module imports it, so `.venv` cannot load the game
+  (checked 17 November on main; the old installation can).
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
@@ -71,7 +75,8 @@ that uses each of these qualifies it.
   `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
-`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run.
+`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with
+the old interpreter, see above).
 
 ## Open
 
@@ -79,9 +84,11 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for
   `policy-tests`; the five offers are three access levels (tests; sessions;
-  sessions with checkpoints) plus shipped materials. Evaluation requires the
-  parent run's dependency lock, so no lock change may fall between a study's
-  learning runs and its evaluations. The CLI stderr of
+  sessions with checkpoints) plus shipped materials. A study on a pinned
+  package (S1/S2) evaluates with that package's exact interpreter and
+  packages, so its old installation must stay unchanged until its evaluations
+  end; on current main an evaluation needs the parent's simulator commit and
+  an environment matching `uv.lock`. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
   whose causes are not established. Upload is enabled in the installation
   (`.local/jaxatari/hf-archive.json`), so the first
@@ -104,8 +111,8 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
   context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
   no rename decided).
-- **Historical runs** (branch `work/run-migration-20261116`, built on
-  `jaxatari-setup`; not applied to `.runs/` yet). The
+- **Historical runs** (branch `work/run-migration-20261116`, merged with
+  main; not applied to `.runs/` yet). The
   [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
   of all 251 crosswalk rows keeps 124 (83 port, 41 port with attention) and
   would drop 127, including six zero-score King Kong blind/scalar runs whose
@@ -117,18 +124,19 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   evaluation episodes replay exactly for every game and observation-code
   version, and the real evaluation path runs on migrated copies
   ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
-  Open: when to apply (after `jaxatari-setup` and this branch merge), which
+  Open: when to apply (after this branch merges and `pygame` is locked), which
   runs to delete, and the JAXtari v0.2.0 migration (#15), which changes
   Seaquest and Ms. Pac-Man dynamics: historical policies of those games must be
   evaluated on `c805a3d` before it, or evaluation must keep that simulator.
-- **Compute.** Execution is local only. The
-  [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
+- **Compute.** Learning is local only. Evaluation episodes can run on a
+  GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
+  The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
-  analyses are unimplemented proposals.
+  analyses are otherwise unimplemented proposals.
 - **Backlog notes (15 November).**
-  - External evaluation compute (GitHub Actions, Google Colab or similar) is
-    needed later so that any game can be evaluated in reasonable time; the
-    batched-evaluator and external-compute analyses are the starting points.
+  - External evaluation compute: GitHub Actions evaluation exists for macOS and
+    Linux (see SETUP.md; Linux issue #18). Open: Google Colab, sharding of large
+    panels and recovery from an interrupted remote execution.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
     results under sticky actions; not yet investigated.

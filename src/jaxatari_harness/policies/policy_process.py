@@ -1,4 +1,5 @@
-"""Fail-closed macOS Seatbelt isolation for public-observation policies.
+"""Fail-closed OS isolation for public-observation policies: Seatbelt on macOS,
+Landlock and seccomp on x86-64 Linux.
 
 PolicyProcess(source).act({"objects": [...], "episode_step": n}) -> int.
 The trusted caller passes the policy contract, python-bundle (make_policy or
@@ -14,6 +15,7 @@ it does not establish an independent/isolated provenance for policy authors.
 import json
 import os
 from pathlib import Path
+import platform
 import selectors
 import subprocess
 import sys
@@ -31,18 +33,28 @@ class PolicyError(RuntimeError):
         self.category = category
 
 
+def _site_packages(python, prefix):
+    return prefix / "lib" / ("python" + ".".join(python.name.removeprefix("python").split(".")[:2])) / "site-packages"
+
+
+def landlock_rules(python, prefix, worker):
+    """The Seatbelt profile's readable paths for the Linux worker."""
+    return json.dumps({"read": [str(prefix), str(worker), "/usr/lib", "/lib", "/lib64",
+                                "/dev/null", "/dev/urandom", "/dev/random"],
+                       "hide": [str(_site_packages(python, prefix))]})
+
+
 def sandbox_profile(python, prefix, worker):
     def quoted(path):
         return json.dumps(str(path))
 
-    stdlib = prefix / "lib" / ("python" + ".".join(python.name.removeprefix("python").split(".")[:2]))
     return "\n".join([
         "(version 1)", "(deny default)",
         "(allow sysctl-read)",
         "(allow file-read* (subpath \"/System/Library\") (subpath \"/usr/lib\"))",
         "(allow file-read* (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\"))",
         f"(allow file-read* (subpath {quoted(prefix)}) (literal {quoted(worker)}))",
-        f"(deny file-read* (subpath {quoted(stdlib / 'site-packages')}))",
+        f"(deny file-read* (subpath {quoted(_site_packages(python, prefix))}))",
     ])
 
 
@@ -59,8 +71,12 @@ class PolicyProcess:
             raise ValueError("Invalid policy response timeout")
         if not isinstance(source, str) or len(source.encode()) > 1024**2:
             raise ValueError("Policy source must be a string of at most 1 MiB")
-        if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").is_file():
-            raise PolicyError("macOS Seatbelt is required; no unsandboxed fallback")
+        if sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file():
+            rules = sandbox_profile
+        elif sys.platform == "linux" and platform.machine() == "x86_64":
+            rules = landlock_rules
+        else:
+            raise PolicyError("macOS Seatbelt or x86-64 Linux is required; no unsandboxed fallback")
         executable = Path(python or DEFAULT_PYTHON).resolve(strict=True)
         # Probe only the trusted runtime before launching untrusted policy code.
         prefix = Path(subprocess.check_output(
@@ -70,7 +86,7 @@ class PolicyProcess:
         if ROOT == prefix or ROOT in prefix.parents:
             raise PolicyError("Python runtime must be outside the repository")
         worker = Path(__file__).with_name("policy_worker.py").resolve()
-        profile = sandbox_profile(executable, prefix, worker)
+        profile = rules(executable, prefix, worker)
         try:
             self.process = subprocess.Popen(
                 [str(executable), "-I", "-S", "-B", str(worker), profile, policy_contract],

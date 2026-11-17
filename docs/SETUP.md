@@ -83,9 +83,99 @@ evaluable only in an environment synced from a lock that pins it.
 ## Local macOS and other hosts
 
 The install steps and the check are the same on any host with uv. Runs need
-more: the policy worker requires macOS Seatbelt (`sandbox-exec`) and has no
-unsandboxed fallback, and learners need their executable and authentication.
-JAX runs on CPU (`JAX_PLATFORMS=cpu`).
+more: the policy worker needs an operating-system sandbox and learners need
+their executable and authentication. JAX runs on CPU (`JAX_PLATFORMS=cpu`).
+Evaluation episodes can also run on a GitHub-hosted macOS or Linux runner (next
+section); learners run only locally.
+
+### Policy isolation
+
+Submitted policy source runs in a worker process that is sealed after trusted
+startup and before any submitted source is read.
+
+- **macOS:** Seatbelt (`sandbox-exec`).
+- **x86-64 Linux:** Landlock plus a seccomp filter. Landlock grants read-only
+  access to the Python runtime without its site-packages, the worker file, system
+  libraries under `/usr/lib`, `/lib` and `/lib64`, and `/dev/null`, `/dev/urandom`
+  and `/dev/random`; it grants no writes and no program execution. The seccomp
+  filter admits x86-64 system calls only and denies `socket` and `io_uring_setup`.
+- **Other hosts** are refused. There is no unsandboxed fallback.
+
+The worker also checks its own resident memory against 512 MiB, using the
+correct unit per platform (`ru_maxrss` is KiB on Linux).
+
+Limits: the two mechanisms are not equivalent. On Linux the existence of files
+can still be probed with `stat`, and fork and signals within the worker's own
+session are allowed (exec is not).
+
+`tools/check_isolation.py` runs a probe policy through the policy worker. The
+control (reading the standard library) must succeed and every escape must fail:
+reading the repository, reading the parent's environment, writing a file,
+importing an installed package, executing a program, connecting over TCP,
+sending over UDP and connecting to the Docker socket. The evaluate workflow runs
+it on every remote job before the episodes. It passes locally under Seatbelt and
+on `ubuntu-24.04` (kernel 7.0 azure, Landlock ABI 8), and it reports escapes
+when run unsandboxed. It tests these eight escapes only, not the sandbox in
+general.
+
+## Remote evaluation (GitHub Actions)
+
+```
+tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
+tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
+tools/evaluate.py reserve ...            # then:
+tools/evaluate.py execute DIR --remote ubuntu-24.04
+```
+
+Linux standard runners for private repositories have 2 CPUs and are billed far
+below macOS minutes.
+
+Requirements: `gh` authenticated with the `repo` and `workflow` scopes, the
+reserved source commit pushed to GitHub, and `.github/workflows/evaluate.yml` on
+the default branch.
+
+**Local:** reservation, seeds from the local registry, consumption, status,
+result and run record. A remote execute holds no local run slot.
+**Remote:** the recipe, frozen policy source, seeds and a sprite digest, sent as
+one gzip+base64 `workflow_dispatch` input. GitHub limits all inputs together to
+65,535 characters; current policies of about 28 KB fit.
+
+The runner checks out the reserved commit, runs `uv sync --locked` and installs
+the sprites under the operator's ROM-ownership declaration (repository variable
+`JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the operator on 16 November 2026). It
+refuses to play unless its sprite digest equals the reserving installation's.
+It runs `tools/check_isolation.py`, then plays the seeds with the unchanged
+`SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
+
+Recorded: `private/remote.json` (runner, ref, run URL; written right after
+dispatch) and `result['host']` (image, platform, machine, CPUs, Python build,
+lock and sprite digests, `peak_episode_rss_mib`, run URL). `peak_episode_rss_mib`
+is the maximum resident memory of the episode subprocesses. The macOS runner
+interpreter is uv-managed CPython 3.12.10 and the local one is Homebrew 3.12.14;
+the Linux runner uses its system Python 3.12.3, chosen by uv.
+
+Recovery limit: if the local process is interrupted, the evaluation stays
+`evaluating`. The run URL in `private/remote.json` locates the remote job.
+There is no automatic resume or retry; consumed seeds are never replayed.
+
+Qualification (16 November 2026): a development evaluation of policy
+`frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave
+identical episodes locally (`remote-probe-20261116-local`) and on `macos-15`
+(`remote-probe-20261116-remote`, image macos15 20261104.0514.1, arm64, 3 CPUs):
+return 5080, 1000 decisions, 4029 native frames, outcome `frame_horizon`. Remote
+end to end took 78 s (setup about 50 s including about 29 s sprite download;
+episode 13.9 s versus 15.3 s locally). Limits: one episode on one game; peak
+memory not measured on macOS; macOS minutes on private repositories are billed
+at a multiple of Linux minutes.
+
+Linux qualification (16 November 2026), run through the CLI (`tools/evaluate.py
+--package remote-probe-20261116-linux start ... --remote ubuntu-24.04`): the same
+policy, seed and frames gave evaluation `remote-probe-20261116-linux` with return
+5080, 1000 decisions, 4029 native frames, outcome `frame_horizon`, identical to
+the local and macOS episodes. End to end took 78 s, the episode 15.0 s. Host:
+image ubuntu24 20261111.127.1, x86-64, 2 CPUs, Python 3.12.3; peak episode
+process RSS 863 MiB. Limits: still one game and one seed; agreement between
+x86-64 and arm64 is shown for this episode only.
 
 ## Troubleshooting
 
@@ -94,3 +184,7 @@ JAX runs on CPU (`JAX_PLATFORMS=cpu`).
 | `Python environment differs from uv.lock` | The environment is out of date or was changed by hand. Run `uv sync --locked`. Extra packages also fail the check. |
 | `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
 | `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
+| `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
+| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `tools/check_isolation.py` output. |
+| `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |
+| Remote checkout fails for the reserved commit | Push the commit (normally `main`) to GitHub before `--remote`. |

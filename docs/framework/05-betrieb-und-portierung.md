@@ -48,8 +48,9 @@ Learnerexecutable und Authentifizierung. Das Paket liefert diese externen
 Bestandteile nicht mit. Installation, sprite assets and the setup check are
 described in [SETUP.md](../SETUP.md).
 
-Der Policyworker verlangt in diesem Stand macOS Seatbelt (`sandbox-exec`);
-es gibt keinen ungeschützten Fallback. Ein erfolgreicher Konfigurationsexport
+Der Policyworker verlangt macOS Seatbelt (`sandbox-exec`) oder x86-64-Linux
+mit Landlock und seccomp; auf anderen Systemen wird er abgelehnt, es gibt
+keinen ungeschützten Fallback (siehe [SETUP.md](../SETUP.md#policy-isolation)). Ein erfolgreicher Konfigurationsexport
 auf einem anderen System belegt deshalb keine dortige Ausführbarkeit.
 Die Pythonauswahl muss den passenden Interpreter verwenden; ein aufgelöster
 Venv-Symlink ist nicht generell dasselbe wie der Venv-Pfad.
@@ -93,7 +94,10 @@ python3 tools/evaluate.py --package redesign-pilot reserve docs/framework/beispi
 python3 tools/evaluate.py execute /ABSOLUTER/PFAD/ZUR/EVALUATION
 ```
 
-Auch hier gibt es `start` als Kombination. Bewertet wird die überprüfte
+Auch hier gibt es `start` als Kombination. Mit `--remote ubuntu-24.04` oder
+`--remote macos-15` spielen `start` und `execute` die Episoden auf einem
+GitHub-Runner; Reservierung, Seeds und Ergebnis bleiben lokal
+([Remote-Evaluation](../SETUP.md#remote-evaluation-github-actions)). Bewertet wird die überprüfte
 Freezequelle des Elternlaufs. Eine separate Evaluation ist kein nachträglicher
 Lernerfolg und keine Policyänderung. Ihre Startverteilung muss zum Erkenntnisziel
 passen: frische Starts für neue Messungen, Development nur für entsprechend

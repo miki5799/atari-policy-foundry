@@ -176,7 +176,12 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
     return result
 
 
-def execute(directory, *, evaluator=None, identity_provider=None):
+def execute(directory, *, remote=None, evaluator=None, identity_provider=None):
+    """`remote` names a GitHub-hosted runner that plays the episodes; it holds no local run slot."""
+    from contextlib import nullcontext
     from .operations import run_lease, capacity
-    with run_lease(directory), capacity():
+    if remote:
+        from .remote import GitHubEvaluator
+        evaluator = GitHubEvaluator(remote)
+    with run_lease(directory), (nullcontext() if remote else capacity()):
         return _execute(directory, evaluator=evaluator, identity_provider=identity_provider)

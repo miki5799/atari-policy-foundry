@@ -127,8 +127,8 @@ ersten N wiederverwendbaren Train-Starts des Elternlaufs. Das Ergebnis trägt
 `held_out: false` und enthält nur deskriptive Werte. Diese Diagnose setzt
 einen festen Train-Pool voraus.
 
-The evaluation always uses the simulator commit and dependency lock the policy
-learned with; see [chapter 04](04-ausfuehrung-und-evidenz.md#evaluation-environment).
+The evaluation always uses the simulator commit the policy learned with, in an
+environment that matches the current dependency lock; see [chapter 04](04-ausfuehrung-und-evidenz.md#evaluation-environment).
 
 ## Sonderfall externe Suche
 

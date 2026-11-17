@@ -33,3 +33,7 @@ The adjacent dashboard repository owns the dashboard.
 `tools/migrate_runs.py` gives runs from before the redesign the current run
 format, so that `tools/evaluate.py` and the other tools read them like new runs.
 Files it replaces move to `legacy/` inside the run directory.
+
+Evaluation episodes may run on a GitHub-hosted runner with
+`tools/evaluate.py … --remote RUNNER`
+([remote evaluation](docs/SETUP.md#remote-evaluation-github-actions)).

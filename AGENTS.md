@@ -35,6 +35,10 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - New runs start with `tools/run.py` ([run storage](docs/RUN_STORAGE.md)). Real
   game, model or evaluation runs need the user's mandate and the designated local
   machine.
+- Learning runs locally. The episodes of a reserved evaluation may run on a
+  GitHub-hosted runner (`tools/evaluate.py … --remote RUNNER`, see
+  [SETUP.md](docs/SETUP.md)) with the reserved commit pushed; reservations,
+  seeds and run records stay on the local machine.
 - `.local/jaxatari/run-registry.json` is authoritative for run IDs and seeds. Never
   recreate it as empty. Claimed IDs and seeds are never reused, also after a run
   is deleted.
