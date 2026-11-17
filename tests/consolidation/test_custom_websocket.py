@@ -1,6 +1,7 @@
 """The persistent WebSocket worker against a loopback fake provider (no network, synthetic account)."""
 import base64
 import hashlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
 import socket
@@ -12,7 +13,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from jaxatari_harness.backends.custom import context, siwc, wsclient
+from jaxatari_harness.backends.custom import context, metadata, siwc, wsclient
 from jaxatari_harness.backends.custom.transport import ResponsesAPI
 from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends.custom.backend import CustomBackend
@@ -83,9 +84,10 @@ class FakeProvider:
             lines = head.split(b'\r\n\r\n')[0].decode().split('\r\n')
             headers = {n.lower(): v.strip() for n, _, v in (line.partition(':') for line in lines[1:])}
             self.handshakes.append({'line': lines[0], **headers})
-            if self.reject:
-                body = json.dumps(self.reject[1]).encode()
-                sock.sendall(f'HTTP/1.1 {self.reject[0]} X\r\nContent-Length: {len(body)}\r\n\r\n'.encode() + body)
+            reject = self.reject(headers) if callable(self.reject) else self.reject
+            if reject:
+                body = json.dumps(reject[1]).encode()
+                sock.sendall(f'HTTP/1.1 {reject[0]} X\r\nContent-Length: {len(body)}\r\n\r\n'.encode() + body)
                 return
             accept = base64.b64encode(hashlib.sha1((headers['sec-websocket-key'] +
                                                     wsclient.GUID).encode()).digest()).decode()
@@ -158,10 +160,10 @@ class Account:
         self.enterContext(patch.dict('os.environ', {siwc.HOME_ENV: str(self.home)}))
         self.save(TOKEN)
 
-    def save(self, token):
+    def save(self, token, refresh_in=0):
         siwc._save(self.home, 'connection.json', {'schema': 1, 'registration': 'c' * 32, 'client_id': 'oaiapp_fixture',
             'subject': 'synthetic-subject', 'access_token': token, 'refresh_token': 'synthetic-refresh',
-            'expires_at': int(time.time()) + 3600, 'refresh_at': int(time.time()), 'scopes': [siwc.GRANT]})
+            'expires_at': int(time.time()) + 3600, 'refresh_at': int(time.time()) + refresh_in, 'scopes': [siwc.GRANT]})
 
     def provider(self, script, **options):
         server = FakeProvider(script, **options)
@@ -438,3 +440,153 @@ class CodexRetries(Account, unittest.TestCase):
         self.assertEqual(stalled.outcome, 'stream_idle_timeout')
         again = self.exchange(api, request_body(context.initial_history()))
         self.assertEqual((again.outcome, again.connection, again.incremental), ('terminal_response', 'opened', False))
+
+
+CODEX = {'model': 'gpt-6.1-sol', 'reasoning_effort': 'low', 'learner_profile': 'codex-0.160'}
+
+
+def codex_meta(**fields):
+    return {'identity': metadata.new_identity('c' * 32, 'gpt-6.1-sol', 'low', 1_000), 'warmup_items': 2,
+            'transport': 'websocket', **fields}
+
+
+def codex_body(meta, history):
+    return context.wire(context.request(CODEX, history, SESSION, meta['identity']))
+
+
+class CodexMetadata(Account, unittest.TestCase):
+    """Request metadata, warm-up, sticky token, HTTPS fallback and 401 recovery of the `codex-0.160` profile."""
+
+    def exchange(self, api, body, meta=None):
+        pending = api.start(body, response_bytes=None, timeout=10, session=SESSION, meta=meta)
+        end = time.time() + 10
+        while (result := pending.poll()) is None:
+            self.assertLess(time.time(), end)
+            time.sleep(.002)
+        return result
+
+    def test_warmup_metadata_headers_and_sticky_token(self):
+        sticky = {'type': 'response.metadata', 'headers': {'X-Codex-Turn-State': 'sticky-token'}}
+        server, api = self.provider([
+            [('send', sticky), ('send', completed('resp_warm'))],
+            [('send', completed('resp_1', CONTINUATION, call('a', 'printf one')))],
+            [('send', completed('resp_2', call('b', 'printf two')))],
+        ])
+        meta, history = codex_meta(), context.initial_history()
+        one = self.exchange(api, codex_body(meta, history), meta)
+        self.assertEqual((one.outcome, one.connection, one.incremental, one.transport),
+                         ('terminal_response', 'reused', True, 'websocket'))
+        self.assertEqual(one.warmup['outcome'], 'completed')
+        self.assertEqual(json.loads(one.warmup_sent), server.messages[0][1])
+        warm, first = server.messages[0][1], server.messages[1][1]
+        self.assertIs(warm['generate'], False)
+        self.assertEqual(warm['input'], context.request(CODEX, [], SESSION)['input'])
+        self.assertEqual(json.loads(warm['client_metadata']['x-codex-turn-metadata'])['request_kind'], 'prewarm')
+        self.assertNotIn('turn_id', warm['client_metadata'])
+        # The first request continues from the warm-up and carries the run's metadata and sticky token.
+        self.assertEqual((first['previous_response_id'], first['input']), ('resp_warm', history))
+        self.assertNotIn('generate', first)
+        sent = first['client_metadata']
+        self.assertEqual((sent['session_id'], sent['thread_id'], sent['x-codex-turn-state']),
+                         (SESSION, SESSION, 'sticky-token'))
+        self.assertEqual(sent['turn_id'], meta['identity']['turn_id'])
+        self.assertEqual(json.loads(sent['x-codex-turn-metadata'])['request_kind'], 'turn')
+        self.assertTrue(sent['x-codex-ws-stream-request-start-ms'].isdigit())
+        handshake = server.handshakes[0]
+        self.assertEqual((handshake['originator'], handshake['user-agent']),
+                         (metadata.ORIGINATOR, metadata.USER_AGENT))
+        self.assertNotIn('codex', handshake['originator'] + handshake['user-agent'])
+        self.assertEqual([handshake[n] for n in ('session-id', 'thread-id', 'x-client-request-id')], [SESSION] * 3)
+        self.assertEqual((handshake['x-codex-routing-hint'], handshake['x-codex-window-id']),
+                         ('model=gpt-6.1-sol', SESSION + ':0'))
+        self.assertEqual(handshake['openai-beta'], 'responses_websockets=2026-02-06')
+        history += [CONTINUATION, call('a', 'printf one'), {'type': 'function_call_output', 'call_id': 'call_a',
+                                                           'output': 'ok'}]
+        two = self.exchange(api, codex_body(meta, history), meta)
+        self.assertEqual((two.warmup, two.connection, two.incremental), (None, 'reused', True))
+        later = server.messages[2][1]
+        self.assertEqual((later['previous_response_id'], later['client_metadata']['x-codex-turn-state']),
+                         ('resp_1', 'sticky-token'))
+        self.assertEqual(len(server.handshakes), 1)
+
+    def test_failed_warmup_does_not_end_the_run_and_resets_routing_state(self):
+        sticky = {'type': 'response.metadata', 'headers': {'x-codex-turn-state': 'dropped-with-the-session'}}
+        server, api = self.provider([[('send', sticky), ('drop',)], [('send', completed('resp_1', call('a', 'printf')))]])
+        meta, history = codex_meta(), context.initial_history()
+        one = self.exchange(api, codex_body(meta, history), meta)
+        self.assertEqual((one.outcome, one.connection, one.incremental), ('terminal_response', 'opened', False))
+        self.assertNotEqual(one.warmup['outcome'], 'completed')
+        first = server.messages[1][1]
+        self.assertEqual(len(server.handshakes), 2)
+        self.assertNotIn('previous_response_id', first)
+        self.assertEqual(first['input'], context.request(CODEX, history, SESSION)['input'])
+        self.assertNotIn('x-codex-turn-state', first['client_metadata'])
+
+    def test_turn_state_only_from_response_metadata_events(self):
+        token = lambda event: metadata.turn_state(json.dumps(event).encode())
+        self.assertEqual(token({'type': 'response.metadata', 'headers': {'X-CODEX-TURN-STATE': 'a'}}), 'a')
+        self.assertIsNone(token({'type': 'response.created', 'headers': {'x-codex-turn-state': 'a'}}))
+        self.assertIsNone(token({'type': 'response.metadata', 'headers': {'x-codex-turn-state': ''}}))
+
+    def test_rejected_token_is_replaced_once_and_otherwise_stands(self):
+        # Another process stores a newer token while this one is rejected: the request goes out again.
+        def reject(headers):
+            if headers['authorization'] == 'Bearer ' + TOKEN:
+                self.save('synthetic-newer-token')
+                return 401, {}
+        server, api = self.provider([[('send', completed('resp_warm'))], [('send', completed('resp_1', call('a', 'x')))]],
+                                    reject=reject)
+        meta = codex_meta()
+        result = self.exchange(api, codex_body(meta, context.initial_history()), meta)
+        self.assertEqual(result.outcome, 'terminal_response')
+        self.assertEqual(server.handshakes[-1]['authorization'], 'Bearer synthetic-newer-token')
+        # Before the token's earliest refresh time SIWC allows no refresh: the 401 stands, once.
+        self.save(TOKEN, refresh_in=600)
+        server, api = self.provider([], reject=(401, {}))
+        result = self.exchange(api, codex_body(meta, context.initial_history()), meta)
+        self.assertEqual((result.outcome, result.http_status), ('account_auth_rejected', 401))
+        self.assertEqual(len(server.handshakes), 2)  # the warm-up attempt and the request itself
+
+    def test_https_transport_posts_the_full_request_and_streams_events(self):
+        seen, tokens = [], iter(['route-token', None])
+        done = completed('resp_h', call('a', 'x'))
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers['Content-Length']))
+                seen.append((self.path, dict(self.headers), json.loads(body), body))
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/event-stream')
+                if (token := next(tokens)):
+                    self.send_header('x-codex-turn-state', token)
+                self.end_headers()
+                for event in ({'type': 'response.created', 'response': {'id': 'resp_h'}}, done):
+                    self.wfile.write(b'event: ' + event['type'].encode() + b'\ndata: ' + json.dumps(event).encode()
+                                     + b'\n\n')
+
+            def log_message(self, *_):
+                pass
+
+        server = HTTPServer(('127.0.0.1', 0), Handler)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        api = ResponsesAPI('c' * 32, endpoint=('127.0.0.1', server.server_address[1], False), interpreter=sys.executable)
+        self.addCleanup(api.close)
+        meta, history = codex_meta(transport='https'), context.initial_history()
+        body = codex_body(meta, history)
+        one = self.exchange(api, body, meta)
+        self.assertEqual((one.outcome, one.transport, one.incremental, one.warmup), ('terminal_response', 'https',
+                                                                                      False, None))
+        path, headers, sent, raw = seen[0]
+        self.assertEqual((path, raw, one.sent), ('/v1/responses', body, body))
+        self.assertEqual((headers['Authorization'], headers['Accept'], headers['originator']),
+                         ('Bearer ' + TOKEN, 'text/event-stream', metadata.ORIGINATOR))
+        self.assertTrue(sent['stream'] and sent['store'] is False)
+        self.assertEqual([k for k in ('type', 'previous_response_id', 'generate') if k in sent], [])
+        self.assertEqual(headers['session-id'], SESSION)
+        self.assertNotIn('x-codex-turn-state', headers)
+        self.assertEqual([json.loads(m)['type'] for m in one.payload.splitlines()],
+                         ['response.created', 'response.completed'])
+        self.exchange(api, body, meta)
+        self.assertEqual(seen[1][1]['x-codex-turn-state'], 'route-token')  # issued by the first answer

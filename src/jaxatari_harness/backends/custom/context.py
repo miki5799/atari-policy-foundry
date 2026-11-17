@@ -3,7 +3,13 @@ import json
 import re
 import uuid
 
+from . import metadata
+
 ROUTE = 'siwc-responses-ws-v2'
+# The `codex-0.160` profile also sends Codex 0.160's request metadata, warms the connection up
+# with a `generate: false` request and falls back to HTTPS (`metadata.py`, `transport.py`);
+# contracts of earlier runs and the `minimal` profile keep `ROUTE`.
+CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
 # context and unified exec tools (`codex_context.py`, `unified_exec.py`); `minimal` is the
 # original short instructions and the single `capsule_shell` tool. Contracts without the
@@ -13,6 +19,9 @@ DEFAULT_PROFILE = 'codex-0.160'
 # Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
 # this field (earlier runs) ended at the first stream or connection failure.
 RETRIES = 'codex-0.160'
+# The `codex-0.160` profile also falls back to HTTPS after exhausted WebSocket retries and
+# retries a 401 once after a permitted token refresh (`backend.py`, `transport.py`).
+CODEX_RETRIES = 'codex-0.160-https-fallback'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -76,6 +85,14 @@ def decode(payload):
 
 def profile(contract):
     return contract.get('learner_profile', 'minimal')
+
+
+def retries(learner_profile):
+    return CODEX_RETRIES if learner_profile == 'codex-0.160' else RETRIES
+
+
+def route(learner_profile):
+    return CODEX_ROUTE if learner_profile == 'codex-0.160' else ROUTE
 
 
 def limit(contract, name):
@@ -173,10 +190,11 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(contract, history, session):
+def request(contract, history, session, identity=None):
     """The request fields Codex 0.160 sends for a `use_responses_lite` model with
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
-    pinned catalog). Codex's `client_metadata` and its `generate: false` warm-up are omitted."""
+    pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
+    Codex's `client_metadata` (`metadata.py`)."""
     if profile(contract) == 'codex-0.160':
         from .codex_context import base_instructions
         from .unified_exec import TOOLS
@@ -191,4 +209,5 @@ def request(contract, history, session):
         'reasoning': {'effort': contract['reasoning_effort'], 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
+        **({} if identity is None else {'client_metadata': metadata.client_metadata(identity, session, 'turn')}),
     }

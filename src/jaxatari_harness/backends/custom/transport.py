@@ -1,5 +1,6 @@
 """ChatGPT plan usage Responses over one persistent WebSocket in a cancellable host process."""
 from dataclasses import dataclass
+import http.client
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ if not __package__:
 from jaxatari_harness.backends.custom.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
-from jaxatari_harness.backends.custom import wsclient
+from jaxatari_harness.backends.custom import metadata, wsclient
 from jaxatari_harness.backends.custom.context import wire
 from jaxatari_harness.backends.custom.events import STREAM_IDLE_SECONDS, provider_error, scan
 
@@ -27,7 +28,10 @@ ENDPOINT = (HOST, 443, True)
 BETA = 'responses_websockets=2026-02-06'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
 HEADER_BYTES = 512
-WIRE_SLACK = 512  # `type`, `previous_response_id` and framing around the logical request
+REQUEST_HEADER_BYTES = 8192  # a request frame's header line, with the run's request metadata
+# `type`, `previous_response_id`, `generate`, the server's turn state and the start time around the logical request
+WIRE_SLACK = 32 * 1024
+WARMUP_SECONDS = 15  # Codex's websocket connect timeout, which bounds its startup prewarm
 CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
@@ -43,6 +47,9 @@ class Exchange:
     connection: str | None = None
     incremental: bool | None = None
     error_code: str | None = None  # `error.code` (or `type`) of a rejected handshake body
+    transport: str | None = None  # 'websocket' or 'https' (the `codex-0.160` profile's fallback)
+    warmup: dict | None = None  # outcome and seconds of the `generate: false` warm-up before this exchange
+    warmup_sent: bytes = b''  # the warm-up message actually sent
 
 
 def _account_runtime(home):
@@ -99,7 +106,7 @@ class ResponsesAPI:
     def prepare(self):
         authorized_connection(self.home, self.registration)
 
-    def start(self, body, *, response_bytes, timeout, session):
+    def start(self, body, *, response_bytes, timeout, session, meta=None):
         if self.process is not None and (self.process.poll() is not None or self.session != session):
             self.close()
         if self.process is None:
@@ -112,7 +119,7 @@ class ResponsesAPI:
             self.session = session
             for pipe in (self.process.stdin, self.process.stdout):
                 os.set_blocking(pipe.fileno(), False)
-        return PendingExchange(self, body, response_bytes, timeout)
+        return PendingExchange(self, body, response_bytes, timeout, meta)
 
     def close(self):
         process, self.process = self.process, None
@@ -128,9 +135,9 @@ class ResponsesAPI:
 class PendingExchange:
     """One request/response on the worker pipes, advanced by non-blocking polls."""
 
-    def __init__(self, api, body, response_bytes, timeout):
+    def __init__(self, api, body, response_bytes, timeout, meta=None):
         self.api, self.process = api, api.process
-        header = json.dumps({'length': len(body), 'response_bytes': response_bytes,
+        header = json.dumps({'length': len(body), 'response_bytes': response_bytes, 'meta': meta,
                              'timeout': max(0.001, timeout), 'stream_idle': api.stream_idle}).encode() + b'\n'
         self.frame, self.written = header + body, 0
         self.raw = bytearray()
@@ -138,6 +145,7 @@ class PendingExchange:
         self.response_bytes = response_bytes  # None: no limit on the received events
         self.dispatch = None
         self.sent = b''
+        self.warmup = self.warmup_sent = None
 
     def _protocol_error(self):
         self.close()
@@ -152,8 +160,8 @@ class PendingExchange:
             try:
                 header = json.loads(self.raw[:end])
                 size = header['sent_length' if header['frame'] == 'dispatch' else 'length']
-                limit = self.sent_limit if header['frame'] == 'dispatch' else self.response_bytes
-                if (header['frame'] not in ('dispatch', 'result') or type(size) is not int or size < 0
+                limit = self.response_bytes if header['frame'] == 'result' else self.sent_limit
+                if (header['frame'] not in ('dispatch', 'result', 'warmup') or type(size) is not int or size < 0
                         or limit is not None and size > limit):
                     return 'bad'
             except (ValueError, KeyError, TypeError):
@@ -162,8 +170,15 @@ class PendingExchange:
                 return 'more'
             body = bytes(self.raw[end + 1:end + 1 + size])
             del self.raw[:end + 1 + size]
+            if header['frame'] == 'warmup':
+                if self.warmup is not None or self.dispatch is not None or not isinstance(header.get('outcome'), str) \
+                        or len(header['outcome']) > 64 or type(header.get('seconds')) not in (int, float):
+                    return 'bad'
+                self.warmup, self.warmup_sent = {'outcome': header['outcome'], 'seconds': header['seconds']}, body
+                continue
             if header['frame'] == 'dispatch':
-                if self.dispatch is not None or header.get('connection') not in ('opened', 'reused'):
+                if (self.dispatch is not None or header.get('connection') not in ('opened', 'reused')
+                        or header.get('transport') not in ('websocket', 'https')):
                     return 'bad'
                 self.dispatch, self.sent = header, body
                 continue
@@ -174,7 +189,7 @@ class PendingExchange:
                 return 'bad'
             self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
                                    (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'),
-                                   code)
+                                   code, (self.dispatch or {}).get('transport'), self.warmup, self.warmup_sent or b'')
             return 'done'
 
     def poll(self):
@@ -226,85 +241,84 @@ def _rejected(error):
 
 
 class _Link:
-    """The worker's connection plus what the provider last completed on it."""
+    """The worker's connection plus what the provider last completed on it, and the run's
+    sticky-routing token (`x-codex-turn-state`, `codex-0.160` profile only)."""
 
     def __init__(self, endpoint, session):
         self.endpoint, self.session = endpoint, session
-        self.connection = self.token = self.last = None
+        self.connection = self.token = self.last = self.turn_state = None
+        self.warmed = False
 
     def drop(self):
         connection, self.connection, self.last = self.connection, None, None
         if connection is not None:
             connection.close()
 
-    def connect(self, token, deadline):
+    def connect(self, token, deadline, meta=None, kind='turn'):
         host, port, tls = self.endpoint
-        self.connection = wsclient.Connection(host, port, tls, PATH, {
-            'Authorization': 'Bearer ' + token, 'OpenAI-Beta': BETA, 'session-id': self.session}, deadline)
+        headers = {'Authorization': 'Bearer ' + token, 'OpenAI-Beta': BETA, 'session-id': self.session}
+        if meta is not None:
+            headers.update(metadata.headers(meta['identity'], self.session, kind))
+        self.connection = wsclient.Connection(host, port, tls, PATH, headers, deadline)
         self.token = token
+        if meta is not None:
+            self.keep_turn_state(self.connection.response_headers.get(metadata.TURN_STATE))
 
-    def message(self, request):
+    def keep_turn_state(self, value):
+        """Codex's per-turn `OnceLock`: the first token the server issues stays for the run."""
+        if value and self.turn_state is None and len(value) <= metadata.TURN_STATE_BYTES:
+            self.turn_state = value
+
+    def message(self, request, kind='turn', *, items=None, generate=None):
         """Codex-style continuation: only the new items when this connection's last
-        completed response and every non-input field still match, else the full request."""
-        items = request['input']
-        fields = {name: value for name, value in request.items() if name != 'input'}
+        completed response and every non-input field still match, else the full request.
+        `client_metadata` is not compared, as in Codex; the worker adds the server's
+        turn state and the request start time to it."""
+        items = request['input'] if items is None else items
+        fields = {name: value for name, value in request.items() if name not in ('input', 'client_metadata')}
         last, delta = self.last, None
         if last is not None and last['fields'] == fields:
             known = len(last['input']) + len(last['output'])
             if (len(items) > known and items[:len(last['input'])] == last['input']
                     and items[len(last['input']):known] == last['output']):
                 delta = items[known:]
-        message = {'type': 'response.create', **{n: v for n, v in request.items() if n != 'input'},
-                   'input': items if delta is None else delta}
+        message = {'type': 'response.create', **fields, 'input': items if delta is None else delta}
+        if 'client_metadata' in request:
+            sent = dict(request['client_metadata'])
+            if self.turn_state is not None:
+                sent[metadata.TURN_STATE] = self.turn_state
+            sent['x-codex-ws-stream-request-start-ms'] = str(int(time.time() * 1000))
+            message['client_metadata'] = sent
+        if generate is False:
+            message['generate'] = False
         if delta is not None:
             message['previous_response_id'] = last['id']
         return wire(message), delta is not None, fields, items
 
 
-def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=STREAM_IDLE_SECONDS):
-    connection = link.connection
-    if connection is not None and (link.token != token or not connection.alive()):
-        link.drop()
-    opened = link.connection is None
-    if opened:
-        try:
-            link.connect(token, deadline)
-        except wsclient.Rejected as error:
-            return _rejected(error)
-        except (OSError, wsclient.ProtocolError):
-            return Exchange('transport_unavailable')
-    try:
-        message, incremental, fields, items = link.message(json.loads(body))
-    except (ValueError, KeyError, TypeError):
-        return Exchange('transport_protocol_error')
-    emit({'frame': 'dispatch', 'sent_length': len(message), 'connection': 'opened' if opened else 'reused',
-          'incremental': incremental}, message)
-    events = bytearray()
+def _read(link, token, deadline, response_bytes, stream_idle, events):
+    """Receive one response's event messages into `events` until a terminal event:
+    (outcome, response). Codex's 300 s stream idle timeout applies to every message."""
     outcome, response = 'stream_interrupted', None
     try:
-        link.connection.send_text(message, deadline)
         while True:
-            # Codex's stream idle timeout: no event for 300 s is a retryable stream error.
             idle = time.monotonic() + stream_idle
             try:
                 data = link.connection.message(None if response_bytes is None else response_bytes - len(events) - 1,
                                               min(deadline, idle))
             except socket.timeout:
                 if idle < deadline and time.monotonic() >= idle:
-                    outcome = 'stream_idle_timeout'
-                    break
+                    return 'stream_idle_timeout', None
                 raise
             if b'\n' in data:
-                outcome = 'invalid_stream'
-                break
+                return 'invalid_stream', None
             if token.encode() in data:
-                link.drop()
-                return Exchange('credential_echo')
+                return 'credential_echo', None
             events += data + b'\n'
+            link.keep_turn_state(metadata.turn_state(data))
             stream = scan(data)
             if stream is not None:
-                outcome, response = stream.outcome, stream.response
-                break
+                return stream.outcome, stream.response
     except wsclient.MessageLimit:
         outcome = 'response_limit'
     except wsclient.Closed:
@@ -314,12 +328,161 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
     except OSError:
         # The host cannot know whether the provider accepted or charged this request.
         outcome = 'transport_uncertain'
+    return outcome, response
+
+
+def _completed(response):
     identifier = response.get('id') if response is not None else None
-    if (outcome == 'terminal_response' and response['status'] == 'completed' and isinstance(identifier, str)
-            and re.fullmatch(r'[A-Za-z0-9_-]{1,128}', identifier) and isinstance(response.get('output'), list)):
-        link.last = {'fields': fields, 'input': items, 'output': response['output'], 'id': identifier}
+    return (response is not None and response.get('status') == 'completed' and isinstance(identifier, str)
+            and re.fullmatch(r'[A-Za-z0-9_-]{1,128}', identifier) is not None
+            and isinstance(response.get('output'), list))
+
+
+def _warmup(link, token, request, meta, deadline, emit):
+    """Codex's `generate: false` prewarm (`client.rs` `prewarm_websocket`, `session/startup_prewarm.rs`):
+    a `response.create` with the request's fixed prefix and no generation, sent once before the
+    first request and awaited, so the first request continues from its response. It is one attempt
+    bounded by the WebSocket connect timeout; a failure discards the connection and the run's
+    routing state, and the first request then connects on its own."""
+    started = time.monotonic()
+    limit = min(deadline, started + WARMUP_SECONDS)
+    prefix = request['input'][:meta['warmup_items']]
+    sent = b''
+    outcome = 'failed'
+    try:
+        link.connect(token, limit, meta, 'prewarm')
+        warm = {**request, 'client_metadata': metadata.client_metadata(meta['identity'], link.session, 'prewarm')}
+        sent, _, fields, items = link.message(warm, items=prefix, generate=False)
+        link.connection.send_text(sent, limit)
+        events = bytearray()
+        outcome, response = _read(link, token, limit, None, STREAM_IDLE_SECONDS, events)
+        if outcome == 'terminal_response' and _completed(response):
+            link.last = {'fields': fields, 'input': items, 'output': response['output'], 'id': response['id']}
+            outcome = 'completed'
+        elif outcome == 'terminal_response':
+            outcome = 'not_completed'
+    except wsclient.Rejected as error:
+        outcome = 'rejected_%d' % error.status
+    except (OSError, wsclient.ProtocolError):
+        outcome = 'transport_error'
+    if outcome != 'completed':
+        link.drop()
+        link.turn_state = None
+    emit({'frame': 'warmup', 'outcome': outcome, 'seconds': round(time.monotonic() - started, 2),
+          'length': len(sent)}, sent)
+
+
+def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=STREAM_IDLE_SECONDS, meta=None):
+    if meta is not None and meta.get('transport') == 'https':
+        return _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta)
+    try:
+        request = json.loads(body)
+    except ValueError:
+        return Exchange('transport_protocol_error')
+    if meta is not None and not link.warmed:
+        link.warmed = True
+        _warmup(link, token, request, meta, deadline, emit)
+    connection = link.connection
+    if connection is not None and (link.token != token or not connection.alive()):
+        link.drop()
+    opened = link.connection is None
+    if opened:
+        try:
+            link.connect(token, deadline, meta)
+        except wsclient.Rejected as error:
+            return _rejected(error)
+        except (OSError, wsclient.ProtocolError):
+            return Exchange('transport_unavailable')
+    try:
+        message, incremental, fields, items = link.message(request)
+    except (ValueError, KeyError, TypeError):
+        return Exchange('transport_protocol_error')
+    emit({'frame': 'dispatch', 'sent_length': len(message), 'connection': 'opened' if opened else 'reused',
+          'incremental': incremental, 'transport': 'websocket'}, message)
+    events = bytearray()
+    outcome, response = 'stream_interrupted', None
+    try:
+        link.connection.send_text(message, deadline)
+    except OSError:
+        outcome = 'transport_uncertain'
+    else:
+        outcome, response = _read(link, token, deadline, response_bytes, stream_idle, events)
+    if outcome == 'credential_echo':
+        link.drop()
+        return Exchange('credential_echo')
+    if outcome == 'terminal_response' and _completed(response):
+        link.last = {'fields': fields, 'input': items, 'output': response['output'], 'id': response['id']}
     else:
         link.drop()  # nothing but a completed response may be continued
+    return Exchange(outcome, bytes(events))
+
+
+def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta):
+    """Codex's HTTPS transport (`stream_responses_api`), used for the rest of the run once WebSocket
+    retries are exhausted: a stateless POST of the full request (`stream: true`, `store: false`)
+    answered by a server-sent event stream. The WebSocket state is discarded."""
+    link.drop()
+    host, port, tls = link.endpoint
+    headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
+               'Accept': 'text/event-stream',
+               **metadata.headers(meta['identity'], link.session, 'turn')}
+    if link.turn_state is not None:
+        headers[metadata.TURN_STATE] = link.turn_state
+    connection = (http.client.HTTPSConnection if tls else http.client.HTTPConnection)(
+        host, port, timeout=max(0.001, deadline - time.monotonic()))
+    try:
+        connection.connect()
+    except OSError:
+        connection.close()
+        return Exchange('transport_unavailable')
+    sock = connection.sock  # `getresponse` detaches it from a connection that will close
+    emit({'frame': 'dispatch', 'sent_length': len(body), 'connection': 'opened', 'incremental': False,
+          'transport': 'https'}, body)
+    events = bytearray()
+    outcome = 'stream_interrupted'
+    try:
+        connection.request('POST', PATH, body, headers)
+        answer = connection.getresponse()
+        if answer.status != 200:
+            raise wsclient.Rejected(answer.status, answer.read(16384))
+        link.keep_turn_state(answer.getheader(metadata.TURN_STATE))
+        pending = []
+        while True:
+            idle = time.monotonic() + stream_idle
+            sock.settimeout(max(0.001, min(deadline, idle) - time.monotonic()))
+            try:
+                line = answer.readline()
+            except socket.timeout:
+                if idle < deadline and time.monotonic() >= idle:
+                    outcome = 'stream_idle_timeout'
+                    break
+                raise
+            if not line:
+                break
+            line = line.rstrip(b'\r\n')
+            if line.startswith(b'data:'):
+                pending.append(line[5:].lstrip(b' '))
+            if line or not pending:
+                continue
+            data, pending = b'\n'.join(pending), []
+            if data == b'[DONE]':
+                break
+            if b'\n' in data:
+                outcome = 'invalid_stream'
+                break
+            if token.encode() in data:
+                return Exchange('credential_echo')
+            events += data + b'\n'
+            stream = scan(data)
+            if stream is not None:
+                outcome = stream.outcome
+                break
+    except wsclient.Rejected as error:
+        return _rejected(error)
+    except (http.client.HTTPException, OSError):
+        outcome = 'transport_uncertain'
+    finally:
+        connection.close()
     return Exchange(outcome, bytes(events))
 
 
@@ -327,8 +490,8 @@ def _requests(stdin, inbox):
     """Reader thread: framed requests from the host, then None at end or on bad framing."""
     try:
         while True:
-            line = stdin.readline(HEADER_BYTES + 1)
-            if not line.endswith(b'\n') or len(line) > HEADER_BYTES:
+            line = stdin.readline(REQUEST_HEADER_BYTES + 1)
+            if not line.endswith(b'\n') or len(line) > REQUEST_HEADER_BYTES:
                 return
             request = json.loads(line)
             body = stdin.read(request['length'])
@@ -372,6 +535,7 @@ def _worker():
                 return
             request, body = received
             deadline = time.monotonic() + request['timeout']
+            meta = request.get('meta')
             try:
                 token = access_token(Path(home), registration, timeout=request['timeout'])
             except (AccountError, OSError, ImportError):
@@ -382,7 +546,19 @@ def _worker():
                 else:
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
-                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit, idle)
+                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit, idle, meta)
+                    if meta is not None and result.outcome == 'account_auth_rejected' and result.http_status == 401:
+                        # Codex's 401 recovery: one forced token refresh, then the request again.
+                        # SIWC permits a refresh only from the token's `earliest_refresh_at`;
+                        # before it the rejection stands.
+                        try:
+                            renewed = access_token(Path(home), registration, timeout=request['timeout'],
+                                                   rejected=token)
+                        except (AccountError, OSError, ImportError):
+                            renewed = None
+                        if renewed is not None and renewed != token and time.monotonic() < deadline:
+                            result = _roundtrip(link, renewed, body, request['response_bytes'], deadline, emit,
+                                                idle, meta)
                 if result.outcome != 'terminal_response':
                     link.drop()
             emit({'frame': 'result', 'outcome': result.outcome, 'http_status': result.http_status,

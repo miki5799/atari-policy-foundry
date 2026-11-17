@@ -4,7 +4,10 @@ from pathlib import Path
 import sys
 import unittest
 
+from unittest.mock import patch
+
 from jaxatari_harness.backends.custom import codex_context, context, unified_exec
+from jaxatari_harness.backends.custom.transport import Exchange
 from jaxatari_harness.backends.custom.unified_exec import formatted_truncate, response_text, truncate_tokens
 from jaxatari_harness.backends.foundation_codex_context import PROMPT
 from jaxatari_harness.configuration import compile_run
@@ -116,6 +119,18 @@ class CodexProfileContract(unittest.TestCase):
         self.assertEqual(codex_context.context_tokens(100, [{'output': 'x' * 30}]), 100 + 11)  # 43 bytes
 
 
+class Recording(Scripted):
+    """A scripted provider that notes the transport each request was sent on."""
+
+    def __init__(self, *replies):
+        super().__init__(*replies)
+        self.transports = []
+
+    def start(self, body, *, session, meta=None, **_):
+        self.transports.append(meta and meta['transport'])
+        return super().start(body, session=session)
+
+
 @unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
 class CodexProfileLifecycle(unittest.TestCase):
     setUp, _run = learner.CustomLifecycle.setUp, learner.CustomLifecycle._run
@@ -131,6 +146,40 @@ class CodexProfileLifecycle(unittest.TestCase):
         self.assertEqual(result['completion']['learner_stop_reason'], 'context_window_limit')
         self.assertEqual(len(transport.requests), 1)
         self.assertEqual(len([r for r in transcript if r['kind'] == 'tool_started']), 1)
+
+    def test_contract_routes_and_request_metadata(self):
+        self.assertEqual((compile_run(codex_config()).contract['model_route'],
+                          compile_run(codex_config()).contract['model_retries']),
+                         ('siwc-responses-ws-v3', 'codex-0.160-https-fallback'))
+        self.assertEqual((compile_run(config()).contract['model_route'], compile_run(config()).contract['model_retries']),
+                         ('siwc-responses-ws-v2', 'codex-0.160'))
+        transport = Recording(response(call('first', 'exec_command', cmd='printf ok')), response(DONE))
+        run, _, transcript = self._run(compile_run(codex_config()), transport, 'metadata')
+        sent = transport.requests[0]['client_metadata']
+        launch = json.loads((run.private / 'learner-launch.json').read_text())
+        self.assertEqual((sent['session_id'], sent['thread_id'], sent['turn_id']),
+                         (launch['session_id'], launch['session_id'], launch['request_identity']['turn_id']))
+        self.assertEqual(sent, transport.requests[1]['client_metadata'])
+        self.assertEqual(transport.transports, ['websocket', 'websocket'])
+
+    def test_exhausted_stream_retries_and_upgrade_required_fall_back_to_https_for_the_session(self):
+        interrupted = Exchange('stream_interrupted')
+        with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0):
+            transport = Recording(*[interrupted] * 6, response(call('first', 'exec_command', cmd='printf ok')),
+                                  response(DONE))
+            _, result, transcript = self._run(compile_run(codex_config()), transport, 'exhausted')
+            self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
+            self.assertEqual(transport.transports, ['websocket'] * 6 + ['https'] * 2)
+            retries = [(r['retry_kind'], r['stream_retries']) for r in transcript if r['kind'] == 'model_retry']
+            self.assertEqual(retries, [('stream', n) for n in range(1, 6)] + [('fallback', 0)])
+            transport = Recording(Exchange('http_rejected', http_status=426), response(DONE))
+            self._run(compile_run(codex_config()), transport, 'upgrade')
+            self.assertEqual(transport.transports, ['websocket', 'https'])
+            # The minimal profile has no HTTPS transport: five retries, then the failure ends the run.
+            transport = Recording(*[interrupted] * 6, response(DONE))
+            _, result, _ = self._run(compile_run(config()), transport, 'minimal')
+            self.assertEqual(result['completion']['learner_stop_reason'], 'stream_interrupted')
+            self.assertEqual(transport.transports, [None] * 6)
 
     def test_unified_exec_sessions_stdin_and_errors(self):
         transport = Scripted(
