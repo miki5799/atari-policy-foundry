@@ -16,6 +16,7 @@ def start_conditions(contract, seeds):
             'game', 'upstream_commit', 'action_repeat', 'sticky_probability',
             'startup',
         )},
+        **({'mods': list(contract['mods'])} if contract.get('mods') else {}),
     }
 
 

@@ -31,7 +31,7 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup'},
+    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'mods'},
             {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
     _return({key: result[key] for key in ('metric', 'frames') if key in result}, 'evaluation')
@@ -42,15 +42,27 @@ def validate_evaluation(value):
         raise ValueError('evaluation.cap_frames is only for episode_return')
     starts = result['starts']
     if not isinstance(starts, dict) or len(starts) != 1:
-        raise ValueError('evaluation starts requires fresh count OR development selection')
+        raise ValueError('evaluation starts requires fresh count, development selection or explicit panel')
     kind, count = next(iter(starts.items()))
-    if kind not in ('fresh', 'development'):
-        raise ValueError('evaluation starts must be fresh or development count')
-    _positive(count, 'evaluation episode count')
+    if kind == 'panel':
+        if (not isinstance(count, list) or not count
+                or any(type(s) is not int or not 100_000_000 <= s < 2**32 for s in count)
+                or len(set(count)) != len(count)):
+            raise ValueError('evaluation panel requires distinct held-out uint32 seeds')
+        result['starts'] = {'panel': list(count)}
+    elif kind in ('fresh', 'development'):
+        _positive(count, 'evaluation episode count')
+    else:
+        raise ValueError('evaluation starts must be fresh or development count, or panel')
     if 'sticky' in result and (type(result['sticky']) not in (int,float) or not 0 <= result['sticky'] <= 1):
         raise ValueError('invalid evaluation sticky probability')
     if 'startup' in result:
         _choice(result['startup'], ('none', 'noops'), 'evaluation.startup')
+    if 'mods' in result:
+        mods = result['mods']
+        if not isinstance(mods, list) or not mods or any(not isinstance(m, str) or not m.strip() for m in mods):
+            raise ValueError('evaluation.mods must be a nonempty list of mod names')
+        result['mods'] = list(mods)
     return result
 
 

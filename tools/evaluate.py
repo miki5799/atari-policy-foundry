@@ -27,15 +27,33 @@ def main():
     for name in ('start', 'execute'):
         commands.choices[name].add_argument(
             '--remote', metavar='RUNNER', help='GitHub-hosted runner label that plays the episodes, e.g. macos-15')
+        commands.choices[name].add_argument(
+            '--detach', action='store_true', help='Dispatch remote job and return without waiting')
+    command.add_argument('--rerun', action='store_true', help='Reproducibility rerun on an already completed panel')
+    queue_cmd = commands.add_parser('queue')
+    queue_cmd.add_argument('directories', nargs='+', type=Path)
+    queue_cmd.add_argument('--remote', metavar='RUNNER')
+    queue_cmd.add_argument('--max-parallel', type=int, default=4)
+    queue_cmd.add_argument('--local-window', metavar='HH:MM-HH:MM')
+    queue_cmd.add_argument('--status-file', type=Path)
+    queue_cmd.add_argument('--poll-seconds', type=int, default=20)
     args = parser.parse_args()
     from jaxatari_harness.launcher import dispatch
+    reserved_dir = args.directory if args.command == 'execute' else (
+        args.directories[0] if args.command == 'queue' else None)
     if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], tag=args.package,
-                reserved=args.directory if args.command == 'execute' else None,
+                reserved=reserved_dir,
                 python=getattr(args, 'python', None)):
         return
     if args.command == 'execute':
         from jaxatari_harness.assessments import execute
-        print(json.dumps(execute(args.directory, remote=args.remote), indent=2))
+        print(json.dumps(execute(args.directory, remote=args.remote, detach=args.detach, rerun=args.rerun), indent=2))
+        return
+    if args.command == 'queue':
+        from jaxatari_harness.assessments import queue
+        print(json.dumps(queue(args.directories, remote=args.remote, max_parallel=args.max_parallel,
+                               local_window=args.local_window, status_file=args.status_file,
+                               poll_seconds=args.poll_seconds), indent=2))
         return
     config = validate_evaluation(json.loads(args.config.read_text()))
     if args.command == 'inspect':
@@ -46,7 +64,7 @@ def main():
     directory = reserve(config, args.run, evaluation_id, python=args.python or sys.executable)
     print(directory, flush=True)
     if args.command == 'start':
-        print(json.dumps(execute(directory, remote=args.remote), indent=2))
+        print(json.dumps(execute(directory, remote=args.remote, detach=args.detach), indent=2))
 
 
 if __name__ == '__main__':

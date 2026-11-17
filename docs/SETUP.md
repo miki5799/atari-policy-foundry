@@ -144,7 +144,8 @@ general.
 tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
 tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
 tools/evaluate.py reserve ...            # then:
-tools/evaluate.py execute DIR --remote ubuntu-24.04
+tools/evaluate.py execute DIR --remote ubuntu-24.04 [--detach] [--rerun]
+tools/evaluate.py queue DIR ... --remote ubuntu-24.04 --max-parallel 4
 ```
 
 Linux standard runners for private repositories have 2 CPUs and are billed far
@@ -154,8 +155,11 @@ Requirements: `gh` authenticated with the `repo` and `workflow` scopes, the
 reserved source commit pushed to GitHub, and `.github/workflows/evaluate.yml` on
 the default branch.
 
-**Local:** reservation, seeds from the local registry, consumption, status,
-result and run record. A remote execute holds no local run slot.
+**Local:** reservation, seeds from the local registry (`starts: {"fresh": N}`,
+`{"development": N}`, or a pre-allocated study panel `{"panel": [seed, ...]}`),
+optional evaluation-only game modifications (`"mods": ["..."]`), attempt
+history (`private/attempts.json` and `attempts/attempt-XX/`), status, result and
+run record. A remote execute holds no local run slot.
 **Remote:** the recipe, frozen policy source, seeds and a sprite digest, sent as
 one gzip+base64 `workflow_dispatch` input. GitHub limits all inputs together to
 65,535 characters; current policies of about 28 KB fit.
@@ -167,16 +171,27 @@ refuses to play unless its sprite digest equals the reserving installation's.
 It runs `tools/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
 
-Recorded: `private/remote.json` (runner, ref, run URL; written right after
-dispatch) and `result['host']` (image, platform, machine, CPUs, Python build,
-lock and sprite digests, `peak_episode_rss_mib`, run URL). `peak_episode_rss_mib`
+Recorded: `private/remote.json` (runner, ref, `database_id`, `run_url`; written
+right after dispatch), `private/attempts.json` (explicit attempt provenance) and
+`result['host']` (image, platform, machine, CPUs, Python build, lock and sprite
+digests, `peak_episode_rss_mib`, `database_id`, `run_url`). `peak_episode_rss_mib`
 is the maximum resident memory of the episode subprocesses. The macOS runner
 interpreter is uv-managed CPython 3.12.10 and the local one is Homebrew 3.12.14;
 the Linux runner uses its system Python 3.12.3, chosen by uv.
 
-Recovery limit: if the local process is interrupted, the evaluation stays
-`evaluating`. The run URL in `private/remote.json` locates the remote job.
-There is no automatic resume or retry; consumed seeds are never replayed.
+**Panel and attempt semantics:** reserving an evaluation allocates its immutable
+panel once. Executing Locally or remotely records an explicit numbered attempt in
+`private/attempts.json` without advancing `next_seed`. If a local process is
+interrupted after a remote job was dispatched (`--detach` or disconnect), the
+next `execute DIR --remote RUNNER` reattaches to `private/remote.json` and
+imports the finished artifact without re-dispatching. If an attempt fails
+technically or leaves an incomplete panel, running `execute DIR` archives the
+failed attempt under `attempts/attempt-XX/` and retries on the same panel. Once
+a panel completes, accidental re-execution is rejected; `--rerun` records a
+reproducibility attempt under `attempts/` without overwriting the declared
+reported result. `tools/evaluate.py queue` progresses unattended through a list
+of reserved evaluation directories with bounded concurrency (`--max-parallel`)
+or a local time window (`--local-window HH:MM-HH:MM`).
 
 Qualification (16 November 2026): a development evaluation of policy
 `frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave

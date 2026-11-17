@@ -35,44 +35,81 @@ def sprites_sha256():
     return digest.hexdigest()
 
 
+class DispatchedRemote(RuntimeError):
+    def __init__(self, remote_info):
+        super().__init__('remote evaluation dispatched: ' + remote_info['run_url'])
+        self.remote_info = remote_info
+
+
+def remote_runs(limit=50):
+    """Query recent evaluate workflow runs from GitHub Actions."""
+    from . import storage
+    out = subprocess.run(
+        ['gh', 'run', 'list', '--workflow', WORKFLOW, '--limit', str(limit),
+         '--json', 'databaseId,displayTitle,url,status,conclusion'],
+        cwd=storage.install_root(), check=True, text=True, capture_output=True).stdout
+    return json.loads(out)
+
+
 class GitHubEvaluator:
     """Dispatch the episodes to `.github/workflows/evaluate.yml` and wait for them."""
 
-    def __init__(self, runner, ref='main'):
-        self.runner, self.ref = runner, ref
+    def __init__(self, runner, ref='main', *, detach=False):
+        self.runner, self.ref, self.detach = runner, ref, detach
 
     def evaluate(self, recipe, frozen, seeds, output):
         from . import storage
         output = Path(output)
         directory = output.parent
+        if not (directory / 'reservation.json').is_file():
+            directory = directory.parent.parent
         record = json.loads((directory / 'reservation.json').read_text())
-        job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
-               'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
-               'seeds': list(seeds), 'sprites_sha256': sprites_sha256()}
-        payload = base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
         root = storage.install_root()
 
         def gh(*args, **kwargs):
             return subprocess.run(['gh', *args], cwd=root, check=True, text=True, **kwargs).stdout
 
-        gh('workflow', 'run', WORKFLOW, '--ref', self.ref, '-f', 'evaluation=' + record['run_id'],
-           '-f', 'commit=' + record['source_commit'], '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
+        remote_path = directory / 'private/remote.json'
         run = None
-        while run is None:
-            time.sleep(5)
-            runs = json.loads(gh('run', 'list', '--workflow', WORKFLOW, '--limit', '20',
-                                 '--json', 'databaseId,displayTitle,url', capture_output=True))
-            run = next((r for r in runs if r['displayTitle'] == record['run_id']), None)
-        # Written before waiting: an interrupted local process leaves the remote job findable.
-        storage.atomic_json(directory / 'private/remote.json', {'provider': 'github-actions',
-                            'runner': self.runner, 'ref': self.ref, 'run_url': run['url']})
-        gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
+        if remote_path.is_file():
+            saved = json.loads(remote_path.read_text())
+            run_id = saved.get('database_id')
+            if run_id and saved.get('provider') == 'github-actions':
+                try:
+                    info = json.loads(gh('run', 'view', str(run_id), '--json',
+                                         'databaseId,status,conclusion,url', capture_output=True))
+                    if info.get('status') != 'completed' or info.get('conclusion') == 'success':
+                        run = info
+                except subprocess.CalledProcessError:
+                    pass
+        if run is None:
+            job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
+                   'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
+                   'seeds': list(seeds), 'sprites_sha256': sprites_sha256()}
+            payload = base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
+            existing = {r['databaseId'] for r in remote_runs(50)}
+            gh('workflow', 'run', WORKFLOW, '--ref', self.ref, '-f', 'evaluation=' + record['run_id'],
+               '-f', 'commit=' + record['source_commit'], '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
+            while run is None:
+                time.sleep(5)
+                runs = remote_runs(50)
+                run = next((r for r in runs if r['displayTitle'] == record['run_id']
+                            and r['databaseId'] not in existing), None)
+            # Written before waiting: an interrupted local process leaves the remote job findable.
+            storage.atomic_json(remote_path, {'provider': 'github-actions',
+                'runner': self.runner, 'ref': self.ref,
+                'database_id': run['databaseId'], 'run_url': run['url']})
+        if self.detach and run.get('status') != 'completed':
+            raise DispatchedRemote({'provider': 'github-actions', 'runner': self.runner,
+                                    'ref': self.ref, 'database_id': run['databaseId'], 'run_url': run['url']})
+        if run.get('status') != 'completed':
+            gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
         with tempfile.TemporaryDirectory() as downloaded:
             gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', downloaded)
             shutil.move(Path(downloaded) / 'episodes', output)
             remote = json.loads((Path(downloaded) / 'result.json').read_text())
         result = remote['result']
-        result['host'] = {**remote['host'], 'run_url': run['url']}
+        result['host'] = {**remote['host'], 'database_id': run['databaseId'], 'run_url': run['url']}
         return result
 
 
