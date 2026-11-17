@@ -12,9 +12,9 @@ __pycache__/
 node_modules/
 .codex/
 # Downloaded papers and inspection caches; sources and hashes stay tracked.
-research/atari-paper-scores-*/tmp/
-research/atari-paper-scores-*/references/raw/*.pdf
-research/atari-paper-scores-*/references/raw/*.png
+research/reference-scores/atari-paper-scores-*/tmp/
+research/reference-scores/atari-paper-scores-*/references/raw/*.pdf
+research/reference-scores/atari-paper-scores-*/references/raw/*.png
 outputs/
 scratch/
 *.rom

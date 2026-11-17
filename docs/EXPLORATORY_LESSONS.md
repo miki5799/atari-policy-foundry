@@ -62,8 +62,9 @@ Seaquest surfacing restock raised IQM from 64,958 to 104,416, and entering the
 finished Frostbite igloo raised it from 240 to 2,989. This is an explanatory
 hypothesis supported by code and learning notes, not a tested cause. The
 successful Seaquest policies of October were stateful heuristic short-horizon
-planners with diver interception and a persistent surfacing mode
-([analysis](../research/jaxatari/analyses/seaquest-sol-policies-20261001/)).
+planners with diver interception and a persistent surfacing mode (analysis
+`research/jaxatari/analyses/seaquest-sol-policies-20261001/`, removed on 17 November 2026
+and still in Git history).
 
 ## More scaffold is not automatically more success
 
