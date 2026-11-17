@@ -29,6 +29,25 @@ claims no stronger than the evidence.
 - Line counts are supporting evidence only. Judge a change by how easily a new
   contributor can trace and modify a complete experiment.
 
+- Prioritize scientific progress over hypothetical infrastructure robustness.
+  Classify review findings explicitly:
+  **scientific validity** (a plausible threat to the experiment's conditions,
+  measurements or conclusions: fix before relying on affected results);
+  **operational blocker** (actually prevents planned work: fix with the smallest
+  useful change); or **speculative hardening** (no demonstrated impact: document
+  the limitation if relevant, otherwise defer). Do not turn speculative findings
+  into required tasks by default.
+- Seek reasonable evidence for a scientific claim, not exhaustive proof against
+  every possible failure. Prefer a bounded real experiment, targeted checks and
+  honest limitations to weeks of redesign. Qualify new behavior as it is used;
+  revisit infrastructure when real failures, material validity risks or measured
+  bottlenecks justify it.
+- Treat one-person maintenance and eventual open-source release as design
+  constraints. Resist enterprise-style abstractions, generalized schedulers and
+  unrequested future-proofing. In reviews, distinguish **must fix now** from
+  **optional later**, state the concrete failure mode and payoff, and recommend
+  stopping when the implementation is adequate for the next research question.
+
 ## How the documents divide the work
 
 - **AGENTS.md** (this file): persistent rules and judgment. Changes rarely.
