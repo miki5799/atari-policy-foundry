@@ -60,11 +60,13 @@ that uses each of these qualifies it.
   [feasibility block](research/jaxatari/studies/custom-harness-horizon/pilot-20261116/README.md)
   uses the existing fixed/chosen test-horizon contract.
 
-- **Codex S1 first block.** The
-  [scoped continuation](research/jaxatari/studies/s1-first-block-resumption-20261116.py)
-  uses the original study snapshot, retry windows and progress record. Finish
-  the three outstanding learner slots and then evaluate eligible frozen
-  policies in this block. Later S1 blocks and S2 remain on hold.
+- **Codex S1 and S2 first blocks.** S1 block one produced four frozen
+  policies. Three evaluations have complete panels. The Seaquest policy-tests
+  panel contains 19 of 20 valid episodes and has no primary score.
+  The [S2 block-one launch](research/jaxatari/studies/s2-first-block-launch-20261117.py)
+  uses the original study snapshot and progress record. It runs the four
+  trajectory and scalar conditions in Seaquest and Ms. Pac-Man, then evaluates
+  their eligible frozen policies. Later blocks are on hold.
 
 ## Open
 
