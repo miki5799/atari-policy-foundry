@@ -11,7 +11,7 @@ from ...autonomous import LearnerOutcome
 from ...broker import write_json
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import context
+from . import context, metadata
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -97,6 +97,8 @@ class CustomBackend:
         if not self.forbidden_paths:
             raise ValueError('explicit protected source paths required for sandbox proof')
         self.synthetic = transport is not None
+        self.registration = registration or 'synthetic'
+        self.meta = None
         self.transport = transport if self.synthetic else ResponsesAPI(registration)
         self.prepared = None
         self.unified = None
@@ -163,15 +165,24 @@ class CustomBackend:
             history = context.initial_history()
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
+        # The `codex-0.160` profile sends Codex's request metadata, warms the connection up and may
+        # fall back to HTTPS; `meta` reaches the worker with every request (`metadata.py`).
+        self.meta = None
+        if codex:
+            self.meta = {'identity': metadata.new_identity(self.registration, contract['model'],
+                                                           contract['reasoning_effort'], int(time.time() * 1000)),
+                         'warmup_items': len(context.request(contract, [], session)['input']),
+                         'transport': 'websocket'}
         used_calls = set()
         attempt = 0
         terminal = broker._admit_telemetry(1)
         write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
             'model_retries': contract['model_retries'], 'learner_profile': context.profile(contract),
             'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
-            'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic})
+            'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
+            'request_identity': self.meta and self.meta['identity']})
         try:
-            with Transcript(private, limits['transcript_bytes']) as transcript:
+            with Transcript(private, context.limit(contract, 'transcript_bytes')) as transcript:
                 reason = 'request_limit'
                 # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
@@ -187,7 +198,7 @@ class CustomBackend:
                         # Where Codex 0.160 would compact before its next request.
                         reason = 'context_window_limit'
                         break
-                    body = context.wire(context.request(contract, history, session))
+                    body = context.wire(context.request(contract, history, session, self.meta and self.meta['identity']))
                     if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
@@ -240,7 +251,18 @@ class CustomBackend:
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
             kind = retry_kind(exchange)
-            if kind == CONNECTION:
+            if self.meta is not None and self.meta['transport'] == 'websocket' and exchange.http_status == 426:
+                # Codex: an upgrade-required answer moves the session to HTTPS at once.
+                kind = 'fallback'
+                delay = 0
+            elif kind == STREAM and stream_retries >= STREAM_MAX_RETRIES and self.meta is not None \
+                    and self.meta['transport'] == 'websocket':
+                # Codex: exhausted stream retries switch the rest of the session to HTTPS, with a
+                # fresh retry budget and no wait.
+                kind = 'fallback'
+                delay = 0
+                stream_retries = 0
+            elif kind == CONNECTION:
                 connection_retries += 1
                 delay = connection_delay(connection_retries)
             elif kind == STREAM and stream_retries < STREAM_MAX_RETRIES:
@@ -250,6 +272,8 @@ class CustomBackend:
                 return reason, None, None
             if time.time() + delay >= broker.deadline:
                 return reason, None, None
+            if kind == 'fallback':
+                self.meta['transport'] = 'https'
             transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
                               retry_kind=kind, stream_retries=stream_retries,
                               connection_retries=connection_retries, delay_seconds=round(delay, 3))
@@ -258,7 +282,8 @@ class CustomBackend:
                 return stop, None, None
 
     def _model_try(self, body, session, attempt, try_number, transcript, limits, broker, used_calls):
-        transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(limits['response_bytes']) + 2048)
+        response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
+        transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = broker._admit_telemetry(2)
         correlation = {'request_id': f'custom-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
@@ -272,8 +297,8 @@ class CustomBackend:
             stop, exchange = 'wall_deadline', Exchange('not_dispatched')
         else:
             try:
-                pending = self.transport.start(body, response_bytes=limits['response_bytes'], timeout=time_left,
-                                              session=session)
+                pending = self.transport.start(body, response_bytes=response_bytes, timeout=time_left,
+                                              session=session, meta=self.meta)
             except OSError:
                 stop, exchange = None, Exchange('transport_launch_error')
             else:
@@ -283,7 +308,7 @@ class CustomBackend:
                     return Exchange('transport_interrupted', sent=getattr(pending, 'sent', b''))
 
                 stop, exchange = _wait(pending, cancel, broker, self._pump)
-        response, reason = completed_response(exchange, limits['response_bytes'])
+        response, reason = completed_response(exchange, response_bytes)
         items = action = None
         if stop is None and reason is None:
             try:
@@ -293,7 +318,7 @@ class CustomBackend:
                     reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
-        payload = exchange.payload if len(exchange.payload) <= limits['response_bytes'] else b''
+        payload = exchange.payload if response_bytes is None or len(exchange.payload) <= response_bytes else b''
         observed_usage = response_usage(response, self.synthetic)
         if items is not None:
             total = ((response or {}).get('usage') or {}).get('total_tokens')
@@ -301,6 +326,8 @@ class CustomBackend:
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
             transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
+            transport=exchange.transport, warmup=exchange.warmup,
+            warmup_sent_b64=encoded_payload(exchange.warmup_sent) if exchange.warmup_sent else None,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,

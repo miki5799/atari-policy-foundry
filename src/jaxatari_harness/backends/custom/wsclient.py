@@ -43,6 +43,7 @@ def _mask(data, mask):
 class Connection:
     def __init__(self, host, port, tls, path, headers, deadline):
         self.buf = b''
+        self.response_headers = {}  # lower-cased upgrade response headers
         raw = socket.create_connection((host, port), timeout=max(0.001, deadline - time.monotonic()))
         try:
             self.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=host) if tls else raw
@@ -98,6 +99,7 @@ class Connection:
                     break
                 body += chunk
             raise Rejected(status, body[:want])
+        self.response_headers = values
         accept = base64.b64encode(hashlib.sha1((key + GUID).encode()).digest()).decode()
         if values.get('upgrade', '').lower() != 'websocket' or values.get('sec-websocket-accept') != accept:
             raise ProtocolError('invalid upgrade response')
@@ -145,10 +147,10 @@ class Connection:
         return bool(first & 0x80), opcode, self._recv(size, deadline)
 
     def message(self, limit, deadline):
-        """The next text message of at most `limit` bytes. Pings are answered."""
+        """The next text message of at most `limit` bytes (any size for None). Pings are answered."""
         parts, total, open_message = [], 0, False
         while True:
-            fin, opcode, data = self._frame(deadline, limit - total)
+            fin, opcode, data = self._frame(deadline, float('inf') if limit is None else limit - total)
             if opcode == 9:
                 self._send(10, data, deadline)
             elif opcode == 10:

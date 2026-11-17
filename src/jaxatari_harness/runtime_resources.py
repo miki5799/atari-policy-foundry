@@ -8,5 +8,6 @@ def bounded_resources(contract):
     frames = contract['learning_native_frames']
     transcript_bytes = None
     if contract['backend'] == 'custom':
-        transcript_bytes = contract['learner_limits']['transcript_bytes']
+        from .backends.custom.context import limit
+        transcript_bytes = limit(contract, 'transcript_bytes')
     return storage_contract.profile(frames), telemetry_contract.profile(frames, custom_transcript_bytes=transcript_bytes)

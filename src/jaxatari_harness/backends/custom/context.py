@@ -3,7 +3,13 @@ import json
 import re
 import uuid
 
+from . import metadata
+
 ROUTE = 'siwc-responses-ws-v2'
+# The `codex-0.160` profile also sends Codex 0.160's request metadata, warms the connection up
+# with a `generate: false` request and falls back to HTTPS (`metadata.py`, `transport.py`);
+# contracts of earlier runs and the `minimal` profile keep `ROUTE`.
+CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
 # context and unified exec tools (`codex_context.py`, `unified_exec.py`); `minimal` is the
 # original short instructions and the single `capsule_shell` tool. Contracts without the
@@ -13,6 +19,9 @@ DEFAULT_PROFILE = 'codex-0.160'
 # Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
 # this field (earlier runs) ended at the first stream or connection failure.
 RETRIES = 'codex-0.160'
+# The `codex-0.160` profile also falls back to HTTPS after exhausted WebSocket retries and
+# retries a 401 once after a permitted token refresh (`backend.py`, `transport.py`).
+CODEX_RETRIES = 'codex-0.160-https-fallback'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -21,10 +30,17 @@ LIMITS = {
     'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
     'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
 }
-# Codex 0.160 has neither a request count limit nor a request size limit; its context is
-# bounded by the model's token window (`codex_context.compaction_limit`). The `codex-0.160`
-# profile therefore has neither; `minimal` contracts keep both.
-NOT_IN_CODEX = ('requests', 'request_bytes')
+# Codex 0.160 has no request count or size limit, no limit on a received response, no tool
+# timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
+# local cap on tool output beyond the unified exec buffer and token truncation that
+# `unified_exec.py` reproduces. Its context is bounded by the model's token window
+# (`codex_context.compaction_limit`). The `codex-0.160` profile therefore has none of these
+# limits; `minimal` contracts keep them. The private transcript is bounded for the host's disk
+# like Codex's own learner event stream, by the fixed telemetry ceiling below, not by a limit
+# of the learner.
+NOT_IN_CODEX = ('requests', 'request_bytes', 'response_bytes', 'tool_seconds', 'tool_output_bytes',
+                'transcript_bytes')
+CODEX_TRANSCRIPT_BYTES = 256 * 1024**2  # `native_stdout_bytes` of the telemetry profile
 
 INSTRUCTIONS = (
     'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '
@@ -71,6 +87,22 @@ def profile(contract):
     return contract.get('learner_profile', 'minimal')
 
 
+def retries(learner_profile):
+    return CODEX_RETRIES if learner_profile == 'codex-0.160' else RETRIES
+
+
+def route(learner_profile):
+    return CODEX_ROUTE if learner_profile == 'codex-0.160' else ROUTE
+
+
+def limit(contract, name):
+    """One learner limit; None where the contract's profile has none (an unbounded response)."""
+    limits = contract['learner_limits']
+    if name == 'transcript_bytes':
+        return limits.get(name, CODEX_TRANSCRIPT_BYTES)
+    return limits.get(name)
+
+
 def _tool_call(item, codex):
     """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
     arguments = item.get('arguments')
@@ -78,7 +110,8 @@ def _tool_call(item, codex):
         from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE
         if item.get('name') not in NAMES or item.get('namespace') not in (None, CODEX_NAMESPACE):
             raise InvalidResponse('Invalid or nonserial function call')
-        if len(arguments.encode()) > COMMAND_BYTES or '\x00' in arguments:
+        # Codex has no size limit on call arguments; only a NUL byte cannot reach an exec.
+        if '\x00' in arguments:
             raise InvalidResponse('Invalid function arguments')
         return item['name'], arguments
     if item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE:
@@ -157,10 +190,11 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(contract, history, session):
+def request(contract, history, session, identity=None):
     """The request fields Codex 0.160 sends for a `use_responses_lite` model with
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
-    pinned catalog). Codex's `client_metadata` and its `generate: false` warm-up are omitted."""
+    pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
+    Codex's `client_metadata` (`metadata.py`)."""
     if profile(contract) == 'codex-0.160':
         from .codex_context import base_instructions
         from .unified_exec import TOOLS
@@ -175,4 +209,5 @@ def request(contract, history, session):
         'reasoning': {'effort': contract['reasoning_effort'], 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
+        **({} if identity is None else {'client_metadata': metadata.client_metadata(identity, session, 'turn')}),
     }

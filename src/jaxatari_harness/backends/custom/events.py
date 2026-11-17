@@ -55,7 +55,7 @@ def scan(message):
 
 def completed_response(exchange, limit):
     """Re-derive the outcome from the recorded newline-terminated event messages."""
-    if len(exchange.payload) > limit:
+    if limit is not None and len(exchange.payload) > limit:
         return None, 'response_limit'
     if exchange.outcome != 'terminal_response':
         return None, exchange.outcome
