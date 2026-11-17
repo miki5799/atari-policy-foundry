@@ -108,23 +108,25 @@ the old interpreter, see above).
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
   context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
   no rename decided).
-- **Historical runs** (branch `work/run-migration-20261116`, merged with
-  main; not applied to `.runs/` yet). The
+- **Historical runs.** Migrated on 17 November: `tools/migrate_runs.py apply`
+  gave the 127 historical runs with a frozen policy and a current config the
+  current run format (current contract in `recipe.json`, `config.current.json`,
+  `ATTENTION.md` in 61 of them, originals in `legacy/`). `tools/evaluate.py`
+  accepts all 127; `migrate_runs.py undo` restores any of them exactly. The
   [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
   of all 251 crosswalk rows keeps 130 (83 port, 47 port with attention) and
-  would drop 121. The six zero-score King Kong blind/scalar runs are kept: their
-  zero score is a result of the condition, not a learner failure. `tools/migrate_runs.py apply`
-  migrates the 127 historical runs with a frozen policy and a current config
-  (the 5 others are qualifications and superseded OpenCode prefixes): current
-  contract in `recipe.json`, `config.current.json`, `ATTENTION.md`, replaced
-  files in `legacy/`. It deletes nothing. Under the current runtime, recorded
-  evaluation episodes replay exactly for every game and observation-code
-  version, and the real evaluation path runs on migrated copies
+  would drop 121; the six zero-score King Kong blind/scalar runs are kept,
+  because their zero score is a result of the condition. Recorded evaluation
+  episodes replay exactly under the current runtime
   ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
-  Open: when to apply (after this branch merges and `uv sync --locked` in the primary checkout), which
-  runs to delete, and the JAXtari v0.2.0 migration (#15), which changes
-  Seaquest and Ms. Pac-Man dynamics: historical policies of those games must be
-  evaluated on `c805a3d` before it, or evaluation must keep that simulator.
+  Open: which runs to delete (nothing is deleted yet); the JAXtari v0.2.0
+  migration (#15), which changes Seaquest and Ms. Pac-Man dynamics, so their
+  historical policies must be evaluated on `c805a3d` before it; the audits of
+  the analyses (`research/jaxatari/analyses`, `analysis`) and development notes
+  (`research/jaxatari/development`), both restored for that; later, deleting the
+  45 source snapshots in `.local/jaxatari/sources` after checking which tools
+  read them, moving the remaining S1/S2 runs to the new installation as a last
+  edit, and a name and location for the crosswalk that match its purpose.
 - **Compute.** Learning is local only. Evaluation episodes can run on a
   GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
   The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
