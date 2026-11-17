@@ -75,10 +75,30 @@ evaluator interpreter is the one that performed the check.
 
 ## Changing dependencies
 
-Edit `pyproject.toml`, run `uv lock` and commit both files. A different JAXAtari
-commit changes the simulator itself and is a change of experimental condition,
-to be stated with the runs that use it; policies frozen on the old commit are
-evaluable only in an environment synced from a lock that pins it.
+`pyproject.toml` lists the direct dependencies, readable at a glance; `uv.lock`
+pins them and everything they pull in. Add or remove one with uv, which edits
+both files and keeps every existing pin:
+
+```sh
+uv add --no-sync "package==version"
+uv sync --locked
+```
+
+Then commit both files. Never run `uv lock --upgrade` or `uv add --upgrade`:
+existing pins change only by an explicit, stated decision. After an edit,
+check that only the intended package changed in `uv.lock`.
+
+A different JAXAtari commit changes the simulator itself and is a change of
+experimental condition, to be stated with the runs that use it; policies frozen
+on the old commit are evaluable only in an environment synced from a lock that
+pins it.
+
+Changing the lock never invalidates finished runs: evaluation compares only the
+simulator commit. It does affect a run or evaluation that is reserved but not
+yet executed with this installation's `.venv`: execution checks that the lock
+hash and the environment are the same as at reservation, so execute those
+before syncing, or reserve again. Runs started with the old installation
+(`--python .local/jaxatari/venv/bin/python`) are unaffected.
 
 ## Local macOS and other hosts
 
