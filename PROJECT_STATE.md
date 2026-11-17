@@ -27,8 +27,8 @@ Entry points: [framework guide](docs/framework/README.md) (German),
 [working together](CONTRIBUTING.md), [run storage](docs/RUN_STORAGE.md) and the
 [verification record with historical crosswalk](research/jaxatari/coordination/framework-redesign-20261112/README.md).
 New starts use `tools/run.py` on an immutable snapshot of committed local main.
-Historical runs keep their original contracts and results; none was migrated or
-restarted.
+Historical runs are being migrated to the current run format
+(`tools/migrate_runs.py`, branch `work/run-migration-20261116`).
 
 The Seaquest/free/Codex pilot completes learning, freeze and independent
 fresh-seed evaluation. See the [14 November qualification record](research/jaxatari/coordination/redesign-live-qualification-20261114/README.md)
@@ -108,28 +108,29 @@ the old interpreter, see above).
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
   context; [inventory](research/jaxatari/analyses/rename-inventory-20261115.md),
   no rename decided).
-- **Historical runs.** The crosswalk maps retained runs to new configurations and
-  marks divergences. Running or migrating historical conditions through this
-  framework has not started.
+- **Historical runs** (branch `work/run-migration-20261116`, merged with
+  main; not applied to `.runs/` yet). The
+  [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
+  of all 251 crosswalk rows keeps 130 (83 port, 47 port with attention) and
+  would drop 121. The six zero-score King Kong blind/scalar runs are kept: their
+  zero score is a result of the condition, not a learner failure. `tools/migrate_runs.py apply`
+  migrates the 127 historical runs with a frozen policy and a current config
+  (the 5 others are qualifications and superseded OpenCode prefixes): current
+  contract in `recipe.json`, `config.current.json`, `ATTENTION.md`, replaced
+  files in `legacy/`. It deletes nothing. Under the current runtime, recorded
+  evaluation episodes replay exactly for every game and observation-code
+  version, and the real evaluation path runs on migrated copies
+  ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
+  Open: when to apply (after this branch merges and `uv sync --locked` in the primary checkout), which
+  runs to delete, and the JAXtari v0.2.0 migration (#15), which changes
+  Seaquest and Ms. Pac-Man dynamics: historical policies of those games must be
+  evaluated on `c805a3d` before it, or evaluation must keep that simulator.
 - **Compute.** Learning is local only. Evaluation episodes can run on a
   GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)).
   The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
   and [external compute](research/jaxatari/analyses/external-compute-20261028/REPORT.md)
   analyses are otherwise unimplemented proposals.
 - **Backlog notes (15 November).**
-  - Git retention and branch set: on 15 November all history, harness, King
-    Kong, run-storage and per-run branches were deleted locally and on
-    `github-review`, together with the records that cited unreachable commits
-    (harness-causal, run-storage inventory, porting matrix; still readable at
-    published commit `ed816101`). No bundle or archive repository is kept. The 39
-    missing `history/2026-10-08` refs and the commits only those branches held
-    are not preserved; a `git gc` may delete them. The repository keeps `main`,
-    current `work/` branches, `eval/frozen-noop-20261020` and
-    `publication/supervisor-review-20261008`. The
-    [branch triage](research/jaxatari/analyses/branch-triage-20261115.md) is a
-    dated record of the state before this pruning. Living documents that still
-    cite commit identifiers of deleted refs, and `tools/sync_branches.py` (which
-    describes publishing every local branch), are not yet revised.
   - External evaluation compute: GitHub Actions evaluation exists for macOS and
     Linux (see SETUP.md; Linux issue #18). Open: Google Colab, sharding of large
     panels and recovery from an interrupted remote execution.
@@ -167,7 +168,7 @@ framework and reference its run contracts.
 - [Results](results/README.md) (exploratory, dated), [JAXAtari studies](research/jaxatari/studies/)
   and [analyses](research/jaxatari/analyses/). Consult only for their question and
   recorded scope.
-- [Branch map](BRANCHES.md), [source selections](implementations/README.md).
+- [Branch map](BRANCHES.md).
 - The earlier chronological overview is in Git at
   `7592634e6c79566ac249a192a1e16cd647f3c932:PROJECT_STATE.md`. Its routes and
   launch snapshots are historical.

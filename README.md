@@ -41,9 +41,6 @@ replays its original panel. Scores across games use different scales.
 | Start here | What it contains |
 |---|---|
 | [Results](results/README.md) | Episode distributions, six game pages, complete central-run inventory and qualifications |
-| [Implementation snapshots](implementations/README.md) | Two small, pinned source selections for code review |
-| [Manuscript drafts](paper/README.md) | Proposed method and retrospective case studies, with their original limits |
-| [History & provenance](archive/README.md) | Dated October export manifests and what was removed from the branch set on 15 November |
 
 This repository concerns **coding-agent discovery of executable Atari policies**.
 NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain

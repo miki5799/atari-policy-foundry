@@ -18,9 +18,8 @@ launch learners or evaluate policies.
   overwritten. Use it on the local research machine.
 - `maintain_runs.py <run-dir>...` or `--pending` compresses finished runs and uploads
   their archives, recording each run's stage and errors in `terminal-report.json`.
-- `sync_branches.py --remote <remote>` checks the complete local branch/tag set
-  against the private repository. Add `--push` to publish the exact checked refs
-  atomically. Divergent refs are rejected; there is no force or deletion path.
+- `migrate_runs.py plan|apply|reproduce` gives historical runs the current run
+  format and replays recorded evaluation episodes to check them.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the
   small reports already present in frozen run artifacts. It verifies recorded
   hashes and keeps their exact bytes; it exports no raw conversations or databases.

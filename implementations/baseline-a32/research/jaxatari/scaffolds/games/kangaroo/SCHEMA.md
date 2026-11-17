@@ -1,1 +1,0 @@
-Player (with native facing), Platform, Ladder, Fruit, Bell, Child, FallingCoconut, Monkey, ThrownCoconut; HUD PlayerScore, Lives (reserve icons, capped at five), Time. No monkey behavior modes, projectile charging states, room/level ID or fruit-stage code.
