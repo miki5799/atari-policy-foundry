@@ -5,6 +5,7 @@
   apply [RUN ...]      write the current-format recipe.json, config.current.json (closest
                        current run config) and ATTENTION.md (differences); without
                        arguments, every run the triage gives a current configuration
+  undo [RUN ...]       restore migrated runs as they were before apply (all if none named)
   reproduce RUN [N] [STICKY]
                        replay the N shortest recorded evaluation episodes under the
                        current runtime and compare returns and decision counts (default 1)
@@ -118,10 +119,17 @@ def apply(run):
     recipe, notes = derive(run)
     legacy = run / 'legacy'
     legacy.mkdir(exist_ok=True)
+    record = legacy / 'MIGRATION.json'
+    first = not record.exists()
+    if first:
+        # What existed before the first apply, so undo restores exactly that.
+        record.write_text(json.dumps({'existed': [name for name in (
+            'recipe.json', 'private/frozen/policy-manifest.json', 'ATTENTION.md', 'config.current.json')
+            if (run / name).exists()]}, indent=2) + '\n')
     for name in ('recipe.json', 'private/frozen/freeze.json'):
         source = run / name
         target = legacy / name.replace('private/frozen/', '')
-        if source.exists() and not target.exists():
+        if first and source.exists():  # only originals, never an earlier migration's output
             shutil.copy2(source, target)
     if (run / 'recipe.json').exists():
         (run / 'recipe.json').unlink()
@@ -155,6 +163,27 @@ def apply(run):
     if row.get('new_config'):
         (run / 'config.current.json').write_text(json.dumps(row['new_config'], indent=2) + '\n')
     return recipe, notes
+
+
+def undo(run):
+    """Restore a migrated run exactly as it was before the first apply."""
+    run = Path(run).resolve()
+    legacy = run / 'legacy'
+    existed = set(json.loads((legacy / 'MIGRATION.json').read_text())['existed'])
+    for name in ('recipe.json', 'private/frozen/freeze.json'):
+        saved = legacy / Path(name).name
+        if saved.exists():
+            shutil.copy2(saved, run / name)
+        elif name not in existed and (run / name).exists():
+            (run / name).unlink()
+    for name in ('private/frozen/policy-manifest.json', 'ATTENTION.md', 'config.current.json'):
+        if name not in existed and (run / name).exists():
+            (run / name).unlink()
+    shutil.rmtree(legacy)
+
+
+def migrated_runs():
+    return sorted(p.parents[1] for p in STORE.glob('*/*/legacy/MIGRATION.json'))
 
 
 def recorded_episodes(run):
@@ -220,6 +249,10 @@ def main(argv):
         default = [r for r in historical_runs() if (kept.get(str(r.relative_to(STORE))) or {}).get('new_config')]
         for run in ([Path(a) for a in args] or default):
             print(run, json.dumps(apply(run)[1]))
+    elif command == 'undo':
+        for run in ([Path(a) for a in args] or migrated_runs()):
+            undo(run)
+            print(run, 'restored')
     elif command == 'reproduce':
         print(json.dumps(reproduce(Path(args[0]), int(args[1]) if len(args) > 1 else 1,
                                    float(args[2]) if len(args) > 2 else None), indent=2))
