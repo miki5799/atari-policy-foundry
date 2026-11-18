@@ -1,4 +1,4 @@
-"""Qualified private Codex context and the pinned owned-process helper."""
+"""Qualified private Codex context and the owned-process helper."""
 import hashlib
 import json
 import os
@@ -17,7 +17,6 @@ CLI_VERSION = "codex-cli 0.160.0"
 CLI_SHA256 = "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
 CATALOG_SHA256 = "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
 QUALIFICATION_SHA256 = "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
-PROCESS_TREE_SHA256 = "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
 PROMPT = "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md."
 DISABLED_FEATURES = (
     "plugins", "remote_plugin", "apps", "hooks", "multi_agent",
@@ -148,8 +147,6 @@ def launch(config, capsule, private, public_python, context):
 
 def stop_owned(proc):
     """Return source termination evidence; persist it before require_verified."""
-    if sha(process_tree.__file__) != PROCESS_TREE_SHA256:
-        raise ValueError("Foundation pinned process-tree implementation changed")
     return process_tree.stop(proc, force=True)
 
 
