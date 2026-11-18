@@ -16,7 +16,7 @@ checked with `inspect` against each Codex run's `recipe.json` before launch.
 | s1-b1 | seaquest-free, seaquest-tests, mspacman-free, mspacman-tests | `s1-b1-*-20261116-a02` (Seaquest), `-a01` (Ms. Pac-Man) |
 | s2-b1 | seaquest-tests, mspacman-scalar, seaquest-scalar, mspacman-tests | `s2-b1-*-20261116-a01` |
 
-Source: package tag `custom-s1-s2-20261118`, commit `ff43e567`
+Source: package tag `custom-s1-s2-20261118-r2`, commit `8614ca51`
 (`work/custom-harness-20261115`). The queue starts at 2026-11-18 01:00 CET and
 runs one learner at a time; after each block its frozen policies get the
 study's fresh-start evaluation (`eval.json`, 20 fresh starts), as in the Codex
