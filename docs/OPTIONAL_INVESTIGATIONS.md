@@ -4,7 +4,10 @@ A collection of ideas about the conditions under which a learner develops polici
 These are not research questions in the narrow sense, not a task list and not a
 schedule; none of them is commissioned or a prerequisite for further development.
 Whoever takes up an idea defines the comparison and its analysis only then. All
-results so far are exploratory and do not amount to a controlled comparison.
+results so far are exploratory. Some historical reports describe limited controlled
+policy interventions (`docs/EXPLORATORY_LESSONS.md`), but none establishes a replicated
+controlled effect of learner conditions, so they do not justify a controlled comparison
+of the conditions here.
 
 The ideas use the axes of the framework (see [recipes](framework/02-rezepte.md));
 the field names are given in parentheses. The collection is coordinator knowledge,
@@ -34,9 +37,9 @@ from async is not established.
 
 ## Fixed or freely chosen test horizons?
 
-The test horizon (`tests.frames`) is either fixed (12K for interactive offers, 100K
-for policy tests, overridable) or chosen by the learner for each test (`"chosen"`).
-The external search currently uses a fixed horizon of 100K.
+The test horizon (`tests.frames`) defaults to `"chosen"`: the learner chooses the length
+of each test. A fixed native-frame horizon can be configured instead. The external
+controlled search is fixed at 100,000 frames (`controllers/search_contracts.py`).
 
 Fixed horizons make candidate comparison and cost planning easier. Free choice
 allows short preliminary checks and longer tests of promising policies, but it
@@ -56,9 +59,12 @@ starts at the same frame budget and the same independent evaluation.
 ## Robustness to game modifications
 
 Does learning under native randomness and fresh starts improve transfer to modified
-games (evaluation with an explicit `upstream_commit`)? Neither fresh seeds nor
-stochastic training alone establish robustness. An investigation would have to
-define the change to the game conditions itself and freeze it unchanged.
+games? Evaluation accepts evaluation-only game modifications (`mods`), but not an
+arbitrary `upstream_commit`: a policy is evaluated on the simulator commit it learned
+with (`assessments.py:63`). Transfer across simulator versions is therefore an open,
+unsupported question. Neither fresh seeds nor stochastic training alone establish
+robustness. An investigation would have to define the change to the game conditions
+itself and freeze it unchanged.
 
 ## Amount of feedback
 
