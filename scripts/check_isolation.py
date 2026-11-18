@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that a submitted policy cannot leave its sandbox on this host.
 
-Usage: .venv/bin/python tools/check_isolation.py
+Usage: .venv/bin/python scripts/check_isolation.py
 
 Runs a probe policy through the policy worker. Each act() call attempts one
 escape and answers 1 if it succeeded. Every escape must fail; the control (reading

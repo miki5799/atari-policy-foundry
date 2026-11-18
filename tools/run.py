@@ -23,7 +23,7 @@ def main():
         if name == 'export': command.add_argument('output', type=Path)
         if name in ('reserve', 'start'):
             command.add_argument('--run-id')
-            command.add_argument('--learner', help='Learner executable; default selected backend on PATH')
+            command.add_argument('--learner', help='Learner executable; default: the pinned Codex in .local/codex, other backends on PATH')
             command.add_argument('--python', help='Simulator/evaluator Python; default current interpreter')
             command.add_argument('--auth-file', type=Path, help='OpenCode/search credentials')
             command.add_argument('--learner-auth-home', type=Path)
@@ -58,7 +58,9 @@ def main():
         print(json.dumps(export(recipe, args.output), indent=2)); return
     profile = recipe.contract
     backend = profile['backend']
-    learner = args.learner or shutil.which(backend)
+    # Codex learners use the project's pinned installation, never a Codex on PATH.
+    from jaxatari_harness.codex_install import executable as pinned_codex
+    learner = args.learner or (str(pinned_codex()) if backend == 'codex' else shutil.which(backend))
     if not learner:
         raise ValueError('Learner executable unavailable: ' + backend)
     run_id = args.run_id or datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:8]

@@ -170,7 +170,7 @@ class ColabEvaluator:
                 f"git checkout {record['source_commit']}\n"
                 f"uv sync --locked\n"
                 f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/install-sprites\n"
-                f".venv/bin/python tools/check_isolation.py\n"
+                f".venv/bin/python scripts/check_isolation.py\n"
                 f"printf '%s' '{payload}' > job.b64\n"
                 f"PYTHONPATH=src .venv/bin/python -m jaxatari_harness.remote job.b64 /tmp/apf-out\n"
             )

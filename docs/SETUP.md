@@ -4,6 +4,9 @@ The simulator, JAXAtari, is an ordinary Python dependency. `pyproject.toml`
 declares it with an exact upstream commit, and `uv.lock` pins it together with
 every other package. One command creates the environment.
 
+`scripts/setup.sh [GAME ...]` runs every step below in order (environment,
+sprite assets, the learners' Codex, check); the sections explain each step.
+
 ## Install
 
 Requirements: Git, [uv](https://docs.astral.sh/uv/) and Python 3.12.
@@ -41,15 +44,37 @@ neither hash nor record them. A sprite pack changes only when it is reinstalled,
 so installing an update is a deliberate act. It can change observations: the
 Donkey Kong and King Kong sensors read level geometry from sprite files.
 
+## Learner Codex
+
+Codex learners use one pinned Codex CLI, installed into the installation root's
+`.local/codex/`:
+
+```sh
+scripts/install_codex.sh
+```
+
+It runs the official installer of the pinned release (`vendor/codex/install.sh`,
+vendored unchanged and not executable on its own) with that release's version.
+The installer downloads the package for the platform, checks it against the
+release's published SHA-256 and unpacks it to
+`.local/codex/packages/standalone/releases/<version>-<platform>/`. Nothing is
+linked onto `PATH` and no shell profile changes, so a personal Codex or the
+desktop app's Codex is unaffected and never used: those update independently.
+`tools/run.py` defaults Codex learners to this installation, and runs check its
+version before starting. Upgrading
+means vendoring the new release's installer, changing the version and pinned
+hashes, and re-running the script.
+
 ## Check
 
 ```sh
-.venv/bin/python tools/check_setup.py seaquest mspacman
+.venv/bin/python scripts/check_setup.py seaquest mspacman
 ```
 
 The check confirms that the environment matches `uv.lock`, that the sprite
 assets are installed, and that each named game resets, steps and projects an
-observation. It reserves nothing and starts no learner.
+observation, and reports whether the learners' pinned Codex is installed. It
+reserves nothing and starts no learner.
 
 ## What runs record
 
@@ -128,7 +153,7 @@ Limits: the two mechanisms are not equivalent. On Linux the existence of files
 can still be probed with `stat`, and fork and signals within the worker's own
 session are allowed (exec is not).
 
-`tools/check_isolation.py` runs a probe policy through the policy worker. The
+`scripts/check_isolation.py` runs a probe policy through the policy worker. The
 control (reading the standard library) must succeed and every escape must fail:
 reading the repository, reading the parent's environment, writing a file,
 importing an installed package, executing a program, connecting over TCP,
@@ -170,7 +195,7 @@ The runner checks out the reserved commit, runs `uv sync --locked` and installs
 the sprites under the operator's ROM-ownership declaration (repository variable
 `JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the operator on 16 November 2026). It
 refuses to play unless its sprite digest equals the reserving installation's.
-It runs `tools/check_isolation.py`, then plays the seeds with the unchanged
+It runs `scripts/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
 
 Recorded: `private/remote.json` (runner, ref, `database_id`, `run_url`; written
@@ -230,6 +255,6 @@ x86-64 and arm64 is shown for this episode only.
 | `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
 | `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
 | `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
-| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `tools/check_isolation.py` output. |
+| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `scripts/check_isolation.py` output. |
 | `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |
 | Remote checkout fails for the reserved commit | Push the commit (normally `main`) to GitHub before `--remote`. |

@@ -17,7 +17,9 @@ ROOT = Path(os.environ.get('JAXATARI_STUDY_ROOT', CONFIG.parents[3])).resolve()
 STATE = ROOT / '.runs/_studies/interactive-access-20261116'
 PYTHON = ROOT / '.local/jaxatari/venv/bin/python'
 CODEX_HOME = Path.home() / '.codex'
-CODEX = CODEX_HOME / 'packages/app-server-daemon/releases/0.160.0-aarch64-apple-darwin/bin/codex'
+# The project's pinned Codex (scripts/install_codex.sh); S1/S2 block one used the same 0.160.0
+# release from the desktop app's package folder, which the app's updater later removed.
+CODEX = ROOT / '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
 QUOTA = re.compile(
     r'usage\s+limit|\brate[_ -]limit(?:[_ -]exceeded| reached)?\b|'
     r'\binsufficient[_ ]quota\b|\bquota (?:has been )?exceeded\b|'

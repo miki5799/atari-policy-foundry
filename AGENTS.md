@@ -48,6 +48,13 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - A learner receives only its capsule and assigned conditions: never historical
   policies, findings, project notes or conversation history.
 - Never copy credentials or local assets into research records.
+- Codex learners use only the pinned Codex CLI that `scripts/install_codex.sh`
+  installs with the official installer of that release into the installation
+  root's `.local/codex/` (currently 0.160.0). Never use the desktop app's Codex
+  (`~/.codex/packages/app-server-daemon`, the ChatGPT app bundle) or a personal
+  Codex on `PATH`; they update independently. Upgrading means vendoring the new
+  installer, changing the version and pinned SHA-256 values and re-running it,
+  as a recorded change.
 
 ## Branches
 
