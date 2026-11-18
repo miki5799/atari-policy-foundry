@@ -18,7 +18,7 @@ from jaxatari_harness.configuration import compile_run
 import test_custom_learner as learner
 from test_custom_learner import Scripted, config, response
 
-PINNED = apply_patch.CODEX.exists() and code_mode_host.host_path().exists()
+PINNED = apply_patch.codex_path().exists() and code_mode_host.host_path().exists()
 
 
 def code_config():
@@ -288,7 +288,7 @@ class CodexCapture(unittest.TestCase):
                        'wire_api="responses",requires_openai_auth=false,supports_websockets=false,'
                        'stream_max_retries=0,request_max_retries=0}']
         result = subprocess.run(
-            [SEATBELT, '-f', str(outer), str(apply_patch.CODEX), 'exec', '--ignore-user-config', '--ignore-rules',
+            [SEATBELT, '-f', str(outer), str(apply_patch.codex_path()), 'exec', '--ignore-user-config', '--ignore-rules',
              '--skip-git-repo-check', '-C', str(capsule), *flags, '--json', '-'],
             input=b'Go', capture_output=True, timeout=120,
             env={'HOME': str(home), 'CODEX_HOME': str(home), 'PATH': '/usr/bin:/bin'})

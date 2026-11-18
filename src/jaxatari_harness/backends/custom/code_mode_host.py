@@ -39,8 +39,8 @@ STDERR_BYTES = 64 * 1024
 
 
 def host_path():
-    from .apply_patch import CODEX
-    return CODEX.parent / 'codex-code-mode-host'
+    from .apply_patch import codex_path
+    return codex_path().parent / 'codex-code-mode-host'
 
 
 def host_identity():

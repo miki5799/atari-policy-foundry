@@ -51,6 +51,12 @@ claims no stronger than the evidence.
 - Inspect branch, working-tree status and registered worktrees before changing
   checkouts. Preserve unrelated work. Develop common-core changes from main.
   Routine run selection needs no new checkout.
+- Learners use only the pinned Codex CLI that `tools/install_codex.sh` installs
+  with the official installer of that release into the installation root's
+  `.local/codex/` (currently 0.160.0). Never use the desktop app's Codex
+  (`~/.codex/packages/app-server-daemon`, the ChatGPT app bundle) or a personal
+  Codex on `PATH`; they update independently. Upgrading means changing the
+  version and pinned SHA-256 and re-running the installer, as a recorded change.
 - Normal new starts use `tools/run.py`, which selects committed local main and
   automatically exports/reuses an immutable source snapshot. Explicit fixed
   package tags use the same lifecycle. See [RUN_STORAGE.md](docs/RUN_STORAGE.md).
