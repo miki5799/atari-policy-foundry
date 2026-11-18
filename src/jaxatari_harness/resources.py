@@ -8,7 +8,6 @@ SHARED = ROOT / 'configs/learners/shared'
 TRUSTED = {
     'trusted/learner-model-catalog.json': 'b7fef442e226-learner-model-catalog.json',
     'trusted/learner-context-qualification.json': '17060f391b86-learner-context-qualification.json',
-    'trusted/learner_context.py': 'f597c68c7f16-learner_context.py',
 }
 
 
