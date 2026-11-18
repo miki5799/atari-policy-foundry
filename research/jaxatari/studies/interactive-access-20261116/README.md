@@ -18,7 +18,11 @@ evaluations. Use one serial worker.
 
 Each valid frozen policy gets 20 independently allocated fresh evaluation
 starts and a cap of 108,000 policy frames per episode. Resolve learning
-outcomes in each block before its evaluations. Report the per-policy primary
+outcomes in each block before its evaluations (blocks one of S1 and S2). From
+18 November 2026 each frozen policy is evaluated right after its learner, in the
+background on a GitHub-hosted `ubuntu-24.04` runner with the remote-capable
+package `mod-transfer-remote-20261117`; evaluation results never enter a
+learner, and the runner platform is not treated as a condition. Report the per-policy primary
 mean, per-episode returns, cap counts and between-learner spread per arm and
 game. Report budget, test and session use from the run records. The learner
 is the unit of replication. The primary test per study is a two-sided exact
