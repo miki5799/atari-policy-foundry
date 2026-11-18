@@ -4,8 +4,9 @@ The simulator, JAXAtari, is an ordinary Python dependency. `pyproject.toml`
 declares it with an exact upstream commit, and `uv.lock` pins it together with
 every other package. One command creates the environment.
 
-`scripts/setup.sh [GAME ...]` runs every step below in order (environment,
-sprite assets, the learners' Codex, check); the sections explain each step.
+After `uv sync --locked`, `scripts/setup.sh [GAME ...]` runs the remaining steps
+below in order (sprite assets, the learners' Codex, check); the sections explain
+each step.
 
 ## Install
 

@@ -40,8 +40,8 @@ framework exists so that the researcher can run, review and analyse runs quickly
   [SETUP.md](docs/SETUP.md)) with the reserved commit pushed; reservations,
   seeds and run records stay on the local machine.
 - `.local/jaxatari/run-registry.json` is authoritative for run IDs and seeds. Never
-  recreate it as empty. Claimed IDs and seeds are never reused, also after a run
-  is deleted.
+  recreate it as empty. Claimed IDs and seeds should not be reused, also after a
+  run is deleted.
 - Historical runs may be migrated to the current format (`tools/migrate_runs.py`)
   and failed ones deleted. Never touch a run that is currently executing, and do
   not adopt, restart or resume old reserved runs.
