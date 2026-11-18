@@ -1,10 +1,19 @@
 # Custom Learner
 
-> Synthetic status. The WebSocket transport, the local account management and
-> the shared run path are checked without provider access. A research run
-> requires the confirmed assignment to the existing Codex allowance and a
-> separately authorized pilot.
-> [Access discussion in #10](https://github.com/miki5799/atari-policy-foundry/issues/10#issuecomment-6896144016).
+> Qualification status (18 November 2026). The backend was first qualified on
+> synthetic evidence only: a scripted provider, a loopback WebSocket/HTTPS
+> provider and the real Seatbelt tools ([#10](https://github.com/miki5799/atari-policy-foundry/issues/10#issuecomment-6896144016)).
+> Live runs have since shown, for the `minimal` profile (exploratory Seaquest
+> runs of 15-16 November) and the default `codex-0.160` profile (the custom
+> S1/S2 block-one study, from 18 November): the SIWC route on the plan
+> allowance, the `v3` request fields and metadata, the `generate: false`
+> warm-up, incremental continuation on one WebSocket with 96-98 % cached input,
+> reconnecting after an idle close, code mode with nested `exec_command`,
+> `write_stdin` and `apply_patch`, accepted submissions and the account usage
+> limit stop. Not yet exercised live: model retries, the HTTPS fallback, 401
+> recovery, retry after a silently dropped connection, `view_image`, the
+> context-window stop, and the outcome rule and tool bounds added on
+> 18 November (below), which are qualified on synthetic evidence only.
 
 `learner.backend: "custom"` selects an own model and tool loop for autonomous
 runs. Capsule, public clients, broker rights, frame accounting, policy freeze
@@ -184,7 +193,7 @@ mapping and the provider defaults in `model-provider-info`):
 | No event for 300 s while a response is streaming (`stream_idle_timeout`) | Stream retry |
 | `response.failed` other than the terminal codes below; `response.incomplete` other than `interrupted`; error events with status 5xx, `websocket_connection_limit_reached`, `previous_response_not_found`; `rate_limit_exceeded` and `slow_down` | Stream retry |
 | Connection cannot be opened (`transport_unavailable`); under `codex-0.160` this includes a WebSocket handshake that takes longer than Codex's 15 s connect timeout | Connection retry |
-| `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 (after the one permitted replacement under `codex-0.160`) and 429 | Ends the run with its stop reason |
+| `context_length_exceeded`, quota and plan-usage codes, `usage_not_included`, policy codes, `invalid_prompt`, `server_is_overloaded`, the SIWC account codes; upgrade or error status 400, 401 (after the one permitted replacement under `codex-0.160`) and 429 | Ends the learner unsuccessfully with its stop reason (run outcome `failed`, below) |
 
 Stream retries share a budget of five per model request and wait 0.2 s,
 doubling with ±10 % jitter, or the server's advice for rate limits ("try again
@@ -192,7 +201,8 @@ in 1.5s"). Connection retries have no count limit, as with Codex's default
 `unbounded_connection_retries`, and wait 5 s doubling up to 60 s. Every retry
 sends the same full logical request on a new connection, because a connection
 whose response did not complete is closed. A retry that cannot start before the
-wall deadline is not attempted, and the run ends with the failure's stop reason.
+wall deadline is not attempted: the learner waits until the deadline, as a
+Codex process would still be waiting then, and the run ends as a budget stop.
 Under `codex-0.160` two further Codex rules apply (`model_retries:
 codex-0.160-https-fallback`):
 
@@ -210,7 +220,11 @@ codex-0.160-https-fallback`):
   meantime is used; otherwise the token is refreshed, which SIWC permits only
   from the `earliest_refresh_at` of the last token response. Before that time
   the rejection stands and ends the run with `account_auth_rejected`. The
-  `minimal` profile does not retry a 401.
+  `minimal` profile does not retry a 401. Over HTTPS the rejected POST was
+  already sent: the worker closes that attempt before sending the request again,
+  and the exchange records it in `rejected_attempts` (transport, connection,
+  status and bytes sent) next to the final attempt. A WebSocket upgrade rejected
+  with 401 sent no request and leaves no such record.
 
 The content-filter guidance that Codex adds before retrying a content-filtered
 response is not added.
@@ -345,7 +359,11 @@ head and tail with Codex's omission marker between them. Invalid arguments
 return serde's message as Codex does (``failed to parse function arguments:
 missing field `cmd` at line 1 column 2``), unknown session IDs `write_stdin
 failed: Unknown process id N`, and requests for escalated permissions Codex's
-rejection; nothing is executed. Background sessions keep running and are
+rejection; nothing is executed. Input for `write_stdin` is queued and written
+to the terminal without blocking whenever the learner polls its sessions; the
+call's yield time starts once the terminal has taken the input. A process that
+never reads its input keeps the call waiting, like any pending call, until the
+deadline. Background sessions keep running and are
 drained while the model thinks, and all of them end at an accepted
 submission, the wall deadline or the end of the run. Code mode uses the same
 sessions.
@@ -364,9 +382,14 @@ before the patch, and the first failure is reported: a repeated target, an
 unreadable delete target, or an update that does not apply, the last from a
 run of the executable on a scratch copy of that one file. The copies are read
 by a process under the capsule profile, so verification sees exactly what the
-model may read and cannot reveal protected files. A failed verification
+model may read and cannot reveal protected files. Like Codex's regular-file
+reader it opens without blocking and reads only regular files: a named pipe or
+device fails with ``path `…` is not a file``. A failed verification
 returns `apply_patch verification failed: …` and changes no file. A verified
-patch is applied in the capsule without a time limit; the direct tool returns
+patch is applied in the capsule with no time limit of its own. Every process of
+`apply_patch` runs in its own process group and is killed at the learning
+deadline (for example a patch that adds a file onto a named pipe), which ends
+the run as a budget stop; the direct tool returns
 Codex's exec format (`Exit code`, `Wall time`, `Output:`), code mode `{}`, and
 a nonzero exit becomes the error text. The first `apply_patch`
 (`codex-0.160-direct-v1`) instead dry-ran the whole patch at once, checked
@@ -377,8 +400,12 @@ with several faulty hunks it could name a different hunk than Codex.
 
 - History items carry no item IDs; Codex adds IDs to the items it records
   (for example `ctco_…` on tool outputs and `msg_…` on its opening messages).
-- `view_image` returns the file as Codex's data URL but reads it in the
-  capsule only, and the image is not resized when it enters the history.
+- `view_image` returns the file as Codex's data URL and the image is not
+  resized when it enters the history. A path outside the capsule is refused
+  first, with Codex's error text; the file itself is then read by a process
+  under the capsule's Seatbelt profile, without blocking and only if it is a
+  regular file, so a symlink retargeted after the check reaches no more than
+  the learner's own commands.
 - serde's messages are restated for the fields of these tools; malformed
   `request_user_input_async` questions and pragmas with invalid JSON use this
   harness's wording after Codex's prefix.
@@ -419,18 +446,47 @@ request the learner counts the last response's reported `total_tokens` plus an
 estimate of the tool output added since (serialized bytes / 4). Codex compacts
 the history once this reaches 90 % of the catalog context window (244,800 of
 272,000 tokens for `gpt-6.1-sol`). The custom learner has no compaction, so the
-run ends there with `learner_stop_reason` `context_window_limit`. Observed Codex
-runs have not reached this threshold.
+learner ends there with `learner_stop_reason` `context_window_limit`, an
+implementation limit and therefore an unsuccessful end (below). Observed Codex
+and custom runs have not reached this threshold.
 
 `budget.seconds` additionally bounds the learning run. Tool timeout and output
 limit end the respective tool process and produce a marked tool value. A
 synchronous policy test that was already admitted can continue afterwards and
-is accounted in the broker with the frames actually produced. Model, context,
-transcript and time limits end with their own `learner_stop_reason`. After an
-interruption an existing valid policy can be secured. The evaluation
-distinguishes this status from the accepted submission. The SIWC preview does
-not support `max_output_tokens`. Local byte and time limits bound reception and
-execution. Provider consumption can be higher.
+is accounted in the broker with the frames actually produced. The SIWC preview
+does not support `max_output_tokens`. Local byte and time limits bound
+reception and execution. Provider consumption can be higher.
+
+## Run outcomes and the comparison rule
+
+Every learner backend ends a run in one of four classes
+(`autonomous.outcome_class`). The custom learner maps its stop reasons onto
+them as a Codex process ends:
+
+| Class | Codex / OpenCode | Custom `learner_stop_reason` | Run |
+|---|---|---|---|
+| `submitted` | accepted `finish` | `accepted_submission` | the submitted policy is frozen |
+| `learner_exit` | process exits 0 | `model_stopped` (a response without a tool call) | the saved policy is frozen; result `completed`, learner status `succeeded` |
+| `budget_stop` | killed at the deadline | `wall_deadline` | the saved policy is frozen |
+| `failed` | process exits nonzero | every other reason: account, provider and transport failures, invalid responses, and the learner's own limits (`context_window_limit`, `transcript_limit`, `request_limit`, `response_limit`, …) | the lifecycle fails; nothing is frozen or evaluated |
+
+The stop reason stays on record in `learner-status.json`, the failure message
+and, for frozen runs, the completion evidence. A `failed` run of the S1/S2
+schedulers is a quota pause when the stop reason or the logs show a usage
+limit, otherwise an unresolved hold, as for Codex.
+
+Until 18 November 2026 the custom learner froze a saved policy after every
+unsuccessful stop (completion reason `learner_interrupted`, result
+`completed_with_limitations`). Those freeze records are classified from the
+record alone (`autonomous.frozen_outcome_class`): `model_stopped` is a learner
+exit, every other reason `failed`. Evaluation refuses a policy whose freeze is
+`failed`, whatever source froze it.
+
+Analyses keep three quantities apart: the share of attempted runs per class
+(attempted-run success, with `failed` runs counted, not dropped); the share of
+attempts that froze a valid policy; and evaluation scores, which are
+conditional on an eligible frozen policy. A score comparison between backends
+or conditions states that condition and the number of attempts behind it.
 
 ## Private evidence and test scope
 
@@ -465,17 +521,21 @@ fragments and pings, disconnects, oversize responses and error events, Codex
 retry classification and delays, retry after a silently dropped idle connection
 and after a stalled stream, and for `codex-0.160` the request metadata, the
 warm-up and its failure, the sticky token, the HTTPS transport against a
-loopback server, the fallback decisions and the 401 replacement. The
+loopback server, the fallback decisions and the 401 replacement over WebSocket
+and HTTPS. The [tool bound checks](../../tests/consolidation/test_custom_tool_bounds.py)
+cover a terminal that never reads its input, named pipes as patch targets and
+image paths, symlinks that escape the capsule or are swapped between check and
+read, and a run whose patch blocks until its deadline; the
+[outcome checks](../../tests/consolidation/test_learner_outcomes.py) run the
+pinned S1/S2 scheduler's classification on custom runs ending in each class. The
 [code-mode checks](../../tests/consolidation/test_custom_code_mode.py) run the
 pinned host under its Seatbelt profile (framing, concurrent nested calls,
 notifications, yield and wait), a scripted run through every code-mode tool,
 and the comparison with the pinned Codex executable described above. The
 [study draft](../../research/jaxatari/studies/custom-harness-horizon/PROTOCOL.md)
-describes the next research comparison. Still open live: the quota assignment,
-model and tool compatibility, the acceptance on `api.openai.com/v1/responses` of
-the route `v3` additions (`client_metadata` and its keys, the Codex upgrade
-headers, the `generate: false` warm-up response and the `x-codex-turn-state`
-token), the HTTPS transport with the Responses Lite request, whether a refresh
-or the 401 replacement is permitted at the moment of a rejection, the cache-hit
-rate of the final contract, context capacity and reliable policy generation,
-and the model's use of code mode through this route.
+describes the next research comparison. Still open live (see the status at the
+top for what has been shown): the HTTPS transport with the Responses Lite
+request, whether a refresh or the 401 replacement is permitted at the moment of
+a rejection, model retries and the reconnect after a silently dropped
+connection, `view_image`, context capacity, and whether `x-codex-turn-state`
+tokens are issued on this route.

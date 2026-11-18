@@ -78,6 +78,12 @@ that uses each of these qualifies it.
   runs the eight block-one cells with it; each frozen policy is evaluated on a
   GitHub Linux runner right after its learner. Not yet exercised live: HTTPS
   fallback, 401 recovery and reconnecting after a dropped connection.
+  Open for that study: its source (`8614ca51`) froze policies after
+  unsuccessful custom stops, so `s1-b1-mspacman-tests-a01` (account usage
+  limit) was counted and evaluated although it is `failed` under the common
+  outcome rule; that cell has no eligible attempt and the pinned queue will not
+  retry it. Linux-vs-macOS scoring parity with the Codex reference evaluations
+  is unchecked. See the study README.
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
 `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with

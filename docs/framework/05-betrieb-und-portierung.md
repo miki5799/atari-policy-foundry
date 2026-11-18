@@ -77,9 +77,12 @@ python3 tools/run.py execute /ABSOLUTER/PFAD/ZUM/RUN
 Alternativ verbindet `start` Reservierung und Ausführung. `--learner` wählt die
 Executable, `--python` den Simulator-/Evaluatorinterpreter, `--auth-file`
 Authentifizierung für OpenCode oder externe Suche, `--learner-auth-home` die
-Foundation-Authentifizierungsumgebung. Die Standardauswahl der Executable erfolgt
-bei Codex und OpenCode über den Backendnamen im `PATH`. [Custom](07-custom-learner.md)
-verwendet den reservierten Python-Interpreter. Run-IDs sind 3–80 Zeichen lang, beginnen mit
+Foundation-Authentifizierungsumgebung. Ohne `--learner` verwendet Codex die
+gepinnte Projektinstallation in `.local/codex/` der Installationswurzel
+(`scripts/install_codex.sh`, derzeit 0.160.0), nie eine Codex-Executable im `PATH`
+oder die der Desktop-App; OpenCode wird über den Backendnamen im `PATH` gefunden.
+[Custom](07-custom-learner.md) nimmt keine Executable an und verwendet den
+reservierten Python-Interpreter. Run-IDs sind 3–80 Zeichen lang, beginnen mit
 einem kleinen Buchstaben oder einer Ziffer und enthalten nur diese sowie `-`.
 
 Reservierungen binden Quelle, Rezept und Executables. `execute` ist kein

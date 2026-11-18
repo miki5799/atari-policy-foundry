@@ -46,6 +46,8 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
 | `learner.transport` | OpenCode und Custom: `"shell"` | OpenCode: `shell` oder `native`; Custom: `shell` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
+| `learner.profile` | Custom: `"codex-0.160"` | Nur Custom: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Custom](07-custom-learner.md#learner-profiles) |
+| `learner.limits` | Custom `minimal`: Standardwerte der Tabelle in [Custom](07-custom-learner.md) | Nur Custom und nur `minimal`: `requests`, `request_bytes`, `response_bytes`, `tool_seconds`, `tool_output_bytes`, `transcript_bytes` als ganze Zahlen in ihren Grenzen. Die Codex-Profile haben, wie Codex 0.160, keine dieser Grenzen; jede Angabe wird abgelehnt |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit
@@ -78,7 +80,8 @@ bereits praktisch qualifiziert wurde.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
 - OpenCode unterstützt `context_view`, Codex unterstützt `context`. Für
   [Custom](07-custom-learner.md) sind Modell und Reasoning explizit erforderlich.
-  Die optionalen Grenzen stehen in `learner.limits`.
+  `learner.profile` und `learner.limits` gibt es nur für Custom; Grenzen in
+  `learner.limits` nur für das Profil `minimal`.
   Der Snapshot benötigt `transport: native`.
 
 ## Beispiele und die jeweilige Fragestellung
