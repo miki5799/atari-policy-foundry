@@ -1,98 +1,95 @@
-# Optionale Untersuchungen
+# Optional investigations
 
-Ideensammlung zu Bedingungen, unter denen ein Learner Policies entwickelt. Keine
-Forschungsfragen im engen Sinn, keine Aufgabenliste und kein Zeitplan; nichts
-davon ist beauftragt oder Voraussetzung für die Weiterentwicklung. Wer eine Idee
-aufgreift, definiert erst dann Vergleich und Auswertung. Alle bisherigen Ergebnisse
-sind explorativ und begründen keinen kontrollierten Vergleich.
+A collection of ideas about the conditions under which a learner develops policies.
+These are not research questions in the narrow sense, not a task list and not a
+schedule; none of them is commissioned or a prerequisite for further development.
+Whoever takes up an idea defines the comparison and its analysis only then. All
+results so far are exploratory and do not amount to a controlled comparison.
 
-Die Ideen verwenden die Achsen des Frameworks (siehe [Rezepte](framework/02-rezepte.md));
-die Feldnamen stehen in Klammern. Die Sammlung ist Koordinatorwissen und kein Input
-für unabhängige Learner.
+The ideas use the axes of the framework (see [recipes](framework/02-rezepte.md));
+the field names are given in parentheses. The collection is coordinator knowledge,
+not input for independent learners.
 
-## Welches Ziel bekommt der Learner?
+## Which goal does the learner get?
 
-Return bis zum natürlichen Spielende oder Return innerhalb eines festen
-Framehorizonts (`objective`)? Kurze Horizonte könnten frühe Punkte begünstigen,
-während Überleben und Investition in spätere Phasen anders gewichtet werden. Das
-sind mögliche Effekte, keine belegten Ergebnisse.
+Return up to the natural end of the game, or return within a fixed frame horizon
+(`objective`)? Short horizons could favor early points, while survival and
+investment in later phases would be weighted differently. These are possible
+effects, not established results.
 
-Interessant wäre ein Vergleich bei gleichem Spiel, Modell, Werkzeugzugang, Budget
-und gleicher Startverteilung. Dabei Lerninstruktion und tatsächliche Bewertung
-ausdrücklich benennen: Nur die Formulierung zu ändern und zugleich das operative
-Ziel zu ändern sind zwei verschiedene Untersuchungen. Ein technischer Abbruch
-zählt nie als vollständiger Episodenreturn. Unterschiede könnten stark vom Spiel
-abhängen.
+A comparison would be interesting with the same game, model, tool access, budget
+and start distribution. The learning instruction and the actual scoring should be
+named explicitly: changing only the wording is a different investigation from also
+changing the operational goal. A technical abort never counts as a complete
+episode return. Differences could depend strongly on the game.
 
-## Ändert asynchrones Testen das Lernen?
+## Does asynchronous testing change learning?
 
-Freie Agenten testen standardmäßig asynchron, `tests.mode: sync` bleibt als
-Ablation; Policytest-Bedingungen sind immer synchron. Wie verändern Weiterarbeiten
-während der Tests, überlappende Jobs, Teilrückmeldung und Abbruch die
-Suchstrategie? Mehr Durchsatz im selben Zeitbudget kann selbst ein Effekt sein;
-Frame- und Zeitbudget getrennt betrachten. Eine allgemeine Verbesserung durch
-Async ist nicht belegt.
+Learners with free interaction test asynchronously by default; `tests.mode: sync` remains as an
+ablation. Policy-test conditions are always synchronous. How do continuing work
+during tests, overlapping jobs, partial feedback and abort change the search
+strategy? More throughput within the same time budget can itself be an effect;
+consider the frame budget and the time budget separately. A general improvement
+from async is not established.
 
-## Feste oder frei gewählte Testhorizonte?
+## Fixed or freely chosen test horizons?
 
-Der Testhorizont (`tests.frames`) ist fest (12K bei interaktiven Angeboten, 100K
-bei Policytests, überschreibbar) oder wird vom Learner pro Test gewählt
-(`"chosen"`). Die externe Suche verwendet vorerst einen festen Horizont von 100K.
+The test horizon (`tests.frames`) is either fixed (12K for interactive offers, 100K
+for policy tests, overridable) or chosen by the learner for each test (`"chosen"`).
+The external search currently uses a fixed horizon of 100K.
 
-Feste Horizonte erleichtern Kandidatenvergleich und Kostenplanung. Freie Wahl
-ermöglicht kurze Vorprüfungen und längere Tests aussichtsreicher Policies, ändert
-aber die Experimentiermöglichkeiten. Bei gleichem Gesamtbudget interessant:
-Revisionstiefe, Erreichen später Spielphasen und endgültige Qualität. Testhorizont,
-Lernbudget und Bewertungshorizont getrennt betrachten.
+Fixed horizons make candidate comparison and cost planning easier. Free choice
+allows short preliminary checks and longer tests of promising policies, but it
+changes the experimental possibilities. With the same total budget, the following
+would be interesting: depth of revision, reaching later game phases and final
+quality. Consider the test horizon, the learning budget and the evaluation horizon
+separately.
 
-## Feste oder frische Entwicklungsstarts?
+## Fixed or fresh learning starts?
 
-Nur wiederverwendbare Train-Starts (`starts.mode: fixed`) gegenüber einer
-Folge frisch gezogener Episoden (`fresh`), optional mit einmaligen
-Validation-Panels. Fragen: Übertragbarkeit auf neue Starts, Frameverbrauch,
-veränderte Suchstrategie, Nutzen bei geringer nativer Variation. Verwandt: ein
-einzelner fester Start gegenüber mehreren Starts bei gleichem Framebudget und
-gleicher unabhängiger Bewertung.
+Only reusable Train starts (`starts.mode: fixed`) compared with a sequence of freshly
+drawn episodes (`fresh`), optionally with one-time Validation panels. Questions:
+transferability to new starts, frame consumption, changed search strategy, benefit
+when native variation is low. Related: a single fixed start compared with several
+starts at the same frame budget and the same independent evaluation.
 
-## Robustheit gegenüber Spieländerungen
+## Robustness to game modifications
 
-Verbessert Lernen unter nativer Zufälligkeit und frischen Starts die Übertragung
-auf veränderte Spiele (Evaluation mit explizitem `upstream_commit`)? Weder frische
-Seeds noch stochastisches Training allein belegen Robustheit; eine Untersuchung
-müsste die Änderung der Spielbedingungen selbst festlegen und unverändert
-einfrieren.
+Does learning under native randomness and fresh starts improve transfer to modified
+games (evaluation with an explicit `upstream_commit`)? Neither fresh seeds nor
+stochastic training alone establish robustness. An investigation would have to
+define the change to the game conditions itself and freeze it unchanged.
 
-## Feedbackumfang
+## Amount of feedback
 
-`blind`, `scalar` oder `trajectory` (`feedback`) bei sonst gleichen
-Experimentiermöglichkeiten. Die genaue Gegenüberstellung der Rückgabefelder ist
-eine offene Detailfrage.
+`blind`, `scalar` or `trajectory` (`feedback`) with otherwise identical experimental
+possibilities. The exact comparison of the returned fields is an open detail
+question.
 
-## Wie beeinflusst die Informationsdarstellung die Agentenleistung?
+## How does information presentation affect agent performance?
 
-Wie verändern Zusammenfassungen, Seitenaufteilung, Reihenfolge, Detailzugriff und
-hervorgehobene Ereignisse das Untersuchungsverhalten und die Qualität der Policies?
-Derselbe zugängliche Informationsbestand kann unterschiedlich nutzbar sein.
-Darstellung, zusätzliches Informationsangebot und inhaltliche Auswertung durch
-Helfer (etwa Policyvergleiche) sind getrennte Achsen.
+How do summaries, page division, order, access to details and highlighted events
+change investigation behavior and the quality of the policies? The same accessible
+body of information can be usable to different degrees. Presentation, additional
+information offered and substantive analysis by helpers (for example policy
+comparisons) are separate axes.
 
-Ein Vergleich hielte Modell, Werkzeuge, Informationszugang, Starts und Budgets
-gleich und variierte nur die Darstellung. Neben der Policyqualität wären Kontext-
-und Tokenverbrauch, Abrufaufwand und untersuchte Situationen interessant. Zeit-
-und Kontextkosten können Teil der Wirkung sein; ein Vorteil kompakter Darstellung
-wird nicht vorausgesetzt. Verwandt: Journal (`journal`) und der optionale
-OpenCode-Snapshot (`learner.context_view`).
+A comparison would keep the model, tools, information access, starts and budgets
+the same and vary only the presentation. Besides policy quality, context and token
+use, lookup effort and the situations examined would be of interest. Time and
+context costs can be part of the effect; an advantage of compact presentation is
+not assumed. Related: the journal (`journal`) and the optional OpenCode snapshot
+(`learner.context_view`).
 
-## Policygerüst nach einer kognitiven Architektur
+## Policy scaffold based on a cognitive architecture
 
-Eine benannte Struktur aus Wahrnehmung, Gedächtnis, Denken und Handeln als
-Orientierung für den policyerzeugenden Agenten: eine rohe `observation` wird
-zusammen mit Memory zu einer `Perception` verarbeitet, die Aktionsentscheidung
-arbeitet darauf. Das soll Zerlegung und geeignete Repräsentationen nahelegen,
-ohne private Spielinformationen bereitzustellen.
+A named structure of perception, memory, reasoning and action as orientation for the
+policy-generating agent: a raw `observation` is processed together with memory into
+a `Perception`, on which the action decision then works. This is meant to suggest
+decomposition and suitable representations without providing private game
+information.
 
-Hilft ein solches Gerüst bei nachvollziehbarer Zerlegung und besseren Policies,
-oder schränkt es hilfreiche Lösungen ein? Reine Benennung und vorgeschriebene
-Verarbeitungsschritte sind verschiedene Bedingungen. Der gemeinsame Policyvertrag
-(`make_policy()` oder `Policy()`, `act(observation)`, optional `reset()`) bleibt
-unverändert.
+Does such a scaffold help with traceable decomposition and better policies, or does
+it restrict helpful solutions? Mere naming and prescribed processing steps are
+different conditions. The shared policy contract (`make_policy()` or `Policy()`,
+`act(observation)`, optional `reset()`) remains unchanged.
