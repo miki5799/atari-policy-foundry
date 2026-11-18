@@ -27,7 +27,9 @@ changes: no Codex executable is passed; a quota stop is also recognized from
 the custom learner's stop reason (`account_usage_limit`,
 `account_usage_unavailable`); a quota pause lasts 5 h 5 min after the failed
 attempt instead of fixed retry times; a second consecutive quota stop of the
-same slot pauses the queue until an operator resumes it. As in the Codex
+same slot pauses the queue until an operator resumes it. Before every launch
+the scheduler waits until `api.openai.com` is reachable twice, 60 s apart, with no
+sleep in between, so a short maintenance wake on battery does not start a run. As in the Codex
 study, a run that stops early but freezes a valid policy counts as frozen.
 
 The execution copy of this folder and the progress record live in

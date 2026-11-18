@@ -5,7 +5,8 @@ Derived from the pinned scheduler of `interactive-access-20261116` (S1/S2 with C
 the learner is the custom backend (no Codex executable or Codex home is passed); a quota stop
 is also recognized from the custom learner's stop reason; instead of fixed retry times a quota
 pause lasts one Codex usage window (5 h 5 min) after the failed attempt, and a second
-consecutive quota stop of the same slot pauses the queue until an operator resumes it.
+consecutive quota stop of the same slot pauses the queue until an operator resumes it;
+every launch first waits until the machine is awake and online (`wait_until_ready`).
 """
 from datetime import datetime, timedelta, timezone
 import fcntl
@@ -15,6 +16,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -54,6 +56,29 @@ def now():
 def wait_until(target):
     while (remaining := (target - now()).total_seconds()) > 0:
         time.sleep(min(30, remaining))
+
+
+def online():
+    try:
+        socket.create_connection(('api.openai.com', 443), timeout=10).close()
+        return True
+    except OSError:
+        return False
+
+
+def wait_until_ready(settle=60):
+    """Wait until the provider is reachable at both ends of `settle` seconds without a sleep in
+    between. On macOS `time.monotonic` stops while the machine sleeps and the wall clock does not,
+    so a short maintenance (dark) wake, as on battery at night, does not count as awake."""
+    while True:
+        wall, awake = time.time(), time.monotonic()
+        if online():
+            time.sleep(settle)
+            slept = (time.time() - wall) - (time.monotonic() - awake)
+            if slept < 5 and online():
+                return
+        print(f'{now().isoformat()} waiting: machine asleep or provider unreachable', flush=True)
+        time.sleep(settle)
 
 
 def quota_failure(directory, logfile):
@@ -148,6 +173,7 @@ class Queue:
         return [row for row in self.state['attempts'] if row['phase'] == phase and row['slot'] == slot]
 
     def launch(self, phase, slot, cell, parent=None):
+        wait_until_ready()
         game = cell.split('-', 1)[0]
         number = len(self.attempts(phase, slot)) + 1
         run_id = f'{slot}-a{number:02d}' if parent is None else f"{parent['run_id']}-eval"
