@@ -148,6 +148,12 @@ class NestedResults(unittest.TestCase):
                 arguments.parse(text, fields)
             self.assertEqual(str(caught.exception), 'failed to parse function arguments: ' + message)
         self.assertEqual(arguments.parse('{"cmd":"ls","bogus":1}', arguments.EXEC_COMMAND_FIELDS)['cmd'], 'ls')
+        # Denied unknown fields are reported where their name ends, also when the value holds a colon.
+        for text, column in (('{"duration_ms":1,"note":"a:b"}', 23), ('{"note" : {"x": "1:2"}}', 7)):
+            with self.assertRaises(ToolError) as caught:
+                arguments.parse(text, arguments.SLEEP_FIELDS, deny_unknown=True)
+            self.assertEqual(str(caught.exception), 'failed to parse function arguments: unknown field `note`, '
+                                                    f'expected `duration_ms` at line 1 column {column}')
 
 
 class Framing(unittest.TestCase):

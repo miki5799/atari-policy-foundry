@@ -461,10 +461,9 @@ class Broker:
                 if not isinstance(request, dict):
                     request = {}
                     raise ValueError("invalid request object")
-                if self.telemetry is not None:
-                    slots = self._settlement_slots(request)
-                    if slots:
-                        self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
+                slots = self._settlement_slots(request)
+                if slots:
+                    self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
                 correlation = {"request_id": rid}
                 labels = {}
                 if self.mailbox_tool_call is not None:

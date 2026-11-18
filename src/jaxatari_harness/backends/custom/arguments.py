@@ -62,8 +62,8 @@ def _problem(kind, value):
 
 
 def _members(text):
-    """(name, value, end offset of the value) per member of a top-level JSON object, and the
-    offset just past its closing brace."""
+    """(name, value, end offset of the value, end offset of the name) per member of a top-level
+    JSON object, and the offset just past its closing brace."""
     decoder, ws = json.JSONDecoder(), ' \t\n\r'
     index = len(text) - len(text.lstrip(ws)) + 1
     members = []
@@ -73,10 +73,11 @@ def _members(text):
         if text[index] == '}':
             return members, index + 1
         name, index = decoder.raw_decode(text, index)
+        key_end = index
         while text[index] in ws + ':':
             index += 1
         value, index = decoder.raw_decode(text, index)
-        members.append((name, value, index))
+        members.append((name, value, index, key_end))
 
 
 def _at(text, offset):
@@ -98,11 +99,10 @@ def parse(arguments, fields, *, deny_unknown=False):
         raise ToolError(f'failed to parse function arguments: invalid type: {_unexpected(value)}, expected '
                         f'struct {_at(arguments, len(arguments.rstrip()))}')
     members, end = _members(arguments)
-    for name, item, offset in members:
+    for name, item, offset, key_end in members:
         if name not in fields:
             if deny_unknown:
                 expected = ', '.join(f'`{f}`' for f in fields)
-                key_end = arguments.rindex(':', 0, offset)
                 raise ToolError(f'failed to parse function arguments: unknown field `{name}`, expected '
                                 f'{"one of " if len(fields) > 1 else ""}{expected} {_at(arguments, key_end)}')
             continue
