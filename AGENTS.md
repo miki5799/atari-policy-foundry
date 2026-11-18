@@ -22,6 +22,25 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - Keep claims no stronger than the evidence. All runs before the first study are
   exploratory.
 
+- Prioritize scientific progress over hypothetical infrastructure robustness.
+  Classify review findings explicitly:
+  **scientific validity** (a plausible threat to the experiment's conditions,
+  measurements or conclusions: fix before relying on affected results);
+  **operational blocker** (actually prevents planned work: fix with the smallest
+  useful change); or **speculative hardening** (no demonstrated impact: document
+  the limitation if relevant, otherwise defer). Do not turn speculative findings
+  into required tasks by default.
+- Seek reasonable evidence for a scientific claim, not exhaustive proof against
+  every possible failure. Prefer a bounded real experiment, targeted checks and
+  honest limitations to weeks of redesign. Qualify new behavior as it is used;
+  revisit infrastructure when real failures, material validity risks or measured
+  bottlenecks justify it.
+- Treat one-person maintenance and eventual open-source release as design
+  constraints. Resist enterprise-style abstractions, generalized schedulers and
+  unrequested future-proofing. In reviews, distinguish **must fix now** from
+  **optional later**, state the concrete failure mode and payoff, and recommend
+  stopping when the implementation is adequate for the next research question.
+
 ## Documents and records
 
 - **PROJECT_STATE.md** is working memory: what is open and in progress. Remove an
