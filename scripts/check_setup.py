@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check that this installation can run the simulator; starts no study run.
 
-Usage: .venv/bin/python tools/check_setup.py [GAME ...]   (default: seaquest)
+Usage: .venv/bin/python scripts/check_setup.py [GAME ...]   (default: seaquest)
 
 Checks that the environment matches uv.lock, that JAXAtari's sprite assets are
 installed, and that each named game resets, steps and projects an observation.
+Reports whether the learners' pinned Codex is installed.
 """
 from pathlib import Path
 import sys
@@ -26,6 +27,12 @@ def main(games):
         for _ in range(4):
             runtime.step(0)
         print(f'{game}: reset, four steps and observation projection ok')
+    from jaxatari_harness.codex_install import VERSION, executable
+    codex = executable()
+    if codex.is_file():
+        print(f'pinned Codex {VERSION} found at', codex)
+    else:
+        print(f'pinned Codex {VERSION} missing (needed for Codex and custom learners): run scripts/install_codex.sh')
 
 
 if __name__ == '__main__':

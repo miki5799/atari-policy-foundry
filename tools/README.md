@@ -5,6 +5,8 @@ policy evaluations. Both select committed local main by default, automatically
 reusing a small immutable source snapshot. See [the developer workflow](../CONTRIBUTING.md),
 [recipes](../docs/framework/02-rezepte.md) and [storage](../docs/RUN_STORAGE.md).
 Dated one-off launch/recovery scripts are historical evidence, not new start paths.
+Machine setup helpers live in [`scripts/`](../scripts) and vendored third-party code in
+[`vendor/`](../vendor); `tools/` holds research operations and maintenance.
 
 The maintenance tools below operate on retained files and metadata. They do not
 launch learners or evaluate policies.
