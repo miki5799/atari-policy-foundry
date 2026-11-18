@@ -1,0 +1,17 @@
+{
+  "requests": 8,
+  "completed": 8,
+  "stop": "completed",
+  "connections_opened": 1,
+  "incremental": 7,
+  "tool_calls": [
+    "exec_command",
+    "exec_command",
+    "exec_command",
+    "exec_command"
+  ],
+  "cached_share_requests_2_plus": 0.628,
+  "requests_with_cache_hit": 5,
+  "input_tokens": 66018,
+  "output_tokens": 481
+}

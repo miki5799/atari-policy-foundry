@@ -1,0 +1,5 @@
+{
+  "metric": "horizon_return",
+  "frames": 4000,
+  "starts": {"fresh": 1}
+}

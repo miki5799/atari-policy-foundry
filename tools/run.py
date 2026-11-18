@@ -60,8 +60,11 @@ def main():
     backend = profile['backend']
     # Codex learners use the project's pinned installation, never a Codex on PATH.
     from jaxatari_harness.codex_install import executable as pinned_codex
-    learner = args.learner or (str(pinned_codex()) if backend == 'codex' else shutil.which(backend))
-    if not learner:
+    default = str(pinned_codex()) if backend == 'codex' else shutil.which(backend)
+    learner = None if backend == 'custom' else args.learner or default
+    if backend == 'custom' and args.learner is not None:
+        raise ValueError('--learner is for external learner backends')
+    if backend != 'custom' and not learner:
         raise ValueError('Learner executable unavailable: ' + backend)
     run_id = args.run_id or datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:8]
     from jaxatari_harness.preparation import reserve

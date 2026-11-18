@@ -23,6 +23,7 @@ from .policies.policy_bundle import verify_frozen_policy
 class LearnerOutcome:
     exit_code: int
     deadline_reached: bool
+    stop_reason: str | None = None
 
 
 class LearnerBackend(Protocol):
@@ -86,7 +87,7 @@ class AutonomousRun:
             raise TypeError('backend must return a terminal learner outcome')
         self.close_broker()
         if (self.outcome.exit_code != 0 and not self.outcome.deadline_reached
-                and self.broker.finish_request is None):
+                and self.broker.finish_request is None and self.outcome.stop_reason is None):
             raise RuntimeError("learner exited unsuccessfully before policy submission")
 
     def freeze(self):
@@ -106,8 +107,13 @@ class AutonomousRun:
             reason = 'accepted_submission'
         else:
             policy_error = stage_policy(self.capsule, staged, policy_contract=self.contract['policy_format'])
-            reason = 'budget_stop' if self.outcome.deadline_reached else 'learner_exit'
+            if self.outcome.deadline_reached:
+                reason = 'budget_stop'
+            else:
+                reason = 'learner_interrupted' if self.outcome.stop_reason is not None else 'learner_exit'
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
+        if self.outcome.stop_reason is not None:
+            self.completion_evidence['learner_stop_reason'] = self.outcome.stop_reason
         if submitted is not None:
             self.completion_evidence['request_id'] = submitted['request_id']
         if policy_error is None:
@@ -147,9 +153,13 @@ class AutonomousRun:
                     'completion': self.completion_evidence}
         reason = self.completion_evidence['completion_reason']
         learner_status = {'accepted_submission': 'submitted', 'budget_stop': 'deadline_interrupted',
-                          'learner_exit': 'succeeded'}[reason]
-        return {'status': 'completed', 'scope': 'learning-only', 'evaluation': 'separate',
+                          'learner_exit': 'succeeded', 'learner_interrupted': 'interrupted'}[reason]
+        result = {'status': 'completed_with_limitations' if reason == 'learner_interrupted' else 'completed',
+                'scope': 'learning-only', 'evaluation': 'separate',
                 'learner_status': learner_status, 'policy_sha256': policy.sha256}
+        if self.outcome.stop_reason is not None:
+            result['completion'] = self.completion_evidence
+        return result
 
     def complete(self, policy, result):
         write_json(self.private/'result.json', {**result, 'recipe_sha256':self.recipe.sha256,

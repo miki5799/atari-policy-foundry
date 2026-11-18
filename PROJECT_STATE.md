@@ -68,8 +68,16 @@ that uses each of these qualifies it.
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
-- **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10)).
-  `work/custom-harness-20261115` holds uncommitted work in a Codex worktree.
+- **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10),
+  [custom learner](docs/framework/07-custom-learner.md)). The default
+  `codex-0.160` profile behaves like Codex 0.160 for `gpt-6.1-sol` (code mode
+  through the pinned `codex-code-mode-host`, `apply_patch` through the pinned
+  Codex, Codex's request format, retries and limits); `codex-0.160-direct`
+  offers the direct tools. The
+  [custom S1/S2 block-one study](research/jaxatari/studies/custom-s1-s2-20261118/README.md)
+  runs the eight block-one cells with it; each frozen policy is evaluated on a
+  GitHub Linux runner right after its learner. Not yet exercised live: HTTPS
+  fallback, 401 recovery and reconnecting after a dropped connection.
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
 `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with
