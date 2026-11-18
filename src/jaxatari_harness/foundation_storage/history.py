@@ -18,8 +18,6 @@ class PublicHistory:
     MAX_HISTORY_BYTES = 512 * 1024**2
     MAX_ROW_BYTES = 1024**2
     PAGE_SIZE = 128
-    ACCOUNTING_KEYS = ('history_bytes', 'history_rows', 'public_history_native_frames',
-                       'largest_compressed_row_bytes')
 
     def __init__(self, private, *, storage_contract=None, connection=None,
                  error_type=HistoryError):
