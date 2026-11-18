@@ -1,21 +1,18 @@
 # Research records
 
-These authored reports, analyses, preparation records and figures were retained
-from the original coordination branch during consolidation. Their dates and
-original scope remain unchanged. They complement the compact result overview;
-historical launches and commands are not current execution instructions.
-
 | Reading goal | Entry point |
 |---|---|
 | Current work and decisions | [PROJECT_STATE.md](../PROJECT_STATE.md) |
 | Selected episode results | [Results](../results/README.md) |
-| Essential records for all central runs | [Run artifacts](../results/runs/README.md) |
-| JAXAtari preparation and decisions | `jaxatari/coordination/` |
-| JAXAtari analyses and retrospective cases | `jaxatari/analysis/`, `jaxatari/analyses/` |
-| Earlier run preparation records | `jaxatari/runs/` |
-| Historical environment and model investigations | The matching subject directories and implementation branches |
+| Records for all central runs | [Run artifacts](../results/runs/README.md) |
+| Studies and their contracts | `jaxatari/studies/` |
+| Evaluations of frozen policies, including transfer | `jaxatari/evaluations/` |
+| Analyses still in use (compute proposals, simulator fidelity) | `jaxatari/analyses/` |
+| The crosswalk of historical runs | `jaxatari/coordination/framework-redesign-20261112/` |
+| Paper, human and high-score reference scores, with protocol caveats | [`reference-scores/`](reference-scores/README.md) |
 
-[The source manifest](../archive/coordination-20261013/SOURCE_MANIFEST.json)
-records exact pre-unification bytes. Historical machine paths identify local
-evidence that remains on the research runner. Start a new implementation change
-through [CONTRIBUTING.md](../CONTRIBUTING.md), not from an old launch record.
+Older preparation and coordination records, launch notes and implementation
+snapshots were removed on 16 November 2026, the October harness programme's
+analyses and development notes, and the Seaquest policy-structure analysis
+on 17 November 2026 (their lessons are in
+[EXPLORATORY_LESSONS](../docs/EXPLORATORY_LESSONS.md)); they remain in Git history (published `main` before that date).

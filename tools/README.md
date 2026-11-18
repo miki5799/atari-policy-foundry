@@ -5,6 +5,8 @@ policy evaluations. Both select committed local main by default, automatically
 reusing a small immutable source snapshot. See [the developer workflow](../CONTRIBUTING.md),
 [recipes](../docs/framework/02-rezepte.md) and [storage](../docs/RUN_STORAGE.md).
 Dated one-off launch/recovery scripts are historical evidence, not new start paths.
+Machine setup helpers live in [`scripts/`](../scripts) and vendored third-party code in
+[`vendor/`](../vendor); `tools/` holds research operations and maintenance.
 
 The maintenance tools below operate on retained files and metadata. They do not
 launch learners or evaluate policies.
@@ -18,9 +20,8 @@ launch learners or evaluate policies.
   overwritten. Use it on the local research machine.
 - `maintain_runs.py <run-dir>...` or `--pending` compresses finished runs and uploads
   their archives, recording each run's stage and errors in `terminal-report.json`.
-- `sync_branches.py --remote <remote>` checks the complete local branch/tag set
-  against the private repository. Add `--push` to publish the exact checked refs
-  atomically. Divergent refs are rejected; there is no force or deletion path.
+- `migrate_runs.py plan|apply|reproduce` gives historical runs the current run
+  format and replays recorded evaluation episodes to check them.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the
   small reports already present in frozen run artifacts. It verifies recorded
   hashes and keeps their exact bytes; it exports no raw conversations or databases.

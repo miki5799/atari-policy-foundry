@@ -4,6 +4,10 @@ The simulator, JAXAtari, is an ordinary Python dependency. `pyproject.toml`
 declares it with an exact upstream commit, and `uv.lock` pins it together with
 every other package. One command creates the environment.
 
+After `uv sync --locked`, `scripts/setup.sh [GAME ...]` runs the remaining steps
+below in order (sprite assets, the learners' Codex, check); the sections explain
+each step.
+
 ## Install
 
 Requirements: Git, [uv](https://docs.astral.sh/uv/) and Python 3.12.
@@ -41,15 +45,37 @@ neither hash nor record them. A sprite pack changes only when it is reinstalled,
 so installing an update is a deliberate act. It can change observations: the
 Donkey Kong and King Kong sensors read level geometry from sprite files.
 
+## Learner Codex
+
+Codex learners use one pinned Codex CLI, installed into the installation root's
+`.local/codex/`:
+
+```sh
+scripts/install_codex.sh
+```
+
+It runs the official installer of the pinned release (`vendor/codex/install.sh`,
+vendored unchanged and not executable on its own) with that release's version.
+The installer downloads the package for the platform, checks it against the
+release's published SHA-256 and unpacks it to
+`.local/codex/packages/standalone/releases/<version>-<platform>/`. Nothing is
+linked onto `PATH` and no shell profile changes, so a personal Codex or the
+desktop app's Codex is unaffected and never used: those update independently.
+`tools/run.py` defaults Codex learners to this installation, and runs check its
+version before starting. Upgrading
+means vendoring the new release's installer, changing the version and pinned
+hashes, and re-running the script.
+
 ## Check
 
 ```sh
-.venv/bin/python tools/check_setup.py seaquest mspacman
+.venv/bin/python scripts/check_setup.py seaquest mspacman
 ```
 
 The check confirms that the environment matches `uv.lock`, that the sprite
 assets are installed, and that each named game resets, steps and projects an
-observation. It reserves nothing and starts no learner.
+observation, and reports whether the learners' pinned Codex is installed. It
+reserves nothing and starts no learner.
 
 ## What runs record
 
@@ -75,10 +101,30 @@ evaluator interpreter is the one that performed the check.
 
 ## Changing dependencies
 
-Edit `pyproject.toml`, run `uv lock` and commit both files. A different JAXAtari
-commit changes the simulator itself and is a change of experimental condition,
-to be stated with the runs that use it; policies frozen on the old commit are
-evaluable only in an environment synced from a lock that pins it.
+`pyproject.toml` lists the direct dependencies, readable at a glance; `uv.lock`
+pins them and everything they pull in. Add or remove one with uv, which edits
+both files and keeps every existing pin:
+
+```sh
+uv add --no-sync "package==version"
+uv sync --locked
+```
+
+Then commit both files. Never run `uv lock --upgrade` or `uv add --upgrade`:
+existing pins change only by an explicit, stated decision. After an edit,
+check that only the intended package changed in `uv.lock`.
+
+A different JAXAtari commit changes the simulator itself and is a change of
+experimental condition, to be stated with the runs that use it; policies frozen
+on the old commit are evaluable only in an environment synced from a lock that
+pins it.
+
+Changing the lock never invalidates finished runs: evaluation compares only the
+simulator commit. It does affect a run or evaluation that is reserved but not
+yet executed with this installation's `.venv`: execution checks that the lock
+hash and the environment are the same as at reservation, so execute those
+before syncing, or reserve again. Runs started with the old installation
+(`--python .local/jaxatari/venv/bin/python`) are unaffected.
 
 ## Local macOS and other hosts
 
@@ -108,7 +154,7 @@ Limits: the two mechanisms are not equivalent. On Linux the existence of files
 can still be probed with `stat`, and fork and signals within the worker's own
 session are allowed (exec is not).
 
-`tools/check_isolation.py` runs a probe policy through the policy worker. The
+`scripts/check_isolation.py` runs a probe policy through the policy worker. The
 control (reading the standard library) must succeed and every escape must fail:
 reading the repository, reading the parent's environment, writing a file,
 importing an installed package, executing a program, connecting over TCP,
@@ -124,7 +170,10 @@ general.
 tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
 tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
 tools/evaluate.py reserve ...            # then:
-tools/evaluate.py execute DIR --remote ubuntu-24.04
+tools/evaluate.py execute DIR --remote ubuntu-24.04 [--detach] [--rerun]
+tools/evaluate.py enqueue DIR ...
+tools/evaluate.py pull [--remote RUNNER] [--local-window 02:00-08:00] [--batch]
+tools/evaluate.py queue [DIR ...] --remote ubuntu-24.04 --max-parallel 5 --local-window 02:00-08:00
 ```
 
 Linux standard runners for private repositories have 2 CPUs and are billed far
@@ -134,8 +183,11 @@ Requirements: `gh` authenticated with the `repo` and `workflow` scopes, the
 reserved source commit pushed to GitHub, and `.github/workflows/evaluate.yml` on
 the default branch.
 
-**Local:** reservation, seeds from the local registry, consumption, status,
-result and run record. A remote execute holds no local run slot.
+**Local:** reservation, seeds from the local registry (`starts: {"fresh": N}`,
+`{"development": N}`, or a pre-allocated study panel `{"panel": [seed, ...]}`),
+optional evaluation-only game modifications (`"mods": ["..."]`), attempt
+history (`private/attempts.json` and `attempts/attempt-XX/`), status, result and
+run record. A remote execute holds no local run slot.
 **Remote:** the recipe, frozen policy source, seeds and a sprite digest, sent as
 one gzip+base64 `workflow_dispatch` input. GitHub limits all inputs together to
 65,535 characters; current policies of about 28 KB fit.
@@ -144,19 +196,38 @@ The runner checks out the reserved commit, runs `uv sync --locked` and installs
 the sprites under the operator's ROM-ownership declaration (repository variable
 `JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the operator on 16 November 2026). It
 refuses to play unless its sprite digest equals the reserving installation's.
-It runs `tools/check_isolation.py`, then plays the seeds with the unchanged
+It runs `scripts/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
 
-Recorded: `private/remote.json` (runner, ref, run URL; written right after
-dispatch) and `result['host']` (image, platform, machine, CPUs, Python build,
-lock and sprite digests, `peak_episode_rss_mib`, run URL). `peak_episode_rss_mib`
+Recorded: `private/remote.json` (runner, ref, `database_id`, `run_url`; written
+right after dispatch), `private/attempts.json` (explicit attempt provenance) and
+`result['host']` (image, platform, machine, CPUs, Python build, lock and sprite
+digests, `peak_episode_rss_mib`, `database_id`, `run_url`). `peak_episode_rss_mib`
 is the maximum resident memory of the episode subprocesses. The macOS runner
 interpreter is uv-managed CPython 3.12.10 and the local one is Homebrew 3.12.14;
 the Linux runner uses its system Python 3.12.3, chosen by uv.
 
-Recovery limit: if the local process is interrupted, the evaluation stays
-`evaluating`. The run URL in `private/remote.json` locates the remote job.
-There is no automatic resume or retry; consumed seeds are never replayed.
+**Panel and attempt semantics:** reserving an evaluation allocates its immutable
+panel once. Executing Locally or remotely records an explicit numbered attempt in
+`private/attempts.json` without advancing `next_seed`. If a local process is
+interrupted after a remote job was dispatched (`--detach` or disconnect), the
+next `execute DIR --remote RUNNER` reattaches to `private/remote.json` and
+imports the finished artifact without re-dispatching. If an attempt fails
+technically or leaves an incomplete panel, running `execute DIR` archives the
+failed attempt under `attempts/attempt-XX/` and retries on the same panel. Once
+a panel completes, accidental re-execution is rejected; `--rerun` records a
+reproducibility attempt under `attempts/` without overwriting the declared
+reported result.
+
+**Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
+evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
+or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
+(`tools/evaluate.py pull`) claim remaining evaluations dynamically from that list
+under `flock`, preventing duplicate execution across local, GitHub Actions
+(`ubuntu-24.04` / `macos-15`) and Google Colab (`colab`) workers. When
+`--local-window HH:MM-HH:MM` (e.g. `02:00-08:00`) is set alongside `--remote`,
+idle local capacity runs evaluations in a `caffeinate`-protected child process
+in parallel with remote jobs and stops claiming new local work at window end.
 
 Qualification (16 November 2026): a development evaluation of policy
 `frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave
@@ -185,6 +256,6 @@ x86-64 and arm64 is shown for this episode only.
 | `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
 | `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
 | `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
-| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `tools/check_isolation.py` output. |
+| `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `scripts/check_isolation.py` output. |
 | `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |
 | Remote checkout fails for the reserved commit | Push the commit (normally `main`) to GitHub before `--remote`. |

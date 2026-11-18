@@ -1,8 +1,0 @@
-{
-  "database": ".runs/mspacman/seedaccess-mspacman-fixed0-free-20261021-01/private/public-history.sqlite.gz",
-  "original_absent": true,
-  "query": "SELECT count(*) FROM history",
-  "rows": 241225,
-  "sha256_checked_during_inflation": true,
-  "cache_empty_after_query": true
-}

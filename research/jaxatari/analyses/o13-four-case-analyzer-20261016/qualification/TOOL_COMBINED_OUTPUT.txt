@@ -1,1 +1,0 @@
-{"status": "passed", "groups_passed": 3, "native_frames": 0}

@@ -35,45 +35,149 @@ def sprites_sha256():
     return digest.hexdigest()
 
 
+class DispatchedRemote(RuntimeError):
+    def __init__(self, remote_info):
+        super().__init__('remote evaluation dispatched: ' + str(remote_info.get('run_url') or remote_info.get('job_id')))
+        self.remote_info = remote_info
+
+
+def build_job_bundle(recipe, frozen, seeds):
+    """Provider-neutral gzip+base64 job input for `python -m jaxatari_harness.remote`."""
+    job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
+           'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
+           'seeds': list(seeds), 'sprites_sha256': sprites_sha256()}
+    return base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
+
+
+def import_remote_bundle(downloaded_dir, output, **host_fields):
+    """Import `episodes/` and `result.json` produced by `python -m jaxatari_harness.remote`."""
+    downloaded_dir = Path(downloaded_dir)
+    shutil.move(downloaded_dir / 'episodes', Path(output))
+    remote = json.loads((downloaded_dir / 'result.json').read_text())
+    result = remote['result']
+    result['host'] = {**remote['host'], **host_fields}
+    return result
+
+
+def parse_remote_spec(spec):
+    if ':' in spec:
+        provider, target = spec.split(':', 1)
+        if provider in ('github', 'github-actions'):
+            return 'github-actions', target
+        if provider == 'colab':
+            return 'colab', target or 'default'
+        raise ValueError('unsupported remote provider: ' + provider)
+    if spec == 'colab':
+        return 'colab', 'default'
+    return 'github-actions', spec
+
+
+def remote_evaluator(spec, *, detach=False):
+    provider, target = parse_remote_spec(spec)
+    if provider == 'github-actions':
+        return GitHubEvaluator(target, detach=detach)
+    if provider == 'colab':
+        return ColabEvaluator(target, detach=detach)
+    raise ValueError('unsupported remote provider: ' + provider)
+
+
+def remote_runs(limit=50):
+    """Query recent evaluate workflow runs from GitHub Actions."""
+    from . import storage
+    out = subprocess.run(
+        ['gh', 'run', 'list', '--workflow', WORKFLOW, '--limit', str(limit),
+         '--json', 'databaseId,displayTitle,url,status,conclusion'],
+        cwd=storage.install_root(), check=True, text=True, capture_output=True).stdout
+    return json.loads(out)
+
+
 class GitHubEvaluator:
     """Dispatch the episodes to `.github/workflows/evaluate.yml` and wait for them."""
 
-    def __init__(self, runner, ref='main'):
-        self.runner, self.ref = runner, ref
+    def __init__(self, runner, ref='main', *, detach=False):
+        self.runner, self.ref, self.detach = runner, ref, detach
 
     def evaluate(self, recipe, frozen, seeds, output):
         from . import storage
         output = Path(output)
         directory = output.parent
+        if not (directory / 'reservation.json').is_file():
+            directory = directory.parent.parent
         record = json.loads((directory / 'reservation.json').read_text())
-        job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
-               'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
-               'seeds': list(seeds), 'sprites_sha256': sprites_sha256()}
-        payload = base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
         root = storage.install_root()
 
         def gh(*args, **kwargs):
             return subprocess.run(['gh', *args], cwd=root, check=True, text=True, **kwargs).stdout
 
-        gh('workflow', 'run', WORKFLOW, '--ref', self.ref, '-f', 'evaluation=' + record['run_id'],
-           '-f', 'commit=' + record['source_commit'], '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
+        remote_path = directory / 'private/remote.json'
         run = None
-        while run is None:
-            time.sleep(5)
-            runs = json.loads(gh('run', 'list', '--workflow', WORKFLOW, '--limit', '20',
-                                 '--json', 'databaseId,displayTitle,url', capture_output=True))
-            run = next((r for r in runs if r['displayTitle'] == record['run_id']), None)
-        # Written before waiting: an interrupted local process leaves the remote job findable.
-        storage.atomic_json(directory / 'private/remote.json', {'provider': 'github-actions',
-                            'runner': self.runner, 'ref': self.ref, 'run_url': run['url']})
-        gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
+        if remote_path.is_file():
+            saved = json.loads(remote_path.read_text())
+            run_id = saved.get('database_id')
+            if run_id and saved.get('provider') == 'github-actions':
+                try:
+                    info = json.loads(gh('run', 'view', str(run_id), '--json',
+                                         'databaseId,status,conclusion,url', capture_output=True))
+                    if info.get('status') != 'completed' or info.get('conclusion') == 'success':
+                        run = info
+                except subprocess.CalledProcessError:
+                    pass
+        if run is None:
+            payload = build_job_bundle(recipe, frozen, seeds)
+            existing = {r['databaseId'] for r in remote_runs(50)}
+            gh('workflow', 'run', WORKFLOW, '--ref', self.ref, '-f', 'evaluation=' + record['run_id'],
+               '-f', 'commit=' + record['source_commit'], '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
+            while run is None:
+                time.sleep(5)
+                runs = remote_runs(50)
+                run = next((r for r in runs if r['displayTitle'] == record['run_id']
+                            and r['databaseId'] not in existing), None)
+            # Written before waiting: an interrupted local process leaves the remote job findable.
+            storage.atomic_json(remote_path, {'provider': 'github-actions',
+                'runner': self.runner, 'ref': self.ref,
+                'database_id': run['databaseId'], 'run_url': run['url']})
+        if self.detach and run.get('status') != 'completed':
+            raise DispatchedRemote({'provider': 'github-actions', 'runner': self.runner,
+                                    'ref': self.ref, 'database_id': run['databaseId'], 'run_url': run['url']})
+        if run.get('status') != 'completed':
+            gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
         with tempfile.TemporaryDirectory() as downloaded:
             gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', downloaded)
-            shutil.move(Path(downloaded) / 'episodes', output)
-            remote = json.loads((Path(downloaded) / 'result.json').read_text())
-        result = remote['result']
-        result['host'] = {**remote['host'], 'run_url': run['url']}
-        return result
+            return import_remote_bundle(downloaded, output, database_id=run['databaseId'], run_url=run['url'])
+
+
+class ColabEvaluator:
+    """Adapter for Google Colab CLI (`colab`) using the same `jaxatari_harness.remote` bundle."""
+
+    def __init__(self, runtime='default', *, detach=False):
+        self.runtime, self.detach = runtime, detach
+
+    def evaluate(self, recipe, frozen, seeds, output):
+        from . import storage
+        if not shutil.which('colab'):
+            raise RuntimeError('Google Colab CLI (`colab`) is not installed or on PATH')
+        output = Path(output)
+        directory = output.parent if (output.parent / 'reservation.json').is_file() else output.parent.parent
+        record = json.loads((directory / 'reservation.json').read_text())
+        payload = build_job_bundle(recipe, frozen, seeds)
+        remote_info = {'provider': 'colab', 'runtime': self.runtime, 'job_id': record['run_id']}
+        storage.atomic_json(directory / 'private/remote.json', remote_info)
+        with tempfile.TemporaryDirectory() as scratch:
+            script = Path(scratch) / 'run_colab_eval.sh'
+            script.write_text(
+                f"#!/usr/bin/env bash\nset -euo pipefail\n"
+                f"git clone https://github.com/miki5799/atari-policy-foundry.git /tmp/apf && cd /tmp/apf\n"
+                f"git checkout {record['source_commit']}\n"
+                f"uv sync --locked\n"
+                f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/install-sprites\n"
+                f".venv/bin/python scripts/check_isolation.py\n"
+                f"printf '%s' '{payload}' > job.b64\n"
+                f"PYTHONPATH=src .venv/bin/python -m jaxatari_harness.remote job.b64 /tmp/apf-out\n"
+            )
+            subprocess.run(['colab', 'exec', '-f', str(script)], check=True)
+            subprocess.run(['colab', 'download', '/tmp/apf-out', str(scratch)], check=True)
+            out_dir = Path(scratch) / 'apf-out' if (Path(scratch) / 'apf-out').is_dir() else Path(scratch)
+            return import_remote_bundle(out_dir, output, provider='colab', runtime=self.runtime)
 
 
 def main(job_file, out):

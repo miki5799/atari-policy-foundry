@@ -137,7 +137,7 @@ def _config(resolved, contract, reservation):
     for key in ("supplemental_final_development_seeds",
                 "tools", "feedback", "instructions", "objective", "test_mode", "test_frames", "policy_format",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
-                "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile"):
+                "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile", "mods"):
         if key in contract:
             config[key] = contract[key]
     if contract["controller"] == "controlled-search":

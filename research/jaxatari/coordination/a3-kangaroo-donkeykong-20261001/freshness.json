@@ -1,7 +1,0 @@
-{
-  "checked_at": "2026-10-01T11:09:58.211623+00:00",
-  "canonical_ledger": ".local/jaxatari/worktrees/coordination-main-v42/consolidation/CONSUMED_PANELS.json",
-  "registry": ".local/jaxatari/run-registry.json",
-  "next_seed_at_review": 100000925,
-  "rule": "Atomic exclusive namespace reservation before execution; preserve failed reservations; unknown external usage not claimed."
-}

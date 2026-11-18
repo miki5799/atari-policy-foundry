@@ -1,13 +1,17 @@
-"""Independent, one-shot evaluations of immutable policies in the shared registry.
+"""Independent evaluations of immutable policies on fixed reserved panels.
 
-No learner, study membership, parent metadata edits, implicit retries or reuse
-of held-out seeds. Development diagnostics are explicitly separate evaluations.
+No learner, study membership, parent metadata edits, or silent seed replacement.
+An immutable panel is reserved once; execution attempts against that panel are
+tracked explicitly and never advance the seed cursor.
 """
 from copy import deepcopy
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import sys
+import time
 
 from . import storage, run_metadata
 from .configuration import digest, startup_protocol, validate_evaluation
@@ -15,6 +19,10 @@ from .installation import locked_simulator_commit
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
 from .scoring import start_conditions
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
 
 
 def _read(path):
@@ -61,6 +69,11 @@ def reserve(config, run, evaluation_id, *, python):
     game = contract['game']
     if 'startup' in config:
         contract['startup'] = startup_protocol(game, config['startup'])
+    if config.get('mods'):
+        import jaxatari.core as jaxatari_core
+        if game not in jaxatari_core.MOD_MODULES:
+            raise ValueError('unsupported game for mods: ' + game)
+        contract['mods'] = list(config['mods'])
     directory = storage.run_path(game, evaluation_id, root)
     with storage.starts_lock(root):
         storage.require_new_run_id(game, evaluation_id, root)
@@ -70,6 +83,10 @@ def reserve(config, run, evaluation_id, *, python):
         kind, count = next(iter(config['starts'].items()))
         if kind == 'fresh':
             seeds = list(storage.take_seeds(registry, count))
+        elif kind == 'panel':
+            if any(s >= registry.get('next_seed', 0) for s in count):
+                raise ValueError('shared evaluation panel seeds must already be allocated in the registry')
+            seeds = list(count)
         else:
             seeds = contract['panels'].get('train', [])[:count]
             if len(seeds) != count:
@@ -99,7 +116,37 @@ def reserve(config, run, evaluation_id, *, python):
     return directory
 
 
-def _execute(directory, *, evaluator=None, identity_provider=None):
+def _archive_prior_attempt(directory, attempts):
+    """Preserve any existing top-level episode/result files under attempts/ before a retry."""
+    prev_num = max(1, len(attempts))
+    prev_id = f'attempt-{prev_num:02d}'
+    prev_dir = directory / 'attempts' / prev_id
+    prev_dir.mkdir(parents=True, exist_ok=True)
+    episodes = directory / 'episodes'
+    if episodes.exists():
+        target = prev_dir / 'episodes'
+        if target.exists():
+            shutil.rmtree(episodes)
+        else:
+            shutil.move(str(episodes), str(target))
+    for name in ('result.json', 'status.json', 'remote.json'):
+        src = directory / 'private' / name
+        if src.is_file() and not (prev_dir / name).exists():
+            shutil.copy2(src, prev_dir / name)
+    if (directory / 'private/remote.json').is_file():
+        (directory / 'private/remote.json').unlink()
+    if not attempts:
+        prev_status = _read(directory / 'private/status.json')
+        attempts.append({
+            'attempt': 1, 'attempt_id': prev_id,
+            'state': prev_status.get('state', 'failed'),
+            'archived_from_top_level': True,
+            'path': str(prev_dir),
+        })
+
+
+def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
+    from .remote import DispatchedRemote
     directory = Path(directory).absolute()
     root, commit = qualified_source()
     record = _read(directory / 'reservation.json')
@@ -122,40 +169,117 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
     identity_provider = identity_provider or snapshot
     if identity_provider() != runtime:
         raise ValueError('reserved evaluator environment changed')
+    attempts_path = directory / 'private/attempts.json'
     with storage.starts_lock(root):
         registry = _read(root / '.local/jaxatari/run-registry.json')
-        if registry['runs'].get(record['run_id']) != record:
+        registered = registry['runs'].get(record['run_id'])
+        if not isinstance(registered, dict) or {**registered, 'status': 'reserved'} != {**record, 'status': 'reserved'}:
             raise ValueError('evaluation already attempted or registry binding changed')
-        if _read(directory / 'private/status.json') != {'state': 'reserved'}:
-            raise ValueError('evaluation already attempted; no implicit retry')
-        registry['runs'][record['run_id']]['status'] = 'consumed'
-        storage.atomic_json(root / '.local/jaxatari/run-registry.json', registry)
-        storage.atomic_json(directory / 'private/status.json', {'state': 'evaluating'})
+        status = _read(directory / 'private/status.json')
+        attempts = _read(attempts_path) if attempts_path.is_file() else []
+        prior_completed = status.get('state') == 'completed' and (directory / 'private/result.json').is_file()
+        if prior_completed and not rerun:
+            raise ValueError('evaluation already attempted; pass --rerun for a reproducibility attempt')
+        resuming_dispatched = (
+            not prior_completed and bool(attempts)
+            and attempts[-1].get('state') in ('dispatched', 'evaluating')
+            and (directory / 'private/remote.json').is_file()
+            and not (directory / 'episodes').exists()
+        )
+        if resuming_dispatched:
+            attempt_entry = attempts[-1]
+            attempt_entry['state'] = 'evaluating'
+            attempt_dir = Path(attempt_entry['path'])
+        else:
+            if attempts and attempts[-1].get('state') in ('evaluating', 'dispatched'):
+                attempts[-1].update(state='interrupted', finished_at=_now())
+            if not prior_completed and (status.get('state') != 'reserved' or (directory / 'episodes').exists()):
+                _archive_prior_attempt(directory, attempts)
+            attempt_num = len(attempts) + 1
+            attempt_id = f'attempt-{attempt_num:02d}'
+            attempt_dir = directory / 'attempts' / attempt_id
+            attempt_dir.mkdir(parents=True, exist_ok=True)
+            attempt_entry = {
+                'attempt': attempt_num, 'attempt_id': attempt_id,
+                'started_at': _now(), 'state': 'evaluating',
+                'reproducibility_rerun': bool(prior_completed),
+                'path': str(attempt_dir),
+            }
+            attempts.append(attempt_entry)
+        if registered.get('status') != 'consumed':
+            registry['runs'][record['run_id']]['status'] = 'consumed'
+            storage.atomic_json(root / '.local/jaxatari/run-registry.json', registry)
+        storage.atomic_json(attempts_path, attempts)
+        if not prior_completed:
+            storage.atomic_json(directory / 'private/status.json', {
+                'state': 'evaluating', 'attempt': attempt_entry['attempt'],
+                'attempt_id': attempt_entry['attempt_id'],
+            })
+    target_episodes = (attempt_dir / 'episodes') if prior_completed else (directory / 'episodes')
     try:
         from .execution import FrozenPolicy
         from .evaluation import SubprocessFinalEvaluator
         evaluator = evaluator or SubprocessFinalEvaluator(record['python'])
         result = evaluator.evaluate(ResolvedRecipe(canonical(recipe)),
             FrozenPolicy(str(policy), policy_hash, recipe['contract']['policy_format']),
-            record['evaluation_seeds'], directory / 'episodes')
+            record['evaluation_seeds'], target_episodes)
         if identity_provider() != runtime or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
-        held_out = 'fresh' in config['starts']
+        held_out = ('fresh' in config['starts']) or ('panel' in config['starts'])
         result['held_out'] = held_out
         if not held_out:
             result['scoring']['primary_mean'] = None
         result.update(starts=start_conditions(recipe['contract'], record['evaluation_seeds']),
-                      policy_sha256=policy_hash)
-        storage.atomic_json(directory / 'private/result.json', result)
+                      policy_sha256=policy_hash,
+                      attempt=attempt_entry['attempt'], attempt_id=attempt_entry['attempt_id'])
         state = result.get('status', 'completed')
-        storage.atomic_json(directory / 'private/status.json', {'state': state})
+        storage.atomic_json(attempt_dir / 'result.json', result)
+        if (directory / 'private/remote.json').is_file():
+            shutil.copy2(directory / 'private/remote.json', attempt_dir / 'remote.json')
+        attempt_entry.update(
+            state=state, finished_at=_now(),
+            valid_n=result['scoring']['valid_n'],
+            primary_mean=result['scoring']['primary_mean'],
+            result_path=str(attempt_dir / 'result.json'),
+            episodes_path=str(target_episodes),
+        )
+        if prior_completed:
+            reported = _read(directory / 'private/result.json')
+            attempt_entry['matches_reported_primary_mean'] = (
+                result['scoring']['primary_mean'] == reported['scoring']['primary_mean']
+            )
+            storage.atomic_json(attempts_path, attempts)
+            return result
+        storage.atomic_json(directory / 'private/result.json', result)
+        storage.atomic_json(directory / 'private/status.json', {
+            'state': state, 'attempt': attempt_entry['attempt'], 'attempt_id': attempt_entry['attempt_id'],
+        })
+        storage.atomic_json(attempts_path, attempts)
+    except DispatchedRemote as dispatched:
+        attempt_entry.update(state='dispatched', remote=dispatched.remote_info)
+        storage.atomic_json(attempts_path, attempts)
+        if not prior_completed:
+            storage.atomic_json(directory / 'private/status.json', {
+                'state': 'evaluating', 'attempt': attempt_entry['attempt'],
+                'attempt_id': attempt_entry['attempt_id'], 'remote': dispatched.remote_info,
+            })
+        return {'status': 'dispatched', 'run_id': record['run_id'],
+                'attempt': attempt_entry['attempt'], 'attempt_id': attempt_entry['attempt_id'],
+                'remote': dispatched.remote_info}
     except BaseException as error:
-        storage.atomic_json(directory / 'private/status.json', {'state': 'failed',
-            'error': type(error).__name__, 'message': str(error)})
-        try:
-            run_metadata.register_evaluation(recipe, record, directory, state='failed', repository=root)
-        except BaseException as reporting_error:
-            error.add_note('Evaluation reporting also failed: ' + str(reporting_error)[:300])
+        attempt_entry.update(state='failed', finished_at=_now(),
+                             error=type(error).__name__, message=str(error))
+        storage.atomic_json(attempts_path, attempts)
+        if not prior_completed:
+            storage.atomic_json(directory / 'private/status.json', {
+                'state': 'failed', 'attempt': attempt_entry['attempt'],
+                'attempt_id': attempt_entry['attempt_id'],
+                'error': type(error).__name__, 'message': str(error),
+            })
+            try:
+                run_metadata.register_evaluation(recipe, record, directory, state='failed', repository=root)
+            except BaseException as reporting_error:
+                error.add_note('Evaluation reporting also failed: ' + str(reporting_error)[:300])
         raise
     from . import maintenance
     from .terminal import _error
@@ -176,12 +300,322 @@ def _execute(directory, *, evaluator=None, identity_provider=None):
     return result
 
 
-def execute(directory, *, remote=None, evaluator=None, identity_provider=None):
-    """`remote` names a GitHub-hosted runner that plays the episodes; it holds no local run slot."""
+def execute(directory, *, remote=None, detach=False, rerun=False, evaluator=None, identity_provider=None):
+    """`remote` names a remote runner (`ubuntu-24.04`, `macos-15`, or `colab`) that plays the episodes."""
     from contextlib import nullcontext
     from .operations import run_lease, capacity
+    from .preparation import REPOSITORY
+    from .runtime_package import MANIFEST
+    if evaluator is None and identity_provider is None and not (REPOSITORY / MANIFEST).is_file():
+        record = _read(Path(directory) / 'reservation.json')
+        pkg = Path(record['source_package']['path']).resolve()
+        from .installation import framework_environment
+        cmd = [record['python'], '-B', str(pkg / 'tools/evaluate.py'), 'execute', str(Path(directory).resolve())]
+        if remote:
+            cmd += ['--remote', remote]
+        if detach:
+            cmd.append('--detach')
+        if rerun:
+            cmd.append('--rerun')
+        out = subprocess.check_output(cmd, env=framework_environment(storage.install_root(), packaged=True), text=True)
+        return json.loads(out[out.find('{'):])
     if remote:
-        from .remote import GitHubEvaluator
-        evaluator = GitHubEvaluator(remote)
+        from .remote import remote_evaluator
+        evaluator = remote_evaluator(remote, detach=detach)
     with run_lease(directory), (nullcontext() if remote else capacity()):
-        return _execute(directory, evaluator=evaluator, identity_provider=identity_provider)
+        return _execute(directory, evaluator=evaluator, identity_provider=identity_provider, rerun=rerun)
+
+
+DEFAULT_QUEUE_PATH = '.runs/_control/evaluation-queue.json'
+
+
+def _queue_file(status_file=None):
+    return Path(status_file).resolve() if status_file else (storage.install_root() / DEFAULT_QUEUE_PATH).resolve()
+
+
+from contextlib import contextmanager
+import fcntl
+import subprocess
+
+
+@contextmanager
+def _queue_lock(path):
+    path = Path(path).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.with_name(path.name + '.lock')
+    with lock_path.open('a+') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def _lease_held(directory):
+    lock_file = Path(directory) / '.execution.lock'
+    if not lock_file.is_file():
+        return False
+    with lock_file.open('a+') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle, fcntl.LOCK_UN)
+            return False
+        except BlockingIOError:
+            return True
+
+
+def _local_slot_free():
+    """Return True when at least one local run slot is free (no active learner/evaluation)."""
+    root = storage.install_root() / '.local/jaxatari'
+    path = root / 'operations.json'
+    settings = json.loads(path.read_text()) if path.is_file() else {}
+    count = settings.get('max_parallel_runs', 1)
+    for i in range(max(1, count)):
+        slot = root / f'run-slot-{i}.lock'
+        slot.parent.mkdir(parents=True, exist_ok=True)
+        with slot.open('a+') as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(handle, fcntl.LOCK_UN)
+                return True
+            except BlockingIOError:
+                continue
+    return False
+
+
+def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=None,
+                      local_window=None, max_local=None):
+    """Synchronize the persistent queue file with disk state under `_queue_lock`."""
+    existing = _read(queue_path) if queue_path.is_file() else {}
+    items_by_dir = {}
+    for row in existing.get('items', []):
+        items_by_dir[str(Path(row['directory']).resolve())] = dict(row)
+    for section, state_name in (('completed', 'completed'), ('active', 'active'), ('pending', 'pending')):
+        for entry in existing.get(section, []):
+            d_str = str(Path(entry['directory'] if isinstance(entry, dict) else entry).resolve())
+            items_by_dir.setdefault(d_str, {'directory': d_str, 'run_id': Path(d_str).name, 'state': state_name})
+    for d in directories:
+        d_path = Path(d).resolve()
+        d_str = str(d_path)
+        items_by_dir.setdefault(d_str, {'directory': d_str, 'run_id': d_path.name, 'state': 'pending'})
+    for d_str, item in items_by_dir.items():
+        d_path = Path(d_str)
+        status = _read(d_path / 'private/status.json') if (d_path / 'private/status.json').is_file() else {}
+        st = status.get('state')
+        if st == 'completed' and (d_path / 'private/result.json').is_file():
+            res = _read(d_path / 'private/result.json')
+            item.update(state='completed', primary_mean=res['scoring']['primary_mean'],
+                        host=(res.get('host') or {}).get('provider', 'local'))
+        elif st == 'evaluating' and (d_path / 'private/remote.json').is_file() and not (d_path / 'episodes').exists():
+            rem = _read(d_path / 'private/remote.json')
+            item.update(state='active', worker=rem.get('provider', 'github-actions') + ':' + rem.get('runner', ''),
+                        remote=rem)
+        elif _lease_held(d_path):
+            item.update(state='active', worker=item.get('worker') or 'local')
+        elif item.get('state') == 'active' and st in ('reserved', None):
+            # Keep a freshly claimed slot active for up to 120s while its worker initializes.
+            claimed_at = item.get('claimed_at')
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(claimed_at)).total_seconds() if claimed_at else 999
+            if age > 120:
+                item.update(state='pending', worker=None)
+    items = list(items_by_dir.values())
+    summary = {
+        'updated_at': _now(),
+        'remote': remote if remote is not None else existing.get('remote'),
+        'max_parallel': max_parallel if max_parallel is not None else existing.get('max_parallel', 4),
+        'local_window': local_window if local_window is not None else existing.get('local_window'),
+        'max_local': max_local if max_local is not None else existing.get('max_local', 1),
+        'items': items,
+        'completed': [{'directory': i['directory'], 'run_id': i['run_id'],
+                       'primary_mean': i.get('primary_mean'), 'worker': i.get('worker') or i.get('host')}
+                      for i in items if i.get('state') == 'completed'],
+        'active': [{'directory': i['directory'], 'run_id': i['run_id'],
+                    'worker': i.get('worker'), 'remote': i.get('remote')}
+                   for i in items if i.get('state') == 'active'],
+        'pending': [i['directory'] for i in items if i.get('state') == 'pending'],
+        'failed': [{'directory': i['directory'], 'run_id': i['run_id'], 'error': i.get('error')}
+                   for i in items if i.get('state') == 'failed'],
+    }
+    storage.atomic_json(queue_path, summary)
+    return summary
+
+
+def enqueue(directories, *, status_file=None, retry_failed=False):
+    """Add reserved evaluation directories to the persistent shared queue."""
+    queue_path = _queue_file(status_file)
+    with _queue_lock(queue_path):
+        state = _sync_queue_state(queue_path, directories)
+        if retry_failed:
+            for item in state['items']:
+                if item.get('state') == 'failed':
+                    item.update(state='pending', error=None, worker=None)
+            storage.atomic_json(queue_path, state)
+            state = _sync_queue_state(queue_path)
+        return state
+
+
+def claim_next(*, worker='local', status_file=None):
+    """Atomically pop and claim the next pending evaluation directory from the shared queue."""
+    queue_path = _queue_file(status_file)
+    with _queue_lock(queue_path):
+        state = _sync_queue_state(queue_path)
+        for item in state['items']:
+            if item.get('state') == 'pending' and not _lease_held(item['directory']):
+                item.update(state='active', worker=worker, claimed_at=_now())
+                storage.atomic_json(queue_path, state)
+                _sync_queue_state(queue_path)
+                return Path(item['directory'])
+        return None
+
+
+def _mark_queue_item(queue_path, directory, **fields):
+    d_str = str(Path(directory).resolve())
+    with _queue_lock(queue_path):
+        state = _sync_queue_state(queue_path)
+        for item in state['items']:
+            if item['directory'] == d_str:
+                item.update(**fields)
+        storage.atomic_json(queue_path, state)
+        return _sync_queue_state(queue_path)
+
+
+def _in_local_window(window):
+    if not window:
+        return True
+    start_str, end_str = window.split('-', 1)
+    sh, sm = map(int, start_str.split(':'))
+    eh, em = map(int, end_str.split(':'))
+    now = datetime.now().time()
+    start_m, end_m, now_m = sh * 60 + sm, eh * 60 + em, now.hour * 60 + now.minute
+    return (start_m <= now_m < end_m) if start_m <= end_m else (now_m >= start_m or now_m < end_m)
+
+
+def pull(*, remote=None, local_window=None, batch=False, status_file=None):
+    """Triggered worker: dynamically claim and execute one (or a window batch of) evaluations."""
+    queue_path = _queue_file(status_file)
+    worker = f'remote:{remote}' if remote else 'local'
+    ran = []
+    while True:
+        if not remote and local_window and not _in_local_window(local_window):
+            break
+        if not remote and not _local_slot_free():
+            break
+        target = claim_next(worker=worker, status_file=queue_path)
+        if target is None:
+            break
+        try:
+            res = execute(target, remote=remote)
+            _mark_queue_item(queue_path, target,
+                             state='completed' if res.get('status') == 'completed' else 'failed',
+                             finished_at=_now())
+            ran.append({'directory': str(target), 'run_id': target.name, 'status': res.get('status'),
+                        'primary_mean': res.get('scoring', {}).get('primary_mean')})
+        except Exception as exc:
+            _mark_queue_item(queue_path, target, state='failed', error=str(exc), finished_at=_now())
+            ran.append({'directory': str(target), 'run_id': target.name, 'status': 'failed', 'error': str(exc)})
+        if not batch:
+            break
+    return {'worker': worker, 'executed': ran}
+
+
+def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
+          max_local=1, window_end='finish', status_file=None, poll_seconds=20):
+    """Coordinate dynamic evaluation execution across remote runners and idle local time windows."""
+    from .remote import remote_runs
+    queue_path = _queue_file(status_file)
+    with _queue_lock(queue_path):
+        state = _sync_queue_state(queue_path, directories, remote=remote, max_parallel=max_parallel,
+                                  local_window=local_window, max_local=max_local)
+    local_procs = {}  # d_str -> {'proc': Popen, 'awake': Popen | None, 'log': Path}
+    root = storage.install_root()
+    use_local = bool(local_window) or not remote
+
+    while True:
+        with _queue_lock(queue_path):
+            state = _sync_queue_state(queue_path)
+
+        # 1. Reap finished or window-stopped local child subprocesses.
+        for d_str, info in list(local_procs.items()):
+            code = info['proc'].poll()
+            if code is None and local_window and not _in_local_window(local_window) and window_end == 'stop':
+                info['proc'].terminate()
+                try:
+                    info['proc'].wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    info['proc'].kill()
+                if info['awake']:
+                    info['awake'].terminate()
+                del local_procs[d_str]
+                _mark_queue_item(queue_path, d_str, state='pending', worker=None, claimed_at=None)
+                continue
+            if code is not None:
+                if info['awake']:
+                    info['awake'].terminate()
+                del local_procs[d_str]
+                d_path = Path(d_str)
+                st = _read(d_path / 'private/status.json').get('state') if (d_path / 'private/status.json').is_file() else 'failed'
+                _mark_queue_item(queue_path, d_str,
+                                 state='completed' if st == 'completed' else 'failed',
+                                 finished_at=_now(),
+                                 error=None if st == 'completed' else f'local process exited with {code}')
+
+        # 2. Reconcile completed remote jobs.
+        with _queue_lock(queue_path):
+            state = _sync_queue_state(queue_path)
+        remote_active = [Path(i['directory']) for i in state['items']
+                         if i.get('state') == 'active' and i['directory'] not in local_procs
+                         and (Path(i['directory']) / 'private/remote.json').is_file()]
+        if remote and remote_active:
+            by_id = {r['databaseId']: r for r in remote_runs(50)}
+            for d in list(remote_active):
+                info = _read(d / 'private/remote.json') if (d / 'private/remote.json').is_file() else {}
+                run = by_id.get(info.get('database_id'))
+                if run and run.get('status') == 'completed':
+                    remote_active.remove(d)
+                    try:
+                        res = execute(d, remote=remote)
+                        _mark_queue_item(queue_path, d,
+                                         state='completed' if res.get('status') == 'completed' else 'failed',
+                                         finished_at=_now())
+                    except Exception as exc:
+                        _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+
+        # 3. Dynamically claim and dispatch remote jobs up to max_parallel.
+        while remote and len(remote_active) < max_parallel:
+            d = claim_next(worker=f'remote:{remote}', status_file=queue_path)
+            if d is None:
+                break
+            try:
+                res = execute(d, remote=remote, detach=True)
+                if res.get('status') == 'dispatched':
+                    remote_active.append(d)
+                elif res.get('status') == 'completed':
+                    _mark_queue_item(queue_path, d, state='completed', finished_at=_now())
+                else:
+                    _mark_queue_item(queue_path, d, state='failed', error=str(res.get('status')), finished_at=_now())
+            except Exception as exc:
+                _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+
+        # 4. Dynamically claim and spawn local evaluations inside the approved local window.
+        while use_local and _in_local_window(local_window) and len(local_procs) < max_local and _local_slot_free():
+            d = claim_next(worker='local', status_file=queue_path)
+            if d is None:
+                break
+            log_path = d / 'private/local-queue.log'
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            with log_path.open('ab') as log_stream:
+                proc = subprocess.Popen(
+                    [sys.executable, '-B', str(root / 'tools/evaluate.py'), 'execute', str(d)],
+                    stdin=subprocess.DEVNULL, stdout=log_stream, stderr=subprocess.STDOUT,
+                    cwd=root, start_new_session=True)
+            awake = None
+            if sys.platform == 'darwin' and Path('/usr/bin/caffeinate').is_file():
+                awake = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(proc.pid)],
+                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            local_procs[str(d)] = {'proc': proc, 'awake': awake, 'log': log_path}
+
+        with _queue_lock(queue_path):
+            state = _sync_queue_state(queue_path)
+        if not state['pending'] and not state['active'] and not local_procs:
+            return state
+        time.sleep(poll_seconds)

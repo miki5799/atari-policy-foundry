@@ -429,3 +429,98 @@ assert.equal(calls, 4);
                 with patch.object(assessments, 'locked_simulator_commit', return_value='f' * 40), \
                      self.assertRaisesRegex(ValueError, 'simulator commit differs'):
                     assessments.reserve(protocol, directory, 'changed-simulator', python=sys.executable)
+
+                # Issue #21 & #11: (1) one-time panel generation and shared panel reuse,
+                # (2) technical failure retry on same panel, (3) zero new seeds on retry,
+                # (4) explicit attempt provenance and protected primary result on rerun.
+                registry_path = root / '.local/jaxatari/run-registry.json'
+                seed_before = json.loads(registry_path.read_text())['next_seed']
+                panel_eval = assessments.reserve(
+                    {'metric': 'episode_return', 'cap_frames': 800_000, 'starts': {'fresh': 1},
+                     'mods': ['early_bear'], 'startup': 'none'},
+                    directory, 'toy-panel-retry', python=sys.executable)
+                seed_after_reserve = json.loads(registry_path.read_text())['next_seed']
+                self.assertEqual(seed_after_reserve, seed_before + 1)
+                panel_seeds = json.loads((panel_eval / 'reservation.json').read_text())['evaluation_seeds']
+                self.assertEqual(panel_seeds, [seed_before])
+
+                class FlakyEvaluator:
+                    def __init__(self):
+                        self.calls = 0
+
+                    def evaluate(self, rec, frozen, seeds, output):
+                        self.calls += 1
+                        if self.calls == 1:
+                            raise RuntimeError('transient runner disconnect')
+                        output.mkdir()
+                        source_code = Path(frozen.path).read_text()
+                        rows = [{
+                            'seed': s, 'environment_seed': s, 'status': 'completed',
+                            'outcome': 'game_over', 'return': 42.0 + self.calls,
+                            'decisions': 2, 'native_frames': 8, 'startup_native_frames': 0,
+                        } for s in seeds]
+                        cfg = rec.contract['evaluation_contract']
+                        return score_panel(rows, seeds, metric=cfg['metric'], cap_frames=cfg.get('cap_frames'))
+
+                flaky = FlakyEvaluator()
+                with self.assertRaisesRegex(RuntimeError, 'transient runner disconnect'):
+                    assessments.execute(panel_eval, evaluator=flaky, identity_provider=lambda: dict(identity))
+                self.assertEqual(json.loads(registry_path.read_text())['next_seed'], seed_after_reserve)
+                self.assertEqual(json.loads((panel_eval / 'private/status.json').read_text())['state'], 'failed')
+
+                recovered = assessments.execute(panel_eval, evaluator=flaky, identity_provider=lambda: dict(identity))
+                self.assertEqual(json.loads(registry_path.read_text())['next_seed'], seed_after_reserve)
+                self.assertEqual(recovered['status'], 'completed')
+                self.assertEqual(recovered['scoring']['primary_mean'], 44.0)
+                self.assertEqual(recovered['starts']['mods'], ['early_bear'])
+                self.assertEqual((recovered['attempt'], recovered['attempt_id']), (2, 'attempt-02'))
+
+                with self.assertRaisesRegex(ValueError, 'evaluation already attempted'):
+                    assessments.execute(panel_eval, evaluator=flaky, identity_provider=lambda: dict(identity))
+                rerun_res = assessments.execute(panel_eval, evaluator=flaky,
+                                                identity_provider=lambda: dict(identity), rerun=True)
+                self.assertEqual(rerun_res['attempt'], 3)
+                # Rerun must not overwrite the declared primary result (44.0).
+                reported = json.loads((panel_eval / 'private/result.json').read_text())
+                self.assertEqual(reported['scoring']['primary_mean'], 44.0)
+                self.assertEqual(reported['attempt'], 2)
+                attempts = json.loads((panel_eval / 'private/attempts.json').read_text())
+                self.assertEqual([a['state'] for a in attempts], ['failed', 'completed', 'completed'])
+                self.assertFalse(attempts[2]['matches_reported_primary_mean'])
+
+                # Predeclared shared panel reuses allocated seeds without advancing next_seed.
+                shared_eval = assessments.reserve(
+                    {'metric': 'episode_return', 'cap_frames': 800_000,
+                     'starts': {'panel': panel_seeds}, 'mods': ['left_igloo']},
+                    directory, 'toy-shared-panel', python=sys.executable)
+                self.assertEqual(json.loads(registry_path.read_text())['next_seed'], seed_after_reserve)
+                shared_res = assessments.execute(shared_eval, evaluator=flaky,
+                                                 identity_provider=lambda: dict(identity))
+                self.assertTrue(shared_res['held_out'])
+                self.assertEqual(shared_res['starts']['seeds'], panel_seeds)
+                self.assertEqual(shared_res['starts']['mods'], ['left_igloo'])
+                with self.assertRaisesRegex(ValueError, 'already be allocated'):
+                    assessments.reserve(
+                        {'metric': 'episode_return', 'starts': {'panel': [seed_after_reserve + 10]}},
+                        directory, 'toy-unallocated-panel', python=sys.executable)
+
+                # Issue #22: dynamic persistent queue shared across local and remote/Colab workers.
+                from jaxatari_harness.remote import parse_remote_spec
+                self.assertEqual(parse_remote_spec('ubuntu-24.04'), ('github-actions', 'ubuntu-24.04'))
+                self.assertEqual(parse_remote_spec('github:macos-15'), ('github-actions', 'macos-15'))
+                self.assertEqual(parse_remote_spec('colab:cpu'), ('colab', 'cpu'))
+                q_eval_1 = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-queue-1', python=sys.executable)
+                q_eval_2 = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-queue-2', python=sys.executable)
+                q_file = root / '.runs/_control/evaluation-queue.json'
+                q_state = assessments.enqueue([panel_eval, q_eval_1, q_eval_2], status_file=q_file)
+                self.assertEqual([Path(c['directory']).name for c in q_state['completed']], ['toy-panel-retry'])
+                self.assertEqual([Path(p).name for p in q_state['pending']], ['toy-queue-1', 'toy-queue-2'])
+                claimed_remote = assessments.claim_next(worker='remote:ubuntu-24.04', status_file=q_file)
+                claimed_local = assessments.claim_next(worker='local', status_file=q_file)
+                self.assertEqual(claimed_remote.name, 'toy-queue-1')
+                self.assertEqual(claimed_local.name, 'toy-queue-2')
+                self.assertIsNone(assessments.claim_next(worker='remote:colab', status_file=q_file))

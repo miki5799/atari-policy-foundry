@@ -79,19 +79,29 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
 
 class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
-                 startup=None):
+                 startup=None, mods=None):
         from ..configuration import startup_protocol
         binding = game_spec(game)
         if max_decisions is not None and max_decisions < 1: raise ValueError("limits must be positive")
         if startup is None:
             startup = startup_protocol(game, 'noops')
         mode = 'none' if startup.get('noop_native_frames') is None else 'noops'
-        if startup != startup_protocol(game, mode):
+        # Runs recorded before the activation protocol started without it.
+        if startup not in (startup_protocol(game, mode), {**startup_protocol(game, mode), 'activation': None}):
             raise ValueError("unsupported start protocol for this game")
         self._activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
         self._noop_range = startup['noop_native_frames']
         self.game = game
-        self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), binding['runtime_class'])()
+        if mods:
+            if training:
+                raise ValueError("game mods are evaluation-only")
+            import jaxatari.core as jaxatari_core
+            if game not in jaxatari_core.MOD_MODULES:
+                raise ValueError("unsupported game for mods: " + game)
+            self._env = jaxatari_core.make(game, mods=list(mods), allow_conflicts=False)
+        else:
+            self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), binding['runtime_class'])()
+        self.mods = tuple(mods or ())
         actions = binding.get('actions', {})
         attribute = actions.get('attribute', 'ACTION_SET')
         identity = list(range(len(ACTION_NAMES)))

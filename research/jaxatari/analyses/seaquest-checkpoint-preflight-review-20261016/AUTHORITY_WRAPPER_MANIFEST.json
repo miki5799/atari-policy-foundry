@@ -1,8 +1,0 @@
-{
-  "files": {
-    "AUTHORITY_WRAPPER_REVIEW.json": "088eab30f93c68ab44170a584de5f5bba5991284ced6642b561ed60ff8baa23c",
-    "evidence/prepare-root-authority.reviewed.py": "db11b986ef553b200abb7c8ebce32ea06044c36d5278568b47c9d6498fe2b1ff"
-  },
-  "previous_assembly_manifest_sha256": "a7cfe4d9a8e51cfb4880ff476a7170c143ebb88f1ba521aa390a0b27c2848487",
-  "schema": "authority-wrapper-review-manifest-v1"
-}
