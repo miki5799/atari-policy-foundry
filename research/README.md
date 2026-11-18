@@ -7,7 +7,7 @@
 | Records for all central runs | [Run artifacts](../results/runs/README.md) |
 | Studies and their contracts | `jaxatari/studies/` |
 | Evaluations of frozen policies, including transfer | `jaxatari/evaluations/` |
-| Analyses still in use (compute proposals, simulator fidelity) | `jaxatari/analyses/`, `jaxatari/analysis/` |
+| Analyses still in use (compute proposals, simulator fidelity) | `jaxatari/analyses/` |
 | The crosswalk of historical runs | `jaxatari/coordination/framework-redesign-20261112/` |
 | Paper, human and high-score reference scores, with protocol caveats | [`reference-scores/`](reference-scores/README.md) |
 

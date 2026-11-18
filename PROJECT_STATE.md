@@ -119,10 +119,9 @@ the old interpreter, see above).
   ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
   Open: which runs to delete (nothing is deleted yet); the JAXtari v0.2.0
   migration (#15), which changes Seaquest and Ms. Pac-Man dynamics, so their
-  historical policies must be evaluated on `c805a3d` before it; later, deleting the
-  45 source snapshots in `.local/jaxatari/sources` after checking which tools
-  read them, moving the remaining S1/S2 runs to the new installation as a last
-  edit, and a name and location for the crosswalk that match its purpose.
+  historical policies must be evaluated on `c805a3d` before it; later, moving
+  the remaining S1/S2 runs to the new installation as a last edit, and a name
+  and location for the crosswalk that match its purpose.
 - **Compute.** Learning is local only. Evaluation episodes can run locally or on
   a GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)),
   with immutable evaluation panels separated from repeatable execution attempts
