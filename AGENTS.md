@@ -83,6 +83,5 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - Check branch, status and registered worktrees before changing checkouts, and
   preserve other worktrees' uncommitted work. Remove a worktree only when it has
   no uncommitted or unique ignored files and no live process.
-- Publish (push) only when the user asks.
 
 A newer user instruction takes precedence.
