@@ -102,7 +102,9 @@ Auch hier gibt es `start` als Kombination. Mit `--remote ubuntu-24.04` oder
 `--remote macos-15` spielen `start` und `execute` die Episoden auf einem
 GitHub-Runner; Reservierung, Seeds und Ergebnis bleiben lokal
 ([Remote-Evaluation](../SETUP.md#remote-evaluation-github-actions)). Bewertet wird die überprüfte
-Freezequelle des Elternlaufs. Eine separate Evaluation ist kein nachträglicher
+Freezequelle des Elternlaufs. `tools/evaluate.py incomplete` listet Evaluationen
+ohne offiziellen Score (fehlgeschlagen, abgebrochen oder `completed_with_limitations`)
+mit dem Befehl, der dasselbe reservierte Panel erneut spielt. Eine separate Evaluation ist kein nachträglicher
 Lernerfolg und keine Policyänderung. Ihre Startverteilung muss zum Erkenntnisziel
 passen: frische Starts für neue Messungen, Development nur für entsprechend
 gekennzeichnete Diagnostik.

@@ -54,7 +54,7 @@ reproducibly from each run's original records: `learner-status.json`
 (`stop_reason`) and, for frozen runs, `private/frozen/freeze.json`
 (`jaxatari_harness.autonomous.frozen_outcome_class`). Only `submitted`,
 `learner_exit` and `budget_stop` attempts have eligible policies. Classified on
-18 November 2026 (a02 of `s2-b1-seaquest-tests` was still running):
+18 November 2026:
 
 | Attempt | Stop reason | Scheduler | Common class | Eligible policy |
 |---|---|---|---|---|
@@ -63,14 +63,26 @@ reproducibly from each run's original records: `learner-status.json`
 | `s1-b1-mspacman-free-a01` | `accepted_submission` | frozen, scored | submitted | yes |
 | `s1-b1-mspacman-tests-a01` | `account_usage_limit` after 56 requests | frozen; evaluation `missing_score` (the remote run failed) | failed | no |
 | `s2-b1-seaquest-tests-a01` | `account_usage_limit` after 1 request | quota, retried | failed | no |
+| `s2-b1-seaquest-tests-a02` | none: the harness failed (`ps` timeout, below) | launch_error, queue paused | failed | no |
 
 The same rule classifies the Codex reference: all eight reference runs are
 `submitted`; the two earlier Seaquest attempts `s1-b1-seaquest-free-a01` and
 `s1-b1-seaquest-tests-a01` exited 1 and are `failed`.
 
-So the `s1-b1-mspacman-tests` cell has no eligible attempt, and the pinned
-queue will not retry it, because it counted a01 as frozen. Whether to run a
-further attempt for it is an open decision. Report attempted-run outcomes,
+The `s1-b1-mspacman-tests` cell therefore had no eligible attempt, and the
+pinned queue will not retry it, because it counted a01 as frozen. Decision of
+18 November: retry it once as a separate, explicitly recorded attempt,
+`custom-s1-b1-mspacman-tests-20261118-a02`, launched by hand outside the queue
+with the study's package and cell configuration; its log and a note are in
+`.runs/_studies/custom-s1-s2-20261118-retries/`. The queue's scheduler and
+`progress.json` are unchanged, and a01 keeps its identity (it stays `failed`;
+its policy can be evaluated only as a diagnostic).
+
+`s2-b1-seaquest-tests-a02` failed in learning because a process listing took
+longer than its 1 s timeout (issue #26 F2), and the queue paused for an
+operator. The fix (a longer, retried listing) is on PR #25; the study's package
+`custom-s1-s2-20261118-r2` still has the 1 s timeout, and switching packages
+mid-study is a separate decision. Report attempted-run outcomes,
 valid-policy rates and scores conditional on an eligible policy separately.
 
 The execution copy of this folder and the progress record live in

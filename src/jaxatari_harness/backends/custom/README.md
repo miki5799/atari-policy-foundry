@@ -7,6 +7,14 @@ under the shared run contract, like the Codex and OpenCode backends. The
 method, the contract fields and the remaining differences from Codex are
 described in [the custom learner document](../../../../docs/framework/07-custom-learner.md).
 
+## Caveat: no compaction
+
+Codex 0.160 compacts its history at 90 % of the model's context window and goes
+on. This learner has no compaction: it stops there with `context_window_limit`,
+which deliberately counts as a failed run (no frozen policy). Compaction is not
+implemented because no Codex or custom run has reached the threshold so far
+(issue #20); a run that does is the signal to implement it.
+
 ## Profiles
 
 `learner.profile` selects what the model sees:

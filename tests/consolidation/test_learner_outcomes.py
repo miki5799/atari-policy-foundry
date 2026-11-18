@@ -122,7 +122,7 @@ class CustomOutcomes(unittest.TestCase):
         self.assertEqual(frozen_outcome_class(freeze), 'budget_stop')
         self.assert_evaluable(run, True)
 
-    def test_policy_frozen_after_an_unsuccessful_stop_before_the_rule_is_not_evaluated(self):
+    def test_policy_frozen_after_an_unsuccessful_stop_is_evaluable_only_as_a_diagnostic(self):
         run, _, _ = self.finish(Scripted(response(call('save', SAVE_POLICY)), response(DONE)), 'legacy')
         path = run.private / 'frozen/freeze.json'
         freeze = json.loads(path.read_text())
@@ -130,9 +130,12 @@ class CustomOutcomes(unittest.TestCase):
         freeze['completion'] = {'completion_reason': 'learner_interrupted', 'status': 'saved',
                                 'learner_stop_reason': 'account_usage_limit'}
         path.write_text(json.dumps(freeze))
-        with self.assertRaisesRegex(ValueError, r'learner run ended unsuccessfully \(account_usage_limit\)'):
-            assessments._policy(run.directory)
-
+        assessments._policy(run.directory)  # measurable
+        self.assertEqual(assessments.learner_outcome(run.directory), 'failed')
+        scored = {'held_out': True, 'scoring': {'primary_mean': 5.0}}
+        self.assertIsNone(assessments.official_score({**scored, 'learner_outcome': 'failed'}))
+        self.assertEqual(assessments.official_score({**scored, 'learner_outcome': 'submitted'}), 5.0)
+        self.assertIsNone(assessments.official_score({**scored, 'held_out': False, 'learner_outcome': 'submitted'}))
 
 if __name__ == '__main__':
     unittest.main()

@@ -43,6 +43,7 @@ def main():
     enqueue_cmd.add_argument('directories', nargs='+', type=Path)
     enqueue_cmd.add_argument('--status-file', type=Path)
     enqueue_cmd.add_argument('--retry-failed', action='store_true')
+    commands.add_parser('incomplete', help='List evaluations without an official score and how to retry them')
     pull_cmd = commands.add_parser('pull')
     pull_cmd.add_argument('--remote', metavar='RUNNER')
     pull_cmd.add_argument('--local-window', metavar='HH:MM-HH:MM')
@@ -50,6 +51,10 @@ def main():
     pull_cmd.add_argument('--status-file', type=Path)
     args = parser.parse_args()
     from jaxatari_harness.launcher import dispatch
+    if args.command == 'incomplete':
+        from jaxatari_harness.assessments import incomplete
+        print(json.dumps(incomplete(), indent=2))
+        return
     if args.command not in ('enqueue', 'pull', 'queue'):
         if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], tag=args.package,
                     reserved=args.directory if args.command == 'execute' else None,

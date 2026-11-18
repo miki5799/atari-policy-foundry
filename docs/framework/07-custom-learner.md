@@ -479,14 +479,25 @@ Until 18 November 2026 the custom learner froze a saved policy after every
 unsuccessful stop (completion reason `learner_interrupted`, result
 `completed_with_limitations`). Those freeze records are classified from the
 record alone (`autonomous.frozen_outcome_class`): `model_stopped` is a learner
-exit, every other reason `failed`. Evaluation refuses a policy whose freeze is
-`failed`, whatever source froze it.
+exit, every other reason `failed`. Such a policy can still be evaluated, but
+only as a diagnostic: every evaluation result records the parent's
+`learner_outcome`, with `diagnostic_only: true` for `failed`, and
+`assessments.official_score` (the inclusion rule for official comparisons)
+returns no score for it.
 
 Analyses keep three quantities apart: the share of attempted runs per class
 (attempted-run success, with `failed` runs counted, not dropped); the share of
 attempts that froze a valid policy; and evaluation scores, which are
 conditional on an eligible frozen policy. A score comparison between backends
 or conditions states that condition and the number of attempts behind it.
+
+A failed or incomplete evaluation is a missing official score, not a consumed
+panel: `tools/evaluate.py incomplete` lists them with the command that retries
+the same reserved seeds, policy and configuration (`tools/evaluate.py execute
+DIRECTORY`, with `--remote RUNNER` when it ran remotely). When a remote job
+fails, the episodes it uploaded are kept as that attempt's evidence; a subset
+mean is never promoted to the panel's score. The evaluation platform is
+recorded in each result (`host`); it is not an experimental condition.
 
 ## Private evidence and test scope
 

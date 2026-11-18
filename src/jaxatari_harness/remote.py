@@ -91,6 +91,22 @@ def remote_runs(limit=50):
     return json.loads(out)
 
 
+def _partial_download(gh, database_id, output):
+    """Best effort after a failed remote job: keep the seed-level episodes it uploaded (the
+    workflow uploads `out/` also on failure) as this attempt's episodes. They are evidence of a
+    failed attempt; a retry archives them and plays the full reserved panel again."""
+    try:
+        with tempfile.TemporaryDirectory() as downloaded:
+            gh('run', 'download', str(database_id), '--name', 'evaluation', '--dir', downloaded, capture_output=True)
+            episodes = Path(downloaded) / 'episodes'
+            if not episodes.is_dir() or Path(output).exists():
+                return 'remote job failed; no partial episodes retrieved'
+            shutil.move(episodes, Path(output))
+            return f'remote job failed; partial episodes kept in {output} ({len(list(Path(output).iterdir()))} files)'
+    except (subprocess.CalledProcessError, OSError) as error:
+        return f'remote job failed; partial artifact not retrieved ({type(error).__name__})'
+
+
 class GitHubEvaluator:
     """Dispatch the episodes to `.github/workflows/evaluate.yml` and wait for them."""
 
@@ -140,7 +156,11 @@ class GitHubEvaluator:
             raise DispatchedRemote({'provider': 'github-actions', 'runner': self.runner,
                                     'ref': self.ref, 'database_id': run['databaseId'], 'run_url': run['url']})
         if run.get('status') != 'completed':
-            gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
+            try:
+                gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
+            except subprocess.CalledProcessError as error:
+                error.add_note(_partial_download(gh, run['databaseId'], output))
+                raise
         with tempfile.TemporaryDirectory() as downloaded:
             gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', downloaded)
             return import_remote_bundle(downloaded, output, database_id=run['databaseId'], run_url=run['url'])
