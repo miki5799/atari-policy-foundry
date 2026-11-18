@@ -282,7 +282,9 @@ class CustomBackend:
             'attempts': attempt, 'deadline_reached': reason == 'wall_deadline',
             'submission_request_id': submission['request_id'] if submission is not None else None,
             'cleanup_scope': 'owned-process-group-and-observed-descendants'})
-        return LearnerOutcome(0 if reason == 'accepted_submission' else 1,
+        # As a Codex process: a submission or the model ending its turn is a normal exit, the
+        # deadline a budget stop, and every other reason an unsuccessful exit (autonomous.py).
+        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped') else 1,
                               reason == 'wall_deadline', stop_reason=reason)
 
     def _model(self, body, session, attempt, transcript, limits, broker, used_calls):

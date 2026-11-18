@@ -21,9 +21,44 @@ from .policies.policy_bundle import verify_frozen_policy
 
 @dataclass(frozen=True)
 class LearnerOutcome:
+    """How the learner ended. `exit_code` 0 is a normal end (a Codex or OpenCode process that
+    exited 0, the custom learner's `model_stopped` or accepted submission). `stop_reason` is the
+    custom learner's recorded reason; it is evidence only and does not change the outcome."""
     exit_code: int
     deadline_reached: bool
     stop_reason: str | None = None
+
+
+# The outcome classes of a learning run, the same for every backend:
+#   submitted     the broker accepted a policy submission
+#   learner_exit  the learner ended normally without submitting (its saved policy is frozen)
+#   budget_stop   the learning wall deadline ended the learner (its saved policy is frozen)
+#   failed        anything else: account, provider, transport and infrastructure failures, invalid
+#                 responses and limits of the learner implementation. The lifecycle fails and no
+#                 policy is frozen or evaluated.
+def outcome_class(exit_code, deadline_reached, submitted):
+    if submitted:
+        return 'submitted'
+    if deadline_reached:
+        return 'budget_stop'
+    return 'learner_exit' if exit_code == 0 else 'failed'
+
+
+def frozen_outcome_class(freeze):
+    """The outcome class of the learner run that froze a policy, from its `freeze.json` alone;
+    None for freezes that predate completion records. Custom runs before 18 November 2026 also
+    froze after unsuccessful stops (`learner_interrupted`): a normal model stop among those is a
+    learner exit, the deadline a budget stop, every other reason a failure."""
+    completion = freeze.get('completion') or {}
+    reason = completion.get('completion_reason')
+    if reason == 'accepted_submission':
+        return 'submitted'
+    if reason in ('budget_stop', 'learner_exit'):
+        return reason
+    if reason == 'learner_interrupted':
+        return {'model_stopped': 'learner_exit', 'wall_deadline': 'budget_stop'}.get(
+            completion.get('learner_stop_reason'), 'failed')
+    return None
 
 
 class LearnerBackend(Protocol):
@@ -86,9 +121,10 @@ class AutonomousRun:
         if not isinstance(self.outcome, LearnerOutcome):
             raise TypeError('backend must return a terminal learner outcome')
         self.close_broker()
-        if (self.outcome.exit_code != 0 and not self.outcome.deadline_reached
-                and self.broker.finish_request is None and self.outcome.stop_reason is None):
-            raise RuntimeError("learner exited unsuccessfully before policy submission")
+        if outcome_class(self.outcome.exit_code, self.outcome.deadline_reached,
+                         self.broker.finish_request is not None) == 'failed':
+            reason = '' if self.outcome.stop_reason is None else f" ({self.outcome.stop_reason})"
+            raise RuntimeError("learner exited unsuccessfully before policy submission" + reason)
 
     def freeze(self):
         capture = getattr(self.backend, 'native_capture', None)
@@ -107,10 +143,7 @@ class AutonomousRun:
             reason = 'accepted_submission'
         else:
             policy_error = stage_policy(self.capsule, staged, policy_contract=self.contract['policy_format'])
-            if self.outcome.deadline_reached:
-                reason = 'budget_stop'
-            else:
-                reason = 'learner_interrupted' if self.outcome.stop_reason is not None else 'learner_exit'
+            reason = 'budget_stop' if self.outcome.deadline_reached else 'learner_exit'
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
         if self.outcome.stop_reason is not None:
             self.completion_evidence['learner_stop_reason'] = self.outcome.stop_reason
@@ -153,9 +186,8 @@ class AutonomousRun:
                     'completion': self.completion_evidence}
         reason = self.completion_evidence['completion_reason']
         learner_status = {'accepted_submission': 'submitted', 'budget_stop': 'deadline_interrupted',
-                          'learner_exit': 'succeeded', 'learner_interrupted': 'interrupted'}[reason]
-        result = {'status': 'completed_with_limitations' if reason == 'learner_interrupted' else 'completed',
-                'scope': 'learning-only', 'evaluation': 'separate',
+                          'learner_exit': 'succeeded'}[reason]
+        result = {'status': 'completed', 'scope': 'learning-only', 'evaluation': 'separate',
                 'learner_status': learner_status, 'policy_sha256': policy.sha256}
         if self.outcome.stop_reason is not None:
             result['completion'] = self.completion_evidence

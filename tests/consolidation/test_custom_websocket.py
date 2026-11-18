@@ -320,7 +320,10 @@ class WebSocketRun(Account, unittest.TestCase):
         backend = CustomBackend(sys.executable, [protected], transport=api)
         run = AutonomousRun(root / label, backend, runtime=Runtime(), policy_factory=Policy,
                             identity_provider=lambda: identity)
-        result = execute(compile_run(settings), run)
+        try:
+            result = execute(compile_run(settings), run)
+        except RuntimeError as error:  # an unsuccessful learner end fails the run, as in Codex
+            result = error
         return server, run, result, records(run.private / 'custom-transcript.jsonl')
 
     def test_run_sends_deltas_and_records_exact_messages(self):
@@ -354,7 +357,8 @@ class WebSocketRun(Account, unittest.TestCase):
         for index, (stop, actions, limits) in enumerate(cases):
             with self.subTest(stop=stop):
                 server, run, result, transcript = self.run_backend([actions], f'stop{index}', limits)
-                self.assertEqual(result['completion']['learner_stop_reason'], stop)
+                self.assertEqual(str(result), f'learner exited unsuccessfully before policy submission ({stop})')
+                self.assertFalse((run.private / 'frozen').exists())
                 self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
                 self.assertEqual(len(server.messages), 1)
                 self.assertFalse(any(row['kind'] == 'tool_started' for row in transcript))

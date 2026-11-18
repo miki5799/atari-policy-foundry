@@ -66,6 +66,10 @@ def records(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
+DONE = {'type': 'message', 'role': 'assistant', 'status': 'completed',
+        'content': [{'type': 'output_text', 'text': 'done'}]}
+
+
 class Pending:
     def __init__(self, value, ready=lambda: True):
         self.value, self.ready, self.closed = value, ready, False
@@ -150,10 +154,22 @@ class CustomLifecycle(unittest.TestCase):
 
     def _run(self, recipe, transport, label, *, policy_factory=Policy):
         backend = CustomBackend(sys.executable, [self.protected], transport=transport)
-        run = AutonomousRun(self.root / label, backend, runtime=Runtime(), policy_factory=policy_factory,
-                            identity_provider=lambda: self.identity)
+        run = self.last_run = AutonomousRun(self.root / label, backend, runtime=Runtime(),
+                                            policy_factory=policy_factory, identity_provider=lambda: self.identity)
         result = execute(recipe, run)
         return run, result, records(run.private / 'custom-transcript.jsonl')
+
+    def _failed(self, recipe, transport, label, stop, **options):
+        """A run the learner ended unsuccessfully: as a failed Codex process, the lifecycle fails
+        and no policy is frozen; the custom stop reason stays on record."""
+        with self.assertRaisesRegex(RuntimeError, rf'^learner exited unsuccessfully before policy submission '
+                                                  rf'\({stop}\)$'):
+            self._run(recipe, transport, label, **options)
+        run = self.last_run
+        self.assertEqual(json.loads((run.private / 'learner-status.json').read_text())['stop_reason'], stop)
+        self.assertEqual(json.loads((run.private / 'status.json').read_text()), {'state': 'failed', 'phase': 'learn'})
+        self.assertFalse((run.private / 'frozen').exists())
+        return run, records(run.private / 'custom-transcript.jsonl')
 
     def test_registered_run_async_progress_finish_and_independent_evaluation(self):
         recipe = compile_run(config())
@@ -280,14 +296,12 @@ class CustomLifecycle(unittest.TestCase):
         # Codex retries an uncertain stream five times before the turn fails.
         transport = Scripted(response(call('scalar', command)), *[Exchange('transport_uncertain')] * 6)
         with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01):
-            run, result, transcript = self._run(recipe, transport, 'scalar')
+            run, transcript = self._failed(recipe, transport, 'scalar', 'transport_uncertain')
         self.assertEqual(len(transport.requests), 7)
         retries = [row for row in transcript if row['kind'] == 'model_retry']
         self.assertEqual([row['stream_retries'] for row in retries], [1, 2, 3, 4, 5])
         self.assertEqual({row['attempt'] for row in retries}, {2})
         self.assertFalse(run.outcome.deadline_reached)
-        self.assertEqual(result['status'], 'completed_with_limitations')
-        self.assertEqual(result['completion']['learner_stop_reason'], 'transport_uncertain')
         self.assertEqual(run.budget['completed_native_frames'], 11)
         shown = next(row['model_history_output'] for row in transcript if row['kind'] == 'tool_result')
         value = json.loads(json.loads(shown)['output'])
@@ -300,7 +314,7 @@ class CustomLifecycle(unittest.TestCase):
         sessions = []
         for label in ('first', 'second'):
             transport = Scripted(response(call(label + '1', 'printf a')), response(call(label + '2', 'printf b')),
-                                 response())
+                                 response(DONE))
             run, _, transcript = self._run(compile_run(config()), transport, label)
             self.assertEqual(len(transport.requests), 3)
             self.assertEqual(len({*transport.sessions}), 1)
@@ -330,8 +344,7 @@ class CustomLifecycle(unittest.TestCase):
             with self.subTest(stop=stop):
                 settings = config()
                 settings['learner']['limits'] = limits
-                run, result, transcript = self._run(compile_run(settings), transport, f'{stop}-{index}')
-                self.assertEqual(result['completion']['learner_stop_reason'], stop)
+                run, transcript = self._failed(compile_run(settings), transport, f'{stop}-{index}', stop)
                 self.assertEqual(len(transport.requests), attempts)
                 self.assertFalse(run.outcome.deadline_reached)
                 self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
@@ -380,8 +393,7 @@ class CustomLifecycle(unittest.TestCase):
         for index, (stop, failure) in enumerate(cases):
             with self.subTest(stop=stop, index=index):
                 transport = Scripted(failure)
-                _, result, transcript = self._run(compile_run(config()), transport, f'terminal-{index}')
-                self.assertEqual(result['completion']['learner_stop_reason'], stop)
+                _, transcript = self._failed(compile_run(config()), transport, f'terminal-{index}', stop)
                 self.assertEqual(len(transport.requests), 1)
                 self.assertFalse(any(row['kind'] == 'model_retry' for row in transcript))
 
@@ -412,7 +424,7 @@ class CustomLifecycle(unittest.TestCase):
             "Path('policy.py').write_text('class Policy:\\n def act(self, observation): return 1\\n')\n"
             "threading.Timer(1.4, lambda: Path('late').touch()).start()\n"
             "lab.test(validation=True)")
-        transport = Scripted(response(call('slow_test', command)), response())
+        transport = Scripted(response(call('slow_test', command)), response(DONE))
         run, _, transcript = self._run(compile_run(settings), transport, 'slow', policy_factory=SlowPolicy)
         tool = next(row for row in transcript if row['kind'] == 'tool_result')
         self.assertEqual(tool['reason'], 'tool_timeout')

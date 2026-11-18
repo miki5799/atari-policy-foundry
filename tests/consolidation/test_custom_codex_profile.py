@@ -137,7 +137,7 @@ class Recording(Scripted):
 
 @unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
 class CodexProfileLifecycle(unittest.TestCase):
-    setUp, _run = learner.CustomLifecycle.setUp, learner.CustomLifecycle._run
+    setUp, _run, _failed = learner.CustomLifecycle.setUp, learner.CustomLifecycle._run, learner.CustomLifecycle._failed
 
     def outputs(self, transcript):
         return {row['call_id']: row['model_history_output'] for row in transcript if row['kind'] == 'tool_result'}
@@ -187,8 +187,9 @@ class CodexProfileLifecycle(unittest.TestCase):
         near = {'input_tokens': 244_000, 'output_tokens': 790, 'total_tokens': 244_790}  # +~30 for the tool output
         transport = Scripted(response(call('first', 'exec_command', cmd='printf ok'), usage=near),
                              response(DONE))
-        run, result, transcript = self._run(compile_run(codex_config()), transport, 'context')
-        self.assertEqual(result['completion']['learner_stop_reason'], 'context_window_limit')
+        # Codex 0.160 would compact here and continue; this learner has no compaction, so the run
+        # ends as an implementation limit: unsuccessfully, like any other learner failure.
+        _, transcript = self._failed(compile_run(codex_config()), transport, 'context', 'context_window_limit')
         self.assertEqual(len(transport.requests), 1)
         self.assertEqual(len([r for r in transcript if r['kind'] == 'tool_started']), 1)
 
@@ -222,8 +223,7 @@ class CodexProfileLifecycle(unittest.TestCase):
             self.assertEqual(transport.transports, ['websocket', 'https'])
             # The minimal profile has no HTTPS transport: five retries, then the failure ends the run.
             transport = Recording(*[interrupted] * 6, response(DONE))
-            _, result, _ = self._run(compile_run(config()), transport, 'minimal')
-            self.assertEqual(result['completion']['learner_stop_reason'], 'stream_interrupted')
+            self._failed(compile_run(config()), transport, 'minimal', 'stream_interrupted')
             self.assertEqual(transport.transports, [None] * 6)
 
     def test_unified_exec_sessions_stdin_and_errors(self):

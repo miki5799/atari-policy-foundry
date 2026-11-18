@@ -40,6 +40,12 @@ def _policy(run):
     if original.get('schema_version') != 3:
         raise ValueError('only policies frozen under the current run contract can be evaluated')
     freeze = _read(run / 'private/frozen/freeze.json')
+    from .autonomous import frozen_outcome_class
+    if frozen_outcome_class(freeze) == 'failed':
+        # The common inclusion rule: only submitted, normally ended and deadline-stopped learner
+        # runs have evaluable policies (docs/framework/07-custom-learner.md).
+        raise ValueError('the learner run ended unsuccessfully ('
+                         + str(freeze['completion'].get('learner_stop_reason')) + '); its policy is not evaluated')
     manifest = freeze['policy_manifest']
     frozen = run / 'private/frozen'
     if digest(original) != freeze['recipe_sha256'] or not verify_frozen_policy(frozen, manifest):
