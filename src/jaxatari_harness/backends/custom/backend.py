@@ -373,7 +373,7 @@ class CustomBackend:
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
             transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
-            transport=exchange.transport, warmup=exchange.warmup,
+            transport=exchange.transport, warmup=exchange.warmup, rejected_attempts=list(exchange.rejected_attempts),
             warmup_sent_b64=encoded_payload(exchange.warmup_sent) if exchange.warmup_sent else None,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,

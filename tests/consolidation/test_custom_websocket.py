@@ -590,3 +590,56 @@ class CodexMetadata(Account, unittest.TestCase):
                          ['response.created', 'response.completed'])
         self.exchange(api, body, meta)
         self.assertEqual(seen[1][1]['x-codex-turn-state'], 'route-token')  # issued by the first answer
+
+    def https_provider(self, answer):
+        """A loopback HTTPS-transport provider; `answer(authorization)` gives (status, events)."""
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers['Content-Length']))
+                seen.append(self.headers['Authorization'])
+                status, events = answer(self.headers['Authorization'])
+                body = b''.join(b'data: ' + json.dumps(e).encode() + b'\n\n' for e in events) if status == 200 \
+                    else json.dumps({'error': {'code': 'invalid_token'}}).encode()
+                self.send_response(status)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *_):
+                pass
+
+        server = HTTPServer(('127.0.0.1', 0), Handler)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        api = ResponsesAPI('c' * 32, endpoint=('127.0.0.1', server.server_address[1], False), interpreter=sys.executable)
+        self.addCleanup(api.close)
+        return seen, api
+
+    def test_https_401_is_retried_once_with_a_renewed_token_and_both_attempts_are_recorded(self):
+        def answer(authorization):
+            if authorization == 'Bearer ' + TOKEN:
+                self.save('synthetic-newer-token')  # another process stored a newer token meanwhile
+                return 401, []
+            return 200, [completed('resp_h', call('a', 'x'))]
+
+        seen, api = self.https_provider(answer)
+        meta = codex_meta(transport='https')
+        body = codex_body(meta, context.initial_history())
+        result = self.exchange(api, body, meta)
+        self.assertEqual((result.outcome, result.transport, result.sent), ('terminal_response', 'https', body))
+        self.assertEqual(seen, ['Bearer ' + TOKEN, 'Bearer synthetic-newer-token'])
+        # The rejected attempt was transmitted too; it stays on record next to the final one.
+        self.assertEqual(result.rejected_attempts, ({'transport': 'https', 'connection': 'opened',
+                                                     'http_status': 401, 'sent_bytes': len(body)},))
+
+    def test_https_401_without_a_permitted_refresh_stands_after_one_attempt(self):
+        self.save(TOKEN, refresh_in=600)
+        seen, api = self.https_provider(lambda authorization: (401, []))
+        meta = codex_meta(transport='https')
+        result = self.exchange(api, codex_body(meta, context.initial_history()), meta)
+        self.assertEqual((result.outcome, result.http_status, result.transport, result.rejected_attempts),
+                         ('account_auth_rejected', 401, 'https', ()))
+        self.assertEqual(seen, ['Bearer ' + TOKEN])

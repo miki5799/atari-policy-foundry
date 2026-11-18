@@ -60,6 +60,9 @@ class Exchange:
     transport: str | None = None  # 'websocket' or 'https' (the `codex-0.160` profile's fallback)
     warmup: dict | None = None  # outcome and seconds of the `generate: false` warm-up before this exchange
     warmup_sent: bytes = b''  # the warm-up message actually sent
+    # Earlier attempts of this exchange that were transmitted and answered with 401 before the one
+    # forced token renewal: transport, connection, HTTP status and size of what was sent.
+    rejected_attempts: tuple = ()
 
 
 def _account_runtime(home):
@@ -143,7 +146,12 @@ class ResponsesAPI:
 
 
 class PendingExchange:
-    """One request/response on the worker pipes, advanced by non-blocking polls."""
+    """One request/response on the worker pipes, advanced by non-blocking polls.
+
+    A `dispatch` frame attests that the request is about to go on the wire, so a worker that
+    stops after it leaves the provider's acceptance uncertain. At most one attempt is open at a
+    time: after Codex's 401 recovery the worker first closes the rejected attempt with a
+    `rejected` frame, and its token renewal may then dispatch the request once more."""
 
     def __init__(self, api, body, response_bytes, timeout, meta=None):
         self.api, self.process = api, api.process
@@ -156,6 +164,8 @@ class PendingExchange:
         self.dispatch = None
         self.sent = b''
         self.warmup = self.warmup_sent = None
+        self.renewed = False
+        self.rejected = []
 
     def _protocol_error(self):
         self.close()
@@ -171,7 +181,7 @@ class PendingExchange:
                 header = json.loads(self.raw[:end])
                 size = header['sent_length' if header['frame'] == 'dispatch' else 'length']
                 limit = self.response_bytes if header['frame'] == 'result' else self.sent_limit
-                if (header['frame'] not in ('dispatch', 'result', 'warmup') or type(size) is not int or size < 0
+                if (header['frame'] not in ('dispatch', 'rejected', 'result', 'warmup') or type(size) is not int or size < 0
                         or limit is not None and size > limit):
                     return 'bad'
             except (ValueError, KeyError, TypeError):
@@ -192,6 +202,17 @@ class PendingExchange:
                     return 'bad'
                 self.dispatch, self.sent = header, body
                 continue
+            if header['frame'] == 'rejected':
+                # Closes the open attempt after a 401; a WebSocket handshake 401 had none.
+                if self.renewed or size != 0 or header.get('http_status') != 401:
+                    return 'bad'
+                self.renewed = True
+                if self.dispatch is not None:
+                    self.rejected.append({'transport': self.dispatch['transport'],
+                                          'connection': self.dispatch['connection'],
+                                          'http_status': 401, 'sent_bytes': len(self.sent)})
+                self.dispatch, self.sent = None, b''
+                continue
             if self.raw or not isinstance(header.get('outcome'), str):
                 return 'bad'
             code = header.get('error_code')
@@ -199,7 +220,8 @@ class PendingExchange:
                 return 'bad'
             self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
                                    (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'),
-                                   code, (self.dispatch or {}).get('transport'), self.warmup, self.warmup_sent or b'')
+                                   code, (self.dispatch or {}).get('transport'), self.warmup, self.warmup_sent or b'',
+                                   tuple(self.rejected))
             return 'done'
 
     def poll(self):
@@ -568,6 +590,7 @@ def _worker():
                         except (AccountError, OSError, ImportError):
                             renewed = None
                         if renewed is not None and renewed != token and time.monotonic() < deadline:
+                            emit({'frame': 'rejected', 'http_status': 401, 'length': 0})
                             result = _roundtrip(link, renewed, body, request['response_bytes'], deadline, emit,
                                                 idle, meta)
                 if result.outcome != 'terminal_response':
