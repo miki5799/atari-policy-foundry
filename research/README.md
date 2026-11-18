@@ -13,9 +13,11 @@
 
 ## What each kind of record is
 
-Directories are named `<topic>-<YYYYMMDD>` after the day their question was
-fixed. A record answers its own question within its recorded scope; none of
-the runs behind it is a controlled comparison unless its study contract says so.
+New directories are preferably named `<topic>-<YYYYMMDD>` after the day their
+question was fixed; older ones such as the `*-v1` studies keep their names. A
+record answers its own question within its recorded scope. Whether runs form a
+controlled comparison depends on the design actually executed, its controls,
+replication and analysis, not on a contract's stated intent.
 
 - **Current study contracts.** `studies/interactive-access-20261116/` is the
   S1/S2 contract and its scheduler. Running and queued work reads these paths, so
@@ -25,9 +27,11 @@ the runs behind it is a controlled comparison unless its study contract says so.
   records and selected analyses of the October 2026 A3.2-era cohorts (one
   learner per cell). Migrated run recipes in `.runs/` cite their `CONTRACT.json`
   paths as provenance, so these directories keep their paths.
-- **Evaluations.** The frozen-policy mod-transfer records: Kangaroo and the
-  Frostbite / Ms. Pac-Man campaign of 27 October, completed remotely on
-  17 November. The [17 November record](jaxatari/evaluations/mod-transfer-remote-20261117/README.md)
+- **Evaluations.** The frozen-policy mod-transfer records: Kangaroo (complete
+  on 27 October) and the Frostbite / Ms. Pac-Man campaign of 27 October, whose
+  outstanding groups the remote campaign of 17 November completed; cells
+  finished in October were retained, not recomputed. The
+  [17 November record](jaxatari/evaluations/mod-transfer-remote-20261117/README.md)
   is the entry point to all three.
 - **Analyses.** Standing analyses whose question is not yet closed by
   implementation or by a study.
@@ -37,9 +41,11 @@ the runs behind it is a controlled comparison unless its study contract says so.
 - **Reference scores.** External baselines with their sources and hashes. Parts
   are in German; translation is tracked in issue #13.
 
-A proposal or plan is deleted once its decisions are recorded in the living
-documents; a qualification record once nothing in `PROJECT_STATE.md` relies on
-it. Git history keeps both.
+A proposal or plan may be deleted once its decisions are recorded in the
+living documents. A qualification or evidence record is pruned only after its
+unique evidentiary value and its active dependencies (documents, tools, run
+records) have been assessed; a missing link from `PROJECT_STATE.md` alone is not
+enough. Git history keeps what is removed.
 
 Older preparation and coordination records, launch notes and implementation
 snapshots were removed on 16 November 2026, the October harness programme's
