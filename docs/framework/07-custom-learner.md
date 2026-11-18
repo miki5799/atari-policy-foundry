@@ -8,7 +8,7 @@
 > S1/S2 block-one study, from 18 November): the SIWC route on the plan
 > allowance, the `v3` request fields and metadata, the `generate: false`
 > warm-up, incremental continuation on one WebSocket with 96-98 % cached input,
-> reconnecting after an idle close, code mode with nested `exec_command`,
+> a new connection with the full request mid-run (cause not recorded), code mode with nested `exec_command`,
 > `write_stdin` and `apply_patch`, accepted submissions and the account usage
 > limit stop. Not yet exercised live: model retries, the HTTPS fallback, 401
 > recovery, retry after a silently dropped connection, `view_image`, the

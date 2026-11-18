@@ -64,6 +64,10 @@ reproducibly from each run's original records: `learner-status.json`
 | `s1-b1-mspacman-tests-a01` | `account_usage_limit` after 56 requests | frozen; evaluation `missing_score` (the remote run failed) | failed | no |
 | `s2-b1-seaquest-tests-a01` | `account_usage_limit` after 1 request | quota, retried | failed | no |
 
+The same rule classifies the Codex reference: all eight reference runs are
+`submitted`; the two earlier Seaquest attempts `s1-b1-seaquest-free-a01` and
+`s1-b1-seaquest-tests-a01` exited 1 and are `failed`.
+
 So the `s1-b1-mspacman-tests` cell has no eligible attempt, and the pinned
 queue will not retry it, because it counted a01 as frozen. Whether to run a
 further attempt for it is an open decision. Report attempted-run outcomes,
