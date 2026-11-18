@@ -206,8 +206,19 @@ class CapsuleCommand:
         return self.result
 
 
+PS_SECONDS, PS_TRIES = 10, 3
+
+
 def _process_rows():
-    rows = subprocess.check_output(["/bin/ps", "-axo", "pid=,ppid=,uid=,pgid=,stat="], text=True,
-                                  env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, timeout=1)
+    # A loaded host can take over a second to list processes; a slow listing is retried, never fatal
+    # on its first timeout (a 1 s limit failed a live custom learner, issue #26 F2).
+    for attempt in range(PS_TRIES):
+        try:
+            rows = subprocess.check_output(["/bin/ps", "-axo", "pid=,ppid=,uid=,pgid=,stat="], text=True,
+                                          env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, timeout=PS_SECONDS)
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == PS_TRIES - 1:
+                raise
     return {int(pid): (int(parent), int(uid), int(group), state) for pid, parent, uid, group, state
             in (line.split() for line in rows.splitlines())}
