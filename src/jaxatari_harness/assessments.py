@@ -164,10 +164,18 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
     if recipe['contract'].get('upstream_commit') != locked_simulator_commit():
         raise ValueError('locked simulator commit differs from the evaluation')
     if (digest(config) != record['config_sha256'] or digest(recipe) != record['recipe_sha256']
-            or digest(runtime) != record['runtime_sha256']
-            or _sha(record['python']) != record['python_sha256']
-            or str(Path(record['python']).resolve()) != record['python_target']):
+            or digest(runtime) != record['runtime_sha256']):
         raise ValueError('evaluation inputs changed')
+    if same_package:
+        if (_sha(record['python']) != record['python_sha256']
+                or str(Path(record['python']).resolve()) != record['python_target']):
+            raise ValueError('evaluation inputs changed')
+        evaluator_python = record['python']
+    else:
+        # Another package plays with its own locked interpreter; the attempt records it.
+        evaluator_python = str(Path(sys.executable).absolute())
+        executed_with['python'] = evaluator_python
+        executed_with['python_sha256'] = _sha(evaluator_python)
     original, policy, policy_hash = _policy(record['parent'])
     if (digest(original) != record['parent_recipe_sha256'] or str(policy) != record['policy_path']
             or policy_hash != record['policy_sha256']):
@@ -197,7 +205,8 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         if resuming_dispatched:
             attempt_entry = attempts[-1]
             attempt_entry['state'] = 'evaluating'
-            attempt_entry.setdefault('executed_with', executed_with)
+            # A job dispatched before provenance was recorded is not attributed to the package that reattaches.
+            attempt_entry.setdefault('executed_with', 'unknown')
             attempt_dir = Path(attempt_entry['path'])
         else:
             if attempts and attempts[-1].get('state') in ('evaluating', 'dispatched'):
@@ -229,7 +238,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
     try:
         from .execution import FrozenPolicy
         from .evaluation import SubprocessFinalEvaluator
-        evaluator = evaluator or SubprocessFinalEvaluator(record['python'])
+        evaluator = evaluator or SubprocessFinalEvaluator(evaluator_python)
         result = evaluator.evaluate(ResolvedRecipe(canonical(recipe)),
             FrozenPolicy(str(policy), policy_hash, recipe['contract']['policy_format']),
             record['evaluation_seeds'], target_episodes)

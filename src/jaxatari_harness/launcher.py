@@ -29,7 +29,7 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
     else:
         source, _ = select(root, tag)
     from .installation import framework_environment
-    if reserved is not None: python = row['python']
+    if reserved is not None and tag is None: python = row['python']
     selected_python = Path(python).absolute() if python else root / '.venv/bin/python'
     if not selected_python.is_file():
         if python: raise ValueError('Selected Python unavailable')

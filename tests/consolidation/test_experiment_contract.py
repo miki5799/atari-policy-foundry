@@ -532,9 +532,40 @@ assert.equal(calls, 4);
                 self.assertEqual({**json.loads(registry_path.read_text())['runs']['toy-other-package'],
                                   'status': 'reserved'}, reserved_registry)
                 attempt = json.loads((relaxed / 'private/attempts.json').read_text())[0]
-                self.assertEqual(attempt['executed_with'], {'source_commit': other_commit, **other})
+                self.assertEqual(attempt['executed_with'], {
+                    'source_commit': other_commit, **other, 'python': str(Path(sys.executable).absolute()),
+                    'python_sha256': sha256(Path(sys.executable).read_bytes()).hexdigest()})
                 self.assertEqual(json.loads(reserved_bytes)['source_package'], source)
                 self.assertNotEqual(attempt['executed_with']['manifest_sha256'], source['manifest_sha256'])
+
+                # The reserved interpreter binds only the reserving package; another package uses its own.
+                moved = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-other-python', python=sys.executable)
+                record = json.loads((moved / 'reservation.json').read_text())
+                with patch.object(assessments, '_sha', side_effect=lambda path: 'x' if str(path) == record['python'] else sha256(Path(path).read_bytes()).hexdigest()), \
+                     self.assertRaisesRegex(ValueError, 'inputs changed'):
+                    assessments.execute(moved, evaluator=flaky, identity_provider=lambda: dict(identity))
+                with patch.object(assessments, '_sha', side_effect=lambda path: 'x' if str(path) == record['python'] else sha256(Path(path).read_bytes()).hexdigest()), \
+                     patch.object(assessments, 'qualified_source', return_value=(root, other_commit)), \
+                     patch.object(assessments, '_package_identity', return_value=other):
+                    self.assertEqual(assessments.execute(moved, evaluator=flaky,
+                        identity_provider=lambda: dict(identity))['status'], 'completed')
+
+                # Reattaching a remote job dispatched before provenance existed does not attribute it to us.
+                legacy = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-legacy-reattach', python=sys.executable)
+                (legacy / 'attempts/attempt-01').mkdir(parents=True)
+                storage.atomic_json(legacy / 'private/attempts.json', [{
+                    'attempt': 1, 'attempt_id': 'attempt-01', 'state': 'dispatched',
+                    'path': str(legacy / 'attempts/attempt-01')}])
+                storage.atomic_json(legacy / 'private/remote.json', {'provider': 'github-actions'})
+                with patch.object(assessments, 'qualified_source', return_value=(root, other_commit)), \
+                     patch.object(assessments, '_package_identity', return_value=other):
+                    assessments.execute(legacy, evaluator=flaky, identity_provider=lambda: dict(identity))
+                reattached = json.loads((legacy / 'private/attempts.json').read_text())
+                self.assertEqual((len(reattached), reattached[0]['executed_with']), (1, 'unknown'))
 
                 # Issue #22: dynamic persistent queue shared across local and remote/Colab workers.
                 from jaxatari_harness.remote import parse_remote_spec

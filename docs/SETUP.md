@@ -222,12 +222,16 @@ reported result.
 **Executing package:** `execute DIR` runs with the reserving package by default.
 `tools/evaluate.py --package TAG execute DIR [--remote RUNNER]` executes the same
 reservation with another package, for example one that can use a remote runner.
-That is allowed when the frozen policy, parent recipe, evaluation config, seeds
-and Python are unchanged, the executing package locks the simulator commit the
+That is allowed when the frozen policy, parent recipe, evaluation config and seeds
+are unchanged (the executing package plays with its own locked interpreter), the executing package locks the simulator commit the
 parent learned on, and its `SCORING_VERSION` (`scoring.py`, bumped by hand
 whenever scoring or episode play changes results) equals the reserved one. The
+version is a declaration, not proof: before relying on a cross-package result,
+compare a fixed policy and seed on both packages or report the package as a
+changed condition. The
 reservation is not edited; each attempt in `private/attempts.json` carries
-`executed_with` (source commit, package path and manifest digest). A remote
+`executed_with` (source commit, package path, manifest digest, interpreter;
+`unknown` for a remote job dispatched before this was recorded). A remote
 runner plays the executing package's commit.
 
 **Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
