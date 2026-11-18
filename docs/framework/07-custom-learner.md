@@ -286,8 +286,8 @@ Scripts run in Codex's own runtime: the `codex-code-mode-host` executable of
 the pinned 0.160.0 release, checked by SHA-256 next to the pinned `codex`
 executable (`code_mode_host.py`). Both come from the project's Codex
 installation in `.local/codex/` of the installation root, which
-`tools/install_codex.sh` creates with the official installer of that release
-(`tools/codex/install.sh`, unchanged). The learner is the host's client, as Codex
+`scripts/install_codex.sh` creates with the official installer of that release
+(`vendor/codex/install.sh`, unchanged). The learner is the host's client, as Codex
 is: it starts one host per run, negotiates protocol version 1 over
 length-prefixed JSON frames on the host's stdin and stdout, opens one session
 and sends each `exec` call as an execute request with the nested tool

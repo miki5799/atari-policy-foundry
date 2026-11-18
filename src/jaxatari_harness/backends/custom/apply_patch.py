@@ -37,14 +37,10 @@ from ..sandbox_tools import SEATBELT, sandbox_profile, tool_environment
 from .patch_tool import NAME, TOOL  # noqa: F401
 from .unified_exec import POLICY_TOKENS, rust_line_count, truncate_tokens
 
-# The learners' Codex: the official 0.160.0 release installed by tools/install_codex.sh into the
-# installation root, never the desktop app's or a personal Codex installation.
-CODEX_RELEASE = '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
-
-
 def codex_path():
-    from ...storage import install_root
-    return install_root() / CODEX_RELEASE
+    """The learners' pinned Codex (`codex_install`), never a desktop-app or personal one."""
+    from ...codex_install import executable
+    return executable()
 CODEX_VERSION = 'codex-cli 0.160.0'
 CODEX_SHA256 = '112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b'
 ARG0 = 'apply_patch'  # APPLY_PATCH_ARG0: the executable reads the patch from stdin
@@ -71,7 +67,7 @@ def executable_identity():
                                       env={'PATH': '/usr/bin:/bin'}).strip()
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if version != CODEX_VERSION or digest != CODEX_SHA256:
-        raise ValueError('apply_patch requires the pinned ' + CODEX_VERSION + ' executable at ' + str(codex_path()) + ' (run tools/install_codex.sh)')
+        raise ValueError('apply_patch requires the pinned ' + CODEX_VERSION + ' executable at ' + str(codex_path()) + ' (run scripts/install_codex.sh)')
     return {'path': str(path), 'version': version, 'sha256': digest}
 
 

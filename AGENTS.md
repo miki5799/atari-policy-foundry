@@ -51,7 +51,7 @@ claims no stronger than the evidence.
 - Inspect branch, working-tree status and registered worktrees before changing
   checkouts. Preserve unrelated work. Develop common-core changes from main.
   Routine run selection needs no new checkout.
-- Learners use only the pinned Codex CLI that `tools/install_codex.sh` installs
+- Learners use only the pinned Codex CLI that `scripts/install_codex.sh` installs
   with the official installer of that release into the installation root's
   `.local/codex/` (currently 0.160.0). Never use the desktop app's Codex
   (`~/.codex/packages/app-server-daemon`, the ChatGPT app bundle) or a personal

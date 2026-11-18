@@ -23,7 +23,7 @@ def main():
         if name == 'export': command.add_argument('output', type=Path)
         if name in ('reserve', 'start'):
             command.add_argument('--run-id')
-            command.add_argument('--learner', help='Learner executable; default selected backend on PATH')
+            command.add_argument('--learner', help='Learner executable; default: the pinned Codex in .local/codex, other backends on PATH')
             command.add_argument('--python', help='Simulator/evaluator Python; default current interpreter')
             command.add_argument('--auth-file', type=Path, help='OpenCode/search credentials')
             command.add_argument('--learner-auth-home', type=Path)
@@ -58,7 +58,10 @@ def main():
         print(json.dumps(export(recipe, args.output), indent=2)); return
     profile = recipe.contract
     backend = profile['backend']
-    learner = None if backend == 'custom' else args.learner or shutil.which(backend)
+    # Codex learners use the project's pinned installation, never a Codex on PATH.
+    from jaxatari_harness.codex_install import executable as pinned_codex
+    default = str(pinned_codex()) if backend == 'codex' else shutil.which(backend)
+    learner = None if backend == 'custom' else args.learner or default
     if backend == 'custom' and args.learner is not None:
         raise ValueError('--learner is for external learner backends')
     if backend != 'custom' and not learner:

@@ -55,7 +55,7 @@ Uses, from the rest of the harness:
 - outside the repository: the pinned Codex 0.160.0 executables `codex` and
   `codex-code-mode-host` in the installation root's
   `.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/`,
-  installed with `tools/install_codex.sh`
+  installed with `scripts/install_codex.sh`
 
 Used by:
 
