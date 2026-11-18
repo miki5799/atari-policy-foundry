@@ -16,7 +16,6 @@ SESSION_PROTOCOL = "persistent-private-session-v1"
 CLI_VERSION = "codex-cli 0.160.0"
 CLI_SHA256 = "112fae7a5a1223e673c8a1791d32338f37df8b527ff1159bb8adac6c4dbf1b4b"
 CATALOG_SHA256 = "b7fef442e226094d6c532d813fafec20dd9860c5844e74940369081a224dae57"
-ADAPTER_SHA256 = "f597c68c7f16619dddc1b146223915b9fc4584f3d8af17177a0409d7031f31f7"
 QUALIFICATION_SHA256 = "17060f391b86192f54d0e9f0fa01b480c570d077f2e4d20d836b34adc6839a1b"
 PROCESS_TREE_SHA256 = "841901ecf025594d9aa258e0c212f180433b4e695e59a767f08fe0b249d2e1c8"
 PROMPT = "Read AGENTS.md, RUN.md, GAME.md and TOOLS.md in this capsule and carry out RUN.md."
@@ -34,7 +33,6 @@ def _assets(contract):
     from ..resources import asset
     expected = {
         "model_catalog": ("trusted/learner-model-catalog.json", CATALOG_SHA256),
-        "source_adapter": ("trusted/learner_context.py", ADAPTER_SHA256),
         "qualification": ("trusted/learner-context-qualification.json", QUALIFICATION_SHA256),
     }
     paths = {key: asset(contract, name) for key, (name, _) in expected.items()}
@@ -114,9 +112,7 @@ def prepare(contract, config, private, *, parent_environment=None, copy_auth=Tru
                     "catalog": {"sha256": sha(copied_catalog), "sole_record_change": "multi_agent_version=null"},
                     "skills_plugins": {"imported": False, "host_skill_discovery": False},
                     "delegation": {"catalog_version": None, "feature_enabled": False},
-                    # Original launcher identity is source provenance; the common
-                    # implementation is separately frozen in the runtime closure.
-                    "launcher": {"sha256": sha(paths["source_adapter"]), "prompt": PROMPT},
+                    "launcher": {"prompt": PROMPT},
                     "environment": {"fresh_home": True, "scrubbed_prefixes": ["CODEX_", "NODE_REPL_"]},
                     "capsule": {"automatic_document_injection": False, "reading": "explicit learner tool calls"},
                     "authentication": {"file_copied": copied_auth, "contents_recorded": False}}}
@@ -133,7 +129,7 @@ def validate(context):
             or metadata.get("qualification_sha256") != QUALIFICATION_SHA256
             or metadata.get("model_catalog_sha256") != CATALOG_SHA256
             or sha(Path(metadata["codex_home"]) / "model-catalog.json") != CATALOG_SHA256
-            or metadata.get("source_manifest", {}).get("launcher") != {"sha256": ADAPTER_SHA256, "prompt": PROMPT}):
+            or metadata.get("source_manifest", {}).get("launcher") != {"prompt": PROMPT}):
         raise ValueError("Foundation prepared qualified context changed")
 
 

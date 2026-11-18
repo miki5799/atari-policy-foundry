@@ -33,7 +33,6 @@ BUFFER_BYTES = 1024 * 1024  # UNIFIED_EXEC_OUTPUT_MAX_BYTES, kept as head and ta
 MAX_PROCESSES = 64
 ENVIRONMENT = {'NO_COLOR': '1', 'TERM': 'dumb', 'LANG': 'C.UTF-8', 'LC_CTYPE': 'C.UTF-8', 'LC_ALL': 'C.UTF-8',
                'COLORTERM': '', 'PAGER': 'cat', 'GIT_PAGER': 'cat', 'GH_PAGER': 'cat', 'CODEX_CI': '1'}
-INTERRUPT = '\x03'
 
 
 def _string(description):

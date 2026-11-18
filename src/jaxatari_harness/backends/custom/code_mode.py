@@ -28,7 +28,6 @@ from .unified_exec import WRITE_STDIN, exec_command_tool, truncate_tokens
 PUBLIC_TOOL_NAME, WAIT_TOOL_NAME = 'exec', 'wait'
 CODE_MODE_PRAGMA_PREFIX = '// @exec:'
 DEFAULT_EXEC_YIELD_TIME_MS = 30_000  # code-mode-protocol `runtime.rs`; sent with every execute
-DEFAULT_WAIT_YIELD_TIME_MS = 10_000
 DEFAULT_MAX_OUTPUT_TOKENS = 10_000   # `resolve_max_tokens(None)`
 POLICY_TOKENS = 10_000               # catalog truncation_policy {"mode": "tokens", "limit": 10000}
 HISTORY_TOKENS = 12_000              # `with_serialization_allowance`: the policy times 1.2
