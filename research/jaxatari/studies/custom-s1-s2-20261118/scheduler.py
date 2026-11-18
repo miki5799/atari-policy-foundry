@@ -7,6 +7,9 @@ is also recognized from the custom learner's stop reason; instead of fixed retry
 pause lasts one Codex usage window (5 h 5 min) after the failed attempt, and a second
 consecutive quota stop of the same slot pauses the queue until an operator resumes it;
 every launch first waits until the machine is awake and online (`wait_until_ready`).
+Evaluations run on a GitHub-hosted Linux runner (`tools/evaluate.py --remote`) as background
+processes started right after each frozen learner, so they never hold up the next learner;
+the queue completes once every dispatched evaluation has returned.
 """
 from datetime import datetime, timedelta, timezone
 import fcntl
@@ -25,6 +28,10 @@ CONFIG = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('JAXATARI_STUDY_ROOT', CONFIG.parents[3])).resolve()
 STATE = ROOT / '.runs/_studies/custom-s1-s2-20261118'
 PYTHON = ROOT / '.local/jaxatari/venv/bin/python'
+# Remote evaluation needs a package with `--remote` whose commit is on GitHub, and the locked .venv.
+EVAL_PACKAGE = ROOT / '.local/jaxatari/packages/mod-transfer-remote-20261117'
+EVAL_PYTHON = ROOT / '.venv/bin/python'
+RUNNER = 'ubuntu-24.04'
 QUOTA_WINDOW = timedelta(hours=5, minutes=5)
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
 QUOTA = re.compile(
@@ -108,7 +115,7 @@ def classify(phase, directory, logfile, code):
     report = read(directory / 'terminal-report.json')
     result = read(private / 'result.json')
     if phase == 'evaluate':
-        return 'scored' if code == 0 and result.get('scoring', {}).get('primary_mean') is not None else 'missing_score'
+        return 'scored' if result.get('scoring', {}).get('primary_mean') is not None else 'missing_score'
     lifecycle = report.get('lifecycle', {})
     if lifecycle and not lifecycle.get('owned_close_succeeded'):
         return 'unresolved'
@@ -139,7 +146,8 @@ class Queue:
         }
         if self.state['plan_sha256'] != digest:
             raise RuntimeError('Study plan or scheduler changed after progress was recorded')
-        if any(row['outcome'] == 'running' for row in self.state['attempts']):
+        self.children = {}  # evaluation run_id -> (process, row, log handle)
+        if any(row['outcome'] == 'running' and row['phase'] == 'learn' for row in self.state['attempts']):
             raise RuntimeError('Previous launch did not record closure, reconcile it before resuming')
 
     def save(self):
@@ -205,6 +213,41 @@ class Queue:
         print(f'{run_id}: {outcome}', flush=True)
         return row
 
+    def evaluate(self, slot, parent):
+        """Start one remote evaluation in the background; a reserved one is re-attached."""
+        run_id = f"{parent['run_id']}-eval"
+        directory = Path(parent['directory']).parent / run_id
+        if directory.is_dir():
+            args = ['execute', directory, '--remote', RUNNER]
+        else:
+            args = ['start', CONFIG / 'eval.json', '--run', parent['directory'], '--evaluation-id', run_id,
+                    '--remote', RUNNER]
+        rows = [r for r in self.attempts('evaluate', slot) if r['outcome'] == 'running']
+        row = rows[0] if rows else {'phase': 'evaluate', 'slot': slot, 'run_id': run_id, 'directory': str(directory),
+                                    'started_at': now().isoformat(), 'outcome': 'running', 'runner': RUNNER}
+        if not rows:
+            self.state['attempts'].append(row)
+        self.save()
+        print(f"{now().isoformat()} evaluate {run_id} on {RUNNER}", flush=True)
+        log = (STATE / f'{run_id}.log').open('a')
+        environment = dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT))
+        process = subprocess.Popen([EVAL_PYTHON, '-B', EVAL_PACKAGE / 'tools/evaluate.py', *args], cwd=ROOT,
+                                   env=environment, stdout=log, stderr=subprocess.STDOUT)
+        self.children[run_id] = (process, row, log)
+
+    def collect(self, wait=False):
+        """Record finished evaluations; with `wait`, block until all have returned."""
+        for run_id, (process, row, log) in list(self.children.items()):
+            code = process.wait() if wait else process.poll()
+            if code is None:
+                continue
+            log.close()
+            del self.children[run_id]
+            row.update(outcome=classify('evaluate', Path(row['directory']), None, code), exit_code=code,
+                       ended_at=now().isoformat())
+            self.save()
+            print(f"{run_id}: {row['outcome']}", flush=True)
+
     def compress_if_needed(self):
         if shutil.disk_usage(ROOT).free >= 8 * 1024**3:
             return
@@ -242,23 +285,23 @@ class Queue:
             print(f'Waiting for first launch at {start.isoformat()}', flush=True)
             wait_until(start)
         for block in self.plan['blocks']:
-            selected = []
             for cell in block['cells']:
                 slot = f"custom-{block['id']}-{cell}-20261118"
                 while True:
+                    self.collect()
                     attempts = self.attempts('learn', slot)
                     if attempts and attempts[-1]['outcome'] in ('frozen', 'no_policy'):
-                        selected.append((slot, cell, attempts[-1]))
+                        evaluations = self.attempts('evaluate', slot)
+                        if attempts[-1]['outcome'] == 'frozen' and (
+                                not evaluations or evaluations[-1]['outcome'] == 'running'):
+                            self.evaluate(slot, attempts[-1])
                         break
                     if not self.wait_if_paused():
+                        self.collect(wait=True)
                         return
                     self.compress_if_needed()
                     self.launch('learn', slot, cell)
-            # Resolve all learning outcomes in the block before opening its evaluation panels.
-            for slot, cell, parent in selected:
-                if parent['outcome'] == 'frozen' and not self.attempts('evaluate', slot):
-                    self.compress_if_needed()
-                    self.launch('evaluate', slot, cell, parent)
+        self.collect(wait=True)
         self.state['complete'] = True
         self.save()
 

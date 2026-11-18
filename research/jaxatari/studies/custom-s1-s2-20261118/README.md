@@ -18,9 +18,12 @@ checked with `inspect` against each Codex run's `recipe.json` before launch.
 
 Source: package tag `custom-s1-s2-20261118-r2`, commit `8614ca51`
 (`work/custom-harness-20261115`). The queue starts at 2026-11-18 01:00 CET and
-runs one learner at a time; after each block its frozen policies get the
-study's fresh-start evaluation (`eval.json`, 20 fresh starts), as in the Codex
-study. Run IDs are `custom-<block>-<cell>-20261118-aNN`.
+runs one learner at a time. Each frozen policy gets the study's fresh-start
+evaluation (`eval.json`, 20 fresh starts) right after its learner, on a
+GitHub-hosted `ubuntu-24.04` runner in the background (package
+`mod-transfer-remote-20261117`, the checkout's locked `.venv`), so evaluations
+never hold up the next learner. The Codex study evaluated locally on macOS after
+each block; the runner platform is not treated as an experimental condition. Run IDs are `custom-<block>-<cell>-20261118-aNN`.
 
 [scheduler.py](scheduler.py) is the original study scheduler with these
 changes: no Codex executable is passed; a quota stop is also recognized from
