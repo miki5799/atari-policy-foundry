@@ -16,6 +16,7 @@ import os
 import time
 
 from . import arguments as schema
+from .apply_patch import Deadline
 from .code_mode import MAX_SLEEP_DURATION_MS, PUBLIC_TOOL_NAME
 from .unified_exec import ToolError
 
@@ -103,11 +104,17 @@ class NestedTools:
         except ToolError as error:
             self.record(invocation, b'', {'error': str(error)}, time.monotonic() - started)
             return Done('error', str(error))
+        except Deadline:
+            # The run ends at its deadline; the cell is closed with it.
+            self.record(invocation, b'', {'stop': 'wall_deadline'}, time.monotonic() - started)
+            return Done('error', 'stopped at the learning deadline')
 
     def view_image(self, arguments):
-        """`ViewImageHandler::handle_call` for a model with image input and original detail. The
-        file is read by the harness within the capsule only; Codex reads through the sandboxed
-        file system and resizes the image when it enters the history (not reproduced)."""
+        """`ViewImageHandler::handle_call` for a model with image input and original detail. Paths
+        outside the capsule are refused; the file itself is read, as Codex reads it, through the
+        capsule sandbox (`ApplyPatch.read`), so a symlink changed after the check reaches no more
+        than the learner's own commands can. Codex resizes the image when it enters the history
+        (not reproduced)."""
         args = schema.parse(arguments, schema.VIEW_IMAGE_FIELDS)
         detail = args.get('detail')
         if detail not in (None, 'high', 'original'):
@@ -120,16 +127,16 @@ class NestedTools:
         if not (real == str(self.capsule) or real.startswith(str(self.capsule) + os.sep)):
             raise ToolError(f'unable to locate image at `{path}`: Operation not permitted (os error 1)')
         try:
-            info = os.stat(path)
+            os.stat(path)
         except OSError as error:
             raise ToolError(f'unable to locate image at `{path}`: {os.strerror(error.errno)} (os error {error.errno})')
         if not os.path.isfile(path):
             raise ToolError(f'image path `{path}` is not a file')
-        try:
-            with open(path, 'rb') as handle:
-                data = handle.read(info.st_size + 1)
-        except OSError as error:
-            raise ToolError(f'unable to read image at `{path}`: {os.strerror(error.errno)} (os error {error.errno})')
+        data, = self.patcher.read([path])
+        if data is None:
+            raise ToolError(f'image path `{path}` is not a file')
+        if isinstance(data, int):
+            raise ToolError(f'unable to read image at `{path}`: {os.strerror(data)} (os error {data})')
         if not (data.startswith(_IMAGE_MAGIC) or (data[:4] == b'RIFF' and data[8:12] == b'WEBP')):
             raise ToolError('unable to process image: invalid or unsupported image data')
         return {'image_url': 'data:application/octet-stream;base64,' + base64.b64encode(data).decode(),

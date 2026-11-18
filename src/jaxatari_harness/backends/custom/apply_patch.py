@@ -21,7 +21,10 @@ pinned Codex 0.160 executable run as `apply_patch` (its arg0 entry, `arg0/src/li
 patch from stdin) under the capsule's Seatbelt profile. Parse errors come from a run in an empty
 private scratch directory, update errors from one run per update hunk on a scratch copy of that
 one file. The copies are read by a process under the capsule profile, so verification sees exactly
-the files the model may read. Like Codex, there is no time limit.
+the files the model may read; like Codex's regular-file reader (`exec-server/src/regular_file.rs`)
+it opens without blocking and reads only regular files, so a named pipe cannot stall it. Like
+Codex, a patch has no time limit of its own, but every child process ends at the learning
+deadline: its process group is killed and the call raises `Deadline`.
 """
 import base64
 import hashlib
@@ -30,6 +33,7 @@ import os
 from pathlib import Path
 import shlex
 import shutil
+import signal
 import subprocess
 import time
 
@@ -48,16 +52,48 @@ BEGIN, END = '*** Begin Patch', '*** End Patch'
 MARKERS = {'*** Add File: ': 'add', '*** Delete File: ': 'delete', '*** Update File: ': 'update'}
 MOVE = '*** Move to: '
 ENVIRONMENT = '*** Environment ID:'
-READER = '''import base64, json, os, sys
+READER = '''import base64, json, os, stat, sys
 out = []
 for path in sys.argv[1:]:
     try:
-        with open(path, 'rb') as handle:
-            out.append({'data': base64.b64encode(handle.read()).decode()})
+        handle = open(os.open(path, os.O_RDONLY | os.O_NONBLOCK), 'rb')
     except OSError as error:
         out.append({'errno': error.errno})
+        continue
+    with handle:
+        try:
+            if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                out.append({'not_file': True})
+                continue
+            out.append({'data': base64.b64encode(handle.read()).decode()})
+        except OSError as error:
+            out.append({'errno': error.errno})
 sys.stdout.write(json.dumps(out))
 '''
+
+
+class Deadline(Exception):
+    """A child process was stopped at the learning deadline."""
+
+
+def bounded(argv, *, cwd, env, data, deadline):
+    """Run one child in its own process group until it exits or the learning deadline (wall
+    clock) passes; then the group is killed before the child is reaped and `Deadline` is raised.
+    (exit code, stdout, stderr)"""
+    process = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, start_new_session=True, close_fds=True)
+    try:
+        stdout, stderr = process.communicate(data, timeout=max(0.001, deadline - time.time()))
+    except BaseException as error:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        process.communicate()
+        if isinstance(error, subprocess.TimeoutExpired):
+            raise Deadline from None
+        raise
+    return process.returncode, stdout, stderr
 
 
 def executable_identity():
@@ -145,8 +181,9 @@ def format_exec_output(exit_code, seconds, output):
 
 
 class ApplyPatch:
-    def __init__(self, capsule, profile, private, identity, executable):
+    def __init__(self, capsule, profile, private, identity, executable, *, deadline):
         self.capsule, self.profile, self.executable = Path(capsule), profile, executable
+        self.deadline = deadline  # the learning deadline (`time.time()`)
         self.entry = entry_point(private)
         self.scratch_root = Path(private) / 'apply-patch-scratch'
         self.scratch_profile = Path(private) / 'apply-patch-scratch.sb'
@@ -155,22 +192,23 @@ class ApplyPatch:
 
     def _run(self, profile, cwd, patch):
         started = time.monotonic()
-        result = subprocess.run([SEATBELT, '-f', str(profile), str(self.entry)], cwd=cwd, input=patch.encode(),
-                                env=tool_environment(self.capsule), capture_output=True)
-        output = result.stdout.decode('utf-8', 'replace') + result.stderr.decode('utf-8', 'replace')
-        return result.returncode, output, time.monotonic() - started, result.stdout + result.stderr
+        code, stdout, stderr = bounded([SEATBELT, '-f', str(profile), str(self.entry)], cwd=cwd,
+                                       env=tool_environment(self.capsule), data=patch.encode(), deadline=self.deadline)
+        output = stdout.decode('utf-8', 'replace') + stderr.decode('utf-8', 'replace')
+        return code, output, time.monotonic() - started, stdout + stderr
 
-    def _read(self, paths):
-        """Each path's bytes or errno, read under the capsule's Seatbelt profile."""
+    def read(self, paths):
+        """Each path's bytes, errno, or None for a path that is not a regular file, read under the
+        capsule's Seatbelt profile: the sandbox, not an earlier check, bounds what can be read."""
         if not paths:
             return []
         command = shlex.join([self.identity['executable'], '-S', '-B', '-c', READER, *paths])
-        result = subprocess.run([SEATBELT, '-f', str(self.profile), '/bin/sh', '-c', command], cwd=self.capsule,
-                                env=tool_environment(self.capsule), capture_output=True)
-        if result.returncode != 0:
+        code, stdout, _ = bounded([SEATBELT, '-f', str(self.profile), '/bin/sh', '-c', command], cwd=self.capsule,
+                                  env=tool_environment(self.capsule), data=b'', deadline=self.deadline)
+        if code != 0:
             raise RuntimeError('apply_patch reader failed')
-        return [base64.b64decode(item['data']) if 'data' in item else item['errno']
-                for item in json.loads(result.stdout)]
+        return [base64.b64decode(item['data']) if 'data' in item else item.get('errno')
+                for item in json.loads(stdout)]
 
     def _scratch(self):
         self.count += 1
@@ -194,7 +232,7 @@ class ApplyPatch:
             if any(line.strip().startswith(ENVIRONMENT) for line in _patch_lines(patch)[:1]):
                 return ('environment', 'apply_patch environment selection is unavailable for this turn')
             resolved = [os.path.join(self.capsule, path) for _, path, _, _ in items]
-            contents = self._read([p for (kind, _, _, _), p in zip(items, resolved) if kind != 'add'])
+            contents = self.read([p for (kind, _, _, _), p in zip(items, resolved) if kind != 'add'])
             contents.reverse()
             seen = set()
             for index, ((kind, path, move, lines), target) in enumerate(zip(items, resolved)):
@@ -207,6 +245,8 @@ class ApplyPatch:
                 context = 'Failed to read' if kind == 'delete' else 'Failed to read file to update'
                 if isinstance(content, int):
                     return f'{context} {target}: {_io_error(content)}'
+                if content is None:
+                    return f'{context} {target}: path `{target}` is not a file'  # `regular_file::open`
                 if kind == 'delete':
                     try:
                         content.decode('utf-8')

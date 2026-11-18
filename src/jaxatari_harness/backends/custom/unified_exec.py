@@ -274,6 +274,7 @@ class Session(CapsuleCommand):
         self.next_observation = self.start
         self.output = bytearray()
         self.result = None
+        self.stdin = bytearray()  # written input the process has not taken yet
         try:
             os.set_blocking(self.process.stdout.fileno(), False)
             self._observe()
@@ -287,6 +288,8 @@ class Session(CapsuleCommand):
         now = time.monotonic()
         if now >= self.next_observation:
             self._observe()
+        if self.stdin:
+            self.flush()
         try:
             block = os.read(self.process.stdout.fileno(), 65536)
         except BlockingIOError:
@@ -299,30 +302,46 @@ class Session(CapsuleCommand):
         return None
 
     def write(self, chars):
+        """Queue the input; what the terminal does not take at once is written by later polls, so
+        a process that does not read stdin never blocks the coordinator."""
         if not self.tty:
             raise ToolError('stdin is closed for this session; rerun exec_command with tty=true to keep stdin open')
-        data = chars.encode()
-        while data:
+        self.stdin += chars.encode()
+        if not self.flush():
+            raise ToolError('failed to write to stdin')
+
+    def flush(self):
+        """Write queued input without blocking; False if the terminal no longer accepts input."""
+        while self.stdin:
             try:
-                data = data[os.write(self.process.stdout.fileno(), data):]
+                del self.stdin[:os.write(self.process.stdout.fileno(), self.stdin)]
             except BlockingIOError:
-                time.sleep(.005)
+                return True
             except OSError:
-                raise ToolError('failed to write to stdin') from None
+                self.stdin.clear()
+                return False
+        return True
 
 
 class Collect:
-    """A pending tool call: collects one session's output until it exits or the yield passes."""
+    """A pending tool call: collects one session's output until it exits or the yield passes. The
+    yield window starts once written input has reached the terminal, as Codex awaits the write
+    first; until then the call waits like any other pending one and ends at the run's deadline."""
 
     def __init__(self, session, yield_ms):
         self.session = session
         session.collect_started = time.monotonic()
-        self.deadline = session.collect_started + yield_ms / 1000
+        self.yield_seconds = yield_ms / 1000
+        self.deadline = None if session.stdin else session.collect_started + self.yield_seconds
 
     def poll(self):
         if self.session.poll() is not None:
             # Output already in the pipe at exit has been read by the final poll.
             return 'exited'
+        if self.deadline is None:
+            if self.session.stdin:
+                return None
+            self.deadline = time.monotonic() + self.yield_seconds
         return 'yielded' if time.monotonic() >= self.deadline else None
 
     def close(self, reason):
@@ -378,7 +397,7 @@ class UnifiedExec:
             raise ToolError(f'exec_command failed: CreateProcess {{ message: {json.dumps(str(error))} }}') from None
         identifier = self._allocate()
         self.sessions[identifier] = session
-        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason, structured)
+        return Collect(session, yield_ms), lambda reason: self._finish(identifier, session, tokens, reason, structured)
 
     def _write(self, args, structured):
         identifier = args['session_id']
@@ -396,14 +415,15 @@ class UnifiedExec:
             else min(requested, MAX_YIELD_MS)
         tokens = args.get('max_output_tokens')
         session.last_used = time.monotonic()
-        return Collect(session, yield_ms), lambda reason: self._finish(identifier, tokens, reason, structured)
+        return Collect(session, yield_ms), lambda reason: self._finish(identifier, session, tokens, reason, structured)
 
-    def _finish(self, identifier, tokens, reason, structured=False):
-        session = self.sessions[identifier]
+    def _finish(self, identifier, session, tokens, reason, structured=False):
+        """Concurrent code-mode calls may collect the same session: the first to see it exit
+        removes it, a later one still reports from the session it collected."""
         raw, omitted, total = session.buffer.take()
         wall = time.monotonic() - session.collect_started
         ended = session.result is not None
-        if ended:
+        if ended and self.sessions.get(identifier) is session:
             del self.sessions[identifier]
         status = {'exit_code': session.result['exit_code']} if ended else {'session_id': identifier}
         if structured:

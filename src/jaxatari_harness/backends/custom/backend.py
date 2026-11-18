@@ -189,7 +189,7 @@ class CustomBackend:
             # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
             self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
-                                                  self.patcher_identity['path'])
+                                                  self.patcher_identity['path'], deadline=broker.deadline)
         else:
             history = context.initial_history()
         if self.mode == 'code':
@@ -318,13 +318,16 @@ class CustomBackend:
             else:
                 return reason, None, None
             if time.time() + delay >= broker.deadline:
-                return reason, None, None
+                # Codex would still be waiting to retry when the learning time ends: the run ends at
+                # the deadline, with the broker and background tools still serving until then.
+                stop, _ = _wait(_Delay(max(0, broker.deadline - time.time())), self._stop_tools, broker, self._pump)
+                return stop or 'wall_deadline', None, None
             if kind == 'fallback':
                 self.meta['transport'] = 'https'
             transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
                               retry_kind=kind, stream_retries=stream_retries,
                               connection_retries=connection_retries, delay_seconds=round(delay, 3))
-            stop, _ = _wait(_Delay(delay), lambda why: None, broker)
+            stop, _ = _wait(_Delay(delay), self._stop_tools, broker)
             if stop is not None:
                 return stop, None, None
 
@@ -390,6 +393,12 @@ class CustomBackend:
         if self.host is not None:
             self.host.pump()  # nested calls of yielded cells also run while the model thinks
 
+    def _stop_tools(self, reason):
+        """Stop callback of a wait that the run ends (accepted submission, deadline): capsule
+        processes and cells stop before the broker stages the submitted policy."""
+        self._close_sessions()
+        return reason
+
     def _close_sessions(self):
         if self.host is not None:
             self.host.close()  # running cells end with the learner's turn, like Codex's interrupt
@@ -448,7 +457,7 @@ class CustomBackend:
         (model output, stop reason, record)."""
         broker.mailbox_tool_call = call_id
         try:
-            stop, result = _wait(pending, lambda reason: reason, broker, self._pump)
+            stop, result = _wait(pending, self._stop_tools, broker, self._pump)
         finally:
             broker.mailbox_tool_call = None
         if stop is not None:
@@ -494,7 +503,7 @@ class CustomBackend:
                     return 'interrupted'
                 return 'completed' if time.monotonic() >= self.end else None
 
-        stop, outcome = _wait(Sleep(duration / 1000), lambda reason: None, broker, self._pump)
+        stop, outcome = _wait(Sleep(duration / 1000), self._stop_tools, broker, self._pump)
         if stop is not None:
             return None, stop
         return code_mode_tools.sleep_output(time.monotonic() - started, outcome == 'interrupted'), None
@@ -514,8 +523,12 @@ class CustomBackend:
             return 'wall_deadline', None
         stop, raw, record = None, b'', {}
         if name == 'apply_patch':
-            # Applied synchronously by the pinned Codex executable (`apply_patch.py`).
-            delivered, raw, record = self.patcher.apply(arguments)
+            # Applied synchronously by the pinned Codex executable (`apply_patch.py`), at the latest
+            # until the learning deadline.
+            try:
+                delivered, raw, record = self.patcher.apply(arguments)
+            except apply_patch.Deadline:
+                delivered, stop, record = None, 'wall_deadline', {'stop': 'wall_deadline'}
         else:
             delivered, stop, raw, record = self._exec_call(name, arguments, call_id, broker)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
