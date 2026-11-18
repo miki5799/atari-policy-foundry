@@ -6,6 +6,11 @@ from collections import Counter
 import math
 
 
+# Bump when scoring or episode play would change the result for an unchanged policy
+# and panel. A reservation can only be executed by a package with the same version.
+SCORING_VERSION = 1
+
+
 def start_conditions(contract, seeds):
     """Public pairing identity for fixed starts under the current reset protocol."""
     ordered = sorted(seeds)

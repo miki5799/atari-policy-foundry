@@ -18,7 +18,7 @@ from .configuration import digest, startup_protocol, validate_evaluation
 from .installation import locked_simulator_commit
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
-from .scoring import start_conditions
+from .scoring import SCORING_VERSION, start_conditions
 
 
 def _now():
@@ -98,7 +98,7 @@ def reserve(config, run, evaluation_id, *, python):
         recipe = {'schema_version': 3, 'contract': contract}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),
             'kind': 'evaluation', 'status': 'reserved', 'source_commit': commit,
-            'source_package': _package_identity(),
+            'source_package': _package_identity(), 'scoring_version': SCORING_VERSION,
             'parent': str(run), 'policy_path': str(policy), 'policy_sha256': policy_hash,
             'parent_recipe_sha256': digest(original), 'recipe_sha256': digest(recipe),
             'config_sha256': digest(config), 'evaluation_seeds': seeds,
@@ -150,12 +150,19 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
     directory = Path(directory).absolute()
     root, commit = qualified_source()
     record = _read(directory / 'reservation.json')
-    if record['source_commit'] != commit or record['source_package'] != _package_identity():
-        raise ValueError('reserved evaluator source changed')
+    # Any package may execute a reservation that plays the same evaluation: same scoring
+    # version here, same simulator below, and the frozen inputs checked further down.
+    # The reserving record stays as it is; each attempt records what executed it.
+    if record.get('scoring_version', 1) != SCORING_VERSION:
+        raise ValueError('executing package scores differently from the reserving one')
+    same_package = record['source_package'] == _package_identity()
+    executed_with = {'source_commit': commit, **_package_identity()}
     if directory != storage.run_path(record['game'], record['run_id'], root):
         raise ValueError('evaluation owner changed')
     config, recipe = (_read(directory / (name + '.json')) for name in ('evaluation', 'recipe'))
     runtime = _read(directory / 'private/runtime-before.json')
+    if recipe['contract'].get('upstream_commit') != locked_simulator_commit():
+        raise ValueError('locked simulator commit differs from the evaluation')
     if (digest(config) != record['config_sha256'] or digest(recipe) != record['recipe_sha256']
             or digest(runtime) != record['runtime_sha256']
             or _sha(record['python']) != record['python_sha256']
@@ -167,7 +174,8 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         raise ValueError('selected parent policy changed')
     from .identity import snapshot
     identity_provider = identity_provider or snapshot
-    if identity_provider() != runtime:
+    identity = identity_provider()  # the executing environment must match its own uv.lock
+    if same_package and identity != runtime:
         raise ValueError('reserved evaluator environment changed')
     attempts_path = directory / 'private/attempts.json'
     with storage.starts_lock(root):
@@ -189,6 +197,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         if resuming_dispatched:
             attempt_entry = attempts[-1]
             attempt_entry['state'] = 'evaluating'
+            attempt_entry.setdefault('executed_with', executed_with)
             attempt_dir = Path(attempt_entry['path'])
         else:
             if attempts and attempts[-1].get('state') in ('evaluating', 'dispatched'):
@@ -203,6 +212,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
                 'attempt': attempt_num, 'attempt_id': attempt_id,
                 'started_at': _now(), 'state': 'evaluating',
                 'reproducibility_rerun': bool(prior_completed),
+                'executed_with': executed_with,
                 'path': str(attempt_dir),
             }
             attempts.append(attempt_entry)
@@ -223,7 +233,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         result = evaluator.evaluate(ResolvedRecipe(canonical(recipe)),
             FrozenPolicy(str(policy), policy_hash, recipe['contract']['policy_format']),
             record['evaluation_seeds'], target_episodes)
-        if identity_provider() != runtime or _sha(policy) != policy_hash:
+        if identity_provider() != identity or _sha(policy) != policy_hash:
             raise ValueError('policy or evaluator environment changed during evaluation')
         held_out = ('fresh' in config['starts']) or ('panel' in config['starts'])
         result['held_out'] = held_out

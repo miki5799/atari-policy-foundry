@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       evaluation: {description: Reserved evaluation id, required: true}
-      commit: {description: Reserved source commit, required: true}
+      commit: {description: Source commit of the executing package, required: true}
       runner: {description: GitHub-hosted runner label, default: macos-15}
       job: {description: Episodes to play (gzip and base64 JSON), required: true}
 

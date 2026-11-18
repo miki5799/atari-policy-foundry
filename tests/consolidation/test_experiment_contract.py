@@ -504,6 +504,38 @@ assert.equal(calls, 4);
                         {'metric': 'episode_return', 'starts': {'panel': [seed_after_reserve + 10]}},
                         directory, 'toy-unallocated-panel', python=sys.executable)
 
+                # Issue #24: another package executes an unchanged evaluation; incompatible ones do not.
+                other = {'path': str(root / 'other-package'), 'manifest_sha256': 'e' * 64}
+                other_commit = 'd' * 40
+                relaxed = assessments.reserve(
+                    {'metric': 'episode_return', 'starts': {'panel': panel_seeds}},
+                    directory, 'toy-other-package', python=sys.executable)
+                reserved_bytes = (relaxed / 'reservation.json').read_bytes()
+                reserved_registry = json.loads(registry_path.read_text())['runs']['toy-other-package']
+                self.assertEqual(json.loads(reserved_bytes)['scoring_version'], assessments.SCORING_VERSION)
+                with patch.object(assessments, 'SCORING_VERSION', assessments.SCORING_VERSION + 1), \
+                     self.assertRaisesRegex(ValueError, 'scores differently'):
+                    assessments.execute(relaxed, evaluator=flaky, identity_provider=lambda: dict(identity))
+                with patch.object(assessments, 'locked_simulator_commit', return_value='f' * 40), \
+                     self.assertRaisesRegex(ValueError, 'simulator commit differs'):
+                    assessments.execute(relaxed, evaluator=flaky, identity_provider=lambda: dict(identity))
+                with self.assertRaisesRegex(ValueError, 'environment changed'):
+                    assessments.execute(relaxed, evaluator=flaky, identity_provider=lambda: {**identity, 'x': 1})
+                self.assertEqual(json.loads((relaxed / 'private/status.json').read_text())['state'], 'reserved')
+                self.assertFalse((relaxed / 'private/attempts.json').exists())
+                with patch.object(assessments, 'qualified_source', return_value=(root, other_commit)), \
+                     patch.object(assessments, '_package_identity', return_value=other):
+                    relaxed_res = assessments.execute(relaxed, evaluator=flaky,
+                        identity_provider=lambda: {**identity, 'files': {'other': 'package'}})
+                self.assertEqual(relaxed_res['status'], 'completed')
+                self.assertEqual((relaxed / 'reservation.json').read_bytes(), reserved_bytes)
+                self.assertEqual({**json.loads(registry_path.read_text())['runs']['toy-other-package'],
+                                  'status': 'reserved'}, reserved_registry)
+                attempt = json.loads((relaxed / 'private/attempts.json').read_text())[0]
+                self.assertEqual(attempt['executed_with'], {'source_commit': other_commit, **other})
+                self.assertEqual(json.loads(reserved_bytes)['source_package'], source)
+                self.assertNotEqual(attempt['executed_with']['manifest_sha256'], source['manifest_sha256'])
+
                 # Issue #22: dynamic persistent queue shared across local and remote/Colab workers.
                 from jaxatari_harness.remote import parse_remote_spec
                 self.assertEqual(parse_remote_spec('ubuntu-24.04'), ('github-actions', 'ubuntu-24.04'))

@@ -219,6 +219,17 @@ a panel completes, accidental re-execution is rejected; `--rerun` records a
 reproducibility attempt under `attempts/` without overwriting the declared
 reported result.
 
+**Executing package:** `execute DIR` runs with the reserving package by default.
+`tools/evaluate.py --package TAG execute DIR [--remote RUNNER]` executes the same
+reservation with another package, for example one that can use a remote runner.
+That is allowed when the frozen policy, parent recipe, evaluation config, seeds
+and Python are unchanged, the executing package locks the simulator commit the
+parent learned on, and its `SCORING_VERSION` (`scoring.py`, bumped by hand
+whenever scoring or episode play changes results) equals the reserved one. The
+reservation is not edited; each attempt in `private/attempts.json` carries
+`executed_with` (source commit, package path and manifest digest). A remote
+runner plays the executing package's commit.
+
 **Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
 evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
 or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
