@@ -17,7 +17,12 @@ checked with `inspect` against each Codex run's `recipe.json` before launch.
 | s2-b1 | seaquest-tests, mspacman-scalar, seaquest-scalar, mspacman-tests | `s2-b1-*-20261116-a01` |
 
 Source: package tag `custom-s1-s2-20261118-r2`, commit `8614ca51`
-(`work/custom-harness-20261115`). The queue starts at 2026-11-18 01:00 CET and
+(`work/custom-harness-20261115`), up to `s2-b1-seaquest-tests-a02`; from a03 on
+(19 November) `custom-s1-s2-20261118-r3`, commit `c2b31776` (PR #25 branch),
+which retries a slow process listing (the cause of a02's launch error) and
+freezes every learner's saved policy. Learners then run with the locked `.venv`
+instead of `.local/jaxatari/venv`, on the same simulator commit `c805a3db`; the
+scheduler, plan and progress record the switch as an operator restart. The queue starts at 2026-11-18 01:00 CET and
 runs one learner at a time. Each frozen policy gets the study's fresh-start
 evaluation (`eval.json`, 20 fresh starts) right after its learner, on a
 GitHub-hosted `ubuntu-24.04` runner in the background (package

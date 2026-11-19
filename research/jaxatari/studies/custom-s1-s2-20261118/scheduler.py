@@ -27,7 +27,8 @@ import time
 CONFIG = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('JAXATARI_STUDY_ROOT', CONFIG.parents[3])).resolve()
 STATE = ROOT / '.runs/_studies/custom-s1-s2-20261118'
-PYTHON = ROOT / '.local/jaxatari/venv/bin/python'
+# The locked .venv (`uv sync --locked`): package r3 requires the environment to match uv.lock.
+PYTHON = ROOT / '.venv/bin/python'
 # Remote evaluation needs a package with `--remote` whose commit is on GitHub, and the locked .venv.
 EVAL_PACKAGE = ROOT / '.local/jaxatari/packages/mod-transfer-remote-20261117'
 EVAL_PYTHON = ROOT / '.venv/bin/python'
