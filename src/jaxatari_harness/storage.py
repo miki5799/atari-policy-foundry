@@ -184,30 +184,6 @@ def resolve_path(path, repository=None, expected_sha256=None, *, allow_remote=Fa
     return current
 
 
-@contextlib.contextmanager
-def open_logical(path, mode="rt", repository=None, expected_sha256=None, encoding="utf-8"):
-    if mode not in ("r", "rt", "rb"):
-        raise StorageError("open_logical is read-only")
-    resolved = resolve_path(path, repository, allow_remote=True)
-    kwargs = {} if "b" in mode else {"encoding": encoding}
-    with contextlib.ExitStack() as resources:
-        if not resolved.is_file():
-            from .hf_archive import download_verified
-            marker = _load(Path(str(resolved) + '.manifest.json'))
-            folder = resources.enter_context(tempfile.TemporaryDirectory(prefix='run-reader-'))
-            resolved = download_verified(marker, folder)
-        if expected_sha256 is not None and _logical_hash(resolved) != expected_sha256:
-            raise StorageError("Logical SHA-256 mismatch for " + str(path))
-        opener = gzip.open if str(resolved).endswith('.gz') else open
-        stream = resources.enter_context(opener(resolved, mode if mode != 'r' else 'rt', **kwargs))
-        yield stream
-
-
-def read_json(path, repository=None, expected_sha256=None):
-    with open_logical(path, repository=repository, expected_sha256=expected_sha256) as handle:
-        return json.load(handle)
-
-
 def _run_id_claims(game, run_id, repository):
     """Read both identity authorities without reconstructing or modifying them."""
     current = run_path(game, run_id, repository)
@@ -251,13 +227,6 @@ def require_run_identity(game, run_id, repository=None):
     return current
 
 
-def require_starts_allowed(repository=None):
-    root = install_root(repository)
-    maintenance = _load(root / ".local/jaxatari/run-storage-maintenance.json", {})
-    if maintenance.get("active"):
-        raise StorageError("Run storage maintenance is active; new starts are closed.")
-
-
 @contextlib.contextmanager
 def starts_lock(repository=None):
     """Same authoritative reservation lock; do not nest with run-registry.lock."""
@@ -269,7 +238,6 @@ def starts_lock(repository=None):
     with lock.open("a+") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
-            require_starts_allowed(root)
             yield
         finally:
             fcntl.flock(handle, fcntl.LOCK_UN)
@@ -371,49 +339,3 @@ def register_run(record, repository=None):
         index["records"] = [r for r in index["records"] if (r.get("record_id") or r.get("run_id")) != key] + [record]
         atomic_json(root / ".runs/index.json", index)
     return record
-
-
-def rebuild_index(repository=None, output=None):
-    """Reconstruct in memory by default; never delete the existing index."""
-    root = install_root(repository)
-    result = {"schema": "foundry-run-index-v1", "records": [], "technical_packages": [], "studies": []}
-    slots = _load(root / ".runs/_control/planned-generation-slots.json")
-    if slots is not None:
-        if slots.get("schema") != "foundry-planned-generation-slots-v1" or not isinstance(slots.get("slots"), list):
-            raise StorageError("Invalid planned generation-slot metadata")
-        result["planned_generation_slots"] = slots["slots"]
-        result["planned_generation_slots_scope"] = slots.get("scope")
-    found = {}
-    for directory, dirs, names in os.walk(root / ".runs", followlinks=False):
-        dirs[:] = [n for n in dirs if not (Path(directory) / n).is_symlink()]
-        for name in names:
-            path = Path(directory) / name
-            is_control_record = path.parent == root / ".runs/_control/records"
-            if name not in ("run.json", "study.json") and not is_control_record:
-                continue
-            if path.is_symlink():
-                continue
-            try:
-                value = _load(path, {})
-            except (ValueError, OSError):
-                continue
-            if not isinstance(value, dict) or value.get("schema") not in ("foundry-run-overview-v1", "foundry-study-overview-v1"):
-                continue
-            row = value.get("record", {})
-            key = row.get("record_id") or row.get("run_id") or row.get("study_id")
-            if not key:
-                raise StorageError(f"Overview lacks identity: {path}")
-            if key in found and found[key] != row:
-                raise StorageError(f"Conflicting overviews for {key}")
-            found[key] = row
-    for key in sorted(found):
-        row = found[key]
-        section = row.get("catalog_section", "studies" if row.get("overview_kind") == "study" else "records")
-        if section not in ("records", "technical_packages", "studies"):
-            raise StorageError(f"Unknown catalog section: {section}")
-        result[section].append(row)
-    if output is not None:
-        if _absolute(output) == root / ".runs/index.json":
-            raise StorageError("Reconstruction must use a separate output; existing index remains intact")
-        atomic_json(output, result)
-    return result

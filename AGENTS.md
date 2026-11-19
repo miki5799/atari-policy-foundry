@@ -22,6 +22,32 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - Keep claims no stronger than the evidence. All runs before the first study are
   exploratory.
 
+- Prioritize scientific progress over hypothetical infrastructure robustness.
+  Classify review findings explicitly:
+  **scientific validity** (a plausible threat to the experiment's conditions,
+  measurements or conclusions: fix before relying on affected results);
+  **operational blocker** (actually prevents planned work: fix with the smallest
+  useful change); or **speculative hardening** (no demonstrated impact: document
+  the limitation if relevant, otherwise defer). Do not turn speculative findings
+  into required tasks by default.
+- Seek reasonable evidence for a scientific claim, not exhaustive proof against
+  every possible failure. Prefer a bounded real experiment, targeted checks and
+  honest limitations to weeks of redesign. Qualify new behavior as it is used;
+  revisit infrastructure when real failures, material validity risks or measured
+  bottlenecks justify it.
+- Treat one-person maintenance and eventual open-source release as design
+  constraints. Resist enterprise-style abstractions, generalized schedulers and
+  unrequested future-proofing. In reviews, distinguish **must fix now** from
+  **optional later**, state the concrete failure mode and payoff, and recommend
+  stopping when the implementation is adequate for the next research question.
+- Tests are a maintenance cost: each one must be kept in view, maintained and
+  weighed against every new one. Add or keep a test only if its behaviour meets
+  all three: it is at real risk of breaking unintentionally (not a deliberate
+  configuration choice that is checked a few times), a failure would be costly
+  for the research, and a failure could go unnoticed or be misread. Behaviour
+  exercised in everyday runs fails visibly and needs no test. When in doubt,
+  delete the test; regressions in a one-person project are noticed in use.
+
 ## Documents and records
 
 - **PROJECT_STATE.md** is working memory: what is open and in progress. Remove an
@@ -64,6 +90,5 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - Check branch, status and registered worktrees before changing checkouts, and
   preserve other worktrees' uncommitted work. Remove a worktree only when it has
   no uncommitted or unique ignored files and no live process.
-- Publish (push) only when the user asks.
 
 A newer user instruction takes precedence.
