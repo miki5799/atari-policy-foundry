@@ -234,6 +234,13 @@ reservation is not edited; each attempt in `private/attempts.json` carries
 `unknown` for a remote job dispatched before this was recorded). A remote
 runner plays the executing package's commit.
 
+Parity check (19 November 2026): the frozen policy of `s1-b1-seaquest-tests-20261116-a02`
+on seeds 0, 1 and 2 with an 8,000-frame cap, played by `s1-s2-20261116` (legacy
+venv) and by `mod-transfer-remote-20261117` (`.venv`), gave identical episode
+rows (returns 13870, 8940, 12040; 2000 decisions each; same native frames and
+startup frames; outcome `cap_reached`) and the same primary mean. Limits: one
+policy, three seeds, no episode ended by game over.
+
 **Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
 evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
 or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
