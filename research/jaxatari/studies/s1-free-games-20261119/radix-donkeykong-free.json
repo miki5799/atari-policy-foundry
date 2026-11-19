@@ -1,13 +1,13 @@
 {
   "task": {
-    "game": "seaquest"
+    "game": "donkeykong"
   },
   "learner": {
-    "backend": "custom",
+    "backend": "radix",
     "model": "gpt-6.1-sol",
     "reasoning": "xhigh"
   },
-  "tools": "classic",
+  "tools": "free",
   "tests": {
     "mode": "sync"
   },
