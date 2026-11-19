@@ -1,5 +1,5 @@
-"""One outcome rule for every learner backend: which runs freeze a policy, how the run ends, how the
-pinned custom S1/S2 scheduler classifies it, and which policies may be evaluated."""
+"""One outcome rule for every learner backend: every run freezes its saved policy and labels it
+with its outcome class; whether a policy counts is decided at analysis (`official_score`)."""
 import importlib.util
 import json
 from pathlib import Path
@@ -48,6 +48,7 @@ class OutcomeRule(unittest.TestCase):
             (completion('accepted_submission', 'accepted_submission'), 'submitted'),
             (completion('learner_exit'), 'learner_exit'),
             (completion('budget_stop'), 'budget_stop'),
+            (completion('learner_failed', 'account_usage_limit'), 'failed'),
             # Custom freezes made before 18 November 2026 after an unsuccessful stop.
             (completion('learner_interrupted', 'model_stopped'), 'learner_exit'),
             (completion('learner_interrupted', 'account_usage_limit'), 'failed'),
@@ -69,24 +70,16 @@ class CustomOutcomes(unittest.TestCase):
     setUp, _run = learner.CustomLifecycle.setUp, learner.CustomLifecycle._run
 
     def finish(self, transport, label, **settings):
-        try:
-            self._run(compile_run(config(**settings)), transport, label)
-            status = 'completed'
-        except RuntimeError as error:
-            self.assertRegex(str(error), r'^learner exited unsuccessfully before policy submission \(\w+\)$')
-            status = 'failed'
+        self._run(compile_run(config(**settings)), transport, label)
         run = self.last_run
-        # `terminal.execute_registered`: the lifecycle failed exactly when the run raised.
+        # `terminal.execute_registered`: the lifecycle completes whenever the run returns.
         (run.directory / 'terminal-report.json').write_text(json.dumps(
-            {'lifecycle': {'status': status, 'owned_close_succeeded': True}}))
-        code = 0 if status == 'completed' else 1
-        return run, status, pinned_scheduler().classify('learn', run.directory, run.directory / 'no.log', code)
+            {'lifecycle': {'status': 'completed', 'owned_close_succeeded': True}}))
+        return run, 'completed', pinned_scheduler().classify('learn', run.directory, run.directory / 'no.log', 0)
 
     def assert_evaluable(self, run, evaluable):
-        if evaluable:
-            assessments._policy(run.directory)
-        else:
-            self.assertFalse((run.private / 'frozen').exists())
+        assessments._policy(run.directory)  # every saved policy is frozen and measurable
+        self.assertEqual(assessments.learner_outcome(run.directory) != 'failed', evaluable)
 
     def test_normal_model_end_freezes_and_is_evaluated(self):
         run, status, classified = self.finish(Scripted(response(call('save', SAVE_POLICY)), response(DONE)), 'done')
@@ -98,18 +91,19 @@ class CustomOutcomes(unittest.TestCase):
         self.assertEqual((freeze['learner_exit_code'], frozen_outcome_class(freeze)), (0, 'learner_exit'))
         self.assert_evaluable(run, True)
 
-    def test_account_and_transport_failures_freeze_nothing_and_are_not_counted(self):
+    def test_account_and_transport_failures_freeze_the_saved_policy_labelled_failed(self):
         usage = Exchange('account_usage_limit', event('error', status=429,
                                                       error={'code': 'subscription_sharing_usage_limit_exceeded'}))
-        cases = [('usage', [usage], 'quota'),
-                 ('uncertain', [Exchange('transport_uncertain')] * 6, 'unresolved'),
-                 ('invalid', [response(call('a', 'x'), call('a', 'x'))], 'unresolved')]
-        for label, failures, expected in cases:
+        cases = [('usage', [usage]), ('uncertain', [Exchange('transport_uncertain')] * 6),
+                 ('invalid', [response(call('a', 'x'), call('a', 'x'))])]
+        for label, failures in cases:
             with self.subTest(label=label), \
                     patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01):
                 run, status, classified = self.finish(Scripted(response(call('save', SAVE_POLICY)), *failures), label)
-                self.assertEqual((status, classified), ('failed', expected))
-                self.assertTrue((run.capsule / 'policy.py').is_file())  # saved, but not frozen
+                self.assertEqual((status, classified), ('completed', 'frozen'))
+                result = json.loads((run.private / 'result.json').read_text())
+                self.assertEqual((result['status'], result['learner_status']),
+                                 ('completed_with_limitations', 'failed'))
                 self.assert_evaluable(run, False)
 
     def test_retry_backoff_past_the_deadline_is_a_budget_stop(self):

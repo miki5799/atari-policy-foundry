@@ -160,15 +160,15 @@ class CustomLifecycle(unittest.TestCase):
         return run, result, records(run.private / 'custom-transcript.jsonl')
 
     def _failed(self, recipe, transport, label, stop, **options):
-        """A run the learner ended unsuccessfully: as a failed Codex process, the lifecycle fails
-        and no policy is frozen; the custom stop reason stays on record."""
-        with self.assertRaisesRegex(RuntimeError, rf'^learner exited unsuccessfully before policy submission '
-                                                  rf'\({stop}\)$'):
-            self._run(recipe, transport, label, **options)
+        """A run the learner ended unsuccessfully: the run completes with limitations, any saved
+        policy is frozen as `learner_failed`, and the custom stop reason stays on record."""
+        self._run(recipe, transport, label, **options)
         run = self.last_run
         self.assertEqual(json.loads((run.private / 'learner-status.json').read_text())['stop_reason'], stop)
-        self.assertEqual(json.loads((run.private / 'status.json').read_text()), {'state': 'failed', 'phase': 'learn'})
-        self.assertFalse((run.private / 'frozen').exists())
+        self.assertEqual(json.loads((run.private / 'status.json').read_text())['state'], 'completed_with_limitations')
+        if (run.private / 'frozen').exists():
+            freeze = json.loads((run.private / 'frozen/freeze.json').read_text())
+            self.assertEqual(freeze['completion']['completion_reason'], 'learner_failed')
         return run, records(run.private / 'custom-transcript.jsonl')
 
     def test_registered_run_async_progress_finish_and_independent_evaluation(self):

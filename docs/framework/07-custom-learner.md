@@ -468,22 +468,24 @@ them as a Codex process ends:
 | `submitted` | accepted `finish` | `accepted_submission` | the submitted policy is frozen |
 | `learner_exit` | process exits 0 | `model_stopped` (a response without a tool call) | the saved policy is frozen; result `completed`, learner status `succeeded` |
 | `budget_stop` | killed at the deadline | `wall_deadline` | the saved policy is frozen |
-| `failed` | process exits nonzero | every other reason: account, provider and transport failures, invalid responses, and the learner's own limits (`context_window_limit`, `transcript_limit`, `request_limit`, `response_limit`, …) | the lifecycle fails; nothing is frozen or evaluated |
+| `failed` | process exits nonzero | every other reason: account, provider and transport failures, invalid responses, and the learner's own limits (`context_window_limit`, `transcript_limit`, `request_limit`, `response_limit`, …) | the saved policy is frozen with completion reason `learner_failed`; result `completed_with_limitations`, learner status `failed` |
 
-The stop reason stays on record in `learner-status.json`, the failure message
-and, for frozen runs, the completion evidence. A `failed` run of the S1/S2
-schedulers is a quota pause when the stop reason or the logs show a usage
-limit, otherwise an unresolved hold, as for Codex.
+Every run freezes the policy its learner saved, whatever the class: an hour
+of learning cut short by an account or provider failure still yields a policy.
+The stop reason stays on record in `learner-status.json` and the completion
+evidence. Whether a policy counts is decided at analysis, not by the run: it
+can be evaluated, every evaluation result records the parent's
+`learner_outcome` (with `diagnostic_only: true` for `failed`), and
+`assessments.official_score`, the default inclusion rule for official
+comparisons, returns no score for a `failed` parent.
 
-Until 18 November 2026 the custom learner froze a saved policy after every
-unsuccessful stop (completion reason `learner_interrupted`, result
-`completed_with_limitations`). Those freeze records are classified from the
-record alone (`autonomous.frozen_outcome_class`): `model_stopped` is a learner
-exit, every other reason `failed`. Such a policy can still be evaluated, but
-only as a diagnostic: every evaluation result records the parent's
-`learner_outcome`, with `diagnostic_only: true` for `failed`, and
-`assessments.official_score` (the inclusion rule for official comparisons)
-returns no score for it.
+Freeze records are classified from the record alone
+(`autonomous.frozen_outcome_class`). Custom runs before 18 November 2026
+recorded unsuccessful stops as `learner_interrupted`: `model_stopped` among
+them is a learner exit, `wall_deadline` a budget stop, every other reason
+`failed`. The pinned S1/S2 scheduler predates this rule and classifies a run
+by its lifecycle and freeze, so with this source it would count a failed
+learner as frozen.
 
 Analyses keep three quantities apart: the share of attempted runs per class
 (attempted-run success, with `failed` runs counted, not dropped); the share of

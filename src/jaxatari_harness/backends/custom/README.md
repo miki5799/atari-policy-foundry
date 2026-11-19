@@ -11,7 +11,7 @@ described in [the custom learner document](../../../../docs/framework/07-custom-
 
 Codex 0.160 compacts its history at 90 % of the model's context window and goes
 on. This learner has no compaction: it stops there with `context_window_limit`,
-which deliberately counts as a failed run (no frozen policy). Compaction is not
+which counts as a failed run (its saved policy is frozen, labelled `failed`). Compaction is not
 implemented because no Codex or custom run has reached the threshold so far
 (issue #20); a run that does is the signal to implement it.
 

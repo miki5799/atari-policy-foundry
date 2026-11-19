@@ -357,8 +357,9 @@ class WebSocketRun(Account, unittest.TestCase):
         for index, (stop, actions, limits) in enumerate(cases):
             with self.subTest(stop=stop):
                 server, run, result, transcript = self.run_backend([actions], f'stop{index}', limits)
-                self.assertEqual(str(result), f'learner exited unsuccessfully before policy submission ({stop})')
-                self.assertFalse((run.private / 'frozen').exists())
+                self.assertEqual((result['status'], result['completion']['learner_stop_reason']),
+                                 ('completed_with_limitations', stop))
+                self.assertFalse((run.private / 'frozen').exists())  # nothing was saved
                 self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
                 self.assertEqual(len(server.messages), 1)
                 self.assertFalse(any(row['kind'] == 'tool_started' for row in transcript))
