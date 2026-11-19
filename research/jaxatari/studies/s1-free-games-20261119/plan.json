@@ -61,16 +61,6 @@
       "python": ".venv/bin/python"
     },
     {
-      "name": "codex-frostbite-classic",
-      "game": "frostbite",
-      "config": "codex-frostbite-classic.json",
-      "run_id": "classic-frostbite-20261119-a01",
-      "backend": "codex",
-      "package": "s1-s2-20261116",
-      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
-      "python": ".local/jaxatari/venv/bin/python"
-    },
-    {
       "name": "custom-seaquest-classic",
       "game": "seaquest",
       "config": "custom-seaquest-classic.json",
@@ -79,16 +69,6 @@
       "package": "custom-s1-s2-20261118-r3",
       "source_commit": "c2b317768fc1656dd677cacf49f92e7d1b7d03f6",
       "python": ".venv/bin/python"
-    },
-    {
-      "name": "codex-seaquest-classic",
-      "game": "seaquest",
-      "config": "codex-seaquest-classic.json",
-      "run_id": "classic-seaquest-20261119-a01",
-      "backend": "codex",
-      "package": "s1-s2-20261116",
-      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
-      "python": ".local/jaxatari/venv/bin/python"
     },
     {
       "name": "custom-donkeykong-classic",
@@ -101,16 +81,6 @@
       "python": ".venv/bin/python"
     },
     {
-      "name": "codex-donkeykong-classic",
-      "game": "donkeykong",
-      "config": "codex-donkeykong-classic.json",
-      "run_id": "classic-donkeykong-20261119-a01",
-      "backend": "codex",
-      "package": "s1-s2-20261116",
-      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
-      "python": ".local/jaxatari/venv/bin/python"
-    },
-    {
       "name": "custom-kingkong-classic",
       "game": "kingkong",
       "config": "custom-kingkong-classic.json",
@@ -119,6 +89,36 @@
       "package": "custom-s1-s2-20261118-r3",
       "source_commit": "c2b317768fc1656dd677cacf49f92e7d1b7d03f6",
       "python": ".venv/bin/python"
+    },
+    {
+      "name": "codex-frostbite-classic",
+      "game": "frostbite",
+      "config": "codex-frostbite-classic.json",
+      "run_id": "classic-frostbite-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
+    },
+    {
+      "name": "codex-seaquest-classic",
+      "game": "seaquest",
+      "config": "codex-seaquest-classic.json",
+      "run_id": "classic-seaquest-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
+    },
+    {
+      "name": "codex-donkeykong-classic",
+      "game": "donkeykong",
+      "config": "codex-donkeykong-classic.json",
+      "run_id": "classic-donkeykong-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
     },
     {
       "name": "codex-kingkong-classic",

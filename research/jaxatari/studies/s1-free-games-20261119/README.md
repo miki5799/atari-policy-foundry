@@ -27,8 +27,8 @@ an earlier S1 run, so each cell is a single exploratory learner.
 
 After these five, the queue runs eight exploratory `classic` learners (free
 tools plus checkpoints: clone, restore, release), one custom and one Codex
-reference per game, in this order: Frostbite, Seaquest, Donkey Kong, King Kong,
-custom before Codex. Run IDs are `custom-classic-<game>-20261119-aNN` and
+reference per game: first the four custom learners, then the four Codex
+references, each in the order Frostbite, Seaquest, Donkey Kong, King Kong. Run IDs are `custom-classic-<game>-20261119-aNN` and
 `classic-<game>-20261119-aNN`, with the same packages as above. Each `classic`
 contract equals the game's free-tools contract except for `tools`.
 
