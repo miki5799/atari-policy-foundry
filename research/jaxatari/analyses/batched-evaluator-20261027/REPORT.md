@@ -38,8 +38,8 @@ Source entry points:
 - [Common runtime](../../../../src/jaxatari_harness/environments/runtime.py):
   `RuntimeState`, `make_advance`, `reset`, `step`, `fork`.
 - [Development scheduler](../../../../src/jaxatari_harness/capabilities/evaluations.py).
-- [A3.2 supervisor](../../../../implementations/baseline-a32/research/jaxatari/scaffolds/common/supervisor.py)
-  and [v4.1.2-20M supervisor](../../../../implementations/jaxatari-v412-20m/research/jaxatari/scaffolds/common/supervisor.py).
+- [A3.2 supervisor](https://github.com/miki5799/atari-policy-foundry/blob/385edb09a86f6dda70ea70d53bfd8f6bcc27c3c4/implementations/baseline-a32/research/jaxatari/scaffolds/common/supervisor.py) (`385edb09`)
+  and [v4.1.2-20M supervisor](https://github.com/miki5799/atari-policy-foundry/blob/385edb09a86f6dda70ea70d53bfd8f6bcc27c3c4/implementations/jaxatari-v412-20m/research/jaxatari/scaffolds/common/supervisor.py) (`385edb09`).
 - [Policy transport](../../../../src/jaxatari_harness/policies/policy_process.py)
   and [worker](../../../../src/jaxatari_harness/policies/policy_worker.py).
 
@@ -118,8 +118,8 @@ The historical sources and exact file hashes are indexed in
 | Date and retained source | Observation | What it establishes |
 |---|---|---|
 | 7 September, installation `37d227a2`, `research/jaxatari/installation_2026-09-07/RESULT.md` | CPU Seaquest JIT+vmap reset and one step passed at batch 4, using one replicated diagnostic seed; cold batch operation 2.80 s | Local native batching works for that smoke; no warmed scaling or policy benchmark |
-| 7 September, [v3.0.1 report](../../scaffold_v3_0_1_2026-09-07/REPORT.md) | Four 512-decision episodes, two reversed rounds: Pong 1.019 s with one new worker versus 0.816 s with two; Frostbite 2.755 s versus 2.959 s | Thread concurrency improved Pong throughput about 1.25× and reduced Frostbite throughput about 7%; this was not vmap |
-| 14 September, [v4.1 consolidation](../../coordination/ocatari-aligned-v41-20260914/CONSOLIDATION.md) | Two-worker synthetic scheduler throughput changed about −1% to +3% after consolidation | Scheduler regression evidence only; no JAX/Atari instantiation |
+| 7 September, [v3.0.1 report](https://github.com/miki5799/atari-policy-foundry/blob/385edb09a86f6dda70ea70d53bfd8f6bcc27c3c4/research/jaxatari/scaffold_v3_0_1_2026-09-07/REPORT.md) at `385edb09` | Four 512-decision episodes, two reversed rounds: Pong 1.019 s with one new worker versus 0.816 s with two; Frostbite 2.755 s versus 2.959 s | Thread concurrency improved Pong throughput about 1.25× and reduced Frostbite throughput about 7%; this was not vmap |
+| 14 September, [v4.1 consolidation](https://github.com/miki5799/atari-policy-foundry/blob/385edb09a86f6dda70ea70d53bfd8f6bcc27c3c4/research/jaxatari/coordination/ocatari-aligned-v41-20260914/CONSOLIDATION.md) at `385edb09` | Two-worker synthetic scheduler throughput changed about −1% to +3% after consolidation | Scheduler regression evidence only; no JAX/Atari instantiation |
 | 28 September, `a5a6f762`, `research/jaxatari/maintenance/execution-verification-20260928/RESULT.md` | Raw JIT/vmap/scan probes across 54 games; object/pixel wrapper batch 2 parity and scans passed for eight primary games | Stronger native batching evidence, on another Python/JAX installation; Berzerk had a small floating-point parity discrepancy |
 | 5 October, `analysis/v412-20m-evaluator-20261005`, `REPORT.md` | Long runs on the reported 8-core/8 GiB host were slower than short probes under concurrent activity; each final episode compiled separately | Contention and cold-start costs are relevant, but not causally separated |
 | 6–8 October, same analysis branch, runtime/priority/parallel audit directories | Small host-side optimizations, explicit QoS/load comparisons and IPC/decode audits; detailed qualifications below | Useful bottleneck/resource evidence; no end-to-end batched evaluator measurement |
