@@ -9,9 +9,7 @@ contract; Codex and OpenCode stay selectable. The code is the subpackage
 lists its files, interfaces and the Apache-2.0 attribution of the Codex code it
 contains.
 
-The harness was called the custom learner (`learner.backend: "custom"`) until 19 November 2026; earlier run records, studies and figures data still say `custom`.
-
-**Shown live** (exploratory Seaquest runs of 15-16 November; the custom S1/S2
+**Shown live** (exploratory Seaquest runs of 15-16 November; the radix S1/S2
 block-one study from 18 November): the SIWC route on the plan allowance, the
 request fields and metadata, the warm-up, incremental continuation on one
 WebSocket with 96-98 % cached input, reconnecting with the full request, code

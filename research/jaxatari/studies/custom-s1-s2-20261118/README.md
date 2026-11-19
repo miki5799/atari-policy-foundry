@@ -1,7 +1,7 @@
-# Custom-learner S1/S2 block one
+# Radix S1/S2 block one
 
 The eight learning cells of S1 block one and S2 block one of
-`interactive-access-20261116` run again, in the same order, with the custom
+`interactive-access-20261116` run again, in the same order, with the radix
 learner instead of Codex CLI. Each cell's resolved contract equals the
 contract of the corresponding Codex run in every scientific field (game, tool
 offer, test mode, feedback, objective, panels, model `gpt-6.1-sol`, reasoning
@@ -33,7 +33,7 @@ GitHub-hosted `ubuntu-24.04` runner in the background (package
 `mod-transfer-remote-20261117`, the checkout's locked `.venv`), so evaluations
 never hold up the next learner. Run IDs are `custom-<block>-<cell>-20261118-aNN`.
 
-**Evaluation platform differs.** The custom policies are evaluated on Linux
+**Evaluation platform differs.** The radix policies are evaluated on Linux
 (GitHub `ubuntu-24.04`); the Codex reference runs were evaluated locally on
 macOS after each block. Scoring parity between the two platforms has not been
 checked. Until it is (for example by evaluating some of the same frozen policies
@@ -42,7 +42,7 @@ be attributed to the learner.
 
 [scheduler.py](scheduler.py) is the original study scheduler with these
 changes: no Codex executable is passed; a quota stop is also recognized from
-the custom learner's stop reason (`account_usage_limit`,
+the radix harness's stop reason (`account_usage_limit`,
 `account_usage_unavailable`); a quota pause lasts 5 h 5 min after the failed
 attempt instead of fixed retry times; a second consecutive quota stop of the
 same slot pauses the queue until an operator resumes it. Before every launch
@@ -51,10 +51,10 @@ sleep in between, so a short maintenance wake on battery does not start a run.
 
 ## Outcome classification
 
-The study's source (`8614ca51`) froze a policy after every unsuccessful custom
+The study's source (`8614ca51`) froze a policy after every unsuccessful radix
 stop, and the pinned scheduler counts a run as `frozen` when it froze a policy.
 Analyses classify each attempt with the common rule of
-[the custom learner](../../../../docs/framework/07-custom-learner.md#run-outcomes)
+[the radix harness](../../../../docs/framework/07-radix-learner.md#run-outcomes)
 from its `learner-status.json` and `private/frozen/freeze.json`
 (`autonomous.frozen_outcome_class`):
 

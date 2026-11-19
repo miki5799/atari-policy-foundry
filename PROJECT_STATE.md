@@ -74,7 +74,7 @@ that uses each of these qualifies it.
   through the pinned `codex-code-mode-host`, `apply_patch` through the pinned
   Codex, Codex's request format, retries and limits); `codex-0.160-direct`
   offers the direct tools. The
-  [custom S1/S2 block-one study](research/jaxatari/studies/custom-s1-s2-20261118/README.md)
+  [radix S1/S2 block-one study](research/jaxatari/studies/custom-s1-s2-20261118/README.md)
   runs the eight block-one cells with it; each frozen policy is evaluated on a
   GitHub Linux runner right after its learner. Not yet exercised live: HTTPS
   fallback, 401 recovery and reconnecting after a dropped connection.

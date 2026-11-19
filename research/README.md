@@ -52,7 +52,7 @@ snapshots were removed on 16 November 2026, the October harness programme's
 analyses and development notes, and the Seaquest policy-structure analysis
 on 17 November 2026 (their lessons are in
 [EXPLORATORY_LESSONS](../docs/EXPLORATORY_LESSONS.md)), and the October
-study raw analyses and recovery dumps, superseded custom-harness probe logs
+study raw analyses and recovery dumps, superseded radix-harness probe logs
 and one-off launchers, overtaken proposals (`external-compute-20261028`,
 `study-roadmap-20261115`) and raw/workbook-build intermediates under
 `atari-paper-scores-20260928/` on 19 November 2026; all remain in Git history.

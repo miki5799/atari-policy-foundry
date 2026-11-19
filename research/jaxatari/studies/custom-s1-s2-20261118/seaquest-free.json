@@ -3,7 +3,7 @@
     "game": "seaquest"
   },
   "learner": {
-    "backend": "custom",
+    "backend": "radix",
     "model": "gpt-6.1-sol",
     "reasoning": "xhigh"
   },
