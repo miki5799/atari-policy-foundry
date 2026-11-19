@@ -56,6 +56,24 @@ framework exists so that the researcher can run, review and analyse runs quickly
 - Reports, analyses, archives and historical run directories may be edited,
   consolidated, migrated to the current format or deleted. Git history is the log.
 
+## Where files go
+
+These are defaults, not rules; a task may have good reasons to differ.
+
+- `.local/` is the project's local data: the run registry, packages, runtimes and
+  the pinned Codex. Because it is untracked, nothing there can be recovered from
+  Git and reorganising it later is costly. Handle it with care and write there
+  only what the code or a deliberate project decision puts there.
+- Temporary files and session artifacts go to the system temporary directory
+  (`$TMPDIR`, `/private/tmp`), and nothing should refer to them. It holds work in
+  progress, not things to keep.
+- When something you made turns out to matter, commit it to a fitting place in
+  the repository, small and readable. Prefer this over keeping it locally.
+- `.slop/` (untracked) holds what is neither clearly temporary nor ready to
+  commit. Nothing outside it should refer to it. It is not a bin: clear it
+  regularly, moving what is still useful into the repository and deleting the
+  rest.
+
 ## Runs
 
 - New runs start with `tools/run.py` ([run storage](docs/RUN_STORAGE.md)). Real
