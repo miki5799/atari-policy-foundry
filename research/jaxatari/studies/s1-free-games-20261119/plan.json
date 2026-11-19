@@ -1,0 +1,54 @@
+{
+  "cells": [
+    {
+      "name": "codex-frostbite-free",
+      "game": "frostbite",
+      "config": "codex-frostbite-free.json",
+      "run_id": "s1-b1-frostbite-free-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
+    },
+    {
+      "name": "custom-donkeykong-free",
+      "game": "donkeykong",
+      "config": "custom-donkeykong-free.json",
+      "run_id": "custom-s1-b1-donkeykong-free-20261119-a01",
+      "backend": "custom",
+      "package": "custom-s1-s2-20261118-r3",
+      "source_commit": "c2b317768fc1656dd677cacf49f92e7d1b7d03f6",
+      "python": ".venv/bin/python"
+    },
+    {
+      "name": "codex-donkeykong-free",
+      "game": "donkeykong",
+      "config": "codex-donkeykong-free.json",
+      "run_id": "s1-b1-donkeykong-free-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
+    },
+    {
+      "name": "custom-kingkong-free",
+      "game": "kingkong",
+      "config": "custom-kingkong-free.json",
+      "run_id": "custom-s1-b1-kingkong-free-20261119-a01",
+      "backend": "custom",
+      "package": "custom-s1-s2-20261118-r3",
+      "source_commit": "c2b317768fc1656dd677cacf49f92e7d1b7d03f6",
+      "python": ".venv/bin/python"
+    },
+    {
+      "name": "codex-kingkong-free",
+      "game": "kingkong",
+      "config": "codex-kingkong-free.json",
+      "run_id": "s1-b1-kingkong-free-20261119-a01",
+      "backend": "codex",
+      "package": "s1-s2-20261116",
+      "source_commit": "dce3c4808c3603ed67c13fd76f0d807a5724a611",
+      "python": ".local/jaxatari/venv/bin/python"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "task": {
+    "game": "donkeykong"
+  },
+  "tools": "free",
+  "tests": {
+    "mode": "sync"
+  },
+  "feedback": "trajectory",
+  "objective": {
+    "metric": "episode_return"
+  }
+}

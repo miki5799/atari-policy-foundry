@@ -83,6 +83,9 @@ that uses each of these qualifies it.
   will not retry it. The queue resumed on 19 November with package r3
   (`c2b31776`). Linux-vs-macOS scoring parity with the Codex reference
   evaluations is unchecked. See the study README.
+  Running from 19 November: S1 free-tools learners for Frostbite, Donkey Kong
+  and King Kong, Codex reference and custom, two learners in parallel
+  ([s1-free-games-20261119](research/jaxatari/studies/s1-free-games-20261119/README.md)).
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
 `git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with
