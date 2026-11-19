@@ -219,6 +219,27 @@ a panel completes, accidental re-execution is rejected; `--rerun` records a
 reproducibility attempt under `attempts/` without overwriting the declared
 reported result.
 
+**Executing package:** `execute DIR` runs with the reserving package by default.
+`tools/evaluate.py --package TAG execute DIR [--remote RUNNER]` executes the same
+reservation with another package, for example one that can use a remote runner.
+That is allowed when the frozen policy, parent recipe, evaluation config and seeds
+are unchanged (the executing package plays with its own locked interpreter) and
+the executing package locks the simulator commit the parent learned on. Scoring
+equivalence between packages is not checked; the package that played is recorded,
+and a change to scoring or episode play is a changed condition to compare or
+report. The reservation is not edited; each attempt in `private/attempts.json` carries
+`executed_with` (source commit, package path, manifest digest, interpreter;
+`unknown` for a remote job dispatched before this was recorded). The interpreter
+is the local controller's; for a remote run the runner's interpreter is in the
+result's `host`. A remote runner plays the executing package's commit.
+
+Parity check (19 November 2026): the frozen policy of `s1-b1-seaquest-tests-20261116-a02`
+on seeds 0, 1 and 2 with an 8,000-frame cap, played by `s1-s2-20261116` (legacy
+venv) and by `mod-transfer-remote-20261117` (`.venv`), gave identical episode
+rows (returns 13870, 8940, 12040; 2000 decisions each; same native frames and
+startup frames; outcome `cap_reached`) and the same primary mean. Limits: one
+policy, three seeds, no episode ended by game over.
+
 **Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
 evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
 or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
