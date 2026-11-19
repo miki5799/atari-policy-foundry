@@ -13,12 +13,11 @@ branch from `main`.
 3. Run the checks relevant to your change and commit. The launcher uses committed
    local `main`.
 
-The synthetic tests in `tests/consolidation/` guard what a run measures and what
-a learner may see: the run contract and permissions, information projection,
-start and frame accounting, the budget ledger, freeze and scoring. Run them with
-the locked environment ([setup](docs/SETUP.md)):
+The synthetic tests in `tests/consolidation/` guard only behaviour that could
+break silently and costly, such as frame accounting, scoring and what a learner
+may see (the rule is in [AGENTS.md](AGENTS.md)). Run them with the locked
+environment ([setup](docs/SETUP.md)):
 `cd tests/consolidation && PYTHONPATH=../../src:. ../../.venv/bin/python -m unittest discover`.
-Add a test only for such a guarantee, not for operational tooling.
 
 New documents are written in English. The German framework guide is not
 translated for now.

@@ -40,6 +40,13 @@ framework exists so that the researcher can run, review and analyse runs quickly
   unrequested future-proofing. In reviews, distinguish **must fix now** from
   **optional later**, state the concrete failure mode and payoff, and recommend
   stopping when the implementation is adequate for the next research question.
+- Tests are a maintenance cost: each one must be kept in view, maintained and
+  weighed against every new one. Add or keep a test only if its behaviour meets
+  all three: it is at real risk of breaking unintentionally (not a deliberate
+  configuration choice that is checked a few times), a failure would be costly
+  for the research, and a failure could go unnoticed or be misread. Behaviour
+  exercised in everyday runs fails visibly and needs no test. When in doubt,
+  delete the test; regressions in a one-person project are noticed in use.
 
 ## Documents and records
 
