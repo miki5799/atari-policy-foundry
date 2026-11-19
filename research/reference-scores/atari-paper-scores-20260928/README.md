@@ -71,6 +71,6 @@ BlendRLs gedruckte Kangaroo-/Seaquest-HNS sind mit den dortigen Referenzen arith
 
 ## Prüfung und Grenzen
 
-Die relevanten Tabellenköpfe und Werte wurden visuell geprüft; Quellenversionen, Seiten und URLs stehen an den Datensätzen. Reproduzierbare Extraktions-/Zusammenführungsskripte und Quelldatei-Hashes sind beigelegt. Der Workbook-Build prüft sämtliche numerischen Formelergebnisse gegen eine unabhängige Python-Rechnung. Es wurden keine Atari-Runs ausgeführt oder bestehende Experimente verändert.
+Die relevanten Tabellenköpfe und Werte wurden visuell geprüft; Quellenversionen, Seiten und URLs stehen an den Datensätzen. Quelldatei-Hashes sind beigelegt; die ursprünglichen Rohauszüge (`references/raw/`) und Workbook-Build-Skripte (`analysis/`) bleiben in der Git-Historie. Es wurden keine Atari-Runs ausgeführt oder bestehende Experimente verändert.
 
 Eine belastbare gemeinsame Rangliste erfordert gleiche Simulatoren, Rewards, Frame-/Episodencaps, Starts, Sticky Actions und Evaluationsstatistiken. Die Sammlung dokumentiert Unterschiede, statt diese Gleichheit vorauszusetzen.
