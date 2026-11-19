@@ -229,6 +229,7 @@ class Queue:
 
     def run(self):
         while self.pending() or self.children:
+            self.plan = read(CONFIG / 'plan.json') or self.plan  # edits to the order or cells apply live
             self.collect()
             self.resume_if_usable()
             running = {row['cell'] for _, row, _, _ in self.children.values() if row['phase'] == 'learn'}
