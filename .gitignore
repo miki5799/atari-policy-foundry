@@ -16,7 +16,7 @@ research/reference-scores/atari-paper-scores-*/tmp/
 research/reference-scores/atari-paper-scores-*/references/raw/*.pdf
 research/reference-scores/atari-paper-scores-*/references/raw/*.png
 outputs/
-scratch/
+.slop/
 *.rom
 *.a26
 
