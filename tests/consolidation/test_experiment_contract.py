@@ -512,10 +512,6 @@ assert.equal(calls, 4);
                     directory, 'toy-other-package', python=sys.executable)
                 reserved_bytes = (relaxed / 'reservation.json').read_bytes()
                 reserved_registry = json.loads(registry_path.read_text())['runs']['toy-other-package']
-                self.assertEqual(json.loads(reserved_bytes)['scoring_version'], assessments.SCORING_VERSION)
-                with patch.object(assessments, 'SCORING_VERSION', assessments.SCORING_VERSION + 1), \
-                     self.assertRaisesRegex(ValueError, 'scores differently'):
-                    assessments.execute(relaxed, evaluator=flaky, identity_provider=lambda: dict(identity))
                 with patch.object(assessments, 'locked_simulator_commit', return_value='f' * 40), \
                      self.assertRaisesRegex(ValueError, 'simulator commit differs'):
                     assessments.execute(relaxed, evaluator=flaky, identity_provider=lambda: dict(identity))

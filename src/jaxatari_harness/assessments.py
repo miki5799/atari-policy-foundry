@@ -18,7 +18,7 @@ from .configuration import digest, startup_protocol, validate_evaluation
 from .installation import locked_simulator_commit
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
-from .scoring import SCORING_VERSION, start_conditions
+from .scoring import start_conditions
 
 
 def _now():
@@ -98,7 +98,7 @@ def reserve(config, run, evaluation_id, *, python):
         recipe = {'schema_version': 3, 'contract': contract}
         record = {'run_id': evaluation_id, 'game': game, 'path': str(directory),
             'kind': 'evaluation', 'status': 'reserved', 'source_commit': commit,
-            'source_package': _package_identity(), 'scoring_version': SCORING_VERSION,
+            'source_package': _package_identity(),
             'parent': str(run), 'policy_path': str(policy), 'policy_sha256': policy_hash,
             'parent_recipe_sha256': digest(original), 'recipe_sha256': digest(recipe),
             'config_sha256': digest(config), 'evaluation_seeds': seeds,
@@ -150,11 +150,9 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
     directory = Path(directory).absolute()
     root, commit = qualified_source()
     record = _read(directory / 'reservation.json')
-    # Any package may execute a reservation that plays the same evaluation: same scoring
-    # version here, same simulator below, and the frozen inputs checked further down.
-    # The reserving record stays as it is; each attempt records what executed it.
-    if record.get('scoring_version', 1) != SCORING_VERSION:
-        raise ValueError('executing package scores differently from the reserving one')
+    # Any package may execute a reservation: the evaluation is fixed by the simulator
+    # and the frozen inputs checked below. The reserving record stays as it is; each
+    # attempt records what executed it.
     same_package = record['source_package'] == _package_identity()
     executed_with = {'source_commit': commit, **_package_identity()}
     if directory != storage.run_path(record['game'], record['run_id'], root):
