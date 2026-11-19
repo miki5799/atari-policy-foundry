@@ -46,7 +46,7 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
 | `learner.transport` | OpenCode und Custom: `"shell"` | OpenCode: `shell` oder `native`; Custom: `shell` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `learner.profile` | Custom: `"codex-0.160"` | Nur Custom: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Custom](07-custom-learner.md#learner-profiles) |
+| `learner.profile` | Custom: `"codex-0.160"` | Nur Custom: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Custom](07-custom-learner.md#learner-profiles-and-tools) |
 | `learner.limits` | Custom `minimal`: Standardwerte der Tabelle in [Custom](07-custom-learner.md) | Nur Custom und nur `minimal`: `requests`, `request_bytes`, `response_bytes`, `tool_seconds`, `tool_output_bytes`, `transcript_bytes` als ganze Zahlen in ihren Grenzen. Die Codex-Profile haben, wie Codex 0.160, keine dieser Grenzen; jede Angabe wird abgelehnt |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.

@@ -42,48 +42,28 @@ sleep in between, so a short maintenance wake on battery does not start a run.
 
 ## Outcome classification
 
-The study runs the custom learner of source `8614ca51`, which froze a saved
-policy after every unsuccessful stop (`learner_interrupted`, result
-`completed_with_limitations`) instead of failing the run as a Codex process
-does. The scheduler counts a run as `frozen` when its lifecycle completed and a
-policy was frozen, so such a run was counted and evaluated, while a Codex run
-that failed the same way was paused and retried. The pinned scheduler and
-learner are not changed. Analyses classify every attempt with the common rule
-of [the custom learner](../../../../docs/framework/07-custom-learner.md#run-outcomes-and-the-comparison-rule),
-reproducibly from each run's original records: `learner-status.json`
-(`stop_reason`) and, for frozen runs, `private/frozen/freeze.json`
-(`jaxatari_harness.autonomous.frozen_outcome_class`). Only `submitted`,
-`learner_exit` and `budget_stop` attempts have eligible policies. Classified on
-18 November 2026:
+The study's source (`8614ca51`) froze a policy after every unsuccessful custom
+stop, and the pinned scheduler counts a run as `frozen` when it froze a policy.
+Analyses classify each attempt with the common rule of
+[the custom learner](../../../../docs/framework/07-custom-learner.md#run-outcomes)
+from its `learner-status.json` and `private/frozen/freeze.json`
+(`autonomous.frozen_outcome_class`):
 
-| Attempt | Stop reason | Scheduler | Common class | Eligible policy |
-|---|---|---|---|---|
-| `s1-b1-seaquest-free-a01` | `accepted_submission` | frozen, scored | submitted | yes |
-| `s1-b1-seaquest-tests-a01` | `accepted_submission` | frozen, scored | submitted | yes |
-| `s1-b1-mspacman-free-a01` | `accepted_submission` | frozen, scored | submitted | yes |
-| `s1-b1-mspacman-tests-a01` | `account_usage_limit` after 56 requests | frozen; evaluation `missing_score` (the remote run failed) | failed | no |
-| `s2-b1-seaquest-tests-a01` | `account_usage_limit` after 1 request | quota, retried | failed | no |
-| `s2-b1-seaquest-tests-a02` | none: the harness failed (`ps` timeout, below) | launch_error, queue paused | failed | no |
+| Attempt | Stop reason | Scheduler | Class |
+|---|---|---|---|
+| `s1-b1-seaquest-free-a01` | `accepted_submission` | frozen, scored | submitted |
+| `s1-b1-seaquest-tests-a01` | `accepted_submission` | frozen, scored | submitted |
+| `s1-b1-mspacman-free-a01` | `accepted_submission` | frozen, scored | submitted |
+| `s1-b1-mspacman-tests-a01` | `account_usage_limit` after 56 requests | frozen; evaluation `missing_score` | failed |
+| `s1-b1-mspacman-tests-a02` (manual retry) | `account_access_unavailable` after 74 requests, 860k frames | outside the queue; not evaluated | failed |
+| `s2-b1-seaquest-tests-a01` | `account_usage_limit` after 1 request | quota, retried | failed |
+| `s2-b1-seaquest-tests-a02` | none: process listing exceeded its 1 s timeout (#26 F2) | launch_error, queue paused | failed |
 
-The same rule classifies the Codex reference: all eight reference runs are
-`submitted`; the two earlier Seaquest attempts `s1-b1-seaquest-free-a01` and
-`s1-b1-seaquest-tests-a01` exited 1 and are `failed`.
-
-The `s1-b1-mspacman-tests` cell therefore had no eligible attempt, and the
-pinned queue will not retry it, because it counted a01 as frozen. Decision of
-18 November: retry it once as a separate, explicitly recorded attempt,
-`custom-s1-b1-mspacman-tests-20261118-a02`, launched by hand outside the queue
-with the study's package and cell configuration; its log and a note are in
-`.runs/_studies/custom-s1-s2-20261118-retries/`. The queue's scheduler and
-`progress.json` are unchanged, and a01 keeps its identity (it stays `failed`;
-its policy can be evaluated only as a diagnostic).
-
-`s2-b1-seaquest-tests-a02` failed in learning because a process listing took
-longer than its 1 s timeout (issue #26 F2), and the queue paused for an
-operator. The fix (a longer, retried listing) is on PR #25; the study's package
-`custom-s1-s2-20261118-r2` still has the 1 s timeout, and switching packages
-mid-study is a separate decision. Report attempted-run outcomes,
-valid-policy rates and scores conditional on an eligible policy separately.
+All eight Codex reference runs are `submitted`; the two earlier Seaquest
+attempts `s1-b1-seaquest-free-a01` and `s1-b1-seaquest-tests-a01` exited 1 and
+are `failed`. The mspacman-tests retry a02 was launched by hand outside the
+queue with the study's package and cell config; its log and a note are in
+`.runs/_studies/custom-s1-s2-20261118-retries/`.
 
 The execution copy of this folder and the progress record live in
 `.runs/_studies/custom-s1-s2-20261118/`; [job.plist](job.plist) is its

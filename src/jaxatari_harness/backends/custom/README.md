@@ -77,7 +77,6 @@ Used by:
   names `custom-transcript.jsonl` and `.jsonl.gz`)
 - `tools/siwc.py`
 - `configs/runs/seaquest-custom.json`
-- `tests/consolidation/test_custom_*.py` and `test_siwc.py`
 
 ## Why it lives here
 
