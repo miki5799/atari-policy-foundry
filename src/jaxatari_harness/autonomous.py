@@ -22,8 +22,8 @@ from .policies.policy_bundle import verify_frozen_policy
 @dataclass(frozen=True)
 class LearnerOutcome:
     """How the learner ended. `exit_code` 0 is a normal end (a Codex or OpenCode process that
-    exited 0, the custom learner's `model_stopped` or accepted submission). `stop_reason` is the
-    custom learner's recorded reason; it is evidence only and does not change the outcome."""
+    exited 0, the radix harness's `model_stopped` or accepted submission). `stop_reason` is the
+    radix harness's recorded reason; it is evidence only and does not change the outcome."""
     exit_code: int
     deadline_reached: bool
     stop_reason: str | None = None
@@ -51,7 +51,7 @@ COMPLETION_REASONS = {'submitted': 'accepted_submission', 'learner_exit': 'learn
 
 def frozen_outcome_class(freeze):
     """The outcome class of the learner run that froze a policy, from its `freeze.json` alone;
-    None for freezes that predate completion records. Custom runs before 18 November 2026 recorded
+    None for freezes that predate completion records. Radix runs before 18 November 2026 recorded
     unsuccessful stops as `learner_interrupted`: a normal model stop among those is a learner exit,
     the deadline a budget stop, every other reason a failure."""
     completion = freeze.get('completion') or {}

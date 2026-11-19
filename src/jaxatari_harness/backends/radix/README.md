@@ -1,18 +1,18 @@
-# Custom learner
+# Radix harness
 
-The custom learner is our own Codex 0.160: a model and tool loop that shows the
+The radix harness is our own Codex 0.160: a model and tool loop that shows the
 model what Codex CLI 0.160 shows it and runs its tools as Codex does, except
 for the variations a study sets on purpose. It runs autonomous learning runs
 under the shared run contract, like the Codex and OpenCode backends. The
 method, the contract fields and the remaining differences from Codex are
-described in [the custom learner document](../../../../docs/framework/07-custom-learner.md).
+described in [the radix harness document](../../../../docs/framework/07-radix-learner.md).
 
 ## Caveat: no compaction
 
 Codex 0.160 compacts its history at 90 % of the model's context window and goes
 on. This learner has no compaction: it stops there with `context_window_limit`,
 which counts as a failed run (its saved policy is frozen, labelled `failed`). Compaction is not
-implemented because no Codex or custom run has reached the threshold so far
+implemented because no Codex or radix run has reached the threshold so far
 (issue #20); a run that does is the signal to implement it.
 
 ## Profiles
@@ -67,20 +67,20 @@ Uses, from the rest of the harness:
 
 Used by:
 
-- `backends/factory.py` (`CustomBackend`)
-- `configuration.py` (custom backend validation, profiles, contract fields)
+- `backends/factory.py` (`RadixBackend`)
+- `configuration.py` (radix backend validation, profiles, contract fields)
 - `runtime_resources.py` (transcript limit, `context.limit`)
 - `preparation.py` (runtime identity in the reservation, `transport.runtime_identity`)
 - `runtime_package.py` (packages `tools/siwc.py` and records the SIWC setup
   environment; by path, without importing this package)
 - `archival.py` and `foundation_telemetry/telemetry_contract.py` (the transcript
-  names `custom-transcript.jsonl` and `.jsonl.gz`)
+  names `radix-transcript.jsonl` and `.jsonl.gz`)
 - `tools/siwc.py`
-- `configs/runs/seaquest-custom.json`
+- `configs/runs/seaquest-radix.json`
 
 ## Why it lives here
 
-The custom learner is part of the method: what the model sees and how its tools
+The radix harness is part of the method: what the model sees and how its tools
 behave are experimental conditions, and every run pins this code through its
 immutable source snapshot together with the rest of the harness. It stays in
 this repository as long as that holds. Extraction would be reconsidered if a

@@ -81,7 +81,7 @@ Foundation-Authentifizierungsumgebung. Ohne `--learner` verwendet Codex die
 gepinnte Projektinstallation in `.local/codex/` der Installationswurzel
 (`scripts/install_codex.sh`, derzeit 0.160.0), nie eine Codex-Executable im `PATH`
 oder die der Desktop-App; OpenCode wird über den Backendnamen im `PATH` gefunden.
-[Custom](07-custom-learner.md) nimmt keine Executable an und verwendet den
+[Radix](07-radix-learner.md) nimmt keine Executable an und verwendet den
 reservierten Python-Interpreter. Run-IDs sind 3–80 Zeichen lang, beginnen mit
 einem kleinen Buchstaben oder einer Ziffer und enthalten nur diese sowie `-`.
 

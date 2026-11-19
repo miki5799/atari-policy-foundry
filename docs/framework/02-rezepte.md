@@ -40,14 +40,14 @@ Unbekannte Felder werden abgewiesen.
 | `objective.frames` | nur für Horizont erforderlich | Positive native Framezahl, durch 4 teilbar |
 | `budget.frames` | `1000000` | Positives gemeinsames Lern-Framebudget, einschließlich Startarbeit |
 | `budget.seconds` | `7200` | Positives Lernzeitbudget in Sekunden |
-| `learner.backend` | `"codex"` | `codex`, `opencode` oder `custom` |
+| `learner.backend` | `"codex"` | `codex`, `opencode` oder `radix` |
 | `learner.model` | Codex: `gpt-6.1-sol`; OpenCode: `openai/gpt-5.6-sol` | Nichtleere Modellkennung; Verfügbarkeit prüft der Betriebsweg |
 | `learner.reasoning` | `"xhigh"` | Nichtleere Reasoning-Einstellung; kein Wirksamkeitsnachweis durch den Compiler |
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
-| `learner.transport` | OpenCode und Custom: `"shell"` | OpenCode: `shell` oder `native`; Custom: `shell` |
+| `learner.transport` | OpenCode und Radix: `"shell"` | OpenCode: `shell` oder `native`; Radix: `shell` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `learner.profile` | Custom: `"codex-0.160"` | Nur Custom: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Custom](07-custom-learner.md#learner-profiles-and-tools) |
-| `learner.limits` | Custom `minimal`: Standardwerte der Tabelle in [Custom](07-custom-learner.md) | Nur Custom und nur `minimal`: `requests`, `request_bytes`, `response_bytes`, `tool_seconds`, `tool_output_bytes`, `transcript_bytes` als ganze Zahlen in ihren Grenzen. Die Codex-Profile haben, wie Codex 0.160, keine dieser Grenzen; jede Angabe wird abgelehnt |
+| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
+| `learner.limits` | Radix `minimal`: Standardwerte der Tabelle in [Radix](07-radix-learner.md) | Nur Radix und nur `minimal`: `requests`, `request_bytes`, `response_bytes`, `tool_seconds`, `tool_output_bytes`, `transcript_bytes` als ganze Zahlen in ihren Grenzen. Die Codex-Profile haben, wie Codex 0.160, keine dieser Grenzen; jede Angabe wird abgelehnt |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit
@@ -79,8 +79,8 @@ bereits praktisch qualifiziert wurde.
   entsprechen N Entscheidungen höchstens 4N Policyframes.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
 - OpenCode unterstützt `context_view`, Codex unterstützt `context`. Für
-  [Custom](07-custom-learner.md) sind Modell und Reasoning explizit erforderlich.
-  `learner.profile` und `learner.limits` gibt es nur für Custom; Grenzen in
+  [Radix](07-radix-learner.md) sind Modell und Reasoning explizit erforderlich.
+  `learner.profile` und `learner.limits` gibt es nur für Radix; Grenzen in
   `learner.limits` nur für das Profil `minimal`.
   Der Snapshot benötigt `transport: native`.
 

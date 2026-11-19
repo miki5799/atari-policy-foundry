@@ -1,15 +1,15 @@
-# Custom Learner
+# Radix
 
-`learner.backend: "custom"` selects our own model and tool loop for autonomous
+`learner.backend: "radix"` selects our own model and tool loop for autonomous
 runs: it shows `gpt-6.1-sol` what Codex CLI 0.160 shows it and runs the tools
 as Codex does, except where a study varies this on purpose. Capsule, broker,
 frame accounting, freeze and separate evaluation follow the shared run
 contract; Codex and OpenCode stay selectable. The code is the subpackage
-[`backends/custom`](../../src/jaxatari_harness/backends/custom/README.md), which
+[`backends/radix`](../../src/jaxatari_harness/backends/radix/README.md), which
 lists its files, interfaces and the Apache-2.0 attribution of the Codex code it
 contains.
 
-**Shown live** (exploratory Seaquest runs of 15-16 November; the custom S1/S2
+**Shown live** (exploratory Seaquest runs of 15-16 November; the radix S1/S2
 block-one study from 18 November): the SIWC route on the plan allowance, the
 request fields and metadata, the warm-up, incremental continuation on one
 WebSocket with 96-98 % cached input, reconnecting with the full request, code
@@ -28,7 +28,7 @@ with its own Python environment:
 export FOUNDRY_SIWC_HOME="$HOME/.config/atari-policy-foundry/siwc"
 install -d -m 700 "$FOUNDRY_SIWC_HOME"
 python3.12 -m venv "$FOUNDRY_SIWC_HOME/venv"
-"$FOUNDRY_SIWC_HOME/venv/bin/python" -m pip install -r src/jaxatari_harness/backends/custom/siwc-requirements.txt
+"$FOUNDRY_SIWC_HOME/venv/bin/python" -m pip install -r src/jaxatari_harness/backends/radix/siwc-requirements.txt
 "$FOUNDRY_SIWC_HOME/venv/bin/python" -B tools/siwc.py sign-in
 ```
 
@@ -42,7 +42,7 @@ reach the main process, transcript, telemetry or logs.
 
 ## Requests
 
-The [Seaquest recipe](../../configs/runs/seaquest-custom.json) names the model
+The [Seaquest recipe](../../configs/runs/seaquest-radix.json) names the model
 and reasoning effort explicitly. Reserving binds the source package, the Python
 3.12 interpreter, Seatbelt, the isolated SIWC runtime and the model
 configuration; the reservation holds only a random local registration
@@ -156,7 +156,7 @@ The Codex profiles have, like Codex, no request-count, request-size,
 response-size or tool-time limits; configuring one is refused. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
 output since, bytes / 4). Codex compacts at 90 % of the catalog window (244,800
-of 272,000 tokens); the custom learner has no compaction and stops there with
+of 272,000 tokens); the radix harness has no compaction and stops there with
 `context_window_limit` (issue #20). No run has reached it so far. The private
 transcript is capped at 256 MiB (`transcript_limit`).
 
@@ -179,7 +179,7 @@ transcript is capped at 256 MiB (`transcript_limit`).
 Every learner backend ends a run in one of four classes
 (`autonomous.outcome_class`):
 
-| Class | Codex / OpenCode | Custom `learner_stop_reason` |
+| Class | Codex / OpenCode | Radix `learner_stop_reason` |
 |---|---|---|
 | `submitted` | accepted `finish` | `accepted_submission` |
 | `learner_exit` | process exits 0 | `model_stopped` (a response without a tool call) |
@@ -192,7 +192,7 @@ run's freeze has completion reason `learner_failed` and its result is
 each evaluation result records the parent's `learner_outcome`
 (`diagnostic_only: true` for `failed`), and `assessments.official_score`, the
 default inclusion rule, returns no score for a `failed` parent.
-`autonomous.frozen_outcome_class` classifies freeze records, including custom
+`autonomous.frozen_outcome_class` classifies freeze records, including radix
 runs before 18 November 2026 that recorded unsuccessful stops as
 `learner_interrupted`.
 
@@ -206,7 +206,7 @@ plays the same reserved panel again. Each result records its platform (`host`).
 
 ## Private evidence
 
-The private transcript (`custom-transcript.jsonl`) records per model try a
+The private transcript (`radix-transcript.jsonl`) records per model try a
 `model_request` (size and SHA-256 of the logical request) and a
 `model_exchange` (the message actually sent, connection reuse, incremental or
 full, and the received events), `model_retry` rows with failure, kind and

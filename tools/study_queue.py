@@ -11,8 +11,8 @@ every loop, so cells and their order can be edited while it runs. Progress and l
     {"parallel": 2,
      "evaluation": {"config": "eval.json", "package": "mod-transfer-remote-20261117",
                     "python": ".venv/bin/python", "runner": "ubuntu-24.04"},
-     "cells": [{"name": "custom-seaquest-free", "game": "seaquest", "config": "custom-seaquest-free.json",
-                "run_id": "custom-seaquest-free-20261120-a01", "backend": "custom",
+     "cells": [{"name": "radix-seaquest-free", "game": "seaquest", "config": "radix-seaquest-free.json",
+                "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix",
                 "package": "custom-s1-s2-20261118-r3", "python": ".venv/bin/python"}]}
 
 `parallel` and `evaluation` are optional (defaults below; `"evaluation": null` skips evaluation).

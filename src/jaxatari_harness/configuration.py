@@ -108,26 +108,26 @@ def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
                        allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits',
                                 'profile'})
-    backend = _choice(options['backend'], ('codex', 'opencode', 'custom'), 'learner.backend')
-    if backend == 'custom':
-        from .backends.custom.context import (route, LIMITS, NOT_IN_CODEX, retries, PROFILES, DEFAULT_PROFILE,
+    backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
+    if backend == 'radix':
+        from .backends.radix.context import (route, LIMITS, NOT_IN_CODEX, retries, PROFILES, DEFAULT_PROFILE,
                                               LEARNER_TOOLS, allowed_model)
         _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile'},
-                {'model', 'reasoning'}, label='custom learner')
+                {'model', 'reasoning'}, label='radix harness')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
         model = options['model']
         if not allowed_model(model):
-            raise ValueError('custom learner requires an explicit Responses API model ID')
+            raise ValueError('radix harness requires an explicit Responses API model ID')
         reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
                             'learner.reasoning')
         _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
-        custom_limits = options.get('limits', {})
+        radix_limits = options.get('limits', {})
         allowed_limits = {name: bounds for name, bounds in LIMITS.items()
                           if learner_profile == 'minimal' or name not in NOT_IN_CODEX}
-        _object(custom_limits, allowed_limits, label='learner.limits')
+        _object(radix_limits, allowed_limits, label='learner.limits')
         limits = {}
         for name, (default, minimum, maximum) in allowed_limits.items():
-            value = custom_limits.get(name, default)
+            value = radix_limits.get(name, default)
             if type(value) is not int or not minimum <= value <= maximum:
                 raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
             limits[name] = value
@@ -138,7 +138,7 @@ def _learner(config, contract):
             contract['learner_tools'] = LEARNER_TOOLS[learner_profile]
         return
     if 'limits' in options or 'profile' in options:
-        raise ValueError('learner.limits and learner.profile require custom')
+        raise ValueError('learner.limits and learner.profile require radix')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):

@@ -1,4 +1,4 @@
-"""Codex 0.160's `apply_patch` for the custom learner's Codex profiles.
+"""Codex 0.160's `apply_patch` for the radix harness's Codex profiles.
 
 Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
 `NOTICE` in this directory), modified for this harness:

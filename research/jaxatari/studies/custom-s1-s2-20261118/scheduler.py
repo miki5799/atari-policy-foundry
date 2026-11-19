@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Execute the custom-learner S1/S2 block-one queue through the shared Foundry launchers.
+"""Execute the radix S1/S2 block-one queue through the shared Foundry launchers.
 
 Derived from the pinned scheduler of `interactive-access-20261116` (S1/S2 with Codex). Changes:
-the learner is the custom backend (no Codex executable or Codex home is passed); a quota stop
-is also recognized from the custom learner's stop reason; instead of fixed retry times a quota
+the learner is the radix backend (no Codex executable or Codex home is passed); a quota stop
+is also recognized from the radix harness's stop reason; instead of fixed retry times a quota
 pause lasts one Codex usage window (5 h 5 min) after the failed attempt, and a second
 consecutive quota stop of the same slot pauses the queue until an operator resumes it;
 every launch first waits until the machine is awake and online (`wait_until_ready`).

@@ -19,7 +19,7 @@ def payload_room(byte_count):
 
 class Transcript:
     def __init__(self, private, limit):
-        self.path = private / 'custom-transcript.jsonl'
+        self.path = private / 'radix-transcript.jsonl'
         self.limit = limit
         self.used = 0
         self.stream = None
@@ -34,7 +34,7 @@ class Transcript:
 
     def require(self, size):
         if self.used + size > self.limit:
-            raise TranscriptLimit('custom learner transcript limit reached')
+            raise TranscriptLimit('radix harness transcript limit reached')
 
     def append(self, kind, **data):
         record = wire({'kind': kind, **data}) + b'\n'

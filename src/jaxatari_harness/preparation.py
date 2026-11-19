@@ -33,10 +33,10 @@ def reserve(recipe, run_id, *, executable=None, python, auth_file=None, learner_
     contract=recipe.contract;game=contract['game']
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,79}',run_id):
         raise ValueError('invalid run ID')
-    custom = contract['backend'] == 'custom'
-    if custom:
+    radix = contract['backend'] == 'radix'
+    if radix:
         if executable is not None:
-            raise ValueError('custom backend runs with the reserved Python interpreter')
+            raise ValueError('radix backend runs with the reserved Python interpreter')
     else:
         executable = Path(executable).resolve(strict=True)
     # Resolving a venv executable changes Python startup semantics. Preserve the
@@ -63,14 +63,14 @@ def reserve(recipe, run_id, *, executable=None, python, auth_file=None, learner_
             model=contract['model'], reasoning_effort=contract['reasoning_effort'])
         search_identity = {**snapshot(), 'source_commit': commit}
     foundation_config = None
-    custom_runtime = None
-    if custom:
-        from .backends.custom.transport import runtime_identity
+    radix_runtime = None
+    if radix:
+        from .backends.radix.transport import runtime_identity
         from .foundation_telemetry import telemetry_contract
         from .runtime_resources import bounded_resources
         selected_storage, selected_telemetry = bounded_resources(contract)
         telemetry_contract.ensure_disk(storage.run_path(game, run_id, root), selected_telemetry, selected_storage)
-        custom_runtime = runtime_identity(contract, python, root)
+        radix_runtime = runtime_identity(contract, python, root)
     if contract.get('context') == 'foundation':
         import os
         from .identity import snapshot
@@ -103,8 +103,8 @@ def reserve(recipe, run_id, *, executable=None, python, auth_file=None, learner_
                 'recipe_sha256':recipe.sha256,'evaluation_seeds':seeds,'status':'reserved',
                 'backend':contract['backend'],
                 'python':str(python),'python_target':str(python_target),'python_sha256':hashlib.sha256(python.read_bytes()).hexdigest()}
-        if custom:
-            record['custom_runtime'] = custom_runtime
+        if radix:
+            record['radix_runtime'] = radix_runtime
         else:
             record.update(learner_executable=str(executable),
                           learner_sha256=hashlib.sha256(executable.read_bytes()).hexdigest())
@@ -158,12 +158,12 @@ def load_reserved(directory):
             if reservation['foundation_config']['core_source_identity'] != snapshot():
                 raise ValueError('runtime changed after Foundation reservation')
         executable_fields = [('python','python_sha256')]
-        if recipe.contract['backend'] == 'custom':
+        if recipe.contract['backend'] == 'radix':
             import sys
-            from .backends.custom.transport import runtime_identity
+            from .backends.radix.transport import runtime_identity
             if (Path(sys.executable).absolute() != Path(reservation['python'])
-                    or reservation['custom_runtime'] != runtime_identity(recipe.contract, reservation['python'], root)):
-                raise ValueError('reserved custom runtime changed')
+                    or reservation['radix_runtime'] != runtime_identity(recipe.contract, reservation['python'], root)):
+                raise ValueError('reserved radix runtime changed')
         else:
             executable_fields.insert(0, ('learner_executable', 'learner_sha256'))
         for field,key in executable_fields:

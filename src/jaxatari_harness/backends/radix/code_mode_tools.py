@@ -1,4 +1,4 @@
-"""The tools behind Codex 0.160's code mode in the custom learner: the nested tools a script calls
+"""The tools behind Codex 0.160's code mode in the radix harness: the nested tools a script calls
 through `codex-code-mode-host`, and the direct tools `wait`, `clock.sleep` and
 `request_user_input_async`.
 

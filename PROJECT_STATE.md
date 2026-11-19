@@ -69,12 +69,12 @@ that uses each of these qualifies it.
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10),
-  [custom learner](docs/framework/07-custom-learner.md)). The default
+  [radix harness](docs/framework/07-radix-learner.md)). The default
   `codex-0.160` profile behaves like Codex 0.160 for `gpt-6.1-sol` (code mode
   through the pinned `codex-code-mode-host`, `apply_patch` through the pinned
   Codex, Codex's request format, retries and limits); `codex-0.160-direct`
   offers the direct tools. The
-  [custom S1/S2 block-one study](research/jaxatari/studies/custom-s1-s2-20261118/README.md)
+  [radix S1/S2 block-one study](research/jaxatari/studies/custom-s1-s2-20261118/README.md)
   runs the eight block-one cells with it; each frozen policy is evaluated on a
   GitHub Linux runner right after its learner. Not yet exercised live: HTTPS
   fallback, 401 recovery and reconnecting after a dropped connection.
@@ -84,7 +84,7 @@ that uses each of these qualifies it.
   (`c2b31776`). Linux-vs-macOS scoring parity with the Codex reference
   evaluations is unchecked. See the study README.
   Running from 19 November: S1 free-tools learners for Frostbite, Donkey Kong
-  and King Kong, Codex reference and custom, two learners in parallel
+  and King Kong, Codex reference and radix, two learners in parallel
   ([s1-free-games-20261119](research/jaxatari/studies/s1-free-games-20261119/README.md)).
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is

@@ -97,7 +97,7 @@ class _Delay:
         return True if time.monotonic() >= self.end else None
 
 
-class CustomBackend:
+class RadixBackend:
     def __init__(self, python, forbidden_paths, *, registration=None, transport=None):
         self.python = Path(python).absolute()
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
@@ -115,7 +115,7 @@ class CustomBackend:
         self.transport.prepare()
         capsule, private = capsule.resolve(), private.resolve()
         if sys.platform != 'darwin':
-            raise ValueError('Custom learner requires macOS Seatbelt')
+            raise ValueError('Radix harness requires macOS Seatbelt')
         identity = python_identity(self.python)
         targets = self.forbidden_paths
         if not self.synthetic:
@@ -140,7 +140,7 @@ class CustomBackend:
         patcher = apply_patch.executable_identity() if codex else None
         host = code_mode_host.host_identity() if context.code_mode(recipe.contract) else None
         entry = apply_patch.install_entry_point(private, patcher['path']) if codex else None
-        profile = private / 'custom-learner.sb'
+        profile = private / 'radix-learner.sb'
         profile.write_text(sandbox_profile(capsule, identity, pty=codex,
                                            executables=(patcher['path'], str(entry)) if patcher else ()))
         self.host_profile = None
@@ -155,7 +155,7 @@ class CustomBackend:
             while (result := probe.poll()) is None:
                 time.sleep(.005)
             if result['exit_code'] != 0 or result['captured'] != b'sandbox probe ok\n':
-                raise RuntimeError('custom public Python, protected-path or network preflight failed')
+                raise RuntimeError('radix public Python, protected-path or network preflight failed')
         finally:
             if probe is not None:
                 probe.close('probe_cleanup')
@@ -173,11 +173,11 @@ class CustomBackend:
         capsule, private = capsule.resolve(), private.resolve()
         prepared, self.prepared = self.prepared, None
         if prepared is None or prepared[:3] != (recipe.sha256, capsule, private):
-            raise RuntimeError('matching CustomBackend.prepare is required before learning')
+            raise RuntimeError('matching RadixBackend.prepare is required before learning')
         _, _, _, profile, profile_hash, identity = prepared
         contract, limits = recipe.contract, recipe.contract['learner_limits']
         if sha(profile) != profile_hash:
-            raise ValueError('custom learner sandbox profile changed')
+            raise ValueError('radix harness sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
         codex = context.learner_tools(contract) is not None
@@ -252,7 +252,7 @@ class CustomBackend:
                     history.extend(items)
                     since = len(history)
                     if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
-                        raise ValueError('custom learner tool runtime changed')
+                        raise ValueError('radix harness tool runtime changed')
                     if self.mode == 'code':
                         reason, delivered = self._code(name, payload, call_id, attempt, transcript, broker)
                     elif codex:
@@ -276,7 +276,7 @@ class CustomBackend:
             self._close_sessions()
             self.transport.close()
         submission = broker.finish_request
-        broker._telemetry_event('custom_learner_stopped', admission=terminal, boundary='coordinator_run',
+        broker._telemetry_event('radix_stopped', admission=terminal, boundary='coordinator_run',
             stop_reason=reason, correlation={'attempt': attempt})
         write_json(private / 'learner-status.json', {'state': 'finished', 'stop_reason': reason,
             'attempts': attempt, 'deadline_reached': reason == 'wall_deadline',
@@ -337,7 +337,7 @@ class CustomBackend:
         response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'attempt': try_number}
+        correlation = {'request_id': f'radix-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
         # request record fixes the logical full request by size and digest.
         transcript.append('model_request', attempt=attempt, try_number=try_number, correlation=correlation,
@@ -427,12 +427,12 @@ class CustomBackend:
         `request_user_input_async` (`code_mode_tools.py`)."""
         transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'tool_call_id': call_id}
+        correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=payload)
-        broker._telemetry_event('custom_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
         if time.time() >= broker.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         self.nested_context = (transcript, attempt, call_id)
@@ -450,7 +450,7 @@ class CustomBackend:
             delivered = str(error)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
                           model_history_output=delivered)
-        broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=None, stop_reason=stop or record.get('status'))
         return stop, delivered
 
@@ -515,12 +515,12 @@ class CustomBackend:
         every session ends at an accepted submission, the wall deadline or the end of the run."""
         transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'tool_call_id': call_id}
+        correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=arguments)
-        broker._telemetry_event('custom_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
         if time.time() >= broker.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         stop, raw, record = None, b'', {}
@@ -535,7 +535,7 @@ class CustomBackend:
             delivered, stop, raw, record = self._exec_call(name, arguments, call_id, broker)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
                           captured_b64=encoded_payload(raw[:4 * 1024**2]), model_history_output=delivered)
-        broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=record.get('exit_code'), stop_reason=stop or record.get('stop'))
         return stop, delivered
 
@@ -565,12 +565,12 @@ class CustomBackend:
         # twice over when the delivered JSON string is recorded in JSONL.
         transcript.require(payload_room(limits['tool_output_bytes']) + 12 * limits['tool_output_bytes'] + 2048)
         lease = broker._admit_telemetry(2)
-        correlation = {'request_id': f'custom-model-{attempt}', 'tool_call_id': call_id}
+        correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id)
-        broker._telemetry_event('custom_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
         if time.time() >= broker.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         pending = CapsuleCommand(capsule, profile, command, seconds=limits['tool_seconds'],
@@ -586,6 +586,6 @@ class CustomBackend:
         delivered = context.wire(shown).decode() if stop is None else None
         transcript.append('tool_result', attempt=attempt, call_id=call_id, **result,
                           captured_b64=encoded_payload(captured), model_history_output=delivered)
-        broker._telemetry_event('custom_tool_closed', admission=lease, boundary='coordinator_run',
+        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=result['exit_code'], stop_reason=result['reason'])
         return stop, delivered
