@@ -13,16 +13,15 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
     repository = Path(repository).resolve()
     if (repository / MANIFEST).is_file():
         available(repository)
-        if reserved is not None:
-            row = json.loads((Path(reserved) / 'reservation.json').read_text())
-            if Path(row['source_package']['path']).resolve() != repository:
-                raise ValueError('Execution must use its reserved runtime')
         return False
     root = storage.install_root(repository)
     if reserved is not None:
         row = json.loads((Path(reserved) / 'reservation.json').read_text())
         if 'source_package' not in row:
             raise ValueError('Historical reservations are not adopted by the new launcher')
+    if reserved is not None and tag is None:
+        # Default: the reserving package. `--package TAG` executes with another one;
+        # `assessments._execute` then checks that it plays the same evaluation.
         source = Path(row['source_package']['path']).resolve()
         if not source.is_relative_to((root / '.local').resolve()):
             raise ValueError('Reserved source is outside this installation')
@@ -30,7 +29,7 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
     else:
         source, _ = select(root, tag)
     from .installation import framework_environment
-    if reserved is not None: python = row['python']
+    if reserved is not None and tag is None: python = row['python']
     selected_python = Path(python).absolute() if python else root / '.venv/bin/python'
     if not selected_python.is_file():
         if python: raise ValueError('Selected Python unavailable')

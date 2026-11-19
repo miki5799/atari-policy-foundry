@@ -2,7 +2,7 @@
 
 Only the episodes move. The local installation keeps the reservation, seed
 consumption, status and run record (`assessments.execute`). The runner checks
-out the reserved source commit, syncs the same `uv.lock`, refuses to start
+out the executing package's source commit, syncs the same `uv.lock`, refuses to start
 unless its sprite assets equal the local ones, and plays the reserved seeds with
 the unchanged `SubprocessFinalEvaluator` and Seatbelt policy worker. The
 interpreter build and the host differ and are recorded in `result['host']`.
@@ -104,6 +104,8 @@ class GitHubEvaluator:
         if not (directory / 'reservation.json').is_file():
             directory = directory.parent.parent
         record = json.loads((directory / 'reservation.json').read_text())
+        from .preparation import qualified_source
+        commit = qualified_source()[1]  # the executing package's source plays the episodes
         root = storage.install_root()
 
         def gh(*args, **kwargs):
@@ -126,7 +128,7 @@ class GitHubEvaluator:
             payload = build_job_bundle(recipe, frozen, seeds)
             existing = {r['databaseId'] for r in remote_runs(50)}
             gh('workflow', 'run', WORKFLOW, '--ref', self.ref, '-f', 'evaluation=' + record['run_id'],
-               '-f', 'commit=' + record['source_commit'], '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
+               '-f', 'commit=' + commit, '-f', 'runner=' + self.runner, '-f', 'job=' + payload)
             while run is None:
                 time.sleep(5)
                 runs = remote_runs(50)
@@ -159,6 +161,7 @@ class ColabEvaluator:
         output = Path(output)
         directory = output.parent if (output.parent / 'reservation.json').is_file() else output.parent.parent
         record = json.loads((directory / 'reservation.json').read_text())
+        from .preparation import qualified_source
         payload = build_job_bundle(recipe, frozen, seeds)
         remote_info = {'provider': 'colab', 'runtime': self.runtime, 'job_id': record['run_id']}
         storage.atomic_json(directory / 'private/remote.json', remote_info)
@@ -167,7 +170,7 @@ class ColabEvaluator:
             script.write_text(
                 f"#!/usr/bin/env bash\nset -euo pipefail\n"
                 f"git clone https://github.com/miki5799/atari-policy-foundry.git /tmp/apf && cd /tmp/apf\n"
-                f"git checkout {record['source_commit']}\n"
+                f"git checkout {qualified_source()[1]}\n"
                 f"uv sync --locked\n"
                 f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/install-sprites\n"
                 f".venv/bin/python scripts/check_isolation.py\n"
