@@ -98,6 +98,9 @@ def build(repository, commit, output):
              'configs/learners/', 'configs/scaffolds/templates/')
     paths = {name for name in tree if name.startswith(roots) and '__pycache__' not in name}
     paths.update(('tools/run.py', 'tools/evaluate.py', 'pyproject.toml', 'uv.lock'))
+    has_siwc = 'tools/siwc.py' in tree
+    if has_siwc:
+        paths.add('tools/siwc.py')
     if not {'configs/methods/catalog.json', 'src/jaxatari_harness/tool_offers.py'} & paths:
         raise ValueError('Source does not implement the consolidated runtime contract')
     for name in paths:
@@ -130,9 +133,11 @@ def build(repository, commit, output):
                 records[name] = {'bytes': len(data), 'sha256': _sha(data), 'mode': mode}
         if set(records) != paths:
             raise ValueError('Git export omitted selected files')
+        dependencies = ['Python environment synced from the included uv.lock', 'JAXAtari sprite assets', 'selected learner executable']
+        if has_siwc:
+            dependencies.append('custom backend: isolated SIWC setup environment pinned in siwc-requirements.txt')
         manifest = {'schema': SCHEMA, 'source_commit': exact,
-                    'files': records,
-                    'external_dependencies': ['Python environment synced from the included uv.lock', 'JAXAtari sprite assets', 'selected learner executable']}
+                    'files': records, 'external_dependencies': dependencies}
         manifest_data = _json_bytes(manifest)
         (staging / MANIFEST).write_bytes(manifest_data)
         (staging / MANIFEST).chmod(0o444)

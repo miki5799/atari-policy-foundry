@@ -118,7 +118,8 @@ def upload_terminal(directory, reservation, *, repository=None):
     for path in sorted(root.rglob('*.gz')):
         relative = path.relative_to(root)
         if (path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root)
-                or LOCAL_ONLY_PARTS.intersection(relative.parts)):
+                or LOCAL_ONLY_PARTS.intersection(relative.parts)
+                or relative.as_posix() == 'private/custom-transcript.jsonl.gz'):
             continue
         # Only formats whose readers support the pinned remote locator.
         if not path.name.endswith(('.json.gz', '.jsonl.gz', '.sqlite.gz')):

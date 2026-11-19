@@ -11,11 +11,21 @@ import os
 from pathlib import Path
 import selectors
 import shlex
-import signal
 import subprocess
 import sys
 import time
 import uuid
+
+# The OpenCode plugin also invokes this file directly with a clean environment.
+if not __package__:
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from jaxatari_harness.backends.sandbox_tools import (
+    SEATBELT, kill_registered, observe_descendants, process_snapshot, sandbox_profile, tool_environment,
+)
+from jaxatari_harness.backends import sandbox_tools
+
 
 VERSION = "1.18.30"
 TOOL_OUTPUT_LIMIT = 2 * 1024 * 1024
@@ -35,70 +45,6 @@ def python_identity(python):
     if not value["version"].startswith("3.12."):
         raise ValueError("Existing selected Python 3.12 required")
     return value
-
-
-def sandbox_profile(capsule, identity):
-    capsule = Path(capsule).resolve(strict=True)
-    prefix = Path(identity["base_prefix"]).resolve(strict=True)
-    q = lambda p: json.dumps(str(p))
-    return "\n".join([
-        "(version 1)", "(deny default)",
-        "(allow process-exec)", "(allow process-fork)",
-        "(allow signal (target same-sandbox))", "(allow sysctl-read)",
-        "(allow process-info* (target same-sandbox))",
-        '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))',
-        '(allow file-map-executable)',
-        '(allow file-read-metadata)',
-        '(allow file-read* (literal "/"))',
-        '(allow file-read* (subpath "/System") (subpath "/private/var/db/dyld") (subpath "/usr/lib") (subpath "/bin") (subpath "/usr/bin"))',
-        '(allow file-read* (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))',
-        '(allow file-write* (literal "/dev/null"))',
-        f'(allow file-read* (subpath {q(prefix)}))',
-        f'(deny file-read* (subpath {q(prefix / "lib/python3.12/site-packages")}))',
-        f'(allow file-read* file-write* (subpath {q(capsule)}))',
-        '(deny network*)',
-    ]) + "\n"
-
-
-def tool_environment(capsule):
-    return {"PATH": str(Path(capsule) / ".python-bin") + ":/usr/bin:/bin",
-            "HOME": str(capsule), "TMPDIR": str(Path(capsule) / ".tmp"),
-            "LANG": "C.UTF-8", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-
-
-def process_snapshot():
-    rows=subprocess.check_output(["/bin/ps","-axo","pid=,ppid=,lstart="],text=True,
-                                 env={"PATH":"/usr/bin:/bin","LC_ALL":"C"},timeout=5)
-    return {int(parts[0]):{"parent":int(parts[1]),"birth":" ".join(parts[2:])}
-            for line in rows.splitlines() if len(parts:=line.split()) >= 7}
-
-
-def observe_descendants(record):
-    snapshot=process_snapshot()
-    identities=record.get("births",{})
-    live={int(pid) for pid,birth in identities.items()
-          if int(pid) in snapshot and snapshot[int(pid)]["birth"]==birth}
-    while True:
-        more={pid for pid,item in snapshot.items() if item["parent"] in live}
-        if more <= live: break
-        live |= more
-    record["pids"]=sorted(live)
-    record["births"]={str(pid):snapshot[pid]["birth"] for pid in live}
-    return record
-
-
-def kill_registered(record):
-    record=observe_descendants(dict(record))
-    # Verify each birth again immediately before signalling. A stale PID must
-    # never become authority over a newly created, unrelated host process.
-    for pid in sorted(record["pids"],reverse=True):
-        if pid <= 1 or pid == os.getpid(): continue
-        current=process_snapshot().get(pid)
-        if not current or current["birth"] != record["births"][str(pid)]: continue
-        try: os.kill(pid,signal.SIGKILL)
-        except ProcessLookupError: pass
-    # Each group member observed above was killed by verified identity. Avoid
-    # killpg on an old numeric group ID after its leader exits or is reused.
 
 
 def cleanup_tools(manifest):
@@ -136,11 +82,12 @@ def execute_tool(descriptor, request):
     profile = Path(descriptor["profile"])
     if sha(profile) != descriptor["profile_sha256"]:
         raise RuntimeError("sandbox profile changed")
-    if sha(__file__) != descriptor["adapter_sha256"]:
+    if (sha(__file__) != descriptor["adapter_sha256"]
+            or sha(sandbox_tools.__file__) != descriptor["sandbox_tools_sha256"]):
         raise RuntimeError("trusted adapter changed")
     start = time.monotonic()
     process = subprocess.Popen(
-        ["/usr/bin/sandbox-exec", "-f", str(profile), "/bin/sh", "-c", command],
+        [SEATBELT, "-f", str(profile), "/bin/sh", "-c", command],
         cwd=descriptor["capsule"], env=tool_environment(descriptor["capsule"]),
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         start_new_session=True, close_fds=True)
@@ -246,6 +193,7 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
     profile.write_text(sandbox_profile(capsule, identity))
     descriptor = {"capsule":str(capsule),"profile":str(profile),"profile_sha256":sha(profile),
                   "adapter":str(Path(__file__).resolve()),"adapter_sha256":sha(__file__),
+                  "sandbox_tools_sha256":sha(sandbox_tools.__file__),
                   "identity":identity,"tool_trace_dir":str(host/"tool-traces"),"active_tools_dir":str(host/"active-tools")}
     descriptor_path = host/"transport.json"
     descriptor_path.write_text(json.dumps(descriptor,indent=2)+"\n")
@@ -278,7 +226,7 @@ def prepare(capsule, python, opencode, host, *, model="openai/gpt-5.6-sol", effo
                 "opencode_sha256":sha(executable),"host":str(host),"capsule":str(capsule),
                 "identity":identity,"environment":clean_host_environment(host,config_path),
                 "config":str(config_path),"descriptor":str(descriptor_path),"expected_tools":tools,
-                "files":{str(p):sha(p) for p in (profile,descriptor_path,plugin_path,config_path,Path(__file__),Path(identity["executable"]),Path(__file__).with_name("plugin.mjs"),Path(__file__).with_name("request_audit.mjs"))}}
+                "files":{str(p):sha(p) for p in (profile,descriptor_path,plugin_path,config_path,Path(__file__),Path(sandbox_tools.__file__),Path(identity["executable"]),Path(__file__).with_name("plugin.mjs"),Path(__file__).with_name("request_audit.mjs"))}}
     if extra_plugin:
         manifest["files"][str(extra_plugin)] = sha(extra_plugin)
     (host/"adapter-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")

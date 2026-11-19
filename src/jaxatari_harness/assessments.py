@@ -50,6 +50,22 @@ def _policy(run):
     return original, policy, freeze['policy_sha256']
 
 
+def learner_outcome(run):
+    """The outcome class of the learner run that froze the evaluated policy
+    (`autonomous.frozen_outcome_class`); None for freezes without completion records."""
+    from .autonomous import frozen_outcome_class
+    return frozen_outcome_class(_read(Path(run) / 'private/frozen/freeze.json'))
+
+
+def official_score(result):
+    """The analysis-time inclusion rule: the primary mean of a complete held-out panel whose
+    learner run did not fail; None otherwise. A policy frozen after a failed learner run
+    (`learner_outcome: failed`) may be evaluated, but only as a diagnostic."""
+    if result.get('learner_outcome') == 'failed' or not result.get('held_out'):
+        return None
+    return result['scoring']['primary_mean']
+
+
 def reserve(config, run, evaluation_id, *, python):
     config = validate_evaluation(config)
     root, commit = qualified_source()
@@ -57,6 +73,9 @@ def reserve(config, run, evaluation_id, *, python):
     if not run.is_relative_to((root / '.runs').resolve()):
         raise ValueError('parent must be retained in this installation')
     original, policy, policy_hash = _policy(run)
+    if learner_outcome(run) == 'failed':
+        print('note: the learner run failed; this evaluation is diagnostic only (learner_outcome: failed) '
+              'and excluded from official comparisons', file=sys.stderr)
     from .identity import snapshot
     identity = snapshot()  # the evaluator environment must match uv.lock
     # Evaluate on the simulator the parent learned with; other dependency changes do not block.
@@ -114,6 +133,34 @@ def reserve(config, run, evaluation_id, *, python):
         storage.atomic_json(directory / 'private/status.json', {'state': 'reserved'})
         run_metadata.register_evaluation(recipe, record, directory, state='reserved', repository=root)
     return directory
+
+
+def incomplete(root=None):
+    """Evaluations without an official full-panel score: failed, interrupted or still running
+    attempts and panels scored `completed_with_limitations` (no primary mean). Each is retried on
+    its reserved seeds, policy and configuration by `tools/evaluate.py execute DIRECTORY`; a
+    subset mean is never promoted."""
+    root = Path(root) if root is not None else storage.install_root()
+    rows = []
+    for path in sorted((root / '.runs').glob('*/*/reservation.json')):
+        record = _read(path)
+        if record.get('kind') != 'evaluation':
+            continue
+        directory = path.parent
+        status = _read(directory / 'private/status.json') if (directory / 'private/status.json').is_file() else {}
+        result = _read(directory / 'private/result.json') if (directory / 'private/result.json').is_file() else {}
+        scoring = result.get('scoring', {})
+        if status.get('state') == 'completed' and (scoring.get('primary_mean') is not None or not result.get('held_out')):
+            continue
+        attempts = _read(directory / 'private/attempts.json') if (directory / 'private/attempts.json').is_file() else []
+        runner = next((a['remote'].get('runner') for a in reversed(attempts) if isinstance(a.get('remote'), dict)), None)
+        if runner is None and (directory / 'private/remote.json').is_file():
+            runner = _read(directory / 'private/remote.json').get('runner')
+        rows.append({'run_id': record['run_id'], 'directory': str(directory), 'state': status.get('state'),
+                     'valid_n': scoring.get('valid_n'), 'panel_size': len(record['evaluation_seeds']),
+                     'attempts': len(attempts), 'error': status.get('message'),
+                     'retry': 'tools/evaluate.py execute ' + str(directory) + (' --remote ' + runner if runner else '')})
+    return rows
 
 
 def _archive_prior_attempt(directory, attempts):
@@ -246,8 +293,9 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         result['held_out'] = held_out
         if not held_out:
             result['scoring']['primary_mean'] = None
+        outcome = learner_outcome(record['parent'])
         result.update(starts=start_conditions(recipe['contract'], record['evaluation_seeds']),
-                      policy_sha256=policy_hash,
+                      policy_sha256=policy_hash, learner_outcome=outcome, diagnostic_only=outcome == 'failed',
                       attempt=attempt_entry['attempt'], attempt_id=attempt_entry['attempt_id'])
         state = result.get('status', 'completed')
         storage.atomic_json(attempt_dir / 'result.json', result)

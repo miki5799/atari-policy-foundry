@@ -64,6 +64,9 @@ class Broker:
                 or telemetry.resource.private != self.private):
             raise ValueError("Foundation telemetry requires its matching lifecycle-owned bounded writer")
         self.finish_request = None
+        self.before_submission = None
+        self.learner_checkpoint = None
+        self.mailbox_tool_call = None
         self.train_origins = {}
         autonomous = self.contract["controller"] == "autonomous"
         self.rpc = operations(self.contract)
@@ -380,6 +383,8 @@ class Broker:
         result = self.evaluations.submit(request, request_id, synchronous=True)
         token = result["job"]
         while token in self.evaluations.jobs:
+            if self.learner_checkpoint is not None:
+                self.learner_checkpoint()
             self.evaluations.pump()
             if token in self.evaluations.jobs:
                 time.sleep(.001)
@@ -392,6 +397,8 @@ class Broker:
         with self.budget_lock:
             self.finish_request = {"request_id": rid}
             self.evaluations.stop("learning policy submitted")
+        if self.before_submission is not None:
+            self.before_submission()
         self.finish_request["policy_error"] = completion.stage_policy(
             self.capsule, self.private / "submitted-policy", policy_contract=self.contract["policy_format"])
         self.event({"type": "policy_submitted", "request": rid})
@@ -457,7 +464,12 @@ class Broker:
                 slots = self._settlement_slots(request)
                 if slots:
                     self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
-                self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation={"request_id": rid})
+                correlation = {"request_id": rid}
+                labels = {}
+                if self.mailbox_tool_call is not None:
+                    correlation["tool_call_id"] = self.mailbox_tool_call
+                    labels["correlation_status"] = "observed_during_tool"
+                self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation=correlation, **labels)
                 storage.ensure_database_capacity(self.private, self.storage_contract)
                 # Retain bounded dispatch labels, never request bodies or policy sources.
                 def label(value):

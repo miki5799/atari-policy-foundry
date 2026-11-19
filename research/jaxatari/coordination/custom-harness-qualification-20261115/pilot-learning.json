@@ -1,0 +1,21 @@
+{
+  "task": {"game": "seaquest"},
+  "learner": {
+    "backend": "custom",
+    "model": "gpt-6.1-sol",
+    "reasoning": "low",
+    "limits": {
+      "requests": 20,
+      "request_bytes": 262144,
+      "response_bytes": 65536,
+      "tool_seconds": 12,
+      "tool_output_bytes": 16384,
+      "transcript_bytes": 8388608
+    }
+  },
+  "tools": "free",
+  "starts": {"train": 1, "validation_panels": 0},
+  "tests": {"mode": "async", "frames": 4000},
+  "objective": {"metric": "horizon_return", "frames": 4000},
+  "budget": {"seconds": 300, "frames": 16000}
+}

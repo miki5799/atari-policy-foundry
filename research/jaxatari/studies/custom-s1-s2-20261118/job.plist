@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/mikaelhailu</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>Label</key>
+	<string>local.atari-foundry.custom-s1-s2-20261118</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python</string>
+		<string>-u</string>
+		<string>-B</string>
+		<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/schedule/scheduler.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/launch.error.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/launch.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror</string>
+</dict>
+</plist>

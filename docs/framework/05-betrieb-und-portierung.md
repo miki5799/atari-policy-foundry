@@ -77,8 +77,12 @@ python3 tools/run.py execute /ABSOLUTER/PFAD/ZUM/RUN
 Alternativ verbindet `start` Reservierung und Ausführung. `--learner` wählt die
 Executable, `--python` den Simulator-/Evaluatorinterpreter, `--auth-file`
 Authentifizierung für OpenCode oder externe Suche, `--learner-auth-home` die
-Foundation-Authentifizierungsumgebung. Die Standardauswahl der Executable erfolgt
-über den Backendnamen im `PATH`. Run-IDs sind 3–80 Zeichen lang, beginnen mit
+Foundation-Authentifizierungsumgebung. Ohne `--learner` verwendet Codex die
+gepinnte Projektinstallation in `.local/codex/` der Installationswurzel
+(`scripts/install_codex.sh`, derzeit 0.160.0), nie eine Codex-Executable im `PATH`
+oder die der Desktop-App; OpenCode wird über den Backendnamen im `PATH` gefunden.
+[Custom](07-custom-learner.md) nimmt keine Executable an und verwendet den
+reservierten Python-Interpreter. Run-IDs sind 3–80 Zeichen lang, beginnen mit
 einem kleinen Buchstaben oder einer Ziffer und enthalten nur diese sowie `-`.
 
 Reservierungen binden Quelle, Rezept und Executables. `execute` ist kein
@@ -98,7 +102,9 @@ Auch hier gibt es `start` als Kombination. Mit `--remote ubuntu-24.04` oder
 `--remote macos-15` spielen `start` und `execute` die Episoden auf einem
 GitHub-Runner; Reservierung, Seeds und Ergebnis bleiben lokal
 ([Remote-Evaluation](../SETUP.md#remote-evaluation-github-actions)). Bewertet wird die überprüfte
-Freezequelle des Elternlaufs. Eine separate Evaluation ist kein nachträglicher
+Freezequelle des Elternlaufs. `tools/evaluate.py incomplete` listet Evaluationen
+ohne offiziellen Score (fehlgeschlagen, abgebrochen oder `completed_with_limitations`)
+mit dem Befehl, der dasselbe reservierte Panel erneut spielt. Eine separate Evaluation ist kein nachträglicher
 Lernerfolg und keine Policyänderung. Ihre Startverteilung muss zum Erkenntnisziel
 passen: frische Starts für neue Messungen, Development nur für entsprechend
 gekennzeichnete Diagnostik.

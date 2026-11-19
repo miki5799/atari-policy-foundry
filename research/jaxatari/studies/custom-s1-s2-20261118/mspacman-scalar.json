@@ -1,0 +1,18 @@
+{
+  "task": {
+    "game": "mspacman"
+  },
+  "learner": {
+    "backend": "custom",
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh"
+  },
+  "tools": "policy-tests",
+  "tests": {
+    "mode": "sync"
+  },
+  "feedback": "scalar",
+  "objective": {
+    "metric": "episode_return"
+  }
+}
