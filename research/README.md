@@ -23,10 +23,10 @@ replication and analysis, not on a contract's stated intent.
   S1/S2 contract and its scheduler. Running and queued work reads these paths, so
   they stay where they are while the study runs.
 - **Exploratory October studies.** `studies/experiment-design-v1/`,
-  `fixed-seed0-v1/` and `seedbreadth-access-v1/` hold the contracts, launch
-  records and selected analyses of the October 2026 A3.2-era cohorts (one
-  learner per cell). Migrated run recipes in `.runs/` cite their `CONTRACT.json`
-  paths as provenance, so these directories keep their paths.
+  `fixed-seed0-v1/` and `seedbreadth-access-v1/` hold the contracts and launch
+  records of the October 2026 A3.2-era cohorts (one learner per cell). Migrated
+  run recipes in `.runs/` cite their `CONTRACT.json` and launcher paths as
+  provenance, so these directories keep their paths.
 - **Evaluations.** The frozen-policy mod-transfer records: Kangaroo (complete
   on 27 October) and the Frostbite / Ms. Pac-Man campaign of 27 October, whose
   outstanding groups the remote campaign of 17 November completed; cells
@@ -51,4 +51,8 @@ Older preparation and coordination records, launch notes and implementation
 snapshots were removed on 16 November 2026, the October harness programme's
 analyses and development notes, and the Seaquest policy-structure analysis
 on 17 November 2026 (their lessons are in
-[EXPLORATORY_LESSONS](../docs/EXPLORATORY_LESSONS.md)); they remain in Git history (published `main` before that date).
+[EXPLORATORY_LESSONS](../docs/EXPLORATORY_LESSONS.md)), and the October
+study raw analyses and recovery dumps, superseded custom-harness probe logs
+and one-off launchers, overtaken proposals (`external-compute-20261028`,
+`study-roadmap-20261115`) and raw/workbook-build intermediates under
+`atari-paper-scores-20260928/` on 19 November 2026; all remain in Git history.
