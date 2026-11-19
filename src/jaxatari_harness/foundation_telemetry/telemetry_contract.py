@@ -30,7 +30,7 @@ def identity(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def profile(frames, *, log_bytes=None, event_slots=None, streams=32, custom_transcript_bytes=None):
+def profile(frames, *, log_bytes=None, event_slots=None, streams=32, radix_transcript_bytes=None):
     if type(frames) is not int or frames <= 0:
         raise ValueError("Positive native-frame budget required")
     # Event volume follows learner activity over wall time, not frames: a 100K-frame,
@@ -51,17 +51,17 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32, custom_tran
         "admission":"conservative-nonrefundable-worst-case-event-slots",
         "write_failure":"terminal-poison-preserve-accounted-effects",
         "disk_admission":"conservative-current-free-space-not-exclusive-reservation"}
-    if custom_transcript_bytes is not None:
-        if type(custom_transcript_bytes) is not int or not 4096 <= custom_transcript_bytes <= 512*MiB:
-            raise ValueError("Explicit bounded custom learner transcript bytes required")
-        selected["custom_transcript_bytes"] = custom_transcript_bytes
+    if radix_transcript_bytes is not None:
+        if type(radix_transcript_bytes) is not int or not 4096 <= radix_transcript_bytes <= 512*MiB:
+            raise ValueError("Explicit bounded radix harness transcript bytes required")
+        selected["radix_transcript_bytes"] = radix_transcript_bytes
     return selected
 
 
 def validate_contract(selected, frames):
     if not isinstance(selected, dict) or selected != profile(frames, log_bytes=selected.get("log_bytes"),
             event_slots=selected.get("event_slots"), streams=selected.get("streams"),
-            custom_transcript_bytes=selected.get("custom_transcript_bytes")):
+            radix_transcript_bytes=selected.get("radix_transcript_bytes")):
         raise ValueError("Telemetry contract differs from its explicit bounded profile")
     return selected
 
@@ -100,13 +100,13 @@ def ensure_disk(private, selected, storage_config):
         used_native = path.stat().st_size if path.exists() else 0
         if used_native > selected[key]: raise TelemetryQuotaError("Native telemetry byte ceiling exceeded")
         native_remaining += selected[key]-used_native
-    if "custom_transcript_bytes" in selected:
-        transcript = private / "custom-transcript.jsonl"
+    if "radix_transcript_bytes" in selected:
+        transcript = private / "radix-transcript.jsonl"
         if transcript.is_symlink() or (transcript.exists() and not transcript.is_file()):
-            raise TelemetryQuotaError("Custom transcript alias refused")
-        remaining = selected["custom_transcript_bytes"] - (transcript.stat().st_size if transcript.exists() else 0)
+            raise TelemetryQuotaError("Radix transcript alias refused")
+        remaining = selected["radix_transcript_bytes"] - (transcript.stat().st_size if transcript.exists() else 0)
         if remaining < 0:
-            raise TelemetryQuotaError("Custom transcript byte ceiling exceeded")
+            raise TelemetryQuotaError("Radix transcript byte ceiling exceeded")
         native_remaining += remaining
     required = (max(0, storage_config["database_bytes"]-db_used) + db_reserve
         + native_remaining + selected["log_bytes"]-used + selected["control_bytes"])

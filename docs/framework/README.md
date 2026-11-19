@@ -48,7 +48,7 @@ Bedingungen; eine belastbare Vergleichsstudie muss der Forscher weiterhin planen
 | Resultate richtig interpretieren | [04 Ausführung und Evidenz](04-ausfuehrung-und-evidenz.md) |
 | Ein erstes Experiment portieren | [05 Betrieb und Portierung](05-betrieb-und-portierung.md) |
 | Den Code erweitern oder prüfen | [06 Codekarte](06-codekarte.md) |
-| Ein Backend für kontrollierte Learner-Studien einsetzen | [07 Custom Learner](07-custom-learner.md) |
+| Ein Backend für kontrollierte Learner-Studien einsetzen | [07 Radix](07-radix-learner.md) |
 
 Jedes Kapitel nennt die maßgeblichen Quellmodule. Der
 [Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)

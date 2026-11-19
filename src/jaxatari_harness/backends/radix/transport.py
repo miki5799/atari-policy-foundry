@@ -21,12 +21,12 @@ import time
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from jaxatari_harness.backends.custom.siwc import (
+from jaxatari_harness.backends.radix.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
-from jaxatari_harness.backends.custom import metadata, wsclient
-from jaxatari_harness.backends.custom.context import wire
-from jaxatari_harness.backends.custom.events import STREAM_IDLE_SECONDS, provider_error, scan
+from jaxatari_harness.backends.radix import metadata, wsclient
+from jaxatari_harness.backends.radix.context import wire
+from jaxatari_harness.backends.radix.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
 HOST = 'api.openai.com'
@@ -91,7 +91,7 @@ def runtime_identity(contract, python, repository):
     from ..learner_runtime import python_identity, sha
     from ..sandbox_tools import SEATBELT
     if sys.platform != 'darwin':
-        raise ValueError('Custom learner requires macOS Seatbelt')
+        raise ValueError('Radix harness requires macOS Seatbelt')
     home = account_home()
     if home.is_relative_to(repository):
         raise AccountError('SIWC credentials must be outside the Foundry installation')

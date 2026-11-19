@@ -32,7 +32,7 @@ def main(games):
     if codex.is_file():
         print(f'pinned Codex {VERSION} found at', codex)
     else:
-        print(f'pinned Codex {VERSION} missing (needed for Codex and custom learners): run scripts/install_codex.sh')
+        print(f'pinned Codex {VERSION} missing (needed for Codex and radix harnesss): run scripts/install_codex.sh')
 
 
 if __name__ == '__main__':

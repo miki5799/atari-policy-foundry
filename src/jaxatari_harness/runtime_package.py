@@ -135,7 +135,7 @@ def build(repository, commit, output):
             raise ValueError('Git export omitted selected files')
         dependencies = ['Python environment synced from the included uv.lock', 'JAXAtari sprite assets', 'selected learner executable']
         if has_siwc:
-            dependencies.append('custom backend: isolated SIWC setup environment pinned in siwc-requirements.txt')
+            dependencies.append('radix backend: isolated SIWC setup environment pinned in siwc-requirements.txt')
         manifest = {'schema': SCHEMA, 'source_commit': exact,
                     'files': records, 'external_dependencies': dependencies}
         manifest_data = _json_bytes(manifest)

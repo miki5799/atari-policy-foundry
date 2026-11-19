@@ -18,7 +18,7 @@ import json
 import uuid
 
 ORIGINATOR = 'atari_policy_foundry'
-USER_AGENT = 'atari-policy-foundry-custom-learner/1'
+USER_AGENT = 'atari-policy-foundry-radix/1'
 TURN_STATE = 'x-codex-turn-state'
 TURN_STATE_BYTES = 16 * 1024  # a longer server token is ignored
 

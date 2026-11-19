@@ -1,7 +1,7 @@
 """Codex's argument parsing errors for function tools (`parse_arguments` in codex-rs
 `core/src/tools/handlers/mod.rs`: `failed to parse function arguments: {serde_json error}`).
 
-Restates serde_json's messages for the argument structs of the custom learner's tools (codex-rs
+Restates serde_json's messages for the argument structs of the radix harness's tools (codex-rs
 0.160.0, Apache-2.0, see `LICENSE-codex`; modified): unknown fields are ignored unless the struct
 denies them, the first ill-typed member in input order fails, missing required fields are
 reported at the end of the object. Positions are those of the parsed text: the model's own

@@ -31,9 +31,9 @@ def sandbox_profile(capsule, identity, *, pty=False, executables=()):
         f'(deny file-read* (subpath {q(prefix / "lib/python3.12/site-packages")}))',
         f'(allow file-read* file-write* (subpath {q(capsule)}))',
         '(deny network*)',
-        # Pseudo-terminals for unified exec sessions with `tty: true` (custom codex-0.160 profile).
+        # Pseudo-terminals for unified exec sessions with `tty: true` (radix codex-0.160 profile).
         *(['(allow file-read* file-write* file-ioctl (regex #"^/dev/ttys[0-9]+$"))'] if pty else []),
-        # Pinned tool executables outside the capsule (custom codex-0.160 profile: Codex's apply_patch).
+        # Pinned tool executables outside the capsule (radix codex-0.160 profile: Codex's apply_patch).
         *[f'(allow file-read* (literal {q(path)}))' for path in executables],
     ]) + "\n"
 
@@ -211,7 +211,7 @@ PS_SECONDS, PS_TRIES = 10, 3
 
 def _process_rows():
     # A loaded host can take over a second to list processes; a slow listing is retried, never fatal
-    # on its first timeout (a 1 s limit failed a live custom learner, issue #26 F2).
+    # on its first timeout (a 1 s limit failed a live radix harness, issue #26 F2).
     for attempt in range(PS_TRIES):
         try:
             rows = subprocess.check_output(["/bin/ps", "-axo", "pid=,ppid=,uid=,pgid=,stat="], text=True,

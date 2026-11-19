@@ -1,4 +1,4 @@
-"""Synthetic provider and simulator through the registered custom learner path."""
+"""Synthetic provider and simulator through the registered radix harness path."""
 import base64
 import hashlib
 import json
@@ -14,9 +14,9 @@ from unittest.mock import patch
 
 from jaxatari_harness import assessments, completion, preparation, storage
 from jaxatari_harness.autonomous import AutonomousRun
-from jaxatari_harness.backends.custom import context, siwc
-from jaxatari_harness.backends.custom.backend import CustomBackend
-from jaxatari_harness.backends.custom.transport import Exchange
+from jaxatari_harness.backends.radix import context, siwc
+from jaxatari_harness.backends.radix.backend import RadixBackend
+from jaxatari_harness.backends.radix.transport import Exchange
 from jaxatari_harness.backends.factory import build_backend
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.execution import execute
@@ -30,7 +30,7 @@ CONTINUATION = {'type': 'reasoning', 'id': 'rs_fixture', 'summary': [],
 
 def config(**overrides):
     return {'task': {'game': 'seaquest'}, 'objective': {'metric': 'horizon_return', 'frames': 8},
-            'learner': {'backend': 'custom', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'profile': 'minimal'},
+            'learner': {'backend': 'radix', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'profile': 'minimal'},
             'starts': {'train': 1, 'validation_panels': 1, 'validation_size': 1},
             'tests': {'frames': 8}, 'budget': {'frames': 500, 'seconds': 10}, **overrides}
 
@@ -93,8 +93,8 @@ class Scripted:
         self.closed = True
 
 
-@unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
-class CustomLifecycle(unittest.TestCase):
+@unittest.skipUnless(sys.platform == 'darwin', 'radix sandbox requires macOS')
+class RadixLifecycle(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.protected = self.root / 'protected'
@@ -104,11 +104,11 @@ class CustomLifecycle(unittest.TestCase):
                          'python_sha256': hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest()}
 
     def _run(self, recipe, transport, label, *, policy_factory=Policy):
-        backend = CustomBackend(sys.executable, [self.protected], transport=transport)
+        backend = RadixBackend(sys.executable, [self.protected], transport=transport)
         run = self.last_run = AutonomousRun(self.root / label, backend, runtime=Runtime(),
                                             policy_factory=policy_factory, identity_provider=lambda: self.identity)
         result = execute(recipe, run)
-        return run, result, records(run.private / 'custom-transcript.jsonl')
+        return run, result, records(run.private / 'radix-transcript.jsonl')
 
     def test_registered_run_async_progress_finish_and_independent_evaluation(self):
         recipe = compile_run(config())
@@ -126,9 +126,9 @@ class CustomLifecycle(unittest.TestCase):
         auth_root.mkdir(mode=0o700)
         self.addCleanup(auth_root.rmdir)
         install(patch.dict('os.environ', {siwc.HOME_ENV: str(auth_root), 'OPENAI_API_KEY': 'synthetic-ignored'}))
-        install(patch('jaxatari_harness.backends.custom.transport._account_runtime', return_value={'synthetic': True}))
+        install(patch('jaxatari_harness.backends.radix.transport._account_runtime', return_value={'synthetic': True}))
         with self.assertRaisesRegex(ValueError, 'Sign in with ChatGPT'):
-            preparation.reserve(recipe, 'toy-custom', python=sys.executable)
+            preparation.reserve(recipe, 'toy-radix', python=sys.executable)
         self.assertEqual(json.loads(registry.read_text()), {'next_seed': 100_000_000, 'runs': {}})
         account = auth_root / 'connection.json'
         self.addCleanup(account.unlink, missing_ok=True)
@@ -136,15 +136,15 @@ class CustomLifecycle(unittest.TestCase):
             'subject': 'synthetic-subject', 'access_token': 'synthetic-do-not-export', 'refresh_token': 'synthetic-refresh',
             'expires_at': int(time.time()) + 3600, 'refresh_at': int(time.time()), 'scopes': [siwc.GRANT]})
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic-ignored'}):
-            directory = preparation.reserve(recipe, 'toy-custom', python=sys.executable)
+            directory = preparation.reserve(recipe, 'toy-radix', python=sys.executable)
             record = json.loads((directory / 'reservation.json').read_text())
             self.assertNotIn('synthetic-do-not-export', json.dumps(record))
             self.assertNotIn('synthetic-subject', json.dumps(record))
-            self.assertEqual(record['custom_runtime']['registration'], 'c' * 32)
+            self.assertEqual(record['radix_runtime']['registration'], 'c' * 32)
             self.assertNotIn('learner_executable', record)
-            self.assertIsInstance(build_backend(recipe, record, [self.protected]), CustomBackend)
-            with patch('jaxatari_harness.backends.custom.transport.runtime_identity', return_value={'changed': True}):
-                with self.assertRaisesRegex(ValueError, 'reserved custom runtime changed'):
+            self.assertIsInstance(build_backend(recipe, record, [self.protected]), RadixBackend)
+            with patch('jaxatari_harness.backends.radix.transport.runtime_identity', return_value={'changed': True}):
+                with self.assertRaisesRegex(ValueError, 'reserved radix runtime changed'):
                     preparation.load_reserved(directory)
             prepare = python(
                 "from pathlib import Path\nimport lab, json, os\n"
@@ -184,7 +184,7 @@ class CustomLifecycle(unittest.TestCase):
             exchange = Scripted(response(CONTINUATION, call('prepare', prepare)),
                 Pending(response(call('retrieve', retrieve)), async_job_settled),
                 response(call('finish', finish)))
-            backend = CustomBackend(sys.executable, [self.protected], transport=exchange)
+            backend = RadixBackend(sys.executable, [self.protected], transport=exchange)
             with patch.object(completion, 'stage_policy', side_effect=stage):
                 result = execute_directory(directory, backend=backend, runtime=Runtime(), policy_factory=Policy,
                                            identity_provider=lambda: self.identity)
@@ -193,7 +193,7 @@ class CustomLifecycle(unittest.TestCase):
         self.assertEqual(stage_called, [True])
         self.assertEqual(result['learner_status'], 'submitted')
         self.assertEqual(result['completion']['learner_stop_reason'], 'accepted_submission')
-        transcript = records(private / 'custom-transcript.jsonl')
+        transcript = records(private / 'radix-transcript.jsonl')
         tools = [record for record in transcript if record['kind'] == 'tool_result']
         later = exchange.requests[1]['input'][2:]
         self.assertEqual(exchange.requests[1]['input'][:2], exchange.requests[0]['input'][:2])
@@ -216,7 +216,7 @@ class CustomLifecycle(unittest.TestCase):
         self.assertTrue(any(row['correlation'].get('tool_call_id') == 'call_prepare' and
                             row['type'] == 'mailbox_request_received' for row in receipts))
         assessment = assessments.reserve({'metric': 'horizon_return', 'frames': 8, 'starts': {'fresh': 1}},
-                                         directory, 'toy-custom-assessment', python=sys.executable)
+                                         directory, 'toy-radix-assessment', python=sys.executable)
         evaluator = Evaluator()
         assessments.execute(assessment, evaluator=evaluator, identity_provider=lambda: self.identity)
         self.assertEqual(evaluator.digest, result['policy_sha256'])
@@ -234,8 +234,8 @@ class CustomLifecycle(unittest.TestCase):
             Exchange('transport_unavailable'),
         ]
         transport = Scripted(*failures, response(done))
-        with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01), \
-                patch('jaxatari_harness.backends.custom.backend.connection_delay', return_value=0.01):
+        with patch('jaxatari_harness.backends.radix.backend.retry_delay', return_value=0.01), \
+                patch('jaxatari_harness.backends.radix.backend.connection_delay', return_value=0.01):
             run, result, transcript = self._run(compile_run(config()), transport, 'retries')
         self.assertEqual(result['completion']['learner_stop_reason'], 'model_stopped')
         self.assertEqual(len(transport.requests), 6)
