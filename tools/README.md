@@ -8,6 +8,12 @@ Dated one-off launch/recovery scripts are historical evidence, not new start pat
 Machine setup helpers live in [`scripts/`](../scripts) and vendored third-party code in
 [`vendor/`](../vendor); `tools/` holds research operations and maintenance.
 
+`study_queue.py research/jaxatari/studies/<study> [--launchd]` runs a study's
+learners from the folder's `plan.json` (re-read while running), at most two at
+a time, pauses on the plan's usage limit and evaluates each frozen policy. Progress and
+logs go to `.runs/_studies/<study>/`; see its docstring for the plan format. Run
+it from the main checkout.
+
 The maintenance tools below operate on retained files and metadata. They do not
 launch learners or evaluate policies.
 

@@ -36,8 +36,8 @@ framework exists so that the researcher can run, review and analyse runs quickly
   revisit infrastructure when real failures, material validity risks or measured
   bottlenecks justify it.
 - Treat one-person maintenance and eventual open-source release as design
-  constraints. Resist enterprise-style abstractions, generalized schedulers and
-  unrequested future-proofing. In reviews, distinguish **must fix now** from
+  constraints. Resist enterprise-style abstractions and unrequested
+  future-proofing. In reviews, distinguish **must fix now** from
   **optional later**, state the concrete failure mode and payoff, and recommend
   stopping when the implementation is adequate for the next research question.
 - Tests are a maintenance cost: each one must be kept in view, maintained and

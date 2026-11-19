@@ -32,13 +32,10 @@ references, each in the order Frostbite, Seaquest, Donkey Kong, King Kong. Run I
 `classic-<game>-20261119-aNN`, with the same packages as above. Each `classic`
 contract equals the game's free-tools contract except for `tools`.
 
-[scheduler.py](scheduler.py) runs at most two learners on the machine at once,
-counting other queues through the shared run-slot locks
-(`.local/jaxatari/operations.json`: `max_parallel_runs: 2`), starts learners at
-least two minutes apart, and moves on after a learner that froze no policy;
-retries are the operator's decision. Codex and custom learners share the
-ChatGPT plan allowance, so two parallel runs use it up about twice as fast.
-
-The execution copy and progress record live in
-`.runs/_studies/s1-free-games-20261119/`; [job.plist](job.plist) is its
-launchd job.
+The queue runs with [`tools/study_queue.py`](../../../../tools/study_queue.py)
+from this folder's `plan.json`: at most two learners at once, counting other
+queues through the shared run slots (`.local/jaxatari/operations.json`:
+`max_parallel_runs: 2`), started at least two minutes apart. A usage-limit stop
+pauses it until the reset and the cell is retried; other learner ends are
+recorded and it moves on. Codex and custom learners share the ChatGPT plan
+allowance. Progress and logs live in `.runs/_studies/s1-free-games-20261119/`.
