@@ -5,7 +5,7 @@
   "blocks": [
     {
       "id": "s1-b1",
-      "cells": ["seaquest-free", "seaquest-tests", "mspacman-free", "mspacman-tests"]
+      "cells": ["seaquest-free", "seaquest-tests", "mspacman-free", "mspacman-tests", "frostbite-free"]
     },
     {
       "id": "s2-b1",
