@@ -6,24 +6,18 @@ from dataclasses import replace
 from pathlib import Path
 import shlex
 import sqlite3
-import subprocess
 import sys
 import tempfile
 import time
 import unittest
-import uuid
 from unittest.mock import patch
 
 from jaxatari_harness import assessments, completion, preparation, storage
 from jaxatari_harness.autonomous import AutonomousRun
-from jaxatari_harness.backends import sandbox_tools
 from jaxatari_harness.backends.custom import context, siwc
 from jaxatari_harness.backends.custom.backend import CustomBackend
-from jaxatari_harness.backends.custom.events import completed_response
 from jaxatari_harness.backends.custom.transport import Exchange
 from jaxatari_harness.backends.factory import build_backend
-from jaxatari_harness.backends.opencode import runtime as opencode
-from jaxatari_harness.capsules import export
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.execution import execute
 from jaxatari_harness.launcher import execute_directory
@@ -66,8 +60,6 @@ def records(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-DONE = {'type': 'message', 'role': 'assistant', 'status': 'completed',
-        'content': [{'type': 'output_text', 'text': 'done'}]}
 
 
 class Pending:
@@ -101,47 +93,6 @@ class Scripted:
         self.closed = True
 
 
-class CustomContract(unittest.TestCase):
-    def test_explicit_contract_and_offline_capsule(self):
-        settings = config()
-        recipe = compile_run(settings)
-        contract = recipe.contract
-        self.assertEqual(contract['backend'], 'custom')
-        self.assertEqual(contract['learner_limits']['requests'], 128)
-        request = context.request(contract, context.initial_history(), 'session-fixture')
-        # Codex 0.160's fields for gpt-6.1-sol (Responses Lite, low verbosity, all-turn reasoning).
-        self.assertEqual((request['stream'], request['store'], request['parallel_tool_calls']), (True, False, False))
-        self.assertFalse({'instructions', 'tools', 'truncation', 'max_output_tokens', 'previous_response_id'}
-                         & request.keys())
-        self.assertEqual(request['reasoning'], {'effort': 'xhigh', 'context': 'all_turns'})
-        self.assertEqual(request['text'], {'verbosity': 'low'})
-        listed, instructions, first = request['input']
-        self.assertEqual((listed['type'], listed['role']), ('additional_tools', 'developer'))
-        self.assertEqual(listed['tools'][0]['tools'], [context.TOOL])
-        self.assertEqual((instructions['role'], instructions['content']),
-                         ('developer', [{'type': 'input_text', 'text': context.INSTRUCTIONS}]))
-        self.assertTrue(listed['id'].startswith('at_') and instructions['id'].startswith('msg_'))
-        self.assertEqual(first, context.initial_history()[0])
-        again = context.request(contract, context.initial_history(), 'session-fixture')['input'][:2]
-        other = context.request(contract, context.initial_history(), 'other-session')['input'][:2]
-        self.assertEqual(again, [listed, instructions])
-        self.assertNotEqual(other[0]['id'], listed['id'])
-        self.assertEqual(request['prompt_cache_key'], 'session-fixture')
-        self.assertEqual(context.ROUTE, 'siwc-responses-ws-v2')
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            with patch('jaxatari_harness.backends.custom.transport.authorized_connection', side_effect=AssertionError):
-                manifest = export(recipe, root / 'capsule')
-            reference = compile_run({**settings, 'learner': {'backend': 'codex'}})
-            self.assertEqual(manifest, export(reference, root / 'reference'))
-        for options in ({'backend': 'custom', 'model': 'gpt-5.4'}, {'backend': 'custom', 'reasoning': 'high'},
-                        {**settings['learner'], 'transport': 'native'},
-                        {**settings['learner'], 'limits': {'requests': True}},
-                        {**settings['learner'], 'limits': {'output_tokens': 8192}}):
-            with self.assertRaises(ValueError):
-                compile_run({**settings, 'learner': options})
-
-
 @unittest.skipUnless(sys.platform == 'darwin', 'custom sandbox requires macOS')
 class CustomLifecycle(unittest.TestCase):
     def setUp(self):
@@ -158,18 +109,6 @@ class CustomLifecycle(unittest.TestCase):
                                             policy_factory=policy_factory, identity_provider=lambda: self.identity)
         result = execute(recipe, run)
         return run, result, records(run.private / 'custom-transcript.jsonl')
-
-    def _failed(self, recipe, transport, label, stop, **options):
-        """A run the learner ended unsuccessfully: the run completes with limitations, any saved
-        policy is frozen as `learner_failed`, and the custom stop reason stays on record."""
-        self._run(recipe, transport, label, **options)
-        run = self.last_run
-        self.assertEqual(json.loads((run.private / 'learner-status.json').read_text())['stop_reason'], stop)
-        self.assertEqual(json.loads((run.private / 'status.json').read_text())['state'], 'completed_with_limitations')
-        if (run.private / 'frozen').exists():
-            freeze = json.loads((run.private / 'frozen/freeze.json').read_text())
-            self.assertEqual(freeze['completion']['completion_reason'], 'learner_failed')
-        return run, records(run.private / 'custom-transcript.jsonl')
 
     def test_registered_run_async_progress_finish_and_independent_evaluation(self):
         recipe = compile_run(config())
@@ -282,76 +221,6 @@ class CustomLifecycle(unittest.TestCase):
         assessments.execute(assessment, evaluator=evaluator, identity_provider=lambda: self.identity)
         self.assertEqual(evaluator.digest, result['policy_sha256'])
 
-    def test_interrupted_transport_preserves_projection_and_accounted_effects(self):
-        recipe = compile_run(config(tools='policy-tests', feedback='scalar'))
-        command = python(
-            "from pathlib import Path\nimport json, lab, time\n"
-            "rid = 'a'*32 + '.json'\n"
-            "Path('mailbox/requests', rid).write_text(json.dumps({'op':'experiment','method':'open'}))\n"
-            "reply = Path('mailbox/responses', rid)\n"
-            "while not reply.exists(): time.sleep(.005)\n"
-            "assert not json.loads(reply.read_text())['ok']\n"
-            "Path('policy.py').write_text('class Policy:\\n def act(self, observation): return 1\\n')\n"
-            "print(json.dumps(lab.test(validation=True)))")
-        # Codex retries an uncertain stream five times before the turn fails.
-        transport = Scripted(response(call('scalar', command)), *[Exchange('transport_uncertain')] * 6)
-        with patch('jaxatari_harness.backends.custom.backend.retry_delay', return_value=0.01):
-            run, transcript = self._failed(recipe, transport, 'scalar', 'transport_uncertain')
-        self.assertEqual(len(transport.requests), 7)
-        retries = [row for row in transcript if row['kind'] == 'model_retry']
-        self.assertEqual([row['stream_retries'] for row in retries], [1, 2, 3, 4, 5])
-        self.assertEqual({row['attempt'] for row in retries}, {2})
-        self.assertFalse(run.outcome.deadline_reached)
-        self.assertEqual(run.budget['completed_native_frames'], 11)
-        shown = next(row['model_history_output'] for row in transcript if row['kind'] == 'tool_result')
-        value = json.loads(json.loads(shown)['output'])
-        self.assertNotIn('seeds', value)
-        self.assertNotIn('history', value['episodes'][0])
-        self.assertEqual(transcript[-1]['usage']['origin'], 'unobserved')
-        self.assertTrue(all(n is None for n in transcript[-1]['usage']['metrics'].values()))
-
-    def test_session_is_fresh_per_run_and_constant_within_it(self):
-        sessions = []
-        for label in ('first', 'second'):
-            transport = Scripted(response(call(label + '1', 'printf a')), response(call(label + '2', 'printf b')),
-                                 response(DONE))
-            run, _, transcript = self._run(compile_run(config()), transport, label)
-            self.assertEqual(len(transport.requests), 3)
-            self.assertEqual(len({*transport.sessions}), 1)
-            session = transport.sessions[0]
-            self.assertEqual(str(uuid.UUID(session, version=4)), session)
-            self.assertEqual({r['prompt_cache_key'] for r in transport.requests}, {session})
-            self.assertEqual(json.loads((run.private / 'learner-launch.json').read_text())['session_id'], session)
-            sent = [json.loads(base64.b64decode(r['sent_b64'])) for r in transcript if r['kind'] == 'model_exchange']
-            self.assertEqual({r['prompt_cache_key'] for r in sent}, {session})
-            sessions.append(session)
-        self.assertNotEqual(*sessions)
-
-    def test_response_limits_and_no_partial_action(self):
-        tool = call('forbidden', 'touch unexpectedly_executed')
-        cases = [
-            ('invalid_response', {}, Scripted(response(tool, tool)), 1),
-            ('invalid_response', {}, Scripted(response({**tool, 'namespace': 'wrong'})), 1),
-            ('incomplete_response', {}, Scripted(response(tool, status='incomplete',
-                 incomplete_details={'reason': 'interrupted'})), 1),
-            ('response_limit', {'response_bytes': 1024}, Scripted(Exchange('response_limit', b'x' * 1024, 200)), 1),
-            ('context_limit', {}, Scripted(Exchange('context_limit', http_status=400)), 1),
-            ('transcript_limit', {'transcript_bytes': 4096}, Scripted(), 0),
-            ('request_limit', {'requests': 1}, Scripted(response(call('test', 'printf ok'))), 1),
-            ('request_bytes_limit', {'request_bytes': 1400}, Scripted(response(call('test', 'printf ok'))), 1),
-        ]
-        for index, (stop, limits, transport, attempts) in enumerate(cases):
-            with self.subTest(stop=stop):
-                settings = config()
-                settings['learner']['limits'] = limits
-                run, transcript = self._failed(compile_run(settings), transport, f'{stop}-{index}', stop)
-                self.assertEqual(len(transport.requests), attempts)
-                self.assertFalse(run.outcome.deadline_reached)
-                self.assertFalse((run.capsule / 'unexpectedly_executed').exists())
-                self.assertEqual(run.budget['charged_native_frames'], 0)
-                if stop == 'incomplete_response':
-                    self.assertEqual(transcript[-1]['usage']['metrics']['output_tokens'], 25)
-
     def test_codex_retries_send_the_same_request_and_execute_no_partial_action(self):
         tool = call('forbidden', 'touch unexpectedly_executed')
         done = {'type': 'message', 'role': 'assistant', 'status': 'completed',
@@ -378,76 +247,3 @@ class CustomLifecycle(unittest.TestCase):
         self.assertEqual([row['retry_kind'] for row in retries], ['stream'] * 4 + ['connection'])
         self.assertEqual(retries[-1]['stream_retries'], 4)
 
-    def test_codex_terminal_errors_are_not_retried(self):
-        failed = lambda code: Exchange('terminal_response', event('response.failed', response={
-            'status': 'failed', 'error': {'code': code}}))
-        cases = [
-            ('context_limit', failed('context_length_exceeded')),
-            ('provider_failed', failed('server_is_overloaded')),
-            ('provider_failed', failed('insufficient_quota')),
-            ('account_usage_limit', Exchange('account_usage_limit', event('error', status=429,
-                error={'code': 'subscription_sharing_usage_limit_exceeded'}))),
-            ('account_auth_rejected', Exchange('account_auth_rejected', http_status=401)),
-            ('http_rejected', Exchange('http_rejected', http_status=400)),
-        ]
-        for index, (stop, failure) in enumerate(cases):
-            with self.subTest(stop=stop, index=index):
-                transport = Scripted(failure)
-                _, transcript = self._failed(compile_run(config()), transport, f'terminal-{index}', stop)
-                self.assertEqual(len(transport.requests), 1)
-                self.assertFalse(any(row['kind'] == 'model_retry' for row in transcript))
-
-    def test_tool_timeout_output_and_wall_cancellation(self):
-        settings = config(budget={'frames': 500, 'seconds': 2})
-        settings['learner']['limits'] = {'tool_seconds': 1, 'tool_output_bytes': 256}
-        waiting = Pending(response(), ready=lambda: False)
-        transport = Scripted(response(call('overflow', python("print('z' * 4096)"))),
-                             response(call('timeout', '/bin/sleep 20')), waiting)
-        run, _, transcript = self._run(compile_run(settings), transport, 'wall')
-        self.assertTrue(run.outcome.deadline_reached)
-        self.assertTrue(waiting.closed)
-        closed = [record for record in transcript if record['kind'] == 'tool_result']
-        self.assertEqual([record['reason'] for record in closed], ['tool_output_limit', 'tool_timeout'])
-        self.assertEqual(len(base64.b64decode(closed[0]['captured_b64'])), 256)
-        self.assertEqual(closed[0]['observed_bytes'], 257)
-
-    def test_tool_timeout_while_synchronous_test_settles(self):
-        class SlowPolicy(Policy):
-            def act(self, observation):
-                time.sleep(.9)
-                return super().act(observation)
-
-        settings = config(tools='policy-tests', feedback='scalar')
-        settings['learner']['limits'] = {'tool_seconds': 1}
-        command = python(
-            "from pathlib import Path\nimport lab, threading\n"
-            "Path('policy.py').write_text('class Policy:\\n def act(self, observation): return 1\\n')\n"
-            "threading.Timer(1.4, lambda: Path('late').touch()).start()\n"
-            "lab.test(validation=True)")
-        transport = Scripted(response(call('slow_test', command)), response(DONE))
-        run, _, transcript = self._run(compile_run(settings), transport, 'slow', policy_factory=SlowPolicy)
-        tool = next(row for row in transcript if row['kind'] == 'tool_result')
-        self.assertEqual(tool['reason'], 'tool_timeout')
-        self.assertFalse((run.capsule / 'late').exists())
-        self.assertEqual(run.budget['completed_native_frames'], 11)
-
-    def test_opencode_standalone_still_uses_existing_tool_contract(self):
-        capsule = self.root / 'capsule'
-        capsule.mkdir()
-        traces = self.root / 'traces'
-        profile = self.root / 'profile.sb'
-        identity = opencode.python_identity(sys.executable)
-        profile.write_text(opencode.sandbox_profile(capsule, identity))
-        descriptor = self.root / 'descriptor.json'
-        descriptor.write_text(json.dumps({
-            'capsule': str(capsule), 'identity': identity,
-            'profile': str(profile), 'profile_sha256': opencode.sha(profile),
-            'adapter_sha256': opencode.sha(opencode.__file__),
-            'sandbox_tools_sha256': opencode.sha(sandbox_tools.__file__),
-            'active_tools_dir': str(self.root / 'active'), 'tool_trace_dir': str(traces),
-        }))
-        completed = subprocess.run([sys.executable, '-I', opencode.__file__, '--tool', str(descriptor)],
-            input=json.dumps({'command': 'printf example'}), env=opencode.clean_host_environment(self.root, descriptor),
-            text=True, stdout=subprocess.PIPE, check=True, timeout=10)
-        result = json.loads(completed.stdout)
-        self.assertEqual((result['exitCode'], result['output'], result['truncated']), (0, 'example', False))

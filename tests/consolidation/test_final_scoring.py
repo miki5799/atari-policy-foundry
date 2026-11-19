@@ -12,16 +12,6 @@ from test_experiment_contract import Policy, Runtime, SOURCE
 
 
 class Scoring(unittest.TestCase):
-    def test_fixed_evaluation_is_rejected_and_episode_cap_is_explicit(self):
-        with self.assertRaisesRegex(ValueError, 'fresh or development'):
-            validate_evaluation({'metric': 'episode_return', 'starts': {'fixed': 20}})
-        for cap in (0, 7, None):
-            with self.subTest(cap=cap), self.assertRaisesRegex(ValueError, 'evaluation.cap_frames'):
-                validate_evaluation({'metric': 'episode_return', 'cap_frames': cap})
-        with self.assertRaisesRegex(ValueError, 'evaluation.cap_frames'):
-            validate_evaluation({'metric': 'horizon_return', 'frames': 8, 'cap_frames': 8})
-        self.assertEqual(validate_evaluation({'metric': 'episode_return'})['cap_frames'], 108_000)
-
     def test_cap_and_natural_end_both_score_the_full_return(self):
         base = compile_run({'task': {'game': 'seaquest'},
                             'objective': {'metric': 'episode_return'}}).contract

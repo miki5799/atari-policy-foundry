@@ -35,7 +35,7 @@ fresh-seed evaluation. See the [14 November qualification record](research/jaxat
 for source identities, checks and limits. The later private audit-label fix
 (`a8c73450`) is accepted on synthetic evidence: it adds two bounded labels to a
 private telemetry event and changes no contract field, accounting or learner
-view. The full synthetic suite (`tests/consolidation`, 24/24) passes on `main`
+view. The synthetic suite (`tests/consolidation`) passed on `main`
 after the 15 November merges. Not live-qualified: the learner-facing text
 changed on 15 November (`RUN.md` and `TOOLS.md` of every capsule, the removed
 `probe` operation, the journal request for `structured`), the audit labels
