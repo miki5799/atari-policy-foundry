@@ -251,13 +251,6 @@ def require_run_identity(game, run_id, repository=None):
     return current
 
 
-def require_starts_allowed(repository=None):
-    root = install_root(repository)
-    maintenance = _load(root / ".local/jaxatari/run-storage-maintenance.json", {})
-    if maintenance.get("active"):
-        raise StorageError("Run storage maintenance is active; new starts are closed.")
-
-
 @contextlib.contextmanager
 def starts_lock(repository=None):
     """Same authoritative reservation lock; do not nest with run-registry.lock."""
@@ -269,7 +262,6 @@ def starts_lock(repository=None):
     with lock.open("a+") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
-            require_starts_allowed(root)
             yield
         finally:
             fcntl.flock(handle, fcntl.LOCK_UN)
