@@ -1,5 +1,4 @@
 """Qualified private Codex context and the owned-process helper."""
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +6,7 @@ import shutil
 import subprocess
 
 from . import process_tree
+from .learner_runtime import sha
 
 
 SOURCE_COMMIT = "9e4afc0452305f2cf712a25a36833309c4c8a6ac"
@@ -22,10 +22,6 @@ DISABLED_FEATURES = (
     "plugins", "remote_plugin", "apps", "hooks", "multi_agent",
     "image_generation", "computer_use", "browser_use", "goals",
 )
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def _assets(contract):
