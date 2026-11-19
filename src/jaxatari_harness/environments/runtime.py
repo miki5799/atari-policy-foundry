@@ -209,8 +209,3 @@ class Runtime:
             raise PermissionError("activate is learning-only")
         self._state, self._done, self.max_decisions, startup = saved
         self.startup = dict(startup)
-
-    def reseed_sticky(self, seed):
-        if not self.training:
-            raise PermissionError("continuation variants are learning-only")
-        self._state = self._state._replace(sticky_key=jax.random.PRNGKey(seed))
