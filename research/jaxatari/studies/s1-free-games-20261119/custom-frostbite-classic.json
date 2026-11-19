@@ -1,0 +1,18 @@
+{
+  "task": {
+    "game": "frostbite"
+  },
+  "learner": {
+    "backend": "custom",
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh"
+  },
+  "tools": "classic",
+  "tests": {
+    "mode": "sync"
+  },
+  "feedback": "trajectory",
+  "objective": {
+    "metric": "episode_return"
+  }
+}

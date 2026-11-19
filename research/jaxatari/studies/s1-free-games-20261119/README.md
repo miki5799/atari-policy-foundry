@@ -25,6 +25,13 @@ evaluation starts on a GitHub-hosted `ubuntu-24.04` runner right after its
 learner (`eval.json`, package `mod-transfer-remote-20261117`). Neither game has
 an earlier S1 run, so each cell is a single exploratory learner.
 
+After these five, the queue runs eight exploratory `classic` learners (free
+tools plus checkpoints: clone, restore, release), one custom and one Codex
+reference per game, in this order: Frostbite, Seaquest, Donkey Kong, King Kong,
+custom before Codex. Run IDs are `custom-classic-<game>-20261119-aNN` and
+`classic-<game>-20261119-aNN`, with the same packages as above. Each `classic`
+contract equals the game's free-tools contract except for `tools`.
+
 [scheduler.py](scheduler.py) runs at most two learners on the machine at once,
 counting other queues through the shared run-slot locks
 (`.local/jaxatari/operations.json`: `max_parallel_runs: 2`), starts learners at
