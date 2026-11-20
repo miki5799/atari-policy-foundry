@@ -169,7 +169,8 @@ two implementations, chosen by provider. Remote compaction v2 appends a
 item the server returns; local compaction asks the model for a summary with
 Codex's prompt (a request without tools) and keeps it as a user message. Both
 keep the opening permissions and environment items and the task prompt, and put
-the compaction item or summary last. The Sign in with ChatGPT route rejects the
+the compaction item or summary last (a later compaction summarizes an earlier
+summary again and does not keep it). The Sign in with ChatGPT route rejects the
 trigger (`subscription_sharing_unsupported_capability`), so a run tries v2 at its
 first compaction and uses the local summary from then on; the rejected request
 is in the transcript and costs no tokens. Not ported: Codex's token budgets for

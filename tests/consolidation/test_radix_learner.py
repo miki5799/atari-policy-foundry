@@ -268,4 +268,7 @@ class RadixCompaction(unittest.TestCase):
         local = compaction.replacement(compaction.LOCAL, context_items, history, outcome)
         self.assertEqual(local[:3], [*context_items, task])
         self.assertEqual(local[-1], compaction.user_message(compaction.SUMMARY_PREFIX + '\nso far'))
+        # A second compaction summarizes the first summary and does not keep it.
+        again = compaction.replacement(compaction.LOCAL, context_items, [*local, call('b', 'ls')], 'later')
+        self.assertEqual(again, [*context_items, task, compaction.user_message(compaction.SUMMARY_PREFIX + '\nlater')])
 

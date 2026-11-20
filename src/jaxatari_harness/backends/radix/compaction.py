@@ -66,6 +66,14 @@ def user_message(text):
     return {'type': 'message', 'role': 'user', 'content': [{'type': 'input_text', 'text': text}]}
 
 
+def is_summary(item):
+    """A summary of an earlier local compaction (Codex's `is_summary_message`), which a new
+    compaction summarizes again and does not keep."""
+    content = item.get('content')
+    return (isinstance(content, list) and bool(content) and isinstance(content[0], dict)
+            and str(content[0].get('text', '')).startswith(SUMMARY_PREFIX + '\n'))
+
+
 def request_items(kind, history):
     """The input of the compaction request, after the prefix."""
     return [*history, TRIGGER if kind == REMOTE else user_message(SUMMARIZATION_PROMPT)]
@@ -98,6 +106,6 @@ def replacement(kind, initial_context, history, outcome):
     `parse_turn_item` user messages; the initial context is not one), then the compaction item
     or the summary."""
     users = [item for item in history[len(initial_context):]
-             if item.get('type') == 'message' and item.get('role') == 'user']
+             if item.get('type') == 'message' and item.get('role') == 'user' and not is_summary(item)]
     tail = outcome if kind == REMOTE else user_message(f'{SUMMARY_PREFIX}\n{outcome}')
     return [*initial_context, *users, tail]
