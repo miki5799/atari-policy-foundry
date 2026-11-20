@@ -173,7 +173,10 @@ the compaction item or summary last (a later compaction summarizes an earlier
 summary again and does not keep it). The Sign in with ChatGPT route rejects the
 trigger (`subscription_sharing_unsupported_capability`), so a run tries v2 at its
 first compaction and uses the local summary from then on; the rejected request
-is in the transcript and costs no tokens. Not ported: Codex's token budgets for
+is in the transcript and costs no tokens. The route's credential is not
+authorized for the compaction endpoint of older Codex releases either
+(`POST /v1/responses/compact`: 401 `hardened_oauth_rule_missing`, probed on
+20 November). Not ported: Codex's token budgets for
 retained user messages (a capsule has one short user message), trimming of
 oversized tool outputs before the request, hooks, analytics and the model
 fallback. An output of an `exec` cell started before a compaction is dropped, as
