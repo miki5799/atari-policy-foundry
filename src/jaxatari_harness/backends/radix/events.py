@@ -106,12 +106,16 @@ NEVER_RETRIED = {'credential_echo', 'response_limit', 'transport_protocol_error'
 RETRIED_CODES = {'websocket_connection_limit_reached', 'previous_response_not_found'}
 
 
-def _status_retry(status, code):
-    """Codex's mapping of an HTTP status (handshake or wrapped WebSocket error) to a retry."""
-    if code in TERMINAL_CODES or status in (400, 401, 429):
+def _status_retry(status, code, *, retry_429=False):
+    """Codex's mapping of an HTTP status (handshake or wrapped WebSocket error) to a retry.
+    Standard HTTPS Responses providers (`retry_429=True`) also retry transient 429 rate limits
+    unless the body carries a terminal quota/spend code."""
+    if code in TERMINAL_CODES or status in (400, 401):
         # 400 invalid request; 401 needs a forced token refresh, which SIWC permits only at
-        # its refresh time; a 429 that is not a usage limit is Codex's exhausted RetryLimit.
+        # its refresh time.
         return None
+    if status == 429:
+        return STREAM if retry_429 else None
     return STREAM if status is None or status >= 300 else None
 
 
@@ -134,7 +138,7 @@ def _last_event(exchange):
     return event if isinstance(event, dict) else 'invalid'
 
 
-def retry_kind(exchange):
+def retry_kind(exchange, *, retry_429=False):
     """`stream`, `connection` or None (terminal) for one failed exchange, as Codex decides it."""
     outcome = exchange.outcome
     if outcome in NEVER_RETRIED:
@@ -144,7 +148,7 @@ def retry_kind(exchange):
     if outcome in RETRIED_TRANSPORT:
         return STREAM
     if outcome in ('http_rejected', 'account_auth_rejected') and exchange.http_status is not None:
-        return _status_retry(exchange.http_status, exchange.error_code)
+        return _status_retry(exchange.http_status, exchange.error_code, retry_429=retry_429)
     event = _last_event(exchange)
     if event == 'invalid':
         return STREAM
@@ -157,7 +161,7 @@ def retry_kind(exchange):
         if code in TERMINAL_CODES or kind in TERMINAL_CODES:
             return None
         status = event.get('status', event.get('status_code'))
-        return _status_retry(status if type(status) is int else None, code)
+        return _status_retry(status if type(status) is int else None, code, retry_429=retry_429)
     response = event.get('response') if isinstance(event.get('response'), dict) else {}
     if event.get('type') == 'response.failed':
         code, _, _ = _error_fields(response)
@@ -172,7 +176,9 @@ def retry_kind(exchange):
 
 
 def retry_delay(exchange, retry):
-    """Server advice for rate limits ("try again in 1.5s"), else 0.2 s doubling with ±10% jitter."""
+    """Server advice (`Retry-After` or "try again in 1.5s"), else exponential backoff."""
+    if getattr(exchange, 'retry_after', None) is not None:
+        return min(max(float(exchange.retry_after), 0.2), 60.0)
     event = _last_event(exchange)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
@@ -181,6 +187,9 @@ def retry_delay(exchange, retry):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
+    if exchange.http_status == 429:
+        # Spread 5 retries over ~62 s so a per-minute gateway rate limit (e.g. 30 rpm) can reset.
+        return min(60.0, 2.0 * 2 ** (retry - 1) * random.uniform(0.9, 1.1))
     return 0.2 * 2 ** (retry - 1) * random.uniform(0.9, 1.1)
 
 

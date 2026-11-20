@@ -17,7 +17,7 @@ def config(contract):
     return Config(model=contract['model'], reasoning_effort=contract['reasoning_effort'], profile=profile,
                   tools=contract.get('learner_tools', LEGACY_TOOLS) if codex else None,
                   limits=contract['learner_limits'], model_route=contract['model_route'],
-                  model_retries=contract['model_retries'])
+                  model_retries=contract['model_retries'], provider=contract.get('model_provider'))
 
 
 class BrokerCaller:
@@ -57,8 +57,8 @@ class BrokerCaller:
 class RadixBackend:
     """`autonomous.LearnerBackend` over the radix harness."""
 
-    def __init__(self, python, forbidden_paths, *, registration=None, transport=None):
-        self.agent = Agent(python, forbidden_paths, registration=registration, transport=transport)
+    def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
+        self.agent = Agent(python, forbidden_paths, registration=registration, provider=provider, transport=transport)
         self.prepared = None
 
     def prepare(self, recipe, capsule, private):

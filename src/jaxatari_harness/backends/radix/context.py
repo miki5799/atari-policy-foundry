@@ -7,6 +7,7 @@ shape and fields (`core/src/client.rs` `build_responses_request`).
 from dataclasses import dataclass
 import json
 import re
+from urllib.parse import urlsplit
 import uuid
 
 from . import metadata
@@ -16,6 +17,9 @@ ROUTE = 'siwc-responses-ws-v2'
 # with a `generate: false` request and falls back to HTTPS (`metadata.py`, `transport.py`);
 # contracts of earlier runs and the `minimal` profile keep `ROUTE`.
 CODEX_ROUTE = 'siwc-responses-ws-v3'
+# Provider-agnostic standard OpenAI Responses API over stateless HTTPS SSE with bearer auth
+# from a host environment variable (no SIWC, no WebSocket prewarm, no Responses Lite framing).
+HTTPS_ROUTE = 'https-responses-sse-v1'
 # Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
 # context and the tools Codex 0.160 shows gpt-6.1-sol: code mode (`exec`, `wait`, run by the
 # pinned `codex-code-mode-host`, `code_mode.py`) and its direct-only tools. `codex-0.160-direct`
@@ -37,6 +41,8 @@ RETRIES = 'codex-0.160'
 # The `codex-0.160` profile also falls back to HTTPS after exhausted WebSocket retries and
 # retries a 401 once after a permitted token refresh (`backend.py`, `transport.py`).
 CODEX_RETRIES = 'codex-0.160-https-fallback'
+# Standard HTTPS Responses providers also back off on transient HTTP 429 rate limits.
+HTTPS_RETRIES = 'https-responses-v1'
 LIMITS = {
     'requests': (128, 1, 2048),
     'request_bytes': (1024**2, 1024, 16 * 1024**2),
@@ -110,6 +116,7 @@ class Config:
     limits: dict
     model_route: str
     model_retries: str
+    provider: dict | None = None
 
     @property
     def codex(self):
@@ -119,6 +126,10 @@ class Config:
     def code_mode(self):
         return self.tools == LEARNER_TOOLS['codex-0.160']
 
+    @property
+    def https_route(self):
+        return self.model_route == HTTPS_ROUTE
+
     def limit(self, name):
         """One learner limit; None where the profile has none (an unbounded response)."""
         if name == 'transcript_bytes':
@@ -126,15 +137,53 @@ class Config:
         return self.limits.get(name)
 
 
-def retries(learner_profile):
+def parse_provider(value):
+    """Validate a generic HTTPS Responses provider block (`base_url`, `env_key`)."""
+    if not isinstance(value, dict) or set(value) != {'base_url', 'env_key'}:
+        raise ValueError('learner.provider requires exactly base_url and env_key')
+    raw_url, env_key = value['base_url'], value['env_key']
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        raise ValueError('learner.provider.base_url must be a nonempty HTTPS URL')
+    parsed = urlsplit(raw_url.strip())
+    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None
+            or parsed.password is not None or parsed.query or parsed.fragment):
+        raise ValueError('learner.provider.base_url must be a plain https:// URL without credentials or query')
+    try:
+        port = parsed.port
+    except ValueError as error:
+        raise ValueError('learner.provider.base_url has an invalid port') from error
+    path = parsed.path.rstrip('/')
+    host = f'[{parsed.hostname}]' if ':' in parsed.hostname else parsed.hostname
+    netloc = f'{host}:{port}' if port is not None else host
+    if not isinstance(env_key, str) or re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', env_key) is None:
+        raise ValueError('learner.provider.env_key must be an uppercase environment variable name')
+    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key}
+
+
+def endpoint_parts(base_url):
+    """(host, port, tls, responses_path) for a validated HTTPS Responses `base_url`."""
+    parsed = urlsplit(base_url)
+    path = parsed.path.rstrip('/') + '/responses'
+    return parsed.hostname, parsed.port or 443, True, path
+
+
+def endpoint_url(base_url):
+    return base_url.rstrip('/') + '/responses'
+
+
+def retries(learner_profile, provider=None):
+    if provider is not None:
+        return HTTPS_RETRIES
     return CODEX_RETRIES if learner_profile in CODEX_PROFILES else RETRIES
 
 
-def route(learner_profile):
+def route(learner_profile, provider=None):
+    if provider is not None:
+        return HTTPS_ROUTE
     return CODEX_ROUTE if learner_profile in CODEX_PROFILES else ROUTE
 
 
-def _tool_call(item, codex):
+def _tool_call(item, codex, standard=False):
     """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
     arguments = item.get('arguments')
     if codex == 'code':
@@ -152,7 +201,8 @@ def _tool_call(item, codex):
         if '\x00' in arguments:
             raise InvalidResponse('Invalid function arguments')
         return item['name'], arguments
-    if item.get('name') != TOOL['name'] or item.get('namespace') != NAMESPACE:
+    expected_namespaces = (None,) if standard else (NAMESPACE,)
+    if item.get('name') != TOOL['name'] or item.get('namespace') not in expected_namespaces:
         raise InvalidResponse('Invalid or nonserial function call')
     try:
         args = decode(arguments.encode())
@@ -165,10 +215,11 @@ def _tool_call(item, codex):
     return item['name'], command
 
 
-def next_action(response, used_call_ids, codex=False):
+def next_action(response, used_call_ids, codex=False, standard=False):
     """Validate the entire completed output before exposing any executable call:
     (items, None) or (items, (call_id, tool name, command or raw arguments)). `codex` is False
-    (`minimal`), True (`codex-0.160-direct`) or 'code' (`codex-0.160`)."""
+    (`minimal`), True (`codex-0.160-direct`) or 'code' (`codex-0.160`); `standard` selects
+    standard Responses semantics (non-encrypted reasoning items and un-namespaced flat tools)."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -178,7 +229,7 @@ def next_action(response, used_call_ids, codex=False):
             raise InvalidResponse('Invalid output item')
         kind = item.get('type')
         if kind == 'reasoning':
-            if not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']:
+            if not standard and (not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']):
                 raise InvalidResponse('Missing stateless reasoning continuation')
         elif kind == 'message':
             content = item.get('content')
@@ -194,7 +245,7 @@ def next_action(response, used_call_ids, codex=False):
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
                     or call_id in used_call_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
-            action = (call_id, *_tool_call(item, codex))
+            action = (call_id, *_tool_call(item, codex, standard=standard))
         elif kind == 'custom_tool_call' and codex:
             # Freeform tools: `apply_patch` (`codex-0.160-direct`) or `exec` (`codex-0.160`); the
             # raw text is the input.
@@ -215,9 +266,11 @@ def next_action(response, used_call_ids, codex=False):
 
 
 def allowed_model(value):
-    # A Responses identifier has no provider prefix. Model access and reasoning
-    # compatibility are checked by a separately authorized live qualification.
-    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}', value) is not None
+    # OpenAI Responses IDs (`gpt-6.1-sol`) or provider-prefixed gateway IDs (`gwdg/glm-5.3-flash`).
+    # Model access and reasoning compatibility are checked by a separately authorized live qualification.
+    return (isinstance(value, str)
+            and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}', value) is not None
+            and not value.endswith('/') and '//' not in value and '..' not in value)
 
 
 def wire(value):
@@ -244,10 +297,15 @@ def _prefix(instructions, tools, session):
 
 
 def request(config, history, session, identity=None):
-    """The request fields Codex 0.160 sends for a `use_responses_lite` model with
-    `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
-    pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
-    Codex's `client_metadata` (`metadata.py`)."""
+    """Build one logical Responses request: standard OpenAI Responses for the generic HTTPS route,
+    or Codex 0.160's Responses Lite shape for SIWC OpenAI routes."""
+    if config.https_route:
+        return {
+            'model': config.model, 'instructions': INSTRUCTIONS, 'input': list(history),
+            'tools': [TOOL], 'tool_choice': 'auto', 'parallel_tool_calls': False,
+            'store': False, 'stream': True, 'reasoning': {'effort': config.reasoning_effort},
+            'prompt_cache_key': session,
+        }
     if config.profile in CODEX_PROFILES:
         from .codex_context import base_instructions
         if config.code_mode:

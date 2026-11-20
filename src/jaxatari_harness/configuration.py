@@ -107,14 +107,17 @@ def _aligned_frames(value, label):
 def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
                        allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits',
-                                'profile'})
+                                'profile', 'provider'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
     if backend == 'radix':
         from .backends.radix.context import (route, LIMITS, NOT_IN_CODEX, retries, PROFILES, DEFAULT_PROFILE,
-                                              LEARNER_TOOLS, allowed_model)
-        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile'},
+                                              LEARNER_TOOLS, allowed_model, parse_provider)
+        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile', 'provider'},
                 {'model', 'reasoning'}, label='radix harness')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
+        provider = parse_provider(options['provider']) if 'provider' in options else None
+        if provider is not None and learner_profile != 'minimal':
+            raise ValueError('learner.provider currently requires learner.profile "minimal"')
         model = options['model']
         if not allowed_model(model):
             raise ValueError('radix harness requires an explicit Responses API model ID')
@@ -132,13 +135,15 @@ def _learner(config, contract):
                 raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
             limits[name] = value
         contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
-                        model_route=route(learner_profile), model_retries=retries(learner_profile), learner_profile=learner_profile,
-                        learner_limits=limits)
+                        model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
+                        learner_profile=learner_profile, learner_limits=limits)
+        if provider is not None:
+            contract['model_provider'] = provider
         if learner_profile in LEARNER_TOOLS:
             contract['learner_tools'] = LEARNER_TOOLS[learner_profile]
         return
-    if 'limits' in options or 'profile' in options:
-        raise ValueError('learner.limits and learner.profile require radix')
+    if 'limits' in options or 'profile' in options or 'provider' in options:
+        raise ValueError('learner.limits, learner.profile and learner.provider require radix')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):

@@ -25,7 +25,7 @@ from jaxatari_harness.backends.radix.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
 from jaxatari_harness.backends.radix import metadata, wsclient
-from jaxatari_harness.backends.radix.context import wire
+from jaxatari_harness.backends.radix.context import HTTPS_ROUTE, endpoint_parts, endpoint_url, wire
 from jaxatari_harness.backends.radix.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
@@ -63,6 +63,7 @@ class Exchange:
     # Earlier attempts of this exchange that were transmitted and answered with 401 before the one
     # forced token renewal: transport, connection, HTTP status and size of what was sent.
     rejected_attempts: tuple = ()
+    retry_after: float | None = None
 
 
 def _account_runtime(home):
@@ -92,6 +93,14 @@ def runtime_identity(contract, python, repository):
     from ..sandbox_tools import SEATBELT
     if sys.platform != 'darwin':
         raise ValueError('Radix harness requires macOS Seatbelt')
+    if contract.get('model_route') == HTTPS_ROUTE:
+        provider = contract['model_provider']
+        if not os.environ.get(provider['env_key'], '').strip():
+            raise ValueError('Missing required API key environment variable: ' + provider['env_key'])
+        return {'python': python_identity(python), 'host_platform': os.uname().release,
+                'seatbelt_sha256': sha(SEATBELT), 'endpoint': endpoint_url(provider['base_url']),
+                'env_key': provider['env_key'], 'route': contract['model_route'], 'model': contract['model'],
+                'reasoning_effort': contract['reasoning_effort']}
     home = account_home()
     if home.is_relative_to(repository):
         raise AccountError('SIWC credentials must be outside the Foundry installation')
@@ -101,6 +110,52 @@ def runtime_identity(contract, python, repository):
             'seatbelt_sha256': sha(SEATBELT), 'endpoint': 'wss://' + HOST + PATH,
             'route': contract['model_route'], 'model': contract['model'],
             'reasoning_effort': contract['reasoning_effort']}
+
+
+class HTTPSResponsesAPI:
+    """Stateless HTTPS SSE Responses worker authenticated with a host environment variable."""
+
+    def __init__(self, *, base_url, env_key, interpreter, endpoint=None):
+        self.base_url = base_url
+        self.env_key = env_key
+        self.protected_path = None
+        self.endpoint = endpoint or endpoint_parts(base_url)  # host, port, tls, path
+        self.interpreter = Path(interpreter)
+        self.process = None
+        self.session = None
+        self.stream_idle = STREAM_IDLE_SECONDS  # shortened only by tests
+
+    def prepare(self):
+        if not os.environ.get(self.env_key, '').strip():
+            raise ValueError('Missing required API key environment variable: ' + self.env_key)
+
+    def start(self, body, *, response_bytes, timeout, session, meta=None):
+        if self.process is not None and (self.process.poll() is not None or self.session != session):
+            self.close()
+        if self.process is None:
+            token = os.environ.get(self.env_key, '').strip()
+            if not token:
+                raise ValueError('Missing required API key environment variable: ' + self.env_key)
+            host, port, tls, path = self.endpoint
+            self.process = subprocess.Popen(
+                [str(self.interpreter), '-I', '-B', str(Path(__file__).resolve()), '--https-env',
+                 self.env_key, session, host, str(port), 'tls' if tls else 'plain', path],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                env={**CLEAN_ENV, self.env_key: token}, close_fds=True)
+            self.session = session
+            for pipe in (self.process.stdin, self.process.stdout):
+                os.set_blocking(pipe.fileno(), False)
+        return PendingExchange(self, body, response_bytes, timeout, meta)
+
+    def close(self):
+        process, self.process = self.process, None
+        if process is not None:
+            process.kill()
+            try:
+                process.wait(timeout=5)
+            finally:
+                process.stdin.close()
+                process.stdout.close()
 
 
 class ResponsesAPI:
@@ -218,10 +273,13 @@ class PendingExchange:
             code = header.get('error_code')
             if code is not None and (not isinstance(code, str) or not CODE.fullmatch(code)):
                 return 'bad'
+            retry_after = header.get('retry_after')
+            if retry_after is not None and (type(retry_after) not in (int, float) or retry_after < 0):
+                return 'bad'
             self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
                                    (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'),
                                    code, (self.dispatch or {}).get('transport'), self.warmup, self.warmup_sent or b'',
-                                   tuple(self.rejected))
+                                   tuple(self.rejected), retry_after)
             return 'done'
 
     def poll(self):
@@ -255,7 +313,17 @@ class PendingExchange:
             self.api.close()
 
 
-def _rejected(error):
+def _retry_after(value):
+    if not value:
+        return None
+    try:
+        seconds = float(value.strip())
+    except ValueError:
+        return None
+    return seconds if 0 <= seconds <= 3600 else None
+
+
+def _rejected(error, *, retry_after=None):
     outcome = 'account_auth_rejected' if error.status in (401, 403) else 'http_rejected'
     code = None
     try:
@@ -269,7 +337,7 @@ def _rejected(error):
         if isinstance(found, dict):
             found = found.get('code') or found.get('type')
         code = found if isinstance(found, str) and CODE.fullmatch(found) else None
-    return Exchange(outcome, http_status=error.status, error_code=code)
+    return Exchange(outcome, http_status=error.status, error_code=code, retry_after=retry_after)
 
 
 class _Link:
@@ -450,17 +518,17 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
     return Exchange(outcome, bytes(events))
 
 
-def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta):
-    """Codex's HTTPS transport (`stream_responses_api`), used for the rest of the run once WebSocket
-    retries are exhausted: a stateless POST of the full request (`stream: true`, `store: false`)
-    answered by a server-sent event stream. The WebSocket state is discarded."""
+def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH):
+    """Stateless HTTPS POST (`stream: true`, `store: false`) answered by an SSE stream.
+    Used both for Codex's HTTPS fallback and directly by generic HTTPS Responses providers."""
     link.drop()
     host, port, tls = link.endpoint
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
-               'Accept': 'text/event-stream',
-               **metadata.headers(meta['identity'], link.session, 'turn')}
-    if link.turn_state is not None:
-        headers[metadata.TURN_STATE] = link.turn_state
+               'Accept': 'text/event-stream'}
+    if meta is not None:
+        headers.update(metadata.headers(meta['identity'], link.session, 'turn'))
+        if link.turn_state is not None:
+            headers[metadata.TURN_STATE] = link.turn_state
     connection = (http.client.HTTPSConnection if tls else http.client.HTTPConnection)(
         host, port, timeout=max(0.001, deadline - time.monotonic()))
     try:
@@ -474,11 +542,13 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta)
     events = bytearray()
     outcome = 'stream_interrupted'
     try:
-        connection.request('POST', PATH, body, headers)
+        connection.request('POST', path, body, headers)
         answer = connection.getresponse()
         if answer.status != 200:
-            raise wsclient.Rejected(answer.status, answer.read(16384))
-        link.keep_turn_state(answer.getheader(metadata.TURN_STATE))
+            return _rejected(wsclient.Rejected(answer.status, answer.read(16384)),
+                             retry_after=_retry_after(answer.getheader('Retry-After')))
+        if meta is not None:
+            link.keep_turn_state(answer.getheader(metadata.TURN_STATE))
         pending = []
         while True:
             idle = time.monotonic() + stream_idle
@@ -505,6 +575,9 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta)
                 break
             if token.encode() in data:
                 return Exchange('credential_echo')
+            if response_bytes is not None and len(events) + len(data) + 1 > response_bytes:
+                outcome = 'response_limit'
+                break
             events += data + b'\n'
             stream = scan(data)
             if stream is not None:
@@ -545,7 +618,12 @@ def _idle(link):
 
 
 def _worker():
-    home, registration, session, host, port, mode = sys.argv[1:7]
+    if sys.argv[1] == '--https-env':
+        env_key, session, host, port, mode, path = sys.argv[2:8]
+        https_env = True
+    else:
+        home, registration, session, host, port, mode = sys.argv[1:7]
+        path, https_env = PATH, False
     link = _Link((host, int(port), mode == 'tls'), session)
     if mode != 'tls' and host != '127.0.0.1':
         return
@@ -569,34 +647,46 @@ def _worker():
             request, body = received
             deadline = time.monotonic() + request['timeout']
             meta = request.get('meta')
-            try:
-                token = access_token(Path(home), registration, timeout=request['timeout'])
-            except (AccountError, OSError, ImportError):
-                result = Exchange('account_access_unavailable')
-            else:
-                if time.monotonic() >= deadline:
+            if https_env:
+                token = os.environ.get(env_key, '').strip()
+                if not token:
+                    result = Exchange('account_access_unavailable')
+                elif time.monotonic() >= deadline:
                     result = Exchange('not_dispatched')
                 else:
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
-                    result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit, idle, meta)
-                    if meta is not None and result.outcome == 'account_auth_rejected' and result.http_status == 401:
-                        # Codex's 401 recovery: one forced token refresh, then the request again.
-                        # SIWC permits a refresh only from the token's `earliest_refresh_at`;
-                        # before it the rejection stands.
-                        try:
-                            renewed = access_token(Path(home), registration, timeout=request['timeout'],
-                                                   rejected=token)
-                        except (AccountError, OSError, ImportError):
-                            renewed = None
-                        if renewed is not None and renewed != token and time.monotonic() < deadline:
-                            emit({'frame': 'rejected', 'http_status': 401, 'length': 0})
-                            result = _roundtrip(link, renewed, body, request['response_bytes'], deadline, emit,
-                                                idle, meta)
-                if result.outcome != 'terminal_response':
-                    link.drop()
+                    result = _https(link, token, body, request['response_bytes'], deadline, emit, idle, None, path=path)
+            else:
+                try:
+                    token = access_token(Path(home), registration, timeout=request['timeout'])
+                except (AccountError, OSError, ImportError):
+                    result = Exchange('account_access_unavailable')
+                else:
+                    if time.monotonic() >= deadline:
+                        result = Exchange('not_dispatched')
+                    else:
+                        idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
+                        idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
+                        result = _roundtrip(link, token, body, request['response_bytes'], deadline, emit, idle, meta)
+                        if meta is not None and result.outcome == 'account_auth_rejected' and result.http_status == 401:
+                            # Codex's 401 recovery: one forced token refresh, then the request again.
+                            # SIWC permits a refresh only from the token's `earliest_refresh_at`;
+                            # before it the rejection stands.
+                            try:
+                                renewed = access_token(Path(home), registration, timeout=request['timeout'],
+                                                       rejected=token)
+                            except (AccountError, OSError, ImportError):
+                                renewed = None
+                            if renewed is not None and renewed != token and time.monotonic() < deadline:
+                                emit({'frame': 'rejected', 'http_status': 401, 'length': 0})
+                                result = _roundtrip(link, renewed, body, request['response_bytes'], deadline, emit,
+                                                    idle, meta)
+                    if result.outcome != 'terminal_response':
+                        link.drop()
             emit({'frame': 'result', 'outcome': result.outcome, 'http_status': result.http_status,
-                  'error_code': result.error_code, 'length': len(result.payload)}, result.payload)
+                  'error_code': result.error_code, 'retry_after': result.retry_after,
+                  'length': len(result.payload)}, result.payload)
     finally:
         link.drop()
 

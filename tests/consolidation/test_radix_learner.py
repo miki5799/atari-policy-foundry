@@ -1,6 +1,7 @@
 """Synthetic provider and simulator through the registered radix harness path."""
 import base64
 import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -8,6 +9,7 @@ import shlex
 import sqlite3
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -16,7 +18,7 @@ from jaxatari_harness import assessments, completion, preparation, storage
 from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends.radix import context, siwc
 from jaxatari_harness.backends.radix_backend import RadixBackend
-from jaxatari_harness.backends.radix.transport import Exchange
+from jaxatari_harness.backends.radix.transport import Exchange, HTTPSResponsesAPI
 from jaxatari_harness.backends.factory import build_backend
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.execution import execute
@@ -246,4 +248,121 @@ class RadixLifecycle(unittest.TestCase):
         retries = [row for row in transcript if row['kind'] == 'model_retry']
         self.assertEqual([row['retry_kind'] for row in retries], ['stream'] * 4 + ['connection'])
         self.assertEqual(retries[-1]['stream_retries'], 4)
+
+    def test_https_responses_provider_end_to_end_retries_429_and_isolates_env_key(self):
+        provider = {'base_url': 'https://gateway.example.invalid/openai/', 'env_key': 'TEST_RADIX_PROVIDER_KEY'}
+        with self.assertRaisesRegex(ValueError, 'minimal'):
+            compile_run(config(learner={'backend': 'radix', 'model': 'gwdg/glm-5.3-flash', 'reasoning': 'medium',
+                                        'profile': 'codex-0.160', 'provider': provider}))
+        recipe = compile_run(config(learner={'backend': 'radix', 'model': 'gwdg/glm-5.3-flash', 'reasoning': 'medium',
+                                             'profile': 'minimal', 'provider': provider}))
+        self.assertEqual(recipe.contract['model_route'], context.HTTPS_ROUTE)
+        self.assertEqual(recipe.contract['model_retries'], context.HTTPS_RETRIES)
+        self.assertEqual(recipe.contract['model_provider'],
+                         {'base_url': 'https://gateway.example.invalid/openai', 'env_key': 'TEST_RADIX_PROVIDER_KEY'})
+
+        registry = self.root / '.local/jaxatari/run-registry.json'
+        storage.atomic_json(registry, {'next_seed': 100_000_000, 'runs': {}})
+        storage.atomic_json(self.root / '.runs/index.json', {'schema': 'foundry-run-index-v1', 'records': []})
+        source = {'path': str(self.root), 'manifest_sha256': 'b' * 64}
+        install = self.enterContext
+        install(patch.object(storage, 'install_root', return_value=self.root))
+        install(patch.object(preparation, 'qualified_source', return_value=(self.root, 'a' * 40)))
+        install(patch.object(preparation, '_package_identity', return_value=source))
+        install(patch('jaxatari_harness.identity.snapshot', return_value=self.identity))
+
+        with patch.dict('os.environ', {}, clear=False):
+            import os
+            os.environ.pop('TEST_RADIX_PROVIDER_KEY', None)
+            with self.assertRaisesRegex(ValueError, 'TEST_RADIX_PROVIDER_KEY'):
+                preparation.reserve(recipe, 'toy-https-radix', python=sys.executable)
+
+        secret = 'synthetic-bearer-secret-987654'
+        seen = []
+        finish_cmd = python(
+            "from pathlib import Path\nimport lab, os\n"
+            "assert 'TEST_RADIX_PROVIDER_KEY' not in os.environ and 'OPENAI_API_KEY' not in os.environ\n"
+            "path = Path('policy'); path.mkdir()\n"
+            f"(path / 'policy.py').write_text({SOURCE!r})\n"
+            "(path / 'actions.py').write_text('action = 1\\n')\n"
+            "lab.finish()\n")
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                length = int(self.headers.get('Content-Length', '0'))
+                payload = json.loads(self.rfile.read(length))
+                seen.append((self.path, self.headers.get('Authorization'), payload))
+                if len(seen) == 1:
+                    body = json.dumps({'error': {'code': 'rate_limit_exceeded', 'message': 'slow down'}}).encode()
+                    self.send_response(429)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Retry-After', '0.05')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if len(seen) == 2:
+                    items = [
+                        {'type': 'reasoning', 'id': 'rs_plain', 'summary': [],
+                         'content': [{'type': 'reasoning_text', 'text': 'think first'}]},
+                        {'type': 'function_call', 'id': 'fc_1', 'call_id': 'chatcmpl-tool-1',
+                         'name': 'capsule_shell', 'status': 'completed',
+                         'arguments': json.dumps({'command': finish_cmd})},
+                    ]
+                else:
+                    items = [{'type': 'message', 'id': 'msg_1', 'role': 'assistant', 'status': 'completed',
+                              'content': [{'type': 'output_text', 'text': 'done'}]}]
+                ev = {'type': 'response.completed', 'response': {
+                    'id': f'resp_{len(seen)}', 'status': 'completed', 'model': 'gwdg/glm-5.3-flash',
+                    'output': items, 'usage': {'input_tokens': 50, 'output_tokens': 10, 'total_tokens': 60},
+                }}
+                chunk = b'data: ' + context.wire(ev) + b'\n\n'
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/event-stream')
+                self.send_header('Content-Length', str(len(chunk)))
+                self.end_headers()
+                self.wfile.write(chunk)
+
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(server.shutdown)
+        self.addCleanup(server.server_close)
+        port = server.server_address[1]
+
+        with patch.dict('os.environ', {'TEST_RADIX_PROVIDER_KEY': secret, 'OPENAI_API_KEY': 'ignored'}):
+            directory = preparation.reserve(recipe, 'toy-https-radix', python=sys.executable)
+            record = json.loads((directory / 'reservation.json').read_text())
+            self.assertNotIn(secret, json.dumps(record))
+            self.assertEqual(record['radix_runtime']['endpoint'], 'https://gateway.example.invalid/openai/responses')
+            self.assertEqual(record['radix_runtime']['env_key'], 'TEST_RADIX_PROVIDER_KEY')
+            built = build_backend(recipe, record, [self.protected])
+            self.assertIsInstance(built.agent.transport, HTTPSResponsesAPI)
+            transport = HTTPSResponsesAPI(
+                base_url=provider['base_url'], env_key=provider['env_key'], interpreter=sys.executable,
+                endpoint=('127.0.0.1', port, False, '/openai/responses'))
+            backend = RadixBackend(sys.executable, [self.protected], provider=recipe.contract['model_provider'],
+                                   transport=transport)
+            result = execute_directory(directory, backend=backend, runtime=Runtime(), policy_factory=Policy,
+                                       identity_provider=lambda: self.identity)
+
+        self.assertEqual(result['learner_status'], 'submitted')
+        self.assertEqual(result['completion']['learner_stop_reason'], 'accepted_submission')
+        self.assertEqual(len(seen), 2)
+        path, auth, req_body = seen[0]
+        self.assertEqual(path, '/openai/responses')
+        self.assertEqual(auth, 'Bearer ' + secret)
+        self.assertEqual(req_body['instructions'], context.INSTRUCTIONS)
+        self.assertEqual(req_body['tools'], [context.TOOL])
+        self.assertNotIn('client_metadata', req_body)
+        raw_transcript = (directory / 'private/radix-transcript.jsonl').read_text()
+        self.assertNotIn(secret, raw_transcript)
+        self.assertNotIn(secret, (directory / 'private/learner-launch.json').read_text())
+        retries = [row for row in records(directory / 'private/radix-transcript.jsonl') if row['kind'] == 'model_retry']
+        self.assertEqual(len(retries), 1)
+        self.assertEqual(retries[0]['retry_kind'], 'stream')
+
 

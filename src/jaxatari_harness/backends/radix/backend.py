@@ -25,13 +25,15 @@ from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
-from .transport import Exchange, ResponsesAPI, WIRE_SLACK
+from .transport import Exchange, HTTPSResponsesAPI, ResponsesAPI, WIRE_SLACK
 
 
 TOOL_PROBE = '''import errno,os,socket,statistics,sys
 assert sys.version_info[:2] == (3, 12) and statistics.mean([2, 4]) == 3
-assert 'OPENAI_API_KEY' not in os.environ
-for name in sys.argv[1:]:
+sep = sys.argv.index('--')
+for key in sys.argv[1:sep]:
+    assert key not in os.environ
+for name in sys.argv[sep + 1:]:
     for mode in ('rb', 'r+b'):
         try:
             with open(name, mode): pass
@@ -112,15 +114,22 @@ class _Delay:
 
 
 class Agent:
-    def __init__(self, python, forbidden_paths, *, registration=None, transport=None):
+    def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
         self.python = Path(python).absolute()
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
         if not self.forbidden_paths:
             raise ValueError('explicit protected source paths required for sandbox proof')
         self.synthetic = transport is not None
         self.registration = registration or 'synthetic'
+        self.provider = provider
         self.meta = None
-        self.transport = transport if self.synthetic else ResponsesAPI(registration)
+        if self.synthetic:
+            self.transport = transport
+        elif provider is not None:
+            self.transport = HTTPSResponsesAPI(base_url=provider['base_url'], env_key=provider['env_key'],
+                                               interpreter=self.python)
+        else:
+            self.transport = ResponsesAPI(registration)
         self.prepared = None
         self.unified = None
 
@@ -132,7 +141,7 @@ class Agent:
             raise ValueError('Radix harness requires macOS Seatbelt')
         identity = python_identity(self.python)
         targets = self.forbidden_paths
-        if not self.synthetic:
+        if not self.synthetic and getattr(self.transport, 'protected_path', None) is not None:
             targets += (self.transport.protected_path,)
         targets += (private / 'sandbox-private-probe',)
         if any(p.is_relative_to(identity['base_prefix']) or p.is_relative_to(capsule) for p in targets):
@@ -160,8 +169,11 @@ class Agent:
             self.host_profile.write_text(code_mode_host.host_profile(host['path']))
         targets[-1].write_text('private sandbox probe')
         probe = None
+        env_keys = ['OPENAI_API_KEY']
+        if config.provider is not None and config.provider['env_key'] not in env_keys:
+            env_keys.append(config.provider['env_key'])
         try:
-            command = shlex.join(['python3', '-c', TOOL_PROBE, *map(str, targets)])
+            command = shlex.join(['python3', '-c', TOOL_PROBE, *env_keys, '--', *map(str, targets)])
             probe = CapsuleCommand(capsule, profile, command, seconds=10, output_bytes=4096)
             while (result := probe.poll()) is None:
                 time.sleep(.005)
@@ -193,6 +205,8 @@ class Agent:
         # and the exact tool result enter subsequent requests.
         codex = config.codex
         self.mode = 'code' if config.code_mode else 'direct' if codex else None
+        self.standard = config.https_route
+        self.retry_429 = config.model_retries == context.HTTPS_RETRIES
         self.host = None
         if codex:
             from .codex_context import opening
@@ -219,12 +233,16 @@ class Agent:
         used_calls = set()
         attempt = 0
         terminal = caller.admit(1)
-        write_json(private / 'learner-launch.json', {'model': config.model, 'route': config.model_route,
+        launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,
             'learner_tools': config.tools,
             'reasoning_effort': config.reasoning_effort, 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
-            'request_identity': self.meta and self.meta['identity']})
+            'request_identity': self.meta and self.meta['identity']}
+        if config.provider is not None:
+            launch.update(endpoint=context.endpoint_url(config.provider['base_url']),
+                          env_key=config.provider['env_key'])
+        write_json(private / 'learner-launch.json', launch)
         try:
             with Transcript(private, config.limit('transcript_bytes')) as transcript:
                 self.nested_context = (transcript, 0, None)
@@ -307,7 +325,7 @@ class Agent:
                 body, session, attempt, try_number, transcript, limits, caller, used_calls)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
-            kind = retry_kind(exchange)
+            kind = retry_kind(exchange, retry_429=self.retry_429)
             if self.meta is not None and self.meta['transport'] == 'websocket' and exchange.http_status == 426:
                 # Codex: an upgrade-required answer moves the session to HTTPS at once.
                 kind = 'fallback'
@@ -373,7 +391,8 @@ class Agent:
         if stop is None and reason is None:
             try:
                 items, action = context.next_action(response, used_calls,
-                                                    codex='code' if self.mode == 'code' else self.unified is not None)
+                                                    codex='code' if self.mode == 'code' else self.unified is not None,
+                                                    standard=self.standard)
                 if action is None:
                     reason = 'model_stopped'
             except context.InvalidResponse:

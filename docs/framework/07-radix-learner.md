@@ -40,6 +40,22 @@ reach the main process, transcript, telemetry or logs.
 [Sign-in](https://developers.openai.com/siwc/token-sharing-open-source/sign-in),
 [token reference](https://developers.openai.com/siwc/token-sharing-open-source/token-reference).
 
+### Generic HTTPS Responses providers
+
+With `learner.provider` (`base_url` and `env_key`, currently restricted to
+`learner.profile: "minimal"`), the harness uses the standard OpenAI Responses
+API over stateless HTTPS SSE (`model_route: "https-responses-sse-v1"`,
+`POST <base_url>/responses`) authenticated with the named host environment
+variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
+SIWC venv is needed; the transport worker runs in the run's reserved Python
+interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from the
+capsule environment, and `credential_echo` aborts if the token ever appears in a
+response stream. Requests send top-level `instructions` and flat `tools`
+(`capsule_shell`), accept reasoning items without OpenAI `encrypted_content`,
+and back off on transient HTTP 429 responses (`Retry-After` or exponential
+backoff). See [seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
+for an example configuration. Not yet live-qualified on a full learning run.
+
 ## Requests
 
 The [Seaquest recipe](../../configs/runs/seaquest-radix.json) names the model
