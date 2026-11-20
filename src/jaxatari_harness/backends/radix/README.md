@@ -29,8 +29,8 @@ implemented because no Codex or radix run has reached the threshold so far
 
 | File | Role |
 |---|---|
-| `backend.py` | The run loop: prepare (sandbox proof, pinned executables), model requests with Codex's retries, tool calls, stop reasons |
-| `context.py` | The logical request, profiles, the contract's tool surface, response validation |
+| `backend.py` | `Agent`, the run loop: prepare (sandbox proof, pinned executables), model requests with Codex's retries, tool calls, stop reasons |
+| `context.py` | `Config`, the logical request, profiles, tool surface, response validation |
 | `codex_context.py` | Codex's base instructions, opening items and context threshold from the pinned catalog |
 | `code_mode.py` | The code-mode tool surface: descriptions, grammar, nested tool declarations, result formatting |
 | `code_mode_host.py` | The pinned host's identity, its Seatbelt profile and the framed protocol client |
@@ -47,36 +47,36 @@ implemented because no Codex or radix run has reached the threshold so far
 
 ## Interfaces
 
-Uses, from the rest of the harness:
+The harness knows no recipe, contract or broker. It is run as
+`Agent(...).prepare(config, capsule, private)` and `.run(config, capsule, private, caller)`
+(`backend.py`), where `config` is a `context.Config` and `caller` supplies `deadline`,
+`poll()`, `hooks(before_submission, checkpoint)`, `tool_call`, `submission`, `admit(n)`,
+`event(name, **fields)` and `poison(error)` (`Caller` in `backend.py`). `run` returns the
+stop reason.
 
-- `autonomous.LearnerOutcome`; the broker passed to `run` (`deadline`,
-  `poll_once`, `before_submission`, `learner_checkpoint`, `mailbox_tool_call`,
-  `finish_request`, `_admit_telemetry`, `_telemetry_event`, `poison_telemetry`)
-- `broker.write_json`
+The experiment's side is `backends/radix_backend.py`: `config(contract)` builds the `Config`
+(including the defaults of earlier contracts), `BrokerCaller` presents the broker as a
+`Caller`, and `RadixBackend` is the `autonomous.LearnerBackend` that maps the stop reason to
+`LearnerOutcome`. `backends/factory.py`, `configuration.py` (the option constants of
+`context.py`), `runtime_resources.py` (`config(contract).limit`), `preparation.py`
+(`transport.runtime_identity`) and `tools/siwc.py` use the harness; `archival.py` and
+`foundation_telemetry/telemetry_contract.py` know the transcript names
+`radix-transcript.jsonl` and `.jsonl.gz`; `runtime_package.py` packages `tools/siwc.py` and
+records the SIWC setup environment, by path.
+
+Still used from the rest of the package, not yet separated:
+
 - `backends/learner_runtime` (`python_identity`, `sha`)
 - `backends/sandbox_tools` (`CapsuleCommand`, `sandbox_profile`, `SEATBELT`,
-  `tool_environment`) and through `CapsuleCommand` `backends/process_tree`
-- `backends/foundation_codex_context` (`PROMPT`, `CATALOG_SHA256`)
-- `foundation_telemetry.telemetry.usage`
-- `resources` (`SHARED`, `TRUSTED`), which resolve the pinned model catalog in
-  `configs/learners/shared`
+  `tool_environment`) and through `CapsuleCommand` `backends/process_tree`; the Codex and
+  OpenCode backends share these
+- `backends/foundation_codex_context` (`PROMPT`, `CATALOG_SHA256`) and `resources`
+  (`SHARED`, `TRUSTED`), which resolve the pinned model catalog in `configs/learners/shared`
+- `foundation_telemetry.telemetry.usage` (the usage record shape), `codex_install.executable`
 - outside the repository: the pinned Codex 0.160.0 executables `codex` and
   `codex-code-mode-host` in the installation root's
   `.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/`,
   installed with `scripts/install_codex.sh`
-
-Used by:
-
-- `backends/factory.py` (`RadixBackend`)
-- `configuration.py` (radix backend validation, profiles, contract fields)
-- `runtime_resources.py` (transcript limit, `context.limit`)
-- `preparation.py` (runtime identity in the reservation, `transport.runtime_identity`)
-- `runtime_package.py` (packages `tools/siwc.py` and records the SIWC setup
-  environment; by path, without importing this package)
-- `archival.py` and `foundation_telemetry/telemetry_contract.py` (the transcript
-  names `radix-transcript.jsonl` and `.jsonl.gz`)
-- `tools/siwc.py`
-- `configs/runs/seaquest-radix.json`
 
 ## Direction
 

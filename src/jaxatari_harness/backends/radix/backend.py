@@ -1,4 +1,8 @@
-"""A serial model/action loop on the existing autonomous broker lifecycle.
+"""A serial model/action loop, run by a host.
+
+The harness knows nothing about the experiment it serves. It takes a `context.Config` and a caller
+that supplies the wall deadline, a way to let the caller's own work proceed while the harness
+waits, the hooks of an accepted submission, and telemetry admission and events (`Caller` below).
 
 Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
 `NOTICE` in this directory), modified for this harness: the retry loop and its
@@ -14,13 +18,11 @@ import sys
 import time
 import uuid
 
-from ...autonomous import LearnerOutcome
-from ...broker import write_json
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata
 from .unified_exec import Collect, ToolError, UnifiedExec
-from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room
+from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
 from .transport import Exchange, ResponsesAPI, WIRE_SLACK
@@ -47,8 +49,22 @@ print('sandbox probe ok')
 '''
 
 
-def _wait(pending, stop, broker, tick=None):
-    """Pump the broker on its owning thread while another process is pending. `tick` keeps
+class Caller:
+    """What the harness needs from whoever runs it; duck-typed.
+
+    - `deadline`: wall-clock time (`time.time()`) at which the run must end.
+    - `poll()`: let the caller's own work proceed on this thread; true if it did any.
+    - `hooks(before_submission, checkpoint)`: install (or, with None, remove) the callbacks the
+      caller invokes when a submission is about to be accepted and at its own checkpoints.
+    - `tool_call`: the id of the tool call being served, or None.
+    - `submission`: the accepted submission (a dict with `request_id`) or None.
+    - `admit(n)`: reserve n telemetry events and return the lease; `event(name, **fields)`
+      records one; `poison(error)` marks telemetry unusable after a storage failure.
+    """
+
+
+def _wait(pending, stop, caller, tick=None):
+    """Pump the caller on its owning thread while another process is pending. `tick` keeps
     background unified exec sessions drained meanwhile."""
     closed = False
     stop_reason = None
@@ -64,31 +80,29 @@ def _wait(pending, stop, broker, tick=None):
         nonlocal closed, result
         if closed:
             return
-        if time.time() >= broker.deadline:
+        if time.time() >= caller.deadline:
             close('wall_deadline')
         else:
             result = pending.poll()
             closed = result is not None
 
-    broker.before_submission = lambda: close('accepted_submission')
-    broker.learner_checkpoint = checkpoint
+    caller.hooks(lambda: close('accepted_submission'), checkpoint)
     try:
         while not closed:
             checkpoint()
             if tick is not None and not closed:
                 tick()
-            if not closed and not broker.poll_once():
+            if not closed and not caller.poll():
                 time.sleep(.005)
         return stop_reason, result
     finally:
-        broker.before_submission = None
-        broker.learner_checkpoint = None
+        caller.hooks(None, None)
         if not closed:
             close('coordinator_error')
 
 
 class _Delay:
-    """A retry backoff that keeps pumping the broker like any other pending exchange."""
+    """A retry backoff that keeps pumping the caller like any other pending exchange."""
 
     def __init__(self, seconds):
         self.end = time.monotonic() + seconds
@@ -97,7 +111,7 @@ class _Delay:
         return True if time.monotonic() >= self.end else None
 
 
-class RadixBackend:
+class Agent:
     def __init__(self, python, forbidden_paths, *, registration=None, transport=None):
         self.python = Path(python).absolute()
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
@@ -110,7 +124,7 @@ class RadixBackend:
         self.prepared = None
         self.unified = None
 
-    def prepare(self, recipe, capsule, private):
+    def prepare(self, config, capsule, private):
         self.prepared = None
         self.transport.prepare()
         capsule, private = capsule.resolve(), private.resolve()
@@ -131,14 +145,11 @@ class RadixBackend:
             path = bindir / name
             path.write_text(launcher)
             path.chmod(0o755)
-        tools = context.learner_tools(recipe.contract)
-        if tools == context.LEGACY_TOOLS:
-            raise ValueError('this contract predates code mode; run it from its own source snapshot')
-        codex = tools is not None
+        codex = config.codex
         # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`); code
         # mode runs scripts in the pinned `codex-code-mode-host` (`code_mode_host.py`).
         patcher = apply_patch.executable_identity() if codex else None
-        host = code_mode_host.host_identity() if context.code_mode(recipe.contract) else None
+        host = code_mode_host.host_identity() if config.code_mode else None
         entry = apply_patch.install_entry_point(private, patcher['path']) if codex else None
         profile = private / 'radix-learner.sb'
         profile.write_text(sandbox_profile(capsule, identity, pty=codex,
@@ -165,31 +176,31 @@ class RadixBackend:
             'code_mode_host': host and {**host, 'profile_sha256': sha(self.host_profile)},
             'source_paths_denied': len(targets), 'network_denied': True, 'native_frames': 0,
         })
-        self.prepared = (recipe.sha256, capsule, private, profile, sha(profile), identity)
+        self.prepared = (config, capsule, private, profile, sha(profile), identity)
         self.patcher_identity = patcher
         self.host_identity = host
 
-    def run(self, recipe, capsule, private, broker):
+    def run(self, config, capsule, private, caller):
         capsule, private = capsule.resolve(), private.resolve()
         prepared, self.prepared = self.prepared, None
-        if prepared is None or prepared[:3] != (recipe.sha256, capsule, private):
-            raise RuntimeError('matching RadixBackend.prepare is required before learning')
+        if prepared is None or prepared[:3] != (config, capsule, private):
+            raise RuntimeError('matching Agent.prepare is required before learning')
         _, _, _, profile, profile_hash, identity = prepared
-        contract, limits = recipe.contract, recipe.contract['learner_limits']
+        limits = config.limits
         if sha(profile) != profile_hash:
             raise ValueError('radix harness sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        codex = context.learner_tools(contract) is not None
-        self.mode = 'code' if context.code_mode(contract) else 'direct' if codex else None
+        codex = config.codex
+        self.mode = 'code' if config.code_mode else 'direct' if codex else None
         self.host = None
         if codex:
             from .codex_context import opening
-            history = opening(contract['model'], capsule, identity)
+            history = opening(config.model, capsule, identity)
             # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
             self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
-                                                  self.patcher_identity['path'], deadline=broker.deadline)
+                                                  self.patcher_identity['path'], deadline=caller.deadline)
         else:
             history = context.initial_history()
         if self.mode == 'code':
@@ -201,21 +212,21 @@ class RadixBackend:
         # fall back to HTTPS; `meta` reaches the worker with every request (`metadata.py`).
         self.meta = None
         if codex:
-            self.meta = {'identity': metadata.new_identity(self.registration, contract['model'],
-                                                           contract['reasoning_effort'], int(time.time() * 1000)),
-                         'warmup_items': len(context.request(contract, [], session)['input']),
+            self.meta = {'identity': metadata.new_identity(self.registration, config.model,
+                                                           config.reasoning_effort, int(time.time() * 1000)),
+                         'warmup_items': len(context.request(config, [], session)['input']),
                          'transport': 'websocket'}
         used_calls = set()
         attempt = 0
-        terminal = broker._admit_telemetry(1)
-        write_json(private / 'learner-launch.json', {'model': contract['model'], 'route': contract['model_route'],
-            'model_retries': contract['model_retries'], 'learner_profile': context.profile(contract),
-            'learner_tools': context.learner_tools(contract),
-            'reasoning_effort': contract['reasoning_effort'], 'limits': limits,
+        terminal = caller.admit(1)
+        write_json(private / 'learner-launch.json', {'model': config.model, 'route': config.model_route,
+            'model_retries': config.model_retries, 'learner_profile': config.profile,
+            'learner_tools': config.tools,
+            'reasoning_effort': config.reasoning_effort, 'limits': limits,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
             'request_identity': self.meta and self.meta['identity']})
         try:
-            with Transcript(private, context.limit(contract, 'transcript_bytes')) as transcript:
+            with Transcript(private, config.limit('transcript_bytes')) as transcript:
                 self.nested_context = (transcript, 0, None)
                 if self.mode == 'code':
                     # One host and session per run, as Codex keeps one code-mode session per thread.
@@ -227,11 +238,11 @@ class RadixBackend:
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
                 if codex:
                     from .codex_context import compaction_limit, context_tokens
-                    context_limit = compaction_limit(contract['model'])
+                    context_limit = compaction_limit(config.model)
                 self.last_total_tokens = 0
                 since = len(history)
                 for index in indexes:
-                    if time.time() >= broker.deadline:
+                    if time.time() >= caller.deadline:
                         reason = 'wall_deadline'
                         break
                     self._notifications(history)
@@ -239,11 +250,11 @@ class RadixBackend:
                         # Where Codex 0.160 would compact before its next request.
                         reason = 'context_window_limit'
                         break
-                    body = context.wire(context.request(contract, history, session, self.meta and self.meta['identity']))
+                    body = context.wire(context.request(config, history, session, self.meta and self.meta['identity']))
                     if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
-                    reason, items, action = self._model(body, session, index, transcript, limits, broker, used_calls)
+                    reason, items, action = self._model(body, session, index, transcript, limits, caller, used_calls)
                     attempt = index
                     if reason is not None:
                         break
@@ -254,12 +265,12 @@ class RadixBackend:
                     if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
                         raise ValueError('radix harness tool runtime changed')
                     if self.mode == 'code':
-                        reason, delivered = self._code(name, payload, call_id, attempt, transcript, broker)
+                        reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
                     elif codex:
-                        reason, delivered = self._unified(name, payload, call_id, attempt, transcript, broker)
+                        reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
                     else:
                         reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
-                                                       transcript, limits, broker)
+                                                       transcript, limits, caller)
                     if reason is not None:
                         break
                     custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
@@ -270,24 +281,21 @@ class RadixBackend:
         except TranscriptLimit:
             reason = 'transcript_limit'
         except OSError as error:
-            broker.poison_telemetry(error)
+            caller.poison(error)
             raise
         finally:
             self._close_sessions()
             self.transport.close()
-        submission = broker.finish_request
-        broker._telemetry_event('radix_stopped', admission=terminal, boundary='coordinator_run',
+        submission = caller.submission
+        caller.event('radix_stopped', admission=terminal, boundary='coordinator_run',
             stop_reason=reason, correlation={'attempt': attempt})
         write_json(private / 'learner-status.json', {'state': 'finished', 'stop_reason': reason,
             'attempts': attempt, 'deadline_reached': reason == 'wall_deadline',
             'submission_request_id': submission['request_id'] if submission is not None else None,
             'cleanup_scope': 'owned-process-group-and-observed-descendants'})
-        # As a Codex process: a submission or the model ending its turn is a normal exit, the
-        # deadline a budget stop, and every other reason an unsuccessful exit (autonomous.py).
-        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped') else 1,
-                              reason == 'wall_deadline', stop_reason=reason)
+        return reason
 
-    def _model(self, body, session, attempt, transcript, limits, broker, used_calls):
+    def _model(self, body, session, attempt, transcript, limits, caller, used_calls):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
@@ -296,7 +304,7 @@ class RadixBackend:
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
-                body, session, attempt, try_number, transcript, limits, broker, used_calls)
+                body, session, attempt, try_number, transcript, limits, caller, used_calls)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
             kind = retry_kind(exchange)
@@ -319,32 +327,32 @@ class RadixBackend:
                 delay = retry_delay(exchange, stream_retries)
             else:
                 return reason, None, None
-            if time.time() + delay >= broker.deadline:
+            if time.time() + delay >= caller.deadline:
                 # Codex would still be waiting to retry when the learning time ends: the run ends at
-                # the deadline, with the broker and background tools still serving until then.
-                stop, _ = _wait(_Delay(max(0, broker.deadline - time.time())), self._stop_tools, broker, self._pump)
+                # the deadline, with the caller and background tools still serving until then.
+                stop, _ = _wait(_Delay(max(0, caller.deadline - time.time())), self._stop_tools, caller, self._pump)
                 return stop or 'wall_deadline', None, None
             if kind == 'fallback':
                 self.meta['transport'] = 'https'
             transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
                               retry_kind=kind, stream_retries=stream_retries,
                               connection_retries=connection_retries, delay_seconds=round(delay, 3))
-            stop, _ = _wait(_Delay(delay), self._stop_tools, broker)
+            stop, _ = _wait(_Delay(delay), self._stop_tools, caller)
             if stop is not None:
                 return stop, None, None
 
-    def _model_try(self, body, session, attempt, try_number, transcript, limits, broker, used_calls):
+    def _model_try(self, body, session, attempt, try_number, transcript, limits, caller, used_calls):
         response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
-        lease = broker._admit_telemetry(2)
+        lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'attempt': try_number}
         # The transcript holds the message actually sent, once per exchange. The
         # request record fixes the logical full request by size and digest.
         transcript.append('model_request', attempt=attempt, try_number=try_number, correlation=correlation,
                           request_bytes=len(body), request_sha256=hashlib.sha256(body).hexdigest())
-        broker._telemetry_event('request_started', admission=lease, boundary='http_attempt',
+        caller.event('request_started', admission=lease, boundary='http_attempt',
             correlation=correlation, input_utf8_bytes=len(body), observation='transport_dispatch_requested')
-        time_left = broker.deadline - time.time()
+        time_left = caller.deadline - time.time()
         if time_left <= 0:
             stop, exchange = 'wall_deadline', Exchange('not_dispatched')
         else:
@@ -359,7 +367,7 @@ class RadixBackend:
                     self._close_sessions()  # background unified exec work ends with the learner's turn
                     return Exchange('transport_interrupted', sent=getattr(pending, 'sent', b''))
 
-                stop, exchange = _wait(pending, cancel, broker, self._pump)
+                stop, exchange = _wait(pending, cancel, caller, self._pump)
         response, reason = completed_response(exchange, response_bytes)
         items = action = None
         if stop is None and reason is None:
@@ -384,7 +392,7 @@ class RadixBackend:
             response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,
             call_id=action[0] if action is not None else None)
-        broker._telemetry_event('request_completed', admission=lease, boundary='http_attempt',
+        caller.event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
         return stop, reason, items, action, exchange
@@ -397,7 +405,7 @@ class RadixBackend:
 
     def _stop_tools(self, reason):
         """Stop callback of a wait that the run ends (accepted submission, deadline): capsule
-        processes and cells stop before the broker stages the submitted policy."""
+        processes and cells stop before the caller stages the submitted policy."""
         self._close_sessions()
         return reason
 
@@ -422,46 +430,46 @@ class RadixBackend:
                           input=invocation.get('input'), seconds=round(seconds, 6), **record,
                           captured_b64=encoded_payload(raw[:4 * 1024**2]))
 
-    def _code(self, name, payload, call_id, attempt, transcript, broker):
+    def _code(self, name, payload, call_id, attempt, transcript, caller):
         """One call of the `codex-0.160` profile: `exec`, `wait`, `clock.sleep` or
         `request_user_input_async` (`code_mode_tools.py`)."""
         transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
-        lease = broker._admit_telemetry(2)
+        lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=payload)
-        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
-        if time.time() >= broker.deadline:
+        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        if time.time() >= caller.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+            caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         self.nested_context = (transcript, attempt, call_id)
         stop, record = None, {}
         try:
             if name == code_mode.PUBLIC_TOOL_NAME:
-                delivered, stop, record = self._cell(payload, call_id, broker)
+                delivered, stop, record = self._cell(payload, call_id, caller)
             elif name == code_mode.WAIT_TOOL_NAME:
-                delivered, stop, record = self._cell_wait(payload, call_id, broker)
+                delivered, stop, record = self._cell_wait(payload, call_id, caller)
             elif name == 'sleep':
-                delivered, stop = self._sleep(payload, broker)
+                delivered, stop = self._sleep(payload, caller)
             else:
                 delivered = code_mode_tools.request_user_input(payload)
         except ToolError as error:
             delivered = str(error)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
                           model_history_output=delivered)
-        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=None, stop_reason=stop or record.get('status'))
         return stop, delivered
 
-    def _host_result(self, pending, call_id, broker, max_tokens):
-        """Await one host operation while the broker, unified exec and nested calls keep running;
+    def _host_result(self, pending, call_id, caller, max_tokens):
+        """Await one host operation while the caller, unified exec and nested calls keep running;
         (model output, stop reason, record)."""
-        broker.mailbox_tool_call = call_id
+        caller.tool_call = call_id
         try:
-            stop, result = _wait(pending, self._stop_tools, broker, self._pump)
+            stop, result = _wait(pending, self._stop_tools, caller, self._pump)
         finally:
-            broker.mailbox_tool_call = None
+            caller.tool_call = None
         if stop is not None:
             return None, stop, {'stop': stop}
         status, value = result
@@ -472,7 +480,7 @@ class RadixBackend:
         return (code_mode.runtime_output(value, max_tokens, seconds), None,
                 {'status': kind, 'cell_id': body['cell_id'], 'host_seconds': seconds})
 
-    def _cell(self, source, call_id, broker):
+    def _cell(self, source, call_id, caller):
         try:
             code, yield_ms, max_tokens = code_mode.parse_exec_source(source)
         except ValueError as error:
@@ -483,17 +491,17 @@ class RadixBackend:
                                         max_tokens)
         except code_mode_host.HostError as error:
             return str(error), None, {'status': 'host_error'}
-        return self._host_result(pending, call_id, broker, max_tokens)
+        return self._host_result(pending, call_id, caller, max_tokens)
 
-    def _cell_wait(self, arguments, call_id, broker):
+    def _cell_wait(self, arguments, call_id, caller):
         cell_id, yield_ms, max_tokens, terminate = code_mode_tools.wait_arguments(arguments)
         try:
             pending = self.host.terminate(cell_id) if terminate else self.host.wait(cell_id, yield_ms)
         except code_mode_host.HostError as error:
             return str(error), None, {'status': 'host_error'}
-        return self._host_result(pending, call_id, broker, max_tokens)
+        return self._host_result(pending, call_id, caller, max_tokens)
 
-    def _sleep(self, arguments, broker):
+    def _sleep(self, arguments, caller):
         """`clock.sleep`: ends early when an exec notification arrives, Codex's new turn input."""
         duration = code_mode_tools.sleep_arguments(arguments)
         started = time.monotonic()
@@ -505,22 +513,22 @@ class RadixBackend:
                     return 'interrupted'
                 return 'completed' if time.monotonic() >= self.end else None
 
-        stop, outcome = _wait(Sleep(duration / 1000), self._stop_tools, broker, self._pump)
+        stop, outcome = _wait(Sleep(duration / 1000), self._stop_tools, caller, self._pump)
         if stop is not None:
             return None, stop
         return code_mode_tools.sleep_output(time.monotonic() - started, outcome == 'interrupted'), None
 
-    def _unified(self, name, arguments, call_id, attempt, transcript, broker):
+    def _unified(self, name, arguments, call_id, attempt, transcript, caller):
         """One Codex unified exec call. A running command keeps its session between calls;
         every session ends at an accepted submission, the wall deadline or the end of the run."""
         transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
-        lease = broker._admit_telemetry(2)
+        lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id, tool=name, arguments=arguments)
-        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
-        if time.time() >= broker.deadline:
+        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        if time.time() >= caller.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+            caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         stop, raw, record = None, b'', {}
@@ -532,14 +540,14 @@ class RadixBackend:
             except apply_patch.Deadline:
                 delivered, stop, record = None, 'wall_deadline', {'stop': 'wall_deadline'}
         else:
-            delivered, stop, raw, record = self._exec_call(name, arguments, call_id, broker)
+            delivered, stop, raw, record = self._exec_call(name, arguments, call_id, caller)
         transcript.append('tool_result', attempt=attempt, call_id=call_id, tool=name, **record,
                           captured_b64=encoded_payload(raw[:4 * 1024**2]), model_history_output=delivered)
-        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=record.get('exit_code'), stop_reason=stop or record.get('stop'))
         return stop, delivered
 
-    def _exec_call(self, name, arguments, call_id, broker):
+    def _exec_call(self, name, arguments, call_id, caller):
         """One `exec_command` or `write_stdin` call: (model text, stop, captured bytes, record)."""
         try:
             pending, finish = self.unified.begin(name, self.unified.parse(name, arguments))
@@ -550,42 +558,42 @@ class RadixBackend:
             self._close_sessions()
             return reason
 
-        broker.mailbox_tool_call = call_id
+        caller.tool_call = call_id
         try:
-            stop, reason = _wait(pending, close, broker, self._pump)
+            stop, reason = _wait(pending, close, caller, self._pump)
         finally:
-            broker.mailbox_tool_call = None
+            caller.tool_call = None
         if stop is not None:
             return None, stop, b'', {'stop': stop}
         delivered, raw, record = finish(reason)
         return delivered, None, raw, record
 
-    def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, broker):
+    def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, caller):
         # A byte of captured stdout can expand to six escaped characters,
         # twice over when the delivered JSON string is recorded in JSONL.
         transcript.require(payload_room(limits['tool_output_bytes']) + 12 * limits['tool_output_bytes'] + 2048)
-        lease = broker._admit_telemetry(2)
+        lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
         transcript.append('tool_started', attempt=attempt, call_id=call_id)
-        broker._telemetry_event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
-        if time.time() >= broker.deadline:
+        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        if time.time() >= caller.deadline:
             transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+            caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
                 correlation=correlation, stop_reason='wall_deadline')
             return 'wall_deadline', None
         pending = CapsuleCommand(capsule, profile, command, seconds=limits['tool_seconds'],
                                  output_bytes=limits['tool_output_bytes'])
-        broker.mailbox_tool_call = call_id
+        caller.tool_call = call_id
         try:
-            stop, result = _wait(pending, pending.close, broker)
+            stop, result = _wait(pending, pending.close, caller)
         finally:
-            broker.mailbox_tool_call = None
+            caller.tool_call = None
         captured = result.pop('captured')
         shown = {'output': captured.decode('utf-8', 'replace'), 'exit_code': result['exit_code'],
                  'reason': result['reason'], 'truncated': result['reason'] == 'tool_output_limit'}
         delivered = context.wire(shown).decode() if stop is None else None
         transcript.append('tool_result', attempt=attempt, call_id=call_id, **result,
                           captured_b64=encoded_payload(captured), model_history_output=delivered)
-        broker._telemetry_event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=result['exit_code'], stop_reason=result['reason'])
         return stop, delivered

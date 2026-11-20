@@ -15,7 +15,7 @@ from unittest.mock import patch
 from jaxatari_harness import assessments, completion, preparation, storage
 from jaxatari_harness.autonomous import AutonomousRun
 from jaxatari_harness.backends.radix import context, siwc
-from jaxatari_harness.backends.radix.backend import RadixBackend
+from jaxatari_harness.backends.radix_backend import RadixBackend
 from jaxatari_harness.backends.radix.transport import Exchange
 from jaxatari_harness.backends.factory import build_backend
 from jaxatari_harness.configuration import compile_run

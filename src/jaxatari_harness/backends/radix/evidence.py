@@ -1,8 +1,25 @@
 """Bounded, private request, response, and tool evidence for one fresh run."""
 import base64
+import json
 import os
+from pathlib import Path
+import tempfile
 
 from .context import wire
+
+
+def write_json(path, data):
+    """Write a small JSON file atomically."""
+    path = Path(path)
+    fd, name = tempfile.mkstemp(prefix='.radix-', dir=path.parent)
+    temp = Path(name)
+    try:
+        with os.fdopen(fd, 'w') as out:
+            json.dump(data, out, separators=(',', ':'), allow_nan=False)
+            out.write('\n')
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 class TranscriptLimit(ValueError):

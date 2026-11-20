@@ -6,7 +6,7 @@ from .opencode import OpenCodeBackend
 def build_backend(recipe, reservation, forbidden_paths):
     python, backend = reservation['python'], recipe.contract['backend']
     if backend == 'radix':
-        from .radix.backend import RadixBackend
+        from .radix_backend import RadixBackend
         return RadixBackend(python, forbidden_paths, registration=reservation['radix_runtime']['registration'])
     if backend == 'codex':
         return CodexBackend(reservation['learner_executable'], python, forbidden_paths,

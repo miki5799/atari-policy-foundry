@@ -4,6 +4,7 @@ Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LIC
 `NOTICE` in this directory), modified for this harness: the Responses Lite request
 shape and fields (`core/src/client.rs` `build_responses_request`).
 """
+from dataclasses import dataclass
 import json
 import re
 import uuid
@@ -97,8 +98,32 @@ def decode(payload):
         raise InvalidResponse('Invalid response JSON') from error
 
 
-def profile(contract):
-    return contract.get('learner_profile', 'minimal')
+@dataclass(frozen=True)
+class Config:
+    """Everything the harness needs to know about one learner, independent of how the caller
+    stores it. `tools` is the tool surface of a Codex profile (`LEARNER_TOOLS`) and None for
+    `minimal`; `limits` holds only the limits the profile has (`NOT_IN_CODEX`)."""
+    model: str
+    reasoning_effort: str
+    profile: str
+    tools: str | None
+    limits: dict
+    model_route: str
+    model_retries: str
+
+    @property
+    def codex(self):
+        return self.tools is not None
+
+    @property
+    def code_mode(self):
+        return self.tools == LEARNER_TOOLS['codex-0.160']
+
+    def limit(self, name):
+        """One learner limit; None where the profile has none (an unbounded response)."""
+        if name == 'transcript_bytes':
+            return self.limits.get(name, CODEX_TRANSCRIPT_BYTES)
+        return self.limits.get(name)
 
 
 def retries(learner_profile):
@@ -107,26 +132,6 @@ def retries(learner_profile):
 
 def route(learner_profile):
     return CODEX_ROUTE if learner_profile in CODEX_PROFILES else ROUTE
-
-
-def learner_tools(contract):
-    """The contract's tool surface: `codex-0.160-code-mode-v1`, `codex-0.160-direct-v2`,
-    `codex-0.160-direct-v1` (earlier `codex-0.160` contracts) or None (`minimal`)."""
-    if profile(contract) not in CODEX_PROFILES:
-        return None
-    return contract.get('learner_tools', LEGACY_TOOLS)
-
-
-def code_mode(contract):
-    return learner_tools(contract) == LEARNER_TOOLS['codex-0.160']
-
-
-def limit(contract, name):
-    """One learner limit; None where the contract's profile has none (an unbounded response)."""
-    limits = contract['learner_limits']
-    if name == 'transcript_bytes':
-        return limits.get(name, CODEX_TRANSCRIPT_BYTES)
-    return limits.get(name)
 
 
 def _tool_call(item, codex):
@@ -238,26 +243,26 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(contract, history, session, identity=None):
+def request(config, history, session, identity=None):
     """The request fields Codex 0.160 sends for a `use_responses_lite` model with
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
     pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
     Codex's `client_metadata` (`metadata.py`)."""
-    if profile(contract) in CODEX_PROFILES:
+    if config.profile in CODEX_PROFILES:
         from .codex_context import base_instructions
-        if code_mode(contract):
+        if config.code_mode:
             from .code_mode import TOOLS
         else:
             from .unified_exec import TOOLS
-        instructions, tools = base_instructions(contract['model']), TOOLS
+        instructions, tools = base_instructions(config.model), TOOLS
     else:
         instructions = INSTRUCTIONS
         tools = [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
                   'tools': [TOOL]}]
     return {
-        'model': contract['model'], 'input': [*_prefix(instructions, tools, session), *history],
+        'model': config.model, 'input': [*_prefix(instructions, tools, session), *history],
         'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
-        'reasoning': {'effort': contract['reasoning_effort'], 'context': 'all_turns'},
+        'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
         **({} if identity is None else {'client_metadata': metadata.client_metadata(identity, session, 'turn')}),
