@@ -11,11 +11,11 @@
       "python": ".local/jaxatari/venv/bin/python"
     },
     {
-      "name": "custom-donkeykong-free",
+      "name": "radix-donkeykong-free",
       "game": "donkeykong",
-      "config": "custom-donkeykong-free.json",
+      "config": "radix-donkeykong-free.json",
       "run_id": "custom-s1-b1-donkeykong-free-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
@@ -29,11 +29,11 @@
       "python": ".local/jaxatari/venv/bin/python"
     },
     {
-      "name": "custom-kingkong-free",
+      "name": "radix-kingkong-free",
       "game": "kingkong",
-      "config": "custom-kingkong-free.json",
+      "config": "radix-kingkong-free.json",
       "run_id": "custom-s1-b1-kingkong-free-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
@@ -47,38 +47,38 @@
       "python": ".local/jaxatari/venv/bin/python"
     },
     {
-      "name": "custom-frostbite-classic",
+      "name": "radix-frostbite-classic",
       "game": "frostbite",
-      "config": "custom-frostbite-classic.json",
+      "config": "radix-frostbite-classic.json",
       "run_id": "custom-classic-frostbite-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
     {
-      "name": "custom-seaquest-classic",
+      "name": "radix-seaquest-classic",
       "game": "seaquest",
-      "config": "custom-seaquest-classic.json",
+      "config": "radix-seaquest-classic.json",
       "run_id": "custom-classic-seaquest-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
     {
-      "name": "custom-donkeykong-classic",
+      "name": "radix-donkeykong-classic",
       "game": "donkeykong",
-      "config": "custom-donkeykong-classic.json",
+      "config": "radix-donkeykong-classic.json",
       "run_id": "custom-classic-donkeykong-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
     {
-      "name": "custom-kingkong-classic",
+      "name": "radix-kingkong-classic",
       "game": "kingkong",
-      "config": "custom-kingkong-classic.json",
+      "config": "radix-kingkong-classic.json",
       "run_id": "custom-classic-kingkong-20261119-a01",
-      "backend": "custom",
+      "backend": "radix",
       "package": "custom-s1-s2-20261118-r3",
       "python": ".venv/bin/python"
     },
