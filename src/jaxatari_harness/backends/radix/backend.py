@@ -272,28 +272,30 @@ class Agent:
                     if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
-                    reason, items, action = self._model(body, session, index, transcript, limits, caller, used_calls)
+                    reason, items, actions = self._model(body, session, index, transcript, limits, caller, used_calls)
                     attempt = index
                     if reason is not None:
                         break
-                    call_id, name, payload = action
-                    used_calls.add(call_id)
                     history.extend(items)
                     since = len(history)
-                    if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
-                        raise ValueError('radix harness tool runtime changed')
-                    if self.mode == 'code':
-                        reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
-                    elif codex:
-                        reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
-                    else:
-                        reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
-                                                       transcript, limits, caller)
+                    for call_id, name, payload in actions:
+                        used_calls.add(call_id)
+                        if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
+                            raise ValueError('radix harness tool runtime changed')
+                        if self.mode == 'code':
+                            reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
+                        elif codex:
+                            reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
+                        else:
+                            reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
+                                                           transcript, limits, caller)
+                        if reason is not None:
+                            break
+                        custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
+                        kind = 'custom_tool_call_output' if custom else 'function_call_output'
+                        history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     if reason is not None:
                         break
-                    custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
-                    kind = 'custom_tool_call_output' if custom else 'function_call_output'
-                    history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     self._notifications(history)
                     reason = 'request_limit'
         except TranscriptLimit:
@@ -387,13 +389,13 @@ class Agent:
 
                 stop, exchange = _wait(pending, cancel, caller, self._pump)
         response, reason = completed_response(exchange, response_bytes)
-        items = action = None
+        items = actions = None
         if stop is None and reason is None:
             try:
-                items, action = context.next_action(response, used_calls,
-                                                    codex='code' if self.mode == 'code' else self.unified is not None,
-                                                    standard=self.standard)
-                if action is None:
+                items, actions = context.next_actions(response, used_calls,
+                                                      codex='code' if self.mode == 'code' else self.unified is not None,
+                                                      standard=self.standard)
+                if not actions:
                     reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
@@ -410,11 +412,11 @@ class Agent:
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,
-            call_id=action[0] if action is not None else None)
+            call_id=actions[0][0] if actions else None)
         caller.event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
-        return stop, reason, items, action, exchange
+        return stop, reason, items, actions, exchange
 
     def _pump(self):
         if self.unified is not None:

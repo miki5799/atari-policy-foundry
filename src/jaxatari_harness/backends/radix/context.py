@@ -215,15 +215,18 @@ def _tool_call(item, codex, standard=False):
     return item['name'], command
 
 
-def next_action(response, used_call_ids, codex=False, standard=False):
+def next_actions(response, used_call_ids, codex=False, standard=False):
     """Validate the entire completed output before exposing any executable call:
-    (items, None) or (items, (call_id, tool name, command or raw arguments)). `codex` is False
+    (items, [(call_id, tool name, command or raw arguments), ...]). `codex` is False
     (`minimal`), True (`codex-0.160-direct`) or 'code' (`codex-0.160`); `standard` selects
-    standard Responses semantics (non-encrypted reasoning items and un-namespaced flat tools)."""
+    standard Responses semantics (non-encrypted reasoning items, un-namespaced flat tools,
+    and multiple calls per response executed serially because some gateways ignore
+    `parallel_tool_calls: false`)."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
-    action = None
+    actions = []
+    seen_ids = set(used_call_ids)
     for item in items:
         if not isinstance(item, dict):
             raise InvalidResponse('Invalid output item')
@@ -233,7 +236,8 @@ def next_action(response, used_call_ids, codex=False, standard=False):
                 raise InvalidResponse('Missing stateless reasoning continuation')
         elif kind == 'message':
             content = item.get('content')
-            if (item.get('role') != 'assistant' or item.get('status') != 'completed'
+            status = item.get('status', 'completed') if standard else item.get('status')
+            if (item.get('role') != 'assistant' or status != 'completed'
                     or not isinstance(content, list) or any(
                         not isinstance(part, dict) or part.get('type') not in ('output_text', 'refusal')
                         or not isinstance(part.get('text' if part['type'] == 'output_text' else 'refusal'), str)
@@ -241,11 +245,12 @@ def next_action(response, used_call_ids, codex=False, standard=False):
                 raise InvalidResponse('Invalid assistant message')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
-            if (action is not None or item.get('status', 'completed') != 'completed'
+            if ((actions and not standard) or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
-                    or call_id in used_call_ids or not isinstance(arguments, str)):
+                    or call_id in seen_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
-            action = (call_id, *_tool_call(item, codex, standard=standard))
+            seen_ids.add(call_id)
+            actions.append((call_id, *_tool_call(item, codex, standard=standard)))
         elif kind == 'custom_tool_call' and codex:
             # Freeform tools: `apply_patch` (`codex-0.160-direct`) or `exec` (`codex-0.160`); the
             # raw text is the input.
@@ -253,16 +258,17 @@ def next_action(response, used_call_ids, codex=False, standard=False):
             from .code_mode import PUBLIC_TOOL_NAME
             from .unified_exec import NAMESPACE as CODEX_NAMESPACE
             call_id, text = item.get('call_id'), item.get('input')
-            if (action is not None or item.get('status', 'completed') != 'completed'
+            if (actions or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
-                    or call_id in used_call_ids or not isinstance(text, str)
+                    or call_id in seen_ids or not isinstance(text, str)
                     or item.get('name') != (PUBLIC_TOOL_NAME if codex == 'code' else PATCH)
                     or item.get('namespace') not in (None, CODEX_NAMESPACE)):
                 raise InvalidResponse('Invalid or nonserial custom tool call')
-            action = (call_id, item['name'], text)
+            seen_ids.add(call_id)
+            actions.append((call_id, item['name'], text))
         else:
             raise InvalidResponse('Unexpected output item type')
-    return items, action
+    return items, actions
 
 
 def allowed_model(value):

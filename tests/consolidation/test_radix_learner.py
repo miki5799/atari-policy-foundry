@@ -310,6 +310,9 @@ class RadixLifecycle(unittest.TestCase):
                          'content': [{'type': 'reasoning_text', 'text': 'think first'}]},
                         {'type': 'function_call', 'id': 'fc_1', 'call_id': 'chatcmpl-tool-1',
                          'name': 'capsule_shell', 'status': 'completed',
+                         'arguments': json.dumps({'command': 'printf step1'})},
+                        {'type': 'function_call', 'id': 'fc_2', 'call_id': 'chatcmpl-tool-2',
+                         'name': 'capsule_shell', 'status': 'completed',
                          'arguments': json.dumps({'command': finish_cmd})},
                     ]
                 else:
