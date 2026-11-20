@@ -102,6 +102,7 @@ These are defaults, not rules; a task may have good reasons to differ.
 
 ## Branches
 
+- The GitHub remote is `github-review`, not `origin` (there is no `origin`).
 - `main` is the only long-lived branch. Work on short-lived `work/<topic>-<date>`
   branches; when the task ends, merge or delete the branch and remove its
   worktree. Delete an unmerged branch only on the user's decision.
