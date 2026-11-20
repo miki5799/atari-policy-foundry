@@ -109,5 +109,24 @@ These are defaults, not rules; a task may have good reasons to differ.
 - Check branch, status and registered worktrees before changing checkouts, and
   preserve other worktrees' uncommitted work. Remove a worktree only when it has
   no uncommitted or unique ignored files and no live process.
+- Small edits, consolidation and follow-ups may be committed directly on `main`
+  when it is not checked out elsewhere. Push often, ideally right away; pushing
+  needs no specific approval here.
+
+## Working with the user
+
+- The user's attention is a scarce resource: asking for approval is a request
+  for it. Spend it on concept and design questions, especially early in a
+  conversation, while direction and architecture are still open. Once those are
+  clear, finish without check-ins unless escalation is warranted, and then say
+  so upfront.
+- Work is judged by how little the user must intervene before a PR is final and
+  how likely a reviewer is to merge it: a small, easy-to-follow diff of real
+  value to the project.
+- Consolidate before reporting. Be direct and concise; lead with what matters.
+- Form your own opinion and challenge the user's assumptions, especially in
+  design discussions. The user brings intent and a sense of what human
+  stakeholders value, may argue adversarially or Socratically, and welcomes
+  intellectual challenge.
 
 A newer user instruction takes precedence.
