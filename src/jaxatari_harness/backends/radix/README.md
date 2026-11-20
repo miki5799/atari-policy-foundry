@@ -78,13 +78,20 @@ Used by:
 - `tools/siwc.py`
 - `configs/runs/seaquest-radix.json`
 
-## Why it lives here
+## Direction
 
-The radix harness is part of the method: what the model sees and how its tools
-behave are experimental conditions, and every run pins this code through its
-immutable source snapshot together with the rest of the harness. It stays in
-this repository as long as that holds. Extraction would be reconsidered if a
-second project reused it, its interface to the harness became small and stable,
-its rate of change settled, or it needed separate licensing or publication. It
-would then become a versioned package recorded like the other installation
-dependencies, not a submodule.
+- **Separate concerns conceptually.** Radix owns generic coding-agent mechanisms;
+  APF owns experimental methodology, game interaction and evaluation. Keep these
+  responsibilities distinct where practical.
+- **Extract when the boundary is established.** Develop concrete harness
+  interventions within APF first. Let these experiments reveal the appropriate
+  boundary before moving Radix into its own repository.
+- **Keep Radix hackable.** Aim eventually for an approachable Python package with
+  a small interface and optional CLI. Researchers can modify internal mechanisms
+  and pin experimental revisions rather than needing an elaborate extension framework.
+- **Use Codex as the reference implementation.** Before writing or changing Radix
+  mechanisms, inspect the corresponding Codex source and prefer reusing its
+  Apache-2.0-licensed implementation where it fits. Preserve required notices
+  and mark copied or adapted code and its upstream source. Keep the distinction
+  between Codex-derived behavior, integration work and original Radix contributions
+  visible, without unnecessary rewrites.
