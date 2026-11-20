@@ -21,7 +21,6 @@ ERRORS = {
     'subscription_sharing_usage_unavailable': 'account_usage_unavailable',
     'insufficient_scope': 'account_permission_missing',
     'invalid_token': 'account_auth_rejected',
-    'subscription_sharing_unsupported_capability': 'unsupported_capability',
 }
 
 

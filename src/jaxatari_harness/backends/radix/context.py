@@ -188,6 +188,10 @@ def next_action(response, used_call_ids, codex=False):
                         or not isinstance(part.get('text' if part['type'] == 'output_text' else 'refusal'), str)
                         for part in content)):
                 raise InvalidResponse('Invalid assistant message')
+        elif kind == 'compaction' and codex:
+            # Server-side compaction (`compaction.py`): an opaque item, kept in the history.
+            if not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']:
+                raise InvalidResponse('Invalid compaction item')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
             if (action is not None or item.get('status', 'completed') != 'completed'
@@ -243,12 +247,13 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(config, history, session, identity=None, *, compaction=None, tools=None):
+def request(config, history, session, identity=None, *, compaction=None, tools=None, context_management=None):
     """The request fields Codex 0.160 sends for a `use_responses_lite` model with
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
     pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
-    Codex's `client_metadata` (`metadata.py`); a compaction request (`compaction.py`) passes its
-    `CompactionTurnMetadata` as `compaction`, and the local one declares `tools=[]`."""
+    Codex's `client_metadata` (`metadata.py`); a local compaction request (`compaction.py`) passes
+    its `CompactionTurnMetadata` as `compaction` and declares `tools=[]`, and server-side
+    compaction is asked for with `context_management`."""
     if config.profile in CODEX_PROFILES:
         from .codex_context import base_instructions
         if config.code_mode:
@@ -266,6 +271,7 @@ def request(config, history, session, identity=None, *, compaction=None, tools=N
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
+        **({} if context_management is None else {'context_management': context_management}),
         **({} if identity is None else {'client_metadata': metadata.client_metadata(
             identity, session, 'turn' if compaction is None else 'compaction', compaction)}),
     }

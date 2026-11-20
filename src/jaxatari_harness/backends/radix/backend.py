@@ -240,12 +240,15 @@ class Agent:
                 reason = 'request_limit'
                 # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
+                server = managed = None
                 if codex:
                     from .codex_context import compaction_limit, context_tokens
                     context_limit = compaction_limit(config.model)
+                    # Server-side compaction is asked for in every request; any other route compacts here.
+                    server = compaction.implementation(config) == compaction.SERVER
+                    managed = compaction.context_management(context_limit) if server else None
                 self.last_total_tokens = 0
                 self.compactions = 0
-                self.remote_unsupported = False
                 since = len(history)
                 for index in indexes:
                     if time.time() >= caller.deadline:
@@ -253,7 +256,7 @@ class Agent:
                         break
                     self._notifications(history)
                     before = context_tokens(self.last_total_tokens, history[since:]) if codex else 0
-                    if codex and index > 1 and before >= context_limit:
+                    if codex and not server and index > 1 and before >= context_limit:
                         # Codex 0.160 compacts here and always sends its next request.
                         reason = self._compact(config, history, history[:INITIAL_CONTEXT], index, before,
                                                context_limit, session, transcript, limits, caller, used_calls)
@@ -261,7 +264,8 @@ class Agent:
                             break
                         self.last_total_tokens = 0
                         since = len(history)
-                    body = context.wire(context.request(config, history, session, self.meta and self.meta['identity']))
+                    body = context.wire(context.request(config, history, session, self.meta and self.meta['identity'],
+                                                        context_management=managed))
                     if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
                         break
@@ -272,6 +276,8 @@ class Agent:
                     call_id, name, payload = action
                     used_calls.add(call_id)
                     history.extend(items)
+                    if server and any(item.get('type') == 'compaction' for item in items):
+                        self._server_compacted(history, items, call_id, index, context_limit, transcript)
                     since = len(history)
                     if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
                         raise ValueError('radix harness tool runtime changed')
@@ -308,56 +314,72 @@ class Agent:
 
     def _compact(self, config, history, initial_context, index, before, limit, session, transcript, limits,
                  caller, used_calls):
-        """Codex 0.160's automatic compaction between two requests (`compaction.py`): one model
+        """The local compaction of Codex 0.160 between two requests (`compaction.py`): one model
         request through the same path as any other, then `history` is replaced in place. The
         transcript records the compaction with the replacement and its position; a failure
         ends the run, as it ends Codex's turn."""
         from .codex_context import context_tokens
-        kind = compaction.LOCAL if self.remote_unsupported else compaction.implementation(config)
         self.compactions += 1
         sent, tries = list(history), 0
         while True:
             tries += 1
             label = f'compaction-{self.compactions}.{tries}'  # each request is its own attempt
             body = context.wire(context.request(
-                config, compaction.request_items(kind, sent), session, self.meta['identity'],
-                compaction=compaction.request_metadata(kind), tools=[] if kind == compaction.LOCAL else None))
-            reason, outcome, _ = self._model(body, session, label, transcript, limits, caller, used_calls, kind)
-            if reason == 'unsupported_capability' and kind == compaction.REMOTE:
-                # The ChatGPT subscription route rejects the `compaction_trigger` item: use the
-                # local summary, here and for the rest of the run.
-                self.remote_unsupported = True
-                kind = compaction.LOCAL
-                continue
-            if reason == 'context_limit' and kind == compaction.LOCAL and len(sent) > 1:
-                sent = sent[1:]  # Codex: a local summary that overflows drops the oldest item and retries
+                config, compaction.request_items(sent), session, self.meta['identity'],
+                compaction=compaction.request_metadata(), tools=[]))
+            reason, text, _ = self._model(body, session, label, transcript, limits, caller, used_calls, True)
+            if reason == 'context_limit' and len(sent) > 1:
+                sent = sent[1:]  # Codex: a summary that overflows drops the oldest item and retries
                 continue
             break
-        fields = {'attempt': label, 'implementation': kind, 'after_request': index - 1, 'before_request': index,
-                  'tokens_before': before, 'token_limit': limit, 'history_items_before': len(history),
+        fields = {'attempt': label, 'implementation': compaction.LOCAL, 'after_request': index - 1,
+                  'before_request': index, 'tokens_before': before, 'token_limit': limit,
+                  'history_items_before': len(history),
                   'history_sha256': hashlib.sha256(context.wire(history)).hexdigest(),
                   'compaction_usage': self.last_usage}
         if reason is not None:
             transcript.append('compaction_failed', failure=reason, **fields)
             return reason
-        new = compaction.replacement(kind, initial_context, history, outcome)
+        new = compaction.local_replacement(initial_context, history, text)
+        self._replace(history, new, fields, transcript)
+        return None
+
+    def _server_compacted(self, history, items, call_id, index, limit, transcript):
+        """A response with `compaction` items: the server compacted in it (`compaction.py`).
+        `history`, which now ends with the response's items, is replaced in place; the
+        transcript records where the compaction items lay in the output and the usage of the
+        response, which counted the context before the compaction."""
+        base = len(history) - len(items)
+        call = next((base + i for i, item in enumerate(items) if item.get('call_id') == call_id), None)
+        self.compactions += 1
+        fields = {'attempt': index, 'implementation': compaction.SERVER, 'after_request': index,
+                  'before_request': index + 1, 'tokens_before': self.last_total_tokens, 'token_limit': limit,
+                  'compaction_items_in_output': [i for i, item in enumerate(items) if item.get('type') == 'compaction'],
+                  'history_items_before': len(history),
+                  'history_sha256': hashlib.sha256(context.wire(history)).hexdigest(),
+                  'compaction_usage': self.last_usage}
+        self._replace(history, compaction.server_replacement(history[:INITIAL_CONTEXT], history, call), fields,
+                      transcript)
+
+    def _replace(self, history, new, fields, transcript):
+        from .codex_context import context_tokens
         metadata.advance_window(self.meta['identity'])
         transcript.append('compaction', **fields, window_number=self.meta['identity']['window_number'],
                           context_window_id=self.meta['identity']['context_window_id'],
                           history_items_after=len(new), estimated_tokens_after=context_tokens(0, new),
                           replacement=new)
         history[:] = new
-        return None
+        self.last_total_tokens = 0  # the next response reports the context counted after the compaction
 
     def _model(self, body, session, attempt, transcript, limits, caller, used_calls, compact=None):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
-        repeats a game effect; each try is its own transcript and telemetry attempt. A
-        compaction request (`compact` is its implementation) returns its result in place of the
-        response items and has no action; a remote one retries streams less often."""
+        repeats a game effect; each try is its own transcript and telemetry attempt. A local
+        compaction request (`compact`) returns its summary in place of the response items and
+        has no action."""
         stream_retries = connection_retries = try_number = 0
-        max_stream = compaction.REMOTE_STREAM_RETRIES if compact == compaction.REMOTE else STREAM_MAX_RETRIES
+        max_stream = STREAM_MAX_RETRIES
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
@@ -430,7 +452,7 @@ class Agent:
         if stop is None and reason is None:
             try:
                 if compact is not None:
-                    items = compaction.result(compact, response)
+                    items = compaction.summary(response)
                 else:
                     items, action = context.next_action(response, used_calls,
                                                         codex='code' if self.mode == 'code' else self.unified is not None)

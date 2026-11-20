@@ -161,40 +161,52 @@ window (244,800 of 272,000 tokens), see below. The private transcript is capped 
 
 ## Compaction
 
-Before the next request, once the context counts 90 % of the window, the
-`codex-0.160` profiles replace their history as Codex 0.160's automatic
-compaction does (`compaction.py`); it is not a configuration option. Codex has
-two implementations, chosen by provider. Remote compaction v2 appends a
-`compaction_trigger` item to the request and keeps the one opaque `compaction`
-item the server returns; local compaction asks the model for a summary with
-Codex's prompt (a request without tools) and keeps it as a user message. Both
-keep the opening permissions and environment items and the task prompt, and put
-the compaction item or summary last (a later compaction summarizes an earlier
-summary again and does not keep it). The Sign in with ChatGPT route rejects the
-trigger (`subscription_sharing_unsupported_capability`), so a run tries v2 at its
-first compaction and uses the local summary from then on; the rejected request
-is in the transcript and costs no tokens. The route's credential is not
-authorized for the compaction endpoint of older Codex releases either
-(`POST /v1/responses/compact`: 401 `hardened_oauth_rule_missing`, probed on
-20 November). Not ported: Codex's token budgets for
-retained user messages (a capsule has one short user message), trimming of
-oversized tool outputs before the request, hooks, analytics and the model
-fallback. An output of an `exec` cell started before a compaction is dropped, as
-Codex drops outputs without a call. A compaction starts a new context window
-(`window_number`, `x-codex-window-id`, `context_window_id` of the request
-metadata) and its request carries `request_kind: compaction`.
+Once the context counts 90 % of the window, the `codex-0.160` profiles replace
+their history as Codex 0.160's automatic compaction does (`compaction.py`); it is
+not a configuration option. Codex chooses the way by model provider, and so does
+radix, by route.
 
-The compaction request is a normal model request: its own `model_request` and
-`model_exchange` records, request events and usage. The transcript also gets one
-`compaction` record with the implementation, the tokens counted before and the
-limit, the position (after and before which request), the number and SHA-256 of
-the replaced history items, the usage of the compaction response, the new
-window, the estimated tokens after and the full replacement history (a
-`compaction_failed` record, without the replacement, if it fails; the run then
-ends with the failure reason of the request). The replaced items stay in the
-transcript as the requests that carried them. Qualified once, live, with the
-threshold lowered to 17,000 tokens: a run crossed it, continued on the local
-summary and used facts read before the compaction.
+- **Server side** (the Sign in with ChatGPT route). Every request carries
+  `context_management: [{type: compaction, compact_threshold: 244,800}]`
+  ([OpenAI's compaction guide](https://developers.openai.com/api/docs/guides/compaction)).
+  When the rendered context crosses the threshold, the server compacts in that
+  response and emits an opaque `compaction` item among its output items. Codex
+  asks for the same compaction with a `compaction_trigger` item; this route
+  rejects that item (`subscription_sharing_unsupported_capability`) and the
+  separate `POST /v1/responses/compact` (401 `hardened_oauth_rule_missing`),
+  probed on 20 November, but accepts `context_management`, on the WebSocket too.
+- **Local** (any other route, as Codex does for a provider without remote
+  compaction; not run live). At the threshold the harness asks the model for a
+  summary with Codex's prompt in a request without tools and keeps the reply as a
+  user message.
+
+Both keep the opening permissions and environment items and the task prompt and
+end with the compaction item or the summary; a server compaction keeps the items
+from its last compaction item on (and the call of the response's action if the
+item follows it), a later local compaction summarizes an earlier summary again.
+Not ported: Codex's token budgets for retained user messages (a capsule has one
+short user message), trimming of oversized tool outputs before the request, hooks,
+analytics and the model fallback. An output of an `exec` cell started before a
+compaction is dropped, as Codex drops outputs without a call. A compaction starts
+a new context window (`window_number`, `x-codex-window-id` and `context_window_id`
+of the request metadata); a local compaction request carries
+`request_kind: compaction`.
+
+The private transcript gets one `compaction` record per compaction: the
+implementation, the tokens counted before (a server-side compaction's response
+counted the context before it) and the limit, the position (after and before
+which request, and for a server compaction where the items lay in the output),
+the number and SHA-256 of the history items before, the usage of the response,
+the new window, the estimated tokens after and the full replacement history. A
+local compaction is a request of its own (`model_request` and `model_exchange`
+records, request events, usage; a failure adds `compaction_failed` without the
+replacement and ends the run with the request's failure reason). The replaced
+items stay in the transcript as the requests that carried them.
+
+Qualified live with the threshold lowered to 17,000 tokens: a run compacted twice
+on the server side (19 k tokens counted in the response that compacted, 13 k in
+the next request), and it answered with facts read before the first compaction. The local path was qualified once
+live in an earlier version (request without tools accepted on this route).
 
 `minimal` keeps its own limits in `learner.limits`:
 

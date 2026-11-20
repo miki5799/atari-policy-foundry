@@ -255,20 +255,20 @@ class RadixCompaction(unittest.TestCase):
         from jaxatari_harness.backends.radix import compaction
         context_items = [{'type': 'message', 'role': 'developer', 'content': []}, compaction.user_message('env')]
         task = compaction.user_message('task')
-        history = [*context_items, task, CONTINUATION, call('a', 'ls'),
-                   {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'x'}]
-        item = {'type': 'compaction_summary', 'encrypted_content': 'opaque'}
-        outcome = compaction.result(compaction.REMOTE, {'output': [CONTINUATION, item]})
-        self.assertEqual(compaction.replacement(compaction.REMOTE, context_items, history, outcome),
-                         [*context_items, task, {'type': 'compaction', 'encrypted_content': 'opaque'}])
-        with self.assertRaises(context.InvalidResponse):
-            compaction.result(compaction.REMOTE, {'output': [CONTINUATION]})
+        opaque = {'type': 'compaction', 'encrypted_content': 'opaque'}
+        later = {'type': 'compaction', 'encrypted_content': 'later'}
+        output = [CONTINUATION, call('b', 'ls')]
+        history = [*context_items, task, CONTINUATION, call('a', 'ls'), opaque, *output]
+        # Server side: from the last compaction item on, and the call whose output is still to come.
+        self.assertEqual(compaction.server_replacement(context_items, history, None),
+                         [*context_items, task, opaque, *output])
+        history = [*context_items, task, opaque, call('a', 'ls'), later]
+        self.assertEqual(compaction.server_replacement(context_items, history, 4),
+                         [*context_items, task, call('a', 'ls'), later])
+        # Local: the summary of an earlier compaction is summarized again and not kept.
         summary = {'type': 'message', 'role': 'assistant', 'content': [{'type': 'output_text', 'text': 'so far'}]}
-        outcome = compaction.result(compaction.LOCAL, {'output': [CONTINUATION, summary]})
-        local = compaction.replacement(compaction.LOCAL, context_items, history, outcome)
-        self.assertEqual(local[:3], [*context_items, task])
-        self.assertEqual(local[-1], compaction.user_message(compaction.SUMMARY_PREFIX + '\nso far'))
-        # A second compaction summarizes the first summary and does not keep it.
-        again = compaction.replacement(compaction.LOCAL, context_items, [*local, call('b', 'ls')], 'later')
+        text = compaction.summary({'output': [CONTINUATION, summary]})
+        local = compaction.local_replacement(context_items, [*context_items, task, call('a', 'ls')], text)
+        self.assertEqual(local, [*context_items, task, compaction.user_message(compaction.SUMMARY_PREFIX + '\nso far')])
+        again = compaction.local_replacement(context_items, [*local, call('b', 'ls')], 'later')
         self.assertEqual(again, [*context_items, task, compaction.user_message(compaction.SUMMARY_PREFIX + '\nlater')])
-
