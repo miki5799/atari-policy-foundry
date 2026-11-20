@@ -49,8 +49,8 @@ LIMITS = {
 # timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
 # local cap on tool output beyond the unified exec buffer and token truncation that
 # `unified_exec.py` reproduces. Its context is bounded by the model's token window
-# (`codex_context.compaction_limit`). The `codex-0.160` profile therefore has none of these
-# limits; `minimal` contracts keep them. The private transcript is bounded for the host's disk
+# (`codex_context.compaction_limit`), where it compacts (`compaction.py`). The `codex-0.160`
+# profile therefore has none of these limits; `minimal` contracts keep them. The private transcript is bounded for the host's disk
 # like Codex's own learner event stream, by the fixed telemetry ceiling below, not by a limit
 # of the learner.
 NOT_IN_CODEX = ('requests', 'request_bytes', 'response_bytes', 'tool_seconds', 'tool_output_bytes',
@@ -243,18 +243,19 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(config, history, session, identity=None):
+def request(config, history, session, identity=None, *, compaction=None, tools=None):
     """The request fields Codex 0.160 sends for a `use_responses_lite` model with
     `default_verbosity: low` and `default_reasoning_summary: none` (gpt-6.1-sol in the
     pinned catalog). With an `identity` (the `codex-0.160` profile) the request also carries
-    Codex's `client_metadata` (`metadata.py`)."""
+    Codex's `client_metadata` (`metadata.py`); a compaction request (`compaction.py`) passes its
+    `CompactionTurnMetadata` as `compaction`, and the local one declares `tools=[]`."""
     if config.profile in CODEX_PROFILES:
         from .codex_context import base_instructions
         if config.code_mode:
             from .code_mode import TOOLS
         else:
             from .unified_exec import TOOLS
-        instructions, tools = base_instructions(config.model), TOOLS
+        instructions, tools = base_instructions(config.model), TOOLS if tools is None else tools
     else:
         instructions = INSTRUCTIONS
         tools = [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
@@ -265,5 +266,6 @@ def request(config, history, session, identity=None):
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
-        **({} if identity is None else {'client_metadata': metadata.client_metadata(identity, session, 'turn')}),
+        **({} if identity is None else {'client_metadata': metadata.client_metadata(
+            identity, session, 'turn' if compaction is None else 'compaction', compaction)}),
     }

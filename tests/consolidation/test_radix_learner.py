@@ -247,3 +247,25 @@ class RadixLifecycle(unittest.TestCase):
         self.assertEqual([row['retry_kind'] for row in retries], ['stream'] * 4 + ['connection'])
         self.assertEqual(retries[-1]['stream_retries'], 4)
 
+
+class RadixCompaction(unittest.TestCase):
+    """A compaction fails silently if the task or the summary is lost, long after the run began."""
+
+    def test_replacement_keeps_context_and_task_and_ends_with_the_compaction_or_summary(self):
+        from jaxatari_harness.backends.radix import compaction
+        context_items = [{'type': 'message', 'role': 'developer', 'content': []}, compaction.user_message('env')]
+        task = compaction.user_message('task')
+        history = [*context_items, task, CONTINUATION, call('a', 'ls'),
+                   {'type': 'function_call_output', 'call_id': 'call_a', 'output': 'x'}]
+        item = {'type': 'compaction_summary', 'encrypted_content': 'opaque'}
+        outcome = compaction.result(compaction.REMOTE, {'output': [CONTINUATION, item]})
+        self.assertEqual(compaction.replacement(compaction.REMOTE, context_items, history, outcome),
+                         [*context_items, task, {'type': 'compaction', 'encrypted_content': 'opaque'}])
+        with self.assertRaises(context.InvalidResponse):
+            compaction.result(compaction.REMOTE, {'output': [CONTINUATION]})
+        summary = {'type': 'message', 'role': 'assistant', 'content': [{'type': 'output_text', 'text': 'so far'}]}
+        outcome = compaction.result(compaction.LOCAL, {'output': [CONTINUATION, summary]})
+        local = compaction.replacement(compaction.LOCAL, context_items, history, outcome)
+        self.assertEqual(local[:3], [*context_items, task])
+        self.assertEqual(local[-1], compaction.user_message(compaction.SUMMARY_PREFIX + '\nso far'))
+

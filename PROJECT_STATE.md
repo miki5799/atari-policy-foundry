@@ -47,11 +47,6 @@ that uses each of these qualifies it.
 
 ## In progress
 
-- **Radix context compaction** (issue #20, branch `work/radix-compaction-20261120`).
-  Radix stops at 90 % of the context window with `context_window_limit`; a
-  DonkeyKong free run ended this way on 19 November. Port Codex 0.160's
-  auto-compaction so the run continues. Remove this item and the README caveat
-  when merged.
 - **First study.** The [interactive access contract](research/jaxatari/studies/interactive-access-20261116/README.md)
   fixes S1 at four learners per arm and game in Seaquest and Ms. Pac-Man.
   The queue places a separate S2 feedback comparison with new controls after

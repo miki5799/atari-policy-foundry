@@ -155,10 +155,42 @@ harness's wording; the host's 60 s transport deadline is not applied.
 The Codex profiles have, like Codex, no request-count, request-size,
 response-size or tool-time limits; configuring one is refused. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
-output since, bytes / 4). Codex compacts at 90 % of the catalog window (244,800
-of 272,000 tokens); the radix harness has no compaction and stops there with
-`context_window_limit` (issue #20). No run has reached it so far. The private
-transcript is capped at 256 MiB (`transcript_limit`).
+output since, bytes / 4). Like Codex, the harness compacts at 90 % of the catalog
+window (244,800 of 272,000 tokens), see below. The private transcript is capped at
+256 MiB (`transcript_limit`).
+
+## Compaction
+
+Before the next request, once the context counts 90 % of the window, the
+`codex-0.160` profiles replace their history as Codex 0.160's automatic
+compaction does (`compaction.py`); it is not a configuration option. Codex has
+two implementations, chosen by provider. Remote compaction v2 appends a
+`compaction_trigger` item to the request and keeps the one opaque `compaction`
+item the server returns; local compaction asks the model for a summary with
+Codex's prompt (a request without tools) and keeps it as a user message. Both
+keep the opening permissions and environment items and the task prompt, and put
+the compaction item or summary last. The Sign in with ChatGPT route rejects the
+trigger (`subscription_sharing_unsupported_capability`), so a run tries v2 at its
+first compaction and uses the local summary from then on; the rejected request
+is in the transcript and costs no tokens. Not ported: Codex's token budgets for
+retained user messages (a capsule has one short user message), trimming of
+oversized tool outputs before the request, hooks, analytics and the model
+fallback. An output of an `exec` cell started before a compaction is dropped, as
+Codex drops outputs without a call. A compaction starts a new context window
+(`window_number`, `x-codex-window-id`, `context_window_id` of the request
+metadata) and its request carries `request_kind: compaction`.
+
+The compaction request is a normal model request: its own `model_request` and
+`model_exchange` records, request events and usage. The transcript also gets one
+`compaction` record with the implementation, the tokens counted before and the
+limit, the position (after and before which request), the number and SHA-256 of
+the replaced history items, the usage of the compaction response, the new
+window, the estimated tokens after and the full replacement history (a
+`compaction_failed` record, without the replacement, if it fails; the run then
+ends with the failure reason of the request). The replaced items stay in the
+transcript as the requests that carried them. Qualified once, live, with the
+threshold lowered to 17,000 tokens: a run crossed it, continued on the local
+summary and used facts read before the compaction.
 
 `minimal` keeps its own limits in `learner.limits`:
 

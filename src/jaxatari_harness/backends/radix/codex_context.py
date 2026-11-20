@@ -43,7 +43,7 @@ def base_instructions(model):
 def compaction_limit(model):
     """Codex 0.160's auto-compaction threshold (`ModelInfo::auto_compact_token_limit`): 90% of
     the catalog context window, which lies below the 95% effective window. Codex compacts once
-    the context reaches it; this profile has no compaction, so the run ends there instead."""
+    the context reaches it (`compaction.py`)."""
     return _catalog_model(model)['context_window'] * 9 // 10
 
 

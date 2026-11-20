@@ -8,7 +8,8 @@ Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LIC
 `NOTICE` in this directory), modified for this harness: the retry loop and its
 HTTPS fallback (`core/src/responses_retry.rs`, `core/src/client.rs`) and the code-mode call
 handling (`core/src/tools/code_mode/execute_handler.rs`, `wait_handler.rs`,
-`core/src/tools/handlers/sleep.rs`).
+`core/src/tools/handlers/sleep.rs`) and the compaction between requests
+(`core/src/session/turn.rs`; the procedure is in `compaction.py`).
 """
 from pathlib import Path
 import hashlib
@@ -20,12 +21,15 @@ import uuid
 
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata
+from . import apply_patch, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
 from .transport import Exchange, ResponsesAPI, WIRE_SLACK
+
+
+INITIAL_CONTEXT = 2  # the permissions and environment items that open a Codex profile's history
 
 
 TOOL_PROBE = '''import errno,os,socket,statistics,sys
@@ -240,16 +244,23 @@ class Agent:
                     from .codex_context import compaction_limit, context_tokens
                     context_limit = compaction_limit(config.model)
                 self.last_total_tokens = 0
+                self.compactions = 0
+                self.remote_unsupported = False
                 since = len(history)
                 for index in indexes:
                     if time.time() >= caller.deadline:
                         reason = 'wall_deadline'
                         break
                     self._notifications(history)
-                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[since:]) >= context_limit:
-                        # Where Codex 0.160 would compact before its next request.
-                        reason = 'context_window_limit'
-                        break
+                    before = context_tokens(self.last_total_tokens, history[since:]) if codex else 0
+                    if codex and index > 1 and before >= context_limit:
+                        # Codex 0.160 compacts here and always sends its next request.
+                        reason = self._compact(config, history, history[:INITIAL_CONTEXT], index, before,
+                                               context_limit, session, transcript, limits, caller, used_calls)
+                        if reason is not None:
+                            break
+                        self.last_total_tokens = 0
+                        since = len(history)
                     body = context.wire(context.request(config, history, session, self.meta and self.meta['identity']))
                     if 'request_bytes' in limits and len(body) > limits['request_bytes']:
                         reason = 'request_bytes_limit'
@@ -295,16 +306,62 @@ class Agent:
             'cleanup_scope': 'owned-process-group-and-observed-descendants'})
         return reason
 
-    def _model(self, body, session, attempt, transcript, limits, caller, used_calls):
+    def _compact(self, config, history, initial_context, index, before, limit, session, transcript, limits,
+                 caller, used_calls):
+        """Codex 0.160's automatic compaction between two requests (`compaction.py`): one model
+        request through the same path as any other, then `history` is replaced in place. The
+        transcript records the compaction with the replacement and its position; a failure
+        ends the run, as it ends Codex's turn."""
+        from .codex_context import context_tokens
+        kind = compaction.LOCAL if self.remote_unsupported else compaction.implementation(config)
+        self.compactions += 1
+        sent, tries = list(history), 0
+        while True:
+            tries += 1
+            label = f'compaction-{self.compactions}.{tries}'  # each request is its own attempt
+            body = context.wire(context.request(
+                config, compaction.request_items(kind, sent), session, self.meta['identity'],
+                compaction=compaction.request_metadata(kind), tools=[] if kind == compaction.LOCAL else None))
+            reason, outcome, _ = self._model(body, session, label, transcript, limits, caller, used_calls, kind)
+            if reason == 'unsupported_capability' and kind == compaction.REMOTE:
+                # The ChatGPT subscription route rejects the `compaction_trigger` item: use the
+                # local summary, here and for the rest of the run.
+                self.remote_unsupported = True
+                kind = compaction.LOCAL
+                continue
+            if reason == 'context_limit' and kind == compaction.LOCAL and len(sent) > 1:
+                sent = sent[1:]  # Codex: a local summary that overflows drops the oldest item and retries
+                continue
+            break
+        fields = {'attempt': label, 'implementation': kind, 'after_request': index - 1, 'before_request': index,
+                  'tokens_before': before, 'token_limit': limit, 'history_items_before': len(history),
+                  'history_sha256': hashlib.sha256(context.wire(history)).hexdigest(),
+                  'compaction_usage': self.last_usage}
+        if reason is not None:
+            transcript.append('compaction_failed', failure=reason, **fields)
+            return reason
+        new = compaction.replacement(kind, initial_context, history, outcome)
+        metadata.advance_window(self.meta['identity'])
+        transcript.append('compaction', **fields, window_number=self.meta['identity']['window_number'],
+                          context_window_id=self.meta['identity']['context_window_id'],
+                          history_items_after=len(new), estimated_tokens_after=context_tokens(0, new),
+                          replacement=new)
+        history[:] = new
+        return None
+
+    def _model(self, body, session, attempt, transcript, limits, caller, used_calls, compact=None):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
-        repeats a game effect; each try is its own transcript and telemetry attempt."""
+        repeats a game effect; each try is its own transcript and telemetry attempt. A
+        compaction request (`compact` is its implementation) returns its result in place of the
+        response items and has no action; a remote one retries streams less often."""
         stream_retries = connection_retries = try_number = 0
+        max_stream = compaction.REMOTE_STREAM_RETRIES if compact == compaction.REMOTE else STREAM_MAX_RETRIES
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
-                body, session, attempt, try_number, transcript, limits, caller, used_calls)
+                body, session, attempt, try_number, transcript, limits, caller, used_calls, compact)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
             kind = retry_kind(exchange)
@@ -312,7 +369,7 @@ class Agent:
                 # Codex: an upgrade-required answer moves the session to HTTPS at once.
                 kind = 'fallback'
                 delay = 0
-            elif kind == STREAM and stream_retries >= STREAM_MAX_RETRIES and self.meta is not None \
+            elif kind == STREAM and stream_retries >= max_stream and self.meta is not None \
                     and self.meta['transport'] == 'websocket':
                 # Codex: exhausted stream retries switch the rest of the session to HTTPS, with a
                 # fresh retry budget and no wait.
@@ -322,7 +379,7 @@ class Agent:
             elif kind == CONNECTION:
                 connection_retries += 1
                 delay = connection_delay(connection_retries)
-            elif kind == STREAM and stream_retries < STREAM_MAX_RETRIES:
+            elif kind == STREAM and stream_retries < max_stream:
                 stream_retries += 1
                 delay = retry_delay(exchange, stream_retries)
             else:
@@ -341,7 +398,7 @@ class Agent:
             if stop is not None:
                 return stop, None, None
 
-    def _model_try(self, body, session, attempt, try_number, transcript, limits, caller, used_calls):
+    def _model_try(self, body, session, attempt, try_number, transcript, limits, caller, used_calls, compact=None):
         response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = caller.admit(2)
@@ -372,15 +429,19 @@ class Agent:
         items = action = None
         if stop is None and reason is None:
             try:
-                items, action = context.next_action(response, used_calls,
-                                                    codex='code' if self.mode == 'code' else self.unified is not None)
-                if action is None:
-                    reason = 'model_stopped'
+                if compact is not None:
+                    items = compaction.result(compact, response)
+                else:
+                    items, action = context.next_action(response, used_calls,
+                                                        codex='code' if self.mode == 'code' else self.unified is not None)
+                    if action is None:
+                        reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
         payload = exchange.payload if response_bytes is None or len(exchange.payload) <= response_bytes else b''
         observed_usage = response_usage(response, self.synthetic)
-        if items is not None:
+        self.last_usage = observed_usage
+        if items is not None and compact is None:
             total = ((response or {}).get('usage') or {}).get('total_tokens')
             self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
@@ -390,10 +451,11 @@ class Agent:
             warmup_sent_b64=encoded_payload(exchange.warmup_sent) if exchange.warmup_sent else None,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
-            outcome=stop or reason or 'tool_requested', usage=observed_usage,
+            outcome=stop or reason or ('compacted' if compact else 'tool_requested'), usage=observed_usage,
             call_id=action[0] if action is not None else None)
         caller.event('request_completed', admission=lease, boundary='http_attempt',
-            correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
+            correlation=correlation, http_status=exchange.http_status,
+            outcome=stop or reason or ('compacted' if compact else 'tool_requested'),
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
         return stop, reason, items, action, exchange
 
@@ -419,8 +481,12 @@ class Agent:
     def _notifications(self, history):
         """Exec notifications enter the history as Codex injects them: after the step's outputs."""
         if self.host is not None:
-            history.extend(code_mode_tools.notification_item(call_id, text)
-                           for call_id, text in self.host.take_notifications())
+            notices = self.host.take_notifications()
+            # Codex drops an output whose call is gone from the history (`normalize.rs`
+            # `remove_orphan_outputs`), as that of a cell started before a compaction.
+            calls = {item.get('call_id') for item in history if item.get('type') in ('function_call', 'custom_tool_call')}
+            history.extend(code_mode_tools.notification_item(call_id, text) for call_id, text in notices
+                           if call_id in calls)
 
     def _record_nested(self, invocation, raw, record, seconds):
         transcript, attempt, call_id = self.nested_context

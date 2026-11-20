@@ -8,11 +8,13 @@ HTTP request, the same identifiers as headers (`session-id`, `thread-id`, `x-cli
 itself or the user's machine are not reproduced: the client names itself honestly
 (`ORIGINATOR`, `USER_AGENT`), and the Git workspace details, the beta-feature list, the tool
 inventory and analytics flags of Codex's turn metadata are left out. The thread is the session
-(Codex's root thread has the same identifier), and one run is one turn in one context window.
+(Codex's root thread has the same identifier), and one run is one turn; each compaction starts
+a new context window (`advance_window`), numbered from 0 like Codex's `window_number`.
 
 Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LICENSE-codex` and
 `NOTICE` in this directory), modified for this harness: the request metadata and
-headers (`core/src/responses_metadata.rs`, `core/src/client.rs`).
+headers (`core/src/responses_metadata.rs`, `core/src/client.rs`) and the context window
+advance (`core/src/state/auto_compact_window.rs`).
 """
 import json
 import uuid
@@ -27,38 +29,54 @@ def new_identity(registration, model, effort, started_ms):
     """Per-run values: the installation identifier is a one-way hash of the local registration,
     the turn and context window identifiers are random."""
     return {'installation_id': str(uuid.uuid5(uuid.NAMESPACE_OID, 'foundry-installation:' + registration)),
-            'turn_id': str(uuid.uuid4()), 'context_window_id': str(uuid.uuid4()),
+            'turn_id': str(uuid.uuid4()), 'context_window_id': str(uuid.uuid4()), 'window_number': 0,
             'started_ms': started_ms, 'model': model, 'reasoning_effort': effort}
 
 
-def _blob(identity, session, kind):
+def window_id(identity, session):
+    return f"{session}:{identity['window_number']}"
+
+
+def advance_window(identity):
+    """A compaction starts a new context window (`AutoCompactWindow::advance`): the number
+    counts up and the window gets a new identifier."""
+    identity['window_number'] += 1
+    identity['context_window_id'] = str(uuid.uuid4())
+
+
+def _blob(identity, session, kind, compaction=None):
+    in_turn = kind in ('turn', 'compaction')
     blob = {'installation_id': identity['installation_id'], 'session_id': session, 'thread_id': session,
             'agent_name': '/root'}
-    if kind == 'turn':
+    if in_turn:
         blob['turn_id'] = identity['turn_id']
-    blob.update(window_id=f'{session}:0', window_number=0, context_window_id=identity['context_window_id'],
+    blob.update(window_id=window_id(identity, session), window_number=identity['window_number'],
+                context_window_id=identity['context_window_id'],
                 request_kind=kind, sandbox='seatbelt', sandbox_mode='workspace-write',
                 auto_review_enabled=False)
-    if kind == 'turn':
+    if in_turn:
         blob['turn_started_at_unix_ms'] = identity['started_ms']
+    if compaction is not None:
+        blob['compaction'] = compaction
     blob.update(model=identity['model'], reasoning_effort=identity['reasoning_effort'])
     return json.dumps(blob, ensure_ascii=True, separators=(',', ':'))
 
 
-def client_metadata(identity, session, kind):
-    """The `client_metadata` of one request of `kind` ('turn', or 'prewarm' for the warm-up)."""
+def client_metadata(identity, session, kind, compaction=None):
+    """The `client_metadata` of one request of `kind` ('turn', 'prewarm' for the warm-up or
+    'compaction' with its `CompactionTurnMetadata`)."""
     result = {'x-codex-installation-id': identity['installation_id'], 'session_id': session,
-              'thread_id': session, 'x-codex-window-id': f'{session}:0'}
-    if kind == 'turn':
+              'thread_id': session, 'x-codex-window-id': window_id(identity, session)}
+    if kind in ('turn', 'compaction'):
         result['turn_id'] = identity['turn_id']
-    result['x-codex-turn-metadata'] = _blob(identity, session, kind)
+    result['x-codex-turn-metadata'] = _blob(identity, session, kind, compaction)
     return result
 
 
 def headers(identity, session, kind):
     """The identity and routing headers Codex sends with a request or an upgrade."""
     return {'originator': ORIGINATOR, 'User-Agent': USER_AGENT, 'x-client-request-id': session,
-            'session-id': session, 'thread-id': session, 'x-codex-window-id': f'{session}:0',
+            'session-id': session, 'thread-id': session, 'x-codex-window-id': window_id(identity, session),
             'x-codex-turn-metadata': _blob(identity, session, kind),
             'x-codex-routing-hint': 'model=' + identity['model']}
 
