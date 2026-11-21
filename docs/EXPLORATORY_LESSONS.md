@@ -21,18 +21,21 @@ the tree on 17 November 2026; they remain in Git history before that date under
 Coding agents produced executable and sometimes strong policies. Examples are a
 JAX Seaquest policy with a final mean of 152,897.5, a Pong policy that won all 20
 final episodes, and two independent Ms. Pac-Man v4 discoveries with means of
-6,565.5 and 6,062. Independent rediscovery was not reliable. Seaquest v4.2 reached
-24,886.5. Ms. Pac-Man v4.2 reached 1,850.5, and the three v5.x runs reached
-1,394.9 to 1,744.5. Results also did not improve monotonically across contract
-versions: Frostbite v4.2 (5,406.5) beat every earlier JAX Frostbite run, while
-Seaquest v4.2 fell far below its first JAX run.
+6,565.5 and 6,062. Strong results did not reproduce reliably across contract
+versions and setups: Seaquest v4.2 reached 24,886.5, Ms. Pac-Man v4.2 reached
+1,850.5, and the three v5.x runs reached 1,394.9 to 1,744.5. Results also did
+not improve monotonically across contract versions: Frostbite v4.2 (5,406.5)
+beat every earlier JAX Frostbite run, while Seaquest v4.2 fell far below its
+first JAX run.
 
 Twenty final episodes measure one frozen policy. They are not twenty
-discoveries. Statements about a learning condition need several independent
-learning runs. In early A3.2 replications the spread between learners was large
-in Donkey Kong (coefficient of variation 54.9%) and smaller in King Kong (11.1%),
-on very few runs. Deterministic games make some evaluation episodes redundant:
-non-sticky Kangaroo was evaluated on a single start from 5 October.
+discoveries. Confirmatory claims about a learning condition need several
+independent learning runs; single runs remain useful for exploratory orientation
+and spotting large effects, not for settling smaller differences. In early A3.2
+replications the spread between learners was large in Donkey Kong (coefficient
+of variation 54.9%) and smaller in King Kong (11.1%), on very few runs.
+Deterministic games make some evaluation episodes redundant: non-sticky Kangaroo
+was evaluated on a single start from 5 October.
 
 ## Development scores overstate final performance
 
