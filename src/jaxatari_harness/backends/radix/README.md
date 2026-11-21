@@ -94,3 +94,17 @@ Still used from the rest of the package, not yet separated:
   and mark copied or adapted code and its upstream source. Keep the distinction
   between Codex-derived behavior, integration work and original Radix contributions
   visible, without unnecessary rewrites.
+
+### Codex source while working on the harness
+
+The pinned installation in `.local/codex` holds executables only, not source. To read
+the Codex source, clone the pinned release into the root of the worktree you work in:
+
+```sh
+git clone --depth 1 --branch rust-v0.160.0 https://github.com/openai/codex .codex-src
+```
+
+`.codex-src/` is excluded locally through `.git/info/exclude`, which all worktrees share
+(add the line `/.codex-src/` once per clone of this repository). It is never committed or
+copied into the main checkout, and `git worktree remove` deletes it with its worktree. Do
+not search the file system for a Codex checkout.
