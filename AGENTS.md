@@ -12,6 +12,9 @@ framework exists so that the researcher can run, review and analyse runs quickly
 
 ## Judgment
 
+These instructions describe intent and trade-offs; when they pull in different
+directions, weigh them against the research goal and say how you decided.
+
 - Prefer the simplest thing that answers the research question. Do not add
   logging, records, checks or machinery for completeness, auditability or
   hypothetical future use. Removing such machinery is welcome.
