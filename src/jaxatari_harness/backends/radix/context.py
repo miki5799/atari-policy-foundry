@@ -26,7 +26,6 @@ HTTPS_ROUTE = 'https-responses-sse-v1'
 # (`unified_exec.py`).
 PROFILES = ('codex-0.160', 'codex-0.160-direct')
 DEFAULT_PROFILE = 'codex-0.160'
-CODEX_PROFILES = PROFILES
 # The tool surface of a Codex profile, recorded in the contract as `learner_tools`. Contracts of
 # the `codex-0.160` profile without the field (runs before code mode) had the direct unified exec
 # tools with the first `apply_patch` (`codex-0.160-direct-v1`: a whole-patch dry run, a 60 s
@@ -72,20 +71,14 @@ def decode(payload):
 @dataclass(frozen=True)
 class Config:
     """Everything the harness needs to know about one learner, independent of how the caller
-    stores it. `tools` is the tool surface of a Codex profile (`LEARNER_TOOLS`) and None for
-    `minimal`; `limits` holds only the limits the profile has (`NOT_IN_CODEX`)."""
+    stores it. `tools` is the tool surface of its profile (`LEARNER_TOOLS`)."""
     model: str
     reasoning_effort: str
     profile: str
-    tools: str | None
-    limits: dict
+    tools: str
     model_route: str
     model_retries: str
     provider: dict | None = None
-
-    @property
-    def codex(self):
-        return self.tools is not None
 
     @property
     def code_mode(self):
@@ -94,12 +87,6 @@ class Config:
     @property
     def https_route(self):
         return self.model_route == HTTPS_ROUTE
-
-    def limit(self, name):
-        """One learner limit; None where the profile has none (an unbounded response)."""
-        if name == 'transcript_bytes':
-            return self.limits.get(name, CODEX_TRANSCRIPT_BYTES)
-        return self.limits.get(name)
 
 
 def parse_provider(value):

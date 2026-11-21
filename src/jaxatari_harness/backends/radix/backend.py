@@ -135,8 +135,6 @@ class Agent:
 
     def prepare(self, config, capsule, private):
         self.prepared = None
-        if not config.codex:
-            raise ValueError('unsupported radix profile: ' + config.profile)
         self.transport.prepare()
         capsule, private = capsule.resolve(), private.resolve()
         if sys.platform != 'darwin':
@@ -156,15 +154,13 @@ class Agent:
             path = bindir / name
             path.write_text(launcher)
             path.chmod(0o755)
-        codex = config.codex
         # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`); code
         # mode runs scripts in the pinned `codex-code-mode-host` (`code_mode_host.py`).
-        patcher = apply_patch.executable_identity() if codex else None
+        patcher = apply_patch.executable_identity()
         host = code_mode_host.host_identity() if config.code_mode else None
-        entry = apply_patch.install_entry_point(private, patcher['path']) if codex else None
+        entry = apply_patch.install_entry_point(private, patcher['path'])
         profile = private / 'radix-learner.sb'
-        profile.write_text(sandbox_profile(capsule, identity, pty=codex,
-                                           executables=(patcher['path'], str(entry)) if patcher else ()))
+        profile.write_text(sandbox_profile(capsule, identity, pty=True, executables=(patcher['path'], str(entry))))
         self.host_profile = None
         if host is not None:
             self.host_profile = private / 'code-mode-host.sb'
@@ -200,13 +196,10 @@ class Agent:
         if prepared is None or prepared[:3] != (config, capsule, private):
             raise RuntimeError('matching Agent.prepare is required before learning')
         _, _, _, profile, profile_hash, identity = prepared
-        limits = config.limits
         if sha(profile) != profile_hash:
             raise ValueError('radix harness sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        if not config.codex:
-            raise ValueError('unsupported radix profile: ' + config.profile)
         self.mode = 'code' if config.code_mode else 'direct'
         self.standard = config.https_route
         self.retry_429 = config.model_retries == context.HTTPS_RETRIES
@@ -236,7 +229,7 @@ class Agent:
         launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,
             'learner_tools': config.tools,
-            'reasoning_effort': config.reasoning_effort, 'limits': limits,
+            'reasoning_effort': config.reasoning_effort,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
             'request_identity': self.meta and self.meta['identity']}
         if config.provider is not None:
@@ -244,7 +237,7 @@ class Agent:
                           env_key=config.provider['env_key'])
         write_json(private / 'learner-launch.json', launch)
         try:
-            with Transcript(private, config.limit('transcript_bytes')) as transcript:
+            with Transcript(private, context.CODEX_TRANSCRIPT_BYTES) as transcript:
                 self.nested_context = (transcript, 0, None)
                 if self.mode == 'code':
                     # One host and session per run, as Codex keeps one code-mode session per thread.
@@ -252,11 +245,10 @@ class Agent:
                     self.host = code_mode_host.HostSession(self.host_identity['path'], self.host_profile,
                                                            nested.dispatch)
                 reason = 'request_limit'
-                indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
                 context_limit = compaction_limit(config.model, allow_fallback=self.standard)
                 self.last_total_tokens = 0
                 since = len(history)
-                for index in indexes:
+                for index in itertools.count(1):
                     if time.time() >= caller.deadline:
                         reason = 'wall_deadline'
                         break
@@ -267,10 +259,7 @@ class Agent:
                         reason = 'context_window_limit'
                         break
                     body = context.wire(context.request(config, history, session, self.meta and self.meta['identity']))
-                    if 'request_bytes' in limits and len(body) > limits['request_bytes']:
-                        reason = 'request_bytes_limit'
-                        break
-                    reason, items, actions = self._model(body, session, index, transcript, limits, caller, used_calls)
+                    reason, items, actions = self._model(body, session, index, transcript, caller, used_calls)
                     attempt = index
                     if reason is not None:
                         break
@@ -310,7 +299,7 @@ class Agent:
             'cleanup_scope': 'owned-process-group-and-observed-descendants'})
         return reason
 
-    def _model(self, body, session, attempt, transcript, limits, caller, used_calls):
+    def _model(self, body, session, attempt, transcript, caller, used_calls):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
@@ -319,7 +308,7 @@ class Agent:
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
-                body, session, attempt, try_number, transcript, limits, caller, used_calls)
+                body, session, attempt, try_number, transcript, caller, used_calls)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
             kind = retry_kind(exchange, retry_429=self.retry_429)
@@ -356,8 +345,8 @@ class Agent:
             if stop is not None:
                 return stop, None, None
 
-    def _model_try(self, body, session, attempt, try_number, transcript, limits, caller, used_calls):
-        response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
+    def _model_try(self, body, session, attempt, try_number, transcript, caller, used_calls):
+        response_bytes = None  # Codex 0.160 has no limit on a received response
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'attempt': try_number}

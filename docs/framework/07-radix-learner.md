@@ -66,7 +66,7 @@ identifier.
 
 Each round sends one `response.create` over a WebSocket to
 `wss://api.openai.com/v1/responses` with `store: false` (route
-`siwc-responses-ws-v3` for the Codex profiles, `v2` for `minimal`). The request
+`siwc-responses-ws-v3`). The request
 carries what Codex 0.160 sends for this model's pinned catalog entry
 (Responses Lite): `stream: true`, `tool_choice: auto`,
 `parallel_tool_calls: false`, `reasoning: {effort, context: all_turns}`,
@@ -168,23 +168,12 @@ harness's wording; the host's 60 s transport deadline is not applied.
 ## Limits
 
 The Codex profiles have, like Codex, no request-count, request-size,
-response-size or tool-time limits; configuring one is refused. Context is
+response-size or tool-time limits. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
 output since, bytes / 4). Codex compacts at 90 % of the catalog window (244,800
 of 272,000 tokens); the radix harness has no compaction and stops there with
 `context_window_limit` (issue #20). No run has reached it so far. The private
 transcript is capped at 256 MiB (`transcript_limit`).
-
-`minimal` keeps its own limits in `learner.limits`:
-
-| `learner.limits` | Default | Meaning |
-|---|---:|---|
-| `requests` | 128 | Model requests; retries count once |
-| `request_bytes` | 1 MiB | Serialized logical request |
-| `response_bytes` | 512 KiB | Received event bytes up to the terminal event |
-| `tool_seconds` | 30 | Runtime per shell call |
-| `tool_output_bytes` | 48 KiB | Captured shell output |
-| `transcript_bytes` | 64 MiB | Private transcript |
 
 `budget.seconds` bounds every run. The SIWC preview does not support
 `max_output_tokens`, so provider consumption can exceed what local limits bound.

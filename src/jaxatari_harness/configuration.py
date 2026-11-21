@@ -106,7 +106,7 @@ def _aligned_frames(value, label):
 
 def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
-                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view', 'limits',
+                       allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view',
                                 'profile', 'provider'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
     if backend == 'radix':
@@ -131,7 +131,7 @@ def _learner(config, contract):
         if provider is not None:
             contract['model_provider'] = provider
         return
-    if 'limits' in options or 'profile' in options or 'provider' in options:
+    if 'profile' in options or 'provider' in options:
         raise ValueError('learner.profile and learner.provider require radix')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']

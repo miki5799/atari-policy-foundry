@@ -8,6 +8,6 @@ def bounded_resources(contract):
     frames = contract['learning_native_frames']
     transcript_bytes = None
     if contract['backend'] == 'radix':
-        from .backends.radix_backend import config
-        transcript_bytes = config(contract).limit('transcript_bytes')
+        from .backends.radix.context import CODEX_TRANSCRIPT_BYTES
+        transcript_bytes = CODEX_TRANSCRIPT_BYTES
     return storage_contract.profile(frames), telemetry_contract.profile(frames, radix_transcript_bytes=transcript_bytes)
