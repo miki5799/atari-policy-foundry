@@ -40,6 +40,22 @@ reach the main process, transcript, telemetry or logs.
 [Sign-in](https://developers.openai.com/siwc/token-sharing-open-source/sign-in),
 [token reference](https://developers.openai.com/siwc/token-sharing-open-source/token-reference).
 
+### OpenAI-compatible HTTPS Responses providers
+
+With `learner.provider` (`base_url` and `env_key`) on
+`learner.profile: "codex-0.160-direct"`, the harness uses the standard OpenAI
+Responses API over stateless HTTPS SSE (`model_route: "https-responses-sse-v1"`,
+`POST <base_url>/responses`) authenticated with the named host environment
+variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
+SIWC venv is needed; the transport worker runs in the run's reserved Python
+interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from the
+capsule environment, and `credential_echo` aborts if the token ever appears in a
+response stream. Requests back off on transient HTTP 429 responses
+(`Retry-After` or exponential backoff). See
+[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
+for an example configuration. Without `learner.provider`, `codex-0.160` and
+`codex-0.160-direct` continue to use the SIWC route unchanged.
+
 ## Requests
 
 The [Seaquest recipe](../../configs/runs/seaquest-radix.json) names the model
@@ -50,7 +66,7 @@ identifier.
 
 Each round sends one `response.create` over a WebSocket to
 `wss://api.openai.com/v1/responses` with `store: false` (route
-`siwc-responses-ws-v3` for the Codex profiles, `v2` for `minimal`). The request
+`siwc-responses-ws-v3`). The request
 carries what Codex 0.160 sends for this model's pinned catalog entry
 (Responses Lite): `stream: true`, `tool_choice: auto`,
 `parallel_tool_calls: false`, `reasoning: {effort, context: all_turns}`,
@@ -105,15 +121,14 @@ together with the tool surface `learner_tools`:
 | Profile | `learner_tools` | Tools the model sees |
 |---|---|---|
 | `codex-0.160` (default) | `codex-0.160-code-mode-v1` | Codex 0.160's code mode for gpt-6.1-sol: `exec`, `wait`, `request_user_input_async`, `clock.sleep` |
-| `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools |
-| `minimal` | none | `capsule_shell` |
+| `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (also supports `learner.provider`) |
 
-Contracts without `learner.profile` are `minimal`. Both Codex profiles share
-the pinned catalog's base instructions (checked by SHA-256) and Codex's opening
-items: the permissions message (workspace-write, no approvals, the capsule as
-writable root), the default collaboration mode, `<environment_context>` for the
-capsule, and the Codex backend's task prompt. Rendered for a Codex reference
-run's capsule they equal what Codex sent, except for the shell path.
+Both profiles share the pinned catalog's base instructions (checked by SHA-256)
+and Codex's opening items: the permissions message (workspace-write, no
+approvals, the capsule as writable root), the default collaboration mode,
+`<environment_context>` for the capsule, and the Codex backend's task prompt.
+Rendered for a Codex reference run's capsule they equal what Codex sent, except
+for the shell path.
 
 **Code mode.** The catalog marks gpt-6.1-sol `code_mode_only`, so Codex offers
 JavaScript instead of shell tools. Scripts run in the pinned
@@ -153,23 +168,12 @@ harness's wording; the host's 60 s transport deadline is not applied.
 ## Limits
 
 The Codex profiles have, like Codex, no request-count, request-size,
-response-size or tool-time limits; configuring one is refused. Context is
+response-size or tool-time limits. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
 output since, bytes / 4). Codex compacts at 90 % of the catalog window (244,800
 of 272,000 tokens); the radix harness has no compaction and stops there with
 `context_window_limit` (issue #20). No run has reached it so far. The private
 transcript is capped at 256 MiB (`transcript_limit`).
-
-`minimal` keeps its own limits in `learner.limits`:
-
-| `learner.limits` | Default | Meaning |
-|---|---:|---|
-| `requests` | 128 | Model requests; retries count once |
-| `request_bytes` | 1 MiB | Serialized logical request |
-| `response_bytes` | 512 KiB | Received event bytes up to the terminal event |
-| `tool_seconds` | 30 | Runtime per shell call |
-| `tool_output_bytes` | 48 KiB | Captured shell output |
-| `transcript_bytes` | 64 MiB | Private transcript |
 
 `budget.seconds` bounds every run. The SIWC preview does not support
 `max_output_tokens`, so provider consumption can exceed what local limits bound.

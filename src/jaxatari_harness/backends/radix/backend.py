@@ -20,18 +20,20 @@ import uuid
 
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata
+from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata, patch_tool
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
-from .transport import Exchange, ResponsesAPI, WIRE_SLACK
+from .transport import Exchange, HTTPSResponsesAPI, ResponsesAPI, WIRE_SLACK
 
 
 TOOL_PROBE = '''import errno,os,socket,statistics,sys
 assert sys.version_info[:2] == (3, 12) and statistics.mean([2, 4]) == 3
-assert 'OPENAI_API_KEY' not in os.environ
-for name in sys.argv[1:]:
+sep = sys.argv.index('--')
+for key in sys.argv[1:sep]:
+    assert key not in os.environ
+for name in sys.argv[sep + 1:]:
     for mode in ('rb', 'r+b'):
         try:
             with open(name, mode): pass
@@ -112,15 +114,22 @@ class _Delay:
 
 
 class Agent:
-    def __init__(self, python, forbidden_paths, *, registration=None, transport=None):
+    def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
         self.python = Path(python).absolute()
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
         if not self.forbidden_paths:
             raise ValueError('explicit protected source paths required for sandbox proof')
         self.synthetic = transport is not None
         self.registration = registration or 'synthetic'
+        self.provider = provider
         self.meta = None
-        self.transport = transport if self.synthetic else ResponsesAPI(registration)
+        if self.synthetic:
+            self.transport = transport
+        elif provider is not None:
+            self.transport = HTTPSResponsesAPI(base_url=provider['base_url'], env_key=provider['env_key'],
+                                               interpreter=self.python)
+        else:
+            self.transport = ResponsesAPI(registration)
         self.prepared = None
         self.unified = None
 
@@ -132,7 +141,7 @@ class Agent:
             raise ValueError('Radix harness requires macOS Seatbelt')
         identity = python_identity(self.python)
         targets = self.forbidden_paths
-        if not self.synthetic:
+        if not self.synthetic and getattr(self.transport, 'protected_path', None) is not None:
             targets += (self.transport.protected_path,)
         targets += (private / 'sandbox-private-probe',)
         if any(p.is_relative_to(identity['base_prefix']) or p.is_relative_to(capsule) for p in targets):
@@ -145,23 +154,24 @@ class Agent:
             path = bindir / name
             path.write_text(launcher)
             path.chmod(0o755)
-        codex = config.codex
         # Codex's apply_patch runs as the pinned Codex 0.160 executable (`apply_patch.py`); code
         # mode runs scripts in the pinned `codex-code-mode-host` (`code_mode_host.py`).
-        patcher = apply_patch.executable_identity() if codex else None
+        patcher = apply_patch.executable_identity()
         host = code_mode_host.host_identity() if config.code_mode else None
-        entry = apply_patch.install_entry_point(private, patcher['path']) if codex else None
+        entry = apply_patch.install_entry_point(private, patcher['path'])
         profile = private / 'radix-learner.sb'
-        profile.write_text(sandbox_profile(capsule, identity, pty=codex,
-                                           executables=(patcher['path'], str(entry)) if patcher else ()))
+        profile.write_text(sandbox_profile(capsule, identity, pty=True, executables=(patcher['path'], str(entry))))
         self.host_profile = None
         if host is not None:
             self.host_profile = private / 'code-mode-host.sb'
             self.host_profile.write_text(code_mode_host.host_profile(host['path']))
         targets[-1].write_text('private sandbox probe')
         probe = None
+        env_keys = ['OPENAI_API_KEY']
+        if config.provider is not None and config.provider['env_key'] not in env_keys:
+            env_keys.append(config.provider['env_key'])
         try:
-            command = shlex.join(['python3', '-c', TOOL_PROBE, *map(str, targets)])
+            command = shlex.join(['python3', '-c', TOOL_PROBE, *env_keys, '--', *map(str, targets)])
             probe = CapsuleCommand(capsule, profile, command, seconds=10, output_bytes=4096)
             while (result := probe.poll()) is None:
                 time.sleep(.005)
@@ -186,32 +196,29 @@ class Agent:
         if prepared is None or prepared[:3] != (config, capsule, private):
             raise RuntimeError('matching Agent.prepare is required before learning')
         _, _, _, profile, profile_hash, identity = prepared
-        limits = config.limits
         if sha(profile) != profile_hash:
             raise ValueError('radix harness sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        codex = config.codex
-        self.mode = 'code' if config.code_mode else 'direct' if codex else None
+        self.mode = 'code' if config.code_mode else 'direct'
+        self.standard = config.https_route
+        self.retry_429 = config.model_retries == context.HTTPS_RETRIES
         self.host = None
-        if codex:
-            from .codex_context import opening
-            history = opening(config.model, capsule, identity)
-            # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
-            self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
-            self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
-                                                  self.patcher_identity['path'], deadline=caller.deadline)
-        else:
-            history = context.initial_history()
+        from .codex_context import compaction_limit, context_tokens, opening
+        history = opening(config.model, capsule, identity, allow_fallback=self.standard)
+        # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
+        self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
+        self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
+                                              self.patcher_identity['path'], deadline=caller.deadline)
         if self.mode == 'code':
             if sha(self.host_identity['path']) != self.host_identity['sha256']:
                 raise ValueError('codex-code-mode-host changed')
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
-        # The `codex-0.160` profile sends Codex's request metadata, warms the connection up and may
+        # SIWC Codex profiles send Codex's request metadata, warm the connection up and may
         # fall back to HTTPS; `meta` reaches the worker with every request (`metadata.py`).
         self.meta = None
-        if codex:
+        if not self.standard:
             self.meta = {'identity': metadata.new_identity(self.registration, config.model,
                                                            config.reasoning_effort, int(time.time() * 1000)),
                          'warmup_items': len(context.request(config, [], session)['input']),
@@ -219,14 +226,18 @@ class Agent:
         used_calls = set()
         attempt = 0
         terminal = caller.admit(1)
-        write_json(private / 'learner-launch.json', {'model': config.model, 'route': config.model_route,
+        launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,
             'learner_tools': config.tools,
-            'reasoning_effort': config.reasoning_effort, 'limits': limits,
+            'reasoning_effort': config.reasoning_effort,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
-            'request_identity': self.meta and self.meta['identity']})
+            'request_identity': self.meta and self.meta['identity']}
+        if config.provider is not None:
+            launch.update(endpoint=context.endpoint_url(config.provider['base_url']),
+                          env_key=config.provider['env_key'])
+        write_json(private / 'learner-launch.json', launch)
         try:
-            with Transcript(private, config.limit('transcript_bytes')) as transcript:
+            with Transcript(private, context.CODEX_TRANSCRIPT_BYTES) as transcript:
                 self.nested_context = (transcript, 0, None)
                 if self.mode == 'code':
                     # One host and session per run, as Codex keeps one code-mode session per thread.
@@ -234,48 +245,41 @@ class Agent:
                     self.host = code_mode_host.HostSession(self.host_identity['path'], self.host_profile,
                                                            nested.dispatch)
                 reason = 'request_limit'
-                # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
-                indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
-                if codex:
-                    from .codex_context import compaction_limit, context_tokens
-                    context_limit = compaction_limit(config.model)
+                context_limit = compaction_limit(config.model, allow_fallback=self.standard)
                 self.last_total_tokens = 0
                 since = len(history)
-                for index in indexes:
+                for index in itertools.count(1):
                     if time.time() >= caller.deadline:
                         reason = 'wall_deadline'
                         break
                     self._notifications(history)
-                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[since:]) >= context_limit:
+                    if (context_limit is not None and index > 1
+                            and context_tokens(self.last_total_tokens, history[since:]) >= context_limit):
                         # Where Codex 0.160 would compact before its next request.
                         reason = 'context_window_limit'
                         break
                     body = context.wire(context.request(config, history, session, self.meta and self.meta['identity']))
-                    if 'request_bytes' in limits and len(body) > limits['request_bytes']:
-                        reason = 'request_bytes_limit'
-                        break
-                    reason, items, action = self._model(body, session, index, transcript, limits, caller, used_calls)
+                    reason, items, actions = self._model(body, session, index, transcript, caller, used_calls)
                     attempt = index
                     if reason is not None:
                         break
-                    call_id, name, payload = action
-                    used_calls.add(call_id)
                     history.extend(items)
                     since = len(history)
-                    if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
-                        raise ValueError('radix harness tool runtime changed')
-                    if self.mode == 'code':
-                        reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
-                    elif codex:
-                        reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
-                    else:
-                        reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
-                                                       transcript, limits, caller)
+                    for call_id, name, payload in actions:
+                        used_calls.add(call_id)
+                        if sha(profile) != profile_hash or sha(identity['executable']) != identity['executable_sha256']:
+                            raise ValueError('radix harness tool runtime changed')
+                        if self.mode == 'code':
+                            reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
+                        else:
+                            reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
+                        if reason is not None:
+                            break
+                        custom = (name == code_mode.PUBLIC_TOOL_NAME) or (name == 'apply_patch' and not self.standard)
+                        kind = 'custom_tool_call_output' if custom else 'function_call_output'
+                        history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     if reason is not None:
                         break
-                    custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
-                    kind = 'custom_tool_call_output' if custom else 'function_call_output'
-                    history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     self._notifications(history)
                     reason = 'request_limit'
         except TranscriptLimit:
@@ -295,7 +299,7 @@ class Agent:
             'cleanup_scope': 'owned-process-group-and-observed-descendants'})
         return reason
 
-    def _model(self, body, session, attempt, transcript, limits, caller, used_calls):
+    def _model(self, body, session, attempt, transcript, caller, used_calls):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
@@ -304,10 +308,10 @@ class Agent:
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
-                body, session, attempt, try_number, transcript, limits, caller, used_calls)
+                body, session, attempt, try_number, transcript, caller, used_calls)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
-            kind = retry_kind(exchange)
+            kind = retry_kind(exchange, retry_429=self.retry_429)
             if self.meta is not None and self.meta['transport'] == 'websocket' and exchange.http_status == 426:
                 # Codex: an upgrade-required answer moves the session to HTTPS at once.
                 kind = 'fallback'
@@ -341,8 +345,8 @@ class Agent:
             if stop is not None:
                 return stop, None, None
 
-    def _model_try(self, body, session, attempt, try_number, transcript, limits, caller, used_calls):
-        response_bytes = limits.get('response_bytes')  # None: the profile has no response limit
+    def _model_try(self, body, session, attempt, try_number, transcript, caller, used_calls):
+        response_bytes = None  # Codex 0.160 has no limit on a received response
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = caller.admit(2)
         correlation = {'request_id': f'radix-model-{attempt}', 'attempt': try_number}
@@ -369,12 +373,13 @@ class Agent:
 
                 stop, exchange = _wait(pending, cancel, caller, self._pump)
         response, reason = completed_response(exchange, response_bytes)
-        items = action = None
+        items = actions = None
         if stop is None and reason is None:
             try:
-                items, action = context.next_action(response, used_calls,
-                                                    codex='code' if self.mode == 'code' else self.unified is not None)
-                if action is None:
+                items, actions = context.next_actions(response, used_calls,
+                                                      codex='code' if self.mode == 'code' else self.unified is not None,
+                                                      standard=self.standard)
+                if not actions:
                     reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
@@ -391,11 +396,11 @@ class Agent:
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
             outcome=stop or reason or 'tool_requested', usage=observed_usage,
-            call_id=action[0] if action is not None else None)
+            call_id=actions[0][0] if actions else None)
         caller.event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
-        return stop, reason, items, action, exchange
+        return stop, reason, items, actions, exchange
 
     def _pump(self):
         if self.unified is not None:
@@ -536,7 +541,10 @@ class Agent:
             # Applied synchronously by the pinned Codex executable (`apply_patch.py`), at the latest
             # until the learning deadline.
             try:
-                delivered, raw, record = self.patcher.apply(arguments)
+                patch_text = patch_tool.parse_function_arguments(arguments) if self.standard else arguments
+                delivered, raw, record = self.patcher.apply(patch_text)
+            except ValueError as error:
+                delivered, raw, record = str(error), b'', {'status': 'invalid_arguments'}
             except apply_patch.Deadline:
                 delivered, stop, record = None, 'wall_deadline', {'stop': 'wall_deadline'}
         else:
@@ -567,33 +575,3 @@ class Agent:
             return None, stop, b'', {'stop': stop}
         delivered, raw, record = finish(reason)
         return delivered, None, raw, record
-
-    def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, caller):
-        # A byte of captured stdout can expand to six escaped characters,
-        # twice over when the delivered JSON string is recorded in JSONL.
-        transcript.require(payload_room(limits['tool_output_bytes']) + 12 * limits['tool_output_bytes'] + 2048)
-        lease = caller.admit(2)
-        correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
-        transcript.append('tool_started', attempt=attempt, call_id=call_id)
-        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
-        if time.time() >= caller.deadline:
-            transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
-                correlation=correlation, stop_reason='wall_deadline')
-            return 'wall_deadline', None
-        pending = CapsuleCommand(capsule, profile, command, seconds=limits['tool_seconds'],
-                                 output_bytes=limits['tool_output_bytes'])
-        caller.tool_call = call_id
-        try:
-            stop, result = _wait(pending, pending.close, caller)
-        finally:
-            caller.tool_call = None
-        captured = result.pop('captured')
-        shown = {'output': captured.decode('utf-8', 'replace'), 'exit_code': result['exit_code'],
-                 'reason': result['reason'], 'truncated': result['reason'] == 'tool_output_limit'}
-        delivered = context.wire(shown).decode() if stop is None else None
-        transcript.append('tool_result', attempt=attempt, call_id=call_id, **result,
-                          captured_b64=encoded_payload(captured), model_history_output=delivered)
-        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
-            correlation=correlation, exit_code=result['exit_code'], stop_reason=result['reason'])
-        return stop, delivered

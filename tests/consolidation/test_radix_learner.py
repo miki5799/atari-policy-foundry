@@ -1,6 +1,7 @@
 """Synthetic provider and simulator through the registered radix harness path."""
 import base64
 import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -8,15 +9,16 @@ import shlex
 import sqlite3
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
 
 from jaxatari_harness import assessments, completion, preparation, storage
 from jaxatari_harness.autonomous import AutonomousRun
-from jaxatari_harness.backends.radix import context, siwc
+from jaxatari_harness.backends.radix import context, siwc, unified_exec
 from jaxatari_harness.backends.radix_backend import RadixBackend
-from jaxatari_harness.backends.radix.transport import Exchange
+from jaxatari_harness.backends.radix.transport import Exchange, HTTPSResponsesAPI
 from jaxatari_harness.backends.factory import build_backend
 from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.execution import execute
@@ -30,14 +32,16 @@ CONTINUATION = {'type': 'reasoning', 'id': 'rs_fixture', 'summary': [],
 
 def config(**overrides):
     return {'task': {'game': 'seaquest'}, 'objective': {'metric': 'horizon_return', 'frames': 8},
-            'learner': {'backend': 'radix', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'profile': 'minimal'},
+            'learner': {'backend': 'radix', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh',
+                        'profile': 'codex-0.160-direct'},
             'starts': {'train': 1, 'validation_panels': 1, 'validation_size': 1},
             'tests': {'frames': 8}, 'budget': {'frames': 500, 'seconds': 10}, **overrides}
 
 
 def call(name, command):
-    return {'type': 'function_call', 'id': 'fc_' + name, 'name': 'capsule_shell', 'call_id': 'call_' + name,
-            'namespace': context.NAMESPACE, 'status': 'completed', 'arguments': json.dumps({'command': command})}
+    return {'type': 'function_call', 'id': 'fc_' + name, 'name': 'exec_command', 'call_id': 'call_' + name,
+            'namespace': unified_exec.NAMESPACE, 'status': 'completed',
+            'arguments': json.dumps({'cmd': command, 'login': False})}
 
 
 def response(*items, **fields):
@@ -116,6 +120,9 @@ class RadixLifecycle(unittest.TestCase):
         storage.atomic_json(registry, {'next_seed': 100_000_000, 'runs': {}})
         storage.atomic_json(self.root / '.runs/index.json', {'schema': 'foundry-run-index-v1', 'records': []})
         source = {'path': str(self.root), 'manifest_sha256': 'b' * 64}
+        real_codex = storage.install_root() / '.local/codex'
+        (self.root / '.local').mkdir(parents=True, exist_ok=True)
+        (self.root / '.local/codex').symlink_to(real_codex)
         install = self.enterContext
         install(patch.object(storage, 'install_root', return_value=self.root))
         for module in (preparation, assessments):
@@ -195,18 +202,16 @@ class RadixLifecycle(unittest.TestCase):
         self.assertEqual(result['completion']['learner_stop_reason'], 'accepted_submission')
         transcript = records(private / 'radix-transcript.jsonl')
         tools = [record for record in transcript if record['kind'] == 'tool_result']
-        later = exchange.requests[1]['input'][2:]
-        self.assertEqual(exchange.requests[1]['input'][:2], exchange.requests[0]['input'][:2])
-        self.assertEqual(later[:1], exchange.requests[0]['input'][2:])
-        self.assertEqual(later[1], CONTINUATION)
-        self.assertEqual(later[2], call('prepare', prepare))
-        self.assertEqual(later[3], {'type': 'function_call_output', 'call_id': 'call_prepare',
+        later = exchange.requests[1]['input'][5:]
+        self.assertEqual(exchange.requests[1]['input'][:5], exchange.requests[0]['input'][:5])
+        self.assertEqual(later[0], CONTINUATION)
+        self.assertEqual(later[1], call('prepare', prepare))
+        self.assertEqual(later[2], {'type': 'function_call_output', 'call_id': 'call_prepare',
                                     'output': tools[0]['model_history_output']})
-        settled = json.loads(json.loads(tools[1]['model_history_output'])['output'])
+        settled = json.loads(tools[1]['model_history_output'].split('Output:\n', 1)[1])
         self.assertEqual(settled['status'], 'completed')
         self.assertEqual(settled['policy_sha256'], result['policy_sha256'])
         self.assertIsNone(tools[2]['model_history_output'])
-        self.assertGreaterEqual(tools[2]['observed_descendants'], 1)
         exchanges = [r for r in transcript if r['kind'] == 'model_exchange']
         self.assertEqual([json.loads(base64.b64decode(r['sent_b64'])) for r in exchanges], exchange.requests)
         self.assertEqual(transcript[0]['request_sha256'],
@@ -247,3 +252,62 @@ class RadixLifecycle(unittest.TestCase):
         self.assertEqual([row['retry_kind'] for row in retries], ['stream'] * 4 + ['connection'])
         self.assertEqual(retries[-1]['stream_retries'], 4)
 
+    def test_https_provider_key_reaches_only_the_provider(self):
+        provider = {'base_url': 'https://gateway.example.invalid/openai', 'env_key': 'TEST_RADIX_PROVIDER_KEY'}
+        recipe = compile_run(config(learner={'backend': 'radix', 'model': 'gwdg/glm-5.3-flash', 'reasoning': 'medium',
+                                             'profile': 'codex-0.160-direct', 'provider': provider}))
+        storage.atomic_json(self.root / '.local/jaxatari/run-registry.json', {'next_seed': 100_000_000, 'runs': {}})
+        storage.atomic_json(self.root / '.runs/index.json', {'schema': 'foundry-run-index-v1', 'records': []})
+        (self.root / '.local/codex').symlink_to(storage.install_root() / '.local/codex')
+        install = self.enterContext
+        install(patch.object(storage, 'install_root', return_value=self.root))
+        install(patch.object(preparation, 'qualified_source', return_value=(self.root, 'a' * 40)))
+        install(patch.object(preparation, '_package_identity',
+                             return_value={'path': str(self.root), 'manifest_sha256': 'b' * 64}))
+        install(patch('jaxatari_harness.identity.snapshot', return_value=self.identity))
+        secret = 'synthetic-bearer-secret-987654'
+        finish = python(
+            "from pathlib import Path; import lab, os\n"
+            "assert 'TEST_RADIX_PROVIDER_KEY' not in os.environ and 'OPENAI_API_KEY' not in os.environ\n"
+            "Path('policy').mkdir()\n"
+            f"Path('policy/policy.py').write_text({SOURCE!r})\n"
+            "Path('policy/actions.py').write_text('action = 1\\n')\n"
+            "lab.finish()\n")
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get('Content-Length', '0')))
+                seen.append(self.headers.get('Authorization'))
+                item = {'type': 'function_call', 'id': 'fc_1', 'call_id': 'call-1', 'name': 'exec_command',
+                        'status': 'completed', 'arguments': json.dumps({'cmd': finish, 'login': False})}
+                chunk = b'data: ' + context.wire({'type': 'response.completed', 'response': {
+                    'id': 'resp_1', 'status': 'completed', 'model': 'gwdg/glm-5.3-flash', 'output': [item],
+                    'usage': {'input_tokens': 50, 'output_tokens': 10, 'total_tokens': 60}}}) + b'\n\n'
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/event-stream')
+                self.send_header('Content-Length', str(len(chunk)))
+                self.end_headers()
+                self.wfile.write(chunk)
+
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with patch.dict('os.environ', {'TEST_RADIX_PROVIDER_KEY': secret, 'OPENAI_API_KEY': 'ignored'}):
+            directory = preparation.reserve(recipe, 'toy-https-radix', python=sys.executable)
+            transport = HTTPSResponsesAPI(base_url=provider['base_url'], env_key=provider['env_key'],
+                                          interpreter=sys.executable,
+                                          endpoint=('127.0.0.1', server.server_address[1], False, '/openai/responses'))
+            backend = RadixBackend(sys.executable, [self.protected], provider=recipe.contract['model_provider'],
+                                   transport=transport)
+            result = execute_directory(directory, backend=backend, runtime=Runtime(), policy_factory=Policy,
+                                       identity_provider=lambda: self.identity)
+        self.assertEqual(result['completion']['learner_stop_reason'], 'accepted_submission')
+        self.assertEqual(seen, ['Bearer ' + secret])
+        for path in directory.rglob('*'):
+            if path.is_file():
+                self.assertNotIn(secret.encode(), path.read_bytes(), path)

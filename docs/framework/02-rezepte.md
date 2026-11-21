@@ -46,8 +46,8 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
 | `learner.transport` | OpenCode und Radix: `"shell"` | OpenCode: `shell` oder `native`; Radix: `shell` |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode), `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`) oder `minimal` (`capsule_shell`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
-| `learner.limits` | Radix `minimal`: Standardwerte der Tabelle in [Radix](07-radix-learner.md) | Nur Radix und nur `minimal`: `requests`, `request_bytes`, `response_bytes`, `tool_seconds`, `tool_output_bytes`, `transcript_bytes` als ganze Zahlen in ihren Grenzen. Die Codex-Profile haben, wie Codex 0.160, keine dieser Grenzen; jede Angabe wird abgelehnt |
+| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
+| `learner.provider` | – | Nur Radix `codex-0.160-direct`: `base_url` und `env_key` eines OpenAI-kompatiblen HTTPS-Responses-Anbieters, siehe [Radix](07-radix-learner.md) |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit
@@ -80,8 +80,7 @@ bereits praktisch qualifiziert wurde.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
 - OpenCode unterstützt `context_view`, Codex unterstützt `context`. Für
   [Radix](07-radix-learner.md) sind Modell und Reasoning explizit erforderlich.
-  `learner.profile` und `learner.limits` gibt es nur für Radix; Grenzen in
-  `learner.limits` nur für das Profil `minimal`.
+  `learner.profile` und `learner.provider` gibt es nur für Radix.
   Der Snapshot benötigt `transport: native`.
 
 ## Beispiele und die jeweilige Fragestellung
