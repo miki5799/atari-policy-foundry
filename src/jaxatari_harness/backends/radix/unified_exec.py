@@ -102,11 +102,13 @@ WRITE_STDIN = {
 # Codex's Responses Lite form puts plain function tools and freeform tools into the `functions`
 # namespace (`create_tools_json_for_responses_lite`), in registration order: unified exec, then
 # `apply_patch` (`tools/spec_plan.rs`).
-from .patch_tool import TOOL as APPLY_PATCH  # noqa: E402
+from .patch_tool import FUNCTION_TOOL as APPLY_PATCH_FUNCTION, TOOL as APPLY_PATCH  # noqa: E402
 TOOLS = [{'type': 'namespace', 'name': 'functions', 'description': '',
           'tools': [EXEC_COMMAND, WRITE_STDIN, APPLY_PATCH]}]
+STANDARD_TOOLS = [EXEC_COMMAND, WRITE_STDIN, APPLY_PATCH_FUNCTION]
 NAMESPACE = 'functions'
 NAMES = ('exec_command', 'write_stdin')
+STANDARD_NAMES = ('exec_command', 'write_stdin', 'apply_patch')
 
 
 class ToolError(ValueError):

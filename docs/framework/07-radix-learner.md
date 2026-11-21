@@ -40,21 +40,21 @@ reach the main process, transcript, telemetry or logs.
 [Sign-in](https://developers.openai.com/siwc/token-sharing-open-source/sign-in),
 [token reference](https://developers.openai.com/siwc/token-sharing-open-source/token-reference).
 
-### Generic HTTPS Responses providers
+### OpenAI-compatible HTTPS Responses providers
 
-With `learner.provider` (`base_url` and `env_key`, currently restricted to
-`learner.profile: "minimal"`), the harness uses the standard OpenAI Responses
-API over stateless HTTPS SSE (`model_route: "https-responses-sse-v1"`,
+With `learner.provider` (`base_url` and `env_key`) on
+`learner.profile: "codex-0.160-direct"`, the harness uses the standard OpenAI
+Responses API over stateless HTTPS SSE (`model_route: "https-responses-sse-v1"`,
 `POST <base_url>/responses`) authenticated with the named host environment
 variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
 SIWC venv is needed; the transport worker runs in the run's reserved Python
 interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from the
 capsule environment, and `credential_echo` aborts if the token ever appears in a
-response stream. Requests send top-level `instructions` and flat `tools`
-(`capsule_shell`), accept reasoning items without OpenAI `encrypted_content`,
-and back off on transient HTTP 429 responses (`Retry-After` or exponential
-backoff). See [seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
-for an example configuration. Not yet live-qualified on a full learning run.
+response stream. Requests back off on transient HTTP 429 responses
+(`Retry-After` or exponential backoff). See
+[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
+for an example configuration. Without `learner.provider`, `codex-0.160` and
+`codex-0.160-direct` continue to use the SIWC route unchanged.
 
 ## Requests
 
@@ -121,15 +121,14 @@ together with the tool surface `learner_tools`:
 | Profile | `learner_tools` | Tools the model sees |
 |---|---|---|
 | `codex-0.160` (default) | `codex-0.160-code-mode-v1` | Codex 0.160's code mode for gpt-6.1-sol: `exec`, `wait`, `request_user_input_async`, `clock.sleep` |
-| `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools |
-| `minimal` | none | `capsule_shell` |
+| `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (also supports `learner.provider`) |
 
-Contracts without `learner.profile` are `minimal`. Both Codex profiles share
-the pinned catalog's base instructions (checked by SHA-256) and Codex's opening
-items: the permissions message (workspace-write, no approvals, the capsule as
-writable root), the default collaboration mode, `<environment_context>` for the
-capsule, and the Codex backend's task prompt. Rendered for a Codex reference
-run's capsule they equal what Codex sent, except for the shell path.
+Both profiles share the pinned catalog's base instructions (checked by SHA-256)
+and Codex's opening items: the permissions message (workspace-write, no
+approvals, the capsule as writable root), the default collaboration mode,
+`<environment_context>` for the capsule, and the Codex backend's task prompt.
+Rendered for a Codex reference run's capsule they equal what Codex sent, except
+for the shell path.
 
 **Code mode.** The catalog marks gpt-6.1-sol `code_mode_only`, so Codex offers
 JavaScript instead of shell tools. Scripts run in the pinned

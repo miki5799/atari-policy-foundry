@@ -24,26 +24,41 @@ from ...resources import SHARED, TRUSTED
 from .unified_exec import SHELL
 
 CATALOG = SHARED / TRUSTED['trusted/learner-model-catalog.json']
+DEFAULT_MODEL = 'gpt-6.1-sol'
 
 
-def _catalog_model(model):
+def _catalog_entries():
     data = CATALOG.read_bytes()
     if hashlib.sha256(data).hexdigest() != CATALOG_SHA256:
         raise ValueError('pinned Codex model catalog changed')
-    entries = [entry for entry in json.loads(data)['models'] if entry['slug'] == model]
-    if len(entries) != 1:
-        raise ValueError('codex-0.160 profile requires a single pinned catalog entry for ' + model)
-    return entries[0]
+    return json.loads(data)['models']
 
 
-def base_instructions(model):
-    return _catalog_model(model)['model_messages']['instructions_template']
+def _catalog_model(model, *, allow_fallback=False):
+    models = _catalog_entries()
+    entries = [entry for entry in models if entry['slug'] == model]
+    if len(entries) == 1:
+        return entries[0]
+    if allow_fallback and not entries:
+        fallback = [entry for entry in models if entry['slug'] == DEFAULT_MODEL]
+        if len(fallback) == 1:
+            return fallback[0]
+    raise ValueError('codex-0.160 profile requires a single pinned catalog entry for ' + model)
 
 
-def compaction_limit(model):
+def base_instructions(model, *, allow_fallback=False):
+    return _catalog_model(model, allow_fallback=allow_fallback)['model_messages']['instructions_template']
+
+
+def compaction_limit(model, *, allow_fallback=False):
     """Codex 0.160's auto-compaction threshold (`ModelInfo::auto_compact_token_limit`): 90% of
     the catalog context window, which lies below the 95% effective window. Codex compacts once
-    the context reaches it; this profile has no compaction, so the run ends there instead."""
+    the context reaches it; this profile has no compaction, so the run ends there instead.
+    Non-catalog models on OpenAI-compatible providers return None and rely on server errors."""
+    if allow_fallback:
+        entries = [entry for entry in _catalog_entries() if entry['slug'] == model]
+        if not entries:
+            return None
     return _catalog_model(model)['context_window'] * 9 // 10
 
 
@@ -77,8 +92,8 @@ def permissions(capsule, identity):
             '</permissions instructions>')
 
 
-def collaboration(model):
-    text = _catalog_model(model)['model_messages']['collaboration_modes']['default']
+def collaboration(model, *, allow_fallback=False):
+    text = _catalog_model(model, allow_fallback=allow_fallback)['model_messages']['collaboration_modes']['default']
     return f'<collaboration_mode>{text}</collaboration_mode>'
 
 
@@ -107,12 +122,13 @@ def environment(capsule, identity, *, today=None, timezone=None):
             '</environment_context>')
 
 
-def opening(model, capsule, identity, **values):
+def opening(model, capsule, identity, *, allow_fallback=False, **values):
     """The first input items of a `codex-0.160` run."""
     text = lambda value: {'type': 'input_text', 'text': value}
     return [
         {'type': 'message', 'role': 'developer',
-         'content': [text(permissions(capsule, identity)), text(collaboration(model))]},
+         'content': [text(permissions(capsule, identity)),
+                     text(collaboration(model, allow_fallback=allow_fallback))]},
         {'type': 'message', 'role': 'user', 'content': [text(environment(capsule, identity, **values))]},
         {'type': 'message', 'role': 'user', 'content': [text(PROMPT)]},
     ]

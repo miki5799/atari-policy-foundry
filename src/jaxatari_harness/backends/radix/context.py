@@ -12,75 +12,40 @@ import uuid
 
 from . import metadata
 
-ROUTE = 'siwc-responses-ws-v2'
-# The `codex-0.160` profile also sends Codex 0.160's request metadata, warms the connection up
-# with a `generate: false` request and falls back to HTTPS (`metadata.py`, `transport.py`);
-# contracts of earlier runs and the `minimal` profile keep `ROUTE`.
+# The `codex-0.160` and `codex-0.160-direct` SIWC profiles send Codex 0.160's request metadata,
+# warm the connection up with a `generate: false` request and fall back to HTTPS (`metadata.py`,
+# `transport.py`).
 CODEX_ROUTE = 'siwc-responses-ws-v3'
-# Provider-agnostic standard OpenAI Responses API over stateless HTTPS SSE with bearer auth
-# from a host environment variable (no SIWC, no WebSocket prewarm, no Responses Lite framing).
+# Standard OpenAI Responses API over stateless HTTPS SSE with bearer auth from a host environment
+# variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
 # Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
 # context and the tools Codex 0.160 shows gpt-6.1-sol: code mode (`exec`, `wait`, run by the
 # pinned `codex-code-mode-host`, `code_mode.py`) and its direct-only tools. `codex-0.160-direct`
-# has the same instructions with the unified exec tools and `apply_patch` as direct function tools
-# (`unified_exec.py`). `minimal` is the original short instructions and the single
-# `capsule_shell` tool. Contracts without the field (earlier runs) are `minimal`.
-PROFILES = ('codex-0.160', 'codex-0.160-direct', 'minimal')
+# has the same instructions with the unified exec tools and `apply_patch` as direct tools
+# (`unified_exec.py`).
+PROFILES = ('codex-0.160', 'codex-0.160-direct')
 DEFAULT_PROFILE = 'codex-0.160'
-CODEX_PROFILES = ('codex-0.160', 'codex-0.160-direct')
+CODEX_PROFILES = PROFILES
 # The tool surface of a Codex profile, recorded in the contract as `learner_tools`. Contracts of
 # the `codex-0.160` profile without the field (runs before code mode) had the direct unified exec
 # tools with the first `apply_patch` (`codex-0.160-direct-v1`: a whole-patch dry run, a 60 s
 # bound, Codex's error texts only for parse, duplicate and delete errors).
 LEARNER_TOOLS = {'codex-0.160': 'codex-0.160-code-mode-v1', 'codex-0.160-direct': 'codex-0.160-direct-v2'}
 LEGACY_TOOLS = 'codex-0.160-direct-v1'
-# Retry policy of model requests: Codex 0.160's (`events.retry_kind`). Contracts without
-# this field (earlier runs) ended at the first stream or connection failure.
-RETRIES = 'codex-0.160'
-# The `codex-0.160` profile also falls back to HTTPS after exhausted WebSocket retries and
-# retries a 401 once after a permitted token refresh (`backend.py`, `transport.py`).
+# The `codex-0.160` profiles fall back to HTTPS after exhausted WebSocket retries and retry a
+# 401 once after a permitted token refresh (`backend.py`, `transport.py`).
 CODEX_RETRIES = 'codex-0.160-https-fallback'
 # Standard HTTPS Responses providers also back off on transient HTTP 429 rate limits.
 HTTPS_RETRIES = 'https-responses-v1'
-LIMITS = {
-    'requests': (128, 1, 2048),
-    'request_bytes': (1024**2, 1024, 16 * 1024**2),
-    'response_bytes': (512 * 1024, 1024, 8 * 1024**2),
-    'tool_seconds': (30, 1, 120),
-    'tool_output_bytes': (48 * 1024, 256, 256 * 1024),
-    'transcript_bytes': (64 * 1024**2, 4096, 512 * 1024**2),
-}
 # Codex 0.160 has no request count or size limit, no limit on a received response, no tool
 # timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
 # local cap on tool output beyond the unified exec buffer and token truncation that
 # `unified_exec.py` reproduces. Its context is bounded by the model's token window
-# (`codex_context.compaction_limit`). The `codex-0.160` profile therefore has none of these
-# limits; `minimal` contracts keep them. The private transcript is bounded for the host's disk
+# (`codex_context.compaction_limit`). The private transcript is bounded for the host's disk
 # like Codex's own learner event stream, by the fixed telemetry ceiling below, not by a limit
 # of the learner.
-NOT_IN_CODEX = ('requests', 'request_bytes', 'response_bytes', 'tool_seconds', 'tool_output_bytes',
-                'transcript_bytes')
 CODEX_TRANSCRIPT_BYTES = 256 * 1024**2  # `native_stdout_bytes` of the telemetry profile
-
-INSTRUCTIONS = (
-    'Work in the fresh experiment capsule. Read AGENTS.md, RUN.md, CONDITIONS.md, and TOOLS.md first. '
-    'Use capsule_shell to work with capsule files and the public experiment client. '
-    'Write the selected executable policy and submit it with python3 finish.py. '
-    'Your final message does not submit a policy.'
-)
-TOOL = {
-    'type': 'function',
-    'name': 'capsule_shell',
-    'description': 'Run a shell command in the experiment capsule and return bounded combined output.',
-    'strict': True,
-    'parameters': {
-        'type': 'object', 'properties': {'command': {'type': 'string'}},
-        'required': ['command'], 'additionalProperties': False,
-    },
-}
-NAMESPACE = 'capsule'
-COMMAND_BYTES = 64 * 1024
 
 
 class InvalidResponse(ValueError):
@@ -172,19 +137,15 @@ def endpoint_url(base_url):
 
 
 def retries(learner_profile, provider=None):
-    if provider is not None:
-        return HTTPS_RETRIES
-    return CODEX_RETRIES if learner_profile in CODEX_PROFILES else RETRIES
+    return HTTPS_RETRIES if provider is not None else CODEX_RETRIES
 
 
 def route(learner_profile, provider=None):
-    if provider is not None:
-        return HTTPS_ROUTE
-    return CODEX_ROUTE if learner_profile in CODEX_PROFILES else ROUTE
+    return HTTPS_ROUTE if provider is not None else CODEX_ROUTE
 
 
 def _tool_call(item, codex, standard=False):
-    """(name, payload) of one function call: raw arguments for Codex tools, the command otherwise."""
+    """(name, payload) of one function call."""
     arguments = item.get('arguments')
     if codex == 'code':
         from .code_mode import CALLS
@@ -193,35 +154,23 @@ def _tool_call(item, codex, standard=False):
         if CALLS.get(key) != 'function':
             raise InvalidResponse('Invalid or nonserial function call')
         return item['name'], arguments
-    if codex:
-        from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE
-        if item.get('name') not in NAMES or item.get('namespace') not in (None, CODEX_NAMESPACE):
-            raise InvalidResponse('Invalid or nonserial function call')
-        # Codex has no size limit on call arguments; only a NUL byte cannot reach an exec.
-        if '\x00' in arguments:
-            raise InvalidResponse('Invalid function arguments')
-        return item['name'], arguments
-    expected_namespaces = (None,) if standard else (NAMESPACE,)
-    if item.get('name') != TOOL['name'] or item.get('namespace') not in expected_namespaces:
+    from .unified_exec import NAMES, NAMESPACE as CODEX_NAMESPACE, STANDARD_NAMES
+    allowed_names = STANDARD_NAMES if standard else NAMES
+    allowed_namespaces = (None,) if standard else (None, CODEX_NAMESPACE)
+    if item.get('name') not in allowed_names or item.get('namespace') not in allowed_namespaces:
         raise InvalidResponse('Invalid or nonserial function call')
-    try:
-        args = decode(arguments.encode())
-        command = args.get('command') if isinstance(args, dict) and set(args) == {'command'} else None
-        if (not isinstance(command, str) or not command.strip() or '\x00' in command
-                or len(command.encode()) > COMMAND_BYTES):
-            raise InvalidResponse('Invalid shell command')
-    except UnicodeError as error:
-        raise InvalidResponse('Invalid function argument encoding') from error
-    return item['name'], command
+    # Codex has no size limit on call arguments; only a NUL byte cannot reach an exec.
+    if '\x00' in arguments:
+        raise InvalidResponse('Invalid function arguments')
+    return item['name'], arguments
 
 
-def next_actions(response, used_call_ids, codex=False, standard=False):
+def next_actions(response, used_call_ids, codex=True, standard=False):
     """Validate the entire completed output before exposing any executable call:
-    (items, [(call_id, tool name, command or raw arguments), ...]). `codex` is False
-    (`minimal`), True (`codex-0.160-direct`) or 'code' (`codex-0.160`); `standard` selects
-    standard Responses semantics (non-encrypted reasoning items, un-namespaced flat tools,
-    and multiple calls per response executed serially because some gateways ignore
-    `parallel_tool_calls: false`)."""
+    (items, [(call_id, tool name, raw arguments), ...]). `codex` is True (`codex-0.160-direct`)
+    or 'code' (`codex-0.160`); `standard` selects standard Responses semantics for
+    OpenAI-compatible gateways (non-encrypted reasoning items, flat function tools including
+    JSON `apply_patch`, and multiple calls per response executed serially)."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -251,9 +200,9 @@ def next_actions(response, used_call_ids, codex=False, standard=False):
                 raise InvalidResponse('Invalid or nonserial function call')
             seen_ids.add(call_id)
             actions.append((call_id, *_tool_call(item, codex, standard=standard)))
-        elif kind == 'custom_tool_call' and codex:
-            # Freeform tools: `apply_patch` (`codex-0.160-direct`) or `exec` (`codex-0.160`); the
-            # raw text is the input.
+        elif kind == 'custom_tool_call' and codex and not standard:
+            # Freeform tools: `apply_patch` (`codex-0.160-direct` SIWC) or `exec` (`codex-0.160`);
+            # the raw text is the input.
             from .patch_tool import NAME as PATCH
             from .code_mode import PUBLIC_TOOL_NAME
             from .unified_exec import NAMESPACE as CODEX_NAMESPACE
@@ -283,10 +232,6 @@ def wire(value):
     return json.dumps(value, ensure_ascii=True, separators=(',', ':'), allow_nan=False).encode()
 
 
-def initial_history():
-    return [{'role': 'user', 'content': 'Begin the policy discovery task in the capsule.'}]
-
-
 def _prefix(instructions, tools, session):
     """Codex 0.160's Responses Lite prefix (`client.rs` `build_responses_request`): the tools as
     an `additional_tools` developer item and the base instructions as a developer message,
@@ -303,28 +248,28 @@ def _prefix(instructions, tools, session):
 
 
 def request(config, history, session, identity=None):
-    """Build one logical Responses request: standard OpenAI Responses for the generic HTTPS route,
-    or Codex 0.160's Responses Lite shape for SIWC OpenAI routes."""
+    """Build one logical Responses request: standard OpenAI Responses for OpenAI-compatible
+    HTTPS providers, or Codex 0.160's Responses Lite shape for SIWC OpenAI routes."""
+    from .codex_context import base_instructions
     if config.https_route:
+        from .unified_exec import STANDARD_TOOLS
         return {
-            'model': config.model, 'instructions': INSTRUCTIONS, 'input': list(history),
-            'tools': [TOOL], 'tool_choice': 'auto', 'parallel_tool_calls': False,
-            'store': False, 'stream': True, 'reasoning': {'effort': config.reasoning_effort},
+            'model': config.model,
+            'instructions': base_instructions(config.model, allow_fallback=True),
+            'input': list(history),
+            'tools': STANDARD_TOOLS,
+            'tool_choice': 'auto', 'parallel_tool_calls': False,
+            'store': False, 'stream': True,
+            'reasoning': {'effort': config.reasoning_effort},
             'prompt_cache_key': session,
         }
-    if config.profile in CODEX_PROFILES:
-        from .codex_context import base_instructions
-        if config.code_mode:
-            from .code_mode import TOOLS
-        else:
-            from .unified_exec import TOOLS
-        instructions, tools = base_instructions(config.model), TOOLS
+    if config.code_mode:
+        from .code_mode import TOOLS
     else:
-        instructions = INSTRUCTIONS
-        tools = [{'type': 'namespace', 'name': NAMESPACE, 'description': 'Public experiment capsule tools.',
-                  'tools': [TOOL]}]
+        from .unified_exec import TOOLS
+    instructions = base_instructions(config.model)
     return {
-        'model': config.model, 'input': [*_prefix(instructions, tools, session), *history],
+        'model': config.model, 'input': [*_prefix(instructions, TOOLS, session), *history],
         'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,

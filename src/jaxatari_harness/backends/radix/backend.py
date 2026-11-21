@@ -20,7 +20,7 @@ import uuid
 
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata
+from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata, patch_tool
 from .unified_exec import Collect, ToolError, UnifiedExec
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -135,6 +135,8 @@ class Agent:
 
     def prepare(self, config, capsule, private):
         self.prepared = None
+        if not config.codex:
+            raise ValueError('unsupported radix profile: ' + config.profile)
         self.transport.prepare()
         capsule, private = capsule.resolve(), private.resolve()
         if sys.platform != 'darwin':
@@ -203,29 +205,27 @@ class Agent:
             raise ValueError('radix harness sandbox profile changed')
         # All attempts share one ordered logical history. Only observed output
         # and the exact tool result enter subsequent requests.
-        codex = config.codex
-        self.mode = 'code' if config.code_mode else 'direct' if codex else None
+        if not config.codex:
+            raise ValueError('unsupported radix profile: ' + config.profile)
+        self.mode = 'code' if config.code_mode else 'direct'
         self.standard = config.https_route
         self.retry_429 = config.model_retries == context.HTTPS_RETRIES
         self.host = None
-        if codex:
-            from .codex_context import opening
-            history = opening(config.model, capsule, identity)
-            # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
-            self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
-            self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
-                                                  self.patcher_identity['path'], deadline=caller.deadline)
-        else:
-            history = context.initial_history()
+        from .codex_context import compaction_limit, context_tokens, opening
+        history = opening(config.model, capsule, identity, allow_fallback=self.standard)
+        # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
+        self.unified = UnifiedExec(capsule, profile, allow_login_shell=self.mode == 'direct')
+        self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
+                                              self.patcher_identity['path'], deadline=caller.deadline)
         if self.mode == 'code':
             if sha(self.host_identity['path']) != self.host_identity['sha256']:
                 raise ValueError('codex-code-mode-host changed')
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
-        # The `codex-0.160` profile sends Codex's request metadata, warms the connection up and may
+        # SIWC Codex profiles send Codex's request metadata, warm the connection up and may
         # fall back to HTTPS; `meta` reaches the worker with every request (`metadata.py`).
         self.meta = None
-        if codex:
+        if not self.standard:
             self.meta = {'identity': metadata.new_identity(self.registration, config.model,
                                                            config.reasoning_effort, int(time.time() * 1000)),
                          'warmup_items': len(context.request(config, [], session)['input']),
@@ -252,11 +252,8 @@ class Agent:
                     self.host = code_mode_host.HostSession(self.host_identity['path'], self.host_profile,
                                                            nested.dispatch)
                 reason = 'request_limit'
-                # `codex-0.160` contracts have no request count or size limit (context.NOT_IN_CODEX).
                 indexes = range(1, limits['requests'] + 1) if 'requests' in limits else itertools.count(1)
-                if codex:
-                    from .codex_context import compaction_limit, context_tokens
-                    context_limit = compaction_limit(config.model)
+                context_limit = compaction_limit(config.model, allow_fallback=self.standard)
                 self.last_total_tokens = 0
                 since = len(history)
                 for index in indexes:
@@ -264,7 +261,8 @@ class Agent:
                         reason = 'wall_deadline'
                         break
                     self._notifications(history)
-                    if codex and index > 1 and context_tokens(self.last_total_tokens, history[since:]) >= context_limit:
+                    if (context_limit is not None and index > 1
+                            and context_tokens(self.last_total_tokens, history[since:]) >= context_limit):
                         # Where Codex 0.160 would compact before its next request.
                         reason = 'context_window_limit'
                         break
@@ -284,14 +282,11 @@ class Agent:
                             raise ValueError('radix harness tool runtime changed')
                         if self.mode == 'code':
                             reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
-                        elif codex:
-                            reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
                         else:
-                            reason, delivered = self._tool(capsule, profile, payload, call_id, attempt,
-                                                           transcript, limits, caller)
+                            reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
                         if reason is not None:
                             break
-                        custom = name in ('apply_patch', code_mode.PUBLIC_TOOL_NAME) and codex
+                        custom = (name == code_mode.PUBLIC_TOOL_NAME) or (name == 'apply_patch' and not self.standard)
                         kind = 'custom_tool_call_output' if custom else 'function_call_output'
                         history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     if reason is not None:
@@ -557,7 +552,10 @@ class Agent:
             # Applied synchronously by the pinned Codex executable (`apply_patch.py`), at the latest
             # until the learning deadline.
             try:
-                delivered, raw, record = self.patcher.apply(arguments)
+                patch_text = patch_tool.parse_function_arguments(arguments) if self.standard else arguments
+                delivered, raw, record = self.patcher.apply(patch_text)
+            except ValueError as error:
+                delivered, raw, record = str(error), b'', {'status': 'invalid_arguments'}
             except apply_patch.Deadline:
                 delivered, stop, record = None, 'wall_deadline', {'stop': 'wall_deadline'}
         else:
@@ -588,33 +586,3 @@ class Agent:
             return None, stop, b'', {'stop': stop}
         delivered, raw, record = finish(reason)
         return delivered, None, raw, record
-
-    def _tool(self, capsule, profile, command, call_id, attempt, transcript, limits, caller):
-        # A byte of captured stdout can expand to six escaped characters,
-        # twice over when the delivered JSON string is recorded in JSONL.
-        transcript.require(payload_room(limits['tool_output_bytes']) + 12 * limits['tool_output_bytes'] + 2048)
-        lease = caller.admit(2)
-        correlation = {'request_id': f'radix-model-{attempt}', 'tool_call_id': call_id}
-        transcript.append('tool_started', attempt=attempt, call_id=call_id)
-        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
-        if time.time() >= caller.deadline:
-            transcript.append('tool_skipped', attempt=attempt, call_id=call_id, reason='wall_deadline')
-            caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
-                correlation=correlation, stop_reason='wall_deadline')
-            return 'wall_deadline', None
-        pending = CapsuleCommand(capsule, profile, command, seconds=limits['tool_seconds'],
-                                 output_bytes=limits['tool_output_bytes'])
-        caller.tool_call = call_id
-        try:
-            stop, result = _wait(pending, pending.close, caller)
-        finally:
-            caller.tool_call = None
-        captured = result.pop('captured')
-        shown = {'output': captured.decode('utf-8', 'replace'), 'exit_code': result['exit_code'],
-                 'reason': result['reason'], 'truncated': result['reason'] == 'tool_output_limit'}
-        delivered = context.wire(shown).decode() if stop is None else None
-        transcript.append('tool_result', attempt=attempt, call_id=call_id, **result,
-                          captured_b64=encoded_payload(captured), model_history_output=delivered)
-        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
-            correlation=correlation, exit_code=result['exit_code'], stop_reason=result['reason'])
-        return stop, delivered

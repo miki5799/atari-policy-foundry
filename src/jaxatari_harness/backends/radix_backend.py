@@ -64,8 +64,8 @@ class RadixBackend:
     def prepare(self, recipe, capsule, private):
         self.prepared = None
         settings = config(recipe.contract)
-        if settings.tools == LEGACY_TOOLS:
-            raise ValueError('this contract predates code mode; run it from its own source snapshot')
+        if settings.tools in (None, LEGACY_TOOLS):
+            raise ValueError('this contract predates current radix profiles; run it from its own source snapshot')
         self.agent.prepare(settings, capsule, private)
         self.prepared = recipe.sha256
 

@@ -4,15 +4,14 @@
     "backend": "radix",
     "model": "gwdg/glm-5.3-flash",
     "reasoning": "medium",
-    "profile": "minimal",
+    "profile": "codex-0.160-direct",
     "provider": {
       "base_url": "https://tudagpt2.hrz.tu-darmstadt.de/openai",
       "env_key": "TUDAGPT_KEY"
     }
   },
   "tools": "free",
-  "starts": {"train": 2, "validation_panels": 0},
-  "tests": {"mode": "async", "frames": "chosen"},
-  "objective": {"metric": "horizon_return", "frames": 12000},
-  "budget": {"seconds": 600, "frames": 50000}
+  "tests": {"mode": "sync"},
+  "feedback": "trajectory",
+  "objective": {"metric": "episode_return"}
 }

@@ -110,40 +110,29 @@ def _learner(config, contract):
                                 'profile', 'provider'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
     if backend == 'radix':
-        from .backends.radix.context import (route, LIMITS, NOT_IN_CODEX, retries, PROFILES, DEFAULT_PROFILE,
+        from .backends.radix.context import (route, retries, PROFILES, DEFAULT_PROFILE,
                                               LEARNER_TOOLS, allowed_model, parse_provider)
-        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'limits', 'profile', 'provider'},
+        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'profile', 'provider'},
                 {'model', 'reasoning'}, label='radix harness')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
         provider = parse_provider(options['provider']) if 'provider' in options else None
-        if provider is not None and learner_profile != 'minimal':
-            raise ValueError('learner.provider currently requires learner.profile "minimal"')
+        if provider is not None and learner_profile != 'codex-0.160-direct':
+            raise ValueError('learner.provider requires learner.profile "codex-0.160-direct"')
         model = options['model']
         if not allowed_model(model):
             raise ValueError('radix harness requires an explicit Responses API model ID')
         reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
                             'learner.reasoning')
         _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
-        radix_limits = options.get('limits', {})
-        allowed_limits = {name: bounds for name, bounds in LIMITS.items()
-                          if learner_profile == 'minimal' or name not in NOT_IN_CODEX}
-        _object(radix_limits, allowed_limits, label='learner.limits')
-        limits = {}
-        for name, (default, minimum, maximum) in allowed_limits.items():
-            value = radix_limits.get(name, default)
-            if type(value) is not int or not minimum <= value <= maximum:
-                raise ValueError(f'learner.limits.{name} must be an integer in {minimum}..{maximum}')
-            limits[name] = value
         contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
                         model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
-                        learner_profile=learner_profile, learner_limits=limits)
+                        learner_profile=learner_profile, learner_limits={},
+                        learner_tools=LEARNER_TOOLS[learner_profile])
         if provider is not None:
             contract['model_provider'] = provider
-        if learner_profile in LEARNER_TOOLS:
-            contract['learner_tools'] = LEARNER_TOOLS[learner_profile]
         return
     if 'limits' in options or 'profile' in options or 'provider' in options:
-        raise ValueError('learner.limits, learner.profile and learner.provider require radix')
+        raise ValueError('learner.profile and learner.provider require radix')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):
