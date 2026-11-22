@@ -81,16 +81,25 @@ ends there: it writes its metadata and `terminal-report.json`, and removes
 copied private Codex/OpenCode authentication after owned writers close.
 Evaluation is a separate step (`tools/evaluate.py`).
 
-Compression and upload are maintenance, run afterwards with
-`tools/maintain_runs.py <run-dir>` or `tools/maintain_runs.py --pending`. The
+When a run started with `tools/run.py start|execute` ends completed, two
+background processes follow it; neither changes the run's state or result.
+One compresses and uploads it (`tools/maintain_runs.py <run-dir> --retries 3`);
+the other evaluates it (`tools/evaluate.py start`, by default
+`configs/evaluations/fresh.json` on a GitHub `ubuntu-24.04` runner;
+`--evaluation CONFIG|none` and `--evaluation-runner RUNNER|local` change that).
+Their logs are in `.runs/_control/background/`. The study queue sets
+`JAXATARI_AFTER_RUN=off` and starts its own evaluation and maintenance.
+`tools/maintain_runs.py --pending [--parallel N]` catches up on any run left
+behind. The
 `maintenance` field in `terminal-report.json`, also published to the run
 catalog, records the stage (`pending`, `compressed`, `done`, or `not_eligible`
 with a reason) and every failed step with its error. A failed step is retried on
 the next call and never changes a run's result or status. Runs whose lifecycle
 failed keep their raw files for inspection. Frozen policy sources,
 configuration, result/status and manifests stay uncompressed; JSON/JSONL and
-closed SQLite bulk histories use verified gzip, and readers resolve logical
-paths through `storage` / `sqlite_archive`.
+closed SQLite histories (`public-history.sqlite`, `budget-ledger.sqlite`) use
+verified gzip, and readers resolve logical paths through `storage` /
+`sqlite_archive`.
 
 Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (default one).
 The same capacity lease covers learning and evaluation. Storage/cache capacities
@@ -98,8 +107,11 @@ are generated centrally from the effective frame budget; they are not recipe
 options. Resource-induced experiment failures remain visible for investigation.
 
 Optional `.local/jaxatari/hf-archive.json` enables the existing Hugging Face
-archive transport. Only closed bulk gzip files are transferred; remote bytes are
-read back and pinned locators saved before local eviction. Controls, frozen code
+archive transport. Only closed bulk gzip files are transferred, in one commit per
+run; the pinned locator is saved next to each evicted file
+(`<file>.gz.manifest.json`), and SQLite readers download and verify it on demand.
+Other files come back with `hf download <repo> <remote.path> --revision
+<remote.revision> --repo-type dataset` and `gunzip`. Controls, frozen code
 and credentials are not uploaded. Disabled/missing configuration retains local
 archives. Upload failures retain local data and a separate operational receipt.
 No upload or external run is required to inspect/export a recipe.

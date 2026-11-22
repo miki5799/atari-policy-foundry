@@ -26,6 +26,7 @@ launch learners or evaluate policies.
   overwritten. Use it on the local research machine.
 - `maintain_runs.py <run-dir>...` or `--pending` compresses finished runs and uploads
   their archives, recording each run's stage and errors in `terminal-report.json`.
+  `run.py` and the study queue start it in the background after each completed run.
 - `migrate_runs.py plan|apply|reproduce` gives historical runs the current run
   format and replays recorded evaluation episodes to check them.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the

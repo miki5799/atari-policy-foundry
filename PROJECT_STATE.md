@@ -19,9 +19,10 @@ search runs on the same execution and scoring. Defaults: 7,200 seconds and 1M
 native learning frames; a default run needs about 3.8 GiB of free disk.
 
 A run ends with the freeze. Evaluation is a separate step with its own
-configuration (`tools/evaluate.py`). Compression and upload are maintenance
-(`tools/maintain_runs.py --pending`); each run records its maintenance stage and
-errors, and a maintenance failure never fails a run.
+configuration (`tools/evaluate.py`). After a completed run, `tools/run.py`
+starts compression and upload and, by default, a GitHub-runner evaluation in the
+background ([run storage](docs/RUN_STORAGE.md#lifecycle-and-closure)); neither
+changes the run's state.
 
 Entry points: [framework guide](docs/framework/README.md) (German),
 [working together](CONTRIBUTING.md), [run storage](docs/RUN_STORAGE.md) and the
@@ -42,7 +43,7 @@ changed on 15 November (`RUN.md` and `TOOLS.md` of every capsule, the removed
 themselves (so "every
 dispatched operation was permitted" is not yet shown on a real run), OpenCode,
 checkpoint offers, fresh starts, protected Validation with scalar feedback,
-external search and maintenance (compression and upload). The first real run
+external search, and the background follow-up of `tools/run.py`. The first real run
 that uses each of these qualifies it.
 
 ## In progress
@@ -103,10 +104,7 @@ the old interpreter, see above).
   end; on current main an evaluation needs the parent's simulator commit and
   an environment matching `uv.lock`. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
-  whose causes are not established. Upload is enabled in the installation
-  (`.local/jaxatari/hf-archive.json`), so the first
-  `tools/maintain_runs.py --pending` call compresses and uploads real evidence,
-  beginning with the pilot's, with code that has run only synthetically.
+  whose causes are not established.
 - **Learner design.** Test length, evaluation, the offer ladder, the journal
   levels and the capsule text are settled and in the framework guide. Of the
   [learner-docs plan](research/jaxatari/coordination/learner-docs-plan-20261115/README.md),

@@ -21,7 +21,8 @@ At most `parallel` learners run at once, also counting other queues through the 
 and online. A learner that stops on the plan's usage limit pauses launches (macOS notification)
 until a minute after the reset time Codex names, or else until an ephemeral Codex prompt succeeds,
 and its cell is retried with the next attempt number. Any other learner end is recorded and the
-queue moves on; each frozen policy is evaluated in the background, on a GitHub runner by default.
+queue moves on; each frozen policy is evaluated in the background, on a GitHub runner by default,
+and each completed run is compressed and uploaded in the background (`maintain_runs.py`).
 """
 import argparse
 from datetime import datetime, timezone
@@ -186,7 +187,7 @@ class Queue:
         print(f"{row['started_at']} {phase} {run_id}", flush=True)
         log = (self.state_dir / f'{run_id}.log').open('a')
         process = subprocess.Popen([str(c) for c in command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                                   env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT)))
+                                   env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT), JAXATARI_AFTER_RUN='off'))
         self.children[run_id] = (process, row, log, cell)
 
     def learn(self, cell):
@@ -212,6 +213,14 @@ class Queue:
             command += ['--remote', settings['runner']]
         self.start('evaluate', cell, run_id, command, Path(parent['directory']).parent / run_id)
 
+    def maintain(self, directory):
+        """Compress and upload a finished learner run in the background (a no-op unless it completed)."""
+        with (self.state_dir / f'{directory.name}-maintenance.log').open('a') as log:
+            subprocess.Popen([ROOT / '.venv/bin/python', '-B', ROOT / 'tools/maintain_runs.py', directory,
+                              '--retries', '3'], cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True,
+                             env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT)))
+
     def collect(self):
         for run_id, (process, row, log, cell) in list(self.children.items()):
             code = process.poll()
@@ -226,6 +235,8 @@ class Queue:
             print(f"{run_id}: {row['outcome']}", flush=True)
             if row['phase'] == 'learn' and row['outcome'] == 'frozen':
                 self.evaluate(cell, row)
+            if row['phase'] == 'learn':
+                self.maintain(directory)
             if row['phase'] == 'learn' and row['outcome'] == 'quota' and self.pause_until is None:
                 self.pause(run_id, directory)
 

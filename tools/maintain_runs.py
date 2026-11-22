@@ -3,12 +3,16 @@
 
 Each run's progress is recorded in the `maintenance` field of its
 terminal-report.json and, for learning runs, in the run catalog. A failed step
-is logged there and retried on the next call; it never changes the run's result.
+is logged there and retried on the next call (or after `--retry-wait` seconds, up to
+`--retries` times); it never changes the run's result. Runs are maintained
+`--parallel` at a time, each in one upload commit.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from jaxatari_harness import maintenance, run_metadata, storage
@@ -40,6 +44,9 @@ def main():
     parser.add_argument('directories', nargs='*', type=Path, help='Finished run or evaluation directories')
     parser.add_argument('--pending', action='store_true', help='All catalogued runs with unfinished maintenance')
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--parallel', type=int, default=4, help='Runs maintained at once')
+    parser.add_argument('--retries', type=int, default=0, help='Further attempts after a failed step')
+    parser.add_argument('--retry-wait', type=int, default=600, help='Seconds between attempts')
     args = parser.parse_args()
     root = storage.install_root(args.repository)
     directories = [path.resolve() for path in args.directories]
@@ -47,12 +54,18 @@ def main():
         directories += list(pending(root))
     if not directories:
         parser.error('name run directories or pass --pending')
-    summary = {}
-    for directory in directories:
-        before = json.loads((directory / 'terminal-report.json').read_text())['maintenance']
-        errors_before = len(before['errors'])
-        state = maintenance.maintain(directory, repository=root, publish=publisher(directory, root))
-        summary[str(directory)] = {'stage': state['stage'], 'new_errors': state['errors'][errors_before:]}
+    def advance(directory):
+        errors_before = len(json.loads((directory / 'terminal-report.json').read_text())['maintenance']['errors'])
+        for attempt in range(args.retries + 1):
+            if attempt:
+                time.sleep(args.retry_wait)
+            state = maintenance.maintain(directory, repository=root, publish=publisher(directory, root))
+            if state['stage'] in maintenance.TERMINAL:
+                break
+        return str(directory), {'stage': state['stage'], 'new_errors': state['errors'][errors_before:]}
+
+    with ThreadPoolExecutor(args.parallel) as pool:
+        summary = dict(pool.map(advance, directories))
     print(json.dumps(summary, indent=2))
     return int(any(row['new_errors'] for row in summary.values()))
 

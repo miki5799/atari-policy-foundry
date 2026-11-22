@@ -57,7 +57,7 @@ def compress_terminal(directory, *, writers_closed):
             with source.open('rb') as original, os.fdopen(fd, 'wb') as output:
                 os.fchmod(output.fileno(), before.st_mode & 0o777)
                 expected = hashlib.sha256()
-                with gzip.GzipFile(filename='', fileobj=output, mode='wb', mtime=0) as compressed:
+                with gzip.GzipFile(filename='', fileobj=output, mode='wb', compresslevel=6, mtime=0) as compressed:
                     for chunk in iter(lambda: original.read(1024 * 1024), b''):
                         expected.update(chunk)
                         compressed.write(chunk)
@@ -114,7 +114,7 @@ def upload_terminal(directory, reservation, *, repository=None):
     if not hf_archive.config(repository).get('enabled'):
         return {'status': 'disabled'}
     root = Path(directory).resolve(strict=True)
-    uploaded = []
+    items = []
     for path in sorted(root.rglob('*.gz')):
         relative = path.relative_to(root)
         if (path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root)
@@ -136,7 +136,8 @@ def upload_terminal(directory, reservation, *, repository=None):
             manifest = {'schema': 'logical-gzip-v1', 'path': str(relative)[:-3],
                         'sha256': digest.hexdigest(), 'original_bytes': size,
                         'compressed_bytes': path.stat().st_size}
-        uploaded.append(hf_archive.upload_verified(path, manifest,
-            game=reservation['game'], run_id=reservation['run_id'],
-            source_commit=reservation['source_commit'], repository=repository))
+        items.append((path, manifest))
+    # One commit per run: the Hub limits commit rates, and runs hold hundreds of small files.
+    uploaded = hf_archive.upload_many(items, game=reservation['game'], run_id=reservation['run_id'],
+                                      source_commit=reservation['source_commit'], repository=repository)
     return {'status': 'completed', 'files': uploaded}

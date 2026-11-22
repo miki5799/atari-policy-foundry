@@ -1,5 +1,9 @@
 """Post-run maintenance: compress a finished run's files and upload its archives.
 
+Compression covers JSON/JSONL files and the closed SQLite histories; upload
+sends only the resulting gzip files, in one commit per run. One maintenance call
+runs at a time per run, so a background call and a manual sweep do not race.
+
 A run ends without this. It only records where maintenance stands, in the
 `maintenance` field of terminal-report.json, which is also published to the
 run catalog. A maintenance failure is logged there and never changes a run's
@@ -11,10 +15,12 @@ owned writers did not close, or that produced no successful result is
 `not_eligible`: its raw files stay as they are for inspection.
 """
 from datetime import datetime, timezone
+import fcntl
 import json
+import os
 from pathlib import Path
 
-from . import archival, storage
+from . import archival, sqlite_archive, storage
 
 TERMINAL = ('done', 'not_eligible')
 
@@ -40,6 +46,15 @@ def initial(*, lifecycle_succeeded, closed, result):
 def maintain(directory, *, repository=None, publish=None):
     """Advance one finished run as far as possible; return its maintenance field."""
     directory = Path(directory).resolve()
+    lock = os.open(directory, os.O_RDONLY)  # a lock on the run directory itself
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _maintain(directory, repository=repository, publish=publish)
+    finally:
+        os.close(lock)
+
+
+def _maintain(directory, *, repository, publish):
     path = directory / 'terminal-report.json'
     report = json.loads(path.read_text())
     state = report['maintenance']
@@ -48,7 +63,8 @@ def maintain(directory, *, repository=None, publish=None):
     try:
         if state['stage'] == 'pending':
             report['compression'] = {'status': 'completed',
-                                     'files': archival.compress_terminal(directory, writers_closed=True)}
+                                     'files': archival.compress_terminal(directory, writers_closed=True)
+                                              + sqlite_archive.compress_sqlite(directory, writers_closed=True)}
             state['stage'] = 'compressed'
         if state['stage'] == 'compressed':
             reservation = json.loads((directory / 'reservation.json').read_text())

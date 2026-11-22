@@ -1,15 +1,57 @@
 #!/usr/bin/env python3
-"""Resolve and start research runs from committed local main, or a fixed package tag."""
+"""Resolve and start research runs from committed local main, or a fixed package tag.
+
+When a started or executed run ends completed, two background processes follow it
+and never change its state: compression and upload (`maintain_runs.py`, with retries)
+and an independent evaluation (`evaluate.py start`, by default with
+configs/evaluations/fresh.json on a GitHub `ubuntu-24.04` runner). `--evaluation none`
+skips the evaluation and `--evaluation-runner local` plays it on this machine. Their
+logs go to `.runs/_control/background/`. JAXATARI_AFTER_RUN=off skips both (the study
+queue does its own).
+"""
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+EVALUATION = ROOT / 'configs/evaluations/fresh.json'
+RUNNER = 'ubuntu-24.04'
+
+
+def background(name, command, directory):
+    from jaxatari_harness.storage import install_root
+    logs = install_root(ROOT) / '.runs/_control/background'
+    logs.mkdir(parents=True, exist_ok=True)
+    with (logs / f'{directory.name}-{name}.log').open('a') as log:
+        subprocess.Popen([str(part) for part in command], cwd=ROOT, stdin=subprocess.DEVNULL,
+                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    print(f'{name} continues in the background: {log.name}', flush=True)
+
+
+def follow_up(directory, args):
+    """Start upload and evaluation of a completed run; neither touches the run's state."""
+    directory = Path(directory).resolve()
+    report = directory / 'terminal-report.json'
+    if os.environ.get('JAXATARI_AFTER_RUN') == 'off' or not report.is_file():
+        return
+    if json.loads(report.read_text()).get('maintenance', {}).get('stage') != 'pending':
+        return  # not completed and closed: raw files stay, nothing is evaluated
+    background('maintenance', [sys.executable, '-B', ROOT / 'tools/maintain_runs.py', directory,
+                               '--retries', '3'], directory)
+    if args.evaluation == 'none':
+        return
+    command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', 'start', Path(args.evaluation).resolve(),
+               '--run', directory, '--evaluation-id', directory.name + '-eval', '--python', sys.executable]
+    if args.evaluation_runner != 'local':
+        command += ['--remote', args.evaluation_runner]
+    background('evaluation', command, directory)
 
 
 def main():
@@ -29,6 +71,11 @@ def main():
             command.add_argument('--learner-auth-home', type=Path)
     command = commands.add_parser('execute')
     command.add_argument('directory', type=Path)
+    for name in ('start', 'execute'):
+        commands.choices[name].add_argument('--evaluation', default=str(EVALUATION),
+            help='Evaluation config run after a completed run, or none')
+        commands.choices[name].add_argument('--evaluation-runner', default=RUNNER,
+            help='GitHub runner label for that evaluation, or local')
     command = commands.add_parser('package', help='Publish an explicitly selectable alternative once')
     command.add_argument('tag')
     command.add_argument('--commit', default='main')
@@ -45,6 +92,7 @@ def main():
         return
     if args.command == 'execute':
         execute_directory(args.directory)
+        follow_up(args.directory, args)
         return
     from jaxatari_harness.configuration import compile_run
     from jaxatari_harness.tool_offers import OFFERS
@@ -71,7 +119,9 @@ def main():
     directory = reserve(recipe, run_id, executable=learner, python=args.python or sys.executable,
                         auth_file=args.auth_file, learner_auth_home=args.learner_auth_home)
     print(directory, flush=True)
-    if args.command == 'start': execute_directory(directory)
+    if args.command == 'start':
+        execute_directory(directory)
+        follow_up(directory, args)
 
 
 if __name__ == '__main__':
