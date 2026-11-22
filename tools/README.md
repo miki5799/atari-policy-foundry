@@ -10,7 +10,8 @@ Machine setup helpers live in [`scripts/`](../scripts) and vendored third-party 
 
 `study_queue.py research/jaxatari/studies/<study> [--launchd]` runs a study's
 learners from the folder's `plan.json` (re-read while running), at most two at
-a time, pauses on the plan's usage limit and evaluates each frozen policy. Progress and
+a time, pauses on the plan's usage limit, evaluates each frozen policy and
+uploads each completed run in the background. Progress and
 logs go to `.runs/_studies/<study>/`; see its docstring for the plan format. Run
 it from the main checkout.
 
@@ -26,7 +27,10 @@ launch learners or evaluate policies.
   overwritten. Use it on the local research machine.
 - `maintain_runs.py <run-dir>...` or `--pending` compresses finished runs and uploads
   their archives, recording each run's stage and errors in `terminal-report.json`.
-  `run.py` and the study queue start it in the background after each completed run.
+  `run.py` and the study queue start it in the background after each completed run;
+  `--compress-only` frees disk without uploading.
+- `sqlite_runs.py <database> <sql>` queries a run's SQLite history read-only,
+  downloading it if it was uploaded.
 - `migrate_runs.py plan|apply|reproduce` gives historical runs the current run
   format and replays recorded evaluation episodes to check them.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the

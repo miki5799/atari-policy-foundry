@@ -44,6 +44,7 @@ def main():
     parser.add_argument('directories', nargs='*', type=Path, help='Finished run or evaluation directories')
     parser.add_argument('--pending', action='store_true', help='All catalogued runs with unfinished maintenance')
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--compress-only', action='store_true', help='Compress now, upload later')
     parser.add_argument('--parallel', type=int, default=4, help='Runs maintained at once')
     parser.add_argument('--retries', type=int, default=0, help='Further attempts after a failed step')
     parser.add_argument('--retry-wait', type=int, default=600, help='Seconds between attempts')
@@ -59,8 +60,9 @@ def main():
         for attempt in range(args.retries + 1):
             if attempt:
                 time.sleep(args.retry_wait)
-            state = maintenance.maintain(directory, repository=root, publish=publisher(directory, root))
-            if state['stage'] in maintenance.TERMINAL:
+            state = maintenance.maintain(directory, repository=root, publish=publisher(directory, root),
+                                         upload=not args.compress_only)
+            if state['stage'] in maintenance.TERMINAL or (args.compress_only and state['stage'] == 'compressed'):
                 break
         return str(directory), {'stage': state['stage'], 'new_errors': state['errors'][errors_before:]}
 

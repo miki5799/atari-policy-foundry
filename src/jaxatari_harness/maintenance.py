@@ -43,18 +43,18 @@ def initial(*, lifecycle_succeeded, closed, result):
     return {'stage': 'not_eligible', 'reason': reason, 'errors': [], 'updated_at': _now()}
 
 
-def maintain(directory, *, repository=None, publish=None):
+def maintain(directory, *, repository=None, publish=None, upload=True):
     """Advance one finished run as far as possible; return its maintenance field."""
     directory = Path(directory).resolve()
     lock = os.open(directory, os.O_RDONLY)  # a lock on the run directory itself
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _maintain(directory, repository=repository, publish=publish)
+        return _maintain(directory, repository=repository, publish=publish, upload=upload)
     finally:
         os.close(lock)
 
 
-def _maintain(directory, *, repository, publish):
+def _maintain(directory, *, repository, publish, upload):
     path = directory / 'terminal-report.json'
     report = json.loads(path.read_text())
     state = report['maintenance']
@@ -66,7 +66,7 @@ def _maintain(directory, *, repository, publish):
                                      'files': archival.compress_terminal(directory, writers_closed=True)
                                               + sqlite_archive.compress_sqlite(directory, writers_closed=True)}
             state['stage'] = 'compressed'
-        if state['stage'] == 'compressed':
+        if state['stage'] == 'compressed' and upload:
             reservation = json.loads((directory / 'reservation.json').read_text())
             report['upload'] = archival.upload_terminal(directory, reservation, repository=repository)
             state['stage'] = 'done'
