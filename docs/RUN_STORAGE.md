@@ -105,8 +105,9 @@ original is removed. Configuration, result/status, manifests, frozen policy
 sources and learner homes stay uncompressed.
 
 Upload is enabled by `.local/jaxatari/hf-archive.json` (a private Hugging Face
-dataset, with a storage ceiling). It sends a run's gzip files in one commit,
-except the radix transcript, saves the pinned locator next to each file as
+dataset, with a storage ceiling). It sends the gzip files of all runs a call
+handles together, in as few commits as the `hf` CLI needs (the Hub caps commits
+per repository and hour), except the radix transcript, saves the pinned locator next to each file as
 `<file>.gz.manifest.json` and removes the local gzip. `tools/sqlite_runs.py`
 queries an uploaded SQLite history by downloading it on demand; other files come
 back with `hf download <repo_id> <remote.path> --revision <remote.revision>

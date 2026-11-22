@@ -108,11 +108,9 @@ def remove_owned_credentials(directory):
     return removed
 
 
-def upload_terminal(directory, reservation, *, repository=None):
-    """Transfer only closed bulk archives; keep controls, policies and locators local."""
-    from . import hf_archive
-    if not hf_archive.config(repository).get('enabled'):
-        return {'status': 'disabled'}
+def upload_candidates(directory):
+    """A finished run's bulk gzip archives with their manifests; controls, policies,
+    learner homes and the radix transcript stay local."""
     root = Path(directory).resolve(strict=True)
     items = []
     for path in sorted(root.rglob('*.gz')):
@@ -137,7 +135,4 @@ def upload_terminal(directory, reservation, *, repository=None):
                         'sha256': digest.hexdigest(), 'original_bytes': size,
                         'compressed_bytes': path.stat().st_size}
         items.append((path, manifest))
-    # One commit per run: the Hub limits commit rates, and runs hold hundreds of small files.
-    uploaded = hf_archive.upload_many(items, game=reservation['game'], run_id=reservation['run_id'],
-                                      source_commit=reservation['source_commit'], repository=repository)
-    return {'status': 'completed', 'files': uploaded}
+    return items

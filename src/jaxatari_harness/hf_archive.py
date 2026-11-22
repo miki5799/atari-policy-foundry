@@ -90,58 +90,51 @@ def download_verified(manifest, directory):
     return path
 
 
-def upload_verified(archive, manifest, *, game, run_id, source_commit, repository=None):
-    """Upload one archive; see `upload_many`."""
-    results = upload_many([(archive, manifest)], game=game, run_id=run_id,
-                          source_commit=source_commit, repository=repository)
-    return results[0] if results else None
-
-
-def upload_many(items, *, game, run_id, source_commit, repository=None):
-    """Upload a run's archives in one commit, persist each pinned locator, then evict
-    the local gzip files. `items` are (archive, manifest). The hf CLI checks transferred
-    content hashes; readers verify the compressed SHA-256 when they download."""
+def upload_many(items, *, repository=None):
+    """Upload archives of one or more runs in one commit, persist each pinned locator,
+    then evict the local gzip files. `items` are (archive, manifest, game, run_id,
+    source_commit); the result lists one row per item, in order. The hf CLI checks
+    transferred content hashes; readers verify the compressed SHA-256 on download."""
     settings = config(repository)
-    if not settings.get('enabled') or not items:
-        return []
-    if any(x in ('', '.', '..') or '/' in x or '\\' in x for x in (game, run_id)):
-        raise ValueError('Unsafe archive path segment')
-    base = '/'.join(('runs', game, run_id))
     staged = []
-    for archive, manifest in items:
+    for archive, manifest, game, run_id, source_commit in items:
         archive = Path(archive)
         manifest = dict(manifest)
         manifest.update(compressed_sha256=digest(archive), game=game, run_id=run_id,
                         source_commit=source_commit)
-        if any(x in ('', '.', '..') or '/' in x or '\\' in x for x in (manifest['sha256'], archive.name)):
+        if any(x in ('', '.', '..') or '/' in x or '\\' in x
+               for x in (game, run_id, manifest['sha256'], archive.name)):
             raise ValueError('Unsafe archive path segment')
         stamp = (archive.stat().st_ino, archive.stat().st_size, archive.stat().st_mtime_ns)
-        staged.append((archive, manifest, stamp))
+        staged.append((archive, manifest, stamp, '/'.join((game, run_id, manifest['sha256'], archive.name))))
     new = [row for row in staged if not (row[1].get('remote') or {}).get('verified')
            or row[1]['remote'].get('repo_id') != settings['repo_id']]
     if new:
-        admission(settings, sum(archive.stat().st_size for archive, _, _ in new))
-        with tempfile.TemporaryDirectory(prefix='.hf-upload-', dir=new[0][0].parent) as folder, \
+        admission(settings, sum(archive.stat().st_size for archive, *_ in new))
+        runs = sorted({manifest['run_id'] for _, manifest, _, _ in new})
+        message = 'Archive ' + (runs[0] if len(runs) == 1 else f'{len(runs)} runs')
+        control = storage.install_root(repository) / '.runs/_control'  # same file system: hard links
+        with tempfile.TemporaryDirectory(prefix='.hf-upload-', dir=control) as folder, \
                 tempfile.TemporaryDirectory(prefix='hf-transfer-') as transfer:
             folder = Path(folder)
-            for archive, manifest, _ in new:
-                target = folder / manifest['sha256'] / archive.name
+            for archive, manifest, _, relative in new:
+                target = folder / relative
                 if target.exists():
                     continue  # identical content under the same name: one remote file serves both
-                target.parent.mkdir(exist_ok=True)
+                target.parent.mkdir(parents=True, exist_ok=True)
                 os.link(archive, target)
                 public = {k: v for k, v in manifest.items() if k != 'remote'}
                 Path(str(target) + '.manifest.json').write_text(json.dumps(public, indent=2) + '\n')
-            result = cli(['upload', settings['repo_id'], str(folder), base, '--repo-type', 'dataset',
-                          '--commit-message', 'Archive ' + run_id, '--json'], scratch=transfer)
+            result = cli(['upload', settings['repo_id'], str(folder), 'runs', '--repo-type', 'dataset',
+                          '--commit-message', message, '--json'], scratch=transfer)
             revision = result['url'].rstrip('/').split('/')[-1]
             if not re.fullmatch('[0-9a-f]{40}', revision):
                 raise ValueError('Upload did not return an immutable commit')
-        for archive, manifest, _ in new:
+        for _, manifest, _, relative in new:
             manifest['remote'] = dict(repo_id=settings['repo_id'], revision=revision, verified=True,
-                                      path='/'.join((base, manifest['sha256'], archive.name)))
+                                      path='runs/' + relative)
     results = []
-    for archive, manifest, stamp in staged:
+    for archive, manifest, stamp, _ in staged:
         if stamp != (archive.stat().st_ino, archive.stat().st_size, archive.stat().st_mtime_ns):
             raise ValueError('Local archive changed during upload')
         storage.atomic_json(Path(str(archive) + '.manifest.json'), manifest)

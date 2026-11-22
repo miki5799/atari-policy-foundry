@@ -1,8 +1,9 @@
 """Post-run maintenance: compress a finished run's files and upload its archives.
 
-Compression covers JSON/JSONL files and the closed SQLite histories; upload
-sends only the resulting gzip files, in one commit per run. One maintenance call
-runs at a time per run, so a background call and a manual sweep do not race.
+Compression covers JSON/JSONL files and the closed SQLite histories. Upload
+sends only the resulting gzip files, of all runs given at once in one commit: the
+Hub caps commits per repository and hour. A lock on each run directory keeps a
+background call and a manual sweep apart.
 
 A run ends without this. It only records where maintenance stands, in the
 `maintenance` field of terminal-report.json, which is also published to the
@@ -14,6 +15,7 @@ uploaded or upload is disabled. A run whose lifecycle failed, whose
 owned writers did not close, or that produced no successful result is
 `not_eligible`: its raw files stay as they are for inspection.
 """
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -43,38 +45,88 @@ def initial(*, lifecycle_succeeded, closed, result):
     return {'stage': 'not_eligible', 'reason': reason, 'errors': [], 'updated_at': _now()}
 
 
-def maintain(directory, *, repository=None, publish=None, upload=True):
-    """Advance one finished run as far as possible; return its maintenance field."""
-    directory = Path(directory).resolve()
+@contextmanager
+def _locked(directory):
     lock = os.open(directory, os.O_RDONLY)  # a lock on the run directory itself
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _maintain(directory, repository=repository, publish=publish, upload=upload)
+        yield
     finally:
         os.close(lock)
 
 
-def _maintain(directory, *, repository, publish, upload):
-    path = directory / 'terminal-report.json'
-    report = json.loads(path.read_text())
-    state = report['maintenance']
-    if state['stage'] in TERMINAL:
-        return state
-    try:
-        if state['stage'] == 'pending':
+def _error(state, error):
+    state['errors'].append({'stage': state['stage'], 'error_type': type(error).__name__,
+                            'message': str(error)[:1000], 'at': _now()})
+
+
+def _save(directory, report, publish):
+    report['maintenance']['updated_at'] = _now()
+    storage.atomic_json(directory / 'terminal-report.json', report)
+    if publish is not None:
+        publish(report)
+
+
+def compress(directory, *, publish=None):
+    """Compress one finished run unless already done; return its maintenance field."""
+    directory = Path(directory).resolve()
+    with _locked(directory):
+        report = json.loads((directory / 'terminal-report.json').read_text())
+        state = report['maintenance']
+        if state['stage'] != 'pending':
+            return state
+        try:
             report['compression'] = {'status': 'completed',
                                      'files': archival.compress_terminal(directory, writers_closed=True)
                                               + sqlite_archive.compress_sqlite(directory, writers_closed=True)}
             state['stage'] = 'compressed'
-        if state['stage'] == 'compressed' and upload:
-            reservation = json.loads((directory / 'reservation.json').read_text())
-            report['upload'] = archival.upload_terminal(directory, reservation, repository=repository)
-            state['stage'] = 'done'
-    except Exception as error:
-        state['errors'].append({'stage': state['stage'], 'error_type': type(error).__name__,
-                                'message': str(error)[:1000], 'at': _now()})
-    state['updated_at'] = _now()
-    storage.atomic_json(path, report)
-    if publish is not None:
-        publish(report)
-    return state
+        except Exception as error:
+            _error(state, error)
+        _save(directory, report, publish)
+        return state
+
+
+def upload(directories, *, repository=None, publishers=None):
+    """Upload every compressed run among `directories` in one commit and mark it done."""
+    from . import hf_archive
+    publishers = publishers or {}
+    directories = sorted(Path(d).resolve() for d in directories)  # one lock order for all callers
+    with ExitStack() as locks:
+        rows = []
+        for directory in directories:
+            locks.enter_context(_locked(directory))
+            report = json.loads((directory / 'terminal-report.json').read_text())
+            if report['maintenance']['stage'] == 'compressed':
+                rows.append((directory, report))
+        if not rows:
+            return
+        try:
+            if not hf_archive.config(repository).get('enabled'):
+                outcome = {directory: {'status': 'disabled'} for directory, _ in rows}
+            else:
+                items, owners = [], []
+                for directory, _ in rows:
+                    reservation = json.loads((directory / 'reservation.json').read_text())
+                    for archive, manifest in archival.upload_candidates(directory):
+                        items.append((archive, manifest, reservation['game'], reservation['run_id'],
+                                      reservation['source_commit']))
+                        owners.append(directory)
+                outcome = {directory: {'status': 'completed', 'files': []} for directory, _ in rows}
+                for owner, row in zip(owners, hf_archive.upload_many(items, repository=repository)):
+                    outcome[owner]['files'].append(row)
+            for directory, report in rows:
+                report['upload'] = outcome[directory]
+                report['maintenance']['stage'] = 'done'
+        except Exception as error:
+            for _, report in rows:
+                _error(report['maintenance'], error)
+        for directory, report in rows:
+            _save(directory, report, publishers.get(directory))
+
+
+def maintain(directory, *, repository=None, publish=None):
+    """Compress and upload one finished run; return its maintenance field."""
+    directory = Path(directory).resolve()
+    compress(directory, publish=publish)
+    upload([directory], repository=repository, publishers={directory: publish})
+    return json.loads((directory / 'terminal-report.json').read_text())['maintenance']

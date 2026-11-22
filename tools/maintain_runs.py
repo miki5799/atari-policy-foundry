@@ -45,7 +45,7 @@ def main():
     parser.add_argument('--pending', action='store_true', help='All catalogued runs with unfinished maintenance')
     parser.add_argument('--repository', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--compress-only', action='store_true', help='Compress now, upload later')
-    parser.add_argument('--parallel', type=int, default=4, help='Runs maintained at once')
+    parser.add_argument('--parallel', type=int, default=4, help='Runs compressed at once')
     parser.add_argument('--retries', type=int, default=0, help='Further attempts after a failed step')
     parser.add_argument('--retry-wait', type=int, default=600, help='Seconds between attempts')
     args = parser.parse_args()
@@ -55,19 +55,22 @@ def main():
         directories += list(pending(root))
     if not directories:
         parser.error('name run directories or pass --pending')
-    def advance(directory):
-        errors_before = len(json.loads((directory / 'terminal-report.json').read_text())['maintenance']['errors'])
-        for attempt in range(args.retries + 1):
-            if attempt:
-                time.sleep(args.retry_wait)
-            state = maintenance.maintain(directory, repository=root, publish=publisher(directory, root),
-                                         upload=not args.compress_only)
-            if state['stage'] in maintenance.TERMINAL or (args.compress_only and state['stage'] == 'compressed'):
-                break
-        return str(directory), {'stage': state['stage'], 'new_errors': state['errors'][errors_before:]}
-
-    with ThreadPoolExecutor(args.parallel) as pool:
-        summary = dict(pool.map(advance, directories))
+    publishers = {directory: publisher(directory, root) for directory in directories}
+    def stage(directory):
+        return json.loads((directory / 'terminal-report.json').read_text())['maintenance']
+    errors_before = {directory: len(stage(directory)['errors']) for directory in directories}
+    goal = ('compressed', *maintenance.TERMINAL) if args.compress_only else maintenance.TERMINAL
+    for attempt in range(args.retries + 1):
+        if attempt:
+            time.sleep(args.retry_wait)
+        with ThreadPoolExecutor(args.parallel) as pool:
+            list(pool.map(lambda d: maintenance.compress(d, publish=publishers[d]), directories))
+        if not args.compress_only:
+            maintenance.upload(directories, repository=root, publishers=publishers)
+        if all(stage(directory)['stage'] in goal for directory in directories):
+            break
+    summary = {str(d): {'stage': stage(d)['stage'], 'new_errors': stage(d)['errors'][errors_before[d]:]}
+               for d in directories}
     print(json.dumps(summary, indent=2))
     return int(any(row['new_errors'] for row in summary.values()))
 
