@@ -273,12 +273,29 @@ class ProgressiveABQualification(unittest.TestCase):
         legacy_cap = capsules.render(legacy_codex)
         for kept in ('AGENTS.md', 'RUN.md', 'TOOLS.md'):
             self.assertIn(kept, legacy_cap)
-        # Legacy PolicyTestFeedback keeps old status masking
+        # Legacy PolicyTestFeedback keeps old status masking, and legacy selection skips tested-candidates.json
         legacy_fb = PolicyTestFeedback('trajectory')
         class _DummyBroker:
             deadline = 1e18
         masked_status = legacy_fb.project(_DummyBroker(), {'op': 'status'}, {'ok': True, 'result': {'charged_native_frames': 4}}, 'r1')
         self.assertEqual(set(masked_status['result']), {'seconds_remaining'})
+        from broker_fixture import open_broker
+        legacy_dir = self.root / 'legacy-no-candidate-log'
+        legacy_dir.mkdir()
+        legacy_broker = open_broker(
+            legacy_codex, legacy_dir / 'capsule', legacy_dir / 'private', 1e18,
+            runtime=MultiStepRuntime(), policy_factory=ExecPolicy,
+        )
+        try:
+            res = legacy_broker.dispatch_direct({
+                'op': 'evaluate', 'source': VALID_POLICY_V1, 'fold': 'train', 'seeds': [0], 'max_decisions': 3,
+            })
+            self.assertTrue(res['ok'])
+            self.assertFalse((legacy_dir / 'private/tested-candidates.json').exists())
+            self.assertEqual(legacy_broker.tested_candidates, [])
+            self.assertIsNone(legacy_broker.last_tested_candidate)
+        finally:
+            legacy_broker.close()
 
     # 1: Real isolated PolicyProcess accepts single-file contract
     @unittest.skipUnless(sys.platform == 'darwin', 'PolicyProcess macOS Seatbelt check')

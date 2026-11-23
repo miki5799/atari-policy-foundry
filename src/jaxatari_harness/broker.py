@@ -353,6 +353,8 @@ class Broker:
 
     def record_tested_candidate(self, digest, *, job, fold, request_id, planned_denominator=None):
         """Record an admitted policy-test submission without advancing fallback eligibility."""
+        if self.contract.get("selection") != "submitted-or-last-tested":
+            return
         with self.budget_lock:
             entry = {
                 "index": len(self.tested_candidates) + 1,
@@ -372,6 +374,8 @@ class Broker:
 
     def record_candidate_outcome(self, job, result):
         """Update a submitted candidate with its completed evaluation outcome and advance fallback if eligible."""
+        if self.contract.get("selection") != "submitted-or-last-tested":
+            return
         scoring = result.get("scoring") or {}
         valid_n = scoring.get("valid_n", 0)
         eligible = type(valid_n) is int and valid_n >= 1
