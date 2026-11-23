@@ -8,6 +8,8 @@ def client_module(contract):
     values = {'STARTS': tuple(contract['panels'].get('train', ())), 'FOLDS': tuple(contract['panels']),
               'TEST_FRAMES': contract['test_frames'], 'OPERATIONS': operations(contract),
               'ACTION_REPEAT': contract['action_repeat']}
+    if contract.get('policy_format') == 'single-file':
+        values['POLICY_FORMAT'] = 'single-file'
     return ('"""Generated public learning conditions."""\n'
             + ''.join(f'{key} = {value!r}\n' for key, value in values.items()))
 
@@ -177,8 +179,14 @@ def document(contract):
         scope = _test_scope(contract)
         if scope:
             lines.append(scope)
-        lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
-                     'the last saved policy. Measured test prefixes and actual frame use are retained.')
+        if contract.get('selection') == 'submitted-or-last-tested':
+            lines.append('Explicit submission of a valid policy is authoritative. If learning ends normally '
+                         'without explicit submission, the supervisor falls back to the last structurally '
+                         'admissible, tested candidate; untested files are not promoted. Measured test '
+                         'prefixes and actual frame use are retained.')
+        else:
+            lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
+                         'the last saved policy. Measured test prefixes and actual frame use are retained.')
     lines += ['', '## Independent final evaluation', '',
               'After learning, the frozen policy is evaluated separately on starts it has not seen. '
               'That evaluation is configured outside this run and gives you no feedback.']

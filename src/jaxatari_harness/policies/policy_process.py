@@ -65,7 +65,7 @@ class PolicyProcess:
         self.selector = None
         self.buffer = bytearray()
         self.timeout = float(timeout)
-        if policy_contract != "python-bundle":
+        if policy_contract not in ("python-bundle", "single-file"):
             raise ValueError("Invalid policy contract")
         if not 0 < self.timeout <= 30:
             raise ValueError("Invalid policy response timeout")

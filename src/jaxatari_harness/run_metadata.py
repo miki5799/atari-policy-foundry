@@ -136,6 +136,7 @@ def _config(resolved, contract, reservation):
     # native launch configuration out of the private reservation.
     for key in ("supplemental_final_development_seeds",
                 "tools", "feedback", "instructions", "objective", "test_mode", "test_frames", "policy_format",
+                "information_projection", "prompt_spec_version",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",
                 "storage_contract", "telemetry_contract", "public_history_bytes", "search_contract", "paper_profile", "mods"):
         if key in contract:

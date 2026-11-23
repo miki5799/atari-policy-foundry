@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .policies.policy_bundle import freeze_policy
+from .policies.policy_bundle import freeze_policy, freeze_policy_source, freeze_single_source
 from .policies.policy_process import PolicyError
 
 
@@ -15,6 +15,25 @@ def stage_policy(capsule, destination, *, policy_contract):
         try:
             freeze_policy(capsule, candidate, policy_contract=policy_contract)
         except (FileNotFoundError, ValueError) as error:
+            return str(error)
+        candidate.rename(destination)
+    return None
+
+
+def stage_policy_source(source_bytes, destination, *, policy_contract):
+    """Stage immutable captured bytes (e.g. a tested candidate) without reading the capsule."""
+    destination = Path(destination)
+    with TemporaryDirectory(dir=destination.parent) as staging:
+        candidate = Path(staging) / "policy"
+        try:
+            if policy_contract == "single-file":
+                source_bytes.decode("utf-8")
+                freeze_single_source(source_bytes, candidate)
+            elif policy_contract == "python-bundle":
+                freeze_policy_source(source_bytes.decode("utf-8"), candidate)
+            else:
+                raise ValueError("invalid policy contract")
+        except (UnicodeDecodeError, ValueError) as error:
             return str(error)
         candidate.rename(destination)
     return None

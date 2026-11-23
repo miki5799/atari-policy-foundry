@@ -110,24 +110,40 @@ def _learner(config, contract):
                                 'profile', 'provider'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
     if backend == 'radix':
-        from .backends.radix.context import (route, retries, PROFILES, DEFAULT_PROFILE,
+        from .backends.radix.context import (route, retries, PROFILES, STUDY_PROFILES, DEFAULT_PROFILE,
                                               LEARNER_TOOLS, allowed_model, parse_provider)
         _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'profile', 'provider'},
                 {'model', 'reasoning'}, label='radix harness')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
         provider = parse_provider(options['provider']) if 'provider' in options else None
-        if provider is not None and learner_profile != 'codex-0.160-direct':
-            raise ValueError('learner.provider requires learner.profile "codex-0.160-direct"')
+        if provider is not None and learner_profile not in ('codex-0.160-direct', *STUDY_PROFILES):
+            raise ValueError('learner.provider requires learner.profile "codex-0.160-direct" or an APF study profile')
         model = options['model']
         if not allowed_model(model):
             raise ValueError('radix harness requires an explicit Responses API model ID')
         reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
                             'learner.reasoning')
-        _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
-        contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
-                        model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
-                        learner_profile=learner_profile, learner_limits={},
-                        learner_tools=LEARNER_TOOLS[learner_profile])
+        if learner_profile in STUDY_PROFILES:
+            if contract['tools'] != 'policy-tests' or contract['feedback'] != 'trajectory' or contract['test_mode'] != 'sync':
+                raise ValueError(learner_profile + ' requires tools="policy-tests", feedback="trajectory", tests.mode="sync"')
+            if config.get('policy_format') not in (None, 'single-file'):
+                raise ValueError(learner_profile + ' requires policy_format="single-file"')
+            expected_transport = 'native' if learner_profile == 'apf-a-native' else 'native+shell'
+            if 'transport' in options and options['transport'] != expected_transport:
+                raise ValueError(learner_profile + ' requires learner.transport=' + expected_transport)
+            from .study_prompts import SPEC_VERSION
+            contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport=expected_transport,
+                            model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
+                            learner_profile=learner_profile, learner_limits={},
+                            learner_tools=LEARNER_TOOLS[learner_profile],
+                            policy_format='single-file', selection='submitted-or-last-tested',
+                            information_projection='study-v1', prompt_spec_version=SPEC_VERSION)
+        else:
+            _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
+            contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',
+                            model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
+                            learner_profile=learner_profile, learner_limits={},
+                            learner_tools=LEARNER_TOOLS[learner_profile])
         if provider is not None:
             contract['model_provider'] = provider
         return
@@ -194,10 +210,12 @@ def _autonomous(config, contract):
     frames = tests['frames']
     if frames != 'chosen':
         _aligned_frames(frames, 'tests.frames')
+    policy_format = _choice(config.get('policy_format', 'python-bundle'),
+                            ('python-bundle', 'single-file'), 'policy_format')
     contract.update(id=tools, selection='learner-submitted', tools=tools, feedback=feedback,
                     instructions=instructions, journal=journal, test_mode=mode, test_frames=frames,
                     objective=_return(config.get('objective'), 'objective'), panels=_development(config),
-                    policy_format='python-bundle')
+                    policy_format=policy_format)
     _learner(config, contract)
 
 
@@ -217,7 +235,7 @@ def _search(config, contract):
 
 def compile_run(config):
     _object(config, {'task', 'learner', 'tools', 'feedback', 'instructions', 'journal', 'starts',
-                     'tests', 'objective', 'budget', 'search'}, {'task'})
+                     'tests', 'objective', 'budget', 'search', 'policy_format'}, {'task'})
     task = config['task']
     _object(task, {'game', 'sticky', 'startup'}, {'game'}, 'task')
     game = task['game']

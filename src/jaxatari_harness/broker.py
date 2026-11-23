@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import secrets
 import tempfile
 import os
 import time
@@ -68,10 +69,21 @@ class Broker:
         self.learner_checkpoint = None
         self.mailbox_tool_call = None
         self.train_origins = {}
+        self.tested_candidates = []
+        self.last_tested_candidate = None
         autonomous = self.contract["controller"] == "autonomous"
         self.rpc = operations(self.contract)
-        self.feedback = (PolicyTestFeedback(self.contract["feedback"])
-                         if autonomous and self.contract["tools"] == "policy-tests" else None)
+        projection = self.contract.get("information_projection")
+        if autonomous and projection == "study-v1":
+            self.feedback = PolicyTestFeedback(
+                self.contract["feedback"],
+                projection="study-v1",
+                restrict_histories=(self.contract["tools"] == "policy-tests"),
+            )
+        elif autonomous and self.contract["tools"] == "policy-tests":
+            self.feedback = PolicyTestFeedback(self.contract["feedback"])
+        else:
+            self.feedback = None
         self.telemetry = telemetry
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
@@ -331,6 +343,25 @@ class Broker:
             raise errors[0]
 
 
+    def record_tested_candidate(self, digest, *, job, fold, request_id):
+        """Record an admissible tested candidate in arrival order."""
+        with self.budget_lock:
+            entry = {
+                "index": len(self.tested_candidates) + 1,
+                "policy_sha256": digest,
+                "job": job,
+                "fold": fold,
+                "request_id": request_id,
+                "recorded_at_unix": time.time(),
+            }
+            self.tested_candidates.append(entry)
+            self.last_tested_candidate = digest
+            write_json(self.private / "tested-candidates.json", {
+                "schema_version": 1,
+                "last_tested_candidate": self.last_tested_candidate,
+                "candidates": self.tested_candidates,
+            })
+
     def _record_folds(self):
         write_json(self.private / "development-folds.json", self.development_folds.snapshot())
 
@@ -434,6 +465,69 @@ class Broker:
                 result = {**result, 'research_receipt': receipt}
         return result
 
+    def _handle_request(self, rid, load_request, *, publish_path=None):
+        """Execute one broker request through the single telemetry, permission and projection path."""
+        dispatched = False
+        request = {}
+        self._dispatch_telemetry[rid] = self._admit_telemetry(5)
+        try:
+            request = load_request()
+            if not isinstance(request, dict):
+                request = {}
+                raise ValueError("invalid request object")
+            slots = self._settlement_slots(request)
+            if slots:
+                self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
+            correlation = {"request_id": rid}
+            labels = {}
+            if self.mailbox_tool_call is not None:
+                correlation["tool_call_id"] = self.mailbox_tool_call
+                labels["correlation_status"] = "observed_during_tool"
+            self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation=correlation, **labels)
+            storage.ensure_database_capacity(self.private, self.storage_contract)
+            # Retain bounded dispatch labels, never request bodies or policy sources.
+            def label(value):
+                return value if isinstance(value, str) and re.fullmatch(r"[a-z_]{1,32}", value) else None
+            self._telemetry_event("effect_started", boundary="broker_dispatch", correlation={"request_id": rid},
+                operation=label(request.get("op")), method=label(request.get("method")))
+            dispatched = True
+            response = {"ok": True, "result": self.public_dispatch(request, rid)}
+        except Exception as exc:
+            if request.get("op") == "finish" and self.finish_request is not None:
+                raise
+            # Never return privileged stack traces, filesystem or simulator repr.
+            message = str(exc) if isinstance(exc, ExperimentError) else "request failed; inspect your policy or ask for a smaller experiment."
+            response = {"ok": False, "error": type(exc).__name__ + ": " + message}
+            self.event({"type": "request_failed", "request": rid, "error": type(exc).__name__ + ": " + str(exc)[:1000]})
+            self._telemetry_event("mailbox_request_failed", boundary="broker_dispatch", correlation={"request_id": rid}, error_type=type(exc).__name__)
+        self.require_telemetry()
+        if dispatched:
+            self._sync_budget()
+            self._telemetry_event("effect_committed", boundary="broker_dispatch", correlation={"request_id": rid},
+                succeeded=response["ok"], commit_scope="dispatch_reply")
+        if self.feedback is not None and request != {"op": "finish"}:
+            try:
+                response = self.feedback.project(self, request, response, rid)
+            except Exception as error:
+                self.event({"type": "information_projection_failed", "error_type": type(error).__name__})
+                response = {"ok": False, "error": "information_projection_failed"}
+        if publish_path is not None:
+            write_json(publish_path, response)
+        self._telemetry_event("response_published", boundary="broker_dispatch", correlation={"request_id": rid}, succeeded=response["ok"])
+        if not any(job["request"] == rid and not self.evaluations._finished(job) for job in self.evaluations.jobs.values()):
+            self.release_telemetry_admission(rid)
+        return response
+
+    def dispatch_direct(self, request):
+        """In-process entry point for native APF tool handlers sharing the exact mailbox path."""
+        self.require_telemetry()
+        if self.finish_request is not None:
+            return {"ok": False, "error": "ExperimentError: learning submission already accepted; no new requests"}
+        if self.evaluations.pump():
+            self._sync_budget()
+        rid = secrets.token_hex(16)
+        return self._handle_request(rid, lambda: dict(request) if isinstance(request, dict) else request)
+
     def poll_once(self):
         self.require_telemetry()
         if self.finish_request is not None:
@@ -451,55 +545,12 @@ class Broker:
                 continue
             if (self.mailbox/"responses"/(rid+".json")).exists():
                 continue
-            dispatched = False
-            request = {}
-            self._dispatch_telemetry[rid] = self._admit_telemetry(5)
-            try:
-                if path.is_symlink() or path.stat().st_size > 300_000:
+
+            def read_mailbox_request(req_path=path):
+                if req_path.is_symlink() or req_path.stat().st_size > 300_000:
                     raise ValueError("invalid request file")
-                request = json.loads(path.read_text())
-                if not isinstance(request, dict):
-                    request = {}
-                    raise ValueError("invalid request object")
-                slots = self._settlement_slots(request)
-                if slots:
-                    self._dispatch_telemetry[rid].absorb(self._admit_telemetry(slots))
-                correlation = {"request_id": rid}
-                labels = {}
-                if self.mailbox_tool_call is not None:
-                    correlation["tool_call_id"] = self.mailbox_tool_call
-                    labels["correlation_status"] = "observed_during_tool"
-                self._telemetry_event("mailbox_request_received", boundary="broker_dispatch", correlation=correlation, **labels)
-                storage.ensure_database_capacity(self.private, self.storage_contract)
-                # Retain bounded dispatch labels, never request bodies or policy sources.
-                def label(value):
-                    return value if isinstance(value, str) and re.fullmatch(r"[a-z_]{1,32}", value) else None
-                self._telemetry_event("effect_started", boundary="broker_dispatch", correlation={"request_id": rid},
-                    operation=label(request.get("op")), method=label(request.get("method")))
-                dispatched = True
-                response = {"ok": True, "result": self.public_dispatch(request, rid)}
-            except Exception as exc:
-                if request.get("op") == "finish" and self.finish_request is not None:
-                    raise
-                # Never return privileged stack traces, filesystem or simulator repr.
-                message = str(exc) if isinstance(exc, ExperimentError) else "request failed; inspect your policy or ask for a smaller experiment."
-                response={"ok":False,"error":type(exc).__name__ + ": " + message}
-                self.event({"type":"request_failed","request":rid,"error":type(exc).__name__+": "+str(exc)[:1000]})
-                self._telemetry_event("mailbox_request_failed", boundary="broker_dispatch", correlation={"request_id": rid}, error_type=type(exc).__name__)
-            self.require_telemetry()
-            if dispatched:
-                self._sync_budget()
-                self._telemetry_event("effect_committed", boundary="broker_dispatch", correlation={"request_id": rid},
-                    succeeded=response["ok"], commit_scope="dispatch_reply")
-            if self.feedback is not None and request != {"op": "finish"}:
-                try:
-                    response = self.feedback.project(self, request, response, rid)
-                except Exception as error:
-                    self.event({"type": "information_projection_failed", "error_type": type(error).__name__})
-                    response = {"ok": False, "error": "information_projection_failed"}
-            write_json(self.mailbox/"responses"/(rid+".json"),response)
-            self._telemetry_event("response_published", boundary="broker_dispatch", correlation={"request_id": rid}, succeeded=response["ok"])
-            if not any(job["request"] == rid and not self.evaluations._finished(job) for job in self.evaluations.jobs.values()):
-                self.release_telemetry_admission(rid)
+                return json.loads(req_path.read_text())
+
+            self._handle_request(rid, read_mailbox_request, publish_path=self.mailbox / "responses" / (rid + ".json"))
             return True
         return progressed

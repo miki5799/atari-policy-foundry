@@ -64,10 +64,11 @@ class Evaluations:
             value = selection.count if selection.kind == "fresh" else req.get("seeds")
             return self.broker.development_selection(selection.kind, value, claim=True, request_id=request_id)
 
-        # Masked requests consume their declared Validation opportunity before
+        # Masked legacy requests consume their declared Validation opportunity before
         # private policy initialization, so later availability cannot reveal it.
         feedback = self.broker.feedback
-        if feedback is not None:
+        masked = feedback is not None and getattr(feedback, "projection", "legacy") == "legacy"
+        if masked:
             selection = claim()
             feedback.accept(request_id, source, selection.name)
         validator = None
@@ -79,7 +80,7 @@ class Evaluations:
         finally:
             if validator is not None:
                 validator.close()
-        if feedback is None:
+        if not masked:
             selection = claim()
         seeds = list(selection.seeds)
         metadata = {"max_decisions": limit, "fold": selection.name}
@@ -89,6 +90,8 @@ class Evaluations:
         candidate.parent.mkdir(exist_ok=True)
         if not candidate.exists():
             candidate.write_bytes(source.encode())
+        if hasattr(self.broker, "record_tested_candidate"):
+            self.broker.record_tested_candidate(digest, job=token, fold=selection.name, request_id=request_id)
         job = dict(id=token, policy_sha256=digest, seeds=list(seeds), **metadata,
                    workers=workers, source=source, pending=list(seeds), tasks={}, rows={},
                    stop=threading.Event(), submitted=time.monotonic(), request=request_id,
