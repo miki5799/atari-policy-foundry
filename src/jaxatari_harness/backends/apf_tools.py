@@ -11,7 +11,7 @@ from pathlib import Path
 import stat
 import tempfile
 
-from ..policies.policy_bundle import MAX_SOURCE_BYTES, capture_policy
+from ..policies.policy_bundle import MAX_SOURCE_BYTES
 
 
 def _json_text(value):
@@ -156,7 +156,7 @@ def native_policy_tool_definitions(contract):
             'parameters': {
                 'type': 'object',
                 'properties': test_props,
-                'required': ['fold'],
+                'required': ['fold', 'decisions'] if contract['test_frames'] == 'chosen' else ['fold'],
                 'additionalProperties': False,
             },
         },
@@ -345,7 +345,7 @@ class APFPolicyToolSurface:
         result['edits_applied'] = len(edits)
         return _ok_reply(result)
 
-    def _test_policy(self, arguments):
+    def _test_policy_request(self, arguments):
         fresh = bool(self.contract['panels'].get('fresh'))
         allowed = ('fold', 'episodes', 'decisions') if fresh else ('fold', 'seeds', 'decisions')
         args = _parse_args(arguments, allowed, ('fold',))
@@ -354,10 +354,11 @@ class APFPolicyToolSurface:
             raise ValueError('fold must be "fresh" in fresh-starts mode')
         if not fresh and fold not in ('train', 'validation'):
             raise ValueError('fold must be "train" or "validation"')
-        target = self._policy_path()
-        if not target.exists():
+        source = self._read_source()
+        if source is None:
             raise ValueError('policy.py does not exist; write policy.py before testing')
-        source, _, _ = capture_policy(target)
+        if not source.strip():
+            raise ValueError('policy.py must be nonempty')
         request = {'op': 'evaluate', 'source': source, 'fold': fold}
         if fresh:
             if 'episodes' not in args:
@@ -375,12 +376,9 @@ class APFPolicyToolSurface:
             raise ValueError('omit seeds for fold="validation"')
         if 'decisions' in args:
             request['max_decisions'] = _int_arg(args['decisions'], 'decisions', low=1)
-        reply = self.broker.dispatch_direct(request)
-        if not reply.get('ok'):
-            return _error_reply(str(reply.get('error', 'policy test failed')), code='broker_rejected')
-        return _ok_reply({'ok': True, **reply['result']})
+        return request, 'policy test failed', 'ok'
 
-    def _read_history(self, arguments):
+    def _read_history_request(self, arguments):
         args = _parse_args(arguments, ('history', 'start', 'count', 'fields'), ('history',))
         history = args['history']
         if not isinstance(history, str) or not history:
@@ -394,39 +392,43 @@ class APFPolicyToolSurface:
             if not isinstance(fields, list) or any(not isinstance(f, str) for f in fields):
                 raise ValueError('fields must be a list of field names')
             request['fields'] = fields
-        reply = self.broker.dispatch_direct(request)
-        if not reply.get('ok'):
-            return _error_reply(str(reply.get('error', 'history request failed')), code='broker_rejected')
-        return _ok_reply({'ok': True, **reply['result']})
+        return request, 'history request failed', 'ok'
 
-    def _get_status(self, arguments):
+    def _get_status_request(self, arguments):
         _parse_args(arguments, ())
-        reply = self.broker.dispatch_direct({'op': 'status'})
-        if not reply.get('ok'):
-            return _error_reply(str(reply.get('error', 'status request failed')), code='broker_rejected')
-        return _ok_reply({'ok': True, **reply['result']})
+        return {'op': 'status'}, 'status request failed', 'ok'
 
-    def _submit_policy(self, arguments):
+    def _submit_policy_request(self, arguments):
         _parse_args(arguments, ())
-        reply = self.broker.dispatch_direct({'op': 'finish'})
-        if not reply.get('ok'):
-            return _error_reply(str(reply.get('error', 'submission failed')), code='broker_rejected')
-        return _ok_reply({'ok': True, **reply['result']}, status='submitted')
+        return {'op': 'finish'}, 'submission failed', 'submitted'
 
     def dispatch(self, name, arguments, call_id, caller):
-        handlers = {
+        local_handlers = {
             'read_policy': self._read_policy,
             'write_policy': self._write_policy,
             'edit_policy': self._edit_policy,
-            'test_policy': self._test_policy,
-            'read_history': self._read_history,
-            'get_status': self._get_status,
-            'submit_policy': self._submit_policy,
         }
-        handler = handlers.get(name)
-        if handler is None:
+        broker_builders = {
+            'test_policy': self._test_policy_request,
+            'read_history': self._read_history_request,
+            'get_status': self._get_status_request,
+            'submit_policy': self._submit_policy_request,
+        }
+        local = local_handlers.get(name)
+        if local is not None:
+            try:
+                return local(arguments)
+            except ValueError as error:
+                return _error_reply(str(error), code='invalid_arguments')
+        builder = broker_builders.get(name)
+        if builder is None:
             return _error_reply('unknown tool: ' + str(name), code='unknown_tool')
         try:
-            return handler(arguments)
+            request, default_error, ok_status = builder(arguments)
         except ValueError as error:
             return _error_reply(str(error), code='invalid_arguments')
+        # Broker dispatch runs outside local argument validation so fatal post-finish errors propagate like poll_once().
+        reply = self.broker.dispatch_direct(request)
+        if not reply.get('ok'):
+            return _error_reply(str(reply.get('error', default_error)), code='broker_rejected')
+        return _ok_reply({'ok': True, **reply['result']}, status=ok_status)

@@ -91,7 +91,9 @@ class Evaluations:
         if not candidate.exists():
             candidate.write_bytes(source.encode())
         if hasattr(self.broker, "record_tested_candidate"):
-            self.broker.record_tested_candidate(digest, job=token, fold=selection.name, request_id=request_id)
+            self.broker.record_tested_candidate(
+                digest, job=token, fold=selection.name, request_id=request_id, planned_denominator=len(seeds)
+            )
         job = dict(id=token, policy_sha256=digest, seeds=list(seeds), **metadata,
                    workers=workers, source=source, pending=list(seeds), tasks={}, rows={},
                    stop=threading.Event(), submitted=time.monotonic(), request=request_id,
@@ -266,6 +268,8 @@ class Evaluations:
                     self.broker.experiments.db.execute("INSERT INTO evaluations VALUES (?,?)",
                                                        (job["id"], json.dumps(result, allow_nan=False)))
                     self.broker.experiments.db.commit()
+                    if hasattr(self.broker, "record_candidate_outcome"):
+                        self.broker.record_candidate_outcome(job["id"], result)
                     self.broker.event(dict(type="evaluation_completed", request=job["request"], **result))
                 finally:
                     if self.broker.telemetry is not None and not job["synchronous"]:

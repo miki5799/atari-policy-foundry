@@ -11,8 +11,10 @@ def render(recipe):
     rendered = {name: text(contract, name) for name in public_assets(contract)}
     rendered['CONDITIONS.md'] = document(contract)
     if contract['controller'] == 'autonomous':
-        rendered.update({'AGENTS.md': agents(), 'RUN.md': instructions(contract),
-                         'TOOLS.md': tools(contract), 'run_conditions.py': client_module(contract)})
+        rendered['run_conditions.py'] = client_module(contract)
+        if 'prompt_spec_version' not in contract:
+            rendered.update({'AGENTS.md': agents(), 'RUN.md': instructions(contract),
+                             'TOOLS.md': tools(contract)})
     return rendered
 
 

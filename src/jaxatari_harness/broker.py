@@ -343,8 +343,16 @@ class Broker:
             raise errors[0]
 
 
-    def record_tested_candidate(self, digest, *, job, fold, request_id):
-        """Record an admissible tested candidate in arrival order."""
+    def _write_tested_candidates(self):
+        write_json(self.private / "tested-candidates.json", {
+            "schema_version": 2,
+            "fallback_rule": "valid_n>=1",
+            "last_tested_candidate": self.last_tested_candidate,
+            "candidates": self.tested_candidates,
+        })
+
+    def record_tested_candidate(self, digest, *, job, fold, request_id, planned_denominator=None):
+        """Record an admitted policy-test submission without advancing fallback eligibility."""
         with self.budget_lock:
             entry = {
                 "index": len(self.tested_candidates) + 1,
@@ -352,15 +360,36 @@ class Broker:
                 "job": job,
                 "fold": fold,
                 "request_id": request_id,
+                "state": "submitted",
+                "scoring_status": None,
+                "valid_n": 0,
+                "planned_denominator": planned_denominator,
+                "fallback_eligible": False,
                 "recorded_at_unix": time.time(),
             }
             self.tested_candidates.append(entry)
-            self.last_tested_candidate = digest
-            write_json(self.private / "tested-candidates.json", {
-                "schema_version": 1,
-                "last_tested_candidate": self.last_tested_candidate,
-                "candidates": self.tested_candidates,
-            })
+            self._write_tested_candidates()
+
+    def record_candidate_outcome(self, job, result):
+        """Update a submitted candidate with its completed evaluation outcome and advance fallback if eligible."""
+        scoring = result.get("scoring") or {}
+        valid_n = scoring.get("valid_n", 0)
+        eligible = type(valid_n) is int and valid_n >= 1
+        with self.budget_lock:
+            for entry in reversed(self.tested_candidates):
+                if entry["job"] == job:
+                    entry.update(
+                        state=result.get("status"),
+                        scoring_status=scoring.get("status"),
+                        valid_n=valid_n if type(valid_n) is int else 0,
+                        planned_denominator=scoring.get("planned_denominator", entry.get("planned_denominator")),
+                        fallback_eligible=eligible,
+                        completed_at_unix=time.time(),
+                    )
+                    if eligible:
+                        self.last_tested_candidate = entry["policy_sha256"]
+                    break
+            self._write_tested_candidates()
 
     def _record_folds(self):
         write_json(self.private / "development-folds.json", self.development_folds.snapshot())

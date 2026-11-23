@@ -242,7 +242,8 @@ class Agent:
             effective_instructions = prompt_bundle['system_instructions']
             self.unified = (UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell)
                             if config.allow_shell else None)
-            shell_tools = [exec_command_tool(config.allow_login_shell), WRITE_STDIN] if config.allow_shell else []
+            shell_tools = ([exec_command_tool(config.allow_login_shell, include_approvals=False), WRITE_STDIN]
+                           if config.allow_shell else [])
             effective_tools = [*tool_surface.definitions, *shell_tools]
             allowed_tools = frozenset(tool['name'] for tool in effective_tools)
         # One fresh random session per run: provider cache affinity key, never account-derived.
