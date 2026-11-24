@@ -4,6 +4,7 @@ Only this explicit allowlist crosses the trusted boundary. Native object.state,
 movement velocities, raw info, future timers, RNG and global room tables do not.
 See SENSOR.md for visibility/geometry limits and every state-derived addition.
 """
+import importlib
 import jax.numpy as jnp
 
 from ..installation import sprite_directory
@@ -26,6 +27,17 @@ CATEGORIES = (
     # 98059e74c84bf253352a4858da6ce8691debac00, common/projection.py.
     "Hammer", "Barrel", "Fireball", "Rivet", "Girlfriend",
     "Lyre", "Cauldron", "Helmet", "Shield", "Lamp", "BoarLeg", "Mug",
+    # Skiing, Gravitar, Venture, Bank Heist, Asteroids, Enduro, Breakout, Phoenix.
+    "RedBrick", "OrangeBrick", "BrownBrick", "YellowBrick", "GreenBrick", "BlueBrick",
+    "Tree", "Mogul", "BlueFlag", "RedFlag", "GatesLeft",
+    "Road", "Distance", "CarsLeft", "LevelFlags", "Day", "Weather",
+    "Phoenix", "GreenPhoenix", "BlueBat", "RedBat", "BatWing", "Boss",
+    "BlueBlock", "RedBlock", "GreenBlock",
+    "LargeAsteroid", "MediumAsteroid", "SmallAsteroid",
+    "Police", "Bank", "Dynamite", "RefillMarker", "Fuel",
+    "Treasure", "Chaser", "Laser", "AimDot",
+    "Terrain", "Planet", "Reactor", "SpawnMarker", "FuelTank", "Bunker", "GreenBunker", "Ufo",
+    "ReactorTarget", "Saucer", "ThrusterFlame", "TractorBeam", "ReactorTimer",
 )
 IDS = {name: i for i, name in enumerate(CATEGORIES)}
 
@@ -47,6 +59,12 @@ def hud(category, value):
     return row(category, 0, 0, 0, 0, value=jnp.maximum(value, 0), hud=1)
 
 
+# Games whose sensor class lives in <game>_sensor.py and exports rows(state).
+SENSOR_CLASSES = {"skiing": "SkiingSensor", "gravitar": "GravitarSensor",
+                  "venture": "VentureSensor", "bankheist": "BankHeistSensor", "asteroids": "AsteroidsSensor",
+                  "enduro": "EnduroSensor", "breakout": "BreakoutSensor", "phoenix": "PhoenixSensor"}
+
+
 class Projector:
     def __init__(self, game, env, package):
         self.game, self.env = game, env
@@ -54,6 +72,9 @@ class Projector:
         self.version = "jaxatari-" + game + "-semantic-objects-v1"
         if game == "seaquest":
             self.version = "jaxatari-seaquest-objects-v1"
+        if game in SENSOR_CLASSES:
+            module = importlib.import_module("." + game + "_sensor", __package__)
+            self._sensor = getattr(module, SENSOR_CLASSES[game])(env)
         if game == "kingkong":
             from .kingkong_sensor import KingKongSensor
             self._kingkong = KingKongSensor(env)
@@ -65,6 +86,8 @@ class Projector:
             self._donkeykong = DonkeyKongSensor(env, sprites)
 
     def pack(self, state):
+        if self.game in SENSOR_CLASSES:
+            return jnp.concatenate(self._sensor.rows(state)).reshape(-1)
         o = self.env._get_observation(state)
         if self.game == "donkeykong":
             rows = self._donkeykong.rows(state, o)
@@ -156,7 +179,7 @@ class Projector:
                 objects.append(dict(category=CATEGORIES[int(cat)], x=int(x), y=int(y),
                     width=int(w), height=int(h), hud=bool(is_hud),
                     orientation=None if ori < 0 else int(ori), value=int(value) if is_hud else None))
-        if self.game in ("mspacman", "kingkong", "donkeykong"):
+        if self.game in ("mspacman", "kingkong", "donkeykong") or self.game in SENSOR_CLASSES:
             # Source bindings order public objects by visible category/geometry;
             # do not expose hidden native array slot identity.
             objects.sort(key=lambda o: (o["category"], o["x"], o["y"], o["width"], o["height"]))

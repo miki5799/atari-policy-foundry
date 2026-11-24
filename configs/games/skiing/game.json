@@ -1,0 +1,9 @@
+{
+  "actions": {
+    "expected": [0, 3, 4],
+    "mapping": [0, 0, 0, 1, 2, 0, 1, 2, 1, 2, 0, 1, 2, 0, 1, 2, 1, 2]
+  },
+  "native_variation": false,
+  "runtime_class": "JaxSkiing",
+  "title": "Skiing"
+}

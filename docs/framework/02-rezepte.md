@@ -55,8 +55,10 @@ Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 [SETUP.md](../SETUP.md#evaluation-environment). Die Modellnamen sind Code-Defaults dieses Stands,
 keine Empfehlung oder Aussage über aktuelle Anbieter-Verfügbarkeit.
 
-Die vorhandenen Spielkennungen sind `asterix`, `donkeykong`, `frostbite`,
-`kangaroo`, `kingkong`, `montezumarevenge`, `mspacman`, `pong` und `seaquest`.
+Die vorhandenen Spielkennungen sind `asterix`, `asteroids`, `bankheist`,
+`breakout`, `donkeykong`, `enduro`, `frostbite`, `gravitar`, `kangaroo`,
+`kingkong`, `montezumarevenge`, `mspacman`, `phoenix`, `pong`, `seaquest`,
+`skiing` und `venture`.
 Vorhandene Konfigurationen bedeuten nicht, dass jedes Spiel mit jedem Angebot
 bereits praktisch qualifiziert wurde.
 
