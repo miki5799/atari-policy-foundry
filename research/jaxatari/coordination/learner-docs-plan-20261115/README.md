@@ -155,13 +155,13 @@ Whether the game manual helps (it ships with every run; making it a condition
 changes information access), whether the instrument, repair and hypothesis
 materials help, and how the presentation of the same information matters are
 empirical. They belong in
-[optional investigations](../../../../docs/OPTIONAL_INVESTIGATIONS.md). The
+[optional investigations](../../../OPTIONAL_INVESTIGATIONS.md). The
 materials stay shipped and unqualified until a study uses them.
 
 ## Part B: documentation language
 
 German living documents: `docs/framework/` (seven files, 967 lines, German file
-and directory names) and `docs/OPTIONAL_INVESTIGATIONS.md` (98 lines). Every
+and directory names) and `research/OPTIONAL_INVESTIGATIONS.md` (98 lines). Every
 other living document, the code, the capsule text and the commit history are
 English. Many dated records under `research/` are German.
 
@@ -236,7 +236,7 @@ Needs decision B. Documentation only, so a cheaper model may take it.
 **Goal.** The framework guide and the optional investigations read in English,
 under English file names, and say exactly what the German says at `23f02191`.
 
-**Files.** `docs/framework/` and `docs/OPTIONAL_INVESTIGATIONS.md`, plus the
+**Files.** `docs/framework/` and `research/OPTIONAL_INVESTIGATIONS.md`, plus the
 inbound links in `CONTRIBUTING.md`, `tools/README.md`,
 `docs/CORE_CONSOLIDATION.md`, `docs/RUN_CONFIGURATION.md`,
 `docs/SUPPORTED_CONDITIONS.md` and `docs/RUN_STORAGE.md` (the last links to the

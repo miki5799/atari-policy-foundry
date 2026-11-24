@@ -6,7 +6,7 @@ davon ist beauftragt oder Voraussetzung für die Weiterentwicklung. Wer eine Ide
 aufgreift, definiert erst dann Vergleich und Auswertung. Alle bisherigen Ergebnisse
 sind explorativ und begründen keinen kontrollierten Vergleich.
 
-Die Ideen verwenden die Achsen des Frameworks (siehe [Rezepte](framework/02-rezepte.md));
+Die Ideen verwenden die Achsen des Frameworks (siehe [Rezepte](../docs/framework/02-rezepte.md));
 die Feldnamen stehen in Klammern. Die Sammlung ist Koordinatorwissen und kein Input
 für unabhängige Learner.
 

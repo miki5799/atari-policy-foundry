@@ -5,6 +5,8 @@
 | Current work and decisions | [PROJECT_STATE.md](../PROJECT_STATE.md) |
 | Selected episode results | [Results](../results/README.md) |
 | Records for all central runs | [Run artifacts](../results/runs/README.md) |
+| Lessons from the exploratory runs | [EXPLORATORY_LESSONS](EXPLORATORY_LESSONS.md) |
+| Ideas for studies, none decided | [OPTIONAL_INVESTIGATIONS](OPTIONAL_INVESTIGATIONS.md) |
 | Studies and their contracts | `jaxatari/studies/` |
 | Evaluations of frozen policies, including transfer | `jaxatari/evaluations/` |
 | Analyses still in use (compute proposals, simulator fidelity, reward alignment) | `jaxatari/analyses/` |
@@ -51,7 +53,7 @@ Older preparation and coordination records, launch notes and implementation
 snapshots were removed on 16 November 2026, the October harness programme's
 analyses and development notes, and the Seaquest policy-structure analysis
 on 17 November 2026 (their lessons are in
-[EXPLORATORY_LESSONS](../docs/EXPLORATORY_LESSONS.md)), and the October
+[EXPLORATORY_LESSONS](EXPLORATORY_LESSONS.md)), and the October
 study raw analyses and recovery dumps, superseded radix-harness probe logs
 and one-off launchers, overtaken proposals (`external-compute-20261028`,
 `study-roadmap-20261115`) and raw/workbook-build intermediates under
