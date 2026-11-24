@@ -10,7 +10,10 @@ from .resources import game_spec, public_assets
 from .scoring import validate_return
 from .tool_offers import OFFERS
 
-DEFAULT_EPISODE_CAP_FRAMES = 108_000
+# Strong policies can keep scoring well past 108K frames, the usual Atari cap
+# (Frostbite broad8 Rollout, Kangaroo). A capped score can also mean a stuck policy,
+# so inspect capped episodes. Ask the user before changing it.
+DEFAULT_EPISODE_CAP_FRAMES = 800_000
 DEFAULT_BUDGET = {'frames': 1_000_000, 'seconds': 7200}
 DEFAULT_LEARNER = {'model': 'gpt-6.1-sol', 'reasoning': 'xhigh'}
 DEFAULT_OPENCODE_MODEL = 'openai/gpt-5.6-sol'

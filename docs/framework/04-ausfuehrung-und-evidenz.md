@@ -129,7 +129,7 @@ Requestinhalte oder Policyquellen; ungültige Labels sind `null`. Frühere
 Quellpakete ohne diese Felder erlauben diesen direkten Berechtigungsaudit nicht.
 
 `episode_return` endet mit dem natürlichen Spielende oder an der Episodenkappe,
-standardmäßig nach 108.000 Policyframes. Wie im üblichen Atari-Protokoll zählt
+standardmäßig nach 800.000 Policyframes. Wie im üblichen Atari-Protokoll zählt
 der Return bis zur Kappe als vollständiger Episodenwert; die Episode wird als
 `cap` ausgewiesen, damit gekappte Episoden sichtbar bleiben. `horizon_return`
 akzeptiert das natürliche Ende oder den deklarierten Policyhorizont.

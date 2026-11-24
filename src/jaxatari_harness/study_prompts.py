@@ -56,7 +56,7 @@ def _sha256(text):
 
 def _objective_text(objective):
     if objective['metric'] == 'episode_return':
-        return 'raw episode return to natural game-over (default independent evaluation cap: 108,000 native frames)'
+        return 'raw episode return to natural game-over (the independent evaluation may end an episode at a frame limit)'
     return f'raw return through {objective["frames"]:,} native frames or earlier natural game-over'
 
 

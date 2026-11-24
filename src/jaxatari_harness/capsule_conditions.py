@@ -192,6 +192,6 @@ def document(contract):
               'After learning, the frozen policy is evaluated separately on starts it has not seen. '
               'That evaluation is configured outside this run and gives you no feedback.']
     if contract['objective']['metric'] == 'episode_return':
-        lines.append('Episodes are capped at 108,000 native policy frames by default; '
-                     'reaching the cap ends the episode and its return up to the cap counts in full.')
+        lines.append('It may end an episode at a frame limit; '
+                     'the return up to that limit then counts in full.')
     return '\n'.join(lines) + '\n'

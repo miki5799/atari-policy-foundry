@@ -72,7 +72,7 @@ bereits praktisch qualifiziert wurde.
 - `tests.frames: chosen` verlangt beim einzelnen Test `decisions=N`.
 - Standardmäßig legt der Learner die Länge jedes Tests selbst fest. So lässt sich
   beobachten, ob er kurze Tests für viele und vielfältige Erfahrungen und lange Tests
-  für ganze Episoden gezielt einsetzt. Ganze Episoden bis 108.000 Frames verbrauchen
+  für ganze Episoden gezielt einsetzt. Ganze Episoden verbrauchen
   schnell das Lernbudget. Misst ein Test weniger als das Lernziel zählt, nennt die
   Capsule das ausdrücklich, ebenso eine Abweichung der finalen Bewertung.
   Entscheidungen und native Frames sind unterschiedliche Einheiten: regulär
@@ -121,7 +121,7 @@ werden, etwa auf einer Spielvariante.
 |---|---|
 | `metric` | Erforderlich: `episode_return` oder `horizon_return` |
 | `frames` | Nur bei Horizontreturn, positiv und durch 4 teilbar |
-| `cap_frames` | Nur bei Episodenreturn, positiv und durch 4 teilbar. Standard 108.000 Policyframes. |
+| `cap_frames` | Nur bei Episodenreturn, positiv und durch 4 teilbar. Standard 800.000 Policyframes. |
 | `starts` | Genau eine positive Anzahl unter `fresh` oder `development`. Standard `fresh: 20`. |
 | `sticky` | Optionaler expliziter Override von 0 bis 1 |
 | `startup` | Optional `none` oder `noops`; sonst vom Lernlauf geerbt |
