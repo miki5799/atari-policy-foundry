@@ -122,8 +122,18 @@ together with the tool surface `learner_tools`:
 |---|---|---|
 | `codex-0.160` (default) | `codex-0.160-code-mode-v1` | Codex 0.160's code mode for gpt-6.1-sol: `exec`, `wait`, `request_user_input_async`, `clock.sleep` |
 | `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (also supports `learner.provider`) |
+| `apf-a-native` | `apf-a-native-v1` | Seven native policy tools, no shell |
+| `apf-b-shell` | `apf-b-shell-v1` | The same seven, plus `exec_command` and `write_stdin` (non-login) |
 
-Both profiles share the pinned catalog's base instructions (checked by SHA-256)
+**Study profiles** (`apf-*`, both also support `learner.provider`) use neutral
+instructions and one task specification (`study_prompts.py`) instead of Codex's,
+a single-file policy and one test worker. If learning ends for any reason
+without a submission, the last tested policy with at least one
+scoring-eligible episode is frozen; `completion.selection_source` distinguishes
+this from an explicit submission. Failed tests report the failure category and
+builtin exception type. Well-formed calls to unavailable tools return an error.
+
+Both Codex profiles share the pinned catalog's base instructions (checked by SHA-256)
 and Codex's opening items: the permissions message (workspace-write, no
 approvals, the capsule as writable root), the default collaboration mode,
 `<environment_context>` for the capsule, and the Codex backend's task prompt.
@@ -145,7 +155,7 @@ access beyond itself, no network and no process execution; it reaches the
 capsule only through the nested tools. Commands run as `zsh -c`
 (`allow_login_shell=false`, as in our Codex runs).
 
-**Unified exec** (`unified_exec.py`, used by both Codex profiles). Commands run
+**Unified exec** (`unified_exec.py`, used by both Codex profiles and `apf-b-shell`). Commands run
 under the capsule's Seatbelt profile with Codex's environment additions and
 return after exit or the yield window; running commands keep a session (at
 most 64, least recently used ended first; 1 MiB head/tail buffer) that
@@ -190,7 +200,8 @@ Every learner backend ends a run in one of four classes
 | `budget_stop` | killed at the deadline | `wall_deadline` |
 | `failed` | process exits nonzero | every other reason: account, provider and transport failures, invalid responses, the learner's own limits |
 
-Every run freezes the policy its learner saved, whatever the class; a `failed`
+Except under the study profiles (above), every run freezes the policy its learner
+saved, whatever the class; a `failed`
 run's freeze has completion reason `learner_failed` and its result is
 `completed_with_limitations`. Whether a policy counts is decided at analysis:
 each evaluation result records the parent's `learner_outcome`

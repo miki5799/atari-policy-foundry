@@ -19,18 +19,20 @@ CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Standard OpenAI Responses API over stateless HTTPS SSE with bearer auth from a host environment
 # variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
-# Learner profiles: `codex-0.160` gives the model Codex 0.160's base instructions, opening
-# context and the tools Codex 0.160 shows gpt-6.1-sol: code mode (`exec`, `wait`, run by the
-# pinned `codex-code-mode-host`, `code_mode.py`) and its direct-only tools. `codex-0.160-direct`
-# has the same instructions with the unified exec tools and `apply_patch` as direct tools
-# (`unified_exec.py`).
-PROFILES = ('codex-0.160', 'codex-0.160-direct')
+# Learner profiles:
+# - `codex-0.160` and `codex-0.160-direct` reproduce Codex 0.160 (reference profiles).
+# - `apf-a-native` and `apf-b-shell` are neutral-instruction study profiles using a caller-supplied
+#   tool surface (A: native tools only; B: same native tools + non-login UnifiedExec shell).
+STUDY_PROFILES = ('apf-a-native', 'apf-b-shell')
+PROFILES = ('codex-0.160', 'codex-0.160-direct', *STUDY_PROFILES)
 DEFAULT_PROFILE = 'codex-0.160'
-# The tool surface of a Codex profile, recorded in the contract as `learner_tools`. Contracts of
-# the `codex-0.160` profile without the field (runs before code mode) had the direct unified exec
-# tools with the first `apply_patch` (`codex-0.160-direct-v1`: a whole-patch dry run, a 60 s
-# bound, Codex's error texts only for parse, duplicate and delete errors).
-LEARNER_TOOLS = {'codex-0.160': 'codex-0.160-code-mode-v1', 'codex-0.160-direct': 'codex-0.160-direct-v2'}
+# The tool surface of a profile, recorded in the contract as `learner_tools`.
+LEARNER_TOOLS = {
+    'codex-0.160': 'codex-0.160-code-mode-v1',
+    'codex-0.160-direct': 'codex-0.160-direct-v2',
+    'apf-a-native': 'apf-a-native-v1',
+    'apf-b-shell': 'apf-b-shell-v1',
+}
 LEGACY_TOOLS = 'codex-0.160-direct-v1'
 # The `codex-0.160` profiles fall back to HTTPS after exhausted WebSocket retries and retry a
 # 401 once after a permitted token refresh (`backend.py`, `transport.py`).
@@ -85,6 +87,18 @@ class Config:
         return self.tools == LEARNER_TOOLS['codex-0.160']
 
     @property
+    def uses_codex_context(self):
+        return self.profile in ('codex-0.160', 'codex-0.160-direct')
+
+    @property
+    def allow_shell(self):
+        return self.profile in ('codex-0.160', 'codex-0.160-direct', 'apf-b-shell')
+
+    @property
+    def allow_login_shell(self):
+        return self.profile == 'codex-0.160-direct'
+
+    @property
     def https_route(self):
         return self.model_route == HTTPS_ROUTE
 
@@ -131,9 +145,21 @@ def route(learner_profile, provider=None):
     return HTTPS_ROUTE if provider is not None else CODEX_ROUTE
 
 
-def _tool_call(item, codex, standard=False):
+CUSTOM_CALL = 'custom_tool_call:'
+
+
+def _tool_call(item, codex, standard=False, allowed_tools=None):
     """(name, payload) of one function call."""
     arguments = item.get('arguments')
+    if allowed_tools is not None:
+        allowed_namespaces = (None,) if standard else (None, 'functions')
+        if '\x00' in arguments:
+            raise InvalidResponse('Invalid function arguments')
+        name, namespace = item.get('name'), item.get('namespace')
+        if not isinstance(name, str) or not name or not isinstance(namespace, (str, type(None))):
+            raise InvalidResponse('Invalid or nonserial function call')
+        # A qualified name never matches an allowed tool, so the call is answered as unavailable.
+        return name if namespace in allowed_namespaces else f'{namespace}.{name}', arguments
     if codex == 'code':
         from .code_mode import CALLS
         namespace = item.get('namespace')
@@ -152,12 +178,14 @@ def _tool_call(item, codex, standard=False):
     return item['name'], arguments
 
 
-def next_actions(response, used_call_ids, codex=True, standard=False):
+def next_actions(response, used_call_ids, codex=True, standard=False, allowed_tools=None):
     """Validate the entire completed output before exposing any executable call:
     (items, [(call_id, tool name, raw arguments), ...]). `codex` is True (`codex-0.160-direct`)
     or 'code' (`codex-0.160`); `standard` selects standard Responses semantics for
     OpenAI-compatible gateways (non-encrypted reasoning items, flat function tools including
-    JSON `apply_patch`, and multiple calls per response executed serially)."""
+    JSON `apply_patch`, and multiple calls per response executed serially). When `allowed_tools`
+    is provided, well-formed calls outside it are returned too; the caller answers them as
+    unavailable. Freeform calls then carry the `CUSTOM_CALL` prefix and match no tool."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -186,8 +214,8 @@ def next_actions(response, used_call_ids, codex=True, standard=False):
                     or call_id in seen_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
             seen_ids.add(call_id)
-            actions.append((call_id, *_tool_call(item, codex, standard=standard)))
-        elif kind == 'custom_tool_call' and codex and not standard:
+            actions.append((call_id, *_tool_call(item, codex, standard=standard, allowed_tools=allowed_tools)))
+        elif kind == 'custom_tool_call' and codex and not standard and allowed_tools is None:
             # Freeform tools: `apply_patch` (`codex-0.160-direct` SIWC) or `exec` (`codex-0.160`);
             # the raw text is the input.
             from .patch_tool import NAME as PATCH
@@ -202,6 +230,14 @@ def next_actions(response, used_call_ids, codex=True, standard=False):
                 raise InvalidResponse('Invalid or nonserial custom tool call')
             seen_ids.add(call_id)
             actions.append((call_id, item['name'], text))
+        elif kind == 'custom_tool_call' and allowed_tools is not None:
+            call_id, name, text = item.get('call_id'), item.get('name'), item.get('input')
+            if ((actions and not standard) or item.get('status', 'completed') != 'completed'
+                    or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
+                    or call_id in seen_ids or not isinstance(name, str) or not name or not isinstance(text, str)):
+                raise InvalidResponse('Invalid or nonserial custom tool call')
+            seen_ids.add(call_id)
+            actions.append((call_id, CUSTOM_CALL + name, text))
         else:
             raise InvalidResponse('Unexpected output item type')
     return items, actions
@@ -234,29 +270,38 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(config, history, session, identity=None):
+def request(config, history, session, identity=None, *, instructions=None, tools=None):
     """Build one logical Responses request: standard OpenAI Responses for OpenAI-compatible
-    HTTPS providers, or Codex 0.160's Responses Lite shape for SIWC OpenAI routes."""
+    HTTPS providers, or Codex 0.160's Responses Lite shape for SIWC OpenAI routes.
+    When explicit `instructions`/`tools` are supplied (caller-owned neutral surface), they
+    replace the pinned Codex catalog instructions and tool list."""
     from .codex_context import base_instructions
     if config.https_route:
-        from .unified_exec import STANDARD_TOOLS
+        if tools is None:
+            from .unified_exec import STANDARD_TOOLS as effective_tools
+        else:
+            effective_tools = list(tools)
+        effective_instructions = (base_instructions(config.model, allow_fallback=True)
+                                  if instructions is None else instructions)
         return {
             'model': config.model,
-            'instructions': base_instructions(config.model, allow_fallback=True),
+            'instructions': effective_instructions,
             'input': list(history),
-            'tools': STANDARD_TOOLS,
+            'tools': effective_tools,
             'tool_choice': 'auto', 'parallel_tool_calls': False,
             'store': False, 'stream': True,
             'reasoning': {'effort': config.reasoning_effort},
             'prompt_cache_key': session,
         }
-    if config.code_mode:
-        from .code_mode import TOOLS
+    if tools is not None:
+        effective_tools = [{'type': 'namespace', 'name': 'functions', 'description': '', 'tools': list(tools)}]
+    elif config.code_mode:
+        from .code_mode import TOOLS as effective_tools
     else:
-        from .unified_exec import TOOLS
-    instructions = base_instructions(config.model)
+        from .unified_exec import TOOLS as effective_tools
+    effective_instructions = base_instructions(config.model) if instructions is None else instructions
     return {
-        'model': config.model, 'input': [*_prefix(instructions, TOOLS, session), *history],
+        'model': config.model, 'input': [*_prefix(effective_instructions, effective_tools, session), *history],
         'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,

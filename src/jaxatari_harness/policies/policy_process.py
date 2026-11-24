@@ -2,8 +2,8 @@
 Landlock and seccomp on x86-64 Linux.
 
 PolicyProcess(source).act({"objects": [...], "episode_step": n}) -> int.
-The trusted caller passes the policy contract, python-bundle (make_policy or
-Policy; action IDs or names), before the worker reads submitted source.
+The trusted caller passes the policy contract, python-bundle or single-file
+(make_policy or Policy; action IDs or names), before the worker reads submitted source.
 Call reset() between episodes and close() when done, or use a context manager.
 The worker receives source over stdin and can read only the trusted worker,
 Python runtime and system libraries. It cannot read the repo, write files,
@@ -12,6 +12,7 @@ sandbox_init call; source is read only after sandbox installation succeeds.
 This protects runtime information;
 it does not establish an independent/isolated provenance for policy authors.
 """
+import builtins
 import json
 import os
 from pathlib import Path
@@ -28,9 +29,21 @@ DEFAULT_PYTHON = environment_python()
 
 
 class PolicyError(RuntimeError):
-    def __init__(self, message, *, category=None):
+    def __init__(self, message, *, category=None, error_type=None):
         super().__init__(message)
         self.category = category
+        self.error_type = error_type
+
+    def describe(self):
+        """A fixed message with the failure category and builtin exception type, where known."""
+        details = ", ".join(filter(None, (self.category, self.error_type)))
+        return f"{self} ({details})" if details else str(self)
+
+
+def _builtin_error(name):
+    """Bound a worker-reported type: policies choose the names of their own exception classes."""
+    known = getattr(builtins, name, None) if isinstance(name, str) else None
+    return name if isinstance(known, type) and issubclass(known, BaseException) else "custom exception"
 
 
 def _site_packages(python, prefix):
@@ -65,7 +78,7 @@ class PolicyProcess:
         self.selector = None
         self.buffer = bytearray()
         self.timeout = float(timeout)
-        if policy_contract != "python-bundle":
+        if policy_contract not in ("python-bundle", "single-file"):
             raise ValueError("Invalid policy contract")
         if not 0 < self.timeout <= 30:
             raise ValueError("Invalid policy response timeout")
@@ -142,7 +155,8 @@ class PolicyProcess:
                 category = response.get("category")
                 if category not in ("syntax", "interface", "initialization", "reset"):
                     category = None
-                raise PolicyError("Policy execution failed", category=category)
+                raise PolicyError("Policy execution failed", category=category,
+                                  error_type=_builtin_error(response["error"]))
             if not isinstance(response, dict):
                 raise PolicyError("Policy execution failed")
             if request["op"] == "act":

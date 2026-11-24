@@ -44,10 +44,10 @@ Unbekannte Felder werden abgewiesen.
 | `learner.model` | Codex: `gpt-6.1-sol`; OpenCode: `openai/gpt-5.6-sol` | Nichtleere Modellkennung; Verfügbarkeit prüft der Betriebsweg |
 | `learner.reasoning` | `"xhigh"` | Nichtleere Reasoning-Einstellung; kein Wirksamkeitsnachweis durch den Compiler |
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
-| `learner.transport` | OpenCode und Radix: `"shell"` | OpenCode: `shell` oder `native`; Radix: `shell` |
+| `learner.transport` | OpenCode und Radix: `"shell"` | OpenCode: `shell` oder `native`; Radix: `shell`, bei den Studienprofilen durch das Profil festgelegt |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
-| `learner.provider` | – | Nur Radix `codex-0.160-direct`: `base_url` und `env_key` eines OpenAI-kompatiblen HTTPS-Responses-Anbieters, siehe [Radix](07-radix-learner.md) |
+| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`), `apf-a-native` oder `apf-b-shell` (Studienprofile; verlangen `policy-tests`, `trajectory` und `sync`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
+| `learner.provider` | – | Nur Radix `codex-0.160-direct` und Studienprofile: `base_url` und `env_key` eines OpenAI-kompatiblen HTTPS-Responses-Anbieters, siehe [Radix](07-radix-learner.md) |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit

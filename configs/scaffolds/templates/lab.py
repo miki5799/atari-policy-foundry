@@ -5,7 +5,10 @@ from pathlib import Path
 import time
 from uuid import uuid4
 
+import run_conditions
 from run_conditions import OPERATIONS
+
+POLICY_FORMAT = getattr(run_conditions, "POLICY_FORMAT", "python-bundle")
 
 
 CAPSULE = Path(__file__).resolve().parent
@@ -54,8 +57,11 @@ def test(policy=None, *, train=None, validation=False, fresh=None, decisions=Non
         raise ValueError("choose Train IDs, Train all, Validation, or a fresh episode count")
     from policy_bundle import pack_policy
     if policy is None:
-        policy = "policy" if (CAPSULE / "policy").is_dir() else "policy.py"
-    fields = {"source": pack_policy(local_path(policy)),
+        policy = "policy.py" if POLICY_FORMAT == "single-file" else ("policy" if (CAPSULE / "policy").is_dir() else "policy.py")
+    target = local_path(policy)
+    if POLICY_FORMAT == "single-file" and (target.is_dir() or not target.is_file()):
+        raise ValueError("single-file policy contract requires a single Python file")
+    fields = {"source": pack_policy(target),
               "fold": "fresh" if fresh is not None else "validation" if validation else "train"}
     if fresh is not None:
         fields["episodes"] = fresh

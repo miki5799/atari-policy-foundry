@@ -70,7 +70,17 @@ class RadixBackend:
         prepared, self.prepared = self.prepared, None
         if prepared != recipe.sha256:
             raise RuntimeError('matching RadixBackend.prepare is required before learning')
-        reason = self.agent.run(config(recipe.contract), capsule, private, BrokerCaller(broker))
+        settings = config(recipe.contract)
+        caller = BrokerCaller(broker)
+        if settings.uses_codex_context:
+            reason = self.agent.run(settings, capsule, private, caller)
+        else:
+            from ..study_prompts import build_study_prompt_bundle
+            from .apf_tools import APFPolicyToolSurface
+            prompt_bundle = build_study_prompt_bundle(recipe)
+            surface = APFPolicyToolSurface(capsule, broker, recipe.contract)
+            reason = self.agent.run(settings, capsule, private, caller,
+                                    tool_surface=surface, prompt_bundle=prompt_bundle)
         # As a Codex process: a submission or the model ending its turn is a normal exit, the
         # deadline a budget stop, and every other reason an unsuccessful exit (autonomous.py).
         return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped') else 1,

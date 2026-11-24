@@ -14,13 +14,20 @@ def _number(value):
 
 
 class PolicyTestFeedback:
-    def __init__(self, arm):
+    def __init__(self, arm, *, projection='legacy', restrict_histories=True):
+        if projection not in ('legacy', 'study-v1'):
+            raise ValueError('unsupported information projection: ' + str(projection))
         self.arm = arm
+        self.projection = projection
+        self.restrict_histories = bool(restrict_histories)
         self.histories = set()
         self.admitted = {}
 
     def authorize(self, request):
-        if request.get('op') == 'experiment' and request.get('history') not in self.histories:
+        if (self.restrict_histories
+                and request.get('op') == 'experiment'
+                and request.get('method') == 'history'
+                and request.get('history') not in self.histories):
             raise ExperimentError('history unavailable')
 
     def accept(self, request_id, source, role):
@@ -30,6 +37,21 @@ class PolicyTestFeedback:
 
     def project(self, broker, request, response, request_id):
         op = request.get('op')
+        if self.projection == 'study-v1':
+            if not response.get('ok'):
+                return response
+            result = response['result']
+            if op == 'status':
+                return {'ok': True, 'result': broker.public_status()}
+            if op == 'evaluate':
+                public = project_panel(result, self.histories, study=True, budget=broker.public_status())
+                return {'ok': True, 'result': public}
+            if op == 'experiment':
+                if request.get('method') == 'history':
+                    self.authorize(request)
+                    return {'ok': True, 'result': project_history(result)}
+                return response
+            return response
         rejected = {'ok': False, 'error': 'request_rejected_or_technical_error'}
         if self.arm == 'blind' and op == 'evaluate':
             public = self.admitted.get(request_id)
@@ -67,8 +89,12 @@ def project_history(result):
     return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
 
 
-def project_panel(result, histories):
-    """Allow only declared scalar fields and optionally recorded history."""
+def project_panel(result, histories, *, study=False, budget=None):
+    """Allow only declared scalar fields, optional history handles, and study-v1 additions."""
+    fold = result.get("fold")
+    expose_seed = study and fold == "train"
+    include_history = study or histories is not None
+    int_keys = ("decisions", "native_frames", "policy_native_frames") if study else ("decisions", "native_frames")
     rows = []
     for index, row in enumerate(result.get("episodes", []), 1):
         eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
@@ -76,20 +102,30 @@ def project_panel(result, histories):
         item = {"episode": index, "status": row["status"], "scoring_eligible": eligible,
                 "return": observed if _number(observed) else None,
                 "return_scope": row["return_scope"]}
+        if expose_seed and type(row.get("seed")) is int:
+            item["seed"] = row["seed"]
         if eligible:
             item["episode_end"] = row["episode_end"] if row["episode_end"] in {"natural", "horizon"} else "unknown"
-        for key in ("decisions", "native_frames"):
+        for key in int_keys:
             if type(row.get(key)) is int:
                 item[key] = row[key]
-        if histories is not None and isinstance(row.get("history"), str):
+        if study and isinstance(row.get("error"), str):
+            item["error"] = row["error"]
+        if include_history and isinstance(row.get("history"), str):
             histories.add(row["history"])
             item["history"] = row["history"]
-        if histories is not None:
+        if include_history:
             item.update({key: row[key] for key in START_FIELDS if key in row})
         rows.append(item)
     scoring = result["scoring"]
     complete = scoring["status"] == "complete" and _number(scoring["primary_mean"])
-    return {"policy_sha256": result["policy_sha256"], "status": result["status"], "episodes": rows,
-            "scoring": {"metric": scoring["metric"], "frames": scoring["frames"], "status": "complete" if complete else "incomplete",
-                        "primary_mean": scoring["primary_mean"] if complete else None,
-                        "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]}}
+    projected = {
+        "policy_sha256": result["policy_sha256"], "status": result["status"], "episodes": rows,
+        "scoring": {"metric": scoring["metric"], "frames": scoring["frames"],
+                    "status": "complete" if complete else "incomplete",
+                    "primary_mean": scoring["primary_mean"] if complete else None,
+                    "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]},
+    }
+    if study:
+        return {"fold": fold, **projected, "max_decisions": result.get("max_decisions"), "budget": budget}
+    return projected

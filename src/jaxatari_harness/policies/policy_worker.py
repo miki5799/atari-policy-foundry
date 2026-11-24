@@ -1,7 +1,7 @@
 """Private JSONL worker for policy_process; run only behind its OS sandbox
 (Seatbelt on macOS, Landlock and seccomp on x86-64 Linux).
 
-A trusted argv value names the policy contract; only python-bundle exists:
+A trusted argv value names the policy contract, python-bundle or single-file:
 make_policy() or Policy() returning an object whose act() yields an action ID or
 action name, with an optional reset().
 The observation contains objects and episode_step only.
@@ -97,7 +97,7 @@ def main():
     # Homebrew Python needs directory access during startup that no submitted
     # policy should receive, so enforce the boundary after trusted imports.
     policy_contract = sys.argv[2]
-    if policy_contract != "python-bundle":
+    if policy_contract not in ("python-bundle", "single-file"):
         raise ValueError("Invalid policy contract")
     (seal_linux if sys.platform == "linux" else seal_macos)(sys.argv[1])
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))

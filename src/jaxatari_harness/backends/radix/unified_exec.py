@@ -64,9 +64,10 @@ _APPROVALS = {
 _OUTPUT_TOKENS = _number('Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy.')
 
 
-def exec_command_tool(allow_login_shell):
+def exec_command_tool(allow_login_shell, *, include_approvals=True):
     """`create_exec_command_tool` (macOS: shell parameter, no permission requests). Our Codex
-    backend runs with `allow_login_shell=false`, which removes the `login` parameter."""
+    backend runs with `allow_login_shell=false`, which removes the `login` parameter. Neutral
+    study profiles also omit Codex-only approval/escalation fields (`include_approvals=False`)."""
     login = {'login': _boolean('True runs the shell with -l/-i semantics; false disables them. Defaults to true.')}
     return {
         'type': 'function', 'name': 'exec_command',
@@ -81,7 +82,7 @@ def exec_command_tool(allow_login_shell):
             'max_output_tokens': _OUTPUT_TOKENS,
             'shell': _string("Shell binary to launch. Defaults to the user's default shell."),
             **(login if allow_login_shell else {}),
-            **_APPROVALS}, ['cmd']),
+            **(_APPROVALS if include_approvals else {})}, ['cmd']),
     }
 
 

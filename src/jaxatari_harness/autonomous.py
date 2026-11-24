@@ -11,7 +11,7 @@ import time
 from typing import Protocol
 
 from .broker import Broker, write_json
-from .completion import stage_policy, validate_staged_policy
+from .completion import stage_policy, stage_policy_source, validate_staged_policy
 from .capsules import export
 from .execution import FrozenPolicy
 from .identity import snapshot
@@ -140,11 +140,33 @@ class AutonomousRun:
         staged = self.private / 'submitted-policy'
         reason = COMPLETION_REASONS[outcome_class(self.outcome.exit_code, self.outcome.deadline_reached,
                                                   submitted is not None)]
+        selection_mode = self.contract.get('selection', 'learner-submitted')
+        selection_source = None
         if submitted is not None:
             policy_error = submitted['policy_error']
+            selection_source = 'explicit_submission'
+        elif selection_mode == 'submitted-or-last-tested':
+            # Do not silently promote an untested work-in-progress file; fall back only
+            # to the last structurally admissible candidate archived during testing.
+            last_sha = getattr(self.broker, 'last_tested_candidate', None)
+            if last_sha is None:
+                policy_error = 'no admissible tested candidate available for fallback'
+                selection_source = 'none'
+            else:
+                candidate_path = self.private / 'candidates' / f'{last_sha}.py'
+                if not candidate_path.is_file():
+                    policy_error = 'archived tested candidate source is missing'
+                    selection_source = 'none'
+                else:
+                    policy_error = stage_policy_source(
+                        candidate_path.read_bytes(), staged, policy_contract=self.contract['policy_format'])
+                    selection_source = 'last_tested_candidate'
         else:
             policy_error = stage_policy(self.capsule, staged, policy_contract=self.contract['policy_format'])
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
+        if selection_mode == 'submitted-or-last-tested':
+            self.completion_evidence['selection_source'] = selection_source
+            self.completion_evidence['tested_candidate_count'] = getattr(self.broker, 'eligible_tested_count', 0)
         if self.outcome.stop_reason is not None:
             self.completion_evidence['learner_stop_reason'] = self.outcome.stop_reason
         if submitted is not None:
