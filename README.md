@@ -66,7 +66,10 @@ resolved conditions first; this starts nothing:
 .venv/bin/python tools/run.py inspect configs/runs/seaquest-free.json
 ```
 
-Then start the run. The learner calls a paid model and uses the Codex login in
+Runs start on an installation with a run registry, which holds run IDs and seeds
+([run storage](docs/RUN_STORAGE.md#registry-and-directory)). It is local and not
+part of a clone, and there is no command yet to create one; without it, starting
+is refused. The learner calls a paid model and uses the Codex login in
 `~/.codex` (or `CODEX_HOME`). By default it may take two hours and one million
 game frames:
 
