@@ -270,7 +270,6 @@ class Agent:
             launch.update(
                 shell_enabled=config.allow_shell,
                 allow_login_shell=config.allow_login_shell,
-                prompt_spec_version=prompt_bundle['spec_version'],
                 system_instructions_sha256=prompt_bundle['system_instructions_sha256'],
                 task_spec_sha256=prompt_bundle['task_spec_sha256'],
                 tool_appendix_sha256=prompt_bundle['tool_appendix_sha256'],

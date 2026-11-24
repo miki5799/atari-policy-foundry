@@ -8,8 +8,6 @@ import hashlib
 
 from .capsules import render
 
-SPEC_VERSION = 'apf-study-spec-v2'
-
 NEUTRAL_SYSTEM_INSTRUCTIONS = (
     'You are an autonomous game-policy developer for Atari Policy Foundry.\n'
     'Your goal is to discover a single-file Python policy (`policy.py`) that maximizes '
@@ -111,7 +109,7 @@ def tool_appendix(profile, contract):
 
 
 def build_study_prompt_bundle(recipe):
-    """Return the versioned neutral system prompt, canonical M, tool appendix, hashes and opening items."""
+    """Return the neutral system prompt, canonical M, tool appendix, hashes and opening items."""
     contract = recipe.contract
     profile = contract['learner_profile']
     system = NEUTRAL_SYSTEM_INSTRUCTIONS
@@ -122,7 +120,6 @@ def build_study_prompt_bundle(recipe):
         {'type': 'message', 'role': 'user', 'content': [{'type': 'input_text', 'text': appendix}]},
     ]
     return {
-        'spec_version': SPEC_VERSION,
         'system_instructions': system,
         'system_instructions_sha256': _sha256(system),
         'task_spec': spec,

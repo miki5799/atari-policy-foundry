@@ -129,13 +129,12 @@ def _learner(config, contract):
             expected_transport = 'native' if learner_profile == 'apf-a-native' else 'native+shell'
             if 'transport' in options and options['transport'] != expected_transport:
                 raise ValueError(learner_profile + ' requires learner.transport=' + expected_transport)
-            from .study_prompts import SPEC_VERSION
             contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport=expected_transport,
                             model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
                             learner_profile=learner_profile, learner_limits={},
                             learner_tools=LEARNER_TOOLS[learner_profile],
                             policy_format='single-file', selection='submitted-or-last-tested',
-                            information_projection='study-v1', prompt_spec_version=SPEC_VERSION)
+                            information_projection='study-v1')
         else:
             _choice(options.get('transport', 'shell'), ('shell',), 'learner.transport')
             contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport='shell',

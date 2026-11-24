@@ -12,7 +12,7 @@ def render(recipe):
     rendered['CONDITIONS.md'] = document(contract)
     if contract['controller'] == 'autonomous':
         rendered['run_conditions.py'] = client_module(contract)
-        if 'prompt_spec_version' not in contract:
+        if contract.get('information_projection') != 'study-v1':
             rendered.update({'AGENTS.md': agents(), 'RUN.md': instructions(contract),
                              'TOOLS.md': tools(contract)})
     return rendered

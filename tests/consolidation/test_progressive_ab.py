@@ -18,7 +18,7 @@ from jaxatari_harness.capabilities.information import PolicyTestFeedback
 from jaxatari_harness.configuration import compile_run, validate_evaluation
 from jaxatari_harness.execution import execute
 from jaxatari_harness.policies.policy_process import PolicyError, PolicyProcess
-from jaxatari_harness.study_prompts import SPEC_VERSION, build_study_prompt_bundle
+from jaxatari_harness.study_prompts import build_study_prompt_bundle
 from jaxatari_harness.tool_offers import operations
 
 from broker_fixture import open_broker
@@ -208,7 +208,6 @@ class ProgressiveABQualification(unittest.TestCase):
             self.assertEqual(c['policy_format'], 'single-file')
             self.assertEqual(c['selection'], 'submitted-or-last-tested')
             self.assertEqual(c['information_projection'], 'study-v1')
-            self.assertEqual(c['prompt_spec_version'], SPEC_VERSION)
             self.assertEqual(c['transport'], expected_transport)
             self.assertEqual(c['learner_tools'], expected_tools)
 
@@ -263,7 +262,6 @@ class ProgressiveABQualification(unittest.TestCase):
         self.assertEqual(legacy_codex.contract['policy_format'], 'python-bundle')
         self.assertEqual(legacy_codex.contract['selection'], 'learner-submitted')
         self.assertNotIn('information_projection', legacy_codex.contract)
-        self.assertNotIn('prompt_spec_version', legacy_codex.contract)
         legacy_cap = capsules.render(legacy_codex)
         for kept in ('AGENTS.md', 'RUN.md', 'TOOLS.md'):
             self.assertIn(kept, legacy_cap)
