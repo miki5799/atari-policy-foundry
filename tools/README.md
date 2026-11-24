@@ -31,8 +31,6 @@ launch learners or evaluate policies.
   `--compress-only` frees disk without uploading.
 - `sqlite_runs.py <database> <sql>` queries a run's SQLite history read-only,
   downloading it if it was uploaded.
-- `migrate_runs.py plan|apply|reproduce` gives historical runs the current run
-  format and replays recorded evaluation episodes to check them.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the
   small reports already present in frozen run artifacts. It verifies recorded
   hashes and keeps their exact bytes; it exports no raw conversations or databases.

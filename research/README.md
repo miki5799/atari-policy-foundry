@@ -10,7 +10,7 @@
 | Studies and their contracts | `jaxatari/studies/` |
 | Evaluations of frozen policies, including transfer | `jaxatari/evaluations/` |
 | Analyses still in use (compute proposals, simulator fidelity, reward alignment) | `jaxatari/analyses/` |
-| Qualification records, plans and the crosswalk of historical runs | `jaxatari/coordination/` |
+| Qualification records, plans and the replay check of historical runs | `jaxatari/coordination/` |
 | Paper, human and high-score reference scores, with protocol caveats | [`reference-scores/`](reference-scores/README.md) |
 
 ## What each kind of record is
@@ -22,8 +22,8 @@ controlled comparison depends on the design actually executed, its controls,
 replication and analysis, not on a contract's stated intent.
 
 - **Current study contracts.** `studies/interactive-access-20261116/` is the
-  S1/S2 contract and its scheduler. Running and queued work reads these paths, so
-  they stay where they are while the study runs.
+  S1/S2 contract and the plan of its first block, which is finished. Run records
+  cite these paths, so they stay where they are.
 - **Exploratory October studies.** `studies/experiment-design-v1/`,
   `fixed-seed0-v1/` and `seedbreadth-access-v1/` hold the contracts and launch
   records of the October 2026 A3.2-era cohorts (one learner per cell). Migrated
@@ -38,8 +38,7 @@ replication and analysis, not on a contract's stated intent.
 - **Analyses.** Standing analyses whose question is not yet closed by
   implementation or by a study.
 - **Coordination.** Dated qualification records, proposals awaiting a decision,
-  and `framework-redesign-20261112/`, the crosswalk and triage of historical
-  runs. `tools/migrate_runs.py` reads its `TRIAGE.jsonl` at that path.
+  and `framework-redesign-20261112/`, the replay check of migrated historical runs.
 - **Reference scores.** External baselines with their sources and hashes. Parts
   are in German; translation is tracked in issue #13.
 

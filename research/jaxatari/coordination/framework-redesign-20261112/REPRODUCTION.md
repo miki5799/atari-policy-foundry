@@ -1,6 +1,6 @@
 # Replaying historical evaluations under the current runtime
 
-16 November 2026. `tools/migrate_runs.py reproduce` replays recorded final
+16 November 2026. `tools/migrate_runs.py reproduce` replayed recorded final
 evaluation episodes of historical frozen policies with the current runtime
 (JAXAtari `c805a3db`, the commit every kept historical run used, and the current
 observation projection and game bindings). It compares the return and the number
@@ -16,6 +16,18 @@ v4.1.4, King Kong A3, Seaquest A2 at 0.25) were repeated in the locked
 environment with the same exact matches. After `pygame` 2.6.1 was added to the
 lock (17 November), two Donkey Kong replays (A2 at 0.25 and v4.1.2-20M) matched
 exactly in the locked environment too.
+
+## Migration closed
+
+The migration gave 127 historical runs the current format; 61 carry an
+`ATTENTION.md` with differences, and the replaced originals are in `legacy/`.
+The six zero-score King Kong information-arm runs are kept, because their zero
+score is a result of the condition. Three King Kong search runs
+(`paper-regime-bridge-v1-controlled-20261018`,
+`paper-search-baseline-v1-{s,r}-20261018`) stay unmigrated, and all runs the
+triage would have dropped are kept as they are. The migration tool (including its
+`undo`), the triage and the crosswalk were removed on 24 November 2026; Git has
+them at `86b6dc97`.
 
 ## One run per game and observation-code version
 
