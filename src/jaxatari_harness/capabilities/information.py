@@ -109,6 +109,8 @@ def project_panel(result, histories, *, study=False, budget=None):
         for key in int_keys:
             if type(row.get(key)) is int:
                 item[key] = row[key]
+        if study and isinstance(row.get("error"), str):
+            item["error"] = row["error"]
         if include_history and isinstance(row.get("history"), str):
             histories.add(row["history"])
             item["history"] = row["history"]

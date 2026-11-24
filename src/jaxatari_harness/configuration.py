@@ -126,8 +126,6 @@ def _learner(config, contract):
         if learner_profile in STUDY_PROFILES:
             if contract['tools'] != 'policy-tests' or contract['feedback'] != 'trajectory' or contract['test_mode'] != 'sync':
                 raise ValueError(learner_profile + ' requires tools="policy-tests", feedback="trajectory", tests.mode="sync"')
-            if config.get('policy_format') not in (None, 'single-file'):
-                raise ValueError(learner_profile + ' requires policy_format="single-file"')
             expected_transport = 'native' if learner_profile == 'apf-a-native' else 'native+shell'
             if 'transport' in options and options['transport'] != expected_transport:
                 raise ValueError(learner_profile + ' requires learner.transport=' + expected_transport)
@@ -210,12 +208,10 @@ def _autonomous(config, contract):
     frames = tests['frames']
     if frames != 'chosen':
         _aligned_frames(frames, 'tests.frames')
-    policy_format = _choice(config.get('policy_format', 'python-bundle'),
-                            ('python-bundle', 'single-file'), 'policy_format')
     contract.update(id=tools, selection='learner-submitted', tools=tools, feedback=feedback,
                     instructions=instructions, journal=journal, test_mode=mode, test_frames=frames,
                     objective=_return(config.get('objective'), 'objective'), panels=_development(config),
-                    policy_format=policy_format)
+                    policy_format='python-bundle')
     _learner(config, contract)
 
 
@@ -235,7 +231,7 @@ def _search(config, contract):
 
 def compile_run(config):
     _object(config, {'task', 'learner', 'tools', 'feedback', 'instructions', 'journal', 'starts',
-                     'tests', 'objective', 'budget', 'search', 'policy_format'}, {'task'})
+                     'tests', 'objective', 'budget', 'search'}, {'task'})
     task = config['task']
     _object(task, {'game', 'sticky', 'startup'}, {'game'}, 'task')
     game = task['game']

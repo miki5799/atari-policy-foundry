@@ -23,6 +23,7 @@ implemented because no Codex or radix run has reached the threshold so far
 |---|---|
 | `codex-0.160` (default) | Codex 0.160's code mode for gpt-6.1-sol: `exec` (JavaScript in the pinned `codex-code-mode-host`), `wait`, `request_user_input_async`, `clock.sleep` |
 | `codex-0.160-direct` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (SIWC or `learner.provider`) |
+| `apf-a-native`, `apf-b-shell` | Study profiles: caller-supplied native policy tools, without or with the shell |
 
 ## Files
 

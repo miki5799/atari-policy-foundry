@@ -17,7 +17,7 @@ from jaxatari_harness.backends.radix_backend import RadixBackend
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
 from jaxatari_harness.configuration import compile_run, validate_evaluation
 from jaxatari_harness.execution import execute
-from jaxatari_harness.policies.policy_process import PolicyProcess
+from jaxatari_harness.policies.policy_process import PolicyError, PolicyProcess
 from jaxatari_harness.study_prompts import SPEC_VERSION, build_study_prompt_bundle
 from jaxatari_harness.tool_offers import operations
 
@@ -228,8 +228,6 @@ class ProgressiveABQualification(unittest.TestCase):
         self.assertNotEqual(bundle_a['tool_appendix'], bundle_b['tool_appendix'])
 
         with self.assertRaises(ValueError):
-            compile_run(study_config('apf-a-native', policy_format='python-bundle'))
-        with self.assertRaises(ValueError):
             compile_run(study_config('apf-b-shell', tools='free'))
 
         # Smoke configs differ only in learner_profile, learner_tools, transport
@@ -298,6 +296,14 @@ class ProgressiveABQualification(unittest.TestCase):
         with PolicyProcess(VALID_POLICY_V1, python=sys.executable, policy_contract='single-file') as worker:
             worker.reset()
             self.assertEqual(worker.act({'episode_step': 0, 'objects': []}), 1)
+        # Only builtin exception types are reported; a policy cannot choose the text.
+        for raised, reported in (('ZeroDivisionError', 'ZeroDivisionError'),
+                                 ('type("secret", (Exception,), {})', 'custom exception')):
+            source = f'class Policy:\n def act(self, o):\n  raise {raised}("secret")\n'
+            with PolicyProcess(source, python=sys.executable, policy_contract='single-file') as worker:
+                with self.assertRaises(PolicyError) as caught:
+                    worker.act({'episode_step': 0, 'objects': []})
+            self.assertEqual(caught.exception.describe(), f'Policy execution failed ({reported})')
 
     def test_native_surface_editing_confinement_pagination_and_fallback_eligibility(self):
         # 1. Editing, confinement, symlink rejection, and broker ValueError propagation
@@ -488,10 +494,31 @@ class ProgressiveABQualification(unittest.TestCase):
         self.assertEqual(manifest['format'], 'single-file')
         self.assertEqual(manifest['packed_sha256'], sha256(VALID_POLICY_V2.encode()).hexdigest())
 
-        # Variant A rejects any model attempt to invoke exec_command
-        _, res_shell, _ = self._run(recipe_a, Scripted(response(CONTINUATION, fn_call('sh', 'exec_command', {'cmd': 'echo pwned'}))), 'a-rejects-shell')
-        self.assertEqual(res_shell['status'], 'completed_with_limitations')
-        self.assertEqual(res_shell['completion']['learner_stop_reason'], 'invalid_response')
+        # Unavailable tools (also under an authorized name in another namespace or call form)
+        # are answered with an error; nothing runs and the learner can recover.
+        foreign = fn_call('ns', 'write_policy', {'content': VALID_POLICY_V1})
+        foreign['namespace'] = 'other'
+        freeform = {'type': 'custom_tool_call', 'call_id': 'call_ff', 'name': 'write_policy',
+                    'status': 'completed', 'input': VALID_POLICY_V1}
+        t_recover = Scripted(
+            response(CONTINUATION, fn_call('sh', 'exec_command', {'cmd': 'echo pwned'})),
+            response(foreign),
+            response(freeform),
+            response(fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
+            response(fn_call('s2', 'submit_policy', {})),
+        )
+        _, res_recover, recovered = self._run(recipe_a, t_recover, 'a-recovers')
+        outs = self._tool_outputs(recovered)
+        for _, out in outs[:3]:
+            self.assertIn('tool unavailable', out['error'])
+        self.assertEqual(t_recover.requests[3]['input'][-1]['type'], 'custom_tool_call_output')
+        self.assertEqual(res_recover['completion']['selection_source'], 'explicit_submission')
+        self.assertEqual(res_recover['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
+
+        malformed = fn_call('bad', 'exec_command', {})
+        malformed['namespace'] = 7
+        _, res_bad, _ = self._run(recipe_a, Scripted(response(CONTINUATION, malformed)), 'a-malformed')
+        self.assertEqual(res_bad['completion']['learner_stop_reason'], 'invalid_response')
 
         # End-to-end fallback freeze: preserves V1 across trailing crasher & untested WIP
         recipe_short = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12}))
@@ -574,6 +601,11 @@ class ProgressiveABQualification(unittest.TestCase):
             'while not resp_p.exists(): time.sleep(0.005)\n'
             'reply = json.loads(resp_p.read_text())\n'
             'assert reply["ok"] is False and "operation unavailable" in reply["error"]\n'
+            'try:\n'
+            '    lab.test(train=[1], decisions=5, workers=2)\n'
+            '    raise AssertionError("study tests must use one worker")\n'
+            'except RuntimeError as e:\n'
+            '    assert "workers" in str(e)\n'
             'print("broker_denied_interactive_and_history_ok")\n',
         ])
         shell_dir_reject = shlex.join([

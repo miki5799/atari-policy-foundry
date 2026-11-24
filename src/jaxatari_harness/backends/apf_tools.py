@@ -410,7 +410,7 @@ class APFPolicyToolSurface:
                 return _error_reply(str(error), code='invalid_arguments')
         builder = broker_builders.get(name)
         if builder is None:
-            return _error_reply('unknown tool: ' + str(name), code='unknown_tool')
+            return _error_reply('tool unavailable: ' + str(name), code='unavailable_tool')
         try:
             request, default_error, ok_status = builder(arguments)
         except ValueError as error:

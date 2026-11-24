@@ -145,16 +145,21 @@ def route(learner_profile, provider=None):
     return HTTPS_ROUTE if provider is not None else CODEX_ROUTE
 
 
+CUSTOM_CALL = 'custom_tool_call:'
+
+
 def _tool_call(item, codex, standard=False, allowed_tools=None):
     """(name, payload) of one function call."""
     arguments = item.get('arguments')
     if allowed_tools is not None:
         allowed_namespaces = (None,) if standard else (None, 'functions')
-        if item.get('name') not in allowed_tools or item.get('namespace') not in allowed_namespaces:
-            raise InvalidResponse('Invalid or nonserial function call')
         if '\x00' in arguments:
             raise InvalidResponse('Invalid function arguments')
-        return item['name'], arguments
+        name, namespace = item.get('name'), item.get('namespace')
+        if not isinstance(name, str) or not name or not isinstance(namespace, (str, type(None))):
+            raise InvalidResponse('Invalid or nonserial function call')
+        # A qualified name never matches an allowed tool, so the call is answered as unavailable.
+        return name if namespace in allowed_namespaces else f'{namespace}.{name}', arguments
     if codex == 'code':
         from .code_mode import CALLS
         namespace = item.get('namespace')
@@ -179,7 +184,8 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
     or 'code' (`codex-0.160`); `standard` selects standard Responses semantics for
     OpenAI-compatible gateways (non-encrypted reasoning items, flat function tools including
     JSON `apply_patch`, and multiple calls per response executed serially). When `allowed_tools`
-    is provided, only direct `function_call` items matching that explicit allowlist are admitted."""
+    is provided, well-formed calls outside it are returned too; the caller answers them as
+    unavailable. Freeform calls then carry the `CUSTOM_CALL` prefix and match no tool."""
     items = response.get('output')
     if not isinstance(items, list) or not items:
         raise InvalidResponse('Completed response requires output items')
@@ -224,6 +230,14 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
                 raise InvalidResponse('Invalid or nonserial custom tool call')
             seen_ids.add(call_id)
             actions.append((call_id, item['name'], text))
+        elif kind == 'custom_tool_call' and allowed_tools is not None:
+            call_id, name, text = item.get('call_id'), item.get('name'), item.get('input')
+            if ((actions and not standard) or item.get('status', 'completed') != 'completed'
+                    or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
+                    or call_id in seen_ids or not isinstance(name, str) or not name or not isinstance(text, str)):
+                raise InvalidResponse('Invalid or nonserial custom tool call')
+            seen_ids.add(call_id)
+            actions.append((call_id, CUSTOM_CALL + name, text))
         else:
             raise InvalidResponse('Unexpected output item type')
     return items, actions

@@ -180,8 +180,8 @@ def document(contract):
         if scope:
             lines.append(scope)
         if contract.get('selection') == 'submitted-or-last-tested':
-            lines.append('Explicit submission of a valid policy is authoritative. If learning ends normally '
-                         'without explicit submission, the supervisor falls back to the last candidate that '
+            lines.append('Explicit submission is final and authoritative. If learning ends for any reason '
+                         'without a submission, the supervisor falls back to the last candidate that '
                          'completed at least one scoring-eligible episode in a policy test (valid_n >= 1); '
                          'untested files and zero-completed-episode tests are not promoted. Measured test '
                          'prefixes and actual frame use are retained.')

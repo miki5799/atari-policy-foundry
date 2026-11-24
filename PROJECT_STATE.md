@@ -66,6 +66,14 @@ that uses each of these qualifies it.
   evaluation transfer option (`evaluation.upstream_commit`); a policy is now
   evaluable only on the simulator commit it learned with. Restoring transfer
   for modified-game studies is a pending scope decision.
+- **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
+  shell). One smoke run per arm qualified the pipeline at `f021a012`; later
+  learner-visible changes (recoverable unavailable tools, policy error types,
+  fallback wording, one test worker) are only checked offline. Not exercised live:
+  Validation, fallback and the context limit. Open before the study: how context
+  exhaustion counts. It is a resource limit of learner and harness, not an
+  external failure, but currently ends as `learner_failed`; decide together with
+  compaction (PR #43).
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
@@ -113,10 +121,7 @@ the old interpreter, see above).
   before 17 November) listed statements in living documents that did not match
   the code at `23f02191`. Not re-checked since; guide chapters 01, 03 and 06
   changed after it.
-- **Residue.** The `single-file` freeze path in `policy_bundle.py` (the worker
-  accepts only `python-bundle`; the file ships into every autonomous capsule,
-  so removing the path changes learner-visible bytes and needs a decision),
-  two always-true telemetry checks outside the broker
+- **Residue.** Two always-true telemetry checks outside the broker
   (`capabilities/evaluations.py`, `controllers/search_evaluator.py`), and the
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
   context; no rename decided).

@@ -1,7 +1,7 @@
 """Private JSONL worker for policy_process; run only behind its OS sandbox
 (Seatbelt on macOS, Landlock and seccomp on x86-64 Linux).
 
-A trusted argv value names the policy contract; only python-bundle exists:
+A trusted argv value names the policy contract, python-bundle or single-file:
 make_policy() or Policy() returning an object whose act() yields an action ID or
 action name, with an optional reset().
 The observation contains objects and episode_step only.

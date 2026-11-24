@@ -65,11 +65,8 @@ Erweiterungen als gewöhnlichen, lesbaren Python-Code nachvollziehbar.
 - `RUN.md` and `TOOLS.md` both name `policy.py` or a `policy/` directory; a
   submission needs exactly one of them. `TOOLS.md` also states the limits on
   active test jobs and workers (`Evaluations.MAX_ACTIVE_JOBS`, `WORKERS`).
-- Der Compiler setzt für autonome und Suchrezepte immer `python-bundle`; der
-  isolierte Policy-Worker (`policy_process.py`, `policy_worker.py`) akzeptiert
-  nur dieses Format. Die Policy-Bundlebibliothek enthält weiterhin einen
-  `single-file`-Pfad zum Einfrieren. Sie liegt jeder autonomen Capsule bei, ihre
-  Bytes sind also Teil der Learnersicht; der Pfad ist keine Forschungsoption.
+- Das Policyformat ist keine eigene Option: Radix-Studienprofile verwenden
+  `single-file`, alle anderen Rezepte `python-bundle`.
 - Die Fresh-Option bedeutet neue Train-Starts, keine automatische frische
   Validation und keinen universellen Wiederholungszugang für jedes Angebot.
 - Snapshot, Journal und Quellenmanifeste sind Herkunfts-/Darstellungshilfen;

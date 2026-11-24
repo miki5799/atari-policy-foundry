@@ -8,7 +8,7 @@ import hashlib
 
 from .capsules import render
 
-SPEC_VERSION = 'apf-study-spec-v1'
+SPEC_VERSION = 'apf-study-spec-v2'
 
 NEUTRAL_SYSTEM_INSTRUCTIONS = (
     'You are an autonomous game-policy developer for Atari Policy Foundry.\n'
@@ -87,9 +87,9 @@ def canonical_task_spec(recipe):
         (
             '## Selection and Submission\n\n'
             '- Every structurally admissible policy submitted to a policy test is archived immutably by SHA-256.\n'
-            '- Explicit submission (`submit_policy`) of a valid `policy.py` is authoritative.\n'
+            '- Explicit submission (`submit_policy`) of a valid `policy.py` is final and authoritative.\n'
             '- You may return to an earlier candidate by writing its source to `policy.py` and submitting it.\n'
-            '- If learning ends normally without explicit submission, the supervisor falls back to the last '
+            '- If learning ends for any reason without a submission, the supervisor falls back to the last '
             'candidate that completed at least one scoring-eligible episode in a policy test (`valid_n >= 1`). '
             'Untested files and tests with zero completed episodes (such as runtime crashes, cancellations, '
             'or budget-exhausted zero-episode tests) are never promoted.'

@@ -320,13 +320,15 @@ class Agent:
                             raise ValueError('radix harness tool runtime changed')
                         if self.mode == 'code':
                             reason, delivered = self._code(name, payload, call_id, attempt, transcript, caller)
-                        elif self.mode == 'surface' and name in tool_surface.names:
+                        elif self.mode == 'surface' and (name in tool_surface.names or name not in allowed_tools):
+                            # The surface answers unavailable tools with an error and runs nothing.
                             reason, delivered = self._surface(tool_surface, name, payload, call_id, attempt, transcript, caller)
                         else:
                             reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
                         if reason is not None:
                             break
-                        custom = (name == code_mode.PUBLIC_TOOL_NAME) or (name == 'apply_patch' and not self.standard)
+                        custom = (name.startswith(context.CUSTOM_CALL) if self.mode == 'surface' else
+                                  name == code_mode.PUBLIC_TOOL_NAME or (name == 'apply_patch' and not self.standard))
                         kind = 'custom_tool_call_output' if custom else 'function_call_output'
                         history.append({'type': kind, 'call_id': call_id, 'output': delivered})
                     if reason is not None:

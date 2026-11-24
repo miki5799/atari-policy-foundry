@@ -12,6 +12,7 @@ import secrets
 import threading
 import time
 
+from ..policies.policy_process import PolicyError
 from ..scoring import score_panel, start_conditions
 from .experiments import ExperimentError, integer
 
@@ -31,6 +32,10 @@ class Evaluations:
         self.messages = queue.Queue(maxsize=self.WORKERS)
         self.jobs = {}
         self.closed = False
+        # Study profiles share one worker, so shell clients gain no test parallelism, and
+        # report how a policy failed.
+        self.study = broker.contract.get("information_projection") == "study-v1"
+        self.max_workers = 1 if self.study else self.WORKERS
 
     def plan(self, req, *, synchronous=False):
         if set(req) - {"op", "method", "source", "fold", "seeds", "episodes", "max_decisions", "workers"}:
@@ -49,7 +54,7 @@ class Evaluations:
             limit = frames // 4
             if "max_decisions" in req and (type(req["max_decisions"]) is not int or req["max_decisions"] != limit):
                 raise ExperimentError("policy test uses the declared fixed frame horizon")
-        workers = integer(req.get("workers", 1 if synchronous else self.WORKERS), "evaluation workers", 1, self.WORKERS)
+        workers = integer(req.get("workers", 1 if synchronous else self.WORKERS), "evaluation workers", 1, self.max_workers)
         return selection, limit, workers
 
     def submit(self, req, request_id, *, synchronous=False):
@@ -75,8 +80,9 @@ class Evaluations:
         try:
             validator = self.policy_factory(source)
             validator.reset()
-        except Exception:
-            raise ExperimentError("isolated policy initialization/reset failed; zero frames reserved") from None
+        except Exception as exc:
+            detail = ": " + exc.describe() if self.study and isinstance(exc, PolicyError) else ""
+            raise ExperimentError("isolated policy initialization/reset failed; zero frames reserved" + detail) from None
         finally:
             if validator is not None:
                 validator.close()
@@ -197,6 +203,8 @@ class Evaluations:
         except BaseException as exc:
             # Fixed messages only. Do not leak simulator paths or source diagnostics.
             message = str(exc) if isinstance(exc, ExperimentError) else "isolated policy or environment execution failed"
+            if self.study and isinstance(exc, PolicyError):
+                message = exc.describe()
             if rt is not None:
                 result.update(**rt.startup, native_frames=rt.total_native_frames)
             result.update(status="cancelled" if isinstance(exc, EvaluationInterrupted) else "failed",
