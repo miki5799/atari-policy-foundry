@@ -8,10 +8,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import stat
 import tempfile
 
-from ..policies.policy_bundle import MAX_SOURCE_BYTES
+from ..policies.policy_bundle import MAX_SOURCE_BYTES, _read_source as read_policy_source
 
 
 def _json_text(value):
@@ -233,22 +232,11 @@ class APFPolicyToolSurface:
     def _read_source(self):
         target = self._policy_path()
         try:
-            fd = os.open(target, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            data = read_policy_source(target)
         except FileNotFoundError:
             return None
         except OSError as error:
-            raise ValueError('cannot read policy.py: ' + error.strerror) from None
-        with os.fdopen(fd, 'rb') as stream:
-            before = os.fstat(stream.fileno())
-            if not stat.S_ISREG(before.st_mode):
-                raise ValueError('policy.py must be a regular file')
-            if before.st_size > MAX_SOURCE_BYTES:
-                raise ValueError(f'policy.py exceeds {MAX_SOURCE_BYTES} byte limit')
-            data = stream.read(MAX_SOURCE_BYTES + 1)
-            after = os.fstat(stream.fileno())
-        if (before.st_size != len(data) or before.st_size != after.st_size
-                or before.st_mtime_ns != after.st_mtime_ns):
-            raise ValueError('policy.py changed while being read')
+            raise ValueError('cannot read policy.py: ' + (error.strerror or str(error))) from None
         try:
             return data.decode('utf-8')
         except UnicodeDecodeError:

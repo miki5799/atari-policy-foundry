@@ -44,7 +44,7 @@ class PolicyTestFeedback:
             if op == 'status':
                 return {'ok': True, 'result': broker.public_status()}
             if op == 'evaluate':
-                public = project_study_panel(result, self.histories, broker.public_status())
+                public = project_panel(result, self.histories, study=True, budget=broker.public_status())
                 return {'ok': True, 'result': public}
             if op == 'experiment':
                 if request.get('method') == 'history':
@@ -89,42 +89,12 @@ def project_history(result):
     return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
 
 
-def project_panel(result, histories):
-    """Allow only declared scalar fields and optionally recorded history."""
-    rows = []
-    for index, row in enumerate(result.get("episodes", []), 1):
-        eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
-        observed = row.get("observed_prefix_return")
-        item = {"episode": index, "status": row["status"], "scoring_eligible": eligible,
-                "return": observed if _number(observed) else None,
-                "return_scope": row["return_scope"]}
-        if eligible:
-            item["episode_end"] = row["episode_end"] if row["episode_end"] in {"natural", "horizon"} else "unknown"
-        for key in ("decisions", "native_frames"):
-            if type(row.get(key)) is int:
-                item[key] = row[key]
-        if histories is not None and isinstance(row.get("history"), str):
-            histories.add(row["history"])
-            item["history"] = row["history"]
-        if histories is not None:
-            item.update({key: row[key] for key in START_FIELDS if key in row})
-        rows.append(item)
-    scoring = result["scoring"]
-    complete = scoring["status"] == "complete" and _number(scoring["primary_mean"])
-    return {"policy_sha256": result["policy_sha256"], "status": result["status"], "episodes": rows,
-            "scoring": {"metric": scoring["metric"], "frames": scoring["frames"], "status": "complete" if complete else "incomplete",
-                        "primary_mean": scoring["primary_mean"] if complete else None,
-                        "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]}}
-
-
-def project_study_panel(result, histories, budget):
-    """Versioned `study-v1` test projection: identical permitted fields across A/B/C/D.
-
-    Train episodes disclose their declared Train start ID (`seed`); protected Validation
-    episodes retain 1-based episode index only so validation seed numbers stay private.
-    """
-    fold = result["fold"]
-    expose_seed = (fold == "train")
+def project_panel(result, histories, *, study=False, budget=None):
+    """Allow only declared scalar fields, optional history handles, and study-v1 additions."""
+    fold = result.get("fold")
+    expose_seed = study and fold == "train"
+    include_history = study or histories is not None
+    int_keys = ("decisions", "native_frames", "policy_native_frames") if study else ("decisions", "native_frames")
     rows = []
     for index, row in enumerate(result.get("episodes", []), 1):
         eligible = row.get("scoring_eligible") is True and _number(row.get("bounded_return"))
@@ -136,21 +106,24 @@ def project_study_panel(result, histories, budget):
             item["seed"] = row["seed"]
         if eligible:
             item["episode_end"] = row["episode_end"] if row["episode_end"] in {"natural", "horizon"} else "unknown"
-        for key in ("decisions", "native_frames", "policy_native_frames"):
+        for key in int_keys:
             if type(row.get(key)) is int:
                 item[key] = row[key]
-        if isinstance(row.get("history"), str):
+        if include_history and isinstance(row.get("history"), str):
             histories.add(row["history"])
             item["history"] = row["history"]
-        item.update({key: row[key] for key in START_FIELDS if key in row})
+        if include_history:
+            item.update({key: row[key] for key in START_FIELDS if key in row})
         rows.append(item)
     scoring = result["scoring"]
     complete = scoring["status"] == "complete" and _number(scoring["primary_mean"])
-    return {"fold": fold, "policy_sha256": result["policy_sha256"], "status": result["status"],
-            "max_decisions": result.get("max_decisions"),
-            "episodes": rows,
-            "scoring": {"metric": scoring["metric"], "frames": scoring["frames"],
-                        "status": "complete" if complete else "incomplete",
-                        "primary_mean": scoring["primary_mean"] if complete else None,
-                        "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]},
-            "budget": budget}
+    projected = {
+        "policy_sha256": result["policy_sha256"], "status": result["status"], "episodes": rows,
+        "scoring": {"metric": scoring["metric"], "frames": scoring["frames"],
+                    "status": "complete" if complete else "incomplete",
+                    "primary_mean": scoring["primary_mean"] if complete else None,
+                    "valid_n": scoring["valid_n"], "planned_denominator": scoring["planned_denominator"]},
+    }
+    if study:
+        return {"fold": fold, **projected, "max_decisions": result.get("max_decisions"), "budget": budget}
+    return projected

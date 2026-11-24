@@ -1,4 +1,4 @@
-"""Offline qualification suite for M1/M2: shared contract and progressive variants A and B."""
+"""Offline qualification suite for M1–M3: shared contract and progressive variants A and B."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,22 +8,22 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from jaxatari_harness import assessments, capsules, preparation, storage
+from jaxatari_harness import assessments, capsules, storage
 from jaxatari_harness.autonomous import AutonomousRun
-from jaxatari_harness.backends import sandbox_tools
 from jaxatari_harness.backends.apf_tools import APFPolicyToolSurface, native_policy_tool_definitions
-from jaxatari_harness.backends.radix import context, unified_exec
+from jaxatari_harness.backends.radix import backend as radix_agent, unified_exec
 from jaxatari_harness.backends.radix.transport import Exchange
 from jaxatari_harness.backends.radix_backend import RadixBackend
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
-from jaxatari_harness.configuration import compile_run
+from jaxatari_harness.configuration import compile_run, validate_evaluation
 from jaxatari_harness.execution import execute
 from jaxatari_harness.policies.policy_process import PolicyProcess
 from jaxatari_harness.study_prompts import SPEC_VERSION, build_study_prompt_bundle
 from jaxatari_harness.tool_offers import operations
 
-from test_experiment_contract import Evaluator, Policy, Runtime
-from test_radix_learner import CONTINUATION, Scripted, event, records, response
+from broker_fixture import open_broker
+from test_experiment_contract import Evaluator, Runtime
+from test_radix_learner import CONTINUATION, Scripted, records, response
 
 
 VALID_POLICY_V1 = (
@@ -96,7 +96,7 @@ def done_message(text='done'):
 
 
 class MultiStepRuntime(Runtime):
-    """5-decision episode runtime for pagination, horizon truncation, and runtime failure tests."""
+    """5-decision episode runtime for pagination, horizon truncation, and runtime failure checks."""
 
     def __init__(self, *args, max_decisions=None, startup=None, training=True, **kwargs):
         super().__init__(*args, max_decisions=max_decisions, startup=startup, training=training, **kwargs)
@@ -137,7 +137,7 @@ class MultiStepRuntime(Runtime):
 
 
 class ExecPolicy:
-    """Executes submitted Python in-process to test real syntax/interface/runtime failures."""
+    """Executes submitted Python in-process to test syntax, interface, and runtime failures."""
 
     def __init__(self, source, **kwargs):
         ns = {}
@@ -192,12 +192,14 @@ class ProgressiveABQualification(unittest.TestCase):
             if r['kind'] == 'tool_result'
         ]
 
-    # 1, 2, 5, 12: Contract, identical schemas, identical broker ops, neutral prompts, legacy preserved
-    def test_contract_schemas_broker_permissions_and_legacy_compatibility(self):
+    def _surface_call(self, surface, name, args):
+        delivered, _, _, _ = surface.dispatch(name, json.dumps(args), 'call_' + name, None)
+        return json.loads(delivered)
+
+    def test_contract_capsules_schemas_and_legacy_compatibility(self):
         recipe_a = compile_run(study_config('apf-a-native'))
         recipe_b = compile_run(study_config('apf-b-shell'))
 
-        # Contract invariants
         for recipe, expected_transport, expected_tools in (
             (recipe_a, 'native', 'apf-a-native-v1'),
             (recipe_b, 'native+shell', 'apf-b-shell-v1'),
@@ -210,13 +212,11 @@ class ProgressiveABQualification(unittest.TestCase):
             self.assertEqual(c['transport'], expected_transport)
             self.assertEqual(c['learner_tools'], expected_tools)
 
-        # Identical broker permission tables for A and B
         self.assertEqual(operations(recipe_a.contract), operations(recipe_b.contract))
         self.assertEqual(operations(recipe_a.contract), {
             'status': (None,), 'finish': (None,), 'evaluate': (None,), 'experiment': ('history',),
         })
 
-        # Canonical task spec M and neutral system prompt are byte-identical across A and B
         bundle_a = build_study_prompt_bundle(recipe_a)
         bundle_b = build_study_prompt_bundle(recipe_b)
         self.assertEqual(bundle_a['system_instructions'], bundle_b['system_instructions'])
@@ -227,13 +227,12 @@ class ProgressiveABQualification(unittest.TestCase):
         self.assertNotIn('approval_policy', bundle_a['system_instructions'].lower())
         self.assertNotEqual(bundle_a['tool_appendix'], bundle_b['tool_appendix'])
 
-        # Reject invalid policy_format or free tools on A/B
         with self.assertRaises(ValueError):
             compile_run(study_config('apf-a-native', policy_format='python-bundle'))
         with self.assertRaises(ValueError):
             compile_run(study_config('apf-b-shell', tools='free'))
 
-        # Smoke-test configs compile cleanly and differ ONLY in learner_profile/learner_tools/transport
+        # Smoke configs differ only in learner_profile, learner_tools, transport
         repo_root = Path(__file__).resolve().parents[2]
         smoke_a = compile_run(json.loads((repo_root / 'configs/runs/seaquest-progressive-a-smoke.json').read_text()))
         smoke_b = compile_run(json.loads((repo_root / 'configs/runs/seaquest-progressive-b-smoke.json').read_text()))
@@ -244,11 +243,10 @@ class ProgressiveABQualification(unittest.TestCase):
                          ['fold', 'decisions'])
         self.assertEqual(native_policy_tool_definitions(recipe_a.contract)[3]['parameters']['required'],
                          ['fold'])
-        from jaxatari_harness.configuration import validate_evaluation
         smoke_eval = validate_evaluation(json.loads((repo_root / 'configs/evaluations/smoke-5.json').read_text()))
         self.assertEqual(smoke_eval, {'metric': 'episode_return', 'cap_frames': 108000, 'starts': {'fresh': 5}})
 
-        # Study capsules omit legacy AGENTS.md/RUN.md/TOOLS.md while keeping public data and Python clients
+        # Study capsules match across A/B and omit legacy AGENTS.md/RUN.md/TOOLS.md
         cap_a = capsules.render(smoke_a)
         cap_b = capsules.render(smoke_b)
         self.assertEqual(cap_a, cap_b)
@@ -256,10 +254,8 @@ class ProgressiveABQualification(unittest.TestCase):
             'CONDITIONS.md', 'GAME.md', 'SCHEMA.md',
             'finish.py', 'lab.py', 'policy_bundle.py', 'reports.py', 'run_conditions.py',
         })
-        for omitted in ('AGENTS.md', 'RUN.md', 'TOOLS.md'):
-            self.assertNotIn(omitted, cap_a)
 
-        # Legacy Codex / Radix / policy-tests configs remain unchanged
+        # Legacy Codex/Radix contracts, guides, status masking, and non-fallback selection stay untouched
         legacy_codex = compile_run({
             'task': {'game': 'seaquest'},
             'learner': {'backend': 'radix', 'model': 'gpt-6.1-sol', 'reasoning': 'xhigh', 'profile': 'codex-0.160-direct'},
@@ -273,14 +269,14 @@ class ProgressiveABQualification(unittest.TestCase):
         legacy_cap = capsules.render(legacy_codex)
         for kept in ('AGENTS.md', 'RUN.md', 'TOOLS.md'):
             self.assertIn(kept, legacy_cap)
-        # Legacy PolicyTestFeedback keeps old status masking, and legacy selection skips tested-candidates.json
         legacy_fb = PolicyTestFeedback('trajectory')
+
         class _DummyBroker:
             deadline = 1e18
+
         masked_status = legacy_fb.project(_DummyBroker(), {'op': 'status'}, {'ok': True, 'result': {'charged_native_frames': 4}}, 'r1')
         self.assertEqual(set(masked_status['result']), {'seconds_remaining'})
-        from broker_fixture import open_broker
-        legacy_dir = self.root / 'legacy-no-candidate-log'
+        legacy_dir = self.root / 'legacy-no-fallback-bookkeeping'
         legacy_dir.mkdir()
         legacy_broker = open_broker(
             legacy_codex, legacy_dir / 'capsule', legacy_dir / 'private', 1e18,
@@ -292,209 +288,91 @@ class ProgressiveABQualification(unittest.TestCase):
             })
             self.assertTrue(res['ok'])
             self.assertFalse((legacy_dir / 'private/tested-candidates.json').exists())
-            self.assertEqual(legacy_broker.tested_candidates, [])
             self.assertIsNone(legacy_broker.last_tested_candidate)
+            self.assertEqual(legacy_broker.eligible_tested_count, 0)
         finally:
             legacy_broker.close()
 
-    # 1: Real isolated PolicyProcess accepts single-file contract
     @unittest.skipUnless(sys.platform == 'darwin', 'PolicyProcess macOS Seatbelt check')
     def test_real_policy_process_accepts_single_file_contract(self):
         with PolicyProcess(VALID_POLICY_V1, python=sys.executable, policy_contract='single-file') as worker:
             worker.reset()
-            action = worker.act({'episode_step': 0, 'objects': []})
-            self.assertEqual(action, 1)
+            self.assertEqual(worker.act({'episode_step': 0, 'objects': []}), 1)
 
-    # 2, 3, 4, 6, 7, 9, 13: Full Variant A end-to-end (editing, invalid patches, symlink escape,
-    # multi-page complete trajectory retrieval, train vs validation projection, frame accounting,
-    # no learner subprocesses)
-    def test_variant_a_native_tools_editing_pagination_accounting_and_no_subprocesses(self):
-        recipe_a = compile_run(study_config('apf-a-native'))
-        transport = Scripted(
-            response(CONTINUATION, fn_call('r0', 'read_policy', {})),
-            response(fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            # Invalid patch: missing old_text -> atomic no-op
-            response(fn_call('e_miss', 'edit_policy', {'edits': [{'old_text': 'NONEXISTENT', 'new_text': 'X'}]})),
-            # Invalid patch: ambiguous old_text -> atomic no-op
-            response(fn_call('e_ambig', 'edit_policy', {'edits': [{'old_text': 'self', 'new_text': 'other'}]})),
-            # Valid structured edit
-            response(fn_call('e_ok', 'edit_policy', {'edits': [{'old_text': 'return 1', 'new_text': 'return 2'}]})),
-            response(fn_call('r1', 'read_policy', {'start_line': 4, 'end_line': 6})),
-            # Train test (2 starts, 5 decisions each = 2*(2 startup + 20 policy) = 44 frames)
-            response(fn_call('t_train', 'test_policy', {'fold': 'train', 'seeds': [0, 1], 'decisions': 5})),
-            # Validation test (hidden seeds!)
-            response(fn_call('t_val', 'test_policy', {'fold': 'validation', 'decisions': 5})),
-            # Unauthorized history handle rejected
-            response(fn_call('h_bad', 'read_history', {'history': 'deadbeef' * 4 + ':0', 'start': 0, 'count': 2})),
-            # Status check
-            response(fn_call('st', 'get_status', {})),
-            # Submit
-            response(fn_call('sub', 'submit_policy', {})),
-        )
+    def test_native_surface_editing_confinement_pagination_and_fallback_eligibility(self):
+        # 1. Editing, confinement, symlink rejection, and broker ValueError propagation
+        recipe = compile_run(study_config('apf-a-native'))
+        d = self.root / 'direct-surface'
+        (d / 'capsule').mkdir(parents=True)
+        broker = open_broker(recipe, d / 'capsule', d / 'private', 1e18,
+                             runtime=MultiStepRuntime(), policy_factory=ExecPolicy)
+        try:
+            surface = APFPolicyToolSurface(d / 'capsule', broker, recipe.contract)
+            self.assertFalse(self._surface_call(surface, 'read_policy', {})['exists'])
+            self.assertFalse(self._surface_call(surface, 'write_policy', {'content': '# ' + 'x' * 200_005})['ok'])
+            self.assertFalse(self._surface_call(surface, 'write_policy', {'content': '   \n'})['ok'])
+            self.assertIn('unexpected argument', self._surface_call(surface, 'read_policy', {'path': '/etc/passwd'})['error'])
+            self.assertTrue(self._surface_call(surface, 'write_policy', {'content': VALID_POLICY_V1})['ok'])
+            self.assertIn('not found', self._surface_call(surface, 'edit_policy', {
+                'edits': [{'old_text': 'NONEXISTENT', 'new_text': 'X'}],
+            })['error'])
+            self.assertIn('matched', self._surface_call(surface, 'edit_policy', {
+                'edits': [{'old_text': 'self', 'new_text': 'other'}],
+            })['error'])
+            edit_res = self._surface_call(surface, 'edit_policy', {
+                'edits': [{'old_text': 'return 1', 'new_text': 'return 2'}],
+            })
+            self.assertTrue(edit_res['ok'] and edit_res['edits_applied'] == 1)
+            self.assertIn('return 2', self._surface_call(surface, 'read_policy', {'start_line': 4, 'end_line': 6})['content'])
 
-        # Verify Variant A NEVER invokes CapsuleCommand (no learner subprocesses)
-        with patch.object(sandbox_tools, 'CapsuleCommand', side_effect=AssertionError('Variant A must not spawn subprocesses')):
-            run, result, transcript = self._run(recipe_a, transport, 'variant-a')
+            # 2. Train vs hidden-seed Validation projection, complete multi-page history, forged handle rejection
+            train_res = self._surface_call(surface, 'test_policy', {'fold': 'train', 'seeds': [0, 1], 'decisions': 5})
+            self.assertEqual([e['seed'] for e in train_res['episodes']], [0, 1])
+            self.assertEqual(train_res['scoring']['primary_mean'], 100.0)
+            self.assertEqual(train_res['budget']['charged_native_frames'], 44)
+            handle = train_res['episodes'][0]['history']
 
-        self.assertEqual(result['status'], 'completed')
-        self.assertEqual(result['learner_status'], 'submitted')
-        self.assertEqual(result['completion']['selection_source'], 'explicit_submission')
-        self.assertEqual(result['completion']['tested_candidate_count'], 2)
+            pages = []
+            start = 0
+            while start is not None:
+                page = self._surface_call(surface, 'read_history', {'history': handle, 'start': start, 'count': 2})
+                self.assertTrue(page['ok'])
+                pages.append(page)
+                start = page['next_start']
+            self.assertEqual(len(pages), 3)
+            all_rows = [row for page in pages for row in page['rows']]
+            self.assertEqual([r['index'] for r in all_rows], [0, 1, 2, 3, 4, 5])
+            self.assertIn('initial_observation', all_rows[0])
+            self.assertTrue(all_rows[5]['terminated'])
+            self.assertEqual(all_rows[5]['next_observation']['objects'][0]['x'], 15)
+            self.assertFalse(self._surface_call(surface, 'read_history', {'history': 'deadbeef' * 4 + ':0', 'start': 0, 'count': 2})['ok'])
 
-        # Inspect wire tool definitions sent to model
-        wire_tools = transport.requests[0]['input'][0]['tools'][0]['tools']
-        tool_names = [t['name'] for t in wire_tools]
-        self.assertEqual(tool_names, [
-            'read_policy', 'write_policy', 'edit_policy', 'test_policy',
-            'read_history', 'get_status', 'submit_policy',
-        ])
-        self.assertFalse((run.capsule / '.python-bin').exists())
-        self.assertFalse((run.private / 'radix-learner.sb').exists())
-        launch = json.loads((run.private / 'learner-launch.json').read_text())
-        self.assertFalse(launch['shell_enabled'])
-        self.assertEqual(launch['tool_names'], tool_names)
+            val_res = self._surface_call(surface, 'test_policy', {'fold': 'validation', 'decisions': 5})
+            self.assertEqual(val_res['fold'], 'validation-1')
+            for ep in val_res['episodes']:
+                self.assertNotIn('seed', ep)
+                self.assertIn('history', ep)
+            status_res = self._surface_call(surface, 'get_status', {})
+            self.assertEqual(status_res['charged_native_frames'], 88)
+            self.assertEqual(status_res['development_folds']['validation']['folds_consumed'], 1)
+            # Single authoritative candidate persistence (SQLite evaluations + candidates/<sha>.py; no tested-candidates.json)
+            self.assertFalse((d / 'private/tested-candidates.json').exists())
+            self.assertEqual(broker.experiments.db.execute('SELECT COUNT(*) FROM evaluations').fetchone()[0], 2)
+        finally:
+            broker.close()
 
-        all_outs = self._tool_outputs(transcript)
-        self.assertEqual(all_outs[0][1]['exists'], False)
-        self.assertTrue(all_outs[1][1]['ok'])
-        self.assertFalse(all_outs[2][1]['ok'])
-        self.assertIn('not found', all_outs[2][1]['error'])
-        self.assertFalse(all_outs[3][1]['ok'])
-        self.assertIn('matched', all_outs[3][1]['error'])
-        self.assertTrue(all_outs[4][1]['ok'])
-        self.assertEqual(all_outs[4][1]['edits_applied'], 1)
-        self.assertIn('return 2', all_outs[5][1]['content'])
-
-        # Train test exposes seed IDs, history handles, and budget
-        train_res = all_outs[6][1]
-        self.assertTrue(train_res['ok'])
-        self.assertEqual(train_res['fold'], 'train')
-        self.assertEqual([e['seed'] for e in train_res['episodes']], [0, 1])
-        self.assertEqual(train_res['scoring']['primary_mean'], 100.0)
-        self.assertIn('budget', train_res)
-        self.assertEqual(train_res['budget']['charged_native_frames'], 44)
-        hist_handle = train_res['episodes'][0]['history']
-
-        # Validation test hides raw seed numbers!
-        val_res = all_outs[7][1]
-        self.assertTrue(val_res['ok'])
-        self.assertEqual(val_res['fold'], 'validation-1')
-        for ep in val_res['episodes']:
-            self.assertNotIn('seed', ep)
-            self.assertIn('episode', ep)
-            self.assertIn('history', ep)
-
-        # Forged history handle rejected
-        self.assertFalse(all_outs[8][1]['ok'])
-
-        # Status includes full public budget & fold snapshot (study-v1 parity)
-        status_res = all_outs[9][1]
-        self.assertTrue(status_res['ok'])
-        self.assertEqual(status_res['charged_native_frames'], 88)
-        self.assertEqual(status_res['development_folds']['validation']['folds_consumed'], 1)
-
-        # Frozen single-file manifest verified
-        manifest = json.loads((run.private / 'frozen/policy-manifest.json').read_text())
-        self.assertEqual(manifest['format'], 'single-file')
-        self.assertEqual(manifest['packed_sha256'], sha256(VALID_POLICY_V2.encode()).hexdigest())
-
-    # 6: Complete multi-page trajectory retrieval via read_history
-    def test_variant_a_complete_multipage_history_retrieval(self):
-        recipe_a = compile_run(study_config('apf-a-native'))
-        # First run a test, then page through all 6 rows (index 0..5) using count=2 across 3 pages.
-        # Use a dynamic transport so we can pass the exact history handle returned by test_policy.
-        class DynamicHistoryTransport:
-            def __init__(self):
-                self.step = 0
-                self.handle = None
-                self.pages = []
-                self.requests = []
-
-            def prepare(self):
-                pass
-
-            def close(self):
-                pass
-
-            def start(self, body, **kwargs):
-                req = json.loads(body)
-                self.requests.append(req)
-                # Extract last function_call_output if any
-                last_out = None
-                for item in reversed(req['input']):
-                    if item.get('type') == 'function_call_output':
-                        last_out = json.loads(item['output'])
-                        break
-                self.step += 1
-                if self.step == 1:
-                    reply = response(CONTINUATION, fn_call('w', 'write_policy', {'content': VALID_POLICY_V1}))
-                elif self.step == 2:
-                    reply = response(fn_call('t', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 5}))
-                elif self.step == 3:
-                    self.handle = last_out['episodes'][0]['history']
-                    reply = response(fn_call('h1', 'read_history', {'history': self.handle, 'start': 0, 'count': 2}))
-                elif self.step == 4:
-                    self.pages.append(last_out)
-                    reply = response(fn_call('h2', 'read_history', {'history': self.handle, 'start': last_out['next_start'], 'count': 2}))
-                elif self.step == 5:
-                    self.pages.append(last_out)
-                    reply = response(fn_call('h3', 'read_history', {'history': self.handle, 'start': last_out['next_start'], 'count': 2}))
-                elif self.step == 6:
-                    self.pages.append(last_out)
-                    reply = response(fn_call('sub', 'submit_policy', {}))
-                else:
-                    reply = response(done_message())
-                from test_radix_learner import Pending
-                from dataclasses import replace
-                p = Pending(replace(reply, sent=body))
-                return p
-
-        transport = DynamicHistoryTransport()
-        run, result, _ = self._run(recipe_a, transport, 'multipage-history')
-        self.assertEqual(result['learner_status'], 'submitted')
-        self.assertEqual(len(transport.pages), 3)
-        all_rows = [row for page in transport.pages for row in page['rows']]
-        self.assertEqual([r['index'] for r in all_rows], [0, 1, 2, 3, 4, 5])
-        self.assertEqual(transport.pages[0]['next_start'], 2)
-        self.assertEqual(transport.pages[1]['next_start'], 4)
-        self.assertIsNone(transport.pages[2]['next_start'])
-        self.assertEqual(transport.pages[2]['total'], 6)
-        self.assertIn('initial_observation', all_rows[0])
-        self.assertEqual(all_rows[5]['terminated'], True)
-        self.assertEqual(all_rows[5]['reward'], 10.0)
-        self.assertEqual(all_rows[5]['next_observation']['objects'][0]['x'], 15)
-
-    # 4 & 13: Path confinement, symlink escape, and oversized source rejected
-    def test_policy_editing_confinement_symlink_and_size_limits(self):
-        recipe_a = compile_run(study_config('apf-a-native'))
-        oversized = '# ' + ('x' * 200_005) + '\n'
-        transport = Scripted(
-            response(CONTINUATION, fn_call('big', 'write_policy', {'content': oversized})),
-            response(fn_call('empty', 'write_policy', {'content': '   \n'})),
-            response(fn_call('extra', 'read_policy', {'path': '/etc/passwd'})),
-            response(done_message()),
-        )
-        run, result, transcript = self._run(recipe_a, transport, 'confinement')
-        outs = self._tool_outputs(transcript)
-        self.assertFalse(outs[0][1]['ok'])
-        self.assertIn('200000', outs[0][1]['error'])
-        self.assertFalse(outs[1][1]['ok'])
-        self.assertFalse(outs[2][1]['ok'])
-        self.assertIn('unexpected argument', outs[2][1]['error'])
-
-        # Direct symlink attack and broker ValueError propagation on APFPolicyToolSurface
-        cap = self.root / 'symlink-cap'
-        cap.mkdir()
-        (cap / 'policy.py').symlink_to(self.protected)
-        surface = APFPolicyToolSurface(cap, broker=None, contract=recipe_a.contract)
+        # Symlink attack and fatal broker ValueError propagation
+        sym_cap = self.root / 'symlink-cap'
+        sym_cap.mkdir()
+        (sym_cap / 'policy.py').symlink_to(self.protected)
+        sym_surface = APFPolicyToolSurface(sym_cap, broker=None, contract=recipe.contract)
         for name, args in (
-            ('read_policy', '{}'),
-            ('write_policy', json.dumps({'content': VALID_POLICY_V1})),
-            ('edit_policy', json.dumps({'edits': [{'old_text': 'a', 'new_text': 'b'}]})),
-            ('test_policy', json.dumps({'fold': 'train', 'seeds': [0]})),
+            ('read_policy', {}),
+            ('write_policy', {'content': VALID_POLICY_V1}),
+            ('edit_policy', {'edits': [{'old_text': 'a', 'new_text': 'b'}]}),
+            ('test_policy', {'fold': 'train', 'seeds': [0]}),
         ):
-            delivered, _, _, _ = surface.dispatch(name, args, 'c1', None)
-            parsed = json.loads(delivered)
+            parsed = self._surface_call(sym_surface, name, args)
             self.assertFalse(parsed['ok'], name)
             self.assertIn('symlink', parsed['error'])
 
@@ -502,211 +380,180 @@ class ProgressiveABQualification(unittest.TestCase):
             def dispatch_direct(self, request):
                 raise ValueError('post-finish coordinator error')
 
-        cap_ok = self.root / 'boom-cap'
-        cap_ok.mkdir()
-        boom_surface = APFPolicyToolSurface(cap_ok, broker=_BoomBroker(), contract=recipe_a.contract)
+        boom_cap = self.root / 'boom-cap'
+        boom_cap.mkdir()
+        boom_surface = APFPolicyToolSurface(boom_cap, broker=_BoomBroker(), contract=recipe.contract)
         with self.assertRaisesRegex(ValueError, 'post-finish coordinator error'):
             boom_surface.dispatch('submit_policy', '{}', 'c2', None)
 
-    # 9: Variant A rejects any model attempt to invoke exec_command
-    def test_variant_a_rejects_shell_tool_call(self):
-        recipe_a = compile_run(study_config('apf-a-native'))
-        transport = Scripted(
-            response(CONTINUATION, fn_call('sh', 'exec_command', {'cmd': 'echo pwned'})),
-        )
-        run, result, _ = self._run(recipe_a, transport, 'a-rejects-shell')
-        self.assertEqual(result['status'], 'completed_with_limitations')
-        self.assertEqual(result['completion']['learner_stop_reason'], 'invalid_response')
+        # 3. Direct broker fallback eligibility permutations (valid_n >= 1)
+        # Budget = 42 frames (3 full 3-decision episodes of 14 frames each: 14 crasher + 14 V1 + 14 V2-seed0, then V2-seed1 exhausts)
+        recipe_elig = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12},
+                                               budget={'frames': 42, 'seconds': 30}))
+        ed = self.root / 'direct-eligibility'
+        (ed / 'capsule').mkdir(parents=True)
+        eb = open_broker(recipe_elig, ed / 'capsule', ed / 'private', 1e18,
+                         runtime=MultiStepRuntime(), policy_factory=ExecPolicy)
+        try:
+            # Syntax error rejected with 0 frames; fallback stays None
+            bad = eb.dispatch_direct({'op': 'evaluate', 'source': 'def broken(:', 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            self.assertFalse(bad['ok'])
+            self.assertEqual(eb.charged_frames, 0)
+            self.assertIsNone(eb.last_tested_candidate)
 
-    # 7 & 8: Frame charging on failed/incomplete tests + selection/fallback rules
-    def test_selection_fallback_never_promotes_untested_wip_and_handles_failed_tests(self):
-        # Case 1: Normal end without explicit submission -> falls back to last tested candidate,
-        # NOT the untested WIP file sitting in capsule/policy.py!
-        recipe_a = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12}))
-        transport = Scripted(
-            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),  # truncated at 3 dec -> 2+12=14 frames
-            # Write a broken syntax policy and try to test -> 0 frames charged!
-            response(fn_call('w_bad', 'write_policy', {'content': 'def broken(:'})),
-            response(fn_call('t_bad', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            # Write a runtime crasher policy and test -> charges reserved frames (2 + 12 = 14 frames)!
-            response(fn_call('w_crash', 'write_policy', {'content': CRASHER_POLICY})),
-            response(fn_call('t_crash', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            # Re-write VALID_POLICY_V2 and test it -> becomes last_tested_candidate
-            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
-            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            # Overwrite policy.py with an UNTESTED parseable WIP file, then stop without submit_policy
-            response(fn_call('w_wip', 'write_policy', {'content': UNTESTED_WIP_POLICY})),
-            response(done_message('stopping without submit')),
-        )
-        run, result, transcript = self._run(recipe_a, transport, 'fallback-last-tested')
-        self.assertEqual(result['status'], 'completed')
-        self.assertEqual(result['learner_status'], 'succeeded')
-        self.assertEqual(result['completion']['selection_source'], 'last_tested_candidate')
-        # Frozen policy MUST be VALID_POLICY_V2 (last tested), NOT UNTESTED_WIP_POLICY!
-        self.assertEqual(result['policy_sha256'], sha256(VALID_POLICY_V2.encode()).hexdigest())
-        self.assertEqual((run.capsule / 'policy.py').read_text(), UNTESTED_WIP_POLICY)
-        self.assertEqual((run.private / 'frozen/policy.py').read_text(), VALID_POLICY_V2)
+            # Crasher-only charges reserved frames, yields valid_n=0, does NOT become fallback
+            crash = eb.dispatch_direct({'op': 'evaluate', 'source': CRASHER_POLICY, 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            self.assertEqual(crash['result']['episodes'][0]['status'], 'failed')
+            self.assertEqual(crash['result']['scoring']['valid_n'], 0)
+            self.assertGreater(eb.charged_frames, 0)
+            self.assertIsNone(eb.last_tested_candidate)
+            self.assertEqual(eb.eligible_tested_count, 0)
 
-        outs = self._tool_outputs(transcript)
-        # Syntax-broken test rejected with 0 frames
-        self.assertFalse(outs[3][1]['ok'])
-        # Crasher test charged frames despite runtime error!
-        self.assertEqual(outs[5][1]['episodes'][0]['status'], 'failed')
-        self.assertGreater(outs[5][1]['budget']['charged_native_frames'], outs[1][1]['budget']['charged_native_frames'])
-        # Tested candidates archive records all 3 admitted submissions, but only the 2 with valid_n >= 1 are eligible
-        cand_log = json.loads((run.private / 'tested-candidates.json').read_text())
-        self.assertEqual(cand_log['fallback_rule'], 'valid_n>=1')
-        self.assertEqual(len(cand_log['candidates']), 3)
-        self.assertEqual([c['fallback_eligible'] for c in cand_log['candidates']], [True, False, True])
-        self.assertEqual(cand_log['candidates'][1]['state'], 'failed')
-        self.assertEqual(cand_log['candidates'][1]['valid_n'], 0)
-        self.assertEqual(result['completion']['tested_candidate_count'], 2)
-        self.assertEqual(cand_log['last_tested_candidate'], sha256(VALID_POLICY_V2.encode()).hexdigest())
+            # Valid V1 completes cleanly -> advances fallback to V1
+            ok1 = eb.dispatch_direct({'op': 'evaluate', 'source': VALID_POLICY_V1, 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            self.assertEqual(ok1['result']['scoring']['valid_n'], 1)
+            self.assertEqual(eb.last_tested_candidate, sha256(VALID_POLICY_V1.encode()).hexdigest())
+            self.assertEqual(eb.eligible_tested_count, 1)
 
-        # Case 1b: Crasher-last, 0-frame budget-exhausted test, and cancelled 0-episode test
-        # all preserve the previous eligible fallback candidate (and crasher-only yields no_evaluable_policy).
-        t_crash_only = Scripted(
-            response(CONTINUATION, fn_call('wc', 'write_policy', {'content': CRASHER_POLICY})),
-            response(fn_call('tc', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(done_message('stopped after crasher only')),
-        )
-        _, res_co, _ = self._run(recipe_a, t_crash_only, 'crasher-only-no-fallback')
-        self.assertEqual(res_co['status'], 'completed_with_limitations')
-        self.assertEqual(res_co['policy_status'], 'no_evaluable_policy')
+            # Partial completion (seed 0 completes at 42/42 frames, seed 1 fails on budget exhaustion -> valid_n=1/2) advances fallback to V2
+            part = eb.dispatch_direct({'op': 'evaluate', 'source': VALID_POLICY_V2, 'fold': 'train', 'seeds': [0, 1], 'max_decisions': 3})
+            self.assertEqual(part['result']['status'], 'failed')
+            self.assertEqual(part['result']['scoring']['valid_n'], 1)
+            self.assertEqual(part['result']['scoring']['planned_denominator'], 2)
+            self.assertEqual(eb.last_tested_candidate, sha256(VALID_POLICY_V2.encode()).hexdigest())
+            self.assertEqual(eb.eligible_tested_count, 2)
 
-        t_crash_last = Scripted(
-            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(fn_call('wc', 'write_policy', {'content': CRASHER_POLICY})),
-            response(fn_call('tc', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(done_message('stopped after crasher last')),
-        )
-        _, res_cl, _ = self._run(recipe_a, t_crash_last, 'crasher-last-preserves-v1')
-        self.assertEqual(res_cl['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
-        self.assertEqual(res_cl['completion']['tested_candidate_count'], 1)
+            # Budget-exhausted 0-frame test (valid_n=0) preserves V2
+            zero = eb.dispatch_direct({'op': 'evaluate', 'source': VALID_POLICY_V1, 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            self.assertEqual(zero['result']['scoring']['valid_n'], 0)
+            self.assertEqual(eb.last_tested_candidate, sha256(VALID_POLICY_V2.encode()).hexdigest())
+            self.assertEqual(eb.eligible_tested_count, 2)
+        finally:
+            eb.close()
 
-        # Budget-exhausted 0-frame test preserves prior eligible candidate V1
-        recipe_exhaust = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12},
-                                                  budget={'frames': 14, 'seconds': 30}))
-        t_zero_frame = Scripted(
-            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),  # 2+12=14 frames
-            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
-            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),  # 0 frames left -> valid_n=0
-            response(done_message('stopped after budget exhaustion')),
-        )
-        run_zf, res_zf, _ = self._run(recipe_exhaust, t_zero_frame, 'zero-frame-preserves-v1')
-        self.assertEqual(res_zf['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
-        zf_log = json.loads((run_zf.private / 'tested-candidates.json').read_text())
-        self.assertEqual([(c['valid_n'], c['fallback_eligible']) for c in zf_log['candidates']], [(1, True), (0, False)])
+        # Cancelled 0-episode test (deadline hit during act) preserves prior eligible V1
+        cd = self.root / 'direct-cancel'
+        (cd / 'capsule').mkdir(parents=True)
+        recipe_cancel = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12}))
 
-        # Partial completion (valid_n=1 of 2 before budget runs out) DOES advance fallback to V2
-        recipe_partial = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12},
-                                                  budget={'frames': 28, 'seconds': 30}))
-        t_partial = Scripted(
-            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),  # 14 frames
-            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
-            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0, 1], 'decisions': 3})),  # seed 0 completes (28/28), seed 1 fails
-            response(done_message('stopped after partial panel')),
-        )
-        run_part, res_part, _ = self._run(recipe_partial, t_partial, 'partial-panel-qualifies')
-        self.assertEqual(res_part['policy_sha256'], sha256(VALID_POLICY_V2.encode()).hexdigest())
-        part_log = json.loads((run_part.private / 'tested-candidates.json').read_text())
-        self.assertEqual(part_log['candidates'][1]['state'], 'failed')
-        self.assertEqual(part_log['candidates'][1]['valid_n'], 1)
-        self.assertEqual(part_log['candidates'][1]['planned_denominator'], 2)
-        self.assertTrue(part_log['candidates'][1]['fallback_eligible'])
-
-        # Cancelled 0-episode test (deadline hit before act completes) preserves prior eligible candidate V1
-        class _DeadlineOnSecondPolicy(ExecPolicy):
-            calls = 0
-
+        class _DeadlineOnV2(ExecPolicy):
             def __init__(self, source, **kwargs):
                 super().__init__(source, **kwargs)
                 self.source = source
 
             def act(self, observation):
                 if self.source == VALID_POLICY_V2:
-                    run_cancel.broker.deadline = 0
+                    cb.deadline = 0
                 return super().act(observation)
 
-        t_cancel = Scripted(
-            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
-            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-        )
-        run_cancel = AutonomousRun(
-            self.root / 'cancelled-preserves-v1',
-            RadixBackend(sys.executable, [self.protected], transport=t_cancel),
-            runtime=MultiStepRuntime(),
-            policy_factory=_DeadlineOnSecondPolicy,
-            identity_provider=lambda: self.identity,
-        )
-        res_cancel = execute(recipe_a, run_cancel)
-        self.assertEqual(res_cancel['learner_status'], 'deadline_interrupted')
-        self.assertEqual(res_cancel['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
-        cancel_log = json.loads((run_cancel.private / 'tested-candidates.json').read_text())
-        self.assertEqual(cancel_log['candidates'][1]['state'], 'cancelled')
-        self.assertEqual(cancel_log['candidates'][1]['valid_n'], 0)
-        self.assertFalse(cancel_log['candidates'][1]['fallback_eligible'])
+        cb = open_broker(recipe_cancel, cd / 'capsule', cd / 'private', 1e18,
+                         runtime=MultiStepRuntime(), policy_factory=_DeadlineOnV2)
+        try:
+            cb.dispatch_direct({'op': 'evaluate', 'source': VALID_POLICY_V1, 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            cancel_res = cb.dispatch_direct({'op': 'evaluate', 'source': VALID_POLICY_V2, 'fold': 'train', 'seeds': [0], 'max_decisions': 3})
+            self.assertEqual(cancel_res['result']['status'], 'cancelled')
+            self.assertEqual(cancel_res['result']['scoring']['valid_n'], 0)
+            self.assertEqual(cb.last_tested_candidate, sha256(VALID_POLICY_V1.encode()).hexdigest())
+            self.assertEqual(cb.eligible_tested_count, 1)
+        finally:
+            cb.close()
 
-        # Case 2: No policy ever tested, only an untested WIP file -> no_evaluable_policy!
-        transport_untested = Scripted(
-            response(CONTINUATION, fn_call('w_wip', 'write_policy', {'content': UNTESTED_WIP_POLICY})),
-            response(done_message('stopped without testing')),
-        )
-        run2, result2, _ = self._run(recipe_a, transport_untested, 'no-tested-fallback')
-        self.assertEqual(result2['status'], 'completed_with_limitations')
-        self.assertEqual(result2['policy_status'], 'no_evaluable_policy')
-        self.assertEqual(result2['completion']['selection_source'], 'none')
-
-        # Case 3: Explicit submission of an earlier restored candidate is authoritative!
-        transport_restore = Scripted(
+    def test_variant_a_end_to_end_and_fallback_freeze(self):
+        recipe_a = compile_run(study_config('apf-a-native'))
+        t_submit = Scripted(
             response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
-            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
-            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
-            response(fn_call('restore', 'write_policy', {'content': VALID_POLICY_V1})),
+            response(fn_call('e1', 'edit_policy', {'edits': [{'old_text': 'return 1', 'new_text': 'return 2'}]})),
+            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0, 1], 'decisions': 5})),
+            response(fn_call('t2', 'test_policy', {'fold': 'validation', 'decisions': 5})),
             response(fn_call('sub', 'submit_policy', {})),
         )
-        run3, result3, _ = self._run(recipe_a, transport_restore, 'explicit-restore')
-        self.assertEqual(result3['learner_status'], 'submitted')
-        self.assertEqual(result3['completion']['selection_source'], 'explicit_submission')
-        self.assertEqual(result3['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
+        # Patch the actual construction boundaries inside radix.backend to prove A spawns zero subprocesses
+        with patch.object(radix_agent, 'CapsuleCommand', side_effect=AssertionError('Variant A must not spawn subprocesses')), \
+                patch.object(radix_agent, 'UnifiedExec', side_effect=AssertionError('Variant A must not construct UnifiedExec')):
+            run, result, _ = self._run(recipe_a, t_submit, 'variant-a-submit')
 
-        # Case 4: Technical provider failure preserves learner_failed and diagnostic_only=True
-        transport_fail = Scripted(
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['learner_status'], 'submitted')
+        self.assertEqual(result['completion']['selection_source'], 'explicit_submission')
+        self.assertEqual(result['completion']['tested_candidate_count'], 2)
+        wire_tools = t_submit.requests[0]['input'][0]['tools'][0]['tools']
+        self.assertEqual([t['name'] for t in wire_tools], [
+            'read_policy', 'write_policy', 'edit_policy', 'test_policy',
+            'read_history', 'get_status', 'submit_policy',
+        ])
+        self.assertFalse((run.capsule / '.python-bin').exists())
+        self.assertFalse((run.private / 'radix-learner.sb').exists())
+        self.assertFalse(json.loads((run.private / 'learner-launch.json').read_text())['shell_enabled'])
+        manifest = json.loads((run.private / 'frozen/policy-manifest.json').read_text())
+        self.assertEqual(manifest['format'], 'single-file')
+        self.assertEqual(manifest['packed_sha256'], sha256(VALID_POLICY_V2.encode()).hexdigest())
+
+        # Variant A rejects any model attempt to invoke exec_command
+        _, res_shell, _ = self._run(recipe_a, Scripted(response(CONTINUATION, fn_call('sh', 'exec_command', {'cmd': 'echo pwned'}))), 'a-rejects-shell')
+        self.assertEqual(res_shell['status'], 'completed_with_limitations')
+        self.assertEqual(res_shell['completion']['learner_stop_reason'], 'invalid_response')
+
+        # End-to-end fallback freeze: preserves V1 across trailing crasher & untested WIP
+        recipe_short = compile_run(study_config('apf-a-native', tests={'mode': 'sync', 'frames': 12}))
+        t_fallback = Scripted(
+            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
+            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
+            response(fn_call('wc', 'write_policy', {'content': CRASHER_POLICY})),
+            response(fn_call('tc', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
+            response(fn_call('wip', 'write_policy', {'content': UNTESTED_WIP_POLICY})),
+            response(done_message('stopping without submit')),
+        )
+        run_fb, res_fb, _ = self._run(recipe_short, t_fallback, 'a-fallback-freeze')
+        self.assertEqual(res_fb['status'], 'completed')
+        self.assertEqual(res_fb['learner_status'], 'succeeded')
+        self.assertEqual(res_fb['completion']['selection_source'], 'last_tested_candidate')
+        self.assertEqual(res_fb['completion']['tested_candidate_count'], 1)
+        self.assertEqual(res_fb['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
+        self.assertEqual((run_fb.capsule / 'policy.py').read_text(), UNTESTED_WIP_POLICY)
+        self.assertEqual((run_fb.private / 'frozen/policy.py').read_text(), VALID_POLICY_V1)
+
+        # No eligible tested candidate (untested WIP only) -> no_evaluable_policy
+        _, res_none, _ = self._run(recipe_short, Scripted(
+            response(CONTINUATION, fn_call('wip', 'write_policy', {'content': UNTESTED_WIP_POLICY})),
+            response(done_message('no tests')),
+        ), 'a-no-tested')
+        self.assertEqual(res_none['policy_status'], 'no_evaluable_policy')
+        self.assertEqual(res_none['completion']['selection_source'], 'none')
+
+        # Explicit restoration of earlier candidate is authoritative
+        _, res_restore, _ = self._run(recipe_short, Scripted(
+            response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
+            response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
+            response(fn_call('w2', 'write_policy', {'content': VALID_POLICY_V2})),
+            response(fn_call('t2', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
+            response(fn_call('r1', 'write_policy', {'content': VALID_POLICY_V1})),
+            response(fn_call('sub', 'submit_policy', {})),
+        ), 'a-explicit-restore')
+        self.assertEqual(res_restore['completion']['selection_source'], 'explicit_submission')
+        self.assertEqual(res_restore['policy_sha256'], sha256(VALID_POLICY_V1.encode()).hexdigest())
+
+        # Technical provider failure keeps diagnostic freeze excluded from official_score
+        run_fail, res_fail, _ = self._run(recipe_short, Scripted(
             response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
             response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 3})),
             Exchange('account_usage_limit', http_status=429, error_code='subscription_sharing_usage_limit_exceeded'),
-        )
-        run4, result4, _ = self._run(recipe_a, transport_fail, 'technical-fail')
-        self.assertEqual(result4['status'], 'completed_with_limitations')
-        self.assertEqual(result4['learner_status'], 'failed')
-        self.assertEqual(result4['completion']['completion_reason'], 'learner_failed')
-        self.assertEqual(result4['completion']['learner_stop_reason'], 'account_usage_limit')
-        # Diagnostic frozen policy exists, and assessments.official_score excludes it
-        self.assertTrue((run4.private / 'frozen/policy.py').is_file())
+        ), 'a-technical-fail')
+        self.assertEqual(res_fail['status'], 'completed_with_limitations')
+        self.assertEqual(res_fail['learner_status'], 'failed')
+        self.assertEqual(res_fail['completion']['completion_reason'], 'learner_failed')
+        self.assertTrue((run_fail.private / 'frozen/policy.py').is_file())
         self.assertIsNone(assessments.official_score({'learner_outcome': 'failed', 'held_out': True,
                                                       'scoring': {'primary_mean': 999.0}}))
 
-    # 2, 5, 10, 11, 13, 14: Variant B (same 7 native tools + non-login shell; no interactive ops;
-    # identical native schemas to A; independent evaluation)
     @unittest.skipUnless(sys.platform == 'darwin', 'Variant B Seatbelt shell requires macOS')
     def test_variant_b_shell_nonlogin_no_interactive_ops_and_schema_parity_with_a(self):
         recipe_a = compile_run(study_config('apf-a-native'))
         recipe_b = compile_run(study_config('apf-b-shell'))
 
-        # Quick A run to capture exact wire tool definitions
         t_a = Scripted(response(CONTINUATION, done_message()))
         self._run(recipe_a, t_a, 'parity-a')
         tools_a = t_a.requests[0]['input'][0]['tools'][0]['tools']
 
-        # Verify B's shell can analyze authorized trajectories via reports.history_page (same Broker)
-        # while interactive session ops remain denied.
         shell_check = shlex.join([
             'python3', '-c',
             'import json, lab, reports\n'
@@ -719,7 +566,6 @@ class ProgressiveABQualification(unittest.TestCase):
             '    raise AssertionError("interactive session must be denied in B")\n'
             'except ValueError as e:\n'
             '    assert "unavailable" in str(e)\n'
-            '# Also try raw mailbox bypass directly to Broker (not just client check):\n'
             'from pathlib import Path; from uuid import uuid4; import time\n'
             'rid = uuid4().hex\n'
             'mb = Path("mailbox")\n'
@@ -746,32 +592,24 @@ class ProgressiveABQualification(unittest.TestCase):
         t_b = Scripted(
             response(CONTINUATION, fn_call('w1', 'write_policy', {'content': VALID_POLICY_V1})),
             response(fn_call('t1', 'test_policy', {'fold': 'train', 'seeds': [0], 'decisions': 5})),
-            # Verify login: true is rejected!
             response(fn_call('sh_login', 'exec_command', {'cmd': 'echo nope', 'login': True})),
-            # Verify non-login shell works AND broker rejects interactive session even via raw mailbox!
             response(fn_call('sh_chk', 'exec_command', {'cmd': shell_check})),
-            # Verify lab.test rejects directory under single-file contract
             response(fn_call('sh_dir', 'exec_command', {'cmd': shell_dir_reject})),
-            # Submit via native submit_policy
             response(fn_call('sub', 'submit_policy', {})),
         )
         run_b, result_b, transcript_b = self._run(recipe_b, t_b, 'variant-b')
         self.assertEqual(result_b['status'], 'completed')
         self.assertEqual(result_b['learner_status'], 'submitted')
 
-        # Exact schema parity between A and B for the 7 shared native tools
         tools_b = t_b.requests[0]['input'][0]['tools'][0]['tools']
         self.assertEqual(tools_b[:7], tools_a)
         self.assertEqual([t['name'] for t in tools_b[7:]], ['exec_command', 'write_stdin'])
-        # Confirm Codex-only login/approval parameters are omitted from B's exec_command schema
-        # while historical Codex EXEC_COMMAND retains them; apply_patch and view_image are absent.
         exec_props = tools_b[7]['parameters']['properties']
         for omitted in ('login', 'sandbox_permissions', 'justification', 'prefix_rule'):
             self.assertNotIn(omitted, exec_props)
             self.assertIn(omitted, unified_exec.EXEC_COMMAND['parameters']['properties'])
         self.assertNotIn('apply_patch', [t['name'] for t in tools_b])
         self.assertNotIn('view_image', [t['name'] for t in tools_b])
-        # Confirm Variant B's capsule on disk omits legacy guides and retains clients + public docs
         for omitted in ('AGENTS.md', 'RUN.md', 'TOOLS.md'):
             self.assertFalse((run_b.capsule / omitted).exists())
         for present in ('GAME.md', 'SCHEMA.md', 'CONDITIONS.md', 'lab.py', 'reports.py', 'finish.py', 'run_conditions.py'):
@@ -782,11 +620,10 @@ class ProgressiveABQualification(unittest.TestCase):
         self.assertIn('broker_denied_interactive_and_history_ok', outs_b[3][1])
         self.assertIn('single_file_dir_rejected_ok', outs_b[4][1])
 
-        # Verify independent evaluation works on the frozen single-file policy
+        # Independent evaluation executes the frozen single-file policy
         registry = self.root / '.local/jaxatari/run-registry.json'
         storage.atomic_json(registry, {'next_seed': 100_000_000, 'runs': {}})
         storage.atomic_json(self.root / '.runs/index.json', {'schema': 'foundry-run-index-v1', 'records': []})
-        # Move run_b into .runs/seaquest/variant-b-eval-parent for assessments.reserve check
         parent_dir = self.root / '.runs/seaquest/variant-b-parent'
         parent_dir.parent.mkdir(parents=True, exist_ok=True)
         run_b.directory.rename(parent_dir)

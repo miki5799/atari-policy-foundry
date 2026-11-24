@@ -166,9 +166,7 @@ class AutonomousRun:
         self.completion_evidence = {'completion_reason': reason, 'status': 'accepted' if reason == 'accepted_submission' else 'saved'}
         if selection_mode == 'submitted-or-last-tested':
             self.completion_evidence['selection_source'] = selection_source
-            self.completion_evidence['tested_candidate_count'] = sum(
-                1 for entry in getattr(self.broker, 'tested_candidates', ()) if entry.get('fallback_eligible')
-            )
+            self.completion_evidence['tested_candidate_count'] = getattr(self.broker, 'eligible_tested_count', 0)
         if self.outcome.stop_reason is not None:
             self.completion_evidence['learner_stop_reason'] = self.outcome.stop_reason
         if submitted is not None:
