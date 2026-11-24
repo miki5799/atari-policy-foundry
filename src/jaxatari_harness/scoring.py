@@ -5,6 +5,10 @@ No family names, historical IQM rules or available-case promotion to success.
 from collections import Counter
 import math
 
+# Frames at which an episode's return is also recorded, so that one evaluation
+# compares with methods evaluated under a shorter cap.
+CHECKPOINT_FRAMES = (108_000,)
+
 
 def start_conditions(contract, seeds):
     """Public pairing identity for fixed starts under the current reset protocol."""
@@ -72,11 +76,26 @@ def score_panel(rows, seeds, *, metric, frames=None, cap_frames=None):
               and type(row.get('seed')) is int and row['seed'] in expected and counts[row['seed']] == 1]
     complete = matching and len(values) == len(seeds)
     mean = sum(values) / len(values) if values else None
+    checkpoint_means = {}
+    for checkpoint in CHECKPOINT_FRAMES:
+        if metric != 'episode_return' or cap_frames is None or checkpoint >= cap_frames:
+            continue
+        key = str(checkpoint)
+        for row in episodes:
+            # An episode that ended before the checkpoint keeps its final return.
+            if row['scoring_eligible'] and row['policy_native_frames'] <= checkpoint:
+                row['checkpoint_returns'] = {**row.get('checkpoint_returns', {}), key: row['return']}
+        reached = [row['checkpoint_returns'][key] for row in episodes
+                   if key in row.get('checkpoint_returns', {})]
+        checkpoint_means[key] = (sum(reached) / len(reached)
+                                 if matching and len(reached) == len(seeds) else None)
     return {'status': 'completed' if complete else 'completed_with_limitations',
             'episodes': episodes, 'expected_episodes': len(seeds),
             'episode_end_counts': dict(Counter(row['episode_end'] for row in episodes)),
             'scoring': {'metric': metric, 'frames': frames,
-                        **({'cap_frames': cap_frames} if cap_frames is not None else {}), 'status': 'complete' if complete else 'incomplete',
+                        **({'cap_frames': cap_frames} if cap_frames is not None else {}),
+                        **({'checkpoint_means': checkpoint_means} if checkpoint_means else {}),
+                        'status': 'complete' if complete else 'incomplete',
                         'primary_mean': mean if complete else None, 'planned_denominator': len(seeds),
                         'valid_n': len(values),
                         'available_case_mean': mean, 'available_case_scope': 'Descriptive subset only',

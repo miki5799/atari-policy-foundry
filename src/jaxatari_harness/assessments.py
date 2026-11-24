@@ -293,6 +293,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         result['held_out'] = held_out
         if not held_out:
             result['scoring']['primary_mean'] = None
+            result['scoring'].pop('checkpoint_means', None)
         outcome = learner_outcome(record['parent'])
         result.update(starts=start_conditions(recipe['contract'], record['evaluation_seeds']),
                       policy_sha256=policy_hash, learner_outcome=outcome, diagnostic_only=outcome == 'failed',

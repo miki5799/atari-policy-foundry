@@ -131,7 +131,9 @@ Quellpakete ohne diese Felder erlauben diesen direkten Berechtigungsaudit nicht.
 `episode_return` endet mit dem natürlichen Spielende oder an der Episodenkappe,
 standardmäßig nach 800.000 Policyframes. Wie im üblichen Atari-Protokoll zählt
 der Return bis zur Kappe als vollständiger Episodenwert; die Episode wird als
-`cap` ausgewiesen, damit gekappte Episoden sichtbar bleiben. `horizon_return`
+`cap` ausgewiesen, damit gekappte Episoden sichtbar bleiben. Liegt die Kappe über
+108.000 Policyframes, enthält `scoring.checkpoint_means` zusätzlich den
+Mittelwert, den dieselben Episoden mit einer Kappe bei 108.000 erreicht hätten. `horizon_return`
 akzeptiert das natürliche Ende oder den deklarierten Policyhorizont.
 Die technische Zeitgrenze von 7.200 Sekunden pro Episode wird separat als
 `operational_timeout` ausgewiesen.

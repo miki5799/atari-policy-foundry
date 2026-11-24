@@ -9,7 +9,7 @@ import time
 
 from .broker import write_json
 from .installation import environment_python
-from .scoring import score_panel
+from .scoring import CHECKPOINT_FRAMES, score_panel
 
 
 def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_factory=None):
@@ -51,6 +51,9 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
                     outcome = limit_outcome if decision == max_decisions else transition['termination_reason']
                     result.update(status='completed', outcome=outcome)
                     break
+                if decision * contract['action_repeat'] in CHECKPOINT_FRAMES:
+                    result.setdefault('checkpoint_returns', {})[
+                        str(decision * contract['action_repeat'])] = result['return']
                 if decision % 1000 == 0:
                     write_json(output, result)
     except Exception as exc:
