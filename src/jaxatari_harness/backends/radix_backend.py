@@ -5,6 +5,7 @@ between it and the experiment framework.
 """
 from ..autonomous import LearnerOutcome
 from .radix.backend import Agent
+from .radix.compaction import default_method
 from .radix.context import LEGACY_TOOLS, Config
 
 
@@ -14,6 +15,7 @@ def config(contract):
     return Config(model=contract['model'], reasoning_effort=contract['reasoning_effort'],
                   profile=contract['learner_profile'], tools=contract.get('learner_tools', LEGACY_TOOLS),
                   model_route=contract['model_route'], model_retries=contract['model_retries'],
+                  compaction=contract.get('compaction') or default_method(contract['model_route']),
                   provider=contract.get('model_provider'))
 
 

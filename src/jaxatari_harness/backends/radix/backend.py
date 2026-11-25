@@ -8,7 +8,8 @@ Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LIC
 `NOTICE` in this directory), modified for this harness: the retry loop and its
 HTTPS fallback (`core/src/responses_retry.rs`, `core/src/client.rs`) and the code-mode call
 handling (`core/src/tools/code_mode/execute_handler.rs`, `wait_handler.rs`,
-`core/src/tools/handlers/sleep.rs`).
+`core/src/tools/handlers/sleep.rs`) and the compaction between requests
+(`core/src/session/turn.rs`; the methods are in `compaction.py`).
 """
 from pathlib import Path
 import hashlib
@@ -20,7 +21,7 @@ import uuid
 
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, code_mode, code_mode_host, code_mode_tools, context, metadata, patch_tool
+from . import apply_patch, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata, patch_tool
 from .unified_exec import Collect, ToolError, UnifiedExec, WRITE_STDIN, exec_command_tool
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -246,6 +247,7 @@ class Agent:
                            if config.allow_shell else [])
             effective_tools = [*tool_surface.definitions, *shell_tools]
             allowed_tools = frozenset(tool['name'] for tool in effective_tools)
+        opening_items = len(history)  # kept by every compaction
         # One fresh random session per run: provider cache affinity key, never account-derived.
         session = str(uuid.uuid4())
         # SIWC routes send request metadata, warm the connection up and may fall back to HTTPS.
@@ -260,12 +262,14 @@ class Agent:
         used_calls = set()
         attempt = 0
         terminal = caller.admit(1)
+        context_limit = compaction_limit(config.model, allow_fallback=self.standard)
         launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,
             'learner_tools': config.tools,
             'reasoning_effort': config.reasoning_effort,
             'session_id': session, 'sandbox_profile_sha256': profile_hash, 'synthetic_transport': self.synthetic,
-            'request_identity': self.meta and self.meta['identity']}
+            'request_identity': self.meta and self.meta['identity'],
+            'compaction': config.compaction, 'compaction_token_limit': context_limit}
         if not config.uses_codex_context:
             launch.update(
                 shell_enabled=config.allow_shell,
@@ -289,7 +293,10 @@ class Agent:
                     self.host = code_mode_host.HostSession(self.host_identity['path'], self.host_profile,
                                                            nested.dispatch)
                 reason = 'request_limit'
-                context_limit = compaction_limit(config.model, allow_fallback=self.standard)
+                # The server compacts by itself when every request asks for it; else the harness does.
+                server = config.compaction == compaction.SERVER
+                managed = compaction.context_management(context_limit) if server else None
+                self.compactions = 0
                 self.last_total_tokens = 0
                 since = len(history)
                 for index in itertools.count(1):
@@ -297,20 +304,28 @@ class Agent:
                         reason = 'wall_deadline'
                         break
                     self._notifications(history)
-                    if (context_limit is not None and index > 1
-                            and context_tokens(self.last_total_tokens, history[since:]) >= context_limit):
-                        # Where Codex 0.160 would compact before its next request.
-                        reason = 'context_window_limit'
-                        break
+                    before = context_tokens(self.last_total_tokens, history[since:])
+                    if not server and index > 1 and before >= context_limit:
+                        # Codex 0.160 compacts here, before its next request.
+                        reason = self._compact(config, history, opening_items, session, index, before, context_limit,
+                                               transcript, caller, used_calls, effective_instructions)
+                        if reason is not None:
+                            break
+                        since = len(history)
                     body = context.wire(context.request(
                         config, history, session, self.meta and self.meta['identity'],
-                        instructions=effective_instructions, tools=effective_tools))
+                        instructions=effective_instructions, tools=effective_tools, context_management=managed))
                     reason, items, actions = self._model(
                         body, session, index, transcript, caller, used_calls, allowed_tools=allowed_tools)
                     attempt = index
+                    if items is not None:
+                        history.extend(items)
+                        if server and any(item.get('type') == 'compaction' for item in items):
+                            # Also recorded when the same response ends the run.
+                            self._server_compacted(history, items, opening_items, actions, index, context_limit,
+                                                   transcript)
                     if reason is not None:
                         break
-                    history.extend(items)
                     since = len(history)
                     for call_id, name, payload in actions:
                         used_calls.add(call_id)
@@ -351,16 +366,65 @@ class Agent:
             'cleanup_scope': 'owned-process-group-and-observed-descendants' if config.allow_shell else 'no-learner-subprocesses'})
         return reason
 
-    def _model(self, body, session, attempt, transcript, caller, used_calls, *, allowed_tools=None):
+    def _compact(self, config, history, opening_items, session, index, before, limit, transcript, caller,
+                 used_calls, instructions):
+        """A summary compaction between two requests: one model request without tools through the
+        same path as any other, then `history` is replaced in place. A failed request ends the run
+        with its own reason, an unusable summary (after one repeat) with `compaction_failed`."""
+        fields = {'method': config.compaction, 'after_request': index - 1, 'tokens_before': before,
+                  'token_limit': limit, 'history_items_before': len(history)}
+        for number in range(1, compaction.SUMMARY_TRIES + 1):
+            label = f'compaction-{self.compactions + 1}.{number}'
+            body = context.wire(context.request(
+                config, compaction.request_items(history), session, self.meta and self.meta['identity'],
+                instructions=instructions, summarize=compaction.request_metadata()))
+            reason, text, _ = self._model(body, session, label, transcript, caller, used_calls, summarize=True)
+            if reason is not None or compaction.usable(text):
+                break
+        else:
+            reason = 'compaction_failed'
+        fields.update(attempt=label, compaction_usage=self.last_usage)
+        if reason is not None:
+            transcript.append('compaction_failed', failure=reason, **fields)
+            return reason
+        self._replace(history, compaction.summary_replacement(history[:opening_items], text), fields, transcript)
+        return None
+
+    def _server_compacted(self, history, items, opening_items, actions, index, limit, transcript):
+        """The server compacted within the response `items`, which end `history`. The usage of that
+        response counted the context before the compaction."""
+        fields = {'method': compaction.SERVER, 'attempt': index, 'after_request': index,
+                  'tokens_before': self.last_total_tokens, 'token_limit': limit,
+                  'compaction_items_in_output': [i for i, item in enumerate(items) if item.get('type') == 'compaction'],
+                  'history_items_before': len(history), 'compaction_usage': self.last_usage}
+        call_id = actions[0][0] if actions else None
+        self._replace(history, compaction.server_replacement(history[:opening_items], history, call_id), fields,
+                      transcript)
+
+    def _replace(self, history, new, fields, transcript):
+        from .codex_context import context_tokens
+        self.compactions += 1
+        identity = self.meta and self.meta['identity']  # the HTTPS route sends no request identity
+        if identity is not None:
+            metadata.advance_window(identity)
+        transcript.append('compaction', **fields, window_number=self.compactions,
+                          context_window_id=identity and identity['context_window_id'],
+                          estimated_tokens_after=context_tokens(0, new), replacement=new)
+        history[:] = new
+        self.last_total_tokens = 0  # until the next response reports the compacted context
+
+    def _model(self, body, session, attempt, transcript, caller, used_calls, *, allowed_tools=None, summarize=False):
         """One model request with Codex 0.160's retry policy. A retryable failure sends the
         same full request again after Codex's backoff, on a new connection because a failed
         one is never continued. Tools run only after a completed response, so a retry never
-        repeats a game effect; each try is its own transcript and telemetry attempt."""
+        repeats a game effect; each try is its own transcript and telemetry attempt. A summary
+        request (`summarize`) returns its text in place of the response items and has no action."""
         stream_retries = connection_retries = try_number = 0
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
-                body, session, attempt, try_number, transcript, caller, used_calls, allowed_tools=allowed_tools)
+                body, session, attempt, try_number, transcript, caller, used_calls, allowed_tools=allowed_tools,
+                summarize=summarize)
             if stop is not None or reason in (None, 'model_stopped', 'invalid_response'):
                 return stop or reason, items, action
             kind = retry_kind(exchange, retry_429=self.retry_429)
@@ -397,7 +461,8 @@ class Agent:
             if stop is not None:
                 return stop, None, None
 
-    def _model_try(self, body, session, attempt, try_number, transcript, caller, used_calls, *, allowed_tools=None):
+    def _model_try(self, body, session, attempt, try_number, transcript, caller, used_calls, *, allowed_tools=None,
+                   summarize=False):
         response_bytes = None  # Codex 0.160 has no limit on a received response
         transcript.require(payload_room(len(body) + WIRE_SLACK) + payload_room(response_bytes or 0) + 2048)
         lease = caller.admit(2)
@@ -428,19 +493,24 @@ class Agent:
         items = actions = None
         if stop is None and reason is None:
             try:
-                items, actions = context.next_actions(response, used_calls,
-                                                      codex='code' if self.mode == 'code' else self.unified is not None,
-                                                      standard=self.standard,
-                                                      allowed_tools=allowed_tools)
-                if not actions:
-                    reason = 'model_stopped'
+                if summarize:
+                    items = compaction.summary(response)
+                else:
+                    items, actions = context.next_actions(response, used_calls,
+                                                          codex='code' if self.mode == 'code' else self.unified is not None,
+                                                          standard=self.standard,
+                                                          allowed_tools=allowed_tools)
+                    if not actions:
+                        reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
         payload = exchange.payload if response_bytes is None or len(exchange.payload) <= response_bytes else b''
         observed_usage = response_usage(response, self.synthetic)
-        if items is not None:
+        self.last_usage = observed_usage
+        if items is not None and not summarize:
             total = ((response or {}).get('usage') or {}).get('total_tokens')
             self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
+        completed = 'summarized' if summarize else 'tool_requested'
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
             transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,
@@ -448,10 +518,10 @@ class Agent:
             warmup_sent_b64=encoded_payload(exchange.warmup_sent) if exchange.warmup_sent else None,
             sent_b64=encoded_payload(exchange.sent) if exchange.sent else None,
             response_b64=encoded_payload(payload) if payload else None,
-            outcome=stop or reason or 'tool_requested', usage=observed_usage,
+            outcome=stop or reason or completed, usage=observed_usage,
             call_id=actions[0][0] if actions else None)
         caller.event('request_completed', admission=lease, boundary='http_attempt',
-            correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or 'tool_requested',
+            correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or completed,
             reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
         return stop, reason, items, actions, exchange
 
@@ -477,8 +547,11 @@ class Agent:
     def _notifications(self, history):
         """Exec notifications enter the history as Codex injects them: after the step's outputs."""
         if self.host is not None:
+            # Codex drops an output whose call is gone from the history (`normalize.rs`
+            # `remove_orphan_outputs`), as that of a cell started before a compaction.
+            calls = {item.get('call_id') for item in history if item.get('type') == 'custom_tool_call'}
             history.extend(code_mode_tools.notification_item(call_id, text)
-                           for call_id, text in self.host.take_notifications())
+                           for call_id, text in self.host.take_notifications() if call_id in calls)
 
     def _record_nested(self, invocation, raw, record, seconds):
         transcript, attempt, call_id = self.nested_context
