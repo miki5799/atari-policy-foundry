@@ -1,8 +1,8 @@
 # Setup
 
-The simulator, JAXAtari, is an ordinary Python dependency. `pyproject.toml`
-declares it with an exact upstream commit, and `uv.lock` pins it together with
-every other package. One command creates the environment.
+The simulators are ordinary Python dependencies. `pyproject.toml` declares each
+with an exact upstream commit, and `uv.lock` pins them together with every other
+package. One command creates the environment.
 
 After `uv sync --locked`, `scripts/setup.sh [GAME ...]` runs the remaining steps
 below in order (sprite assets, the learners' Codex, run registry, check); the sections explain
@@ -26,11 +26,12 @@ interpreter build is not pinned.
 
 ## Sprite assets
 
-JAXAtari renders and, for some games, defines level geometry from sprite files
-that it does not ship. Install them once per machine:
+The simulators render and, for some games, define level geometry from sprite files
+that they do not ship. Install both packs once per machine:
 
 ```sh
-.venv/bin/install-sprites
+.venv/bin/python -m jaxtari.install_sprites
+.venv/bin/python -m jaxatari.install_sprites
 ```
 
 The installer asks whether you own the original Atari ROMs. Confirming
@@ -38,9 +39,9 @@ downloads sprites extracted from the original games; declining downloads
 replacement sprites. This is the operator's decision and is never answered by
 the framework.
 
-The assets live in JAXAtari's user data directory, outside every checkout:
-`~/Library/Application Support/jaxatari` on macOS and `~/.local/share/jaxatari`
-on Linux. All checkouts and environments on the machine share them. Runs
+The assets live in each simulator's user data directory, outside every checkout:
+`~/Library/Application Support/{jaxtari,jaxatari}` on macOS and
+`~/.local/share/{jaxtari,jaxatari}` on Linux. All checkouts and environments on the machine share them. Runs
 neither hash nor record them. A sprite pack changes only when it is reinstalled,
 so installing an update is a deliberate act. It can change observations: the
 Donkey Kong and King Kong sensors read level geometry from sprite files.
@@ -100,21 +101,26 @@ reserves nothing and starts no learner.
   `pyproject.toml` and `uv.lock`, so the commit fixes all dependencies.
 - The **lock hash** (`lock_sha256`) in `private/runtime-before.json`, together
   with source-file hashes and the Python version.
-- The **simulator commit** as the contract field `upstream_commit`. Its single
-  source is the JAXAtari pin in `uv.lock`; it is a run condition, so runs on
-  different simulator versions are never paired.
+- The **simulator** as the contract field `simulator`. Its upstream commit is in
+  the lock of the source commit.
 
 Every reservation and run start checks that the running environment matches the
-lock exactly, including the installed JAXAtari commit, and refuses otherwise.
+lock exactly, including the installed simulator commits, and refuses otherwise.
 
 ## Evaluation environment
 
-A frozen policy is evaluated only on the simulator it learned with: the parent's
-contract field `upstream_commit` must equal the JAXAtari commit pinned in the
-current `uv.lock`, and the evaluator environment must match that lock. Other
-dependency changes do not block an evaluation. This also covers runs recorded
-before the locked setup, since their contracts carry the same field. The
-evaluator interpreter is the one that performed the check.
+Two simulators are installed in one environment, and a run names the one it uses:
+
+| Simulator | Package | Used for |
+|---|---|---|
+| `jaxtari-v1` | `jaxtari` | every new learner; all Kangaroo, Pong and Montezuma's Revenge runs |
+| `jaxatari` | `jaxatari` | other runs that learned on it |
+
+`uv.lock` pins the upstream commit behind each name. An evaluation uses the
+simulator its policy learned with; `"simulator"` in the evaluation config plays
+it on the other one, and the result's `starts.simulator` records what was
+played. `task.simulator` selects a learner's. Runs on different simulators are
+different conditions.
 
 ## Changing dependencies
 
@@ -131,13 +137,11 @@ Then commit both files. Never run `uv lock --upgrade` or `uv add --upgrade`:
 existing pins change only by an explicit, stated decision. After an edit,
 check that only the intended package changed in `uv.lock`.
 
-A different JAXAtari commit changes the simulator itself and is a change of
-experimental condition, to be stated with the runs that use it; policies frozen
-on the old commit are evaluable only in an environment synced from a lock that
-pins it.
+Moving a simulator's pin keeps its name. Give a simulator a new name when a game
+that has runs changes in a way that makes them incomparable.
 
-Changing the lock never invalidates finished runs: evaluation compares only the
-simulator commit. It does affect a run or evaluation that is reserved but not
+Changing the lock never invalidates finished runs: evaluation needs only their
+simulator's name. It does affect a run or evaluation that is reserved but not
 yet executed with this installation's `.venv`: execution checks that the lock
 hash and the environment are the same as at reservation, so execute those
 before syncing, or reserve again.
@@ -240,7 +244,7 @@ reported result.
 reservation with another package, for example one that can use a remote runner.
 That is allowed when the frozen policy, parent recipe, evaluation config and seeds
 are unchanged (the executing package plays with its own locked interpreter) and
-the executing package locks the simulator commit the parent learned on. Scoring
+the executing package knows the evaluation's simulator. Scoring
 equivalence between packages is not checked; the package that played is recorded,
 and a change to scoring or episode play is a changed condition to compare or
 report. The reservation is not edited; each attempt in `private/attempts.json` carries
@@ -290,8 +294,8 @@ x86-64 and arm64 is shown for this episode only.
 | Message | Cause and fix |
 |---|---|
 | `Python environment differs from uv.lock` | The environment is out of date or was changed by hand. Run `uv sync --locked`. Extra packages also fail the check. |
-| `SPRITES NOT INSTALLED` | Run `.venv/bin/install-sprites` once. |
-| `locked simulator commit differs from the parent run` | The parent learned on another JAXAtari commit. Evaluate it in an environment synced from a lock that pins that commit. |
+| `SPRITES NOT INSTALLED` | Run the command the message names once. |
+| `unsupported simulator for GAME` | The game does not run on the named simulator; see [Evaluation environment](#evaluation-environment). |
 | `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
 | `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `scripts/check_isolation.py` output. |
 | `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |

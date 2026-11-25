@@ -1,7 +1,7 @@
 """Resolve the shared installation and its locked Python environment.
 
-The simulator and every other Python dependency come from `uv.lock`; `uv sync`
-creates the environment. Sprite assets live in JAXAtari's own user data
+The simulators and every other Python dependency come from `uv.lock`; `uv sync`
+creates the environment. Sprite assets live in each simulator's own user data
 directory and are installed once by hand (see docs/SETUP.md).
 """
 from pathlib import Path
@@ -46,15 +46,48 @@ def locked_packages(lock=LOCK):
     return packages
 
 
-def locked_simulator_commit(lock=LOCK):
-    """Exact JAXAtari commit pinned by the lock."""
+# The simulator a run names and the package that provides it. uv.lock says which
+# upstream commit a name currently stands for, so a hotfix or release only moves the pin.
+#
+# When two pins count as identical, so that a name may move from one to the other.
+# Compare only what can affect a run:
+# - The games we use, their helper files, and the mods we evaluate with.
+# - Shared code: environment.py, core.py, modification.py, rendering/, spaces.py.
+# - The sprite pack. It is downloaded separately, so an identical commit doesn't guarantee
+#   identical sprites. Donkey Kong's platforms are read from it.
+# - JAX in our own lock, which must not change along with the pin.
+# Docs, detection and tests don't matter. Wrappers don't either, as APF doesn't use them.
+# If the diff is empty apart from irrelevant changes, move the name for everything. If one
+# game that already has runs changed, only that game has a version boundary: moving the
+# name would be wrong for it, so it needs a per-game exception, or the name must not move.
+SIMULATORS = {'jaxtari-v1': 'jaxtari', 'jaxatari': 'jaxatari'}
+# Kangaroo and Pong are the same game in both; Montezuma's sensor reads jaxtari only.
+V1_ONLY = ('kangaroo', 'pong', 'montezumarevenge')
+
+
+def simulator(contract):
+    """The simulator name of a contract; contracts without one predate jaxtari-v1."""
+    game = contract['game']
+    name = contract.get('simulator') or ('jaxtari-v1' if game in V1_ONLY else 'jaxatari')
+    if name not in SIMULATORS or (game in V1_ONLY and name != 'jaxtari-v1'):
+        raise ValueError(f'unsupported simulator for {game}: {name}')
+    return name
+
+
+def locked_simulators(lock=LOCK):
+    """Simulator packages and the exact upstream commit the lock pins for each."""
     data = tomllib.loads(Path(lock).read_text())
-    for package in data['package']:
-        if package['name'] == 'jaxatari':
-            source = package['source'].get('git', '')
-            if '#' in source and re.fullmatch(r'[0-9a-f]{40}', source.rsplit('#', 1)[1]):
-                return source.rsplit('#', 1)[1]
-    raise ValueError('uv.lock must pin jaxatari to an exact Git commit')
+    return {package['name']: package['source']['git'].rsplit('#', 1)[1]
+            for package in data['package'] if package['name'] in SIMULATORS.values()}
+
+
+def sprite_directory(package):
+    """A simulator's own sprites; jaxtari would silently fall back to jaxatari's."""
+    import platformdirs
+    path = Path(platformdirs.user_data_dir(package)) / 'sprites'
+    if not path.is_dir():
+        raise RuntimeError(f'SPRITES NOT INSTALLED: run .venv/bin/python -m {package}.install_sprites')
+    return path
 
 
 def require_locked_environment(lock=LOCK):
@@ -65,26 +98,23 @@ def require_locked_environment(lock=LOCK):
         name, version = _normal(distribution.metadata['Name']), distribution.version
         if version not in locked.get(name, ()):
             problems.append(f'{name}=={version}')
-    try:
-        simulator = importlib.metadata.distribution('jaxatari')
-        direct = json.loads(simulator.read_text('direct_url.json') or '{}')
-        commit = direct.get('vcs_info', {}).get('commit_id')
-    except importlib.metadata.PackageNotFoundError:
-        commit = None
-    if commit != locked_simulator_commit(lock):
-        problems.append(f'jaxatari commit {commit}')
+    for package, locked_commit in locked_simulators(lock).items():
+        try:
+            direct = json.loads(importlib.metadata.distribution(package).read_text('direct_url.json') or '{}')
+            commit = direct.get('vcs_info', {}).get('commit_id')
+        except importlib.metadata.PackageNotFoundError:
+            commit = None
+        if commit != locked_commit:
+            problems.append(f'{package} commit {commit}')
     if problems:
         raise RuntimeError('Python environment differs from uv.lock (run `uv sync --locked`): '
                            + ', '.join(sorted(problems)))
 
 
-def simulator_source():
-    """Installed simulator package, used as a path the learner must not read."""
+def simulator_sources():
+    """Installed simulator packages, used as paths the learner must not read."""
     import importlib.util
-    spec = importlib.util.find_spec('jaxatari')
-    if spec is None or spec.origin is None:
-        raise RuntimeError('jaxatari is not installed in this environment')
-    return Path(spec.origin)
+    return [Path(importlib.util.find_spec(package).origin) for package in SIMULATORS.values()]
 
 
 def learner_environment(environment):

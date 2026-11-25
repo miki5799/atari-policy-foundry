@@ -7,7 +7,7 @@ import math
 import os
 import random
 
-from ..installation import local_root
+from ..installation import SIMULATORS, local_root
 from ..resources import game_spec
 from .actions import ACTION_NAMES
 LOCAL = local_root()
@@ -79,7 +79,7 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
 
 class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
-                 startup=None, mods=None):
+                 startup=None, mods=None, simulator='jaxtari-v1'):
         from ..configuration import startup_protocol
         binding = game_spec(game)
         if max_decisions is not None and max_decisions < 1: raise ValueError("limits must be positive")
@@ -92,26 +92,27 @@ class Runtime:
         self._activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
         self._noop_range = startup['noop_native_frames']
         self.game = game
+        package = SIMULATORS[simulator]
         if mods:
             if training:
                 raise ValueError("game mods are evaluation-only")
-            import jaxatari.core as jaxatari_core
-            if game not in jaxatari_core.MOD_MODULES:
+            core = importlib.import_module(package + '.core')
+            if game not in core.MOD_MODULES:
                 raise ValueError("unsupported game for mods: " + game)
-            self._env = jaxatari_core.make(game, mods=list(mods), allow_conflicts=False)
+            self._env = core.make(game, mods=list(mods), allow_conflicts=False)
         else:
-            self._env = getattr(importlib.import_module("jaxatari.games.jax_" + game), binding['runtime_class'])()
+            self._env = getattr(importlib.import_module(package + ".games.jax_" + game), binding['runtime_class'])()
         self.mods = tuple(mods or ())
         actions = binding.get('actions', {})
-        attribute = actions.get('attribute', 'ACTION_SET')
-        identity = list(range(len(ACTION_NAMES)))
-        if np.asarray(getattr(self._env, attribute)).tolist() != actions.get('expected', identity):
-            raise RuntimeError("unexpected upstream action mapping")
-        if 'override' in actions:
-            # Repair compact native decoding on this instance only.
-            setattr(self._env, attribute, jnp.array(actions['override'], dtype=jnp.int32))
-        self._action_map = jnp.array(actions.get('mapping', identity), dtype=jnp.int32)
-        self._sensor = Projector(game, self._env)
+        # Common action ID to the native index of that action.
+        self._action_map = jnp.array(actions.get('mapping', range(len(ACTION_NAMES))), dtype=jnp.int32)
+        if package == 'jaxatari' and game == 'mspacman':
+            # Its step takes the ALE action itself.
+            self._action_map = jnp.array(self._env.action_set)[self._action_map]
+        if package == 'jaxatari' and game == 'asterix':
+            # Its step decodes through ACTION_SET, then indexes tables that expect the index.
+            self._env.ACTION_SET = jnp.arange(len(self._env.ACTION_SET), dtype=jnp.int32)
+        self._sensor = Projector(game, self._env, package)
         self._pack = self._sensor.pack
         self._decode = self._sensor.decode
         self.training = bool(training)

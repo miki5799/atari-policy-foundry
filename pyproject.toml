@@ -4,13 +4,17 @@ version = "0.0.0"
 description = "Framework for studying how coding agents discover executable Atari policies."
 requires-python = "==3.12.*"
 dependencies = [
-    # The simulator is an ordinary dependency, pinned to an exact upstream commit.
+    # Two simulator versions, each pinned to an exact upstream commit. Upstream renamed
+    # the package in between, so both fit in one environment. New learners use jaxtari
+    # (upstream dev plus game fixes from the fork); jaxatari evaluates the runs that
+    # learned on it.
+    "jaxtari @ git+https://github.com/miki5799/JAXAtari@5522b524d8a7b9a3a1a9e9910e3935911532f772",
     "jaxatari @ git+https://github.com/k4ntz/JAXtari@c805a3db961c9d1a503af5791b320965d337b02c",
     "jax",
     "numpy",
     "platformdirs",
     "matplotlib",
-    # Imported by JAXAtari's Donkey Kong module; the version of the earlier installation.
+    # Imported by both simulators' Donkey Kong modules; the version of the earlier installation.
     "pygame==2.6.1",
 ]
 

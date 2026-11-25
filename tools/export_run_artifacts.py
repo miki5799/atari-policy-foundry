@@ -145,7 +145,7 @@ def discover_runs(source, selected_ids=None):
 
 
 CONFIG_KEYS = (
-    "schema", "run_id", "game", "branch", "source_commit", "upstream_commit",
+    "schema", "run_id", "game", "branch", "source_commit", "simulator", "upstream_commit",
     "scaffold_version", "scaffold_revision", "scaffold_base_commit", "baseline_parent_commit",
     "preparation_parent_commit", "backend", "model", "reasoning_effort",
     "run_kind", "harness", "observation_version", "diagnostic_access",

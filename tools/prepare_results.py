@@ -30,7 +30,7 @@ COHORT = {
 }
 NAMES = {"frostbite": "Frostbite", "seaquest": "Seaquest", "mspacman": "Ms. Pac-Man",
          "donkeykong": "Donkey Kong", "kingkong": "King Kong", "kangaroo": "Kangaroo"}
-CONFIG_KEYS = ("game", "branch", "source_commit", "upstream_commit", "backend",
+CONFIG_KEYS = ("game", "branch", "source_commit", "simulator", "upstream_commit", "backend",
                "scaffold_version", "model", "reasoning_effort", "run_kind",
                "learning_seconds", "native_frame_budget", "observation_version",
                "action_repeat", "sticky_probability", "random_noop_start",

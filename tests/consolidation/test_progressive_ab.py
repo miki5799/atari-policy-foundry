@@ -167,7 +167,7 @@ class ProgressiveABQualification(unittest.TestCase):
         self.protected.write_text('do-not-read')
         self.identity = {
             'synthetic': True,
-            'upstream_commit': compile_run(study_config('apf-a-native')).contract['upstream_commit'],
+            'simulator': compile_run(study_config('apf-a-native')).contract['simulator'],
             'files': {'/fixture/upstream/runtime.py': 'c' * 64},
             'packages': {},
             'python_sha256': sha256(Path(sys.executable).read_bytes()).hexdigest(),
