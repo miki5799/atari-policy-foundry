@@ -61,7 +61,8 @@ Authentication paths are operational launcher options, never capsule inputs.
 - `.runs/_control/relocations.json`: historical path relocations/tombstones.
 
 Allocation uses the existing `flock`-protected transaction. A missing registry or
-index is an error; the launcher never initializes one as empty. IDs remain
+index is an error; the launcher never initializes one as empty; only a new installation's
+[setup](SETUP.md#run-registry) does. IDs remain
 occupied after failure. Search reserves its private A2/V3 starts; final evaluations
 reserve independently. Fixed development pools are declared by the recipe.
 Fresh learning claims seeds in blocks and records actual issuance in

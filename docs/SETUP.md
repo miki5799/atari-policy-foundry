@@ -5,7 +5,7 @@ declares it with an exact upstream commit, and `uv.lock` pins it together with
 every other package. One command creates the environment.
 
 After `uv sync --locked`, `scripts/setup.sh [GAME ...]` runs the remaining steps
-below in order (sprite assets, the learners' Codex, check); the sections explain
+below in order (sprite assets, the learners' Codex, run registry, check); the sections explain
 each step.
 
 ## Install
@@ -65,6 +65,17 @@ desktop app's Codex is unaffected and never used: those update independently.
 version before starting. Upgrading
 means vendoring the new release's installer, changing the version and pinned
 hashes, and re-running the script.
+
+## Run registry
+
+```sh
+.venv/bin/python scripts/init_runs.py
+```
+
+Creates the registry and run index of a new installation, which conducts its own
+runs under its own IDs. Its seeds start at 1000000000, apart from those of the
+authors' installation. It leaves existing state unchanged and refuses when run
+state is incomplete: lost state is restored, never recreated.
 
 ## Check
 
