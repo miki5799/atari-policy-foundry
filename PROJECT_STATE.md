@@ -25,11 +25,8 @@ background ([run storage](docs/RUN_STORAGE.md#lifecycle-and-closure)); neither
 changes the run's state.
 
 Entry points: [framework guide](docs/framework/README.md) (German),
-[working together](CONTRIBUTING.md), [run storage](docs/RUN_STORAGE.md) and the
-[verification record with historical crosswalk](research/jaxatari/coordination/framework-redesign-20261112/README.md).
+[working together](CONTRIBUTING.md) and [run storage](docs/RUN_STORAGE.md).
 New starts use `tools/run.py` on an immutable snapshot of committed local main.
-Historical runs are being migrated to the current run format
-(`tools/migrate_runs.py`, branch `work/run-migration-20261116`).
 
 The Seaquest/free/Codex pilot completes learning, freeze and independent
 fresh-seed evaluation. See the [14 November qualification record](research/jaxatari/coordination/redesign-live-qualification-20261114/README.md)
@@ -49,31 +46,22 @@ that uses each of these qualifies it.
 ## In progress
 
 - **First study.** The [interactive access contract](research/jaxatari/studies/interactive-access-20261116/README.md)
-  fixes S1 at four learners per arm and game in Seaquest and Ms. Pac-Man.
-  The queue places a separate S2 feedback comparison with new controls after
-  S1. First runs qualify their arms. The shared run store records attempts,
-  evaluations and operational holds.
-- **Old installation kept for pinned packages.** Since the locked setup
-  ([setup](docs/SETUP.md), issue #14), new starts use `.venv` from
-  `uv sync --locked`. Packages built before it (`s1-s2-20261116`,
-  `preset-core-20261114`) still need `.local/jaxatari/venv` and
-  `.local/jaxatari/upstream` and are started with
-  `--python .local/jaxatari/venv/bin/python`; the S1/S2 scheduler does so for
-  all its learners and evaluations. Remove the old installation only after
-  those evaluations. Not yet exercised against the new environment: the
-  Seatbelt policy worker, the learner sandbox and its forbidden-path probe;
-  the first real run on new main qualifies them. The branch removed the
-  evaluation transfer option (`evaluation.upstream_commit`); a policy is now
-  evaluable only on the simulator commit it learned with. Restoring transfer
-  for modified-game studies is a pending scope decision.
+  fixes S1 at four learners per arm and game in Seaquest and Ms. Pac-Man, with a
+  separate S2 feedback comparison after it. Block one of both ran on package
+  `s1-s2-20261116`, whose installation is removed. Further blocks use a newer
+  package and need a new plan; the study's plan and scheduler no longer run.
+  The shared run store records attempts, evaluations and operational holds.
+- **Locked environment.** All work uses `.venv` from `uv sync --locked`
+  ([setup](docs/SETUP.md)). A policy is evaluable only on the simulator commit it
+  learned with; the evaluation transfer option (`evaluation.upstream_commit`) was
+  removed. Restoring transfer for modified-game studies is a pending scope decision.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
   fallback wording, one test worker) are only checked offline. Not exercised live:
-  Validation, fallback and the context limit. Open before the study: how context
-  exhaustion counts. It is a resource limit of learner and harness, not an
-  external failure, but currently ends as `learner_failed`; decide together with
-  compaction (PR #43).
+  Validation, fallback and compaction. Both arms compact with the default
+  method (`server`). Open before the study: how a failed compaction counts; it
+  currently ends as `learner_failed`.
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.
@@ -92,13 +80,12 @@ that uses each of these qualifies it.
   will not retry it. The queue resumed on 19 November with package r3
   (`c2b31776`). Linux-vs-macOS scoring parity with the Codex reference
   evaluations is unchecked. See the study README.
-  Running from 19 November: S1 free-tools learners for Frostbite, Donkey Kong
+  Finished: S1 free-tools learners for Frostbite, Donkey Kong
   and King Kong, Codex reference and radix, two learners in parallel
   ([s1-free-games-20261119](research/jaxatari/studies/s1-free-games-20261119/README.md)).
 
 The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
-`git revert -m 1 1a3f035f`, or `--package preset-core-20261114` per run (with
-the old interpreter, see above).
+`git revert -m 1 1a3f035f`.
 
 ## Open
 
@@ -106,11 +93,9 @@ the old interpreter, see above).
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for
   `policy-tests`; the five offers are three access levels (tests; sessions;
-  sessions with checkpoints) plus shipped materials. A study on a pinned
-  package (S1/S2) evaluates with that package's exact interpreter and
-  packages, so its old installation must stay unchanged until its evaluations
-  end; on current main an evaluation needs the parent's simulator commit and
-  an environment matching `uv.lock`. The CLI stderr of
+  sessions with checkpoints) plus shipped materials. An
+  evaluation needs the parent's simulator commit and an environment matching
+  `uv.lock`. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
   whose causes are not established.
 - **Learner design.** Test length, evaluation, the offer ladder, the journal
@@ -125,22 +110,12 @@ the old interpreter, see above).
   (`capabilities/evaluations.py`, `controllers/search_evaluator.py`), and the
   names `profile` (in `tools/run.py`) and `foundation` (for the Codex learner
   context; no rename decided).
-- **Historical runs.** Migrated on 17 November: `tools/migrate_runs.py apply`
-  gave the 127 historical runs with a frozen policy and a current config the
-  current run format (current contract in `recipe.json`, `config.current.json`,
-  `ATTENTION.md` in 61 of them, originals in `legacy/`). `tools/evaluate.py`
-  accepts all 127; `migrate_runs.py undo` restores any of them exactly. The
-  [triage](research/jaxatari/coordination/framework-redesign-20261112/TRIAGE.md)
-  of all 251 crosswalk rows keeps 130 (83 port, 47 port with attention) and
-  would drop 121; the six zero-score King Kong blind/scalar runs are kept,
-  because their zero score is a result of the condition. Recorded evaluation
-  episodes replay exactly under the current runtime
-  ([evidence](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
-  Open: which runs to delete (nothing is deleted yet); the JAXtari v0.2.0
-  migration (#15), which changes Seaquest and Ms. Pac-Man dynamics, so their
-  historical policies must be evaluated on `c805a3d` before it; later, moving
-  the remaining S1/S2 runs to the new installation as a last edit, and a name
-  and location for the crosswalk that match its purpose.
+- **Historical runs.** Migration is closed: 127 runs have the current format and
+  replay exactly where checked
+  ([record and limits](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
+  All other historical runs are kept as they are. JAXtari v0.2.0 (#15) changes the
+  dynamics of most games, so historical policies must be evaluated on `c805a3d`
+  before it.
 - **Compute.** Learning is local only. Evaluation episodes can run locally or on
   a GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)),
   with immutable evaluation panels separated from repeatable execution attempts

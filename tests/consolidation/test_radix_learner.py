@@ -311,3 +311,58 @@ class RadixLifecycle(unittest.TestCase):
         for path in directory.rglob('*'):
             if path.is_file():
                 self.assertNotIn(secret.encode(), path.read_bytes(), path)
+
+    def _compacting(self, label, *replies, **learner):
+        """One run whose first response already reaches the compaction threshold."""
+        recipe = compile_run(config(learner={**config()['learner'], **learner}))
+        transport = Scripted(*replies)
+        with patch('jaxatari_harness.backends.radix.codex_context.compaction_limit', return_value=100):
+            self._run(recipe, transport, label)
+        return transport, [row for row in records(self.last_run.private / 'radix-transcript.jsonl')
+                           if row['kind'] in ('compaction', 'compaction_failed')]
+
+    def test_compaction_keeps_the_opening_and_replaces_the_rest(self):
+        # A compaction that loses the task or the summary goes unnoticed long into a run.
+        def said(text):
+            return {'type': 'message', 'role': 'assistant', 'status': 'completed',
+                    'content': [{'type': 'output_text', 'text': text}]}
+
+        small = {'usage': {'input_tokens': 1, 'output_tokens': 1, 'total_tokens': 2}}
+        first = response(CONTINUATION, call('a', 'true'))
+        transport, rows = self._compacting('summary', first, response(said('state A')), response(said('done'), **small),
+                                           compaction='codex-summary')
+        opening, summarizing, after = (request['input'] for request in transport.requests)
+        self.assertEqual(summarizing[0]['tools'], [])
+        self.assertEqual(summarizing[1:len(opening)], opening[1:])
+        self.assertEqual(after[:-1], opening)
+        self.assertIn('state A', after[-1]['content'][0]['text'])
+        self.assertEqual([row['method'] for row in rows], ['codex-summary'])
+
+        # The opencode checkpoint also holds the newest items; a later one updates it and drops it.
+        transport, rows = self._compacting('opencode', first, response(said('## Objective\n- A')),
+                                           response(CONTINUATION, call('b', 'echo tail')),
+                                           response(said('no template')), response(said('## Objective\n- B')),
+                                           response(said('done'), **small), compaction='opencode')
+        opening, after = transport.requests[0]['input'], transport.requests[5]['input']
+        self.assertEqual(after[:-1], opening)
+        checkpoint = after[-1]['content'][0]['text']
+        self.assertTrue('- B' in checkpoint and 'echo tail' in checkpoint and '- A' not in checkpoint)
+        self.assertIn('Update the existing checkpoint', transport.requests[3]['input'][-1]['content'][0]['text'])
+        self.assertIn('did not fill in', transport.requests[4]['input'][-1]['content'][0]['text'])
+        self.assertEqual([row['method'] for row in rows], ['opencode', 'opencode'])
+
+        # An empty summary is asked for once more and never replaces the history.
+        _, rows = self._compacting('empty', first, response(said(' ')), response(said('')), compaction='codex-summary')
+        self.assertEqual([(row['kind'], row['failure']) for row in rows], [('compaction_failed', 'compaction_failed')])
+
+        # Server side: from the compaction item on, with the call whose output is still to come,
+        # and recorded also when the same response ends the run.
+        opaque = {'type': 'compaction', 'encrypted_content': 'opaque'}
+        transport, rows = self._compacting('server', response(CONTINUATION, call('a', 'true'), opaque),
+                                           response(opaque, said('done')))
+        opening, after = (request['input'] for request in transport.requests)
+        self.assertEqual(after[:len(opening)], opening)
+        self.assertEqual([item['type'] for item in after[len(opening):]],
+                         ['function_call', 'compaction', 'function_call_output'])
+        self.assertEqual(transport.requests[0]['context_management'], [{'type': 'compaction', 'compact_threshold': 100}])
+        self.assertEqual([row['method'] for row in rows], ['server', 'server'])

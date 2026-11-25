@@ -13,7 +13,7 @@ operational evidence for Seaquest/free/Codex, not a research comparison.
 - Learner: pinned Codex CLI 0.160.0, gpt-6.1-sol, xhigh; fresh sanitized
   capsule and private context, no coordinator messages injected.
 - Inputs: `docs/framework/beispiele/portierung-pilot.json` and
-  `portierung-pilot-evaluation.json`; 600 seconds, 50,000 learning frames,
+  `portierung-pilot-evaluation.json` (since removed); 600 seconds, 50,000 learning frames,
   two Train starts, fixed 12,000-frame tests, two separate fresh evaluation starts.
 - Frozen policy SHA-256:
   `4505e4a84e1e896be825db201d8f46207dcf57a791b7b17f314e2ca37eea188b`.

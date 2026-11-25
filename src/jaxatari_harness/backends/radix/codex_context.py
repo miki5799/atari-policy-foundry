@@ -24,6 +24,8 @@ from ...resources import SHARED, TRUSTED
 from .unified_exec import SHELL
 
 CATALOG = SHARED / TRUSTED['trusted/learner-model-catalog.json']
+# A model missing from the catalog on an OpenAI-compatible provider (`allow_fallback`) gets this
+# model's profile, including its context threshold.
 DEFAULT_MODEL = 'gpt-6.1-sol'
 
 
@@ -53,13 +55,8 @@ def base_instructions(model, *, allow_fallback=False):
 def compaction_limit(model, *, allow_fallback=False):
     """Codex 0.160's auto-compaction threshold (`ModelInfo::auto_compact_token_limit`): 90% of
     the catalog context window, which lies below the 95% effective window. Codex compacts once
-    the context reaches it; this profile has no compaction, so the run ends there instead.
-    Non-catalog models on OpenAI-compatible providers return None and rely on server errors."""
-    if allow_fallback:
-        entries = [entry for entry in _catalog_entries() if entry['slug'] == model]
-        if not entries:
-            return None
-    return _catalog_model(model)['context_window'] * 9 // 10
+    the context reaches it (`compaction.py`)."""
+    return _catalog_model(model, allow_fallback=allow_fallback)['context_window'] * 9 // 10
 
 
 def context_tokens(last_total_tokens, items_since):

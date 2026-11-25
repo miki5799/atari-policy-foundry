@@ -110,12 +110,14 @@ def _aligned_frames(value, label):
 def _learner(config, contract):
     options = _section(config, 'learner', {'backend': 'codex', 'reasoning': 'xhigh'},
                        allowed={'backend', 'model', 'reasoning', 'context', 'transport', 'context_view',
-                                'profile', 'provider'})
+                                'profile', 'provider', 'compaction'})
     backend = _choice(options['backend'], ('codex', 'opencode', 'radix'), 'learner.backend')
     if backend == 'radix':
+        from .backends.radix.compaction import default_method, parse_method
         from .backends.radix.context import (route, retries, PROFILES, STUDY_PROFILES, DEFAULT_PROFILE,
                                               LEARNER_TOOLS, allowed_model, parse_provider)
-        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'profile', 'provider'},
+        _object(config['learner'], {'backend', 'model', 'reasoning', 'transport', 'profile', 'provider',
+                                    'compaction'},
                 {'model', 'reasoning'}, label='radix harness')
         learner_profile = _choice(options.get('profile', DEFAULT_PROFILE), PROFILES, 'learner.profile')
         provider = parse_provider(options['provider']) if 'provider' in options else None
@@ -144,11 +146,13 @@ def _learner(config, contract):
                             model_route=route(learner_profile, provider), model_retries=retries(learner_profile, provider),
                             learner_profile=learner_profile, learner_limits={},
                             learner_tools=LEARNER_TOOLS[learner_profile])
+        model_route = contract['model_route']
+        contract['compaction'] = parse_method(options.get('compaction', default_method(model_route)), model_route)
         if provider is not None:
             contract['model_provider'] = provider
         return
-    if 'profile' in options or 'provider' in options:
-        raise ValueError('learner.profile and learner.provider require radix')
+    if {'profile', 'provider', 'compaction'} & options.keys():
+        raise ValueError('learner.profile, learner.provider and learner.compaction require radix')
     model = options.get('model', DEFAULT_LEARNER['model'] if backend == 'codex' else DEFAULT_OPENCODE_MODEL)
     reasoning = options['reasoning']
     if any(not isinstance(value, str) or not value.strip() for value in (model, reasoning)):

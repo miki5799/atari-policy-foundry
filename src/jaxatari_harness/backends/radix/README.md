@@ -7,13 +7,12 @@ under the shared run contract, like the Codex and OpenCode backends. The
 method, the contract fields and the remaining differences from Codex are
 described in [the radix harness document](../../../../docs/framework/07-radix-learner.md).
 
-## Caveat: no compaction
+## Compaction
 
-Codex 0.160 compacts its history at 90 % of the model's context window and goes
-on. This learner has no compaction: it stops there with `context_window_limit`,
-which counts as a failed run (its saved policy is frozen, labelled `failed`). Compaction is not
-implemented because no Codex or radix run has reached the threshold so far
-(issue #20); a run that does is the signal to implement it.
+At 90 % of the model's context window the harness compacts and goes on.
+`learner.compaction` selects the method: the OpenAI server's own, an OpenCode-style
+summary or Codex's local summary
+([the radix harness document](../../../../docs/framework/07-radix-learner.md#compaction)).
 
 ## Profiles
 
@@ -32,6 +31,7 @@ implemented because no Codex or radix run has reached the threshold so far
 | `backend.py` | `Agent`, the run loop: prepare (sandbox proof, pinned executables), model requests with Codex's retries, tool calls, stop reasons |
 | `context.py` | `Config`, the logical request, profiles, tool surface, response validation |
 | `codex_context.py` | Codex's base instructions, opening items and context threshold from the pinned catalog |
+| `compaction.py`, `compaction_opencode.py` | The compaction methods and the OpenCode summary format |
 | `code_mode.py` | The code-mode tool surface: descriptions, grammar, nested tool declarations, result formatting |
 | `code_mode_host.py` | The pinned host's identity, its Seatbelt profile and the framed protocol client |
 | `code_mode_tools.py` | Nested tool dispatch and the direct tools `wait`, `clock.sleep`, `request_user_input_async` |
@@ -43,7 +43,7 @@ implemented because no Codex or radix run has reached the threshold so far
 | `transport.py`, `wsclient.py` | The isolated worker process: SIWC WebSocket/HTTPS fallback (`ResponsesAPI`) and generic HTTPS SSE with host env-key bearer auth (`HTTPSResponsesAPI`) |
 | `siwc.py`, `siwc-requirements.txt` | The local Sign in with ChatGPT registration and its setup environment |
 | `evidence.py` | The private transcript |
-| `LICENSE-codex`, `NOTICE` | Apache-2.0 terms of the Codex code copied or ported here |
+| `LICENSE-codex`, `LICENSE-opencode`, `NOTICE` | Terms of the Codex (Apache-2.0) and OpenCode (MIT) code copied or ported here |
 
 ## Interfaces
 

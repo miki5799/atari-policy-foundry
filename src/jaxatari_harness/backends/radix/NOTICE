@@ -13,3 +13,6 @@ Copyright 2025 OpenAI
 This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
 Copyright (c) 2016-2022 Florian Dehau
 Copyright (c) 2023-2025 The Ratatui Developers
+
+`compaction_opencode.py` contains text and code ported from OpenCode
+(https://github.com/anomalyco/opencode), licensed under the MIT License (see LICENSE-opencode).

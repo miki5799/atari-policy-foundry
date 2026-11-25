@@ -43,9 +43,9 @@ HTTPS_RETRIES = 'https-responses-v1'
 # timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
 # local cap on tool output beyond the unified exec buffer and token truncation that
 # `unified_exec.py` reproduces. Its context is bounded by the model's token window
-# (`codex_context.compaction_limit`). The private transcript is bounded for the host's disk
-# like Codex's own learner event stream, by the fixed telemetry ceiling below, not by a limit
-# of the learner.
+# (`codex_context.compaction_limit`), where it compacts (`compaction.py`). The private
+# transcript is bounded for the host's disk like Codex's own learner event stream, by the fixed
+# telemetry ceiling below, not by a limit of the learner.
 CODEX_TRANSCRIPT_BYTES = 256 * 1024**2  # `native_stdout_bytes` of the telemetry profile
 
 
@@ -80,6 +80,7 @@ class Config:
     tools: str
     model_route: str
     model_retries: str
+    compaction: str
     provider: dict | None = None
 
     @property
@@ -207,6 +208,10 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
                         or not isinstance(part.get('text' if part['type'] == 'output_text' else 'refusal'), str)
                         for part in content)):
                 raise InvalidResponse('Invalid assistant message')
+        elif kind == 'compaction' and not standard:
+            # Server-side compaction (`compaction.py`): an opaque item, kept in the history.
+            if not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']:
+                raise InvalidResponse('Invalid compaction item')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
             if ((actions and not standard) or item.get('status', 'completed') != 'completed'
@@ -270,14 +275,19 @@ def _prefix(instructions, tools, session):
     return items
 
 
-def request(config, history, session, identity=None, *, instructions=None, tools=None):
+def request(config, history, session, identity=None, *, instructions=None, tools=None,
+            context_management=None, summarize=None):
     """Build one logical Responses request: standard OpenAI Responses for OpenAI-compatible
     HTTPS providers, or Codex 0.160's Responses Lite shape for SIWC OpenAI routes.
     When explicit `instructions`/`tools` are supplied (caller-owned neutral surface), they
-    replace the pinned Codex catalog instructions and tool list."""
+    replace the pinned Codex catalog instructions and tool list. `context_management` asks for
+    server-side compaction; `summarize` (its `CompactionTurnMetadata`) makes the request a
+    summary request, which declares no tools (`compaction.py`)."""
     from .codex_context import base_instructions
     if config.https_route:
-        if tools is None:
+        if summarize is not None:
+            effective_tools = []
+        elif tools is None:
             from .unified_exec import STANDARD_TOOLS as effective_tools
         else:
             effective_tools = list(tools)
@@ -293,7 +303,9 @@ def request(config, history, session, identity=None, *, instructions=None, tools
             'reasoning': {'effort': config.reasoning_effort},
             'prompt_cache_key': session,
         }
-    if tools is not None:
+    if summarize is not None:
+        effective_tools = []
+    elif tools is not None:
         effective_tools = [{'type': 'namespace', 'name': 'functions', 'description': '', 'tools': list(tools)}]
     elif config.code_mode:
         from .code_mode import TOOLS as effective_tools
@@ -306,5 +318,7 @@ def request(config, history, session, identity=None, *, instructions=None, tools
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},
-        **({} if identity is None else {'client_metadata': metadata.client_metadata(identity, session, 'turn')}),
+        **({} if context_management is None else {'context_management': context_management}),
+        **({} if identity is None else {'client_metadata': metadata.client_metadata(
+            identity, session, 'turn' if summarize is None else 'compaction', summarize)}),
     }
