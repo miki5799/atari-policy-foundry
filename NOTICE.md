@@ -9,8 +9,7 @@ released under the [MIT License](LICENSE), with the exceptions below.
 - Historical object-based experiments use [OCAtari](https://github.com/k4ntz/OC_Atari)
   and ALE. Those environment implementations and Atari ROMs are not bundled.
 - The vendored Codex installer keeps its [own license](vendor/codex/LICENSE).
-- [Policy replays](assets/replays/README.md) and other game images show
-  third-party games and are not covered by the MIT License.
+- Images and animations of third-party games are not covered by the MIT License.
 - Game names and depicted games belong to their respective rights holders.
   Verbatim game manuals and downloaded research papers are excluded from the
   curated default tree. Historical branches preserve the original provenance.

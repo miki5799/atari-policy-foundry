@@ -4,19 +4,7 @@
 
 **Coding agents write executable game policies. We study what helps them.**
 
-<table>
-<tr>
-<td align="center"><img src="assets/replays/seaquest.gif" width="150" alt="A learned policy playing Seaquest"><br><b>Seaquest</b><br>88,720</td>
-<td align="center"><img src="assets/replays/kangaroo.gif" width="150" alt="A learned policy playing Kangaroo"><br><b>Kangaroo</b><br>91,900</td>
-<td align="center"><img src="assets/replays/frostbite.gif" width="150" alt="A learned policy playing Frostbite"><br><b>Frostbite</b><br>88,640</td>
-<td align="center"><img src="assets/replays/donkeykong.gif" width="150" alt="A learned policy playing Donkey Kong"><br><b>Donkey Kong</b><br>66,200</td>
-<td align="center"><img src="assets/replays/mspacman.gif" width="150" alt="A learned policy playing Ms. Pac-Man"><br><b>Ms. Pac-Man</b><br>13,560</td>
-</tr>
-</table>
-
-<sub>Excerpts at 2× speed from frozen policies written by a coding agent, with the score of the whole
-episode.<br>Single illustrative episodes from exploratory runs
-(<a href="assets/replays/README.md">sources</a>).</sub>
+<img src="assets/gameplay.gif" width="100%" alt="Learned policies playing five Atari games">
 
 </div>
 
