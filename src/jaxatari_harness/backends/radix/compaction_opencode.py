@@ -5,9 +5,8 @@ history then continues from one user message that holds the summary and the newe
 A reply that fills in no heading of the template is asked for once more with OpenCode's reminder.
 
 Not ported: the background summary near the threshold, the resend of the history as text after an
-overflow, and OpenCode's own threshold (the harness uses Codex's, for every method). The tail cuts
-tool inputs over `TOOL_INPUT_MAX_CHARS`, which OpenCode keeps whole, and leaves out user messages,
-which the opening items already hold.
+overflow, and OpenCode's own threshold (the harness uses Codex's, for every method). The tail leaves
+out user messages, which the opening items already hold.
 
 Contains code ported from OpenCode (https://github.com/anomalyco/opencode, commit 0c30d657, MIT;
 see `LICENSE-opencode` in this directory), modified for this harness:
@@ -18,7 +17,6 @@ import json
 
 TAIL_TOKENS = 15_000
 TOOL_OUTPUT_MAX_CHARS = 1_250
-TOOL_INPUT_MAX_CHARS = 4_000
 CALLS = ('function_call', 'custom_tool_call')
 OUTPUTS = ('function_call_output', 'custom_tool_call_output')
 OPEN = '<conversation-checkpoint>'
@@ -113,7 +111,7 @@ def _line(item):
         text = _text(item.get('content'))
         return f'[Assistant]: {text}' if text.strip() else ''
     if kind in CALLS:
-        return f"[Assistant tool call]: {item.get('name')}({_cut(str(item.get('arguments', item.get('input', ''))), TOOL_INPUT_MAX_CHARS)})"
+        return f"[Assistant tool call]: {item.get('name')}({item.get('arguments', item.get('input', ''))})"
     if kind in OUTPUTS:
         output = item.get('output')
         return '[Tool result]: ' + _cut(output if isinstance(output, str) else _text(output) or json.dumps(output), TOOL_OUTPUT_MAX_CHARS)
