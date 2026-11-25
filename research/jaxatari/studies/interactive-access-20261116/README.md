@@ -1,5 +1,9 @@
 # Interactive access and scalar feedback studies
 
+**Status (24 November 2026).** Block one of S1 and S2 is finished. The installation
+its package used was removed, so this plan and scheduler no longer run; further
+blocks use a newer package and need a new plan.
+
 S1 compares interactive sessions plus whole-policy testing (`free`) with
 whole-policy testing alone (`policy-tests`). Both arms receive trajectory
 feedback. S2 follows S1 and compares trajectory with scalar feedback within

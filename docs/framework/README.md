@@ -46,13 +46,9 @@ Bedingungen; eine belastbare Vergleichsstudie muss der Forscher weiterhin planen
 | Ein Experiment formulieren | [02 Rezepte](02-rezepte.md) → [Beispiele](beispiele/) |
 | Den Learner-Arbeitsablauf nachvollziehen | [03 Werkzeuge](03-learner-werkzeuge.md) |
 | Resultate richtig interpretieren | [04 Ausführung und Evidenz](04-ausfuehrung-und-evidenz.md) |
-| Ein erstes Experiment portieren | [05 Betrieb und Portierung](05-betrieb-und-portierung.md) |
+| Ein Experiment starten und bewerten | [05 Betrieb](05-betrieb.md) |
 | Den Code erweitern oder prüfen | [06 Codekarte](06-codekarte.md) |
 | Ein Backend für kontrollierte Learner-Studien einsetzen | [07 Radix](07-radix-learner.md) |
 
-Jedes Kapitel nennt die maßgeblichen Quellmodule. Der
-[Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)
-ordnet frühere Läufe ein. Die bisherigen Funktionsprüfungen nutzten synthetische
-Läufe und Paketinspektionen. Die Qualifikation mit echtem Learner und Simulator
-ist offen. Zur Auswahl der tatsächlich ausgeführten Quelle siehe
-[Portierung](05-betrieb-und-portierung.md).
+Jedes Kapitel nennt die maßgeblichen Quellmodule. Zur Auswahl der tatsächlich
+ausgeführten Quelle siehe [Betrieb](05-betrieb.md).

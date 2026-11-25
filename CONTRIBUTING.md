@@ -27,11 +27,10 @@ and links to the [code map](docs/framework/06-codekarte.md).
 [Run storage](docs/RUN_STORAGE.md) covers source selection and local artifacts.
 The adjacent dashboard repository owns the dashboard.
 
-## Historical runs
+## Runs
 
-`tools/migrate_runs.py` gives runs from before the redesign the current run
-format, so that `tools/evaluate.py` and the other tools read them like new runs.
-Files it replaces move to `legacy/` inside the run directory.
+Runs from before the redesign that were migrated to the current format keep their
+replaced files in `legacy/` inside the run directory.
 
 Evaluation episodes may run on a GitHub-hosted runner with
 `tools/evaluate.py … --remote RUNNER`

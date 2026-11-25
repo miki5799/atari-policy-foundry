@@ -88,7 +88,6 @@ bereits praktisch qualifiziert wurde.
 
 | Datei | Inhalt |
 |---|---|
-| [portierung-pilot.json](beispiele/portierung-pilot.json) | Explizit begrenzter technischer Pilot mit separater Bewertung |
 | [free.json](beispiele/free.json) | Freies interaktives Lernen, feste Starts, kein automatisches Assessment |
 | [scalar.json](beispiele/scalar.json) | Nur Policytests mit skalaren Rückgaben |
 | [fresh-classic.json](beispiele/fresh-classic.json) | Neue Train-Episoden, Checkpoints und explizites Repeat |

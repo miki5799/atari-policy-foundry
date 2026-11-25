@@ -159,12 +159,11 @@ Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
 |---|---|
 | Journal und Kontext | Journal und Validation sind freiwillig für die Abgabe. Der optionale native OpenCode-Snapshot enthält bereits öffentlich beobachtete Ergebnisse. Ältere Kontextvarianten behalten ihre eigene Informationsgrenze. |
 | Spielstart | Zufällige 1–30 NOOPs sind Standard. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
-| Testhorizont | Die freien Nachfolger im Crosswalk setzen 12.000 native Policyframes für Entwicklungstests. Rollout-Nachfolger übernehmen die dokumentierte Testlänge. Neue Läufe lassen die Testlänge standardmäßig vom Learner wählen. |
+| Testhorizont | Frühere Läufe verwendeten je nach Vertrag feste Testlängen. Neue Läufe lassen die Testlänge standardmäßig vom Learner wählen. |
 | Bewertung | Frische Panels verwenden getrennte Seeds. Development-Bewertungen sind diagnostisch. Der Hauptwert ist der Mittelwert des vollständigen Fresh-Panels; frühere Fixed- und IQM-Verfahren behalten ihren ursprünglichen Vertrag. |
 
 Für einen Vergleich die aufgelösten Rezepte und die tatsächlich ausgeführten
-Bedingungen heranziehen. Der [Crosswalk](../../research/jaxatari/coordination/framework-redesign-20261112/README.md)
-verbindet frühere Evidenz mit möglichen neuen Rezepten.
+Bedingungen heranziehen.
 
 ## Evaluation environment
 
@@ -215,4 +214,4 @@ handgeschriebene Übersicht.
 [Bewertung](../../src/jaxatari_harness/assessments.py),
 [Scoring](../../src/jaxatari_harness/scoring.py).
 
-Weiter: [Betrieb und Portierung](05-betrieb-und-portierung.md).
+Weiter: [Betrieb](05-betrieb.md).

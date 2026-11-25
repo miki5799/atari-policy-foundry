@@ -89,9 +89,8 @@ These are defaults, not rules; a task may have good reasons to differ.
 - `.local/jaxatari/run-registry.json` is authoritative for run IDs and seeds. Never
   recreate it as empty. Claimed IDs and seeds should not be reused, also after a
   run is deleted.
-- Historical runs may be migrated to the current format (`tools/migrate_runs.py`)
-  and failed ones deleted. Never touch a run that is currently executing, and do
-  not adopt, restart or resume old reserved runs.
+- Failed historical runs may be deleted. Never touch a run that is currently
+  executing, and do not adopt, restart or resume old reserved runs.
 - A learner receives only its capsule and assigned conditions: never historical
   policies, findings, project notes or conversation history.
 - Never copy credentials or local assets into research records.

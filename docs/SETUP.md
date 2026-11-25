@@ -123,8 +123,7 @@ Changing the lock never invalidates finished runs: evaluation compares only the
 simulator commit. It does affect a run or evaluation that is reserved but not
 yet executed with this installation's `.venv`: execution checks that the lock
 hash and the environment are the same as at reservation, so execute those
-before syncing, or reserve again. Runs started with the old installation
-(`--python .local/jaxatari/venv/bin/python`) are unaffected.
+before syncing, or reserve again.
 
 ## Local macOS and other hosts
 
