@@ -125,7 +125,7 @@ options. Resource-induced experiment failures remain visible for investigation.
 | Scaffold, broker, adapters, prompts, schemas, configuration | Matching implementation branch | Installed environments and exported capsules |
 | Frozen policies and final episode results | `results/runs/`, identities and source checksums | Development histories, private events and model transcripts |
 | Frozen learner models, memory, learning reports and stop records | `results/learning-notes/`, exact bytes and freeze/source identities | In-progress notes and unbounded conversation/event streams |
-| Reports, manuscripts and explanatory figures | `research/`, `paper/`, `docs/`, `assets/`, indexed archives | Build caches and duplicate exports |
+| Reports, manuscripts and explanatory figures | `research/`, `paper/`, `docs/`, indexed archives | Build caches and duplicate exports |
 | Seed consumption and coordination | Dated read-only registry snapshots; the former consumed-panel ledger remains in Git history | Authoritative `.local/jaxatari/run-registry.json`, locks and process state |
 | Evaluation diagnostics | Topic branch, report and essential trace summaries | Replay dumps, cloned-state blobs and large traces |
 | Selected explanatory media | Small original clips and images under `results/`, with hashes and source report | Unselected recordings and large render/replay stores |

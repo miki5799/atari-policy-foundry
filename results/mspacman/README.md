@@ -3,7 +3,7 @@
 **Preliminary · v4.1.2–20M · GPT-6.1-Sol / xhigh.** One fresh learner run,
 with a two-hour / 20-million-native-frame learning allowance.
 
-![Ms. Pac-Man final returns](../../assets/results/mspacman.png)
+![Ms. Pac-Man final returns](../../docs/assets/results/mspacman.png)
 
 | Final mean | Final median | IQM | Learning frames used |
 | ---: | ---: | ---: | ---: |

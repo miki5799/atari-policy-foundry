@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+type: software
+title: Atari Policy Foundry
+authors:
+  - family-names: Hailu
+    given-names: Mikael
+    affiliation: Technical University of Darmstadt
+date-released: "2026-11-24"
+license: MIT
+repository-code: https://github.com/miki5799/atari-policy-foundry

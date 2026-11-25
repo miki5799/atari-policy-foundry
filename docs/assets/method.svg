@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+<rect width="960" height="330" rx="14" fill="#ffffff"/>
+<rect x="14" y="14" width="214" height="302" rx="12" fill="#f3f4ef"/>
+<rect x="242" y="14" width="450" height="302" rx="12" fill="#eef4fc"/>
+<rect x="706" y="14" width="240" height="302" rx="12" fill="#fdf1eb"/>
+<g font-size="12" font-weight="bold" letter-spacing="1">
+<text x="30" y="40" fill="#6d6b65">EXPERIMENT</text>
+<text x="258" y="40" fill="#1c5cab">LEARNING</text>
+<text x="722" y="40" fill="#b4461b">EVALUATION</text>
+</g>
+<g fill="#ffffff" stroke="#c3c2b7" stroke-width="1.2">
+<rect x="30" y="56" width="182" height="244" rx="10"/>
+<rect x="258" y="56" width="196" height="106" rx="10"/>
+<rect x="258" y="206" width="196" height="94" rx="10"/>
+<rect x="482" y="56" width="194" height="106" rx="10"/>
+<rect x="482" y="206" width="194" height="94" rx="10"/>
+<rect x="722" y="56" width="208" height="106" rx="10"/>
+<rect x="722" y="206" width="208" height="94" rx="10"/>
+</g>
+<g font-size="16" font-weight="bold" fill="#0b0b0b">
+<text x="44" y="82">Contract</text>
+<text x="272" y="82">Coding agent</text>
+<text x="272" y="232">Broker</text>
+<text x="496" y="232">Game</text>
+<text x="496" y="82">Frozen policy</text>
+<text x="736" y="82">Separate episodes</text>
+<text x="736" y="232">Scores</text>
+</g>
+<g font-size="13.5" fill="#52514e">
+<text x="44" y="108">game</text>
+<text x="44" y="130">tools and feedback</text>
+<text x="44" y="152">instructions</text>
+<text x="44" y="174">starts</text>
+<text x="44" y="196">time and frame budget</text>
+<text x="44" y="218">model and backend</text>
+<text x="44" y="240">objective</text>
+<text x="272" y="106">isolated workspace;</text>
+<text x="272" y="125">writes and revises</text>
+<text x="272" y="144">a Python policy</text>
+<text x="272" y="256">permits operations,</text>
+<text x="272" y="275">charges every frame</text>
+<text x="496" y="256">JAXAtari simulator,</text>
+<text x="496" y="275">object-level sensor</text>
+<text x="496" y="106">plain Python source,</text>
+<text x="496" y="125">captured and hashed</text>
+<text x="736" y="106">sandboxed process;</text>
+<text x="736" y="125">no learning tools,</text>
+<text x="736" y="144">no language model</text>
+<text x="736" y="256">every episode kept with</text>
+<text x="736" y="275">how it ended</text>
+</g>
+<g fill="none" stroke="#52514e" stroke-width="1.6" marker-end="url(#a)">
+<path d="M212,109 H256"/>
+<path d="M212,253 H256"/>
+<path d="M454,109 H480"/>
+<path d="M676,109 H720"/>
+<path d="M826,162 V204"/>
+<path d="M356,164 V204" marker-start="url(#a)"/>
+<path d="M456,253 H480" marker-start="url(#a)"/>
+</g>
+<text x="366" y="189" font-size="12.5" fill="#6d6b65">experiments · observations</text>
+</svg>

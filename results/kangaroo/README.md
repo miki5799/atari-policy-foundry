@@ -3,7 +3,7 @@
 **Preliminary · v4.1.2–20M · GPT-6.1-Sol / xhigh.** One fresh learner run,
 with a two-hour / 20-million-native-frame learning allowance.
 
-![Kangaroo final returns](../../assets/results/kangaroo.png)
+![Kangaroo final returns](../../docs/assets/results/kangaroo.png)
 
 | Final mean | Final median | IQM | Learning frames used |
 | ---: | ---: | ---: | ---: |

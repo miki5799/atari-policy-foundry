@@ -3,7 +3,7 @@
 **Preliminary · v4.1.2–20M · GPT-6.1-Sol / xhigh.** One fresh learner run,
 with a two-hour / 20-million-native-frame learning allowance.
 
-![Frostbite final returns](../../assets/results/frostbite.png)
+![Frostbite final returns](../../docs/assets/results/frostbite.png)
 
 | Final mean | Final median | IQM | Learning frames used |
 | ---: | ---: | ---: | ---: |

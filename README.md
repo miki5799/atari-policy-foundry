@@ -1,53 +1,102 @@
+<div align="center">
+
 # Atari Policy Foundry
 
-**Learning executable game policies through experiments, models and code.**
+**Coding agents write executable game policies. We study what helps them.**
 
-A coding agent develops an executable Python policy by probing an Atari game,
-forming explanations and revising its code. We study how the tools, feedback and
-interaction budget shape that process and how the resulting policy performs under
-separate evaluation. JAXAtari and historical ALE/OCAtari results retain their own
-simulator and observation contracts.
+<img src="docs/assets/gameplay.gif" width="100%" alt="Learned policies playing five Atari games">
 
-Start with [current project state](PROJECT_STATE.md) and
-[working together](CONTRIBUTING.md). The [framework guide](docs/framework/README.md)
-describes the redesign in this source tree. Install with `uv sync --locked` and
-a one-time sprite installation ([setup](docs/SETUP.md)). The normal launcher uses
-committed local `main`; see [run storage](docs/RUN_STORAGE.md) for source selection.
+</div>
 
-> **Retained overview snapshot · 13 October 2026.** Results are exploratory placeholders
-> for the final scientific protocols. The figures describe retained runs;
-> they do not establish a controlled comparison or ALE benchmark performance.
+A coding agent gets a game, a budget and a set of tools. It experiments, forms
+explanations of how the game works and writes a policy as plain Python code. The
+code is then frozen and plays on its own, without a language model.
 
-The selected results retain their **8 October snapshot**. Historical ALE/OCAtari
-case studies and the later JAXAtari experiments have different contracts.
+Atari Policy Foundry is the framework for running these experiments on
+[JAXAtari](https://github.com/k4ntz/JAXAtari). It asks how tools, information,
+feedback and budget shape what the agent discovers, and how the resulting policy
+performs under independent evaluation.
 
-```mermaid
-flowchart LR
-    O["Observe objects"] --> M["Form a model"]
-    M --> P["Write a policy"]
-    P --> E["Experiment"]
-    E --> M
-    P --> F["Freeze code"]
-    F --> V["Evaluate separately"]
+## How it works
+
+![One contract defines the experiment. During learning, a coding agent works through a broker that permits operations and charges every game frame. Its policy is frozen and then scored in separate episodes.](docs/assets/method.svg)
+
+- **One contract per run** fixes the experimental conditions: what the agent is
+  told, what it may do and what it may spend.
+- **Learning** happens in an isolated workspace. Every interaction with the game
+  goes through a broker, which charges it against the budget.
+- **Evaluation** is a separate step: the frozen policy plays fresh starts in a
+  sandboxed process.
+
+## Installation
+
+You need Git, [uv](https://docs.astral.sh/uv/) and Python 3.12. Policies run in an
+operating-system sandbox, available on macOS and x86-64 Linux. Learning runs have
+so far been used on macOS only.
+
+```sh
+git clone https://github.com/miki5799/atari-policy-foundry.git
+cd atari-policy-foundry
+uv sync --locked
+scripts/setup.sh seaquest
 ```
 
-![Six preliminary game results, with separate score scales and evaluation qualifications](assets/results/cohort.png)
+`setup.sh` installs the game sprites (it asks whether you own the original ROMs),
+installs the pinned Codex CLI for learners and checks the result. See
+[setup](docs/SETUP.md) for details and troubleshooting.
 
-The preview selects the latest completed **v4.1.2-20M / Sol 6.1** run per game,
-by date rather than score. Five games have 20 natural endings each. Kangaroo has
-one retained horizon-limited episode; Frostbite uses a corrected environment and
-replays its original panel. Scores across games use different scales.
+## Run an experiment
 
-| Start here | What it contains |
+Experiments are small JSON files in [`configs/runs/`](configs/runs). Look at the
+resolved conditions first; this starts nothing:
+
+```sh
+.venv/bin/python tools/run.py inspect configs/runs/seaquest-free.json
+```
+
+Runs start on an installation with a run registry, which holds run IDs and seeds
+([run storage](docs/RUN_STORAGE.md#registry-and-directory)). It is local and not
+part of a clone, and there is no command yet to create one; without it, starting
+is refused. The learner calls a paid model and uses the Codex login in
+`~/.codex` (or `CODEX_HOME`). By default it may take two hours and one million
+game frames:
+
+```sh
+.venv/bin/python tools/run.py start configs/runs/seaquest-free.json --evaluation-runner local
+```
+
+A completed run is followed by an evaluation on 20 fresh starts. Without
+`--evaluation-runner local` it plays on a
+[GitHub-hosted runner](docs/SETUP.md#remote-evaluation-github-actions).
+
+## Documentation
+
+| | |
 |---|---|
-| [Results](results/README.md) | Episode distributions, six game pages, complete central-run inventory and qualifications |
+| [Framework guide](docs/framework/README.md) (German) | Research conditions, tools, evaluation and code map |
+| [Run storage](docs/RUN_STORAGE.md) | Where runs live and how they end |
+| [Results](results/README.md) | Exploratory results and their qualifications, snapshot of October 2026 |
+| [Project state](PROJECT_STATE.md) | What is open and in progress |
+| [Contributing](CONTRIBUTING.md) | Development workflow |
 
-This repository concerns **coding-agent discovery of executable Atari policies**.
-NUDGE's neuro-symbolic repair experiments and `symbolic-ce-repair` remain
-independent projects. Selected Foundry-related author material once imported from NUDGE remains
-available at [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
+All results so far are exploratory. They are neither a controlled comparison nor
+Atari benchmark scores.
 
-The preview reports variation across episodes of each frozen policy. Its episode
-counts do not measure independent learner replication. The
-[recorded run artifacts](results/runs/README.md) carry the original source and
-evaluation details.
+## Citation
+
+If you use this repository, please cite it (see also [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{hailu2026atari,
+  author = {Hailu, Mikael},
+  title  = {Atari Policy Foundry},
+  year   = {2026},
+  url    = {https://github.com/miki5799/atari-policy-foundry}
+}
+```
+
+## License
+
+The original code and documentation are released under the [MIT License](LICENSE).
+Third-party material keeps its own terms, and the license does not cover the
+depicted games; see [NOTICE](NOTICE.md).
