@@ -95,6 +95,18 @@ human-normalised scores on the original Atari scale (e.g. Frostbite v4.2 at
 125.10% HNS, Seaquest v4.2 at 59.11%) only place a result on a familiar scale —
 they are not comparisons under identical conditions.
 
+## Long runs on a small non-OpenAI model
+
+A radix learner on TUDA GPT (glm-5.3-flash) looped on 149 identical answers and
+ended on the transcript ceiling at about 486k tokens. Keeping reasoning across
+turns looked like a possible cause but is unlikely: the same radix setup keeps
+reasoning for gpt-6.1-sol over hundreds of turns without such loops, and this
+run had no context bound at all, because the model is missing from the pinned
+Codex catalog and so no compaction threshold applied. Unmanaged context growth
+in a small model explains the loop better, so reasoning stays in the condition
+as in Codex. This rests on one run, and whether compaction removes the loop has
+not been tested.
+
 ## Infrastructure failures are distinct from policy weakness
 
 The v4 supervisor rejected valid stop requests because exact JSON field names
