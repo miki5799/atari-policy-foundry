@@ -1,8 +1,8 @@
 # Setup
 
-The simulator, JAXAtari, is an ordinary Python dependency. `pyproject.toml`
-declares it with an exact upstream commit, and `uv.lock` pins it together with
-every other package. One command creates the environment.
+The simulators are ordinary Python dependencies. `pyproject.toml` declares each
+with an exact upstream commit, and `uv.lock` pins them together with every other
+package. One command creates the environment.
 
 After `uv sync --locked`, `scripts/setup.sh [GAME ...]` runs the remaining steps
 below in order (sprite assets, the learners' Codex, check); the sections explain
@@ -84,31 +84,26 @@ reserves nothing and starts no learner.
   `pyproject.toml` and `uv.lock`, so the commit fixes all dependencies.
 - The **lock hash** (`lock_sha256`) in `private/runtime-before.json`, together
   with source-file hashes and the Python version.
-- The **simulator commit** as the contract field `upstream_commit`. It is a run
-  condition, so runs on different simulator versions are never paired.
+- The **simulator** as the contract field `simulator`. Its upstream commit is in
+  the lock of the source commit.
 
 Every reservation and run start checks that the running environment matches the
 lock exactly, including the installed simulator commits, and refuses otherwise.
 
 ## Evaluation environment
 
-`uv.lock` pins two simulators in one environment:
+Two simulators are installed in one environment, and a run names the one it uses:
 
-| Package | Upstream commit | Used for |
+| Simulator | Package | Used for |
 |---|---|---|
-| `jaxtari` | `ae1d7a0` (`dev`, 30 October 2026) | every new learner |
-| `jaxatari` | `c805a3d` | evaluating runs that learned on it |
+| `jaxtari-v1` | `jaxtari` | every new learner; all Kangaroo, Pong and Montezuma's Revenge runs |
+| `jaxatari` | `jaxatari` | other runs that learned on it |
 
-The contract's `upstream_commit` selects the package. An evaluation uses the one
-its policy learned with; `"simulator": "jaxtari"` (or `"jaxatari"`) in the
-evaluation config plays the policy on the other one, and the result's
-`starts.upstream_commit` records what was played. `task.simulator` does the same
-for a learner.
-
-Results are not comparable across the two. Seaquest, Donkey Kong, Ms. Pac-Man,
-Asterix and Montezuma's Revenge play differently; Frostbite differs by the fix
-of its igloo/bear deadlock. In source, King Kong, Kangaroo and Pong play the
-same, which no run has confirmed. Montezuma's Revenge has no `jaxatari` sensor.
+`uv.lock` pins the upstream commit behind each name. An evaluation uses the
+simulator its policy learned with; `"simulator"` in the evaluation config plays
+it on the other one, and the result's `starts.simulator` records what was
+played. `task.simulator` selects a learner's. Runs on different simulators are
+different conditions.
 
 ## Changing dependencies
 
@@ -125,11 +120,11 @@ Then commit both files. Never run `uv lock --upgrade` or `uv add --upgrade`:
 existing pins change only by an explicit, stated decision. After an edit,
 check that only the intended package changed in `uv.lock`.
 
-A different simulator commit changes the game itself and is a change of
-experimental condition, to be stated with the runs that use it.
+Moving a simulator's pin keeps its name. Give a simulator a new name when a game
+that has runs changes in a way that makes them incomparable.
 
 Changing the lock never invalidates finished runs: evaluation needs only their
-simulator commit. It does affect a run or evaluation that is reserved but not
+simulator's name. It does affect a run or evaluation that is reserved but not
 yet executed with this installation's `.venv`: execution checks that the lock
 hash and the environment are the same as at reservation, so execute those
 before syncing, or reserve again.
@@ -232,7 +227,7 @@ reported result.
 reservation with another package, for example one that can use a remote runner.
 That is allowed when the frozen policy, parent recipe, evaluation config and seeds
 are unchanged (the executing package plays with its own locked interpreter) and
-the executing package locks the evaluation's simulator commit. Scoring
+the executing package knows the evaluation's simulator. Scoring
 equivalence between packages is not checked; the package that played is recorded,
 and a change to scoring or episode play is a changed condition to compare or
 report. The reservation is not edited; each attempt in `private/attempts.json` carries
@@ -283,7 +278,7 @@ x86-64 and arm64 is shown for this episode only.
 |---|---|
 | `Python environment differs from uv.lock` | The environment is out of date or was changed by hand. Run `uv sync --locked`. Extra packages also fail the check. |
 | `SPRITES NOT INSTALLED` | Run the command the message names once. |
-| `uv.lock pins no simulator at commit` | The run uses neither locked simulator. Use an environment synced from a lock that pins that commit. |
+| `unsupported simulator for GAME` | The game does not run on the named simulator; see [Evaluation environment](#evaluation-environment). |
 | `runner sprite assets differ from the reserving installation` (remote job log) | The sprite pack the runner downloaded is not the local one. No episode was played, but the evaluation's seeds are consumed; reserve a new evaluation after resolving the difference. |
 | `policy isolation check failed` (remote job log) | The runner's sandbox let a probe escape. Do not evaluate on that runner; see `scripts/check_isolation.py` output. |
 | `refusing to allow an OAuth App to create or update workflow` | `gh` lacks the `workflow` scope: `gh auth refresh -h github.com -s workflow`. |

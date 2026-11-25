@@ -167,8 +167,8 @@ Bedingungen heranziehen.
 
 ## Evaluation environment
 
-A separate evaluation runs on the simulator commit the policy learned with,
-unless `evaluation.simulator` names the other locked simulator; see
+A separate evaluation runs on the simulator the policy learned with,
+unless `evaluation.simulator` names the other one; see
 [SETUP.md](../SETUP.md#evaluation-environment).
 
 ## Wo die Evidenz liegt

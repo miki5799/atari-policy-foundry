@@ -23,7 +23,7 @@ from export_run_artifacts import discover_runs, logical_bytes, logical_exists, s
 
 
 ALLOWED = ("MODEL.md", "FRONTIERS.md", "MEMORY.md", "LEARNING_REPORT.md", "STOP.json")
-CONFIG_KEYS = ("run_id", "game", "branch", "source_commit", "upstream_commit", "scaffold_version",
+CONFIG_KEYS = ("run_id", "game", "branch", "source_commit", "simulator", "upstream_commit", "scaffold_version",
                "model", "reasoning_effort", "run_kind", "capsule_manifest_sha256")
 FREEZE_KEYS = ("frozen_at", "policy_sha256", "run_kind", "learner_exit_code",
                "stop_reason", "stop_note", "stop_certificate_required", "stop_certificate_valid")

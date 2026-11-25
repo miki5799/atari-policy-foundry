@@ -46,19 +46,27 @@ def locked_packages(lock=LOCK):
     return packages
 
 
+# The simulator a run names and the package that provides it. uv.lock says which
+# upstream commit a name currently stands for, so a hotfix or release only moves the pin.
+SIMULATORS = {'jaxtari-v1': 'jaxtari', 'jaxatari': 'jaxatari'}
+# Kangaroo and Pong are the same game in both; Montezuma's sensor reads jaxtari only.
+V1_ONLY = ('kangaroo', 'pong', 'montezumarevenge')
+
+
+def simulator(contract):
+    """The simulator name of a contract; contracts without one predate jaxtari-v1."""
+    game = contract['game']
+    name = contract.get('simulator') or ('jaxtari-v1' if game in V1_ONLY else 'jaxatari')
+    if name not in SIMULATORS or (game in V1_ONLY and name != 'jaxtari-v1'):
+        raise ValueError(f'unsupported simulator for {game}: {name}')
+    return name
+
+
 def locked_simulators(lock=LOCK):
     """Simulator packages and the exact upstream commit the lock pins for each."""
     data = tomllib.loads(Path(lock).read_text())
     return {package['name']: package['source']['git'].rsplit('#', 1)[1]
-            for package in data['package'] if package['name'] in ('jaxtari', 'jaxatari')}
-
-
-def simulator_package(commit):
-    """The installed package that a contract's `upstream_commit` selects."""
-    for package, locked in locked_simulators().items():
-        if locked == commit:
-            return package
-    raise ValueError(f'uv.lock pins no simulator at commit {commit}')
+            for package in data['package'] if package['name'] in SIMULATORS.values()}
 
 
 def sprite_directory(package):
@@ -94,7 +102,7 @@ def require_locked_environment(lock=LOCK):
 def simulator_sources():
     """Installed simulator packages, used as paths the learner must not read."""
     import importlib.util
-    return [Path(importlib.util.find_spec(package).origin) for package in locked_simulators()]
+    return [Path(importlib.util.find_spec(package).origin) for package in SIMULATORS.values()]
 
 
 def learner_environment(environment):

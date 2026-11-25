@@ -7,7 +7,7 @@ import math
 import os
 import random
 
-from ..installation import local_root, locked_simulators, simulator_package
+from ..installation import SIMULATORS, local_root
 from ..resources import game_spec
 from .actions import ACTION_NAMES
 LOCAL = local_root()
@@ -79,7 +79,7 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
 
 class Runtime:
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
-                 startup=None, mods=None, upstream_commit=None):
+                 startup=None, mods=None, simulator='jaxtari-v1'):
         from ..configuration import startup_protocol
         binding = game_spec(game)
         if max_decisions is not None and max_decisions < 1: raise ValueError("limits must be positive")
@@ -92,7 +92,7 @@ class Runtime:
         self._activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
         self._noop_range = startup['noop_native_frames']
         self.game = game
-        package = simulator_package(upstream_commit or locked_simulators()['jaxtari'])
+        package = SIMULATORS[simulator]
         if mods:
             if training:
                 raise ValueError("game mods are evaluation-only")

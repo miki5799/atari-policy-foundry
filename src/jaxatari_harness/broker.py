@@ -102,10 +102,11 @@ class Broker:
         self._closed_evidence, self._close_errors = {}, []
         if runtime is None:
             from .environments.runtime import Runtime
+            from .installation import simulator
             runtime = Runtime(self.contract["game"], training=True,
                               sticky_probability=self.contract["sticky_probability"],
                               startup=self.contract["startup"],
-                              upstream_commit=self.contract["upstream_commit"])
+                              simulator=simulator(self.contract))
         self.runtime = runtime
         if policy_factory is None:
             from .policies.policy_process import PolicyProcess

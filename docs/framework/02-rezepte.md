@@ -51,7 +51,7 @@ Unbekannte Felder werden abgewiesen.
 | `learner.compaction` | Radix: `"server"`, mit `learner.provider` `"opencode"` | Nur Radix: `server` (nur ohne `learner.provider`), `opencode` oder `codex-summary`, siehe [Radix](07-radix-learner.md#compaction) |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
-`task.simulator` wählt `jaxtari` (Default) oder `jaxatari`, siehe
+`task.simulator` wählt `jaxtari-v1` (Default) oder `jaxatari`, siehe
 [SETUP.md](../SETUP.md#evaluation-environment). Die Modellnamen sind Code-Defaults dieses Stands,
 keine Empfehlung oder Aussage über aktuelle Anbieter-Verfügbarkeit.
 

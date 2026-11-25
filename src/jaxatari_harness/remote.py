@@ -26,8 +26,8 @@ WORKFLOW = 'evaluate.yml'
 
 def sprites_sha256(contract):
     """One digest over the installed sprite and state files of the contract's simulator."""
-    from .installation import simulator_package, sprite_directory
-    root = sprite_directory(simulator_package(contract['upstream_commit'])).parent
+    from .installation import SIMULATORS, simulator, sprite_directory
+    root = sprite_directory(SIMULATORS[simulator(contract)]).parent
     digest = hashlib.sha256()
     for path in sorted(root.rglob('*')):
         if path.is_file() and not path.name.startswith('.'):

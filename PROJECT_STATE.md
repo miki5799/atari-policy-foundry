@@ -52,8 +52,8 @@ that uses each of these qualifies it.
   package and need a new plan; the study's plan and scheduler no longer run.
   The shared run store records attempts, evaluations and operational holds.
 - **Locked environment.** All work uses `.venv` from `uv sync --locked`
-  ([setup](docs/SETUP.md)). It locks two simulators;
-  new learners use `jaxtari`, and evaluations default to the parent's.
+  ([setup](docs/SETUP.md)). It holds two simulators; new learners use
+  `jaxtari-v1`, and evaluations default to the parent's.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
@@ -61,11 +61,9 @@ that uses each of these qualifies it.
   Validation, fallback and compaction. Both arms compact with the default
   method (`server`). Open before the study: how a failed compaction counts; it
   currently ends as `learner_failed`.
-- **Second simulator** ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)):
-  `jaxtari` at `dev` `ae1d7a0` is the default for new learners ([versions and
-  comparability](docs/SETUP.md#evaluation-environment)). Not executed yet: the
-  first run of each game qualifies its binding. PR #48's sensors were written
-  against `c805a3d`.
+- **Simulators** ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15),
+  [setup](docs/SETUP.md#evaluation-environment)). PR #48's sensors were written
+  against `jaxatari` and need a check on `jaxtari-v1`.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10),
   [radix harness](docs/framework/07-radix-learner.md)). The default
   `codex-0.160` profile behaves like Codex 0.160 for `gpt-6.1-sol` (code mode
@@ -95,8 +93,7 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   run's mean is not a condition's score. Feedback is a real axis only for
   `policy-tests`; the five offers are three access levels (tests; sessions;
   sessions with checkpoints) plus shipped materials. An
-  evaluation needs a locked simulator commit and an environment matching
-  `uv.lock`. The CLI stderr of
+  evaluation needs an environment matching `uv.lock`. The CLI stderr of
   the pilot shows an auxiliary-model metadata warning and one sandbox denial
   whose causes are not established.
 - **Learner design.** Test length, evaluation, the offer ladder, the journal
@@ -114,8 +111,7 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
 - **Historical runs.** Migration is closed: 127 runs have the current format and
   replay exactly where checked
   ([record and limits](research/jaxatari/coordination/framework-redesign-20261112/REPRODUCTION.md)).
-  All other historical runs are kept as they are. Their
-  policies are evaluated on `c805a3d` by default.
+  All other historical runs are kept as they are.
 - **Compute.** Learning is local only. Evaluation episodes can run locally or on
   a GitHub-hosted macOS or Linux runner ([SETUP.md](docs/SETUP.md#remote-evaluation-github-actions)),
   with immutable evaluation panels separated from repeatable execution attempts

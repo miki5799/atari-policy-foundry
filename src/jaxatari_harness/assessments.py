@@ -15,8 +15,8 @@ import sys
 import time
 
 from . import storage, run_metadata
-from .configuration import SIMULATORS, digest, startup_protocol, validate_evaluation
-from .installation import simulator_package
+from .configuration import digest, startup_protocol, validate_evaluation
+from .installation import SIMULATORS, simulator
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
 from .scoring import start_conditions
@@ -85,9 +85,9 @@ def reserve(config, run, evaluation_id, *, python):
     contract = deepcopy(original['contract'])
     game = contract['game']
     # The simulator the parent learned with, unless the evaluation names the other one.
-    if 'simulator' in config:
-        contract['upstream_commit'] = SIMULATORS[config['simulator']]
-    package = simulator_package(contract['upstream_commit'])
+    contract['simulator'] = config.get('simulator') or simulator(contract)
+    contract.pop('upstream_commit', None)
+    package = SIMULATORS[simulator(contract)]
     if 'startup' in config:
         contract['startup'] = startup_protocol(game, config['startup'])
     if config.get('mods'):
@@ -207,7 +207,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         raise ValueError('evaluation owner changed')
     config, recipe = (_read(directory / (name + '.json')) for name in ('evaluation', 'recipe'))
     runtime = _read(directory / 'private/runtime-before.json')
-    simulator_package(recipe['contract']['upstream_commit'])  # refuses a simulator this package does not lock
+    simulator(recipe['contract'])  # refuses a simulator this package does not know
     if (digest(config) != record['config_sha256'] or digest(recipe) != record['recipe_sha256']
             or digest(runtime) != record['runtime_sha256']):
         raise ValueError('evaluation inputs changed')

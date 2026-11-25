@@ -129,12 +129,11 @@ def _config(resolved, contract, reservation):
         "startup": contract.get("startup"),
         "observation_version": contract.get("observation_version",
             "jaxatari-" + contract["game"] + "-semantic-objects-v1"),
-        "upstream_commit": contract.get("upstream_commit"),
         "require_research_artifacts": contract.get("research_artifacts_required", False),
     }
     # Explicit selected scientific/resource contracts only; never copy auth or
     # native launch configuration out of the private reservation.
-    for key in ("supplemental_final_development_seeds",
+    for key in ("simulator", "upstream_commit", "supplemental_final_development_seeds",
                 "tools", "feedback", "instructions", "objective", "test_mode", "test_frames", "policy_format",
                 "information_projection",
                 "final_episode_native_frames", "resource_contract", "scoring_contract",

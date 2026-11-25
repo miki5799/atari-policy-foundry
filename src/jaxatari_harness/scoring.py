@@ -5,6 +5,8 @@ No family names, historical IQM rules or available-case promotion to success.
 from collections import Counter
 import math
 
+from .installation import simulator
+
 # Frames at which an episode's return is also recorded, so that one evaluation
 # compares with methods evaluated under a shorter cap.
 CHECKPOINT_FRAMES = (108_000,)
@@ -17,9 +19,10 @@ def start_conditions(contract, seeds):
         'seeds': ordered,
         'environment_seeds': ordered,
         **{key: contract.get(key) for key in (
-            'game', 'upstream_commit', 'action_repeat', 'sticky_probability',
+            'game', 'action_repeat', 'sticky_probability',
             'startup',
         )},
+        'simulator': simulator(contract),
         **({'mods': list(contract['mods'])} if contract.get('mods') else {}),
     }
 

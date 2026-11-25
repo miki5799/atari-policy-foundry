@@ -103,7 +103,7 @@ class RadixLifecycle(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.protected = self.root / 'protected'
         self.protected.write_text('protected fixture')
-        self.identity = {'synthetic': True, 'upstream_commit': compile_run(config()).contract['upstream_commit'],
+        self.identity = {'synthetic': True, 'simulator': compile_run(config()).contract['simulator'],
                          'files': {'/fixture/upstream/runtime.py': 'c' * 64}, 'packages': {},
                          'python_sha256': hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest()}
 
