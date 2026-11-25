@@ -195,13 +195,14 @@ At the threshold the harness replaces the history and goes on, under every profi
 
 | Method | What replaces the history | Default for |
 |---|---|---|
-| `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)) | the SIWC route (its only one) |
+| `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)) | the SIWC route, and available only there |
 | `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (15,000 tokens, as in OpenCode) in one user message | `learner.provider` |
 | `codex-summary` | Codex 0.160's local summary as one user message, without a tail | – |
 
 Every method keeps the opening items (instructions, environment and task). The
-method follows the route, not the model name: an OpenAI model behind
-`learner.provider` has no server-side compaction.
+default follows the route, not the model name: an OpenAI model behind
+`learner.provider` has no server-side compaction. The other two methods can be
+selected on either route.
 
 `server` is the closest the SIWC route allows to Codex, which asks the server with
 a `compaction_trigger` item. The route rejects that item
