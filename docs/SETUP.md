@@ -73,9 +73,15 @@ hashes, and re-running the script.
 ```
 
 Creates the registry and run index of a new installation, which conducts its own
-runs under its own IDs. Its seeds start at 1000000000, apart from those of the
-authors' installation. It leaves existing state unchanged and refuses when run
-state is incomplete: lost state is restored, never recreated.
+runs. It leaves existing state unchanged and refuses when run state is incomplete:
+lost state is restored, never recreated. Run it once, alone, before starting runs;
+it is not safe against concurrent setup or starts.
+
+IDs and seeds are exclusive only within an installation. New installations all
+start at seed 1000000000, by convention above the authors' range, so independent
+installations can use the same run IDs and seeds. To pool runs across
+installations, coordinate seed ranges and run identity and check the seeds
+actually used.
 
 ## Check
 

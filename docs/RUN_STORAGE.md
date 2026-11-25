@@ -3,8 +3,9 @@
 Normal new starts use the committed local `main`, regardless of the developer's
 current branch or uncommitted edits. Commit a fix or a new game on main, then
 start normally. No manual package build, installation, route or profile approval
-is involved. Local execution remains restricted to the designated research machine.
-Evaluation episodes may also run on a qualified GitHub-hosted macOS or Linux runner;
+is involved. An installation executes its own reservations locally, the authors' on
+the designated research machine; learning is qualified on macOS only. Evaluation
+episodes may also run on a qualified GitHub-hosted macOS or Linux runner;
 reservation authority stays local (see
 [SETUP.md](SETUP.md#remote-evaluation-github-actions)).
 
